@@ -44,6 +44,9 @@ const About = lazy(() => import("./pages/About"));
 // Contact page
 const Contact = lazy(() => import("./pages/Contact"));
 
+// Research list ($50 / 100 rows) offer page
+const ResearchList = lazy(() => import("./pages/ResearchList"));
+
 // Admin pages
 const BlogGenerator = lazy(() => import("./pages/admin/BlogGenerator"));
 const ContactSubmissions = lazy(() => import("./pages/admin/ContactSubmissions"));
@@ -83,6 +86,7 @@ const App = () => (
               <Route path="locations/:country/:service" element={<LocationService />} />
               <Route path="about" element={<About />} />
               <Route path="contact" element={<Contact />} />
+              <Route path="research-list" element={<ResearchList />} />
               <Route path="pricing" element={<Pricing />} />
               <Route path="methodology" element={<Methodology />} />
               <Route path="industries" element={<IndustriesPage />} />
@@ -110,6 +114,7 @@ const App = () => (
             <Route path="/locations/:country/:service" element={<LocationService />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/research-list" element={<ResearchList />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/methodology" element={<Methodology />} />
             <Route path="/industries" element={<IndustriesPage />} />

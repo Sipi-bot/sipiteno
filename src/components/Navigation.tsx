@@ -205,9 +205,9 @@ const Navigation = () => {
             <Button
               size="sm"
               className="ml-1 font-semibold"
-              onClick={() => navigate("/#free-playbook")}
+              onClick={() => navigate("/#sample-form")}
             >
-              Get the Free Playbook
+              Get 10 free rows
             </Button>
           </div>
 
@@ -277,10 +277,10 @@ const Navigation = () => {
                   className="w-full font-semibold text-base h-12"
                   onClick={() => {
                     setIsMenuOpen(false);
-                    navigate("/#free-playbook");
+                    navigate("/#sample-form");
                   }}
                 >
-                  Get the Free Playbook
+                  Get 10 free rows
                 </Button>
               </div>
             </div>

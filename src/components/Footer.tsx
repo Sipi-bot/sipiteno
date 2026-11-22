@@ -14,6 +14,7 @@ const Footer = () => {
     const isConversionPage =
       location.pathname === "/contact" ||
       location.pathname === "/pricing" ||
+      location.pathname === "/research-list" ||
       location.hash === "#contact";
     const onScroll = () => {
       setShowStickyCTA(window.scrollY > 600 && !isConversionPage);
@@ -33,6 +34,7 @@ const Footer = () => {
   ];
 
   const companyLinks = [
+    { label: "Research list", to: "/research-list" },
     { label: t("footer.whyChooseUs"), to: "/#why-choose-us" },
     { label: t("footer.locations"), to: "/locations" },
     { label: t("footer.industries"), to: "/industries" },

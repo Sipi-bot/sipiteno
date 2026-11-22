@@ -8,7 +8,10 @@ cd "$(dirname "$0")/.."
 fail() { echo "PREDEPLOY FAIL: $1" >&2; exit 1; }
 
 test -f dist/index.html || fail "dist/index.html missing — build did not run"
-grep -q "<title>Sipiteno" dist/index.html || fail "dist/index.html lacks '<title>Sipiteno' — broken template"
+# 2026-11-22: homepage title now leads with the research-list offer
+# ("100 local businesses for $50 — 10 free rows first | Sipiteno"), so require
+# the brand anywhere inside <title> rather than at its start.
+grep -Eq "<title>[^<]*Sipiteno[^<]*</title>" dist/index.html || fail "dist/index.html <title> lacks 'Sipiteno' — broken template"
 # Landmine: linking /ux.css from the SPA index bundles pSEO global styles into
 # the app CSS and breaks the design system (see index.html comment — the
 # warning comment itself contains the string, so match only real <link> tags).
