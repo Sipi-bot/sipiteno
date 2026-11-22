@@ -3,7 +3,13 @@
 // Falls back to 503 when unconfigured so the client can show an honest
 // error + mailto fallback instead of a fake success state.
 
-const MAX_LEN = { fullName: 200, companyName: 200, email: 320, phone: 50, country: 100, service: 100, hearAboutUs: 100, message: 2000 };
+const MAX_LEN = {
+  fullName: 200, companyName: 200, email: 320, phone: 50, country: 100,
+  service: 100, hearAboutUs: 100, message: 2000,
+  niche: 200, city: 200,
+  utm_source: 200, utm_medium: 200, utm_campaign: 200, utm_content: 200, utm_term: 200,
+  landing_path: 200,
+};
 
 
 // Sent to anyone who requests the expansion playbook from the pSEO fleet forms.
@@ -83,6 +89,19 @@ export default async function handler(req, res) {
   const country = field("country");
   const service = field("service");
   const hearAboutUs = field("hearAboutUs");
+  const niche = field("niche");
+  const city = field("city");
+  const utm_source = field("utm_source");
+  const utm_medium = field("utm_medium");
+  const utm_campaign = field("utm_campaign");
+  const utm_content = field("utm_content");
+  const utm_term = field("utm_term");
+  const landing_path = field("landing_path");
+  // Research-list 10-row sample requests: internal sales@ notification only.
+  // Never send the playbook and never add the requester to the Resend audience
+  // ("I will not add you to a mailing list").
+  const isSample = /research list|10-row sample/i.test(String(service || ""))
+    || /10 free sample rows/i.test(String(message || ""));
 
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const row = (label, value) => (value ? `<tr><td style="padding:4px 12px 4px 0;color:#666;">${label}</td><td style="padding:4px 0;">${esc(value)}</td></tr>` : "");
@@ -96,7 +115,15 @@ export default async function handler(req, res) {
       ${row("Phone", phone)}
       ${row("Country", country)}
       ${row("Service", service)}
+      ${row("Niche", niche)}
+      ${row("City", city)}
       ${row("How did you hear about us?", hearAboutUs)}
+      ${row("utm_source", utm_source)}
+      ${row("utm_medium", utm_medium)}
+      ${row("utm_campaign", utm_campaign)}
+      ${row("utm_content", utm_content)}
+      ${row("utm_term", utm_term)}
+      ${row("landing_path", landing_path)}
     </table>
     <h3 style="margin:16px 0 8px;">Message</h3>
     <p style="white-space:pre-wrap;font-size:14px;">${esc(message)}</p>`;
@@ -107,9 +134,9 @@ export default async function handler(req, res) {
       headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         from: process.env.CONTACT_FROM || "Sipiteno Website <leads@gitdealflow.com>",
-        to: [process.env.CONTACT_TO || "sales@sipiteno.com"],
+        to: [isSample ? "sales@sipiteno.com" : (process.env.CONTACT_TO || "sales@sipiteno.com")],
         reply_to: email,
-        subject: `[sipiteno.com] ${fullName}${companyName ? ` (${companyName})` : ""}${service ? ` — ${service}` : ""}`,
+        subject: `${isSample ? "[sipiteno.com sample]" : "[sipiteno.com]"} ${fullName}${companyName ? ` (${companyName})` : ""}${service ? ` — ${service}` : ""}`,
         html,
       }),
     });
@@ -135,7 +162,7 @@ export default async function handler(req, res) {
     // finally starts to exist.
     let requester_sent = false;
     let subscribed = false;
-    if (/playbook/i.test(String(service || "")) || /playbook/i.test(String(message || ""))) {
+    if (!isSample && (/playbook/i.test(String(service || "")) || /playbook/i.test(String(message || "")))) {
       try {
         const r2 = await fetch("https://api.resend.com/emails", {
           method: "POST",

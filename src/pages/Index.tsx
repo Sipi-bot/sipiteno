@@ -1,8 +1,9 @@
-import { useEffect, lazy, Suspense, useRef } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Navigation from "@/components/Navigation";
-import Hero from "@/components/Hero";
+import ResearchListHero from "@/components/ResearchListHero";
+import LeadMagnet from "@/components/LeadMagnet";
 import Services from "@/components/Services";
 import FAQ from "@/components/FAQ";
 import Contact from "@/components/Contact";
@@ -16,7 +17,6 @@ const EpiphanyBridge = lazy(() => import("@/components/EpiphanyBridge"));
 const NewOpportunity = lazy(() => import("@/components/NewOpportunity"));
 const WhyChooseUs = lazy(() => import("@/components/WhyChooseUs"));
 const Testimonials = lazy(() => import("@/components/Testimonials"));
-const LeadMagnet = lazy(() => import("@/components/LeadMagnet"));
 const ValueLadder = lazy(() => import("@/components/ValueLadder"));
 const OrderBump = lazy(() => import("@/components/OrderBump"));
 const MassMovement = lazy(() => import("@/components/MassMovement"));
@@ -29,8 +29,6 @@ const Index = () => {
   const location = useLocation();
   const { i18n } = useTranslation();
   const lang = i18n.language || "en";
-  const initialised = useRef(false);
-
   useEffect(() => {
     if (location.hash) {
       const id = location.hash.slice(1);
@@ -45,8 +43,8 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <SEOHead
-        title={`Sipiteno | Expand Your Tech Business Into 28 Emerging Markets - ${lang.toUpperCase()}`}
-        description="Your product isn't the problem — your expansion system is. Sipiteno opens doors in Eastern Europe, the Caucasus, and Central Asia: introductions, regulatory maps, and local teams that ship in 4-8 weeks. Free 14-page playbook."
+        title="100 local businesses for $50 — 10 free rows first | Sipiteno"
+        description="100 local businesses in the niche and city you pick, $50. PayPal after you accept the file, or card via Stripe link. Start with 10 free sample rows."
         url={localizedUrl}
         ogImage="https://sipiteno.com/og-image.png"
         schemas={[organizationSchema, servicesSchema, faqSchema]}
@@ -54,22 +52,24 @@ const Index = () => {
       <Navigation />
       <ReadingProgressBar />
       <main className="pt-16">
-        <Hero />
-        <Suspense fallback={null}><MassMovement /></Suspense>
-        <Suspense fallback={null}><Testimonials /></Suspense>
-        <Suspense fallback={null}><EpiphanyBridge /></Suspense>
-        <Suspense fallback={null}><ThreeSecrets /></Suspense>
-        <Suspense fallback={null}><NewOpportunity /></Suspense>
-        <Suspense fallback={null}><Dream100 /></Suspense>
-        <Suspense fallback={null}><ValueLadder /></Suspense>
-        <Services />
-        <Suspense fallback={null}><HookStoryOffer /></Suspense>
-        <Suspense fallback={null}><LeadMagnet /></Suspense>
-        <Suspense fallback={null}><WhyChooseUs /></Suspense>
-        <Suspense fallback={null}><OrderBump /></Suspense>
-        <Suspense fallback={null}><Markets /></Suspense>
-        <FAQ />
-        <Contact />
+        <ResearchListHero />
+        <div id="consulting">
+          <Suspense fallback={null}><MassMovement /></Suspense>
+          <Suspense fallback={null}><Testimonials /></Suspense>
+          <Suspense fallback={null}><EpiphanyBridge /></Suspense>
+          <Suspense fallback={null}><ThreeSecrets /></Suspense>
+          <Suspense fallback={null}><NewOpportunity /></Suspense>
+          <Suspense fallback={null}><Dream100 /></Suspense>
+          <Suspense fallback={null}><ValueLadder /></Suspense>
+          <Services />
+          <Suspense fallback={null}><HookStoryOffer /></Suspense>
+          <LeadMagnet />
+          <Suspense fallback={null}><WhyChooseUs /></Suspense>
+          <Suspense fallback={null}><OrderBump /></Suspense>
+          <Suspense fallback={null}><Markets /></Suspense>
+          <FAQ />
+          <Contact />
+        </div>
       </main>
       <Footer />
       <BackToTop />

@@ -212,6 +212,98 @@ function buildPage({ title, description, canonicalUrl, schemas = [], breadcrumbs
 // --- SEO BODY CONTENT BUILDERS ---
 // Generate crawlable HTML for each page type so search engines see real text.
 
+// --- RESEARCH LIST ($50 / 100 rows) — first screen + /research-list ---
+// Copy: /workspace/sipiteno-hero-20261122/COPY.md (alternative headline).
+// Row fields and the sample-check SOP are intentionally NOT prerendered until
+// Maryan confirms them (INCLUDE_ROW_FIELDS / INCLUDE_SAMPLE_SOP in ResearchList.tsx).
+const RL_STRIPE = "https://buy.stripe.com/28EfZggVt04U7kq3jG0x21e";
+const RL_MAILTO = "mailto:sales@sipiteno.com?subject=10-row%20sample";
+const RL_URL = "https://sipiteno.com/research-list";
+const RL_TITLE = "100 local businesses for $50 — 10 free rows first | Sipiteno";
+const RL_DESC = "100 local businesses in the niche and city you pick, $50. PayPal after you accept the file, or card via Stripe link. Start with 10 free sample rows.";
+const RL_HEADLINE = "100 local businesses for your setters. $50. Check 10 free rows first.";
+const RL_FAQS = [
+  ["Scraped lists are cheaper.", "They can be. This is for when you want 100 rows for one niche and one city, and 10 sample rows to check first."],
+  ["I don't have time to brief anyone.", "One line: niche + city."],
+  ["What if I pay and nothing arrives?", "Start with the free 10-row sample. PayPal is after you accept the file. The Stripe card link is prepaid checkout."],
+];
+const RL_SERVICE_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Research list - 100 rows",
+  "description": RL_DESC,
+  "url": RL_URL,
+  "provider": { "@type": "Organization", "name": "Sipiteno", "url": "https://sipiteno.com/" },
+  "areaServed": { "@type": "Country", "name": "United States" },
+  "offers": {
+    "@type": "Offer",
+    "name": "Research list - 100 rows",
+    "price": "50",
+    "priceCurrency": "USD",
+    "url": RL_STRIPE,
+  },
+};
+const RL_FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${RL_URL}#faq`,
+  "mainEntity": RL_FAQS.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } })),
+};
+
+function buildResearchListFirstScreen(headingTag, sampleHref) {
+  return `<p>Research list for agencies and call centres</p>
+      <${headingTag}>${RL_HEADLINE}</${headingTag}>
+      <p>100 local businesses in the niche and city you pick. $50. PayPal after you accept the file, or card via Stripe link. Start with 10 free sample rows.</p>
+      <ul>
+        <li>100 rows, one niche, one city — $50 one-time</li>
+        <li>10 sample rows first, free, no card</li>
+        <li>PayPal after you accept the file, or card via Stripe link</li>
+      </ul>
+      <p>How it works: Pick a niche and a city. Get 10 free rows by email. If you want the 100: PayPal after you accept the file, or card via Stripe link.</p>
+      <p><a href="${sampleHref}">Get 10 free rows first</a></p>
+      <p>Tell me the niche and city. You get 10 sample rows by email, free, no card.</p>
+      <p><a href="${RL_STRIPE}" target="_blank" rel="noopener noreferrer">Buy 100 rows for $50</a> Card checkout via Stripe.</p>
+      <p>Email <a href="${RL_MAILTO}">sales@sipiteno.com</a> with the niche and city. Subject: 10-row sample.</p>
+      <p>I'll email this address about this order only. I will not add you to a mailing list.</p>`;
+}
+
+function buildResearchListBody() {
+  return `${buildResearchListFirstScreen('h1', 'https://sipiteno.com/research-list#sample-form')}
+      <h2>Who it is for</h2>
+      <ul>
+        <li>Agencies and call centres booking appointments with US local-service businesses</li>
+        <li>Teams whose setters need a fresh list for one niche and one city</li>
+        <li>Anyone who wants to check 10 sample rows before paying $50</li>
+      </ul>
+      <h3>Not for</h3>
+      <ul>
+        <li>Bulk scraping of thousands of rows</li>
+        <li>Lists for spam or auto-dialers</li>
+        <li>Anyone who needs the file in the next hour</li>
+      </ul>
+      <h2>How it works</h2>
+      <ol>
+        <li>Pick a niche and a city.</li>
+        <li>Get 10 free rows and check them yourself.</li>
+        <li>Want the 100? PayPal after you accept the file, or card via Stripe link.</li>
+      </ol>
+      <h2>The offer</h2>
+      <ul>
+        <li>100 rows, one niche, one city — $50 one-time</li>
+        <li>Free 10-row sample before you decide — $0</li>
+        <li>PayPal after you accept the file, or card via Stripe link</li>
+      </ul>
+      <p>If you pay with PayPal: you pay after you accept the file. If you do not accept the file, you do not pay. Card payment is via the Stripe link, which is prepaid checkout.</p>
+      <p>I will confirm a delivery date when I accept your brief. I only take a job I can finish.</p>
+      <h2>Questions</h2>
+      ${RL_FAQS.map(([q, a]) => `<h3>${q}</h3>\n      <p>${a}</p>`).join('\n      ')}
+      <h2>Get 10 free rows first</h2>
+      <p><a href="${RL_STRIPE}" target="_blank" rel="noopener noreferrer">Buy 100 rows for $50</a> Card checkout via Stripe.</p>
+      <p>Email <a href="${RL_MAILTO}">sales@sipiteno.com</a> with the niche and city. Subject: 10-row sample.</p>
+      <p>I'll email this address about this order only. I will not add you to a mailing list.</p>
+      <p><a href="https://sipiteno.com/#consulting">Looking for market-entry consulting instead?</a></p>`;
+}
+
 function buildHomepageBody() {
   const services = SERVICES.map(s => `<li><a href="https://sipiteno.com/services/${s.slug}">${s.name}</a>: ${s.desc}.</li>`).join('\n      ');
   const countries = COUNTRIES.map(c => `<a href="https://sipiteno.com/locations/${c.slug}">${c.name}</a>`).join(', ');
@@ -225,7 +317,10 @@ function buildHomepageBody() {
       <p>${cs.map(c => `<a href="https://sipiteno.com/locations/${c.slug}">${c.name}</a> — capital ${c.capital}, primary tech hub ${c.techHub}, key industries: ${c.keyIndustries.join(', ')}`).join('; ')}.</p>`)
     .join('\n      ');
 
-  return `<h1>Sipiteno: Expand Your Tech Business Into 28 Emerging Markets</h1>
+  return `${buildResearchListFirstScreen('h1', 'https://sipiteno.com/#sample-form')}
+      <p><a href="https://sipiteno.com/research-list">Research list: details, FAQ and order</a></p>
+      <p>Looking for market-entry consulting instead? It's further down this page.</p>
+      <h2 id="consulting">Sipiteno: Expand Your Tech Business Into 28 Emerging Markets</h2>
       <p><strong>Yes — you can enter and win in emerging markets.</strong> Sipiteno helps technology companies expand into Central &amp; Eastern Europe, the Caucasus, and Central Asia. The system is built on three things most consultants lack: warm local introductions, regulatory maps built from 15+ years of in-region experience, and bilingual execution teams who know the markets they serve.</p>
       <h2>Free Emerging Markets Expansion Playbook</h2>
       <p>Get our 14-page playbook free. Covers: country-by-country market entry scorecards for all 28 markets; the 4-8 week rapid expansion timeline; regulatory and partnership playbook per region; and real pricing benchmarks. Every month you delay is pipeline you never see. <a href="https://sipiteno.com/#free-playbook">Download the free playbook</a>.</p>
@@ -630,8 +725,8 @@ let count = 0;
 const corePages = [
   {
     path: [],
-    title: "Sipiteno — AI Consulting & Business Development Across 28 Countries",
-    description: "Business development and AI consulting for startups expanding across 28 countries. 15+ years experience. MicroSaaS MVPs delivered in 4-8 weeks.",
+    title: RL_TITLE,
+    description: RL_DESC,
     canonicalUrl: "https://sipiteno.com/",
     schemas: [orgSchema, webSiteSchema, faqSchema],
     breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }],
@@ -854,6 +949,15 @@ const corePages = [
       <p><a href="https://sipiteno.com/#free-playbook">Get the free Expansion Playbook</a> | <a href="https://sipiteno.com/">Home</a> | <a href="https://sipiteno.com/case-studies">Case studies</a> | <a href="https://sipiteno.com/pricing">Pricing</a> | <a href="https://sipiteno.com/locations">Locations</a> | <a href="https://sipiteno.com/industries">Industries</a></p>`,
   },
   {
+    path: ['research-list'],
+    title: RL_TITLE,
+    description: RL_DESC,
+    canonicalUrl: RL_URL,
+    breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }, { name: "Research list", url: RL_URL }],
+    schemas: [RL_SERVICE_SCHEMA, RL_FAQ_SCHEMA],
+    bodyContent: buildResearchListBody(),
+  },
+  {
     path: ['contact'],
     title: "Contact | Sipiteno - Get in Touch",
     description: "Contact Sipiteno for business development, AI consulting, and technology services across 28 countries. Email sales@sipiteno.com. Response within one business day.",
@@ -1043,8 +1147,8 @@ for (const page of corePages) {
 
 // 4d. Generate locale variants for the homepage (path: [] was skipped in the loop)
 {
-  const HOME_TITLE = "Sipiteno — AI Consulting & Business Development Across 28 Countries";
-  const HOME_DESC = "Business development and AI consulting for startups expanding across 28 countries. 15+ years experience. MicroSaaS MVPs delivered in 4-8 weeks.";
+  const HOME_TITLE = RL_TITLE;
+  const HOME_DESC = RL_DESC;
   const HOME_CANONICAL = "https://sipiteno.com/";
   writeLocaleVariants([], HOME_CANONICAL, HOME_TITLE, HOME_DESC, buildHomepageBody(), [orgSchema, webSiteSchema, faqSchema]);
   count += NON_EN_LOCALES.length;
