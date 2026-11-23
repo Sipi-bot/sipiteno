@@ -455,7 +455,7 @@ const ro = {
     planLabel: "Planul",
     planTitle: "Construirea unui Sistem Repetabil",
     plan1: "N-am construit Sipiteno ca firmă de consultanță. L-am construit ca un sistem de operare pentru intrarea pe piață.",
-    plan3: "Am lucrat cu fondatori și echipe B2B în etape diferite. Fiecare angajament e diferit. Sistemul e același.",
+    plan3: "Conceput pentru fondatori și echipe B2B în etape diferite. Fiecare angajament e diferit. Sistemul e același.",
     valuesTitle: "Ce Reprezentăm",
     v1Title: "Rezultate, Nu Activitate",
     v1Desc: "Măsurăm succesul prin victorii pe piață — oferte închise, parteneriate formate, venit generat. Nu ore facturate sau rapoarte livrate.",

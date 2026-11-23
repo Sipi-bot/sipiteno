@@ -453,7 +453,7 @@ const es = {
     planLabel: "El plan",
     planTitle: "Construir un sistema repetible",
     plan1: "No construí Sipiteno como una consultora. La construí como un sistema operativo de entrada al mercado.",
-    plan3: "Hemos trabajado con fundadores y equipos B2B en distintas etapas. Cada colaboración es diferente. El sistema es el mismo.",
+    plan3: "Hecho para fundadores y equipos B2B en distintas etapas. Cada colaboración es diferente. El sistema es el mismo.",
     valuesTitle: "Lo que defendemos",
     v1Title: "Resultados, no actividad",
     v1Desc: "Medimos el éxito por victorias de mercado: acuerdos cerrados, alianzas formadas, ingresos generados. No por horas facturadas ni informes entregados.",

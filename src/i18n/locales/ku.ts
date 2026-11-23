@@ -455,7 +455,7 @@ const ku = {
     planLabel: "Plan",
     planTitle: "Avakirina Sîstemeke Dubare",
     plan1: "Min Sipiteno wekî fîrmayek şêwirmendiyê ava nekir. Min ew wekî sîstemeke xebitandinê ya ketina bazarê ava kir.",
-    plan3: "Me bi damezrêneran û tîmên B2B ên di qonaxên cuda de re xebitî. Her peyman cuda ye. Sîstem heman e.",
+    plan3: "Ji bo damezrêneran û tîmên B2B di qonaxên cuda de hatiye çêkirin. Her peyman cuda ye. Sîstem heman e.",
     valuesTitle: "Tiştê Em Pê Rabûne",
     v1Title: "Encam Ne Derketin",
     v1Desc: "Em serketinê bi serketinên bazarê dipîvin — peymanên girtî, hevkarîyên avakirî, dahata hilberandî. Ne saetên fatûrekirî an raporên radestkirî.",
