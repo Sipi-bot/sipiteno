@@ -80,37 +80,6 @@ const ro = {
     cta: "Începe cu playbook-ul gratuit",
   },
 
-  // ===== TESTIMONIALS =====
-  testimonials: {
-    eyebrow: "Dovadă Socială",
-    title: "Rezultate Ale Fondatorilor Ca Tine",
-    subtitle: "Angajamente în 28 de țări. Iată ce se întâmplă când cadrul potrivit întâlnește piața potrivită.",
-    stat1: "",
-    stat1Label: "",
-    stat2: "",
-    stat2Label: "Satisfacția medie a clienților",
-    stat3: "",
-    stat3Label: "",
-    stat4: "",
-    stat4Label: "",
-    t1Quote: "Sipiteno a deschis uși în Georgia și Kazahstan la care bătusem de doi ani. Am închis trei piloți enterprise în primul trimestru al colaborării.",
-    t1Name: "Head of Expansion",
-    t1Company: "Platformă B2B SaaS (Securitate Cibernetică)",
-    t1Location: "Tbilisi → Almaty",
-    t1Metric: "3 piloți în 90 de zile",
-    t3Quote: "Am angajat Sipiteno pentru un proiect de consultanță AI și am ajuns să extindem colaborarea într-un retainer de business development. Au înțeles tehnologia ȘI piața noastră — combinație rară.",
-    t3Name: "VP Product",
-    t3Company: "SaaS Series B",
-    t3Location: "Varșovia",
-    t3Metric: "$2.1M pipeline adăugat",
-    t4Quote: "Retainerul de generare de lead-uri a livrat exact ce au promis — 24 de lead-uri calificate în prima lună, dintre care 4 s-au convertit în clienți plătitori. Raportare transparentă pe tot parcursul.",
-    t4Name: "Fondator",
-    t4Company: "Firmă de servicii IT",
-    t4Location: "Kiev",
-    t4Metric: "4 oferte din prima lună",
-    disclaimer: "Testimoniale anonimizate la cererea clienților. Referințe complete disponibile la cerere calificată.",
-  },
-
   // ===== EPIPHANY BRIDGE =====
   epiphanyBridge: {
     eyebrow: "Povestea Sipiteno",

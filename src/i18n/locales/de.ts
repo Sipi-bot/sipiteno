@@ -80,37 +80,6 @@ const de = {
     cta: "Mit dem kostenlosen Playbook starten",
   },
 
-  // ===== TESTIMONIALS =====
-  testimonials: {
-    eyebrow: "Soziale Bewährtheit",
-    title: "Ergebnisse von Gründern wie Ihnen",
-    subtitle: "Engagements in 28 Ländern. Das passiert, wenn das richtige Framework auf den richtigen Markt trifft.",
-    stat1: "",
-    stat1Label: "",
-    stat2: "",
-    stat2Label: "Ø Kundenzufriedenheit",
-    stat3: "",
-    stat3Label: "",
-    stat4: "",
-    stat4Label: "",
-    t1Quote: "Sipiteno öffnete Türen in Georgien und Kasachstan, an die wir zwei Jahre lang geklopft hatten. Wir schlossen im ersten Quartal der Zusammenarbeit drei Enterprise-Pilots ab.",
-    t1Name: "Leiter Expansion",
-    t1Company: "B2B-SaaS-Plattform (Cybersecurity)",
-    t1Location: "Tiflis → Almaty",
-    t1Metric: "3 Pilots in 90 Tagen",
-    t3Quote: "Wir engagierten Sipiteno für ein AI-Beratungsprojekt und erweiterten es schließlich zu einem Business-Development-Retainer. Sie verstanden unsere Technologie UND unseren Markt — eine seltene Kombination.",
-    t3Name: "VP Produkt",
-    t3Company: "Series-B-SaaS",
-    t3Location: "Warschau",
-    t3Metric: "$2.1M Pipeline hinzugefügt",
-    t4Quote: "Der Lead-Generation-Retainer lieferte genau, was versprochen wurde — 24 qualifizierte Leads im ersten Monat, davon 4 in zahlende Kunden konvertiert. Durchgängig transparente Berichterstattung.",
-    t4Name: "Gründer",
-    t4Company: "IT-Services-Unternehmen",
-    t4Location: "Kiew",
-    t4Metric: "4 Deals ab dem ersten Monat",
-    disclaimer: "Testimonials auf Kundenwunsch anonymisiert. Vollständige Referenzen auf qualifizierte Anfrage verfügbar.",
-  },
-
   // ===== EPIPHANY BRIDGE =====
   epiphanyBridge: {
     eyebrow: "Die Sipiteno-Story",

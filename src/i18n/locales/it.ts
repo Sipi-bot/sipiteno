@@ -80,37 +80,6 @@ const it = {
     cta: "Inizia con il playbook gratuito",
   },
 
-  // ===== TESTIMONIALS =====
-  testimonials: {
-    eyebrow: "Prova Sociale",
-    title: "Risultati da Fondatori Come Te",
-    subtitle: "Collaborazioni in 28 paesi. Ecco cosa succede quando il framework giusto incontra il mercato giusto.",
-    stat1: "",
-    stat1Label: "",
-    stat2: "",
-    stat2Label: "Soddisfazione media cliente",
-    stat3: "",
-    stat3Label: "",
-    stat4: "",
-    stat4Label: "",
-    t1Quote: "Sipiteno ha aperto porte in Georgia e Kazakistan a cui bussavamo da due anni. Abbiamo chiuso tre pilot enterprise nel primo trimestre di collaborazione.",
-    t1Name: "Head of Expansion",
-    t1Company: "Piattaforma B2B SaaS (Cybersecurity)",
-    t1Location: "Tbilisi → Almaty",
-    t1Metric: "3 pilot in 90 giorni",
-    t3Quote: "Abbiamo assunto Sipiteno per un progetto di consulenza AI e abbiamo finito per estendere a una collaborazione di business development a tempo. Hanno capito la nostra tecnologia E il nostro mercato — una combinazione rara.",
-    t3Name: "VP Product",
-    t3Company: "SaaS Series B",
-    t3Location: "Varsavia",
-    t3Metric: "$2.1M di pipeline aggiunta",
-    t4Quote: "La collaborazione di lead generation ha consegnato esattamente ciò che promettevano — 24 lead qualificati nel primo mese, di cui 4 convertiti a pagamento. Reportistica trasparente per tutto il tempo.",
-    t4Name: "Founder",
-    t4Company: "Società di Servizi IT",
-    t4Location: "Kyiv",
-    t4Metric: "4 deal dal primo mese",
-    disclaimer: "Le testimonianze sono anonimizzate su richiesta dei clienti. Riferimenti completi disponibili su richiesta qualificata.",
-  },
-
   // ===== EPIPHANY BRIDGE =====
   epiphanyBridge: {
     eyebrow: "La Sipiteno Story",

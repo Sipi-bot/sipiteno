@@ -78,37 +78,6 @@ const fr = {
     cta: "Commencez avec le playbook gratuit",
   },
 
-  // ===== TESTIMONIALS =====
-  testimonials: {
-    eyebrow: "Preuve sociale",
-    title: "Résultats de fondateurs comme vous",
-    subtitle: "Des engagements dans 28 pays. Voici ce qui se produit quand la bonne méthode rencontre le bon marché.",
-    stat1: "",
-    stat1Label: "",
-    stat2: "",
-    stat2Label: "Satisfaction client moyenne",
-    stat3: "",
-    stat3Label: "",
-    stat4: "",
-    stat4Label: "",
-    t1Quote: "Sipiteno a ouvert des portes en Géorgie et au Kazakhstan que nous essayions d'ouvrir depuis deux ans. Nous avons signé trois pilotes entreprise au premier trimestre de la collaboration.",
-    t1Name: "Directeur Expansion",
-    t1Company: "Plateforme B2B SaaS (Cybersécurité)",
-    t1Location: "Tbilissi → Almaty",
-    t1Metric: "3 pilotes en 90 jours",
-    t3Quote: "Nous avons embauché Sipiteno pour un projet de conseil en IA et avons fini par étendre la mission en un abonnement de développement commercial. Ils comprenaient notre technologie ET notre marché — une combinaison rare.",
-    t3Name: "VP Produit",
-    t3Company: "SaaS Série B",
-    t3Location: "Varsovie",
-    t3Metric: "Pipeline de $2,1M ajouté",
-    t4Quote: "L'abonnement de génération de leads a livré exactement ce qui était promis — 24 leads qualifiés le premier mois, dont 4 convertis en clients payants. Un reporting transparent tout au long.",
-    t4Name: "Fondateur",
-    t4Company: "Société de services IT",
-    t4Location: "Kyiv",
-    t4Metric: "4 deals dès le premier mois",
-    disclaimer: "Témoignages anonymisés à la demande des clients. Références complètes disponibles sur demande justifiée.",
-  },
-
   // ===== EPIPHANY BRIDGE =====
   epiphanyBridge: {
     eyebrow: "L'histoire de Sipiteno",

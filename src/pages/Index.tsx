@@ -16,7 +16,6 @@ import { organizationSchema, servicesSchema, faqSchema } from "@/lib/seo/schemas
 const EpiphanyBridge = lazy(() => import("@/components/EpiphanyBridge"));
 const NewOpportunity = lazy(() => import("@/components/NewOpportunity"));
 const WhyChooseUs = lazy(() => import("@/components/WhyChooseUs"));
-const Testimonials = lazy(() => import("@/components/Testimonials"));
 const ValueLadder = lazy(() => import("@/components/ValueLadder"));
 const OrderBump = lazy(() => import("@/components/OrderBump"));
 const MassMovement = lazy(() => import("@/components/MassMovement"));
@@ -63,7 +62,6 @@ const Index = () => {
         <ResearchListHero />
         <div id="consulting">
           <Suspense fallback={null}><MassMovement /></Suspense>
-          <Suspense fallback={null}><Testimonials /></Suspense>
           <Suspense fallback={null}><EpiphanyBridge /></Suspense>
           <Suspense fallback={null}><ThreeSecrets /></Suspense>
           <Suspense fallback={null}><NewOpportunity /></Suspense>
