@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useParams, Link } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -15,6 +15,28 @@ const CATEGORY_LABELS: Record<number, string> = {
   1: "Speed to Market",
   2: "Vertical & Niche SaaS",
   3: "AI & Technical Strategy",
+};
+
+// Shows the prerendered static article (moved DOM node, no innerHTML) when the
+// post is not in Supabase, instead of a soft-404 "Post Not Found".
+const PrerenderedFallback = ({ node }: { node: Node }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    if (ref.current && !mounted) {
+      ref.current.appendChild(node.cloneNode(true));
+      setMounted(true);
+    }
+  }, [node, mounted]);
+  return (
+    <div className="min-h-screen bg-background">
+      <Navigation />
+      <main className="pt-24 pb-16">
+        <div ref={ref} className="container mx-auto px-4 max-w-3xl" />
+      </main>
+      <Footer />
+    </div>
+  );
 };
 
 const BlogPost = () => {
@@ -110,6 +132,11 @@ const BlogPost = () => {
   }
 
   if (error || !post) {
+    const pre = (window as unknown as { __sipPrerender?: { path: string; node: Node } }).__sipPrerender;
+    const here = window.location.pathname.replace(/\/+$/, "");
+    if (pre && pre.path === here) {
+      return <PrerenderedFallback node={pre.node} />;
+    }
     return (
       <div className="min-h-screen bg-background">
         <Navigation />

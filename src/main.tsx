@@ -23,6 +23,20 @@ function detectLocaleFromUrl() {
 }
 detectLocaleFromUrl();
 
+// 2026-11-23: keep the prerendered article DOM so routes whose data is only
+// prerendered (static blog posts not in Supabase) can show it instead of a
+// client-side "Post Not Found" soft 404. Node clone only (no innerHTML), so it
+// stays Trusted Types safe.
+{
+  const pre = document.querySelector("#root > .prerender-content");
+  if (pre) {
+    (window as unknown as { __sipPrerender?: { path: string; node: Node } }).__sipPrerender = {
+      path: window.location.pathname.replace(/\/+$/, ""),
+      node: pre.cloneNode(true),
+    };
+  }
+}
+
 createRoot(document.getElementById("root")!).render(<App />);
 
 // Consent gates FULL tracking (cookies, cross-visit identity, Clarity).
