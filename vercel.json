@@ -441,7 +441,7 @@
       "permanent": true
     },
     {
-      "source": "/vs/:slug",
+      "source": "/vs/:slug(crew|gun-io|lemon-io|toptal|turing)",
       "destination": "/alternatives-to/:slug",
       "permanent": true
     },
