@@ -21,6 +21,10 @@ const WhyChooseUs = () => {
     { key: "stat4", labelKey: "whyChooseUs.stat4Label" },
   ];
 
+  // Empty value = intentionally retired stat, not a bug. See Hero.tsx.
+  // When every stat is retired, the whole stats box is hidden (no empty block).
+  const visibleStats = stats.filter((s) => t(`whyChooseUs.${s.key}`).trim() !== "");
+
   return (
     <section id="why-choose-us" className="py-section-lg bg-background relative overflow-hidden" itemScope itemType="https://schema.org/AboutPage">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -52,13 +56,12 @@ const WhyChooseUs = () => {
             );
           })}
         </div>
+        {visibleStats.length > 0 && (
         <div className="max-w-5xl mx-auto">
           <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-secondary/10 backdrop-blur-sm rounded-2xl md:rounded-3xl p-6 md:p-10 border-2 border-primary/20">
             <h3 className="text-xl md:text-2xl font-bold text-center mb-6 md:mb-8">{t("whyChooseUs.statsTitle")}</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
-              {stats
-                // Empty value = intentionally retired stat, not a bug. See Hero.tsx.
-                .filter((s) => t(`whyChooseUs.${s.key}`).trim() !== "")
+              {visibleStats
                 .map((s, i) => (
                   <div key={i}>
                     <div className="text-3xl md:text-4xl font-bold text-primary mb-1">{t(`whyChooseUs.${s.key}`)}</div>
@@ -68,6 +71,7 @@ const WhyChooseUs = () => {
             </div>
           </div>
         </div>
+        )}
       </div>
     </section>
   );
