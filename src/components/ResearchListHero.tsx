@@ -37,13 +37,13 @@ const ResearchListHero = () => {
               100 local businesses for your setters. $50. Check 10 free rows first.
             </h1>
             <p className="text-base md:text-xl text-white/90 mb-6 md:mb-8 leading-relaxed">
-              100 local businesses in the niche and city you pick. $50. PayPal after you accept the file, or card via Stripe link. Start with 10 free sample rows.
+              100 local businesses in the niche and city you pick. $50. Pay by PayPal or by card via Stripe. Start with 10 free sample rows.
             </p>
             <ul className="space-y-2 mb-6 md:mb-8 text-white/85 text-sm md:text-base">
               {[
                 "100 rows, one niche, one city — $50 one-time",
                 "10 sample rows first, free, no card",
-                "PayPal after you accept the file, or card via Stripe link",
+                "Pay by PayPal or by card via Stripe",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="w-4 h-4 md:w-5 md:h-5 text-secondary flex-shrink-0 mt-0.5" aria-hidden="true" />
@@ -52,7 +52,7 @@ const ResearchListHero = () => {
               ))}
             </ul>
             <p className="text-white/80 text-sm md:text-base mb-6">
-              How it works: Pick a niche and a city. Get 10 free rows by email. If you want the 100: PayPal after you accept the file, or card via Stripe link.
+              How it works: Pick a niche and a city. Get 10 free rows by email. If you want the 100: Pay by PayPal or by card via Stripe.
             </p>
             {/* Mobile/tablet only: the form sits below the copy, so give the
                 primary CTA a jump link. On lg+ the form is beside the copy. */}
