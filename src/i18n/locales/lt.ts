@@ -80,37 +80,6 @@ const lt = {
     cta: "Pradėkite nuo nemokamo plano",
   },
 
-  // ===== TESTIMONIALS =====
-  testimonials: {
-    eyebrow: "Socialinis įrodymas",
-    title: "Rezultatai iš tokių įkūrėjų kaip jūs",
-    subtitle: "Projektai 28 šalyse. Štai kas atsitinka, kai tinkama sistema susitinka su tinkama rinka.",
-    stat1: "",
-    stat1Label: "",
-    stat2: "",
-    stat2Label: "Vidutinis klientų pasitenkinimas",
-    stat3: "",
-    stat3Label: "",
-    stat4: "",
-    stat4Label: "",
-    t1Quote: "Sipiteno atvėrė duris Gruzijoje ir Kazachstane, į kurias beldėmės dvejus metus. Per pirmąjį bendradarbiavimo ketvirtį uždarėme tris įmonės pilotinius projektus.",
-    t1Name: "Plėtros vadovas",
-    t1Company: "B2B SaaS platforma (Kibernetinis saugumas)",
-    t1Location: "Tbilisis → Almata",
-    t1Metric: "3 pilotai per 90 dienų",
-    t3Quote: "Pasamdėme Sipiteno AI konsultavimo projektui, o galiausiai pratęsėme iki verslo plėtros retainerio. Jie supranta mūsų technologijas IR mūsų rinką — retas derinys.",
-    t3Name: "Produkto viceprezidentas",
-    t3Company: "Series B SaaS",
-    t3Location: "Varšuva",
-    t3Metric: "Pridėta 2,1 mln. USD pardavimo potencialo",
-    t4Quote: "Potencialių klientų generavimo retaineris atitiko tai, ką pažadėjo — 24 kokybiški kontaktai per pirmą mėnesį, iš kurių 4 virto mokančiais klientais. Skaidri ataskaitų teikimas viso proceso metu.",
-    t4Name: "Įkūrėjas",
-    t4Company: "IT paslaugų įmonė",
-    t4Location: "Kyivas",
-    t4Metric: "4 sandoriai nuo pirmo mėnesio",
-    disclaimer: "Atsiliepimai anonimizuoti pagal kliento prašymą. Išsamios rekomendacijos pateikiamos pagal kvalifikuotą pageidavimą.",
-  },
-
   // ===== EPIPHANY BRIDGE =====
   epiphanyBridge: {
     eyebrow: "Sipiteno istorija",

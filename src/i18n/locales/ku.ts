@@ -80,37 +80,6 @@ const ku = {
     cta: "Bi pirtûka belaş dest pê bike",
   },
 
-  // ===== TESTIMONIALS =====
-  testimonials: {
-    eyebrow: "Îsbata Civakî",
-    title: "Encamên Damezrênerên Mîna Te",
-    subtitle: "Peyman li 28 welatan. Li vir tiştê ku gava çarçoveya rast bi bazara rast re rû bi rû dimîne diqewime.",
-    stat1: "",
-    stat1Label: "",
-    stat2: "",
-    stat2Label: "Navîniya razîbûna xerîdar",
-    stat3: "",
-    stat3Label: "",
-    stat4: "",
-    stat4Label: "",
-    t1Quote: "Sipiteno li Gurcistan û Qazaxistanê deriyên me vekir ên ku me du sal li wan dixist. Di çaryeka yekem a peymanê de me sê ceribandinên pargîdanî girtin.",
-    t1Name: "Serokê Firehkirinê",
-    t1Company: "Platforma B2B SaaS (Ewlekariya Sîber)",
-    t1Location: "Tbilîsî → Almatî",
-    t1Metric: "3 ceribandin di 90 rojan de",
-    t3Quote: "Me Sipiteno bo projeyeke şêwirmendiya AI-ê kir ku dawî li retaynera pêşkeftina karsaziyê dirêj kir. Ew teknolojiya me û bazara me her du jî fam dikin — hevbereka kêm.",
-    t3Name: "VP Product",
-    t3Company: "Series B SaaS",
-    t3Location: "Warşova",
-    t3Metric: "$2.1M bêbernameya pêşerojê zêde kir",
-    t4Quote: "Retaynera hilberîna serkêşiyê tam tiştê ku soz dabû radest kir — 24 serkêşiyên jêhatî di meha yekem de, bi 4 veguhertina dravî. Raporkirina zelal seranserê demê.",
-    t4Name: "Damezrêner",
-    t4Company: "Fîrmaya Xizmetên IT",
-    t4Location: "Kîev",
-    t4Metric: "4 peyman ji meha yekem",
-    disclaimer: "Şahidî li gor daxwaza xerîdar bênav kirine. Referansên tam li ser daxwaza jêhatî peyda dibin.",
-  },
-
   // ===== EPIPHANY BRIDGE =====
   epiphanyBridge: {
     eyebrow: "Çîroka Sipiteno",
