@@ -270,7 +270,7 @@ SERVICE_DATA = {
         "service_name": "MVP Development",
         "verb": "build MVPs",
         "deliverable": "functional prototypes, minimum viable products, and beta launches",
-        "why_work": "We turn your concept into a shippable product in 7 weeks flat — with the engineering rigor to scale afterward.",
+        "why_work": "",
         "services_list": "Product strategy and feature scoping, UI/UX design and prototyping, full-stack development (React, Next.js, NestJS, Python, PostgreSQL), API integration and third-party services, QA testing and user acceptance testing, CI/CD pipeline setup and deployment, and post-launch iteration and optimization",
         "use_case": "An AI startup needed to validate their product idea before raising a seed round. We built a functional MVP in 6 weeks — including user authentication, a core recommendation engine, payment integration, and a responsive web app. The MVP helped them close $1.5M in seed funding within 3 months of launch, with real users validating product-market fit from day one.",
         "approach_detail": "Our MVP development process is optimized for speed without sacrificing quality. Week 1: product strategy workshop and feature prioritization using the MoSCoW method. Week 2: UI/UX design with interactive prototypes for user testing. Weeks 3-6: agile development in 2-week sprints with daily standups, code reviews, and continuous integration. Week 7: QA, deployment, and launch. Post-launch, we provide a 30-day support window and a roadmap for v2 based on user feedback.",
@@ -588,7 +588,7 @@ def generate_use_cases_block(slug):
     slug = slug or ""
     extra_map = {
         "agencies": "Agencies use Sipiteno to scale their delivery capacity on demand. When you win a project that exceeds your team's bandwidth, we become your white-label engineering arm — your brand, our execution. This model lets agencies take on larger clients and more complex projects without the overhead and risk of hiring full-time staff. We've helped agencies increase project throughput by 3x within the first quarter.",
-        "startups": "Startups face a unique challenge: building product fast enough to validate and iterate before runway runs out. Sipiteno's startup engagements are designed for speed — we typically deliver a functional MVP in 7 weeks. Our flat team structure means decisions happen in hours, not days, and we've already solved problems your startup hasn't encountered yet. The result: faster validation, lower burn rate, and a better product-market fit signal.",
+        "startups": "Startups face a unique challenge: building product fast enough to validate and iterate before runway runs out. Sipiteno's startup engagements are designed for speed. Our flat team structure means decisions happen in hours, not days, and we've already solved problems your startup hasn't encountered yet. The result: faster validation, lower burn rate, and a better product-market fit signal.",
         "enterprise": "Enterprise organizations need product partners who understand compliance, security reviews, vendor procurement, and multi-stakeholder alignment. Sipiteno has navigated these processes with Fortune 500 companies. Our enterprise engagements include dedicated account management, SLA-backed support, security documentation for your compliance team, and the ability to integrate with your existing vendor ecosystem and procurement workflows.",
         "saas-companies": "SaaS companies at every stage — from pre-revenue to millions in ARR — use Sipiteno to accelerate product development. We bring battle-tested architectural patterns for multi-tenancy, metering and billing, feature flags, CI/CD, and scalable data infrastructure. Our SaaS experience spans B2B and B2C products across fintech, healthtech, enterprise software, and developer tools.",
     }
@@ -719,7 +719,7 @@ def main():
             content = """<section class="enriched-content">
         <h2>Build Better Products, Faster</h2>
         <p>Sipiteno is a digital product studio that designs and builds SaaS tools, web apps, and AI-powered products end-to-end. We operate as an accountable product team — not a marketplace — with a single point of ownership for delivery, quality, and timeline. Based across 28 emerging markets, we combine global engineering standards with local market intelligence.</p>
-        <p>Our team covers product strategy, UI/UX design, full-stack engineering, AI/ML, and DevOps. With a proven track record of client satisfaction, we bring proven methodology to every engagement — from early-stage MVPs delivered in 7 weeks to enterprise-scale platforms serving millions of users.</p>
+        <p>Our team covers product strategy, UI/UX design, full-stack engineering, AI/ML, and DevOps.</p>
         <p><a href="https://sipiteno.com/#free-playbook">Get the Free Expansion Playbook →</a></p>
         </section>"""
         elif page_type == "other" and service == "network-widget":
