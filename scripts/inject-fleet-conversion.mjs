@@ -50,12 +50,19 @@ const POSTHOG_TAG_RE = /<script data-sipiteno-fleet="posthog">[\s\S]*?<\/script>
 const CAPTURE_BLOCK_RE = /<section data-sipiteno-fleet="capture"[\s\S]*?<\/section>\s*<script data-sipiteno-fleet="capture-js">[\s\S]*?<\/script>/i;
 const FAVICON_TAG = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f97316'/%3E%3Ctext x='32' y='44' font-size='38' text-anchor='middle' fill='white'%3ES%3C/text%3E%3C/svg%3E">`;
 
+// 2026-11-23 (UI/UX audit P1): some static pages (glossary/*, alternatives-to/*,
+// learn/*, free/) ship with no stylesheet at all and render in browser-default
+// Times. Add a small inline base stylesheet (CSP allows inline styles) only to
+// pages that have neither a <link rel=stylesheet> nor a <style> block.
+const BASE_STYLE_TAG = `<style data-sipiteno-fleet="base">html{-webkit-text-size-adjust:100%}body{margin:0 auto;max-width:760px;padding:24px 20px 48px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65;color:#1a202c;background:#fff}h1{font-size:2rem;line-height:1.2;margin:.6em 0 .4em}h2{font-size:1.4rem;line-height:1.3;margin:1.6em 0 .5em}h3{font-size:1.15rem;margin:1.3em 0 .4em}a{color:#0057b8;text-decoration:underline;text-underline-offset:2px}img{max-width:100%;height:auto}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid #d8dee7;padding:8px 10px;text-align:left}input,select,textarea,button{font-size:16px;font-family:inherit}nav a,footer a{display:inline-block;padding:6px 4px;min-height:24px}</style>`;
+const HAS_STYLE_RE = /<link[^>]*rel=["']stylesheet["'][^>]*>|<style[\s>]/i;
+
 function captureBlock(pagePath) {
   return `<section data-sipiteno-fleet="capture" style="max-width:720px;margin:48px auto 32px;padding:28px 24px;border:1px solid #d8dee7;border-radius:12px;background:#f7f9fc;font-family:inherit">
   <h2 style="margin:0 0 6px;font-size:1.25rem">Get the Free Expansion Playbook</h2>
   <p style="margin:0 0 16px;color:#4a5568;font-size:.95rem">The Emerging Markets Expansion Playbook — 28 countries, 14 pages, sent to your inbox.</p>
   <form data-fleet-capture onsubmit="return window.__fleetCapture(event)" style="display:flex;gap:8px;flex-wrap:wrap">
-    <input type="email" name="email" required placeholder="you@company.com" style="flex:1;min-width:220px;padding:12px 14px;border:1px solid #cbd5e0;border-radius:8px;font-size:1rem">
+    <input type="email" name="email" required aria-label="Email address" autocomplete="email" placeholder="you@company.com" style="flex:1;min-width:220px;padding:12px 14px;border:1px solid #cbd5e0;border-radius:8px;font-size:1rem">
     <input type="text" name="honeypot" value="" style="display:none" tabindex="-1" autocomplete="off">
     <input type="hidden" name="source" value="${pagePath}">
     <button type="submit" style="padding:12px 24px;background:#0066cc;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer">Get it</button>
@@ -86,7 +93,7 @@ function pageUrlPath(file, root = ROOT) {
   return rel || "/";
 }
 
-let scanned = 0, uxjsDropped = 0, uxcssDropped = 0, faviconAdded = 0, phUpdated = 0, captureUpdated = 0, changed = 0;
+let baseStyleAdded = 0, scanned = 0, uxjsDropped = 0, uxcssDropped = 0, faviconAdded = 0, phUpdated = 0, captureUpdated = 0, changed = 0;
 
 // copy-pseo.sh runs before this injector. Repair already-marked fleet pages in
 // dist without mutating committed source files or adding fleet UI to unrelated
@@ -104,6 +111,10 @@ if (existsSync(DIST)) for (const file of walk(DIST)) {
   const beforeCss = html;
   html = html.replace(/[ \t]*<link[^>]*href=["']\/ux\.css["'][^>]*>\n?/gi, "");
   if (html !== beforeCss) uxcssDropped++;
+  if (!HAS_STYLE_RE.test(html) && /<\/head>/i.test(html)) {
+    html = html.replace(/<\/head>/i, `${BASE_STYLE_TAG}\n</head>`);
+    baseStyleAdded++;
+  }
   if (isFleetPage && !/<link[^>]*rel=["'](?:shortcut )?icon["']/i.test(html)) {
     html = html.replace(/<\/head>/i, `${FAVICON_TAG}\n</head>`);
     faviconAdded++;
@@ -129,4 +140,4 @@ if (existsSync(DIST)) for (const file of walk(DIST)) {
     changed++;
   }
 }
-console.log(`fleet-inject: scanned=${scanned} changed=${changed} uxjsDropped=${uxjsDropped} uxcssDropped=${uxcssDropped} faviconAdded=${faviconAdded} posthogUpdated=${phUpdated} captureUpdated=${captureUpdated}`);
+console.log(`fleet-inject: scanned=${scanned} changed=${changed} uxjsDropped=${uxjsDropped} uxcssDropped=${uxcssDropped} faviconAdded=${faviconAdded} posthogUpdated=${phUpdated} captureUpdated=${captureUpdated} baseStyleAdded=${baseStyleAdded}`);
