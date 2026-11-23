@@ -299,6 +299,7 @@ function buildResearchListBody() {
       <p><a href="${RL_STRIPE}" target="_blank" rel="noopener noreferrer">Buy now — $50 per 100 rows</a> Card checkout via Stripe. Up to 5 lists per order.</p>
       <p>Email <a href="${RL_MAILTO}">sales@sipiteno.com</a> with the niche and city. Subject: 10-row sample.</p>
       <p>I'll email this address about this order only. I will not add you to a mailing list.</p>
+      <p><a href="https://sipiteno.com/research-list/niches">Lists by niche and buyer: HVAC, plumbing, roofing, cleaning and more</a></p>
       <p><a href="https://sipiteno.com/#consulting">Looking for market-entry consulting instead?</a></p>`;
 }
 
