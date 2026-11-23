@@ -23,7 +23,7 @@ const INCLUDE_SAMPLE_SOP = false;
 const PAGE_URL = "https://sipiteno.com/research-list";
 const TITLE = "100 local businesses for $50 — 10 free rows first | Sipiteno";
 const DESCRIPTION =
-  "100 local businesses in the niche and city you pick, $50. PayPal after you accept the file, or card via Stripe link. Start with 10 free sample rows.";
+  "100 local businesses in the niche and city you pick, $50. Pay by PayPal or by card via Stripe. Start with 10 free sample rows.";
 
 const faqs = [
   {
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: "What if I pay and nothing arrives?",
-    a: "Start with the free 10-row sample. PayPal is after you accept the file. The Stripe card link is prepaid checkout.",
+    a: "Start with the free 10-row sample. You see 10 rows before you pay anything. The Stripe card link is prepaid checkout.",
   },
 ];
 
@@ -116,13 +116,13 @@ const ResearchList = () => {
                   100 local businesses for your setters. $50. Check 10 free rows first.
                 </h1>
                 <p className="text-base md:text-xl text-muted-foreground mb-6 leading-relaxed">
-                  100 local businesses in the niche and city you pick. $50. PayPal after you accept the file, or card via Stripe link. Start with 10 free sample rows.
+                  100 local businesses in the niche and city you pick. $50. Pay by PayPal or by card via Stripe. Start with 10 free sample rows.
                 </p>
                 <ul className="space-y-2 mb-6 text-sm md:text-base">
                   {[
                     "100 rows, one niche, one city — $50 one-time",
                     "10 sample rows first, free, no card",
-                    "PayPal after you accept the file, or card via Stripe link",
+                    "Pay by PayPal or by card via Stripe",
                   ].map((item) => (
                     <li key={item} className="flex items-start gap-2">
                       <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
@@ -131,7 +131,7 @@ const ResearchList = () => {
                   ))}
                 </ul>
                 <p className="text-muted-foreground mb-6">
-                  How it works: Pick a niche and a city. Get 10 free rows by email. If you want the 100: PayPal after you accept the file, or card via Stripe link.
+                  How it works: Pick a niche and a city. Get 10 free rows by email. If you want the 100: Pay by PayPal or by card via Stripe.
                 </p>
                 {stripeButton("research_list_top")}
               </header>
@@ -162,7 +162,6 @@ const ResearchList = () => {
               {[
                 "Bulk scraping of thousands of rows",
                 "Lists for spam or auto-dialers",
-                "Anyone who needs the file in the next hour",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2 text-muted-foreground">
                   <X className="w-5 h-5 flex-shrink-0 mt-0.5" aria-hidden="true" />
@@ -197,7 +196,7 @@ const ResearchList = () => {
             <ol className="list-decimal pl-5 space-y-3">
               <li>Pick a niche and a city.</li>
               <li>Get 10 free rows and check them yourself.</li>
-              <li>Want the 100? PayPal after you accept the file, or card via Stripe link.</li>
+              <li>Want the 100? Pay by PayPal or by card via Stripe.</li>
             </ol>
             {INCLUDE_SAMPLE_SOP && (
               <p className="mt-6 text-muted-foreground">
@@ -211,13 +210,10 @@ const ResearchList = () => {
             <ul className="space-y-2 mb-6">
               <li>100 rows, one niche, one city — $50 one-time</li>
               <li>Free 10-row sample before you decide — $0</li>
-              <li>PayPal after you accept the file, or card via Stripe link</li>
+              <li>Pay by PayPal or by card via Stripe</li>
             </ul>
             <p className="mb-4">
-              If you pay with PayPal: you pay after you accept the file. If you do not accept the file, you do not pay. Card payment is via the Stripe link, which is prepaid checkout.
-            </p>
-            <p className="text-muted-foreground mb-6">
-              I will confirm a delivery date when I accept your brief. I only take a job I can finish.
+              Pay by PayPal, or by card via the Stripe link (prepaid checkout).
             </p>
             {stripeButton("research_list_offer")}
           </section>
