@@ -126,19 +126,6 @@ const About = () => {
 
           <section className="py-16 bg-background">
             <div className="container mx-auto px-6">
-              <div className="max-w-3xl mx-auto text-center">
-                <div className="relative p-8 md:p-12 rounded-3xl border-2 border-primary/20 bg-card/50">
-                  <Quote className="w-12 h-12 text-primary/20 absolute top-6 left-6" />
-                  <blockquote className="text-xl md:text-2xl text-foreground leading-relaxed mb-6 italic">{t("about.testimonial")}</blockquote>
-                  <div className="font-semibold text-foreground">{t("about.testimonialName")}</div>
-                  <div className="text-sm text-muted-foreground">{t("about.testimonialCompany")}</div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <section className="py-16 bg-muted/20">
-            <div className="container mx-auto px-6">
               <h2 className="text-3xl font-bold text-foreground mb-10 text-center">{t("about.valuesTitle")}</h2>
               <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
                 {values.map((v, i) => (
