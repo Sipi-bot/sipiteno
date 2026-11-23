@@ -544,7 +544,7 @@ const en = {
     planTitle: "Building a Repeatable System",
     plan1: "I didn't build Sipiteno as a consulting firm. I built it as a market-entry operating system.",
     plan2: "We refined that three-part framework — Introductions, Regulatory Map, Execution Team — into something repeatable, teachable, and fast. Today, when a tech company hires us, they don't get a consultant who writes reports. They get the doors opened, the map drawn, and the team deployed.",
-    plan3: "We've worked with founders and B2B teams at different stages. Every engagement is different. The system is the same.",
+    plan3: "Built for founders and B2B teams at different stages. Every engagement is different. The system is the same.",
     valuesTitle: "What We Stand For",
     v1Title: "Outcome Over Output",
     v1Desc: "We measure success by market wins — deals closed, partnerships formed, revenue generated. Not hours billed or reports delivered.",

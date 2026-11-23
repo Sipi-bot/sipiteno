@@ -455,7 +455,7 @@ const de = {
     planLabel: "Der Plan",
     planTitle: "Ein wiederholbares System bauen",
     plan1: "Ich habe Sipiteno nicht als Beratungsunternehmen gegründet. Ich habe es als Betriebssystem für Markteintritt gebaut.",
-    plan3: "Wir haben mit Gründern und B2B-Teams in unterschiedlichen Phasen gearbeitet. Jedes Engagement ist anders. Das System ist dasselbe.",
+    plan3: "Für Gründer und B2B-Teams in unterschiedlichen Phasen gebaut. Jedes Engagement ist anders. Das System ist dasselbe.",
     valuesTitle: "Wofür wir stehen",
     v1Title: "Ergebnis über Output",
     v1Desc: "Wir messen Erfolg an Marktgewinnen — geschlossenen Deals, geschlossenen Partnerschaften, erwirtschaftetem Umsatz. Nicht an abgerechneten Stunden oder gelieferten Berichten.",

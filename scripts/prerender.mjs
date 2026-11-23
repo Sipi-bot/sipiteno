@@ -934,7 +934,6 @@ const corePages = [
       <ul>
         
         
-        <li><strong>4-8 week entry timeline</strong> — from kickoff to active market development</li>
         <li><strong>28 countries covered</strong> — from Albania to Uzbekistan</li>
         <li><strong>6 service lines</strong> — AI consulting, business development, digital marketing, IT consulting, project management, and sales funnel setup</li>
         <li><strong>6 languages of operation</strong> — English, Russian, Ukrainian, Polish, Serbian, Georgian</li>
@@ -948,9 +947,9 @@ const corePages = [
       <h3>2. Regulatory Map — Compliance Before Code</h3>
       <p>Every market has traps: <a href="https://sipiteno.com/glossary/data-residency">data residency</a> rules in Russia and Kazakhstan, GDPR compliance in EU members like Poland and Romania, licensing requirements for fintech in Georgia and Lithuania, and sector-specific regulations in healthcare and energy. We map these before any code ships, so deals don't die at the legal review.</p>
       <h3>3. Execution Team — Bilingual, Remote, Fast</h3>
-      <p>We work with clients across the region — from <a href="https://sipiteno.com/locations/poland">Warsaw</a> and <a href="https://sipiteno.com/locations/romania">Bucharest</a> to <a href="https://sipiteno.com/locations/serbia">Belgrade</a>, <a href="https://sipiteno.com/locations/georgia">Tbilisi</a>, <a href="https://sipiteno.com/locations/ukraine">Kyiv</a>, and <a href="https://sipiteno.com/locations/kazakhstan">Astana</a> — in English, Russian, Ukrainian, Polish, Serbian, and Georgian. Teams ship in 4-8 week sprints. The average project runs 12-16 weeks end-to-end.</p>
+      <p>A bilingual, remote execution team that can operate in the language and culture of the target market.</p>
       <h2>Who We Serve</h2>
-      <p>Sipiteno works primarily with B2B technology companies: <a href="https://sipiteno.com/industries/saas-software">SaaS &amp; software</a>, <a href="https://sipiteno.com/industries/fintech-financial-services">fintech</a>, <a href="https://sipiteno.com/industries/manufacturing-industry-4">manufacturing &amp; Industry 4.0</a>, <a href="https://sipiteno.com/industries/cybersecurity">cybersecurity</a>, and <a href="https://sipiteno.com/industries/healthcare-medtech">healthcare &amp; medtech</a>. Most clients are post-Series A companies ($2M-$20M ARR) looking to enter their second or third geographic market.</p>
+      <p>Sipiteno is built for B2B technology companies: <a href="https://sipiteno.com/industries/saas-software">SaaS &amp; software</a>, <a href="https://sipiteno.com/industries/fintech-financial-services">fintech</a>, <a href="https://sipiteno.com/industries/manufacturing-industry-4">manufacturing &amp; Industry 4.0</a>, <a href="https://sipiteno.com/industries/cybersecurity">cybersecurity</a>, and <a href="https://sipiteno.com/industries/healthcare-medtech">healthcare &amp; medtech</a>.</p>
       <h2>How We're Different</h2>
       <p>Most market-entry consultants deliver a 200-page strategy document and leave. Sipiteno delivers signed deals. We're measured on outcomes — introductions made, partnerships signed, revenue generated — not slides delivered. Our <a href="https://sipiteno.com/pricing">pricing</a> reflects this: we tie a portion of our fee to results, not just time.</p>
       <p>See how we compare to <a href="https://sipiteno.com/alternatives">Big 4 consulting, boutique firms, DIY expansion, and trade chambers</a>.</p>
