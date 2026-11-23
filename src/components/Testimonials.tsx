@@ -10,10 +10,6 @@ const Testimonials = () => {
       locationKey: "t1Location", metricKey: "t1Metric",
     },
     {
-      quoteKey: "t2Quote", nameKey: "t2Name", companyKey: "t2Company",
-      locationKey: "t2Location", metricKey: "t2Metric",
-    },
-    {
       quoteKey: "t3Quote", nameKey: "t3Name", companyKey: "t3Company",
       locationKey: "t3Location", metricKey: "t3Metric",
     },
@@ -62,7 +58,7 @@ const Testimonials = () => {
               ))}
           </div>
 
-          <div className="grid md:grid-cols-2 gap-4 md:gap-6">
+          <div className="grid md:grid-cols-2 gap-4 md:gap-6 md:[&>:last-child:nth-child(odd)]:col-span-2 md:[&>:last-child:nth-child(odd)]:max-w-[calc((100%-1.5rem)/2)] md:[&>:last-child:nth-child(odd)]:justify-self-center">
             {testimonials.map((tItem, i) => (
               <div
                 key={i}
