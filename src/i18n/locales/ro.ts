@@ -455,7 +455,7 @@ const ro = {
     planLabel: "Planul",
     planTitle: "Construirea unui Sistem Repetabil",
     plan1: "N-am construit Sipiteno ca firmă de consultanță. L-am construit ca un sistem de operare pentru intrarea pe piață.",
-    plan3: "Am lucrat cu fondatori în stadiu incipient care își lansau primul MicroSaaS în Kazahstan, companii SaaS Series B care se extindeau în Polonia și Serbia și echipe B2B care navigau peisajul de reglementare al Georgiei și Azerbaidjanului. Fiecare angajament e diferit. Sistemul e același.",
+    plan3: "Am lucrat cu fondatori și echipe B2B în etape diferite. Fiecare angajament e diferit. Sistemul e același.",
     valuesTitle: "Ce Reprezentăm",
     v1Title: "Rezultate, Nu Activitate",
     v1Desc: "Măsurăm succesul prin victorii pe piață — oferte închise, parteneriate formate, venit generat. Nu ore facturate sau rapoarte livrate.",
