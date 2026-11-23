@@ -262,7 +262,7 @@ function buildResearchListFirstScreen(headingTag, sampleHref) {
       <p>How it works: Pick a niche and a city. Get 10 free rows by email. If you want the 100: Pay by PayPal or by card via Stripe.</p>
       <p><a href="${sampleHref}">Get 10 free rows first</a></p>
       <p>Tell me the niche and city. You get 10 sample rows by email, free, no card.</p>
-      <p><a href="${RL_STRIPE}" target="_blank" rel="noopener noreferrer">Buy now — $50 per 100 rows</a> Card checkout via Stripe. Up to 5 lists per order.</p>
+      <p><a href="${RL_STRIPE}" target="_blank" rel="noopener noreferrer">Buy now — $50 per 100 rows</a> Card checkout via Stripe. Sold by Sipiteno Ltd, Larnaca, Cyprus. Up to 5 lists per order.</p>
       <p>Email <a href="${RL_MAILTO}">sales@sipiteno.com</a> with the niche and city. Subject: 10-row sample.</p>
       <p>I'll email this address about this order only. I will not add you to a mailing list.</p>`;
 }
@@ -296,7 +296,7 @@ function buildResearchListBody() {
       <h2>Questions</h2>
       ${RL_FAQS.map(([q, a]) => `<h3>${q}</h3>\n      <p>${a}</p>`).join('\n      ')}
       <h2>Get 10 free rows first</h2>
-      <p><a href="${RL_STRIPE}" target="_blank" rel="noopener noreferrer">Buy now — $50 per 100 rows</a> Card checkout via Stripe. Up to 5 lists per order.</p>
+      <p><a href="${RL_STRIPE}" target="_blank" rel="noopener noreferrer">Buy now — $50 per 100 rows</a> Card checkout via Stripe. Sold by Sipiteno Ltd, Larnaca, Cyprus. Up to 5 lists per order.</p>
       <p>Email <a href="${RL_MAILTO}">sales@sipiteno.com</a> with the niche and city. Subject: 10-row sample.</p>
       <p>I'll email this address about this order only. I will not add you to a mailing list.</p>
       <p><a href="https://sipiteno.com/research-list/niches">Lists by niche and buyer: HVAC, plumbing, roofing, cleaning and more</a></p>
