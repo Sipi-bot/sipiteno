@@ -96,6 +96,7 @@ const ResearchListHero = () => {
               </Button>
               <div className="text-white/60 text-xs self-center text-center sm:text-left">
                 <p>Card checkout via Stripe.</p>
+                <p>Sold by Sipiteno Ltd, Larnaca, Cyprus.</p>
                 <p>Up to 5 lists per order.</p>
               </div>
             </div>
