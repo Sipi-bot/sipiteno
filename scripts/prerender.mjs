@@ -319,7 +319,7 @@ function buildHomepageBody() {
       <p><a href="https://sipiteno.com/research-list">Research list: details, FAQ and order</a></p>
       <p>Looking for market-entry consulting instead? It's further down this page.</p>
       <h2 id="consulting">Sipiteno: Expand Your Tech Business Into 28 Emerging Markets</h2>
-      <p><strong>Yes — you can enter and win in emerging markets.</strong> Sipiteno helps technology companies expand into Central &amp; Eastern Europe, the Caucasus, and Central Asia. The system is built on three things most consultants lack: warm local introductions, regulatory maps built from 15+ years of in-region experience, and bilingual execution teams who know the markets they serve.</p>
+      <p><strong>Yes — you can enter and win in emerging markets.</strong> Sipiteno helps technology companies expand into Central &amp; Eastern Europe, the Caucasus, and Central Asia. The system is built on three things most consultants lack: warm local introductions, regulatory maps for each market, and bilingual execution teams who know the markets they serve.</p>
       <h2>Free Emerging Markets Expansion Playbook</h2>
       <p>Get our 14-page playbook free. Covers: country-by-country market entry scorecards for all 28 markets; the 4-8 week rapid expansion timeline; regulatory and partnership playbook per region; and real pricing benchmarks. Every month you delay is pipeline you never see. <a href="https://sipiteno.com/#free-playbook">Download the free playbook</a>.</p>
       <h2>Our Services</h2>
@@ -329,9 +329,9 @@ function buildHomepageBody() {
       <h2>The 3-Door Expansion System</h2>
       <p>Three doors to every market: (1) The Introductions — warm handoffs from people already trusted inside the market. (2) The Regulatory Map — knowing which licenses, data rules, and compliance traps kill deals. (3) The Execution Team — bilingual, local people who ship in 4-8 weeks. This is the system we run for every engagement.</p>
       <h2>Value Ladder: How We Work Together</h2>
-      <p>Five ways to engage Sipiteno, climbing in value: (1) Free Expansion Playbook PDF, (2) Free 30-minute strategy scoping call, (3) MicroSaaS MVP development ($15,000-$50,000 fixed), (4) Business Development retainer ($3,000-$10,000/month with 10-30 qualified leads/month), (5) AI implementation program ($25,000-$100,000+). Start free, scale when ready. <a href="https://sipiteno.com/pricing">See pricing</a>.</p>
+      <p>Five ways to engage Sipiteno, climbing in value: (1) Free Expansion Playbook PDF, (2) Free 30-minute strategy scoping call, (3) MicroSaaS MVP development ($15,000-$50,000 fixed), (4) Business Development retainer ($3,000-$10,000/month), (5) AI implementation program ($25,000-$100,000+). Start free, scale when ready. <a href="https://sipiteno.com/pricing">See pricing</a>.</p>
       <h2>Why Choose Sipiteno</h2>
-      <p>Five differentiators: 15+ years regional expertise in Eastern Europe, the Caucasus, and Central Asia, combined strategic and hands-on technical implementation, rapid 4-8 week delivery, and flexible engagement models.</p>
+      <p>What sets Sipiteno apart: a focus on Eastern Europe, the Caucasus, and Central Asia, combined strategic and hands-on technical implementation, rapid 4-8 week delivery, and flexible engagement models.</p>
       <h2>Markets We Serve, by Region</h2>
       <p>Sipiteno operates across 28 emerging markets in four macro-regions — Central Europe, Southeast Europe, Northern &amp; Eastern Europe, the Caucasus, and Central Asia. Each has its own regulatory environment, tech ecosystem, and set of high-opportunity industries. We publish market-entry research for every one of them and deliver engagements remotely.</p>
       ${regionsBlock}
@@ -346,11 +346,11 @@ function buildHomepageBody() {
       <h3>What is Sipiteno's approach to AI consulting?</h3>
       <p>We combine strategy with hands-on implementation: an AI opportunity assessment, then MVP build and deployment by our own engineers rather than a slide deck handed to someone else. AI implementation programs run $25,000–$100,000+ depending on scope.</p>
       <h3>What differentiates Sipiteno from other consultancies?</h3>
-      <p>Three things most consultants lack: warm local introductions inside each market, regulatory maps built from 15+ years of on-the-ground experience, and bilingual execution teams who specialise in these markets. Delivery in 4–8 weeks.</p>
+      <p>Three things most consultants lack: warm local introductions inside each market, regulatory maps for each market, and bilingual execution teams who specialise in these markets. Delivery in 4–8 weeks.</p>
       <h3>What industries does Sipiteno serve?</h3>
       <p>FinTech, HealthTech, E-commerce, AI/ML, SaaS, Manufacturing, and Logistics — with particular depth in regulated sectors that require licensing and data-compliance work.</p>
       <h3>How much does it cost to work with Sipiteno?</h3>
-      <p>Engagements climb a value ladder: a free 14-page Expansion Playbook, a free 30-minute scoping call, MicroSaaS MVP development ($15,000–$50,000 fixed), a business-development retainer ($3,000–$10,000/month for 10–30 qualified leads/month), and AI implementation ($25,000–$100,000+). Start free and scale when ready.</p>
+      <p>Engagements climb a value ladder: a free 14-page Expansion Playbook, a free 30-minute scoping call, MicroSaaS MVP development ($15,000–$50,000 fixed), a business-development retainer ($3,000–$10,000/month), and AI implementation ($25,000–$100,000+). Start free and scale when ready.</p>
       <h3>Does Sipiteno help with regulatory compliance for international expansion?</h3>
       <p>Yes. Every engagement includes a regulatory map for your target markets covering licensing, data-protection rules, tax and entity setup, and the compliance traps that most often kill cross-border deals.</p>
       <h2>Countries We Serve</h2>
@@ -540,6 +540,15 @@ function writeRoute(pathSegments, html) {
   const routeKey = pathSegments.join('/');
   if (routeKey === '' || routeKey === 'research-list') {
     html = html.replace(/<!-- SIPITENO PRICING CTA[\s\S]*?<!-- \/PRICING CTA -->\s*/g, '');
+  }
+  // Owner decision 2026-11-23 07:34: homepage (incl. locale homepages) carries no unverified
+  // 47% reply-rate, 15-years or 90-day revenue-guarantee claims from the shared template.
+  const isHome = routeKey === '' || NON_EN_LOCALES.some(l => l.code === routeKey);
+  if (isHome) {
+    html = html
+      .replace(/<!-- BRUNSON GUARANTEE \+ RISK REVERSAL[\s\S]*?<!-- \/BRUNSON GUARANTEE -->\s*/g, '')
+      .replace(' The difference between a 1% reply rate and a 47% reply rate.', '')
+      .replace(' 15 years of scar tissue, codified.', '');
   }
   const dir = join(DIST, ...pathSegments);
   mkdirSync(dir, { recursive: true });

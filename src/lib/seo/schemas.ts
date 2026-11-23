@@ -188,7 +188,7 @@ export const faqSchema = {
       "name": "What regions does Sipiteno serve for business development?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sipiteno publishes market-entry research for 28 countries with primary focus on Eastern Europe (Ukraine, Poland, Serbia, Czech Republic, Romania, Bulgaria), Caucasus (Georgia, Armenia, Azerbaijan), and Central Asia (Kazakhstan, Uzbekistan, Kyrgyzstan). The company has 15+ years of regional experience and maintains established networks with government agencies, technology associations, and venture capital firms in these markets."
+        "text": "Sipiteno publishes market-entry research for 28 countries with primary focus on Eastern Europe (Ukraine, Poland, Serbia, Czech Republic, Romania, Bulgaria), Caucasus (Georgia, Armenia, Azerbaijan), and Central Asia (Kazakhstan, Uzbekistan, Kyrgyzstan)."
       }
     },
     {
@@ -204,7 +204,7 @@ export const faqSchema = {
       "name": "What differentiates Sipiteno from other consultancies?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Four differentiators define Sipiteno: (1) 15+ years regional expertise in Eastern Europe, the Caucasus, and Central Asia, (2) combined strategic and technical implementation capabilities, (3) 4-8 week delivery timelines, and (4) flexible engagement models from fixed-price to retainers. Unlike traditional consultancies, Sipiteno implements rather than just advises."
+        "text": "Three differentiators define Sipiteno: (1) combined strategic and technical implementation capabilities, (2) 4-8 week delivery timelines, and (3) flexible engagement models from fixed-price to retainers. Unlike traditional consultancies, Sipiteno implements rather than just advises."
       }
     },
     {

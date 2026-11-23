@@ -25,6 +25,14 @@ const ThreeSecrets = lazy(() => import("@/components/ThreeSecrets"));
 const HookStoryOffer = lazy(() => import("@/components/HookStoryOffer"));
 const Dream100 = lazy(() => import("@/components/Dream100"));
 
+// Homepage-only: drop the unverified "15+ years" credential (owner decision 2026-11-23).
+const homeOrganizationSchema = {
+  ...organizationSchema,
+  hasCredential: (organizationSchema.hasCredential || []).filter(
+    (c: { credentialCategory?: string }) => c.credentialCategory !== "Experience",
+  ),
+};
+
 const Index = () => {
   const location = useLocation();
   const { i18n } = useTranslation();
@@ -47,7 +55,7 @@ const Index = () => {
         description="100 local businesses in the niche and city you pick, $50 per 100 rows. Pay by PayPal or by card via Stripe. Start with 10 free sample rows."
         url={localizedUrl}
         ogImage="https://sipiteno.com/og-image.png"
-        schemas={[organizationSchema, servicesSchema, faqSchema]}
+        schemas={[homeOrganizationSchema, servicesSchema, faqSchema]}
       />
       <Navigation />
       <ReadingProgressBar />
