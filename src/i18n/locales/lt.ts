@@ -455,7 +455,7 @@ const lt = {
     planLabel: "Plan",
     planTitle: "Sukurti pakartojamą sistemą",
     plan1: "Aš nesukūriau Sipiteno kaip konsultavimo firmos. Aš sukūriau ją kaip patekimo į rinką operacinę sistemą.",
-    plan3: "Mes dirbome su ankstyvos stadijos įkūrėjais, paleidžiančiais savo pirmąjį MicroSaaS Kazachstane, Series B SaaS įmonėmis, besiplečiančiomis į Lenkiją ir Serbiją, ir B2B komandomis, naršančiomis Gruzijos ir Azerbaidžano reguliavimo aplinkoje. Kiekvienas bendradarbiavimas yra skirtingas. Sistema ta pati.",
+    plan3: "Mes dirbome su įkūrėjais ir B2B komandomis įvairiose stadijose. Kiekvienas bendradarbiavimas yra skirtingas. Sistema ta pati.",
     valuesTitle: "Už ką mes stojame",
     v1Title: "Rezultatas virš veiklos",
     v1Desc: "Mes matuojame sėkmę rinkos laimėjimais — uždarytais sandoriais, suformuotomis partnerystėmis, gautomis pajamomis. O ne išdirbtomis valandomis ar pristatytomis ataskaitomis.",
