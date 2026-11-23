@@ -946,8 +946,7 @@ const corePages = [
       <p>In emerging markets, warm introductions from trusted local partners outperform cold outreach by 10:1. Our network includes C-level contacts at banks, telcos, manufacturers, and tech hubs across all 28 countries. When we open a conversation, the prospect already knows who we are and why we're calling.</p>
       <h3>2. Regulatory Map — Compliance Before Code</h3>
       <p>Every market has traps: <a href="https://sipiteno.com/glossary/data-residency">data residency</a> rules in Russia and Kazakhstan, GDPR compliance in EU members like Poland and Romania, licensing requirements for fintech in Georgia and Lithuania, and sector-specific regulations in healthcare and energy. We map these before any code ships, so deals don't die at the legal review.</p>
-      <h3>3. Execution Team — Bilingual, Remote, Fast</h3>
-      <p>A bilingual, remote execution team that can operate in the language and culture of the target market.</p>
+      <p>The third part of the system is a remote execution team.</p>
       <h2>Who We Serve</h2>
       <p>Sipiteno is built for B2B technology companies: <a href="https://sipiteno.com/industries/saas-software">SaaS &amp; software</a>, <a href="https://sipiteno.com/industries/fintech-financial-services">fintech</a>, <a href="https://sipiteno.com/industries/manufacturing-industry-4">manufacturing &amp; Industry 4.0</a>, <a href="https://sipiteno.com/industries/cybersecurity">cybersecurity</a>, and <a href="https://sipiteno.com/industries/healthcare-medtech">healthcare &amp; medtech</a>.</p>
       <h2>How We're Different</h2>
