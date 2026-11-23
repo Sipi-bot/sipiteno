@@ -400,6 +400,16 @@
   ],
   "redirects": [
     {
+      "source": "/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)",
+      "destination": "/locations/:country",
+      "permanent": true
+    },
+    {
+      "source": "/faq",
+      "destination": "/#faq",
+      "permanent": true
+    },
+    {
       "source": "/ai-agent-store-checker",
       "destination": "/free/ai-agent-store-checker",
       "permanent": true
