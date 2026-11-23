@@ -453,7 +453,7 @@ const fr = {
     planLabel: "Le plan",
     planTitle: "Construire un système reproductible",
     plan1: "Je n'ai pas créé Sipiteno comme un cabinet de conseil. Je l'ai créé comme un système d'exploitation d'entrée sur le marché.",
-    plan3: "Nous avons travaillé avec des fondateurs en phase initiale lançant leur premier MicroSaaS au Kazakhstan, des sociétés SaaS Série B s'étendant en Pologne et en Serbie, et des entreprises Fortune 500 naviguant le paysage réglementaire de la Géorgie et de l'Azerbaïdjan. Chaque engagement est différent. Le système est le même.",
+    plan3: "Nous avons travaillé avec des fondateurs en phase initiale lançant leur premier MicroSaaS au Kazakhstan, des sociétés SaaS Série B s'étendant en Pologne et en Serbie, et des équipes B2B naviguant le paysage réglementaire de la Géorgie et de l'Azerbaïdjan. Chaque engagement est différent. Le système est le même.",
     valuesTitle: "Ce que nous défendons",
     v1Title: "Les résultats avant l'activité",
     v1Desc: "Nous mesurons le succès par les victoires commerciales — deals conclus, partenariats formés, revenus générés. Pas par les heures facturées ou les rapports livrés.",
