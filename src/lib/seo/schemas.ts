@@ -78,11 +78,6 @@ export const organizationSchema = {
   "hasCredential": [
     {
       "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "Experience",
-      "name": "15+ years in emerging tech markets"
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
       "credentialCategory": "Coverage",
       "name": "Market-entry research published for 28 countries"
     }

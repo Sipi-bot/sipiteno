@@ -36,7 +36,7 @@ const COMPETITORS: Competitor[] = [
     ],
     sipitenoAdvantage: [
       "5-10x lower cost for the same market entry work",
-      "Senior consultant (15+ years) on every project",
+      "Senior consultant on every project",
       "4-16 week timelines, not 6 months",
       "Specialized in technology & SaaS expansion",
     ],
@@ -79,7 +79,7 @@ const COMPETITORS: Competitor[] = [
       "Opportunity cost of lost deals during ramp",
     ],
     sipitenoAdvantage: [
-      "15 years of existing relationships from day one",
+      "Existing relationships from day one",
       "Avoid costly market-entry mistakes",
       "Instant access to established partner network",
       "Pipeline within weeks, not 18 months",
@@ -101,7 +101,7 @@ const COMPETITORS: Competitor[] = [
       "Cannot facilitate in-person meetings",
     ],
     sipitenoAdvantage: [
-      "Warm introductions through 15-year relationships",
+      "Warm introductions through existing relationships",
       "In-person meeting facilitation in 28 markets",
       "Cultural guidance and local market intelligence",
       "Strategic partnerships, not just cold meetings",
@@ -145,7 +145,6 @@ const COMPARISON_POINTS = [
 
 const STATS = [
   { icon: Globe, value: "28", label: "Markets covered", color: "text-sky-500" },
-  { icon: Users, value: "15+", label: "Years of relationships", color: "text-violet-500" },
   { icon: Zap, value: "4-16", label: "Week delivery", color: "text-amber-500" },
   { icon: Shield, value: "$3K", label: "Starting price", color: "text-emerald-500" },
 ];
@@ -193,7 +192,7 @@ const Alternatives = () => {
             {/* Stats bar */}
             <section className="container mx-auto px-4 sm:px-6 mb-10 md:mb-14">
               <div className="max-w-4xl mx-auto">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+                <div className="grid grid-cols-3 gap-3 md:gap-4">
                   {STATS.map((stat, i) => (
                     <div key={i} className="text-center p-4 md:p-5 rounded-2xl bg-card/60 backdrop-blur border border-border hover:border-primary/30 transition-colors">
                       <stat.icon className={`w-6 h-6 md:w-7 md:h-7 ${stat.color} mx-auto mb-2`} />

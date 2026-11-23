@@ -172,8 +172,8 @@ def main():
     flow.append(Spacer(1, 0.2 * cm))
     three = [
         ["Door", "What it is", "Why it matters"],
-        ["1. Warm Introductions", "Handoffs from people already trusted inside the market", "The difference between a 1% cold reply rate and a 47% warm one"],
-        ["2. Regulatory Map", "Which licenses, data rules and compliance traps kill deals", "15 years of scar tissue, codified"],
+        ["1. Warm Introductions", "Handoffs from people already trusted inside the market", "Warm handoffs, not cold outreach"],
+        ["2. Regulatory Map", "Which licenses, data rules and compliance traps kill deals", "Know the rules before the deal"],
         ["3. Local Execution", "Bilingual teams who close in weeks, not quarters", "The team that shows up"],
     ]
     t = Table([[Paragraph(c, S["cellb"] if i == 0 else S["cell"]) for c in row] for i, row in enumerate(three)], colWidths=[3.6 * cm, 6.4 * cm, 7 * cm])
@@ -257,7 +257,7 @@ def main():
         ["1", "Expansion Playbook (this document)", "Free"],
         ["2", "30-minute strategy scoping call with a written action plan", "Free"],
         ["3", "MicroSaaS MVP build — design, full-stack, deploy, 30-day monitoring, 4-8 weeks", "$15,000-$50,000 fixed"],
-        ["4", "Business development retainer — 10-30 qualified leads/month, partnerships, market intelligence", "$3,000-$10,000/month"],
+        ["4", "Business development retainer — partnerships, market intelligence", "$3,000-$10,000/month"],
         ["5", "AI implementation program — assessment, MVP build, deployment by our engineers", "$25,000-$100,000+"],
     ]
     lt = Table([[Paragraph(c, S["cellb"] if i == 0 else S["cell"]) for c in row] for i, row in enumerate(ladder)], colWidths=[1.4 * cm, 10.8 * cm, 4.8 * cm])
@@ -269,7 +269,7 @@ def main():
     ]))
     flow.append(lt)
     flow.append(Spacer(1, 0.4 * cm))
-    flow.append(Paragraph("Every engagement starts with a free 30-minute scoping call. Every engagement includes a regulatory map for your target markets. If we do not open at least one qualified market opportunity within 90 days of kickoff, the next quarter of work is on us.", S["body"]))
+    flow.append(Paragraph("Every engagement starts with a free 30-minute scoping call. Every engagement includes a regulatory map for your target markets.", S["body"]))
     flow.append(Spacer(1, 0.3 * cm))
     flow.append(Paragraph("Source notes: country data reflects sipiteno.com's published location scorecards at time of generation. Timelines and engagement sizes are typical ranges, not quotes. This playbook is informational and does not constitute legal or tax advice.", S["mut"]))
     flow.append(Spacer(1, 0.4 * cm))

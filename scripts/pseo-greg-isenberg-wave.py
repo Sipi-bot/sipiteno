@@ -124,13 +124,13 @@ for svc in SERVICES:
     for c in COUNTRIES:
         slug = f"best/{svc['slug']}-in-{c['slug']}"
         title = f"Best {svc['name']} in {c['name']} | Sipiteno"
-        desc = f"Looking for the best {svc['name'].lower()} in {c['name']}? Compare top {svc['name'].lower()} firms in {c['capital']} and across {c['name']}. Sipiteno offers {svc['name'].lower()} services with 15+ years of regional experience in {c['region']}."
+        desc = f"Looking for the best {svc['name'].lower()} in {c['name']}? Compare top {svc['name'].lower()} firms in {c['capital']} and across {c['name']}. Sipiteno offers {svc['name'].lower()} services in {c['region']}."
         canonical = f"/{slug}/"
         OUT = PUBLIC / slug
         OUT.mkdir(parents=True, exist_ok=True)
 
         body = f'''<h1>Best {svc['name']} in {c['name']}</h1>
-<section class="tldr"><p><strong>TL;DR:</strong> {svc['desc']}. Sipiteno delivers {svc['name'].lower()} services in {c['name']} from our local team in {c['capital']}, backed by 15+ years of regional expertise across {c['region']}.</p></section>
+<section class="tldr"><p><strong>TL;DR:</strong> {svc['desc']}. Sipiteno delivers {svc['name'].lower()} services in {c['name']} from our local team in {c['capital']}.</p></section>
 
 <h2>Why Choose {svc['name']} Services in {c['name']}</h2>
 <p>{c['name']} is {c['gdp_note']}. {c['tech_strength']}. For companies looking to expand into {c['region']}, having a local {svc['name'].lower()} partner who understands the regulatory landscape, language, and business culture is critical.</p>
@@ -161,7 +161,7 @@ for svc in SERVICES:
 
         faqs = [
             (f"How much does {svc['name'].lower()} cost in {c['name']}?", f"Costs vary from $15,000 to $100,000+ depending on scope and duration. We offer a free 30-minute assessment to give you a precise quote based on your specific needs."),
-            (f"Why choose Sipiteno over other {svc['name'].lower()} firms in {c['name']}?", f"We have 15+ years of on-the-ground experience in {c['region']}, local teams in {c['capital']}, and delivery across 28 countries. Our approach combines strategic consulting with hands-on technical delivery."),
+            (f"Why choose Sipiteno over other {svc['name'].lower()} firms in {c['name']}?", f"We have local teams in {c['capital']}, and delivery across 28 countries. Our approach combines strategic consulting with hands-on technical delivery."),
             (f"Can Sipiteno help if my company is not based in {c['name']}?", f"Yes. Most of our clients are technology companies expanding INTO {c['name']} from other countries. We handle market entry, local partnerships, regulatory navigation, and operational setup."),
         ]
 
@@ -178,7 +178,7 @@ total_howto = 0
 for topic in HOW_TO_TOPICS:
     slug = f"how-to/{topic['slug']}"
     title = f"{topic['title']} | Sipiteno"
-    desc = f"{topic['summary']} Practical, actionable advice from 15+ years helping technology companies expand into 28 countries."
+    desc = f"{topic['summary']} Practical, actionable advice for technology companies expanding into 28 countries."
     canonical = f"/{slug}/"
     OUT = PUBLIC / slug
     OUT.mkdir(parents=True, exist_ok=True)

@@ -234,7 +234,7 @@ footer a{{color:var(--pri);text-decoration:none}}
 <div class="author-block">
   <div>
     <div class="author-name" rel="author">Sipiteno Research Team</div>
-    <div class="author-role">15 years of market entry experience in Eastern Europe, the Caucasus, and Central Asia</div>
+    <div class="author-role">Eastern Europe, the Caucasus, and Central Asia</div>
     <time datetime="2026-07-20">Last reviewed: July 20, 2026</time>
   </div>
 </div>
@@ -360,7 +360,7 @@ footer a{{color:var(--pri);text-decoration:none}}
 {industry_links}
 </div>
 </div>
-<footer>Built by <a href="/">Sipiteno</a> · 28 markets · 15 years experience · <a href="/contact">Free Strategy Call</a></footer>
+<footer>Built by <a href="/">Sipiteno</a> · 28 markets · <a href="/contact">Free Strategy Call</a></footer>
 </body>
 </html>'''
 

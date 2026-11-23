@@ -51,7 +51,7 @@ for country, services_str, size in POPULAR_COMBOS:
     OUT.mkdir(parents=True, exist_ok=True)
     
     title = f"Expansion Cost Estimate: {', '.join(svc_names)} in {country_name} for {size_name} | Sipiteno"
-    desc = f"Estimated budget and timeline for expanding with {', '.join(svc_names).lower()} into {country_name}. Pre-calculated estimate for {size_name.lower()} — based on 15+ years of real market-entry data."
+    desc = f"Estimated budget and timeline for expanding with {', '.join(svc_names).lower()} into {country_name}. Pre-calculated estimate for {size_name.lower()}."
     canonical = f"https://sipiteno.com/roi-calculator/{slug}/"
     
     html = f'''<!DOCTYPE html>
