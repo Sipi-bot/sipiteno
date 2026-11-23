@@ -239,6 +239,11 @@ const ResearchList = () => {
               <SampleRequestForm position="research_list" variant="on-light" />
             </div>
             <div className="flex justify-center mb-6">{stripeButton("research_list_final")}</div>
+            <p className="mb-3">
+              <a href="/research-list/niches" className="text-sm underline underline-offset-4">
+                Lists by niche and buyer: HVAC, plumbing, roofing, cleaning and more
+              </a>
+            </p>
             <p>
               <Link to="/#consulting" className="text-sm text-muted-foreground underline underline-offset-4">
                 Looking for market-entry consulting instead?
