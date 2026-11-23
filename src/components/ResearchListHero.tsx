@@ -19,7 +19,7 @@ const ResearchListHero = () => {
 
   return (
     <section
-      className="relative min-h-[90dvh] flex items-center justify-center overflow-hidden bg-gradient-to-br from-primary via-primary to-[hsl(var(--hero-gradient-to))]"
+      className="relative min-h-[90dvh] flex items-center justify-center overflow-x-hidden bg-gradient-to-br from-primary via-primary to-[hsl(var(--hero-gradient-to))]"
     >
       <div
         className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5ub2RkIj48cGF0aCBkPSJNMzYgMThjMy4zMTQgMCA2IDIuNjg2IDYgNnMtMi42ODYgNi02IDYtNi0yLjY4Ni02LTYgMi42ODYtNiA2LTZ6IiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuMSIvPjwvZz48L3N2Zz4=')] opacity-10"
@@ -27,7 +27,7 @@ const ResearchListHero = () => {
         aria-hidden="true"
       />
 
-      <div className="container mx-auto relative z-10 pt-12 md:pt-16 pb-32 md:pb-40 px-4">
+      <div className="container mx-auto relative z-10 pt-12 md:pt-[clamp(8px,calc(100dvh-768px),64px)] pb-32 md:pb-40 px-4">
         <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <header className="text-center lg:text-left">
             <p className="text-secondary font-semibold tracking-wide uppercase text-xs md:text-sm mb-4 md:mb-6">
