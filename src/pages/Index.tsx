@@ -43,8 +43,8 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <SEOHead
-        title="100 local businesses for $50 — 10 free rows first | Sipiteno"
-        description="100 local businesses in the niche and city you pick, $50. Pay by PayPal or by card via Stripe. Start with 10 free sample rows."
+        title="100 local businesses, $50 per 100 rows — 10 free rows first | Sipiteno"
+        description="100 local businesses in the niche and city you pick, $50 per 100 rows. Pay by PayPal or by card via Stripe. Start with 10 free sample rows."
         url={localizedUrl}
         ogImage="https://sipiteno.com/og-image.png"
         schemas={[organizationSchema, servicesSchema, faqSchema]}

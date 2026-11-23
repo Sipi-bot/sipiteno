@@ -21,9 +21,9 @@ const INCLUDE_ROW_FIELDS = false;
 const INCLUDE_SAMPLE_SOP = false;
 
 const PAGE_URL = "https://sipiteno.com/research-list";
-const TITLE = "100 local businesses for $50 — 10 free rows first | Sipiteno";
+const TITLE = "100 local businesses, $50 per 100 rows — 10 free rows first | Sipiteno";
 const DESCRIPTION =
-  "100 local businesses in the niche and city you pick, $50. Pay by PayPal or by card via Stripe. Start with 10 free sample rows.";
+  "100 local businesses in the niche and city you pick, $50 per 100 rows. Pay by PayPal or by card via Stripe. Start with 10 free sample rows.";
 
 const faqs = [
   {
@@ -83,11 +83,14 @@ const ResearchList = () => {
           rel="noopener noreferrer"
           onClick={() => trackEvent("cta_clicked", { cta_id: "buy_100_rows", position })}
         >
-          Buy 100 rows for $50
+          Buy now — $50 per 100 rows
           <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
         </a>
       </Button>
-      <p className="text-muted-foreground text-xs">Card checkout via Stripe.</p>
+      <div className="text-muted-foreground text-xs text-center sm:text-left">
+        <p>Card checkout via Stripe.</p>
+        <p>Up to 5 lists per order.</p>
+      </div>
     </div>
   );
 
@@ -113,14 +116,14 @@ const ResearchList = () => {
                   Research list for agencies and call centres
                 </p>
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 leading-tight">
-                  100 local businesses for your setters. $50. Check 10 free rows first.
+                  100 local businesses for your setters. $50 per 100 rows. Check 10 free rows first.
                 </h1>
                 <p className="text-base md:text-xl text-muted-foreground mb-6 leading-relaxed">
-                  100 local businesses in the niche and city you pick. $50. Pay by PayPal or by card via Stripe. Start with 10 free sample rows.
+                  100 local businesses in the niche and city you pick. $50 per 100 rows. Pay by PayPal or by card via Stripe. Start with 10 free sample rows.
                 </p>
                 <ul className="space-y-2 mb-6 text-sm md:text-base">
                   {[
-                    "100 rows, one niche, one city — $50 one-time",
+                    "100 rows, one niche, one city — $50 per 100 rows (up to 5 lists per order)",
                     "10 sample rows first, free, no card",
                     "Pay by PayPal or by card via Stripe",
                   ].map((item) => (
@@ -149,7 +152,7 @@ const ResearchList = () => {
               {[
                 "Agencies and call centres booking appointments with US local-service businesses",
                 "Teams whose setters need a fresh list for one niche and one city",
-                "Anyone who wants to check 10 sample rows before paying $50",
+                "Anyone who wants to check 10 sample rows before paying $50 per 100 rows",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" aria-hidden="true" />
@@ -208,7 +211,7 @@ const ResearchList = () => {
           <section className="container mx-auto px-4 md:px-6 mt-16 md:mt-24 max-w-3xl">
             <h2 className="text-2xl md:text-3xl font-bold mb-4">The offer</h2>
             <ul className="space-y-2 mb-6">
-              <li>100 rows, one niche, one city — $50 one-time</li>
+              <li>100 rows, one niche, one city — $50 per 100 rows (up to 5 lists per order)</li>
               <li>Free 10-row sample before you decide — $0</li>
               <li>Pay by PayPal or by card via Stripe</li>
             </ul>

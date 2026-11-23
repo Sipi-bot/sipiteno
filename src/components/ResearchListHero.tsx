@@ -34,14 +34,14 @@ const ResearchListHero = () => {
               Research list for agencies and call centres
             </p>
             <h1 className="text-[clamp(2rem,4.2vw+1rem,3.75rem)] font-bold text-white mb-4 md:mb-6 leading-[1.08] tracking-tight">
-              100 local businesses for your setters. $50. Check 10 free rows first.
+              100 local businesses for your setters. $50 per 100 rows. Check 10 free rows first.
             </h1>
             <p className="text-base md:text-xl text-white/90 mb-6 md:mb-8 leading-relaxed">
-              100 local businesses in the niche and city you pick. $50. Pay by PayPal or by card via Stripe. Start with 10 free sample rows.
+              100 local businesses in the niche and city you pick. $50 per 100 rows. Pay by PayPal or by card via Stripe. Start with 10 free sample rows.
             </p>
             <ul className="space-y-2 mb-6 md:mb-8 text-white/85 text-sm md:text-base">
               {[
-                "100 rows, one niche, one city — $50 one-time",
+                "100 rows, one niche, one city — $50 per 100 rows (up to 5 lists per order)",
                 "10 sample rows first, free, no card",
                 "Pay by PayPal or by card via Stripe",
               ].map((item) => (
@@ -90,11 +90,14 @@ const ResearchListHero = () => {
                     })
                   }
                 >
-                  Buy 100 rows for $50
+                  Buy now — $50 per 100 rows
                   <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
                 </a>
               </Button>
-              <p className="text-white/60 text-xs self-center">Card checkout via Stripe.</p>
+              <div className="text-white/60 text-xs self-center text-center sm:text-left">
+                <p>Card checkout via Stripe.</p>
+                <p>Up to 5 lists per order.</p>
+              </div>
             </div>
             <p className="mt-6 text-white/70 text-sm">
               Looking for market-entry consulting instead?{" "}
