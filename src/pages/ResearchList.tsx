@@ -245,6 +245,11 @@ const ResearchList = () => {
                 Lists by niche and buyer: HVAC, plumbing, roofing, cleaning and more
               </a>
             </p>
+            <p className="mb-3">
+              <a href="/research-list/lead-list-pricing" className="text-sm underline underline-offset-4">
+                How this list compares on price with Prospect Signal HQ and PlotLeads
+              </a>
+            </p>
             <p>
               <Link to="/#consulting" className="text-sm text-muted-foreground underline underline-offset-4">
                 Looking for market-entry consulting instead?
