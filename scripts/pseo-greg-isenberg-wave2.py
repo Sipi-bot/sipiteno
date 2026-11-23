@@ -123,7 +123,7 @@ for ind in INDUSTRIES:
     for c in COUNTRIES:
         slug = f"industries/{ind['slug']}-in-{c['slug']}"
         title = f"{ind['name']} Industry in {c['name']}: Consulting & Market Entry | Sipiteno"
-        desc = f"{ind['name']} consulting and market entry services in {c['name']}. Navigate {ind['challenges'][:50]} with 15+ years of regional expertise."
+        desc = f"{ind['name']} consulting and market entry services in {c['name']}. Navigate {ind['challenges'][:50]}."
         canonical = f"/{slug}/"
         OUT = PUBLIC / slug
         OUT.mkdir(parents=True, exist_ok=True)
@@ -147,7 +147,7 @@ for ind in INDUSTRIES:
 </ul>
 
 <h2>Why {c['name']} for {ind['name']}?</h2>
-<p>{c['name']} offers {ind['opportunity']}. With a corporate tax rate of {c['tax']} and a technology talent pool of {c['talent']}, the country provides a competitive base for {ind['name'].lower()} operations. Sipiteno's 15+ years of experience in {c['region']} means we understand both the regulatory landscape and the cultural nuances of doing business in {c['name']}.</p>
+<p>{c['name']} offers {ind['opportunity']}. With a corporate tax rate of {c['tax']} and a technology talent pool of {c['talent']}, the country provides a competitive base for {ind['name'].lower()} operations. Sipiteno works in {c['region']} and understands both the regulatory landscape and the cultural nuances of doing business in {c['name']}.</p>
 
 <h2>How to Get Started</h2>
 <p>We offer a free 30-minute strategy call to assess your {ind['name'].lower()} expansion needs in {c['name']}. Within 5 business days, you receive a detailed proposal with milestones, deliverables, and fixed pricing.</p>
@@ -175,7 +175,7 @@ for svc in SERVICES:
         low = int(svc['cost_low'] * (c['cost_idx'] / 100))
         high = int(svc['cost_high'] * (c['cost_idx'] / 100))
         title = f"Cost of {svc['name']} in {c['name']}: Pricing Breakdown | Sipiteno"
-        desc = f"How much does {svc['name'].lower()} cost in {c['name']}? Detailed pricing breakdown: ${low:,}-${high:,} based on 15+ years of real project data. Free estimate."
+        desc = f"How much does {svc['name'].lower()} cost in {c['name']}? Detailed pricing breakdown: ${low:,}-${high:,}  Free estimate."
         canonical = f"/{slug}/"
         OUT = PUBLIC / slug
         OUT.mkdir(parents=True, exist_ok=True)

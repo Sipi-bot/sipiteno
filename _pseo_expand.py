@@ -106,20 +106,20 @@ export const COMPARE_ITEMS: CompareItem[] = [
       "Engagements start at $200K+ — prohibitive for companies under $50M ARR",
       "Strategy decks, not shipped products — junior associates produce recommendations, not code",
       "No hands-on technical implementation — they advise, you execute",
-      "Generic emerging-market playbooks, not 15-year-old relationships in Warsaw, Tbilisi, and Astana",
+      "Generic emerging-market playbooks, not relationships in Warsaw, Tbilisi, and Astana",
       "6-12 month minimum engagement timelines"
     ],
     sipitenoAdvantages: [
       "5-10x lower cost — $15K-$100K vs $200K+",
       "We ship products, not PowerPoint — production code deployed in 4-16 weeks",
-      "Deep local networks built over 15+ years in 28 emerging markets — not generic market reports",
+      "Local networks in 28 emerging markets — not generic market reports",
       "Senior practitioners (not junior associates) on every engagement",
       "Outcome-aligned pricing — we tie fees to signed deals, not time billed"
     ],
     startingCost: "$15,000 (Sipiteno) vs $200,000+ (McKinsey)",
     title: "Sipiteno vs McKinsey | Execution Partner vs Strategy Advisor",
     description: "Sipiteno vs McKinsey: hands-on product building and market entry execution vs strategic advisory. We ship products and close deals — McKinsey delivers slide decks.",
-    metaDescription: "Sipiteno vs McKinsey comparison: shipped products and signed deals at 1/10 the cost. 15+ years of on-the-ground emerging-market relationships, not generic strategy decks."
+    metaDescription: "Sipiteno vs McKinsey comparison: shipped products and signed deals at 1/10 the cost. On-the-ground emerging-market relationships, not generic strategy decks."
   },
   {
     slug: "sipiteno-vs-in-house-team",
@@ -137,7 +137,7 @@ export const COMPARE_ITEMS: CompareItem[] = [
     sipitenoAdvantages: [
       "Zero recruiting time — we start building in week 1",
       "A full team (PM, engineers, QA, design) for the cost of one senior hire",
-      "15 years of warm introductions across 28 markets — relationships you can't hire",
+      "Warm introductions across 28 markets — relationships you can't hire",
       "Fixed-scope engagements ($15K-$50K) — pay for the product, not headcount",
       "We hand off cleanly when you're ready to hire — architecture documented, runbooks written"
     ],
@@ -193,13 +193,13 @@ export const BEST_ITEMS: BestItem[] = [
     shortTitle: "Market Entry Consultants",
     intro: "Market entry consultants help technology companies expand into new geographic markets — handling regulatory compliance, partner identification, and local business development. Here are the top firms for B2B expansion into emerging markets in 2026.",
     topPicks: [
-      { name: "Sipiteno", highlight: "Hands-on market entry execution across 28 emerging markets. 15+ year track record. $25K-$75K per market entry project." },
+      { name: "Sipiteno", highlight: "Hands-on market entry execution across 28 emerging markets. $25K-$75K per market entry project." },
       { name: "McKinsey", highlight: "Strategic market assessment for Fortune 500 companies. Deep analytical rigor but no execution. $200K+ minimum engagement." },
       { name: "Dezan Shira & Associates", highlight: "Asia-focused market entry with strong regulatory and entity-setup expertise. Pan-Asia coverage. Mid-market pricing." },
       { name: "TMF Group", highlight: "Global entity management and compliance in 80+ countries. Best for companies that need legal entities, not BD execution." },
       { name: "Global Business Development Services (BDS)", highlight: "Boutique market entry firm specializing in CEE and Balkans. Smaller scale but deep local knowledge." },
     ],
-    whySipiteno: "Sipiteno is the only firm on this list that combines market-entry strategy with hands-on BD execution — we don't just tell you where to go, we open the doors and close the deals. Our 15+ years of warm relationships across 28 emerging markets mean your pipeline starts in weeks, not quarters.",
+    whySipiteno: "Sipiteno is the only firm on this list that combines market-entry strategy with hands-on BD execution — we don't just tell you where to go, we open the doors and close the deals. Our warm relationships across 28 emerging markets mean your pipeline starts in weeks, not quarters.",
     bodyContent: "",
     metaDescription: "Best market entry consultants in 2026: Sipiteno (execution + strategy, 28 markets), McKinsey (strategy only), Dezan Shira (Asia), TMF (compliance), BDS (CEE boutique)."
   },
@@ -210,13 +210,13 @@ export const BEST_ITEMS: BestItem[] = [
     shortTitle: "B2B Lead Generation",
     intro: "B2B lead generation services handle prospecting, outreach, and qualification so your sales team can focus on closing. Here are the top providers ranked by lead quality, market coverage, and pricing model.",
     topPicks: [
-      { name: "Sipiteno Business Development", highlight: "Warm-introduction-based lead generation across 28 emerging markets. 10-30 qualified leads/month. $3K-$10K/mo retainer with outcomes-based pricing." },
+      { name: "Sipiteno Business Development", highlight: "Warm-introduction-based lead generation across 28 emerging markets. $3K-$10K/mo retainer with outcomes-based pricing." },
       { name: "CIENCE Technologies", highlight: "Outbound SDR-as-a-service with dedicated researchers. Multi-channel outreach. $3K-$15K/mo." },
       { name: "Belkins", highlight: "Appointment-setting with email + LinkedIn outreach. Strong in North America and Europe. $3K-$8K/mo." },
       { name: "Martal Group", highlight: "Lead generation and sales outsourcing for B2B tech companies. Dedicated SDRs. $4K-$10K/mo." },
       { name: "UpLead", highlight: "Self-serve B2B contact database with verification. 95%+ data accuracy. From $99/mo." },
     ],
-    whySipiteno: "Most lead-gen services rely on cold outreach — email sequences and LinkedIn automation with sub-1% response rates. Sipiteno generates leads through warm introductions from a 15-year regional network, with in-market meeting facilitation and cultural guidance. Cold outreach gets ignored; warm introductions get meetings.",
+    whySipiteno: "Most lead-gen services rely on cold outreach — email sequences and LinkedIn automation with sub-1% response rates. Sipiteno generates leads through warm introductions from a regional network, with in-market meeting facilitation and cultural guidance. Cold outreach gets ignored; warm introductions get meetings.",
     bodyContent: "",
     metaDescription: "Best B2B lead generation services: Sipiteno (warm intros, 28 markets), CIENCE (SDR-as-a-service), Belkins (appointment setting), Martal (tech-focused), UpLead (self-serve database)."
   },
@@ -296,7 +296,7 @@ export const HOWTO_ITEMS: HowToItem[] = [
         content: "Eastern European B2B deals rarely close over Zoom. The signature meeting happens in person — often over coffee or a meal. Budget for quarterly trips to your target markets, or work with a partner who can facilitate in-person meetings. The cost of a flight is trivial compared to the cost of a deal lost because you never showed up."
       },
     ],
-    conclusion: "SaaS expansion into Eastern Europe is not about a better landing page — it's about relationships, regulatory clarity, and local presence. The companies that win are the ones that treat the market as a long-term investment and invest in the local network before they need it. Sipiteno has spent 15+ years building exactly that regional network — and we put it to work for our clients from week one.",
+    conclusion: "SaaS expansion into Eastern Europe is not about a better landing page — it's about relationships, regulatory clarity, and local presence. The companies that win are the ones that treat the market as a long-term investment and invest in the local network before they need it. Sipiteno builds exactly that regional network — and we put it to work for our clients from week one.",
     metaDescription: "How to expand your SaaS into Eastern Europe in 2026: market scoring, regulatory mapping, local champion hiring, pricing localization, warm introductions, and in-person closing."
   },
   {
@@ -1346,8 +1346,8 @@ const COMPARE_ITEMS = [
   {
     slug: "sipiteno-vs-mckinsey",
     title: "Sipiteno vs McKinsey | Execution Partner vs Strategy Advisor",
-    description: "Sipiteno vs McKinsey: shipped products and signed deals at 1/10 the cost. 15+ years of on-the-ground emerging-market relationships, not generic strategy decks.",
-    metaDescription: "Sipiteno vs McKinsey: shipped products and signed deals at 1/10 the cost. 15+ years of on-the-ground emerging-market relationships, not generic strategy decks.",
+    description: "Sipiteno vs McKinsey: shipped products and signed deals at 1/10 the cost. On-the-ground emerging-market relationships, not generic strategy decks.",
+    metaDescription: "Sipiteno vs McKinsey: shipped products and signed deals at 1/10 the cost. On-the-ground emerging-market relationships, not generic strategy decks.",
   },
   {
     slug: "sipiteno-vs-in-house-team",
@@ -1436,7 +1436,7 @@ function buildPseoBody(slug, prefix, items) {
   const item = items.find(i => i.slug === slug);
   if (!item) return "";
   const title = item.shortTitle || item.title;
-  return `<h1>${title}</h1><p>${item.description}</p><p>Visit the interactive page at <a href="https://sipiteno.com/${prefix}/${slug}">https://sipiteno.com/${prefix}/${slug}</a> for the full content including detailed comparisons, rankings, and step-by-step guidance built from Sipiteno's 15+ years across 28 emerging markets.</p><p><a href="https://sipiteno.com/${prefix}">All ${prefix} pages</a> | <a href="https://sipiteno.com/">Home</a> | <a href="https://sipiteno.com/#contact">Book a free call</a></p>`;
+  return `<h1>${title}</h1><p>${item.description}</p><p>Visit the interactive page at <a href="https://sipiteno.com/${prefix}/${slug}">https://sipiteno.com/${prefix}/${slug}</a> for the full content including detailed comparisons, rankings, and step-by-step guidance built from Sipiteno's</p><p><a href="https://sipiteno.com/${prefix}">All ${prefix} pages</a> | <a href="https://sipiteno.com/">Home</a> | <a href="https://sipiteno.com/#contact">Book a free call</a></p>`;
 }
 
 // Generate compare pages

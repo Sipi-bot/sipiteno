@@ -52,7 +52,7 @@ const BusinessDevelopment = () => {
               </h1>
               
               <p className="text-xl text-muted-foreground leading-relaxed mb-8">
-                Sipiteno accelerates B2B growth through established networks, strategic partnerships, and proven lead generation methodologies across Europe, Caucasus, and Central Asia. With 15+ years of regional experience, we open doors that would otherwise take years to access.
+                Sipiteno accelerates B2B growth through established networks, strategic partnerships, and proven lead generation methodologies across Europe, Caucasus, and Central Asia. We open doors that would otherwise take years to access.
               </p>
 
               {/* Key Facts Box */}
@@ -63,7 +63,7 @@ const BusinessDevelopment = () => {
                   <li><strong>Engagement Model:</strong> Monthly retainer with performance metrics</li>
                   <li><strong>Geographic Coverage:</strong> 28 countries across Europe, the Caucasus, Central Asia and selected emerging markets</li>
                   <li><strong>Key Services:</strong> Lead generation, partnership development, market entry</li>
-                  <li><strong>Typical Results:</strong> 10-30 qualified leads/month depending on market</li>
+                  
                 </ul>
               </div>
             </div>
@@ -210,7 +210,7 @@ const BusinessDevelopment = () => {
             
             <div className="bg-card/50 border-2 border-border rounded-xl p-8">
               <p className="text-lg text-muted-foreground mb-6">
-                Sipiteno maintains active relationships with key stakeholders across 28 countries, built over 15+ years of regional operations:
+                Sipiteno maintains active relationships with key stakeholders across 28 countries:
               </p>
               
               <div className="grid md:grid-cols-3 gap-6">

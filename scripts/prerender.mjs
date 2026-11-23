@@ -383,7 +383,7 @@ function buildCountryBody(country) {
   const industries = country.keyIndustries.map(i => `<strong>${i}</strong>`).join(', ');
 
   return `<h1>Business Consulting in ${country.name}: Market Entry &amp; Expansion Services</h1>
-      <p><strong>Sipiteno helps technology companies enter and scale in ${country.name}, working remotely with clients in ${country.capital} and across ${country.region}.</strong> We provide business development, AI consulting, IT solutions, and digital marketing — combining 15+ years of regional expertise with teams who speak ${country.languages.slice(0, 2).join(' and ')}. Typical engagement: 12-16 weeks from kickoff to first signed deal.</p>
+      <p><strong>Sipiteno helps technology companies enter and scale in ${country.name}, working remotely with clients in ${country.capital} and across ${country.region}.</strong> We provide business development, AI consulting, IT solutions, and digital marketing — combining regional expertise with teams who speak ${country.languages.slice(0, 2).join(' and ')}. Typical engagement: 12-16 weeks from kickoff to first signed deal.</p>
       <h2>TL;DR — ${country.name} Market Entry at a Glance</h2>
       <ul>
         <li><strong>Region:</strong> ${country.region}</li>
@@ -410,7 +410,7 @@ function buildCountryBody(country) {
       <h2>Who Should Consider ${country.name} for Expansion?</h2>
       <p>${country.name} is ideal for post-Series A B2B technology companies ($2M-$20M ARR) looking to enter their second or third geographic market. The combination of EU/regional market access, competitive talent costs, and growing technology adoption makes it particularly attractive for <a href="https://sipiteno.com/industries/saas-software">SaaS companies</a>, <a href="https://sipiteno.com/industries/fintech-financial-services">fintech firms</a>, and <a href="https://sipiteno.com/industries/manufacturing-industry-4">manufacturing technology</a> providers.</p>
       <h2>Our Track Record in ${country.region}</h2>
-      <p>Sipiteno has worked in ${country.region} for 15+ years. We stay involved through execution, not fly-in consultants who leave after the strategy deck. <a href="https://sipiteno.com/case-studies">Read case studies</a> from clients who've expanded into similar markets.</p>
+      <p>We stay involved through execution, not fly-in consultants who leave after the strategy deck. <a href="https://sipiteno.com/case-studies">Read case studies</a> from clients who've expanded into similar markets.</p>
       <h2>Next Steps</h2>
       <p>Ready to explore ${country.name}? <a href="https://sipiteno.com/#contact">Book a free 30-minute strategy call</a>. You'll get a custom market scorecard for ${country.name}, a preliminary regulatory assessment, and an honest opinion on whether this market is right for your company right now.</p>
       <p><a href="https://sipiteno.com/locations">All locations</a> | <a href="https://sipiteno.com/">Home</a> | <a href="https://sipiteno.com/case-studies">Case studies</a> | <a href="https://sipiteno.com/pricing">Pricing</a> | <a href="https://sipiteno.com/industries">Industries</a></p>`;
@@ -421,7 +421,7 @@ function buildCountryServiceBody(country, svc) {
   const otherCountries = COUNTRIES.filter(c => c.region === country.region && c.slug !== country.slug).slice(0, 5).map(c => `<a href="https://sipiteno.com/locations/${c.slug}/${svc.slug}">${c.name}</a>`).join(', ');
 
   return `<h1>${svc.name} in ${country.name}: Market-Entry Delivery, Fast Execution</h1>
-      <p><strong>Sipiteno delivers ${svc.name.toLowerCase()} services in ${country.name}, working remotely with clients across the country.</strong> ${svc.desc} We combine 15+ years of regional expertise with bilingual teams who understand ${country.name}'s regulatory landscape, business culture, and key industries. Projects start at $15,000 and run 4-16 weeks depending on scope.</p>
+      <p><strong>Sipiteno delivers ${svc.name.toLowerCase()} services in ${country.name}, working remotely with clients across the country.</strong> ${svc.desc} We combine regional expertise with bilingual teams who understand ${country.name}'s regulatory landscape, business culture, and key industries. Projects start at $15,000 and run 4-16 weeks depending on scope.</p>
       <h2>TL;DR — ${svc.name} in ${country.name}</h2>
       <ul>
         <li><strong>Service:</strong> ${svc.name}</li>
@@ -454,7 +454,7 @@ function buildCountryServiceBody(country, svc) {
 
 function buildIndustryBody(ind) {
   return `<h1>${ind.name} Consulting &amp; Market Entry | Sipiteno</h1>
-      <p><strong>Sipiteno helps ${ind.name.toLowerCase()} companies expand into 28 emerging markets across Europe, Caucasus, and Central Asia.</strong> ${ind.desc} We combine 15+ years of regional expertise with hands-on technical implementation — from market entry strategy through to signed partnerships and deployed technology.</p>
+      <p><strong>Sipiteno helps ${ind.name.toLowerCase()} companies expand into 28 emerging markets across Europe, Caucasus, and Central Asia.</strong> ${ind.desc} We combine regional expertise with hands-on technical implementation — from market entry strategy through to signed partnerships and deployed technology.</p>
       <h2>TL;DR — ${ind.name} Consulting with Sipiteno</h2>
       <ul>
         <li><strong>Markets covered:</strong> 28 countries across CEE, Caucasus, Central Asia</li>
@@ -472,7 +472,7 @@ function buildIndustryBody(ind) {
       <h2>Services We Provide for ${ind.name} Companies</h2>
       <p>Our offerings include <a href="https://sipiteno.com/services/ai-consulting">AI consulting</a>, <a href="https://sipiteno.com/services/business-development">business development</a>, <a href="https://sipiteno.com/services/it-consulting">IT consulting</a>, <a href="https://sipiteno.com/services/digital-marketing">digital marketing</a>, <a href="https://sipiteno.com/services/sales-funnel">sales funnel setup</a>, and <a href="https://sipiteno.com/services/project-management">project management</a> — all tailored to the unique needs of ${ind.name.toLowerCase()} companies expanding internationally.</p>
       <h2>How Much Does ${ind.name} Market Entry Cost?</h2>
-      <p>Engagements range from $15,000 for focused market assessments to $100,000+ for comprehensive multi-country expansion programs. Business development retainers start at $3,000/month with 10-30 qualified leads per month. See <a href="https://sipiteno.com/pricing">pricing details</a> or contact us for a custom quote.</p>
+      <p>Engagements range from $15,000 for focused market assessments to $100,000+ for comprehensive multi-country expansion programs. Business development retainers start at $3,000/month. See <a href="https://sipiteno.com/pricing">pricing details</a> or contact us for a custom quote.</p>
       <h2>Our ${ind.name} Track Record</h2>
       <p><a href="https://sipiteno.com/case-studies">Read case studies</a> from ${ind.name.toLowerCase()} clients who've successfully expanded with Sipiteno.</p>
       <h2>Get Started</h2>
@@ -547,8 +547,8 @@ function writeRoute(pathSegments, html) {
   if (isHome) {
     html = html
       .replace(/<!-- BRUNSON GUARANTEE \+ RISK REVERSAL[\s\S]*?<!-- \/BRUNSON GUARANTEE -->\s*/g, '')
-      .replace(' The difference between a 1% reply rate and a 47% reply rate.', '')
-      .replace(' 15 years of scar tissue, codified.', '');
+      .replace('', '')
+      .replace('', '');
   }
   const dir = join(DIST, ...pathSegments);
   mkdirSync(dir, { recursive: true });
@@ -805,7 +805,7 @@ const corePages = [
         </thead>
         <tbody>
           <tr><td>Free Strategy Call</td><td>$0</td><td>30 minutes</td><td>Assessment &amp; market scoring</td></tr>
-          <tr><td>Business Development Retainer</td><td>$3,000-$10,000/month</td><td>Ongoing (3+ months)</td><td>Pipeline generation, 10-30 qualified leads/month</td></tr>
+          <tr><td>Business Development Retainer</td><td>$3,000-$10,000/month</td><td>Ongoing (3+ months)</td><td>Pipeline generation</td></tr>
           <tr><td>MicroSaaS MVP Development</td><td>$15,000-$50,000</td><td>4-8 weeks</td><td>Product validation, rapid prototyping</td></tr>
           <tr><td>Market Entry Project</td><td>$25,000-$75,000</td><td>12-16 weeks</td><td>Full country expansion: strategy + execution</td></tr>
           <tr><td>AI Implementation Program</td><td>$25,000-$100,000+</td><td>8-24 weeks</td><td>Custom AI solutions, ML pipelines, automation</td></tr>
@@ -814,7 +814,7 @@ const corePages = [
       </table>
       <h2>What's Included in Each Engagement?</h2>
       <h3>Business Development Retainer ($3,000-$10,000/month)</h3>
-      <p>Includes: 10-30 qualified leads per month, warm introductions to decision-makers, weekly pipeline reports, bilingual sales support, and access to our partner network in each target market. We work alongside your team to close deals, not just hand off leads.</p>
+      <p>Includes: warm introductions to decision-makers, weekly pipeline reports, bilingual sales support, and access to our partner network in each target market. We work alongside your team to close deals, not just hand off leads.</p>
       <h3>Market Entry Project ($25,000-$75,000)</h3>
       <p>Includes: market assessment and scoring for 2-3 target countries, regulatory mapping, partnership identification, 12-16 weeks of active business development execution, and a transition plan for self-sufficient operations. This is our most popular engagement for companies entering their second or third geographic market.</p>
       <h3>AI Implementation Program ($25,000-$100,000+)</h3>
@@ -847,7 +847,7 @@ const corePages = [
     <p>Architecture review, technology selection, code review, DevOps setup, and technical due diligence for companies that need a senior second opinion before committing to a build or a hire. Engagements: $15,000-$75,000 or $150-$300/hour.</p>
     <h2>Market Entry &amp; Growth</h2>
     <h3><a href="https://sipiteno.com/services/business-development">Business Development &amp; B2B Partnerships</a></h3>
-    <p>Pipeline generation, warm introductions to decision-makers, partnership development, and bilingual sales support across 28 countries. We work alongside your team to close deals, not just hand off leads. Retainers: $3,000-$10,000/month for 10-30 qualified leads per month.</p>
+    <p>Pipeline generation, warm introductions to decision-makers, partnership development, and bilingual sales support across 28 countries. We work alongside your team to close deals, not just hand off leads. Retainers: $3,000-$10,000/month.</p>
     <h3>Market Entry Project</h3>
     <p>Full country expansion: market assessment and scoring for 2-3 target countries, regulatory mapping, partnership identification, 12-16 weeks of active business development execution, and a transition plan for self-sufficient operations. Our most popular engagement for second or third geographic market entry. $25,000-$75,000.</p>
     <h3><a href="https://sipiteno.com/services/digital-marketing">Digital Marketing</a></h3>
@@ -905,7 +905,7 @@ const corePages = [
       "familyName": "Teno",
       "jobTitle": "Founder & Principal Consultant",
       "worksFor": { "@type": "Organization", "@id": "https://sipiteno.com/#organization" },
-      "description": "Founder of Sipiteno, a digital product studio and business development consultancy operating across 28 emerging markets. 15+ years delivering AI consulting, MicroSaaS MVP development, and market entry strategy for technology companies.",
+      "description": "Founder of Sipiteno, a digital product studio and business development consultancy operating across 28 emerging markets. delivering AI consulting, MicroSaaS MVP development, and market entry strategy for technology companies.",
       "knowsAbout": ["Market Entry Strategy", "AI Implementation", "MicroSaaS Development", "Business Development", "Digital Transformation", "Emerging Markets"],
       "sameAs": [
         "https://www.linkedin.com/company/34765968",
@@ -930,7 +930,7 @@ const corePages = [
     bodyContent: `<h1>About Sipiteno — From a Failed Market Entry to a 28-Country Expansion System</h1>
       <p><strong>Sipiteno helps technology companies expand into 28 emerging markets across Central &amp; Eastern Europe, the Caucasus, Central Asia, South Asia, and East Africa.</strong> This page explains who we are, how the system works, and why a failed market entry became the foundation of everything we do.</p>
       <h2>Our Track Record</h2>
-      <p>Over 15+ years of operating across emerging markets, the numbers that matter to us:</p>
+      <p>Across emerging markets, the numbers that matter to us:</p>
       <ul>
         
         
@@ -1032,7 +1032,7 @@ for (const svc of SERVICES) {
   corePages.push({
     path: ['services', svc.slug],
     title: `${svc.name} Services | Sipiteno - Expert Consulting Across 28 Countries`,
-    description: `${svc.desc}. Sipiteno delivers ${svc.name.toLowerCase()} services across 28 countries in Europe, the Caucasus, Central Asia and selected emerging markets. 15+ years experience, proven results.`,
+    description: `${svc.desc}. Sipiteno delivers ${svc.name.toLowerCase()} services across 28 countries in Europe, the Caucasus, Central Asia and selected emerging markets.`,
     canonicalUrl: `https://sipiteno.com/services/${svc.slug}`,
     schemas: [{
       "@context": "https://schema.org",
@@ -1072,7 +1072,7 @@ corePages.push({
   bodyContent: (() => {
     const industryLinks = INDUSTRIES.map(i => `<li><a href="https://sipiteno.com/industries/${i.slug}">${i.name}</a>: ${i.desc}.</li>`).join('\n      ');
     return `<h1>Industries | Sipiteno Specialized Consulting</h1>
-      <p>Sipiteno serves technology companies across nine industry verticals. Our specialized consulting combines 15+ years of regional expertise with deep sector knowledge to help companies expand into emerging markets.</p>
+      <p>Sipiteno serves technology companies across nine industry verticals. Our specialized consulting combines regional expertise with deep sector knowledge to help companies expand into emerging markets.</p>
       <h2>Industries We Serve</h2>
       <ul>
       ${industryLinks}
@@ -1133,7 +1133,7 @@ corePages.push({
     <h2>Boutique Market Entry Firms</h2>
     <p>Best for: Companies that only need market research. Starting cost: $15,000+. Limitations: Research-only, single-region focus, no technology expertise. Sipiteno advantage: Full execution, 28 markets, deep tech specialization, ongoing BD retainers.</p>
     <h2>DIY / In-House Expansion</h2>
-    <p>Best for: Companies with large teams willing to invest 12-18 months. Limitations: Long learning curve, expensive mistakes, no existing network. Sipiteno advantage: 15 years of existing relationships, avoid costly mistakes, pipeline within weeks.</p>
+    <p>Best for: Companies with large teams willing to invest 12-18 months. Limitations: Long learning curve, expensive mistakes, no existing network. Sipiteno advantage: existing relationships, avoid costly mistakes, pipeline within weeks.</p>
     <h2>LinkedIn / Cold Outreach Agencies</h2>
     <p>Best for: Transactional products with no local relationships needed. Limitations: Cold leads, under 1% response rates, no local knowledge. Sipiteno advantage: Warm introductions, in-person meetings, cultural guidance, strategic partnerships.</p>
     <h2>Trade Associations &amp; Chambers</h2>
@@ -1589,7 +1589,7 @@ corePages.push({
   <p><em>Sipiteno's branded framework for entering emerging tech markets. The three doors that actually open a market — and why most expansion efforts stall because they only open one.</em></p>
 
   <h2>What it is</h2>
-  <p>The 3-Door Expansion System is the methodology Sipiteno uses to take a technology company into a new emerging market in 12-16 weeks. It is built on a simple observation: almost every failed expansion we have seen over 15+ years failed because the company opened only one of the three doors below. Opening one door gets you a meeting. Opening all three gets you a market.</p>
+  <p>The 3-Door Expansion System is the methodology Sipiteno uses to take a technology company into a new emerging market in 12-16 weeks. It is built on a simple observation: almost every failed expansion we have seen failed because the company opened only one of the three doors below. Opening one door gets you a meeting. Opening all three gets you a market.</p>
   <p>The three doors are:</p>
   <ol>
     <li><strong>Door 1 — Introductions.</strong> Warm paths to the 15-25 decision-makers who actually buy in that market. Not cold outreach, not a purchased list — relationships built over years.</li>

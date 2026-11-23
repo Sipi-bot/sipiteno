@@ -10,7 +10,7 @@ import { Users, Trophy, Target, ArrowRight } from "lucide-react";
  * relationships with the people who already serve your audience.
  *
  * For Sipiteno, the Dream 100 = the partners, associations, and gatekeepers
- * across 28 markets that took us 15 years to build.
+ * across 28 markets.
  */
 const Dream100 = () => {
   const { t } = useTranslation();

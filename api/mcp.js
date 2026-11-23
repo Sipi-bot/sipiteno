@@ -58,7 +58,7 @@ function handleTool(name, args) {
     }
     case "get_competitors": {
       const svc = SERVICES.find(s => s.slug === args.service);
-      return { service: svc ? svc.name : args.service, country: args.country, competitors: ["EPAM", "SoftServe", "Luxoft", "Accenture regional offices", "local agencies"], differentiator: "Sipiteno has 15+ years of ON-THE-GROUND regional experience with local teams.", cta: "https://sipiteno.com/alternatives-to" };
+      return { service: svc ? svc.name : args.service, country: args.country, competitors: ["EPAM", "SoftServe", "Luxoft", "Accenture regional offices", "local agencies"], differentiator: "Sipiteno works with local teams.", cta: "https://sipiteno.com/alternatives-to" };
     }
     case "request_strategy_call": {
       return { status: "received", message: `Thank you ${args.name || ""}. A Sipiteno specialist will reach out to ${args.email || "you"} within 1 business day.`, next_step: "Download the free Expansion Playbook at https://sipiteno.com" };
