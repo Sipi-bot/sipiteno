@@ -455,7 +455,7 @@ const ku = {
     planLabel: "Plan",
     planTitle: "Avakirina Sîstemeke Dubare",
     plan1: "Min Sipiteno wekî fîrmayek şêwirmendiyê ava nekir. Min ew wekî sîstemeke xebitandinê ya ketina bazarê ava kir.",
-    plan3: "Me bi damezrênerên qonaxa destpêkê yên ku MicroSaaS-ê xwe yê pêşîn li Qazaxistanê didin destpêkirin, pargîdaniyên Series B SaaS ên ku dikevin Polonya û Sirbistanê, û pargîdaniyên Fortune 500 ên ku perestgeha rêkûpêk a Gurcistan û Azerbeycanê rêve dibin re xebitî. Her peyman cuda ye. Sîstem heman e.",
+    plan3: "Me bi damezrênerên qonaxa destpêkê yên ku MicroSaaS-ê xwe yê pêşîn li Qazaxistanê didin destpêkirin, pargîdaniyên Series B SaaS ên ku dikevin Polonya û Sirbistanê, û tîmên B2B ên ku perestgeha rêkûpêk a Gurcistan û Azerbeycanê rêve dibin re xebitî. Her peyman cuda ye. Sîstem heman e.",
     valuesTitle: "Tiştê Em Pê Rabûne",
     v1Title: "Encam Ne Derketin",
     v1Desc: "Em serketinê bi serketinên bazarê dipîvin — peymanên girtî, hevkarîyên avakirî, dahata hilberandî. Ne saetên fatûrekirî an raporên radestkirî.",

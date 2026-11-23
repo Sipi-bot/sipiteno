@@ -455,7 +455,7 @@ const it = {
     planLabel: "Il Piano",
     planTitle: "Costruire un Sistema Replicabile",
     plan1: "Non ho costruito Sipiteno come società di consulenza. L'ho costruito come sistema operativo di ingresso nel mercato.",
-    plan3: "Abbiamo lavorato con fondatori in fase iniziale che lanciano il loro primo MicroSaaS in Kazakistan, aziende SaaS Series B che si espandono in Polonia e Serbia, e aziende Fortune 500 che navigano il paesaggio normativo di Georgia e Azerbaigian. Ogni collaborazione è diversa. Il sistema è lo stesso.",
+    plan3: "Abbiamo lavorato con fondatori in fase iniziale che lanciano il loro primo MicroSaaS in Kazakistan, aziende SaaS Series B che si espandono in Polonia e Serbia, e team B2B che navigano il paesaggio normativo di Georgia e Azerbaigian. Ogni collaborazione è diversa. Il sistema è lo stesso.",
     valuesTitle: "Cosa Rappresentiamo",
     v1Title: "Risultati Oltre l'Output",
     v1Desc: "Misuriamo il successo tramite vittorie di mercato — deal chiusi, partnership formate, entrate generate. Non ore fatturate o report consegnati.",
