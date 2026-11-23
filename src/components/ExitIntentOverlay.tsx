@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { useState, useEffect, useCallback, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,6 +13,9 @@ const STORAGE_KEY = "sipiteno_exit_intent_dismissed";
 const ExitIntentOverlay = () => {
   const { t } = useTranslation();
   const { toast } = useToast();
+  const { pathname } = useLocation();
+  // Until 15 Dec the research list is the only offer: no playbook pop-up on its pages.
+  const offerPage = pathname.replace(/^\/[a-z]{2}(?=\/)/, "").startsWith("/research-list");
   const [visible, setVisible] = useState(false);
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
@@ -87,7 +91,7 @@ const ExitIntentOverlay = () => {
     }
   };
 
-  if (!visible) return null;
+  if (!visible || offerPage) return null;
 
   return (
     <div
