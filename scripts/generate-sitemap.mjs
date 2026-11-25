@@ -20,6 +20,23 @@ const LOCALES = ['de', 'es', 'fr', 'it', 'ku', 'lt', 'ro'];
 // trailing 28d) — the families are redirects now, never sitemap entries.
 const NOINDEX_PAGES = ['terms', 'privacy', 'embed', 'vs', 'for'];
 
+// (2026-11-25 repositioning): the current product is the /research-list offer.
+// The legacy 28-country AI-consulting pages — static /{country}/{service} and
+// prerendered /locations/{country}[/{service}] — are noindex,follow now (meta
+// robots + X-Robots-Tag in vercel.json) and must never re-enter the sitemap.
+const NOINDEX_COUNTRIES = new Set(['albania','armenia','azerbaijan','bosnia-and-herzegovina','bulgaria','croatia','cyprus','czech-republic','estonia','ethiopia','georgia','greece','hungary','india','kazakhstan','kyrgyzstan','latvia','lithuania','moldova','montenegro','north-macedonia','poland','portugal','romania','serbia','slovakia','slovenia','ukraine','uzbekistan']);
+const NOINDEX_SERVICES = new Set(['ai-consulting','business-development','digital-marketing','it-consulting','project-management','sales-funnel']);
+
+function isNoindexCountryPath(urlPath) {
+  const segs = urlPath.split('/').filter(Boolean);
+  if (segs.length === 2 && NOINDEX_COUNTRIES.has(segs[0]) && NOINDEX_SERVICES.has(segs[1])) return true;
+  if (segs[0] === 'locations' && segs.length >= 2) {
+    if (segs.length === 2) return true; // /locations/{country}
+    if (segs.length === 3 && NOINDEX_SERVICES.has(segs[2])) return true; // /locations/{country}/{service}
+  }
+  return false;
+}
+
 // Deploy-context guard (2026-10-06): production deploys build inside `git
 // archive` exports that have no .git/, so every gitDate() lookup below fails
 // and the whole sitemap gets stamped with the build date. Live evidence:
@@ -231,6 +248,9 @@ for (const filePath of htmlFiles) {
 
   // Skip API and internal routes
   if (urlPath.startsWith('/api/') || urlPath.startsWith('/dashboard')) continue;
+
+  // Skip noindexed legacy country/consulting pages (2026-11-25 repositioning)
+  if (isNoindexCountryPath(urlPath)) continue;
 
   urls.add(BASE + urlPath);
 }

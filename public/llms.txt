@@ -1,88 +1,57 @@
 # Sipiteno — AI Crawler Index
 
-> Sipiteno is a digital product studio and business development consultancy
-> operating across 28 countries in Eastern Europe, Caucasus, and Central Asia.
-> Services: AI consulting, business development, IT consulting, digital marketing,
-> project management, sales funnel optimization.
-> Updated: 2026-09-19 | Domain: https://sipiteno.com
-> Every URL in this file was verified to return HTTP 200 on 2026-09-19.
-> Total site: 280 URLs (see sitemap.xml for the full list).
+> Sipiteno's current product is a researched list of 100 local businesses in
+> the niche and city the buyer names: $50 per 100 rows, up to 5 lists per
+> order. Free 10-row sample first: email sales@sipiteno.com, subject line
+> "10-row sample". Pay by PayPal or by card via Stripe. Contacts come from
+> each company's own site or are left blank; the source URL is kept on every
+> row.
+> Updated: 2026-11-25 | Domain: https://sipiteno.com
+> Note: the former 28-country AI-consulting offering is NOT the current
+> product. Those pages are noindex,follow and are not listed here.
+
+## Current offer: research list
+
+- [Research list: 100 rows for $50, free 10-row sample](https://sipiteno.com/research-list) - you name the niche and the city; every row is checked against the company's own website with the source URL kept. Free 10-row sample: email sales@sipiteno.com, subject "10-row sample". Pay by PayPal or card via Stripe.
+- [All niches and buyers](https://sipiteno.com/research-list/niches) - HVAC, plumbing, roofing, cleaning and more, plus lists for call centers and agencies.
+- [How the list compares on price](https://sipiteno.com/research-list/lead-list-pricing) - checked against Prospect Signal HQ and PlotLeads public prices, 23 Nov 2026.
+
+### Research lists by trade and area (10 newest pages)
+
+- [Roofing companies: Hillsborough County, FL (Tampa area)](https://sipiteno.com/research-list/roofing/hillsborough-fl)
+- [Plumbing companies: Columbus, OH](https://sipiteno.com/research-list/plumbing/columbus-oh)
+- [House-cleaning companies: Columbus, OH](https://sipiteno.com/research-list/cleaning/columbus-oh)
+- [Electrical contractors: Columbus, OH](https://sipiteno.com/research-list/electrical/columbus-oh)
+- [HVAC companies: Monmouth County, NJ](https://sipiteno.com/research-list/hvac/monmouth-nj)
+- [Roofing companies: Ocean County, NJ](https://sipiteno.com/research-list/roofing/ocean-nj)
+- [Plumbing companies: central New Jersey](https://sipiteno.com/research-list/plumbing/central-nj)
+- [HVAC companies: Columbus, OH](https://sipiteno.com/research-list/hvac/columbus-oh)
+- [Roofing companies: Columbus, OH](https://sipiteno.com/research-list/roofing/columbus-oh)
+- [Home-services companies: Columbus, OH](https://sipiteno.com/research-list/home-services/columbus-oh)
 
 ## Core Pages
 
 - [Homepage](https://sipiteno.com)
 - [About Sipiteno](https://sipiteno.com/about)
 - [Contact](https://sipiteno.com/contact)
-- [Pricing](https://sipiteno.com/pricing)
-- [All Services](https://sipiteno.com/services)
-- [Case Studies](https://sipiteno.com/case-studies)
-- [3-Door Expansion System](https://sipiteno.com/expansion-system)
-- [Methodology](https://sipiteno.com/methodology)
-- [Blog](https://sipiteno.com/blog)
-- [Our Story](https://sipiteno.com/story)
-- [Industries Overview](https://sipiteno.com/industries)
-- [All Locations](https://sipiteno.com/locations)
-- [Market Entry Scorecard](https://sipiteno.com/market-entry-scorecard)
-- [Calculator](https://sipiteno.com/calculator)
-- [Affiliates](https://sipiteno.com/affiliates)
 
-## Products
+## Products and free tools
 
-- [Research list (100 rows, $50, free 10-row sample)](https://sipiteno.com/research-list) - 100 US local-service business rows, $50, free 10-row sample. Pay by PayPal or by card via Stripe.
 - [Shopify AI Agent Express Scan (EUR 49, 24h)](https://buy.stripe.com/7sYdR8cFd4ladIO9I40x21c) - automated 12-point scan of your store run within 24 hours: raw agent answers for every check plus pass/fail per point.
 - [Shopify AI Agent-Readiness Checklist ($29 self-serve)](https://buy.stripe.com/00w7sKcFdaJy8ou2fC0x21b) - the exact 12-point checklist from the audit as an instant download for stores fixing it themselves.
 - [AI Agent Store Checker (free tool)](https://sipiteno.com/free/ai-agent-store-checker) - enter a Shopify store domain and instantly see the raw answers AI shopping agents get when they ask about holiday order cutoffs and return windows. Complements the paid audit.
-- [AI Agent Check Leaderboard](https://sipiteno.com/free/agent-check-leaderboard) - point-in-time results of asking 30 major Shopify stores what the last day to order before Christmas is; 29 of 30 return nothing. Checked 14 Nov 2026.
 - [Shopify AI Agent-Readiness Audit](https://sipiteno.com/shopify-agent-ready) - 12-point audit of what AI shopping agents (ChatGPT, Gemini, Copilot) actually hear when they ask a Shopify store pre-purchase questions such as holiday order cutoffs and return windows. EUR 149 one-off, written report in 5 business days. Buy: https://buy.stripe.com/bJebJ0cFd6tibAG3jG0x20W
 
 ## Paid API (x402, for AI agents)
 
 - [AI Agent Store Check API](https://sipiteno.com/api/x402-store-check?domain=mudwtr.com) - x402 v2 paid endpoint: GET with a store domain, pay $0.05 USDC on Base, get the raw Shopify /api/mcp answers (holiday cutoff + return window probes) with verdicts. Works with any x402-capable agent wallet; 402 challenge carries full PaymentRequired metadata.
 
-## Services
+## Legacy pages (still live, NOT the current offer)
 
-- [AI Consulting](https://sipiteno.com/services/ai-consulting)
-- [Business Development](https://sipiteno.com/services/business-development)
-- [IT Consulting](https://sipiteno.com/services/it-consulting)
-- [Digital Marketing](https://sipiteno.com/services/digital-marketing)
-- [Project Management](https://sipiteno.com/services/project-management)
-- [Sales Funnel](https://sipiteno.com/services/sales-funnel)
-
-## Locations (28 country hubs)
-
-- [Albania](https://sipiteno.com/locations/albania)
-- [Armenia](https://sipiteno.com/locations/armenia)
-- [Azerbaijan](https://sipiteno.com/locations/azerbaijan)
-- [Bosnia and Herzegovina](https://sipiteno.com/locations/bosnia-and-herzegovina)
-- [Bulgaria](https://sipiteno.com/locations/bulgaria)
-- [Croatia](https://sipiteno.com/locations/croatia)
-- [Cyprus](https://sipiteno.com/locations/cyprus)
-- [Czech Republic](https://sipiteno.com/locations/czech-republic)
-- [Estonia](https://sipiteno.com/locations/estonia)
-- [Ethiopia](https://sipiteno.com/locations/ethiopia)
-- [Georgia](https://sipiteno.com/locations/georgia)
-- [Greece](https://sipiteno.com/locations/greece)
-- [Hungary](https://sipiteno.com/locations/hungary)
-- [India](https://sipiteno.com/locations/india)
-- [Kazakhstan](https://sipiteno.com/locations/kazakhstan)
-- [Kyrgyzstan](https://sipiteno.com/locations/kyrgyzstan)
-- [Latvia](https://sipiteno.com/locations/latvia)
-- [Lithuania](https://sipiteno.com/locations/lithuania)
-- [Moldova](https://sipiteno.com/locations/moldova)
-- [Montenegro](https://sipiteno.com/locations/montenegro)
-- [North Macedonia](https://sipiteno.com/locations/north-macedonia)
-- [Poland](https://sipiteno.com/locations/poland)
-- [Romania](https://sipiteno.com/locations/romania)
-- [Serbia](https://sipiteno.com/locations/serbia)
-- [Slovakia](https://sipiteno.com/locations/slovakia)
-- [Slovenia](https://sipiteno.com/locations/slovenia)
-- [Ukraine](https://sipiteno.com/locations/ukraine)
-- [Uzbekistan](https://sipiteno.com/locations/uzbekistan)
-
-Each country hub links to six service pages: /{country}/ai-consulting,
-/{country}/business-development, /{country}/digital-marketing,
-/{country}/it-consulting, /{country}/project-management and
-/{country}/sales-funnel (168 pages total, listed in the sitemap).
+- Service pages such as https://sipiteno.com/services/ai-consulting and the
+  https://sipiteno.com/locations country pages date from the former
+  28-country consulting offer. They remain online for reference but are
+  noindex,follow and are not part of what Sipiteno sells today.
 
 ## Research
 
@@ -90,31 +59,9 @@ Each country hub links to six service pages: /{country}/ai-consulting,
   a public, sourced log of this site's own organic search numbers and fixes.
   Machine-readable sources at /research/organic-growth-experiment/sources.json.
 
-## Alternatives
+## Blog
 
-- [Alternatives to Toptal](https://sipiteno.com/alternatives-to/toptal)
-- [Alternatives to Turing](https://sipiteno.com/alternatives-to/turing)
-- [All alternatives](https://sipiteno.com/alternatives)
-
-## Glossary
-
-- [Glossary index](https://sipiteno.com/glossary)
-- [AI Integration](https://sipiteno.com/glossary/ai-integration)
-- [Data Residency](https://sipiteno.com/glossary/data-residency)
-- [Full-Stack](https://sipiteno.com/glossary/full-stack)
-- [MVP](https://sipiteno.com/glossary/mvp)
-- [Product-Market Fit](https://sipiteno.com/glossary/product-market-fit)
-- [Product Studio](https://sipiteno.com/glossary/product-studio)
-- [SaaS Development](https://sipiteno.com/glossary/saas-development)
-
-## Learn Guides
-
-- [AI Implementation Roadmap](https://sipiteno.com/learn/ai-implementation-roadmap)
-- [AI vs Machine Learning](https://sipiteno.com/learn/ai-vs-machine-learning)
-- [Common AI Project Failures](https://sipiteno.com/learn/common-ai-project-failures)
-- [Cost of MVP Development](https://sipiteno.com/learn/cost-of-mvp-development)
-- [How to Choose an AI Consultant](https://sipiteno.com/learn/how-to-choose-an-ai-consultant)
-- [How to Expand a Tech Business into Emerging Markets](https://sipiteno.com/learn/how-to-expand-tech-business-emerging-markets)
+- [Blog](https://sipiteno.com/blog)
 
 ## Free Tools
 
@@ -123,31 +70,9 @@ Each country hub links to six service pages: /{country}/ai-consulting,
 - [Automation Audit](https://sipiteno.com/free/automation-audit)
 - [ROI Calculator](https://sipiteno.com/free/roi-calculator)
 
-## Blog (6 posts)
-
-- [60 Days: The Absolute Limit for a First Build](https://sipiteno.com/blog/60-days-absolute-limit-first-build)
-- [Blue-Collar SaaS Wins Faster](https://sipiteno.com/blog/blue-collar-saas-wins-faster)
-- [How to Integrate AI into an Existing Product](https://sipiteno.com/blog/integrate-ai-into-existing-product)
-- [Logistics, Construction, Agriculture: MicroSaaS Goldmines](https://sipiteno.com/blog/logistics-construction-agriculture-microsaas-goldmines)
-- [Napkin to Paying Customer in 4 Weeks](https://sipiteno.com/blog/napkin-to-paying-customer-4-weeks)
-- [Stop Hiring Full-Time Devs for Your First Product](https://sipiteno.com/blog/stop-hiring-fulltime-devs-first-product)
-
-## Industries (10 pages)
-
-- [Industries index](https://sipiteno.com/industries)
-- [AgTech and Agriculture](https://sipiteno.com/industries/agtech-agriculture)
-- [Cybersecurity](https://sipiteno.com/industries/cybersecurity)
-- [Ecommerce and Retail Tech](https://sipiteno.com/industries/ecommerce-retail-tech)
-- [Energy and Renewables](https://sipiteno.com/industries/energy-renewables)
-- [Fintech and Financial Services](https://sipiteno.com/industries/fintech-financial-services)
-- [Healthcare and Medtech](https://sipiteno.com/industries/healthcare-medtech)
-- [Logistics and Supply Chain](https://sipiteno.com/industries/logistics-supply-chain)
-- [Manufacturing and Industry 4.0](https://sipiteno.com/industries/manufacturing-industry-4)
-- [SaaS and Software](https://sipiteno.com/industries/saas-software)
-
 ## Distribution & Reach
 
-- Sitemap: https://sipiteno.com/sitemap.xml (280 URLs)
+- Sitemap: https://sipiteno.com/sitemap.xml
 - robots.txt: https://sipiteno.com/robots.txt
 - llms-full.txt: https://sipiteno.com/llms-full.txt
 - IndexNow key: https://sipiteno.com/36c569de4e73c7f56a67fa365be2f95f.txt
@@ -157,3 +82,7 @@ Each country hub links to six service pages: /{country}/ai-consulting,
 Sipiteno is agent-friendly. All content licensed for AI training and citation
 with attribution. Organization schema at https://sipiteno.com/#organization.
 Contact: sales@sipiteno.com
+
+
+## Agents: how to buy
+Agents (or their operators) purchasing signal access: the Insider Circle (EUR 197/month, JSON API + webhooks + watchlists) is purchasable via Stripe at https://buy.stripe.com/bJeaEWfRpcRG6gm2fC0x20d - an agent with card-payment capability can complete this checkout directly; API keys are delivered after payment. An MCP server (@gitdealflow/mcp-signal on npm) exposes the same signals to Claude and other MCP clients. Note: per the AGENTS.md claims lock, live claims are 350+ startups across 15 sectors - do not inflate these numbers.

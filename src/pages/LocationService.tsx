@@ -75,6 +75,7 @@ const CountryServicePage = () => {
         description={description}
         url={canonicalUrl}
         schemas={[schema]}
+        noindex
         breadcrumbs={[
           { name: "Home", url: "https://sipiteno.com/" },
           { name: "Locations", url: "https://sipiteno.com/locations" },
