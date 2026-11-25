@@ -217,6 +217,7 @@ function buildPage({ title, description, canonicalUrl, schemas = [], breadcrumbs
 // Row fields and the sample-check SOP are intentionally NOT prerendered until
 // Maryan confirms them (INCLUDE_ROW_FIELDS / INCLUDE_SAMPLE_SOP in ResearchList.tsx).
 const RL_STRIPE = "https://buy.stripe.com/28EfZggVt04U7kq3jG0x21e";
+const RL_STRIPE_WEEKLY = "https://buy.stripe.com/6oU8wObB9aJydIO07u0x21f";
 const RL_MAILTO = "mailto:sales@sipiteno.com?subject=10-row%20sample";
 const RL_URL = "https://sipiteno.com/research-list";
 const RL_TITLE = "100 local businesses, $50 per 100 rows — 10 free rows first | Sipiteno";
@@ -235,13 +236,22 @@ const RL_SERVICE_SCHEMA = {
   "url": RL_URL,
   "provider": { "@type": "Organization", "name": "Sipiteno", "url": "https://sipiteno.com/" },
   "areaServed": { "@type": "Country", "name": "United States" },
-  "offers": {
-    "@type": "Offer",
-    "name": "Research list - 100 rows",
-    "price": "50",
-    "priceCurrency": "USD",
-    "url": RL_STRIPE,
-  },
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Research list - 100 rows",
+      "price": "50",
+      "priceCurrency": "USD",
+      "url": RL_STRIPE,
+    },
+    {
+      "@type": "Offer",
+      "name": "Research list - weekly refresh",
+      "price": "150",
+      "priceCurrency": "USD",
+      "url": RL_STRIPE_WEEKLY,
+    },
+  ],
 };
 const RL_FAQ_SCHEMA = {
   "@context": "https://schema.org",
@@ -250,25 +260,33 @@ const RL_FAQ_SCHEMA = {
   "mainEntity": RL_FAQS.map(([q, a]) => ({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": a } })),
 };
 
-function buildResearchListFirstScreen(headingTag, sampleHref) {
+function weeklyCtaHtml() {
+  return `<p><a href="${RL_STRIPE_WEEKLY}" target="_blank" rel="noopener noreferrer">Subscribe — $150/mo</a> 100 fresh rows every week, $150/mo, cancel anytime. Same format as the $50 list: one trade and one US city per batch. You can change them each week.</p>`;
+}
+
+function buildResearchListFirstScreen(headingTag, sampleHref, includeWeekly = false) {
+  const weeklyLi = includeWeekly
+    ? "<li>100 fresh rows every week, $150/mo, cancel anytime. Same format: one trade and one US city per batch, and you can change them each week.</li>\n        "
+    : "";
+  const weeklyBlock = includeWeekly ? `\n      ${weeklyCtaHtml()}` : "";
   return `<p>Research list for agencies and call centres</p>
       <${headingTag}>${RL_HEADLINE}</${headingTag}>
       <p>100 local businesses in the niche and city you pick. $50 per 100 rows. Pay by PayPal or by card via Stripe. Start with 10 free sample rows.</p>
       <ul>
         <li>100 rows, one niche, one city — $50 per 100 rows (up to 5 lists per order)</li>
-        <li>10 sample rows first, free, no card</li>
+        ${weeklyLi}<li>10 sample rows first, free, no card</li>
         <li>Pay by PayPal or by card via Stripe</li>
       </ul>
       <p>How it works: Pick a niche and a city. Get 10 free rows by email. If you want the 100: Pay by PayPal or by card via Stripe.</p>
       <p><a href="${sampleHref}">Get 10 free rows first</a></p>
       <p>Tell me the niche and city. You get 10 sample rows by email, free, no card.</p>
-      <p><a href="${RL_STRIPE}" target="_blank" rel="noopener noreferrer">Buy now — $50 per 100 rows</a> Card checkout via Stripe. Sold by Sipiteno Ltd, Larnaca, Cyprus. Up to 5 lists per order.</p>
+      <p><a href="${RL_STRIPE}" target="_blank" rel="noopener noreferrer">Buy now — $50 per 100 rows</a> Card checkout via Stripe. Sold by Sipiteno Ltd, Larnaca, Cyprus. Up to 5 lists per order.</p>${weeklyBlock}
       <p>Email <a href="${RL_MAILTO}">sales@sipiteno.com</a> with the niche and city. Subject: 10-row sample.</p>
       <p>I'll email this address about this order only. I will not add you to a mailing list.</p>`;
 }
 
 function buildResearchListBody() {
-  return `${buildResearchListFirstScreen('h1', 'https://sipiteno.com/research-list#sample-form')}
+  return `${buildResearchListFirstScreen('h1', 'https://sipiteno.com/research-list#sample-form', true)}
       <h2>Who it is for</h2>
       <ul>
         <li>Agencies and call centres booking appointments with US local-service businesses</li>
@@ -289,14 +307,17 @@ function buildResearchListBody() {
       <h2>The offer</h2>
       <ul>
         <li>100 rows, one niche, one city — $50 per 100 rows (up to 5 lists per order)</li>
+        <li>100 fresh rows every week, $150/mo, cancel anytime. Same format: one trade and one US city per batch, and you can change them each week.</li>
         <li>Free 10-row sample before you decide — $0</li>
         <li>Pay by PayPal or by card via Stripe</li>
       </ul>
       <p>Pay by PayPal, or by card via the Stripe link (prepaid checkout).</p>
+      ${weeklyCtaHtml()}
       <h2>Questions</h2>
       ${RL_FAQS.map(([q, a]) => `<h3>${q}</h3>\n      <p>${a}</p>`).join('\n      ')}
       <h2>Get 10 free rows first</h2>
       <p><a href="${RL_STRIPE}" target="_blank" rel="noopener noreferrer">Buy now — $50 per 100 rows</a> Card checkout via Stripe. Sold by Sipiteno Ltd, Larnaca, Cyprus. Up to 5 lists per order.</p>
+      ${weeklyCtaHtml()}
       <p>Email <a href="${RL_MAILTO}">sales@sipiteno.com</a> with the niche and city. Subject: 10-row sample.</p>
       <p>I'll email this address about this order only. I will not add you to a mailing list.</p>
       <p><a href="https://sipiteno.com/research-list/niches">Lists by niche and buyer: HVAC, plumbing, roofing, cleaning and more</a></p>
