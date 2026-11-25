@@ -68,3 +68,5 @@ export function stripeCheckoutUrl(base: string, content?: string): string {
 
 export const STRIPE_RESEARCH_LIST_LINK =
   "https://buy.stripe.com/28EfZggVt04U7kq3jG0x21e";
+export const STRIPE_RESEARCH_LIST_WEEKLY_LINK =
+  "https://buy.stripe.com/6oU8wObB9aJydIO07u0x21f";
