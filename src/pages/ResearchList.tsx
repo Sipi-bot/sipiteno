@@ -7,7 +7,7 @@ import SEOHead from "@/components/SEOHead";
 import SampleRequestForm from "@/components/SampleRequestForm";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
-import { STRIPE_RESEARCH_LIST_LINK, stripeCheckoutUrl } from "@/lib/utm";
+import { STRIPE_RESEARCH_LIST_LINK, STRIPE_RESEARCH_LIST_WEEKLY_LINK, stripeCheckoutUrl } from "@/lib/utm";
 
 /**
  * /research-list — squeeze + order page for the $50 list.
@@ -48,13 +48,22 @@ const offerSchema = {
   url: PAGE_URL,
   provider: { "@type": "Organization", name: "Sipiteno", url: "https://sipiteno.com/" },
   areaServed: { "@type": "Country", name: "United States" },
-  offers: {
-    "@type": "Offer",
-    name: "Research list - 100 rows",
-    price: "50",
-    priceCurrency: "USD",
-    url: STRIPE_RESEARCH_LIST_LINK,
-  },
+  offers: [
+    {
+      "@type": "Offer",
+      name: "Research list - 100 rows",
+      price: "50",
+      priceCurrency: "USD",
+      url: STRIPE_RESEARCH_LIST_LINK,
+    },
+    {
+      "@type": "Offer",
+      name: "Research list - weekly refresh",
+      price: "150",
+      priceCurrency: "USD",
+      url: STRIPE_RESEARCH_LIST_WEEKLY_LINK,
+    },
+  ],
 };
 
 const faqSchema = {
@@ -69,13 +78,37 @@ const faqSchema = {
 
 const ResearchList = () => {
   const [stripeHref, setStripeHref] = useState(STRIPE_RESEARCH_LIST_LINK);
+  const [weeklyHref, setWeeklyHref] = useState(STRIPE_RESEARCH_LIST_WEEKLY_LINK);
 
   useEffect(() => {
     setStripeHref(stripeCheckoutUrl(STRIPE_RESEARCH_LIST_LINK, "research_list_buy"));
+    setWeeklyHref(stripeCheckoutUrl(STRIPE_RESEARCH_LIST_WEEKLY_LINK, "research_list_weekly"));
   }, []);
 
-  const stripeButton = (position: string) => (
+  const weeklyButton = (position: string) => (
     <div className="flex flex-col sm:flex-row gap-3 items-center">
+      <Button asChild size="lg">
+        <a
+          href={weeklyHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => trackEvent("cta_clicked", { cta_id: "subscribe_weekly_150", position })}
+        >
+          Subscribe — $150/mo
+          <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+        </a>
+      </Button>
+      <div className="text-muted-foreground text-xs text-center sm:text-left">
+        <p>100 fresh rows every week, $150/mo, cancel anytime.</p>
+        <p>Same format as the $50 list: one trade and one US city per batch.</p>
+        <p>You can change them each week.</p>
+      </div>
+    </div>
+  );
+
+  const stripeButton = (position: string) => (
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+      <div className="flex flex-col sm:flex-row gap-3 items-center">
       <Button asChild variant="outline" size="lg">
         <a
           href={stripeHref}
@@ -92,6 +125,8 @@ const ResearchList = () => {
         <p>Sold by Sipiteno Ltd, Larnaca, Cyprus.</p>
         <p>Up to 5 lists per order.</p>
       </div>
+      </div>
+      {weeklyButton(position)}
     </div>
   );
 
@@ -213,6 +248,7 @@ const ResearchList = () => {
             <h2 className="text-2xl md:text-3xl font-bold mb-4">The offer</h2>
             <ul className="space-y-2 mb-6">
               <li>100 rows, one niche, one city — $50 per 100 rows (up to 5 lists per order)</li>
+              <li>100 fresh rows every week, $150/mo, cancel anytime. Same format: one trade and one US city per batch, and you can change them each week.</li>
               <li>Free 10-row sample before you decide — $0</li>
               <li>Pay by PayPal or by card via Stripe</li>
             </ul>
