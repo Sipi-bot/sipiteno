@@ -1,0 +1,7697 @@
+{
+ "source": "US Census Bureau, County Business Patterns 2023 (released 2025; files cbp23msa/cbp23co/cbp23us, Last-Modified 26 Jun 2025); metro definitions OMB July 2023 (list1_2023.xlsx)",
+ "source_urls": [
+  "https://www2.census.gov/programs-surveys/cbp/datasets/2023/",
+  "https://www.census.gov/programs-surveys/cbp.html"
+ ],
+ "fetched": "2026-11-25 Europe/Athens",
+ "trades": {
+  "hvac": {
+   "naics": "238220",
+   "census_label": "Plumbing, heating, and air-conditioning contractors",
+   "plain": "HVAC"
+  },
+  "plumbing": {
+   "naics": "238220",
+   "census_label": "Plumbing, heating, and air-conditioning contractors",
+   "plain": "plumbing"
+  },
+  "roofing": {
+   "naics": "238160",
+   "census_label": "Roofing contractors",
+   "plain": "roofing"
+  },
+  "electrical": {
+   "naics": "238210",
+   "census_label": "Electrical contractors and other wiring installation contractors",
+   "plain": "electrical"
+  },
+  "painting": {
+   "naics": "238320",
+   "census_label": "Painting and wall covering contractors",
+   "plain": "painting"
+  },
+  "landscaping": {
+   "naics": "561730",
+   "census_label": "Landscaping services",
+   "plain": "landscaping"
+  },
+  "cleaning": {
+   "naics": "561720",
+   "census_label": "Janitorial services",
+   "plain": "cleaning"
+  },
+  "pest-control": {
+   "naics": "561710",
+   "census_label": "Exterminating and pest control services",
+   "plain": "pest control"
+  }
+ },
+ "us": {
+  "238160": {
+   "est": 25519,
+   "emp": 215242,
+   "payroll_k": 15185724
+  },
+  "238210": {
+   "est": 83342,
+   "emp": 1015983,
+   "payroll_k": 77768461
+  },
+  "238220": {
+   "est": 111207,
+   "emp": 1214761,
+   "payroll_k": 89519407
+  },
+  "238320": {
+   "est": 38280,
+   "emp": 208201,
+   "payroll_k": 11485346
+  },
+  "561710": {
+   "est": 16535,
+   "emp": 139150,
+   "payroll_k": 7439859
+  },
+  "561720": {
+   "est": 67799,
+   "emp": 1088193,
+   "payroll_k": 32742664
+  },
+  "561730": {
+   "est": 117969,
+   "emp": 802899,
+   "payroll_k": 41177464
+  }
+ },
+ "pages": [
+  {
+   "slug": "hvac",
+   "area": "houston-tx",
+   "kind": "msa",
+   "area_code": "26420",
+   "area_name": "Houston-Pasadena-The Woodlands, TX",
+   "naics": "238220",
+   "est": 1909,
+   "lt5": 1091,
+   "e5_9": 358,
+   "e10_19": 217,
+   "e20_49": 152,
+   "e50p": 91,
+   "emp": 25783,
+   "emp_flag": "G",
+   "payroll_k": 1905814,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Harris County, Texas",
+     "fips": "48201",
+     "est": 1187,
+     "lt5": 639,
+     "emp": 19695,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Montgomery County, Texas",
+     "fips": "48339",
+     "est": 254,
+     "lt5": 163,
+     "emp": 1748,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fort Bend County, Texas",
+     "fips": "48157",
+     "est": 193,
+     "lt5": 130,
+     "emp": 1810,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Brazoria County, Texas",
+     "fips": "48039",
+     "est": 115,
+     "lt5": 66,
+     "emp": 1275,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Galveston County, Texas",
+     "fips": "48167",
+     "est": 82,
+     "lt5": 40,
+     "emp": 779,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Waller County, Texas",
+     "fips": "48473",
+     "est": 31,
+     "lt5": 20,
+     "emp": 221,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Liberty County, Texas",
+     "fips": "48291",
+     "est": 27,
+     "lt5": 20,
+     "emp": 144,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Austin County, Texas",
+     "fips": "48015",
+     "est": 7,
+     "lt5": 5,
+     "emp": 41,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Chambers County, Texas",
+     "fips": "48071",
+     "est": 7,
+     "lt5": 5,
+     "emp": 30,
+     "emp_flag": "J"
+    },
+    {
+     "county": "San Jacinto County, Texas",
+     "fips": "48407",
+     "est": 6,
+     "lt5": 3,
+     "emp": 40,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "plumbing",
+   "area": "houston-tx",
+   "kind": "msa",
+   "area_code": "26420",
+   "area_name": "Houston-Pasadena-The Woodlands, TX",
+   "naics": "238220",
+   "est": 1909,
+   "lt5": 1091,
+   "e5_9": 358,
+   "e10_19": 217,
+   "e20_49": 152,
+   "e50p": 91,
+   "emp": 25783,
+   "emp_flag": "G",
+   "payroll_k": 1905814,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Harris County, Texas",
+     "fips": "48201",
+     "est": 1187,
+     "lt5": 639,
+     "emp": 19695,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Montgomery County, Texas",
+     "fips": "48339",
+     "est": 254,
+     "lt5": 163,
+     "emp": 1748,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fort Bend County, Texas",
+     "fips": "48157",
+     "est": 193,
+     "lt5": 130,
+     "emp": 1810,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Brazoria County, Texas",
+     "fips": "48039",
+     "est": 115,
+     "lt5": 66,
+     "emp": 1275,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Galveston County, Texas",
+     "fips": "48167",
+     "est": 82,
+     "lt5": 40,
+     "emp": 779,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Waller County, Texas",
+     "fips": "48473",
+     "est": 31,
+     "lt5": 20,
+     "emp": 221,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Liberty County, Texas",
+     "fips": "48291",
+     "est": 27,
+     "lt5": 20,
+     "emp": 144,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Austin County, Texas",
+     "fips": "48015",
+     "est": 7,
+     "lt5": 5,
+     "emp": 41,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Chambers County, Texas",
+     "fips": "48071",
+     "est": 7,
+     "lt5": 5,
+     "emp": 30,
+     "emp_flag": "J"
+    },
+    {
+     "county": "San Jacinto County, Texas",
+     "fips": "48407",
+     "est": 6,
+     "lt5": 3,
+     "emp": 40,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "roofing",
+   "area": "houston-tx",
+   "kind": "msa",
+   "area_code": "26420",
+   "area_name": "Houston-Pasadena-The Woodlands, TX",
+   "naics": "238160",
+   "est": 483,
+   "lt5": 340,
+   "e5_9": 70,
+   "e10_19": 32,
+   "e20_49": 27,
+   "e50p": 14,
+   "emp": 3523,
+   "emp_flag": "G",
+   "payroll_k": 274946,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Harris County, Texas",
+     "fips": "48201",
+     "est": 301,
+     "lt5": 199,
+     "emp": 2649,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fort Bend County, Texas",
+     "fips": "48157",
+     "est": 62,
+     "lt5": 52,
+     "emp": 182,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Montgomery County, Texas",
+     "fips": "48339",
+     "est": 59,
+     "lt5": 44,
+     "emp": 292,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Galveston County, Texas",
+     "fips": "48167",
+     "est": 21,
+     "lt5": 15,
+     "emp": 229,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Brazoria County, Texas",
+     "fips": "48039",
+     "est": 19,
+     "lt5": 15,
+     "emp": 70,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Waller County, Texas",
+     "fips": "48473",
+     "est": 8,
+     "lt5": 6,
+     "emp": 35,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Austin County, Texas",
+     "fips": "48015",
+     "est": 5,
+     "lt5": 4,
+     "emp": 13,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Liberty County, Texas",
+     "fips": "48291",
+     "est": 5,
+     "lt5": 4,
+     "emp": 33,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Chambers County, Texas",
+     "fips": "48071",
+     "est": 3,
+     "lt5": 0,
+     "emp": 20,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "electrical",
+   "area": "houston-tx",
+   "kind": "msa",
+   "area_code": "26420",
+   "area_name": "Houston-Pasadena-The Woodlands, TX",
+   "naics": "238210",
+   "est": 1310,
+   "lt5": 698,
+   "e5_9": 217,
+   "e10_19": 166,
+   "e20_49": 118,
+   "e50p": 111,
+   "emp": 26747,
+   "emp_flag": "G",
+   "payroll_k": 2117523,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Harris County, Texas",
+     "fips": "48201",
+     "est": 833,
+     "lt5": 422,
+     "emp": 18093,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Montgomery County, Texas",
+     "fips": "48339",
+     "est": 167,
+     "lt5": 95,
+     "emp": 1406,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fort Bend County, Texas",
+     "fips": "48157",
+     "est": 106,
+     "lt5": 65,
+     "emp": 3950,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Brazoria County, Texas",
+     "fips": "48039",
+     "est": 74,
+     "lt5": 42,
+     "emp": 584,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Galveston County, Texas",
+     "fips": "48167",
+     "est": 63,
+     "lt5": 33,
+     "emp": 1885,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Waller County, Texas",
+     "fips": "48473",
+     "est": 26,
+     "lt5": 16,
+     "emp": 323,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Liberty County, Texas",
+     "fips": "48291",
+     "est": 20,
+     "lt5": 12,
+     "emp": 353,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Austin County, Texas",
+     "fips": "48015",
+     "est": 10,
+     "lt5": 8,
+     "emp": 37,
+     "emp_flag": "H"
+    },
+    {
+     "county": "San Jacinto County, Texas",
+     "fips": "48407",
+     "est": 7,
+     "lt5": 3,
+     "emp": 67,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Chambers County, Texas",
+     "fips": "48071",
+     "est": 4,
+     "lt5": 0,
+     "emp": 49,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "painting",
+   "area": "houston-tx",
+   "kind": "msa",
+   "area_code": "26420",
+   "area_name": "Houston-Pasadena-The Woodlands, TX",
+   "naics": "238320",
+   "est": 283,
+   "lt5": 175,
+   "e5_9": 47,
+   "e10_19": 20,
+   "e20_49": 26,
+   "e50p": 15,
+   "emp": 7101,
+   "emp_flag": "G",
+   "payroll_k": 428810,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Harris County, Texas",
+     "fips": "48201",
+     "est": 193,
+     "lt5": 110,
+     "emp": 6150,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Montgomery County, Texas",
+     "fips": "48339",
+     "est": 28,
+     "lt5": 20,
+     "emp": 111,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Fort Bend County, Texas",
+     "fips": "48157",
+     "est": 27,
+     "lt5": 23,
+     "emp": 88,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Galveston County, Texas",
+     "fips": "48167",
+     "est": 15,
+     "lt5": 11,
+     "emp": 65,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Brazoria County, Texas",
+     "fips": "48039",
+     "est": 9,
+     "lt5": 4,
+     "emp": 625,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Austin County, Texas",
+     "fips": "48015",
+     "est": 5,
+     "lt5": 3,
+     "emp": 38,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Chambers County, Texas",
+     "fips": "48071",
+     "est": 3,
+     "lt5": 0,
+     "emp": 20,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "landscaping",
+   "area": "houston-tx",
+   "kind": "msa",
+   "area_code": "26420",
+   "area_name": "Houston-Pasadena-The Woodlands, TX",
+   "naics": "561730",
+   "est": 1077,
+   "lt5": 599,
+   "e5_9": 167,
+   "e10_19": 122,
+   "e20_49": 118,
+   "e50p": 71,
+   "emp": 16833,
+   "emp_flag": "G",
+   "payroll_k": 876676,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Harris County, Texas",
+     "fips": "48201",
+     "est": 677,
+     "lt5": 356,
+     "emp": 13190,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Montgomery County, Texas",
+     "fips": "48339",
+     "est": 141,
+     "lt5": 79,
+     "emp": 1170,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fort Bend County, Texas",
+     "fips": "48157",
+     "est": 111,
+     "lt5": 68,
+     "emp": 1314,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Galveston County, Texas",
+     "fips": "48167",
+     "est": 59,
+     "lt5": 40,
+     "emp": 513,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Brazoria County, Texas",
+     "fips": "48039",
+     "est": 44,
+     "lt5": 31,
+     "emp": 260,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Waller County, Texas",
+     "fips": "48473",
+     "est": 19,
+     "lt5": 8,
+     "emp": 193,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Austin County, Texas",
+     "fips": "48015",
+     "est": 10,
+     "lt5": 7,
+     "emp": 30,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Chambers County, Texas",
+     "fips": "48071",
+     "est": 8,
+     "lt5": 4,
+     "emp": 116,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Liberty County, Texas",
+     "fips": "48291",
+     "est": 7,
+     "lt5": 5,
+     "emp": 47,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "cleaning",
+   "area": "houston-tx",
+   "kind": "msa",
+   "area_code": "26420",
+   "area_name": "Houston-Pasadena-The Woodlands, TX",
+   "naics": "561720",
+   "est": 860,
+   "lt5": 489,
+   "e5_9": 124,
+   "e10_19": 83,
+   "e20_49": 97,
+   "e50p": 67,
+   "emp": 27365,
+   "emp_flag": "G",
+   "payroll_k": 740556,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Harris County, Texas",
+     "fips": "48201",
+     "est": 580,
+     "lt5": 326,
+     "emp": 22491,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fort Bend County, Texas",
+     "fips": "48157",
+     "est": 98,
+     "lt5": 56,
+     "emp": 2618,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Montgomery County, Texas",
+     "fips": "48339",
+     "est": 77,
+     "lt5": 49,
+     "emp": 644,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Galveston County, Texas",
+     "fips": "48167",
+     "est": 50,
+     "lt5": 30,
+     "emp": 622,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Brazoria County, Texas",
+     "fips": "48039",
+     "est": 32,
+     "lt5": 18,
+     "emp": 667,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Waller County, Texas",
+     "fips": "48473",
+     "est": 11,
+     "lt5": 5,
+     "emp": 228,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Chambers County, Texas",
+     "fips": "48071",
+     "est": 4,
+     "lt5": 0,
+     "emp": 60,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Liberty County, Texas",
+     "fips": "48291",
+     "est": 4,
+     "lt5": 4,
+     "emp": 8,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Austin County, Texas",
+     "fips": "48015",
+     "est": 3,
+     "lt5": 0,
+     "emp": 26,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "pest-control",
+   "area": "houston-tx",
+   "kind": "msa",
+   "area_code": "26420",
+   "area_name": "Houston-Pasadena-The Woodlands, TX",
+   "naics": "561710",
+   "est": 319,
+   "lt5": 177,
+   "e5_9": 58,
+   "e10_19": 47,
+   "e20_49": 32,
+   "e50p": 5,
+   "emp": 2883,
+   "emp_flag": "G",
+   "payroll_k": 153111,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Harris County, Texas",
+     "fips": "48201",
+     "est": 174,
+     "lt5": 88,
+     "emp": 2020,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fort Bend County, Texas",
+     "fips": "48157",
+     "est": 51,
+     "lt5": 35,
+     "emp": 279,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Montgomery County, Texas",
+     "fips": "48339",
+     "est": 42,
+     "lt5": 26,
+     "emp": 253,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Galveston County, Texas",
+     "fips": "48167",
+     "est": 20,
+     "lt5": 11,
+     "emp": 102,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Brazoria County, Texas",
+     "fips": "48039",
+     "est": 17,
+     "lt5": 7,
+     "emp": 171,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Waller County, Texas",
+     "fips": "48473",
+     "est": 6,
+     "lt5": 3,
+     "emp": 30,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Austin County, Texas",
+     "fips": "48015",
+     "est": 3,
+     "lt5": 0,
+     "emp": 14,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Liberty County, Texas",
+     "fips": "48291",
+     "est": 3,
+     "lt5": 0,
+     "emp": 9,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "hvac",
+   "area": "dallas-tx",
+   "kind": "msa",
+   "area_code": "19100",
+   "area_name": "Dallas-Fort Worth-Arlington, TX",
+   "naics": "238220",
+   "est": 2412,
+   "lt5": 1330,
+   "e5_9": 467,
+   "e10_19": 291,
+   "e20_49": 194,
+   "e50p": 130,
+   "emp": 31980,
+   "emp_flag": "G",
+   "payroll_k": 2417736,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Dallas County, Texas",
+     "fips": "48113",
+     "est": 727,
+     "lt5": 386,
+     "emp": 13292,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Tarrant County, Texas",
+     "fips": "48439",
+     "est": 631,
+     "lt5": 331,
+     "emp": 9078,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Collin County, Texas",
+     "fips": "48085",
+     "est": 264,
+     "lt5": 151,
+     "emp": 2939,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Denton County, Texas",
+     "fips": "48121",
+     "est": 234,
+     "lt5": 142,
+     "emp": 2371,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ellis County, Texas",
+     "fips": "48139",
+     "est": 112,
+     "lt5": 67,
+     "emp": 942,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kaufman County, Texas",
+     "fips": "48257",
+     "est": 89,
+     "lt5": 54,
+     "emp": 670,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Johnson County, Texas",
+     "fips": "48251",
+     "est": 88,
+     "lt5": 44,
+     "emp": 702,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Parker County, Texas",
+     "fips": "48367",
+     "est": 86,
+     "lt5": 49,
+     "emp": 649,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hunt County, Texas",
+     "fips": "48231",
+     "est": 68,
+     "lt5": 37,
+     "emp": 415,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockwall County, Texas",
+     "fips": "48397",
+     "est": 68,
+     "lt5": 45,
+     "emp": 672,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Wise County, Texas",
+     "fips": "48497",
+     "est": 45,
+     "lt5": 24,
+     "emp": 250,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "plumbing",
+   "area": "dallas-tx",
+   "kind": "msa",
+   "area_code": "19100",
+   "area_name": "Dallas-Fort Worth-Arlington, TX",
+   "naics": "238220",
+   "est": 2412,
+   "lt5": 1330,
+   "e5_9": 467,
+   "e10_19": 291,
+   "e20_49": 194,
+   "e50p": 130,
+   "emp": 31980,
+   "emp_flag": "G",
+   "payroll_k": 2417736,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Dallas County, Texas",
+     "fips": "48113",
+     "est": 727,
+     "lt5": 386,
+     "emp": 13292,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Tarrant County, Texas",
+     "fips": "48439",
+     "est": 631,
+     "lt5": 331,
+     "emp": 9078,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Collin County, Texas",
+     "fips": "48085",
+     "est": 264,
+     "lt5": 151,
+     "emp": 2939,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Denton County, Texas",
+     "fips": "48121",
+     "est": 234,
+     "lt5": 142,
+     "emp": 2371,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ellis County, Texas",
+     "fips": "48139",
+     "est": 112,
+     "lt5": 67,
+     "emp": 942,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kaufman County, Texas",
+     "fips": "48257",
+     "est": 89,
+     "lt5": 54,
+     "emp": 670,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Johnson County, Texas",
+     "fips": "48251",
+     "est": 88,
+     "lt5": 44,
+     "emp": 702,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Parker County, Texas",
+     "fips": "48367",
+     "est": 86,
+     "lt5": 49,
+     "emp": 649,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hunt County, Texas",
+     "fips": "48231",
+     "est": 68,
+     "lt5": 37,
+     "emp": 415,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockwall County, Texas",
+     "fips": "48397",
+     "est": 68,
+     "lt5": 45,
+     "emp": 672,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Wise County, Texas",
+     "fips": "48497",
+     "est": 45,
+     "lt5": 24,
+     "emp": 250,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "roofing",
+   "area": "dallas-tx",
+   "kind": "msa",
+   "area_code": "19100",
+   "area_name": "Dallas-Fort Worth-Arlington, TX",
+   "naics": "238160",
+   "est": 907,
+   "lt5": 717,
+   "e5_9": 94,
+   "e10_19": 46,
+   "e20_49": 21,
+   "e50p": 29,
+   "emp": 6053,
+   "emp_flag": "G",
+   "payroll_k": 457567,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Tarrant County, Texas",
+     "fips": "48439",
+     "est": 261,
+     "lt5": 199,
+     "emp": 1881,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Dallas County, Texas",
+     "fips": "48113",
+     "est": 243,
+     "lt5": 176,
+     "emp": 2760,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Collin County, Texas",
+     "fips": "48085",
+     "est": 133,
+     "lt5": 110,
+     "emp": 744,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Denton County, Texas",
+     "fips": "48121",
+     "est": 100,
+     "lt5": 91,
+     "emp": 189,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Johnson County, Texas",
+     "fips": "48251",
+     "est": 47,
+     "lt5": 38,
+     "emp": 141,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ellis County, Texas",
+     "fips": "48139",
+     "est": 46,
+     "lt5": 39,
+     "emp": 100,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Parker County, Texas",
+     "fips": "48367",
+     "est": 22,
+     "lt5": 18,
+     "emp": 92,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockwall County, Texas",
+     "fips": "48397",
+     "est": 21,
+     "lt5": 20,
+     "emp": 25,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Kaufman County, Texas",
+     "fips": "48257",
+     "est": 14,
+     "lt5": 11,
+     "emp": 58,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Hunt County, Texas",
+     "fips": "48231",
+     "est": 11,
+     "lt5": 8,
+     "emp": 25,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Wise County, Texas",
+     "fips": "48497",
+     "est": 9,
+     "lt5": 7,
+     "emp": 38,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "electrical",
+   "area": "dallas-tx",
+   "kind": "msa",
+   "area_code": "19100",
+   "area_name": "Dallas-Fort Worth-Arlington, TX",
+   "naics": "238210",
+   "est": 1634,
+   "lt5": 858,
+   "e5_9": 312,
+   "e10_19": 206,
+   "e20_49": 148,
+   "e50p": 110,
+   "emp": 28980,
+   "emp_flag": "G",
+   "payroll_k": 2148708,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Dallas County, Texas",
+     "fips": "48113",
+     "est": 553,
+     "lt5": 258,
+     "emp": 15980,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Tarrant County, Texas",
+     "fips": "48439",
+     "est": 409,
+     "lt5": 203,
+     "emp": 6835,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Collin County, Texas",
+     "fips": "48085",
+     "est": 205,
+     "lt5": 126,
+     "emp": 1894,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Denton County, Texas",
+     "fips": "48121",
+     "est": 151,
+     "lt5": 84,
+     "emp": 1332,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Johnson County, Texas",
+     "fips": "48251",
+     "est": 70,
+     "lt5": 44,
+     "emp": 599,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Parker County, Texas",
+     "fips": "48367",
+     "est": 63,
+     "lt5": 42,
+     "emp": 782,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ellis County, Texas",
+     "fips": "48139",
+     "est": 57,
+     "lt5": 31,
+     "emp": 419,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kaufman County, Texas",
+     "fips": "48257",
+     "est": 40,
+     "lt5": 24,
+     "emp": 589,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockwall County, Texas",
+     "fips": "48397",
+     "est": 38,
+     "lt5": 18,
+     "emp": 322,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hunt County, Texas",
+     "fips": "48231",
+     "est": 25,
+     "lt5": 14,
+     "emp": 119,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Wise County, Texas",
+     "fips": "48497",
+     "est": 23,
+     "lt5": 14,
+     "emp": 109,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "painting",
+   "area": "dallas-tx",
+   "kind": "msa",
+   "area_code": "19100",
+   "area_name": "Dallas-Fort Worth-Arlington, TX",
+   "naics": "238320",
+   "est": 478,
+   "lt5": 345,
+   "e5_9": 54,
+   "e10_19": 35,
+   "e20_49": 29,
+   "e50p": 15,
+   "emp": 3875,
+   "emp_flag": "G",
+   "payroll_k": 233942,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Dallas County, Texas",
+     "fips": "48113",
+     "est": 185,
+     "lt5": 125,
+     "emp": 2365,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Tarrant County, Texas",
+     "fips": "48439",
+     "est": 120,
+     "lt5": 83,
+     "emp": 799,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Denton County, Texas",
+     "fips": "48121",
+     "est": 58,
+     "lt5": 50,
+     "emp": 195,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Collin County, Texas",
+     "fips": "48085",
+     "est": 53,
+     "lt5": 42,
+     "emp": 231,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Johnson County, Texas",
+     "fips": "48251",
+     "est": 16,
+     "lt5": 12,
+     "emp": 85,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kaufman County, Texas",
+     "fips": "48257",
+     "est": 14,
+     "lt5": 8,
+     "emp": 76,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Rockwall County, Texas",
+     "fips": "48397",
+     "est": 10,
+     "lt5": 7,
+     "emp": 29,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Parker County, Texas",
+     "fips": "48367",
+     "est": 8,
+     "lt5": 5,
+     "emp": 68,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ellis County, Texas",
+     "fips": "48139",
+     "est": 5,
+     "lt5": 4,
+     "emp": 16,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Hunt County, Texas",
+     "fips": "48231",
+     "est": 5,
+     "lt5": 5,
+     "emp": 9,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Wise County, Texas",
+     "fips": "48497",
+     "est": 4,
+     "lt5": 4,
+     "emp": 2,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "landscaping",
+   "area": "dallas-tx",
+   "kind": "msa",
+   "area_code": "19100",
+   "area_name": "Dallas-Fort Worth-Arlington, TX",
+   "naics": "561730",
+   "est": 1642,
+   "lt5": 929,
+   "e5_9": 266,
+   "e10_19": 191,
+   "e20_49": 170,
+   "e50p": 86,
+   "emp": 21974,
+   "emp_flag": "G",
+   "payroll_k": 1079306,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Dallas County, Texas",
+     "fips": "48113",
+     "est": 497,
+     "lt5": 260,
+     "emp": 10043,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Tarrant County, Texas",
+     "fips": "48439",
+     "est": 404,
+     "lt5": 226,
+     "emp": 4826,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Collin County, Texas",
+     "fips": "48085",
+     "est": 257,
+     "lt5": 142,
+     "emp": 2989,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Denton County, Texas",
+     "fips": "48121",
+     "est": 232,
+     "lt5": 137,
+     "emp": 2564,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ellis County, Texas",
+     "fips": "48139",
+     "est": 55,
+     "lt5": 35,
+     "emp": 409,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Parker County, Texas",
+     "fips": "48367",
+     "est": 53,
+     "lt5": 40,
+     "emp": 228,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Johnson County, Texas",
+     "fips": "48251",
+     "est": 41,
+     "lt5": 23,
+     "emp": 264,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockwall County, Texas",
+     "fips": "48397",
+     "est": 35,
+     "lt5": 21,
+     "emp": 254,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Kaufman County, Texas",
+     "fips": "48257",
+     "est": 31,
+     "lt5": 24,
+     "emp": 124,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hunt County, Texas",
+     "fips": "48231",
+     "est": 25,
+     "lt5": 16,
+     "emp": 159,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Wise County, Texas",
+     "fips": "48497",
+     "est": 12,
+     "lt5": 5,
+     "emp": 114,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "cleaning",
+   "area": "dallas-tx",
+   "kind": "msa",
+   "area_code": "19100",
+   "area_name": "Dallas-Fort Worth-Arlington, TX",
+   "naics": "561720",
+   "est": 1133,
+   "lt5": 636,
+   "e5_9": 190,
+   "e10_19": 136,
+   "e20_49": 96,
+   "e50p": 75,
+   "emp": 20114,
+   "emp_flag": "G",
+   "payroll_k": 612356,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Dallas County, Texas",
+     "fips": "48113",
+     "est": 418,
+     "lt5": 205,
+     "emp": 11703,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Tarrant County, Texas",
+     "fips": "48439",
+     "est": 274,
+     "lt5": 164,
+     "emp": 3070,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Denton County, Texas",
+     "fips": "48121",
+     "est": 172,
+     "lt5": 100,
+     "emp": 1480,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Collin County, Texas",
+     "fips": "48085",
+     "est": 159,
+     "lt5": 96,
+     "emp": 2950,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kaufman County, Texas",
+     "fips": "48257",
+     "est": 27,
+     "lt5": 16,
+     "emp": 157,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Rockwall County, Texas",
+     "fips": "48397",
+     "est": 22,
+     "lt5": 15,
+     "emp": 310,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Johnson County, Texas",
+     "fips": "48251",
+     "est": 17,
+     "lt5": 11,
+     "emp": 89,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Parker County, Texas",
+     "fips": "48367",
+     "est": 15,
+     "lt5": 8,
+     "emp": 157,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Ellis County, Texas",
+     "fips": "48139",
+     "est": 12,
+     "lt5": 9,
+     "emp": 58,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hunt County, Texas",
+     "fips": "48231",
+     "est": 12,
+     "lt5": 8,
+     "emp": 125,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Wise County, Texas",
+     "fips": "48497",
+     "est": 5,
+     "lt5": 4,
+     "emp": 15,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "pest-control",
+   "area": "dallas-tx",
+   "kind": "msa",
+   "area_code": "19100",
+   "area_name": "Dallas-Fort Worth-Arlington, TX",
+   "naics": "561710",
+   "est": 398,
+   "lt5": 228,
+   "e5_9": 63,
+   "e10_19": 59,
+   "e20_49": 34,
+   "e50p": 14,
+   "emp": 3968,
+   "emp_flag": "G",
+   "payroll_k": 207122,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Dallas County, Texas",
+     "fips": "48113",
+     "est": 113,
+     "lt5": 58,
+     "emp": 1462,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Tarrant County, Texas",
+     "fips": "48439",
+     "est": 107,
+     "lt5": 57,
+     "emp": 1137,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Collin County, Texas",
+     "fips": "48085",
+     "est": 72,
+     "lt5": 41,
+     "emp": 507,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Denton County, Texas",
+     "fips": "48121",
+     "est": 55,
+     "lt5": 33,
+     "emp": 609,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ellis County, Texas",
+     "fips": "48139",
+     "est": 11,
+     "lt5": 9,
+     "emp": 31,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Johnson County, Texas",
+     "fips": "48251",
+     "est": 10,
+     "lt5": 7,
+     "emp": 92,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Parker County, Texas",
+     "fips": "48367",
+     "est": 10,
+     "lt5": 6,
+     "emp": 46,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kaufman County, Texas",
+     "fips": "48257",
+     "est": 8,
+     "lt5": 8,
+     "emp": 12,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Rockwall County, Texas",
+     "fips": "48397",
+     "est": 6,
+     "lt5": 5,
+     "emp": 48,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Hunt County, Texas",
+     "fips": "48231",
+     "est": 4,
+     "lt5": 3,
+     "emp": 10,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "hvac",
+   "area": "phoenix-az",
+   "kind": "msa",
+   "area_code": "38060",
+   "area_name": "Phoenix-Mesa-Chandler, AZ",
+   "naics": "238220",
+   "est": 1737,
+   "lt5": 1024,
+   "e5_9": 295,
+   "e10_19": 188,
+   "e20_49": 136,
+   "e50p": 94,
+   "emp": 24735,
+   "emp_flag": "G",
+   "payroll_k": 1845575,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Maricopa County, Arizona",
+     "fips": "04013",
+     "est": 1604,
+     "lt5": 920,
+     "emp": 24236,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pinal County, Arizona",
+     "fips": "04021",
+     "est": 133,
+     "lt5": 104,
+     "emp": 499,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "plumbing",
+   "area": "phoenix-az",
+   "kind": "msa",
+   "area_code": "38060",
+   "area_name": "Phoenix-Mesa-Chandler, AZ",
+   "naics": "238220",
+   "est": 1737,
+   "lt5": 1024,
+   "e5_9": 295,
+   "e10_19": 188,
+   "e20_49": 136,
+   "e50p": 94,
+   "emp": 24735,
+   "emp_flag": "G",
+   "payroll_k": 1845575,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Maricopa County, Arizona",
+     "fips": "04013",
+     "est": 1604,
+     "lt5": 920,
+     "emp": 24236,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pinal County, Arizona",
+     "fips": "04021",
+     "est": 133,
+     "lt5": 104,
+     "emp": 499,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "roofing",
+   "area": "phoenix-az",
+   "kind": "msa",
+   "area_code": "38060",
+   "area_name": "Phoenix-Mesa-Chandler, AZ",
+   "naics": "238160",
+   "est": 336,
+   "lt5": 187,
+   "e5_9": 57,
+   "e10_19": 37,
+   "e20_49": 29,
+   "e50p": 26,
+   "emp": 5368,
+   "emp_flag": "G",
+   "payroll_k": 350387,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Maricopa County, Arizona",
+     "fips": "04013",
+     "est": 318,
+     "lt5": 176,
+     "emp": 5278,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pinal County, Arizona",
+     "fips": "04021",
+     "est": 18,
+     "lt5": 11,
+     "emp": 90,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "electrical",
+   "area": "phoenix-az",
+   "kind": "msa",
+   "area_code": "38060",
+   "area_name": "Phoenix-Mesa-Chandler, AZ",
+   "naics": "238210",
+   "est": 1201,
+   "lt5": 650,
+   "e5_9": 219,
+   "e10_19": 138,
+   "e20_49": 101,
+   "e50p": 93,
+   "emp": 24524,
+   "emp_flag": "G",
+   "payroll_k": 1852290,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Maricopa County, Arizona",
+     "fips": "04013",
+     "est": 1135,
+     "lt5": 606,
+     "emp": 24165,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pinal County, Arizona",
+     "fips": "04021",
+     "est": 66,
+     "lt5": 44,
+     "emp": 359,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "painting",
+   "area": "phoenix-az",
+   "kind": "msa",
+   "area_code": "38060",
+   "area_name": "Phoenix-Mesa-Chandler, AZ",
+   "naics": "238320",
+   "est": 439,
+   "lt5": 292,
+   "e5_9": 73,
+   "e10_19": 42,
+   "e20_49": 18,
+   "e50p": 14,
+   "emp": 3622,
+   "emp_flag": "G",
+   "payroll_k": 209098,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Maricopa County, Arizona",
+     "fips": "04013",
+     "est": 419,
+     "lt5": 276,
+     "emp": 3547,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pinal County, Arizona",
+     "fips": "04021",
+     "est": 20,
+     "lt5": 16,
+     "emp": 75,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "landscaping",
+   "area": "phoenix-az",
+   "kind": "msa",
+   "area_code": "38060",
+   "area_name": "Phoenix-Mesa-Chandler, AZ",
+   "naics": "561730",
+   "est": 1224,
+   "lt5": 772,
+   "e5_9": 173,
+   "e10_19": 96,
+   "e20_49": 114,
+   "e50p": 69,
+   "emp": 15381,
+   "emp_flag": "G",
+   "payroll_k": 716075,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Maricopa County, Arizona",
+     "fips": "04013",
+     "est": 1148,
+     "lt5": 721,
+     "emp": 14947,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pinal County, Arizona",
+     "fips": "04021",
+     "est": 76,
+     "lt5": 51,
+     "emp": 434,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "cleaning",
+   "area": "phoenix-az",
+   "kind": "msa",
+   "area_code": "38060",
+   "area_name": "Phoenix-Mesa-Chandler, AZ",
+   "naics": "561720",
+   "est": 868,
+   "lt5": 543,
+   "e5_9": 112,
+   "e10_19": 90,
+   "e20_49": 60,
+   "e50p": 63,
+   "emp": 15793,
+   "emp_flag": "G",
+   "payroll_k": 503184,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Maricopa County, Arizona",
+     "fips": "04013",
+     "est": 828,
+     "lt5": 515,
+     "emp": 15588,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pinal County, Arizona",
+     "fips": "04021",
+     "est": 40,
+     "lt5": 28,
+     "emp": 205,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "pest-control",
+   "area": "phoenix-az",
+   "kind": "msa",
+   "area_code": "38060",
+   "area_name": "Phoenix-Mesa-Chandler, AZ",
+   "naics": "561710",
+   "est": 402,
+   "lt5": 242,
+   "e5_9": 75,
+   "e10_19": 44,
+   "e20_49": 29,
+   "e50p": 12,
+   "emp": 3354,
+   "emp_flag": "G",
+   "payroll_k": 162147,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Maricopa County, Arizona",
+     "fips": "04013",
+     "est": 369,
+     "lt5": 217,
+     "emp": 3245,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pinal County, Arizona",
+     "fips": "04021",
+     "est": 33,
+     "lt5": 25,
+     "emp": 109,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "hvac",
+   "area": "atlanta-ga",
+   "kind": "msa",
+   "area_code": "12060",
+   "area_name": "Atlanta-Sandy Springs-Roswell, GA",
+   "naics": "238220",
+   "est": 1821,
+   "lt5": 1130,
+   "e5_9": 295,
+   "e10_19": 196,
+   "e20_49": 135,
+   "e50p": 65,
+   "emp": 20477,
+   "emp_flag": "G",
+   "payroll_k": 1531707,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Gwinnett County, Georgia",
+     "fips": "13135",
+     "est": 367,
+     "lt5": 242,
+     "emp": 4528,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cobb County, Georgia",
+     "fips": "13067",
+     "est": 210,
+     "lt5": 117,
+     "emp": 4129,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cherokee County, Georgia",
+     "fips": "13057",
+     "est": 140,
+     "lt5": 97,
+     "emp": 744,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fulton County, Georgia",
+     "fips": "13121",
+     "est": 124,
+     "lt5": 72,
+     "emp": 1057,
+     "emp_flag": "H"
+    },
+    {
+     "county": "DeKalb County, Georgia",
+     "fips": "13089",
+     "est": 122,
+     "lt5": 73,
+     "emp": 2747,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Forsyth County, Georgia",
+     "fips": "13117",
+     "est": 81,
+     "lt5": 52,
+     "emp": 756,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Henry County, Georgia",
+     "fips": "13151",
+     "est": 78,
+     "lt5": 49,
+     "emp": 446,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Walton County, Georgia",
+     "fips": "13297",
+     "est": 76,
+     "lt5": 50,
+     "emp": 425,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Paulding County, Georgia",
+     "fips": "13223",
+     "est": 76,
+     "lt5": 46,
+     "emp": 648,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Newton County, Georgia",
+     "fips": "13217",
+     "est": 59,
+     "lt5": 41,
+     "emp": 409,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Fayette County, Georgia",
+     "fips": "13113",
+     "est": 56,
+     "lt5": 25,
+     "emp": 790,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bartow County, Georgia",
+     "fips": "13015",
+     "est": 52,
+     "lt5": 29,
+     "emp": 289,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Douglas County, Georgia",
+     "fips": "13097",
+     "est": 51,
+     "lt5": 22,
+     "emp": 833,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Carroll County, Georgia",
+     "fips": "13045",
+     "est": 46,
+     "lt5": 29,
+     "emp": 324,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Coweta County, Georgia",
+     "fips": "13077",
+     "est": 46,
+     "lt5": 33,
+     "emp": 211,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Barrow County, Georgia",
+     "fips": "13013",
+     "est": 41,
+     "lt5": 30,
+     "emp": 193,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Clayton County, Georgia",
+     "fips": "13063",
+     "est": 38,
+     "lt5": 21,
+     "emp": 506,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Rockdale County, Georgia",
+     "fips": "13247",
+     "est": 38,
+     "lt5": 18,
+     "emp": 862,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Spalding County, Georgia",
+     "fips": "13255",
+     "est": 25,
+     "lt5": 16,
+     "emp": 216,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pickens County, Georgia",
+     "fips": "13227",
+     "est": 19,
+     "lt5": 11,
+     "emp": 112,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morgan County, Georgia",
+     "fips": "13211",
+     "est": 14,
+     "lt5": 11,
+     "emp": 38,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Butts County, Georgia",
+     "fips": "13035",
+     "est": 13,
+     "lt5": 9,
+     "emp": 52,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Dawson County, Georgia",
+     "fips": "13085",
+     "est": 13,
+     "lt5": 10,
+     "emp": 52,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pike County, Georgia",
+     "fips": "13231",
+     "est": 9,
+     "lt5": 7,
+     "emp": 21,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Haralson County, Georgia",
+     "fips": "13143",
+     "est": 9,
+     "lt5": 5,
+     "emp": 35,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Lumpkin County, Georgia",
+     "fips": "13187",
+     "est": 8,
+     "lt5": 7,
+     "emp": 21,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Meriwether County, Georgia",
+     "fips": "13199",
+     "est": 5,
+     "lt5": 5,
+     "emp": 13,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Jasper County, Georgia",
+     "fips": "13159",
+     "est": 4,
+     "lt5": 0,
+     "emp": 19,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "plumbing",
+   "area": "atlanta-ga",
+   "kind": "msa",
+   "area_code": "12060",
+   "area_name": "Atlanta-Sandy Springs-Roswell, GA",
+   "naics": "238220",
+   "est": 1821,
+   "lt5": 1130,
+   "e5_9": 295,
+   "e10_19": 196,
+   "e20_49": 135,
+   "e50p": 65,
+   "emp": 20477,
+   "emp_flag": "G",
+   "payroll_k": 1531707,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Gwinnett County, Georgia",
+     "fips": "13135",
+     "est": 367,
+     "lt5": 242,
+     "emp": 4528,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cobb County, Georgia",
+     "fips": "13067",
+     "est": 210,
+     "lt5": 117,
+     "emp": 4129,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cherokee County, Georgia",
+     "fips": "13057",
+     "est": 140,
+     "lt5": 97,
+     "emp": 744,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fulton County, Georgia",
+     "fips": "13121",
+     "est": 124,
+     "lt5": 72,
+     "emp": 1057,
+     "emp_flag": "H"
+    },
+    {
+     "county": "DeKalb County, Georgia",
+     "fips": "13089",
+     "est": 122,
+     "lt5": 73,
+     "emp": 2747,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Forsyth County, Georgia",
+     "fips": "13117",
+     "est": 81,
+     "lt5": 52,
+     "emp": 756,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Henry County, Georgia",
+     "fips": "13151",
+     "est": 78,
+     "lt5": 49,
+     "emp": 446,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Walton County, Georgia",
+     "fips": "13297",
+     "est": 76,
+     "lt5": 50,
+     "emp": 425,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Paulding County, Georgia",
+     "fips": "13223",
+     "est": 76,
+     "lt5": 46,
+     "emp": 648,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Newton County, Georgia",
+     "fips": "13217",
+     "est": 59,
+     "lt5": 41,
+     "emp": 409,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Fayette County, Georgia",
+     "fips": "13113",
+     "est": 56,
+     "lt5": 25,
+     "emp": 790,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bartow County, Georgia",
+     "fips": "13015",
+     "est": 52,
+     "lt5": 29,
+     "emp": 289,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Douglas County, Georgia",
+     "fips": "13097",
+     "est": 51,
+     "lt5": 22,
+     "emp": 833,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Carroll County, Georgia",
+     "fips": "13045",
+     "est": 46,
+     "lt5": 29,
+     "emp": 324,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Coweta County, Georgia",
+     "fips": "13077",
+     "est": 46,
+     "lt5": 33,
+     "emp": 211,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Barrow County, Georgia",
+     "fips": "13013",
+     "est": 41,
+     "lt5": 30,
+     "emp": 193,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Clayton County, Georgia",
+     "fips": "13063",
+     "est": 38,
+     "lt5": 21,
+     "emp": 506,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Rockdale County, Georgia",
+     "fips": "13247",
+     "est": 38,
+     "lt5": 18,
+     "emp": 862,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Spalding County, Georgia",
+     "fips": "13255",
+     "est": 25,
+     "lt5": 16,
+     "emp": 216,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pickens County, Georgia",
+     "fips": "13227",
+     "est": 19,
+     "lt5": 11,
+     "emp": 112,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morgan County, Georgia",
+     "fips": "13211",
+     "est": 14,
+     "lt5": 11,
+     "emp": 38,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Butts County, Georgia",
+     "fips": "13035",
+     "est": 13,
+     "lt5": 9,
+     "emp": 52,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Dawson County, Georgia",
+     "fips": "13085",
+     "est": 13,
+     "lt5": 10,
+     "emp": 52,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pike County, Georgia",
+     "fips": "13231",
+     "est": 9,
+     "lt5": 7,
+     "emp": 21,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Haralson County, Georgia",
+     "fips": "13143",
+     "est": 9,
+     "lt5": 5,
+     "emp": 35,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Lumpkin County, Georgia",
+     "fips": "13187",
+     "est": 8,
+     "lt5": 7,
+     "emp": 21,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Meriwether County, Georgia",
+     "fips": "13199",
+     "est": 5,
+     "lt5": 5,
+     "emp": 13,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Jasper County, Georgia",
+     "fips": "13159",
+     "est": 4,
+     "lt5": 0,
+     "emp": 19,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "roofing",
+   "area": "atlanta-ga",
+   "kind": "msa",
+   "area_code": "12060",
+   "area_name": "Atlanta-Sandy Springs-Roswell, GA",
+   "naics": "238160",
+   "est": 565,
+   "lt5": 433,
+   "e5_9": 56,
+   "e10_19": 34,
+   "e20_49": 28,
+   "e50p": 14,
+   "emp": 3538,
+   "emp_flag": "G",
+   "payroll_k": 289822,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Gwinnett County, Georgia",
+     "fips": "13135",
+     "est": 153,
+     "lt5": 126,
+     "emp": 896,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fulton County, Georgia",
+     "fips": "13121",
+     "est": 71,
+     "lt5": 57,
+     "emp": 415,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cobb County, Georgia",
+     "fips": "13067",
+     "est": 66,
+     "lt5": 45,
+     "emp": 379,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cherokee County, Georgia",
+     "fips": "13057",
+     "est": 45,
+     "lt5": 36,
+     "emp": 253,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Forsyth County, Georgia",
+     "fips": "13117",
+     "est": 40,
+     "lt5": 31,
+     "emp": 379,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DeKalb County, Georgia",
+     "fips": "13089",
+     "est": 32,
+     "lt5": 24,
+     "emp": 196,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Clayton County, Georgia",
+     "fips": "13063",
+     "est": 19,
+     "lt5": 13,
+     "emp": 396,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Walton County, Georgia",
+     "fips": "13297",
+     "est": 17,
+     "lt5": 11,
+     "emp": 59,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Carroll County, Georgia",
+     "fips": "13045",
+     "est": 15,
+     "lt5": 13,
+     "emp": 35,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Henry County, Georgia",
+     "fips": "13151",
+     "est": 14,
+     "lt5": 10,
+     "emp": 65,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bartow County, Georgia",
+     "fips": "13015",
+     "est": 14,
+     "lt5": 9,
+     "emp": 68,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Paulding County, Georgia",
+     "fips": "13223",
+     "est": 13,
+     "lt5": 10,
+     "emp": 27,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Douglas County, Georgia",
+     "fips": "13097",
+     "est": 11,
+     "lt5": 8,
+     "emp": 134,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Fayette County, Georgia",
+     "fips": "13113",
+     "est": 8,
+     "lt5": 4,
+     "emp": 48,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Coweta County, Georgia",
+     "fips": "13077",
+     "est": 7,
+     "lt5": 5,
+     "emp": 24,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Barrow County, Georgia",
+     "fips": "13013",
+     "est": 5,
+     "lt5": 0,
+     "emp": 57,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Newton County, Georgia",
+     "fips": "13217",
+     "est": 5,
+     "lt5": 5,
+     "emp": 7,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Butts County, Georgia",
+     "fips": "13035",
+     "est": 4,
+     "lt5": 3,
+     "emp": 20,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Rockdale County, Georgia",
+     "fips": "13247",
+     "est": 4,
+     "lt5": 4,
+     "emp": 3,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Jasper County, Georgia",
+     "fips": "13159",
+     "est": 3,
+     "lt5": 3,
+     "emp": 2,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Meriwether County, Georgia",
+     "fips": "13199",
+     "est": 3,
+     "lt5": 0,
+     "emp": 55,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Pickens County, Georgia",
+     "fips": "13227",
+     "est": 3,
+     "lt5": 3,
+     "emp": 1,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Spalding County, Georgia",
+     "fips": "13255",
+     "est": 3,
+     "lt5": 3,
+     "emp": 2,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "electrical",
+   "area": "atlanta-ga",
+   "kind": "msa",
+   "area_code": "12060",
+   "area_name": "Atlanta-Sandy Springs-Roswell, GA",
+   "naics": "238210",
+   "est": 1446,
+   "lt5": 852,
+   "e5_9": 243,
+   "e10_19": 149,
+   "e20_49": 124,
+   "e50p": 78,
+   "emp": 22624,
+   "emp_flag": "G",
+   "payroll_k": 1696713,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Gwinnett County, Georgia",
+     "fips": "13135",
+     "est": 312,
+     "lt5": 188,
+     "emp": 5084,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cobb County, Georgia",
+     "fips": "13067",
+     "est": 193,
+     "lt5": 104,
+     "emp": 5844,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fulton County, Georgia",
+     "fips": "13121",
+     "est": 120,
+     "lt5": 75,
+     "emp": 3501,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cherokee County, Georgia",
+     "fips": "13057",
+     "est": 94,
+     "lt5": 57,
+     "emp": 799,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DeKalb County, Georgia",
+     "fips": "13089",
+     "est": 93,
+     "lt5": 60,
+     "emp": 1047,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Forsyth County, Georgia",
+     "fips": "13117",
+     "est": 91,
+     "lt5": 44,
+     "emp": 1510,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Paulding County, Georgia",
+     "fips": "13223",
+     "est": 64,
+     "lt5": 45,
+     "emp": 423,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Walton County, Georgia",
+     "fips": "13297",
+     "est": 50,
+     "lt5": 30,
+     "emp": 319,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fayette County, Georgia",
+     "fips": "13113",
+     "est": 40,
+     "lt5": 21,
+     "emp": 289,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Carroll County, Georgia",
+     "fips": "13045",
+     "est": 39,
+     "lt5": 21,
+     "emp": 883,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Henry County, Georgia",
+     "fips": "13151",
+     "est": 37,
+     "lt5": 27,
+     "emp": 171,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Newton County, Georgia",
+     "fips": "13217",
+     "est": 37,
+     "lt5": 19,
+     "emp": 480,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Coweta County, Georgia",
+     "fips": "13077",
+     "est": 35,
+     "lt5": 21,
+     "emp": 182,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Douglas County, Georgia",
+     "fips": "13097",
+     "est": 35,
+     "lt5": 22,
+     "emp": 209,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockdale County, Georgia",
+     "fips": "13247",
+     "est": 31,
+     "lt5": 16,
+     "emp": 193,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bartow County, Georgia",
+     "fips": "13015",
+     "est": 31,
+     "lt5": 13,
+     "emp": 413,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Clayton County, Georgia",
+     "fips": "13063",
+     "est": 28,
+     "lt5": 16,
+     "emp": 329,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Barrow County, Georgia",
+     "fips": "13013",
+     "est": 20,
+     "lt5": 11,
+     "emp": 309,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Haralson County, Georgia",
+     "fips": "13143",
+     "est": 17,
+     "lt5": 8,
+     "emp": 184,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pike County, Georgia",
+     "fips": "13231",
+     "est": 12,
+     "lt5": 5,
+     "emp": 103,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lumpkin County, Georgia",
+     "fips": "13187",
+     "est": 11,
+     "lt5": 9,
+     "emp": 26,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Morgan County, Georgia",
+     "fips": "13211",
+     "est": 10,
+     "lt5": 6,
+     "emp": 44,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Dawson County, Georgia",
+     "fips": "13085",
+     "est": 8,
+     "lt5": 7,
+     "emp": 32,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Jasper County, Georgia",
+     "fips": "13159",
+     "est": 8,
+     "lt5": 6,
+     "emp": 44,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Spalding County, Georgia",
+     "fips": "13255",
+     "est": 8,
+     "lt5": 6,
+     "emp": 25,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Pickens County, Georgia",
+     "fips": "13227",
+     "est": 7,
+     "lt5": 5,
+     "emp": 27,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Meriwether County, Georgia",
+     "fips": "13199",
+     "est": 6,
+     "lt5": 6,
+     "emp": 15,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Butts County, Georgia",
+     "fips": "13035",
+     "est": 5,
+     "lt5": 3,
+     "emp": 120,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Heard County, Georgia",
+     "fips": "13149",
+     "est": 4,
+     "lt5": 0,
+     "emp": 19,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "painting",
+   "area": "atlanta-ga",
+   "kind": "msa",
+   "area_code": "12060",
+   "area_name": "Atlanta-Sandy Springs-Roswell, GA",
+   "naics": "238320",
+   "est": 688,
+   "lt5": 595,
+   "e5_9": 57,
+   "e10_19": 17,
+   "e20_49": 13,
+   "e50p": 6,
+   "emp": 2443,
+   "emp_flag": "G",
+   "payroll_k": 156680,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Gwinnett County, Georgia",
+     "fips": "13135",
+     "est": 277,
+     "lt5": 254,
+     "emp": 770,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cobb County, Georgia",
+     "fips": "13067",
+     "est": 108,
+     "lt5": 90,
+     "emp": 294,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fulton County, Georgia",
+     "fips": "13121",
+     "est": 66,
+     "lt5": 54,
+     "emp": 354,
+     "emp_flag": "H"
+    },
+    {
+     "county": "DeKalb County, Georgia",
+     "fips": "13089",
+     "est": 41,
+     "lt5": 32,
+     "emp": 249,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Forsyth County, Georgia",
+     "fips": "13117",
+     "est": 41,
+     "lt5": 32,
+     "emp": 184,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cherokee County, Georgia",
+     "fips": "13057",
+     "est": 35,
+     "lt5": 30,
+     "emp": 119,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Douglas County, Georgia",
+     "fips": "13097",
+     "est": 16,
+     "lt5": 14,
+     "emp": 29,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Paulding County, Georgia",
+     "fips": "13223",
+     "est": 16,
+     "lt5": 15,
+     "emp": 46,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Walton County, Georgia",
+     "fips": "13297",
+     "est": 12,
+     "lt5": 11,
+     "emp": 33,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Clayton County, Georgia",
+     "fips": "13063",
+     "est": 11,
+     "lt5": 11,
+     "emp": 14,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Rockdale County, Georgia",
+     "fips": "13247",
+     "est": 9,
+     "lt5": 7,
+     "emp": 51,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fayette County, Georgia",
+     "fips": "13113",
+     "est": 8,
+     "lt5": 5,
+     "emp": 28,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Barrow County, Georgia",
+     "fips": "13013",
+     "est": 7,
+     "lt5": 7,
+     "emp": 9,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Newton County, Georgia",
+     "fips": "13217",
+     "est": 7,
+     "lt5": 5,
+     "emp": 34,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Carroll County, Georgia",
+     "fips": "13045",
+     "est": 6,
+     "lt5": 4,
+     "emp": 160,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Coweta County, Georgia",
+     "fips": "13077",
+     "est": 5,
+     "lt5": 5,
+     "emp": 8,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Bartow County, Georgia",
+     "fips": "13015",
+     "est": 5,
+     "lt5": 5,
+     "emp": 10,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Henry County, Georgia",
+     "fips": "13151",
+     "est": 4,
+     "lt5": 4,
+     "emp": 7,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Pickens County, Georgia",
+     "fips": "13227",
+     "est": 4,
+     "lt5": 4,
+     "emp": 3,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lumpkin County, Georgia",
+     "fips": "13187",
+     "est": 3,
+     "lt5": 3,
+     "emp": 7,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "landscaping",
+   "area": "atlanta-ga",
+   "kind": "msa",
+   "area_code": "12060",
+   "area_name": "Atlanta-Sandy Springs-Roswell, GA",
+   "naics": "561730",
+   "est": 1908,
+   "lt5": 1327,
+   "e5_9": 236,
+   "e10_19": 185,
+   "e20_49": 113,
+   "e50p": 47,
+   "emp": 14777,
+   "emp_flag": "G",
+   "payroll_k": 774733,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Gwinnett County, Georgia",
+     "fips": "13135",
+     "est": 366,
+     "lt5": 258,
+     "emp": 3011,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cobb County, Georgia",
+     "fips": "13067",
+     "est": 294,
+     "lt5": 199,
+     "emp": 2279,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fulton County, Georgia",
+     "fips": "13121",
+     "est": 196,
+     "lt5": 140,
+     "emp": 1637,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Forsyth County, Georgia",
+     "fips": "13117",
+     "est": 156,
+     "lt5": 107,
+     "emp": 2196,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DeKalb County, Georgia",
+     "fips": "13089",
+     "est": 145,
+     "lt5": 95,
+     "emp": 1118,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Cherokee County, Georgia",
+     "fips": "13057",
+     "est": 142,
+     "lt5": 96,
+     "emp": 1096,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Coweta County, Georgia",
+     "fips": "13077",
+     "est": 73,
+     "lt5": 56,
+     "emp": 386,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Paulding County, Georgia",
+     "fips": "13223",
+     "est": 70,
+     "lt5": 50,
+     "emp": 389,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Henry County, Georgia",
+     "fips": "13151",
+     "est": 68,
+     "lt5": 53,
+     "emp": 359,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Walton County, Georgia",
+     "fips": "13297",
+     "est": 60,
+     "lt5": 42,
+     "emp": 399,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Fayette County, Georgia",
+     "fips": "13113",
+     "est": 46,
+     "lt5": 26,
+     "emp": 390,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Carroll County, Georgia",
+     "fips": "13045",
+     "est": 33,
+     "lt5": 19,
+     "emp": 220,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Barrow County, Georgia",
+     "fips": "13013",
+     "est": 32,
+     "lt5": 21,
+     "emp": 168,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Douglas County, Georgia",
+     "fips": "13097",
+     "est": 30,
+     "lt5": 23,
+     "emp": 136,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Newton County, Georgia",
+     "fips": "13217",
+     "est": 28,
+     "lt5": 26,
+     "emp": 100,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Bartow County, Georgia",
+     "fips": "13015",
+     "est": 25,
+     "lt5": 20,
+     "emp": 128,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Rockdale County, Georgia",
+     "fips": "13247",
+     "est": 23,
+     "lt5": 13,
+     "emp": 204,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Spalding County, Georgia",
+     "fips": "13255",
+     "est": 23,
+     "lt5": 17,
+     "emp": 73,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morgan County, Georgia",
+     "fips": "13211",
+     "est": 17,
+     "lt5": 11,
+     "emp": 49,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Clayton County, Georgia",
+     "fips": "13063",
+     "est": 16,
+     "lt5": 10,
+     "emp": 145,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Dawson County, Georgia",
+     "fips": "13085",
+     "est": 16,
+     "lt5": 12,
+     "emp": 58,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Butts County, Georgia",
+     "fips": "13035",
+     "est": 10,
+     "lt5": 6,
+     "emp": 68,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Meriwether County, Georgia",
+     "fips": "13199",
+     "est": 10,
+     "lt5": 6,
+     "emp": 35,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Lumpkin County, Georgia",
+     "fips": "13187",
+     "est": 8,
+     "lt5": 5,
+     "emp": 22,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pickens County, Georgia",
+     "fips": "13227",
+     "est": 7,
+     "lt5": 4,
+     "emp": 33,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Pike County, Georgia",
+     "fips": "13231",
+     "est": 6,
+     "lt5": 5,
+     "emp": 17,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Heard County, Georgia",
+     "fips": "13149",
+     "est": 3,
+     "lt5": 0,
+     "emp": 52,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Jasper County, Georgia",
+     "fips": "13159",
+     "est": 3,
+     "lt5": 3,
+     "emp": 3,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "cleaning",
+   "area": "atlanta-ga",
+   "kind": "msa",
+   "area_code": "12060",
+   "area_name": "Atlanta-Sandy Springs-Roswell, GA",
+   "naics": "561720",
+   "est": 1293,
+   "lt5": 903,
+   "e5_9": 157,
+   "e10_19": 124,
+   "e20_49": 66,
+   "e50p": 43,
+   "emp": 22144,
+   "emp_flag": "H",
+   "payroll_k": 649849,
+   "pay_flag": "H",
+   "counties": [
+    {
+     "county": "Gwinnett County, Georgia",
+     "fips": "13135",
+     "est": 365,
+     "lt5": 299,
+     "emp": 5008,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Fulton County, Georgia",
+     "fips": "13121",
+     "est": 194,
+     "lt5": 134,
+     "emp": 9192,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Cobb County, Georgia",
+     "fips": "13067",
+     "est": 192,
+     "lt5": 133,
+     "emp": 1906,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DeKalb County, Georgia",
+     "fips": "13089",
+     "est": 124,
+     "lt5": 74,
+     "emp": 1220,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Henry County, Georgia",
+     "fips": "13151",
+     "est": 88,
+     "lt5": 39,
+     "emp": 1063,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Forsyth County, Georgia",
+     "fips": "13117",
+     "est": 51,
+     "lt5": 38,
+     "emp": 1026,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Cherokee County, Georgia",
+     "fips": "13057",
+     "est": 50,
+     "lt5": 36,
+     "emp": 251,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Clayton County, Georgia",
+     "fips": "13063",
+     "est": 29,
+     "lt5": 19,
+     "emp": 310,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Coweta County, Georgia",
+     "fips": "13077",
+     "est": 22,
+     "lt5": 14,
+     "emp": 217,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Paulding County, Georgia",
+     "fips": "13223",
+     "est": 22,
+     "lt5": 16,
+     "emp": 68,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Douglas County, Georgia",
+     "fips": "13097",
+     "est": 21,
+     "lt5": 16,
+     "emp": 478,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Fayette County, Georgia",
+     "fips": "13113",
+     "est": 21,
+     "lt5": 14,
+     "emp": 112,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Rockdale County, Georgia",
+     "fips": "13247",
+     "est": 20,
+     "lt5": 13,
+     "emp": 282,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Bartow County, Georgia",
+     "fips": "13015",
+     "est": 20,
+     "lt5": 12,
+     "emp": 127,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Barrow County, Georgia",
+     "fips": "13013",
+     "est": 15,
+     "lt5": 8,
+     "emp": 84,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Carroll County, Georgia",
+     "fips": "13045",
+     "est": 15,
+     "lt5": 8,
+     "emp": 524,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Newton County, Georgia",
+     "fips": "13217",
+     "est": 10,
+     "lt5": 8,
+     "emp": 48,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Walton County, Georgia",
+     "fips": "13297",
+     "est": 8,
+     "lt5": 5,
+     "emp": 51,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Pickens County, Georgia",
+     "fips": "13227",
+     "est": 5,
+     "lt5": 4,
+     "emp": 19,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Dawson County, Georgia",
+     "fips": "13085",
+     "est": 3,
+     "lt5": 0,
+     "emp": 21,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Lumpkin County, Georgia",
+     "fips": "13187",
+     "est": 3,
+     "lt5": 3,
+     "emp": 7,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Spalding County, Georgia",
+     "fips": "13255",
+     "est": 3,
+     "lt5": 0,
+     "emp": 28,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Haralson County, Georgia",
+     "fips": "13143",
+     "est": 3,
+     "lt5": 0,
+     "emp": 56,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "pest-control",
+   "area": "atlanta-ga",
+   "kind": "msa",
+   "area_code": "12060",
+   "area_name": "Atlanta-Sandy Springs-Roswell, GA",
+   "naics": "561710",
+   "est": 422,
+   "lt5": 189,
+   "e5_9": 60,
+   "e10_19": 103,
+   "e20_49": 59,
+   "e50p": 11,
+   "emp": 5108,
+   "emp_flag": "H",
+   "payroll_k": 293921,
+   "pay_flag": "H",
+   "counties": [
+    {
+     "county": "Cobb County, Georgia",
+     "fips": "13067",
+     "est": 75,
+     "lt5": 36,
+     "emp": 943,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Gwinnett County, Georgia",
+     "fips": "13135",
+     "est": 70,
+     "lt5": 36,
+     "emp": 815,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Fulton County, Georgia",
+     "fips": "13121",
+     "est": 37,
+     "lt5": 14,
+     "emp": 784,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Cherokee County, Georgia",
+     "fips": "13057",
+     "est": 33,
+     "lt5": 21,
+     "emp": 390,
+     "emp_flag": "H"
+    },
+    {
+     "county": "DeKalb County, Georgia",
+     "fips": "13089",
+     "est": 31,
+     "lt5": 9,
+     "emp": 519,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Forsyth County, Georgia",
+     "fips": "13117",
+     "est": 31,
+     "lt5": 12,
+     "emp": 298,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Henry County, Georgia",
+     "fips": "13151",
+     "est": 21,
+     "lt5": 13,
+     "emp": 96,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Walton County, Georgia",
+     "fips": "13297",
+     "est": 16,
+     "lt5": 9,
+     "emp": 208,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Coweta County, Georgia",
+     "fips": "13077",
+     "est": 15,
+     "lt5": 5,
+     "emp": 136,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Fayette County, Georgia",
+     "fips": "13113",
+     "est": 15,
+     "lt5": 6,
+     "emp": 132,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Barrow County, Georgia",
+     "fips": "13013",
+     "est": 11,
+     "lt5": 4,
+     "emp": 83,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockdale County, Georgia",
+     "fips": "13247",
+     "est": 9,
+     "lt5": 4,
+     "emp": 115,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Bartow County, Georgia",
+     "fips": "13015",
+     "est": 9,
+     "lt5": 5,
+     "emp": 50,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Paulding County, Georgia",
+     "fips": "13223",
+     "est": 9,
+     "lt5": 3,
+     "emp": 87,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Carroll County, Georgia",
+     "fips": "13045",
+     "est": 5,
+     "lt5": 0,
+     "emp": 55,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Douglas County, Georgia",
+     "fips": "13097",
+     "est": 5,
+     "lt5": 0,
+     "emp": 37,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Spalding County, Georgia",
+     "fips": "13255",
+     "est": 5,
+     "lt5": 0,
+     "emp": 36,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Dawson County, Georgia",
+     "fips": "13085",
+     "est": 4,
+     "lt5": 0,
+     "emp": 54,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Newton County, Georgia",
+     "fips": "13217",
+     "est": 4,
+     "lt5": 0,
+     "emp": 68,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Clayton County, Georgia",
+     "fips": "13063",
+     "est": 3,
+     "lt5": 0,
+     "emp": 103,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lumpkin County, Georgia",
+     "fips": "13187",
+     "est": 3,
+     "lt5": 0,
+     "emp": 21,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Pickens County, Georgia",
+     "fips": "13227",
+     "est": 3,
+     "lt5": 0,
+     "emp": 29,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Haralson County, Georgia",
+     "fips": "13143",
+     "est": 3,
+     "lt5": 0,
+     "emp": 14,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "hvac",
+   "area": "miami-fl",
+   "kind": "msa",
+   "area_code": "33100",
+   "area_name": "Miami-Fort Lauderdale-West Palm Beach, FL",
+   "naics": "238220",
+   "est": 2638,
+   "lt5": 1782,
+   "e5_9": 381,
+   "e10_19": 237,
+   "e20_49": 159,
+   "e50p": 79,
+   "emp": 22209,
+   "emp_flag": "G",
+   "payroll_k": 1318543,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Miami-Dade County, Florida",
+     "fips": "12086",
+     "est": 1046,
+     "lt5": 741,
+     "emp": 7119,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Broward County, Florida",
+     "fips": "12011",
+     "est": 881,
+     "lt5": 584,
+     "emp": 8764,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Palm Beach County, Florida",
+     "fips": "12099",
+     "est": 711,
+     "lt5": 457,
+     "emp": 6326,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "plumbing",
+   "area": "miami-fl",
+   "kind": "msa",
+   "area_code": "33100",
+   "area_name": "Miami-Fort Lauderdale-West Palm Beach, FL",
+   "naics": "238220",
+   "est": 2638,
+   "lt5": 1782,
+   "e5_9": 381,
+   "e10_19": 237,
+   "e20_49": 159,
+   "e50p": 79,
+   "emp": 22209,
+   "emp_flag": "G",
+   "payroll_k": 1318543,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Miami-Dade County, Florida",
+     "fips": "12086",
+     "est": 1046,
+     "lt5": 741,
+     "emp": 7119,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Broward County, Florida",
+     "fips": "12011",
+     "est": 881,
+     "lt5": 584,
+     "emp": 8764,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Palm Beach County, Florida",
+     "fips": "12099",
+     "est": 711,
+     "lt5": 457,
+     "emp": 6326,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "roofing",
+   "area": "miami-fl",
+   "kind": "msa",
+   "area_code": "33100",
+   "area_name": "Miami-Fort Lauderdale-West Palm Beach, FL",
+   "naics": "238160",
+   "est": 545,
+   "lt5": 333,
+   "e5_9": 58,
+   "e10_19": 69,
+   "e20_49": 60,
+   "e50p": 25,
+   "emp": 6974,
+   "emp_flag": "G",
+   "payroll_k": 391468,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Miami-Dade County, Florida",
+     "fips": "12086",
+     "est": 200,
+     "lt5": 138,
+     "emp": 1399,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Broward County, Florida",
+     "fips": "12011",
+     "est": 199,
+     "lt5": 115,
+     "emp": 3786,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Palm Beach County, Florida",
+     "fips": "12099",
+     "est": 146,
+     "lt5": 80,
+     "emp": 1789,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "electrical",
+   "area": "miami-fl",
+   "kind": "msa",
+   "area_code": "33100",
+   "area_name": "Miami-Fort Lauderdale-West Palm Beach, FL",
+   "naics": "238210",
+   "est": 2080,
+   "lt5": 1384,
+   "e5_9": 303,
+   "e10_19": 184,
+   "e20_49": 143,
+   "e50p": 66,
+   "emp": 18102,
+   "emp_flag": "G",
+   "payroll_k": 1185048,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Miami-Dade County, Florida",
+     "fips": "12086",
+     "est": 827,
+     "lt5": 560,
+     "emp": 6599,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Broward County, Florida",
+     "fips": "12011",
+     "est": 685,
+     "lt5": 450,
+     "emp": 6533,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Palm Beach County, Florida",
+     "fips": "12099",
+     "est": 568,
+     "lt5": 374,
+     "emp": 4970,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "painting",
+   "area": "miami-fl",
+   "kind": "msa",
+   "area_code": "33100",
+   "area_name": "Miami-Fort Lauderdale-West Palm Beach, FL",
+   "naics": "238320",
+   "est": 1048,
+   "lt5": 867,
+   "e5_9": 96,
+   "e10_19": 44,
+   "e20_49": 27,
+   "e50p": 14,
+   "emp": 4466,
+   "emp_flag": "G",
+   "payroll_k": 242904,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Palm Beach County, Florida",
+     "fips": "12099",
+     "est": 371,
+     "lt5": 296,
+     "emp": 1647,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Broward County, Florida",
+     "fips": "12011",
+     "est": 345,
+     "lt5": 288,
+     "emp": 1687,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Miami-Dade County, Florida",
+     "fips": "12086",
+     "est": 332,
+     "lt5": 283,
+     "emp": 1132,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "landscaping",
+   "area": "miami-fl",
+   "kind": "msa",
+   "area_code": "33100",
+   "area_name": "Miami-Fort Lauderdale-West Palm Beach, FL",
+   "naics": "561730",
+   "est": 2293,
+   "lt5": 1664,
+   "e5_9": 273,
+   "e10_19": 176,
+   "e20_49": 112,
+   "e50p": 68,
+   "emp": 18406,
+   "emp_flag": "G",
+   "payroll_k": 732356,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Palm Beach County, Florida",
+     "fips": "12099",
+     "est": 1042,
+     "lt5": 688,
+     "emp": 9629,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Broward County, Florida",
+     "fips": "12011",
+     "est": 636,
+     "lt5": 491,
+     "emp": 4955,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Miami-Dade County, Florida",
+     "fips": "12086",
+     "est": 615,
+     "lt5": 485,
+     "emp": 3822,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "cleaning",
+   "area": "miami-fl",
+   "kind": "msa",
+   "area_code": "33100",
+   "area_name": "Miami-Fort Lauderdale-West Palm Beach, FL",
+   "naics": "561720",
+   "est": 1885,
+   "lt5": 1442,
+   "e5_9": 186,
+   "e10_19": 112,
+   "e20_49": 82,
+   "e50p": 63,
+   "emp": 21986,
+   "emp_flag": "G",
+   "payroll_k": 552683,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Miami-Dade County, Florida",
+     "fips": "12086",
+     "est": 686,
+     "lt5": 518,
+     "emp": 7702,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Broward County, Florida",
+     "fips": "12011",
+     "est": 630,
+     "lt5": 481,
+     "emp": 10576,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Palm Beach County, Florida",
+     "fips": "12099",
+     "est": 569,
+     "lt5": 443,
+     "emp": 3708,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "pest-control",
+   "area": "miami-fl",
+   "kind": "msa",
+   "area_code": "33100",
+   "area_name": "Miami-Fort Lauderdale-West Palm Beach, FL",
+   "naics": "561710",
+   "est": 644,
+   "lt5": 463,
+   "e5_9": 79,
+   "e10_19": 52,
+   "e20_49": 40,
+   "e50p": 10,
+   "emp": 4108,
+   "emp_flag": "H",
+   "payroll_k": 199122,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Broward County, Florida",
+     "fips": "12011",
+     "est": 228,
+     "lt5": 151,
+     "emp": 1892,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Palm Beach County, Florida",
+     "fips": "12099",
+     "est": 221,
+     "lt5": 157,
+     "emp": 1333,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Miami-Dade County, Florida",
+     "fips": "12086",
+     "est": 195,
+     "lt5": 155,
+     "emp": 883,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "hvac",
+   "area": "chicago-il",
+   "kind": "msa",
+   "area_code": "16980",
+   "area_name": "Chicago-Naperville-Elgin, IL-IN",
+   "naics": "238220",
+   "est": 3042,
+   "lt5": 1959,
+   "e5_9": 459,
+   "e10_19": 317,
+   "e20_49": 203,
+   "e50p": 104,
+   "emp": 30761,
+   "emp_flag": "G",
+   "payroll_k": 2740056,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Cook County, Illinois",
+     "fips": "17031",
+     "est": 1377,
+     "lt5": 936,
+     "emp": 15401,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DuPage County, Illinois",
+     "fips": "17043",
+     "est": 388,
+     "lt5": 239,
+     "emp": 4023,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Will County, Illinois",
+     "fips": "17197",
+     "est": 293,
+     "lt5": 175,
+     "emp": 2883,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Illinois",
+     "fips": "17097",
+     "est": 283,
+     "lt5": 181,
+     "emp": 2300,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kane County, Illinois",
+     "fips": "17089",
+     "est": 222,
+     "lt5": 136,
+     "emp": 1956,
+     "emp_flag": "G"
+    },
+    {
+     "county": "McHenry County, Illinois",
+     "fips": "17111",
+     "est": 169,
+     "lt5": 113,
+     "emp": 1164,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Indiana",
+     "fips": "18089",
+     "est": 129,
+     "lt5": 67,
+     "emp": 1755,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Porter County, Indiana",
+     "fips": "18127",
+     "est": 67,
+     "lt5": 38,
+     "emp": 543,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kendall County, Illinois",
+     "fips": "17093",
+     "est": 44,
+     "lt5": 27,
+     "emp": 248,
+     "emp_flag": "H"
+    },
+    {
+     "county": "DeKalb County, Illinois",
+     "fips": "17037",
+     "est": 37,
+     "lt5": 24,
+     "emp": 202,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Grundy County, Illinois",
+     "fips": "17063",
+     "est": 18,
+     "lt5": 10,
+     "emp": 240,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Jasper County, Indiana",
+     "fips": "18073",
+     "est": 14,
+     "lt5": 12,
+     "emp": 42,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "plumbing",
+   "area": "chicago-il",
+   "kind": "msa",
+   "area_code": "16980",
+   "area_name": "Chicago-Naperville-Elgin, IL-IN",
+   "naics": "238220",
+   "est": 3042,
+   "lt5": 1959,
+   "e5_9": 459,
+   "e10_19": 317,
+   "e20_49": 203,
+   "e50p": 104,
+   "emp": 30761,
+   "emp_flag": "G",
+   "payroll_k": 2740056,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Cook County, Illinois",
+     "fips": "17031",
+     "est": 1377,
+     "lt5": 936,
+     "emp": 15401,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DuPage County, Illinois",
+     "fips": "17043",
+     "est": 388,
+     "lt5": 239,
+     "emp": 4023,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Will County, Illinois",
+     "fips": "17197",
+     "est": 293,
+     "lt5": 175,
+     "emp": 2883,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Illinois",
+     "fips": "17097",
+     "est": 283,
+     "lt5": 181,
+     "emp": 2300,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kane County, Illinois",
+     "fips": "17089",
+     "est": 222,
+     "lt5": 136,
+     "emp": 1956,
+     "emp_flag": "G"
+    },
+    {
+     "county": "McHenry County, Illinois",
+     "fips": "17111",
+     "est": 169,
+     "lt5": 113,
+     "emp": 1164,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Indiana",
+     "fips": "18089",
+     "est": 129,
+     "lt5": 67,
+     "emp": 1755,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Porter County, Indiana",
+     "fips": "18127",
+     "est": 67,
+     "lt5": 38,
+     "emp": 543,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kendall County, Illinois",
+     "fips": "17093",
+     "est": 44,
+     "lt5": 27,
+     "emp": 248,
+     "emp_flag": "H"
+    },
+    {
+     "county": "DeKalb County, Illinois",
+     "fips": "17037",
+     "est": 37,
+     "lt5": 24,
+     "emp": 202,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Grundy County, Illinois",
+     "fips": "17063",
+     "est": 18,
+     "lt5": 10,
+     "emp": 240,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Jasper County, Indiana",
+     "fips": "18073",
+     "est": 14,
+     "lt5": 12,
+     "emp": 42,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "roofing",
+   "area": "chicago-il",
+   "kind": "msa",
+   "area_code": "16980",
+   "area_name": "Chicago-Naperville-Elgin, IL-IN",
+   "naics": "238160",
+   "est": 768,
+   "lt5": 572,
+   "e5_9": 67,
+   "e10_19": 59,
+   "e20_49": 52,
+   "e50p": 18,
+   "emp": 5141,
+   "emp_flag": "G",
+   "payroll_k": 483976,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Cook County, Illinois",
+     "fips": "17031",
+     "est": 354,
+     "lt5": 285,
+     "emp": 2022,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DuPage County, Illinois",
+     "fips": "17043",
+     "est": 105,
+     "lt5": 69,
+     "emp": 815,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Illinois",
+     "fips": "17097",
+     "est": 73,
+     "lt5": 58,
+     "emp": 333,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Will County, Illinois",
+     "fips": "17197",
+     "est": 66,
+     "lt5": 41,
+     "emp": 588,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kane County, Illinois",
+     "fips": "17089",
+     "est": 57,
+     "lt5": 39,
+     "emp": 503,
+     "emp_flag": "G"
+    },
+    {
+     "county": "McHenry County, Illinois",
+     "fips": "17111",
+     "est": 45,
+     "lt5": 35,
+     "emp": 308,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Lake County, Indiana",
+     "fips": "18089",
+     "est": 32,
+     "lt5": 19,
+     "emp": 423,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kendall County, Illinois",
+     "fips": "17093",
+     "est": 13,
+     "lt5": 10,
+     "emp": 34,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Porter County, Indiana",
+     "fips": "18127",
+     "est": 9,
+     "lt5": 7,
+     "emp": 29,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DeKalb County, Illinois",
+     "fips": "17037",
+     "est": 7,
+     "lt5": 3,
+     "emp": 70,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Grundy County, Illinois",
+     "fips": "17063",
+     "est": 5,
+     "lt5": 4,
+     "emp": 14,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "electrical",
+   "area": "chicago-il",
+   "kind": "msa",
+   "area_code": "16980",
+   "area_name": "Chicago-Naperville-Elgin, IL-IN",
+   "naics": "238210",
+   "est": 2079,
+   "lt5": 1343,
+   "e5_9": 295,
+   "e10_19": 194,
+   "e20_49": 153,
+   "e50p": 94,
+   "emp": 26242,
+   "emp_flag": "G",
+   "payroll_k": 2498691,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Cook County, Illinois",
+     "fips": "17031",
+     "est": 1007,
+     "lt5": 671,
+     "emp": 12647,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DuPage County, Illinois",
+     "fips": "17043",
+     "est": 288,
+     "lt5": 174,
+     "emp": 4417,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Illinois",
+     "fips": "17097",
+     "est": 181,
+     "lt5": 124,
+     "emp": 2939,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Will County, Illinois",
+     "fips": "17197",
+     "est": 152,
+     "lt5": 94,
+     "emp": 1134,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Kane County, Illinois",
+     "fips": "17089",
+     "est": 150,
+     "lt5": 86,
+     "emp": 2090,
+     "emp_flag": "G"
+    },
+    {
+     "county": "McHenry County, Illinois",
+     "fips": "17111",
+     "est": 111,
+     "lt5": 84,
+     "emp": 675,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Indiana",
+     "fips": "18089",
+     "est": 69,
+     "lt5": 34,
+     "emp": 1387,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kendall County, Illinois",
+     "fips": "17093",
+     "est": 34,
+     "lt5": 23,
+     "emp": 175,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Porter County, Indiana",
+     "fips": "18127",
+     "est": 31,
+     "lt5": 20,
+     "emp": 220,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DeKalb County, Illinois",
+     "fips": "17037",
+     "est": 29,
+     "lt5": 17,
+     "emp": 175,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Grundy County, Illinois",
+     "fips": "17063",
+     "est": 13,
+     "lt5": 9,
+     "emp": 294,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Jasper County, Indiana",
+     "fips": "18073",
+     "est": 9,
+     "lt5": 5,
+     "emp": 61,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Newton County, Indiana",
+     "fips": "18111",
+     "est": 5,
+     "lt5": 0,
+     "emp": 28,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "painting",
+   "area": "chicago-il",
+   "kind": "msa",
+   "area_code": "16980",
+   "area_name": "Chicago-Naperville-Elgin, IL-IN",
+   "naics": "238320",
+   "est": 1279,
+   "lt5": 1046,
+   "e5_9": 123,
+   "e10_19": 62,
+   "e20_49": 35,
+   "e50p": 13,
+   "emp": 5229,
+   "emp_flag": "G",
+   "payroll_k": 372821,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Cook County, Illinois",
+     "fips": "17031",
+     "est": 539,
+     "lt5": 456,
+     "emp": 1958,
+     "emp_flag": "H"
+    },
+    {
+     "county": "DuPage County, Illinois",
+     "fips": "17043",
+     "est": 190,
+     "lt5": 145,
+     "emp": 971,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kane County, Illinois",
+     "fips": "17089",
+     "est": 134,
+     "lt5": 116,
+     "emp": 385,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Lake County, Illinois",
+     "fips": "17097",
+     "est": 123,
+     "lt5": 107,
+     "emp": 380,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Will County, Illinois",
+     "fips": "17197",
+     "est": 109,
+     "lt5": 80,
+     "emp": 711,
+     "emp_flag": "G"
+    },
+    {
+     "county": "McHenry County, Illinois",
+     "fips": "17111",
+     "est": 62,
+     "lt5": 55,
+     "emp": 148,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Lake County, Indiana",
+     "fips": "18089",
+     "est": 53,
+     "lt5": 31,
+     "emp": 467,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Porter County, Indiana",
+     "fips": "18127",
+     "est": 25,
+     "lt5": 22,
+     "emp": 88,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Kendall County, Illinois",
+     "fips": "17093",
+     "est": 19,
+     "lt5": 16,
+     "emp": 34,
+     "emp_flag": "J"
+    },
+    {
+     "county": "DeKalb County, Illinois",
+     "fips": "17037",
+     "est": 10,
+     "lt5": 8,
+     "emp": 29,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Grundy County, Illinois",
+     "fips": "17063",
+     "est": 9,
+     "lt5": 5,
+     "emp": 43,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Jasper County, Indiana",
+     "fips": "18073",
+     "est": 4,
+     "lt5": 3,
+     "emp": 12,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "landscaping",
+   "area": "chicago-il",
+   "kind": "msa",
+   "area_code": "16980",
+   "area_name": "Chicago-Naperville-Elgin, IL-IN",
+   "naics": "561730",
+   "est": 3803,
+   "lt5": 3113,
+   "e5_9": 309,
+   "e10_19": 201,
+   "e20_49": 124,
+   "e50p": 56,
+   "emp": 18557,
+   "emp_flag": "G",
+   "payroll_k": 1384837,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Cook County, Illinois",
+     "fips": "17031",
+     "est": 1241,
+     "lt5": 1053,
+     "emp": 4411,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Illinois",
+     "fips": "17097",
+     "est": 706,
+     "lt5": 603,
+     "emp": 4022,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kane County, Illinois",
+     "fips": "17089",
+     "est": 442,
+     "lt5": 367,
+     "emp": 1551,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DuPage County, Illinois",
+     "fips": "17043",
+     "est": 399,
+     "lt5": 309,
+     "emp": 2750,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Will County, Illinois",
+     "fips": "17197",
+     "est": 378,
+     "lt5": 289,
+     "emp": 3411,
+     "emp_flag": "G"
+    },
+    {
+     "county": "McHenry County, Illinois",
+     "fips": "17111",
+     "est": 271,
+     "lt5": 227,
+     "emp": 760,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Indiana",
+     "fips": "18089",
+     "est": 145,
+     "lt5": 107,
+     "emp": 641,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Porter County, Indiana",
+     "fips": "18127",
+     "est": 83,
+     "lt5": 56,
+     "emp": 445,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kendall County, Illinois",
+     "fips": "17093",
+     "est": 64,
+     "lt5": 45,
+     "emp": 251,
+     "emp_flag": "H"
+    },
+    {
+     "county": "DeKalb County, Illinois",
+     "fips": "17037",
+     "est": 35,
+     "lt5": 27,
+     "emp": 184,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Grundy County, Illinois",
+     "fips": "17063",
+     "est": 20,
+     "lt5": 17,
+     "emp": 35,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Jasper County, Indiana",
+     "fips": "18073",
+     "est": 17,
+     "lt5": 11,
+     "emp": 92,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "cleaning",
+   "area": "chicago-il",
+   "kind": "msa",
+   "area_code": "16980",
+   "area_name": "Chicago-Naperville-Elgin, IL-IN",
+   "naics": "561720",
+   "est": 2041,
+   "lt5": 1361,
+   "e5_9": 268,
+   "e10_19": 160,
+   "e20_49": 157,
+   "e50p": 95,
+   "emp": 39262,
+   "emp_flag": "G",
+   "payroll_k": 1303057,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Cook County, Illinois",
+     "fips": "17031",
+     "est": 1044,
+     "lt5": 723,
+     "emp": 18696,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DuPage County, Illinois",
+     "fips": "17043",
+     "est": 299,
+     "lt5": 182,
+     "emp": 10328,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Illinois",
+     "fips": "17097",
+     "est": 199,
+     "lt5": 133,
+     "emp": 6219,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kane County, Illinois",
+     "fips": "17089",
+     "est": 134,
+     "lt5": 89,
+     "emp": 1226,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Will County, Illinois",
+     "fips": "17197",
+     "est": 129,
+     "lt5": 90,
+     "emp": 823,
+     "emp_flag": "G"
+    },
+    {
+     "county": "McHenry County, Illinois",
+     "fips": "17111",
+     "est": 90,
+     "lt5": 57,
+     "emp": 732,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Lake County, Indiana",
+     "fips": "18089",
+     "est": 61,
+     "lt5": 30,
+     "emp": 725,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Porter County, Indiana",
+     "fips": "18127",
+     "est": 35,
+     "lt5": 19,
+     "emp": 223,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Kendall County, Illinois",
+     "fips": "17093",
+     "est": 24,
+     "lt5": 20,
+     "emp": 158,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DeKalb County, Illinois",
+     "fips": "17037",
+     "est": 15,
+     "lt5": 12,
+     "emp": 71,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Grundy County, Illinois",
+     "fips": "17063",
+     "est": 9,
+     "lt5": 5,
+     "emp": 44,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "pest-control",
+   "area": "chicago-il",
+   "kind": "msa",
+   "area_code": "16980",
+   "area_name": "Chicago-Naperville-Elgin, IL-IN",
+   "naics": "561710",
+   "est": 243,
+   "lt5": 131,
+   "e5_9": 31,
+   "e10_19": 33,
+   "e20_49": 42,
+   "e50p": 6,
+   "emp": 2502,
+   "emp_flag": "G",
+   "payroll_k": 138816,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Cook County, Illinois",
+     "fips": "17031",
+     "est": 108,
+     "lt5": 54,
+     "emp": 1252,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DuPage County, Illinois",
+     "fips": "17043",
+     "est": 35,
+     "lt5": 19,
+     "emp": 449,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Illinois",
+     "fips": "17097",
+     "est": 25,
+     "lt5": 15,
+     "emp": 140,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Will County, Illinois",
+     "fips": "17197",
+     "est": 21,
+     "lt5": 14,
+     "emp": 161,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kane County, Illinois",
+     "fips": "17089",
+     "est": 20,
+     "lt5": 11,
+     "emp": 213,
+     "emp_flag": "G"
+    },
+    {
+     "county": "McHenry County, Illinois",
+     "fips": "17111",
+     "est": 12,
+     "lt5": 6,
+     "emp": 110,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Lake County, Indiana",
+     "fips": "18089",
+     "est": 11,
+     "lt5": 4,
+     "emp": 128,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Kendall County, Illinois",
+     "fips": "17093",
+     "est": 4,
+     "lt5": 0,
+     "emp": 17,
+     "emp_flag": "G"
+    },
+    {
+     "county": "DeKalb County, Illinois",
+     "fips": "17037",
+     "est": 3,
+     "lt5": 0,
+     "emp": 30,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Porter County, Indiana",
+     "fips": "18127",
+     "est": 3,
+     "lt5": 3,
+     "emp": 2,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "hvac",
+   "area": "new-york-ny",
+   "kind": "msa",
+   "area_code": "35620",
+   "area_name": "New York-Newark-Jersey City, NY-NJ",
+   "naics": "238220",
+   "est": 7640,
+   "lt5": 4789,
+   "e5_9": 1316,
+   "e10_19": 850,
+   "e20_49": 474,
+   "e50p": 211,
+   "emp": 64994,
+   "emp_flag": "G",
+   "payroll_k": 5300038,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Suffolk County, New York",
+     "fips": "36103",
+     "est": 1089,
+     "lt5": 713,
+     "emp": 7975,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Queens County, New York",
+     "fips": "36081",
+     "est": 945,
+     "lt5": 552,
+     "emp": 9213,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kings County, New York",
+     "fips": "36047",
+     "est": 784,
+     "lt5": 483,
+     "emp": 6707,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Nassau County, New York",
+     "fips": "36059",
+     "est": 690,
+     "lt5": 439,
+     "emp": 6780,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Westchester County, New York",
+     "fips": "36119",
+     "est": 493,
+     "lt5": 325,
+     "emp": 3874,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bergen County, New Jersey",
+     "fips": "34003",
+     "est": 430,
+     "lt5": 285,
+     "emp": 2954,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ocean County, New Jersey",
+     "fips": "34029",
+     "est": 339,
+     "lt5": 227,
+     "emp": 1760,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Monmouth County, New Jersey",
+     "fips": "34025",
+     "est": 338,
+     "lt5": 197,
+     "emp": 3789,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Middlesex County, New Jersey",
+     "fips": "34023",
+     "est": 277,
+     "lt5": 183,
+     "emp": 3180,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bronx County, New York",
+     "fips": "36005",
+     "est": 267,
+     "lt5": 141,
+     "emp": 2533,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morris County, New Jersey",
+     "fips": "34027",
+     "est": 248,
+     "lt5": 152,
+     "emp": 2151,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Richmond County, New York",
+     "fips": "36085",
+     "est": 243,
+     "lt5": 161,
+     "emp": 1731,
+     "emp_flag": "G"
+    },
+    {
+     "county": "New York County, New York",
+     "fips": "36061",
+     "est": 216,
+     "lt5": 98,
+     "emp": 2743,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Passaic County, New Jersey",
+     "fips": "34031",
+     "est": 215,
+     "lt5": 146,
+     "emp": 1255,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Union County, New Jersey",
+     "fips": "34039",
+     "est": 207,
+     "lt5": 133,
+     "emp": 1519,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Essex County, New Jersey",
+     "fips": "34013",
+     "est": 200,
+     "lt5": 118,
+     "emp": 1745,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockland County, New York",
+     "fips": "36087",
+     "est": 191,
+     "lt5": 124,
+     "emp": 1441,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Somerset County, New Jersey",
+     "fips": "34035",
+     "est": 117,
+     "lt5": 79,
+     "emp": 833,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Putnam County, New York",
+     "fips": "36079",
+     "est": 99,
+     "lt5": 69,
+     "emp": 608,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Sussex County, New Jersey",
+     "fips": "34037",
+     "est": 91,
+     "lt5": 63,
+     "emp": 567,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hudson County, New Jersey",
+     "fips": "34017",
+     "est": 90,
+     "lt5": 55,
+     "emp": 950,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Hunterdon County, New Jersey",
+     "fips": "34019",
+     "est": 71,
+     "lt5": 46,
+     "emp": 686,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "plumbing",
+   "area": "new-york-ny",
+   "kind": "msa",
+   "area_code": "35620",
+   "area_name": "New York-Newark-Jersey City, NY-NJ",
+   "naics": "238220",
+   "est": 7640,
+   "lt5": 4789,
+   "e5_9": 1316,
+   "e10_19": 850,
+   "e20_49": 474,
+   "e50p": 211,
+   "emp": 64994,
+   "emp_flag": "G",
+   "payroll_k": 5300038,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Suffolk County, New York",
+     "fips": "36103",
+     "est": 1089,
+     "lt5": 713,
+     "emp": 7975,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Queens County, New York",
+     "fips": "36081",
+     "est": 945,
+     "lt5": 552,
+     "emp": 9213,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kings County, New York",
+     "fips": "36047",
+     "est": 784,
+     "lt5": 483,
+     "emp": 6707,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Nassau County, New York",
+     "fips": "36059",
+     "est": 690,
+     "lt5": 439,
+     "emp": 6780,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Westchester County, New York",
+     "fips": "36119",
+     "est": 493,
+     "lt5": 325,
+     "emp": 3874,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bergen County, New Jersey",
+     "fips": "34003",
+     "est": 430,
+     "lt5": 285,
+     "emp": 2954,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ocean County, New Jersey",
+     "fips": "34029",
+     "est": 339,
+     "lt5": 227,
+     "emp": 1760,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Monmouth County, New Jersey",
+     "fips": "34025",
+     "est": 338,
+     "lt5": 197,
+     "emp": 3789,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Middlesex County, New Jersey",
+     "fips": "34023",
+     "est": 277,
+     "lt5": 183,
+     "emp": 3180,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bronx County, New York",
+     "fips": "36005",
+     "est": 267,
+     "lt5": 141,
+     "emp": 2533,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morris County, New Jersey",
+     "fips": "34027",
+     "est": 248,
+     "lt5": 152,
+     "emp": 2151,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Richmond County, New York",
+     "fips": "36085",
+     "est": 243,
+     "lt5": 161,
+     "emp": 1731,
+     "emp_flag": "G"
+    },
+    {
+     "county": "New York County, New York",
+     "fips": "36061",
+     "est": 216,
+     "lt5": 98,
+     "emp": 2743,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Passaic County, New Jersey",
+     "fips": "34031",
+     "est": 215,
+     "lt5": 146,
+     "emp": 1255,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Union County, New Jersey",
+     "fips": "34039",
+     "est": 207,
+     "lt5": 133,
+     "emp": 1519,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Essex County, New Jersey",
+     "fips": "34013",
+     "est": 200,
+     "lt5": 118,
+     "emp": 1745,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockland County, New York",
+     "fips": "36087",
+     "est": 191,
+     "lt5": 124,
+     "emp": 1441,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Somerset County, New Jersey",
+     "fips": "34035",
+     "est": 117,
+     "lt5": 79,
+     "emp": 833,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Putnam County, New York",
+     "fips": "36079",
+     "est": 99,
+     "lt5": 69,
+     "emp": 608,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Sussex County, New Jersey",
+     "fips": "34037",
+     "est": 91,
+     "lt5": 63,
+     "emp": 567,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hudson County, New Jersey",
+     "fips": "34017",
+     "est": 90,
+     "lt5": 55,
+     "emp": 950,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Hunterdon County, New Jersey",
+     "fips": "34019",
+     "est": 71,
+     "lt5": 46,
+     "emp": 686,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "roofing",
+   "area": "new-york-ny",
+   "kind": "msa",
+   "area_code": "35620",
+   "area_name": "New York-Newark-Jersey City, NY-NJ",
+   "naics": "238160",
+   "est": 626,
+   "lt5": 407,
+   "e5_9": 98,
+   "e10_19": 59,
+   "e20_49": 48,
+   "e50p": 14,
+   "emp": 4873,
+   "emp_flag": "G",
+   "payroll_k": 385358,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Suffolk County, New York",
+     "fips": "36103",
+     "est": 107,
+     "lt5": 67,
+     "emp": 668,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kings County, New York",
+     "fips": "36047",
+     "est": 67,
+     "lt5": 50,
+     "emp": 360,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Nassau County, New York",
+     "fips": "36059",
+     "est": 53,
+     "lt5": 34,
+     "emp": 421,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Westchester County, New York",
+     "fips": "36119",
+     "est": 53,
+     "lt5": 34,
+     "emp": 419,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Queens County, New York",
+     "fips": "36081",
+     "est": 38,
+     "lt5": 24,
+     "emp": 612,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockland County, New York",
+     "fips": "36087",
+     "est": 34,
+     "lt5": 25,
+     "emp": 174,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Monmouth County, New Jersey",
+     "fips": "34025",
+     "est": 32,
+     "lt5": 22,
+     "emp": 165,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Richmond County, New York",
+     "fips": "36085",
+     "est": 31,
+     "lt5": 25,
+     "emp": 139,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ocean County, New Jersey",
+     "fips": "34029",
+     "est": 29,
+     "lt5": 16,
+     "emp": 179,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morris County, New Jersey",
+     "fips": "34027",
+     "est": 29,
+     "lt5": 16,
+     "emp": 243,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bergen County, New Jersey",
+     "fips": "34003",
+     "est": 24,
+     "lt5": 11,
+     "emp": 310,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Middlesex County, New Jersey",
+     "fips": "34023",
+     "est": 20,
+     "lt5": 10,
+     "emp": 319,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Essex County, New Jersey",
+     "fips": "34013",
+     "est": 20,
+     "lt5": 12,
+     "emp": 191,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Union County, New Jersey",
+     "fips": "34039",
+     "est": 20,
+     "lt5": 15,
+     "emp": 148,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Passaic County, New Jersey",
+     "fips": "34031",
+     "est": 18,
+     "lt5": 14,
+     "emp": 65,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hunterdon County, New Jersey",
+     "fips": "34019",
+     "est": 10,
+     "lt5": 3,
+     "emp": 125,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hudson County, New Jersey",
+     "fips": "34017",
+     "est": 10,
+     "lt5": 7,
+     "emp": 50,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Somerset County, New Jersey",
+     "fips": "34035",
+     "est": 8,
+     "lt5": 8,
+     "emp": 10,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Bronx County, New York",
+     "fips": "36005",
+     "est": 8,
+     "lt5": 6,
+     "emp": 80,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Sussex County, New Jersey",
+     "fips": "34037",
+     "est": 6,
+     "lt5": 3,
+     "emp": 134,
+     "emp_flag": "J"
+    },
+    {
+     "county": "New York County, New York",
+     "fips": "36061",
+     "est": 6,
+     "lt5": 3,
+     "emp": 51,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Putnam County, New York",
+     "fips": "36079",
+     "est": 3,
+     "lt5": 0,
+     "emp": 10,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "electrical",
+   "area": "new-york-ny",
+   "kind": "msa",
+   "area_code": "35620",
+   "area_name": "New York-Newark-Jersey City, NY-NJ",
+   "naics": "238210",
+   "est": 5781,
+   "lt5": 3544,
+   "e5_9": 1065,
+   "e10_19": 625,
+   "e20_49": 342,
+   "e50p": 205,
+   "emp": 58886,
+   "emp_flag": "G",
+   "payroll_k": 4848761,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Suffolk County, New York",
+     "fips": "36103",
+     "est": 838,
+     "lt5": 549,
+     "emp": 6995,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Queens County, New York",
+     "fips": "36081",
+     "est": 641,
+     "lt5": 363,
+     "emp": 8010,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kings County, New York",
+     "fips": "36047",
+     "est": 593,
+     "lt5": 387,
+     "emp": 5280,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Nassau County, New York",
+     "fips": "36059",
+     "est": 498,
+     "lt5": 325,
+     "emp": 4427,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Westchester County, New York",
+     "fips": "36119",
+     "est": 390,
+     "lt5": 260,
+     "emp": 3452,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bergen County, New Jersey",
+     "fips": "34003",
+     "est": 357,
+     "lt5": 227,
+     "emp": 3242,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ocean County, New Jersey",
+     "fips": "34029",
+     "est": 249,
+     "lt5": 158,
+     "emp": 1557,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Monmouth County, New Jersey",
+     "fips": "34025",
+     "est": 245,
+     "lt5": 138,
+     "emp": 3048,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morris County, New Jersey",
+     "fips": "34027",
+     "est": 242,
+     "lt5": 160,
+     "emp": 2416,
+     "emp_flag": "G"
+    },
+    {
+     "county": "New York County, New York",
+     "fips": "36061",
+     "est": 215,
+     "lt5": 85,
+     "emp": 5912,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Middlesex County, New Jersey",
+     "fips": "34023",
+     "est": 191,
+     "lt5": 107,
+     "emp": 2647,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Passaic County, New Jersey",
+     "fips": "34031",
+     "est": 182,
+     "lt5": 113,
+     "emp": 1536,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bronx County, New York",
+     "fips": "36005",
+     "est": 168,
+     "lt5": 89,
+     "emp": 1608,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Union County, New Jersey",
+     "fips": "34039",
+     "est": 161,
+     "lt5": 96,
+     "emp": 1741,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Richmond County, New York",
+     "fips": "36085",
+     "est": 161,
+     "lt5": 90,
+     "emp": 2141,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Rockland County, New York",
+     "fips": "36087",
+     "est": 147,
+     "lt5": 89,
+     "emp": 1335,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Essex County, New Jersey",
+     "fips": "34013",
+     "est": 134,
+     "lt5": 81,
+     "emp": 1082,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Somerset County, New Jersey",
+     "fips": "34035",
+     "est": 99,
+     "lt5": 63,
+     "emp": 830,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Hunterdon County, New Jersey",
+     "fips": "34019",
+     "est": 73,
+     "lt5": 44,
+     "emp": 471,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hudson County, New Jersey",
+     "fips": "34017",
+     "est": 73,
+     "lt5": 43,
+     "emp": 504,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Sussex County, New Jersey",
+     "fips": "34037",
+     "est": 69,
+     "lt5": 43,
+     "emp": 354,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Putnam County, New York",
+     "fips": "36079",
+     "est": 55,
+     "lt5": 34,
+     "emp": 298,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "painting",
+   "area": "new-york-ny",
+   "kind": "msa",
+   "area_code": "35620",
+   "area_name": "New York-Newark-Jersey City, NY-NJ",
+   "naics": "238320",
+   "est": 2555,
+   "lt5": 2077,
+   "e5_9": 274,
+   "e10_19": 114,
+   "e20_49": 68,
+   "e50p": 22,
+   "emp": 10537,
+   "emp_flag": "G",
+   "payroll_k": 643385,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Suffolk County, New York",
+     "fips": "36103",
+     "est": 417,
+     "lt5": 360,
+     "emp": 1312,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Queens County, New York",
+     "fips": "36081",
+     "est": 342,
+     "lt5": 271,
+     "emp": 1518,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Westchester County, New York",
+     "fips": "36119",
+     "est": 269,
+     "lt5": 219,
+     "emp": 1243,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Nassau County, New York",
+     "fips": "36059",
+     "est": 241,
+     "lt5": 202,
+     "emp": 1040,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Kings County, New York",
+     "fips": "36047",
+     "est": 184,
+     "lt5": 151,
+     "emp": 606,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Bergen County, New Jersey",
+     "fips": "34003",
+     "est": 105,
+     "lt5": 82,
+     "emp": 417,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Essex County, New Jersey",
+     "fips": "34013",
+     "est": 104,
+     "lt5": 88,
+     "emp": 388,
+     "emp_flag": "G"
+    },
+    {
+     "county": "New York County, New York",
+     "fips": "36061",
+     "est": 95,
+     "lt5": 60,
+     "emp": 909,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morris County, New Jersey",
+     "fips": "34027",
+     "est": 89,
+     "lt5": 78,
+     "emp": 222,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Union County, New Jersey",
+     "fips": "34039",
+     "est": 85,
+     "lt5": 79,
+     "emp": 155,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Rockland County, New York",
+     "fips": "36087",
+     "est": 82,
+     "lt5": 68,
+     "emp": 253,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ocean County, New Jersey",
+     "fips": "34029",
+     "est": 81,
+     "lt5": 63,
+     "emp": 289,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Monmouth County, New Jersey",
+     "fips": "34025",
+     "est": 76,
+     "lt5": 60,
+     "emp": 275,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bronx County, New York",
+     "fips": "36005",
+     "est": 71,
+     "lt5": 56,
+     "emp": 252,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Richmond County, New York",
+     "fips": "36085",
+     "est": 68,
+     "lt5": 53,
+     "emp": 348,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Passaic County, New Jersey",
+     "fips": "34031",
+     "est": 58,
+     "lt5": 41,
+     "emp": 439,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Middlesex County, New Jersey",
+     "fips": "34023",
+     "est": 49,
+     "lt5": 38,
+     "emp": 348,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Somerset County, New Jersey",
+     "fips": "34035",
+     "est": 40,
+     "lt5": 31,
+     "emp": 116,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hudson County, New Jersey",
+     "fips": "34017",
+     "est": 38,
+     "lt5": 31,
+     "emp": 112,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Putnam County, New York",
+     "fips": "36079",
+     "est": 30,
+     "lt5": 24,
+     "emp": 178,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Hunterdon County, New Jersey",
+     "fips": "34019",
+     "est": 20,
+     "lt5": 15,
+     "emp": 67,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Sussex County, New Jersey",
+     "fips": "34037",
+     "est": 11,
+     "lt5": 7,
+     "emp": 50,
+     "emp_flag": "G"
+    }
+   ]
+  },
+  {
+   "slug": "landscaping",
+   "area": "new-york-ny",
+   "kind": "msa",
+   "area_code": "35620",
+   "area_name": "New York-Newark-Jersey City, NY-NJ",
+   "naics": "561730",
+   "est": 8059,
+   "lt5": 6395,
+   "e5_9": 863,
+   "e10_19": 488,
+   "e20_49": 253,
+   "e50p": 60,
+   "emp": 32610,
+   "emp_flag": "G",
+   "payroll_k": 2037600,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Suffolk County, New York",
+     "fips": "36103",
+     "est": 1745,
+     "lt5": 1364,
+     "emp": 7634,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Nassau County, New York",
+     "fips": "36059",
+     "est": 985,
+     "lt5": 870,
+     "emp": 2621,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Westchester County, New York",
+     "fips": "36119",
+     "est": 847,
+     "lt5": 682,
+     "emp": 3073,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bergen County, New Jersey",
+     "fips": "34003",
+     "est": 582,
+     "lt5": 452,
+     "emp": 2615,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morris County, New Jersey",
+     "fips": "34027",
+     "est": 481,
+     "lt5": 355,
+     "emp": 2587,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Monmouth County, New Jersey",
+     "fips": "34025",
+     "est": 464,
+     "lt5": 342,
+     "emp": 2269,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Middlesex County, New Jersey",
+     "fips": "34023",
+     "est": 321,
+     "lt5": 244,
+     "emp": 1504,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockland County, New York",
+     "fips": "36087",
+     "est": 315,
+     "lt5": 253,
+     "emp": 1288,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Passaic County, New Jersey",
+     "fips": "34031",
+     "est": 303,
+     "lt5": 253,
+     "emp": 1022,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ocean County, New Jersey",
+     "fips": "34029",
+     "est": 302,
+     "lt5": 215,
+     "emp": 1591,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Somerset County, New Jersey",
+     "fips": "34035",
+     "est": 283,
+     "lt5": 211,
+     "emp": 1358,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Union County, New Jersey",
+     "fips": "34039",
+     "est": 263,
+     "lt5": 210,
+     "emp": 1068,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Essex County, New Jersey",
+     "fips": "34013",
+     "est": 238,
+     "lt5": 197,
+     "emp": 678,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hunterdon County, New Jersey",
+     "fips": "34019",
+     "est": 159,
+     "lt5": 119,
+     "emp": 615,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kings County, New York",
+     "fips": "36047",
+     "est": 153,
+     "lt5": 122,
+     "emp": 670,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Queens County, New York",
+     "fips": "36081",
+     "est": 147,
+     "lt5": 126,
+     "emp": 401,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Putnam County, New York",
+     "fips": "36079",
+     "est": 136,
+     "lt5": 107,
+     "emp": 447,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Richmond County, New York",
+     "fips": "36085",
+     "est": 121,
+     "lt5": 110,
+     "emp": 236,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Sussex County, New Jersey",
+     "fips": "34037",
+     "est": 107,
+     "lt5": 80,
+     "emp": 462,
+     "emp_flag": "G"
+    },
+    {
+     "county": "New York County, New York",
+     "fips": "36061",
+     "est": 50,
+     "lt5": 35,
+     "emp": 314,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Hudson County, New Jersey",
+     "fips": "34017",
+     "est": 40,
+     "lt5": 35,
+     "emp": 69,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Bronx County, New York",
+     "fips": "36005",
+     "est": 17,
+     "lt5": 13,
+     "emp": 88,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "cleaning",
+   "area": "new-york-ny",
+   "kind": "msa",
+   "area_code": "35620",
+   "area_name": "New York-Newark-Jersey City, NY-NJ",
+   "naics": "561720",
+   "est": 3918,
+   "lt5": 2452,
+   "e5_9": 551,
+   "e10_19": 376,
+   "e20_49": 280,
+   "e50p": 259,
+   "emp": 84591,
+   "emp_flag": "G",
+   "payroll_k": 3309632,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Suffolk County, New York",
+     "fips": "36103",
+     "est": 511,
+     "lt5": 354,
+     "emp": 6572,
+     "emp_flag": "G"
+    },
+    {
+     "county": "New York County, New York",
+     "fips": "36061",
+     "est": 349,
+     "lt5": 142,
+     "emp": 24085,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Queens County, New York",
+     "fips": "36081",
+     "est": 348,
+     "lt5": 253,
+     "emp": 6647,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Nassau County, New York",
+     "fips": "36059",
+     "est": 333,
+     "lt5": 219,
+     "emp": 8027,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Kings County, New York",
+     "fips": "36047",
+     "est": 272,
+     "lt5": 165,
+     "emp": 3787,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Westchester County, New York",
+     "fips": "36119",
+     "est": 260,
+     "lt5": 155,
+     "emp": 4819,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bergen County, New Jersey",
+     "fips": "34003",
+     "est": 248,
+     "lt5": 142,
+     "emp": 4417,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morris County, New Jersey",
+     "fips": "34027",
+     "est": 180,
+     "lt5": 109,
+     "emp": 5808,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Middlesex County, New Jersey",
+     "fips": "34023",
+     "est": 170,
+     "lt5": 107,
+     "emp": 3060,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Union County, New Jersey",
+     "fips": "34039",
+     "est": 160,
+     "lt5": 98,
+     "emp": 1646,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Essex County, New Jersey",
+     "fips": "34013",
+     "est": 146,
+     "lt5": 106,
+     "emp": 3228,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bronx County, New York",
+     "fips": "36005",
+     "est": 127,
+     "lt5": 82,
+     "emp": 1562,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Monmouth County, New Jersey",
+     "fips": "34025",
+     "est": 126,
+     "lt5": 77,
+     "emp": 1731,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Ocean County, New Jersey",
+     "fips": "34029",
+     "est": 126,
+     "lt5": 79,
+     "emp": 912,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hudson County, New Jersey",
+     "fips": "34017",
+     "est": 120,
+     "lt5": 79,
+     "emp": 1404,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Passaic County, New Jersey",
+     "fips": "34031",
+     "est": 118,
+     "lt5": 86,
+     "emp": 942,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Somerset County, New Jersey",
+     "fips": "34035",
+     "est": 96,
+     "lt5": 55,
+     "emp": 3395,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Rockland County, New York",
+     "fips": "36087",
+     "est": 78,
+     "lt5": 40,
+     "emp": 915,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Richmond County, New York",
+     "fips": "36085",
+     "est": 67,
+     "lt5": 42,
+     "emp": 1149,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hunterdon County, New Jersey",
+     "fips": "34019",
+     "est": 31,
+     "lt5": 22,
+     "emp": 130,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Sussex County, New Jersey",
+     "fips": "34037",
+     "est": 26,
+     "lt5": 21,
+     "emp": 167,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Putnam County, New York",
+     "fips": "36079",
+     "est": 26,
+     "lt5": 19,
+     "emp": 188,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "pest-control",
+   "area": "new-york-ny",
+   "kind": "msa",
+   "area_code": "35620",
+   "area_name": "New York-Newark-Jersey City, NY-NJ",
+   "naics": "561710",
+   "est": 909,
+   "lt5": 630,
+   "e5_9": 135,
+   "e10_19": 67,
+   "e20_49": 67,
+   "e50p": 10,
+   "emp": 6055,
+   "emp_flag": "G",
+   "payroll_k": 343035,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Suffolk County, New York",
+     "fips": "36103",
+     "est": 112,
+     "lt5": 75,
+     "emp": 708,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Kings County, New York",
+     "fips": "36047",
+     "est": 105,
+     "lt5": 71,
+     "emp": 515,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Queens County, New York",
+     "fips": "36081",
+     "est": 94,
+     "lt5": 75,
+     "emp": 479,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Nassau County, New York",
+     "fips": "36059",
+     "est": 91,
+     "lt5": 65,
+     "emp": 619,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bergen County, New Jersey",
+     "fips": "34003",
+     "est": 46,
+     "lt5": 27,
+     "emp": 503,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Westchester County, New York",
+     "fips": "36119",
+     "est": 46,
+     "lt5": 35,
+     "emp": 380,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Ocean County, New Jersey",
+     "fips": "34029",
+     "est": 45,
+     "lt5": 35,
+     "emp": 212,
+     "emp_flag": "G"
+    },
+    {
+     "county": "New York County, New York",
+     "fips": "36061",
+     "est": 44,
+     "lt5": 29,
+     "emp": 311,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Richmond County, New York",
+     "fips": "36085",
+     "est": 40,
+     "lt5": 31,
+     "emp": 208,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Monmouth County, New Jersey",
+     "fips": "34025",
+     "est": 39,
+     "lt5": 26,
+     "emp": 223,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Middlesex County, New Jersey",
+     "fips": "34023",
+     "est": 35,
+     "lt5": 27,
+     "emp": 178,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Union County, New Jersey",
+     "fips": "34039",
+     "est": 31,
+     "lt5": 17,
+     "emp": 232,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Essex County, New Jersey",
+     "fips": "34013",
+     "est": 29,
+     "lt5": 22,
+     "emp": 124,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Morris County, New Jersey",
+     "fips": "34027",
+     "est": 28,
+     "lt5": 11,
+     "emp": 311,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Bronx County, New York",
+     "fips": "36005",
+     "est": 27,
+     "lt5": 19,
+     "emp": 103,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Passaic County, New Jersey",
+     "fips": "34031",
+     "est": 23,
+     "lt5": 19,
+     "emp": 88,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Rockland County, New York",
+     "fips": "36087",
+     "est": 16,
+     "lt5": 8,
+     "emp": 122,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Somerset County, New Jersey",
+     "fips": "34035",
+     "est": 15,
+     "lt5": 8,
+     "emp": 556,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Hudson County, New Jersey",
+     "fips": "34017",
+     "est": 14,
+     "lt5": 7,
+     "emp": 79,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Sussex County, New Jersey",
+     "fips": "34037",
+     "est": 12,
+     "lt5": 11,
+     "emp": 28,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Putnam County, New York",
+     "fips": "36079",
+     "est": 11,
+     "lt5": 6,
+     "emp": 68,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Hunterdon County, New Jersey",
+     "fips": "34019",
+     "est": 6,
+     "lt5": 6,
+     "emp": 8,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "hvac",
+   "area": "columbus-oh",
+   "kind": "msa",
+   "area_code": "18140",
+   "area_name": "Columbus, OH",
+   "naics": "238220",
+   "est": 456,
+   "lt5": 232,
+   "e5_9": 70,
+   "e10_19": 61,
+   "e20_49": 56,
+   "e50p": 37,
+   "emp": 7986,
+   "emp_flag": "G",
+   "payroll_k": 582795,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Franklin County, Ohio",
+     "fips": "39049",
+     "est": 240,
+     "lt5": 108,
+     "emp": 5937,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Licking County, Ohio",
+     "fips": "39089",
+     "est": 54,
+     "lt5": 26,
+     "emp": 622,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fairfield County, Ohio",
+     "fips": "39045",
+     "est": 51,
+     "lt5": 30,
+     "emp": 646,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Delaware County, Ohio",
+     "fips": "39041",
+     "est": 46,
+     "lt5": 23,
+     "emp": 397,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pickaway County, Ohio",
+     "fips": "39129",
+     "est": 16,
+     "lt5": 11,
+     "emp": 78,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Madison County, Ohio",
+     "fips": "39097",
+     "est": 13,
+     "lt5": 6,
+     "emp": 93,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Union County, Ohio",
+     "fips": "39159",
+     "est": 11,
+     "lt5": 7,
+     "emp": 108,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Morrow County, Ohio",
+     "fips": "39117",
+     "est": 10,
+     "lt5": 8,
+     "emp": 52,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Perry County, Ohio",
+     "fips": "39127",
+     "est": 9,
+     "lt5": 9,
+     "emp": 19,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hocking County, Ohio",
+     "fips": "39073",
+     "est": 6,
+     "lt5": 4,
+     "emp": 34,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "plumbing",
+   "area": "columbus-oh",
+   "kind": "msa",
+   "area_code": "18140",
+   "area_name": "Columbus, OH",
+   "naics": "238220",
+   "est": 456,
+   "lt5": 232,
+   "e5_9": 70,
+   "e10_19": 61,
+   "e20_49": 56,
+   "e50p": 37,
+   "emp": 7986,
+   "emp_flag": "G",
+   "payroll_k": 582795,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Franklin County, Ohio",
+     "fips": "39049",
+     "est": 240,
+     "lt5": 108,
+     "emp": 5937,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Licking County, Ohio",
+     "fips": "39089",
+     "est": 54,
+     "lt5": 26,
+     "emp": 622,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fairfield County, Ohio",
+     "fips": "39045",
+     "est": 51,
+     "lt5": 30,
+     "emp": 646,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Delaware County, Ohio",
+     "fips": "39041",
+     "est": 46,
+     "lt5": 23,
+     "emp": 397,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Pickaway County, Ohio",
+     "fips": "39129",
+     "est": 16,
+     "lt5": 11,
+     "emp": 78,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Madison County, Ohio",
+     "fips": "39097",
+     "est": 13,
+     "lt5": 6,
+     "emp": 93,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Union County, Ohio",
+     "fips": "39159",
+     "est": 11,
+     "lt5": 7,
+     "emp": 108,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Morrow County, Ohio",
+     "fips": "39117",
+     "est": 10,
+     "lt5": 8,
+     "emp": 52,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Perry County, Ohio",
+     "fips": "39127",
+     "est": 9,
+     "lt5": 9,
+     "emp": 19,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Hocking County, Ohio",
+     "fips": "39073",
+     "est": 6,
+     "lt5": 4,
+     "emp": 34,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "roofing",
+   "area": "columbus-oh",
+   "kind": "msa",
+   "area_code": "18140",
+   "area_name": "Columbus, OH",
+   "naics": "238160",
+   "est": 161,
+   "lt5": 110,
+   "e5_9": 20,
+   "e10_19": 12,
+   "e20_49": 13,
+   "e50p": 6,
+   "emp": 1319,
+   "emp_flag": "H",
+   "payroll_k": 108121,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Franklin County, Ohio",
+     "fips": "39049",
+     "est": 103,
+     "lt5": 71,
+     "emp": 697,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Delaware County, Ohio",
+     "fips": "39041",
+     "est": 22,
+     "lt5": 15,
+     "emp": 374,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Licking County, Ohio",
+     "fips": "39089",
+     "est": 11,
+     "lt5": 6,
+     "emp": 63,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Fairfield County, Ohio",
+     "fips": "39045",
+     "est": 8,
+     "lt5": 6,
+     "emp": 23,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Madison County, Ohio",
+     "fips": "39097",
+     "est": 5,
+     "lt5": 4,
+     "emp": 49,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Pickaway County, Ohio",
+     "fips": "39129",
+     "est": 4,
+     "lt5": 3,
+     "emp": 14,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Union County, Ohio",
+     "fips": "39159",
+     "est": 4,
+     "lt5": 0,
+     "emp": 76,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "electrical",
+   "area": "columbus-oh",
+   "kind": "msa",
+   "area_code": "18140",
+   "area_name": "Columbus, OH",
+   "naics": "238210",
+   "est": 363,
+   "lt5": 193,
+   "e5_9": 68,
+   "e10_19": 45,
+   "e20_49": 33,
+   "e50p": 24,
+   "emp": 6637,
+   "emp_flag": "G",
+   "payroll_k": 466545,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Franklin County, Ohio",
+     "fips": "39049",
+     "est": 182,
+     "lt5": 91,
+     "emp": 4842,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Licking County, Ohio",
+     "fips": "39089",
+     "est": 46,
+     "lt5": 27,
+     "emp": 289,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Delaware County, Ohio",
+     "fips": "39041",
+     "est": 44,
+     "lt5": 21,
+     "emp": 424,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fairfield County, Ohio",
+     "fips": "39045",
+     "est": 39,
+     "lt5": 24,
+     "emp": 534,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Madison County, Ohio",
+     "fips": "39097",
+     "est": 15,
+     "lt5": 9,
+     "emp": 80,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Pickaway County, Ohio",
+     "fips": "39129",
+     "est": 10,
+     "lt5": 6,
+     "emp": 43,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Union County, Ohio",
+     "fips": "39159",
+     "est": 10,
+     "lt5": 0,
+     "emp": 354,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morrow County, Ohio",
+     "fips": "39117",
+     "est": 9,
+     "lt5": 9,
+     "emp": 13,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Hocking County, Ohio",
+     "fips": "39073",
+     "est": 5,
+     "lt5": 4,
+     "emp": 16,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Perry County, Ohio",
+     "fips": "39127",
+     "est": 3,
+     "lt5": 0,
+     "emp": 42,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "painting",
+   "area": "columbus-oh",
+   "kind": "msa",
+   "area_code": "18140",
+   "area_name": "Columbus, OH",
+   "naics": "238320",
+   "est": 175,
+   "lt5": 147,
+   "e5_9": 15,
+   "e10_19": 9,
+   "e20_49": 0,
+   "e50p": 4,
+   "emp": 633,
+   "emp_flag": "G",
+   "payroll_k": 35817,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Franklin County, Ohio",
+     "fips": "39049",
+     "est": 111,
+     "lt5": 94,
+     "emp": 372,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Delaware County, Ohio",
+     "fips": "39041",
+     "est": 23,
+     "lt5": 19,
+     "emp": 84,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Licking County, Ohio",
+     "fips": "39089",
+     "est": 13,
+     "lt5": 11,
+     "emp": 47,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Fairfield County, Ohio",
+     "fips": "39045",
+     "est": 12,
+     "lt5": 12,
+     "emp": 28,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Union County, Ohio",
+     "fips": "39159",
+     "est": 7,
+     "lt5": 5,
+     "emp": 64,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Madison County, Ohio",
+     "fips": "39097",
+     "est": 4,
+     "lt5": 0,
+     "emp": 20,
+     "emp_flag": "H"
+    }
+   ]
+  },
+  {
+   "slug": "landscaping",
+   "area": "columbus-oh",
+   "kind": "msa",
+   "area_code": "18140",
+   "area_name": "Columbus, OH",
+   "naics": "561730",
+   "est": 622,
+   "lt5": 396,
+   "e5_9": 93,
+   "e10_19": 67,
+   "e20_49": 43,
+   "e50p": 23,
+   "emp": 6339,
+   "emp_flag": "G",
+   "payroll_k": 327666,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Franklin County, Ohio",
+     "fips": "39049",
+     "est": 273,
+     "lt5": 169,
+     "emp": 2748,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Delaware County, Ohio",
+     "fips": "39041",
+     "est": 99,
+     "lt5": 62,
+     "emp": 794,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Licking County, Ohio",
+     "fips": "39089",
+     "est": 71,
+     "lt5": 46,
+     "emp": 429,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Fairfield County, Ohio",
+     "fips": "39045",
+     "est": 64,
+     "lt5": 42,
+     "emp": 1142,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Union County, Ohio",
+     "fips": "39159",
+     "est": 45,
+     "lt5": 27,
+     "emp": 918,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Pickaway County, Ohio",
+     "fips": "39129",
+     "est": 23,
+     "lt5": 15,
+     "emp": 137,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Madison County, Ohio",
+     "fips": "39097",
+     "est": 20,
+     "lt5": 13,
+     "emp": 106,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Morrow County, Ohio",
+     "fips": "39117",
+     "est": 14,
+     "lt5": 12,
+     "emp": 29,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Hocking County, Ohio",
+     "fips": "39073",
+     "est": 9,
+     "lt5": 7,
+     "emp": 25,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Perry County, Ohio",
+     "fips": "39127",
+     "est": 4,
+     "lt5": 3,
+     "emp": 11,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "cleaning",
+   "area": "columbus-oh",
+   "kind": "msa",
+   "area_code": "18140",
+   "area_name": "Columbus, OH",
+   "naics": "561720",
+   "est": 393,
+   "lt5": 230,
+   "e5_9": 54,
+   "e10_19": 50,
+   "e20_49": 31,
+   "e50p": 28,
+   "emp": 6928,
+   "emp_flag": "G",
+   "payroll_k": 180772,
+   "pay_flag": "G",
+   "counties": [
+    {
+     "county": "Franklin County, Ohio",
+     "fips": "39049",
+     "est": 259,
+     "lt5": 147,
+     "emp": 5734,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Licking County, Ohio",
+     "fips": "39089",
+     "est": 55,
+     "lt5": 35,
+     "emp": 353,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Fairfield County, Ohio",
+     "fips": "39045",
+     "est": 27,
+     "lt5": 14,
+     "emp": 323,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Delaware County, Ohio",
+     "fips": "39041",
+     "est": 25,
+     "lt5": 15,
+     "emp": 249,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Union County, Ohio",
+     "fips": "39159",
+     "est": 11,
+     "lt5": 8,
+     "emp": 135,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Hocking County, Ohio",
+     "fips": "39073",
+     "est": 6,
+     "lt5": 3,
+     "emp": 92,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Morrow County, Ohio",
+     "fips": "39117",
+     "est": 5,
+     "lt5": 3,
+     "emp": 35,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "pest-control",
+   "area": "columbus-oh",
+   "kind": "msa",
+   "area_code": "18140",
+   "area_name": "Columbus, OH",
+   "naics": "561710",
+   "est": 59,
+   "lt5": 27,
+   "e5_9": 14,
+   "e10_19": 6,
+   "e20_49": 9,
+   "e50p": 3,
+   "emp": 742,
+   "emp_flag": "H",
+   "payroll_k": 44222,
+   "pay_flag": "H",
+   "counties": [
+    {
+     "county": "Franklin County, Ohio",
+     "fips": "39049",
+     "est": 34,
+     "lt5": 11,
+     "emp": 591,
+     "emp_flag": "H"
+    },
+    {
+     "county": "Licking County, Ohio",
+     "fips": "39089",
+     "est": 8,
+     "lt5": 5,
+     "emp": 25,
+     "emp_flag": "G"
+    },
+    {
+     "county": "Delaware County, Ohio",
+     "fips": "39041",
+     "est": 6,
+     "lt5": 3,
+     "emp": 76,
+     "emp_flag": "J"
+    },
+    {
+     "county": "Fairfield County, Ohio",
+     "fips": "39045",
+     "est": 5,
+     "lt5": 4,
+     "emp": 16,
+     "emp_flag": "J"
+    }
+   ]
+  },
+  {
+   "slug": "hvac",
+   "area": "monmouth-nj",
+   "kind": "county",
+   "area_code": "34025",
+   "area_name": "Monmouth County, New Jersey",
+   "naics": "238220",
+   "est": 338,
+   "lt5": 197,
+   "e5_9": 73,
+   "e10_19": 31,
+   "e20_49": 28,
+   "e50p": 9,
+   "emp": 3789,
+   "emp_flag": "G",
+   "payroll_k": 302166,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "plumbing",
+   "area": "monmouth-nj",
+   "kind": "county",
+   "area_code": "34025",
+   "area_name": "Monmouth County, New Jersey",
+   "naics": "238220",
+   "est": 338,
+   "lt5": 197,
+   "e5_9": 73,
+   "e10_19": 31,
+   "e20_49": 28,
+   "e50p": 9,
+   "emp": 3789,
+   "emp_flag": "G",
+   "payroll_k": 302166,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "roofing",
+   "area": "monmouth-nj",
+   "kind": "county",
+   "area_code": "34025",
+   "area_name": "Monmouth County, New Jersey",
+   "naics": "238160",
+   "est": 32,
+   "lt5": 22,
+   "e5_9": 5,
+   "e10_19": 3,
+   "e20_49": 0,
+   "e50p": 2,
+   "emp": 165,
+   "emp_flag": "G",
+   "payroll_k": 10861,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "electrical",
+   "area": "monmouth-nj",
+   "kind": "county",
+   "area_code": "34025",
+   "area_name": "Monmouth County, New Jersey",
+   "naics": "238210",
+   "est": 245,
+   "lt5": 138,
+   "e5_9": 50,
+   "e10_19": 36,
+   "e20_49": 14,
+   "e50p": 7,
+   "emp": 3048,
+   "emp_flag": "G",
+   "payroll_k": 258389,
+   "pay_flag": "H",
+   "counties": []
+  },
+  {
+   "slug": "painting",
+   "area": "monmouth-nj",
+   "kind": "county",
+   "area_code": "34025",
+   "area_name": "Monmouth County, New Jersey",
+   "naics": "238320",
+   "est": 76,
+   "lt5": 60,
+   "e5_9": 8,
+   "e10_19": 5,
+   "e20_49": 3,
+   "e50p": 0,
+   "emp": 275,
+   "emp_flag": "G",
+   "payroll_k": 15220,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "landscaping",
+   "area": "monmouth-nj",
+   "kind": "county",
+   "area_code": "34025",
+   "area_name": "Monmouth County, New Jersey",
+   "naics": "561730",
+   "est": 464,
+   "lt5": 342,
+   "e5_9": 60,
+   "e10_19": 35,
+   "e20_49": 24,
+   "e50p": 3,
+   "emp": 2269,
+   "emp_flag": "G",
+   "payroll_k": 124803,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "cleaning",
+   "area": "monmouth-nj",
+   "kind": "county",
+   "area_code": "34025",
+   "area_name": "Monmouth County, New Jersey",
+   "naics": "561720",
+   "est": 126,
+   "lt5": 77,
+   "e5_9": 21,
+   "e10_19": 18,
+   "e20_49": 3,
+   "e50p": 7,
+   "emp": 1731,
+   "emp_flag": "G",
+   "payroll_k": 63606,
+   "pay_flag": "H",
+   "counties": []
+  },
+  {
+   "slug": "pest-control",
+   "area": "monmouth-nj",
+   "kind": "county",
+   "area_code": "34025",
+   "area_name": "Monmouth County, New Jersey",
+   "naics": "561710",
+   "est": 39,
+   "lt5": 26,
+   "e5_9": 7,
+   "e10_19": 0,
+   "e20_49": 5,
+   "e50p": 1,
+   "emp": 223,
+   "emp_flag": "H",
+   "payroll_k": 13855,
+   "pay_flag": "H",
+   "counties": []
+  },
+  {
+   "slug": "hvac",
+   "area": "ocean-nj",
+   "kind": "county",
+   "area_code": "34029",
+   "area_name": "Ocean County, New Jersey",
+   "naics": "238220",
+   "est": 339,
+   "lt5": 227,
+   "e5_9": 60,
+   "e10_19": 37,
+   "e20_49": 14,
+   "e50p": 1,
+   "emp": 1760,
+   "emp_flag": "G",
+   "payroll_k": 113091,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "plumbing",
+   "area": "ocean-nj",
+   "kind": "county",
+   "area_code": "34029",
+   "area_name": "Ocean County, New Jersey",
+   "naics": "238220",
+   "est": 339,
+   "lt5": 227,
+   "e5_9": 60,
+   "e10_19": 37,
+   "e20_49": 14,
+   "e50p": 1,
+   "emp": 1760,
+   "emp_flag": "G",
+   "payroll_k": 113091,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "roofing",
+   "area": "ocean-nj",
+   "kind": "county",
+   "area_code": "34029",
+   "area_name": "Ocean County, New Jersey",
+   "naics": "238160",
+   "est": 29,
+   "lt5": 16,
+   "e5_9": 8,
+   "e10_19": 3,
+   "e20_49": 0,
+   "e50p": 2,
+   "emp": 179,
+   "emp_flag": "G",
+   "payroll_k": 11902,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "electrical",
+   "area": "ocean-nj",
+   "kind": "county",
+   "area_code": "34029",
+   "area_name": "Ocean County, New Jersey",
+   "naics": "238210",
+   "est": 249,
+   "lt5": 158,
+   "e5_9": 55,
+   "e10_19": 21,
+   "e20_49": 11,
+   "e50p": 4,
+   "emp": 1557,
+   "emp_flag": "G",
+   "payroll_k": 102573,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "painting",
+   "area": "ocean-nj",
+   "kind": "county",
+   "area_code": "34029",
+   "area_name": "Ocean County, New Jersey",
+   "naics": "238320",
+   "est": 81,
+   "lt5": 63,
+   "e5_9": 12,
+   "e10_19": 5,
+   "e20_49": 0,
+   "e50p": 1,
+   "emp": 289,
+   "emp_flag": "G",
+   "payroll_k": 11167,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "landscaping",
+   "area": "ocean-nj",
+   "kind": "county",
+   "area_code": "34029",
+   "area_name": "Ocean County, New Jersey",
+   "naics": "561730",
+   "est": 302,
+   "lt5": 215,
+   "e5_9": 49,
+   "e10_19": 24,
+   "e20_49": 11,
+   "e50p": 3,
+   "emp": 1591,
+   "emp_flag": "G",
+   "payroll_k": 87671,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "cleaning",
+   "area": "ocean-nj",
+   "kind": "county",
+   "area_code": "34029",
+   "area_name": "Ocean County, New Jersey",
+   "naics": "561720",
+   "est": 126,
+   "lt5": 79,
+   "e5_9": 24,
+   "e10_19": 15,
+   "e20_49": 5,
+   "e50p": 3,
+   "emp": 912,
+   "emp_flag": "G",
+   "payroll_k": 26082,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "pest-control",
+   "area": "ocean-nj",
+   "kind": "county",
+   "area_code": "34029",
+   "area_name": "Ocean County, New Jersey",
+   "naics": "561710",
+   "est": 45,
+   "lt5": 35,
+   "e5_9": 6,
+   "e10_19": 0,
+   "e20_49": 3,
+   "e50p": 1,
+   "emp": 212,
+   "emp_flag": "G",
+   "payroll_k": 10746,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "hvac",
+   "area": "hillsborough-fl",
+   "kind": "county",
+   "area_code": "12057",
+   "area_name": "Hillsborough County, Florida",
+   "naics": "238220",
+   "est": 631,
+   "lt5": 375,
+   "e5_9": 101,
+   "e10_19": 65,
+   "e20_49": 63,
+   "e50p": 27,
+   "emp": 6989,
+   "emp_flag": "G",
+   "payroll_k": 472459,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "plumbing",
+   "area": "hillsborough-fl",
+   "kind": "county",
+   "area_code": "12057",
+   "area_name": "Hillsborough County, Florida",
+   "naics": "238220",
+   "est": 631,
+   "lt5": 375,
+   "e5_9": 101,
+   "e10_19": 65,
+   "e20_49": 63,
+   "e50p": 27,
+   "emp": 6989,
+   "emp_flag": "G",
+   "payroll_k": 472459,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "roofing",
+   "area": "hillsborough-fl",
+   "kind": "county",
+   "area_code": "12057",
+   "area_name": "Hillsborough County, Florida",
+   "naics": "238160",
+   "est": 142,
+   "lt5": 73,
+   "e5_9": 20,
+   "e10_19": 22,
+   "e20_49": 17,
+   "e50p": 10,
+   "emp": 1954,
+   "emp_flag": "G",
+   "payroll_k": 107231,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "electrical",
+   "area": "hillsborough-fl",
+   "kind": "county",
+   "area_code": "12057",
+   "area_name": "Hillsborough County, Florida",
+   "naics": "238210",
+   "est": 388,
+   "lt5": 214,
+   "e5_9": 59,
+   "e10_19": 43,
+   "e20_49": 44,
+   "e50p": 28,
+   "emp": 6197,
+   "emp_flag": "G",
+   "payroll_k": 384720,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "painting",
+   "area": "hillsborough-fl",
+   "kind": "county",
+   "area_code": "12057",
+   "area_name": "Hillsborough County, Florida",
+   "naics": "238320",
+   "est": 284,
+   "lt5": 232,
+   "e5_9": 26,
+   "e10_19": 14,
+   "e20_49": 9,
+   "e50p": 3,
+   "emp": 1322,
+   "emp_flag": "H",
+   "payroll_k": 58677,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "landscaping",
+   "area": "hillsborough-fl",
+   "kind": "county",
+   "area_code": "12057",
+   "area_name": "Hillsborough County, Florida",
+   "naics": "561730",
+   "est": 585,
+   "lt5": 424,
+   "e5_9": 71,
+   "e10_19": 47,
+   "e20_49": 26,
+   "e50p": 17,
+   "emp": 4153,
+   "emp_flag": "G",
+   "payroll_k": 169308,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "cleaning",
+   "area": "hillsborough-fl",
+   "kind": "county",
+   "area_code": "12057",
+   "area_name": "Hillsborough County, Florida",
+   "naics": "561720",
+   "est": 442,
+   "lt5": 315,
+   "e5_9": 65,
+   "e10_19": 23,
+   "e20_49": 19,
+   "e50p": 20,
+   "emp": 8735,
+   "emp_flag": "G",
+   "payroll_k": 237199,
+   "pay_flag": "G",
+   "counties": []
+  },
+  {
+   "slug": "pest-control",
+   "area": "hillsborough-fl",
+   "kind": "county",
+   "area_code": "12057",
+   "area_name": "Hillsborough County, Florida",
+   "naics": "561710",
+   "est": 125,
+   "lt5": 52,
+   "e5_9": 33,
+   "e10_19": 22,
+   "e20_49": 17,
+   "e50p": 1,
+   "emp": 1221,
+   "emp_flag": "G",
+   "payroll_k": 63974,
+   "pay_flag": "G",
+   "counties": []
+  }
+ ]
+}
