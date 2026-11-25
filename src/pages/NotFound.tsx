@@ -19,7 +19,7 @@ const NotFound = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Navigation />
-      <main className="flex-1 flex items-center justify-center px-4 md:px-6 pt-24 pb-16">
+      <main id="main" className="flex-1 flex items-center justify-center px-4 md:px-6 pt-24 pb-16">
         <div className="max-w-2xl w-full text-center">
           <div className="text-primary font-bold text-7xl md:text-8xl mb-4 tracking-tight">404</div>
           <h1 className="text-2xl md:text-3xl font-bold mb-3">{t("notFound.title")}</h1>

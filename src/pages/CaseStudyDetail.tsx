@@ -25,7 +25,7 @@ const CaseStudyDetail = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navigation />
-        <main className="pt-24 pb-16">
+        <main id="main" className="pt-24 pb-16">
           <div className="container mx-auto px-6 text-center py-20">
             <div className="w-16 h-16 bg-muted rounded-full flex items-center justify-center mx-auto mb-6">
               <ArrowLeft className="w-8 h-8 text-muted-foreground" />

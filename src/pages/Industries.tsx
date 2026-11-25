@@ -36,7 +36,7 @@ const IndustriesPage = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navigation />
-        <main className="pt-24 pb-16 container mx-auto px-6 text-center">
+        <main id="main" className="pt-24 pb-16 container mx-auto px-6 text-center">
           <h1 className="text-3xl font-bold mb-4">Industry Not Found</h1>
           <Link to="/industries" className="text-primary underline">Browse all industries</Link>
         </main>

@@ -32,7 +32,7 @@ const LocationPage = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navigation />
-        <main className="pt-24 pb-16 container mx-auto px-6 text-center">
+        <main id="main" className="pt-24 pb-16 container mx-auto px-6 text-center">
           <h1 className="text-3xl font-bold mb-4">Location Not Found</h1>
           <p className="text-muted-foreground mb-6">We don't have a page for this country yet.</p>
           <Link to="/locations" className="text-primary underline">Browse all locations</Link>

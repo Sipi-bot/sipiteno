@@ -58,7 +58,7 @@ const Index = () => {
       />
       <Navigation />
       <ReadingProgressBar />
-      <main className="pt-16">
+      <main id="main" className="pt-16">
         <ResearchListHero />
         <div id="consulting">
           <Suspense fallback={null}><MassMovement /></Suspense>
