@@ -118,7 +118,7 @@ const SampleRequestForm = ({ position, variant = "on-light" }: Props) => {
         <p className="font-semibold text-lg mb-2">Thanks. We'll email 10 sample rows for {niche} in {city} to {email}.</p>
         <p className={`text-sm ${hintCls}`}>
           Prefer to write?{" "}
-          <a href="mailto:sales@sipiteno.com?subject=10-row%20sample" className="underline underline-offset-4">
+          <a href="mailto:sales@sipiteno.com?subject=10-row%20sample" onClick={() => trackEvent("sample_request_click", { position, via: "mailto" })} className="underline underline-offset-4">
             sales@sipiteno.com
           </a>
         </p>
@@ -225,7 +225,7 @@ const SampleRequestForm = ({ position, variant = "on-light" }: Props) => {
       {submitError && (
         <p role="alert" className={errorBoxCls}>
           Something went wrong. Email{" "}
-          <a href="mailto:sales@sipiteno.com?subject=10-row%20sample" className="underline">
+          <a href="mailto:sales@sipiteno.com?subject=10-row%20sample" onClick={() => trackEvent("sample_request_click", { position, via: "mailto" })} className="underline">
             sales@sipiteno.com
           </a>{" "}
           with your niche and city and we'll take it from there.
@@ -233,6 +233,7 @@ const SampleRequestForm = ({ position, variant = "on-light" }: Props) => {
       )}
       <Button
         type="submit"
+        onClick={() => trackEvent("sample_request_click", { position, via: "form_submit" })}
         size="lg"
         className="w-full font-bold text-base md:text-lg h-12 md:h-14 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 disabled:hover:translate-y-0 bg-secondary hover:bg-secondary/80 text-secondary-foreground"
         disabled={isSubmitting}
@@ -256,7 +257,7 @@ const SampleRequestForm = ({ position, variant = "on-light" }: Props) => {
       </p>
       <p className={`text-center text-xs ${hintCls}`}>
         Email{" "}
-        <a href="mailto:sales@sipiteno.com?subject=10-row%20sample" className="underline underline-offset-4">
+        <a href="mailto:sales@sipiteno.com?subject=10-row%20sample" onClick={() => trackEvent("sample_request_click", { position, via: "mailto" })} className="underline underline-offset-4">
           sales@sipiteno.com
         </a>{" "}
         with the niche and city. Subject: 10-row sample.

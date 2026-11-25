@@ -13,6 +13,7 @@ import Index from "./pages/Index";
 // Lazy load non-critical routes
 const Terms = lazy(() => import("./pages/Terms"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+const Thanks = lazy(() => import("./pages/Thanks"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Blog = lazy(() => import("./pages/Blog"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
@@ -115,6 +116,7 @@ const App = () => (
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/research-list" element={<ResearchList />} />
+            <Route path="/thanks" element={<Thanks />} />
             <Route path="/pricing" element={<Pricing />} />
             <Route path="/methodology" element={<Methodology />} />
             <Route path="/industries" element={<IndustriesPage />} />
