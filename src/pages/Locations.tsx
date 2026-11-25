@@ -54,6 +54,7 @@ const LocationPage = () => {
         title={title}
         description={description}
         url={canonicalUrl}
+        noindex
         breadcrumbs={[
           { name: "Home", url: "https://sipiteno.com/" },
           { name: "Locations", url: "https://sipiteno.com/locations" },

@@ -34,9 +34,9 @@ const SEOHead = ({
     setMeta('meta[name="description"]', 'content', description);
     setMeta('link[rel="canonical"]', 'href', canonicalUrl);
 
-    // Update robots meta
+    // Update robots meta (noindex stays crawlable for link discovery: follow)
     const robotsContent = noindex
-      ? 'noindex, nofollow'
+      ? 'noindex, follow'
       : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
     setMeta('meta[name="robots"]', 'content', robotsContent);
 

@@ -180,9 +180,9 @@ function buildPage({ title, description, canonicalUrl, schemas = [], breadcrumbs
   const eeatMeta = `    <meta name="author" content="Sipiteno" />\n    <meta property="article:published_time" content="${PUBLISHED}T00:00:00Z" />\n    <meta property="article:modified_time" content="${MODIFIED}T00:00:00Z" />\n  `;
   html = html.replace('</head>', eeatMeta + '</head>');
 
-  // Handle noindex
+  // Handle noindex (noindex, follow: keep links crawlable per 2026-11-25 repositioning)
   if (noindex) {
-    html = html.replace(/<meta name="robots" content="[^"]*"/, `<meta name="robots" content="noindex, nofollow"`);
+    html = html.replace(/<meta name="robots" content="[^"]*"/, `<meta name="robots" content="noindex, follow"`);
   }
 
   // Inject schemas before PostHog script (or before </head>)
@@ -886,8 +886,8 @@ const corePages = [
   },
   {
     path: ['about'],
-    title: "About | Sipiteno - Founder Story & 28-Country Expansion System",
-    description: "How a failed early market entry in Eastern Europe became a 28-country expansion system. Read the Sipiteno founder story — from one brutal lesson to a repeatable market-entry system.",
+    title: "About Sipiteno | Research Lists for Local Businesses",
+    description: "Sipiteno's current product is a researched list of 100 local businesses in the niche and city you name — $50 per 100 rows, free 10-row sample first. The company backstory is history.",
     canonicalUrl: "https://sipiteno.com/about",
     breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }, { name: "About", url: "https://sipiteno.com/about" }],
     schemas: [{
@@ -896,30 +896,15 @@ const corePages = [
         "@type": "ContactPoint",
         "contactType": "customer support",
         "email": "sales@sipiteno.com",
-        "availableLanguage": ["English", "Russian", "Ukrainian", "Polish", "Serbian", "Georgian"]
+        "availableLanguage": ["English"]
       }]
-    }, {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "@id": "https://sipiteno.com/about/#person",
-      "name": "Sipi Teno",
-      "givenName": "Sipi",
-      "familyName": "Teno",
-      "jobTitle": "Founder & Principal Consultant",
-      "worksFor": { "@type": "Organization", "@id": "https://sipiteno.com/#organization" },
-      "description": "Founder of Sipiteno, a digital product studio and business development consultancy operating across 28 emerging markets. delivering AI consulting, MicroSaaS MVP development, and market entry strategy for technology companies.",
-      "knowsAbout": ["Market Entry Strategy", "AI Implementation", "MicroSaaS Development", "Business Development", "Digital Transformation", "Emerging Markets"],
-      "sameAs": [
-        "https://www.linkedin.com/company/34765968",
-        "https://github.com/kindrat86"
-      ]
     }, {
       "@context": "https://schema.org",
       "@type": "AboutPage",
       "@id": "https://sipiteno.com/about/#aboutpage",
       "url": "https://sipiteno.com/about",
-      "name": "About Sipiteno — Our Story & Expansion System",
-      "description": "Sipiteno helps technology companies expand into emerging markets across Europe, Caucasus, and Central Asia. We deliver AI consulting, business development, and IT solutions across 28 countries.",
+      "name": "About Sipiteno — Research Lists for Local Businesses",
+      "description": "Sipiteno's current product is a researched list of 100 local businesses in the niche and city the buyer names: $50 per 100 rows, free 10-row sample first, contacts taken from each company's own site or left blank, source URL kept.",
       "mainEntity": { "@type": "Organization", "@id": "https://sipiteno.com/#organization" }
     }, {
       "@context": "https://schema.org",
@@ -929,36 +914,21 @@ const corePages = [
         { "@type": "ListItem", "position": 2, "name": "About", "item": "https://sipiteno.com/about" }
       ]
     }],
-    bodyContent: `<h1>About Sipiteno — From a Failed Market Entry to a 28-Country Expansion System</h1>
-      <p><strong>Sipiteno helps technology companies expand into 28 emerging markets across Central &amp; Eastern Europe, the Caucasus, Central Asia, South Asia, and East Africa.</strong> This page explains who we are, how the system works, and why a failed market entry became the foundation of everything we do.</p>
-      <h2>Our Track Record</h2>
-      <p>Across emerging markets, the numbers that matter to us:</p>
+    bodyContent: `<h1>About Sipiteno — We Build Research Lists of Local Businesses</h1>
+      <p><strong>Sipiteno's current product is a researched list of 100 local businesses in the niche and city you name: $50 per 100 rows, up to 5 lists per order, with a free 10-row sample first.</strong> Pay by PayPal or by card via <a href="https://buy.stripe.com/28EfZggVt04U7kq3jG0x21e">Stripe checkout</a>.</p>
+      <h2>What the current product is</h2>
+      <p>You name the niche and the city. Each of the 100 companies is checked on its own public website, and each row records exactly what that site showed on the day it was checked:</p>
       <ul>
-        
-        
-        <li><strong>28 countries covered</strong> — from Albania to Uzbekistan</li>
-        <li><strong>6 service lines</strong> — AI consulting, business development, digital marketing, IT consulting, project management, and sales funnel setup</li>
-        <li><strong>6 languages of operation</strong> — English, Russian, Ukrainian, Polish, Serbian, Georgian</li>
+        <li>Public phone and public email, only when they appear on the company's own site — otherwise the cell is left blank</li>
+        <li>Website, and the source URL the row was checked against</li>
+        <li>A short caller note and the date the row was checked</li>
       </ul>
-      <h2>The Failed Market Entry That Started Everything</h2>
-      <p>Early on, Sipiteno's founder moved a SaaS product into Eastern Europe believing "if the product is great, the market will come." Six months later: zero signed deals, bleeding runway, and the brutal realization that the product was never the problem.</p>
-      <p>The winning companies in Tbilisi, Kyiv, and Almaty all had three things the founder didn't: the right introductions, a regulatory map, and a local team that executes fast. That three-part system became Sipiteno.</p>
-      <h2>The Sipiteno System: Three Pillars</h2>
-      <h3>1. Introductions — Warm Handoffs, Not Cold Outreach</h3>
-      <p>In emerging markets, warm introductions from trusted local partners outperform cold outreach by 10:1. Our network includes C-level contacts at banks, telcos, manufacturers, and tech hubs across all 28 countries. When we open a conversation, the prospect already knows who we are and why we're calling.</p>
-      <h3>2. Regulatory Map — Compliance Before Code</h3>
-      <p>Every market has traps: <a href="https://sipiteno.com/glossary/data-residency">data residency</a> rules in Russia and Kazakhstan, GDPR compliance in EU members like Poland and Romania, licensing requirements for fintech in Georgia and Lithuania, and sector-specific regulations in healthcare and energy. We map these before any code ships, so deals don't die at the legal review.</p>
-      <p>The third part of the system is a remote execution team.</p>
-      <h2>Who We Serve</h2>
-      <p>Sipiteno is built for B2B technology companies: <a href="https://sipiteno.com/industries/saas-software">SaaS &amp; software</a>, <a href="https://sipiteno.com/industries/fintech-financial-services">fintech</a>, <a href="https://sipiteno.com/industries/manufacturing-industry-4">manufacturing &amp; Industry 4.0</a>, <a href="https://sipiteno.com/industries/cybersecurity">cybersecurity</a>, and <a href="https://sipiteno.com/industries/healthcare-medtech">healthcare &amp; medtech</a>.</p>
-      <h2>How We're Different</h2>
-      <p>Most market-entry consultants deliver a 200-page strategy document and leave. Sipiteno delivers signed deals. We're measured on outcomes — introductions made, partnerships signed, revenue generated — not slides delivered. Our <a href="https://sipiteno.com/pricing">pricing</a> reflects this: we tie a portion of our fee to results, not just time.</p>
-      <p>See how we compare to <a href="https://sipiteno.com/alternatives">Big 4 consulting, boutique firms, DIY expansion, and trade chambers</a>.</p>
-      <h2>Our Methodology</h2>
-      <p>Every engagement follows our <a href="https://sipiteno.com/methodology">four-phase methodology</a>: Discovery (weeks 1-2), Strategy (weeks 3-4), Execution (weeks 5-12), and Optimization (weeks 13-16). Read the full breakdown on our <a href="https://sipiteno.com/methodology">methodology page</a>.</p>
-      <h2>Contact Us</h2>
-      <p>Email: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>. We respond within one business day. Tell us your target market and current stage — we'll tell you honestly whether we can help.</p>
-      <p><a href="https://sipiteno.com/#free-playbook">Get the free Expansion Playbook</a> | <a href="https://sipiteno.com/">Home</a> | <a href="https://sipiteno.com/case-studies">Case studies</a> | <a href="https://sipiteno.com/pricing">Pricing</a> | <a href="https://sipiteno.com/locations">Locations</a> | <a href="https://sipiteno.com/industries">Industries</a></p>`,
+      <p>Before you pay anything you can get a free 10-row sample from your actual target area: email <a href="mailto:sales@sipiteno.com?subject=10-row%20sample">sales@sipiteno.com</a> with your niche and city, subject line "10-row sample". See the full offer, FAQ and ordering on the <a href="https://sipiteno.com/research-list">research list page</a>.</p>
+      <h2>The backstory (history, not the current offer)</h2>
+      <p>Sipiteno started as a market-entry consultancy for technology companies expanding across Europe, the Caucasus, and Central Asia. That era is behind us: the 28-country consulting pages are no longer offered, and the current product is the research list described above. The story below is kept as background on how the company started.</p>
+      <p>Early on, Sipiteno's founder moved a SaaS product into Eastern Europe believing "if the product is great, the market will come." Six months later: zero signed deals, and the realization that distribution and local knowledge mattered more than the product. That lesson — verify what is actually published, keep sources — is the same discipline the research list applies row by row.</p>
+      <h2>Who we are</h2>
+      <p>Sipiteno Ltd is registered in Larnaca, Cyprus. Contact: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a> or the <a href="https://sipiteno.com/contact">contact page</a>.</p>`,
   },
   {
     path: ['research-list'],
@@ -1219,6 +1189,9 @@ for (const country of COUNTRIES) {
       "provider": { "@type": "Organization", "@id": `https://sipiteno.com/locations/${country.slug}/#localbusiness` },
       "areaServed": { "@type": "Country", "name": country.name },
     }],
+    // 2026-11-25 repositioning: 28-country pages are no longer the current
+    // offer (research list is). Keep the pages live, but noindex,follow.
+    noindex: true,
     bodyContent: buildCountryBody(country),
   });
 
@@ -1253,6 +1226,7 @@ for (const country of COUNTRIES) {
       title: svcTitle,
       description: svcDescription,
       canonicalUrl: svcCanonical,
+      noindex: true,
       breadcrumbs: [
         { name: "Home", url: "https://sipiteno.com/" },
         { name: "Locations", url: "https://sipiteno.com/locations" },

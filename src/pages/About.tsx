@@ -70,6 +70,22 @@ const About = () => {
             </div>
           </section>
 
+          {/* Current product — research list */}
+          <section className="py-16 bg-background">
+            <div className="container mx-auto px-6">
+              <div className="max-w-4xl mx-auto">
+                <div className="text-xs font-bold text-primary uppercase tracking-widest mb-4 text-center">{t("about.currentLabel")}</div>
+                <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8 text-center">{t("about.currentTitle")}</h2>
+                <p className="text-lg text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed">{t("about.currentBody")}</p>
+                <div className="text-center">
+                  <Button size="lg" className="font-semibold text-lg h-14 px-8" asChild>
+                    <Link to="/research-list">{t("about.currentCta")} <ArrowRight className="w-5 h-5 ml-2" /></Link>
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section className="py-16 bg-muted/20">
             <div className="container mx-auto px-6">
               <div className="max-w-4xl mx-auto">
@@ -147,10 +163,10 @@ const About = () => {
               <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">{t("about.ctaBody")}</p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button size="lg" className="font-semibold text-lg h-14 px-8" asChild>
-                  <a href="/#free-playbook">{t("common.getFreePlaybook")} <ArrowRight className="w-5 h-5 ml-2" /></a>
+                  <a href="mailto:sales@sipiteno.com?subject=10-row%20sample">{t("about.currentCta")} <ArrowRight className="w-5 h-5 ml-2" /></a>
                 </Button>
                 <Button size="lg" variant="outline" className="h-14" asChild>
-                  <Link to="/case-studies">{t("common.seeCaseStudies")}</Link>
+                  <Link to="/research-list">{t("about.ctaLink")}</Link>
                 </Button>
               </div>
             </div>
