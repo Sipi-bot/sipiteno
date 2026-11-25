@@ -37,6 +37,7 @@ if [ -d "embed" ]; then
   mkdir -p "dist/embed/tools"
   cp -R embed/. dist/embed/
 fi
+cp ux.css dist/ux.css
 echo "Copied sipiteno pSEO pages: $(find dist -name 'index.html' | wc -l) total"
 # Deploy the branded 404 page (Vercel serves dist/404.html for unmatched routes)
 cp 404.html dist/404.html
