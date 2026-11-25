@@ -81,6 +81,10 @@ const ResearchList = () => {
   const [weeklyHref, setWeeklyHref] = useState(STRIPE_RESEARCH_LIST_WEEKLY_LINK);
 
   useEffect(() => {
+    trackEvent("research_list_view", { path: window.location.pathname });
+  }, []);
+
+  useEffect(() => {
     setStripeHref(stripeCheckoutUrl(STRIPE_RESEARCH_LIST_LINK, "research_list_buy"));
     setWeeklyHref(stripeCheckoutUrl(STRIPE_RESEARCH_LIST_WEEKLY_LINK, "research_list_weekly"));
   }, []);
@@ -92,7 +96,10 @@ const ResearchList = () => {
           href={weeklyHref}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackEvent("cta_clicked", { cta_id: "subscribe_weekly_150", position })}
+          onClick={() => {
+            trackEvent("cta_clicked", { cta_id: "subscribe_weekly_150", position });
+            trackEvent("payment_link_click", { link: "stripe_weekly_150", position });
+          }}
         >
           Subscribe — $150/mo
           <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
@@ -114,7 +121,10 @@ const ResearchList = () => {
           href={stripeHref}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackEvent("cta_clicked", { cta_id: "buy_100_rows", position })}
+          onClick={() => {
+            trackEvent("cta_clicked", { cta_id: "buy_100_rows", position });
+            trackEvent("payment_link_click", { link: "stripe_50", position });
+          }}
         >
           Buy now — $50 per 100 rows
           <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />

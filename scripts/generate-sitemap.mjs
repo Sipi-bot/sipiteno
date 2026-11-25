@@ -18,7 +18,7 @@ const LOCALES = ['de', 'es', 'fr', 'it', 'ku', 'lt', 'ro'];
 // Pages with noindex that should never appear in the sitemap
 // (2026-10-13): /vs/* and /for/* consolidated via 308 (zero impressions in
 // trailing 28d) — the families are redirects now, never sitemap entries.
-const NOINDEX_PAGES = ['terms', 'privacy', 'embed', 'vs', 'for'];
+const NOINDEX_PAGES = ['terms', 'privacy', 'thanks', 'embed', 'vs', 'for'];
 
 // (2026-11-25 repositioning): the current product is the /research-list offer.
 // The legacy 28-country AI-consulting pages — static /{country}/{service} and

@@ -165,6 +165,7 @@ const Footer = () => {
 
         <div className="border-t border-white/15 pt-6 text-center text-sm text-white/75">
           <p>&copy; {year} {t("footer.copyright")}</p>
+          <p className="mt-2 text-white/70 text-xs">Sipiteno Ltd, a company registered in Cyprus at 48 Inomenon Ethnon, 6042 Larnaca, Cyprus (EU VAT CY10395652Y).</p>
         </div>
       </div>
     </footer>

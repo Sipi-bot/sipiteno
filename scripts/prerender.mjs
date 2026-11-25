@@ -1001,6 +1001,17 @@ const corePages = [
       <p><a href="https://sipiteno.com/">Home</a> | <a href="https://sipiteno.com/about">About</a> | <a href="https://sipiteno.com/case-studies">Case studies</a> | <a href="https://sipiteno.com/pricing">Pricing</a></p>`,
   },
   {
+    path: ['thanks'],
+    title: "Thank you | Sipiteno",
+    description: "Order confirmation page.",
+    canonicalUrl: "https://sipiteno.com/thanks",
+    noindex: true,
+    bodyContent: `<h1>Thank you for your order</h1>
+      <p>Your payment went through. We will email you at the address you used at checkout.</p>
+      <p>Questions, or want to confirm the niche and city? Email <a href="mailto:sales@sipiteno.com?subject=Research%20list%20order">sales@sipiteno.com</a> and mention your order.</p>
+      <p><a href="https://sipiteno.com/research-list">Back to the research list</a></p>`,
+  },
+  {
     path: ['terms'],
     title: "Terms & Conditions | Sipiteno",
     description: "Terms and conditions for Sipiteno Business Development consulting services.",
