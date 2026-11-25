@@ -162,7 +162,7 @@ def source_box(rec, scope_word: str) -> str:
     return (
         f'<p class="small">Source: US Census Bureau, County Business Patterns 2023 (released 2025), '
         f"NAICS {esc(naics)}, metro definitions from OMB (July 2023). CBP counts establishments with paid "
-        "employees; owner-only businesses with no payroll are not included. Census adds noise to protect "
+        "employees; owner-only businesses with no payroll (nonemployer firms) are not included. Census adds noise to protect "
         f"confidentiality, so small counts are approximate. Data files: "
         f'<a href="https://www2.census.gov/programs-surveys/cbp/datasets/2023/">'
         f"https://www2.census.gov/programs-surveys/cbp/datasets/2023/</a>. "
@@ -193,6 +193,11 @@ def how_many_section(rec: dict, slug: str) -> str:
         f"The US Census Bureau's County Business Patterns counts {fmt(est)} establishments in NAICS "
         f'{esc(rec["naics"])} ({naics_note}) ' + (f'in the {area_name} metro area' if is_msa else f'in {area_name}') + ' for 2023.'
     ]
+    if slug == "hvac":
+        parts.append(
+            " Census uses one code for plumbing, heating and air-conditioning contractors, so this "
+            "count includes plumbing firms as well as HVAC firms; it cannot be split between the two."
+        )
     if emp is not None and payroll_k is not None:
         parts.append(
             f" Together they report {fmt(emp)} paid employees and {money_m_b(payroll_k)} in annual payroll."
@@ -535,8 +540,8 @@ def build_hub() -> str:
         "<main>",
         "<h1>How many local-service businesses are there? Counts by metro and trade (Census 2023)</h1>",
         "<p>The US Census Bureau's County Business Patterns counts employer establishments by industry and "
-        "area. CBP counts establishments with paid employees; owner-only businesses with no payroll are not "
-        "included. Census adds noise to protect confidentiality, so small counts are approximate. All "
+        "area. CBP counts establishments with paid employees; owner-only businesses with no payroll "
+        "(nonemployer firms) are not included. Census adds noise to protect confidentiality, so small counts are approximate. All "
         "numbers on this page come from the 2023 CBP files (released 2025), NAICS codes as shown per "
         "table.</p>",
     ]
@@ -557,7 +562,13 @@ def build_hub() -> str:
             rows.append(
                 f"<tr><td>{area_cell}</td><td>{fmt(r['est'])}</td><td>{pct_int(r['lt5'], r['est'])}%</td><td>{emp}</td></tr>"
             )
+        area_patterns_or_none = (
+            '<p>NAICS 238220 covers plumbing, heating and air-conditioning contractors together; '
+            "Census does not publish HVAC and plumbing separately.</p>"
+        ) if slug == "hvac" else ""
         body.append(f"<h2>{esc(hub_label)}</h2>")
+        if area_patterns_or_none:
+            body.append(area_patterns_or_none)
         body.append(table(
             "<tr><th>Area</th><th>Establishments</th><th>Fewer than 5 employees</th><th>Paid employees</th></tr>"
             + "".join(rows)
@@ -566,7 +577,7 @@ def build_hub() -> str:
     body.append(
         '<p class="small">Source: US Census Bureau, County Business Patterns 2023 (released 2025), metro '
         "definitions from OMB (July 2023). CBP counts establishments with paid employees; owner-only "
-        "businesses with no payroll are not included. Census adds noise to protect confidentiality, so "
+        "businesses with no payroll (nonemployer firms) are not included. Census adds noise to protect confidentiality, so "
         'small counts are approximate. Data files: <a href="https://www2.census.gov/programs-surveys/cbp/datasets/2023/">'
         "https://www2.census.gov/programs-surveys/cbp/datasets/2023/</a>. "
         'Download: <a href="/research-list/markets/cbp-2023-local-service-counts.csv">CSV of every count on this page</a>.</p>'
@@ -708,18 +719,19 @@ def update_sitemap() -> int:
                 sorted({(r["slug"], r["area"]) for r in PAGES
                         if r["kind"] == "msa" and r["area"] != "columbus-oh" and r["slug"] != "plumbing"})]
     new_urls.append("https://sipiteno.com/research-list/markets")
-    added = 0
-    for u in new_urls:
-        if u not in locs:
-            added += 1
-        locs[u] = (
-            f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n"
-            "    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>"
-        )
-    ordered = [locs[k] for k in sorted(locs)]
+    # Review fix (Sipi): only append missing URLs; never rewrite or reorder existing
+    # entries (the old rewrite stripped indentation from every <url>).
+    missing = [u for u in new_urls if u not in locs]
+    if not missing:
+        return 0
+    block = "".join(
+        f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{LASTMOD}</lastmod>\n"
+        "    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n  </url>\n"
+        for u in missing)
+    i = text.rindex("</urlset>")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(head + "<urlset" + rest.split(">", 1)[0] + ">\n" + "\n".join(ordered) + "\n</urlset>\n")
-    return added
+        f.write(text[:i] + block + text[i:])
+    return len(missing)
 
 
 # ------------------------------------------------------------------------ main
