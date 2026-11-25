@@ -64,7 +64,7 @@ const Blog = () => {
       />
       <Navigation />
 
-      <main className="pt-24 pb-16">
+      <main id="main" className="pt-24 pb-16">
         <div className="container mx-auto px-4 max-w-4xl">
           {/* Header */}
           <header className="mb-16 text-center">

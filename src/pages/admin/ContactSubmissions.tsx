@@ -235,7 +235,7 @@ const ContactSubmissions = () => {
     return (
       <div className="min-h-screen bg-background">
         <Navigation />
-        <main className="pt-24 pb-16">
+        <main id="main" className="pt-24 pb-16">
           <div className="container mx-auto px-6">
             <Card className="max-w-md mx-auto">
               <CardHeader className="text-center">

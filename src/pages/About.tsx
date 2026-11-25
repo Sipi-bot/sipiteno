@@ -42,7 +42,7 @@ const About = () => {
       />
       <div className="min-h-screen bg-background">
         <Navigation />
-        <main className="pt-24 pb-16">
+        <main id="main" className="pt-24 pb-16">
           <section className="container mx-auto px-6 mb-16">
             <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary mb-8 transition-colors">
               <ArrowLeft className="w-4 h-4" /> {t("common.backToHome")}

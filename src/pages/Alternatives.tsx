@@ -170,7 +170,7 @@ const Alternatives = () => {
             <div className="absolute top-20 right-1/4 w-96 h-96 bg-secondary/10 rounded-full blur-[120px]" />
           </div>
 
-          <main className="pt-20 md:pt-24 pb-16">
+          <main id="main" className="pt-20 md:pt-24 pb-16">
             <section className="container mx-auto px-4 sm:px-6 mb-10 md:mb-12">
               <div className="max-w-3xl mx-auto text-center">
                 <div className="inline-flex items-center gap-2 mb-5 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm">

@@ -109,7 +109,7 @@ const ResearchList = () => {
       />
       <div className="min-h-screen bg-background">
         <Navigation />
-        <main className="pt-20 md:pt-24 pb-16">
+        <main id="main" className="pt-20 md:pt-24 pb-16">
           <section className="container mx-auto px-4 md:px-6">
             <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
               <header>

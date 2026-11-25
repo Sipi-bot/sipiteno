@@ -31,7 +31,7 @@ const PrerenderedFallback = ({ node }: { node: Node }) => {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      <main className="pt-24 pb-16">
+      <main id="main" className="pt-24 pb-16">
         <div ref={ref} className="container mx-auto px-4 max-w-3xl" />
       </main>
       <Footer />

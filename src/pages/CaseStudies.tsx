@@ -20,7 +20,7 @@ const CaseStudies = () => {
       />
       <Navigation />
 
-      <main className="pt-24 pb-16">
+      <main id="main" className="pt-24 pb-16">
         <div className="container mx-auto px-6">
           {/* Header */}
           <header className="text-center mb-16">

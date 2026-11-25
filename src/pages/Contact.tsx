@@ -51,7 +51,7 @@ const Contact = () => {
       />
       <div className="min-h-screen bg-background">
         <Navigation />
-        <main className="pt-20 md:pt-24 pb-16">
+        <main id="main" className="pt-20 md:pt-24 pb-16">
           <section className="container mx-auto px-4 sm:px-6">
             <Link to="/" className="inline-flex items-center gap-2 text-muted-foreground hover:text-primary mb-6 py-2 transition-colors">
               <ArrowLeft className="w-4 h-4" /> {t("common.backToHome")}
