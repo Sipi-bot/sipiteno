@@ -72,8 +72,8 @@ const ExitIntentOverlay = () => {
           email,
           phone: "",
           country: "",
-          service: "Free Expansion Playbook (Exit Intent)",
-          message: "EXIT INTENT: User was leaving the site and requested the playbook.",
+          service: "Research list 10-row sample (Exit Intent)",
+          message: "EXIT INTENT: User asked for 10 free sample rows.",
           honeypot,
         }),
       });
@@ -81,7 +81,7 @@ const ExitIntentOverlay = () => {
       trackEvent("exit_intent_conversion", {});
       setSubmitted(true);
       localStorage.setItem(STORAGE_KEY, "true");
-      toast({ title: t("leadMagnet.successTitle"), description: t("leadMagnet.successDesc") });
+      toast({ title: t("exitIntent.successTitle"), description: t("exitIntent.successDesc") });
     } catch {
       trackEvent("exit_intent_failed", {});
       setError(true);

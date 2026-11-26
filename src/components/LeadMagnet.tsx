@@ -34,7 +34,7 @@ const LeadMagnet = () => {
       const resp = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName: name || "Playbook Subscriber", companyName: "(lead magnet)", email, phone: "", country: "", service: "Free Expansion Playbook (Lead Magnet)", message: "LEAD MAGNET REQUEST: User requested 'The Emerging Markets Expansion Playbook (28 Countries, 2026)'. Please add to autoresponder / send download link.", honeypot }),
+        body: JSON.stringify({ fullName: name || "Sample requester", companyName: "(lead magnet)", email, phone: "", country: "", service: "Research list 10-row sample (Lead Magnet)", message: "LEAD MAGNET REQUEST: User asked for 10 free sample rows. Please follow up to collect niche and city.", honeypot }),
       });
       if (!resp.ok) throw new Error(`contact api ${resp.status}`);
       trackEvent("lead_magnet_requested", { lead_magnet: "emerging_markets_playbook" });
