@@ -16,7 +16,7 @@ export const organizationSchema = {
     "height": "512"
   },
   "image": "https://sipiteno.com/favicon.png",
-  "description": "Sipiteno is a strategic business development and technology consulting firm specializing in AI implementation and IT solutions across 28 countries in Europe, the Caucasus, Central Asia and selected emerging markets. The company combines deep regional expertise with hands-on technical capabilities to help technology companies expand into emerging markets.",
+  "description": "Sipiteno sells research lists of local US businesses. 100 local businesses in the niche and city you pick. $50 per 100 rows. Start with 10 free sample rows. Pay by PayPal or by card via Stripe.",
   "slogan": "Your product isn't the problem. Your expansion system is.",
   "numberOfEmployees": {
     "@type": "QuantitativeValue",
@@ -68,13 +68,6 @@ export const organizationSchema = {
     "US local-service research lists",
     "Local business lead lists",
     "Agency and call-centre prospecting lists"
-  ],
-  "hasCredential": [
-    {
-      "@type": "EducationalOccupationalCredential",
-      "credentialCategory": "Coverage",
-      "name": "Market-entry research published for 28 countries"
-    }
   ]
 };
 
