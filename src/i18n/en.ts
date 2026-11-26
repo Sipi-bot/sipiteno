@@ -476,7 +476,11 @@ const en = {
   // ===== FOOTER =====
   footer: {
     company: "Sipiteno",
-    companyDesc: "Strategic business development and technology consulting across 28 countries in Europe, the Caucasus, Central Asia and selected emerging markets.",
+    companyDesc: "Researched lists of local businesses in the US trade and city you name. Check 10 free sample rows first, then $50 per 100 rows, or $150/month for 100 fresh rows every week.",
+    offer: "Research list",
+    sample: "10 free sample rows",
+    oneOff: "$50 per 100 rows",
+    weekly: "$150/month weekly refresh",
     services: "Services",
     companyLinks: "Company",
     contact: "Contact",

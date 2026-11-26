@@ -387,7 +387,11 @@ const it = {
   // ===== FOOTER =====
   footer: {
     company: "Sipiteno",
-    companyDesc: "Consulenza strategica di business development e tecnologia in 28 paesi in Europa, Caucaso e Asia Centrale.",
+    companyDesc: "Liste di attività locali verificate per il settore e la città USA che indichi. Prima 10 righe campione gratis, poi $50 per 100 righe, oppure $150/mese per 100 nuove righe ogni settimana.",
+    offer: "Research list",
+    sample: "10 righe campione gratis",
+    oneOff: "$50 per 100 righe",
+    weekly: "$150/mese, aggiornamento settimanale",
     services: "Servizi",
     companyLinks: "Azienda",
     contact: "Contatti",

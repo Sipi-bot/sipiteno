@@ -385,7 +385,11 @@ const es = {
   // ===== FOOTER =====
   footer: {
     company: "Sipiteno",
-    companyDesc: "Consultoría estratégica de desarrollo de negocio y tecnología en 28 países de Europa, el Cáucaso y Asia Central.",
+    companyDesc: "Listas investigadas de negocios locales para el oficio y la ciudad de EE. UU. que indiques. Primero 10 filas de muestra gratis, luego $50 por 100 filas, o $150/mes por 100 filas nuevas cada semana.",
+    offer: "Research list",
+    sample: "10 filas de muestra gratis",
+    oneOff: "$50 por 100 filas",
+    weekly: "$150/mes, actualización semanal",
     services: "Servicios",
     companyLinks: "Empresa",
     contact: "Contacto",

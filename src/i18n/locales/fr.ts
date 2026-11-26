@@ -385,7 +385,11 @@ const fr = {
   // ===== FOOTER =====
   footer: {
     company: "Sipiteno",
-    companyDesc: "Conseil stratégique en développement commercial et technologie dans 28 pays d'Europe, du Caucase et d'Asie centrale.",
+    companyDesc: "Listes de commerces locaux recherchées pour le métier et la ville aux États-Unis que vous indiquez. D'abord 10 lignes d'échantillon gratuites, puis 50 $ pour 100 lignes, ou 150 $/mois pour 100 nouvelles lignes chaque semaine.",
+    offer: "Research list",
+    sample: "10 lignes d'échantillon gratuites",
+    oneOff: "50 $ pour 100 lignes",
+    weekly: "150 $/mois, mise à jour hebdomadaire",
     services: "Services",
     companyLinks: "Entreprise",
     contact: "Contact",

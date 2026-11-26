@@ -25,13 +25,11 @@ const Footer = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, [location]);
 
-  const serviceLinks = [
-    { label: t("services.s1Title"), to: "/services/ai-consulting" },
-    { label: t("services.s2Title"), to: "/services/business-development" },
-    { label: t("services.s4Title"), to: "/services/it-consulting" },
-    { label: t("services.s3Title"), to: "/services/digital-marketing" },
-    { label: t("services.s5Title"), to: "/services/sales-funnel" },
-    { label: t("services.s6Title"), to: "/services/project-management" },
+  const offerLinks = [
+    { label: t("footer.sample"), to: "/#sample-form" },
+    { label: t("footer.oneOff"), to: "/research-list" },
+    { label: t("footer.weekly"), to: "/research-list" },
+    { label: t("footer.markets"), to: "/research-list/markets" },
   ];
 
   const companyLinks = [
@@ -63,14 +61,14 @@ const Footer = () => {
             </p>
           </div>
 
-          {/* Services */}
+          {/* Research list offer */}
           <div>
             <h4 className="font-semibold mb-3 text-sm uppercase tracking-wider text-white/80">
-              {t("footer.services")}
+              {t("footer.offer")}
             </h4>
             <ul className="space-y-2">
-              {serviceLinks.map((link) => (
-                <li key={link.to}>
+              {offerLinks.map((link) => (
+                <li key={link.to + link.label}>
                   <Link
                     to={link.to}
                     className="inline-block py-1.5 text-white/85 hover:text-white text-sm transition-colors"

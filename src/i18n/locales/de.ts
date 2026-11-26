@@ -387,7 +387,11 @@ const de = {
   // ===== FOOTER =====
   footer: {
     company: "Sipiteno",
-    companyDesc: "Strategische Business-Development- und Technologieberatung über 28 Länder in Europa, dem Kaukasus und Zentralasien.",
+    companyDesc: "Recherchierte Listen lokaler Unternehmen für das US-Gewerbe und die Stadt, die Sie nennen. Zuerst 10 kostenlose Beispielzeilen prüfen, dann $50 pro 100 Zeilen oder $150/Monat für 100 neue Zeilen jede Woche.",
+    offer: "Research list",
+    sample: "10 kostenlose Beispielzeilen",
+    oneOff: "$50 pro 100 Zeilen",
+    weekly: "$150/Monat, wöchentliche Aktualisierung",
     services: "Leistungen",
     companyLinks: "Unternehmen",
     contact: "Kontakt",
