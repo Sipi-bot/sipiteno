@@ -154,7 +154,7 @@ const CaseStudyDetail = () => {
                 Let's build your product in 4-8 weeks. We turn ideas into shipped products with proven speed.
               </p>
               <Link
-                to="/#contact"
+                to="/#sample-form"
                 className="inline-block bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
               >
                 Start Your Project

@@ -218,7 +218,7 @@ const SalesFunnel = () => {
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
                 asChild
               >
-                <Link to="/#contact">Start Your Funnel</Link>
+                <Link to="/#sample-form">Start Your Funnel</Link>
               </Button>
             </div>
           </section>

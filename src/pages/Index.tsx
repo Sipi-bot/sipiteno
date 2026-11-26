@@ -1,28 +1,15 @@
-import { lazy, Suspense, useEffect } from "react";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import Navigation from "@/components/Navigation";
 import ResearchListHero from "@/components/ResearchListHero";
-import LeadMagnet from "@/components/LeadMagnet";
-import Services from "@/components/Services";
-import FAQ from "@/components/FAQ";
-import Contact from "@/components/Contact";
+import ResearchListDetails, { RESEARCH_LIST_FAQS } from "@/components/ResearchListDetails";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import ReadingProgressBar from "@/components/ReadingProgressBar";
 import BackToTop from "@/components/BackToTop";
-import { organizationSchema, servicesSchema, faqSchema } from "@/lib/seo/schemas";
+import { organizationSchema } from "@/lib/seo/schemas";
 
-const EpiphanyBridge = lazy(() => import("@/components/EpiphanyBridge"));
-const NewOpportunity = lazy(() => import("@/components/NewOpportunity"));
-const WhyChooseUs = lazy(() => import("@/components/WhyChooseUs"));
-const ValueLadder = lazy(() => import("@/components/ValueLadder"));
-const OrderBump = lazy(() => import("@/components/OrderBump"));
-const MassMovement = lazy(() => import("@/components/MassMovement"));
-const Markets = lazy(() => import("@/components/Markets"));
-const ThreeSecrets = lazy(() => import("@/components/ThreeSecrets"));
-const HookStoryOffer = lazy(() => import("@/components/HookStoryOffer"));
-const Dream100 = lazy(() => import("@/components/Dream100"));
 
 // Homepage-only: drop the unverified "15+ years" credential (owner decision 2026-11-23).
 const homeOrganizationSchema = {
@@ -30,6 +17,17 @@ const homeOrganizationSchema = {
   hasCredential: (organizationSchema.hasCredential || []).filter(
     (c: { credentialCategory?: string }) => c.credentialCategory !== "Experience",
   ),
+};
+
+// Homepage FAQ = the research-list questions (pass6: one page, one offer).
+const homeFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: RESEARCH_LIST_FAQS.map((f) => ({
+    "@type": "Question",
+    name: f.q,
+    acceptedAnswer: { "@type": "Answer", text: f.a },
+  })),
 };
 
 const Index = () => {
@@ -54,28 +52,13 @@ const Index = () => {
         description="100 local businesses in the niche and city you pick, $50 per 100 rows. Pay by PayPal or by card via Stripe. Start with 10 free sample rows."
         url={localizedUrl}
         ogImage="https://sipiteno.com/og-image.png"
-        schemas={[homeOrganizationSchema, servicesSchema, faqSchema]}
+        schemas={[homeOrganizationSchema, homeFaqSchema]}
       />
       <Navigation />
       <ReadingProgressBar />
       <main id="main" className="pt-16">
         <ResearchListHero />
-        <div id="consulting">
-          <Suspense fallback={null}><MassMovement /></Suspense>
-          <Suspense fallback={null}><EpiphanyBridge /></Suspense>
-          <Suspense fallback={null}><ThreeSecrets /></Suspense>
-          <Suspense fallback={null}><NewOpportunity /></Suspense>
-          <Suspense fallback={null}><Dream100 /></Suspense>
-          <Suspense fallback={null}><ValueLadder /></Suspense>
-          <Services />
-          <Suspense fallback={null}><HookStoryOffer /></Suspense>
-          <LeadMagnet />
-          <Suspense fallback={null}><WhyChooseUs /></Suspense>
-          <Suspense fallback={null}><OrderBump /></Suspense>
-          <Suspense fallback={null}><Markets /></Suspense>
-          <FAQ />
-          <Contact />
-        </div>
+        <ResearchListDetails />
       </main>
       <Footer />
       <BackToTop />

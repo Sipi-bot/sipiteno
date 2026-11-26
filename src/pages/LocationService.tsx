@@ -208,7 +208,7 @@ const CountryServicePage = () => {
                 Schedule a consultation to discuss your {serviceLabel.toLowerCase()} needs in {country.name}.
               </p>
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                <Link to="/#contact">Discuss Your Project</Link>
+                <Link to="/#sample-form">Discuss Your Project</Link>
               </Button>
             </div>
           </section>

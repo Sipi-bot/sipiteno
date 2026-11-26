@@ -10,7 +10,7 @@ const navItems = [
     groupKey: "nav.pages",
     items: [
       { labelKey: "nav.home", path: "/" },
-      { labelKey: "nav.services", path: "/#services", scroll: true },
+      { labelKey: "nav.researchList", path: "/research-list" },
       { labelKey: "nav.locations", path: "/locations" },
       { labelKey: "nav.industries", path: "/industries" },
       { labelKey: "nav.caseStudies", path: "/case-studies" },
@@ -22,12 +22,11 @@ const navItems = [
   {
     groupKey: "nav.resources",
     items: [
-      { labelKey: "nav.whyUs", path: "/#why-choose-us", scroll: true },
       { labelKey: "nav.faq", path: "/#faq", scroll: true },
       { labelKey: "nav.methodology", path: "/methodology" },
       { labelKey: "nav.glossary", path: "/glossary" },
       { labelKey: "nav.alternatives", path: "/alternatives" },
-      { labelKey: "nav.contact", path: "/#contact", scroll: true },
+      { labelKey: "nav.contact", path: "/#sample-form", scroll: true },
     ],
   },
 ];
@@ -196,7 +195,7 @@ const Navigation = () => {
               );
             })}
             <button
-              onClick={() => handleNavAction({ labelKey: "nav.contact", path: "/#contact", scroll: true })}
+              onClick={() => handleNavAction({ labelKey: "nav.contact", path: "/#sample-form", scroll: true })}
               className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
             >
               {t("nav.contact")}

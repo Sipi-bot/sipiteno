@@ -54,7 +54,7 @@ const OrderBump = () => {
               </div>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <Button size="lg" className="font-semibold text-base md:text-lg h-12 md:h-14 px-6 md:px-8" asChild>
-                  <Link to="/#contact">{t("orderBump.cta")} <ArrowRight className="w-4 h-4 md:w-5 md:h-5 ml-1" /></Link>
+                  <Link to="/#sample-form">{t("orderBump.cta")} <ArrowRight className="w-4 h-4 md:w-5 md:h-5 ml-1" /></Link>
                 </Button>
                 <Button size="lg" variant="outline" className="h-12 md:h-14 text-base" asChild>
                   <a href="#free-playbook">{t("orderBump.ctaSecondary")}</a>

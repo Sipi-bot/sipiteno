@@ -292,7 +292,7 @@ const AIConsulting = () => {
                 onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
                 asChild
               >
-                <Link to="/#contact">Get Started</Link>
+                <Link to="/#sample-form">Get Started</Link>
               </Button>
             </div>
           </section>

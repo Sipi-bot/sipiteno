@@ -17,6 +17,7 @@ const en = {
     pages: "Pages",
     resources: "Resources",
     home: "Home",
+    researchList: "Research list",
     services: "Services",
     locations: "Locations",
     industries: "Industries",

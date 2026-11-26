@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, X } from "lucide-react";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
@@ -295,11 +294,6 @@ const ResearchList = () => {
               <a href="/research-list/lead-list-pricing" className="text-sm underline underline-offset-4">
                 How this list compares on price with Prospect Signal HQ and PlotLeads
               </a>
-            </p>
-            <p>
-              <Link to="/#consulting" className="text-sm text-muted-foreground underline underline-offset-4">
-                Looking for market-entry consulting instead?
-              </Link>
             </p>
           </section>
         </main>
