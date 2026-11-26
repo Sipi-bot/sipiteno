@@ -15,6 +15,7 @@ const Footer = () => {
       location.pathname === "/contact" ||
       location.pathname === "/pricing" ||
       location.pathname === "/research-list" ||
+      location.pathname === "/" ||
       location.hash === "#contact";
     const onScroll = () => {
       setShowStickyCTA(window.scrollY > 600 && !isConversionPage);
@@ -35,10 +36,9 @@ const Footer = () => {
 
   const companyLinks = [
     { label: "Research list", to: "/research-list" },
-    { label: t("footer.whyChooseUs"), to: "/#why-choose-us" },
     { label: t("footer.locations"), to: "/locations" },
     { label: t("footer.industries"), to: "/industries" },
-    { label: t("footer.markets"), to: "/#markets" },
+    { label: t("footer.markets"), to: "/research-list/markets" },
     { label: t("footer.caseStudies"), to: "/case-studies" },
     { label: t("footer.story"), to: "/story" },
     { label: t("footer.pricing"), to: "/pricing" },
@@ -179,10 +179,10 @@ const Footer = () => {
                  boxShadow: "0 -4px 12px rgba(0, 0, 0, 0.08)" }}
       >
         <Link
-          to="/#contact"
+          to="/#sample-form"
           className="flex items-center justify-center w-full gap-2 px-6 py-3.5 rounded-xl bg-primary text-white font-bold text-base shadow-lg active:scale-95 transition-transform"
         >
-          {t("hero.cta")}
+          Get 10 free rows first
         </Link>
       </div>
     )}

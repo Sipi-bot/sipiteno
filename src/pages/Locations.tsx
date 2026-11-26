@@ -188,7 +188,7 @@ const LocationPage = () => {
                 Ready to explore opportunities in {country.name}? Our local team is ready to help.
               </p>
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                <Link to="/#contact">Start the Conversation</Link>
+                <Link to="/#sample-form">Start the Conversation</Link>
               </Button>
             </div>
           </section>
@@ -273,7 +273,7 @@ const LocationsListing = () => {
                 Tell us your target markets and we'll help you build an expansion strategy.
               </p>
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                <Link to="/#contact">Get Started</Link>
+                <Link to="/#sample-form">Get Started</Link>
               </Button>
             </div>
           </section>

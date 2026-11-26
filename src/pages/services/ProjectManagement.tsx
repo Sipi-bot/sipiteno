@@ -218,7 +218,7 @@ const ProjectManagement = () => {
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
                 asChild
               >
-                <Link to="/#contact">Discuss Your Project</Link>
+                <Link to="/#sample-form">Discuss Your Project</Link>
               </Button>
             </div>
           </section>

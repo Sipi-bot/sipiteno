@@ -321,67 +321,14 @@ function buildResearchListBody() {
       <p>Email <a href="${RL_MAILTO}">sales@sipiteno.com</a> with the niche and city. Subject: 10-row sample.</p>
       <p>I'll email this address about this order only. I will not add you to a mailing list.</p>
       <p><a href="https://sipiteno.com/research-list/niches">Lists by niche and buyer: HVAC, plumbing, roofing, cleaning and more</a></p>
-      <p><a href="https://sipiteno.com/research-list/lead-list-pricing">How this list compares on price with Prospect Signal HQ and PlotLeads</a></p>
-      <p><a href="https://sipiteno.com/#consulting">Looking for market-entry consulting instead?</a></p>`;
+      <p><a href="https://sipiteno.com/research-list/lead-list-pricing">How this list compares on price with Prospect Signal HQ and PlotLeads</a></p>`;
 }
 
 function buildHomepageBody() {
-  const services = SERVICES.map(s => `<li><a href="https://sipiteno.com/services/${s.slug}">${s.name}</a>: ${s.desc}.</li>`).join('\n      ');
-  const countries = COUNTRIES.map(c => `<a href="https://sipiteno.com/locations/${c.slug}">${c.name}</a>`).join(', ');
-
-  // Entity-rich, region-grouped markets breakdown — gives answer engines concrete
-  // entities (country, capital, tech hub, industries) to associate with Sipiteno.
-  const byRegion = {};
-  for (const c of COUNTRIES) { (byRegion[c.region] ||= []).push(c); }
-  const regionsBlock = Object.entries(byRegion)
-    .map(([region, cs]) => `<h3>${region}</h3>
-      <p>${cs.map(c => `<a href="https://sipiteno.com/locations/${c.slug}">${c.name}</a> — capital ${c.capital}, primary tech hub ${c.techHub}, key industries: ${c.keyIndustries.join(', ')}`).join('; ')}.</p>`)
-    .join('\n      ');
-
-  return `${buildResearchListFirstScreen('h1', 'https://sipiteno.com/#sample-form')}
-      <p><a href="https://sipiteno.com/research-list">Research list: details, FAQ and order</a></p>
-      <p>Looking for market-entry consulting instead? It's further down this page.</p>
-      <h2 id="consulting">Sipiteno: Expand Your Tech Business Into 28 Emerging Markets</h2>
-      <p><strong>Yes — you can enter and win in emerging markets.</strong> Sipiteno helps technology companies expand into Central &amp; Eastern Europe, the Caucasus, and Central Asia. The system is built on three things most consultants lack: warm local introductions, regulatory maps for each market, and bilingual execution teams who know the markets they serve.</p>
-      <h2>Free Emerging Markets Expansion Playbook</h2>
-      <p>Get our 14-page playbook free. Covers: country-by-country market entry scorecards for all 28 markets; the 4-8 week rapid expansion timeline; regulatory and partnership playbook per region; and real pricing benchmarks. Every month you delay is pipeline you never see. <a href="https://sipiteno.com/#free-playbook">Download the free playbook</a>.</p>
-      <h2>Our Services</h2>
-      <ul>
-      ${services}
-      </ul>
-      <h2>The 3-Door Expansion System</h2>
-      <p>Three doors to every market: (1) The Introductions — warm handoffs from people already trusted inside the market. (2) The Regulatory Map — knowing which licenses, data rules, and compliance traps kill deals. (3) The Execution Team — bilingual, local people who ship in 4-8 weeks. This is the system we run for every engagement.</p>
-      <h2>Value Ladder: How We Work Together</h2>
-      <p>Five ways to engage Sipiteno, climbing in value: (1) Free Expansion Playbook PDF, (2) Free 30-minute strategy scoping call, (3) MicroSaaS MVP development ($15,000-$50,000 fixed), (4) Business Development retainer ($3,000-$10,000/month), (5) AI implementation program ($25,000-$100,000+). Start free, scale when ready. <a href="https://sipiteno.com/pricing">See pricing</a>.</p>
-      <h2>Why Choose Sipiteno</h2>
-      <p>What sets Sipiteno apart: a focus on Eastern Europe, the Caucasus, and Central Asia, combined strategic and hands-on technical implementation, rapid 4-8 week delivery, and flexible engagement models.</p>
-      <h2>Markets We Serve, by Region</h2>
-      <p>Sipiteno operates across 28 emerging markets in four macro-regions — Central Europe, Southeast Europe, Northern &amp; Eastern Europe, the Caucasus, and Central Asia. Each has its own regulatory environment, tech ecosystem, and set of high-opportunity industries. We publish market-entry research for every one of them and deliver engagements remotely.</p>
-      ${regionsBlock}
-      <p>Full list: ${countries}.</p>
-      <h2>Industries We Serve</h2>
-      <p>Sipiteno has delivered market-entry and product work across FinTech, HealthTech, E-commerce, AI/ML, SaaS, Manufacturing, and Logistics. Our work spans regulated sectors (payments, health data) where getting licensing and compliance right is the difference between a launch and a lawsuit — which is why regulatory mapping is built into every engagement.</p>
-      <h2>How We Deliver: A Structured Multi-Phase Framework</h2>
-      <p>Every expansion follows a repeatable framework refined across our market-entry engagements: discovery and goal-setting, market scoring for your top candidate countries, regulatory and compliance mapping, warm partnership introductions, hands-on execution by a local bilingual team, and a documented handover. We aim for a first in-market deal inside a quarter; actual timelines vary by market and sector. <a href="https://sipiteno.com/methodology">See the full methodology</a>.</p>
-      <h2>Frequently Asked Questions</h2>
-      <h3>What regions does Sipiteno serve for business development?</h3>
-      <p>Sipiteno serves 28 emerging markets across Central &amp; Eastern Europe, the Caucasus, and Central Asia — including Poland, Ukraine, Romania, Serbia, Bulgaria, Georgia, Armenia, Azerbaijan, Kazakhstan, and Uzbekistan. Each market has a dedicated location scorecard.</p>
-      <h3>What is Sipiteno's approach to AI consulting?</h3>
-      <p>We combine strategy with hands-on implementation: an AI opportunity assessment, then MVP build and deployment by our own engineers rather than a slide deck handed to someone else. AI implementation programs run $25,000–$100,000+ depending on scope.</p>
-      <h3>What differentiates Sipiteno from other consultancies?</h3>
-      <p>Three things most consultants lack: warm local introductions inside each market, regulatory maps for each market, and bilingual execution teams who specialise in these markets. Delivery in 4–8 weeks.</p>
-      <h3>What industries does Sipiteno serve?</h3>
-      <p>FinTech, HealthTech, E-commerce, AI/ML, SaaS, Manufacturing, and Logistics — with particular depth in regulated sectors that require licensing and data-compliance work.</p>
-      <h3>How much does it cost to work with Sipiteno?</h3>
-      <p>Engagements climb a value ladder: a free 14-page Expansion Playbook, a free 30-minute scoping call, MicroSaaS MVP development ($15,000–$50,000 fixed), a business-development retainer ($3,000–$10,000/month), and AI implementation ($25,000–$100,000+). Start free and scale when ready.</p>
-      <h3>Does Sipiteno help with regulatory compliance for international expansion?</h3>
-      <p>Yes. Every engagement includes a regulatory map for your target markets covering licensing, data-protection rules, tax and entity setup, and the compliance traps that most often kill cross-border deals.</p>
-      <h2>Countries We Serve</h2>
-      <p>${countries}.</p>
-      <h2>Book a Free Strategy Call</h2>
-      <p>Book a free 30-minute call with a senior partner. Walk away with a written action plan, a custom market scorecard for your top 2 markets, and the Expansion Playbook. <a href="https://sipiteno.com/#contact">Book your free call</a>.</p>
-      <h2>Contact</h2>
-      <p>Email: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a> | <a href="https://sipiteno.com/locations">View all locations</a> | <a href="https://sipiteno.com/case-studies">Case studies</a> | <a href="https://sipiteno.com/pricing">Pricing</a> | <a href="https://sipiteno.com/answers">Quick answers</a></p>`;
+  // Brunson pass 6 (26 Nov 2026): one page, one offer. The homepage carries the
+  // research-list funnel only; the copy is the same approved text as /research-list.
+  return buildResearchListBody()
+    .replace('https://sipiteno.com/research-list#sample-form', 'https://sipiteno.com/#sample-form');
 }
 
 function buildServiceBody(svc) {
@@ -763,7 +710,7 @@ const corePages = [
     title: RL_TITLE,
     description: RL_DESC,
     canonicalUrl: "https://sipiteno.com/",
-    schemas: [orgSchema, webSiteSchema, faqSchema],
+    schemas: [orgSchema, webSiteSchema, RL_FAQ_SCHEMA],
     breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }],
     bodyContent: buildHomepageBody(),
   },
@@ -947,7 +894,6 @@ const corePages = [
       <p>Before you pay anything you can get a free 10-row sample from your actual target area: email <a href="mailto:sales@sipiteno.com?subject=10-row%20sample">sales@sipiteno.com</a> with your niche and city, subject line "10-row sample". See the full offer, FAQ and ordering on the <a href="https://sipiteno.com/research-list">research list page</a>.</p>
       <h2>The backstory (history, not the current offer)</h2>
       <p>Sipiteno started as a market-entry consultancy for technology companies expanding across Europe, the Caucasus, and Central Asia. That era is behind us: the 28-country consulting pages are no longer offered, and the current product is the research list described above. The story below is kept as background on how the company started.</p>
-      <p>Early on, Sipiteno's founder moved a SaaS product into Eastern Europe believing "if the product is great, the market will come." Six months later: zero signed deals, and the realization that distribution and local knowledge mattered more than the product. That lesson — verify what is actually published, keep sources — is the same discipline the research list applies row by row.</p>
       <h2>Who we are</h2>
       <p>Sipiteno Ltd is registered in Larnaca, Cyprus. Contact: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a> or the <a href="https://sipiteno.com/contact">contact page</a>.</p>`,
   },
@@ -1164,7 +1110,7 @@ for (const page of corePages) {
   const HOME_TITLE = RL_TITLE;
   const HOME_DESC = RL_DESC;
   const HOME_CANONICAL = "https://sipiteno.com/";
-  writeLocaleVariants([], HOME_CANONICAL, HOME_TITLE, HOME_DESC, buildHomepageBody(), [orgSchema, webSiteSchema, faqSchema]);
+  writeLocaleVariants([], HOME_CANONICAL, HOME_TITLE, HOME_DESC, buildHomepageBody(), [orgSchema, webSiteSchema, RL_FAQ_SCHEMA]);
   count += NON_EN_LOCALES.length;
 }
 

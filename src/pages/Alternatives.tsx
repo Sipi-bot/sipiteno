@@ -384,7 +384,7 @@ const Alternatives = () => {
                     Get a free, no-pressure strategy call. We'll tell you honestly if we're the right fit — or if someone else would serve you better.
                   </p>
                   <Button size="lg" className="shadow-xl shadow-primary/20 hover:scale-105 transition-transform" asChild>
-                    <Link to="/#contact">Book a Free Call <ArrowRight className="w-4 h-4 ml-2" /></Link>
+                    <Link to="/#sample-form">Book a Free Call <ArrowRight className="w-4 h-4 ml-2" /></Link>
                   </Button>
                 </div>
               </div>

@@ -218,7 +218,7 @@ const DigitalMarketing = () => {
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
                 asChild
               >
-                <Link to="/#contact">Get Started</Link>
+                <Link to="/#sample-form">Get Started</Link>
               </Button>
             </div>
           </section>

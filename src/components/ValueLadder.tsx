@@ -9,7 +9,7 @@ const ValueLadder = () => {
     { tierKey: "valueLadder.tier1", icon: Gift, priceKey: "valueLadder.tier1Price", priceNoteKey: "valueLadder.tier1Note",
       titleKey: "valueLadder.tier1Title", descKey: "valueLadder.tier1Desc", ctaKey: "valueLadder.tier1Cta", href: "#free-playbook", highlight: false },
     { tierKey: "valueLadder.tier2", icon: Phone, priceKey: "valueLadder.tier2Price", priceNoteKey: "valueLadder.tier2Note",
-      titleKey: "valueLadder.tier2Title", descKey: "valueLadder.tier2Desc", ctaKey: "valueLadder.tier2Cta", href: "/#contact", highlight: true },
+      titleKey: "valueLadder.tier2Title", descKey: "valueLadder.tier2Desc", ctaKey: "valueLadder.tier2Cta", href: "/#sample-form", highlight: true },
     { tierKey: "valueLadder.tier3", icon: Rocket, priceKey: "valueLadder.tier3Price", priceNoteKey: "valueLadder.tier3Note",
       titleKey: "valueLadder.tier3Title", descKey: "valueLadder.tier3Desc", ctaKey: "valueLadder.tier3Cta", href: "/pricing", highlight: false },
     { tierKey: "valueLadder.tier4", icon: Repeat, priceKey: "valueLadder.tier4Price", priceNoteKey: "valueLadder.tier4Note",

@@ -165,7 +165,7 @@ const IndustriesPage = () => {
                 Schedule a consultation to explore how we can help you grow in emerging markets.
               </p>
               <Button size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                <Link to="/#contact">Get Started</Link>
+                <Link to="/#sample-form">Get Started</Link>
               </Button>
             </div>
           </section>
@@ -334,7 +334,7 @@ const IndustriesListing = () => {
                     We work across multiple sectors. Contact us to discuss how we can help in your specific industry.
                   </p>
                   <Button size="lg" className="shadow-xl shadow-primary/20 hover:scale-105 transition-transform bg-primary text-primary-foreground hover:bg-primary/90" asChild>
-                    <Link to="/#contact">Talk to Us <ArrowRight className="w-4 h-4 ml-2" /></Link>
+                    <Link to="/#sample-form">Talk to Us <ArrowRight className="w-4 h-4 ml-2" /></Link>
                   </Button>
                 </div>
               </div>

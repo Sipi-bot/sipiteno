@@ -7,7 +7,7 @@ import { STRIPE_RESEARCH_LIST_LINK, stripeCheckoutUrl } from "@/lib/utm";
 
 /**
  * First-screen offer for the $50 research list.
- * English only (US agencies / call centres). Consulting stays below the fold.
+ * English only (US agencies / call centres). Homepage = this offer only (pass6, 26 Nov 2026).
  * Copy: /workspace/sipiteno-hero-20261122/COPY.md
  */
 const ResearchListHero = () => {
@@ -100,12 +100,6 @@ const ResearchListHero = () => {
                 <p>Up to 5 lists per order.</p>
               </div>
             </div>
-            <p className="mt-6 text-white/70 text-sm">
-              Looking for market-entry consulting instead?{" "}
-              <a href="#consulting" className="underline underline-offset-4 hover:text-white">
-                It's further down this page.
-              </a>
-            </p>
           </header>
 
           <div id="sample-form" className="bg-white rounded-2xl md:rounded-3xl p-6 md:p-8 shadow-2xl scroll-mt-24">

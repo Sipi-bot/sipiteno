@@ -259,7 +259,7 @@ const BusinessDevelopment = () => {
                 className="bg-primary text-primary-foreground hover:bg-primary/90"
                 asChild
               >
-                <Link to="/#contact">Discuss Your Goals</Link>
+                <Link to="/#sample-form">Discuss Your Goals</Link>
               </Button>
             </div>
           </section>

@@ -310,7 +310,7 @@ const Glossary = () => {
                     Schedule a free strategy call and we'll translate these concepts into an actionable plan for your market expansion.
                   </p>
                   <Button size="lg" className="shadow-xl shadow-primary/20 hover:scale-105 transition-transform" asChild>
-                    <Link to="/#contact">Get a Free Strategy Call <ArrowRight className="w-4 h-4 ml-2" /></Link>
+                    <Link to="/#sample-form">Get a Free Strategy Call <ArrowRight className="w-4 h-4 ml-2" /></Link>
                   </Button>
                 </div>
               </div>

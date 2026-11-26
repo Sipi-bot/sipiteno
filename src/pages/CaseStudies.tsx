@@ -100,7 +100,7 @@ const CaseStudies = () => {
               We ship products in 4-8 weeks. Let's discuss how we can help your business grow.
             </p>
             <Link
-              to="/#contact"
+              to="/#sample-form"
               className="inline-block bg-primary text-primary-foreground px-8 py-4 rounded-lg font-semibold hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20"
             >
               Start Your Project
