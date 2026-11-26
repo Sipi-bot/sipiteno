@@ -387,7 +387,11 @@ const ku = {
   // ===== FOOTER =====
   footer: {
     company: "Sipiteno",
-    companyDesc: "Pêşkeftina karsaziya stratejîk û şêwirmendiya teknolojiyê li 28 welatan li Ewropa, Qefqasya, û Asyaya Navîn.",
+    companyDesc: "Lîsteyên lêkolînkirî yên firoşgehên herêmî ji bo pîşe û bajarê DYA yê ku tu diyar dikî. Pêşî 10 rêzikên mînak belaş, paşê 50 $ ji bo 100 rêzikan, an 150 $/meh ji bo 100 rêzikên nû her hefte.",
+    offer: "Research list",
+    sample: "10 rêzikên mînak belaş",
+    oneOff: "50 $ ji bo 100 rêzikan",
+    weekly: "150 $/meh, nûkirina heftane",
     services: "Xizmet",
     companyLinks: "Şirket",
     contact: "Têkilî",

@@ -387,7 +387,11 @@ const ro = {
   // ===== FOOTER =====
   footer: {
     company: "Sipiteno",
-    companyDesc: "Consultanță strategică de business development și tehnologie în 28 de țări din Europa, Caucaz și Asia Centrală.",
+    companyDesc: "Liste cercetate de afaceri locale pentru meseria și orașul din SUA pe care le indici. Mai întâi 10 rânduri eșantion gratuite, apoi 50 $ per 100 de rânduri, sau 150 $/lună pentru 100 de rânduri noi în fiecare săptămână.",
+    offer: "Research list",
+    sample: "10 rânduri eșantion gratuite",
+    oneOff: "50 $ per 100 de rânduri",
+    weekly: "150 $/lună, actualizare săptămânală",
     services: "Servicii",
     companyLinks: "Companie",
     contact: "Contact",

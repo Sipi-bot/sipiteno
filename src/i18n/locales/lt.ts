@@ -387,7 +387,11 @@ const lt = {
   // ===== FOOTER =====
   footer: {
     company: "Sipiteno",
-    companyDesc: "Strateginė verslo plėtra ir technologijų konsultavimas 28 šalyse Europoje, Kaukaze ir Vidurinėje Azijoje.",
+    companyDesc: "Ištirtos vietos verslų sąrašai pagal jūsų nurodytą JAV verslo sritį ir miestą. Pirmiausia 10 nemokamų pavyzdinių eilučių, tada 50 $ už 100 eilučių, arba 150 $/mėn. už 100 naujų eilučių kas savaitę.",
+    offer: "Research list",
+    sample: "10 nemokamų pavyzdinių eilučių",
+    oneOff: "50 $ už 100 eilučių",
+    weekly: "150 $/mėn., savaitinis atnaujinimas",
     services: "Paslaugos",
     companyLinks: "Įmonė",
     contact: "Kontaktai",
