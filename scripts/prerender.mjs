@@ -637,14 +637,9 @@ const orgSchema = {
     "https://www.facebook.com/sipiteno"
   ],
   "knowsAbout": [
-    "B2B Business Development",
-    "AI Implementation",
-    "Digital Transformation",
-    "IT Consulting",
-    "Market Entry Strategy",
-    "Technical Recruitment",
-    "Agile Project Management",
-    "Software Product Development"
+    "US local-service research lists",
+    "Local business lead lists",
+    "Agency and call-centre prospecting lists"
   ],
   "address": {
     "@type": "PostalAddress",

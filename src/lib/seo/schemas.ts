@@ -65,15 +65,9 @@ export const organizationSchema = {
     { "@type": "Country", "name": "Ethiopia" }
   ],
   "knowsAbout": [
-    "Artificial Intelligence Implementation",
-    "Machine Learning Strategy",
-    "B2B Business Development",
-    "Digital Transformation",
-    "IT Consulting",
-    "Technical Recruitment",
-    "Sales Funnel Optimization",
-    "Agile Project Management",
-    "Market Entry Strategy"
+    "US local-service research lists",
+    "Local business lead lists",
+    "Agency and call-centre prospecting lists"
   ],
   "hasCredential": [
     {
