@@ -1,0 +1,204 @@
+// x402 v2 paid endpoint: Sipiteno research list ($50 per 100 rows, Base USDC).
+// Same x402 setup as /api/x402-store-check (402 challenge -> verify+settle via facilitator).
+// This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
+// delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
+const SAMPLE_ROWS = [
+  {
+    "business": "The Service People",
+    "trade": "Plumbing",
+    "website": "https://theservicepeople.biz/",
+    "public_phone_on_site": "614-484-9248",
+    "public_email_on_site": "contactus@theservicepeople.biz",
+    "service_area_mentions_on_site": "Columbus, Dublin, Hilliard",
+    "source_checked": "homepage HTTP 200, phone and email as listed re-checked against the homepage HTML on 28 Nov 2026"
+  },
+  {
+    "business": "DrainMaster",
+    "trade": "Plumbing / drain",
+    "website": "https://drainmasterohio.com/",
+    "public_phone_on_site": "614-276-1510",
+    "public_email_on_site": "service@drainmasterohio.com",
+    "service_area_mentions_on_site": "Columbus, Dublin, Grove City, Hilliard",
+    "source_checked": "homepage HTTP 200, phone and email as listed re-checked against the homepage HTML on 28 Nov 2026"
+  },
+  {
+    "business": "RonJon Plumbing",
+    "trade": "Plumbing",
+    "website": "https://ronjonplumbing.com/",
+    "public_phone_on_site": "740-810-1652",
+    "public_email_on_site": "Office@ronJonPlumbing.com; ronjonplumbing@gmail.com",
+    "service_area_mentions_on_site": "Columbus, Dublin",
+    "source_checked": "homepage HTTP 200, phone and email as listed re-checked against the homepage HTML on 28 Nov 2026"
+  },
+  {
+    "business": "Fritz Baumann & Sons",
+    "trade": "Plumbing",
+    "website": "https://www.fritzbaumannplumbinginc.com/",
+    "public_phone_on_site": "614-444-5522",
+    "public_email_on_site": "none on homepage",
+    "service_area_mentions_on_site": "Columbus",
+    "source_checked": "homepage HTTP 200, phone and email as listed re-checked against the homepage HTML on 28 Nov 2026"
+  },
+  {
+    "business": "PH Cleaning Co",
+    "trade": "House cleaning",
+    "website": "https://phcleaningco.com/",
+    "public_phone_on_site": "614-300-0346",
+    "public_email_on_site": "hello@phcleaningco.com",
+    "service_area_mentions_on_site": "Columbus, Dublin, Grove City, Hilliard",
+    "source_checked": "homepage HTTP 200, phone and email as listed re-checked against the homepage HTML on 28 Nov 2026"
+  },
+  {
+    "business": "LemonMaid Cleaning",
+    "trade": "House cleaning",
+    "website": "https://www.lemonmaidcleaning.com/",
+    "public_phone_on_site": "614-756-2656",
+    "public_email_on_site": "support@lemonmaidcleaning.com",
+    "service_area_mentions_on_site": "Columbus, Dublin, Hilliard",
+    "source_checked": "homepage HTTP 200, phone and email as listed re-checked against the homepage HTML on 28 Nov 2026"
+  },
+  {
+    "business": "MH Cleaning Columbus",
+    "trade": "House cleaning",
+    "website": "https://www.mhcleaningcolumbus.com/",
+    "public_phone_on_site": "614-401-6370",
+    "public_email_on_site": "info@mhcleaningcolumbus.com",
+    "service_area_mentions_on_site": "Columbus, Dublin, Grove City, Hilliard",
+    "source_checked": "homepage HTTP 200, phone and email as listed re-checked against the homepage HTML on 28 Nov 2026"
+  },
+  {
+    "business": "Dean & Co Electrical",
+    "trade": "Electrical",
+    "website": "https://deancoelectrical.com/",
+    "public_phone_on_site": "614-699-4125",
+    "public_email_on_site": "info@deancoelectrical.com",
+    "service_area_mentions_on_site": "Columbus",
+    "source_checked": "homepage HTTP 200, phone and email as listed re-checked against the homepage HTML on 28 Nov 2026"
+  },
+  {
+    "business": "Speedy Electric",
+    "trade": "Electrical",
+    "website": "https://speedselectric.net/",
+    "public_phone_on_site": "614-784-1304",
+    "public_email_on_site": "info@speedselectric.net",
+    "service_area_mentions_on_site": "Columbus",
+    "source_checked": "homepage HTTP 200, phone and email as listed re-checked against the homepage HTML on 28 Nov 2026"
+  },
+  {
+    "business": "James M. Hartley Electric LLC",
+    "trade": "Electrical",
+    "website": "https://jamesmhartleyelectricllc.com/",
+    "public_phone_on_site": "614-554-6223 (also 740-928-6177 on site)",
+    "public_email_on_site": "none on homepage",
+    "service_area_mentions_on_site": "Central Ohio / Columbus (title: Residential Electrician in Columbus, OH)",
+    "source_checked": "homepage HTTP 200, phone and email as listed re-checked against the homepage HTML on 28 Nov 2026"
+  }
+];
+
+export default async function handler(req, res) {
+  const PAY_TO = (process.env.SIPI_X402_PAY_TO_WALLET || "").trim();
+  const PRICE_USD = 50;
+  const PUBLIC_URL = "https://sipiteno.com";
+  const FACILITATOR = (process.env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
+  const RESOURCE_URL = PUBLIC_URL + "/api/research-list";
+  const BASE_CHAIN = "eip155:8453";
+  const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,X-PAYMENT");
+  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
+  if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method !== "GET") return res.status(405).json({ error: "method_not_allowed", allow: "GET" });
+
+  if (!PAY_TO) return res.status(503).json({ error: "not_configured" });
+
+  const requirements = {
+    scheme: "exact",
+    network: BASE_CHAIN,
+    amount: String(PRICE_USD * 1000000),
+    asset: USDC_BASE,
+    payTo: PAY_TO,
+    maxTimeoutSeconds: 60,
+    extra: { name: "USD Coin", version: "2" },
+  };
+
+  const paymentHeader = req.headers["x-payment"] || req.headers["payment-signature"] || "";
+
+  if (!paymentHeader) {
+    const challenge = {
+      x402Version: 2,
+      error: "Payment required",
+      resource: {
+        url: RESOURCE_URL,
+        description: "Research list for agencies and call centres: 100 US local-service businesses for one trade and one US city, $50 USDC on Base. This route returns a 10-row sample in the delivery CSV shape plus instructions. The full 100-row list is prepared and emailed manually to the contact you give (email sales@sipiteno.com with the payment transaction hash, trade, city and contact). No delivery time is guaranteed.",
+        mimeType: "application/json",
+        serviceName: "Sipiteno Research List (manual delivery)",
+        tags: ["lead-list", "local-business", "research", "sample", "x402"],
+      },
+      accepts: [requirements],
+      extensions: {
+        bazaar: {
+          info: {
+            input: { type: "http", method: "GET" },
+            output: { type: "object", format: "application/json" },
+          },
+          schema: {
+            type: "object",
+            properties: {
+              input: { type: "object", properties: {} },
+              output: { type: "object", properties: { sample: { type: "object" }, next_step: { type: "string" } } },
+            },
+            required: ["input", "output"],
+          },
+        },
+      },
+    };
+    res.setHeader("Payment-Required", Buffer.from(JSON.stringify(challenge)).toString("base64"));
+    return res.status(402).json(challenge);
+  }
+
+  let payload = {};
+  try {
+    const h = String(paymentHeader).trim();
+    payload = h.startsWith("{") ? JSON.parse(h) : JSON.parse(Buffer.from(h, "base64").toString("utf-8"));
+  } catch {
+    return res.status(402).json({ error: "invalid_payment_signature" });
+  }
+
+  async function facilitator(endpoint) {
+    const r = await fetch(FACILITATOR + "/" + endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/1.0" },
+      body: JSON.stringify({ x402Version: 2, paymentPayload: payload, paymentRequirements: requirements }),
+    });
+    const body = await r.text();
+    try { return JSON.parse(body); } catch { return { transportError: "facilitator_http_" + r.status, detail: body.slice(0, 400) }; }
+  }
+
+  const verified = await facilitator("verify");
+  if (!verified.isValid) {
+    return res.status(402).json({ error: verified.invalidReason || verified.transportError || "payment_verification_failed" });
+  }
+  const settled = await facilitator("settle");
+  if (!settled.success) {
+    return res.status(402).json({ error: settled.errorReason || settled.transportError || "payment_settlement_failed" });
+  }
+
+  const q = req.query || {};
+  const clip = (v) => String(v || "").slice(0, 120);
+  const tx = settled.transaction || settled.payout || null;
+  res.setHeader("Payment-Response", Buffer.from(JSON.stringify({ success: settled.success, transaction: tx })).toString("base64"));
+  return res.status(200).json({
+    service: "Sipiteno research list, sample plus manual delivery",
+    paid: { amount: String(PRICE_USD), currency: "USDC", network: BASE_CHAIN, transaction: tx },
+    what_this_response_is: "A 10-row sample (Columbus, OH: plumbing, house cleaning, electrical) showing the CSV shape of the list. It is not the 100-row file.",
+    next_step: "The full list is 100 rows for one trade and one US city. It is not generated by this endpoint. To get it, email sales@sipiteno.com with: the transaction hash above, the trade, the US city, and the contact email the list should be sent to. The list is prepared manually and emailed to that contact. No delivery time is guaranteed.",
+    contact: "sales@sipiteno.com",
+    received_query_not_stored: { trade: clip(q.trade || q.niche), city: clip(q.city), contact_email: clip(q.contact_email), note: "This endpoint does not store these values. Include them in your email." },
+    sample: {
+      format: "csv-shaped rows",
+      columns: ["business", "trade", "website", "public_phone_on_site", "public_email_on_site", "service_area_mentions_on_site", "source_checked"],
+      rows: SAMPLE_ROWS,
+    },
+  });
+}

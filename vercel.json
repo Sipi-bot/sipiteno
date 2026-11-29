@@ -71,6 +71,10 @@
       "destination": "/api/x402-store-check"
     },
     {
+      "source": "/api/research-list",
+      "destination": "/api/research-list"
+    },
+    {
       "source": "/agent-hq",
       "destination": "/agent-hq.html"
     },
