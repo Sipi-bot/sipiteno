@@ -15,7 +15,7 @@ import SEOHead from "@/components/SEOHead";
 import DialSheetOrderForm from "@/components/DialSheetOrderForm";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics";
-import { STRIPE_RESEARCH_LIST_LINK, stripeCheckoutUrl } from "@/lib/utm";
+import { STRIPE_RESEARCH_LIST_LINK, STRIPE_DIAL_SHEET_LINK, STRIPE_DIAL_SHEET_WEEKLY_LINK, stripeCheckoutUrl } from "@/lib/utm";
 import { SAMPLE_ROWS } from "@/data/dialSheetSample";
 
 export const DIAL_SHEET_FAQS = [
@@ -60,10 +60,14 @@ const trackCta = (cta_id: string, position: string) =>
 
 export default function DialSheet() {
   const [rawRowsUrl, setRawRowsUrl] = useState<string>(STRIPE_RESEARCH_LIST_LINK);
+  const [sheetUrl, setSheetUrl] = useState<string>(STRIPE_DIAL_SHEET_LINK);
+  const [weeklyUrl, setWeeklyUrl] = useState<string>(STRIPE_DIAL_SHEET_WEEKLY_LINK);
 
   useEffect(() => {
     trackEvent("dial_sheet_view", { path: window.location.pathname });
     setRawRowsUrl(stripeCheckoutUrl(STRIPE_RESEARCH_LIST_LINK, "dial_sheet_downsell_raw_50"));
+    setSheetUrl(stripeCheckoutUrl(STRIPE_DIAL_SHEET_LINK, "dial_sheet_97"));
+    setWeeklyUrl(stripeCheckoutUrl(STRIPE_DIAL_SHEET_WEEKLY_LINK, "dial_sheet_297_monthly"));
   }, []);
 
   const sampleRows = SAMPLE_ROWS.slice(0, 5);
@@ -113,7 +117,7 @@ export default function DialSheet() {
             </div>
             <ul className="mt-8 space-y-2 text-sm md:text-base">
               {[
-                "Pay after you see the sheet (first sheet)",
+                "5 free rows first, no card needed",
                 "Bad rows replaced 2-for-1 within 24 hours",
                 "$97 a sheet, or $297 a month for a new one every Monday",
               ].map((b) => (
@@ -285,7 +289,7 @@ export default function DialSheet() {
           <div className="container mx-auto px-4 md:px-6">
             <ShieldCheck className="h-10 w-10" />
             <h2 className="mt-4 text-2xl md:text-3xl font-bold">
-              If it doesn't work, you don't pay for it
+              The guarantee
             </h2>
             <ul className="mt-6 max-w-2xl space-y-3">
               <li className="flex items-start gap-2">
@@ -294,11 +298,7 @@ export default function DialSheet() {
               </li>
               <li className="flex items-start gap-2">
                 <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
-                <span>Your setters book zero appointments from the sheet in 14 days: your next sheet is free.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
-                <span>First sheet for a new agency: you pay after you've seen it.</span>
+                <span>Zero meetings booked from the sheet in 14 days: your next sheet is free.</span>
               </li>
             </ul>
             <p className="mt-8 max-w-2xl font-bold">
@@ -324,10 +324,15 @@ export default function DialSheet() {
                 </p>
                 <Button className="mt-6 w-full" asChild>
                   <a
-                    href="#order"
-                    onClick={() => trackCta("price_one_sheet", "pricing")}
+                    href={sheetUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      trackCta("price_one_sheet", "pricing");
+                      trackEvent("payment_link_click", { link: "stripe_dial_sheet_97", position: "pricing" });
+                    }}
                   >
-                    Order a sheet
+                    Buy one sheet — $97
                   </a>
                 </Button>
               </div>
@@ -343,10 +348,15 @@ export default function DialSheet() {
                 </p>
                 <Button className="mt-6 w-full" asChild>
                   <a
-                    href="#order"
-                    onClick={() => trackCta("price_weekly", "pricing")}
+                    href={weeklyUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      trackCta("price_weekly", "pricing");
+                      trackEvent("payment_link_click", { link: "stripe_dial_sheet_297", position: "pricing" });
+                    }}
                   >
-                    Start weekly
+                    Start weekly — $297/mo
                   </a>
                 </Button>
               </div>

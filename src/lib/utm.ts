@@ -70,3 +70,9 @@ export const STRIPE_RESEARCH_LIST_LINK =
   "https://buy.stripe.com/28EfZggVt04U7kq3jG0x21e";
 export const STRIPE_RESEARCH_LIST_WEEKLY_LINK =
   "https://buy.stripe.com/6oU8wObB9aJydIO07u0x21f";
+
+// Monday Dial Sheet (Maryan t2711u, 29 Nov 2026): $97 one-time, $297/month.
+export const STRIPE_DIAL_SHEET_LINK =
+  "https://buy.stripe.com/cNidR820z6ti7kq9I40x21j";
+export const STRIPE_DIAL_SHEET_WEEKLY_LINK =
+  "https://buy.stripe.com/00w9AS6gP2d248e2fC0x21k";
