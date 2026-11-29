@@ -440,6 +440,237 @@
   ],
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.sipiteno.com"
+        }
+      ],
+      "destination": "https://sipiteno.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/pricing",
+      "destination": "/#pricing",
+      "statusCode": 302
+    },
+    {
+      "source": "/contact",
+      "destination": "/#order",
+      "statusCode": 302
+    },
+    {
+      "source": "/services",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/services/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/case-studies",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/case-studies/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/industries",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/industries/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/alternatives-to",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/alternatives-to/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/vs",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/vs/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/for",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/for/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/use-cases",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/use-cases/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/learn",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/learn/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/pricing-questions",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/pricing-questions/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/expand-to",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/expand-to/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/embed",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/embed/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/integrations",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/integrations/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/stats",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/stats/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/glossary",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/glossary/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/methodology",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/alternatives",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/expansion-system",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/story",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/builds",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/affiliates",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/oto",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/tripwire",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/calculator",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/market-entry-scorecard",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/network",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/network-widget",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/:locale([a-z]{2})/:page(pricing|contact|services|case-studies|methodology|industries|alternatives|glossary|locations)/:rest*",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
+      "source": "/:locale([a-z]{2})/:page(pricing|contact|services|case-studies|methodology|industries|alternatives|glossary|locations)",
+      "destination": "/",
+      "statusCode": 302
+    },
+    {
       "source": "/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|portugal|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)/:service(ai-consulting|business-development|digital-marketing|it-consulting|project-management|sales-funnel|b2b-partnerships|market-entry|digital-transformation|tech-recruiting|mvp-development)",
       "destination": "/research-list",
       "statusCode": 301
@@ -487,17 +718,6 @@
     {
       "source": "/locations/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)/:service(ai-consulting|business-development|digital-marketing|it-consulting|project-management|sales-funnel)",
       "destination": "/:country/:service",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.sipiteno.com"
-        }
-      ],
-      "destination": "https://sipiteno.com/:path*",
       "permanent": true
     },
     {
