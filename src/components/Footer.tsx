@@ -26,26 +26,17 @@ const Footer = () => {
   }, [location]);
 
   const offerLinks = [
-    { label: t("footer.sample"), to: "/#sample-form" },
-    { label: t("footer.oneOff"), to: "/research-list" },
-    { label: t("footer.weekly"), to: "/research-list" },
-    { label: t("footer.markets"), to: "/research-list/markets" },
+    { label: "See a real sample", to: "/#sample" },
+    { label: "$97 a sheet, $297/mo weekly", to: "/#pricing" },
+    { label: "Get 5 free rows", to: "/#order" },
+    { label: "100 raw rows, $50", to: "/research-list" },
   ];
 
   const companyLinks = [
-    { label: "Research list", to: "/research-list" },
-    { label: t("footer.locations"), to: "/locations" },
-    { label: t("footer.industries"), to: "/industries" },
-    { label: t("footer.markets"), to: "/research-list/markets" },
-    { label: t("footer.caseStudies"), to: "/case-studies" },
-    { label: t("footer.story"), to: "/story" },
-    { label: t("footer.pricing"), to: "/pricing" },
-    { label: t("footer.methodology"), to: "/methodology" },
-    { label: t("nav.glossary"), to: "/glossary" },
-    { label: t("nav.alternatives"), to: "/alternatives" },
-    { label: t("footer.blog"), to: "/blog" },
+    { label: "Guarantee", to: "/#guarantee" },
     { label: t("footer.faq"), to: "/#faq" },
-    { label: t("footer.contactLink"), to: "/contact" },
+    { label: "About", to: "/about" },
+    { label: t("footer.blog"), to: "/blog" },
   ];
 
   return (
@@ -177,10 +168,10 @@ const Footer = () => {
                  boxShadow: "0 -4px 12px rgba(0, 0, 0, 0.08)" }}
       >
         <Link
-          to="/#sample-form"
+          to="/#order"
           className="flex items-center justify-center w-full gap-2 px-6 py-3.5 rounded-xl bg-primary text-white font-bold text-base shadow-lg active:scale-95 transition-transform"
         >
-          Get 10 free rows first
+          Get 5 free rows
         </Link>
       </div>
     )}

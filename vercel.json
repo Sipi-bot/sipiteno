@@ -268,7 +268,15 @@
     }
   ],
   "headers": [
-    {"source": "/thanks", "headers": [{"key": "X-Robots-Tag", "value": "noindex, nofollow"}]},
+    {
+      "source": "/thanks",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [
@@ -431,11 +439,31 @@
     }
   ],
   "redirects": [
-    {"source": "/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|portugal|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)/:service(ai-consulting|business-development|digital-marketing|it-consulting|project-management|sales-funnel|b2b-partnerships|market-entry|digital-transformation|tech-recruiting|mvp-development)", "destination": "/research-list", "statusCode": 301},
-    {"source": "/locations/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|portugal|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)/:service(ai-consulting|business-development|digital-marketing|it-consulting|project-management|sales-funnel|b2b-partnerships|market-entry|digital-transformation|tech-recruiting|mvp-development)", "destination": "/research-list", "statusCode": 301},
-    {"source": "/locations/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|portugal|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)", "destination": "/research-list", "statusCode": 301},
-    {"source": "/locations", "destination": "/research-list", "statusCode": 301},
-    {"source": "/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|portugal|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)", "destination": "/research-list", "statusCode": 301},
+    {
+      "source": "/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|portugal|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)/:service(ai-consulting|business-development|digital-marketing|it-consulting|project-management|sales-funnel|b2b-partnerships|market-entry|digital-transformation|tech-recruiting|mvp-development)",
+      "destination": "/research-list",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|portugal|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)/:service(ai-consulting|business-development|digital-marketing|it-consulting|project-management|sales-funnel|b2b-partnerships|market-entry|digital-transformation|tech-recruiting|mvp-development)",
+      "destination": "/research-list",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|portugal|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)",
+      "destination": "/research-list",
+      "statusCode": 301
+    },
+    {
+      "source": "/locations",
+      "destination": "/research-list",
+      "statusCode": 301
+    },
+    {
+      "source": "/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|portugal|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)",
+      "destination": "/research-list",
+      "statusCode": 301
+    },
     {
       "source": "/:country(albania|armenia|azerbaijan|bosnia-and-herzegovina|bulgaria|croatia|cyprus|czech-republic|estonia|ethiopia|georgia|greece|hungary|india|kazakhstan|kyrgyzstan|latvia|lithuania|moldova|montenegro|north-macedonia|poland|romania|serbia|slovakia|slovenia|ukraine|uzbekistan)",
       "destination": "/locations/:country",

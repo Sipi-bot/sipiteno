@@ -18,6 +18,9 @@ const en = {
     resources: "Resources",
     home: "Home",
     researchList: "Research list",
+    dialSample: "Sample",
+    dialPrice: "Price",
+    rawRows: "Raw rows ($50)",
     services: "Services",
     locations: "Locations",
     industries: "Industries",
@@ -476,8 +479,8 @@ const en = {
   // ===== FOOTER =====
   footer: {
     company: "Sipiteno",
-    companyDesc: "Researched lists of local businesses in the US trade and city you name. Check 10 free sample rows first, then $50 per 100 rows, or $150/month for 100 fresh rows every week.",
-    offer: "Research list",
+    companyDesc: "The Monday Dial Sheet: 50 US trade businesses in one metro, each with a public reason to buy, proof, a phone number and an opener. $97 a sheet or $297 a month.",
+    offer: "Monday Dial Sheet",
     sample: "10 free sample rows",
     oneOff: "$50 per 100 rows",
     weekly: "$150/month weekly refresh",
