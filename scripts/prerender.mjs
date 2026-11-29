@@ -101,6 +101,33 @@ function buildHreflangTags(canonicalUrl) {
   return lines.join('\n');
 }
 
+
+function isHeroPrerender(canonicalUrl = "", pathSegments = null) {
+  const pathFromUrl = (() => {
+    try {
+      const p = new URL(canonicalUrl).pathname.replace(/\/$/, "") || "/";
+      return p;
+    } catch {
+      return "";
+    }
+  })();
+  if (pathFromUrl === "/" || pathFromUrl === "/research-list") return true;
+  if (Array.isArray(pathSegments) && (pathSegments.length === 0 || (pathSegments.length === 1 && pathSegments[0] === "research-list"))) {
+    return true;
+  }
+  return false;
+}
+
+function prerenderRootHtml(seoBlock, hero) {
+  const cls = hero ? "prerender-content prerender-hero" : "prerender-content";
+  // Hero pages get fold styles from the inlined critical CSS (scripts/lcp-inject.mjs).
+  // Do not keep the generic max-width document styles — they fight the designed hero.
+  const style = hero
+    ? ""
+    : ' style="max-width:72rem;margin:0 auto;padding:2rem 1.5rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6"';
+  return `<div id="root"><div class="${cls}"${style}>\n${seoBlock}\n      </div></div>`;
+}
+
 function buildPage({ title, description, canonicalUrl, schemas = [], breadcrumbs, ogType = 'website', noindex = false, bodyContent = '' }) {
   // Always carry an Organization schema (with canonical disambiguation) on every
   // page — prepend orgSchema unless the caller already supplied an Organization.
@@ -203,7 +230,7 @@ function buildPage({ title, description, canonicalUrl, schemas = [], breadcrumbs
   const seoBlock = bodyContent || "";
   html = html.replace(
     /<div id="root"><\/div>/,
-    `<div id="root"><div class="prerender-content" style="max-width:72rem;margin:0 auto;padding:2rem 1.5rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6">\n${seoBlock}\n      </div></div>`
+    prerenderRootHtml(seoBlock, isHeroPrerender(canonicalUrl))
   );
 
   return html;
@@ -611,7 +638,7 @@ function writeLocaleVariants(pathSegments, canonicalUrl, title, description, bod
       const seoBlock = bodyContent;
       html = html.replace(
         /<div id="root"><\/div>/,
-        `<div id="root"><div class="prerender-content" style="max-width:72rem;margin:0 auto;padding:2rem 1.5rem;font-family:system-ui,-apple-system,sans-serif;line-height:1.6">\n${seoBlock}\n      </div></div>`
+        prerenderRootHtml(seoBlock, isHeroPrerender(canonicalUrl, pathSegments))
       );
     }
 
