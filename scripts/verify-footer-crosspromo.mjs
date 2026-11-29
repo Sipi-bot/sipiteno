@@ -22,6 +22,12 @@ function fail(message) {
 const html = readFileSync("dist/index.html", "utf8");
 const marker = 'data-portfolio-cross-promo="v1"';
 const markerCount = html.split(marker).length - 1;
+// SIP-224 (29 Nov 2026): the homepage runs in single-offer mode (Monday Dial Sheet);
+// the 9-product network footer is removed on purpose. Pass only when that is explicit.
+if (markerCount === 0 && html.includes('data-single-offer="dial-sheet"')) {
+  console.log("footer-crosspromo OK: single-offer homepage, network footer intentionally absent");
+  process.exit(0);
+}
 if (markerCount !== 1) fail(`expected one marked block, found ${markerCount}`);
 
 const markerAt = html.indexOf(marker);

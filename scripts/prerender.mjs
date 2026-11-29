@@ -351,7 +351,39 @@ function buildResearchListBody() {
       <p><a href="https://sipiteno.com/research-list/lead-list-pricing">How this list compares on price with Prospect Signal HQ and PlotLeads</a></p>`;
 }
 
+// SIP-224 (29 Nov 2026): homepage = Monday Dial Sheet. Static copy mirrors src/pages/DialSheet.tsx.
+const DS_TITLE = "Monday Dial Sheet: 50 HVAC, plumbing or roofing owners with a reason to call | Sipiteno";
+const DS_DESC = "50 owner-run trade businesses in one US metro, each with a public reason to buy, the page that proves it, the license holder's name, a phone number and an opening line. $97 a sheet.";
+const DS_FAQS = [
+  ["Lists are cheap. Why pay $97?", "Raw rows are cheap. A reason to call isn't. Every row here has a trigger, the page that proves it and an opener written for it."],
+  ["Where does the data come from?", "Public pages only: state license registers, the business's own website and public job posts. Phone numbers come from the business's own site or listing."],
+  ["What counts as a bad row?", "A dead number, a closed business or the wrong trade. Each one is replaced with two new rows within 24 hours."],
+  ["Can my competitor buy the same sheet?", "Not in the same week. One agency per trade per metro per week."],
+];
+const DS_FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: DS_FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+function buildDialSheetBody() {
+  return `<h1>50 trade businesses in your metro with a reason to say yes. On your setters' desks Monday morning.</h1>
+      <p>For appointment-setting agencies and call centres that book meetings with US HVAC, plumbing and roofing owners. Every row has the trigger I found, the public page that proves it, the license holder's name, a phone number and an opening line. One trade, one metro, one agency per week.</p>
+      <h2>What you get every Monday</h2>
+      <ul><li>The 50-row Dial Sheet: one trade, one metro, owner-run businesses only, each with a live trigger and the proof URL.</li><li>An opener for every row.</li><li>5 rows flagged "call first".</li><li>Trade opener and 5-objection sheet.</li><li>CRM-ready CSV.</li><li>Next week drops what you've dialled.</li></ul>
+      <h2>If it doesn't work, you don't pay for it</h2>
+      <p>Dead number, closed business or wrong trade: replaced 2-for-1 within 24 hours. Zero appointments from the sheet in 14 days: your next sheet is free. First sheet for a new agency: pay after you've seen it.</p>
+      <h2>Price</h2>
+      <p>$97 for one sheet, or $297 a month for a new 50-row sheet every Monday. Just want raw rows? <a href="https://sipiteno.com/research-list">100 businesses, $50</a>.</p>
+      <p><a href="https://sipiteno.com/#order">Get 5 free rows for your trade and city</a></p>
+      <h2>Questions</h2>
+      ${DS_FAQS.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join("\n      ")}`;
+}
+
 function buildHomepageBody() {
+  return buildDialSheetBody();
+}
+
+function buildHomepageBodyLegacy() {
   // Brunson pass 6 (26 Nov 2026): one page, one offer. The homepage carries the
   // research-list funnel only; the copy is the same approved text as /research-list.
   return buildResearchListBody()
@@ -654,7 +686,7 @@ const orgSchema = {
   "@id": "https://sipiteno.com/#organization",
   "name": "Sipiteno Ltd",
   "description": "Sipiteno is a digital product studio that designs and builds SaaS tools, web apps, and AI-powered products end-to-end for founders and companies — an accountable product team that ships, not a marketplace where you hire and manage individual freelancers.",
-  "disambiguatingDescription": "Sipiteno is a digital product studio that builds SaaS, web, and AI products end-to-end as an accountable team — not a freelance/talent marketplace (Toptal, Upwork, Turing) or a staff-augmentation body shop where you hire and manage individual contractors yourself.",
+  "disambiguatingDescription": "Sipiteno (Sipiteno Ltd, Cyprus) sells researched call sheets for appointment-setting agencies. It is not a lead marketplace, a data broker or an appointment-setting agency itself.",
   "url": "https://sipiteno.com",
   "logo": "https://sipiteno.com/favicon.png",
   "sameAs": [
@@ -728,10 +760,10 @@ let count = 0;
 const corePages = [
   {
     path: [],
-    title: RL_TITLE,
-    description: RL_DESC,
+    title: DS_TITLE,
+    description: DS_DESC,
     canonicalUrl: "https://sipiteno.com/",
-    schemas: [orgSchema, webSiteSchema, RL_FAQ_SCHEMA],
+    schemas: [orgSchema, webSiteSchema, DS_FAQ_SCHEMA],
     breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }],
     bodyContent: buildHomepageBody(),
   },
@@ -1128,10 +1160,10 @@ for (const page of corePages) {
 
 // 4d. Generate locale variants for the homepage (path: [] was skipped in the loop)
 {
-  const HOME_TITLE = RL_TITLE;
-  const HOME_DESC = RL_DESC;
+  const HOME_TITLE = DS_TITLE;
+  const HOME_DESC = DS_DESC;
   const HOME_CANONICAL = "https://sipiteno.com/";
-  writeLocaleVariants([], HOME_CANONICAL, HOME_TITLE, HOME_DESC, buildHomepageBody(), [orgSchema, webSiteSchema, RL_FAQ_SCHEMA]);
+  writeLocaleVariants([], HOME_CANONICAL, HOME_TITLE, HOME_DESC, buildHomepageBody(), [orgSchema, webSiteSchema, DS_FAQ_SCHEMA]);
   count += NON_EN_LOCALES.length;
 }
 

@@ -7,6 +7,7 @@ const MAX_LEN = {
   fullName: 200, companyName: 200, email: 320, phone: 50, country: 100,
   service: 100, hearAboutUs: 100, message: 2000,
   niche: 200, city: 200,
+  trade: 100, metro: 200, plan: 100, setters: 50,
   utm_source: 200, utm_medium: 200, utm_campaign: 200, utm_content: 200, utm_term: 200,
   landing_path: 200,
 };
@@ -100,7 +101,7 @@ export default async function handler(req, res) {
   // Research-list 10-row sample requests: internal sales@ notification only.
   // Never send the playbook and never add the requester to the Resend audience
   // ("I will not add you to a mailing list").
-  const isSample = /research list|10-row sample/i.test(String(service || ""))
+  const isSample = /research list|10-row sample|dial sheet/i.test(String(service || ""))
     || /10 free sample rows/i.test(String(message || ""));
 
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

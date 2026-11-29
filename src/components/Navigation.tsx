@@ -10,23 +10,16 @@ const navItems = [
     groupKey: "nav.pages",
     items: [
       { labelKey: "nav.home", path: "/" },
-      { labelKey: "nav.researchList", path: "/research-list" },
-      { labelKey: "nav.locations", path: "/locations" },
-      { labelKey: "nav.industries", path: "/industries" },
-      { labelKey: "nav.caseStudies", path: "/case-studies" },
-      { labelKey: "nav.pricing", path: "/pricing" },
-      // Blog intentionally not in primary nav while it has no published posts
-      // ("Coming Soon" dead end). Still linked from the footer.
+      { labelKey: "nav.dialSample", path: "/#sample", scroll: true },
+      { labelKey: "nav.dialPrice", path: "/#pricing", scroll: true },
+      { labelKey: "nav.rawRows", path: "/research-list" },
     ],
   },
   {
     groupKey: "nav.resources",
     items: [
       { labelKey: "nav.faq", path: "/#faq", scroll: true },
-      { labelKey: "nav.methodology", path: "/methodology" },
-      { labelKey: "nav.glossary", path: "/glossary" },
-      { labelKey: "nav.alternatives", path: "/alternatives" },
-      { labelKey: "nav.contact", path: "/#sample-form", scroll: true },
+      { labelKey: "nav.contact", path: "/#order", scroll: true },
     ],
   },
 ];
@@ -195,7 +188,7 @@ const Navigation = () => {
               );
             })}
             <button
-              onClick={() => handleNavAction({ labelKey: "nav.contact", path: "/#sample-form", scroll: true })}
+              onClick={() => handleNavAction({ labelKey: "nav.contact", path: "/#order", scroll: true })}
               className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
             >
               {t("nav.contact")}
@@ -204,9 +197,9 @@ const Navigation = () => {
             <Button
               size="sm"
               className="ml-1 font-semibold"
-              onClick={() => navigate("/#sample-form")}
+              onClick={() => navigate("/#order")}
             >
-              Get 10 free rows
+              Get 5 free rows
             </Button>
           </div>
 
@@ -276,10 +269,10 @@ const Navigation = () => {
                   className="w-full font-semibold text-base h-12"
                   onClick={() => {
                     setIsMenuOpen(false);
-                    navigate("/#sample-form");
+                    navigate("/#order");
                   }}
                 >
-                  Get 10 free rows
+                  Get 5 free rows
                 </Button>
               </div>
             </div>
