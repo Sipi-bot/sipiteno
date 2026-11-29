@@ -370,10 +370,10 @@ function buildDialSheetBody() {
       <p>For appointment-setting agencies and call centres that book meetings with US HVAC, plumbing and roofing owners. Every row has the trigger I found, the public page that proves it, the license holder's name, a phone number and an opening line. One trade, one metro, one agency per week.</p>
       <h2>What you get every Monday</h2>
       <ul><li>The 50-row Dial Sheet: one trade, one metro, owner-run businesses only, each with a live trigger and the proof URL.</li><li>An opener for every row.</li><li>5 rows flagged "call first".</li><li>Trade opener and 5-objection sheet.</li><li>CRM-ready CSV.</li><li>Next week drops what you've dialled.</li></ul>
-      <h2>If it doesn't work, you don't pay for it</h2>
-      <p>Dead number, closed business or wrong trade: replaced 2-for-1 within 24 hours. Zero appointments from the sheet in 14 days: your next sheet is free. First sheet for a new agency: pay after you've seen it.</p>
+      <h2>The guarantee</h2>
+      <p>Dead number, closed business or wrong trade: replaced 2-for-1 within 24 hours. Zero meetings booked from the sheet in 14 days: your next sheet is free.</p>
       <h2>Price</h2>
-      <p>$97 for one sheet, or $297 a month for a new 50-row sheet every Monday. Just want raw rows? <a href="https://sipiteno.com/research-list">100 businesses, $50</a>.</p>
+      <p><a href="https://buy.stripe.com/cNidR820z6ti7kq9I40x21j">$97 for one sheet</a>, or <a href="https://buy.stripe.com/00w9AS6gP2d248e2fC0x21k">$297 a month</a> for a new 50-row sheet every Monday. Just want raw rows? <a href="https://sipiteno.com/research-list">100 businesses, $50</a>.</p>
       <p><a href="https://sipiteno.com/#order">Get 5 free rows for your trade and city</a></p>
       <h2>Questions</h2>
       ${DS_FAQS.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join("\n      ")}`;
