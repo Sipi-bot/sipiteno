@@ -632,7 +632,6 @@ const orgSchema = {
   "logo": "https://sipiteno.com/favicon.png",
   "sameAs": [
     "https://www.linkedin.com/company/34765968",
-    "https://github.com/kindrat86",
     "https://www.instagram.com/sipiteno",
     "https://www.facebook.com/sipiteno"
   ],
@@ -1138,7 +1137,6 @@ for (const country of COUNTRIES) {
     "knowsLanguage": country.languages.slice(0, 3),
     "sameAs": [
       "https://www.linkedin.com/company/34765968",
-      "https://github.com/kindrat86",
       "https://www.instagram.com/sipiteno",
       "https://www.facebook.com/sipiteno"
     ],
