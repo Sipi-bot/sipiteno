@@ -436,6 +436,15 @@
           "value": "noindex, follow"
         }
       ]
+    },
+    {
+      "source": "/api/x402-store-check",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, max-age=0"
+        }
+      ]
     }
   ],
   "redirects": [
