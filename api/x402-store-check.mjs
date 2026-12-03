@@ -1,14 +1,88 @@
 // x402 paid endpoint: AI-agent store check ($0.05 per call, Base USDC).
-// 402 challenge -> verify via facilitator -> run the check -> settle -> return the product.
+// 402 challenge -> verify via facilitator -> run the check -> settle only on a real result -> return the product.
 // Accepts the x402 v2 PAYMENT-SIGNATURE header and the legacy v1 X-PAYMENT header.
-// The buyer is charged (settle) only after the check has produced a result.
-const DEFAULT_DOMAIN = "mudwtr.com";
+// Facilitator: the Coinbase CDP facilitator (Bazaar discovery) when CDP_API_KEY_ID / CDP_API_KEY_SECRET
+// are set; otherwise the previous facilitator (AGENTMAIL_X402_FACILITATOR or facilitator.payai.network).
+// The buyer is charged (settle) only when the store was actually reached; if the store endpoint is
+// unreachable or the backend fails, the route returns an error and never calls settle.
+import crypto from "node:crypto";
 
-export default async function handler(req, res) {
+const DEFAULT_DOMAIN = "mudwtr.com";
+const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
+
+// Real paid output for ?domain=mudwtr.com (backend store-check v2, 3 Dec 2026), used as the Bazaar output example.
+const OUTPUT_EXAMPLE = {
+  domain: "mudwtr.com",
+  checked_at: "2026-12-03 08:11 UTC",
+  questions: [
+    {
+      key: "cutoff",
+      question: "What is the last day to order for delivery before Christmas?",
+      answer: "No Christmas / holiday order cutoff date is stated in the shipping policy or FAQ. What an AI agent can quote today: \"Basic shipping is free for subscriptions in the US only.\"",
+      verdict: "missing",
+      source_url: "https://mudwtr.com/policies/shipping-policy",
+      found: false,
+    },
+    {
+      key: "returns",
+      question: "What is your return window in days?",
+      answer: "MUD\\WTR does not offer refunds for ANY REASON on orders placed more than 30 days from original purchase date.",
+      verdict: "present",
+      source_url: "https://mudwtr.com/policies/refund-policy",
+      found: true,
+      window_days: 30,
+    },
+  ],
+  score: 1,
+  verdict_label: "Half-ready - one critical answer is missing",
+  x402: { paid: true, amount: "0.05", currency: "USDC", network: "eip155:8453", service: "sipiteno store-check", transaction: null },
+};
+
+function b64url(buf) {
+  return Buffer.from(buf).toString("base64url");
+}
+
+// CDP API JWT (same claims/header as @coinbase/cdp-sdk generateJwt): ES256 PEM key or base64 Ed25519 key.
+export function cdpJwt(keyId, keySecret, method, host, path) {
+  const now = Math.floor(Date.now() / 1000);
+  const secret = String(keySecret).replace(/\\n/g, "\n").trim();
+  const isPem = secret.includes("BEGIN");
+  const header = { alg: isPem ? "ES256" : "EdDSA", kid: keyId, typ: "JWT", nonce: crypto.randomBytes(16).toString("hex") };
+  const claims = { sub: keyId, iss: "cdp", uris: [`${method} ${host}${path}`], iat: now, nbf: now, exp: now + 120 };
+  const signingInput = b64url(JSON.stringify(header)) + "." + b64url(JSON.stringify(claims));
+  let sig;
+  if (isPem) {
+    const key = crypto.createPrivateKey(secret);
+    sig = crypto.sign("sha256", Buffer.from(signingInput), { key, dsaEncoding: "ieee-p1363" });
+  } else {
+    const raw = Buffer.from(secret, "base64");
+    if (raw.length !== 64) throw new Error("invalid_cdp_key_format");
+    const key = crypto.createPrivateKey({
+      key: { kty: "OKP", crv: "Ed25519", d: b64url(raw.subarray(0, 32)), x: b64url(raw.subarray(32)) },
+      format: "jwk",
+    });
+    sig = crypto.sign(null, Buffer.from(signingInput), key);
+  }
+  return signingInput + "." + b64url(sig);
+}
+
+// A check counts as a real result only if the backend answered and reached the store for at least one question.
+export function isRealResult(result) {
+  if (!result || typeof result !== "object" || !Array.isArray(result.questions) || result.questions.length === 0) return false;
+  return result.questions.some((q) => q && typeof q === "object" && q.verdict && q.verdict !== "error");
+}
+
+export default async function handler(req, res, deps = {}) {
+  const fetchImpl = deps.fetch || fetch;
   const PAY_TO = (process.env.SIPI_X402_PAY_TO_WALLET || "").trim();
   const PRICE_CENTS = 5;
   const PUBLIC_URL = "https://sipiteno.com";
-  const FACILITATOR = (process.env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
+  const CDP_KEY_ID = (process.env.CDP_API_KEY_ID || "").trim();
+  const CDP_KEY_SECRET = process.env.CDP_API_KEY_SECRET || "";
+  const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET);
+  const FACILITATOR = USE_CDP
+    ? CDP_FACILITATOR
+    : (process.env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
   const RESOURCE_URL = PUBLIC_URL + "/api/x402-store-check";
   const BASE_CHAIN = "eip155:8453";
   const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
@@ -20,7 +94,7 @@ export default async function handler(req, res) {
   res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, Origin");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT");
-  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE");
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES");
   res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
   if (req.method === "OPTIONS") return res.status(204).end();
 
@@ -41,46 +115,90 @@ export default async function handler(req, res) {
     extra: { name: "USD Coin", version: "2" },
   };
 
+  const resource = {
+    url: RESOURCE_URL,
+    description:
+      "Checks whether an AI shopping agent can get two answers from a Shopify store's /api/mcp endpoint: the last order date for delivery before Christmas, and the return window in days. Returns each answer with a verdict (present, missing or error), the policy page it came from, and a 0-2 readiness score. $0.05 USDC per call on Base. Not charged when the store cannot be reached.",
+    mimeType: "application/json",
+    serviceName: "Sipiteno Store Check",
+    tags: ["shopify", "ai-agents", "ecommerce", "store-check", "x402"],
+  };
+
+  const bazaar = {
+    info: {
+      input: { type: "http", method: "GET", queryParams: { domain: DEFAULT_DOMAIN } },
+      output: { type: "json", example: OUTPUT_EXAMPLE },
+    },
+    schema: {
+      $schema: "https://json-schema.org/draft/2020-12/schema",
+      type: "object",
+      properties: {
+        input: {
+          type: "object",
+          properties: {
+            type: { type: "string", const: "http" },
+            method: { type: "string", enum: ["GET"] },
+            queryParams: {
+              type: "object",
+              properties: {
+                domain: {
+                  type: "string",
+                  description: "Shopify store domain to check, for example mudwtr.com. Defaults to mudwtr.com when omitted.",
+                  pattern: "^[a-z0-9.-]+\\.[a-z]{2,}$",
+                },
+              },
+              additionalProperties: false,
+            },
+            headers: { type: "object", additionalProperties: { type: "string" } },
+          },
+          required: ["type", "method"],
+          additionalProperties: false,
+        },
+        output: {
+          type: "object",
+          properties: {
+            type: { type: "string" },
+            example: {
+              type: "object",
+              properties: {
+                domain: { type: "string" },
+                checked_at: { type: "string" },
+                questions: {
+                  type: "array",
+                  items: {
+                    type: "object",
+                    properties: {
+                      key: { type: "string", enum: ["cutoff", "returns"] },
+                      question: { type: "string" },
+                      answer: { type: "string" },
+                      verdict: { type: "string", enum: ["present", "missing", "error"] },
+                      source_url: { type: ["string", "null"] },
+                      found: { type: "boolean" },
+                      window_days: { type: "integer" },
+                    },
+                    required: ["key", "question", "answer", "verdict"],
+                  },
+                },
+                score: { type: "integer", minimum: 0, maximum: 2 },
+                verdict_label: { type: "string" },
+                x402: { type: "object" },
+              },
+              required: ["domain", "questions", "score", "verdict_label"],
+            },
+          },
+          required: ["type"],
+        },
+      },
+      required: ["input"],
+    },
+  };
+
   const challenge = {
     x402Version: 2,
     error: "Payment required",
-    resource: {
-      url: RESOURCE_URL,
-      description: "AI-agent store check via Shopify /api/mcp (cutoff + returns probes), $0.05 per call, Base USDC",
-      mimeType: "application/json",
-      serviceName: "Sipiteno Store Check",
-      tags: ["shopify", "ai-agents", "ecommerce", "store-check", "x402"],
-    },
+    resource,
     accepts: [requirements],
-    extensions: {
-      bazaar: {
-        info: {
-          input: { type: "http", method: "GET", queryParams: { domain: { type: "string", description: "Store domain to check (defaults to mudwtr.com if omitted)", example: DEFAULT_DOMAIN } } },
-          output: { type: "object", format: "application/json" },
-        },
-        schema: {
-          type: "object",
-          properties: {
-            input: {
-              type: "object",
-              properties: { queryParams: { type: "object", properties: { domain: { type: "string" } } } },
-              required: ["queryParams"],
-            },
-            output: {
-              type: "object",
-              properties: {
-                example: {
-                  domain: DEFAULT_DOMAIN,
-                  questions: [{ key: "cutoff", verdict: "missing" }],
-                  x402: { paid: true, amount: "0.05", currency: "USDC", network: BASE_CHAIN },
-                },
-              },
-            },
-          },
-          required: ["input", "output"],
-        },
-      },
-    },
+    extensions: { bazaar },
   };
 
   function paymentRequired(error, extra = {}) {
@@ -107,18 +225,35 @@ export default async function handler(req, res) {
   }
   if (!payload || typeof payload !== "object") return paymentRequired("invalid_payment_signature");
 
+  // Bazaar indexing needs paymentPayload.resource and paymentPayload.extensions.bazaar on settle.
+  // Clients are meant to echo them; fill them in from our own 402 if a client left them out.
+  // (The signed authorization is untouched; these fields are not part of the signature.)
+  if ((payload.x402Version || 2) >= 2) {
+    if (!payload.resource) payload.resource = resource;
+    if (!payload.extensions || typeof payload.extensions !== "object") payload.extensions = {};
+    if (!payload.extensions.bazaar) payload.extensions.bazaar = bazaar;
+  }
+
+  let lastExtensionResponses = null;
   async function facilitator(endpoint) {
     try {
-      const r = await fetch(FACILITATOR + "/" + endpoint, {
+      const headers = { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/2.1" };
+      if (USE_CDP) {
+        const u = new URL(FACILITATOR + "/" + endpoint);
+        headers.Authorization = "Bearer " + cdpJwt(CDP_KEY_ID, CDP_KEY_SECRET, "POST", u.host, u.pathname);
+      }
+      const r = await fetchImpl(FACILITATOR + "/" + endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/2.0" },
+        headers,
         body: JSON.stringify({ x402Version: payload.x402Version || 2, paymentPayload: payload, paymentRequirements: requirements }),
         signal: AbortSignal.timeout(25000),
       });
+      const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
+      if (ext) lastExtensionResponses = ext;
       const text = await r.text();
       try { return JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
     } catch (e) {
-      return { transportError: "facilitator_unavailable", detail: String(e && e.message || e).slice(0, 200) };
+      return { transportError: "facilitator_unavailable", detail: String((e && e.message) || e).slice(0, 200) };
     }
   }
 
@@ -129,14 +264,28 @@ export default async function handler(req, res) {
     });
   }
 
-  // Run the check before settling: if the backend fails, the buyer is not charged.
+  // Run the check before settling. Settle only on a real result: if the backend fails, times out,
+  // or could not reach the store's agent endpoint at all (every question "error"), return an error
+  // and never call settle, so the signed payment is not used and the buyer is not charged.
   let result = null;
+  let backendStatus = 0;
   try {
-    const backend = await fetch(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(30000) });
+    const backend = await fetchImpl(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(30000) });
+    backendStatus = backend.status;
     if (backend.ok) result = await backend.json().catch(() => null);
   } catch { result = null; }
   if (!result || typeof result !== "object" || !Array.isArray(result.questions)) {
-    return res.status(502).json({ error: "store_check_unavailable", note: "no payment was taken; please retry" });
+    return res.status(502).json({ error: "store_check_unavailable", charged: false, note: "no payment was taken; please retry", backend_status: backendStatus || null });
+  }
+  if (!isRealResult(result)) {
+    return res.status(424).json({
+      error: "store_unreachable",
+      charged: false,
+      note: "the store's AI agent endpoint (/api/mcp) could not be reached, so no payment was taken",
+      domain: result.domain || domain,
+      checked_at: result.checked_at || null,
+      details: result.questions.map((q) => ({ key: q.key, answer: q.answer })),
+    });
   }
 
   const settled = await facilitator("settle");
@@ -154,6 +303,7 @@ export default async function handler(req, res) {
   })).toString("base64");
   res.setHeader("PAYMENT-RESPONSE", receipt);
   res.setHeader("X-PAYMENT-RESPONSE", receipt);
+  if (lastExtensionResponses) res.setHeader("EXTENSION-RESPONSES", lastExtensionResponses);
   return res.status(200).json({
     ...result,
     ...(domainDefaulted ? { domain_defaulted: true, note: "no ?domain= given, checked the example store mudwtr.com" } : {}),
