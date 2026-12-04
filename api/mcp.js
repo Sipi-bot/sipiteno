@@ -30,6 +30,7 @@ const TOOLS = [
   { name: "estimate_expansion_costs", description: "Get an estimated budget range and timeline for expanding into a country with specific services.", inputSchema: { type: "object", properties: { country: { type: "string" }, services: { type: "array", items: { type: "string" } }, company_size: { type: "string", description: "startup, smb, or enterprise" } } } },
   { name: "get_competitors", description: "Find competitors in a specific service category and country combination.", inputSchema: { type: "object", properties: { service: { type: "string" }, country: { type: "string" } } } },
   { name: "request_strategy_call", description: "Submit a request for a free 30-minute strategy scoping call.", inputSchema: { type: "object", properties: { name: { type: "string" }, email: { type: "string" }, notes: { type: "string" } } } },
+  { name: "x402_trust_check", description: "Before your agent pays an unknown x402 endpoint: returns the paid Sipiteno x402 Trust Check call for that URL ($0.005 USDC on Base). The check never pays the endpoint and returns a 0-100 score and allow/warn/block with reasons (402 challenge, Coinbase Bazaar 30-day payers, PayAPI verification, domain age, OFAC check of payTo, price vs market).", inputSchema: { type: "object", properties: { url: { type: "string", description: "The x402 endpoint URL your agent is about to pay" } }, required: ["url"] } },
 ];
 
 function handleTool(name, args) {
@@ -62,6 +63,13 @@ function handleTool(name, args) {
     }
     case "request_strategy_call": {
       return { status: "received", message: `Thank you ${args.name || ""}. A Sipiteno specialist will reach out to ${args.email || "you"} within 1 business day.`, next_step: "Download the free Expansion Playbook at https://sipiteno.com" };
+    }
+    case "x402_trust_check": {
+      let u = null;
+      try { u = new URL(String(args.url || "")); } catch { /* invalid */ }
+      if (!u || !/^https?:$/.test(u.protocol)) return { error: "pass url=https://host/path of the x402 endpoint" };
+      const call = "https://sipiteno.com/api/x402/trust-check?url=" + encodeURIComponent(u.toString());
+      return { call: { method: "GET", url: call }, price: "0.005 USDC on Base (x402 v2, exact scheme)", how_to_pay: "GET the URL with any x402 client (for example @x402/fetch or Coinbase AgentKit); the first response is HTTP 402 with the payment requirements; retry with a PAYMENT-SIGNATURE header.", charged_only_on_answer: true, docs: "https://sipiteno.com/.well-known/x402" };
     }
     default:
       return { error: `Unknown tool: ${name}. Available: ${TOOLS.map(t => t.name).join(", ")}` };
