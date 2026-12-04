@@ -1,0 +1,22 @@
+// One Vercel function serving several paid x402 tools: /api/x402/<tool>
+// Each tool follows the Store Check flow (verify -> run -> settle only on a real answer). See api/_lib/x402-paid.mjs.
+import { servePaid } from "../_lib/x402-paid.mjs";
+import { preflightTool } from "../_lib/x402tools/preflight.mjs";
+import { packageGuardTool } from "../_lib/x402tools/package-guard.mjs";
+import { storePolicyTool } from "../_lib/x402tools/store-policy.mjs";
+
+export const TOOLS = {
+  preflight: preflightTool,
+  "package-guard": packageGuardTool,
+  "store-policy": storePolicyTool,
+};
+
+export default async function handler(req, res, deps = {}) {
+  const slug = String((req.query && req.query.tool) || "").toLowerCase();
+  const tool = TOOLS[slug];
+  if (!tool) {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    return res.status(404).json({ error: "unknown_tool", tools: Object.keys(TOOLS).map((k) => `/api/x402/${k}`) });
+  }
+  return servePaid(tool, req, res, deps);
+}
