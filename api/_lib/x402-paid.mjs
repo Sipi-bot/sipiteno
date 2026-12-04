@@ -1,0 +1,231 @@
+// Shared x402 v2 paid-route flow for sipiteno tools (same flow as api/x402-store-check.mjs):
+// 402 challenge (with Bazaar v2 metadata) -> facilitator verify -> run the tool -> settle ONLY when the
+// tool produced a real answer -> return the answer with PAYMENT-RESPONSE.
+// If input is invalid we answer 400 before touching the payment; if the upstream source cannot be reached
+// we answer 424/502 and never call settle, so the signed authorization expires unused and nobody is charged.
+// Facilitator: Coinbase CDP (Bazaar indexing) when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set, otherwise
+// AGENTMAIL_X402_FACILITATOR or facilitator.payai.network. payTo always comes from SIPI_X402_PAY_TO_WALLET.
+import crypto from "node:crypto";
+
+export const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
+export const BASE_CHAIN = "eip155:8453";
+export const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+export const PUBLIC_URL = "https://sipiteno.com";
+
+function b64url(buf) {
+  return Buffer.from(buf).toString("base64url");
+}
+
+// CDP API JWT (same claims/header as @coinbase/cdp-sdk generateJwt): ES256 PEM key or base64 Ed25519 key.
+export function cdpJwt(keyId, keySecret, method, host, path) {
+  const now = Math.floor(Date.now() / 1000);
+  const secret = String(keySecret).replace(/\\n/g, "\n").trim();
+  const isPem = secret.includes("BEGIN");
+  const header = { alg: isPem ? "ES256" : "EdDSA", kid: keyId, typ: "JWT", nonce: crypto.randomBytes(16).toString("hex") };
+  const claims = { sub: keyId, iss: "cdp", uris: [`${method} ${host}${path}`], iat: now, nbf: now, exp: now + 120 };
+  const signingInput = b64url(JSON.stringify(header)) + "." + b64url(JSON.stringify(claims));
+  let sig;
+  if (isPem) {
+    const key = crypto.createPrivateKey(secret);
+    sig = crypto.sign("sha256", Buffer.from(signingInput), { key, dsaEncoding: "ieee-p1363" });
+  } else {
+    const raw = Buffer.from(secret, "base64");
+    if (raw.length !== 64) throw new Error("invalid_cdp_key_format");
+    const key = crypto.createPrivateKey({
+      key: { kty: "OKP", crv: "Ed25519", d: b64url(raw.subarray(0, 32)), x: b64url(raw.subarray(32)) },
+      format: "jwk",
+    });
+    sig = crypto.sign(null, Buffer.from(signingInput), key);
+  }
+  return signingInput + "." + b64url(sig);
+}
+
+// Bazaar v2 discovery metadata (validated shape: info.input/info.output + JSON Schema 2020-12).
+export function bazaarFor(tool) {
+  const props = {};
+  for (const [name, p] of Object.entries(tool.params)) {
+    const s = { type: "string", description: p.description };
+    if (p.pattern) s.pattern = p.pattern;
+    if (p.enum) s.enum = p.enum;
+    props[name] = s;
+  }
+  return {
+    info: {
+      input: { type: "http", method: "GET", queryParams: tool.exampleQuery },
+      output: { type: "json", example: tool.outputExample },
+    },
+    schema: {
+      $schema: "https://json-schema.org/draft/2020-12/schema",
+      type: "object",
+      properties: {
+        input: {
+          type: "object",
+          properties: {
+            type: { type: "string", const: "http" },
+            method: { type: "string", enum: ["GET"] },
+            queryParams: {
+              type: "object",
+              properties: props,
+              required: tool.required || [],
+              additionalProperties: false,
+            },
+            headers: { type: "object", additionalProperties: { type: "string" } },
+          },
+          required: ["type", "method"],
+          additionalProperties: false,
+        },
+        output: {
+          type: "object",
+          properties: { type: { type: "string" }, example: tool.outputSchema || { type: "object" } },
+          required: ["type"],
+        },
+      },
+      required: ["input"],
+    },
+  };
+}
+
+export function challengeFor(tool, payTo) {
+  const requirements = {
+    scheme: "exact",
+    network: BASE_CHAIN,
+    amount: String(tool.priceAtomic),
+    asset: USDC_BASE,
+    payTo,
+    maxTimeoutSeconds: 60,
+    extra: { name: "USD Coin", version: "2" },
+  };
+  const resource = {
+    url: PUBLIC_URL + tool.path,
+    description: tool.description,
+    mimeType: "application/json",
+    serviceName: tool.serviceName,
+    tags: tool.tags,
+  };
+  const bazaar = bazaarFor(tool);
+  return { requirements, resource, bazaar, challenge: { x402Version: 2, error: "Payment required", resource, accepts: [requirements], extensions: { bazaar } } };
+}
+
+function setCommonHeaders(res) {
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("CDN-Cache-Control", "no-store");
+  res.setHeader("Vercel-CDN-Cache-Control", "no-store");
+  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, Origin");
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT");
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES");
+  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
+}
+
+// tool = { slug, path, priceAtomic, priceLabel, serviceName, description, tags, params, required, exampleQuery,
+//          outputExample, outputSchema, validate(query) -> {ok, value} | {ok:false, error, hint},
+//          run(value, {fetch}) -> {ok:true, result} | {ok:false, status, error, note, details} }
+export async function servePaid(tool, req, res, deps = {}) {
+  const fetchImpl = deps.fetch || fetch;
+  const env = deps.env || process.env;
+  setCommonHeaders(res);
+  if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method !== "GET") return res.status(405).json({ error: "method_not_allowed", allow: "GET" });
+
+  const PAY_TO = String(env.SIPI_X402_PAY_TO_WALLET || "").trim();
+  if (!PAY_TO) return res.status(503).json({ error: "not_configured" });
+  const CDP_KEY_ID = String(env.CDP_API_KEY_ID || "").trim();
+  const CDP_KEY_SECRET = env.CDP_API_KEY_SECRET || "";
+  const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET);
+  const FACILITATOR = USE_CDP ? CDP_FACILITATOR : String(env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
+
+  const { requirements, resource, bazaar, challenge } = challengeFor(tool, PAY_TO);
+  function paymentRequired(error, extra = {}) {
+    const body = { ...challenge, error, ...extra };
+    res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(body)).toString("base64"));
+    return res.status(402).json(body);
+  }
+
+  const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
+  if (!paymentHeader) return paymentRequired("Payment required");
+
+  const query = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+  const valid = tool.validate(query);
+  if (!valid.ok) {
+    return res.status(400).json({ error: valid.error, hint: valid.hint, example: tool.path + "?" + new URLSearchParams(tool.exampleQuery), note: "no payment was taken" });
+  }
+
+  let payload;
+  try {
+    const h = String(paymentHeader).trim();
+    payload = h.startsWith("{") ? JSON.parse(h) : JSON.parse(Buffer.from(h, "base64").toString("utf-8"));
+  } catch {
+    return paymentRequired("invalid_payment_signature");
+  }
+  if (!payload || typeof payload !== "object") return paymentRequired("invalid_payment_signature");
+  if ((payload.x402Version || 2) >= 2) {
+    if (!payload.resource) payload.resource = resource;
+    if (!payload.extensions || typeof payload.extensions !== "object") payload.extensions = {};
+    if (!payload.extensions.bazaar) payload.extensions.bazaar = bazaar;
+  }
+
+  let lastExtensionResponses = null;
+  async function facilitator(endpoint) {
+    try {
+      const headers = { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/2.2" };
+      if (USE_CDP) {
+        const u = new URL(FACILITATOR + "/" + endpoint);
+        headers.Authorization = "Bearer " + cdpJwt(CDP_KEY_ID, CDP_KEY_SECRET, "POST", u.host, u.pathname);
+      }
+      const r = await fetchImpl(FACILITATOR + "/" + endpoint, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ x402Version: payload.x402Version || 2, paymentPayload: payload, paymentRequirements: requirements }),
+        signal: AbortSignal.timeout(25000),
+      });
+      const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
+      if (ext) lastExtensionResponses = ext;
+      const text = await r.text();
+      try { return JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+    } catch (e) {
+      return { transportError: "facilitator_unavailable", detail: String((e && e.message) || e).slice(0, 200) };
+    }
+  }
+
+  const verified = await facilitator("verify");
+  if (!verified.isValid) {
+    return paymentRequired(verified.invalidReason || verified.transportError || "payment_verification_failed", {
+      detail: verified.invalidMessage || verified.detail || undefined,
+    });
+  }
+
+  let out;
+  try {
+    out = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup });
+  } catch (e) {
+    out = { ok: false, status: 502, error: tool.slug + "_unavailable", details: String((e && e.message) || e).slice(0, 200) };
+  }
+  if (!out || !out.ok) {
+    return res.status((out && out.status) || 502).json({
+      error: (out && out.error) || tool.slug + "_unavailable",
+      charged: false,
+      note: (out && out.note) || "no payment was taken; please retry",
+      ...(out && out.details ? { details: out.details } : {}),
+    });
+  }
+
+  const settled = await facilitator("settle");
+  if (!settled.success) {
+    return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed", {
+      detail: settled.errorMessage || settled.detail || undefined,
+    });
+  }
+  const receipt = Buffer.from(JSON.stringify({
+    success: true,
+    transaction: settled.transaction || null,
+    network: settled.network || BASE_CHAIN,
+    payer: settled.payer || verified.payer || null,
+  })).toString("base64");
+  res.setHeader("PAYMENT-RESPONSE", receipt);
+  res.setHeader("X-PAYMENT-RESPONSE", receipt);
+  if (lastExtensionResponses) res.setHeader("EXTENSION-RESPONSES", lastExtensionResponses);
+  return res.status(200).json({
+    ...out.result,
+    x402: { paid: true, amount: tool.priceLabel, currency: "USDC", network: BASE_CHAIN, service: "sipiteno " + tool.slug, transaction: settled.transaction || null },
+  });
+}

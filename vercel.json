@@ -75,6 +75,10 @@
       "destination": "/api/research-list"
     },
     {
+      "source": "/api/x402/:tool",
+      "destination": "/api/x402/:tool"
+    },
+    {
       "source": "/agent-hq",
       "destination": "/agent-hq.html"
     },
