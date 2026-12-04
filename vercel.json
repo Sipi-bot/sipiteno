@@ -76,7 +76,7 @@
     },
     {
       "source": "/api/x402/:tool",
-      "destination": "/api/x402/:tool"
+      "destination": "/api/x402/[tool]?tool=:tool"
     },
     {
       "source": "/agent-hq",
