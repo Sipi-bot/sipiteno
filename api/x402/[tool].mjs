@@ -4,11 +4,25 @@ import { servePaid } from "../_lib/x402-paid.mjs";
 import { preflightTool } from "../_lib/x402tools/preflight.mjs";
 import { packageGuardTool } from "../_lib/x402tools/package-guard.mjs";
 import { storePolicyTool } from "../_lib/x402tools/store-policy.mjs";
+import { domainTrustTool } from "../_lib/x402tools/domain-trust.mjs";
+import { emailCheckTool } from "../_lib/x402tools/email-check.mjs";
+import { injectionScreenTool } from "../_lib/x402tools/injection-screen.mjs";
+import { pageReadTool } from "../_lib/x402tools/page-read.mjs";
+import { tokenSafetyTool } from "../_lib/x402tools/token-safety.mjs";
+import { vatCheckTool } from "../_lib/x402tools/vat-check.mjs";
+import { fxRateTool } from "../_lib/x402tools/fx-rate.mjs";
 
 export const TOOLS = {
   preflight: preflightTool,
   "package-guard": packageGuardTool,
   "store-policy": storePolicyTool,
+  "domain-trust": domainTrustTool,
+  "email-check": emailCheckTool,
+  "injection-screen": injectionScreenTool,
+  "page-read": pageReadTool,
+  "token-safety": tokenSafetyTool,
+  "vat-check": vatCheckTool,
+  "fx-rate": fxRateTool,
 };
 
 export default async function handler(req, res, deps = {}) {

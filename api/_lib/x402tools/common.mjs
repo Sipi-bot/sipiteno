@@ -1,0 +1,42 @@
+// Shared helpers for sipiteno x402 tools: JSON fetch with timeout, DNS-over-HTTPS resolver, domain validation.
+export const UA = "SipitenoBot/1.0 (+https://sipiteno.com)";
+
+export async function fetchJson(fetchImpl, url, { timeout = 10000, headers = {}, method = "GET", body } = {}) {
+  const r = await fetchImpl(url, { method, headers: { "User-Agent": UA, Accept: "application/json", ...headers }, body, signal: AbortSignal.timeout(timeout), redirect: "follow" });
+  const text = await r.text();
+  let json = null;
+  try { json = JSON.parse(text); } catch { /* not json */ }
+  return { status: r.status, json, text, headers: r.headers };
+}
+
+export const DOMAIN_RE = /^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/;
+export function cleanDomain(raw) {
+  let d = String(raw || "").trim().toLowerCase();
+  d = d.replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/:\d+$/, "").replace(/\.$/, "");
+  if (d.startsWith("xn--") === false && /[^\x00-\x7f]/.test(d)) {
+    try { d = new URL("http://" + d).hostname; } catch { return null; }
+  }
+  return DOMAIN_RE.test(d) ? d : null;
+}
+
+const TYPES = { A: 1, NS: 2, CNAME: 5, SOA: 6, MX: 15, TXT: 16, AAAA: 28, CAA: 257 };
+// DNS-over-HTTPS (Cloudflare, Google fallback). Returns { status, answers:[{type,data}], ad } ; status 0 = NOERROR, 3 = NXDOMAIN.
+export async function doh(fetchImpl, name, type) {
+  const urls = [
+    `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(name)}&type=${type}`,
+    `https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${type}`,
+  ];
+  let lastErr;
+  for (const u of urls) {
+    try {
+      const r = await fetchImpl(u, { headers: { Accept: "application/dns-json", "User-Agent": UA }, signal: AbortSignal.timeout(6000) });
+      if (!r.ok) { lastErr = new Error("doh_http_" + r.status); continue; }
+      const j = await r.json();
+      const answers = (j.Answer || []).filter((a) => a.type === TYPES[type]).map((a) => ({ type, data: String(a.data), ttl: a.TTL }));
+      return { status: j.Status, answers, ad: Boolean(j.AD) };
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error("doh_failed");
+}
+export function txtValue(d) { return String(d).replace(/^"|"$/g, "").replace(/"\s+"/g, ""); }
+export function pct(n, d) { return d ? Math.round((n / d) * 10000) / 100 : 0; }
