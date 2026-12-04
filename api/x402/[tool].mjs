@@ -11,6 +11,7 @@ import { pageReadTool } from "../_lib/x402tools/page-read.mjs";
 import { tokenSafetyTool } from "../_lib/x402tools/token-safety.mjs";
 import { vatCheckTool } from "../_lib/x402tools/vat-check.mjs";
 import { fxRateTool } from "../_lib/x402tools/fx-rate.mjs";
+import { endpointTrustTool } from "../_lib/x402tools/endpoint-trust.mjs";
 
 export const TOOLS = {
   preflight: preflightTool,
@@ -23,6 +24,7 @@ export const TOOLS = {
   "token-safety": tokenSafetyTool,
   "vat-check": vatCheckTool,
   "fx-rate": fxRateTool,
+  "trust-check": endpointTrustTool,
 };
 
 export default async function handler(req, res, deps = {}) {

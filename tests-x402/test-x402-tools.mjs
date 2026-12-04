@@ -13,6 +13,7 @@ import { parseEcb, convert } from "../api/_lib/x402tools/fx-rate.mjs";
 import { extract, robotsAllows, botWall } from "../api/_lib/x402tools/page-read.mjs";
 import { assess, scanSelectors, decodeString, cloneTarget } from "../api/_lib/x402tools/token-safety.mjs";
 import { dohLookup } from "./doh-lookup.mjs";
+import { score as trustScore, sanctionsCheck, registrableDomain, PRICE_BENCHMARK } from "../api/_lib/x402tools/endpoint-trust.mjs";
 import Ajv2020 from "ajv/dist/2020.js";
 
 const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
@@ -239,6 +240,63 @@ ok(!parsePublicUrl("http://user:pw@example.com/").ok && !parsePublicUrl("https:/
 }
 
 // ---------- 4. live upstreams through the full handler (mock facilitator only) ----------
+
+// ---------- trust-check (x402 Trust Check) ----------
+{
+  const v2 = (payTo, amount = "5000") => ({ x402Version: 2, resource: { url: "https://api.good-seller.com/x", serviceName: "Good" }, accepts: [{ scheme: "exact", network: "eip155:8453", amount, asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo, maxTimeoutSeconds: 60 }], extensions: { bazaar: {} } });
+  const SELLER = "0x1111111111111111111111111111111111111111";
+  const OFAC_ADDR = "0x0330070fd38ec3bb94f58fa55d40368271e9e54a"; // first entry of the 2026-12-04 OFAC EVM snapshot
+  const mkUp = ({ challenge, bazaar, payapi, rdap, endpointStatus = 402 }) => async (u) => {
+    if (u.includes("/discovery/merchant")) return new Response(JSON.stringify(bazaar ?? { resources: [], pagination: { total: 0 } }));
+    if (u.includes("payapi.market/agent/search")) return new Response(JSON.stringify(payapi ?? { results: [] }));
+    if (u.includes("rdap.org")) return rdap ? new Response(JSON.stringify(rdap)) : new Response("nf", { status: 404 });
+    if (endpointStatus === 402) return new Response(JSON.stringify(challenge), { status: 402, headers: { "PAYMENT-REQUIRED": Buffer.from(JSON.stringify(challenge)).toString("base64"), "Content-Type": "application/json" } });
+    return new Response(JSON.stringify({ free: true }), { status: endpointStatus });
+  };
+  const old = (days) => ({ events: [{ eventAction: "registration", eventDate: new Date(Date.now() - days * 86400e3).toISOString() }], status: ["active"] });
+  const goodBazaar = { resources: [{ resource: "https://api.good-seller.com/x", quality: { l30DaysUniquePayers: 42, l30DaysTotalCalls: 900, lastCalledAt: "2026-12-04T00:00:00Z" } }], pagination: { total: 3 } };
+  const goodPayapi = { results: [{ base_url: "https://api.good-seller.com/x", payment_verified: true, verification_paused: false, slug: "good", name: "Good" }] };
+
+  // 1. healthy seller -> allow, high score
+  let r = await call("trust-check", { url: "https://api.good-seller.com/x" }, { headers: { "payment-signature": sig }, upstream: mkUp({ challenge: v2(SELLER), bazaar: goodBazaar, payapi: goodPayapi, rdap: old(900) }) });
+  ok(r.res.code === 200 && r.res.body.verdict === "allow" && r.res.body.score >= 80, `trust-check: healthy seller -> allow, score ${r.res.body.score}`);
+  ok(r.calls[0] === "verify" && r.calls[r.calls.length - 1] === "settle", "trust-check paid: verify > reads > settle (" + r.calls.join(">") + ")");
+  ok(r.res.body.payapi.settlement_verified_listings === 1 && r.res.body.bazaar.payers_30d === 42 && r.res.body.domain.age_days >= 899, "trust-check: bazaar/payapi/rdap facts in body");
+  ok(r.res.body.x402 && r.res.body.x402.paid === true && r.res.body.sanctions.match === false, "trust-check: x402 receipt + sanctions no match");
+
+  // 2. OFAC-listed payTo -> block, score <= 20
+  r = await call("trust-check", { url: "https://api.good-seller.com/x" }, { headers: { "payment-signature": sig }, upstream: mkUp({ challenge: v2(OFAC_ADDR), bazaar: goodBazaar, payapi: goodPayapi, rdap: old(900) }) });
+  ok(r.res.code === 200 && r.res.body.verdict === "block" && r.res.body.score <= 20 && r.res.body.signals.some((x) => x.id === "pay_to_on_ofac_sdn_list"), "trust-check: OFAC payTo -> block");
+
+  // 3. new domain, not in Bazaar, not on PayAPI, priced in top 1% -> warn
+  r = await call("trust-check", { url: "https://api.good-seller.com/x", max_usd: "5" }, { headers: { "payment-signature": sig }, upstream: mkUp({ challenge: v2(SELLER, "2000000"), rdap: old(5) }) });
+  const ids = r.res.body.signals.map((x) => x.id);
+  ok(r.res.body.verdict === "warn" && ids.includes("domain_registered_under_30_days_ago") && ids.includes("not_listed_in_coinbase_bazaar") && ids.includes("price_in_top_1_percent") && ids.includes("price_1_usd_or_more"), `trust-check: new/unlisted/expensive -> warn, score ${r.res.body.score} (${ids.join(",")})`);
+
+  // 4. endpoint serves content without payment -> block
+  r = await call("trust-check", { url: "https://api.good-seller.com/x" }, { headers: { "payment-signature": sig }, upstream: mkUp({ endpointStatus: 200 }) });
+  ok(r.res.code === 200 && r.res.body.verdict === "block", "trust-check: 200 without payment -> block");
+
+  // 5. unreachable -> 424, not settled; private host -> 400 never fetched
+  r = await call("trust-check", { url: "https://api.good-seller.com/x" }, { headers: { "payment-signature": sig }, upstream: async () => { throw new Error("ECONNREFUSED"); } });
+  ok(r.res.code === 424 && !r.calls.includes("settle") && r.res.body.charged === false, "trust-check: unreachable -> 424, settle NOT called");
+  r = await call("trust-check", { url: "http://127.0.0.1/x" }, { headers: { "payment-signature": sig }, upstream: async () => { throw new Error("should not fetch"); } });
+  ok(r.res.code === 400 && !r.calls.includes("settle") && !r.calls.includes("upstream"), "trust-check: loopback -> 400, never fetched");
+
+  // 6. concentrated traffic + burn payTo + pure helpers
+  r = await call("trust-check", { url: "https://api.good-seller.com/x" }, { headers: { "payment-signature": sig }, upstream: mkUp({ challenge: v2(SELLER), bazaar: { resources: [{ resource: "https://api.good-seller.com/x", quality: { l30DaysUniquePayers: 2, l30DaysTotalCalls: 50000 } }], pagination: { total: 4000 } }, rdap: old(400) }) });
+  const ids6 = r.res.body.signals.map((x) => x.id);
+  ok(ids6.includes("concentrated_traffic") && ids6.includes("mass_listing_host") && r.res.body.verdict === "warn", "trust-check: loop-shaped traffic + mass listing host -> warn");
+  r = await call("trust-check", { url: "https://api.good-seller.com/x" }, { headers: { "payment-signature": sig }, upstream: mkUp({ challenge: v2("0x0000000000000000000000000000000000000000"), rdap: old(400) }) });
+  ok(r.res.body.verdict === "block", "trust-check: zero-address payTo -> block");
+  ok(sanctionsCheck(OFAC_ADDR.toUpperCase().replace("0X", "0x")).match === true && sanctionsCheck(SELLER).match === false, "trust-check: sanctions lookup case-insensitive");
+  ok(registrableDomain("api.foo.co.uk") === "foo.co.uk" && registrableDomain("a.b.sipiteno.com") === "sipiteno.com", "trust-check: registrable domain");
+  ok(PRICE_BENCHMARK.p50 === 0.005 && PRICE_BENCHMARK.listings === 7395, "trust-check: price benchmark snapshot present");
+  // PayAPI/Bazaar/RDAP outages must not break the answer
+  r = await call("trust-check", { url: "https://api.good-seller.com/x" }, { headers: { "payment-signature": sig }, upstream: async (u) => { if (u.startsWith("https://api.good-seller.com/")) return mkUp({ challenge: v2(SELLER) })(u); throw new Error("down"); } });
+  ok(r.res.code === 200 && r.res.body.bazaar.checked === false && r.res.body.payapi.checked === false && r.res.body.domain.checked === false, "trust-check: side-source outages -> still answers, marked unchecked");
+}
+
 if (LIVE) {
   const liveUp = (u, o) => realFetch(u, o);
   let r = await call("package-guard", { ecosystem: "npm", name: "unused-imports" }, { headers: { "payment-signature": sig }, upstream: liveUp });
