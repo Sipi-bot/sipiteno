@@ -166,12 +166,12 @@ export const endpointTrustTool = {
   priceAtomic: 5000,
   priceLabel: "0.005",
   serviceName: "Sipiteno x402 Trust Check",
-  tags: ["x402", "trust", "safety", "payments", "ai-agents", "sanctions", "due-diligence"],
+  tags: ["x402", "payments", "ai-agents"],
   description:
-    "Trust check for an x402 endpoint before your agent pays it. Never pays the endpoint. Combines its 402 challenge, Coinbase Bazaar 30-day payers and calls, PayAPI verification, domain age, an OFAC SDN check of payTo and price vs the market into a 0-100 score and allow/warn/block with reasons. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
+    "Public-signal check of an x402 endpoint (never pays it): 402 challenge, Coinbase Bazaar 30-day payers and calls, PayAPI Market listed or settlement-verified flag, domain age, OFAC SDN ETH-address snapshot of payTo (123 addresses, 2026-12-04, 0xB10C list) and price vs the market. Returns a 0-100 score with reasons. Signals, not guarantees: a high score does not prove the API returns correct data. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
   params: {
     url: { description: "The x402 endpoint URL to check (http or https, public host).", pattern: "^https?://" },
-    max_usd: { description: "Optional: your max price per call in USD; verdict is block above it. Default 1.", pattern: "^[0-9]+(\\.[0-9]+)?$" },
+    max_usd: { description: "Optional: your max price per call in USD; the score notes if the listed price is above this. Default 1.", pattern: "^[0-9]+(\\.[0-9]+)?$" },
     method: { description: "Optional: GET or POST. Default: GET, then an empty-JSON POST if GET answers 404/405.", enum: ["GET", "POST"] },
   },
   required: ["url"],
