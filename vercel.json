@@ -913,5 +913,10 @@
       "destination": "/:path*",
       "permanent": true
     }
-  ]
+  ],
+  "functions": {
+    "api/x402/[tool].mjs": {
+      "maxDuration": 30
+    }
+  }
 }

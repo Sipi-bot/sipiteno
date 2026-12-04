@@ -49,31 +49,24 @@ export function bazaarFor(tool) {
     if (p.enum) s.enum = p.enum;
     props[name] = s;
   }
+  const isPost = tool.method === "POST";
+  const inputInfo = isPost
+    ? { type: "http", method: "POST", bodyType: "json", body: tool.exampleQuery }
+    : { type: "http", method: "GET", queryParams: tool.exampleQuery };
+  const paramsSchema = { type: "object", properties: props, required: tool.required || [], additionalProperties: false };
+  const inputSchema = isPost
+    ? { type: "object", properties: { type: { type: "string", const: "http" }, method: { type: "string", enum: ["POST"] }, bodyType: { type: "string", enum: ["json"] }, body: paramsSchema, headers: { type: "object", additionalProperties: { type: "string" } } }, required: ["type", "method", "body"], additionalProperties: false }
+    : { type: "object", properties: { type: { type: "string", const: "http" }, method: { type: "string", enum: ["GET"] }, queryParams: paramsSchema, headers: { type: "object", additionalProperties: { type: "string" } } }, required: ["type", "method"], additionalProperties: false };
   return {
     info: {
-      input: { type: "http", method: "GET", queryParams: tool.exampleQuery },
+      input: inputInfo,
       output: { type: "json", example: tool.outputExample },
     },
     schema: {
       $schema: "https://json-schema.org/draft/2020-12/schema",
       type: "object",
       properties: {
-        input: {
-          type: "object",
-          properties: {
-            type: { type: "string", const: "http" },
-            method: { type: "string", enum: ["GET"] },
-            queryParams: {
-              type: "object",
-              properties: props,
-              required: tool.required || [],
-              additionalProperties: false,
-            },
-            headers: { type: "object", additionalProperties: { type: "string" } },
-          },
-          required: ["type", "method"],
-          additionalProperties: false,
-        },
+        input: inputSchema,
         output: {
           type: "object",
           properties: { type: { type: "string" }, example: tool.outputSchema || { type: "object" } },
@@ -114,7 +107,7 @@ function setCommonHeaders(res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT");
   res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES");
-  res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
+  res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 }
 
 // tool = { slug, path, priceAtomic, priceLabel, serviceName, description, tags, params, required, exampleQuery,
@@ -125,7 +118,8 @@ export async function servePaid(tool, req, res, deps = {}) {
   const env = deps.env || process.env;
   setCommonHeaders(res);
   if (req.method === "OPTIONS") return res.status(204).end();
-  if (req.method !== "GET") return res.status(405).json({ error: "method_not_allowed", allow: "GET" });
+  const allowedMethod = tool.method === "POST" ? "POST" : "GET";
+  if (req.method !== allowedMethod) return res.status(405).json({ error: "method_not_allowed", allow: allowedMethod });
 
   const PAY_TO = String(env.SIPI_X402_PAY_TO_WALLET || "").trim();
   if (!PAY_TO) return res.status(503).json({ error: "not_configured" });
@@ -144,10 +138,15 @@ export async function servePaid(tool, req, res, deps = {}) {
   const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
   if (!paymentHeader) return paymentRequired("Payment required");
 
-  const query = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+  let query = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+  if (allowedMethod === "POST") {
+    let b = req.body;
+    if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = null; } }
+    query = b && typeof b === "object" && !Array.isArray(b) ? { ...b } : {};
+  }
   const valid = tool.validate(query);
   if (!valid.ok) {
-    return res.status(400).json({ error: valid.error, hint: valid.hint, example: tool.path + "?" + new URLSearchParams(tool.exampleQuery), note: "no payment was taken" });
+    return res.status(400).json({ error: valid.error, hint: valid.hint, example: allowedMethod === "POST" ? tool.path + " " + JSON.stringify(tool.exampleQuery) : tool.path + "?" + new URLSearchParams(tool.exampleQuery), note: "no payment was taken" });
   }
 
   let payload;
