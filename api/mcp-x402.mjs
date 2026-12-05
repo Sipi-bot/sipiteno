@@ -1,0 +1,211 @@
+// Sipiteno remote MCP server (streamable HTTP, stateless JSON responses) at https://sipiteno.com/mcp
+// Every paid tool is the SAME x402 v2 resource as its HTTP route under /api/x402/*: same price, same payTo
+// (SIPI_X402_PAY_TO_WALLET), same verify -> run -> settle-only-on-a-real-answer flow. The MCP layer calls the
+// existing HTTP handler in-process, so payment logic is not duplicated.
+// x402 over MCP follows the x402 v2 MCP transport spec (coinbase/x402 specs/transports-v2/mcp.md):
+//   no payment  -> tool result { isError: true, structuredContent: PaymentRequired, content[0].text: JSON }
+//   payment     -> params._meta["x402/payment"] = PaymentPayload
+//   settled     -> result._meta["x402/payment-response"] = SettlementResponse
+import toolHandler, { TOOLS as HTTP_TOOLS } from "./x402/[tool].mjs";
+import storeCheckHandler from "./x402-store-check.mjs";
+
+export const SERVER_INFO = { name: "com.sipiteno/agent-prechecks", title: "Sipiteno agent pre-checks (x402)", version: "1.0.0", websiteUrl: "https://sipiteno.com" };
+export const SUPPORTED_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
+export const PAYMENT_META_KEY = "x402/payment";
+export const PAYMENT_RESPONSE_META_KEY = "x402/payment-response";
+
+const STORE_CHECK = {
+  slug: "x402-store-check",
+  path: "/api/x402-store-check",
+  method: "GET",
+  priceAtomic: 50000,
+  priceLabel: "0.05",
+  serviceName: "Sipiteno Store Check",
+  description: "Checks whether an AI shopping agent can get two answers from a Shopify store's /api/mcp endpoint: the last order date for delivery before Christmas, and the return window in days. Returns each answer with a verdict (present, missing or error), the policy page it came from, and a 0-2 readiness score. $0.05 USDC per call on Base. Not charged when the store cannot be reached.",
+  params: { domain: { description: "Shopify store domain, e.g. mudwtr.com" } },
+  required: ["domain"],
+};
+
+// MCP tool name -> backing HTTP tool. Order = the order in /openapi.json.
+const ORDER = ["preflight", "trust-check", "package-guard", "token-safety", "domain-trust", "email-check", "vat-check", "fx-rate", "page-read", "store-policy", "injection-screen", "store-check", "sanctions-screen", "tx-guard", "iban-check"];
+export const PAID = ORDER.map((slug) => {
+  const t = slug === "store-check" ? STORE_CHECK : HTTP_TOOLS[slug];
+  if (!t) throw new Error("missing tool " + slug);
+  return { name: slug.replace(/-/g, "_"), slug, tool: t, method: t.method === "POST" ? "POST" : "GET" };
+});
+const BY_NAME = Object.fromEntries(PAID.map((p) => [p.name, p]));
+
+function inputSchemaFor(t) {
+  const properties = {};
+  for (const [k, p] of Object.entries(t.params || {})) {
+    const s = { type: p.type || "string" };
+    if (p.description) s.description = p.description;
+    if (p.enum) s.enum = p.enum;
+    properties[k] = s;
+  }
+  return { type: "object", properties, required: t.required || [], additionalProperties: false };
+}
+
+export function usd(atomic) { return "$" + (Number(atomic) / 1e6).toFixed(3).replace(/0$/, ""); }
+
+export function toolList() {
+  const free = {
+    name: "list_tools_pricing",
+    title: "List tools and prices (free)",
+    description: "Free. Lists every paid Sipiteno tool with its price in USDC on Base, the x402 payment details (scheme, network, asset, payTo) and the equivalent HTTP route. Call this first to see what each check costs.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  };
+  const paid = PAID.map((p) => ({
+    name: p.name,
+    title: p.tool.serviceName,
+    description: `${p.tool.description} Paid tool: ${usd(p.tool.priceAtomic)} USDC on Base via x402. Without payment it returns the x402 PaymentRequired (isError) - pay and retry with _meta["x402/payment"].`,
+    inputSchema: inputSchemaFor(p.tool),
+    annotations: { readOnlyHint: true, openWorldHint: true, idempotentHint: true },
+    _meta: { "x402/price": { amount: String(p.tool.priceAtomic), asset: "USDC", network: "eip155:8453", usd: usd(p.tool.priceAtomic) }, "x402/http": `${p.method} https://sipiteno.com${p.tool.path}` },
+  }));
+  return [free, ...paid];
+}
+
+function pricing(env) {
+  const payTo = String(env.SIPI_X402_PAY_TO_WALLET || "").trim() || null;
+  return {
+    currency: "USDC",
+    network: "eip155:8453 (Base mainnet)",
+    asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    scheme: "exact",
+    payTo,
+    how_to_pay: "Call a paid tool without payment to get the x402 PaymentRequired (isError result, structuredContent). Sign the exact-scheme USDC authorization with an x402 client (e.g. @x402/mcp, AgentCash) and retry the same call with params._meta[\"x402/payment\"]. You are charged only when the tool returns a real answer.",
+    tools: PAID.map((p) => ({ tool: p.name, price_usd: usd(p.tool.priceAtomic), amount_atomic: String(p.tool.priceAtomic), http: `${p.method} https://sipiteno.com${p.tool.path}`, summary: p.tool.serviceName })),
+    docs: ["https://sipiteno.com/openapi.json", "https://sipiteno.com/.well-known/x402"],
+    contact: "sales@sipiteno.com",
+  };
+}
+
+function fakeRes() {
+  return {
+    code: 200, headers: {}, body: undefined,
+    status(c) { this.code = c; return this; },
+    setHeader(k, v) { this.headers[String(k).toLowerCase()] = v; },
+    json(b) { this.body = b; return this; },
+    end(b) { if (b !== undefined && this.body === undefined) this.body = b; return this; },
+  };
+}
+
+function textResult(obj, isError) {
+  const r = { content: [{ type: "text", text: JSON.stringify(obj) }] };
+  if (obj && typeof obj === "object" && !Array.isArray(obj)) r.structuredContent = obj;
+  if (isError) r.isError = true;
+  return r;
+}
+
+function encodePayment(p) {
+  if (p == null) return "";
+  if (typeof p === "string") return p.trim();
+  return Buffer.from(JSON.stringify(p)).toString("base64");
+}
+
+export async function callPaidTool(name, args, meta, deps = {}) {
+  const p = BY_NAME[name];
+  if (!p) return null;
+  args = args && typeof args === "object" && !Array.isArray(args) ? args : {};
+  const payment = meta && typeof meta === "object" ? meta[PAYMENT_META_KEY] : undefined;
+  const headers = {};
+  const enc = encodePayment(payment);
+  if (enc) headers["payment-signature"] = enc;
+  const req = p.method === "POST"
+    ? { method: "POST", headers: { ...headers, "content-type": "application/json" }, query: { tool: p.slug }, body: args }
+    : { method: "GET", headers, query: p.slug === "store-check" ? { ...stringify(args) } : { ...stringify(args), tool: p.slug } };
+  const res = fakeRes();
+  if (p.slug === "store-check") await storeCheckHandler(req, res, deps);
+  else await toolHandler(req, res, deps);
+  const body = res.body;
+  if (res.code === 402) return textResult(body, true);
+  if (res.code === 200) {
+    const out = textResult(body, false);
+    const rcpt = res.headers["payment-response"];
+    if (rcpt) {
+      try { out._meta = { [PAYMENT_RESPONSE_META_KEY]: JSON.parse(Buffer.from(String(rcpt), "base64").toString("utf-8")) }; } catch { /* ignore */ }
+    }
+    return out;
+  }
+  return textResult({ ...(body && typeof body === "object" ? body : { error: String(body || "error") }), http_status: res.code, charged: false }, true);
+}
+
+function stringify(o) {
+  const out = {};
+  for (const [k, v] of Object.entries(o)) {
+    if (k === "tool") continue;
+    if (v == null) continue;
+    out[k] = typeof v === "object" ? JSON.stringify(v) : String(v);
+  }
+  return out;
+}
+
+const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
+
+export async function handleRpc(msg, deps = {}) {
+  const env = deps.env || process.env;
+  if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
+    return rpcError(msg && msg.id, -32600, "Invalid Request");
+  }
+  const isNotification = !("id" in msg);
+  const { id, method } = msg;
+  const params = msg.params || {};
+  if (isNotification) return null;
+  switch (method) {
+    case "initialize": {
+      const asked = params.protocolVersion;
+      const protocolVersion = SUPPORTED_VERSIONS.includes(asked) ? asked : SUPPORTED_VERSIONS[0];
+      return { jsonrpc: "2.0", id, result: {
+        protocolVersion,
+        capabilities: { tools: { listChanged: false } },
+        serverInfo: SERVER_INFO,
+        instructions: "Pay-per-call pre-checks an AI agent runs before it acts: x402 endpoint preflight and trust check, npm/PyPI package guard, Base token safety, transaction/signature guard, OFAC name screen, IBAN check, domain and email checks, EU VAT, ECB FX, page read, prompt-injection screen, Shopify store policy. Call list_tools_pricing (free) first. Paid tools use x402 (USDC on Base): an unpaid call returns PaymentRequired; retry with _meta[\"x402/payment\"]. Signals, not guarantees.",
+      } };
+    }
+    case "ping": return { jsonrpc: "2.0", id, result: {} };
+    case "tools/list": return { jsonrpc: "2.0", id, result: { tools: toolList() } };
+    case "tools/call": {
+      const name = params.name;
+      if (name === "list_tools_pricing") return { jsonrpc: "2.0", id, result: textResult(pricing(env), false) };
+      if (!BY_NAME[name]) return rpcError(id, -32602, `Unknown tool: ${name}`);
+      try {
+        return { jsonrpc: "2.0", id, result: await callPaidTool(name, params.arguments, params._meta, deps) };
+      } catch (e) {
+        return { jsonrpc: "2.0", id, result: textResult({ error: "tool_failed", charged: false, details: String((e && e.message) || e).slice(0, 200) }, true) };
+      }
+    }
+    case "resources/list": return { jsonrpc: "2.0", id, result: { resources: [] } };
+    case "prompts/list": return { jsonrpc: "2.0", id, result: { prompts: [] } };
+    default: return rpcError(id, -32601, `Method not found: ${method}`);
+  }
+}
+
+export default async function handler(req, res, deps = {}) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID");
+  res.setHeader("Access-Control-Expose-Headers", "Mcp-Session-Id, Mcp-Protocol-Version");
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("CDN-Cache-Control", "no-store");
+  res.setHeader("Vercel-CDN-Cache-Control", "no-store");
+  if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method !== "POST") {
+    // Stateless server: no server-initiated SSE stream and no sessions to delete.
+    res.setHeader("Allow", "POST, OPTIONS");
+    return res.status(405).json(rpcError(null, -32000, "Method not allowed. POST JSON-RPC to https://sipiteno.com/mcp (MCP streamable HTTP)."));
+  }
+  let body = req.body;
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch { return res.status(400).json(rpcError(null, -32700, "Parse error")); } }
+  if (Buffer.isBuffer && Buffer.isBuffer(body)) { try { body = JSON.parse(body.toString("utf-8")); } catch { return res.status(400).json(rpcError(null, -32700, "Parse error")); } }
+  if (body == null) return res.status(400).json(rpcError(null, -32700, "Parse error"));
+  const batch = Array.isArray(body);
+  const msgs = batch ? body : [body];
+  if (!msgs.length) return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
+  const out = [];
+  for (const m of msgs) { const r = await handleRpc(m, deps); if (r) out.push(r); }
+  if (!out.length) return res.status(202).end();
+  res.setHeader("Content-Type", "application/json");
+  return res.status(200).json(batch ? out : out[0]);
+}
