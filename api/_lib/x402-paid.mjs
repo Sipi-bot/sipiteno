@@ -6,6 +6,7 @@
 // Facilitator: Coinbase CDP (Bazaar indexing) when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set, otherwise
 // AGENTMAIL_X402_FACILITATOR or facilitator.payai.network. payTo always comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
+import { logCall, isHealthProbe } from "./call-log.mjs";
 
 export const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
 export const BASE_CHAIN = "eip155:8453";
@@ -120,19 +121,33 @@ export async function servePaid(tool, req, res, deps = {}) {
   setCommonHeaders(res);
   if (req.method === "OPTIONS") return res.status(204).end();
   const allowedMethod = tool.method === "POST" ? "POST" : "GET";
-  if (req.method !== allowedMethod) return res.status(405).json({ error: "method_not_allowed", allow: allowedMethod });
+  const earlyLog = (status, billed) => logCall({ route: tool.path, http_status: status, billed: isHealthProbe(req) ? "health" : billed }, { env, fetch: fetchImpl });
+  if (req.method !== allowedMethod) { await earlyLog(405, "error"); return res.status(405).json({ error: "method_not_allowed", allow: allowedMethod }); }
 
   const PAY_TO = String(env.SIPI_X402_PAY_TO_WALLET || "").trim();
-  if (!PAY_TO) return res.status(503).json({ error: "not_configured" });
+  if (!PAY_TO) { await earlyLog(503, "error"); return res.status(503).json({ error: "not_configured" }); }
   const CDP_KEY_ID = String(env.CDP_API_KEY_ID || "").trim();
   const CDP_KEY_SECRET = env.CDP_API_KEY_SECRET || "";
   const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET);
   const FACILITATOR = USE_CDP ? CDP_FACILITATOR : String(env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
 
   const { requirements, resource, bazaar, challenge } = challengeFor(tool, PAY_TO);
-  function paymentRequired(error, extra = {}) {
+  const health = isHealthProbe(req);
+  async function record(status, ev = {}) {
+    await logCall({
+      route: tool.path,
+      http_status: status,
+      billed: health ? "health" : ev.billed,
+      amount: ev.amount || null,
+      network: ev.network || null,
+      tx_hash: ev.tx_hash || null,
+      payer: ev.payer || null,
+    }, { env, fetch: fetchImpl });
+  }
+  async function paymentRequired(error, extra = {}, ev = {}) {
     const body = { ...challenge, error, ...(tool.freeTier ? { free_tier: tool.freeTier.info() } : {}), ...extra };
     res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(body)).toString("base64"));
+    await record(402, { billed: ev.billed || "unpaid", payer: ev.payer });
     return res.status(402).json(body);
   }
 
@@ -150,13 +165,14 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   const valid = tool.validate(query);
   if (!valid.ok) {
+    await record(400, { billed: "error" });
     return res.status(400).json({ error: valid.error, hint: valid.hint, example: allowedMethod === "POST" ? tool.path + " " + JSON.stringify(tool.exampleQuery) : tool.path + "?" + new URLSearchParams(tool.exampleQuery), note: "no payment was taken" });
   }
 
   // Free tier: a valid Sign-In-With-X proof and quota left -> run without payment.
   if (!paymentHeader && siwxHeader) {
     const claim = await tool.freeTier.claim(siwxHeader, { env, fetch: fetchImpl, verifier: deps.siwxVerifier });
-    if (!claim.ok) { await emit({ mode: "free_denied", error: claim.reason }); return paymentRequired(claim.reason); }
+    if (!claim.ok) { await emit({ mode: "free_denied", error: claim.reason }); return paymentRequired(claim.reason, {}, { billed: "free" }); }
     let fout;
     try {
       fout = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env });
@@ -166,6 +182,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     if (!fout || !fout.ok) {
       await tool.freeTier.release(claim, { env, fetch: fetchImpl });
       await emit({ mode: "free", payer: claim.wallet, verdict: fout && fout.body && fout.body.verdict, error: (fout && fout.error) || "error" });
+      await record((fout && fout.status) || 502, { billed: "free", payer: claim.wallet });
       return res.status((fout && fout.status) || 502).json({
         error: (fout && fout.error) || tool.slug + "_unavailable", charged: false, free_call_used: false,
         note: (fout && fout.note) || "no free call was used; please retry",
@@ -173,6 +190,7 @@ export async function servePaid(tool, req, res, deps = {}) {
       });
     }
     await emit({ mode: "free", payer: claim.wallet, verdict: fout.result && fout.result.verdict });
+    await record(200, { billed: "free", payer: claim.wallet });
     return res.status(200).json({ ...fout.result, x402: { paid: false, free: true, free_calls_left_today: claim.remaining, service: "sipiteno " + tool.slug } });
   }
 
@@ -228,6 +246,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   if (!out || !out.ok) {
     await emit({ mode: "paid", payer: verified.payer, verdict: out && out.body && out.body.verdict, settled: false, error: (out && out.error) || "error" });
+    await record((out && out.status) || 502, { billed: "paid", payer: verified.payer });
     return res.status((out && out.status) || 502).json({
       error: (out && out.error) || tool.slug + "_unavailable",
       charged: false,
@@ -242,7 +261,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (!settled.success) {
     return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed", {
       detail: settled.errorMessage || settled.detail || undefined,
-    });
+    }, { billed: "paid", payer: settled.payer || verified.payer });
   }
   const receipt = Buffer.from(JSON.stringify({
     success: true,
@@ -253,6 +272,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   res.setHeader("PAYMENT-RESPONSE", receipt);
   res.setHeader("X-PAYMENT-RESPONSE", receipt);
   if (lastExtensionResponses) res.setHeader("EXTENSION-RESPONSES", lastExtensionResponses);
+  await record(200, { billed: "paid", payer: settled.payer || verified.payer, amount: tool.priceLabel, network: settled.network || BASE_CHAIN, tx_hash: settled.transaction || null });
   return res.status(200).json({
     ...out.result,
     x402: { paid: true, amount: tool.priceLabel, currency: "USDC", network: BASE_CHAIN, service: "sipiteno " + tool.slug, transaction: settled.transaction || null },

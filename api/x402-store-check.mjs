@@ -6,6 +6,7 @@
 // The buyer is charged (settle) only when the store was actually reached; if the store endpoint is
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
+import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -74,15 +75,16 @@ export function isRealResult(result) {
 
 export default async function handler(req, res, deps = {}) {
   const fetchImpl = deps.fetch || fetch;
-  const PAY_TO = (process.env.SIPI_X402_PAY_TO_WALLET || "").trim();
+  const env = deps.env || process.env;
+  const PAY_TO = (env.SIPI_X402_PAY_TO_WALLET || "").trim();
   const PRICE_CENTS = 5;
   const PUBLIC_URL = "https://sipiteno.com";
-  const CDP_KEY_ID = (process.env.CDP_API_KEY_ID || "").trim();
-  const CDP_KEY_SECRET = process.env.CDP_API_KEY_SECRET || "";
+  const CDP_KEY_ID = (env.CDP_API_KEY_ID || "").trim();
+  const CDP_KEY_SECRET = env.CDP_API_KEY_SECRET || "";
   const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET);
   const FACILITATOR = USE_CDP
     ? CDP_FACILITATOR
-    : (process.env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
+    : (env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
   const RESOURCE_URL = PUBLIC_URL + "/api/x402-store-check";
   const BASE_CHAIN = "eip155:8453";
   const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
@@ -98,7 +100,19 @@ export default async function handler(req, res, deps = {}) {
   res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
   if (req.method === "OPTIONS") return res.status(204).end();
 
-  if (!PAY_TO) return res.status(503).json({ error: "not_configured" });
+  const health = isHealthProbe(req);
+  async function record(status, ev = {}) {
+    await logCall({
+      route: "/api/x402-store-check",
+      http_status: status,
+      billed: health ? "health" : ev.billed,
+      amount: ev.amount || null,
+      network: ev.network || null,
+      tx_hash: ev.tx_hash || null,
+      payer: ev.payer || null,
+    }, { env, fetch: fetchImpl });
+  }
+  if (!PAY_TO) { await record(503, { billed: "error" }); return res.status(503).json({ error: "not_configured" }); }
 
   const rawDomain = String(req.query.domain || "").trim().toLowerCase();
   const domainDefaulted = !rawDomain;
@@ -201,9 +215,10 @@ export default async function handler(req, res, deps = {}) {
     extensions: { bazaar },
   };
 
-  function paymentRequired(error, extra = {}) {
+  async function paymentRequired(error, extra = {}, ev = {}) {
     const body = { ...challenge, error, ...extra };
     res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(body)).toString("base64"));
+    await record(402, { billed: ev.billed || "unpaid", payer: ev.payer });
     return res.status(402).json(body);
   }
 
@@ -212,6 +227,7 @@ export default async function handler(req, res, deps = {}) {
 
   // Reject a bad domain before touching the payment, so nobody is charged for it.
   if (!domainValid) {
+    await record(400, { billed: "error" });
     return res.status(400).json({ error: "invalid_domain", example: "/api/x402-store-check?domain=mudwtr.com", note: "no payment was taken" });
   }
 
@@ -275,9 +291,11 @@ export default async function handler(req, res, deps = {}) {
     if (backend.ok) result = await backend.json().catch(() => null);
   } catch { result = null; }
   if (!result || typeof result !== "object" || !Array.isArray(result.questions)) {
+    await record(502, { billed: "paid", payer: verified.payer });
     return res.status(502).json({ error: "store_check_unavailable", charged: false, note: "no payment was taken; please retry", backend_status: backendStatus || null });
   }
   if (!isRealResult(result)) {
+    await record(424, { billed: "paid", payer: verified.payer });
     return res.status(424).json({
       error: "store_unreachable",
       charged: false,
@@ -292,7 +310,7 @@ export default async function handler(req, res, deps = {}) {
   if (!settled.success) {
     return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed", {
       detail: settled.errorMessage || settled.detail || undefined,
-    });
+    }, { billed: "paid", payer: settled.payer || verified.payer });
   }
 
   const receipt = Buffer.from(JSON.stringify({
@@ -304,6 +322,7 @@ export default async function handler(req, res, deps = {}) {
   res.setHeader("PAYMENT-RESPONSE", receipt);
   res.setHeader("X-PAYMENT-RESPONSE", receipt);
   if (lastExtensionResponses) res.setHeader("EXTENSION-RESPONSES", lastExtensionResponses);
+  await record(200, { billed: "paid", payer: settled.payer || verified.payer, amount: "0.05", network: settled.network || BASE_CHAIN, tx_hash: settled.transaction || null });
   return res.status(200).json({
     ...result,
     ...(domainDefaulted ? { domain_defaulted: true, note: "no ?domain= given, checked the example store mudwtr.com" } : {}),

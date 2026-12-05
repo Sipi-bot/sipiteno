@@ -963,5 +963,11 @@
         "fra1"
       ]
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/x402/_health",
+      "schedule": "17 6 * * *"
+    }
+  ]
 }

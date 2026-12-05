@@ -82,7 +82,7 @@ let r = await call({});
 const ch = r.res.body;
 ok(r.res.code === 402 && ch.accepts[0].payTo === PAYTO && ch.accepts[0].amount === "10000", "unpaid -> 402, payTo 0xe30f…, 10000 atomic ($0.01)");
 ok(ch.extensions.bazaar && ch.extensions["sign-in-with-x"] && ch.extensions["sign-in-with-x"].supportedChains[0].chainId === "eip155:8453" && ch.free_tier.per_wallet_per_day === 20 && ch.free_tier.global_per_day === 1000, "402 advertises bazaar + SIWX (Base) + free tier 20/1000");
-ok(r.calls.length === 0, "unpaid 402 touches no upstream");
+ok(r.calls.every((c) => c === "sos_log_call") && !r.calls.includes("verify") && !r.calls.includes("settle") && !r.calls.includes("rpc"), "unpaid 402 touches no upstream");
 
 // 2) paid: block / allow, settled after a verdict
 r = await call({ to: USDC_B, data: enc("095ea7b3", EOA, MAXW), from: PAYTO }, { headers: { "payment-signature": PAY } });
