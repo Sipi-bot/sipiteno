@@ -2,6 +2,25 @@
   "x402Version": 2,
   "resources": [
     {
+      "url": "https://sipiteno.com/api/x402/sign-or-stop",
+      "method": "POST",
+      "description": "Ask before your agent signs: send a Base transaction or EIP-712 payload, get allow, warn or block with reasons. Flags approvals to plain wallets, unlimited allowances, Permit2/Seaport drains, OFAC addresses, failing simulations. Never signs. $0.01 USDC, settled only after a verdict; RPC failure or unknown verdict = no charge. Free: 20/wallet/UTC day via Sign-In-With-X, global cap 1,000/day.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
       "url": "https://sipiteno.com/api/x402/preflight",
       "method": "GET",
       "description": "Check an x402 endpoint before your agent pays it. Reads the endpoint's unpaid 402 (never pays it), decodes v1/v2 challenges, confirms the asset is real USDC, gives the price in USD, payTo and network, and looks it up in the Coinbase x402 Bazaar for 30-day payers and calls. Returns allow, warn or block with reasons. $0.005 USDC on Base. Not charged if the URL cannot be reached.",

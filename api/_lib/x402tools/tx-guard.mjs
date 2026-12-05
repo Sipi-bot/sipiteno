@@ -264,80 +264,89 @@ export const txGuardTool = {
     if (q.from !== undefined && q.from !== "" && q.from !== null && !isAddr(q.from)) return { ok: false, error: "invalid_from", hint: "from=0x…40 hex" };
     return { ok: true, value: { kind: "transaction", to: lc(q.to), data: data.toLowerCase(), value, from: q.from ? lc(q.from) : null } };
   },
-  async run(v, { fetch: fetchImpl, env }) {
-    const rpcs = env && env.BASE_RPC_URL ? [env.BASE_RPC_URL, ...RPCS] : RPCS;
-    const action = v.kind === "signature" ? v.td : decodeCall(v.to, v.data);
-    const target = v.kind === "transaction" ? v.to : null;
-    const roles = rolesOf(action, target);
-    const addrs = [...new Set(roles.map((r) => r.address))].slice(0, 12);
-    const primaryToken = action.token || (action.tokens && action.tokens[0] && action.tokens[0].token) || null;
-    const spender = action.spender || action.operator || null;
-    const calls = addrs.map((a) => ["eth_getCode", [a, "latest"]]);
-    const iTok = calls.length;
-    if (isAddr(primaryToken)) calls.push(["eth_call", [{ to: primaryToken, data: "0x95d89b41" }, "latest"]], ["eth_call", [{ to: primaryToken, data: "0x313ce567" }, "latest"]]);
-    let iAllow = -1;
-    if (isAddr(primaryToken) && isAddr(spender) && v.from && !action.via_permit2) { iAllow = calls.length; calls.push(["eth_call", [{ to: primaryToken, data: "0xdd62ed3e" + pad(v.from) + pad(spender) }, "latest"]]); }
-    let iSim = -1, iGas = -1;
-    if (v.kind === "transaction") {
-      const tx = { to: v.to, data: v.data, value: "0x" + v.value.toString(16), ...(v.from ? { from: v.from } : {}) };
-      iSim = calls.length; calls.push(["eth_call", [tx, "latest"]]);
-      iGas = calls.length; calls.push(["eth_estimateGas", [tx]]);
-    }
-    calls.push(["eth_chainId", []]);
-    let out;
-    try { out = await batch(fetchImpl, calls, rpcs); } catch (e) {
-      return { ok: false, status: 502, error: "base_rpc_unreachable", note: "Base RPC did not answer, so no payment was taken. Retry later.", details: String(e.message || e).slice(0, 100) };
-    }
-    const chainId = out[out.length - 1];
-    if (chainId && typeof chainId === "string" && chainId !== "0x2105") return { ok: false, status: 502, error: "wrong_chain_rpc", note: "RPC is not Base mainnet; no payment was taken" };
-    const code = {};
-    let codeFailures = 0;
-    addrs.forEach((a, i) => { const c = out[i]; if (typeof c === "string") code[a] = c; else codeFailures++; });
-    if (addrs.length && codeFailures === addrs.length) return { ok: false, status: 502, error: "base_rpc_unreachable", note: "Base RPC could not read contract code, so no payment was taken. Retry later." };
-    let tokenMeta = null;
-    if (isAddr(primaryToken) && typeof out[iTok] === "string") {
-      const dec = typeof out[iTok + 1] === "string" && out[iTok + 1].length >= 66 ? Number(BigInt(out[iTok + 1].slice(0, 66))) : null;
-      tokenMeta = { address: lc(primaryToken), symbol: decodeString(out[iTok]), decimals: dec !== null && dec <= 36 ? dec : null };
-    }
-    let sim = { checked: false };
-    if (iSim >= 0) {
-      const r = out[iSim]; const g = out[iGas];
-      if (typeof r === "string") sim = { checked: true, success: true, revert_reason: null, gas_estimate: typeof g === "string" ? Number(BigInt(g)) : null, as_from: v.from || null };
-      else if (r && r.error) sim = { checked: true, success: false, revert_reason: revertReason(r), gas_estimate: null, as_from: v.from || null };
-      if (!v.from) sim.note = "simulated without a from address; pass from for a signer-specific result";
-    }
-    // Sourcify verification for spender/target contracts that are not well known (optional, never blocks the answer)
-    const verified = {};
-    const toVerify = [...new Set([spender, target].filter((a) => isAddr(a) && !KNOWN_SPENDERS[lc(a)] && typeof code[lc(a)] === "string" && code[lc(a)].length > 2 && !code[lc(a)].startsWith("0xef0100")).map(lc))].slice(0, 2);
-    await Promise.all(toVerify.map(async (a) => {
-      try { const sr = await fetchJson(fetchImpl, "https://sourcify.dev/server/v2/contract/8453/" + a, { timeout: 5000 }); verified[a] = sr.status === 200 ? true : sr.status === 404 ? false : null; } catch { verified[a] = null; }
-    }));
-    // selector names for unknown functions (optional)
-    const sigNames = {};
-    const unknownSels = [...new Set([action, ...(action.inner || [])].filter((x) => x.fn === "unknown").map((x) => x.selector))].slice(0, 3);
-    await Promise.all(unknownSels.map(async (s) => {
-      try { const r = await fetchJson(fetchImpl, "https://api.4byte.sourcify.dev/signature-database/v1/lookup?function=" + s + "&filter=true", { timeout: 4000 }); const n = r.json && r.json.result && r.json.result.function && r.json.result.function[s]; if (n && n[0]) sigNames[s] = n[0].name; } catch { /* optional */ }
-    }));
-    const flags = assessAction(action, { code, known: KNOWN_SPENDERS, sanctioned: OFAC_EVM, valueWei: v.kind === "transaction" ? v.value : 0n, sim, verified, sigNames, roles, kind: v.kind, target });
-    const { verdict, risk_score } = verdictOf(flags);
-    // response shaping
-    const amt = action.amount !== undefined && action.amount !== null ? action.amount : null;
-    const unlimited = amt !== null && amt >= UNLIMITED_FLOOR;
-    const spInfo = isAddr(spender) ? { address: lc(spender), is_contract: typeof code[lc(spender)] === "string" ? code[lc(spender)].length > 2 && !code[lc(spender)].startsWith("0xef0100") : null, known_as: KNOWN_SPENDERS[lc(spender)] || null, source_verified: verified[lc(spender)] ?? null } : null;
-    const shown = { fn: action.fn, ...(action.selector ? { selector: action.selector } : {}), ...(sigNames[action.selector] ? { signature: sigNames[action.selector] } : {}), ...(tokenMeta ? { token: tokenMeta } : primaryToken ? { token: { address: lc(primaryToken) } } : {}), ...(spInfo ? { spender: spInfo } : {}), ...(action.recipient ? { recipient: lc(action.recipient) } : {}), ...(amt !== null ? { amount: { raw: amt.toString(), formatted: unlimited ? "unlimited" : fmtUnits(amt, tokenMeta && tokenMeta.decimals), unlimited } } : {}), ...(action.inner ? { inner: action.inner.map((x) => ({ fn: x.fn, selector: x.selector, spender: x.spender || x.operator || undefined, recipient: x.recipient || undefined, amount: x.amount !== undefined && x.amount !== null ? x.amount.toString() : undefined })) } : {}), ...(v.kind === "signature" ? { primary_type: action.primaryType, domain_name: action.domain_name, chain_id: action.chain_id, verifying_contract: action.verifying_contract } : {}), ...(action.fn === "seaport_order_signature" ? { offer_items: action.offer_items, consideration_to_you: action.consideration_to_offerer, other_recipients: action.other_recipients } : {}), ...(action.tokens ? { tokens: action.tokens.map((t) => ({ token: t.token, amount: t.amount !== undefined && t.amount !== null ? t.amount.toString() : null })) } : {}) };
-    const sym = tokenMeta && tokenMeta.symbol ? tokenMeta.symbol : "tokens";
-    const who = spInfo ? (spInfo.known_as || spInfo.address.slice(0, 6) + "…" + spInfo.address.slice(-4)) + (spInfo.is_contract === false ? " (plain wallet, no contract code)" : "") : "";
-    const summary = action.fn === "native_transfer" ? `send ${fmtUnits(v.value, 18)} ETH to ${v.to}` : spInfo ? `${action.fn}: ${unlimited ? "UNLIMITED " : amt !== null ? fmtUnits(amt, tokenMeta && tokenMeta.decimals) + " " : ""}${action.fn === "setApprovalForAll" ? "all NFTs" : sym} to ${who}` : action.recipient ? `${action.fn}: ${amt !== null ? fmtUnits(amt, tokenMeta && tokenMeta.decimals) : "?"} ${sym} to ${action.recipient}` : `${action.fn}${sigNames[action.selector] ? " " + sigNames[action.selector] : ""}`;
-    let currentAllowance;
-    if (iAllow >= 0 && typeof out[iAllow] === "string" && out[iAllow].length >= 66) { const ca = BigInt(out[iAllow].slice(0, 66)); currentAllowance = ca >= UNLIMITED_FLOOR ? "unlimited" : fmtUnits(ca, tokenMeta && tokenMeta.decimals); }
-    return {
-      ok: true,
-      result: {
-        kind: v.kind, chain: "base", verdict, risk_score, summary, action: shown, flags, ...(v.kind === "transaction" ? { simulation: sim } : {}),
-        ...(currentAllowance !== undefined ? { current_allowance: currentAllowance } : {}),
-        checked_at: new Date().toISOString(), sources: ["Base JSON-RPC", `OFAC SDN EVM snapshot ${OFAC_EVM_SNAPSHOT_DATE}`, "Sourcify (optional)"],
-        note: "Rule-based signals, not a guarantee. A clean result does not prove a contract is safe; a warn can be normal for new protocols.",
-      },
-    };
+  async run(v, ctx) {
+    const r = await analyzeTx(v, ctx);
+    if (r && r.ok) delete r.meta;
+    return r;
   },
 };
+
+// Full analysis with read-completeness meta (used by Sign-or-Stop to refuse to charge for an unknown verdict).
+export async function analyzeTx(v, { fetch: fetchImpl, env } = {}) {
+  const rpcs = env && env.BASE_RPC_URL ? [env.BASE_RPC_URL, ...RPCS] : RPCS;
+  const action = v.kind === "signature" ? v.td : decodeCall(v.to, v.data);
+  const target = v.kind === "transaction" ? v.to : null;
+  const roles = rolesOf(action, target);
+  const addrs = [...new Set(roles.map((r) => r.address))].slice(0, 12);
+  const primaryToken = action.token || (action.tokens && action.tokens[0] && action.tokens[0].token) || null;
+  const spender = action.spender || action.operator || null;
+  const calls = addrs.map((a) => ["eth_getCode", [a, "latest"]]);
+  const iTok = calls.length;
+  if (isAddr(primaryToken)) calls.push(["eth_call", [{ to: primaryToken, data: "0x95d89b41" }, "latest"]], ["eth_call", [{ to: primaryToken, data: "0x313ce567" }, "latest"]]);
+  let iAllow = -1;
+  if (isAddr(primaryToken) && isAddr(spender) && v.from && !action.via_permit2) { iAllow = calls.length; calls.push(["eth_call", [{ to: primaryToken, data: "0xdd62ed3e" + pad(v.from) + pad(spender) }, "latest"]]); }
+  let iSim = -1, iGas = -1;
+  if (v.kind === "transaction") {
+    const tx = { to: v.to, data: v.data, value: "0x" + v.value.toString(16), ...(v.from ? { from: v.from } : {}) };
+    iSim = calls.length; calls.push(["eth_call", [tx, "latest"]]);
+    iGas = calls.length; calls.push(["eth_estimateGas", [tx]]);
+  }
+  calls.push(["eth_chainId", []]);
+  let out;
+  try { out = await batch(fetchImpl, calls, rpcs); } catch (e) {
+    return { ok: false, status: 502, error: "base_rpc_unreachable", note: "Base RPC did not answer, so no payment was taken. Retry later.", details: String(e.message || e).slice(0, 100) };
+  }
+  const chainId = out[out.length - 1];
+  if (chainId && typeof chainId === "string" && chainId !== "0x2105") return { ok: false, status: 502, error: "wrong_chain_rpc", note: "RPC is not Base mainnet; no payment was taken" };
+  const code = {};
+  let codeFailures = 0;
+  addrs.forEach((a, i) => { const c = out[i]; if (typeof c === "string") code[a] = c; else codeFailures++; });
+  if (addrs.length && codeFailures === addrs.length) return { ok: false, status: 502, error: "base_rpc_unreachable", note: "Base RPC could not read contract code, so no payment was taken. Retry later." };
+  let tokenMeta = null;
+  if (isAddr(primaryToken) && typeof out[iTok] === "string") {
+    const dec = typeof out[iTok + 1] === "string" && out[iTok + 1].length >= 66 ? Number(BigInt(out[iTok + 1].slice(0, 66))) : null;
+    tokenMeta = { address: lc(primaryToken), symbol: decodeString(out[iTok]), decimals: dec !== null && dec <= 36 ? dec : null };
+  }
+  let sim = { checked: false };
+  if (iSim >= 0) {
+    const r = out[iSim]; const g = out[iGas];
+    if (typeof r === "string") sim = { checked: true, success: true, revert_reason: null, gas_estimate: typeof g === "string" ? Number(BigInt(g)) : null, as_from: v.from || null };
+    else if (r && r.error) sim = { checked: true, success: false, revert_reason: revertReason(r), gas_estimate: null, as_from: v.from || null };
+    if (!v.from) sim.note = "simulated without a from address; pass from for a signer-specific result";
+  }
+  // Sourcify verification for spender/target contracts that are not well known (optional, never blocks the answer)
+  const verified = {};
+  const toVerify = [...new Set([spender, target].filter((a) => isAddr(a) && !KNOWN_SPENDERS[lc(a)] && typeof code[lc(a)] === "string" && code[lc(a)].length > 2 && !code[lc(a)].startsWith("0xef0100")).map(lc))].slice(0, 2);
+  await Promise.all(toVerify.map(async (a) => {
+    try { const sr = await fetchJson(fetchImpl, "https://sourcify.dev/server/v2/contract/8453/" + a, { timeout: 5000 }); verified[a] = sr.status === 200 ? true : sr.status === 404 ? false : null; } catch { verified[a] = null; }
+  }));
+  // selector names for unknown functions (optional)
+  const sigNames = {};
+  const unknownSels = [...new Set([action, ...(action.inner || [])].filter((x) => x.fn === "unknown").map((x) => x.selector))].slice(0, 3);
+  await Promise.all(unknownSels.map(async (s) => {
+    try { const r = await fetchJson(fetchImpl, "https://api.4byte.sourcify.dev/signature-database/v1/lookup?function=" + s + "&filter=true", { timeout: 4000 }); const n = r.json && r.json.result && r.json.result.function && r.json.result.function[s]; if (n && n[0]) sigNames[s] = n[0].name; } catch { /* optional */ }
+  }));
+  const flags = assessAction(action, { code, known: KNOWN_SPENDERS, sanctioned: OFAC_EVM, valueWei: v.kind === "transaction" ? v.value : 0n, sim, verified, sigNames, roles, kind: v.kind, target });
+  const { verdict, risk_score } = verdictOf(flags);
+  // response shaping
+  const amt = action.amount !== undefined && action.amount !== null ? action.amount : null;
+  const unlimited = amt !== null && amt >= UNLIMITED_FLOOR;
+  const spInfo = isAddr(spender) ? { address: lc(spender), is_contract: typeof code[lc(spender)] === "string" ? code[lc(spender)].length > 2 && !code[lc(spender)].startsWith("0xef0100") : null, known_as: KNOWN_SPENDERS[lc(spender)] || null, source_verified: verified[lc(spender)] ?? null } : null;
+  const shown = { fn: action.fn, ...(action.selector ? { selector: action.selector } : {}), ...(sigNames[action.selector] ? { signature: sigNames[action.selector] } : {}), ...(tokenMeta ? { token: tokenMeta } : primaryToken ? { token: { address: lc(primaryToken) } } : {}), ...(spInfo ? { spender: spInfo } : {}), ...(action.recipient ? { recipient: lc(action.recipient) } : {}), ...(amt !== null ? { amount: { raw: amt.toString(), formatted: unlimited ? "unlimited" : fmtUnits(amt, tokenMeta && tokenMeta.decimals), unlimited } } : {}), ...(action.inner ? { inner: action.inner.map((x) => ({ fn: x.fn, selector: x.selector, spender: x.spender || x.operator || undefined, recipient: x.recipient || undefined, amount: x.amount !== undefined && x.amount !== null ? x.amount.toString() : undefined })) } : {}), ...(v.kind === "signature" ? { primary_type: action.primaryType, domain_name: action.domain_name, chain_id: action.chain_id, verifying_contract: action.verifying_contract } : {}), ...(action.fn === "seaport_order_signature" ? { offer_items: action.offer_items, consideration_to_you: action.consideration_to_offerer, other_recipients: action.other_recipients } : {}), ...(action.tokens ? { tokens: action.tokens.map((t) => ({ token: t.token, amount: t.amount !== undefined && t.amount !== null ? t.amount.toString() : null })) } : {}) };
+  const sym = tokenMeta && tokenMeta.symbol ? tokenMeta.symbol : "tokens";
+  const who = spInfo ? (spInfo.known_as || spInfo.address.slice(0, 6) + "…" + spInfo.address.slice(-4)) + (spInfo.is_contract === false ? " (plain wallet, no contract code)" : "") : "";
+  const summary = action.fn === "native_transfer" ? `send ${fmtUnits(v.value, 18)} ETH to ${v.to}` : spInfo ? `${action.fn}: ${unlimited ? "UNLIMITED " : amt !== null ? fmtUnits(amt, tokenMeta && tokenMeta.decimals) + " " : ""}${action.fn === "setApprovalForAll" ? "all NFTs" : sym} to ${who}` : action.recipient ? `${action.fn}: ${amt !== null ? fmtUnits(amt, tokenMeta && tokenMeta.decimals) : "?"} ${sym} to ${action.recipient}` : `${action.fn}${sigNames[action.selector] ? " " + sigNames[action.selector] : ""}`;
+  let currentAllowance;
+  if (iAllow >= 0 && typeof out[iAllow] === "string" && out[iAllow].length >= 66) { const ca = BigInt(out[iAllow].slice(0, 66)); currentAllowance = ca >= UNLIMITED_FLOOR ? "unlimited" : fmtUnits(ca, tokenMeta && tokenMeta.decimals); }
+  const meta = { code_missing: addrs.filter((a) => code[a] === undefined), roles, sim_checked: sim.checked === true, top_fn: action.fn, inner_fns: (action.inner || []).map((x) => x.fn), flags };
+  return {
+    ok: true,
+    meta,
+    result: {
+      kind: v.kind, chain: "base", verdict, risk_score, summary, action: shown, flags, ...(v.kind === "transaction" ? { simulation: sim } : {}),
+      ...(currentAllowance !== undefined ? { current_allowance: currentAllowance } : {}),
+      checked_at: new Date().toISOString(), sources: ["Base JSON-RPC", `OFAC SDN EVM snapshot ${OFAC_EVM_SNAPSHOT_DATE}`, "Sourcify (optional)"],
+      note: "Rule-based signals, not a guarantee. A clean result does not prove a contract is safe; a warn can be normal for new protocols.",
+    },
+  };
+}

@@ -96,7 +96,8 @@ export function challengeFor(tool, payTo) {
     tags: tool.tags,
   };
   const bazaar = bazaarFor(tool);
-  return { requirements, resource, bazaar, challenge: { x402Version: 2, error: "Payment required", resource, accepts: [requirements], extensions: { bazaar } } };
+  const extra = typeof tool.extraExtensions === "function" ? tool.extraExtensions() : {};
+  return { requirements, resource, bazaar, challenge: { x402Version: 2, error: "Payment required", resource, accepts: [requirements], extensions: { bazaar, ...extra } } };
 }
 
 function setCommonHeaders(res) {
@@ -105,7 +106,7 @@ function setCommonHeaders(res) {
   res.setHeader("Vercel-CDN-Cache-Control", "no-store");
   res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, Origin");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,SIGN-IN-WITH-X");
   res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 }
@@ -130,13 +131,16 @@ export async function servePaid(tool, req, res, deps = {}) {
 
   const { requirements, resource, bazaar, challenge } = challengeFor(tool, PAY_TO);
   function paymentRequired(error, extra = {}) {
-    const body = { ...challenge, error, ...extra };
+    const body = { ...challenge, error, ...(tool.freeTier ? { free_tier: tool.freeTier.info() } : {}), ...extra };
     res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(body)).toString("base64"));
     return res.status(402).json(body);
   }
 
   const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
-  if (!paymentHeader) return paymentRequired("Payment required");
+  const siwxHeader = tool.freeTier ? req.headers["sign-in-with-x"] || "" : "";
+  if (!paymentHeader && !siwxHeader) return paymentRequired("Payment required");
+  const t0 = Date.now();
+  const emit = async (ev) => { if (typeof tool.onEvent === "function") { try { await tool.onEvent({ ...ev, latency_ms: Date.now() - t0 }, { env, fetch: fetchImpl }); } catch { /* metrics are best-effort */ } } };
 
   let query = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
   if (allowedMethod === "POST") {
@@ -147,6 +151,29 @@ export async function servePaid(tool, req, res, deps = {}) {
   const valid = tool.validate(query);
   if (!valid.ok) {
     return res.status(400).json({ error: valid.error, hint: valid.hint, example: allowedMethod === "POST" ? tool.path + " " + JSON.stringify(tool.exampleQuery) : tool.path + "?" + new URLSearchParams(tool.exampleQuery), note: "no payment was taken" });
+  }
+
+  // Free tier: a valid Sign-In-With-X proof and quota left -> run without payment.
+  if (!paymentHeader && siwxHeader) {
+    const claim = await tool.freeTier.claim(siwxHeader, { env, fetch: fetchImpl, verifier: deps.siwxVerifier });
+    if (!claim.ok) { await emit({ mode: "free_denied", error: claim.reason }); return paymentRequired(claim.reason); }
+    let fout;
+    try {
+      fout = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env });
+    } catch (e) {
+      fout = { ok: false, status: 502, error: tool.slug + "_unavailable", details: String((e && e.message) || e).slice(0, 200) };
+    }
+    if (!fout || !fout.ok) {
+      await tool.freeTier.release(claim, { env, fetch: fetchImpl });
+      await emit({ mode: "free", payer: claim.wallet, verdict: fout && fout.body && fout.body.verdict, error: (fout && fout.error) || "error" });
+      return res.status((fout && fout.status) || 502).json({
+        error: (fout && fout.error) || tool.slug + "_unavailable", charged: false, free_call_used: false,
+        note: (fout && fout.note) || "no free call was used; please retry",
+        ...(fout && fout.body ? fout.body : {}), ...(fout && fout.details ? { details: fout.details } : {}),
+      });
+    }
+    await emit({ mode: "free", payer: claim.wallet, verdict: fout.result && fout.result.verdict });
+    return res.status(200).json({ ...fout.result, x402: { paid: false, free: true, free_calls_left_today: claim.remaining, service: "sipiteno " + tool.slug } });
   }
 
   let payload;
@@ -200,15 +227,18 @@ export async function servePaid(tool, req, res, deps = {}) {
     out = { ok: false, status: 502, error: tool.slug + "_unavailable", details: String((e && e.message) || e).slice(0, 200) };
   }
   if (!out || !out.ok) {
+    await emit({ mode: "paid", payer: verified.payer, verdict: out && out.body && out.body.verdict, settled: false, error: (out && out.error) || "error" });
     return res.status((out && out.status) || 502).json({
       error: (out && out.error) || tool.slug + "_unavailable",
       charged: false,
       note: (out && out.note) || "no payment was taken; please retry",
+      ...(out && out.body ? out.body : {}),
       ...(out && out.details ? { details: out.details } : {}),
     });
   }
 
   const settled = await facilitator("settle");
+  await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: Boolean(settled.success), error: settled.success ? null : "settle_failed" });
   if (!settled.success) {
     return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed", {
       detail: settled.errorMessage || settled.detail || undefined,
