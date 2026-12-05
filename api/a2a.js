@@ -3,54 +3,43 @@
 
 const agentCard = {
   "protocolVersion": "0.3.0",
-  "name": "Sipiteno Agent",
-  "description": "Growth consulting for SaaS founders. Data-driven strategies for organic traffic, conversion optimization, and scaling from 0 to 10K users.",
+  "name": "Sipiteno Sign-or-Stop",
+  "description": "Pre-sign verdict for agents that move money on Base: allow, warn or block a transaction or EIP-712 signature before signing. Paid per call over x402 (USDC on Base).",
   "url": "https://sipiteno.com/api/a2a",
   "preferredTransport": "JSONRPC",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
-    "stateTransitionHistory": false
+    "extensions": [
+      {
+        "uri": "https://github.com/google-agentic-commerce/a2a-x402/blob/main/spec/v0.2",
+        "required": false
+      }
+    ]
   },
   "defaultInputModes": [
-    "text/plain",
     "application/json"
   ],
   "defaultOutputModes": [
-    "text/plain",
     "application/json"
   ],
   "skills": [
     {
-      "id": "growth_audit",
-      "name": "Growth Audit",
-      "description": "Comprehensive growth audit covering SEO, conversion rate, traffic sources, content gaps, and competitive positioning.",
+      "id": "pre_sign_verdict",
+      "name": "Pre-sign verdict (Base)",
+      "description": "POST https://sipiteno.com/api/x402/sign-or-stop with {to,data,value,from} or {typed_data}; get allow|warn|block, advice, reasons, risk_score, flags and simulation. $0.01 USDC on Base per verdict, settled only after a verdict (unknown -> 422, not charged). 20 free per wallet per UTC day via Sign-In-With-X.",
       "tags": [
-        "growth",
-        "audit",
-        "saas",
-        "consulting",
-        "seo"
+        "pre-sign",
+        "approval",
+        "permit2",
+        "drainer",
+        "base",
+        "x402"
       ],
       "examples": [
-        "Audit my SaaS growth",
-        "What's blocking my growth?"
-      ]
-    },
-    {
-      "id": "traffic_strategy",
-      "name": "Traffic Strategy",
-      "description": "Generate a prioritized traffic acquisition strategy based on current channels, budget, and competitive landscape.",
-      "tags": [
-        "traffic",
-        "seo",
-        "strategy",
-        "acquisition"
-      ],
-      "examples": [
-        "How do I get more traffic?",
-        "Create a traffic strategy"
+        "Is it safe to sign this approve() for USDC on Base?",
+        "Check this Permit2 typed-data before I sign it"
       ]
     }
   ]
