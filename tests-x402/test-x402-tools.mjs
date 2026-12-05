@@ -457,7 +457,7 @@ ok(!parsePublicUrl("http://user:pw@example.com/").ok && !parsePublicUrl("https:/
     ok(rr.res.code === 400 && rr.calls.length === 0, `iban ${JSON.stringify(q).slice(0, 40)}: invalid -> 400 before verify`);
   }
   const wk = JSON.parse((await import("node:fs")).readFileSync(new URL("../public/.well-known/x402", import.meta.url), "utf8"));
-  ok(Object.keys(TOOLS).every((k) => wk.resources.includes("https://sipiteno.com/api/x402/" + k)), "well-known/x402 lists every registered tool (" + Object.keys(TOOLS).length + ")");
+  ok(Object.keys(TOOLS).every((k) => wk.resources.map((r) => r.url || r).includes("https://sipiteno.com/api/x402/" + k)), "well-known/x402 lists every registered tool (" + Object.keys(TOOLS).length + ")");
 }
 
 if (LIVE) {
