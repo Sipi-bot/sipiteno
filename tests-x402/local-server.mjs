@@ -8,5 +8,7 @@ http.createServer(async (rq, rs) => {
   const m = u.pathname.match(/^\/api\/x402\/([a-z-]+)$/);
   const query = Object.fromEntries(u.searchParams); if (m) query.tool = m[1];
   const res = { status(c) { rs.statusCode = c; return this; }, setHeader(k, v) { rs.setHeader(k, v); }, json(b) { rs.setHeader("Content-Type", "application/json"); rs.end(JSON.stringify(b)); return this; }, end(b) { rs.end(b); return this; } };
-  await handler({ method: rq.method, headers: rq.headers, query }, res, { lookup: dohLookup });
+  let body;
+  if (rq.method === "POST") { let raw = ""; for await (const ch of rq) { raw += ch; if (raw.length > 300000) break; } try { body = JSON.parse(raw); } catch { body = raw; } }
+  await handler({ method: rq.method, headers: rq.headers, query, body }, res, { lookup: dohLookup });
 }).listen(8402, "127.0.0.1", () => console.log("listening 8402"));
