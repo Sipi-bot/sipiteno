@@ -14,6 +14,7 @@
 
 - [Sign-or-Stop: pre-sign verdict for Base transactions](https://sipiteno.com/api/x402/sign-or-stop) - POST {to,data,value,from} or {typed_data}; returns allow, warn or block with reasons. $0.01 USDC on Base via x402, settled only after a verdict (Base RPC failure or unknown verdict = no charge, HTTP 422/502). Free: 20 verdicts per wallet per UTC day with Sign-In-With-X (SIGN-IN-WITH-X header), global cap 1,000/day.
 - [MCP server](https://sipiteno.com/mcp) - tool `sign_or_stop` (free calls via _meta["x402/sign-in-with-x"]); registry name com.sipiteno/agent-prechecks.
+- Privacy for these APIs: https://sipiteno.com/privacy#x402-apis
 - [OpenAPI](https://sipiteno.com/openapi.json) · [x402 discovery](https://sipiteno.com/.well-known/x402)
 
 ## Current offer: research list

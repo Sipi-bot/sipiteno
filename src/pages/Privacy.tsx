@@ -54,6 +54,62 @@ const Privacy = () => {
               </ul>
             </section>
 
+            <section id="x402-apis">
+              <h2 className="text-2xl font-semibold mb-4">Paid agent APIs (x402 and MCP)</h2>
+              <p className="text-muted-foreground mb-3">
+                This section describes what we store when you call Sipiteno&apos;s paid or free x402 routes, including
+                Sign-or-Stop, the other tools under /api/x402/, /api/x402-store-check, and the same tools when they are
+                invoked through the MCP server at https://sipiteno.com/mcp.
+              </p>
+              <p className="text-muted-foreground mb-3">
+                Controller: Sipiteno Ltd (Cyprus). Contact: sales@sipiteno.com.
+              </p>
+              <p className="text-muted-foreground mb-3">
+                Storage: our own records are kept in Supabase, in the EU (Frankfurt). We do not write IP addresses,
+                user-agent strings, request bodies, or response bodies to this database. Request content (for example a
+                transaction, typed data, or text to screen) is processed in memory to produce the answer and is not
+                stored in the tables below.
+              </p>
+              <h3 className="text-xl font-semibold mb-2 mt-4">Call log</h3>
+              <p className="text-muted-foreground mb-3">
+                For every paid or free API call we record only:
+              </p>
+              <ul className="list-disc pl-6 text-muted-foreground space-y-2">
+                <li>the route (URL path)</li>
+                <li>the timestamp</li>
+                <li>the HTTP status (for example 402, 200, or an error status)</li>
+                <li>a flag that the call was paid, free, unpaid (price shown, not settled), error, or a health check</li>
+                <li>when a payment actually settled: the amount, the network, and the settlement transaction hash</li>
+                <li>a keyed hash (HMAC) of the payer wallet address, never the address itself. We keep this hash so we can measure free-to-paid conversion and attribute refunds. The raw wallet address is not stored in the call log.</li>
+              </ul>
+              <p className="text-muted-foreground mt-3 mb-3">
+                Call-log rows older than 90 days are deleted automatically by a daily job. Health-check pings of key
+                routes are written to the same log with a health flag so they are not counted as customer usage, and
+                they are deleted on the same 90-day schedule.
+              </p>
+              <h3 className="text-xl font-semibold mb-2 mt-4">Sign-or-Stop free-tier counters and usage events</h3>
+              <p className="text-muted-foreground mb-3">
+                For the Sign-or-Stop free allowance we also store a keyed hash of the wallet, the UTC day, and a nonce
+                hash. Separate Sign-or-Stop usage events record time, mode (free or paid), verdict, whether a payment
+                settled, latency, and an error code if any — again with a keyed hash of the wallet, never the raw
+                address. These two records do not yet have automatic deletion.
+              </p>
+              <h3 className="text-xl font-semibold mb-2 mt-4">Hosting and on-chain payments</h3>
+              <p className="text-muted-foreground mb-3">
+                The APIs run on Vercel. Vercel may keep its own platform request logs under Vercel&apos;s retention
+                policy; we do not copy those logs into our database.
+              </p>
+              <p className="text-muted-foreground mb-3">
+                Payments settle on the Base blockchain. The payer address, amount, and transaction hash are public
+                on-chain by design and are outside our control.
+              </p>
+              <p className="text-muted-foreground">
+                GDPR rights described in section 6 (access, rectification, erasure, restriction, portability, objection,
+                and withdrawal of consent) apply to this API data. To exercise them, email sales@sipiteno.com or
+                privacy@sipiteno.com.
+              </p>
+            </section>
+
             <section>
               <h2 className="text-2xl font-semibold mb-4">3. Data Usage</h2>
               <p className="text-muted-foreground mb-3">We use collected information for the following purposes:</p>
@@ -200,7 +256,7 @@ const Privacy = () => {
 
             <section className="bg-muted/30 p-6 rounded-lg">
               <p className="text-sm text-muted-foreground">
-                <strong>Last Updated:</strong> November 2024
+                <strong>Last Updated:</strong> 6 December 2026
               </p>
               <p className="text-sm text-muted-foreground mt-2">
                 By using our website and services, you acknowledge that you have read and understood this Privacy Policy.
