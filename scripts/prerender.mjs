@@ -354,6 +354,9 @@ function buildResearchListBody() {
 // SIP-224 (29 Nov 2026): homepage = Monday Dial Sheet. Static copy mirrors src/pages/DialSheet.tsx.
 const DS_TITLE = "Monday Dial Sheet: 50 HVAC, plumbing or roofing owners with a reason to call | Sipiteno";
 const DS_DESC = "50 owner-run trade businesses in one US metro, each with a public reason to buy, the page that proves it, the license holder's name, a phone number and an opening line. $97 a sheet.";
+// t2997u (5 Dec 2026): homepage <head> meta describes the x402 pre-checks (x402scan/agents read it); page body stays the Dial Sheet.
+const HOME_X402_TITLE = "x402 pre-checks for AI agents: tx, token, sanctions, IBAN | Sipiteno";
+const HOME_X402_DESC = "15 pay-per-call checks an agent runs before it pays or signs: tx guard ($0.01), token safety ($0.02), OFAC name screen ($0.005), IBAN check ($0.003) and more. USDC on Base via x402, no API key. MCP at sipiteno.com/mcp.";
 const DS_FAQS = [
   ["Lists are cheap. Why pay $97?", "Raw rows are cheap. A reason to call isn't. Every row here has a trigger, the page that proves it and an opener written for it."],
   ["Where does the data come from?", "Public pages only: state license registers, the business's own website and public job posts. Phone numbers come from the business's own site or listing."],
@@ -760,8 +763,8 @@ let count = 0;
 const corePages = [
   {
     path: [],
-    title: DS_TITLE,
-    description: DS_DESC,
+    title: HOME_X402_TITLE,
+    description: HOME_X402_DESC,
     canonicalUrl: "https://sipiteno.com/",
     schemas: [orgSchema, webSiteSchema, DS_FAQ_SCHEMA],
     breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }],
