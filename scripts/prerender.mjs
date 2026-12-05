@@ -1024,10 +1024,34 @@ const corePages = [
   {
     path: ['privacy'],
     title: "Privacy Policy | Sipiteno",
-    description: "Privacy policy for Sipiteno Business Development. How we collect, use, and protect your data.",
+    description: "Sipiteno privacy policy, including what the paid x402 and MCP APIs store.",
     canonicalUrl: "https://sipiteno.com/privacy",
     noindex: true,
-    bodyContent: buildSimpleBody('Privacy Policy', 'Privacy policy for Sipiteno Business Development. How we collect, use, and protect your data.'),
+    bodyContent: `<h1>Privacy Policy</h1>
+      <p>Sipiteno is committed to protecting your privacy. This page includes what we store when you call our paid or free agent APIs. The full policy (your GDPR rights, cookies, and contact details) is on this same URL.</p>
+      <section id="x402-apis">
+        <h2>Paid agent APIs (x402 and MCP)</h2>
+        <p>This section describes what we store when you call Sipiteno's paid or free x402 routes, including Sign-or-Stop, the other tools under /api/x402/, /api/x402-store-check, and the same tools when they are invoked through the MCP server at https://sipiteno.com/mcp.</p>
+        <p>Controller: Sipiteno Ltd (Cyprus). Contact: sales@sipiteno.com.</p>
+        <p>Storage: our own records are kept in Supabase, in the EU (Frankfurt). We do not write IP addresses, user-agent strings, request bodies, or response bodies to this database. Request content (for example a transaction, typed data, or text to screen) is processed in memory to produce the answer and is not stored in the tables below.</p>
+        <h3>Call log</h3>
+        <p>For every paid or free API call we record only:</p>
+        <ul>
+          <li>the route (URL path)</li>
+          <li>the timestamp</li>
+          <li>the HTTP status (for example 402, 200, or an error status)</li>
+          <li>a flag that the call was paid, free, unpaid (price shown, not settled), error, or a health check</li>
+          <li>when a payment actually settled: the amount, the network, and the settlement transaction hash</li>
+          <li>a keyed hash (HMAC) of the payer wallet address, never the address itself. We keep this hash so we can measure free-to-paid conversion and attribute refunds. The raw wallet address is not stored in the call log.</li>
+        </ul>
+        <p>Call-log rows older than 90 days are deleted automatically by a daily job. Health-check pings of key routes are written to the same log with a health flag so they are not counted as customer usage, and they are deleted on the same 90-day schedule.</p>
+        <h3>Sign-or-Stop free-tier counters and usage events</h3>
+        <p>For the Sign-or-Stop free allowance we also store a keyed hash of the wallet, the UTC day, and a nonce hash. Separate Sign-or-Stop usage events record time, mode (free or paid), verdict, whether a payment settled, latency, and an error code if any — again with a keyed hash of the wallet, never the raw address. These two records do not yet have automatic deletion.</p>
+        <h3>Hosting and on-chain payments</h3>
+        <p>The APIs run on Vercel. Vercel may keep its own platform request logs under Vercel's retention policy; we do not copy those logs into our database.</p>
+        <p>Payments settle on the Base blockchain. The payer address, amount, and transaction hash are public on-chain by design and are outside our control.</p>
+        <p>GDPR rights of access, rectification, erasure, restriction, portability, objection, and withdrawal of consent apply to this API data. To exercise them, email sales@sipiteno.com or privacy@sipiteno.com. Last updated: 6 December 2026.</p>
+      </section>`,
   },
 ];
 
