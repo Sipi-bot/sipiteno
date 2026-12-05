@@ -945,7 +945,10 @@
       "maxDuration": 30
     },
     "api/mcp-x402.mjs": {
-      "maxDuration": 30
+      "maxDuration": 30,
+      "regions": [
+        "fra1"
+      ]
     }
   }
 }
