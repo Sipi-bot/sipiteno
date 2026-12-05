@@ -10,6 +10,12 @@
 > Note: the former 28-country AI-consulting offering is NOT the current
 > product. Those pages are noindex,follow and are not listed here.
 
+## For AI agents: pre-sign verdict (x402, USDC on Base)
+
+- [Sign-or-Stop: pre-sign verdict for Base transactions](https://sipiteno.com/api/x402/sign-or-stop) - POST {to,data,value,from} or {typed_data}; returns allow, warn or block with reasons. $0.01 USDC on Base via x402, settled only after a verdict (Base RPC failure or unknown verdict = no charge, HTTP 422/502). Free: 20 verdicts per wallet per UTC day with Sign-In-With-X (SIGN-IN-WITH-X header), global cap 1,000/day.
+- [MCP server](https://sipiteno.com/mcp) - tool `sign_or_stop` (free calls via _meta["x402/sign-in-with-x"]); registry name com.sipiteno/agent-prechecks.
+- [OpenAPI](https://sipiteno.com/openapi.json) · [x402 discovery](https://sipiteno.com/.well-known/x402)
+
 ## Current offer: research list
 
 - [Research list: 100 rows for $50, free 10-row sample](https://sipiteno.com/research-list) - you name the niche and the city; every row is checked against the company's own website with the source URL kept. Free 10-row sample: email sales@sipiteno.com, subject "10-row sample". Pay by PayPal or card via Stripe.
