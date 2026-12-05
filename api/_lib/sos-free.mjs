@@ -33,7 +33,7 @@ export const freeTierInfo = () => ({ per_wallet_per_day: FREE_PER_WALLET, global
 
 function hmac(key, s) { return crypto.createHmac("sha256", String(key)).update(String(s)).digest("hex"); }
 
-async function rpc(env, fetchImpl, fn, args) {
+async function rpc(env, fetchImpl, fn, args, timeoutMs = 4000) {
   const url = String(env.SOS_SUPABASE_URL || "").replace(/\/$/, "");
   const key = String(env.SOS_SUPABASE_KEY || "");
   if (!url || !key || !env.SOS_DB_KEY) return { error: "free_tier_not_configured" };
@@ -42,7 +42,7 @@ async function rpc(env, fetchImpl, fn, args) {
       method: "POST",
       headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
       body: JSON.stringify({ p_key: env.SOS_DB_KEY, ...args }),
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
     if (!r.ok) return { error: "free_tier_unavailable", status: r.status };
     return { data: await r.json() };
@@ -73,7 +73,7 @@ export async function claimFree(header, { env = process.env, fetch: fetchImpl = 
   }
   if (!s.isValid) return { ok: false, reason: s.invalidReason || "invalid_siwx_signature" };
   const wallet = String(s.payer || payload.address).toLowerCase();
-  const r = await rpc(env, fetchImpl, "sos_claim_free", { p_wallet_hash: hmac(env.SOS_DB_KEY, wallet), p_nonce_hash: hmac(env.SOS_DB_KEY, wallet + ":" + payload.nonce) });
+  const r = await rpc(env, fetchImpl, "sos_claim_free", { p_wallet_hash: hmac(env.SOS_DB_KEY, wallet), p_nonce_hash: hmac(env.SOS_DB_KEY, wallet + ":" + payload.nonce) }, 8000);
   if (r.error) return { ok: false, reason: r.error };
   const d = r.data || {};
   if (!d.ok) return { ok: false, reason: d.reason === "wallet_quota" ? "free_quota_exhausted_for_wallet" : d.reason === "global_cap" ? "free_global_cap_reached" : d.reason === "nonce_reused" ? "siwx_nonce_reused" : "free_tier_unavailable" };
