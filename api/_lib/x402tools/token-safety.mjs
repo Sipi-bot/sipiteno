@@ -51,7 +51,7 @@ async function batchOnce(fetchImpl, url, calls) {
   return out;
 }
 // Public RPCs rate-limit per call inside a batch (mainnet.base.org: 25/s). Retry only the failed items on the next RPC / after a pause.
-async function batch(fetchImpl, calls, rpcs = RPCS) {
+export async function batch(fetchImpl, calls, rpcs = RPCS) {
   let out = null, last;
   for (let round = 0; round < 3; round++) {
     const idx = out ? out.map((v, i) => (v && typeof v === "object" && v.error ? i : -1)).filter((i) => i >= 0) : calls.map((_, i) => i);

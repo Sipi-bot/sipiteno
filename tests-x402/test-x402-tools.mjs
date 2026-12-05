@@ -14,6 +14,9 @@ import { extract, robotsAllows, botWall } from "../api/_lib/x402tools/page-read.
 import { assess, scanSelectors, decodeString, cloneTarget } from "../api/_lib/x402tools/token-safety.mjs";
 import { dohLookup } from "./doh-lookup.mjs";
 import { score as trustScore, sanctionsCheck, registrableDomain, PRICE_BENCHMARK } from "../api/_lib/x402tools/endpoint-trust.mjs";
+import { parseCsv, nameScore, tokens as ssTokens, jaroWinkler, normName, loadLists, _setCache as ssSetCache } from "../api/_lib/x402tools/sanctions-screen.mjs";
+import { decodeCall, verdictOf, fmtUnits, parseBig } from "../api/_lib/x402tools/tx-guard.mjs";
+import { checkIban, checkBic, mod97 } from "../api/_lib/x402tools/iban-check.mjs";
 import Ajv2020 from "ajv/dist/2020.js";
 
 const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
@@ -297,6 +300,166 @@ ok(!parsePublicUrl("http://user:pw@example.com/").ok && !parsePublicUrl("https:/
   ok(r.res.code === 200 && r.res.body.bazaar.checked === false && r.res.body.payapi.checked === false && r.res.body.domain.checked === false, "trust-check: side-source outages -> still answers, marked unchecked");
 }
 
+// ---------- batch 3: sanctions-screen, tx-guard, iban-check (5 Dec 2026) ----------
+{
+  // ===== sanctions-screen =====
+  const SDN = `36,"AEROCARIBBEAN AIRLINES",-0- ,"CUBA",-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- \r\n306,"BANCO NACIONAL DE CUBA",-0- ,"CUBA",-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,"a.k.a. 'BNC'."\r\n9271,"BOUT, Viktor Anatolijevitch","individual","DRCONGO",-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,"DOB 13 Jan 1967; alt. DOB 13 Jan 1970; POB Dushanbe, Tajikistan."\r\n` + Array.from({ length: 1200 }, (_, i) => `${100000 + i},"FILLER ENTITY ${i} TRADING LLC",-0- ,"SDGT",-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- `).join("\r\n") + "\r\n";
+  const ALT = `306,220,"aka","NATIONAL BANK OF CUBA",-0- \r\n9271,5001,"aka","BUTT, Victor",-0- \r\n9271,5002,"aka","BOUT, Victor",-0- \r\n`;
+  const ADD = `9271,700,-0- ,"Moscow","Russia",-0- \r\n306,701,-0- ,"Havana","Cuba",-0- \r\n`;
+  const CPRIM = `27000,"ACME SECTORAL BANK PJSC",-0- ,"UKRAINE-EO13662",-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- ,-0- \r\n`;
+  const ofacUp = (fail = new Set()) => async (u) => {
+    const f = u.split("/").pop();
+    if (fail.has(f) || fail.has("*")) throw new Error("ECONNRESET");
+    const body = { "SDN.CSV": SDN, "ALT.CSV": ALT, "ADD.CSV": ADD, "CONS_PRIM.CSV": CPRIM, "CONS_ALT.CSV": "", "CONS_ADD.CSV": "" }[f];
+    return new Response(body ?? "nf", { status: body === undefined ? 404 : 200, headers: { "Last-Modified": "Wed, 02 Dec 2026 14:33:12 GMT" } });
+  };
+  const rows = parseCsv(`1,"A, ""B""",-0- \r\n2,"C",x\n`);
+  ok(rows.length === 2 && rows[0][1] === 'A, "B"' && rows[0][2] === "" && rows[1][2] === "x", "sanctions: CSV parser (quotes, -0-, CRLF/LF)");
+  ok(nameScore(ssTokens("Viktor Bout"), ssTokens("BOUT, Viktor")) === 1 && nameScore(ssTokens("John Smith"), ssTokens("BOUT, Viktor")) < 0.6, "sanctions: name score order-insensitive, unrelated low");
+  ok(Math.abs(jaroWinkler("martha", "marhta") - 0.961) < 0.001, "sanctions: Jaro-Winkler reference value (martha/marhta = 0.961)");
+  ok(normName("Ğüñther-Müller, José") === "gunther muller jose", "sanctions: diacritics + punctuation normalised");
+  ssSetCache(null);
+  let r = await call("sanctions-screen", { name: "Viktor Bout" }, { headers: { "payment-signature": sig }, upstream: ofacUp() });
+  ok(r.res.code === 200 && r.res.body.verdict === "potential_match" && r.res.body.hits[0].uid === 9271 && r.calls.includes("settle"), "sanctions paid: Viktor Bout -> potential_match uid 9271, settled (" + r.res.body.top_score + ")");
+  ok(r.res.body.hits[0].countries.includes("Russia") && r.res.body.hits[0].birth_years.includes(1967) && r.res.body.lists.last_modified === "2026-12-02T14:33:12.000Z" && r.res.body.lists.cache === "refreshed", "sanctions: hit carries country, birth year, list date");
+  const upstreamCalls = r.calls.filter((c) => c === "upstream").length;
+  r = await call("sanctions-screen", { name: "National Bank of Cuba", type: "entity" }, { headers: { "payment-signature": sig }, upstream: ofacUp() });
+  ok(r.res.body.verdict === "potential_match" && r.res.body.hits[0].matched_name === "NATIONAL BANK OF CUBA" && r.res.body.hits[0].matched_name_kind === "aka" && !r.calls.includes("upstream") && r.res.body.lists.cache === "fresh", `sanctions: alias match, served from cache (first load fetched ${upstreamCalls} files)`);
+  r = await call("sanctions-screen", { name: "Sipiteno Ltd" }, { headers: { "payment-signature": sig }, upstream: ofacUp() });
+  ok(r.res.code === 200 && r.res.body.verdict === "no_match" && r.res.body.hits.length === 0 && r.calls.includes("settle"), "sanctions: clean name -> no_match (an answer, settled)");
+  r = await call("sanctions-screen", { name: "Viktor Bout", birth_year: "1985" }, { headers: { "payment-signature": sig }, upstream: ofacUp() });
+  ok(r.res.body.hits.length === 0 || r.res.body.hits[0].notes.includes("birth_year_differs"), "sanctions: different birth year lowers the score");
+  r = await call("sanctions-screen", { name: "Acme Sectoral Bank" }, { headers: { "payment-signature": sig }, upstream: ofacUp() });
+  ok(r.res.body.hits[0] && r.res.body.hits[0].list === "OFAC Consolidated (non-SDN)", "sanctions: Consolidated (non-SDN) list included");
+  r = await call("sanctions-screen", { name: "Viktor Bout", type: "vessel" }, { headers: { "payment-signature": sig }, upstream: ofacUp() });
+  ok(r.res.body.verdict === "no_match", "sanctions: type filter (vessel) excludes individuals");
+  ssSetCache(null);
+  r = await call("sanctions-screen", { name: "Viktor Bout" }, { headers: { "payment-signature": sig }, upstream: ofacUp(new Set(["*"])) });
+  ok(r.res.code === 502 && !r.calls.includes("settle") && r.res.body.charged === false, "sanctions: OFAC down, no cache -> 502, NOT settled");
+  r = await call("sanctions-screen", { name: "Viktor Bout" }, { headers: { "payment-signature": sig }, upstream: async () => new Response("<html>maintenance</html>") });
+  ok(r.res.code === 502 && !r.calls.includes("settle"), "sanctions: OFAC returns junk (SDN too short) -> 502, NOT settled");
+  ssSetCache(null);
+  const fakeFetch = async (u) => ofacUp()(String(u));
+  const L1 = await loadLists(fakeFetch, Date.now());
+  const L2 = await loadLists(async () => { throw new Error("down"); }, Date.now() + 7 * 3600e3);
+  const L3 = await loadLists(async () => { throw new Error("down"); }, Date.now() + 80 * 3600e3).catch((e) => "threw");
+  ok(L1.cache === "refreshed" && L2.cache === "stale" && L2.staleReason === "down" && L3 === "threw", "sanctions: refresh after 6 h, stale cache up to 72 h on outage, then fail");
+  ssSetCache(null);
+  r = await call("sanctions-screen", { name: "Viktor Bout" }, { headers: { "payment-signature": sig }, upstream: ofacUp(new Set(["ADD.CSV", "CONS_ADD.CSV"])) });
+  ok(r.res.code === 200 && r.res.body.verdict === "potential_match", "sanctions: address files down -> still answers");
+  for (const q of [{ name: "" }, { name: "x" }, { name: "a".repeat(121) }, { name: "Bout", type: "robot" }, { name: "Bout", birth_year: "67" }, { name: "Bout", min_score: "0.5" }, { name: "!!" }]) {
+    const rr = await call("sanctions-screen", q, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+    ok(rr.res.code === 400 && rr.calls.length === 0, `sanctions ${JSON.stringify(q).slice(0, 40)}: invalid -> 400 before verify`);
+  }
+
+  // ===== tx-guard =====
+  const USDC_B = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
+  const EOA = "0x1111111111111111111111111111111111111111";
+  const UNVERIFIED = "0x2222222222222222222222222222222222222222";
+  const PERMIT2_A = "0x000000000022d473030f116ddee9f6b43ac78ba3";
+  const OFAC_A = "0x0330070fd38ec3bb94f58fa55d40368271e9e54a";
+  const NFT = "0x3333333333333333333333333333333333333333";
+  const ME = "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85";
+  const MAXW = "f".repeat(64);
+  const enc = (sel, ...ws) => "0x" + sel + ws.map((w) => (typeof w === "bigint" ? w.toString(16).padStart(64, "0") : w.replace(/^0x/, "").toLowerCase().padStart(64, "0"))).join("");
+  const str32 = (s) => "0x" + (32n).toString(16).padStart(64, "0") + BigInt(s.length).toString(16).padStart(64, "0") + Buffer.from(s).toString("hex").padEnd(64, "0");
+  const rpcUp = ({ codes = {}, simError = null, down = false, seen = [] } = {}) => async (u, o = {}) => {
+    seen.push(String(u));
+    if (String(u).includes("sourcify.dev/server")) return new Response("{}", { status: 404 });
+    if (String(u).includes("4byte.sourcify.dev")) return new Response(JSON.stringify({ result: { function: { "0xdeadbeef": [{ name: "claimRewards(address)" }] } } }));
+    if (down) throw new Error("ECONNREFUSED");
+    const reqs = JSON.parse(o.body);
+    return new Response(JSON.stringify(reqs.map((q) => {
+      const [p0] = q.params || [];
+      if (q.method === "eth_chainId") return { id: q.id, result: "0x2105" };
+      if (q.method === "eth_getCode") { const c = codes[String(p0).toLowerCase()]; return { id: q.id, result: c ?? "0x" }; }
+      if (q.method === "eth_estimateGas") return simError ? { id: q.id, error: { code: 3, message: simError } } : { id: q.id, result: "0xd6d8" };
+      if (q.method === "eth_call") {
+        const d = p0.data.slice(0, 10);
+        if (d === "0x95d89b41") return { id: q.id, result: str32("USDC") };
+        if (d === "0x313ce567") return { id: q.id, result: "0x" + (6n).toString(16).padStart(64, "0") };
+        if (d === "0xdd62ed3e") return { id: q.id, result: "0x" + (0n).toString(16).padStart(64, "0") };
+        return simError ? { id: q.id, error: { code: 3, message: simError } } : { id: q.id, result: "0x" + "0".repeat(63) + "1" };
+      }
+      return { id: q.id, error: { code: -32601, message: "nope" } };
+    })));
+  };
+  const C = { [USDC_B]: "0x6080aa", [PERMIT2_A]: "0x6080bb", [UNVERIFIED]: "0x6080cc", [NFT]: "0x6080dd", [OFAC_A]: "0x6080ee" };
+  // unit
+  const dApprove = decodeCall(USDC_B, enc("095ea7b3", EOA, MAXW));
+  ok(dApprove.fn === "approve" && dApprove.spender === EOA && dApprove.amount === (1n << 256n) - 1n, "tx-guard: decode approve(spender, max)");
+  const inner = enc("095ea7b3", PERMIT2_A, 5000000n).slice(2);
+  const mc = "0xac9650d8" + (32n).toString(16).padStart(64, "0") + (1n).toString(16).padStart(64, "0") + (32n).toString(16).padStart(64, "0") + BigInt(inner.length / 2).toString(16).padStart(64, "0") + inner.padEnd(Math.ceil(inner.length / 64) * 64, "0");
+  const dMc = decodeCall(USDC_B, mc);
+  ok(dMc.fn === "multicall" && dMc.inner.length === 1 && dMc.inner[0].fn === "approve" && dMc.inner[0].amount === 5000000n, "tx-guard: decode multicall(bytes[]) inner approve");
+  ok(decodeCall(USDC_B, "0x").fn === "native_transfer" && decodeCall(USDC_B, "0xdeadbeef").fn === "unknown", "tx-guard: native transfer + unknown selector");
+  ok(verdictOf([{ severity: "critical" }]).verdict === "block" && verdictOf([{ severity: "high" }]).verdict === "warn" && verdictOf([{ severity: "low" }, { severity: "info" }]).verdict === "allow", "tx-guard: verdict thresholds");
+  ok(fmtUnits(1234567n, 6) === "1.234567" && fmtUnits(5000000n, 6) === "5" && parseBig("0x10") === 16n && parseBig("abc") === null, "tx-guard: units + bigint parsing");
+  // paid flows
+  r = await call("tx-guard", { to: USDC_B, data: enc("095ea7b3", EOA, MAXW), from: ME }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C }) });
+  let ids3 = (r.res.body.flags || []).map((x) => x.id);
+  ok(r.res.code === 200 && r.res.body.verdict === "block" && ids3.includes("approval_to_eoa") && ids3.includes("unlimited_approval") && r.calls.includes("settle"), "tx-guard paid: unlimited USDC approve to a wallet -> block, settled (" + ids3.join(",") + ")");
+  ok(r.res.body.action.token.symbol === "USDC" && r.res.body.action.amount.unlimited === true && r.res.body.current_allowance === "0" && r.res.body.simulation.success === true && /UNLIMITED USDC/.test(r.res.body.summary), "tx-guard: token meta, allowance, simulation, summary");
+  r = await call("tx-guard", { to: USDC_B, data: enc("095ea7b3", PERMIT2_A, 5000000n), from: ME }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C }) });
+  ok(r.res.body.verdict === "allow" && r.res.body.action.amount.formatted === "5" && r.res.body.action.spender.known_as === "Uniswap Permit2", "tx-guard: exact 5 USDC approve to Permit2 -> allow");
+  r = await call("tx-guard", { to: NFT, data: enc("a22cb465", UNVERIFIED, 1n) }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C }) });
+  ids3 = r.res.body.flags.map((x) => x.id);
+  ok(r.res.body.verdict === "warn" && ids3.includes("approval_for_all") && ids3.includes("spender_unverified_contract"), "tx-guard: setApprovalForAll to unverified contract -> warn (" + ids3.join(",") + ")");
+  r = await call("tx-guard", { to: USDC_B, data: enc("a9059cbb", OFAC_A, 1000000n) }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C }) });
+  ok(r.res.body.verdict === "block" && r.res.body.flags.some((x) => x.id === "sanctioned_address"), "tx-guard: transfer to OFAC-listed address -> block");
+  r = await call("tx-guard", { to: USDC_B, data: mc }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C }) });
+  ok(r.res.code === 200 && r.res.body.action.inner.length === 1 && r.res.body.flags.some((x) => x.id === "batched_call"), "tx-guard: multicall decoded in response");
+  r = await call("tx-guard", { to: EOA, value: "1000000000000000" }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C }) });
+  ok(r.res.body.verdict === "allow" && /send 0.001 ETH/.test(r.res.body.summary), "tx-guard: plain ETH transfer -> allow");
+  r = await call("tx-guard", { to: USDC_B, data: enc("a9059cbb", EOA, 10n ** 12n), from: ME }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C, simError: "execution reverted: ERC20: transfer amount exceeds balance" }) });
+  ok(r.res.code === 200 && r.res.body.simulation.success === false && /exceeds balance/.test(r.res.body.simulation.revert_reason) && r.res.body.flags.some((x) => x.id === "simulation_reverts"), "tx-guard: reverting simulation flagged with reason");
+  r = await call("tx-guard", { to: UNVERIFIED, data: "0xdeadbeef" }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C }) });
+  ok(r.res.body.flags.some((x) => x.id === "unknown_function" && /claimRewards/.test(x.detail)), "tx-guard: unknown selector named via 4byte (optional lookup)");
+  r = await call("tx-guard", { to: USDC_B, data: enc("095ea7b3", EOA, MAXW) }, { headers: { "payment-signature": sig }, upstream: rpcUp({ down: true }) });
+  ok(r.res.code === 502 && !r.calls.includes("settle") && r.res.body.charged === false, "tx-guard: Base RPC down -> 502, NOT settled");
+  const seenUrls = [];
+  r = await call("tx-guard", { to: USDC_B, data: enc("095ea7b3", PERMIT2_A, 1n) }, { headers: { "payment-signature": sig }, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, BASE_RPC_URL: "https://private-rpc.example/key" }, upstream: rpcUp({ codes: C, seen: seenUrls }) });
+  ok(r.res.code === 200 && seenUrls[0] === "https://private-rpc.example/key", "tx-guard: BASE_RPC_URL env is used first (env now passed to tools)");
+  // typed data
+  const permitSingle = { domain: { name: "Permit2", chainId: 8453, verifyingContract: PERMIT2_A }, primaryType: "PermitSingle", types: {}, message: { details: { token: USDC_B, amount: "1461501637330902918203684832716283019655932542975", expiration: "281474976710655", nonce: "0" }, spender: EOA, sigDeadline: "1800000000" } };
+  r = await call("tx-guard", { typed_data: permitSingle }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C }) });
+  ids3 = r.res.body.flags.map((x) => x.id);
+  ok(r.res.code === 200 && r.res.body.kind === "signature" && r.res.body.verdict === "block" && ids3.includes("approval_to_eoa") && ids3.includes("unlimited_approval") && !r.res.body.simulation, "tx-guard: Permit2 PermitSingle unlimited to a wallet -> block (" + ids3.join(",") + ")");
+  const seaport = { domain: { name: "Seaport", chainId: "8453", verifyingContract: "0x0000000000000068F116a894984e2DB1123eB395" }, primaryType: "OrderComponents", types: {}, message: { offerer: ME, offer: [{ itemType: 2, token: NFT, identifierOrCriteria: "1" }], consideration: [{ itemType: 0, recipient: EOA, startAmount: "1" }], endTime: "1900000000" } };
+  r = await call("tx-guard", { typed_data: JSON.stringify(seaport) }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C }) });
+  ok(r.res.body.verdict === "block" && r.res.body.flags.some((x) => x.id === "listing_pays_you_nothing"), "tx-guard: Seaport order paying the signer nothing -> block (typed_data as string)");
+  const permitOtherChain = { domain: { name: "USD Coin", version: "2", chainId: 1, verifyingContract: USDC_B }, primaryType: "Permit", types: {}, message: { owner: ME, spender: PERMIT2_A, value: "1000000", nonce: 0, deadline: "1800000000" } };
+  r = await call("tx-guard", { typed_data: permitOtherChain }, { headers: { "payment-signature": sig }, upstream: rpcUp({ codes: C }) });
+  ok(r.res.body.flags.some((x) => x.id === "chain_not_base") && r.res.body.verdict !== "block", "tx-guard: EIP-2612 permit on chainId 1 -> chain_not_base flag");
+  for (const q of [{ to: "0x123" }, { to: USDC_B, data: "0x095ea7b" }, { to: USDC_B, data: "0x12" }, { to: USDC_B, value: "-1" }, { to: USDC_B, from: "me" }, { typed_data: { domain: {} } }, { typed_data: "{not json" }, {}]) {
+    const rr = await call("tx-guard", q, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+    ok(rr.res.code === 400 && rr.calls.length === 0, `tx-guard ${JSON.stringify(q).slice(0, 50)}: invalid -> 400 before verify`);
+  }
+
+  // ===== iban-check =====
+  for (const e of ["DE89370400440532013000", "GB29NWBK60161331926819", "FR1420041010050500013M02606", "NL91ABNA0417164300", "CY17002001280000001200527600", "GR1601101250000000012300695", "NO9386011117947", "MT84MALT011000012345MTLCAST001S", "LC55HEMM000100010012001200023015", "RU0304452522540817810538091310419"]) ok(checkIban(e).valid, "iban: registry example " + e + " valid");
+  ok(checkIban("DE89370400440532013001").problems.includes("check_digits_wrong"), "iban: one digit changed -> check_digits_wrong");
+  ok(checkIban("DE8937040044053201300").problems.includes("too_short_for_country"), "iban: length checked per country");
+  ok(checkIban("US12345678901234").problems.includes("country_does_not_use_iban"), "iban: US -> country_does_not_use_iban");
+  ok(checkIban("de89 3704 0044 0532 0130 00").bank_code === "37040044" && checkIban("IT60X0542811101000000123456").bank_code === "05428" && checkIban("GB29NWBK60161331926819").sepa === true && checkIban("AE070331234567890123456").sepa === false, "iban: bank code (DE BLZ, IT ABI after CIN), SEPA flag");
+  ok(mod97("3214282912345698765432161182") === 1, "iban: mod-97 reference");
+  ok(checkBic("NWBKGB2L").valid && checkBic("COBADEFFXXX").branch === "XXX" && !checkBic("NWBK GB").valid && checkBic("ABCDZZ2L").problems.includes("unknown_country") && checkBic("NWBKGB20").test_bic === true, "iban: BIC format, branch, unknown country, test BIC");
+  r = await call("iban-check", { iban: "GB29 NWBK 6016 1331 9268 19", bic: "NWBKGB2L" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no upstream expected"); } });
+  ok(r.res.code === 200 && r.res.body.valid === true && r.res.body.consistency.bank_code_match === true && !r.calls.includes("upstream") && r.calls.includes("settle"), "iban paid: GB IBAN + matching BIC -> valid, no upstream, settled");
+  r = await call("iban-check", { iban: "GB29NWBK60161331926819", bic: "BARCGB22" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.body.valid === false && r.res.body.iban.valid === true && r.res.body.consistency.bank_code_match === false, "iban: BIC of another bank -> valid=false (bank_code_match false)");
+  r = await call("iban-check", { iban: "DE89370400440532013000", bic: "BNPAFRPP" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.body.valid === false && r.res.body.consistency.country_match === false, "iban: DE IBAN with FR BIC -> country mismatch");
+  r = await call("iban-check", { iban: "FR1420041010050500013M02606", bic: "BNPAGPGP" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.body.consistency.country_match === true, "iban: FR IBAN with Guadeloupe BIC -> territory accepted");
+  for (const q of [{ iban: "" }, { iban: "DE8" }, { iban: "DE89$$" }, { iban: "DE89370400440532013000", bic: "x".repeat(20) }]) {
+    const rr = await call("iban-check", q, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+    ok(rr.res.code === 400 && rr.calls.length === 0, `iban ${JSON.stringify(q).slice(0, 40)}: invalid -> 400 before verify`);
+  }
+  const wk = JSON.parse((await import("node:fs")).readFileSync(new URL("../public/.well-known/x402", import.meta.url), "utf8"));
+  ok(Object.keys(TOOLS).every((k) => wk.resources.includes("https://sipiteno.com/api/x402/" + k)), "well-known/x402 lists every registered tool (" + Object.keys(TOOLS).length + ")");
+}
+
 if (LIVE) {
   const liveUp = (u, o) => realFetch(u, o);
   let r = await call("package-guard", { ecosystem: "npm", name: "unused-imports" }, { headers: { "payment-signature": sig }, upstream: liveUp });
@@ -335,6 +498,26 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.token.symbol === "USDC" && r.res.body.liquidity.pools.length > 0, "LIVE token-safety USDC -> " + r.res.body.verdict);
   r = await call("token-safety", { address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" }, { headers: { "payment-signature": sig }, upstream: liveUp });
   ok(r.res.code === 200 && r.res.body.verdict === "avoid", "LIVE token-safety EOA -> avoid");
+  // batch 3 live
+  ssSetCache(null);
+  r = await call("sanctions-screen", { name: "Viktor Bout", type: "individual" }, { headers: { "payment-signature": sig }, upstream: liveUp });
+  ok(r.res.code === 200 && r.res.body.verdict === "potential_match" && r.res.body.lists.sdn_entries > 10000 && r.calls.includes("settle"), "LIVE sanctions-screen Viktor Bout -> " + r.res.body.verdict + " " + r.res.body.top_score + " (SDN " + r.res.body.lists.sdn_entries + ", cons " + r.res.body.lists.consolidated_entries + ", list " + r.res.body.lists.last_modified + ")");
+  r = await call("sanctions-screen", { name: "Banco Nacional de Cuba" }, { headers: { "payment-signature": sig }, upstream: liveUp });
+  ok(r.res.body.verdict === "potential_match" && r.res.body.lists.cache === "fresh" && !r.calls.includes("upstream"), "LIVE sanctions-screen Banco Nacional de Cuba -> match from cache");
+  r = await call("sanctions-screen", { name: "Sipiteno Ltd", type: "entity" }, { headers: { "payment-signature": sig }, upstream: liveUp });
+  ok(r.res.body.verdict === "no_match", "LIVE sanctions-screen Sipiteno Ltd -> no_match (" + r.res.body.hits_total + " review hits)");
+  const enc2 = (sel, ...ws) => "0x" + sel + ws.map((w) => (typeof w === "bigint" ? w.toString(16).padStart(64, "0") : w.replace(/^0x/, "").toLowerCase().padStart(64, "0"))).join("");
+  const USDCL = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+  r = await call("tx-guard", { to: USDCL, data: enc2("095ea7b3", "0x1111111111111111111111111111111111111111", "f".repeat(64)), from: PAYTO }, { headers: { "payment-signature": sig }, upstream: liveUp });
+  ok(r.res.code === 200 && r.res.body.verdict === "block" && r.res.body.action.token.symbol === "USDC" && r.calls.includes("settle"), "LIVE tx-guard unlimited USDC approve to 0x1111… -> block (" + r.res.body.flags.map((x) => x.id).join(",") + ")");
+  r = await call("tx-guard", { to: USDCL, data: enc2("095ea7b3", "0x000000000022D473030F116dDEE9F6B43aC78BA3", 5000000n), from: PAYTO }, { headers: { "payment-signature": sig }, upstream: liveUp });
+  ok(r.res.code === 200 && r.res.body.verdict === "allow" && r.res.body.simulation.success === true, "LIVE tx-guard 5 USDC approve to Permit2 -> allow, simulation ok");
+  r = await call("tx-guard", { to: USDCL, data: enc2("a9059cbb", "0x1111111111111111111111111111111111111111", 10n ** 15n), from: "0x1111111111111111111111111111111111111112" }, { headers: { "payment-signature": sig }, upstream: liveUp });
+  ok(r.res.code === 200 && r.res.body.simulation.success === false, "LIVE tx-guard transfer exceeding balance -> simulation reverts: " + (r.res.body.simulation.revert_reason || ""));
+  r = await call("tx-guard", { typed_data: { domain: { name: "Permit2", chainId: 8453, verifyingContract: "0x000000000022D473030F116dDEE9F6B43aC78BA3" }, primaryType: "PermitSingle", types: {}, message: { details: { token: USDCL, amount: "1461501637330902918203684832716283019655932542975", expiration: "281474976710655", nonce: "0" }, spender: "0x1111111111111111111111111111111111111111", sigDeadline: "1800000000" } } }, { headers: { "payment-signature": sig }, upstream: liveUp });
+  ok(r.res.code === 200 && r.res.body.verdict === "block", "LIVE tx-guard Permit2 signature unlimited to a wallet -> block");
+  r = await call("tx-guard", { to: "0x0000000000000068F116a894984e2DB1123eB395", data: "0xdeadbeef" }, { headers: { "payment-signature": sig }, upstream: liveUp });
+  ok(r.res.code === 200 && r.res.body.flags.some((x) => x.id === "unknown_function"), "LIVE tx-guard unknown selector on Seaport -> " + r.res.body.verdict);
 }
 
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);

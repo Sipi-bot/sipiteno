@@ -44,7 +44,7 @@ export function cdpJwt(keyId, keySecret, method, host, path) {
 export function bazaarFor(tool) {
   const props = {};
   for (const [name, p] of Object.entries(tool.params)) {
-    const s = { type: "string", description: p.description };
+    const s = { type: p.type || "string", description: p.description };
     if (p.pattern) s.pattern = p.pattern;
     if (p.enum) s.enum = p.enum;
     props[name] = s;
@@ -195,7 +195,7 @@ export async function servePaid(tool, req, res, deps = {}) {
 
   let out;
   try {
-    out = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup });
+    out = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env });
   } catch (e) {
     out = { ok: false, status: 502, error: tool.slug + "_unavailable", details: String((e && e.message) || e).slice(0, 200) };
   }

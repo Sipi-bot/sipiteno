@@ -12,6 +12,9 @@ import { tokenSafetyTool } from "../_lib/x402tools/token-safety.mjs";
 import { vatCheckTool } from "../_lib/x402tools/vat-check.mjs";
 import { fxRateTool } from "../_lib/x402tools/fx-rate.mjs";
 import { endpointTrustTool } from "../_lib/x402tools/endpoint-trust.mjs";
+import { sanctionsScreenTool } from "../_lib/x402tools/sanctions-screen.mjs";
+import { txGuardTool } from "../_lib/x402tools/tx-guard.mjs";
+import { ibanCheckTool } from "../_lib/x402tools/iban-check.mjs";
 
 export const TOOLS = {
   preflight: preflightTool,
@@ -25,6 +28,9 @@ export const TOOLS = {
   "vat-check": vatCheckTool,
   "fx-rate": fxRateTool,
   "trust-check": endpointTrustTool,
+  "sanctions-screen": sanctionsScreenTool,
+  "tx-guard": txGuardTool,
+  "iban-check": ibanCheckTool,
 };
 
 export default async function handler(req, res, deps = {}) {
