@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.sipiteno/agent-prechecks",
+  "title": "Sipiteno agent pre-checks (x402)",
+  "description": "Pay-per-call pre-checks for agents: x402 preflight, tx guard, token safety, OFAC, IBAN. USDC/Base.",
+  "version": "1.0.0",
+  "websiteUrl": "https://sipiteno.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sipiteno.com/mcp"
+    }
+  ]
+}

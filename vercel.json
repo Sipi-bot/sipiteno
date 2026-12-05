@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/mcp",
+      "destination": "/api/mcp-x402"
+    },
+    {
       "source": "/api/store-check",
       "destination": "https://store-check.fly.dev/api/check"
     },
@@ -272,6 +276,19 @@
     }
   ],
   "headers": [
+    {
+      "source": "/.well-known/mcp/server-card.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
     {
       "source": "/thanks",
       "headers": [
@@ -925,6 +942,9 @@
   ],
   "functions": {
     "api/x402/[tool].mjs": {
+      "maxDuration": 30
+    },
+    "api/mcp-x402.mjs": {
       "maxDuration": 30
     }
   }
