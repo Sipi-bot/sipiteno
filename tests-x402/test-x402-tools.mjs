@@ -17,7 +17,10 @@ import { score as trustScore, sanctionsCheck, registrableDomain, PRICE_BENCHMARK
 import { parseCsv, nameScore, tokens as ssTokens, jaroWinkler, normName, loadLists, _setCache as ssSetCache } from "../api/_lib/x402tools/sanctions-screen.mjs";
 import { decodeCall, verdictOf, fmtUnits, parseBig } from "../api/_lib/x402tools/tx-guard.mjs";
 import { checkIban, checkBic, mod97 } from "../api/_lib/x402tools/iban-check.mjs";
-import Ajv2020 from "ajv/dist/2020.js";
+import { createRequire } from "node:module";
+const _req = createRequire(import.meta.url);
+let Ajv2020; try { Ajv2020 = _req("ajv/dist/2020.js"); } catch { Ajv2020 = _req(new URL("../node_modules/@x402/extensions/node_modules/ajv/dist/2020.js", import.meta.url).pathname); }
+Ajv2020 = Ajv2020.default || Ajv2020;
 
 const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
 const LIVE = process.env.live === "1";

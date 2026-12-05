@@ -13,6 +13,7 @@ export const SERVER_INFO = { name: "com.sipiteno/agent-prechecks", title: "Sipit
 export const SUPPORTED_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 export const PAYMENT_META_KEY = "x402/payment";
 export const PAYMENT_RESPONSE_META_KEY = "x402/payment-response";
+export const SIWX_META_KEY = "x402/sign-in-with-x";
 
 const STORE_CHECK = {
   slug: "x402-store-check",
@@ -27,7 +28,7 @@ const STORE_CHECK = {
 };
 
 // MCP tool name -> backing HTTP tool. Order = the order in /openapi.json.
-const ORDER = ["preflight", "trust-check", "package-guard", "token-safety", "domain-trust", "email-check", "vat-check", "fx-rate", "page-read", "store-policy", "injection-screen", "store-check", "sanctions-screen", "tx-guard", "iban-check"];
+const ORDER = ["preflight", "trust-check", "package-guard", "token-safety", "domain-trust", "email-check", "vat-check", "fx-rate", "page-read", "store-policy", "injection-screen", "store-check", "sanctions-screen", "tx-guard", "iban-check", "sign-or-stop"];
 export const PAID = ORDER.map((slug) => {
   const t = slug === "store-check" ? STORE_CHECK : HTTP_TOOLS[slug];
   if (!t) throw new Error("missing tool " + slug);
@@ -113,6 +114,8 @@ export async function callPaidTool(name, args, meta, deps = {}) {
   const headers = {};
   const enc = encodePayment(payment);
   if (enc) headers["payment-signature"] = enc;
+  const siwx = meta && typeof meta === "object" ? meta[SIWX_META_KEY] || meta["sign-in-with-x"] : undefined;
+  if (!enc && siwx && p.tool.freeTier) headers["sign-in-with-x"] = encodePayment(siwx);
   const req = p.method === "POST"
     ? { method: "POST", headers: { ...headers, "content-type": "application/json" }, query: { tool: p.slug }, body: args }
     : { method: "GET", headers, query: p.slug === "store-check" ? { ...stringify(args) } : { ...stringify(args), tool: p.slug } };
@@ -161,7 +164,7 @@ export async function handleRpc(msg, deps = {}) {
         protocolVersion,
         capabilities: { tools: { listChanged: false } },
         serverInfo: SERVER_INFO,
-        instructions: "Pay-per-call pre-checks an AI agent runs before it acts: x402 endpoint preflight and trust check, npm/PyPI package guard, Base token safety, transaction/signature guard, OFAC name screen, IBAN check, domain and email checks, EU VAT, ECB FX, page read, prompt-injection screen, Shopify store policy. Call list_tools_pricing (free) first. Paid tools use x402 (USDC on Base): an unpaid call returns PaymentRequired; retry with _meta[\"x402/payment\"]. Signals, not guarantees.",
+        instructions: "Start with sign_or_stop before signing any Base transaction or EIP-712 payload: allow/warn/block with reasons, $0.01, never charged without a verdict, 20 free per wallet per day via _meta[\"x402/sign-in-with-x\"]. Pay-per-call pre-checks an AI agent runs before it acts: x402 endpoint preflight and trust check, npm/PyPI package guard, Base token safety, transaction/signature guard, OFAC name screen, IBAN check, domain and email checks, EU VAT, ECB FX, page read, prompt-injection screen, Shopify store policy. Call list_tools_pricing (free) first. Paid tools use x402 (USDC on Base): an unpaid call returns PaymentRequired; retry with _meta[\"x402/payment\"]. Signals, not guarantees.",
       } };
     }
     case "ping": return { jsonrpc: "2.0", id, result: {} };

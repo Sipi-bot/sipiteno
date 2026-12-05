@@ -15,6 +15,7 @@ import { endpointTrustTool } from "../_lib/x402tools/endpoint-trust.mjs";
 import { sanctionsScreenTool } from "../_lib/x402tools/sanctions-screen.mjs";
 import { txGuardTool } from "../_lib/x402tools/tx-guard.mjs";
 import { ibanCheckTool } from "../_lib/x402tools/iban-check.mjs";
+import { signOrStopTool } from "../_lib/x402tools/sign-or-stop.mjs";
 
 export const TOOLS = {
   preflight: preflightTool,
@@ -31,6 +32,7 @@ export const TOOLS = {
   "sanctions-screen": sanctionsScreenTool,
   "tx-guard": txGuardTool,
   "iban-check": ibanCheckTool,
+  "sign-or-stop": signOrStopTool,
 };
 
 export default async function handler(req, res, deps = {}) {

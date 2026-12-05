@@ -39,6 +39,55 @@
       }
     },
     {
+      "name": "sign_or_stop",
+      "title": "Sipiteno Sign-or-Stop: pre-sign verdict for Base transactions",
+      "description": "Ask before your agent signs: send a Base transaction or EIP-712 payload, get allow, warn or block with reasons. Flags approvals to plain wallets, unlimited allowances, Permit2/Seaport drains, OFAC addresses, failing simulations. Never signs. $0.01 USDC, settled only after a verdict; RPC failure or unknown verdict = no charge. Free: 20/wallet/UTC day via Sign-In-With-X, global cap 1,000/day. Paid tool: $0.01 USDC on Base via x402. Without payment it returns the x402 PaymentRequired (isError) - pay and retry with _meta[\"x402/payment\"].",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string",
+            "description": "Transaction target address (0x…40 hex). Required unless typed_data is given"
+          },
+          "data": {
+            "type": "string",
+            "description": "Calldata hex (0x…), empty for a plain ETH transfer"
+          },
+          "value": {
+            "type": "string",
+            "description": "ETH value in wei, decimal or 0x hex (default 0)"
+          },
+          "from": {
+            "type": "string",
+            "description": "Optional signer address, enables simulation as that wallet and current allowance"
+          },
+          "typed_data": {
+            "type": [
+              "object",
+              "string"
+            ],
+            "description": "Optional EIP-712 payload (eth_signTypedData_v4: domain, types, primaryType, message) instead of a transaction"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": true,
+        "idempotentHint": true
+      },
+      "_meta": {
+        "x402/price": {
+          "amount": "10000",
+          "asset": "USDC",
+          "network": "eip155:8453",
+          "usd": "$0.01"
+        },
+        "x402/http": "POST https://sipiteno.com/api/x402/sign-or-stop"
+      }
+    },
+    {
       "name": "preflight",
       "title": "Sipiteno x402 Pay Preflight",
       "description": "Check an x402 endpoint before your agent pays it. Reads the endpoint's unpaid 402 (never pays it), decodes v1/v2 challenges, confirms the asset is real USDC, gives the price in USD, payTo and network, and looks it up in the Coinbase x402 Bazaar for 30-day payers and calls. Returns allow, warn or block with reasons. $0.005 USDC on Base. Not charged if the URL cannot be reached. Paid tool: $0.005 USDC on Base via x402. Without payment it returns the x402 PaymentRequired (isError) - pay and retry with _meta[\"x402/payment\"].",

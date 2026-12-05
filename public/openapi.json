@@ -4,7 +4,7 @@
     "title": "Sipiteno agent pre-checks (x402)",
     "version": "1.0.0",
     "description": "Pay-per-call checks an agent runs before it acts. USDC on Base, no API key.",
-    "x-guidance": "Call a route with its query params (GET) or JSON body (POST). The first response is HTTP 402 with the x402 v2 PaymentRequired challenge; pay in USDC on Base and retry. Not charged when the upstream cannot be reached or the input is invalid. preflight checks an x402 endpoint before you pay it; package-guard before installing an npm/PyPI package; token-safety before trading a Base ERC-20; domain-trust and email-check before contacting or paying; vat-check validates an EU VAT number; fx-rate gives ECB rates; page-read fetches a public page as text; injection-screen screens text before an agent reads it; store-policy and store-check read a Shopify store's holiday cutoff and return window; sanctions-screen screens a person or company name against OFAC lists; tx-guard checks a Base transaction or EIP-712 signature before you sign it; iban-check validates an IBAN and BIC offline. Signals, not guarantees.",
+    "x-guidance": "Call a route with its query params (GET) or JSON body (POST). The first response is HTTP 402 with the x402 v2 PaymentRequired challenge; pay in USDC on Base and retry. Not charged when the upstream cannot be reached or the input is invalid. preflight checks an x402 endpoint before you pay it; package-guard before installing an npm/PyPI package; token-safety before trading a Base ERC-20; domain-trust and email-check before contacting or paying; vat-check validates an EU VAT number; fx-rate gives ECB rates; page-read fetches a public page as text; injection-screen screens text before an agent reads it; store-policy and store-check read a Shopify store's holiday cutoff and return window; sanctions-screen screens a person or company name against OFAC lists; tx-guard checks a Base transaction or EIP-712 signature before you sign it; iban-check validates an IBAN and BIC offline. sign-or-stop returns allow/warn/block before an agent signs a Base transaction or EIP-712 payload, settled only after a verdict, 20 free per wallet per day via Sign-In-With-X. Signals, not guarantees.",
     "contact": {
       "email": "sales@sipiteno.com"
     }
@@ -15,6 +15,56 @@
     }
   ],
   "paths": {
+    "/api/x402/sign-or-stop": {
+      "post": {
+        "operationId": "api_x402_sign_or_stop",
+        "summary": "Sipiteno Sign-or-Stop: pre-sign verdict for Base transactions",
+        "description": "Ask before your agent signs: send a Base transaction or EIP-712 payload, get allow, warn or block with reasons. Flags approvals to plain wallets, unlimited allowances, Permit2/Seaport drains, OFAC addresses, failing simulations. Never signs. $0.01 USDC, settled only after a verdict; RPC failure or unknown verdict = no charge. Free: 20/wallet/UTC day via Sign-In-With-X, global cap 1,000/day.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          },
+          "422": {
+            "description": "Verdict unknown (not charged)"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/x402/preflight": {
       "get": {
         "operationId": "api_x402_preflight",
@@ -247,7 +297,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Token contract address on Base (0x\u202640 hex)"
+            "description": "Token contract address on Base (0x…40 hex)"
           }
         ]
       }
