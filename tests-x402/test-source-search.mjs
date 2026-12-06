@@ -1,7 +1,9 @@
 // Tests for source-search: usefulness rule, charge decision, paid flow (mocked facilitator), live upstream corpus.
 // Run: node tests-x402/test-source-search.mjs   (live=1 adds real Wikipedia/Crossref/OpenAlex calls)
 import handler from "../api/x402/[tool].mjs";
-import { contentTerms, usefulness, dedupe, decideCharge, validateQuery, mapCrossref, mapWikipedia, mapOpenAlex, runSearch } from "../api/_lib/x402tools/source-search.mjs";
+import { contentTerms, usefulness, isGarbageTitle, dedupe, decideCharge, validateQuery, mapCrossref, mapWikipedia, mapOpenAlex, runSearch } from "../api/_lib/x402tools/source-search.mjs";
+import { createSIWxPayload, encodeSIWxHeader } from "@x402/extensions/sign-in-with-x";
+import { privateKeyToAccount, generatePrivateKey } from "viem/accounts";
 const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
 const LIVE = process.env.live === "1";
 const realFetch = globalThis.fetch;
@@ -9,18 +11,41 @@ let fails = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
 function mkRes() { return { code: 0, h: {}, body: null, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, end() { return this; }, setHeader(k, v) { this.h[k.toLowerCase()] = v; } }; }
 const sig = Buffer.from(JSON.stringify({ x402Version: 2, payload: { signature: "0x" }, accepted: {} })).toString("base64");
-async function call(query, { upstream, settle = { success: true, transaction: "0xtx", network: "eip155:8453" }, headers = { "payment-signature": sig } } = {}) {
+function fakeDb({ down = false, globalCap = 1000 } = {}) {
+  const rows = []; let id = 0;
+  const today = () => new Date().toISOString().slice(0, 10);
+  return {
+    rows,
+    async handle(fn, a) {
+      if (down) throw new Error("ECONNREFUSED");
+      if (a.p_key !== "test-db-key") return { ok: false, reason: "forbidden" };
+      if (fn === "sos_claim_free") {
+        if (rows.some((r) => r.nonce === a.p_nonce_hash)) return { ok: false, reason: "nonce_reused" };
+        const w = rows.filter((r) => r.day === today() && r.wallet === a.p_wallet_hash).length;
+        if (w >= 20) return { ok: false, reason: "wallet_quota", wallet_used: w };
+        const g = rows.filter((r) => r.day === today()).length;
+        if (g >= globalCap) return { ok: false, reason: "global_cap" };
+        rows.push({ id: ++id, day: today(), wallet: a.p_wallet_hash, nonce: a.p_nonce_hash });
+        return { ok: true, id, wallet_used: w + 1, global_used: g + 1 };
+      }
+      if (fn === "sos_release_free") { const r = rows.find((x) => x.id === a.p_id); if (r) { r.day = "1970-01-01"; r.wallet = "released"; } return { ok: !!r }; }
+      if (fn === "sos_log_event") return { ok: true };
+    },
+  };
+}
+async function call(query, { upstream, settle = { success: true, transaction: "0xtx", network: "eip155:8453" }, headers = { "payment-signature": sig }, db, env = { SIPI_X402_PAY_TO_WALLET: PAYTO } } = {}) {
   const calls = [];
-  const f = async (url, init) => {
+  const f = async (url, init = {}) => {
     const u = String(url);
     if (u.includes("facilitator") || u.includes("/platform/v2/x402/")) { const ep = u.split("/").pop(); calls.push(ep); return new Response(JSON.stringify(ep === "verify" ? { isValid: true, payer: "0xabc" } : settle)); }
+    if (u.includes("/rest/v1/rpc/")) { const fn = u.split("/").pop(); calls.push(fn); if (!db) return new Response("{}"); return new Response(JSON.stringify(await db.handle(fn, JSON.parse(init.body || "{}")))); }
     const host = new URL(u).hostname; if (host.includes("sipiteno") || host.includes("supabase")) return new Response("{}");
     calls.push("upstream:" + new URL(u).hostname);
     return upstream(u, init);
   };
   const res = mkRes();
-  await handler({ method: "GET", headers, query: { tool: "source-search", ...query } }, res, { fetch: f, env: { SIPI_X402_PAY_TO_WALLET: PAYTO } });
-  return { res, calls };
+  await handler({ method: "GET", headers, query: { tool: "source-search", ...query } }, res, { fetch: f, env });
+  return { res, calls, db };
 }
 const J = (o) => new Response(JSON.stringify(o), { headers: { "content-type": "application/json" } });
 const wiki = (titles) => J({ query: { search: titles.map((t) => ({ title: t, snippet: t + " <span>article</span>", timestamp: "2025-01-01T00:00:00Z" })) } });
@@ -43,6 +68,10 @@ ok(mapCrossref({ message: { items: [{ DOI: "10.1/X", title: ["T"], abstract: "<j
 ok(mapOpenAlex({ results: [{ display_name: "T", authorships: [{ author: { display_name: "Jane Doe" } }] }] })[0].authorships === undefined, "no author names returned (no personal data)");
 ok(mapWikipedia({ query: { search: [{ title: "Kyiv", snippet: "x" }] } }, "uk")[0].license === "CC BY-SA 4.0", "Wikipedia result carries CC BY-SA attribution");
 ok(decideCharge([{ title: "Battery", url: "https://a" }], ["battery"], { limit: 5, min_useful: 2 }).charge === false, "1 useful < min_useful 2 -> no charge");
+ok(isGarbageTitle("ERROR: failed to build: failed to solve: failed to compute cache key"), "ERROR/failed-to-build title is garbage");
+ok(!isGarbageTitle("Solid-state battery electrolytes"), "normal title is not garbage");
+ok(!usefulness({ title: "ERROR: failed to build cache key", url: "https://x.org", snippet: "zzzzqqq xxyyzz" }, ["zzzzqqq", "xxyyzz"]).useful, "garbage title is not useful even if tokens match");
+
 
 // paid flow, mocked upstreams
 let r = await call({ q: "solid state battery" }, { upstream: (u) => (u.includes("wikipedia") ? wiki(["Solid-state battery"]) : u.includes("crossref") ? cr(["Solid state battery electrolytes"]) : oa(["Solid state battery anodes"])) });
@@ -63,6 +92,37 @@ r = await call({ q: "ab" }, { upstream: () => { throw new Error("no"); } });
 ok(r.res.code === 400 && !r.calls.includes("verify"), "invalid query -> 400 before verify");
 r = await call({ q: "solid state battery" }, { settle: { success: false, errorReason: "x" }, upstream: (u) => wiki(["Solid-state battery"]) });
 ok(r.res.code === 402, "settle failure -> 402, result withheld");
+
+
+// SIWX free tier (mocked DB + upstreams)
+const FREE_ENV = { SIPI_X402_PAY_TO_WALLET: PAYTO, SOS_SUPABASE_URL: "https://db.example", SOS_SUPABASE_KEY: "pub", SOS_DB_KEY: "test-db-key" };
+const acct = privateKeyToAccount(generatePrivateKey());
+async function siwxHeader(account = acct, mutate) {
+  const c = await call({ q: "solid state battery" }, { headers: {}, upstream: () => { throw new Error("no"); }, env: FREE_ENV });
+  const d = c.res.body.extensions["sign-in-with-x"];
+  const ext = { ...d.info, chainId: d.supportedChains[0].chainId, type: d.supportedChains[0].type };
+  if (mutate) mutate(ext);
+  const p = await createSIWxPayload(ext, account, "https://sipiteno.com/api/x402/source-search");
+  return encodeSIWxHeader(p);
+}
+const usefulUp = (u) => (u.includes("wikipedia") ? wiki(["Solid-state battery"]) : u.includes("crossref") ? cr(["Solid state battery electrolytes"]) : oa([]));
+const junkUp = (u) => (u.includes("wikipedia") ? wiki(["Pasta"]) : u.includes("crossref") ? cr(["Opera history"]) : oa([]));
+r = await call({ q: "solid state battery" }, { headers: {}, upstream: () => { throw new Error("must not run"); }, env: FREE_ENV });
+ok(r.res.code === 402 && r.res.body.extensions["sign-in-with-x"] && r.res.body.free_tier.per_wallet_per_day === 20 && r.res.body.free_tier.global_per_day === 1000, "402 advertises SIWX + free tier 20/1000");
+const fdb = fakeDb();
+r = await call({ q: "solid state battery" }, { headers: { "sign-in-with-x": await siwxHeader() }, upstream: usefulUp, db: fdb, env: FREE_ENV });
+ok(r.res.code === 200 && r.res.body.x402.free === true && r.res.body.x402.paid === false && r.res.body.x402.free_calls_left_today === 19 && !r.calls.includes("verify") && !r.calls.includes("settle") && r.calls.includes("sos_claim_free"), "valid SIWX + useful results -> 200 free, no facilitator, 19 left");
+r = await call({ q: "solid state battery" }, { headers: { "sign-in-with-x": await siwxHeader() }, upstream: junkUp, db: fdb, env: FREE_ENV });
+ok(r.res.code === 404 && r.res.body.charged === false && r.res.body.free_call_used === false && r.calls.includes("sos_release_free") && fdb.rows.filter((x) => x.day !== "1970-01-01").length === 1, "SIWX + no useful results -> 404, free slot released");
+const h1 = await siwxHeader();
+r = await call({ q: "solid state battery" }, { headers: { "sign-in-with-x": h1 }, upstream: usefulUp, db: fdb, env: FREE_ENV });
+ok(r.res.code === 200, "second free useful call ok");
+r = await call({ q: "solid state battery" }, { headers: { "sign-in-with-x": h1 }, upstream: usefulUp, db: fdb, env: FREE_ENV });
+ok(r.res.code === 402 && r.res.body.error === "siwx_nonce_reused", "replayed SIWX nonce -> 402");
+r = await call({ q: "solid state battery" }, { headers: { "sign-in-with-x": await siwxHeader() }, upstream: usefulUp, db: fakeDb({ down: true }), env: FREE_ENV });
+ok(r.res.code === 402 && r.res.body.error === "free_tier_unavailable", "counter DB down -> fail closed 402");
+r = await call({ q: "solid state battery" }, { headers: { "sign-in-with-x": await siwxHeader() }, upstream: usefulUp, env: { SIPI_X402_PAY_TO_WALLET: PAYTO } });
+ok(r.res.code === 402 && r.res.body.error === "free_tier_not_configured", "free tier not configured -> 402");
 
 if (LIVE) {
   const corpus = [

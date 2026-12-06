@@ -9,6 +9,8 @@
 //             https://meta.wikimedia.org/wiki/Wikimedia_Enterprise/FAQ  https://www.mediawiki.org/wiki/Wikimedia_APIs/Rate_limits
 // No personal data: author names are not returned.
 
+import { siwxDeclaration, claimFree, releaseFree, logEvent, freeTierInfo, SIWX_KEY } from "../sos-free.mjs";
+
 export const SEARCH_UA = "SipitenoSourceSearch/0.1 (https://sipiteno.com; sales@sipiteno.com) node-fetch";
 export const SOURCES = ["wikipedia", "crossref", "openalex"];
 const STOP = new Set("a an and are as at be by for from has have how in into is it its of on or that the this to was were what when where which who why will with about over under than vs versus de la le el en und der die das".split(" "));
@@ -29,8 +31,14 @@ export function tokenMatch(tokens, term) {
   const stem = term.length >= 5 ? term.slice(0, term.length - 2) : null;
   return tokens.some((tk) => tk === term || (term.length >= 3 && tk.startsWith(term) && tk.length - term.length <= 3) || (stem && tk.startsWith(stem) && Math.abs(tk.length - term.length) <= 3));
 }
+export function isGarbageTitle(t) {
+  const s = String(t || "").replace(/\s+/g, " ").trim();
+  if (s.length < 8) return true;
+  return /^(error|failed|exception|traceback|undefined|null)\b/i.test(s) || /failed to (build|solve|compute|compile)/i.test(s) || /^https?:\/\//i.test(s);
+}
 export function usefulness(r, terms) {
   if (!r || !r.title || !/^https:\/\//.test(r.url || "")) return { useful: false, matched: 0, reason: "missing_title_or_url" };
+  if (isGarbageTitle(r.title)) return { useful: false, matched: 0, reason: "garbage_title" };
   const tokens = contentTerms(r.title + " " + (r.snippet || "") + " " + (r.venue || "")).concat(String(r.title + " " + (r.snippet || "")).toLowerCase().normalize("NFKC").split(/[^\p{L}\p{N}]+/u)).filter(Boolean);
   let matched = 0;
   for (const t of terms) if (tokenMatch(tokens, t)) matched++;
@@ -155,7 +163,7 @@ export const sourceSearchTool = {
   serviceName: "Sipiteno Source Search (pay only for useful results)",
   tags: ["search", "citations", "papers", "doi", "wikipedia", "openalex", "crossref", "research", "no-llm"],
   description:
-    "Citable search over open sources: Wikipedia, Crossref and OpenAlex (250M+ works). Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence/attribution line per result. You set min_useful (default 1): you are charged $0.003 USDC on Base ONLY if at least that many results contain your query terms; otherwise 404 no_useful_results and nothing is charged. No LLM, no personal data, no abstracts under publisher copyright.",
+    "Citable search over open sources: Wikipedia, Crossref and OpenAlex (250M+ works). Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence/attribution line per result. You set min_useful (default 1): you are charged $0.003 USDC on Base ONLY if at least that many results contain your query terms; otherwise 404 no_useful_results and nothing is charged. No LLM, no personal data, no abstracts under publisher copyright. Free: 20 useful searches per wallet per UTC day via Sign-In-With-X, global cap 1,000/day (shared with Sign-or-Stop).",
   params: {
     q: { description: "Search query, 3-300 characters" },
     sources: { description: "Comma list of wikipedia,crossref,openalex (default all)" },
@@ -174,17 +182,20 @@ export const sourceSearchTool = {
   outputExample: { useful_count: 2, results: [{ rank: 1, source: "crossref", title: "Solid-state electrolytes for lithium batteries", url: "https://doi.org/10.0000/example", doi: "10.0000/example", year: 2020, venue: "Example Journal", cited_by: 120, license: "metadata: facts / CC0 (Crossref); abstract not included", match: { terms_matched: 4, terms_total: 4 } }], min_useful: 2 },
   validate: validateQuery,
   run: (v, ctx) => runSearch(v, ctx),
+  extraExtensions: () => ({ [SIWX_KEY]: siwxDeclaration("/api/x402/source-search", Date.now(), `Free Source Search: ${20} useful searches per wallet per UTC day (global cap ${1000}/day, shared with Sign-or-Stop). No payment, no funds moved.`) }),
+  freeTier: { info: freeTierInfo, claim: (h, ctx) => claimFree(h, { ...ctx, path: "/api/x402/source-search" }), release: releaseFree },
+  onEvent: logEvent,
 };
 
 // Free preview: same search, but only titles + sources of the top 3 and the would-charge decision. In-memory rate cap
-// per IP (best effort, per instance): 10 per hour. Never settles anything.
+// per IP (best effort, per instance): 120 per hour (raised 6 Dec for the 50-query relevance check; still a DoS guard). Never settles anything.
 const previewHits = new Map();
 export async function servePreview(req, res, deps = {}) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Cache-Control", "no-store");
   const ip = String((req.headers && (req.headers["x-forwarded-for"] || req.headers["x-real-ip"])) || "local").split(",")[0].trim();
   const now = Date.now(), win = 3600e3, list = (previewHits.get(ip) || []).filter((t) => now - t < win);
-  if (list.length >= 10) return res.status(429).json({ error: "preview_limit", limit: "10 previews per hour per IP", paid: sourceSearchTool.path, charged: false });
+  if (list.length >= 120) return res.status(429).json({ error: "preview_limit", limit: "120 previews per hour per IP", paid: sourceSearchTool.path, charged: false });
   list.push(now); previewHits.set(ip, list);
   const v = validateQuery(req.query || {});
   if (!v.ok) return res.status(400).json({ error: v.error, hint: v.hint, charged: false });
