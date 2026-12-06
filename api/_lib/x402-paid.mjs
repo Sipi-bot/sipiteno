@@ -122,10 +122,20 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (req.method === "OPTIONS") return res.status(204).end();
   const allowedMethod = tool.method === "POST" ? "POST" : "GET";
   const earlyLog = (status, billed) => logCall({ route: tool.path, http_status: status, billed: isHealthProbe(req) ? "health" : billed }, { env, fetch: fetchImpl });
-  if (req.method !== allowedMethod) { await earlyLog(405, "error"); return res.status(405).json({ error: "method_not_allowed", allow: allowedMethod }); }
-
   const PAY_TO = String(env.SIPI_X402_PAY_TO_WALLET || "").trim();
   if (!PAY_TO) { await earlyLog(503, "error"); return res.status(503).json({ error: "not_configured" }); }
+  if (req.method !== allowedMethod) {
+    // Directories and agents probe paid routes with GET/HEAD even when the documented
+    // method differs. Answer the protocol-standard 402 challenge (with Allow), never a
+    // bare 405: a non-402 answer fails directory verification. Input is validated only
+    // after payment settles, so challenging first is protocol-correct.
+    const { challenge: probeChallenge } = challengeFor(tool, PAY_TO);
+    const probeBody = { ...probeChallenge, error: "Payment required", note: `Use ${allowedMethod} on ${tool.path}; input is validated after settlement.` };
+    res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(probeBody)).toString("base64"));
+    res.setHeader("Allow", `${allowedMethod}, OPTIONS`);
+    await earlyLog(402, "unpaid");
+    return res.status(402).json(probeBody);
+  }
   const CDP_KEY_ID = String(env.CDP_API_KEY_ID || "").trim();
   const CDP_KEY_SECRET = env.CDP_API_KEY_SECRET || "";
   const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET);
