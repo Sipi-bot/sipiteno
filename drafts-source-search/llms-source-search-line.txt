@@ -1,0 +1,6 @@
+DRAFT only — do not publish, do not replace production llms.txt, do not deploy this line.
+Intended insertion: under “For AI agents: pre-sign verdict (x402, USDC on Base)” in https://sipiteno.com/llms.txt
+(and a pointer from the MCP bullet). Date drafted: 6 Dec 2026, Europe/Athens.
+
+- [Source Search: citable results from Wikipedia, Crossref and OpenAlex](https://sipiteno.com/api/x402/source-search?q=solid+state+battery+electrolyte) - GET q, optional sources, limit (1-10), min_useful, lang, year_from. $0.003 USDC on Base via x402, settled ONLY when at least min_useful results contain the query terms (every term of 6+ characters must match); empty or off-topic results = HTTP 404, no charge. No LLM, no personal data, no publisher-copyright abstracts. Free: 20 useful searches per wallet per UTC day with Sign-In-With-X (SIGN-IN-WITH-X header), global cap 1,000/day, shared with Sign-or-Stop. Free preview (never settles): /api/x402/source-search-preview.
+- MCP tool: `source_search` on [https://sipiteno.com/mcp](https://sipiteno.com/mcp) (unpaid call returns the x402 PaymentRequired; retry with _meta["x402/payment"], or a free call with _meta["x402/sign-in-with-x"]).

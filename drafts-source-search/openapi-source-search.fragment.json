@@ -1,0 +1,270 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Sipiteno Source Search (x402) \u2014 draft fragment",
+    "version": "0.1.0",
+    "description": "DRAFT, not published. Citable search over Wikipedia, Crossref and OpenAlex. Charged $0.003 USDC on Base only when useful_count >= min_useful; otherwise 404 and no charge. payTo is 0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85 and must not be changed.",
+    "contact": {
+      "email": "sales@sipiteno.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sipiteno.com",
+      "description": "Production host (this tool is not on production yet)"
+    },
+    {
+      "url": "https://sipiteno-mqf7rfuay-sipiteno.vercel.app",
+      "description": "Protected Vercel preview (vercel curl)"
+    }
+  ],
+  "paths": {
+    "/api/x402/source-search": {
+      "get": {
+        "operationId": "api_x402_source_search",
+        "summary": "Sipiteno Source Search (pay only for useful results)",
+        "description": "Citable search over Wikipedia, Crossref and OpenAlex. Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence/attribution line. Charged $0.003 USDC on Base ONLY if at least min_useful results contain the query terms; otherwise HTTP 404 no_useful_results and nothing is charged. No LLM, no personal data, no publisher-copyright abstracts. Free: 20 useful searches per wallet per UTC day via Sign-In-With-X.",
+        "tags": [
+          "x402",
+          "search"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+                "amountAtomic": "3000",
+                "chargeRule": "settle only when useful_count >= min_useful"
+              }
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 300
+            },
+            "description": "Search query, 3-300 characters"
+          },
+          {
+            "name": "sources",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma list of wikipedia,crossref,openalex (default all)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 5
+            },
+            "description": "Max useful results to return, 1-10 (default 5)"
+          },
+          {
+            "name": "min_useful",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "Charge only if at least this many useful results are found, 1..limit (default 1)"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}$",
+              "default": "en"
+            },
+            "description": "Wikipedia language code (default en)"
+          },
+          {
+            "name": "year_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1800,
+              "maximum": 2100
+            },
+            "description": "Optional earliest publication year for papers"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Useful results found; payment settled (or a free SIWX call was used).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "useful_count",
+                    "results"
+                  ],
+                  "properties": {
+                    "useful_count": {
+                      "type": "integer"
+                    },
+                    "results": {
+                      "type": "array"
+                    },
+                    "x402": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 3000 atomic USDC on Base."
+          },
+          "404": {
+            "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
+          },
+          "400": {
+            "description": "Invalid input; no payment was taken."
+          },
+          "502": {
+            "description": "Every upstream source failed; no payment was taken."
+          }
+        }
+      }
+    },
+    "/api/x402/source-search-preview": {
+      "get": {
+        "operationId": "api_x402_source_search_preview",
+        "summary": "Free preview of Source Search (never settles)",
+        "description": "Same search, but returns only would_charge, useful_count and the top 3 titles. Always charged=false. Rate-limited (120/hour/IP, per instance). Use this to test relevance without payment.",
+        "tags": [
+          "x402",
+          "search",
+          "preview"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 300
+            },
+            "description": "Search query, 3-300 characters"
+          },
+          {
+            "name": "sources",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma list of wikipedia,crossref,openalex (default all)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 5
+            },
+            "description": "Max useful results to return, 1-10 (default 5)"
+          },
+          {
+            "name": "min_useful",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "Charge only if at least this many useful results are found, 1..limit (default 1)"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}$",
+              "default": "en"
+            },
+            "description": "Wikipedia language code (default en)"
+          },
+          {
+            "name": "year_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1800,
+              "maximum": 2100
+            },
+            "description": "Optional earliest publication year for papers"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview decision. charged is always false.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "preview": {
+                      "type": "boolean"
+                    },
+                    "charged": {
+                      "type": "boolean"
+                    },
+                    "would_charge": {
+                      "type": "boolean"
+                    },
+                    "useful_count": {
+                      "type": "integer"
+                    },
+                    "top_titles": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Preview rate limit"
+          }
+        }
+      }
+    }
+  }
+}
