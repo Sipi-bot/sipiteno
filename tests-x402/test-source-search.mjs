@@ -1,0 +1,87 @@
+// Tests for source-search: usefulness rule, charge decision, paid flow (mocked facilitator), live upstream corpus.
+// Run: node tests-x402/test-source-search.mjs   (live=1 adds real Wikipedia/Crossref/OpenAlex calls)
+import handler from "../api/x402/[tool].mjs";
+import { contentTerms, usefulness, dedupe, decideCharge, validateQuery, mapCrossref, mapWikipedia, mapOpenAlex, runSearch } from "../api/_lib/x402tools/source-search.mjs";
+const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const LIVE = process.env.live === "1";
+const realFetch = globalThis.fetch;
+let fails = 0, passes = 0;
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
+function mkRes() { return { code: 0, h: {}, body: null, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, end() { return this; }, setHeader(k, v) { this.h[k.toLowerCase()] = v; } }; }
+const sig = Buffer.from(JSON.stringify({ x402Version: 2, payload: { signature: "0x" }, accepted: {} })).toString("base64");
+async function call(query, { upstream, settle = { success: true, transaction: "0xtx", network: "eip155:8453" }, headers = { "payment-signature": sig } } = {}) {
+  const calls = [];
+  const f = async (url, init) => {
+    const u = String(url);
+    if (u.includes("facilitator") || u.includes("/platform/v2/x402/")) { const ep = u.split("/").pop(); calls.push(ep); return new Response(JSON.stringify(ep === "verify" ? { isValid: true, payer: "0xabc" } : settle)); }
+    const host = new URL(u).hostname; if (host.includes("sipiteno") || host.includes("supabase")) return new Response("{}");
+    calls.push("upstream:" + new URL(u).hostname);
+    return upstream(u, init);
+  };
+  const res = mkRes();
+  await handler({ method: "GET", headers, query: { tool: "source-search", ...query } }, res, { fetch: f, env: { SIPI_X402_PAY_TO_WALLET: PAYTO } });
+  return { res, calls };
+}
+const J = (o) => new Response(JSON.stringify(o), { headers: { "content-type": "application/json" } });
+const wiki = (titles) => J({ query: { search: titles.map((t) => ({ title: t, snippet: t + " <span>article</span>", timestamp: "2025-01-01T00:00:00Z" })) } });
+const cr = (titles) => J({ message: { items: titles.map((t, i) => ({ DOI: "10.1/x" + i, title: [t], issued: { "date-parts": [[2021]] }, "container-title": ["J"], type: "journal-article", "is-referenced-by-count": 3 })) } });
+const oa = (titles) => J({ results: titles.map((t, i) => ({ id: "https://openalex.org/W" + i, doi: "https://doi.org/10.1/x" + i, display_name: t, publication_year: 2021, cited_by_count: 2 })) });
+
+// unit
+ok(JSON.stringify(contentTerms("What is the solid-state battery?")) === JSON.stringify(["solid", "state", "battery"]), "contentTerms drops stop words, splits hyphens");
+ok(usefulness({ title: "Solid state battery review", url: "https://x.org" }, ["solid", "state", "battery"]).useful, "useful when terms present");
+ok(!usefulness({ title: "Cooking pasta", url: "https://x.org" }, ["solid", "state", "battery"]).useful, "not useful when terms absent");
+ok(!usefulness({ title: "Solid state battery", url: "http://x.org" }, ["solid"]).useful, "not useful without https url");
+ok(!usefulness({ title: "ERROR abcxxyyzz123 cache", url: "https://x.org" }, ["zzzzqqq", "xxyyzz"]).useful, "substring inside junk token does not count");
+ok(usefulness({ title: "Solid-state batteries: a review", url: "https://x.org" }, ["solid", "state", "battery"]).useful, "plural batteries matches battery");
+ok(!usefulness({ title: "History of Rome", url: "https://x.org" }, ["kyiv", "history"]).useful, "2-term query needs both terms");
+ok(dedupe([{ title: "A b", doi: "10.1/A" }, { title: "a B", doi: null }, { title: "Other", doi: "10.1/a" }]).length === 1, "dedupe by DOI and normalised title");
+ok(validateQuery({ q: "the of and" }).error === "query_has_no_content_terms", "stop-word-only query -> 400 (free)");
+ok(validateQuery({ q: "battery", min_useful: "6", limit: "5" }).error === "invalid_min_useful", "min_useful > limit rejected");
+ok(validateQuery({ q: "battery", sources: "google" }).error === "invalid_sources", "unknown source rejected");
+ok(mapCrossref({ message: { items: [{ DOI: "10.1/X", title: ["T"], abstract: "<jats:p>secret</jats:p>" }] } })[0].abstract === undefined, "Crossref abstract never returned (publisher copyright)");
+ok(mapOpenAlex({ results: [{ display_name: "T", authorships: [{ author: { display_name: "Jane Doe" } }] }] })[0].authorships === undefined, "no author names returned (no personal data)");
+ok(mapWikipedia({ query: { search: [{ title: "Kyiv", snippet: "x" }] } }, "uk")[0].license === "CC BY-SA 4.0", "Wikipedia result carries CC BY-SA attribution");
+ok(decideCharge([{ title: "Battery", url: "https://a" }], ["battery"], { limit: 5, min_useful: 2 }).charge === false, "1 useful < min_useful 2 -> no charge");
+
+// paid flow, mocked upstreams
+let r = await call({ q: "solid state battery" }, { upstream: (u) => (u.includes("wikipedia") ? wiki(["Solid-state battery"]) : u.includes("crossref") ? cr(["Solid state battery electrolytes"]) : oa(["Solid state battery anodes"])) });
+ok(r.res.code === 200 && r.calls[0] === "verify" && r.calls[r.calls.length - 1] === "settle" && r.res.body.x402.paid === true && r.res.body.useful_count === 2, "CHARGED path (same DOI from Crossref+OpenAlex deduped to 1): useful results -> verify > upstreams > settle, 200 (" + r.calls.join(">") + ")");
+r = await call({ q: "solid state battery" }, { upstream: (u) => (u.includes("wikipedia") ? wiki(["Pasta"]) : u.includes("crossref") ? cr(["Opera history"]) : oa([])) });
+ok(r.res.code === 404 && !r.calls.includes("settle") && r.res.body.charged === false && r.res.body.error === "no_useful_results", "NOT CHARGED: only irrelevant results -> 404, settle never called");
+r = await call({ q: "solid state battery" }, { upstream: () => J({}) });
+ok(r.res.code === 404 && !r.calls.includes("settle") && r.res.body.charged === false, "NOT CHARGED: empty results -> 404, no settle");
+r = await call({ q: "solid state battery" }, { upstream: () => { throw new Error("down"); } });
+ok(r.res.code === 502 && !r.calls.includes("settle") && r.res.body.charged === false, "NOT CHARGED: all sources down -> 502, no settle");
+r = await call({ q: "solid state battery", min_useful: "3" }, { upstream: (u) => (u.includes("wikipedia") ? wiki(["Solid-state battery"]) : J({})) });
+ok(r.res.code === 404 && !r.calls.includes("settle") && r.res.body.useful_count === 1, "NOT CHARGED: 1 useful < min_useful 3 -> 404");
+r = await call({ q: "solid state battery" }, { upstream: (u) => (u.includes("wikipedia") ? wiki(["Solid-state battery"]) : (() => { throw new Error("down"); })()) });
+ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.sources_failed.length === 2, "partial outage but useful result -> charged, failures reported");
+r = await call({ q: "solid state battery" }, { headers: {}, upstream: () => { throw new Error("must not run"); } });
+ok(r.res.code === 402 && r.res.body.accepts[0].amount === "3000" && r.res.body.accepts[0].payTo === PAYTO && !r.calls.some((c) => c.startsWith("upstream")), "no payment -> 402 challenge $0.003 to our payTo, search not run");
+r = await call({ q: "ab" }, { upstream: () => { throw new Error("no"); } });
+ok(r.res.code === 400 && !r.calls.includes("verify"), "invalid query -> 400 before verify");
+r = await call({ q: "solid state battery" }, { settle: { success: false, errorReason: "x" }, upstream: (u) => wiki(["Solid-state battery"]) });
+ok(r.res.code === 402, "settle failure -> 402, result withheld");
+
+if (LIVE) {
+  const corpus = [
+    ["solid state battery electrolyte", true], ["CRISPR off-target effects", true], ["Byzantine fault tolerance consensus", true],
+    ["transformer attention mechanism", true], ["Kyiv history", true], ["photosynthesis efficiency C4 plants", true],
+    ["microplastics drinking water", true], ["EU VAT one stop shop", true], ["x402 payment protocol", null],
+    ["qzxv plorbt wranglefex", false], ["zzzzqqq xxyyzz", false], ["vbnmqwerty asdfghjklz", false],
+  ];
+  const log = [];
+  for (const [q, expect] of corpus) {
+    const t = Date.now();
+    const out = await runSearch(validateQuery({ q }).value, { fetch: realFetch, env: process.env });
+    const charged = Boolean(out.ok);
+    const body = out.ok ? out.result : out.body || {};
+    log.push({ q, charged, useful: body.useful_count || 0, per_source: body.results_per_source, failed: (body.sources_failed || []).map((f) => f.source + ":" + f.error), ms: Date.now() - t, top: out.ok ? out.result.results[0].title.slice(0, 70) : null });
+    if (expect !== null) ok(charged === expect, `live "${q}": charged=${charged} (useful ${body.useful_count || 0})`);
+    await new Promise((s) => setTimeout(s, 1200));
+  }
+  console.log(JSON.stringify(log, null, 1));
+}
+console.log(`\n${passes} passed, ${fails} failed`);
+process.exit(fails ? 1 : 0);
