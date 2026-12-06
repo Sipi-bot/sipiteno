@@ -42,7 +42,12 @@ export function usefulness(r, terms) {
   const tokens = contentTerms(r.title + " " + (r.snippet || "") + " " + (r.venue || "")).concat(String(r.title + " " + (r.snippet || "")).toLowerCase().normalize("NFKC").split(/[^\p{L}\p{N}]+/u)).filter(Boolean);
   let matched = 0;
   for (const t of terms) if (tokenMatch(tokens, t)) matched++;
+  // Long content terms are treated as required: a made-up word plus a real topic
+  // ("flapdoodle ... refrigerated bananas") must not charge just because the real
+  // topic words alone reach the half-term threshold.
+  const missingLong = terms.filter((t) => t.length >= 6 && !tokenMatch(tokens, t));
   const need = terms.length <= 2 ? terms.length : Math.ceil(terms.length / 2);
+  if (missingLong.length) return { useful: false, matched, need, reason: "required_term_missing", missing: missingLong };
   return { useful: matched >= need, matched, need, reason: matched >= need ? null : "query_terms_missing" };
 }
 const normTitle = (t) => String(t || "").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();

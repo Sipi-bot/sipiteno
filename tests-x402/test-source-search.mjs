@@ -69,6 +69,12 @@ ok(mapOpenAlex({ results: [{ display_name: "T", authorships: [{ author: { displa
 ok(mapWikipedia({ query: { search: [{ title: "Kyiv", snippet: "x" }] } }, "uk")[0].license === "CC BY-SA 4.0", "Wikipedia result carries CC BY-SA attribution");
 ok(decideCharge([{ title: "Battery", url: "https://a" }], ["battery"], { limit: 5, min_useful: 2 }).charge === false, "1 useful < min_useful 2 -> no charge");
 ok(isGarbageTitle("ERROR: failed to build: failed to solve: failed to compute cache key"), "ERROR/failed-to-build title is garbage");
+ok(!usefulness({ title: "Modified Atmosphere (MA) Refrigerated Storage of Bananas", url: "https://x.org" }, ["flapdoodle", "theorem", "refrigerated", "bananas"]).useful, "invented long term flapdoodle missing -> not useful");
+ok(!usefulness({ title: "Aza-Cibalackrot: Turning on Singlet Fission Through Crystal Engineering", url: "https://x.org" }, ["inventedium", "crystal", "fission", "toaster"]).useful, "inventedium + toaster missing -> not useful");
+ok(!usefulness({ title: "Photosynthesis and Our Planet", url: "https://x.org" }, ["unicorn", "photosynthesis", "planet", "zorblax"]).useful, "unicorn and zorblax missing -> not useful");
+ok(usefulness({ title: "Solid-state battery electrolytes", url: "https://x.org" }, ["solid", "state", "battery", "electrolyte"]).useful, "all long real terms present still useful");
+ok(usefulness({ title: "Black hole information paradox", url: "https://x.org" }, ["black", "hole", "information", "paradox"]).useful, "real 4-term query still useful");
+
 ok(!isGarbageTitle("Solid-state battery electrolytes"), "normal title is not garbage");
 ok(!usefulness({ title: "ERROR: failed to build cache key", url: "https://x.org", snippet: "zzzzqqq xxyyzz" }, ["zzzzqqq", "xxyyzz"]).useful, "garbage title is not useful even if tokens match");
 
