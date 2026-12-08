@@ -17,6 +17,7 @@ import { txGuardTool } from "../_lib/x402tools/tx-guard.mjs";
 import { ibanCheckTool } from "../_lib/x402tools/iban-check.mjs";
 import { signOrStopTool } from "../_lib/x402tools/sign-or-stop.mjs";
 import { sourceSearchTool, servePreview as sourceSearchPreview } from "../_lib/x402tools/source-search.mjs";
+import { csvPreflightTool } from "../_lib/x402tools/csv-preflight.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
 export const TOOLS = {
@@ -36,6 +37,7 @@ export const TOOLS = {
   "iban-check": ibanCheckTool,
   "sign-or-stop": signOrStopTool,
   "source-search": sourceSearchTool,
+  "csv-preflight": csvPreflightTool,
 };
 
 export default async function handler(req, res, deps = {}) {
