@@ -7,7 +7,7 @@ let passes = 0, fails = 0;
 const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
 function mkRes() { return { code: 0, h: {}, body: undefined, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, end() { return this; }, setHeader(k, v) { this.h[k.toLowerCase()] = v; } }; }
 const rpc = async (body, deps) => { const res = mkRes(); await handler({ method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body }, res, deps); return res; };
-const PRICES = { sign_or_stop: 10000, preflight: 5000, trust_check: 5000, package_guard: 5000, token_safety: 20000, domain_trust: 10000, email_check: 3000, vat_check: 10000, fx_rate: 2000, page_read: 10000, store_policy: 20000, injection_screen: 3000, store_check: 50000, sanctions_screen: 5000, tx_guard: 10000, iban_check: 3000 };
+const PRICES = { sign_or_stop: 10000, preflight: 5000, trust_check: 5000, package_guard: 5000, token_safety: 20000, domain_trust: 10000, email_check: 3000, vat_check: 10000, fx_rate: 2000, page_read: 10000, store_policy: 20000, injection_screen: 3000, store_check: 50000, sanctions_screen: 5000, tx_guard: 10000, iban_check: 3000, source_search: 3000 };
 
 // initialize
 let r = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "1" } } });
@@ -23,10 +23,10 @@ ok(r.body.result && Object.keys(r.body.result).length === 0, "ping");
 // tools/list
 r = await rpc({ jsonrpc: "2.0", id: 4, method: "tools/list" });
 const tools = r.body.result.tools;
-ok(tools.length === 17, "tools/list returns 17 tools (16 paid + list_tools_pricing), got " + tools.length);
+ok(tools.length === 18, "tools/list returns 18 tools (17 paid + list_tools_pricing), got " + tools.length);
 ok(tools[0].name === "list_tools_pricing", "free pricing tool first");
 ok(tools.every((t) => /^[a-z_]+$/.test(t.name) && t.description && t.inputSchema && t.inputSchema.type === "object"), "every tool has snake_case name, description, object inputSchema");
-ok(Object.keys(PRICES).every((n) => tools.some((t) => t.name === n)), "all 16 paid routes exposed");
+ok(Object.keys(PRICES).every((n) => tools.some((t) => t.name === n)), "all 17 paid routes exposed");
 ok(!tools.some((t) => /chatbot|voice|conversational/i.test(t.name + " " + t.description)), "no chatbot/voice/conversational tools");
 
 // unpaid calls -> x402 PaymentRequired per MCP transport spec
@@ -42,7 +42,7 @@ for (const p of PAID) {
 // pricing tool
 r = await rpc({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "list_tools_pricing", arguments: {} } });
 const pr = r.body.result.structuredContent;
-ok(!r.body.result.isError && pr.payTo === PAYTO && pr.tools.length === 16 && pr.tools.find((t) => t.tool === "tx_guard").price_usd === "$0.01", "list_tools_pricing free, 16 prices, payTo");
+ok(!r.body.result.isError && pr.payTo === PAYTO && pr.tools.length === 17 && pr.tools.find((t) => t.tool === "source_search").price_usd === "$0.003" && pr.tools.find((t) => t.tool === "tx_guard").price_usd === "$0.01", "list_tools_pricing free, 17 prices incl. source_search $0.003, payTo");
 
 // paid flow with mocked facilitator (iban_check is offline)
 const calls = [];

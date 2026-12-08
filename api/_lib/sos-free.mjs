@@ -11,13 +11,13 @@ export const SIWX_KEY = "sign-in-with-x";
 export const SIWX_ORIGIN = "https://sipiteno.com";
 const CHAIN = "eip155:8453";
 
-export function siwxDeclaration(path, now = Date.now()) {
+export function siwxDeclaration(path, now = Date.now(), statement) {
   const issuedAt = new Date(now).toISOString();
   return {
     info: {
       domain: new URL(SIWX_ORIGIN).host,
       uri: SIWX_ORIGIN + path,
-      statement: `Free Sign-or-Stop verdict: ${FREE_PER_WALLET} per wallet per UTC day (global cap ${FREE_GLOBAL}/day). No payment, no funds moved.`,
+      statement: statement || `Free Sign-or-Stop verdict: ${FREE_PER_WALLET} per wallet per UTC day (global cap ${FREE_GLOBAL}/day). No payment, no funds moved.`,
       version: "1",
       nonce: crypto.randomBytes(16).toString("hex"),
       issuedAt,
