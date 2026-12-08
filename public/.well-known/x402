@@ -342,6 +342,20 @@
      }
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/company-enrich",
+   "method": "GET",
+   "description": "Enrich a company from its domain for B2B prospecting agents. Deterministic parse of the company's own site: official name, description, contact e-mails and phones, social profiles (LinkedIn, X, GitHub, YouTube and more), postal address when exposed, detected tech stack (WordPress, Shopify, Next.js, Stripe, HubSpot, analytics), site language and which standard pages exist. No paid data sources, nothing stored. $0.02 USDC on Base, charged only if the site is reached.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "20000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+    }
+   ]
   }
  ]
 }
