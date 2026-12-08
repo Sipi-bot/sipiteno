@@ -1,6 +1,7 @@
-// Web Search: clean web results from DuckDuckGo's public HTML endpoint for agents
-// that need links. Deterministic parse, no API key, nothing stored. Charged only
-// when the search backend answers. Free preview via the generic <tool>-preview.
+// Web Search: clean web results for agents that need links. Primary backend:
+// Brave Search API (plan with $5/mo free credits); fallback: DuckDuckGo public
+// HTML parsed deterministically. Nothing stored. Charged only when the search
+// backend answers. Free preview via the generic <tool>-preview.
 const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36";
 
 function decodeUddg(href) {
@@ -42,7 +43,7 @@ export const webSearchTool = {
   serviceName: "Sipiteno Web Search",
   tags: ["search", "web", "links", "research", "sources"],
   description:
-    "Search the open web and get clean JSON results: title, real URL and snippet for each hit. Built on DuckDuckGo's public search results parsed deterministically; no API key, no tracking cookies, nothing stored. Returns up to 20 results per call. $0.01 USDC on Base. Not charged if the search backend cannot be reached.",
+    "Search the open web and get clean JSON results: title, real URL and snippet for each hit. Built on the Brave Search API (independent index, no tracking), with a deterministic DuckDuckGo fallback. Returns up to 20 results per call. $0.01 USDC on Base. Not charged if the search backend cannot be reached.",
   params: { q: { description: "Search query, e.g. x402 protocol spec" }, max: { description: "Optional: 1-20 results, default 10" } },
   required: ["q"],
   exampleQuery: { q: "x402 protocol spec" },
@@ -51,7 +52,7 @@ export const webSearchTool = {
     properties: { q: { type: "string" }, total: { type: "number" }, results: { type: "array", items: { type: "object", properties: { title: { type: "string" }, url: { type: "string" }, snippet: { type: "string" } } } } },
     required: ["q", "results"],
   },
-  outputExample: { q: "x402 protocol spec", total: 2, results: [{ title: "x402: HTTP payments for AI agents", url: "https://www.x402.org/", snippet: "The x402 standard lets agents pay for APIs over HTTP 402 with USDC." }], searched_at: "2026-12-08T20:00:00.000Z", backend: "duckduckgo" },
+  outputExample: { q: "x402 protocol spec", total: 2, results: [{ title: "x402: HTTP payments for AI agents", url: "https://www.x402.org/", snippet: "The x402 standard lets agents pay for APIs over HTTP 402 with USDC." }], searched_at: "2026-12-08T20:00:00.000Z", backend: "brave" },
   validate(q) {
     const query = String(q.q || "").trim().slice(0, 300);
     if (!query) return { ok: false, error: "empty_query", hint: "q=x402+protocol" };
@@ -62,6 +63,27 @@ export const webSearchTool = {
   },
   async run({ q, max }, { fetch: fetchImpl }) {
     fetchImpl = fetchImpl || globalThis.fetch;
+    // Primary: Brave Search API (free credits plan; key from env).
+    const braveKey = process.env.BRAVE_SEARCH_API_KEY || "";
+    if (braveKey) {
+      try {
+        const r = await fetchImpl("https://api.search.brave.com/res/v1/web/search?q=" + encodeURIComponent(q) + "&count=" + Math.min(max, 20), {
+          headers: { "Accept": "application/json", "Accept-Encoding": "gzip", "X-Subscription-Token": braveKey },
+          signal: AbortSignal.timeout(15000),
+        });
+        if (r.ok) {
+          const data = await r.json();
+          const items = Array.isArray(data?.web?.results) ? data.web.results : [];
+          const results = items.slice(0, max).map((it) => ({
+            title: String(it.title || "").slice(0, 120),
+            url: /^https?:\/\//.test(String(it.url || "")) ? it.url : null,
+            snippet: String(it.description || "").replace(/<[^>]+>/g, "").trim().slice(0, 280) || null,
+          })).filter((it) => it.url);
+          return { ok: true, result: { q, total: results.length, results, searched_at: new Date().toISOString(), backend: "brave" } };
+        }
+      } catch { /* fall through to DuckDuckGo */ }
+    }
+    // Fallback: DuckDuckGo public HTML.
     let html = null, lastErr = "unreachable";
     for (let attempt = 0; attempt < 2; attempt++) {
       try {
