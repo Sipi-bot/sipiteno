@@ -1463,6 +1463,64 @@
      }
     ]
    }
+  },
+  "/api/x402/uk-officers-psc": {
+   "get": {
+    "operationId": "api_x402_uk_officers_psc",
+    "summary": "Sipiteno UK Officers & PSC",
+    "description": "Directors, secretaries and persons with significant control (PSC) for any UK company by its Companies House number, plus the company profile (name, status, type, incorporation date, registered address). Official Companies House public register. $0.02 USDC on Base. Free preview at /api/x402/uk-officers-psc-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.020000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "company_number",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "UK Companies House number, 8 chars, e.g. 00006400"
+     },
+     {
+      "name": "include_resigned",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^(true|false)$"
+      },
+      "description": "true to include resigned officers (default true)"
+     }
+    ]
+   }
   }
  }
 }
