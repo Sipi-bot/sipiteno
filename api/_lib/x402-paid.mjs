@@ -214,7 +214,14 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (!payload || typeof payload !== "object") return paymentRequired("invalid_payment_signature");
   if ((payload.x402Version || 2) >= 2) {
     if (!payload.resource) payload.resource = resource;
-    if (!payload.extensions || typeof payload.extensions !== "object") payload.extensions = {};
+    payload.extensions = { ...(payload.extensions || {}) };
+    // Resource-server-only extensions (sign-in-with-x free tier) must not reach the
+    // facilitator: CDP verify rejects the whole payment when an unsupported extension
+    // is present (observed 2026-12-08: source-search paid calls failed on prod while
+    // payai accepted the same payload). Keep only facilitator-safe ones (bazaar).
+    for (const k of Object.keys(payload.extensions)) {
+      if (k !== "bazaar") delete payload.extensions[k];
+    }
     if (!payload.extensions.bazaar) payload.extensions.bazaar = bazaar;
   }
 
