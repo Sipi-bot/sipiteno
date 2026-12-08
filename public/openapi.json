@@ -1233,6 +1233,178 @@
      }
     }
    }
+  },
+  "/api/x402/company-enrich": {
+   "get": {
+    "operationId": "api_x402_company_enrich",
+    "summary": "Sipiteno Company Enrich",
+    "description": "Firmographic profile for a domain: contacts, socials, tech stack and key pages. $0.02 USDC on Base. Charged only on successful fetch.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.020000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "domain",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Domain to profile, e.g. mudwtr.com"
+     }
+    ]
+   }
+  },
+  "/api/x402/web-search": {
+   "get": {
+    "operationId": "api_x402_web_search",
+    "summary": "Sipiteno Web Search",
+    "description": "Clean JSON web results for a query. Brave Search API primary backend with a fallback. $0.01 USDC on Base. Charged only when the backend answers.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.010000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Search query"
+     }
+    ]
+   }
+  },
+  "/api/x402/weather": {
+   "get": {
+    "operationId": "api_x402_weather",
+    "summary": "Sipiteno Weather",
+    "description": "Current weather plus an up to 7 day forecast for any city or lat/lon pair, from the Open-Meteo public service. Returns temperature, apparent temperature, humidity, precipitation, wind, WMO condition text, daily min/max and precipitation totals, with location resolution and timezone. $0.005 USDC on Base. Not charged if the weather backend cannot be reached.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "City name, e.g. Larnaca (omit if lat/lon given)"
+     },
+     {
+      "name": "lat",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Latitude, e.g. 34.92"
+     },
+     {
+      "name": "lon",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Longitude, e.g. 33.62"
+     },
+     {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^[1-7]$"
+      },
+      "description": "Forecast days 1-7, default 3"
+     }
+    ]
+   }
   }
  }
 }
