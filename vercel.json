@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/agent-store-checklist",
+      "destination": "/agent-store-checklist.html"
+    },
+    {
       "source": "/agent-readiness-checklist",
       "destination": "/agent-readiness-checklist.html"
     },
