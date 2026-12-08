@@ -297,7 +297,7 @@
       "schema": {
        "type": "string"
       },
-      "description": "Token contract address on Base (0x…40 hex)"
+      "description": "Token contract address on Base (0x\u202640 hex)"
      }
     ]
    }
@@ -1022,7 +1022,7 @@
       }
      },
      "402": {
-      "description": "Payment Required (x402 v2 challenge). payTo 0xe30f…4b85, amount 3000 atomic USDC on Base."
+      "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 3000 atomic USDC on Base."
      },
      "404": {
       "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
@@ -1143,6 +1143,93 @@
      },
      "429": {
       "description": "Preview rate limit"
+     }
+    }
+   }
+  },
+  "/api/x402/csv-preflight": {
+   "post": {
+    "summary": "CSV structural preflight (quality score, issues, column profiles)",
+    "description": "Deterministic CSV preflight: delimiter/header detection, ragged/duplicate/empty rows, per-column missing rates and types, mixed-type and constant columns, untrimmed cells, BOM/encoding red flags. $0.005 USDC on Base via x402; charged only if the CSV parses to at least one row.",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "csv"
+        ],
+        "properties": {
+         "csv": {
+          "type": "string",
+          "maxLength": 100000,
+          "description": "Raw CSV text"
+         }
+        },
+        "example": {
+         "csv": "name,amount\nAlice,10\nBob,\n"
+        }
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Preflight report",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "verdict": {
+           "type": "string",
+           "enum": [
+            "pass",
+            "warn",
+            "fail"
+           ]
+          },
+          "quality_score": {
+           "type": "integer"
+          },
+          "rows": {
+           "type": "integer"
+          },
+          "columns": {
+           "type": "integer"
+          },
+          "delimiter": {
+           "type": "string"
+          },
+          "header_detected": {
+           "type": "boolean"
+          },
+          "issues": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "warnings": {
+           "type": "array",
+           "items": {
+            "type": "string"
+           }
+          },
+          "column_profiles": {
+           "type": "array"
+          }
+         }
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "x402 payment required"
+     },
+     "404": {
+      "description": "CSV did not parse; nothing charged"
      }
     }
    }
