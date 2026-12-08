@@ -1405,6 +1405,64 @@
      }
     ]
    }
+  },
+  "/api/x402/rtl-fix": {
+   "get": {
+    "operationId": "api_x402_rtl_fix",
+    "summary": "Sipiteno RTL Fix",
+    "description": "Repair visually-ordered or bidi-mangled mixed Hebrew/Arabic and English text: agents that copy text from right-aligned renderings often get reversed characters back. Detects per line whether it was read in visual order or has individually reversed RTL runs, applies the right repair, returns fixed text with a per-line report, strategy and confidence. Deterministic pure logic, no external service. $0.002 USDC on Base. Free preview at /api/x402/rtl-fix-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "text",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Text to repair, 1-20000 chars, URL-encoded"
+     },
+     {
+      "name": "mode",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "pattern": "^(auto|visual|runs)$"
+      },
+      "description": "Repair strategy: auto (default), visual, or runs"
+     }
+    ]
+   }
   }
  }
 }

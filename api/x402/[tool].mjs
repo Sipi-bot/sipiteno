@@ -21,6 +21,7 @@ import { csvPreflightTool, servePreview as csvPreflightPreview } from "../_lib/x
 import { companyEnrichTool } from "../_lib/x402tools/company-enrich.mjs";
 import { webSearchTool } from "../_lib/x402tools/web-search.mjs";
 import { weatherTool } from "../_lib/x402tools/weather.mjs";
+import { rtlFixTool } from "../_lib/x402tools/rtl-fix.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -45,6 +46,7 @@ export const TOOLS = {
   "company-enrich": companyEnrichTool,
   "web-search": webSearchTool,
   weather: weatherTool,
+  "rtl-fix": rtlFixTool,
 };
 
 export default async function handler(req, res, deps = {}) {
