@@ -18,6 +18,7 @@ import { ibanCheckTool } from "../_lib/x402tools/iban-check.mjs";
 import { signOrStopTool } from "../_lib/x402tools/sign-or-stop.mjs";
 import { sourceSearchTool, servePreview as sourceSearchPreview } from "../_lib/x402tools/source-search.mjs";
 import { csvPreflightTool, servePreview as csvPreflightPreview } from "../_lib/x402tools/csv-preflight.mjs";
+import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
 export const TOOLS = {
@@ -46,6 +47,11 @@ export default async function handler(req, res, deps = {}) {
   if (slug === "_stats") return handleStats(req, res, deps);
   if (slug === "source-search-preview") return sourceSearchPreview(req, res, deps);
   if (slug === "csv-preflight-preview") return csvPreflightPreview(req, res, deps);
+  if (slug.endsWith("-preview")) {
+    const base = slug.slice(0, -"-preview".length);
+    const baseTool = TOOLS[base];
+    if (baseTool && baseTool.slug !== "source-search") return serveGenericPreview(baseTool, req, res);
+  }
   const tool = TOOLS[slug];
   if (!tool) {
     res.setHeader("Access-Control-Allow-Origin", "*");
