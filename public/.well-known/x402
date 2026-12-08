@@ -370,6 +370,25 @@
      "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/weather",
+   "method": "GET",
+   "description": "Current weather plus an up to 7 day forecast for any city or lat/lon pair, from the Open-Meteo public service. Returns temperature, apparent temperature, humidity, precipitation, wind, WMO condition text, daily min/max and precipitation totals, with location resolution and timezone. $0.005 USDC on Base. Not charged if the weather backend cannot be reached.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "5000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ]
   }
  ]
 }
