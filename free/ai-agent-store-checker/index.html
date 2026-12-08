@@ -96,11 +96,17 @@ btn.addEventListener('click',async()=>{
         html+='<div class="q"><strong>'+esc(q.question)+'</strong><span class="badge '+cls+'">'+label+'</span><div class="ans">'+esc(q.answer||'(nothing)').slice(0,300)+'</div></div>';
       });
       html+='</div>';
+      // share text goes to navigator.clipboard only, never into innerHTML; the HTML
+      // added below is constant strings - user data above is already esc()'d
+      const st='AI shopping agents asked my store the pre-purchase questions. Score: '+j.score+'/2 ('+j.verdict_label+'). Test your store free: sipiteno.com/free/ai-agent-store-checker';
       if(j.score<2)html+='<div class="row" style="margin-top:18px">'+
         '<a class="cta" style="margin:0 8px 8px 0" href="https://buy.stripe.com/7sYdR8cFd4ladIO9I40x21c">Express Scan all 12 points - EUR 49</a>'+
         '<a class="cta" style="margin:0;background:none;border:1px solid #334155;color:#e2e8f0" href="https://buy.stripe.com/00w7sKcFdaJy8ou2fC0x21b">$29 checklist</a>'+
         '</div><p class="muted">Full written report EUR 149: <a href="https://sipiteno.com/shopify-agent-ready" style="color:#38bdf8">details</a>.</p>';
+      html+='<p style="margin-top:18px"><button type="button" id="sharecopy" style="background:none;border:1px solid #334155;color:#e2e8f0;padding:10px 18px;font-size:.9rem;border-radius:10px;cursor:pointer">Copy share text</button> <span class="muted" id="sharehint">one click, then paste it on X</span></p>';
       out.innerHTML=html;
+      const sbtn=document.getElementById('sharecopy');
+      sbtn.onclick=async()=>{try{await navigator.clipboard.writeText(st);sbtn.textContent='Copied';document.getElementById('sharehint').textContent='paste it on X and tag @sipiteno';}catch(e){window.prompt('Copy this:',st);}};
     }
   }catch(e){out.innerHTML='<p style="color:#f87171">Could not reach the checker. Try again in a minute.</p>';}
   btn.disabled=false;btn.textContent='Check my store';
