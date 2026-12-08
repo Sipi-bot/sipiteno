@@ -220,3 +220,44 @@ export const csvPreflightTool = {
     return { ok: true, result: { ...r.result, checked_at: new Date().toISOString() } };
   },
 };
+
+// Free preview for buyers and catalog probes: GET with ?csv= (URL-encoded) or the
+// built-in demo CSV. Capped input, truncated output, nothing charged or stored.
+const PREVIEW_MAX = 2000; // preview csv cap (chars)
+const previewHits = new Map();
+const DEMO_CSV = "name,amount\nAlice,10\nBob,  \nAlice,12\n,not-a-number\n";
+
+export async function servePreview(req, res, deps = {}) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Cache-Control", "no-store");
+  const ip = String((req.headers && (req.headers["x-forwarded-for"] || req.headers["x-real-ip"])) || "local").split(",")[0].trim();
+  const now = Date.now(), win = 3600e3, list = (previewHits.get(ip) || []).filter((t) => now - t < win);
+  if (list.length >= 120) return res.status(429).json({ error: "preview_limit", limit: "120 previews per hour per IP", paid: csvPreflightTool.path, charged: false });
+  list.push(now); previewHits.set(ip, list);
+  const raw = typeof (req.query || {}).csv === "string" && (req.query || {}).csv.trim() ? req.query.csv : DEMO_CSV;
+  if (raw.length > PREVIEW_MAX) return res.status(400).json({ error: "csv_too_long_preview", hint: `preview accepts up to ${PREVIEW_MAX} chars; full ${MAX}-char analysis is the paid endpoint`, paid: csvPreflightTool.path, charged: false });
+  const out = csvPreflight(raw);
+  const src = out.ok ? out.result : {};
+  const r = { preview: true, charged: false, demo_csv_used: !(req.query || {}).csv };
+  if (out.ok) {
+    r.would_charge = true;
+    r.decision = "paid call would settle $0.005";
+    r.verdict = src.verdict;
+    r.quality_score = src.quality_score;
+    r.rows = src.rows;
+    r.columns = src.columns;
+    r.delimiter = src.delimiter;
+    r.header_detected = src.header_detected;
+    r.issues = (src.issues || []).slice(0, 6);
+    r.warnings = (src.warnings || []).slice(0, 6);
+    r.column_profiles = (src.column_profiles || []).slice(0, 8);
+    r.full_report_available_at = csvPreflightTool.path + " (POST JSON {csv}, max 100,000 chars)";
+  } else {
+    r.would_charge = false;
+    r.decision = "paid call would NOT be charged: " + (out.error || "parse error");
+    r.error = out.error;
+    r.hint = out.hint;
+  }
+  r.paid_endpoint = csvPreflightTool.path;
+  return res.status(200).json(r);
+}
