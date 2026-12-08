@@ -19,6 +19,7 @@ import { signOrStopTool } from "../_lib/x402tools/sign-or-stop.mjs";
 import { sourceSearchTool, servePreview as sourceSearchPreview } from "../_lib/x402tools/source-search.mjs";
 import { csvPreflightTool, servePreview as csvPreflightPreview } from "../_lib/x402tools/csv-preflight.mjs";
 import { companyEnrichTool } from "../_lib/x402tools/company-enrich.mjs";
+import { webSearchTool } from "../_lib/x402tools/web-search.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -41,6 +42,7 @@ export const TOOLS = {
   "source-search": sourceSearchTool,
   "csv-preflight": csvPreflightTool,
   "company-enrich": companyEnrichTool,
+  "web-search": webSearchTool,
 };
 
 export default async function handler(req, res, deps = {}) {
