@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/agent-readiness-checklist",
+      "destination": "/agent-readiness-checklist.html"
+    },
+    {
       "source": "/mcp",
       "destination": "/api/mcp-x402"
     },
