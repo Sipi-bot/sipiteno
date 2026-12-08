@@ -500,6 +500,11 @@
   ],
   "redirects": [
     {
+      "source": "/readiness-checklist",
+      "destination": "/agent-readiness-checklist",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
