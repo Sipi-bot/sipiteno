@@ -138,7 +138,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   const CDP_KEY_ID = String(env.CDP_API_KEY_ID || "").trim();
   const CDP_KEY_SECRET = env.CDP_API_KEY_SECRET || "";
-  const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET);
+  const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET) && tool.facilitator !== "payai";
   const FACILITATOR = USE_CDP ? CDP_FACILITATOR : String(env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
 
   const { requirements, resource, bazaar, challenge } = challengeFor(tool, PAY_TO);
