@@ -1,0 +1,55 @@
+// Free preview for the paid store-check route: GET /api/x402-store-check-preview?domain=
+// Runs the real backend check for the requested domain (or the demo domain), returns a
+// truncated taste. No payment, nothing stored, rate limited. Paid endpoint is untouched.
+const DEFAULT_DOMAIN = "mudwtr.com";
+const DOMAIN_RE = /^[a-z0-9.-]+\.[a-z]{2,}$/;
+const hits = new Map();
+const RATE = 10; // real backend calls are expensive: previews per hour per IP
+const WINDOW = 3600e3;
+
+function truncate(value, depth = 0) {
+  if (value === null || value === undefined) return value;
+  if (typeof value === "string") {
+    if (value.length <= 140) return value;
+    return value.slice(0, 140) + "…(truncated)";
+  }
+  if (typeof value !== "object") return value;
+  if (Array.isArray(value)) return { _note: `array of ${value.length}`, first: value.slice(0, 2).map((v) => truncate(v, depth + 1)) };
+  if (depth > 3) return "(deep object truncated)";
+  const out = {};
+  for (const [k, v] of Object.entries(value)) out[k] = truncate(v, depth + 1);
+  return out;
+}
+
+export default async function handler(req, res, deps = {}) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Cache-Control", "no-store");
+  if (req.method === "OPTIONS") return res.status(204).end();
+  const ip = String((req.headers && (req.headers["x-forwarded-for"] || req.headers["x-real-ip"])) || "local").split(",")[0].trim();
+  const now = Date.now();
+  const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
+  if (list.length >= RATE) return res.status(429).json({ error: "preview_limit", limit: `${RATE} previews per hour per IP`, paid: "/api/x402-store-check", charged: false });
+  list.push(now); hits.set(ip, list);
+  const domain = String(req.query.domain || DEFAULT_DOMAIN).trim().toLowerCase();
+  if (!DOMAIN_RE.test(domain)) return res.status(400).json({ preview: true, charged: false, error: "invalid_domain", hint: "example: ?domain=example.com", paid_endpoint: "/api/x402-store-check" });
+  let ok = false;
+  let result = null;
+  try {
+    const backend = await (deps.fetch || fetch)(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(30000) });
+    if (backend.ok) result = await backend.json().catch(() => null);
+    ok = Boolean(result);
+  } catch (e) {
+    result = { error: String((e && e.message) || e).slice(0, 140) };
+  }
+  const body = {
+    preview: true,
+    charged: false,
+    domain,
+    would_charge: ok,
+    decision: ok ? "paid call would settle $0.05 with the full 6-question report" : `paid call would NOT be charged: backend unavailable`,
+    result: ok ? truncate(result) : result,
+    paid_endpoint: "/api/x402-store-check",
+    full_call: `GET /api/x402-store-check?domain=${domain}`,
+  };
+  return res.status(200).json(body);
+}
