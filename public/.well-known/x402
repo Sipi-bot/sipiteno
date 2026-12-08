@@ -304,6 +304,25 @@
           }
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/source-search",
+      "method": "GET",
+      "description": "Citable search over Wikipedia, Crossref and OpenAlex with a licence line per result. You set min_useful: charged $0.003 USDC on Base only if at least that many results actually contain your query terms; empty or irrelevant results = 404, no charge. No LLM, no personal data.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "3000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
     }
   ]
 }
