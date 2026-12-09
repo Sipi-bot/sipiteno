@@ -2167,6 +2167,90 @@
      }
     ]
    }
+  },
+  "/api/x402/defi-yields": {
+   "get": {
+    "operationId": "api_x402_defi_yields",
+    "summary": "Sipiteno DeFi Yields",
+    "description": "Per-call DeFi yield-pool rates across 14k+ pools from the DeFiLlama aggregator: APY, TVL, project and chain per pool, filterable by chain, project and minimum TVL, sorted by APY. Keyless. Covers stablecoin farms, LPs and lending pools. Charged only when pools match your filter. $0.004 USDC on Base. Free preview at /api/x402/defi-yields-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.004000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "chain",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter by chain name (e.g. Base, Ethereum)"
+     },
+     {
+      "name": "project",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Filter by project slug (e.g. aave-v3)"
+     },
+     {
+      "name": "min_tvl",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Minimum TVL in USD (default 100000)"
+     },
+     {
+      "name": "stable_only",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "true to return only stablecoin pools"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Max pools returned (default 10, max 25)"
+     }
+    ]
+   }
   }
  }
 }
