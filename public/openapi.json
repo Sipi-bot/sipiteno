@@ -4326,6 +4326,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-price-rank": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Rank a tool price against same-category x402 listings",
+        "description": "Is your x402 tool priced to sell? Send a category (or a paid endpoint URL) plus your price and I sample the live nohumans catalog, filter to the same category, and return: median, p90, count of same-category listings, your percentile, and a verdict: cheap, in-market, or premium with how far above median. Charged when the rank resolves. $0.003 USDC on Base. Preview at /api/x402/x402-price-rank-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Catalog category, e.g. data.defi"
+          },
+          {
+            "name": "endpoint",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Paid endpoint URL - price read from its manifest"
+          },
+          {
+            "name": "price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Price in USDC (required with category)"
+          }
+        ]
+      }
     }
   }
 }

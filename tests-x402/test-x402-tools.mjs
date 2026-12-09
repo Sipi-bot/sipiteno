@@ -868,5 +868,17 @@ if (LIVE) {
   ok(/0.003 USDC received in 1h across 1 payments/.test(r.res.body.verdict), "revenue-scan: received verdict");
 }
 
+// ---------- x402-price-rank ----------
+{
+  let r = await call("x402-price-rank", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "price-rank missing input -> 400 before verify");
+  const page = (i) => new Response(JSON.stringify({ total: 3, results: Array.from({ length: i === 0 ? 3 : 0 }, () => ({ price_amount: 0.01, category: "data.defi" })) }), { status: 200 });
+  r = await call("x402-price-rank", { category: "data.defi", price: "0.02" }, { headers: { "payment-signature": sig }, upstream: (u) => u.includes("nohumans") ? page(0) : new Response("{}", { status: 200 }) });
+  ok(r.res.code === 200 && r.res.body.percentile === 100 && r.res.body.median === 0.01 && r.calls.includes("settle"), "price-rank paid: premium verdict above all sampled listings");
+  ok(/premium: 0.02 is at the 100th percentile/.test(r.res.body.verdict), "price-rank: premium verdict text");
+  r = await call("x402-price-rank", { category: "data.defi", price: "0.02" }, { headers: { "payment-signature": sig }, upstream: () => new Response("{}", { status: 500 }) });
+  ok(/catalog unavailable/.test(r.res.body.verdict), "price-rank: catalog-failure verdict, no crash");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

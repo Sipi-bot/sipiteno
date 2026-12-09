@@ -1229,6 +1229,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-price-rank",
+      "method": "GET",
+      "description": "Is your x402 tool priced to sell? Send a category (or a paid endpoint URL) plus your price and I sample the live nohumans catalog, filter to the same category, and return: median, p90, count of same-category listings, your percentile, and a verdict: cheap, in-market, or premium with how far above median. Charged when the rank resolves. $0.003 USDC on Base. Preview at /api/x402/x402-price-rank-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "3000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
