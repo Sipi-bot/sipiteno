@@ -41,6 +41,24 @@ async function bybit(symbol, fetchImpl) {
   };
 }
 
+async function okx(symbol, fetchImpl) {
+  // ETHUSDT -> ETH-USDT-SWAP
+  const inst = `${symbol.slice(0, -5)}-USDT-SWAP`;
+  const res = await fetchImpl(`https://www.okx.com/api/v5/public/funding-rate?instId=${inst}`, { signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error(`okx_${res.status}`);
+  const d = await res.json();
+  const row = d?.data?.[0];
+  const rate = typeof row?.fundingRate === "string" ? parseFloat(row.fundingRate) : null;
+  if (rate === null || !isFinite(rate)) throw new Error("okx_no_rate");
+  return {
+    venue: "OKX swap",
+    funding_rate_pct: Math.round(rate * 10000) / 100,
+    funding_rate_8h_pct: Math.round(rate * 100 * 100) / 100,
+    mark_price: null,
+    next_funding_ms: row?.nextFundingTime ? Number(row.nextFundingTime) || null : null,
+  };
+}
+
 export const fundingRatesTool = {
   slug: "funding-rates",
   path: "/api/x402/funding-rates",
@@ -76,16 +94,31 @@ export const fundingRatesTool = {
     return { ok: true, value: { symbol } };
   },
   async run({ symbol }, { fetch: fetchImpl }) {
-    const [bin, byb] = await Promise.all([binance(symbol, fetchImpl), bybit(symbol, fetchImpl)]);
+    // Binance geo-blocks some cloud IPs (451); gather from all venues, need at least 2.
+    const attempts = [
+      ["Binance USD-M", binance(symbol, fetchImpl)],
+      ["Bybit linear", bybit(symbol, fetchImpl)],
+      ["OKX swap", okx(symbol, fetchImpl)],
+    ];
+    const venues = [];
+    const errors = [];
+    for (const [venue, p] of attempts) {
+      try { venues.push(await p); } catch (e) { errors.push(`${venue}: ${(e && e.message) || "error"}`); }
+    }
+    if (venues.length < 2) {
+      return { ok: false, status: 502, error: "not_enough_venues", note: "no payment was taken", details: errors.join("; ").slice(0, 200) };
+    }
+    const spread = Math.round((venues[0].funding_rate_pct - venues[1].funding_rate_pct) * 10000) / 10000;
+    const nextMs = venues.map((v) => v.next_funding_ms).filter(Boolean).sort((a, b) => a - b)[0] || null;
     return {
       ok: true,
       result: {
         symbol,
-        venues: [bin, byb],
-        cross_venue_spread_pct: Math.round((bin.funding_rate_pct - byb.funding_rate_pct) * 10000) / 10000,
-        next_funding_iso: bin.next_funding_ms ? new Date(bin.next_funding_ms).toISOString() : null,
-        source: "Binance + Bybit public market APIs",
-        note: "funding_rate_pct is the current per-8h rate as a percent. cross_venue_spread_pct = Binance minus Bybit; positive means Binance longs pay more. Charged on resolution.",
+        venues,
+        cross_venue_spread_pct: spread,
+        next_funding_iso: nextMs ? new Date(nextMs).toISOString() : null,
+        source: "Binance / Bybit / OKX public market APIs",
+        note: "funding_rate_pct is the current per-8h rate as a percent. cross_venue_spread_pct = first venue minus second venue (exchange order as resolved); positive means longs pay more on the first venue. Charged only when at least two venues resolved.",
       },
     };
   },
