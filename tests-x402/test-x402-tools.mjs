@@ -1128,5 +1128,18 @@ if (LIVE) {
   ok(long.res.body.clean.length <= 200 && long.res.body.clean.endsWith(".log"), "filename: length capped, extension kept");
 }
 
+// ---------- x402-percent ----------
+{
+  let r = await call("x402-percent", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "percent missing op -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-percent", { op: "of", a: "15", b: "240" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.result === 36 && r.calls.includes("settle"), "percent paid: 15% of 240 = 36");
+  const ch = await call("x402-percent", { op: "change", a: "80", b: "92" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(ch.res.body.result === 15, "percent: change 80 -> 92 = +15%");
+  const bad = await call("x402-percent", { op: "what", a: "1", b: "0" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400 && bad.calls.length === 0, "percent: divide-by-zero rejected before payment");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
