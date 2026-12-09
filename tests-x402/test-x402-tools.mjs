@@ -1225,5 +1225,16 @@ if (LIVE) {
   ok(uw.res.body.result === "a b c d\n\ne f", "wrap: unwrap keeps paragraph break");
 }
 
+// ---------- x402-text-stats ----------
+{
+  let r = await call("x402-text-stats", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "stats missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-text-stats", { text: "To be, or not to be: that is the question.", top: "3" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.words === 10 && r.res.body.top_words.to === 2 && r.res.body.longest_word === "question", "stats paid: counts + frequency");
+  const p2 = await call("x402-text-stats", { text: "a b\n\nc d", top: "0" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(p2.res.body.paragraphs === 2 && Object.keys(p2.res.body.top_words).length === 0, "stats: paragraphs + top=0");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
