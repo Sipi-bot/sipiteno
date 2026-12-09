@@ -902,6 +902,25 @@
      }
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/gas-cost-estimate",
+   "method": "GET",
+   "description": "Per-call cost check for YOUR action on Base: pass the target address, optional ETH value and optional calldata, and get the real fee for that exact transaction - gas units, gas price in gwei, fee in ETH and fee in USD at the live ETH price. Use it before an agent spends or to quote a job. Charged when the simulation resolves; a reverting call returns the revert reason free. $0.002 USDC on Base. Free preview at /api/x402/gas-cost-estimate-preview.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ]
   }
  ]
 }
