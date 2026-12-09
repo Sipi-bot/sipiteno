@@ -5408,6 +5408,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-filename-clean": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Filename clean: cross-platform safe filenames with reserved-name and length handling",
+        "description": "Make any filename safe on Windows, macOS and Linux. Replaces illegal characters (< > : \" / \\ | ? *), strips control characters, replaces spaces with dashes (spaces=false to keep them), prefixes reserved Windows names (CON, PRN, COM1-9, LPT1-9), trims trailing dots and spaces, and caps the length while keeping the extension (max=200). Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-filename-clean-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filename to sanitize"
+          },
+          {
+            "name": "spaces",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "true (default) replaces spaces with dashes"
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Max length keeping extension, default 200"
+          }
+        ]
+      }
     }
   }
 }

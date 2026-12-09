@@ -90,6 +90,7 @@ import { htmlEscapeTool } from "../_lib/x402tools/x402-html-escape.mjs";
 import { durationTool } from "../_lib/x402tools/x402-duration-format.mjs";
 import { macInfoTool } from "../_lib/x402tools/x402-mac-info.mjs";
 import { jwtDecodeTool } from "../_lib/x402tools/x402-jwt-decode.mjs";
+import { filenameCleanTool } from "../_lib/x402tools/x402-filename-clean.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -183,6 +184,7 @@ export const TOOLS = {
   "x402-duration-format": durationTool,
   "x402-mac-info": macInfoTool,
   "x402-jwt-decode": jwtDecodeTool,
+  "x402-filename-clean": filenameCleanTool,
 };
 
 export default async function handler(req, res, deps = {}) {

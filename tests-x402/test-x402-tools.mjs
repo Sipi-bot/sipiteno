@@ -1115,5 +1115,18 @@ if (LIVE) {
   ok(ex.res.body.flags.expired === true && ex.res.body.value === "u-1" && ex.res.body.warnings.some((w) => w.includes("EXPIRED")), "jwt: expired token flagged, claim picker works");
 }
 
+// ---------- x402-filename-clean ----------
+{
+  let r = await call("x402-filename-clean", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "filename missing name -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-filename-clean", { name: "report: final v2?.pdf" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.clean === "report-final-v2.pdf" && r.res.body.changed === true && r.calls.includes("settle"), "filename paid: illegal chars and spaces handled");
+  const res = await call("x402-filename-clean", { name: "CON.txt" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(res.res.body.clean === "_CON.txt" && res.res.body.fixes.includes("reserved_name"), "filename: Windows reserved name prefixed");
+  const long = await call("x402-filename-clean", { name: "A".repeat(250) + ".log" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(long.res.body.clean.length <= 200 && long.res.body.clean.endsWith(".log"), "filename: length capped, extension kept");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
