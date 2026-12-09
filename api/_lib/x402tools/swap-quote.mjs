@@ -77,12 +77,12 @@ export const swapQuoteTool = {
     let lastErr = null;
     for (const fee of FEE_TIERS) {
       try {
-        const data = encodeFunctionData_(QUOTER_ABI, "quoteExactInputSingle", [[from.address, to.address, amountRaw, fee, 0n]]);
+        const data = encodeFunctionData_({ abi: QUOTER_ABI, functionName: "quoteExactInputSingle", args: [[from.address, to.address, amountRaw, fee, 0n]] });
         const hex = await client().request({ method: "eth_call", params: [{ to: QUOTER, data }, "latest"] });
         if (!hex || hex === "0x" || hex.length < 10) throw new Error("no_pool");
         const w = wordsFromHex(hex);
         quotes.push({ fee_tier: fee, amount_out_raw: w[0].toString(), gas_estimate: (w[3] ?? 0n).toString() });
-      } catch (e) { lastErr = String(e?.message || e).slice(0, 60); }
+      } catch (e) { lastErr = String(e?.message || e).slice(0, 60); if (process.env.X402_DEBUG) console.error("swap-quote fee", fee, "err:", e?.stack || e); }
     }
     if (quotes.length === 0) {
       return { ok: false, status: 404, error: "no_pool_found", note: "no payment was taken", detail: lastErr, hint: "check the pair and fee tiers 500/3000/10000" };
