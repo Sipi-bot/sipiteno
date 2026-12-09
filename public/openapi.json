@@ -1671,6 +1671,63 @@
      }
     ]
    }
+  },
+  "/api/x402/crypto-price": {
+   "get": {
+    "operationId": "api_x402_crypto_price",
+    "summary": "Sipiteno Crypto Price",
+    "description": "Pay-per-call crypto price with no API key and no signup on the caller side: any major coin by symbol (BTC, ETH, SOL, ...) or any Base-network token by contract address, with 24h change and volume. Keyless upstream, charged only when a price resolves. $0.002 USDC on Base. Free preview at /api/x402/crypto-price-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "symbol",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Coin symbol (e.g. BTC, ETH, SOL) or 0x contract address for a Base-network token"
+     },
+     {
+      "name": "vs",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Quote currency: usd (default), eur, gbp, btc, eth"
+     }
+    ]
+   }
   }
  }
 }

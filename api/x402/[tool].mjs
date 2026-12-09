@@ -25,6 +25,7 @@ import { rtlFixTool } from "../_lib/x402tools/rtl-fix.mjs";
 import { ukOfficersPscTool } from "../_lib/x402tools/uk-officers-psc.mjs";
 import { emailSendTool } from "../_lib/x402tools/email-send.mjs";
 import { grantsSearchTool } from "../_lib/x402tools/grants-search.mjs";
+import { cryptoPriceTool } from "../_lib/x402tools/crypto-price.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -53,6 +54,7 @@ export const TOOLS = {
   "uk-officers-psc": ukOfficersPscTool,
   "email-send": emailSendTool,
   "grants-search": grantsSearchTool,
+  "crypto-price": cryptoPriceTool,
 };
 
 export default async function handler(req, res, deps = {}) {
