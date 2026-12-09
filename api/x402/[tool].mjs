@@ -32,6 +32,7 @@ import { polymarketOddsTool } from "../_lib/x402tools/polymarket-odds.mjs";
 import { stockQuoteTool } from "../_lib/x402tools/stock-quote.mjs";
 import { gasFeesTool } from "../_lib/x402tools/gas-fees.mjs";
 import { trendingCoinsTool } from "../_lib/x402tools/trending-coins.mjs";
+import { cryptoNewsTool } from "../_lib/x402tools/crypto-news.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -67,6 +68,7 @@ export const TOOLS = {
   "stock-quote": stockQuoteTool,
   "gas-fees": gasFeesTool,
   "trending-coins": trendingCoinsTool,
+  "crypto-news": cryptoNewsTool,
 };
 
 export default async function handler(req, res, deps = {}) {
