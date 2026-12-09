@@ -1537,6 +1537,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-grammar-count",
+      "method": "GET",
+      "description": "Never ship \"1 apples\" or \"5 message(s)\" again. Send a noun and a number and get the correct form, the full count string, singular and plural forms, and the right a/an article. Handles English irregulars (person/people, child/children, knife/knives), -y to -ies, -es families, and invariable words (sheep, series). mode=plural|singular|article for a single transformation. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-grammar-count-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

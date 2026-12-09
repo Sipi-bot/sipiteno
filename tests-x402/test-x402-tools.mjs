@@ -1154,5 +1154,16 @@ if (LIVE) {
   ok(bad.res.code === 400 && bad.calls.length === 0, "geo: one point rejected before payment");
 }
 
+// ---------- x402-grammar-count ----------
+{
+  let r = await call("x402-grammar-count", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "grammar missing noun -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-grammar-count", { noun: "mouse", count: "2" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.count_string === "2 mice" && r.res.body.plural === "mice" && r.calls.includes("settle"), "grammar paid: irregular mouse -> mice");
+  const pl = await call("x402-grammar-count", { noun: "people", count: "0" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(pl.res.body.plural === "people" && pl.res.body.singular === "person", "grammar: plural input normalized, no double plural");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
