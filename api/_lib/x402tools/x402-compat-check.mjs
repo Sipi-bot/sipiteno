@@ -2,7 +2,7 @@
 // Fetches the endpoint's free challenge and verifies the fields clients and
 // directories rely on: x402Version 2, exact scheme, eip155:8453 network, real
 // USDC asset address, payTo present, sane maxTimeoutSeconds, Bazaar metadata.
-// Returns a verdict plus a fix list. Charged $0.003 when the check resolves.
+// Returns a verdict plus a fix list. Charged $0.005 when the check resolves.
 
 import { parsePublicUrl } from "./net.mjs";
 
@@ -12,12 +12,12 @@ export const compatCheckTool = {
   slug: "x402-compat-check",
   path: "/api/x402/x402-compat-check",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Compat Check",
   tags: ["x402", "compatibility", "protocol", "seller", "audit"],
   description:
-    "Will x402 clients and directories actually accept your challenge? Send an endpoint URL and I fetch its free 402 challenge and audit the fields buyers depend on: x402Version 2, exact scheme, eip155:8453 network, genuine USDC asset address, payTo wallet, sane maxTimeoutSeconds, and Bazaar metadata. Returns a verdict plus a fix list. Charged when the check resolves. $0.003 USDC on Base. Preview at /api/x402/x402-compat-check-preview.",
+    "Will x402 clients and directories actually accept your challenge? Send an endpoint URL and I fetch its free 402 challenge and audit the fields buyers depend on: x402Version 2, exact scheme, eip155:8453 network, genuine USDC asset address, payTo wallet, sane maxTimeoutSeconds, and Bazaar metadata. Returns a verdict plus a fix list. Charged when the check resolves. $0.005 USDC on Base. Preview at /api/x402/x402-compat-check-preview.",
   params: {
     endpoint: { description: "Paid endpoint URL to audit" },
   },

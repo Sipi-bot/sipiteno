@@ -3,7 +3,7 @@
 // endpoint, then fetches that endpoint's live 402 challenge (free) and
 // compares the two prices. Drift means buyers get charged a different amount
 // than the catalog advertises - directories index the manifest, wallets pay
-// the challenge. Charged $0.003 when the comparison resolves.
+// the challenge. Charged $0.005 when the comparison resolves.
 
 import { parsePublicUrl } from "./net.mjs";
 
@@ -18,12 +18,12 @@ export const priceCheckTool = {
   slug: "x402-price-check",
   path: "/api/x402/x402-price-check",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Price Check",
   tags: ["x402", "price", "consistency", "seller", "audit"],
   description:
-    "Does your advertised price match what buyers actually pay? Send an endpoint URL and I compare two sources in one call: the price in the domain's /.well-known/x402 manifest (what directories advertise) and the live 402 challenge (what wallets get charged). Returns both values and a verdict: match, mismatch (with the delta), manifest-missing, or challenge-broken. Charged when the comparison resolves. $0.003 USDC on Base. Preview at /api/x402/x402-price-check-preview.",
+    "Does your advertised price match what buyers actually pay? Send an endpoint URL and I compare two sources in one call: the price in the domain's /.well-known/x402 manifest (what directories advertise) and the live 402 challenge (what wallets get charged). Returns both values and a verdict: match, mismatch (with the delta), manifest-missing, or challenge-broken. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-check-preview.",
   params: {
     endpoint: { description: "Paid endpoint URL to audit" },
   },

@@ -152,12 +152,12 @@ async function kraken(symbol, fetchImpl) {
 export const fundingRatesTool = {
   slug: "funding-rates",
   path: "/api/x402/funding-rates",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno Funding Rates",
   tags: ["crypto", "funding-rate", "perpetual", "binance", "bybit", "trading", "arbitrage", "agents"],
   description:
-    "Per-call perpetual futures funding rates across venues: Binance USD-M and Bybit linear side by side for one USDT pair, with mark prices, next funding times and the cross-venue funding spread (the arb signal). Keyless public APIs, charged only when the pair resolves on both venues. $0.003 USDC on Base.",
+    "Per-call perpetual futures funding rates across venues: Binance USD-M and Bybit linear side by side for one USDT pair, with mark prices, next funding times and the cross-venue funding spread (the arb signal). Keyless public APIs, charged only when the pair resolves on both venues. $0.005 USDC on Base.",
   params: {
     symbol: { description: "Coin symbol (e.g. ETH) or full USDT pair (e.g. ETHUSDT)" },
   },

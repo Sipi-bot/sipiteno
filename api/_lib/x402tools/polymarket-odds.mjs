@@ -22,12 +22,12 @@ function parseMarket(m) {
 export const polymarketOddsTool = {
   slug: "polymarket-odds",
   path: "/api/x402/polymarket-odds",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno Polymarket Odds",
   tags: ["polymarket", "prediction-market", "odds", "crypto", "trading", "agents", "betting"],
   description:
-    "Per-call prediction-market odds from Polymarket for one search term: matching active markets with their outcomes and current prices (Yes/No implied probabilities), volumes and end dates, straight from the keyless Gamma API. Charged only when at least one active market resolves. $0.003 USDC on Base.",
+    "Per-call prediction-market odds from Polymarket for one search term: matching active markets with their outcomes and current prices (Yes/No implied probabilities), volumes and end dates, straight from the keyless Gamma API. Charged only when at least one active market resolves. $0.005 USDC on Base.",
   params: {
     q: { description: "Search term, e.g. bitcoin, fed rates, ethereum" },
   },

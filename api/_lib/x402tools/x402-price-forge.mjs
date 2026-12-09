@@ -1,7 +1,7 @@
 // x402-price-forge: price your x402 tool. Input: variable cost per call (USD)
 // and a target margin; output: suggested price, break-even, and how that price
 // sits vs the live nohumans catalog market (median/percentile/verdict).
-// Keyless; reuses the nohumans public API (cached). Charged $0.003 on success;
+// Keyless; reuses the nohumans public API (cached). Charged $0.005 on success;
 // bad inputs cost nothing.
 
 const CATALOG = "https://nohumans.directory/v1/listings?limit=1000";
@@ -27,12 +27,12 @@ export const priceForgeTool = {
   slug: "x402-price-forge",
   path: "/api/x402/x402-price-forge",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Price Forge",
   tags: ["x402", "pricing", "margin", "monetization", "agents", "economics"],
   description:
-    "How should I price my x402 tool? Send your variable cost per call in USDC plus an optional target margin and category hint, and get a suggested pay-per-call price: margin math, break-even calls, and how that price sits against the live nohumans catalog market - median, percentile, and a plain verdict. Charged when the recommendation resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-price-forge-preview.",
+    "How should I price my x402 tool? Send your variable cost per call in USDC plus an optional target margin and category hint, and get a suggested pay-per-call price: margin math, break-even calls, and how that price sits against the live nohumans catalog market - median, percentile, and a plain verdict. Charged when the recommendation resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-price-forge-preview.",
   params: {
     cost: { description: "Variable cost per call in USDC, e.g. 0.001" },
     margin: { description: "Target margin 0..0.9, default 0.7" },

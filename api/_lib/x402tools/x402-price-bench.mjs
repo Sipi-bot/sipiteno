@@ -1,6 +1,6 @@
 // x402-price-bench: "am I overpaying for this tool?" - benchmark a USDC price
 // against the live nohumans x402 catalog (keyless public API, 15-min cache).
-// Charged $0.003 when the stats resolve; a bad price input or catalog outage is free.
+// Charged $0.005 when the stats resolve; a bad price input or catalog outage is free.
 
 const CATALOG = "https://nohumans.directory/v1/listings?limit=1000";
 let cache = { at: 0, stats: null };
@@ -26,12 +26,12 @@ export const priceBenchTool = {
   slug: "x402-price-bench",
   path: "/api/x402/x402-price-bench",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Price Bench",
   tags: ["x402", "pricing", "market", "benchmark", "agents", "budget"],
   description:
-    "Am I overpaying for this tool? Send a USDC price (plus an optional description or category hint) and get the live market picture from the nohumans x402 catalog: median, p25 and p75 in the closest category, how many active listings are cheaper, your percentile, and a plain verdict: under market / at market / above market. Use it before an agent buys a tool or prices its own. Charged when the catalog stats resolve. $0.003 USDC on Base. Free preview at /api/x402/x402-price-bench-preview.",
+    "Am I overpaying for this tool? Send a USDC price (plus an optional description or category hint) and get the live market picture from the nohumans x402 catalog: median, p25 and p75 in the closest category, how many active listings are cheaper, your percentile, and a plain verdict: under market / at market / above market. Use it before an agent buys a tool or prices its own. Charged when the catalog stats resolve. $0.005 USDC on Base. Free preview at /api/x402/x402-price-bench-preview.",
   params: {
     price: { description: "Price in USDC to benchmark, e.g. 0.01" },
     description: { description: "Optional tool description or category hint (payments, finance, data, security, email)" },

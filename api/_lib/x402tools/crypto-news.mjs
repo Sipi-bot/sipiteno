@@ -38,12 +38,12 @@ async function fetchFeed(feed, fetchImpl) {
 export const cryptoNewsTool = {
   slug: "crypto-news",
   path: "/api/x402/crypto-news",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno Crypto News",
   tags: ["crypto", "news", "crypto-news", "feed", "trading", "agents", "market"],
   description:
-    "Per-call latest crypto news pulled from Cointelegraph, Decrypt and The Block RSS feeds: headlines with source, summary, link and publish time, newest first, optionally filtered by a search term. Keyless, no API key. Charged only when at least one item is returned. $0.003 USDC on Base. Free preview at /api/x402/crypto-news-preview.",
+    "Per-call latest crypto news pulled from Cointelegraph, Decrypt and The Block RSS feeds: headlines with source, summary, link and publish time, newest first, optionally filtered by a search term. Keyless, no API key. Charged only when at least one item is returned. $0.005 USDC on Base. Free preview at /api/x402/crypto-news-preview.",
   params: {
     q: { description: "Optional filter term, e.g. ethereum, bitcoin etf, stablecoin" },
   },

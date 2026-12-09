@@ -1,7 +1,7 @@
 // x402-price-rank: pricing intelligence. Fetches a sample of the live
 // nohumans x402 catalog, filters to the same category (or the whole paid
 // market), and answers: where does YOUR price rank - percentile, median,
-// p90, and a plain verdict (cheap / market / premium). Charged $0.003 when
+// p90, and a plain verdict (cheap / market / premium). Charged $0.005 when
 // the rank resolves.
 
 import { parsePublicUrl } from "./net.mjs";
@@ -25,12 +25,12 @@ export const priceRankTool = {
   slug: "x402-price-rank",
   path: "/api/x402/x402-price-rank",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Price Rank",
   tags: ["x402", "pricing", "market", "seller", "rank"],
   description:
-    "Is your x402 tool priced to sell? Send a category (or a paid endpoint URL) plus your price and I sample the live nohumans catalog, filter to the same category, and return: median, p90, count of same-category listings, your percentile, and a verdict: cheap, in-market, or premium with how far above median. Charged when the rank resolves. $0.003 USDC on Base. Preview at /api/x402/x402-price-rank-preview.",
+    "Is your x402 tool priced to sell? Send a category (or a paid endpoint URL) plus your price and I sample the live nohumans catalog, filter to the same category, and return: median, p90, count of same-category listings, your percentile, and a verdict: cheap, in-market, or premium with how far above median. Charged when the rank resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-rank-preview.",
   params: {
     category: { description: "Catalog category, e.g. data.defi" },
     endpoint: { description: "Optional: paid endpoint URL - its category and price come from the domain manifest" },

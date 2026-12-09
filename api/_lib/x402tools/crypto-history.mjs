@@ -15,12 +15,12 @@ async function llamaPrice(fetchImpl, coinId) {
 export const cryptoHistoryTool = {
   slug: "crypto-history",
   path: "/api/x402/crypto-history",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno Crypto History",
   tags: ["crypto", "price", "history", "trend", "chart", "agents"],
   description:
-    "Per-call price trend for any token DeFiLlama knows: current price plus change over 24h, 7d and 30d with daily data points. Use it before a trade or to report how a token moved. Charged when the token resolves. $0.003 USDC on Base. Free preview at /api/x402/crypto-history-preview.",
+    "Per-call price trend for any token DeFiLlama knows: current price plus change over 24h, 7d and 30d with daily data points. Use it before a trade or to report how a token moved. Charged when the token resolves. $0.005 USDC on Base. Free preview at /api/x402/crypto-history-preview.",
   params: {
     token: { description: "Token id: coingecko:ethereum, base:0x8335..., or a CoinGecko slug" },
     period: { description: "24h (default), 7d, or 30d" },

@@ -2,7 +2,7 @@
 // Samples the live nohumans catalog (paid listings only) and returns: total
 // paid listings, new in the last 7 days, category histogram, median and p90
 // price. A one-call health check for anyone deciding to build or list here.
-// Charged $0.003 when the pulse resolves.
+// Charged $0.005 when the pulse resolves.
 
 const CATALOG = "https://nohumans.directory/v1/listings";
 
@@ -10,12 +10,12 @@ export const marketPulseTool = {
   slug: "x402-market-pulse",
   path: "/api/x402/x402-market-pulse",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Market Pulse",
   tags: ["x402", "market", "stats", "growth"],
   description:
-    "How big is the paid x402 market right now? One call samples the live nohumans catalog: total paid listings, how many appeared in the last 7 days (growth), the top 10 categories by count, and the median + p90 price. For builders deciding whether the market is real and where the gaps are. Charged when the pulse resolves. $0.003 USDC on Base. Preview at /api/x402/x402-market-pulse-preview.",
+    "How big is the paid x402 market right now? One call samples the live nohumans catalog: total paid listings, how many appeared in the last 7 days (growth), the top 10 categories by count, and the median + p90 price. For builders deciding whether the market is real and where the gaps are. Charged when the pulse resolves. $0.005 USDC on Base. Preview at /api/x402/x402-market-pulse-preview.",
   params: {},
   required: [],
   exampleQuery: {},

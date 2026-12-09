@@ -1,7 +1,7 @@
 // x402-manifest-diff: compare two sellers' /.well-known/x402 manifests.
 // Sellers use it to sync staging vs prod (or two domains); buyers use it to
 // spot when a catalog changed prices. Returns added / removed / price-changed
-// resource lists plus a plain verdict. Charged $0.003 when the diff resolves.
+// resource lists plus a plain verdict. Charged $0.005 when the diff resolves.
 
 import { parsePublicUrl } from "./net.mjs";
 
@@ -19,12 +19,12 @@ export const manifestDiffTool = {
   slug: "x402-manifest-diff",
   path: "/api/x402/x402-manifest-diff",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Manifest Diff",
   tags: ["x402", "manifest", "diff", "seller", "monitoring"],
   description:
-    "Did your x402 catalog drift? Send two domains (or staging vs prod) and I fetch both /.well-known/x402 manifests free, then report: resources only in A, only in B, price changes on shared ones, and counts per side with a plain verdict: identical, minor drift, or diverged. Charged when the diff resolves. $0.003 USDC on Base. Preview at /api/x402/x402-manifest-diff-preview.",
+    "Did your x402 catalog drift? Send two domains (or staging vs prod) and I fetch both /.well-known/x402 manifests free, then report: resources only in A, only in B, price changes on shared ones, and counts per side with a plain verdict: identical, minor drift, or diverged. Charged when the diff resolves. $0.005 USDC on Base. Preview at /api/x402/x402-manifest-diff-preview.",
   params: {
     a: { description: "First domain or manifest URL" },
     b: { description: "Second domain or manifest URL" },
