@@ -1069,5 +1069,16 @@ if (LIVE) {
   ok(ragged.res.body.table.includes("| 1 |   |") && ragged.res.body.warnings.length >= 1, "md-table: ragged row padded with warning");
 }
 
+// ---------- x402-html-escape ----------
+{
+  let r = await call("x402-html-escape", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "html-escape missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-html-escape", { text: '<b>Hi & "bye"</b>' }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.result === "&lt;b&gt;Hi &amp; &quot;bye&quot;&lt;/b&gt;" && r.calls.includes("settle"), "html-escape paid: escapes tags and quotes");
+  const strip = await call("x402-html-escape", { text: "<div>Hello &amp; <b>world</b></div>", mode: "strip" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(strip.res.body.result === "Hello & world" && strip.res.body.mode === "strip", "html-escape: strip mode removes tags and decodes entities");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
