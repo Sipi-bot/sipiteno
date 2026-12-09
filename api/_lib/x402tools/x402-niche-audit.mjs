@@ -19,7 +19,7 @@ export const nicheAuditTool = {
   serviceName: "Sipiteno x402 Niche Audit",
   tags: ["x402", "niche", "research", "pricing"],
   description:
-    "Should you build this paid agent endpoint, and at what price? Send a niche keyword and I scan the live nohumans.directory catalog for it plus two adjacent variants: paid competitor count, cheapest competitor, median price, plain verdict (open, crowded or saturated), a suggested price from the undercut rule, and two adjacent keyword ideas. Live catalog research, not a cached list - the scan that powers 30+ shipped endpoints. Charged when the audit resolves. $0.01 USDC on Base. Preview at /api/x402/x402-niche-audit-preview.",
+    "Should you build this paid agent endpoint, and at what price? Send a niche keyword and I scan the live nohumans.directory catalog for it plus two adjacent variants: paid competitor count, cheapest competitor, median price, plain verdict (open, crowded or saturated), a suggested price from the undercut rule, and two adjacent keyword ideas. Live catalog research, not a cached list. Charged when the audit resolves. $0.01 USDC on Base. Preview at /api/x402/x402-niche-audit-preview.",
   params: {
     q: { description: "Niche keyword, e.g. iban or ssl", example: "iban" },
   },
