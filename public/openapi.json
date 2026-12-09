@@ -2545,6 +2545,90 @@
      }
     ]
    }
+  },
+  "/api/x402/sig-verify": {
+   "get": {
+    "operationId": "api_x402_sig_verify",
+    "summary": "Sipiteno Sig Verify",
+    "description": "Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.003 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.003000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "address",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "0x address claimed to have signed"
+     },
+     {
+      "name": "message",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Exact signed message text"
+     },
+     {
+      "name": "signature",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "0x signature (65-byte personal_sign)"
+     },
+     {
+      "name": "domain",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "For SIWE messages: expected domain"
+     },
+     {
+      "name": "nonce",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "For SIWE messages: expected nonce"
+     }
+    ]
+   }
   }
  }
 }
