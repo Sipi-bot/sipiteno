@@ -1058,5 +1058,16 @@ if (LIVE) {
   ok(raw.res.body.amount.includes("raw units") && raw.res.body.warnings.length >= 1, "pay-decode: odd amount flagged, raw JSON accepted");
 }
 
+// ---------- x402-md-table ----------
+{
+  let r = await call("x402-md-table", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "md-table missing csv -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-md-table", { csv: "name,qty\nwidget,2\ngadget,7" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.table.startsWith("| name | qty |") && r.res.body.rows === 2 && r.res.body.delimiter === "comma" && r.calls.includes("settle"), "md-table paid: CSV to markdown table");
+  const ragged = await call("x402-md-table", { csv: "a,b\n1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(ragged.res.body.table.includes("| 1 |   |") && ragged.res.body.warnings.length >= 1, "md-table: ragged row padded with warning");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

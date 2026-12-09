@@ -1,0 +1,53 @@
+import { readFileSync, writeFileSync, writeSync } from 'fs';
+import { execSync } from 'child_process';
+execSync('~/.local/bin/python3.11 -c "\nimport json\nfrom pathlib import Path\nfrom cryptography.fernet import Fernet\nf=Fernet(Path(\'/Users/sipi/portfolio/config/.vault_key\').read_text().strip())\nv=json.loads(Path(\'/Users/sipi/portfolio/config/vault_local.json\').read_text())\nPath(\'/tmp/x402_pk.env\').write_text(f.decrypt(v[\'global:X402_TEST_PRIVATE_KEY\'][\'value_encrypted\']).decode())\n"', { shell: '/bin/bash', stdio: 'pipe' });
+const PK = readFileSync('/tmp/x402_pk.env', 'utf8').trim();
+const { x402Client } = await import('@x402/core/client');
+const { x402HTTPClient } = await import('@x402/core/http');
+const { ExactEvmScheme } = await import('@x402/evm/exact/client');
+const { privateKeyToAccount } = await import('viem/accounts');
+const signer = privateKeyToAccount(PK);
+const client = new x402Client().register('eip155:8453', new ExactEvmScheme(signer));
+const http = new x402HTTPClient(client);
+const UA = { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' };
+const manifest = JSON.parse(readFileSync('/Users/sipi/sipiteno/public/.well-known/x402', 'utf8'));
+const MISSING = ["niche-audit", "listing-quality", "color-contrast", "utm-builder", "pay-decode", "company-enrich", "csv-preflight", "gas-cost-estimate", "source-search", "x402-bill-audit", "x402-bulk-probe", "x402-bulk-quote", "x402-buy-advisor", "x402-catalog-stats", "x402-compat-check", "x402-facilitator-check", "x402-latency-probe", "x402-manifest-diff", "x402-manifest-forge", "x402-market-pulse", "x402-niche-scanner", "x402-price-check", "x402-price-forge", "x402-price-rank", "x402-revenue-scan", "x402-seller-compare", "x402-seller-dashboard", "x402-seller-health", "x402-seller-score", "x402-settle-verify", "x402-sla-probe", "x402-spend-forecast", "x402-spend-scan", "x402-store-check", "x402-tool-finder", "x402-tx-audit"];
+const bySlug = Object.fromEntries(manifest.resources.map((r) => [r.url.split('/').pop(), r]));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const ts = () => new Date(Date.now()).toISOString().slice(11, 19);
+const log = (...a) => writeSync(1, a.join(' ') + '\n');
+const results = {};
+await sleep(20 * 60 * 1000);
+for (const slug of MISSING) {
+  const r = bySlug[slug];
+  if (!r) { log(ts(), slug, 'NOT IN MANIFEST'); continue; }
+  const price = Number(r.accepts?.[0]?.maxAmountRequired || 0) / 1e6;
+  const shortDesc = (r.description || '').replace(/\s+/g, ' ').slice(0, 400);
+  const body = {
+    name: 'Sipiteno ' + slug.replace(/^x402-/, 'x402 ').replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()).replace('X402', 'x402'),
+    description: shortDesc,
+    endpoint_url: r.url,
+    price_amount: price,
+    price_currency: 'USDC',
+    chains: ['base'],
+    category: slug.startsWith('x402-') || ['crypto-price','trending-coins','base-tx','gas-fees','stablecoin-peg','defi-yields','swap-quote','bridge-quote','erc20-allowance','portfolio-value','invoice-usdc','payment-qr','payment-proof','wallet-multicall'].includes(slug) ? 'Finance' : (['vat-check','iban-check','invoice-usdc','uk-officers-psc','grants-search'].includes(slug) ? 'Business' : 'Utilities'),
+    submitter_email: 'sales@sipiteno.com',
+  };
+  try {
+    const to = AbortSignal.timeout(30000);
+    let res = await fetch('https://nohumans.directory/v1/listings', { method: 'POST', headers: UA, body: JSON.stringify(body), signal: to });
+    if (res.status === 402) {
+      const pr = http.getPaymentRequiredResponse((n) => res.headers.get(n), await res.json());
+      const payload = await http.createPaymentPayload(pr);
+      res = await fetch('https://nohumans.directory/v1/listings', { method: 'POST', headers: { ...UA, ...http.encodePaymentSignatureHeader(payload) }, body: JSON.stringify(body), signal: to });
+    }
+    const j = await res.json().catch(() => ({}));
+    log(ts(), slug, '=>', res.status, j.id || '', j.error || j.status || '');
+    if (res.status === 429) await sleep(600000);
+    if (j.id) { results[slug] = { id: j.id, claim_token: j.claim_token || null }; writeFileSync('/Users/sipi/.hermes/state/nohumans_nh6_submissions.json', JSON.stringify(results, null, 1)); }
+  } catch (e) { log(ts(), slug, 'ERR', String(e).slice(0, 60)); }
+  await sleep(720000);
+}
+writeFileSync('/Users/sipi/.hermes/state/nohumans_nh6_submissions.json', JSON.stringify(results, null, 1));
+execSync('rm -f /tmp/x402_pk.env');
+log('NH6 done:', Object.keys(results).length, 'submissions');

@@ -85,6 +85,7 @@ import { listingQualityTool } from "../_lib/x402tools/x402-listing-quality.mjs";
 import { colorContrastTool } from "../_lib/x402tools/x402-color-contrast.mjs";
 import { utmBuilderTool } from "../_lib/x402tools/x402-utm-builder.mjs";
 import { payDecodeTool } from "../_lib/x402tools/x402-pay-decode.mjs";
+import { mdTableTool } from "../_lib/x402tools/x402-md-table.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -173,6 +174,7 @@ export const TOOLS = {
   "x402-color-contrast": colorContrastTool,
   "x402-utm-builder": utmBuilderTool,
   "x402-pay-decode": payDecodeTool,
+  "x402-md-table": mdTableTool,
 };
 
 export default async function handler(req, res, deps = {}) {
