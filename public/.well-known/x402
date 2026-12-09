@@ -693,6 +693,25 @@
      }
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/base-tx",
+   "method": "GET",
+   "description": "Per-call transaction receipt check on Base, read straight from the node: success or reverted status, block, timestamp, gas used, value, and ERC20 Transfer events decoded. Keyless. Use it to confirm an x402 settlement actually landed. Charged only when the tx has a final status. $0.002 USDC on Base. Free preview at /api/x402/base-tx-preview.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ]
   }
  ]
 }
