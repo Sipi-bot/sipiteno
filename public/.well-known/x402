@@ -1439,6 +1439,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-html-escape",
+      "method": "GET",
+      "description": "Make text safe to embed or strip HTML down to plain text. mode=escape (default): escape & < > quotes so user text can drop into an HTML template without breaking markup or creating XSS. mode=strip: remove tags, decode common entities, collapse whitespace. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-html-escape-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
