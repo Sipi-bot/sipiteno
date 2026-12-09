@@ -3565,6 +3565,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-seller-compare": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Compare two x402 sellers head-to-head",
+        "description": "Two x402 sellers, one budget: who do I buy from? Send two domains and I score both from their live nohumans catalog footprints (listings count, probe-verified count, average price, established/active/new verdict) and return a plain winner with reasons: more tools, more verified probes, cheaper average, or a tie. Charged when the comparison resolves. $0.003 USDC on Base. Preview at /api/x402/x402-seller-compare-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "domain_a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "First seller domain"
+          },
+          {
+            "name": "domain_b",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Second seller domain"
+          }
+        ]
+      }
     }
   }
 }
