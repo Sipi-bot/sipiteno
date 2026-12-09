@@ -70,6 +70,7 @@ import { compatCheckTool } from "../_lib/x402tools/x402-compat-check.mjs";
 import { txAuditTool } from "../_lib/x402tools/x402-tx-audit.mjs";
 import { priceCheckTool } from "../_lib/x402tools/x402-price-check.mjs";
 import { spendScanTool } from "../_lib/x402tools/x402-spend-scan.mjs";
+import { revenueScanTool } from "../_lib/x402tools/x402-revenue-scan.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -143,6 +144,7 @@ export const TOOLS = {
   "x402-tx-audit": txAuditTool,
   "x402-price-check": priceCheckTool,
   "x402-spend-scan": spendScanTool,
+  "x402-revenue-scan": revenueScanTool,
 };
 
 export default async function handler(req, res, deps = {}) {
