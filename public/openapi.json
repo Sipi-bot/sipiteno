@@ -3316,6 +3316,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-seller-score": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Score an x402 seller: catalog footprint, verified probes, verdict",
+        "description": "Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established, active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Seller domain to score, e.g. seller.com"
+          }
+        ]
+      }
     }
   }
 }

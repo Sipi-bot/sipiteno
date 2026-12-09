@@ -52,6 +52,7 @@ import { gasCostEstimateTool } from "../_lib/x402tools/gas-cost-estimate.mjs";
 import { priceBenchTool } from "../_lib/x402tools/x402-price-bench.mjs";
 import { priceForgeTool } from "../_lib/x402tools/x402-price-forge.mjs";
 import { billAuditTool } from "../_lib/x402tools/x402-bill-audit.mjs";
+import { sellerScoreTool } from "../_lib/x402tools/x402-seller-score.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -107,6 +108,7 @@ export const TOOLS = {
   "x402-price-bench": priceBenchTool,
   "x402-price-forge": priceForgeTool,
   "x402-bill-audit": billAuditTool,
+  "x402-seller-score": sellerScoreTool,
 };
 
 export default async function handler(req, res, deps = {}) {
