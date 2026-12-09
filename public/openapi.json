@@ -4982,6 +4982,99 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-utm-builder": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "UTM builder: clean UTM-tagged campaign URL + hygiene checks",
+        "description": "Build a clean UTM-tagged campaign URL: send a base URL plus source, medium and campaign (content and term optional) and get the tagged link back plus hygiene checks - lowercase everything, no spaces, no duplicate params, single query separator, and a warning when the base URL already carries query params. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-utm-builder-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Destination URL"
+          },
+          {
+            "name": "source",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "utm_source"
+          },
+          {
+            "name": "medium",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "utm_medium"
+          },
+          {
+            "name": "campaign",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "utm_campaign"
+          },
+          {
+            "name": "content",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "utm_content"
+          },
+          {
+            "name": "term",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "utm_term"
+          }
+        ]
+      }
     }
   }
 }

@@ -1035,5 +1035,16 @@ if (LIVE) {
   ok(dark.res.body.ratio === 2.85 && /fails WCAG AA/.test(dark.res.body.verdict), "color-contrast: failing pair flagged with fix hint");
 }
 
+// ---------- x402-utm-builder ----------
+{
+  let r = await call("x402-utm-builder", { url: "nope", source: "x", medium: "y" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "utm-builder invalid url -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-utm-builder", { url: "https://sipiteno.com/x402", source: "Reddit Post", medium: "post", campaign: "Launch Dec" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.url === "https://sipiteno.com/x402?utm_source=reddit-post&utm_medium=post&utm_campaign=launch-dec" && r.res.body.warnings.length === 2 && r.calls.includes("settle"), "utm-builder paid: normalizes case/spaces and warns");
+  const withParams = await call("x402-utm-builder", { url: "https://x.com/p?a=1", source: "s", medium: "m", campaign: "c" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(withParams.res.body.url.includes("?a=1&utm_source=s&utm_medium=m&utm_campaign=c"), "utm-builder: appends after existing params");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
