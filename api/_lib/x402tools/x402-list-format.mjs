@@ -23,7 +23,7 @@ export const listFormatTool = {
   serviceName: "Sipiteno x402 List Format",
   tags: ["text", "formatting", "dev"],
   description:
-    "Turn an array into the string agents should have sent. Items (JSON array or comma/newline separated) become the natural list: \"a\", \"a and b\", \"a, b, and c\" (Oxford comma, on by default), custom conjunction (conjunction=or), bullet lines (mode=bullet), numbered lines (mode=numbered), or a full sentence with a count via noun= (\"3 files: a, b, and c\"). Sorts, dedupes and drops empties first unless keep=raw. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-list-format-preview.",
+    "Turn an array into the string agents should have sent. Items (JSON array or comma/newline separated) become the natural list: "a", "a and b", "a, b, and c" (Oxford comma), custom conjunction (or), bullet lines, numbered lines, or a count sentence via noun= ("3 files: ..."). Sorts, dedupes and drops empties unless keep=raw. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-list-format-preview.",
   params: {
     items: { description: "JSON array or comma/newline separated values", example: "[\"apple\",\"pear\",\"plum\"]" },
     mode: { description: "comma (default) | bullet | numbered", example: "comma" },
