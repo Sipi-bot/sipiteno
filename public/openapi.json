@@ -3783,6 +3783,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-bulk-quote": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Bulk-quote up to 10 paid endpoints in one call",
+        "description": "Compare up to 10 paid x402 endpoints in ONE call instead of paying each seller once to see their price. Send a comma-separated list of endpoint URLs and I fetch every free 402 challenge (no payment reaches the targets) and return per-endpoint: challenge price in USDC, challenge validity, one-shot latency in ms - plus the cheapest pick. Charged when the quote resolves. $0.01 USDC on Base. Preview at /api/x402/x402-bulk-quote-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "endpoints",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated endpoint URLs, max 10"
+          }
+        ]
+      }
     }
   }
 }

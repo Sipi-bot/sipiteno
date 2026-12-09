@@ -1089,6 +1089,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-bulk-quote",
+      "method": "GET",
+      "description": "Compare up to 10 paid x402 endpoints in ONE call instead of paying each seller once to see their price. Send a comma-separated list of endpoint URLs and I fetch every free 402 challenge (no payment reaches the targets) and return per-endpoint: challenge price in USDC, challenge validity, one-shot latency in ms - plus the cheapest pick. Charged when the quote resolves. $0.01 USDC on Base. Preview at /api/x402/x402-bulk-quote-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
