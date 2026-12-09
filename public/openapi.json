@@ -5786,6 +5786,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-toml-json": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "TOML JSON: TOML to JSON and JSON to TOML conversion, offline",
+        "description": "TOML to JSON and JSON to TOML, offline. mode=toml (default) parses a TOML document (pyproject.toml, Cargo.toml, wrangler.toml) into JSON: tables, dotted keys, arrays of tables, inline tables, strings, ints, floats, booleans; dates as strings. mode=json converts a JSON object to clean TOML with escaped strings and valid nesting. Hand-editing config is how agents break builds. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-toml-json-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "toml (default) or json"
+          },
+          {
+            "name": "input",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The TOML document or JSON object"
+          }
+        ]
+      }
     }
   }
 }
