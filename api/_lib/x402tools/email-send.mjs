@@ -43,6 +43,7 @@ export const emailSendTool = {
   path: "/api/x402/email-send",
   priceAtomic: 10000,
   priceLabel: "0.01",
+  sideEffects: true, // preview must validate only: a paid call sends a real e-mail
   serviceName: "Sipiteno Email Send",
   tags: ["email", "send", "transactional", "smtp-relay", "notifications", "agents"],
   description:
