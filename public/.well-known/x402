@@ -1271,6 +1271,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-dashboard",
+      "method": "GET",
+      "description": "One call, the whole picture of an x402 seller: send a domain and I read its manifest (tool count, payTo, price range), scan Base for that payTo wallet's incoming USDC over the last 24h, sample the live catalog for price positioning (your median price at what percentile), and return a plain verdict: earning or not, cheap or premium. The bundle of the three audits in one call. Charged when the dashboard resolves. $0.01 USDC on Base. Preview at /api/x402/x402-seller-dashboard-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
