@@ -5474,6 +5474,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-percent": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Percent math: of / what / change / base, four directions one endpoint",
+        "description": "Percentage math in one call, four directions: op=of (percent of value), op=what (part is what % of whole), op=change (percent change old to new), op=base (part is p% of what base). Exact math rounded to 4 decimals, includes the formula used. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-percent-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "op",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "of | what | change | base"
+          },
+          {
+            "name": "a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "First number"
+          },
+          {
+            "name": "b",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Second number"
+          }
+        ]
+      }
     }
   }
 }
