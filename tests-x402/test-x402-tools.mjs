@@ -880,5 +880,17 @@ if (LIVE) {
   ok(/catalog unavailable/.test(r.res.body.verdict), "price-rank: catalog-failure verdict, no crash");
 }
 
+// ---------- x402-market-pulse ----------
+{
+  const now = Date.now();
+  const mk = (daysOld) => ({ price_amount: 0.01, category: "data.defi", created_at: new Date(now - daysOld * 86400000).toISOString() });
+  const page = (n, i) => new Response(JSON.stringify({ total: 3, results: i === 0 ? n : [] }), { status: 200 });
+  let r = await call("x402-market-pulse", {}, { headers: { "payment-signature": sig }, upstream: (u) => u.includes("nohumans") ? page([mk(1), mk(30), mk(3)], 0) : new Response("{}", { status: 200 }) });
+  ok(r.res.code === 200 && r.res.body.sampled === 3 && r.res.body.new_7d === 2 && r.res.body.median_price === 0.01 && r.calls.includes("settle"), "market-pulse paid: 3 sampled, 2 new in 7d, median 0.01");
+  ok(/market is growing: 2 of 3 sampled/.test(r.res.body.verdict), "market-pulse: growing verdict");
+  r = await call("x402-market-pulse", {}, { headers: { "payment-signature": sig }, upstream: () => new Response("{}", { status: 500 }) });
+  ok(/catalog unavailable/.test(r.res.body.verdict), "market-pulse: catalog-failure verdict, no crash");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
