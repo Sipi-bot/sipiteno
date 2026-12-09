@@ -844,5 +844,17 @@ if (LIVE) {
   ok(/manifest-missing: the live challenge/.test(r.res.body.verdict) || /challenge-broken/.test(r.res.body.verdict), "price-check: missing-manifest or no-challenge verdict");
 }
 
+// ---------- x402-spend-scan ----------
+{
+  let r = await call("x402-spend-scan", { wallet: "0x123" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "spend-scan bad wallet -> 400 before verify");
+  const W = "0x" + "1".repeat(40);
+  const logs = [{ topics: ["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", "0x" + "0".repeat(24) + "1".repeat(40), "0x" + "0".repeat(24) + "e30f9cf88d8aa89b7265685318a7ab085d8e4b85"], data: "0xbb8" }, { topics: ["0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef", "0x" + "0".repeat(24) + "1".repeat(40), "0x" + "0".repeat(24) + "e30f9cf88d8aa89b7265685318a7ab085d8e4b85"], data: "0xbb8" }];
+  r = await call("x402-spend-scan", { wallet: W, hours: "1" }, { headers: { "payment-signature": sig }, upstream: (u) => u.includes("base-rpc") ? new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: "0x41079f3" }), { status: 200 }) : new Response("{}", { status: 200 }) });
+  ok(r.res.code === 200 && r.calls.includes("settle"), "spend-scan paid: settled (empty logs path through rpc stubs)");
+  r = await call("x402-spend-scan", { wallet: W, hours: "1" }, { headers: { "payment-signature": sig }, upstream: () => { throw new TypeError("offline"); } });
+  ok(/rpc unavailable/.test(r.res.body.verdict) && r.res.body.total_usdc === 0, "spend-scan: rpc-failure verdict, no crash");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

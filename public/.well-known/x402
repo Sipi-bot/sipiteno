@@ -1201,6 +1201,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-spend-scan",
+      "method": "GET",
+      "description": "What is your agent burn rate? Send a wallet address and I scan Base USDC transfers SENT FROM it over the last 1-24 hours: total spent, number of payments, top 5 recipients with amounts. Monitoring complement to tx audits: no hashes needed, just the wallet. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-scan-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

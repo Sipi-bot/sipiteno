@@ -4212,6 +4212,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-spend-scan": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Scan a wallet's outgoing USDC spend over the last 1-24h",
+        "description": "What is your agent burn rate? Send a wallet address and I scan Base USDC transfers SENT FROM it over the last 1-24 hours: total spent, number of payments, top 5 recipients with amounts. Monitoring complement to tx audits: no hashes needed, just the wallet. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-scan-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Wallet address to scan"
+          },
+          {
+            "name": "hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Lookback 1-24 hours, default 24"
+          }
+        ]
+      }
     }
   }
 }
