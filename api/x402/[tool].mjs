@@ -49,6 +49,7 @@ import { invoiceUsdcTool } from "../_lib/x402tools/invoice-usdc.mjs";
 import { portfolioValueTool } from "../_lib/x402tools/portfolio-value.mjs";
 import { paymentProofTool } from "../_lib/x402tools/payment-proof.mjs";
 import { gasCostEstimateTool } from "../_lib/x402tools/gas-cost-estimate.mjs";
+import { priceBenchTool } from "../_lib/x402tools/x402-price-bench.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -101,6 +102,7 @@ export const TOOLS = {
   "portfolio-value": portfolioValueTool,
   "payment-proof": paymentProofTool,
   "gas-cost-estimate": gasCostEstimateTool,
+  "x402-price-bench": priceBenchTool,
 };
 
 export default async function handler(req, res, deps = {}) {

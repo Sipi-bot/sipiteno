@@ -1,3141 +1,3198 @@
 {
- "openapi": "3.1.0",
- "info": {
-  "title": "Sipiteno agent pre-checks (x402)",
-  "version": "1.0.0",
-  "description": "Pay-per-call checks an agent runs before it acts. USDC on Base, no API key.",
-  "x-guidance": "Call a route with its query params (GET) or JSON body (POST). The first response is HTTP 402 with the x402 v2 PaymentRequired challenge; pay in USDC on Base and retry. Not charged when the upstream cannot be reached or the input is invalid. preflight checks an x402 endpoint before you pay it; package-guard before installing an npm/PyPI package; token-safety before trading a Base ERC-20; domain-trust and email-check before contacting or paying; vat-check validates an EU VAT number; fx-rate gives ECB rates; page-read fetches a public page as text; injection-screen screens text before an agent reads it; store-policy and store-check read a Shopify store's holiday cutoff and return window; sanctions-screen screens a person or company name against OFAC lists; tx-guard checks a Base transaction or EIP-712 signature before you sign it; iban-check validates an IBAN and BIC offline. sign-or-stop returns allow/warn/block before an agent signs a Base transaction or EIP-712 payload, settled only after a verdict, 20 free per wallet per day via Sign-In-With-X. Signals, not guarantees.",
-  "contact": {
-   "email": "sales@sipiteno.com"
-  }
- },
- "servers": [
-  {
-   "url": "https://sipiteno.com"
-  }
- ],
- "paths": {
-  "/api/x402/sign-or-stop": {
-   "post": {
-    "operationId": "api_x402_sign_or_stop",
-    "summary": "Sipiteno Sign-or-Stop: pre-sign verdict for Base transactions",
-    "description": "Ask before your agent signs: send a Base transaction or EIP-712 payload, get allow, warn or block with reasons. Flags approvals to plain wallets, unlimited allowances, Permit2/Seaport drains, OFAC addresses, failing simulations. Never signs. $0.01 USDC, settled only after a verdict; RPC failure or unknown verdict = no charge. Free: 20/wallet/UTC day via Sign-In-With-X, global cap 1,000/day.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.010000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     },
-     "422": {
-      "description": "Verdict unknown (not charged)"
-     }
-    },
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object"
-       }
-      }
-     }
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Sipiteno agent pre-checks (x402)",
+    "version": "1.0.0",
+    "description": "Pay-per-call checks an agent runs before it acts. USDC on Base, no API key.",
+    "x-guidance": "Call a route with its query params (GET) or JSON body (POST). The first response is HTTP 402 with the x402 v2 PaymentRequired challenge; pay in USDC on Base and retry. Not charged when the upstream cannot be reached or the input is invalid. preflight checks an x402 endpoint before you pay it; package-guard before installing an npm/PyPI package; token-safety before trading a Base ERC-20; domain-trust and email-check before contacting or paying; vat-check validates an EU VAT number; fx-rate gives ECB rates; page-read fetches a public page as text; injection-screen screens text before an agent reads it; store-policy and store-check read a Shopify store's holiday cutoff and return window; sanctions-screen screens a person or company name against OFAC lists; tx-guard checks a Base transaction or EIP-712 signature before you sign it; iban-check validates an IBAN and BIC offline. sign-or-stop returns allow/warn/block before an agent signs a Base transaction or EIP-712 payload, settled only after a verdict, 20 free per wallet per day via Sign-In-With-X. Signals, not guarantees.",
+    "contact": {
+      "email": "sales@sipiteno.com"
     }
-   }
   },
-  "/api/x402/preflight": {
-   "get": {
-    "operationId": "api_x402_preflight",
-    "summary": "Sipiteno x402 Pay Preflight",
-    "description": "Check an x402 endpoint before your agent pays it. Reads the endpoint's unpaid 402 (never pays it), decodes v1/v2 challenges, confirms the asset is real USDC, gives the price in USD, payTo and network, and looks it up in the Coinbase x402 Bazaar for 30-day payers and calls. Returns allow, warn or block with reasons. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.005000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "url",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "The x402 endpoint URL to check (http or https, public host)."
-     },
-     {
-      "name": "max_usd",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional: your max price per call in USD; verdict is block above it. Default 1."
-     },
-     {
-      "name": "method",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional: GET or POST. Default: GET, then an empty-JSON POST if GET answers 404/405."
-     }
-    ]
-   }
-  },
-  "/api/x402/trust-check": {
-   "get": {
-    "operationId": "api_x402_trust_check",
-    "summary": "Sipiteno x402 Trust Check",
-    "description": "Public-signal check of an x402 endpoint (never pays it): 402 challenge, Coinbase Bazaar 30-day payers and calls, PayAPI Market listed or settlement-verified flag, domain age, OFAC SDN ETH-address snapshot of payTo (123 addresses, 2026-12-04, 0xB10C list) and price vs the market. Returns a 0-100 score with reasons. Signals, not guarantees: a high score does not prove the API returns correct data. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.005000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "url",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "The x402 endpoint URL to check (http or https, public host)."
-     },
-     {
-      "name": "max_usd",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional: your max price per call in USD; the score notes if the listed price is above this. Default 1."
-     },
-     {
-      "name": "method",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional: GET or POST. Default: GET, then an empty-JSON POST if GET answers 404/405."
-     }
-    ]
-   }
-  },
-  "/api/x402/package-guard": {
-   "get": {
-    "operationId": "api_x402_package_guard",
-    "summary": "Sipiteno Package Guard",
-    "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.005000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "ecosystem",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "npm or pypi"
-     },
-     {
-      "name": "name",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Package name exactly as you would install it, e.g. express, @types/node, requests."
-     }
-    ]
-   }
-  },
-  "/api/x402/token-safety": {
-   "get": {
-    "operationId": "api_x402_token_safety",
-    "summary": "Sipiteno Base Token Safety",
-    "description": "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.02 USDC on Base. Not charged if the chain cannot be read.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.020000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "address",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Token contract address on Base (0x\u202640 hex)"
-     }
-    ]
-   }
-  },
-  "/api/x402/domain-trust": {
-   "get": {
-    "operationId": "api_x402_domain_trust",
-    "summary": "Sipiteno Domain Trust Check",
-    "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.010000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "domain",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Domain name, e.g. example.com"
-     }
-    ]
-   }
-  },
-  "/api/x402/email-check": {
-   "get": {
-    "operationId": "api_x402_email_check",
-    "summary": "Sipiteno Email Check",
-    "description": "Check an e-mail address before an agent sends to it or stores it. Validates syntax, looks up the domain's MX records, flags disposable-mail domains (10,000+ listed), free providers and role accounts (info@, sales@), suggests a fix for typo domains (gmial.com) and detects null-MX domains that refuse mail. Does not contact the mailbox. Returns deliverability signal and reasons. $0.003 USDC on Base. Not charged if DNS cannot be reached.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "email",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "E-mail address to check, e.g. jane@example.com"
-     }
-    ]
-   }
-  },
-  "/api/x402/vat-check": {
-   "get": {
-    "operationId": "api_x402_vat_check",
-    "summary": "Sipiteno EU VAT Check (VIES)",
-    "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.010000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "vat",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "VAT number with 2-letter country prefix, e.g. EL998771234, DE811128135, IE6388047V"
-     }
-    ]
-   }
-  },
-  "/api/x402/fx-rate": {
-   "get": {
-    "operationId": "api_x402_fx_rate",
-    "summary": "Sipiteno FX Rate (ECB)",
-    "description": "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Optional date within the last 90 days returns the rate for that working day. Returns rate, inverse rate, converted amount and the ECB publication date. Reference rates, not tradable quotes. $0.002 USDC on Base. Not charged if the ECB feed cannot be read.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "from",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "3-letter currency code, e.g. USD"
-     },
-     {
-      "name": "to",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "3-letter currency code, e.g. EUR"
-     },
-     {
-      "name": "amount",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Amount to convert, default 1"
-     },
-     {
-      "name": "date",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional YYYY-MM-DD within the last 90 days"
-     }
-    ]
-   }
-  },
-  "/api/x402/page-read": {
-   "get": {
-    "operationId": "api_x402_page_read",
-    "summary": "Sipiteno Page Read",
-    "description": "Fetch a public web page for an agent and return clean markdown-style text (up to 20,000 chars), title, description, canonical URL, language and links, plus HTTP status and flags for bot walls (Cloudflare, CAPTCHA) and paywalls. Respects robots.txt, follows 3 redirects, blocks private addresses, no JavaScript rendering. $0.01 USDC on Base. Not charged when the page cannot be read, robots.txt forbids it or a bot wall answers.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.010000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "url",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Absolute http(s) URL of a public page"
-     }
-    ]
-   }
-  },
-  "/api/x402/store-policy": {
-   "get": {
-    "operationId": "api_x402_store_policy",
-    "summary": "Sipiteno Store Policy Card",
-    "description": "Six answers a shopping agent needs before checkout, read from a Shopify store's own Storefront MCP (/api/mcp): return window in days, exchanges, who pays return shipping, international shipping, free-shipping threshold and holiday order cutoff. Each answer quotes the store's sentence and policy URL, plus a 0-6 score. $0.02 USDC on Base. Not charged if the store cannot be reached.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.020000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "domain",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Shopify store domain, e.g. mudwtr.com"
-     }
-    ]
-   }
-  },
-  "/api/x402/injection-screen": {
-   "post": {
-    "operationId": "api_x402_injection_screen",
-    "summary": "Sipiteno Prompt-Injection Screen",
-    "description": "Screen text an agent is about to read (web page, e-mail, tool output, document) for embedded orders aimed at the agent: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.003 USDC on Base.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object"
-       }
-      }
-     }
+  "servers": [
+    {
+      "url": "https://sipiteno.com"
     }
-   }
-  },
-  "/api/x402-store-check": {
-   "get": {
-    "operationId": "api_x402_store_check",
-    "summary": "Sipiteno Store Check",
-    "description": "Checks whether an AI shopping agent can get two answers from a Shopify store's /api/mcp endpoint: the last order date for delivery before Christmas, and the return window in days. Returns each answer with a verdict (present, missing or error), the policy page it came from, and a 0-2 readiness score. $0.05 USDC per call on Base. Not charged when the store cannot be reached.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.050000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "domain",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Shopify store domain to check, for example mudwtr.com. Defaults to mudwtr.com when omitted."
-     }
-    ]
-   }
-  },
-  "/api/x402/sanctions-screen": {
-   "get": {
-    "operationId": "api_x402_sanctions_screen",
-    "summary": "Sipiteno Sanctions Name Screen (OFAC)",
-    "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Not charged if OFAC is unreachable.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.005000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "name",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Name to screen, e.g. 'Viktor Bout' or 'Banco Nacional de Cuba' (2-120 chars)"
-     },
-     {
-      "name": "type",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional: individual, entity, vessel, aircraft or any (default any)"
-     },
-     {
-      "name": "country",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional country name to rank hits, e.g. Russia"
-     },
-     {
-      "name": "birth_year",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional birth year for individuals, e.g. 1967"
-     },
-     {
-      "name": "min_score",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional minimum score 0.80-0.99 for returned hits (default 0.88)"
-     }
-    ]
-   }
-  },
-  "/api/x402/tx-guard": {
-   "post": {
-    "operationId": "api_x402_tx_guard",
-    "summary": "Sipiteno Tx Guard (pre-sign check, Base)",
-    "description": "Check a Base transaction or EIP-712 signature before your agent signs it. Decodes approve, setApprovalForAll, transfers, EIP-2612 and Permit2 permits, Seaport orders and multicall; flags unlimited approvals, approvals to plain wallets, unverified spenders, OFAC-listed addresses and failing simulations (eth_call). Returns allow, warn or block with reasons. Never signs or sends. POST JSON {to,data,value,from} or {typed_data}. $0.01 USDC on Base. Not charged if Base RPC is unreachable.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.010000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object"
-       }
-      }
-     }
-    }
-   }
-  },
-  "/api/x402/iban-check": {
-   "get": {
-    "operationId": "api_x402_iban_check",
-    "summary": "Sipiteno IBAN + BIC Check",
-    "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.003 USDC on Base.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "iban",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "IBAN with or without spaces, e.g. DE89 3704 0044 0532 0130 00"
-     },
-     {
-      "name": "bic",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional BIC/SWIFT code, 8 or 11 characters, e.g. COBADEFFXXX"
-     }
-    ]
-   }
-  },
-  "/api/x402/source-search": {
-   "get": {
-    "operationId": "api_x402_source_search",
-    "summary": "Sipiteno Source Search (pay only for useful results)",
-    "description": "Citable search over Wikipedia, Crossref and OpenAlex. Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence/attribution line. Charged $0.003 USDC on Base ONLY if at least min_useful results contain the query terms; otherwise HTTP 404 no_useful_results and nothing is charged. No LLM, no personal data, no publisher-copyright abstracts. Free: 20 useful searches per wallet per UTC day via Sign-In-With-X.",
-    "tags": [
-     "x402",
-     "search"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000"
-     },
-     "protocols": [
-      {
-       "x402": {
-        "scheme": "exact",
-        "network": "eip155:8453",
-        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-        "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
-        "amountAtomic": "3000",
-        "chargeRule": "settle only when useful_count >= min_useful"
-       }
-      }
-     ]
-    },
-    "parameters": [
-     {
-      "name": "q",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string",
-       "minLength": 3,
-       "maxLength": 300
-      },
-      "description": "Search query, 3-300 characters"
-     },
-     {
-      "name": "sources",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Comma list of wikipedia,crossref,openalex (default all)"
-     },
-     {
-      "name": "limit",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1,
-       "maximum": 10,
-       "default": 5
-      },
-      "description": "Max useful results to return, 1-10 (default 5)"
-     },
-     {
-      "name": "min_useful",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1,
-       "default": 1
-      },
-      "description": "Charge only if at least this many useful results are found, 1..limit (default 1)"
-     },
-     {
-      "name": "lang",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string",
-       "pattern": "^[a-z]{2,3}$",
-       "default": "en"
-      },
-      "description": "Wikipedia language code (default en)"
-     },
-     {
-      "name": "year_from",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1800,
-       "maximum": 2100
-      },
-      "description": "Optional earliest publication year for papers"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Useful results found; payment settled (or a free SIWX call was used).",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "required": [
-          "useful_count",
-          "results"
-         ],
-         "properties": {
-          "useful_count": {
-           "type": "integer"
-          },
-          "results": {
-           "type": "array"
-          },
-          "x402": {
-           "type": "object"
-          }
-         }
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 3000 atomic USDC on Base."
-     },
-     "404": {
-      "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
-     },
-     "400": {
-      "description": "Invalid input; no payment was taken."
-     },
-     "502": {
-      "description": "Every upstream source failed; no payment was taken."
-     }
-    }
-   }
-  },
-  "/api/x402/source-search-preview": {
-   "get": {
-    "operationId": "api_x402_source_search_preview",
-    "summary": "Free preview of Source Search (never settles)",
-    "description": "Same search, but returns only would_charge, useful_count and the top 3 titles. Always charged=false. Rate-limited (120/hour/IP, per instance). Use this to test relevance without payment.",
-    "tags": [
-     "x402",
-     "search",
-     "preview"
-    ],
-    "parameters": [
-     {
-      "name": "q",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string",
-       "minLength": 3,
-       "maxLength": 300
-      },
-      "description": "Search query, 3-300 characters"
-     },
-     {
-      "name": "sources",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Comma list of wikipedia,crossref,openalex (default all)"
-     },
-     {
-      "name": "limit",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1,
-       "maximum": 10,
-       "default": 5
-      },
-      "description": "Max useful results to return, 1-10 (default 5)"
-     },
-     {
-      "name": "min_useful",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1,
-       "default": 1
-      },
-      "description": "Charge only if at least this many useful results are found, 1..limit (default 1)"
-     },
-     {
-      "name": "lang",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string",
-       "pattern": "^[a-z]{2,3}$",
-       "default": "en"
-      },
-      "description": "Wikipedia language code (default en)"
-     },
-     {
-      "name": "year_from",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer",
-       "minimum": 1800,
-       "maximum": 2100
-      },
-      "description": "Optional earliest publication year for papers"
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Preview decision. charged is always false.",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "properties": {
-          "preview": {
-           "type": "boolean"
-          },
-          "charged": {
-           "type": "boolean"
-          },
-          "would_charge": {
-           "type": "boolean"
-          },
-          "useful_count": {
-           "type": "integer"
-          },
-          "top_titles": {
-           "type": "array"
-          }
-         }
-        }
-       }
-      }
-     },
-     "429": {
-      "description": "Preview rate limit"
-     }
-    }
-   }
-  },
-  "/api/x402/csv-preflight": {
-   "post": {
-    "summary": "CSV structural preflight (quality score, issues, column profiles)",
-    "description": "Deterministic CSV preflight: delimiter/header detection, ragged/duplicate/empty rows, per-column missing rates and types, mixed-type and constant columns, untrimmed cells, BOM/encoding red flags. $0.005 USDC on Base via x402; charged only if the CSV parses to at least one row.",
-    "requestBody": {
-     "required": true,
-     "content": {
-      "application/json": {
-       "schema": {
-        "type": "object",
-        "required": [
-         "csv"
+  ],
+  "paths": {
+    "/api/x402/sign-or-stop": {
+      "post": {
+        "operationId": "api_x402_sign_or_stop",
+        "summary": "Sipiteno Sign-or-Stop: pre-sign verdict for Base transactions",
+        "description": "Ask before your agent signs: send a Base transaction or EIP-712 payload, get allow, warn or block with reasons. Flags approvals to plain wallets, unlimited allowances, Permit2/Seaport drains, OFAC addresses, failing simulations. Never signs. $0.01 USDC, settled only after a verdict; RPC failure or unknown verdict = no charge. Free: 20/wallet/UTC day via Sign-In-With-X, global cap 1,000/day.",
+        "tags": [
+          "x402"
         ],
-        "properties": {
-         "csv": {
-          "type": "string",
-          "maxLength": 100000,
-          "description": "Raw CSV text"
-         }
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
-        "example": {
-         "csv": "name,amount\nAlice,10\nBob,\n"
-        }
-       }
-      }
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Preflight report",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object",
-         "properties": {
-          "verdict": {
-           "type": "string",
-           "enum": [
-            "pass",
-            "warn",
-            "fail"
-           ]
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
           },
-          "quality_score": {
-           "type": "integer"
+          "402": {
+            "description": "Payment Required"
           },
-          "rows": {
-           "type": "integer"
-          },
-          "columns": {
-           "type": "integer"
-          },
-          "delimiter": {
-           "type": "string"
-          },
-          "header_detected": {
-           "type": "boolean"
-          },
-          "issues": {
-           "type": "array",
-           "items": {
-            "type": "string"
-           }
-          },
-          "warnings": {
-           "type": "array",
-           "items": {
-            "type": "string"
-           }
-          },
-          "column_profiles": {
-           "type": "array"
+          "422": {
+            "description": "Verdict unknown (not charged)"
           }
-         }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
         }
-       }
       }
-     },
-     "402": {
-      "description": "x402 payment required"
-     },
-     "404": {
-      "description": "CSV did not parse; nothing charged"
-     }
+    },
+    "/api/x402/preflight": {
+      "get": {
+        "operationId": "api_x402_preflight",
+        "summary": "Sipiteno x402 Pay Preflight",
+        "description": "Check an x402 endpoint before your agent pays it. Reads the endpoint's unpaid 402 (never pays it), decodes v1/v2 challenges, confirms the asset is real USDC, gives the price in USD, payTo and network, and looks it up in the Coinbase x402 Bazaar for 30-day payers and calls. Returns allow, warn or block with reasons. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The x402 endpoint URL to check (http or https, public host)."
+          },
+          {
+            "name": "max_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional: your max price per call in USD; verdict is block above it. Default 1."
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional: GET or POST. Default: GET, then an empty-JSON POST if GET answers 404/405."
+          }
+        ]
+      }
+    },
+    "/api/x402/trust-check": {
+      "get": {
+        "operationId": "api_x402_trust_check",
+        "summary": "Sipiteno x402 Trust Check",
+        "description": "Public-signal check of an x402 endpoint (never pays it): 402 challenge, Coinbase Bazaar 30-day payers and calls, PayAPI Market listed or settlement-verified flag, domain age, OFAC SDN ETH-address snapshot of payTo (123 addresses, 2026-12-04, 0xB10C list) and price vs the market. Returns a 0-100 score with reasons. Signals, not guarantees: a high score does not prove the API returns correct data. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The x402 endpoint URL to check (http or https, public host)."
+          },
+          {
+            "name": "max_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional: your max price per call in USD; the score notes if the listed price is above this. Default 1."
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional: GET or POST. Default: GET, then an empty-JSON POST if GET answers 404/405."
+          }
+        ]
+      }
+    },
+    "/api/x402/package-guard": {
+      "get": {
+        "operationId": "api_x402_package_guard",
+        "summary": "Sipiteno Package Guard",
+        "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ecosystem",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "npm or pypi"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Package name exactly as you would install it, e.g. express, @types/node, requests."
+          }
+        ]
+      }
+    },
+    "/api/x402/token-safety": {
+      "get": {
+        "operationId": "api_x402_token_safety",
+        "summary": "Sipiteno Base Token Safety",
+        "description": "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.02 USDC on Base. Not charged if the chain cannot be read.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.020000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token contract address on Base (0x\u202640 hex)"
+          }
+        ]
+      }
+    },
+    "/api/x402/domain-trust": {
+      "get": {
+        "operationId": "api_x402_domain_trust",
+        "summary": "Sipiteno Domain Trust Check",
+        "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Domain name, e.g. example.com"
+          }
+        ]
+      }
+    },
+    "/api/x402/email-check": {
+      "get": {
+        "operationId": "api_x402_email_check",
+        "summary": "Sipiteno Email Check",
+        "description": "Check an e-mail address before an agent sends to it or stores it. Validates syntax, looks up the domain's MX records, flags disposable-mail domains (10,000+ listed), free providers and role accounts (info@, sales@), suggests a fix for typo domains (gmial.com) and detects null-MX domains that refuse mail. Does not contact the mailbox. Returns deliverability signal and reasons. $0.003 USDC on Base. Not charged if DNS cannot be reached.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "E-mail address to check, e.g. jane@example.com"
+          }
+        ]
+      }
+    },
+    "/api/x402/vat-check": {
+      "get": {
+        "operationId": "api_x402_vat_check",
+        "summary": "Sipiteno EU VAT Check (VIES)",
+        "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "vat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "VAT number with 2-letter country prefix, e.g. EL998771234, DE811128135, IE6388047V"
+          }
+        ]
+      }
+    },
+    "/api/x402/fx-rate": {
+      "get": {
+        "operationId": "api_x402_fx_rate",
+        "summary": "Sipiteno FX Rate (ECB)",
+        "description": "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Optional date within the last 90 days returns the rate for that working day. Returns rate, inverse rate, converted amount and the ECB publication date. Reference rates, not tradable quotes. $0.002 USDC on Base. Not charged if the ECB feed cannot be read.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "3-letter currency code, e.g. USD"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "3-letter currency code, e.g. EUR"
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Amount to convert, default 1"
+          },
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional YYYY-MM-DD within the last 90 days"
+          }
+        ]
+      }
+    },
+    "/api/x402/page-read": {
+      "get": {
+        "operationId": "api_x402_page_read",
+        "summary": "Sipiteno Page Read",
+        "description": "Fetch a public web page for an agent and return clean markdown-style text (up to 20,000 chars), title, description, canonical URL, language and links, plus HTTP status and flags for bot walls (Cloudflare, CAPTCHA) and paywalls. Respects robots.txt, follows 3 redirects, blocks private addresses, no JavaScript rendering. $0.01 USDC on Base. Not charged when the page cannot be read, robots.txt forbids it or a bot wall answers.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Absolute http(s) URL of a public page"
+          }
+        ]
+      }
+    },
+    "/api/x402/store-policy": {
+      "get": {
+        "operationId": "api_x402_store_policy",
+        "summary": "Sipiteno Store Policy Card",
+        "description": "Six answers a shopping agent needs before checkout, read from a Shopify store's own Storefront MCP (/api/mcp): return window in days, exchanges, who pays return shipping, international shipping, free-shipping threshold and holiday order cutoff. Each answer quotes the store's sentence and policy URL, plus a 0-6 score. $0.02 USDC on Base. Not charged if the store cannot be reached.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.020000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Shopify store domain, e.g. mudwtr.com"
+          }
+        ]
+      }
+    },
+    "/api/x402/injection-screen": {
+      "post": {
+        "operationId": "api_x402_injection_screen",
+        "summary": "Sipiteno Prompt-Injection Screen",
+        "description": "Screen text an agent is about to read (web page, e-mail, tool output, document) for embedded orders aimed at the agent: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.003 USDC on Base.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/x402-store-check": {
+      "get": {
+        "operationId": "api_x402_store_check",
+        "summary": "Sipiteno Store Check",
+        "description": "Checks whether an AI shopping agent can get two answers from a Shopify store's /api/mcp endpoint: the last order date for delivery before Christmas, and the return window in days. Returns each answer with a verdict (present, missing or error), the policy page it came from, and a 0-2 readiness score. $0.05 USDC per call on Base. Not charged when the store cannot be reached.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.050000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Shopify store domain to check, for example mudwtr.com. Defaults to mudwtr.com when omitted."
+          }
+        ]
+      }
+    },
+    "/api/x402/sanctions-screen": {
+      "get": {
+        "operationId": "api_x402_sanctions_screen",
+        "summary": "Sipiteno Sanctions Name Screen (OFAC)",
+        "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Not charged if OFAC is unreachable.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Name to screen, e.g. 'Viktor Bout' or 'Banco Nacional de Cuba' (2-120 chars)"
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional: individual, entity, vessel, aircraft or any (default any)"
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional country name to rank hits, e.g. Russia"
+          },
+          {
+            "name": "birth_year",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional birth year for individuals, e.g. 1967"
+          },
+          {
+            "name": "min_score",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional minimum score 0.80-0.99 for returned hits (default 0.88)"
+          }
+        ]
+      }
+    },
+    "/api/x402/tx-guard": {
+      "post": {
+        "operationId": "api_x402_tx_guard",
+        "summary": "Sipiteno Tx Guard (pre-sign check, Base)",
+        "description": "Check a Base transaction or EIP-712 signature before your agent signs it. Decodes approve, setApprovalForAll, transfers, EIP-2612 and Permit2 permits, Seaport orders and multicall; flags unlimited approvals, approvals to plain wallets, unverified spenders, OFAC-listed addresses and failing simulations (eth_call). Returns allow, warn or block with reasons. Never signs or sends. POST JSON {to,data,value,from} or {typed_data}. $0.01 USDC on Base. Not charged if Base RPC is unreachable.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/x402/iban-check": {
+      "get": {
+        "operationId": "api_x402_iban_check",
+        "summary": "Sipiteno IBAN + BIC Check",
+        "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.003 USDC on Base.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "iban",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IBAN with or without spaces, e.g. DE89 3704 0044 0532 0130 00"
+          },
+          {
+            "name": "bic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional BIC/SWIFT code, 8 or 11 characters, e.g. COBADEFFXXX"
+          }
+        ]
+      }
+    },
+    "/api/x402/source-search": {
+      "get": {
+        "operationId": "api_x402_source_search",
+        "summary": "Sipiteno Source Search (pay only for useful results)",
+        "description": "Citable search over Wikipedia, Crossref and OpenAlex. Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence/attribution line. Charged $0.003 USDC on Base ONLY if at least min_useful results contain the query terms; otherwise HTTP 404 no_useful_results and nothing is charged. No LLM, no personal data, no publisher-copyright abstracts. Free: 20 useful searches per wallet per UTC day via Sign-In-With-X.",
+        "tags": [
+          "x402",
+          "search"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+                "amountAtomic": "3000",
+                "chargeRule": "settle only when useful_count >= min_useful"
+              }
+            }
+          ]
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 300
+            },
+            "description": "Search query, 3-300 characters"
+          },
+          {
+            "name": "sources",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma list of wikipedia,crossref,openalex (default all)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 5
+            },
+            "description": "Max useful results to return, 1-10 (default 5)"
+          },
+          {
+            "name": "min_useful",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "Charge only if at least this many useful results are found, 1..limit (default 1)"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}$",
+              "default": "en"
+            },
+            "description": "Wikipedia language code (default en)"
+          },
+          {
+            "name": "year_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1800,
+              "maximum": 2100
+            },
+            "description": "Optional earliest publication year for papers"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Useful results found; payment settled (or a free SIWX call was used).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "useful_count",
+                    "results"
+                  ],
+                  "properties": {
+                    "useful_count": {
+                      "type": "integer"
+                    },
+                    "results": {
+                      "type": "array"
+                    },
+                    "x402": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 3000 atomic USDC on Base."
+          },
+          "404": {
+            "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
+          },
+          "400": {
+            "description": "Invalid input; no payment was taken."
+          },
+          "502": {
+            "description": "Every upstream source failed; no payment was taken."
+          }
+        }
+      }
+    },
+    "/api/x402/source-search-preview": {
+      "get": {
+        "operationId": "api_x402_source_search_preview",
+        "summary": "Free preview of Source Search (never settles)",
+        "description": "Same search, but returns only would_charge, useful_count and the top 3 titles. Always charged=false. Rate-limited (120/hour/IP, per instance). Use this to test relevance without payment.",
+        "tags": [
+          "x402",
+          "search",
+          "preview"
+        ],
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 300
+            },
+            "description": "Search query, 3-300 characters"
+          },
+          {
+            "name": "sources",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma list of wikipedia,crossref,openalex (default all)"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10,
+              "default": 5
+            },
+            "description": "Max useful results to return, 1-10 (default 5)"
+          },
+          {
+            "name": "min_useful",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            },
+            "description": "Charge only if at least this many useful results are found, 1..limit (default 1)"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-z]{2,3}$",
+              "default": "en"
+            },
+            "description": "Wikipedia language code (default en)"
+          },
+          {
+            "name": "year_from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1800,
+              "maximum": 2100
+            },
+            "description": "Optional earliest publication year for papers"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview decision. charged is always false.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "preview": {
+                      "type": "boolean"
+                    },
+                    "charged": {
+                      "type": "boolean"
+                    },
+                    "would_charge": {
+                      "type": "boolean"
+                    },
+                    "useful_count": {
+                      "type": "integer"
+                    },
+                    "top_titles": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Preview rate limit"
+          }
+        }
+      }
+    },
+    "/api/x402/csv-preflight": {
+      "post": {
+        "summary": "CSV structural preflight (quality score, issues, column profiles)",
+        "description": "Deterministic CSV preflight: delimiter/header detection, ragged/duplicate/empty rows, per-column missing rates and types, mixed-type and constant columns, untrimmed cells, BOM/encoding red flags. $0.005 USDC on Base via x402; charged only if the CSV parses to at least one row.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "csv"
+                ],
+                "properties": {
+                  "csv": {
+                    "type": "string",
+                    "maxLength": 100000,
+                    "description": "Raw CSV text"
+                  }
+                },
+                "example": {
+                  "csv": "name,amount\nAlice,10\nBob,\n"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Preflight report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "pass",
+                        "warn",
+                        "fail"
+                      ]
+                    },
+                    "quality_score": {
+                      "type": "integer"
+                    },
+                    "rows": {
+                      "type": "integer"
+                    },
+                    "columns": {
+                      "type": "integer"
+                    },
+                    "delimiter": {
+                      "type": "string"
+                    },
+                    "header_detected": {
+                      "type": "boolean"
+                    },
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "column_profiles": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "x402 payment required"
+          },
+          "404": {
+            "description": "CSV did not parse; nothing charged"
+          }
+        }
+      }
+    },
+    "/api/x402/company-enrich": {
+      "get": {
+        "operationId": "api_x402_company_enrich",
+        "summary": "Sipiteno Company Enrich",
+        "description": "Firmographic profile for a domain: contacts, socials, tech stack and key pages. $0.02 USDC on Base. Charged only on successful fetch.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.020000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Domain to profile, e.g. mudwtr.com"
+          }
+        ]
+      }
+    },
+    "/api/x402/web-search": {
+      "get": {
+        "operationId": "api_x402_web_search",
+        "summary": "Sipiteno Web Search",
+        "description": "Clean JSON web results for a query. Brave Search API primary backend with a fallback. $0.01 USDC on Base. Charged only when the backend answers.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Search query"
+          }
+        ]
+      }
+    },
+    "/api/x402/weather": {
+      "get": {
+        "operationId": "api_x402_weather",
+        "summary": "Sipiteno Weather",
+        "description": "Current weather plus an up to 7 day forecast for any city or lat/lon pair, from the Open-Meteo public service. Returns temperature, apparent temperature, humidity, precipitation, wind, WMO condition text, daily min/max and precipitation totals, with location resolution and timezone. $0.005 USDC on Base. Not charged if the weather backend cannot be reached.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "City name, e.g. Larnaca (omit if lat/lon given)"
+          },
+          {
+            "name": "lat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Latitude, e.g. 34.92"
+          },
+          {
+            "name": "lon",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Longitude, e.g. 33.62"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[1-7]$"
+            },
+            "description": "Forecast days 1-7, default 3"
+          }
+        ]
+      }
+    },
+    "/api/x402/rtl-fix": {
+      "get": {
+        "operationId": "api_x402_rtl_fix",
+        "summary": "Sipiteno RTL Fix",
+        "description": "Repair visually-ordered or bidi-mangled mixed Hebrew/Arabic and English text: agents that copy text from right-aligned renderings often get reversed characters back. Detects per line whether it was read in visual order or has individually reversed RTL runs, applies the right repair, returns fixed text with a per-line report, strategy and confidence. Deterministic pure logic, no external service. $0.002 USDC on Base. Free preview at /api/x402/rtl-fix-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to repair, 1-20000 chars, URL-encoded"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(auto|visual|runs)$"
+            },
+            "description": "Repair strategy: auto (default), visual, or runs"
+          }
+        ]
+      }
+    },
+    "/api/x402/uk-officers-psc": {
+      "get": {
+        "operationId": "api_x402_uk_officers_psc",
+        "summary": "Sipiteno UK Officers & PSC",
+        "description": "Directors, secretaries and persons with significant control (PSC) for any UK company by its Companies House number, plus the company profile (name, status, type, incorporation date, registered address). Official Companies House public register. $0.02 USDC on Base. Free preview at /api/x402/uk-officers-psc-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.020000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "company_number",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "UK Companies House number, 8 chars, e.g. 00006400"
+          },
+          {
+            "name": "include_resigned",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^(true|false)$"
+            },
+            "description": "true to include resigned officers (default true)"
+          }
+        ]
+      }
+    },
+    "/api/x402/email-send": {
+      "get": {
+        "operationId": "api_x402_email_send",
+        "summary": "Sipiteno Email Send",
+        "description": "Send one transactional e-mail (confirmation, notification, report, reply) from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. Daily limit per payer wallet, spam screening, audit copy to the sender. $0.01 USDC on Base. Free preview at /api/x402/email-send-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One recipient e-mail address"
+          },
+          {
+            "name": "subject",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Subject line, 1-200 chars"
+          },
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Plain text body, 1-10000 chars, URL-encoded"
+          },
+          {
+            "name": "reply_to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional Reply-To e-mail address"
+          }
+        ]
+      }
+    },
+    "/api/x402/grants-search": {
+      "get": {
+        "operationId": "api_x402_grants_search",
+        "summary": "Sipiteno Grants Search",
+        "description": "Search US federal grants and cooperative-agreement awards by keyword: who received the money, how much, from which agency, when. Official USAspending.gov data for grant-writing research, benchmark amounts and finding funders already paying for a topic. $0.005 USDC on Base. Free preview at /api/x402/grants-search-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Keyword, e.g. 'youth literacy', 'renewable energy', 'small business'"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1-10 awards, default 5"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional YYYY-MM-DD start of award period (default: 2 years ago)"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional YYYY-MM-DD end (default: today)"
+          }
+        ]
+      }
+    },
+    "/api/x402/crypto-price": {
+      "get": {
+        "operationId": "api_x402_crypto_price",
+        "summary": "Sipiteno Crypto Price",
+        "description": "Pay-per-call crypto price with no API key and no signup on the caller side: any major coin by symbol (BTC, ETH, SOL, ...) or any Base-network token by contract address, with 24h change and volume. Keyless upstream, charged only when a price resolves. $0.002 USDC on Base. Free preview at /api/x402/crypto-price-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Coin symbol (e.g. BTC, ETH, SOL) or 0x contract address for a Base-network token"
+          },
+          {
+            "name": "vs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Quote currency: usd (default), eur, gbp, btc, eth"
+          }
+        ]
+      }
+    },
+    "/api/x402/weather-forecast": {
+      "get": {
+        "operationId": "api_x402_weather_forecast",
+        "summary": "Sipiteno Weather Forecast",
+        "description": "7-day weather forecast for any city worldwide: daily highs and lows, precipitation, wind and a plain-language condition per day, plus a notable-weather flag for agents (thunderstorm, snow, heavy rain, extreme heat or cold). Keyless upstream, charged only when a city resolves. $0.003 USDC on Base. Free preview at /api/x402/weather-forecast-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "city",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "City name, e.g. 'Kyiv', 'Lisbon', 'New York'"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1-7 forecast days, default 7"
+          }
+        ]
+      }
+    },
+    "/api/x402/funding-rates": {
+      "get": {
+        "operationId": "api_x402_funding_rates",
+        "summary": "Sipiteno Funding Rates",
+        "description": "Per-call perpetual futures funding rates across venues: Binance USD-M and Bybit linear side by side for one USDT pair, with mark prices, next funding times and the cross-venue funding spread (the arb signal). Keyless public APIs, charged only when the pair resolves on both venues. $0.003 USDC on Base. Free preview at /api/x402/funding-rates-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Coin symbol (e.g. ETH) or full USDT pair (e.g. ETHUSDT)"
+          }
+        ]
+      }
+    },
+    "/api/x402/polymarket-odds": {
+      "get": {
+        "operationId": "api_x402_polymarket_odds",
+        "summary": "Sipiteno Polymarket Odds",
+        "description": "Per-call prediction-market odds from Polymarket for one search term: matching active markets with their outcomes and current prices (Yes/No implied probabilities), volumes and end dates, straight from the keyless Gamma API. Charged only when at least one active market resolves. $0.003 USDC on Base. Free preview at /api/x402/polymarket-odds-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Search term, e.g. bitcoin, fed rates, ethereum"
+          }
+        ]
+      }
+    },
+    "/api/x402/stock-quote": {
+      "get": {
+        "operationId": "api_x402_stock_quote",
+        "summary": "Sipiteno Stock Quote",
+        "description": "Per-call US stock quote for one ticker: last price, previous close, change and percent change, day range and 52-week range, market state, straight from Yahoo Finance. No API key. Charged only when the ticker resolves to a live quote. $0.002 USDC on Base. Free preview at /api/x402/stock-quote-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "US ticker, e.g. AAPL, TSLA, MSFT"
+          }
+        ]
+      }
+    },
+    "/api/x402/gas-fees": {
+      "get": {
+        "operationId": "api_x402_gas_fees",
+        "summary": "Sipiteno Gas Fees",
+        "description": "Per-call current gas prices on Ethereum and Base from public nodes: gas price in gwei plus an estimated USDC cost of a simple native transfer, so an agent can budget onchain payments before it signs. Keyless. Charged only when at least one chain resolves. $0.002 USDC on Base. Free preview at /api/x402/gas-fees-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/x402/trending-coins": {
+      "get": {
+        "operationId": "api_x402_trending_coins",
+        "summary": "Sipiteno Trending Coins",
+        "description": "Per-call hottest crypto coins trending right now on CoinGecko: ranked list of the most searched coins with their symbols, market cap rank and price change over the last 24 hours. Keyless. Charged only when trending data resolves. $0.002 USDC on Base. Free preview at /api/x402/trending-coins-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": []
+      }
+    },
+    "/api/x402/crypto-news": {
+      "get": {
+        "operationId": "api_x402_crypto_news",
+        "summary": "Sipiteno Crypto News",
+        "description": "Per-call latest crypto news pulled from Cointelegraph, Decrypt and The Block RSS feeds: headlines with source, summary, link and publish time, newest first, optionally filtered by a search term. Keyless, no API key. Charged only when at least one item is returned. $0.003 USDC on Base. Free preview at /api/x402/crypto-news-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional filter term, e.g. ethereum, bitcoin etf, stablecoin"
+          }
+        ]
+      }
+    },
+    "/api/x402/swap-quote": {
+      "get": {
+        "operationId": "api_x402_swap_quote",
+        "summary": "Sipiteno Swap Quote",
+        "description": "Per-call Uniswap V3 swap quote on Base: best output amount for one swap across fee tiers, with the effective unit price and gas estimate, straight from the on-chain QuoterV2 read call. Keyless. Supports ETH and USDC by symbol, or any token address with its decimals. Charged only when a pool quotes. $0.004 USDC on Base. Free preview at /api/x402/swap-quote-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.004000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token to sell: eth, usdc, or 0x address"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token to buy: eth, usdc, or 0x address"
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Amount of the from-token to sell, human units (e.g. 0.01)"
+          }
+        ]
+      }
+    },
+    "/api/x402/ens-lookup": {
+      "get": {
+        "operationId": "api_x402_ens_lookup",
+        "summary": "Sipiteno ENS Lookup",
+        "description": "Per-call ENS resolution straight from the Ethereum name registry: .eth name to address, address to primary .eth name, plus profile text records (twitter, url, email). Keyless, on-chain source of truth. Charged only when the record resolves. $0.003 USDC on Base. Free preview at /api/x402/ens-lookup-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "A .eth name to resolve (e.g. vitalik.eth), or a 0x address for reverse lookup"
+          }
+        ]
+      }
+    },
+    "/api/x402/defi-yields": {
+      "get": {
+        "operationId": "api_x402_defi_yields",
+        "summary": "Sipiteno DeFi Yields",
+        "description": "Per-call DeFi yield-pool rates across 14k+ pools from the DeFiLlama aggregator: APY, TVL, project and chain per pool, filterable by chain, project and minimum TVL, sorted by APY. Keyless. Covers stablecoin farms, LPs and lending pools. Charged only when pools match your filter. $0.004 USDC on Base. Free preview at /api/x402/defi-yields-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.004000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by chain name (e.g. Base, Ethereum)"
+          },
+          {
+            "name": "project",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter by project slug (e.g. aave-v3)"
+          },
+          {
+            "name": "min_tvl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Minimum TVL in USD (default 100000)"
+          },
+          {
+            "name": "stable_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "true to return only stablecoin pools"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Max pools returned (default 10, max 25)"
+          }
+        ]
+      }
+    },
+    "/api/x402/wallet-balance": {
+      "get": {
+        "operationId": "api_x402_wallet_balance",
+        "summary": "Sipiteno Wallet Balance",
+        "description": "Per-call on-chain token balances for any wallet on Base, read straight from the ERC20 contracts: USDC and ETH by symbol, or any token address with its symbol and decimals auto-read. Keyless. Use it to check a payer balance before attempting an x402 payment. Charged only when at least one balance is read. $0.003 USDC on Base. Free preview at /api/x402/wallet-balance-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x wallet address to check"
+          },
+          {
+            "name": "tokens",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated: usdc, eth, or 0x token addresses (default usdc,eth)"
+          }
+        ]
+      }
+    },
+    "/api/x402/base-tx": {
+      "get": {
+        "operationId": "api_x402_base_tx",
+        "summary": "Sipiteno Base Tx Check",
+        "description": "Per-call transaction receipt check on Base, read straight from the node: success or reverted status, block, timestamp, gas used, value, and ERC20 Transfer events decoded. Keyless. Use it to confirm an x402 settlement actually landed. Charged only when the tx has a final status. $0.002 USDC on Base. Free preview at /api/x402/base-tx-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "tx",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Transaction hash (0x...)"
+          }
+        ]
+      }
+    },
+    "/api/x402/erc20-allowance": {
+      "get": {
+        "operationId": "api_x402_erc20_allowance",
+        "summary": "Sipiteno ERC20 Allowance",
+        "description": "Per-call ERC20 approval check on Base: exactly how much of a token a spender contract may still pull from a wallet, read straight from the token contract. Keyless. Use it before spending from an approval or to audit a wallets open approvals. Charged only when the token contract answers. $0.002 USDC on Base. Free preview at /api/x402/erc20-allowance-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "wallet",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x owner wallet address"
+          },
+          {
+            "name": "spender",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x spender contract address"
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "usdc, eth, or a 0x token address (default usdc)"
+          }
+        ]
+      }
+    },
+    "/api/x402/stablecoin-peg": {
+      "get": {
+        "operationId": "api_x402_stablecoin_peg",
+        "summary": "Sipiteno Stablecoin Peg",
+        "description": "Per-call stablecoin peg health check: live market price vs $1 with the depeg percent, circulating supply with the 24h flow, peg mechanism and the top chains holding the supply. Keyless, from the DeFiLlama aggregator. Use it to check depeg risk before accepting a stablecoin payment. Charged only when a live price is found. $0.002 USDC on Base. Free preview at /api/x402/stablecoin-peg-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "symbol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Stablecoin symbol: usdc (default), usdt, dai, usds, pyusd"
+          }
+        ]
+      }
+    },
+    "/api/x402/payment-qr": {
+      "get": {
+        "operationId": "api_x402_payment_qr",
+        "summary": "Sipiteno Payment QR",
+        "description": "Per-call payment request QR code: an address plus amount and token becomes a scannable ERC-681 link that phone wallets open as a prefilled Base transfer. Returns SVG and PNG data URL, ready to embed or show to a human payer. Keyless. $0.002 USDC on Base. Free preview at /api/x402/payment-qr-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x address to pay"
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Human amount, e.g. 0.5"
+          },
+          {
+            "name": "token",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "usdc (default), eth, or a 0x token address"
+          },
+          {
+            "name": "label",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional short label inside the URI"
+          }
+        ]
+      }
+    },
+    "/api/x402/sig-verify": {
+      "get": {
+        "operationId": "api_x402_sig_verify",
+        "summary": "Sipiteno Sig Verify",
+        "description": "Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.003 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x address claimed to have signed"
+          },
+          {
+            "name": "message",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Exact signed message text"
+          },
+          {
+            "name": "signature",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x signature (65-byte personal_sign)"
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "For SIWE messages: expected domain"
+          },
+          {
+            "name": "nonce",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "For SIWE messages: expected nonce"
+          }
+        ]
+      }
+    },
+    "/api/x402/bridge-quote": {
+      "get": {
+        "operationId": "api_x402_bridge_quote",
+        "summary": "Sipiteno Bridge Quote",
+        "description": "Per-call cross-chain bridge quote from the LI.FI aggregator (keyless): the best route to move a token between chains with the expected receive amount, the minimum guaranteed amount, fee breakdown, and execution time. Use it before moving capital across chains. Charged only when a route is found. $0.005 USDC on Base. Free preview at /api/x402/bridge-quote-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "from_chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Source chain: base (default), ethereum, arbitrum, optimism, polygon, avalanche, bsc, solana, ..."
+          },
+          {
+            "name": "to_chain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Destination chain"
+          },
+          {
+            "name": "from_token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token symbol, e.g. USDC, ETH"
+          },
+          {
+            "name": "to_token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Destination token symbol"
+          },
+          {
+            "name": "from_amount",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Human amount to send, e.g. 5"
+          },
+          {
+            "name": "from_address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x sending address"
+          }
+        ]
+      }
+    },
+    "/api/x402/wallet-multicall": {
+      "get": {
+        "operationId": "api_x402_wallet_multicall",
+        "summary": "Sipiteno Wallet Multicall",
+        "description": "Per-call Base wallet snapshot in ONE call: ETH balance plus token balances (USDC, USDT, WETH, DAI by default, or your own token list) via Multicall3, each with USD value from DeFiLlama. Use it to check if an agent or user can afford something. Charged when the address resolves. $0.004 USDC on Base. Free preview at /api/x402/wallet-multicall-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.004000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x wallet address on Base"
+          },
+          {
+            "name": "tokens",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional comma-separated 0x token contract list (max 20); default USDC, USDT, WETH, DAI"
+          }
+        ]
+      }
+    },
+    "/api/x402/crypto-history": {
+      "get": {
+        "operationId": "api_x402_crypto_history",
+        "summary": "Sipiteno Crypto History",
+        "description": "Per-call price trend for any token DeFiLlama knows: current price plus change over 24h, 7d and 30d with daily data points. Use it before a trade or to report how a token moved. Charged when the token resolves. $0.003 USDC on Base. Free preview at /api/x402/crypto-history-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "token",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Token id: coingecko:ethereum, base:0x8335..., or a CoinGecko slug"
+          },
+          {
+            "name": "period",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "24h (default), 7d, or 30d"
+          }
+        ]
+      }
+    },
+    "/api/x402/invoice-usdc": {
+      "get": {
+        "operationId": "api_x402_invoice_usdc",
+        "summary": "Sipiteno Invoice USDC",
+        "description": "Per-call USDC invoice generator: give the payer, the seller wallet and an amount or line items, and get the complete invoice - JSON with line items and totals, an ERC-681 payment link Base wallets open as a prefilled transfer, a QR PNG data URL, and markdown ready to paste into an email. Agents bill clients without a payments stack. $0.004 USDC on Base. Free preview at /api/x402/invoice-usdc-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.004000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "seller_address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x wallet that receives the USDC (the seller payTo)"
+          },
+          {
+            "name": "seller_name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Seller name shown on the invoice"
+          },
+          {
+            "name": "payer_name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Who pays"
+          },
+          {
+            "name": "amount",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Total USDC amount, e.g. 25 - OR pass items"
+          },
+          {
+            "name": "items",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional JSON array of line items: [{\"desc\":\"API calls\",\"qty\":100,\"unit_price\":0.25}]"
+          },
+          {
+            "name": "memo",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional note shown on the invoice"
+          },
+          {
+            "name": "due_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional payment due window in days, default 14"
+          },
+          {
+            "name": "invoice_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional custom invoice id"
+          }
+        ]
+      }
+    },
+    "/api/x402/portfolio-value": {
+      "get": {
+        "operationId": "api_x402_portfolio_value",
+        "summary": "Sipiteno Portfolio Value",
+        "description": "Per-call cross-chain balance sheet for any wallet: native token plus USDC and USDT balances on Ethereum, Base, Arbitrum, Optimism and Polygon in ONE call, every line valued in USD via DeFiLlama, with one grand total. Use it as the agent net worth check before spending or reporting. Charged when the address resolves on at least one chain. $0.006 USDC on Base. Free preview at /api/x402/portfolio-value-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.006000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x wallet address (same address is checked on all five chains)"
+          }
+        ]
+      }
+    },
+    "/api/x402/payment-proof": {
+      "get": {
+        "operationId": "api_x402_payment_proof",
+        "summary": "Sipiteno Payment Proof",
+        "description": "Per-call verification that a claimed Base payment actually happened: pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Agents use it to prove a payment to a counterparty before delivering work. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.004000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "tx_hash",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x transaction hash of the claimed payment on Base"
+          },
+          {
+            "name": "payee",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x address the payment should have gone to"
+          },
+          {
+            "name": "min_amount",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional minimum USDC amount to assert, e.g. 25"
+          }
+        ]
+      }
+    },
+    "/api/x402/gas-cost-estimate": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Sipiteno Gas Cost Estimate",
+        "description": "Per-call cost check for YOUR action on Base: pass the target address, optional ETH value and optional calldata, and get the real fee for that exact transaction - gas units, gas price in gwei, fee in ETH and fee in USD at the live ETH price. Use it before an agent spends or to quote a job. Charged when the simulation resolves; a reverting call returns the revert reason free. $0.002 USDC on Base. Free preview at /api/x402/gas-cost-estimate-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0x address or contract the agent would send to"
+          },
+          {
+            "name": "value",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional ETH value to send, e.g. 0.5"
+          },
+          {
+            "name": "data",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional calldata, e.g. the transfer/swap data"
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional 0x sender address for the simulation"
+          }
+        ]
+      }
+    },
+    "/api/x402/x402-price-bench": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Benchmark a tool price vs the live x402 market",
+        "description": "Am I overpaying for this tool? Send a USDC price (plus an optional description or category hint) and get the live market picture from the nohumans x402 catalog: median, p25 and p75 in the closest category, how many active listings are cheaper, your percentile, and a plain verdict: under market / at market / above market. Use it before an agent buys a tool or prices its own. Charged when the catalog stats resolve. $0.003 USDC on Base. Free preview at /api/x402/x402-price-bench-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "price",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Price in USDC to benchmark, e.g. 0.01"
+          },
+          {
+            "name": "description",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional category hint"
+          }
+        ]
+      }
     }
-   }
-  },
-  "/api/x402/company-enrich": {
-   "get": {
-    "operationId": "api_x402_company_enrich",
-    "summary": "Sipiteno Company Enrich",
-    "description": "Firmographic profile for a domain: contacts, socials, tech stack and key pages. $0.02 USDC on Base. Charged only on successful fetch.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.020000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "domain",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Domain to profile, e.g. mudwtr.com"
-     }
-    ]
-   }
-  },
-  "/api/x402/web-search": {
-   "get": {
-    "operationId": "api_x402_web_search",
-    "summary": "Sipiteno Web Search",
-    "description": "Clean JSON web results for a query. Brave Search API primary backend with a fallback. $0.01 USDC on Base. Charged only when the backend answers.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.010000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "q",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Search query"
-     }
-    ]
-   }
-  },
-  "/api/x402/weather": {
-   "get": {
-    "operationId": "api_x402_weather",
-    "summary": "Sipiteno Weather",
-    "description": "Current weather plus an up to 7 day forecast for any city or lat/lon pair, from the Open-Meteo public service. Returns temperature, apparent temperature, humidity, precipitation, wind, WMO condition text, daily min/max and precipitation totals, with location resolution and timezone. $0.005 USDC on Base. Not charged if the weather backend cannot be reached.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.005000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "q",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "City name, e.g. Larnaca (omit if lat/lon given)"
-     },
-     {
-      "name": "lat",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Latitude, e.g. 34.92"
-     },
-     {
-      "name": "lon",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Longitude, e.g. 33.62"
-     },
-     {
-      "name": "days",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string",
-       "pattern": "^[1-7]$"
-      },
-      "description": "Forecast days 1-7, default 3"
-     }
-    ]
-   }
-  },
-  "/api/x402/rtl-fix": {
-   "get": {
-    "operationId": "api_x402_rtl_fix",
-    "summary": "Sipiteno RTL Fix",
-    "description": "Repair visually-ordered or bidi-mangled mixed Hebrew/Arabic and English text: agents that copy text from right-aligned renderings often get reversed characters back. Detects per line whether it was read in visual order or has individually reversed RTL runs, applies the right repair, returns fixed text with a per-line report, strategy and confidence. Deterministic pure logic, no external service. $0.002 USDC on Base. Free preview at /api/x402/rtl-fix-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "text",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Text to repair, 1-20000 chars, URL-encoded"
-     },
-     {
-      "name": "mode",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string",
-       "pattern": "^(auto|visual|runs)$"
-      },
-      "description": "Repair strategy: auto (default), visual, or runs"
-     }
-    ]
-   }
-  },
-  "/api/x402/uk-officers-psc": {
-   "get": {
-    "operationId": "api_x402_uk_officers_psc",
-    "summary": "Sipiteno UK Officers & PSC",
-    "description": "Directors, secretaries and persons with significant control (PSC) for any UK company by its Companies House number, plus the company profile (name, status, type, incorporation date, registered address). Official Companies House public register. $0.02 USDC on Base. Free preview at /api/x402/uk-officers-psc-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.020000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "company_number",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "UK Companies House number, 8 chars, e.g. 00006400"
-     },
-     {
-      "name": "include_resigned",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string",
-       "pattern": "^(true|false)$"
-      },
-      "description": "true to include resigned officers (default true)"
-     }
-    ]
-   }
-  },
-  "/api/x402/email-send": {
-   "get": {
-    "operationId": "api_x402_email_send",
-    "summary": "Sipiteno Email Send",
-    "description": "Send one transactional e-mail (confirmation, notification, report, reply) from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. Daily limit per payer wallet, spam screening, audit copy to the sender. $0.01 USDC on Base. Free preview at /api/x402/email-send-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.010000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "to",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "One recipient e-mail address"
-     },
-     {
-      "name": "subject",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Subject line, 1-200 chars"
-     },
-     {
-      "name": "text",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Plain text body, 1-10000 chars, URL-encoded"
-     },
-     {
-      "name": "reply_to",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional Reply-To e-mail address"
-     }
-    ]
-   }
-  },
-  "/api/x402/grants-search": {
-   "get": {
-    "operationId": "api_x402_grants_search",
-    "summary": "Sipiteno Grants Search",
-    "description": "Search US federal grants and cooperative-agreement awards by keyword: who received the money, how much, from which agency, when. Official USAspending.gov data for grant-writing research, benchmark amounts and finding funders already paying for a topic. $0.005 USDC on Base. Free preview at /api/x402/grants-search-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.005000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "q",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Keyword, e.g. 'youth literacy', 'renewable energy', 'small business'"
-     },
-     {
-      "name": "limit",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer"
-      },
-      "description": "1-10 awards, default 5"
-     },
-     {
-      "name": "from",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional YYYY-MM-DD start of award period (default: 2 years ago)"
-     },
-     {
-      "name": "to",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional YYYY-MM-DD end (default: today)"
-     }
-    ]
-   }
-  },
-  "/api/x402/crypto-price": {
-   "get": {
-    "operationId": "api_x402_crypto_price",
-    "summary": "Sipiteno Crypto Price",
-    "description": "Pay-per-call crypto price with no API key and no signup on the caller side: any major coin by symbol (BTC, ETH, SOL, ...) or any Base-network token by contract address, with 24h change and volume. Keyless upstream, charged only when a price resolves. $0.002 USDC on Base. Free preview at /api/x402/crypto-price-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "symbol",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Coin symbol (e.g. BTC, ETH, SOL) or 0x contract address for a Base-network token"
-     },
-     {
-      "name": "vs",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Quote currency: usd (default), eur, gbp, btc, eth"
-     }
-    ]
-   }
-  },
-  "/api/x402/weather-forecast": {
-   "get": {
-    "operationId": "api_x402_weather_forecast",
-    "summary": "Sipiteno Weather Forecast",
-    "description": "7-day weather forecast for any city worldwide: daily highs and lows, precipitation, wind and a plain-language condition per day, plus a notable-weather flag for agents (thunderstorm, snow, heavy rain, extreme heat or cold). Keyless upstream, charged only when a city resolves. $0.003 USDC on Base. Free preview at /api/x402/weather-forecast-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "city",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "City name, e.g. 'Kyiv', 'Lisbon', 'New York'"
-     },
-     {
-      "name": "days",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "integer"
-      },
-      "description": "1-7 forecast days, default 7"
-     }
-    ]
-   }
-  },
-  "/api/x402/funding-rates": {
-   "get": {
-    "operationId": "api_x402_funding_rates",
-    "summary": "Sipiteno Funding Rates",
-    "description": "Per-call perpetual futures funding rates across venues: Binance USD-M and Bybit linear side by side for one USDT pair, with mark prices, next funding times and the cross-venue funding spread (the arb signal). Keyless public APIs, charged only when the pair resolves on both venues. $0.003 USDC on Base. Free preview at /api/x402/funding-rates-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000"
-     },
-     "protocols": [
-      {
-       "x402": {}
-      }
-     ]
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "symbol",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Coin symbol (e.g. ETH) or full USDT pair (e.g. ETHUSDT)"
-     }
-    ]
-   }
-  },
-  "/api/x402/polymarket-odds": {
-   "get": {
-    "operationId": "api_x402_polymarket_odds",
-    "summary": "Sipiteno Polymarket Odds",
-    "description": "Per-call prediction-market odds from Polymarket for one search term: matching active markets with their outcomes and current prices (Yes/No implied probabilities), volumes and end dates, straight from the keyless Gamma API. Charged only when at least one active market resolves. $0.003 USDC on Base. Free preview at /api/x402/polymarket-odds-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "q",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Search term, e.g. bitcoin, fed rates, ethereum"
-     }
-    ]
-   }
-  },
-  "/api/x402/stock-quote": {
-   "get": {
-    "operationId": "api_x402_stock_quote",
-    "summary": "Sipiteno Stock Quote",
-    "description": "Per-call US stock quote for one ticker: last price, previous close, change and percent change, day range and 52-week range, market state, straight from Yahoo Finance. No API key. Charged only when the ticker resolves to a live quote. $0.002 USDC on Base. Free preview at /api/x402/stock-quote-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "symbol",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "US ticker, e.g. AAPL, TSLA, MSFT"
-     }
-    ]
-   }
-  },
-  "/api/x402/gas-fees": {
-   "get": {
-    "operationId": "api_x402_gas_fees",
-    "summary": "Sipiteno Gas Fees",
-    "description": "Per-call current gas prices on Ethereum and Base from public nodes: gas price in gwei plus an estimated USDC cost of a simple native transfer, so an agent can budget onchain payments before it signs. Keyless. Charged only when at least one chain resolves. $0.002 USDC on Base. Free preview at /api/x402/gas-fees-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": []
-   }
-  },
-  "/api/x402/trending-coins": {
-   "get": {
-    "operationId": "api_x402_trending_coins",
-    "summary": "Sipiteno Trending Coins",
-    "description": "Per-call hottest crypto coins trending right now on CoinGecko: ranked list of the most searched coins with their symbols, market cap rank and price change over the last 24 hours. Keyless. Charged only when trending data resolves. $0.002 USDC on Base. Free preview at /api/x402/trending-coins-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": []
-   }
-  },
-  "/api/x402/crypto-news": {
-   "get": {
-    "operationId": "api_x402_crypto_news",
-    "summary": "Sipiteno Crypto News",
-    "description": "Per-call latest crypto news pulled from Cointelegraph, Decrypt and The Block RSS feeds: headlines with source, summary, link and publish time, newest first, optionally filtered by a search term. Keyless, no API key. Charged only when at least one item is returned. $0.003 USDC on Base. Free preview at /api/x402/crypto-news-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "q",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional filter term, e.g. ethereum, bitcoin etf, stablecoin"
-     }
-    ]
-   }
-  },
-  "/api/x402/swap-quote": {
-   "get": {
-    "operationId": "api_x402_swap_quote",
-    "summary": "Sipiteno Swap Quote",
-    "description": "Per-call Uniswap V3 swap quote on Base: best output amount for one swap across fee tiers, with the effective unit price and gas estimate, straight from the on-chain QuoterV2 read call. Keyless. Supports ETH and USDC by symbol, or any token address with its decimals. Charged only when a pool quotes. $0.004 USDC on Base. Free preview at /api/x402/swap-quote-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.004000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "from",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Token to sell: eth, usdc, or 0x address"
-     },
-     {
-      "name": "to",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Token to buy: eth, usdc, or 0x address"
-     },
-     {
-      "name": "amount",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Amount of the from-token to sell, human units (e.g. 0.01)"
-     }
-    ]
-   }
-  },
-  "/api/x402/ens-lookup": {
-   "get": {
-    "operationId": "api_x402_ens_lookup",
-    "summary": "Sipiteno ENS Lookup",
-    "description": "Per-call ENS resolution straight from the Ethereum name registry: .eth name to address, address to primary .eth name, plus profile text records (twitter, url, email). Keyless, on-chain source of truth. Charged only when the record resolves. $0.003 USDC on Base. Free preview at /api/x402/ens-lookup-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "name",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "A .eth name to resolve (e.g. vitalik.eth), or a 0x address for reverse lookup"
-     }
-    ]
-   }
-  },
-  "/api/x402/defi-yields": {
-   "get": {
-    "operationId": "api_x402_defi_yields",
-    "summary": "Sipiteno DeFi Yields",
-    "description": "Per-call DeFi yield-pool rates across 14k+ pools from the DeFiLlama aggregator: APY, TVL, project and chain per pool, filterable by chain, project and minimum TVL, sorted by APY. Keyless. Covers stablecoin farms, LPs and lending pools. Charged only when pools match your filter. $0.004 USDC on Base. Free preview at /api/x402/defi-yields-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.004000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "chain",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Filter by chain name (e.g. Base, Ethereum)"
-     },
-     {
-      "name": "project",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Filter by project slug (e.g. aave-v3)"
-     },
-     {
-      "name": "min_tvl",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Minimum TVL in USD (default 100000)"
-     },
-     {
-      "name": "stable_only",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "true to return only stablecoin pools"
-     },
-     {
-      "name": "limit",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Max pools returned (default 10, max 25)"
-     }
-    ]
-   }
-  },
-  "/api/x402/wallet-balance": {
-   "get": {
-    "operationId": "api_x402_wallet_balance",
-    "summary": "Sipiteno Wallet Balance",
-    "description": "Per-call on-chain token balances for any wallet on Base, read straight from the ERC20 contracts: USDC and ETH by symbol, or any token address with its symbol and decimals auto-read. Keyless. Use it to check a payer balance before attempting an x402 payment. Charged only when at least one balance is read. $0.003 USDC on Base. Free preview at /api/x402/wallet-balance-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "wallet",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x wallet address to check"
-     },
-     {
-      "name": "tokens",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Comma-separated: usdc, eth, or 0x token addresses (default usdc,eth)"
-     }
-    ]
-   }
-  },
-  "/api/x402/base-tx": {
-   "get": {
-    "operationId": "api_x402_base_tx",
-    "summary": "Sipiteno Base Tx Check",
-    "description": "Per-call transaction receipt check on Base, read straight from the node: success or reverted status, block, timestamp, gas used, value, and ERC20 Transfer events decoded. Keyless. Use it to confirm an x402 settlement actually landed. Charged only when the tx has a final status. $0.002 USDC on Base. Free preview at /api/x402/base-tx-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "tx",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Transaction hash (0x...)"
-     }
-    ]
-   }
-  },
-  "/api/x402/erc20-allowance": {
-   "get": {
-    "operationId": "api_x402_erc20_allowance",
-    "summary": "Sipiteno ERC20 Allowance",
-    "description": "Per-call ERC20 approval check on Base: exactly how much of a token a spender contract may still pull from a wallet, read straight from the token contract. Keyless. Use it before spending from an approval or to audit a wallets open approvals. Charged only when the token contract answers. $0.002 USDC on Base. Free preview at /api/x402/erc20-allowance-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "wallet",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x owner wallet address"
-     },
-     {
-      "name": "spender",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x spender contract address"
-     },
-     {
-      "name": "token",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "usdc, eth, or a 0x token address (default usdc)"
-     }
-    ]
-   }
-  },
-  "/api/x402/stablecoin-peg": {
-   "get": {
-    "operationId": "api_x402_stablecoin_peg",
-    "summary": "Sipiteno Stablecoin Peg",
-    "description": "Per-call stablecoin peg health check: live market price vs $1 with the depeg percent, circulating supply with the 24h flow, peg mechanism and the top chains holding the supply. Keyless, from the DeFiLlama aggregator. Use it to check depeg risk before accepting a stablecoin payment. Charged only when a live price is found. $0.002 USDC on Base. Free preview at /api/x402/stablecoin-peg-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "symbol",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Stablecoin symbol: usdc (default), usdt, dai, usds, pyusd"
-     }
-    ]
-   }
-  },
-  "/api/x402/payment-qr": {
-   "get": {
-    "operationId": "api_x402_payment_qr",
-    "summary": "Sipiteno Payment QR",
-    "description": "Per-call payment request QR code: an address plus amount and token becomes a scannable ERC-681 link that phone wallets open as a prefilled Base transfer. Returns SVG and PNG data URL, ready to embed or show to a human payer. Keyless. $0.002 USDC on Base. Free preview at /api/x402/payment-qr-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "address",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x address to pay"
-     },
-     {
-      "name": "amount",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Human amount, e.g. 0.5"
-     },
-     {
-      "name": "token",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "usdc (default), eth, or a 0x token address"
-     },
-     {
-      "name": "label",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional short label inside the URI"
-     }
-    ]
-   }
-  },
-  "/api/x402/sig-verify": {
-   "get": {
-    "operationId": "api_x402_sig_verify",
-    "summary": "Sipiteno Sig Verify",
-    "description": "Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.003 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "address",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x address claimed to have signed"
-     },
-     {
-      "name": "message",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Exact signed message text"
-     },
-     {
-      "name": "signature",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x signature (65-byte personal_sign)"
-     },
-     {
-      "name": "domain",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "For SIWE messages: expected domain"
-     },
-     {
-      "name": "nonce",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "For SIWE messages: expected nonce"
-     }
-    ]
-   }
-  },
-  "/api/x402/bridge-quote": {
-   "get": {
-    "operationId": "api_x402_bridge_quote",
-    "summary": "Sipiteno Bridge Quote",
-    "description": "Per-call cross-chain bridge quote from the LI.FI aggregator (keyless): the best route to move a token between chains with the expected receive amount, the minimum guaranteed amount, fee breakdown, and execution time. Use it before moving capital across chains. Charged only when a route is found. $0.005 USDC on Base. Free preview at /api/x402/bridge-quote-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.005000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "from_chain",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Source chain: base (default), ethereum, arbitrum, optimism, polygon, avalanche, bsc, solana, ..."
-     },
-     {
-      "name": "to_chain",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Destination chain"
-     },
-     {
-      "name": "from_token",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Token symbol, e.g. USDC, ETH"
-     },
-     {
-      "name": "to_token",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Destination token symbol"
-     },
-     {
-      "name": "from_amount",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Human amount to send, e.g. 5"
-     },
-     {
-      "name": "from_address",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x sending address"
-     }
-    ]
-   }
-  },
-  "/api/x402/wallet-multicall": {
-   "get": {
-    "operationId": "api_x402_wallet_multicall",
-    "summary": "Sipiteno Wallet Multicall",
-    "description": "Per-call Base wallet snapshot in ONE call: ETH balance plus token balances (USDC, USDT, WETH, DAI by default, or your own token list) via Multicall3, each with USD value from DeFiLlama. Use it to check if an agent or user can afford something. Charged when the address resolves. $0.004 USDC on Base. Free preview at /api/x402/wallet-multicall-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.004000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "address",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x wallet address on Base"
-     },
-     {
-      "name": "tokens",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional comma-separated 0x token contract list (max 20); default USDC, USDT, WETH, DAI"
-     }
-    ]
-   }
-  },
-  "/api/x402/crypto-history": {
-   "get": {
-    "operationId": "api_x402_crypto_history",
-    "summary": "Sipiteno Crypto History",
-    "description": "Per-call price trend for any token DeFiLlama knows: current price plus change over 24h, 7d and 30d with daily data points. Use it before a trade or to report how a token moved. Charged when the token resolves. $0.003 USDC on Base. Free preview at /api/x402/crypto-history-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.003000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "token",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Token id: coingecko:ethereum, base:0x8335..., or a CoinGecko slug"
-     },
-     {
-      "name": "period",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "24h (default), 7d, or 30d"
-     }
-    ]
-   }
-  },
-  "/api/x402/invoice-usdc": {
-   "get": {
-    "operationId": "api_x402_invoice_usdc",
-    "summary": "Sipiteno Invoice USDC",
-    "description": "Per-call USDC invoice generator: give the payer, the seller wallet and an amount or line items, and get the complete invoice - JSON with line items and totals, an ERC-681 payment link Base wallets open as a prefilled transfer, a QR PNG data URL, and markdown ready to paste into an email. Agents bill clients without a payments stack. $0.004 USDC on Base. Free preview at /api/x402/invoice-usdc-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.004000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "seller_address",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x wallet that receives the USDC (the seller payTo)"
-     },
-     {
-      "name": "seller_name",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Seller name shown on the invoice"
-     },
-     {
-      "name": "payer_name",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Who pays"
-     },
-     {
-      "name": "amount",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Total USDC amount, e.g. 25 - OR pass items"
-     },
-     {
-      "name": "items",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional JSON array of line items: [{\"desc\":\"API calls\",\"qty\":100,\"unit_price\":0.25}]"
-     },
-     {
-      "name": "memo",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional note shown on the invoice"
-     },
-     {
-      "name": "due_days",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional payment due window in days, default 14"
-     },
-     {
-      "name": "invoice_id",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional custom invoice id"
-     }
-    ]
-   }
-  },
-  "/api/x402/portfolio-value": {
-   "get": {
-    "operationId": "api_x402_portfolio_value",
-    "summary": "Sipiteno Portfolio Value",
-    "description": "Per-call cross-chain balance sheet for any wallet: native token plus USDC and USDT balances on Ethereum, Base, Arbitrum, Optimism and Polygon in ONE call, every line valued in USD via DeFiLlama, with one grand total. Use it as the agent net worth check before spending or reporting. Charged when the address resolves on at least one chain. $0.006 USDC on Base. Free preview at /api/x402/portfolio-value-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.006000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "address",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x wallet address (same address is checked on all five chains)"
-     }
-    ]
-   }
-  },
-  "/api/x402/payment-proof": {
-   "get": {
-    "operationId": "api_x402_payment_proof",
-    "summary": "Sipiteno Payment Proof",
-    "description": "Per-call verification that a claimed Base payment actually happened: pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Agents use it to prove a payment to a counterparty before delivering work. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.004000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "tx_hash",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x transaction hash of the claimed payment on Base"
-     },
-     {
-      "name": "payee",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x address the payment should have gone to"
-     },
-     {
-      "name": "min_amount",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional minimum USDC amount to assert, e.g. 25"
-     }
-    ]
-   }
-  },
-  "/api/x402/gas-cost-estimate": {
-   "get": {
-    "operationId": "api_x402_gas_cost_estimate",
-    "summary": "Sipiteno Gas Cost Estimate",
-    "description": "Per-call cost check for YOUR action on Base: pass the target address, optional ETH value and optional calldata, and get the real fee for that exact transaction - gas units, gas price in gwei, fee in ETH and fee in USD at the live ETH price. Use it before an agent spends or to quote a job. Charged when the simulation resolves; a reverting call returns the revert reason free. $0.002 USDC on Base. Free preview at /api/x402/gas-cost-estimate-preview.",
-    "tags": [
-     "x402"
-    ],
-    "x-payment-info": {
-     "price": {
-      "mode": "fixed",
-      "currency": "USD",
-      "amount": "0.002000",
-      "protocols": [
-       {
-        "x402": {}
-       }
-      ]
-     }
-    },
-    "responses": {
-     "200": {
-      "description": "Successful response",
-      "content": {
-       "application/json": {
-        "schema": {
-         "type": "object"
-        }
-       }
-      }
-     },
-     "402": {
-      "description": "Payment Required"
-     }
-    },
-    "parameters": [
-     {
-      "name": "to",
-      "in": "query",
-      "required": true,
-      "schema": {
-       "type": "string"
-      },
-      "description": "0x address or contract the agent would send to"
-     },
-     {
-      "name": "value",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional ETH value to send, e.g. 0.5"
-     },
-     {
-      "name": "data",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional calldata, e.g. the transfer/swap data"
-     },
-     {
-      "name": "from",
-      "in": "query",
-      "required": false,
-      "schema": {
-       "type": "string"
-      },
-      "description": "Optional 0x sender address for the simulation"
-     }
-    ]
-   }
   }
- }
 }
