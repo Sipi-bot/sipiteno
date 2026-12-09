@@ -5738,6 +5738,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-card-validate": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Card validate: offline Luhn checksum, brand detection, masked echo only",
+        "description": "Validate a card number offline: Luhn checksum, brand detection (Visa, Mastercard, Amex, Discover, JCB, Diners Club, Maestro, UnionPay), expected length and CVV size. Privacy-first: echoes only a mask (first digit + last 4), never the full number. Structure check only, NOT a payment authorization. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-card-validate-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "number",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Card number, spaces and dashes allowed"
+          }
+        ]
+      }
     }
   }
 }

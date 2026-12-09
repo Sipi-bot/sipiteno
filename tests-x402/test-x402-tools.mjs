@@ -1178,5 +1178,17 @@ if (LIVE) {
   ok(me.res.body.meta.quarter === 4 && me.res.body.meta.weekday === "Wednesday" && me.res.body.meta.iso_week === 50, "date: meta ISO week 50, Q4, Wednesday");
 }
 
+// ---------- x402-card-validate ----------
+{
+  let r = await call("x402-card-validate", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "card missing number -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-card-validate", { number: "4111 1111 1111 1111" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.luhn === true && r.res.body.brand === "visa" && r.calls.includes("settle"), "card paid: test visa passes Luhn");
+  ok(r.res.body.masked === "4***********1111" && !JSON.stringify(r.res.body).includes("4111111111111111"), "card privacy: full number never echoed");
+  const bad = await call("x402-card-validate", { number: "4111 1111 1111 1112" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.body.luhn === false, "card: Luhn failure flagged");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
