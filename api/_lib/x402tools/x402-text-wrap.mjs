@@ -59,7 +59,7 @@ export const textWrapTool = {
   serviceName: "Sipiteno x402 Text Wrap",
   tags: ["text", "formatting", "dev"],
   description:
-    "Hard-wrap, reflow and truncate text at a column width. mode=wrap (default) wraps at width=72 on word boundaries with an optional indent on continuation lines; long words split at the column. mode=unwrap joins hard-wrapped paragraphs back into single lines (blank line = paragraph break). mode=truncate clips at width with an ellipsis on a word boundary, or hard-cut with ellipsize=false. Code comments, commit bodies and ASCII tables stay inside the box. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-text-wrap-preview.",
+    "Hard-wrap, reflow and truncate text at a column width. mode=wrap (default) wraps at width=72 on word boundaries with an optional indent on continuation lines; long words split at the column. mode=unwrap joins wrapped paragraphs back into single lines. mode=truncate clips at width with an ellipsis on a word boundary. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-text-wrap-preview.",
   params: {
     text: { description: "The text to transform", example: "long line of text..." },
     mode: { description: "wrap (default) | unwrap | truncate", example: "wrap" },
