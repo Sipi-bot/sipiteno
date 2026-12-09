@@ -57,7 +57,7 @@ export const grammarCountTool = {
   serviceName: "Sipiteno x402 Grammar Count",
   tags: ["text", "grammar", "formatting", "dev"],
   description:
-    "Never ship \"1 apples\" or \"5 message(s)\" again. Send a noun and a number and get the correct form, the full count string (\"3 apples\", \"1 person\", \"2 mice\"), singular and plural forms, and the right a/an article. Handles English irregulars (person/people, child/children, knife/knives), -y to -ies, -es families, and invariable words (sheep, series). mode=plural|singular|article for a single transformation. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-grammar-count-preview.",
+    "Never ship \"1 apples\" or \"5 message(s)\" again. Send a noun and a number and get the correct form, the count string, singular and plural, and the right a/an article. Handles English irregulars (person/people, knife/knives), -y to -ies, and invariable words (sheep, series). mode=plural|singular|article. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-grammar-count-preview.",
   params: {
     noun: { description: "Noun in singular or plural", example: "apple" },
     count: { description: "Number for the count string (mode=count, default 2)", example: "3" },
