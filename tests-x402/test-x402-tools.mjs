@@ -748,5 +748,17 @@ if (LIVE) {
   ok(/cheapest of 3 quoted: https:\/\/a.com\/1 at 0.002/.test(r.res.body.verdict) && r.calls.includes("settle"), "bulk-quote: cheapest verdict + settled");
 }
 
+// ---------- x402-manifest-forge ----------
+{
+  let r = await call("x402-manifest-forge", { name: "X", endpoint: "https://a.com/x", price: "0.002" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "manifest-forge missing description -> 400 before verify");
+  r = await call("x402-manifest-forge", { name: "My Weather Tool", endpoint: "https://mysite.com/api/weather", price: "0.002", description: "Instant weather by city for AI agents. Charged per call when the forecast resolves." }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  const acc = r.res.body.manifest.resources[0].accepts[0];
+  ok(r.res.code === 200 && acc.maxAmountRequired === "2000" && acc.network === "eip155:8453" && acc.asset === "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" && r.calls.includes("settle"), "manifest-forge paid: atomic 2000, Base USDC exact scheme, settled");
+  ok(Array.isArray(r.res.body.warnings) && r.res.body.warnings.includes("replace 0xYOUR_WALLET".replace("replace ", "")) === false, "manifest-forge: warnings array present");
+  r = await call("x402-manifest-forge", { name: "Short", endpoint: "https://a.com/x", price: "0.0005", description: "tiny" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(/under 60 chars/.test(r.res.body.warnings.join(" ")) && /under \$0.001/.test(r.res.body.warnings.join(" ")), "manifest-forge: low-price and short-description warnings");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
