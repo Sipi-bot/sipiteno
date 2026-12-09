@@ -1145,6 +1145,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-manifest-diff",
+      "method": "GET",
+      "description": "Did your x402 catalog drift? Send two domains (or staging vs prod) and I fetch both /.well-known/x402 manifests free, then report: resources only in A, only in B, price changes on shared ones, and counts per side with a plain verdict: identical, minor drift, or diverged. Charged when the diff resolves. $0.003 USDC on Base. Preview at /api/x402/x402-manifest-diff-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "3000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
