@@ -2995,6 +2995,72 @@
      }
     ]
    }
+  },
+  "/api/x402/payment-proof": {
+   "get": {
+    "operationId": "api_x402_payment_proof",
+    "summary": "Sipiteno Payment Proof",
+    "description": "Per-call verification that a claimed Base payment actually happened: pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Agents use it to prove a payment to a counterparty before delivering work. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.004000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "tx_hash",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "0x transaction hash of the claimed payment on Base"
+     },
+     {
+      "name": "payee",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "0x address the payment should have gone to"
+     },
+     {
+      "name": "min_amount",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Optional minimum USDC amount to assert, e.g. 25"
+     }
+    ]
+   }
   }
  }
 }

@@ -1,0 +1,100 @@
+// Payment Proof: per-call verification that a claimed Base payment actually happened.
+// Give a tx hash plus the expected payee (and optionally a minimum amount); the tool reads
+// the receipt via PublicNode, decodes the USDC Transfer logs and returns a verified flag
+// with the matching transfer record. Agents use it to prove payment to counterparties.
+// Charged when the receipt resolves; not_found and unparseable hashes cost nothing.
+
+const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df3231c";
+const RPC = "https://base-rpc.publicnode.com";
+async function rpc(method, params) {
+  const r = await fetch(RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message || "rpc_error");
+  return d.result;
+}
+function norm(a) {
+  try { return getAddress(a).toLowerCase(); } catch { return null; }
+}
+import { getAddress } from "viem";
+
+export const paymentProofTool = {
+  slug: "payment-proof",
+  path: "/api/x402/payment-proof",
+  priceAtomic: 4000,
+  priceLabel: "0.004",
+  serviceName: "Sipiteno Payment Proof",
+  tags: ["payment", "proof", "verification", "usdc", "trust", "agents"],
+  description:
+    "Per-call verification that a claimed Base payment actually happened: pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Agents use it to prove a payment to a counterparty before delivering work. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview.",
+  params: {
+    tx_hash: { description: "0x transaction hash of the claimed payment on Base" },
+    payee: { description: "0x address the payment should have gone to" },
+    min_amount: { description: "Optional minimum USDC amount to assert, e.g. 25" },
+  },
+  required: ["tx_hash", "payee"],
+  exampleQuery: { tx_hash: "0xabc...", payee: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.004" },
+  outputSchema: {
+    type: "object",
+    properties: { verified: { type: "boolean" }, amount: { type: "number" } },
+    required: ["verified"],
+  },
+  outputExample: {
+    verified: true, amount: 0.004,
+    payer: "0xF0c7...", block: 68098400, timestamp: "2026-12-09T10:00:00Z", tx_status: "success",
+  },
+  validate(q) {
+    const tx = String(q?.tx_hash ?? "").trim();
+    if (!/^0x[0-9a-fA-F]{64}$/.test(tx)) return { ok: false, error: "invalid_tx_hash", hint: "0x transaction hash of the Base payment" };
+    const payee = norm(String(q?.payee ?? "").trim());
+    if (!payee) return { ok: false, error: "invalid_payee", hint: "0x address the payment should have gone to" };
+    let min = null;
+    if (q?.min_amount !== undefined && String(q.min_amount).trim() !== "") {
+      min = Number(String(q.min_amount).trim());
+      if (!isFinite(min) || min <= 0 || min > 1e9) return { ok: false, error: "invalid_min_amount", hint: "positive USDC amount, e.g. 25" };
+    }
+    return { ok: true, value: { tx, payee, min } };
+  },
+  async run(v, { fetch: fetchImpl = fetch } = {}) {
+    const _f = fetchImpl;
+    let receipt, block = null;
+    try {
+      receipt = await rpc("eth_getTransactionReceipt", [v.tx]);
+      if (!receipt) return { ok: false, status: 404, error: "tx_not_found", note: "no payment was taken", hint: "is this a Base tx? wait a few seconds for confirmations" };
+      block = await rpc("eth_getBlockByNumber", [receipt.blockNumber, false]).catch(() => null);
+    } catch (e) {
+      return { ok: false, status: 502, error: "rpc_unreachable", note: "no payment was taken", detail: String(e).slice(0, 60) };
+    }
+    const usdcLogs = (receipt.logs || []).filter((l) => (l.address || "").toLowerCase() === USDC.toLowerCase() && (l.topics || [])[0] === TRANSFER_TOPIC);
+    const transfers = [];
+    let verified = false;
+    let match = null;
+    for (const l of usdcLogs) {
+      const from = "0x" + (l.topics[1] || "").slice(26);
+      const to = "0x" + (l.topics[2] || "").slice(26);
+      const amount = Number(BigInt(l.data)) / 1e6;
+      transfers.push({ from, to, amount });
+      const amtOk = v.min === null || amount >= v.min;
+      if (to.toLowerCase() === v.payee && amtOk && !verified) { verified = true; match = { from, to, amount }; }
+    }
+    const ts = block ? new Date(Number(BigInt(block.timestamp)) * 1000).toISOString() : null;
+    return {
+      ok: true,
+      result: {
+        verified,
+        tx_hash: v.tx,
+        tx_status: receipt.status === "0x1" ? "success" : "failed",
+        block: Number(BigInt(receipt.blockNumber)),
+        timestamp: ts,
+        payee_expected: v.payee,
+        min_amount: v.min,
+        matched_transfer: match,
+        usdc_transfers: transfers,
+        note: verified
+          ? "A USDC transfer to the expected payee satisfied the assertion. Charged."
+          : "The receipt resolved but no USDC transfer to the expected payee satisfied the assertion. Charged - the verification itself is the product.",
+        source: "Base receipt decoded via PublicNode (keyless)",
+      },
+    };
+  },
+};
