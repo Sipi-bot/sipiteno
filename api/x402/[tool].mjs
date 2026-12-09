@@ -73,6 +73,7 @@ import { spendScanTool } from "../_lib/x402tools/x402-spend-scan.mjs";
 import { revenueScanTool } from "../_lib/x402tools/x402-revenue-scan.mjs";
 import { priceRankTool } from "../_lib/x402tools/x402-price-rank.mjs";
 import { marketPulseTool } from "../_lib/x402tools/x402-market-pulse.mjs";
+import { settleVerifyTool } from "../_lib/x402tools/x402-settle-verify.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -149,6 +150,7 @@ export const TOOLS = {
   "x402-revenue-scan": revenueScanTool,
   "x402-price-rank": priceRankTool,
   "x402-market-pulse": marketPulseTool,
+  "x402-settle-verify": settleVerifyTool,
 };
 
 export default async function handler(req, res, deps = {}) {
