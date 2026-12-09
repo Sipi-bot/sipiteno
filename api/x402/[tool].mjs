@@ -45,6 +45,7 @@ import { sigVerifyTool } from "../_lib/x402tools/sig-verify.mjs";
 import { bridgeQuoteTool } from "../_lib/x402tools/bridge-quote.mjs";
 import { walletMulticallTool } from "../_lib/x402tools/wallet-multicall.mjs";
 import { cryptoHistoryTool } from "../_lib/x402tools/crypto-history.mjs";
+import { invoiceUsdcTool } from "../_lib/x402tools/invoice-usdc.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -93,6 +94,7 @@ export const TOOLS = {
   "bridge-quote": bridgeQuoteTool,
   "wallet-multicall": walletMulticallTool,
   "crypto-history": cryptoHistoryTool,
+  "invoice-usdc": invoiceUsdcTool,
 };
 
 export default async function handler(req, res, deps = {}) {
