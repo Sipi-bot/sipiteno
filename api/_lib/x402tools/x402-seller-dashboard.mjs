@@ -1,0 +1,146 @@
+// x402-seller-dashboard: the one-call business check for an x402 seller.
+// Send a domain and I read its /.well-known/x402 manifest (tool count,
+// payTo, price range), scan Base for the payTo wallet's incoming USDC over
+// the last 24h (revenue-scan), and place its prices against the live
+// nohumans catalog (price-rank percentiles). One bundle: is this seller
+// real, earning, and priced right? Charged $0.01 when the dashboard
+// resolves.
+
+const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+const RPC = "https://base-rpc.publicnode.com";
+const CATALOG = "https://nohumans.directory/v1/listings";
+const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+
+async function rpc(method, params, _f) {
+  const res = await (_f || fetch)(RPC, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+  });
+  const j = await res.json();
+  if (j.error) throw new Error(j.error.message || "rpc error");
+  return j.result;
+}
+
+function priceOf(entry) {
+  const a = (entry && entry.accepts && entry.accepts[0]) || {};
+  const raw = a.maxAmountRequired != null ? a.maxAmountRequired : a.amount;
+  const n = raw != null ? Number(raw) : null;
+  return n != null && Number.isFinite(n) && n > 0 ? n / 1e6 : null;
+}
+
+export const sellerDashboardTool = {
+  slug: "x402-seller-dashboard",
+  path: "/api/x402/x402-seller-dashboard",
+  method: "GET",
+  priceAtomic: 10000,
+  priceLabel: "0.01",
+  serviceName: "Sipiteno x402 Seller Dashboard",
+  tags: ["x402", "seller", "dashboard", "revenue", "analytics"],
+  description:
+    "One call, the whole picture of an x402 seller: send a domain and I read its manifest (tool count, payTo, price range), scan Base for that payTo wallet's incoming USDC over the last 24h, sample the live catalog for price positioning (your median price at what percentile), and return a plain verdict: earning or not, cheap or premium. The bundle of the three audits in one call. Charged when the dashboard resolves. $0.01 USDC on Base. Preview at /api/x402/x402-seller-dashboard-preview.",
+  params: {
+    domain: { description: "Seller domain, e.g. sipiteno.com" },
+  },
+  required: ["domain"],
+  exampleQuery: { domain: "sipiteno.com" },
+  outputSchema: {
+    type: "object",
+    properties: { tools: { type: "number" }, revenue_24h: { type: "number" }, verdict: { type: "string" } },
+    required: ["tools", "revenue_24h", "verdict"],
+  },
+  outputExample: {
+    domain: "sipiteno.com", tools: 74, payto: "0xe30f...", price_range: [0.003, 0.01],
+    revenue_24h: 0.031, revenue_payments: 8, median_price: 0.01, catalog_percentile: 28,
+    verdict: "74 live tools; 0.031 USDC earned in 24h across 8 payments; prices sit at the 28th percentile (cheap side of a 0.01 median market) - pricing has room to rise",
+  },
+  validate(q) {
+    let d = String(q?.domain || "").trim();
+    if (!d) return { ok: false, error: "missing_domain", hint: "seller domain, e.g. sipiteno.com" };
+    d = d.replace(/^https?:\/\//, "").split("/")[0].toLowerCase();
+    if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) return { ok: false, error: "invalid_domain", hint: "hostname like sipiteno.com" };
+    return { ok: true, value: { domain: d } };
+  },
+  async run(v, { fetch: fetchImpl = fetch } = {}) {
+    const _f = fetchImpl;
+    // 1. manifest
+    let tools = 0, payto = null, prices = [], manifestOk = false;
+    try {
+      const mres = await _f("https://" + v.domain + "/.well-known/x402", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+      if (mres.ok) {
+        const mj = await mres.json();
+        for (const r of mj.resources || []) {
+          tools++;
+          const p = priceOf(r);
+          if (p != null) prices.push(p);
+          if (!payto && r.accepts && r.accepts[0] && r.accepts[0].payTo) payto = r.accepts[0].payTo;
+        }
+        manifestOk = tools > 0;
+      }
+    } catch {}
+    if (!manifestOk || !payto) {
+      return { ok: true, result: { domain: v.domain, tools, payto, revenue_24h: 0, verdict: manifestOk ? "manifest found but no payable payTo address - seller setup incomplete" : "no usable /.well-known/x402 manifest at " + v.domain + " - not an x402 seller (yet)" } };
+    }
+    // 2. revenue-scan (24h incoming to payto)
+    let revenue = 0, payments = 0, topPayers = [];
+    let rpcOk = true;
+    let latest = 0;
+    try { latest = parseInt(await rpc("eth_blockNumber", [], _f), 16); } catch { rpcOk = false; }
+    if (rpcOk) {
+      const perHour = 1800;
+      const toTopic = "0x" + "0".repeat(24) + payto.toLowerCase().slice(2);
+      const rows = new Map();
+      for (let i = 0; i < 24; i++) {
+        const toBlock = latest - i * perHour;
+        const fromBlock = Math.max(0, toBlock - perHour + 1);
+        let logs = [];
+        try {
+          const got = (await rpc("eth_getLogs", [{ address: USDC, fromBlock: "0x" + fromBlock.toString(16), toBlock: "0x" + toBlock.toString(16), topics: [TRANSFER_TOPIC, null, toTopic] }], _f)) || [];
+          if (Array.isArray(got)) logs = got;
+        } catch { logs = []; }
+        for (const log of logs) {
+          if (!log.topics || log.topics.length < 3) continue;
+          const from = "0x" + log.topics[1].slice(26);
+          const amount = parseInt(log.data, 16) / 1e6;
+          const row = rows.get(from) || { from, amount: 0, payments: 0 };
+          row.amount += amount; row.payments += 1;
+          rows.set(from, row);
+        }
+      }
+      topPayers = [...rows.values()].sort((a, b) => b.amount - a.amount).slice(0, 3);
+      for (const r of topPayers) r.amount = Math.round(r.amount * 1e6) / 1e6;
+      revenue = Math.round([...rows.values()].reduce((s, r) => s + r.amount, 0) * 1e6) / 1e6;
+      payments = [...rows.values()].reduce((s, r) => s + r.payments, 0);
+    }
+    // 3. price-rank: median price vs catalog
+    let percentile = null, catalogMedian = null, sample = 0;
+    const myMedian = prices.length ? prices.sort((a, b) => a - b)[Math.floor((prices.length - 1) / 2)] : null;
+    try {
+      const rows = [];
+      for (let off = 0; off < 800 && rows.length < 800; off += 200) {
+        const res = await _f(CATALOG + "?limit=200&offset=" + off, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+        if (!res.ok) break;
+        const j = await res.json();
+        for (const r of j.results || []) if (r.price_amount != null && Number(r.price_amount) > 0) rows.push(Number(r.price_amount));
+        if ((j.results || []).length < 200) break;
+      }
+      sample = rows.length;
+      if (sample && myMedian != null) {
+        const sorted = rows.sort((a, b) => a - b);
+        catalogMedian = sorted[Math.floor((sorted.length - 1) / 2)];
+        percentile = Math.round((sorted.filter((x) => x < myMedian).length / sorted.length) * 100);
+      }
+    } catch {}
+    const bits = [
+      tools + " live tool" + (tools === 1 ? "" : "s"),
+      rpcOk ? revenue + " USDC earned in 24h across " + payments + " payment" + (payments === 1 ? "" : "s") : "revenue scan skipped (rpc down)",
+      percentile != null ? "median price " + myMedian + " sits at the " + percentile + "th percentile of " + sample + " catalog listings" : null,
+    ].filter(Boolean);
+    const verdict = payments > 0 && percentile != null
+      ? (percentile >= 85 ? bits.join("; ") + " - premium pricing; keep the value proof high" : percentile <= 25 ? bits.join("; ") + " - cheap side of the market; room to raise prices" : bits.join("; ") + " - priced in-market")
+      : payments === 0
+        ? bits.join("; ") + " - no sales in the last 24h: distribution is the bottleneck, not the product"
+        : bits.join("; ");
+    return { ok: true, result: { domain: v.domain, tools, payto, price_range: prices.length ? [Math.min(...prices), Math.max(...prices)] : null, revenue_24h: revenue, revenue_payments: payments, top_payers: topPayers, median_price: myMedian, catalog_median: catalogMedian, catalog_percentile: percentile, verdict } };
+  },
+};

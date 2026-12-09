@@ -910,5 +910,23 @@ if (LIVE) {
   ok(/rpc error/.test(r.res.body.verdict), "settle-verify: rpc-failure verdict, no crash");
 }
 
+// ---------- x402-seller-dashboard ----------
+{
+  let r = await call("x402-seller-dashboard", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "seller-dashboard missing domain -> 400 before verify");
+  const manifest = { resources: [ { url: "https://d.com/a", accepts: [{ maxAmountRequired: "3000", payTo: "0x" + "1".repeat(40) }] }, { url: "https://d.com/b", accepts: [{ maxAmountRequired: "5000", payTo: "0x" + "1".repeat(40) }] } ] };
+  const T = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
+  const usdcLog = { topics: [T, "0x" + "0".repeat(24) + "f0c793636277356dc2c12f215e770e415957edbf", "0x" + "0".repeat(24) + "1".repeat(40)], data: "0xbb8" };
+  let r2 = await call("x402-seller-dashboard", { domain: "d.com" }, { headers: { "payment-signature": sig }, upstream: (u, o) => {
+    if (u.includes("/.well-known/x402")) return new Response(JSON.stringify(manifest), { status: 200 });
+    if (o && o.method === "POST") { const m = JSON.parse(o.body).method; if (m === "eth_blockNumber") return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: "0x41079f3" }), { status: 200 }); if (m === "eth_getLogs") return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: [usdcLog] }), { status: 200 }); }
+    return new Response(JSON.stringify({ total: 2, results: [{ price_amount: 0.01, category: "x" }] }), { status: 200 });
+  } });
+  ok(r2.res.code === 200 && r2.res.body.tools === 2 && r2.res.body.revenue_24h === 0.072 && r2.res.body.revenue_payments === 24 && r2.res.body.catalog_percentile === 0 && r2.calls.includes("settle"), "seller-dashboard paid: 2 tools, 24 chunked payments, percentile computed");
+  ok(/0.072 USDC earned in 24h across 24 payments/.test(r2.res.body.verdict), "seller-dashboard: revenue in verdict");
+  r = await call("x402-seller-dashboard", { domain: "d.com" }, { headers: { "payment-signature": sig }, upstream: () => new Response("{}", { status: 500 }) });
+  ok(/not an x402 seller|no usable/.test(r.res.body.verdict), "seller-dashboard: no-manifest verdict, no crash");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
