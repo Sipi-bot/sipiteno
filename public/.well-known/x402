@@ -788,6 +788,25 @@
      }
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/bridge-quote",
+   "method": "GET",
+   "description": "Per-call cross-chain bridge quote from the LI.FI aggregator (keyless): the best route to move a token between chains with the expected receive amount, the minimum guaranteed amount, fee breakdown, and execution time. Use it before moving capital across chains. Charged only when a route is found. $0.005 USDC on Base. Free preview at /api/x402/bridge-quote-preview.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "5000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 90,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ]
   }
  ]
 }
