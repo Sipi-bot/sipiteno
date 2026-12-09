@@ -817,5 +817,17 @@ if (LIVE) {
   ok(/no 402 challenge: endpoint answered HTTP 200/.test(r.res.body.verdict), "compat-check: no-402 verdict");
 }
 
+// ---------- x402-tx-audit ----------
+{
+  let r = await call("x402-tx-audit", { txs: "0x123" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "tx-audit bad hash -> 400 before verify");
+  const A = "0x" + "a".repeat(64), B = "0x" + "b".repeat(64);
+  r = await call("x402-tx-audit", { txs: A + "," + B }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 200 && r.calls.includes("settle"), "tx-audit paid: settled with upstream fetches allowed");
+  const rows = r.res.body.transactions;
+  ok(rows.length === 2 && r.res.body.total_usdc === 0 && "verdict" in r.res.body, "tx-audit: rpc failures tolerated, 2 rows, total 0");
+  ok(/no decoded transfers/.test(r.res.body.verdict), "tx-audit: zero-decoded verdict");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
