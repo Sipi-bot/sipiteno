@@ -5123,6 +5123,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-md-table": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "MD table: raw CSV/TSV text to clean markdown table, delimiter auto-detected",
+        "description": "Turn raw CSV or TSV text into a clean markdown table. Delimiter auto-detected (comma, semicolon, tab or pipe), quoted cells handled, pipes inside cells escaped, ragged rows padded or trimmed, header row from line 1 - ready to paste anywhere. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-md-table-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "csv",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "CSV/TSV text"
+          },
+          {
+            "name": "header",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "true (default) or false"
+          }
+        ]
+      }
     }
   }
 }

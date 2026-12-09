@@ -1425,6 +1425,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-md-table",
+      "method": "GET",
+      "description": "Turn raw CSV or TSV text into a clean markdown table. Delimiter auto-detected (comma, semicolon, tab or pipe), quoted cells handled, pipes inside cells escaped, ragged rows padded or trimmed, header row from line 1 - ready to paste anywhere. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-md-table-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
