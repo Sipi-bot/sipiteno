@@ -4793,6 +4793,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-niche-audit": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Niche audit: live catalog scan - competitor count, price floor/median, open/crowded verdict, suggested price",
+        "description": "Should you build this paid agent endpoint, and at what price? Send a niche keyword and I scan the live nohumans.directory catalog for it plus two adjacent variants: paid competitor count, cheapest competitor, median price, plain verdict (open, crowded or saturated), a suggested price from the undercut rule, and two adjacent keyword ideas. Live catalog research, not a cached list - the scan that powers 30+ shipped endpoints. Charged when the audit resolves. $0.01 USDC on Base. Preview at /api/x402/x402-niche-audit-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Niche keyword"
+          }
+        ]
+      }
     }
   }
 }

@@ -999,5 +999,19 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.ranked.length === 2 && r.res.body.ranked[0].token === "coingecko:calm" && r.res.body.ranked[1].verdict === "wild" && r.calls.includes("settle"), "token-volatility paid: calm ranked first, wild verdict");
 }
 
+// ---------- x402-niche-audit ----------
+{
+  let r = await call("x402-niche-audit", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "niche-audit missing keyword -> 400 before verify");
+  const mk = (arr) => new Response(JSON.stringify({ results: arr }), { status: 200 });
+  r = await call("x402-niche-audit", { q: "frobnicate" }, { headers: { "payment-signature": sig }, upstream: () => mk([
+    { name: "Frobnicate tool", price_amount: 0.005, endpoint_url: "https://x.example/v1" },
+    { name: "Other thing", price_amount: 0.2, endpoint_url: "https://x.example/v2" },
+    { name: "Frobnicate freebie", price_amount: 0, endpoint_url: "https://x.example/v3" },
+  ]) });
+  ok(r.res.code === 200 && r.res.body.paid_competitors === 1 && r.res.body.cheapest === 0.005 && /thin: 1 paid competitor/.test(r.res.body.verdict) && r.calls.includes("settle"), "niche-audit paid: filters paid+keyword, thin verdict");
+  ok(r.res.body.suggested_price === 0.003, "niche-audit: undercut price 0.003");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
