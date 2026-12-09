@@ -973,5 +973,16 @@ if (LIVE) {
   ok(/outperformed by 0pp over 7d; over 30d coingecko:a leads by 15pp/.test(r.res.body.verdict), "token-compare: relative verdict");
 }
 
+// ---------- x402-token-range ----------
+{
+  let r = await call("x402-token-range", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "token-range missing token -> 400 before verify");
+  const now = Math.floor(Date.now() / 1000);
+  const mk = (prices) => new Response(JSON.stringify({ coins: { "coingecko:test": { prices: prices.map((p, i) => ({ timestamp: now - (35 - i) * 86400, price: p })) } } }), { status: 200 });
+  r = await call("x402-token-range", { token: "coingecko:test" }, { headers: { "payment-signature": sig }, upstream: () => mk([100, 90, 120, 110]) });
+  ok(r.res.code === 200 && r.res.body.high === 120 && r.res.body.low === 90 && r.res.body.percentile === 67 && r.calls.includes("settle"), "token-range paid: high/low/percentile computed");
+  ok(/mid-range: 67%/.test(r.res.body.verdict), "token-range: verdict wording");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
