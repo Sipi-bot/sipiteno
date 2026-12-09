@@ -694,5 +694,22 @@ if (LIVE) {
   ok(/buy from big.io/.test(r.res.body.verdict), "seller-compare: verdict names the winner");
 }
 
+// ---------- x402-catalog-stats ----------
+{
+  const up = (u) => {
+    if (String(u).includes("limit=1000")) return new Response(JSON.stringify({ count: 200, results: [
+      { endpoint_url: "https://a.com/1", price_amount: 0.002, status: "verified", category: "finance" },
+      { endpoint_url: "https://a.com/2", price_amount: 0.004, status: "verified", category: "finance" },
+      { endpoint_url: "https://b.com/1", price_amount: 0, status: "verified", category: "data" },
+    ] }));
+    throw new Error("unexpected " + u);
+  };
+  let r = await call("x402-catalog-stats", {}, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.total === 200 && r.res.body.paid_share_pct === 67 && r.res.body.median_price === 0.004 && r.calls.includes("settle"), "catalog-stats paid: totals, paid share, median, settled");
+  ok(/200 live listings/.test(r.res.body.verdict) && /median price 0.004/.test(r.res.body.verdict), "catalog-stats: verdict has totals and median");
+  r = await call("x402-catalog-stats", {}, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && !r.calls.includes("upstream"), "catalog-stats: 15-min cache serves without new upstream calls");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
