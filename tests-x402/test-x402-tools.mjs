@@ -984,5 +984,20 @@ if (LIVE) {
   ok(/mid-range: 67%/.test(r.res.body.verdict), "token-range: verdict wording");
 }
 
+// ---------- x402-token-volatility ----------
+{
+  let r = await call("x402-token-volatility", { tokens: "coingecko:a,coingecko:a" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "token-volatility dup tokens -> 400 before verify");
+  const now = Math.floor(Date.now() / 1000);
+  const mk = (id, flat) => new Response(JSON.stringify({ coins: { [id]: { prices: Array.from({ length: 32 }, (_, i) => ({ timestamp: now - (31 - i) * 86400, price: flat ? 100 : 100 + (i % 2 ? 6 : -6) * (i + 1) })) } } }), { status: 200 });
+  r = await call("x402-token-volatility", { tokens: "coingecko:calm,coingecko:wild" }, { headers: { "payment-signature": sig }, upstream: (u) => {
+    const s = decodeURIComponent(String(u));
+    if (s.includes("coingecko:calm")) return mk("coingecko:calm", true);
+    if (s.includes("coingecko:wild")) return mk("coingecko:wild", false);
+    return new Response("{}", { status: 500 });
+  } });
+  ok(r.res.code === 200 && r.res.body.ranked.length === 2 && r.res.body.ranked[0].token === "coingecko:calm" && r.res.body.ranked[1].verdict === "wild" && r.calls.includes("settle"), "token-volatility paid: calm ranked first, wild verdict");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

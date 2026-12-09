@@ -79,6 +79,7 @@ import { bulkProbeTool } from "../_lib/x402tools/x402-bulk-probe.mjs";
 import { tokenSnapshotTool } from "../_lib/x402tools/x402-token-snapshot.mjs";
 import { tokenCompareTool } from "../_lib/x402tools/x402-token-compare.mjs";
 import { tokenRangeTool } from "../_lib/x402tools/x402-token-range.mjs";
+import { tokenVolatilityTool } from "../_lib/x402tools/x402-token-volatility.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -161,6 +162,7 @@ export const TOOLS = {
   "x402-token-snapshot": tokenSnapshotTool,
   "x402-token-compare": tokenCompareTool,
   "x402-token-range": tokenRangeTool,
+  "x402-token-volatility": tokenVolatilityTool,
 };
 
 export default async function handler(req, res, deps = {}) {

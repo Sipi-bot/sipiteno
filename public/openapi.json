@@ -4745,6 +4745,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-token-volatility": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Token volatility: up to 10 tokens ranked calmest to wildest with calm/moderate/wild verdicts",
+        "description": "How bumpy is each token in a watchlist? Send up to 10 token ids and I compute each token's 30-day volatility (standard deviation of daily returns, in percent), rank them from calmest to wildest, and give a plain verdict per token: calm, moderate or wild. The cheapest competitor charges 0.01 for a single token; this covers a whole watchlist in one call. Charged when the ranking resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-volatility-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated token ids, max 10"
+          }
+        ]
+      }
     }
   }
 }
