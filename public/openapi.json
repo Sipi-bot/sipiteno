@@ -1728,6 +1728,63 @@
      }
     ]
    }
+  },
+  "/api/x402/weather-forecast": {
+   "get": {
+    "operationId": "api_x402_weather_forecast",
+    "summary": "Sipiteno Weather Forecast",
+    "description": "7-day weather forecast for any city worldwide: daily highs and lows, precipitation, wind and a plain-language condition per day, plus a notable-weather flag for agents (thunderstorm, snow, heavy rain, extreme heat or cold). Keyless upstream, charged only when a city resolves. $0.003 USDC on Base. Free preview at /api/x402/weather-forecast-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.003000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "city",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "City name, e.g. 'Kyiv', 'Lisbon', 'New York'"
+     },
+     {
+      "name": "days",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "1-7 forecast days, default 7"
+     }
+    ]
+   }
   }
  }
 }

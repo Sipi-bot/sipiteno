@@ -1,0 +1,83 @@
+// Weather Forecast: 7-day city forecast worldwide, keyless Open-Meteo (geocoding + daily).
+// Charged only when a city resolved and the forecast returned.
+
+const DAYS_MAX = 7;
+const WMO = { 0: "clear sky", 1: "mainly clear", 2: "partly cloudy", 3: "overcast", 45: "fog", 48: "depositing rime fog", 51: "light drizzle", 53: "moderate drizzle", 55: "dense drizzle", 61: "light rain", 63: "moderate rain", 65: "heavy rain", 66: "freezing rain", 67: "heavy freezing rain", 71: "light snow", 73: "moderate snow", 75: "heavy snow", 77: "snow grains", 80: "light showers", 81: "moderate showers", 82: "violent showers", 85: "light snow showers", 86: "heavy snow showers", 95: "thunderstorm", 96: "thunderstorm with hail", 99: "heavy thunderstorm with hail" };
+
+export const weatherForecastTool = {
+  slug: "weather-forecast",
+  path: "/api/x402/weather-forecast",
+  priceAtomic: 3000,
+  priceLabel: "0.003",
+  serviceName: "Sipiteno Weather Forecast",
+  tags: ["weather", "forecast", "7-day", "city", "worldwide", "travel", "agents"],
+  description:
+    "7-day weather forecast for any city worldwide: daily highs and lows, precipitation, wind and a plain-language condition per day, plus a notable-weather flag for agents (thunderstorm, snow, heavy rain, extreme heat or cold). Keyless upstream, charged only when a city resolves. $0.003 USDC on Base.",
+  params: {
+    city: { description: "City name, e.g. 'Kyiv', 'Lisbon', 'New York'" },
+    days: { description: "1-7 forecast days, default 7" },
+  },
+  required: ["city"],
+  exampleQuery: { city: "Lisbon" },
+  outputSchema: {
+    type: "object",
+    properties: { city: { type: "string" }, days: { type: "array" }, notable: { type: "string" } },
+    required: ["days"],
+  },
+  outputExample: {
+    city: "Lisbon, Portugal",
+    lat: 38.7167, lon: -9.1333,
+    notable: null,
+    days: [{ date: "2026-12-10", high_c: 17.2, low_c: 9.8, precip_mm: 0.0, wind_kmh: 14.3, condition: "clear sky" }],
+    source: "Open-Meteo",
+  },
+  validate(q) {
+    const city = String(q.city ?? "").trim();
+    if (city.length < 2 || city.length > 100) return { ok: false, error: "invalid_city", hint: "city name, 2-100 chars" };
+    const days = Math.min(Math.max(parseInt(q.days, 10) || 7, 1), DAYS_MAX);
+    return { ok: true, value: { city, days } };
+  },
+  async run({ city, days }, { fetch: fetchImpl }) {
+    const gres = await fetchImpl(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`, { signal: AbortSignal.timeout(15000) });
+    if (!gres.ok) throw new Error(`geocoding_${gres.status}`);
+    const gd = await gres.json();
+    const hit = (gd.results || [])[0];
+    if (!hit) return { ok: false, status: 404, error: "city_not_found", note: "no payment was taken", hint: "try a simpler city name" };
+    const fres = await fetchImpl(`https://api.open-meteo.com/v1/forecast?latitude=${hit.latitude}&longitude=${hit.longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&forecast_days=${days}&timezone=auto`, { signal: AbortSignal.timeout(15000) });
+    if (!fres.ok) throw new Error(`openmeteo_${fres.status}`);
+    const fd = await fres.json();
+    const d = fd.daily || {};
+    const rows = (d.time || []).map((t, i) => {
+      const code = d.weather_code?.[i];
+      return {
+        date: t,
+        high_c: d.temperature_2m_max?.[i],
+        low_c: d.temperature_2m_min?.[i],
+        precip_mm: d.precipitation_sum?.[i],
+        wind_kmh: d.wind_speed_10m_max?.[i],
+        condition: WMO[code] || `code ${code}`,
+      };
+    });
+    const notable = [];
+    for (const r of rows) {
+      const c = r.condition || "";
+      if (/thunderstorm/.test(c)) notable.push(`${r.date}: ${c}`);
+      else if (/heavy (rain|snow|freezing|thunder)/.test(c)) notable.push(`${r.date}: ${c}`);
+      else if ((r.precip_mm || 0) >= 20) notable.push(`${r.date}: heavy precipitation ${r.precip_mm} mm`);
+      if ((r.high_c ?? 0) >= 38) notable.push(`${r.date}: extreme heat ${r.high_c}C`);
+      if ((r.low_c ?? 99) <= -15) notable.push(`${r.date}: extreme cold ${r.low_c}C`);
+      if ((r.wind_kmh || 0) >= 75) notable.push(`${r.date}: strong wind ${r.wind_kmh} km/h`);
+    }
+    return {
+      ok: true,
+      result: {
+        city: [hit.name, hit.admin1, hit.country].filter(Boolean).join(", "),
+        lat: hit.latitude, lon: hit.longitude,
+        notable: notable.length ? notable : null,
+        days: rows,
+        source: "Open-Meteo",
+        note: "notable lists thunderstorms, heavy rain or snow, extreme heat or cold and strong wind if any appear in the window. Charged on resolution.",
+      },
+    };
+  },
+};
