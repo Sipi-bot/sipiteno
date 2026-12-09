@@ -109,6 +109,24 @@ async function mexc(symbol, fetchImpl) {
   };
 }
 
+async function kraken(symbol, fetchImpl) {
+  const base = symbol.slice(0, -5); // ETHUSDT -> ETH
+  const res = await fetchImpl("https://futures.kraken.com/derivatives/api/v3/tickers", { signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error(`kraken_${res.status}`);
+  const d = await res.json();
+  const row = (d?.tickers || []).find((t) => t.symbol === `PF_${base}USD`);
+  const rel = typeof row?.relativeFundingRate === "number" ? row.relativeFundingRate : null;
+  if (rel === null || !isFinite(rel)) throw new Error("kraken_no_rate");
+  // Kraken funding is hourly (relativeFundingRate = fraction of position per hour); scale to an 8h equivalent.
+  return {
+    venue: "Kraken Futures PF (USD-margined, hourly funding)",
+    funding_rate_pct: Math.round(rel * 100 * 8 * 10000) / 100,
+    funding_rate_8h_pct: Math.round(rel * 100 * 8 * 100) / 100,
+    mark_price: typeof row?.markPrice === "number" ? row.markPrice : null,
+    next_funding_ms: Date.now() + 60 * 60 * 1000,
+  };
+}
+
 export const fundingRatesTool = {
   slug: "funding-rates",
   path: "/api/x402/funding-rates",
@@ -147,6 +165,7 @@ export const fundingRatesTool = {
     // Binance/Bybit geo-block some cloud IPs (451/403); gather from all venues, need at least 2.
     const VENUES = [
       ["Bitget USDT-FUTURES", bitget],
+      ["Kraken Futures PF (USD-margined, hourly funding)", kraken],
       ["Gate.io USDT futures", gate],
       ["MEXC USDT futures", mexc],
       ["Binance USD-M", binance],
