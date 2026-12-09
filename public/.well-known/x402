@@ -1313,6 +1313,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-token-compare",
+      "method": "GET",
+      "description": "Two tokens head to head in ONE paid call: send two token ids and I price both and compute 24h / 7d / 30d change for each, then return the relative verdict: which token outperformed, by how many percentage points, over which window. The fastest way for an agent to answer which of these two is stronger. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-compare-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
