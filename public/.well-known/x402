@@ -864,6 +864,25 @@
      }
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/portfolio-value",
+   "method": "GET",
+   "description": "Per-call cross-chain balance sheet for any wallet: native token plus USDC and USDT balances on Ethereum, Base, Arbitrum, Optimism and Polygon in ONE call, every line valued in USD via DeFiLlama, with one grand total. Use it as the agent net worth check before spending or reporting. Charged when the address resolves on at least one chain. $0.006 USDC on Base. Free preview at /api/x402/portfolio-value-preview.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "6000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ]
   }
  ]
 }
