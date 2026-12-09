@@ -5303,6 +5303,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-mac-info": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "MAC info: normalize any MAC format, vendor OUI + privacy/multicast flags",
+        "description": "Parse and explain a MAC address, fully offline. Normalizes any format (colon, hyphen, dot, bare), checks structure, flags multicast, flags locally-administered (randomized/privacy) addresses, and identifies the vendor from an embedded OUI table of common hardware makers. No lookups sent anywhere. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-mac-info-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "mac",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "MAC address in any common format"
+          }
+        ]
+      }
     }
   }
 }
