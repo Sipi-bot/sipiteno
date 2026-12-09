@@ -3,6 +3,7 @@
 import handler, { TOOLS } from "../api/x402/[tool].mjs";
 import { _setCache as pbSetCache } from "../api/_lib/x402tools/x402-price-bench.mjs";
 import { _setCache as pfSetCache } from "../api/_lib/x402tools/x402-price-forge.mjs";
+import { _setCache as baSetCache } from "../api/_lib/x402tools/x402-bill-audit.mjs";
 import { editDistance, nearestPopular, verdictFor } from "../api/_lib/x402tools/package-guard.mjs";
 import { analyse402, decide, normaliseAccept } from "../api/_lib/x402tools/preflight.mjs";
 import { extractAll } from "../api/_lib/x402tools/store-policy.mjs";
@@ -571,6 +572,7 @@ if (LIVE) {
   r = await call("x402-bill-audit", { endpoint: "https://seller.io/api/tool", expected_price: "0.005" }, { headers: { "payment-signature": sig }, upstream: up });
   ok(r.res.code === 200 && r.res.body.live_price === 0.002 && r.res.body.markup_ratio === 0.4 && r.calls.includes("settle"), "bill-audit paid: live 0.002 vs expected 0.005 -> 0.4x, settled");
   ok(/fair:/.test(r.res.body.verdict), "bill-audit: fair verdict for cheaper live price");
+  baSetCache(null);
   const up2 = (u) => { if (String(u).includes("nohumans")) return new Response(JSON.stringify({ results: [{ endpoint_url: "https://greedy.io/api/x", price_amount: 0.005 }] })); if (String(u).includes("greedy.io")) return new Response(JSON.stringify({ x402Version: 2, accepts: [{ scheme: "exact", maxAmountRequired: "20000" }] }), { status: 402 }); throw new Error("unexpected " + u); };
   r = await call("x402-bill-audit", { endpoint: "https://greedy.io/api/x" }, { headers: { "payment-signature": sig }, upstream: up2 });
   ok(r.res.code === 200 && r.res.body.markup_ratio === 4 && /markup:/.test(r.res.body.verdict), "bill-audit: catalog-only reference -> 4x markup verdict");

@@ -6,6 +6,7 @@
 
 const CATALOG = "https://nohumans.directory/v1/listings?limit=1000";
 let cache = { at: 0, byUrl: null };
+export function _setCache(next) { cache = next ? { at: next.at, byUrl: next.byUrl } : { at: 0, byUrl: null }; }
 
 function num(a) {
   try {
