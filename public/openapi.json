@@ -2947,6 +2947,54 @@
      }
     ]
    }
+  },
+  "/api/x402/portfolio-value": {
+   "get": {
+    "operationId": "api_x402_portfolio_value",
+    "summary": "Sipiteno Portfolio Value",
+    "description": "Per-call cross-chain balance sheet for any wallet: native token plus USDC and USDT balances on Ethereum, Base, Arbitrum, Optimism and Polygon in ONE call, every line valued in USD via DeFiLlama, with one grand total. Use it as the agent net worth check before spending or reporting. Charged when the address resolves on at least one chain. $0.006 USDC on Base. Free preview at /api/x402/portfolio-value-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.006000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "address",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "0x wallet address (same address is checked on all five chains)"
+     }
+    ]
+   }
   }
  }
 }
