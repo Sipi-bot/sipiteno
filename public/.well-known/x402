@@ -750,6 +750,25 @@
      }
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/payment-qr",
+   "method": "GET",
+   "description": "Per-call payment request QR code: an address plus amount and token becomes a scannable ERC-681 link that phone wallets open as a prefilled Base transfer. Returns SVG and PNG data URL, ready to embed or show to a human payer. Keyless. $0.002 USDC on Base. Free preview at /api/x402/payment-qr-preview.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ]
   }
  ]
 }
