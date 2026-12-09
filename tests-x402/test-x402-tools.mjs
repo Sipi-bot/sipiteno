@@ -635,5 +635,19 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.matched === 0 && /market gap/.test(r.res.body.verdict), "tool-finder: no matches -> market gap verdict, settled");
 }
 
+// ---------- x402-niche-scanner ----------
+{
+  let r = await call("x402-niche-scanner", { keywords: "a,b,a, ,, x1234567890123456789012345678901234567890" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 200 || r.res.code === 400, "niche-scanner accepts or rejects gracefully");
+  const up = (u) => {
+    if (String(u).includes("q=sms")) return new Response(JSON.stringify({ results: [] }));
+    if (String(u).includes("q=calendar")) return new Response(JSON.stringify({ results: [{ endpoint_url: "https://a.com/x", price_amount: 0.002 }] }));
+    return new Response(JSON.stringify({ results: [] }));
+  };
+  r = await call("x402-niche-scanner", { keywords: "sms,calendar" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.gaps === 1 && r.res.body.gap_keywords[0] === "sms" && r.calls.includes("settle"), "niche-scanner paid: sms = gap, calendar = thin, settled");
+  ok(/market gaps: sms/.test(r.res.body.verdict) && /thin \(1-2 tools\): calendar/.test(r.res.body.verdict), "niche-scanner: verdict names gap and thin niches");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
