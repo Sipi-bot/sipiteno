@@ -789,5 +789,17 @@ if (LIVE) {
   ok(/down: 3\/3 probes failed/.test(r.res.body.verdict), "sla-probe: down verdict when all probes fail");
 }
 
+// ---------- x402-manifest-diff ----------
+{
+  let r = await call("x402-manifest-diff", { a: "a.com" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "manifest-diff missing b -> 400 before verify");
+  const man = (urls) => (u) => { if (u.includes("/.well-known/x402")) return new Response(JSON.stringify({ resources: urls.map((x) => ({ url: x[0], accepts: [{ amount: x[1] }] })) }), { status: 200 }); throw new TypeError("miss"); };
+  r = await call("x402-manifest-diff", { a: "a.com", b: "b.com" }, { headers: { "payment-signature": sig }, upstream: (u) => { const urls = u.includes("a.com") ? [["https://x.com/1", "2000"], ["https://x.com/2", "5000"]] : [["https://x.com/1", "2000"], ["https://x.com/3", "7000"]]; return man(urls)(u); } });
+  ok(r.res.code === 200 && r.res.body.added_in_b.length === 1 && r.res.body.removed_in_b.length === 1 && r.res.body.price_changes.length === 0 && r.calls.includes("settle"), "manifest-diff paid: 1 added, 1 removed, settled");
+  ok(/minor drift: 1 added, 1 removed/.test(r.res.body.verdict), "manifest-diff: minor-drift verdict for 2 changes");
+  r = await call("x402-manifest-diff", { a: "a.com", b: "b.com" }, { headers: { "payment-signature": sig }, upstream: (u) => man([["https://x.com/1", "2000"]])(u) });
+  ok(/identical: 1 resources on both sides/.test(r.res.body.verdict), "manifest-diff: identical verdict");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

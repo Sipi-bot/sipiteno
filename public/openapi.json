@@ -4011,6 +4011,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-manifest-diff": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Diff two x402 manifests: added, removed, price changes",
+        "description": "Did your x402 catalog drift? Send two domains (or staging vs prod) and I fetch both /.well-known/x402 manifests free, then report: resources only in A, only in B, price changes on shared ones, and counts per side with a plain verdict: identical, minor drift, or diverged. Charged when the diff resolves. $0.003 USDC on Base. Preview at /api/x402/x402-manifest-diff-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "First domain or manifest URL"
+          },
+          {
+            "name": "b",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Second domain or manifest URL"
+          }
+        ]
+      }
     }
   }
 }
