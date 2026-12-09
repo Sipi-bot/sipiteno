@@ -1257,6 +1257,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-settle-verify",
+      "method": "GET",
+      "description": "Did that x402 payment settle exactly as promised? Send a Base tx hash plus the payTo address and minimum amount you expected, and I decode the on-chain USDC Transfer and answer: settled-exactly, underpaid, overpaid, wrong-recipient, or not-found/pending/reverted. Refund-dispute evidence in one call. Charged when the verdict resolves. $0.003 USDC on Base. Preview at /api/x402/x402-settle-verify-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "3000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

@@ -4430,6 +4430,72 @@
         },
         "parameters": []
       }
+    },
+    "/api/x402/x402-settle-verify": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Verify a settlement against expected payTo and minimum amount",
+        "description": "Did that x402 payment settle exactly as promised? Send a Base tx hash plus the payTo address and minimum amount you expected, and I decode the on-chain USDC Transfer and answer: settled-exactly, underpaid, overpaid, wrong-recipient, or not-found/pending/reverted. Refund-dispute evidence in one call. Charged when the verdict resolves. $0.003 USDC on Base. Preview at /api/x402/x402-settle-verify-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "tx",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Base transaction hash of the settlement"
+          },
+          {
+            "name": "payto",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Address you expected to receive the payment"
+          },
+          {
+            "name": "min_amount",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Minimum expected amount in USDC"
+          }
+        ]
+      }
     }
   }
 }
