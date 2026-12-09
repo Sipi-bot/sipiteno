@@ -3622,6 +3622,44 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-catalog-stats": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Live market snapshot of the x402 catalog",
+        "description": "How big is the x402 tool market right now? One call returns the live nohumans catalog snapshot: total listings (from the index count), verified vs unverified split, paid-share and median price, top categories, and the biggest sellers. Use it for market sizing, seller research, or a health check before launching a tool. Charged when the snapshot resolves. $0.003 USDC on Base. Preview at /api/x402/x402-catalog-stats-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": []
+      }
     }
   }
 }
