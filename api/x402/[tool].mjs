@@ -23,6 +23,7 @@ import { webSearchTool } from "../_lib/x402tools/web-search.mjs";
 import { weatherTool } from "../_lib/x402tools/weather.mjs";
 import { rtlFixTool } from "../_lib/x402tools/rtl-fix.mjs";
 import { ukOfficersPscTool } from "../_lib/x402tools/uk-officers-psc.mjs";
+import { emailSendTool } from "../_lib/x402tools/email-send.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -49,6 +50,7 @@ export const TOOLS = {
   weather: weatherTool,
   "rtl-fix": rtlFixTool,
   "uk-officers-psc": ukOfficersPscTool,
+  "email-send": emailSendTool,
 };
 
 export default async function handler(req, res, deps = {}) {

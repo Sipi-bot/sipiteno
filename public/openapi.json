@@ -1521,6 +1521,81 @@
      }
     ]
    }
+  },
+  "/api/x402/email-send": {
+   "get": {
+    "operationId": "api_x402_email_send",
+    "summary": "Sipiteno Email Send",
+    "description": "Send one transactional e-mail (confirmation, notification, report, reply) from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. Daily limit per payer wallet, spam screening, audit copy to the sender. $0.01 USDC on Base. Free preview at /api/x402/email-send-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.010000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "One recipient e-mail address"
+     },
+     {
+      "name": "subject",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Subject line, 1-200 chars"
+     },
+     {
+      "name": "text",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Plain text body, 1-10000 chars, URL-encoded"
+     },
+     {
+      "name": "reply_to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Optional Reply-To e-mail address"
+     }
+    ]
+   }
   }
  }
 }
