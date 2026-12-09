@@ -21,7 +21,7 @@ export const weatherForecastTool = {
   exampleQuery: { city: "Lisbon" },
   outputSchema: {
     type: "object",
-    properties: { city: { type: "string" }, days: { type: "array" }, notable: { type: "string" } },
+    properties: { city: { type: "string" }, days: { type: "array" }, notable: { type: ["string", "array", "null"] } },
     required: ["days"],
   },
   outputExample: {
