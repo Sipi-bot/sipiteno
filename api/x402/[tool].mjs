@@ -26,6 +26,7 @@ import { ukOfficersPscTool } from "../_lib/x402tools/uk-officers-psc.mjs";
 import { emailSendTool } from "../_lib/x402tools/email-send.mjs";
 import { grantsSearchTool } from "../_lib/x402tools/grants-search.mjs";
 import { cryptoPriceTool } from "../_lib/x402tools/crypto-price.mjs";
+import { weatherForecastTool } from "../_lib/x402tools/weather-forecast.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -55,6 +56,7 @@ export const TOOLS = {
   "email-send": emailSendTool,
   "grants-search": grantsSearchTool,
   "crypto-price": cryptoPriceTool,
+  "weather-forecast": weatherForecastTool,
 };
 
 export default async function handler(req, res, deps = {}) {
