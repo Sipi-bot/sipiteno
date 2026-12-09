@@ -1091,5 +1091,16 @@ if (LIVE) {
   ok(parse.res.body.total_seconds === 3900 && parse.res.body.iso === "PT1H5M", "duration: parse mode human string to seconds");
 }
 
+// ---------- x402-mac-info ----------
+{
+  let r = await call("x402-mac-info", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "mac missing value -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-mac-info", { mac: "b8-27-eb-12-34-56" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.valid === true && r.res.body.vendor === "Raspberry Pi" && r.res.body.normalized.dot === "b827.eb12.3456" && r.calls.includes("settle"), "mac paid: normalizes and maps OUI vendor");
+  const rand = await call("x402-mac-info", { mac: "A6:52:DE:11:22:33" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(rand.res.body.flags.likely_randomized === true && rand.res.body.vendor === null && rand.res.body.warnings.length >= 1, "mac: randomized MAC flagged, vendor suppressed");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
