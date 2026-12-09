@@ -1,0 +1,80 @@
+// Polymarket Odds: per-call prediction-market odds from Polymarket, keyless Gamma API.
+// Charged only when at least one active market resolved for the query.
+
+const UA = { "User-Agent": "sipiteno-x402/2.2", Accept: "application/json" };
+
+function parseMarket(m) {
+  let outcomes = [];
+  let prices = [];
+  try { outcomes = typeof m.outcomes === "string" ? JSON.parse(m.outcomes) : m.outcomes || []; } catch { outcomes = []; }
+  try { prices = typeof m.outcomePrices === "string" ? JSON.parse(m.outcomePrices) : m.outcomePrices || []; } catch { prices = []; }
+  return {
+    question: m.question || null,
+    outcomes: outcomes.slice(0, 6),
+    prices: prices.slice(0, 6).map((p) => (typeof p === "string" ? parseFloat(p) : p)).map((p) => (isFinite(p) ? Math.round(p * 10000) / 10000 : null)),
+    yes_price: isFinite(parseFloat(prices[0])) ? Math.round(parseFloat(prices[0]) * 10000) / 10000 : null,
+    volume: typeof m.volume === "string" ? parseFloat(m.volume) : m.volume ?? null,
+    end_date: m.endDate || null,
+    active: m.active === true && m.closed === false,
+  };
+}
+
+export const polymarketOddsTool = {
+  slug: "polymarket-odds",
+  path: "/api/x402/polymarket-odds",
+  priceAtomic: 3000,
+  priceLabel: "0.003",
+  serviceName: "Sipiteno Polymarket Odds",
+  tags: ["polymarket", "prediction-market", "odds", "crypto", "trading", "agents", "betting"],
+  description:
+    "Per-call prediction-market odds from Polymarket for one search term: matching active markets with their outcomes and current prices (Yes/No implied probabilities), volumes and end dates, straight from the keyless Gamma API. Charged only when at least one active market resolves. $0.003 USDC on Base.",
+  params: {
+    q: { description: "Search term, e.g. bitcoin, fed rates, ethereum" },
+  },
+  required: ["q"],
+  exampleQuery: { q: "bitcoin" },
+  outputSchema: {
+    type: "object",
+    properties: { query: { type: "string" }, markets: { type: "array" } },
+    required: ["markets"],
+  },
+  outputExample: {
+    query: "bitcoin",
+    count: 2,
+    markets: [{ question: "Will the price of Bitcoin be above $150,000 on February 23?", outcomes: ["Yes", "No"], prices: [0.42, 0.58], yes_price: 0.42, volume: 1234567.5, end_date: "2027-02-23T12:00:00Z", active: true }],
+    source: "Polymarket Gamma public API",
+  },
+  validate(q) {
+    const term = String(q.q ?? "").trim();
+    if (!term || term.length > 120) return { ok: false, error: "invalid_query", hint: "search term like bitcoin or fed rates" };
+    return { ok: true, value: { q: term } };
+  },
+  async run({ q }, { fetch: fetchImpl }) {
+    const res = await fetchImpl(`https://gamma-api.polymarket.com/public-search?q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(15000), headers: UA });
+    if (!res.ok) throw new Error(`gamma_${res.status}`);
+    const d = await res.json();
+    const events = d?.events || [];
+    const markets = [];
+    for (const ev of events) {
+      for (const m of ev.markets || []) {
+        const p = parseMarket(m);
+        if (p.active) markets.push({ event: ev.title || null, ...p });
+        if (markets.length >= 10) break;
+      }
+      if (markets.length >= 10) break;
+    }
+    if (markets.length === 0) {
+      return { ok: false, status: 404, error: "no_active_markets", note: "no payment was taken", hint: "try a broader term" };
+    }
+    return {
+      ok: true,
+      result: {
+        query: q,
+        count: markets.length,
+        markets,
+        source: "Polymarket Gamma public API",
+        note: "prices are implied probabilities in [0,1]; yes_price is the first outcome. Charged only when at least one active market resolved.",
+      },
+    };
+  },
+};
