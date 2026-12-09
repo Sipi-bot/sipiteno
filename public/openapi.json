@@ -5351,6 +5351,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-jwt-decode": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "JWT decode: header/payload, exp times and flags, claim picker (unverified)",
+        "description": "Decode a JWT and tell an agent what matters: header, payload, iat/nbf/exp as real dates with time remaining, expired / not-yet-valid / short-lived flags, optional claim picker via claim=name. Signature is NOT verified (offline, no key); labeled unverified, for debugging not auth. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-jwt-decode-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "jwt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JWT token"
+          },
+          {
+            "name": "claim",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional claim to return"
+          }
+        ]
+      }
     }
   }
 }

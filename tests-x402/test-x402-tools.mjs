@@ -1102,5 +1102,18 @@ if (LIVE) {
   ok(rand.res.body.flags.likely_randomized === true && rand.res.body.vendor === null && rand.res.body.warnings.length >= 1, "mac: randomized MAC flagged, vendor suppressed");
 }
 
+// ---------- x402-jwt-decode ----------
+{
+  let r = await call("x402-jwt-decode", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "jwt missing token -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const J = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1LTEiLCJleHAiOjk5OTk5OTk5OTl9.sig";
+  r = await call("x402-jwt-decode", { jwt: J }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.header.alg === "HS256" && r.res.body.payload.sub === "u-1" && r.res.body.signature_verified === false && r.calls.includes("settle"), "jwt paid: decodes header + payload");
+  const old = "eyJhbGciOiJIUzI1NiJ9." + Buffer.from(JSON.stringify({ sub: "u-1", exp: 1000000000 })).toString("base64url") + ".sig";
+  const ex = await call("x402-jwt-decode", { jwt: old, claim: "sub" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(ex.res.body.flags.expired === true && ex.res.body.value === "u-1" && ex.res.body.warnings.some((w) => w.includes("EXPIRED")), "jwt: expired token flagged, claim picker works");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

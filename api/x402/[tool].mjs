@@ -89,6 +89,7 @@ import { mdTableTool } from "../_lib/x402tools/x402-md-table.mjs";
 import { htmlEscapeTool } from "../_lib/x402tools/x402-html-escape.mjs";
 import { durationTool } from "../_lib/x402tools/x402-duration-format.mjs";
 import { macInfoTool } from "../_lib/x402tools/x402-mac-info.mjs";
+import { jwtDecodeTool } from "../_lib/x402tools/x402-jwt-decode.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -181,6 +182,7 @@ export const TOOLS = {
   "x402-html-escape": htmlEscapeTool,
   "x402-duration-format": durationTool,
   "x402-mac-info": macInfoTool,
+  "x402-jwt-decode": jwtDecodeTool,
 };
 
 export default async function handler(req, res, deps = {}) {
