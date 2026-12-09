@@ -183,7 +183,7 @@ export const tomlJsonTool = {
   serviceName: "Sipiteno x402 TOML JSON",
   tags: ["config", "toml", "json", "dev"],
   description:
-    "TOML to JSON and JSON to TOML, offline. mode=toml (default) parses a TOML document (pyproject.toml, Cargo.toml, wrangler.toml) into JSON: tables, dotted keys, arrays of tables, inline tables, basic and literal strings, ints, floats, booleans; dates come back as strings. mode=json converts a JSON object to clean TOML with escaped strings and valid nesting. Fixing config by hand is how agents break builds. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-toml-json-preview.",
+    "TOML to JSON and JSON to TOML, offline. mode=toml (default) parses a TOML document (pyproject.toml, Cargo.toml, wrangler.toml) into JSON: tables, dotted keys, arrays of tables, inline tables, strings, ints, floats, booleans; dates as strings. mode=json converts a JSON object to clean TOML with escaped strings. Hand-editing config is how agents break builds. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-toml-json-preview.",
   params: {
     mode: { description: "toml (default) or json", example: "toml" },
     input: { description: "The TOML document or JSON object", example: "[tool]\nname = \"demo\"" },
