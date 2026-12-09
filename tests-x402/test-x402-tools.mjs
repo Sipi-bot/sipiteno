@@ -599,5 +599,23 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.listings === 0 && /absent/.test(r.res.body.verdict), "seller-score: unknown seller -> absent verdict, settled");
 }
 
+// ---------- x402-seller-health ----------
+{
+  let r = await call("x402-seller-health", { domain: "bad" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "seller-health invalid domain -> 400 before verify");
+  const manifest = { resources: [
+    { url: "https://healthy.io/api/a" }, { url: "https://healthy.io/api/b" }, { url: "https://healthy.io/api/free" },
+  ] };
+  const up = (u) => {
+    if (String(u).includes("well-known")) return new Response(JSON.stringify(manifest));
+    if (String(u).endsWith("/api/a")) return new Response(JSON.stringify({ accepts: [{ scheme: "exact", amount: "3000" }] }), { status: 402 });
+    if (String(u).endsWith("/api/b")) return new Response(JSON.stringify({ accepts: [{ scheme: "exact", maxAmountRequired: "0.004" }] }), { status: 402 });
+    return new Response("ok", { status: 200 });
+  };
+  r = await call("x402-seller-health", { domain: "healthy.io" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.declared === 3 && r.res.body.healthy === 2 && r.res.body.broken === 1 && r.calls.includes("settle"), "seller-health paid: 3 declared, 2 healthy, 1 not-paid, settled");
+  ok(/fleet healthy/.test(r.res.body.verdict) === false && /not paid/.test(r.res.body.verdict), "seller-health: verdict names the not-paid endpoint");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

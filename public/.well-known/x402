@@ -977,6 +977,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-health",
+      "method": "GET",
+      "description": "Is my x402 seller setup actually working? Send any domain and I read its /.well-known/x402 manifest, live-probe every unique paid endpoint it declares (free 402 challenges only), and report: total declared, healthy challenges, unparsable 402s, not-paid endpoints, unreachable ones, and a fix list with exact URLs. Charged when the audit completes. $0.01 USDC on Base. Free preview at /api/x402/x402-seller-health-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
