@@ -1785,6 +1785,54 @@
      }
     ]
    }
+  },
+  "/api/x402/funding-rates": {
+   "get": {
+    "operationId": "api_x402_funding_rates",
+    "summary": "Sipiteno Funding Rates",
+    "description": "Per-call perpetual futures funding rates across venues: Binance USD-M and Bybit linear side by side for one USDT pair, with mark prices, next funding times and the cross-venue funding spread (the arb signal). Keyless public APIs, charged only when the pair resolves on both venues. $0.003 USDC on Base. Free preview at /api/x402/funding-rates-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.003000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "symbol",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Coin symbol (e.g. ETH) or full USDT pair (e.g. ETHUSDT)"
+     }
+    ]
+   }
   }
  }
 }
