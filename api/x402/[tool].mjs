@@ -67,6 +67,7 @@ import { facilitatorCheckTool } from "../_lib/x402tools/x402-facilitator-check.m
 import { slaProbeTool } from "../_lib/x402tools/x402-sla-probe.mjs";
 import { manifestDiffTool } from "../_lib/x402tools/x402-manifest-diff.mjs";
 import { compatCheckTool } from "../_lib/x402tools/x402-compat-check.mjs";
+import { txAuditTool } from "../_lib/x402tools/x402-tx-audit.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -137,6 +138,7 @@ export const TOOLS = {
   "x402-sla-probe": slaProbeTool,
   "x402-manifest-diff": manifestDiffTool,
   "x402-compat-check": compatCheckTool,
+  "x402-tx-audit": txAuditTool,
 };
 
 export default async function handler(req, res, deps = {}) {
