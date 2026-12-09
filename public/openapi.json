@@ -5075,6 +5075,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-pay-decode": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Pay decode: turn an X-PAYMENT-REQUIRED 402 blob into plain-English payment terms",
+        "description": "What is this 402 response actually asking you to pay? Send the X-PAYMENT-REQUIRED value (base64 JSON) or the raw accepts JSON, and I return a plain-English breakdown: scheme, network (chain id to name), asset (contract to token name), payTo address, amount in USDC, and the protected resource - plus sanity checks for missing fields or odd amounts. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-pay-decode-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "b64",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "X-PAYMENT-REQUIRED value or raw accepts JSON"
+          }
+        ]
+      }
     }
   }
 }
