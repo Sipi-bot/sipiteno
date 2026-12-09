@@ -1212,5 +1212,18 @@ if (LIVE) {
   ok(sp.res.body.count === 2 && sp.res.body.sentence === "2 files: a and b", "list: dedupe+sort+plural count sentence");
 }
 
+// ---------- x402-text-wrap ----------
+{
+  let r = await call("x402-text-wrap", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "wrap missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-text-wrap", { text: "one two three four five six", width: "12" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.max_line <= 12, "wrap paid: lines inside width");
+  const tr = await call("x402-text-wrap", { text: "The quick brown fox", mode: "truncate", width: "14" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(tr.res.body.result === "The quick...", "wrap: word-boundary ellipsis");
+  const uw = await call("x402-text-wrap", { text: "a b\nc d\n\ne f", mode: "unwrap" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(uw.res.body.result === "a b c d\n\ne f", "wrap: unwrap keeps paragraph break");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

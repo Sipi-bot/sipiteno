@@ -5918,6 +5918,81 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-text-wrap": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Text wrap: hard-wrap, reflow and truncate text at a column width",
+        "description": "Hard-wrap, reflow and truncate text at a column width. mode=wrap (default) wraps at width=72 on word boundaries with an optional indent on continuation lines; long words split at the column. mode=unwrap joins hard-wrapped paragraphs back into single lines. mode=truncate clips at width with an ellipsis on a word boundary, or hard-cut with ellipsize=false. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-text-wrap-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The text to transform"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "wrap (default) | unwrap | truncate"
+          },
+          {
+            "name": "width",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Column width, default 72"
+          },
+          {
+            "name": "indent",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Spaces on continuation lines, default 0"
+          }
+        ]
+      }
     }
   }
 }
