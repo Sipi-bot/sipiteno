@@ -3735,6 +3735,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-latency-probe": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Benchmark a paid x402 endpoint latency before committing",
+        "description": "Is this paid API fast enough for my agent before I commit budget? Send any x402 endpoint URL and I probe its 402 challenge 3 times: median and first-byte latency in ms, challenge payload size, status stability, and a plain verdict: fast / slow / flaky. No payment reaches the target - free challenge probes only. Charged when the benchmark resolves. $0.003 USDC on Base. Preview at /api/x402/x402-latency-probe-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "endpoint",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The paid endpoint URL to benchmark"
+          }
+        ]
+      }
     }
   }
 }
