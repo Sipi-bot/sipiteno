@@ -2119,6 +2119,54 @@
      }
     ]
    }
+  },
+  "/api/x402/ens-lookup": {
+   "get": {
+    "operationId": "api_x402_ens_lookup",
+    "summary": "Sipiteno ENS Lookup",
+    "description": "Per-call ENS resolution straight from the Ethereum name registry: .eth name to address, address to primary .eth name, plus profile text records (twitter, url, email). Keyless, on-chain source of truth. Charged only when the record resolves. $0.003 USDC on Base. Free preview at /api/x402/ens-lookup-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.003000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "name",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "A .eth name to resolve (e.g. vitalik.eth), or a 0x address for reverse lookup"
+     }
+    ]
+   }
   }
  }
 }
