@@ -617,5 +617,23 @@ if (LIVE) {
   ok(/fleet healthy/.test(r.res.body.verdict) === false && /not paid/.test(r.res.body.verdict), "seller-health: verdict names the not-paid endpoint");
 }
 
+// ---------- x402-tool-finder ----------
+{
+  let r = await call("x402-tool-finder", { q: "x" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "tool-finder short query -> 400 before verify");
+  const cat = { results: [
+    { name: "Weather A", endpoint_url: "https://a.com/x", price_amount: 0.003, category: "data", status: "unverified" },
+    { name: "Weather B", endpoint_url: "https://b.com/x", price_amount: 0.001, category: "data", status: "verified" },
+    { name: "Weather Free", endpoint_url: "https://c.com/x", price_amount: 0, category: "data", status: "verified" },
+  ] };
+  const up = (u) => { if (String(u).includes("nohumans")) return new Response(JSON.stringify(cat)); throw new Error("unexpected " + u); };
+  r = await call("x402-tool-finder", { q: "weather" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.matched === 2 && r.res.body.cheapest === 0.001 && r.res.body.results[0].name === "Weather B" && r.calls.includes("settle"), "tool-finder paid: 2 paid matches sorted cheapest-first, settled");
+  ok(/2 paid matches/.test(r.res.body.verdict) && /median 0.003/.test(r.res.body.verdict), "tool-finder: verdict has match count and median");
+  const up0 = (u) => { if (String(u).includes("nohumans")) return new Response(JSON.stringify({ results: [] })); throw new Error("unexpected " + u); };
+  r = await call("x402-tool-finder", { q: "unicorn" }, { headers: { "payment-signature": sig }, upstream: up0 });
+  ok(r.res.code === 200 && r.res.body.matched === 0 && /market gap/.test(r.res.body.verdict), "tool-finder: no matches -> market gap verdict, settled");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

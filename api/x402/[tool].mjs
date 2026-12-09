@@ -54,6 +54,7 @@ import { priceForgeTool } from "../_lib/x402tools/x402-price-forge.mjs";
 import { billAuditTool } from "../_lib/x402tools/x402-bill-audit.mjs";
 import { sellerScoreTool } from "../_lib/x402tools/x402-seller-score.mjs";
 import { sellerHealthTool } from "../_lib/x402tools/x402-seller-health.mjs";
+import { toolFinderTool } from "../_lib/x402tools/x402-tool-finder.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -111,6 +112,7 @@ export const TOOLS = {
   "x402-bill-audit": billAuditTool,
   "x402-seller-score": sellerScoreTool,
   "x402-seller-health": sellerHealthTool,
+  "x402-tool-finder": toolFinderTool,
 };
 
 export default async function handler(req, res, deps = {}) {
