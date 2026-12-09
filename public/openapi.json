@@ -3831,6 +3831,81 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-manifest-forge": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Generate a compliant x402 v2 manifest entry for a paid tool",
+        "description": "Selling a paid API and stuck on the /.well-known/x402 manifest? Send your tool name, endpoint URL, price in USDC and description, and get back a ready-to-paste x402 v2 resource JSON: exact scheme on Base USDC, sanity-checked description length (500-char limit), price multiplied to atomic units, plus Bazaar metadata hints that directories parse. Charged when the manifest resolves. $0.003 USDC on Base. Preview at /api/x402/x402-manifest-forge-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Tool name"
+          },
+          {
+            "name": "endpoint",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Paid endpoint URL"
+          },
+          {
+            "name": "price",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Price per call in USDC"
+          },
+          {
+            "name": "description",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Tool description (max 500 chars)"
+          }
+        ]
+      }
     }
   }
 }
