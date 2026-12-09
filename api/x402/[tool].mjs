@@ -34,6 +34,7 @@ import { gasFeesTool } from "../_lib/x402tools/gas-fees.mjs";
 import { trendingCoinsTool } from "../_lib/x402tools/trending-coins.mjs";
 import { cryptoNewsTool } from "../_lib/x402tools/crypto-news.mjs";
 import { swapQuoteTool } from "../_lib/x402tools/swap-quote.mjs";
+import { ensLookupTool } from "../_lib/x402tools/ens-lookup.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -71,6 +72,7 @@ export const TOOLS = {
   "trending-coins": trendingCoinsTool,
   "crypto-news": cryptoNewsTool,
   "swap-quote": swapQuoteTool,
+  "ens-lookup": ensLookupTool,
 };
 
 export default async function handler(req, res, deps = {}) {
