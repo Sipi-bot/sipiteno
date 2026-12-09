@@ -3517,6 +3517,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-buy-advisor": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Advise which paid x402 tool to buy for task keywords",
+        "description": "Which paid x402 tool should my agent actually buy? Send task keywords and I search the live nohumans catalog, take the 3 cheapest paid matches, score each seller's footprint (listings, probe-verified count, established/active/new verdict), and return a ready pick with evidence: endpoint, price, seller trust, plus why. Charged when the advisory resolves. $0.005 USDC on Base. Preview at /api/x402/x402-buy-advisor-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Task keywords, e.g. weather, wallet balance"
+          }
+        ]
+      }
     }
   }
 }
