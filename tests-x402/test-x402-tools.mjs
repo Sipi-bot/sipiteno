@@ -775,5 +775,19 @@ if (LIVE) {
   ok(/down: verify unreachable/.test(r.res.body.verdict), "facilitator-check: down verdict on unreachable");
 }
 
+// ---------- x402-sla-probe ----------
+{
+  let r = await call("x402-sla-probe", { endpoint: "not a url" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "sla-probe bad endpoint -> 400 before verify");
+  let i = 0;
+  const up = (u) => new Response(JSON.stringify({ accepts: [{ amount: "3000" }] }), { status: 402 });
+  r = await call("x402-sla-probe", { endpoint: "https://a.com/x", probes: "3" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.probes_requested === 3 && r.res.body.probes_ok === 3 && r.res.body.challenge_price === 0.003 && r.calls.includes("settle"), "sla-probe paid: 3 probes, price from amount field, settled");
+  ok(r.res.body.p50_ms != null && r.res.body.p95_ms >= r.res.body.p50_ms && /stable: 3\/3 probes/.test(r.res.body.verdict), "sla-probe: p50<=p95, stable verdict for tight fast probes");
+  const down = (u) => { throw new TypeError("fetch failed"); };
+  r = await call("x402-sla-probe", { endpoint: "https://dead.io/x" }, { headers: { "payment-signature": sig }, upstream: down });
+  ok(/down: 3\/3 probes failed/.test(r.res.body.verdict), "sla-probe: down verdict when all probes fail");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
