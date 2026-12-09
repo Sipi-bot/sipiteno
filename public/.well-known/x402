@@ -1551,6 +1551,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-date-math",
+      "method": "GET",
+      "description": "Calendar arithmetic in one call: add=+30d | +3m | +1y shifts a date (month-end clamped, Jan 31 + 1m = Feb 28/29); between=A|B counts calendar and business days (weekends skipped); meta on any date returns ISO week, quarter, weekday and days-in-month. Parses ISO, 12/09/2026, 09.12.2026, December 9 2026. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-date-math-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

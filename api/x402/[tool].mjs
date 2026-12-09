@@ -94,6 +94,7 @@ import { filenameCleanTool } from "../_lib/x402tools/x402-filename-clean.mjs";
 import { percentTool } from "../_lib/x402tools/x402-percent.mjs";
 import { geoDistanceTool } from "../_lib/x402tools/x402-geo-distance.mjs";
 import { grammarCountTool } from "../_lib/x402tools/x402-grammar-count.mjs";
+import { dateMathTool } from "../_lib/x402tools/x402-date-math.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -191,6 +192,7 @@ export const TOOLS = {
   "x402-percent": percentTool,
   "x402-geo-distance": geoDistanceTool,
   "x402-grammar-count": grammarCountTool,
+  "x402-date-math": dateMathTool,
 };
 
 export default async function handler(req, res, deps = {}) {

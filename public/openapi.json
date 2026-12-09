@@ -5663,6 +5663,81 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-date-math": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Date math: date shifts with month-end clamp, business days between, ISO week and quarter",
+        "description": "Calendar arithmetic in one call: add=+30d | +3m | +1y shifts a date (month-end clamped, Jan 31 + 1m = Feb 28/29); between=A|B counts calendar and business days (weekends skipped); meta on any date returns ISO week, quarter, weekday and days-in-month. Parses ISO, 12/09/2026, 09.12.2026, December 9 2026. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-date-math-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Date to shift or inspect"
+          },
+          {
+            "name": "add",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Shift like +30d | +3m | +1y"
+          },
+          {
+            "name": "between",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Second date for days between"
+          },
+          {
+            "name": "meta",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "true adds ISO week, quarter, weekday"
+          }
+        ]
+      }
     }
   }
 }
