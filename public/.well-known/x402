@@ -446,6 +446,25 @@
      }
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/grants-search",
+   "method": "GET",
+   "description": "Search US federal grants and cooperative-agreement awards by keyword: who received the money, how much, from which agency, when. Official USAspending.gov data for grant-writing research, benchmark amounts and finding funders already paying for a topic. $0.005 USDC on Base. Free preview at /api/x402/grants-search-preview.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "5000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ]
   }
  ]
 }

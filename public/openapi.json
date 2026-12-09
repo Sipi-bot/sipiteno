@@ -1596,6 +1596,81 @@
      }
     ]
    }
+  },
+  "/api/x402/grants-search": {
+   "get": {
+    "operationId": "api_x402_grants_search",
+    "summary": "Sipiteno Grants Search",
+    "description": "Search US federal grants and cooperative-agreement awards by keyword: who received the money, how much, from which agency, when. Official USAspending.gov data for grant-writing research, benchmark amounts and finding funders already paying for a topic. $0.005 USDC on Base. Free preview at /api/x402/grants-search-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Keyword, e.g. 'youth literacy', 'renewable energy', 'small business'"
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer"
+      },
+      "description": "1-10 awards, default 5"
+     },
+     {
+      "name": "from",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Optional YYYY-MM-DD start of award period (default: 2 years ago)"
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Optional YYYY-MM-DD end (default: today)"
+     }
+    ]
+   }
   }
  }
 }
