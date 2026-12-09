@@ -4544,6 +4544,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-bulk-probe": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Bulk probe: health-check up to 20 x402 endpoints in one call",
+        "description": "Check up to 20 x402 endpoints in ONE paid call: I live-probe each URL (free 402 challenges only, never paying) and return per endpoint: reachable, healthy challenge, price in USDC, scheme, network, payTo, plus a batch summary: how many are healthy, broken, unreachable, and not-paid. The health check for a whole shortlist of tools before an agent buys. Charged when the batch resolves. $0.01 USDC on Base. Preview at /api/x402/x402-bulk-probe-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "urls",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated endpoint URLs, max 20"
+          }
+        ]
+      }
     }
   }
 }

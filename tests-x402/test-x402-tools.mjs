@@ -928,5 +928,22 @@ if (LIVE) {
   ok(/not an x402 seller|no usable/.test(r.res.body.verdict), "seller-dashboard: no-manifest verdict, no crash");
 }
 
+// ---------- x402-bulk-probe ----------
+{
+  let r = await call("x402-bulk-probe", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "bulk-probe missing urls -> 400 before verify");
+  r = await call("x402-bulk-probe", { urls: ",".repeat(21) }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "bulk-probe >20 urls -> 400 before verify");
+  const chal = (amount) => new Response(JSON.stringify({ x402Version: 2, accepts: [{ scheme: "exact", network: "eip155:8453", maxAmountRequired: amount, payTo: "0x" + "1".repeat(40) }] }), { status: 402 });
+  r = await call("x402-bulk-probe", { urls: "https://a.com/x,https://b.com/y,https://c.com/z" }, { headers: { "payment-signature": sig }, upstream: (u) => {
+    if (u.includes("a.com")) return chal("5000");
+    if (u.includes("b.com")) return chal("3000");
+    if (u.includes("c.com")) return new Response("{}", { status: 200 });
+    return new Response("{}", { status: 500 });
+  } });
+  ok(r.res.code === 200 && r.res.body.probed === 3 && r.res.body.healthy === 2 && r.res.body.not_paid === 1 && r.calls.includes("settle"), "bulk-probe paid: 3 probed, 2 healthy, 1 not_paid");
+  ok(/2 of 3 endpoints healthy; cheapest 0.003, priciest 0.005/.test(r.res.body.verdict), "bulk-probe: batch verdict with price range");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
