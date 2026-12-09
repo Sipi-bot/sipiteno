@@ -3906,6 +3906,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-facilitator-check": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Health-check an x402 facilitator verify endpoint",
+        "description": "Is your x402 facilitator actually working before your buyers hit it? Send a facilitator base URL (or cdp / payai) and I probe its verify endpoint free (no real payment payloads): reachability, response latency, whether it answers with structured JSON, and a plain verdict: healthy / degraded / down. Charged when the check resolves. $0.003 USDC on Base. Preview at /api/x402/x402-facilitator-check-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "facilitator",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Base URL or known name: cdp, payai"
+          }
+        ]
+      }
     }
   }
 }

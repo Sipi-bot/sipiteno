@@ -760,5 +760,20 @@ if (LIVE) {
   ok(/under 60 chars/.test(r.res.body.warnings.join(" ")) && /under \$0.001/.test(r.res.body.warnings.join(" ")), "manifest-forge: low-price and short-description warnings");
 }
 
+// ---------- x402-facilitator-check ----------
+{
+  let r = await call("x402-facilitator-check", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "facilitator-check missing facilitator -> 400 before verify");
+  const up = (u) => new Response(JSON.stringify({ invalid: true }), { status: 400 });
+  r = await call("x402-facilitator-check", { facilitator: "https://fac1.io" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.reachable === true && r.res.body.verify_status === 400 && r.res.body.structured_json === true && r.calls.includes("settle"), "facilitator-check paid: custom URL probed (400 + JSON), settled");
+  r = await call("x402-facilitator-check", { facilitator: "payai" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.facilitator === "https://facilitator.payai.network" && r.res.body.structured_json === true, "facilitator-check: payai name mapped to known base URL");
+  ok(/healthy: verify answered/.test(r.res.body.verdict), "facilitator-check: healthy verdict");
+  const dead = (u) => { throw new TypeError("fetch failed"); };
+  r = await call("x402-facilitator-check", { facilitator: "https://down.io" }, { headers: { "payment-signature": sig }, upstream: dead });
+  ok(/down: verify unreachable/.test(r.res.body.verdict), "facilitator-check: down verdict on unreachable");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
