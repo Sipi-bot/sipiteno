@@ -1397,6 +1397,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-utm-builder",
+      "method": "GET",
+      "description": "Build a clean UTM-tagged campaign URL: send a base URL plus source, medium and campaign (content and term optional) and get the tagged link back plus hygiene checks - lowercase everything, no spaces, no duplicate params, single query separator, and a warning when the base URL already carries query params. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-utm-builder-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
