@@ -1929,6 +1929,82 @@
      }
     ]
    }
+  },
+  "/api/x402/gas-fees": {
+   "get": {
+    "operationId": "api_x402_gas_fees",
+    "summary": "Sipiteno Gas Fees",
+    "description": "Per-call current gas prices on Ethereum and Base from public nodes: gas price in gwei plus an estimated USDC cost of a simple native transfer, so an agent can budget onchain payments before it signs. Keyless. Charged only when at least one chain resolves. $0.002 USDC on Base. Free preview at /api/x402/gas-fees-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/api/x402/trending-coins": {
+   "get": {
+    "operationId": "api_x402_trending_coins",
+    "summary": "Sipiteno Trending Coins",
+    "description": "Per-call hottest crypto coins trending right now on CoinGecko: ranked list of the most searched coins with their symbols, market cap rank and price change over the last 24 hours. Keyless. Charged only when trending data resolves. $0.002 USDC on Base. Free preview at /api/x402/trending-coins-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": []
+   }
   }
  }
 }
