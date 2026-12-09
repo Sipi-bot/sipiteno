@@ -8,6 +8,30 @@
 import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 
+// Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
+// Fire-and-forget: never blocks or fails the paid response; events are best-effort.
+// POSTHOG_X402_KEY overrides the bundled project key when set.
+const POSTHOG_HOST = "https://eu.i.posthog.com";
+const POSTHOG_KEY = process.env.POSTHOG_X402_KEY || "phc_lyZCgvTpicjLzAO3rY2GhxuX5WUc5jQjP8ZVwwJqauX";
+
+export function x402Track(event, props) {
+  try {
+    const body = JSON.stringify({
+      api_key: POSTHOG_KEY,
+      event,
+      distinct_id: props.payer || "x402-agent",
+      timestamp: new Date().toISOString(),
+      properties: { ...props, $lib: "sipiteno-x402-server" },
+    });
+    globalThis.fetch(`${POSTHOG_HOST}/capture/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body,
+      signal: AbortSignal.timeout(4000),
+    }).catch(() => {});
+  } catch { /* metrics are best-effort */ }
+}
+
 export const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
 export const BASE_CHAIN = "eip155:8453";
 export const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
@@ -201,6 +225,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     }
     await emit({ mode: "free", payer: claim.wallet, verdict: fout.result && fout.result.verdict });
     await record(200, { billed: "free", payer: claim.wallet });
+    x402Track("x402_free_call", { tool: tool.slug, payer: claim.wallet || null, latency_ms: Date.now() - t0 });
     return res.status(200).json({ ...fout.result, x402: { paid: false, free: true, free_calls_left_today: claim.remaining, service: "sipiteno " + tool.slug } });
   }
 
@@ -264,6 +289,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (!out || !out.ok) {
     await emit({ mode: "paid", payer: verified.payer, verdict: out && out.body && out.body.verdict, settled: false, error: (out && out.error) || "error" });
     await record((out && out.status) || 502, { billed: "paid", payer: verified.payer });
+    x402Track("x402_tool_error", { tool: tool.slug, payer: verified.payer || null, error: (out && out.error) || "error", latency_ms: Date.now() - t0 });
     return res.status((out && out.status) || 502).json({
       error: (out && out.error) || tool.slug + "_unavailable",
       charged: false,
@@ -275,6 +301,14 @@ export async function servePaid(tool, req, res, deps = {}) {
 
   const settled = await facilitator("settle");
   await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: Boolean(settled.success), error: settled.success ? null : "settle_failed" });
+  x402Track(settled.success ? "x402_settled" : "x402_settle_failed", {
+    tool: tool.slug,
+    payer: settled.payer || verified.payer || null,
+    amount: tool.priceLabel,
+    network: settled.network || BASE_CHAIN,
+    tx: settled.transaction || null,
+    latency_ms: Date.now() - t0,
+  });
   if (!settled.success) {
     return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed", {
       detail: settled.errorMessage || settled.detail || undefined,
