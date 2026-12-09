@@ -63,6 +63,7 @@ import { spendForecastTool } from "../_lib/x402tools/x402-spend-forecast.mjs";
 import { latencyProbeTool } from "../_lib/x402tools/x402-latency-probe.mjs";
 import { bulkQuoteTool } from "../_lib/x402tools/x402-bulk-quote.mjs";
 import { manifestForgeTool } from "../_lib/x402tools/x402-manifest-forge.mjs";
+import { facilitatorCheckTool } from "../_lib/x402tools/x402-facilitator-check.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -129,6 +130,7 @@ export const TOOLS = {
   "x402-latency-probe": latencyProbeTool,
   "x402-bulk-quote": bulkQuoteTool,
   "x402-manifest-forge": manifestForgeTool,
+  "x402-facilitator-check": facilitatorCheckTool,
 };
 
 export default async function handler(req, res, deps = {}) {
