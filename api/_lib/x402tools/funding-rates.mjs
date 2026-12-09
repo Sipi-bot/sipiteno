@@ -10,7 +10,7 @@ const CANON = {
 const DIRECT_RE = /^[A-Z0-9]{1,16}USDT$/;
 
 async function binance(symbol, fetchImpl) {
-  const res = await fetchImpl(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${symbol}`, { signal: AbortSignal.timeout(15000) });
+  const res = await fetchImpl(`https://fapi.binance.com/fapi/v1/premiumIndex?symbol=${symbol}`, { signal: AbortSignal.timeout(15000), headers: UA });
   if (!res.ok) throw new Error(`binance_${res.status}`);
   const d = await res.json();
   const rate = typeof d.lastFundingRate === "string" ? parseFloat(d.lastFundingRate) : null;
@@ -26,7 +26,7 @@ async function binance(symbol, fetchImpl) {
 }
 
 async function bybit(symbol, fetchImpl) {
-  const res = await fetchImpl(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${symbol}`, { signal: AbortSignal.timeout(15000) });
+  const res = await fetchImpl(`https://api.bybit.com/v5/market/tickers?category=linear&symbol=${symbol}`, { signal: AbortSignal.timeout(15000), headers: UA });
   if (!res.ok) throw new Error(`bybit_${res.status}`);
   const d = await res.json();
   const row = d?.result?.list?.[0];
@@ -59,12 +59,15 @@ async function okx(symbol, fetchImpl) {
   };
 }
 
+const UA = { "User-Agent": "sipiteno-x402/2.2", Accept: "application/json" };
+
 async function bitget(symbol, fetchImpl) {
-  const res = await fetchImpl(`https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES&symbol=${symbol}`, { signal: AbortSignal.timeout(15000) });
+  const res = await fetchImpl(`https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES&symbol=${symbol}`, { signal: AbortSignal.timeout(15000), headers: UA });
   if (!res.ok) throw new Error(`bitget_${res.status}`);
   const d = await res.json();
-  const row = (d?.data || [])[0];
-  const rate = typeof row?.fundingRate === "string" ? parseFloat(row.fundingRate) : null;
+  const row = (d?.data || []).find((r) => r.symbol === symbol) || (d?.data || [])[0];
+  const raw = row?.fundingRate;
+  const rate = typeof raw === "number" ? raw : typeof raw === "string" ? parseFloat(raw) : null;
   if (rate === null || !isFinite(rate)) throw new Error("bitget_no_rate");
   return {
     venue: "Bitget USDT-FUTURES",
@@ -77,10 +80,11 @@ async function bitget(symbol, fetchImpl) {
 
 async function gate(symbol, fetchImpl) {
   const inst = symbol.slice(0, -5) + "_USDT";
-  const res = await fetchImpl(`https://api.gateio.ws/api/v4/futures/usdt/contracts/${inst}`, { signal: AbortSignal.timeout(15000) });
+  const res = await fetchImpl(`https://api.gateio.ws/api/v4/futures/usdt/contracts/${inst}`, { signal: AbortSignal.timeout(15000), headers: UA });
   if (!res.ok) throw new Error(`gate_${res.status}`);
   const d = await res.json();
-  const rate = typeof d?.funding_rate === "number" ? d.funding_rate : null;
+  const rawRate = d?.funding_rate !== undefined ? d.funding_rate : d?.funding_rate_indicative;
+  const rate = typeof rawRate === "number" ? rawRate : typeof rawRate === "string" ? parseFloat(rawRate) : null;
   if (rate === null || !isFinite(rate)) throw new Error("gate_no_rate");
   return {
     venue: "Gate.io USDT futures",
@@ -93,7 +97,7 @@ async function gate(symbol, fetchImpl) {
 
 async function mexc(symbol, fetchImpl) {
   const inst = symbol.slice(0, -5) + "_USDT";
-  const res = await fetchImpl(`https://contract.mexc.com/api/v1/contract/funding_rate/${inst}`, { signal: AbortSignal.timeout(15000) });
+  const res = await fetchImpl(`https://contract.mexc.com/api/v1/contract/funding_rate/${inst}`, { signal: AbortSignal.timeout(15000), headers: UA });
   if (!res.ok) throw new Error(`mexc_${res.status}`);
   const d = await res.json();
   const row = d?.data;
@@ -111,7 +115,7 @@ async function mexc(symbol, fetchImpl) {
 
 async function kraken(symbol, fetchImpl) {
   const base = symbol.slice(0, -5); // ETHUSDT -> ETH
-  const res = await fetchImpl("https://futures.kraken.com/derivatives/api/v3/tickers", { signal: AbortSignal.timeout(15000) });
+  const res = await fetchImpl("https://futures.kraken.com/derivatives/api/v3/tickers", { signal: AbortSignal.timeout(15000), headers: UA });
   if (!res.ok) throw new Error(`kraken_${res.status}`);
   const d = await res.json();
   const row = (d?.tickers || []).find((t) => t.symbol === `PF_${base}USD`);
