@@ -64,6 +64,7 @@ import { latencyProbeTool } from "../_lib/x402tools/x402-latency-probe.mjs";
 import { bulkQuoteTool } from "../_lib/x402tools/x402-bulk-quote.mjs";
 import { manifestForgeTool } from "../_lib/x402tools/x402-manifest-forge.mjs";
 import { facilitatorCheckTool } from "../_lib/x402tools/x402-facilitator-check.mjs";
+import { slaProbeTool } from "../_lib/x402tools/x402-sla-probe.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -131,6 +132,7 @@ export const TOOLS = {
   "x402-bulk-quote": bulkQuoteTool,
   "x402-manifest-forge": manifestForgeTool,
   "x402-facilitator-check": facilitatorCheckTool,
+  "x402-sla-probe": slaProbeTool,
 };
 
 export default async function handler(req, res, deps = {}) {

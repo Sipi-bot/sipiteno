@@ -1131,6 +1131,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-sla-probe",
+      "method": "GET",
+      "description": "One slow call tells you little. Send an endpoint URL and I fire up to 5 free 402-challenge probes at it (no payment reaches the seller), then return p50 and p95 latency in ms, jitter, success rate, challenge price, and a plain verdict: stable / acceptable / flaky / down. Charged when the probe set resolves. $0.005 USDC on Base. Preview at /api/x402/x402-sla-probe-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
