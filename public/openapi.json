@@ -3193,6 +3193,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-price-forge": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Price your x402 tool: cost+margin -> suggested price vs market",
+        "description": "How should I price my x402 tool? Send your variable cost per call in USDC (LLM tokens, infra, data fees) plus an optional target margin and category hint, and get a suggested pay-per-call price: margin math (suggested = cost / (1 - margin)), break-even calls per dollar of fixed costs, and how that price sits against the live nohumans catalog market - median, percentile, and a plain verdict on whether the market will pay it. Charged when the recommendation resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-price-forge-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "cost",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Variable cost per call in USDC, e.g. 0.001"
+          },
+          {
+            "name": "margin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Target margin 0..0.9, default 0.7"
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional category hint"
+          }
+        ]
+      }
     }
   }
 }

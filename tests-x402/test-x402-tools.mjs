@@ -2,6 +2,7 @@
 // Run: node tests/test-x402-tools.mjs   (live=1 env runs the live-upstream cases too)
 import handler, { TOOLS } from "../api/x402/[tool].mjs";
 import { _setCache as pbSetCache } from "../api/_lib/x402tools/x402-price-bench.mjs";
+import { _setCache as pfSetCache } from "../api/_lib/x402tools/x402-price-forge.mjs";
 import { editDistance, nearestPopular, verdictFor } from "../api/_lib/x402tools/package-guard.mjs";
 import { analyse402, decide, normaliseAccept } from "../api/_lib/x402tools/preflight.mjs";
 import { extractAll } from "../api/_lib/x402tools/store-policy.mjs";
@@ -543,6 +544,23 @@ if (LIVE) {
   pbSetCache(null);
   r = await call("x402-price-bench", { price: "0.01" }, { headers: { "payment-signature": sig }, upstream: () => new Response("no", { status: 503 }) });
   ok(r.res.code === 502 && !r.calls.includes("settle"), "price-bench: catalog down -> 502, NOT settled");
+}
+
+// ---------- x402-price-forge ----------
+{
+  let r = await call("x402-price-forge", { cost: "oops" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "price-forge invalid cost -> 400 before verify");
+  const catalog = { results: [
+    { price_amount: 0.002, category: "finance" }, { price_amount: 0.004, category: "finance" },
+    { price_amount: 0.005, category: "finance" }, { price_amount: 0.02, category: "finance" },
+  ] };
+  const up = (u) => { if (String(u).includes("nohumans")) return new Response(JSON.stringify(catalog)); throw new Error("unexpected " + u); };
+  r = await call("x402-price-forge", { cost: "0.001", margin: "0.7", category: "finance" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.suggested_price === 0.003333 && r.res.body.market_median === 0.004 && r.calls.includes("settle"), "price-forge paid: cost 0.001 x margin 0.7 -> 0.003333, median 0.004, settled");
+  ok(/price it at 0.003333/.test(r.res.body.verdict) && /ratchet/.test(r.res.body.verdict), "price-forge: verdict with ratchet advice");
+  pfSetCache(null);
+  r = await call("x402-price-forge", { cost: "0.001" }, { headers: { "payment-signature": sig }, upstream: () => new Response("no", { status: 503 }) });
+  ok(r.res.code === 502 && !r.calls.includes("settle"), "price-forge: catalog down -> 502, NOT settled");
 }
 
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
