@@ -38,6 +38,7 @@ import { ensLookupTool } from "../_lib/x402tools/ens-lookup.mjs";
 import { defiYieldsTool } from "../_lib/x402tools/defi-yields.mjs";
 import { walletBalanceTool } from "../_lib/x402tools/wallet-balance.mjs";
 import { baseTxTool } from "../_lib/x402tools/base-tx.mjs";
+import { erc20AllowanceTool } from "../_lib/x402tools/erc20-allowance.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -79,6 +80,7 @@ export const TOOLS = {
   "defi-yields": defiYieldsTool,
   "wallet-balance": walletBalanceTool,
   "base-tx": baseTxTool,
+  "erc20-allowance": erc20AllowanceTool,
 };
 
 export default async function handler(req, res, deps = {}) {
