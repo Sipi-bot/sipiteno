@@ -1046,5 +1046,17 @@ if (LIVE) {
   ok(withParams.res.body.url.includes("?a=1&utm_source=s&utm_medium=m&utm_campaign=c"), "utm-builder: appends after existing params");
 }
 
+// ---------- x402-pay-decode ----------
+{
+  const blob = Buffer.from(JSON.stringify({ x402Version: 1, resource: "https://api.example.com/tool", accepts: [{ scheme: "exact", network: "eip155:8453", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: "0xabc0000000000000000000000000000000000001", maxAmountRequired: "5000" }] })).toString("base64");
+  let r = await call("x402-pay-decode", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "pay-decode missing blob -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-pay-decode", { b64: blob }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.scheme === "exact" && /Base/.test(r.res.body.network) && r.res.body.amount.startsWith("0.005") && r.calls.includes("settle"), "pay-decode paid: base64 blob decoded to plain terms");
+  const raw = await call("x402-pay-decode", { b64: JSON.stringify({ resource: "https://x.example/t", accepts: [{ scheme: "exact", network: "eip155:8453", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: "0xdead", maxAmountRequired: "999999999999999" }] }) }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(raw.res.body.amount.includes("raw units") && raw.res.body.warnings.length >= 1, "pay-decode: odd amount flagged, raw JSON accepted");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

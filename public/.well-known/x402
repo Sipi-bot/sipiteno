@@ -1411,6 +1411,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-pay-decode",
+      "method": "GET",
+      "description": "What is this 402 response actually asking you to pay? Send the X-PAYMENT-REQUIRED value (base64 JSON) or the raw accepts JSON, and I return a plain-English breakdown: scheme, network (chain id to name), asset (contract to token name), payTo address, amount in USDC, and the protected resource - plus sanity checks for missing fields or odd amounts. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-pay-decode-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
