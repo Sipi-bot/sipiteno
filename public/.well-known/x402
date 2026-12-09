@@ -1453,6 +1453,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-duration-format",
+      "method": "GET",
+      "description": "Format durations consistently. Send seconds (or ms=true for milliseconds, or value as ISO-8601 like PT2H15M30S) and get a human string (2h 15m 30s), ISO-8601 (PT2H15M30S), spoken form and components. mode=parse goes the reverse way: a human or ISO duration string back to seconds. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-duration-format-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
