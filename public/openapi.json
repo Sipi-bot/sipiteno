@@ -4164,6 +4164,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-price-check": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Compare advertised manifest price vs live 402 challenge price",
+        "description": "Does your advertised price match what buyers actually pay? Send an endpoint URL and I compare two sources in one call: the price in the domain's /.well-known/x402 manifest (what directories advertise) and the live 402 challenge (what wallets get charged). Returns both values and a verdict: match, mismatch (with the delta), manifest-missing, or challenge-broken. Charged when the comparison resolves. $0.003 USDC on Base. Preview at /api/x402/x402-price-check-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "endpoint",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Paid endpoint URL to audit"
+          }
+        ]
+      }
     }
   }
 }

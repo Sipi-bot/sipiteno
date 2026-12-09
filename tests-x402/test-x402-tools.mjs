@@ -829,5 +829,20 @@ if (LIVE) {
   ok(/no decoded transfers/.test(r.res.body.verdict), "tx-audit: zero-decoded verdict");
 }
 
+// ---------- x402-price-check ----------
+{
+  let r = await call("x402-price-check", { endpoint: "no" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "price-check bad endpoint -> 400 before verify");
+  const man = (murl) => new Response(JSON.stringify({ resources: [{ url: murl, accepts: [{ amount: "3000" }] }] }), { status: 200 });
+  const chal = (amt) => new Response(JSON.stringify({ accepts: [{ amount: amt }] }), { status: 402 });
+  r = await call("x402-price-check", { endpoint: "https://a.com/x" }, { headers: { "payment-signature": sig }, upstream: (u) => u.includes("/.well-known/x402") ? man("https://a.com/x") : chal("3000") });
+  ok(r.res.code === 200 && r.res.body.manifest_price === 0.003 && r.res.body.challenge_price === 0.003 && r.calls.includes("settle"), "price-check paid: match case settled");
+  ok(/match: manifest and live challenge both charge 0.003/.test(r.res.body.verdict), "price-check: match verdict");
+  r = await call("x402-price-check", { endpoint: "https://a.com/x" }, { headers: { "payment-signature": sig }, upstream: (u) => u.includes("/.well-known/x402") ? man("https://a.com/x") : chal("5000") });
+  ok(/mismatch: manifest advertises 0.003 but the live challenge charges 0.005/.test(r.res.body.verdict), "price-check: mismatch verdict with delta");
+  r = await call("x402-price-check", { endpoint: "https://a.com/x" }, { headers: { "payment-signature": sig }, upstream: (u) => new Response("{}", { status: 200 }) });
+  ok(/manifest-missing: the live challenge/.test(r.res.body.verdict) || /challenge-broken/.test(r.res.body.verdict), "price-check: missing-manifest or no-challenge verdict");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
