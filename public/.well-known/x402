@@ -991,6 +991,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-tool-finder",
+      "method": "GET",
+      "description": "What is the cheapest tool that does this? Send keywords and I search the live nohumans x402 catalog, keep the paid listings, sort by price, and return up to 5 matches: price, endpoint, category, probe-verified status, plus a market verdict: cheapest match / median / pricier, and how many listings matched. Charged when the search resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-tool-finder-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "3000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
