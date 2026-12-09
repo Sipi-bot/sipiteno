@@ -2422,6 +2422,54 @@
      }
     ]
    }
+  },
+  "/api/x402/stablecoin-peg": {
+   "get": {
+    "operationId": "api_x402_stablecoin_peg",
+    "summary": "Sipiteno Stablecoin Peg",
+    "description": "Per-call stablecoin peg health check: live market price vs $1 with the depeg percent, circulating supply with the 24h flow, peg mechanism and the top chains holding the supply. Keyless, from the DeFiLlama aggregator. Use it to check depeg risk before accepting a stablecoin payment. Charged only when a live price is found. $0.002 USDC on Base. Free preview at /api/x402/stablecoin-peg-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "symbol",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Stablecoin symbol: usdc (default), usdt, dai, usds, pyusd"
+     }
+    ]
+   }
   }
  }
 }
