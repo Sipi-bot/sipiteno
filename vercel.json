@@ -284,8 +284,8 @@
     }
   ],
   "headers": [
-    {
-      "source": "/.well-known/mcp/server-card.json",
+  {
+   "source": "/.well-known/mcp/server-card.json",
       "headers": [
         {
           "key": "Content-Type",
@@ -378,6 +378,15 @@
         {
           "key": "Cross-Origin-Resource-Policy",
           "value": "same-site"
+        }
+      ]
+    },
+    {
+      "source": "/favicon.png",
+      "headers": [
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "cross-origin"
         }
       ]
     },
