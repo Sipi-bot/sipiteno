@@ -172,7 +172,7 @@ export const sourceSearchTool = {
   serviceName: "Sipiteno Source Search (pay only for useful results)",
   tags: ["search", "citations", "papers", "doi", "wikipedia", "openalex", "crossref", "research", "no-llm"],
   description:
-    "Citable search over open sources: Wikipedia, Crossref and OpenAlex (250M+ works). Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence/attribution line per result. You set min_useful (default 1): you are charged $0.003 USDC on Base ONLY if at least that many results contain your query terms; otherwise 404 no_useful_results and nothing is charged. No LLM, no personal data, no abstracts under publisher copyright. Free: 20 useful searches per wallet per UTC day via Sign-In-With-X, global cap 1,000/day (shared with Sign-or-Stop).",
+    "Citable search over open sources: Wikipedia, Crossref and OpenAlex (250M+ works). Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence line per result. You are charged $0.003 USDC on Base ONLY if at least min_useful results (default 1) contain your query terms; otherwise 404 and nothing is charged. No LLM, no personal data. Free: 20 useful searches per wallet per UTC day.",
   params: {
     q: { description: "Search query, 3-300 characters" },
     sources: { description: "Comma list of wikipedia,crossref,openalex (default all)" },
