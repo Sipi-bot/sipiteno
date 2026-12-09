@@ -42,6 +42,7 @@ import { erc20AllowanceTool } from "../_lib/x402tools/erc20-allowance.mjs";
 import { stablecoinPegTool } from "../_lib/x402tools/stablecoin-peg.mjs";
 import { paymentQrTool } from "../_lib/x402tools/payment-qr.mjs";
 import { sigVerifyTool } from "../_lib/x402tools/sig-verify.mjs";
+import { bridgeQuoteTool } from "../_lib/x402tools/bridge-quote.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -87,6 +88,7 @@ export const TOOLS = {
   "stablecoin-peg": stablecoinPegTool,
   "payment-qr": paymentQrTool,
   "sig-verify": sigVerifyTool,
+  "bridge-quote": bridgeQuoteTool,
 };
 
 export default async function handler(req, res, deps = {}) {
