@@ -43,6 +43,8 @@ import { stablecoinPegTool } from "../_lib/x402tools/stablecoin-peg.mjs";
 import { paymentQrTool } from "../_lib/x402tools/payment-qr.mjs";
 import { sigVerifyTool } from "../_lib/x402tools/sig-verify.mjs";
 import { bridgeQuoteTool } from "../_lib/x402tools/bridge-quote.mjs";
+import { walletMulticallTool } from "../_lib/x402tools/wallet-multicall.mjs";
+import { cryptoHistoryTool } from "../_lib/x402tools/crypto-history.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -89,6 +91,8 @@ export const TOOLS = {
   "payment-qr": paymentQrTool,
   "sig-verify": sigVerifyTool,
   "bridge-quote": bridgeQuoteTool,
+  "wallet-multicall": walletMulticallTool,
+  "crypto-history": cryptoHistoryTool,
 };
 
 export default async function handler(req, res, deps = {}) {

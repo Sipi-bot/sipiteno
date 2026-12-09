@@ -2722,6 +2722,120 @@
      }
     ]
    }
+  },
+  "/api/x402/wallet-multicall": {
+   "get": {
+    "operationId": "api_x402_wallet_multicall",
+    "summary": "Sipiteno Wallet Multicall",
+    "description": "Per-call Base wallet snapshot in ONE call: ETH balance plus token balances (USDC, USDT, WETH, DAI by default, or your own token list) via Multicall3, each with USD value from DeFiLlama. Use it to check if an agent or user can afford something. Charged when the address resolves. $0.004 USDC on Base. Free preview at /api/x402/wallet-multicall-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.004000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "address",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "0x wallet address on Base"
+     },
+     {
+      "name": "tokens",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Optional comma-separated 0x token contract list (max 20); default USDC, USDT, WETH, DAI"
+     }
+    ]
+   }
+  },
+  "/api/x402/crypto-history": {
+   "get": {
+    "operationId": "api_x402_crypto_history",
+    "summary": "Sipiteno Crypto History",
+    "description": "Per-call price trend for any token DeFiLlama knows: current price plus change over 24h, 7d and 30d with daily data points. Use it before a trade or to report how a token moved. Charged when the token resolves. $0.003 USDC on Base. Free preview at /api/x402/crypto-history-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.003000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "token",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Token id: coingecko:ethereum, base:0x8335..., or a CoinGecko slug"
+     },
+     {
+      "name": "period",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "24h (default), 7d, or 30d"
+     }
+    ]
+   }
   }
  }
 }
