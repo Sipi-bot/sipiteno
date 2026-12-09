@@ -2,7 +2,7 @@
 // per-call price and expected calls per day (plus optional variance and budget
 // cap), returns daily/monthly spend, a p90 estimate with burst factor, break
 // point vs a cap, and a plain verdict: within budget / tight / over.
-// Charged $0.003 when the forecast resolves; bad input costs nothing.
+// Charged $0.005 when the forecast resolves; bad input costs nothing.
 
 function num(a) {
   try {
@@ -17,12 +17,12 @@ export const spendForecastTool = {
   slug: "x402-spend-forecast",
   path: "/api/x402/x402-spend-forecast",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Spend Forecast",
   tags: ["x402", "budget", "forecast", "spend", "agents"],
   description:
-    "How much will my agent spend on this paid tool? Send the price per call in USDC, expected calls per day, an optional busy-day multiplier, and an optional monthly budget cap, and get the forecast: daily and monthly spend, p90 month with bursts, calls before the cap is hit, and a plain verdict: within budget / tight / over. Charged when the forecast resolves. $0.003 USDC on Base. Preview at /api/x402/x402-spend-forecast-preview.",
+    "How much will my agent spend on this paid tool? Send the price per call in USDC, expected calls per day, an optional busy-day multiplier, and an optional monthly budget cap, and get the forecast: daily and monthly spend, p90 month with bursts, calls before the cap is hit, and a plain verdict: within budget / tight / over. Charged when the forecast resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-forecast-preview.",
   params: {
     price_per_call: { description: "Price per call in USDC, e.g. 0.003" },
     calls_per_day: { description: "Expected calls per day, e.g. 200" },

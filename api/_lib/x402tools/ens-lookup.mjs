@@ -50,12 +50,12 @@ const TEXT_KEYS = ["com.twitter", "url", "email", "description"];
 export const ensLookupTool = {
   slug: "ens-lookup",
   path: "/api/x402/ens-lookup",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno ENS Lookup",
   tags: ["ens", "ens-lookup", "names", "web3", "crypto", "agents", "identity"],
   description:
-    "Per-call ENS resolution straight from the Ethereum name registry: .eth name to address, address to primary .eth name, plus profile text records (twitter, url, email). Keyless, on-chain source of truth. Charged only when the record resolves. $0.003 USDC on Base. Free preview at /api/x402/ens-lookup-preview.",
+    "Per-call ENS resolution straight from the Ethereum name registry: .eth name to address, address to primary .eth name, plus profile text records (twitter, url, email). Keyless, on-chain source of truth. Charged only when the record resolves. $0.005 USDC on Base. Free preview at /api/x402/ens-lookup-preview.",
   params: {
     name: { description: "A .eth name to resolve (e.g. vitalik.eth), or a 0x address for reverse lookup" },
   },

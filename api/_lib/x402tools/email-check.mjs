@@ -31,12 +31,12 @@ export function parseEmail(raw) {
 export const emailCheckTool = {
   slug: "email-check",
   path: "/api/x402/email-check",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno Email Check",
   tags: ["email", "verification", "deliverability", "disposable", "spf", "dmarc", "mx", "lead-quality", "outreach"],
   description:
-    "Check an e-mail before an agent sends to it or stores it. Validates syntax, looks up the domain's MX records and mail authentication (SPF and DMARC), flags disposable domains (10,000+ listed), free providers and role accounts (info@, sales@), suggests a fix for typo domains (gmial.com) and detects null-MX domains that refuse mail. Does not contact the mailbox. Returns deliverability signal, SPF/DMARC status and reasons. $0.003 USDC on Base. Not charged if DNS cannot be reached.",
+    "Check an e-mail before an agent sends to it or stores it. Validates syntax, looks up the domain's MX records and mail authentication (SPF and DMARC), flags disposable domains (10,000+ listed), free providers and role accounts (info@, sales@), suggests a fix for typo domains (gmial.com) and detects null-MX domains that refuse mail. Does not contact the mailbox. Returns deliverability signal, SPF/DMARC status and reasons. $0.005 USDC on Base. Not charged if DNS cannot be reached.",
   params: { email: { description: "E-mail address to check, e.g. jane@example.com" } },
   required: ["email"],
   exampleQuery: { email: "jane.doe@gmial.com" },

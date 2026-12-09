@@ -1,7 +1,7 @@
 // x402-latency-probe: performance benchmark for paid x402 endpoints. Probes a
 // URL's 402 challenge 3 times, reports median/first TTFB, payload size, status
 // stability, and a plain verdict: fast / slow / flaky. No payment is spent on
-// the target. Charged $0.003 when the benchmark resolves; bad input costs nothing.
+// the target. Charged $0.005 when the benchmark resolves; bad input costs nothing.
 
 import { parsePublicUrl } from "./net.mjs";
 
@@ -18,12 +18,12 @@ export const latencyProbeTool = {
   slug: "x402-latency-probe",
   path: "/api/x402/x402-latency-probe",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Latency Probe",
   tags: ["x402", "latency", "performance", "benchmark", "agents"],
   description:
-    "Is this paid API fast enough for my agent before I commit budget? Send any x402 endpoint URL and I probe its 402 challenge 3 times: median and first-byte latency in ms, challenge payload size, status stability, and a plain verdict: fast / slow / flaky. No payment reaches the target - free challenge probes only. Charged when the benchmark resolves. $0.003 USDC on Base. Preview at /api/x402/x402-latency-probe-preview.",
+    "Is this paid API fast enough for my agent before I commit budget? Send any x402 endpoint URL and I probe its 402 challenge 3 times: median and first-byte latency in ms, challenge payload size, status stability, and a plain verdict: fast / slow / flaky. No payment reaches the target - free challenge probes only. Charged when the benchmark resolves. $0.005 USDC on Base. Preview at /api/x402/x402-latency-probe-preview.",
   params: {
     endpoint: { description: "The paid endpoint URL to benchmark, e.g. https://seller.com/api/x402/tool" },
   },

@@ -1,7 +1,7 @@
 // x402-catalog-stats: one-call market snapshot of the live nohumans catalog.
 // Uses the index count for the true total and the first page (up to 200) for
 // paid/unverified splits, median price, top categories and biggest sellers.
-// Charged $0.003 when the snapshot resolves; failures cost nothing.
+// Charged $0.005 when the snapshot resolves; failures cost nothing.
 
 const CATALOG = "https://nohumans.directory/v1/listings";
 const STATS_CACHE = { at: 0, data: null };
@@ -24,12 +24,12 @@ export const catalogStatsTool = {
   slug: "x402-catalog-stats",
   path: "/api/x402/x402-catalog-stats",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Catalog Stats",
   tags: ["x402", "market", "stats", "catalog", "agents"],
   description:
-    "How big is the x402 tool market right now? One call returns the live nohumans catalog snapshot: total listings (from the index count), verified vs unverified split, paid-share and median price, top categories, and the biggest sellers. Use it for market sizing, seller research, or a health check before launching a tool. Charged when the snapshot resolves. $0.003 USDC on Base. Preview at /api/x402/x402-catalog-stats-preview.",
+    "How big is the x402 tool market right now? One call returns the live nohumans catalog snapshot: total listings (from the index count), verified vs unverified split, paid-share and median price, top categories, and the biggest sellers. Use it for market sizing, seller research, or a health check before launching a tool. Charged when the snapshot resolves. $0.005 USDC on Base. Preview at /api/x402/x402-catalog-stats-preview.",
   params: {},
   required: [],
   exampleQuery: {},

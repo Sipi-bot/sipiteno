@@ -1,7 +1,7 @@
 // x402-seller-score: can I trust this API seller? Given a domain, aggregate its
 // footprint in the nohumans x402 catalog: listing count, probe-verified count,
 // categories, price range and average. Verdict: established / new / absent.
-// Keyless public catalog, cached 15 min. Charged $0.003 when the score resolves.
+// Keyless public catalog, cached 15 min. Charged $0.005 when the score resolves.
 
 const CATALOG = "https://nohumans.directory/v1/listings";
 let cache = { at: 0, byHost: null };
@@ -19,12 +19,12 @@ export const sellerScoreTool = {
   slug: "x402-seller-score",
   path: "/api/x402/x402-seller-score",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Seller Score",
   tags: ["x402", "trust", "seller", "vendor", "discovery", "agents"],
   description:
-    "Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established (5+ listings with verified probes), active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
+    "Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established (5+ listings with verified probes), active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
   params: {
     domain: { description: "Seller domain to score, e.g. seller.com" },
   },

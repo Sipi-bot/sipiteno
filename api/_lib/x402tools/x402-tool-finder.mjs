@@ -2,7 +2,7 @@
 // the live nohumans catalog by keywords, keep paid listings, sort by price,
 // and return the cheapest matches with a cheapest/median verdict so an agent
 // does not buy the first overpriced match it sees.
-// Charged $0.003 when the search resolves; a bad query costs nothing.
+// Charged $0.005 when the search resolves; a bad query costs nothing.
 
 const CATALOG = "https://nohumans.directory/v1/listings";
 const CAT_CACHE = { byHost: {} };
@@ -20,12 +20,12 @@ export const toolFinderTool = {
   slug: "x402-tool-finder",
   path: "/api/x402/x402-tool-finder",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Tool Finder",
   tags: ["x402", "search", "cheapest", "discovery", "shopping", "agents"],
   description:
-    "What is the cheapest tool that does this? Send keywords and I search the live nohumans x402 catalog, keep the paid listings, sort by price, and return up to 5 matches: price, endpoint, category, probe-verified status, plus a market verdict: cheapest match / median / pricier, and how many listings matched. Use it before buying any x402 tool, or to scout what already exists. Charged when the search resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-tool-finder-preview.",
+    "What is the cheapest tool that does this? Send keywords and I search the live nohumans x402 catalog, keep the paid listings, sort by price, and return up to 5 matches: price, endpoint, category, probe-verified status, plus a market verdict: cheapest match / median / pricier, and how many listings matched. Use it before buying any x402 tool, or to scout what already exists. Charged when the search resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-tool-finder-preview.",
   params: {
     q: { description: "Keywords, e.g. weather, price, wallet balance" },
     max_price: { description: "Optional max price in USDC" },

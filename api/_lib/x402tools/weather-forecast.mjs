@@ -7,12 +7,12 @@ const WMO = { 0: "clear sky", 1: "mainly clear", 2: "partly cloudy", 3: "overcas
 export const weatherForecastTool = {
   slug: "weather-forecast",
   path: "/api/x402/weather-forecast",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno Weather Forecast",
   tags: ["weather", "forecast", "7-day", "city", "worldwide", "travel", "agents"],
   description:
-    "7-day weather forecast for any city worldwide: daily highs and lows, precipitation, wind and a plain-language condition per day, plus a notable-weather flag for agents (thunderstorm, snow, heavy rain, extreme heat or cold). Keyless upstream, charged only when a city resolves. $0.003 USDC on Base.",
+    "7-day weather forecast for any city worldwide: daily highs and lows, precipitation, wind and a plain-language condition per day, plus a notable-weather flag for agents (thunderstorm, snow, heavy rain, extreme heat or cold). Keyless upstream, charged only when a city resolves. $0.005 USDC on Base.",
   params: {
     city: { description: "City name, e.g. 'Kyiv', 'Lisbon', 'New York'" },
     days: { description: "1-7 forecast days, default 7" },

@@ -2,7 +2,7 @@
 // catalog across a standard set of agent keywords (or a caller's own list),
 // counts paid matches per keyword, and ranks scarcity: zero matches = market
 // gap (build first), 1-2 = thin market, the rest = crowded.
-// Charged $0.003 when the scan resolves; bad input costs nothing.
+// Charged $0.005 when the scan resolves; bad input costs nothing.
 
 const CATALOG = "https://nohumans.directory/v1/listings";
 const DEFAULT_KEYWORDS = [
@@ -27,12 +27,12 @@ export const nicheScannerTool = {
   slug: "x402-niche-scanner",
   path: "/api/x402/x402-niche-scanner",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Niche Scanner",
   tags: ["x402", "market", "gaps", "research", "seller", "agents"],
   description:
-    "What x402 tools are missing from the market? Send optional keywords and I scan the live nohumans catalog for each one and rank scarcity: zero paid matches = market gap (build first), 1-2 = thin market, more = crowded. Default scan covers 25 agent niches: sms, calendar, whois, pdf, ocr and more. For sellers picking what to build next. Charged when the scan resolves. $0.003 USDC on Base. Preview at /api/x402/x402-niche-scanner-preview.",
+    "What x402 tools are missing from the market? Send optional keywords and I scan the live nohumans catalog for each one and rank scarcity: zero paid matches = market gap (build first), 1-2 = thin market, more = crowded. Default scan covers 25 agent niches: sms, calendar, whois, pdf, ocr and more. For sellers picking what to build next. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-niche-scanner-preview.",
   params: {
     keywords: { description: "Optional comma-separated keywords; default 25 standard agent niches" },
   },

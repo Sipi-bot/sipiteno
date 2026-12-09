@@ -42,12 +42,12 @@ function isAddress(s) { return /^0x[0-9a-fA-F]{40}$/.test(String(s || "").trim()
 export const walletBalanceTool = {
   slug: "wallet-balance",
   path: "/api/x402/wallet-balance",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno Wallet Balance",
   tags: ["wallet", "balance", "erc20", "crypto", "agents", "payments"],
   description:
-    "Per-call on-chain token balances for any wallet on Base, read straight from the ERC20 contracts: USDC and ETH by symbol, or any token address with its symbol and decimals auto-read. Keyless. Use it to check a payer's balance before attempting an x402 payment. Charged only when at least one balance is read. $0.003 USDC on Base. Free preview at /api/x402/wallet-balance-preview.",
+    "Per-call on-chain token balances for any wallet on Base, read straight from the ERC20 contracts: USDC and ETH by symbol, or any token address with its symbol and decimals auto-read. Keyless. Use it to check a payer's balance before attempting an x402 payment. Charged only when at least one balance is read. $0.005 USDC on Base. Free preview at /api/x402/wallet-balance-preview.",
   params: {
     wallet: { description: "0x wallet address to check" },
     tokens: { description: "Comma-separated: usdc, eth, or 0x token addresses (default usdc,eth)" },

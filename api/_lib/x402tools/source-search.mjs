@@ -167,12 +167,12 @@ export const sourceSearchTool = {
   // while payai verifies the same payload fine. Pin this tool to payai until the CDP
   // rejection is understood; all other tools stay on CDP for Bazaar indexing.
   facilitator: "payai",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno Source Search (pay only for useful results)",
   tags: ["search", "citations", "papers", "doi", "wikipedia", "openalex", "crossref", "research", "no-llm"],
   description:
-    "Citable search over open sources: Wikipedia, Crossref and OpenAlex (250M+ works). Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence line per result. You are charged $0.003 USDC on Base ONLY if at least min_useful results (default 1) contain your query terms; otherwise 404 and nothing is charged. No LLM, no personal data. Free: 20 useful searches per wallet per UTC day.",
+    "Citable search over open sources: Wikipedia, Crossref and OpenAlex (250M+ works). Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence line per result. You are charged $0.005 USDC on Base ONLY if at least min_useful results (default 1) contain your query terms; otherwise 404 and nothing is charged. No LLM, no personal data. Free: 20 useful searches per wallet per UTC day.",
   params: {
     q: { description: "Search query, 3-300 characters" },
     sources: { description: "Comma list of wikipedia,crossref,openalex (default all)" },
@@ -211,7 +211,7 @@ export async function servePreview(req, res, deps = {}) {
   const out = await runSearch(v.value, { fetch: deps.fetch || fetch, env: deps.env || process.env });
   const src = out.ok ? out.result : out.body || {};
   return res.status(200).json({
-    preview: true, charged: false, would_charge: Boolean(out.ok), would_status: out.ok ? 200 : out.status, decision: out.ok ? "paid call would settle $0.003" : (out.error + ": paid call would NOT be charged"),
+    preview: true, charged: false, would_charge: Boolean(out.ok), would_status: out.ok ? 200 : out.status, decision: out.ok ? "paid call would settle $0.005" : (out.error + ": paid call would NOT be charged"),
     useful_count: src.useful_count || 0, top_titles: ((out.ok && src.results) || []).slice(0, 3).map((r) => ({ source: r.source, title: r.title })),
     results_per_source: src.results_per_source, sources_failed: src.sources_failed, rejected_not_useful: src.rejected_not_useful, min_useful: v.value.min_useful,
     paid_endpoint: sourceSearchTool.path,

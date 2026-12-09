@@ -12,12 +12,12 @@ const isSig = (s) => /^0x[0-9a-fA-F]+$/.test(String(s || "").trim()) && String(s
 export const sigVerifyTool = {
   slug: "sig-verify",
   path: "/api/x402/sig-verify",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno Sig Verify",
   tags: ["signature", "siwe", "wallet", "auth", "verification", "agents"],
   description:
-    "Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.003 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
+    "Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.005 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
   params: {
     address: { description: "0x address claimed to have signed" },
     message: { description: "Exact signed message text" },

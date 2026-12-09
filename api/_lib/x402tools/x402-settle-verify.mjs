@@ -3,7 +3,7 @@
 // you expected, and the minimum amount you expected to pay, and I decode
 // the on-chain USDC Transfer and answer: settled-exactly, underpaid,
 // overpaid, wrong-recipient, not-found/pending/reverted. Refund-dispute
-// evidence in one call. Charged $0.003 when the verdict resolves.
+// evidence in one call. Charged $0.005 when the verdict resolves.
 
 import { parsePublicUrl } from "./net.mjs";
 
@@ -25,12 +25,12 @@ export const settleVerifyTool = {
   slug: "x402-settle-verify",
   path: "/api/x402/x402-settle-verify",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Settle Verify",
   tags: ["x402", "settlement", "verify", "dispute", "usdc"],
   description:
-    "Did that x402 payment settle exactly as promised? Send a Base tx hash plus the payTo address and minimum amount you expected, and I decode the on-chain USDC Transfer and answer: settled-exactly, underpaid, overpaid, wrong-recipient, or not-found/pending/reverted. Refund-dispute evidence in one call. Charged when the verdict resolves. $0.003 USDC on Base. Preview at /api/x402/x402-settle-verify-preview.",
+    "Did that x402 payment settle exactly as promised? Send a Base tx hash plus the payTo address and minimum amount you expected, and I decode the on-chain USDC Transfer and answer: settled-exactly, underpaid, overpaid, wrong-recipient, or not-found/pending/reverted. Refund-dispute evidence in one call. Charged when the verdict resolves. $0.005 USDC on Base. Preview at /api/x402/x402-settle-verify-preview.",
   params: {
     tx: { description: "Base transaction hash of the settlement" },
     payto: { description: "Address you expected to receive the payment" },

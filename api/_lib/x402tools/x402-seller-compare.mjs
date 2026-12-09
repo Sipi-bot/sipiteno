@@ -1,7 +1,7 @@
 // x402-seller-compare: head-to-head vendor comparison. Scores two sellers
 // from their live nohumans catalog footprints (listings, probe-verified,
 // avg price, verdict) and returns a plain winner with reasons.
-// Charged $0.003 when the comparison resolves; bad input costs nothing.
+// Charged $0.005 when the comparison resolves; bad input costs nothing.
 
 const CATALOG = "https://nohumans.directory/v1/listings";
 const CMP_CACHE = { byHost: {} };
@@ -23,12 +23,12 @@ export const sellerCompareTool = {
   slug: "x402-seller-compare",
   path: "/api/x402/x402-seller-compare",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Seller Compare",
   tags: ["x402", "compare", "trust", "vendor", "agents"],
   description:
-    "Two x402 sellers, one budget: who do I buy from? Send two domains and I score both from their live nohumans catalog footprints (listings count, probe-verified count, average price, established/active/new verdict) and return a plain winner with reasons: more tools, more verified probes, cheaper average, or a tie. Charged when the comparison resolves. $0.003 USDC on Base. Preview at /api/x402/x402-seller-compare-preview.",
+    "Two x402 sellers, one budget: who do I buy from? Send two domains and I score both from their live nohumans catalog footprints (listings count, probe-verified count, average price, established/active/new verdict) and return a plain winner with reasons: more tools, more verified probes, cheaper average, or a tie. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-seller-compare-preview.",
   params: {
     domain_a: { description: "First seller domain, e.g. seller-a.com" },
     domain_b: { description: "Second seller domain, e.g. seller-b.com" },

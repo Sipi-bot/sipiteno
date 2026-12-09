@@ -3,7 +3,7 @@
 // even when the API is fine. Given a facilitator base URL (or a known name),
 // we probe its verify endpoint (free POST with an empty payload, expecting a
 // structured rejection) and report reachability, latency, and a verdict:
-// healthy / degraded / down. Charged $0.003 when the check resolves.
+// healthy / degraded / down. Charged $0.005 when the check resolves.
 
 const KNOWN = {
   cdp: "https://api.cdp.coinbase.com/platform/v2/x402",
@@ -14,12 +14,12 @@ export const facilitatorCheckTool = {
   slug: "x402-facilitator-check",
   path: "/api/x402/x402-facilitator-check",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Facilitator Check",
   tags: ["x402", "facilitator", "health", "seller", "base"],
   description:
-    "Is your x402 facilitator actually working before your buyers hit it? Send a facilitator base URL (or cdp / payai) and I probe its verify endpoint free (no real payment payloads): reachability, response latency, whether it answers with structured JSON, and a plain verdict: healthy / degraded / down. Charged when the check resolves. $0.003 USDC on Base. Preview at /api/x402/x402-facilitator-check-preview.",
+    "Is your x402 facilitator actually working before your buyers hit it? Send a facilitator base URL (or cdp / payai) and I probe its verify endpoint free (no real payment payloads): reachability, response latency, whether it answers with structured JSON, and a plain verdict: healthy / degraded / down. Charged when the check resolves. $0.005 USDC on Base. Preview at /api/x402/x402-facilitator-check-preview.",
   params: {
     facilitator: { description: "Base URL or known name: cdp, payai" },
   },

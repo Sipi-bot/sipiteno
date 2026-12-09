@@ -2,7 +2,7 @@
 // Probes the endpoint live (free 402 challenge), parses maxAmountRequired and
 // compares it with the optional expected price and/or the price listed for that
 // URL in the nohumans catalog. Verdict: fair / markup / not_paid / down.
-// Charged $0.003 when the audit resolves; a bad URL costs nothing.
+// Charged $0.005 when the audit resolves; a bad URL costs nothing.
 
 const CATALOG = "https://nohumans.directory/v1/listings?limit=1000";
 let cache = { at: 0, byUrl: null };
@@ -21,12 +21,12 @@ export const billAuditTool = {
   slug: "x402-bill-audit",
   path: "/api/x402/x402-bill-audit",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Bill Audit",
   tags: ["x402", "billing", "audit", "markup", "protection", "agents"],
   description:
-    "Is this paid API about to overcharge me? Send any x402 endpoint URL (plus an optional expected price) and I probe it live, parse the real 402 challenge, and compare the on-the-wire price with the catalog: exact charge, listed price, markup ratio, plain verdict. Charged when the audit resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-bill-audit-preview.",
+    "Is this paid API about to overcharge me? Send any x402 endpoint URL (plus an optional expected price) and I probe it live, parse the real 402 challenge, and compare the on-the-wire price with the catalog: exact charge, listed price, markup ratio, plain verdict. Charged when the audit resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-bill-audit-preview.",
   params: {
     endpoint: { description: "The paid endpoint URL to audit, e.g. https://seller.com/api/x402/tool" },
     expected_price: { description: "Optional price in USDC you expected from a catalog listing" },

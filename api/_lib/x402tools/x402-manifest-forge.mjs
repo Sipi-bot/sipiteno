@@ -3,7 +3,7 @@
 // description, returns ready-to-paste x402 v2 JSON (resource + accepts with
 // exact scheme on Base USDC) plus sanity checks on the description length and
 // price, and Bazaar metadata hints. Complements the seller audit suite.
-// Charged $0.003 when the manifest resolves; bad input costs nothing.
+// Charged $0.005 when the manifest resolves; bad input costs nothing.
 
 const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 
@@ -11,12 +11,12 @@ export const manifestForgeTool = {
   slug: "x402-manifest-forge",
   path: "/api/x402/x402-manifest-forge",
   method: "GET",
-  priceAtomic: 3000,
-  priceLabel: "0.003",
+  priceAtomic: 5000,
+  priceLabel: "0.005",
   serviceName: "Sipiteno x402 Manifest Forge",
   tags: ["x402", "manifest", "seller", "generator", "base"],
   description:
-    "Selling a paid API and stuck on the /.well-known/x402 manifest? Send your tool name, endpoint URL, price in USDC and description, and get back a ready-to-paste x402 v2 resource JSON: exact scheme on Base USDC, sanity-checked description length (500-char limit), price multiplied to atomic units, plus Bazaar metadata hints that directories parse. Charged when the manifest resolves. $0.003 USDC on Base. Preview at /api/x402/x402-manifest-forge-preview.",
+    "Selling a paid API and stuck on the /.well-known/x402 manifest? Send your tool name, endpoint URL, price in USDC and description, and get back a ready-to-paste x402 v2 resource JSON: exact scheme on Base USDC, sanity-checked description length (500-char limit), price multiplied to atomic units, plus Bazaar metadata hints that directories parse. Charged when the manifest resolves. $0.005 USDC on Base. Preview at /api/x402/x402-manifest-forge-preview.",
   params: {
     name: { description: "Tool name, e.g. My Weather Tool" },
     endpoint: { description: "Paid endpoint URL, e.g. https://mysite.com/api/tool" },
