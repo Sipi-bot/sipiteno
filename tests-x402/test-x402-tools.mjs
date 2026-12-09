@@ -1080,5 +1080,16 @@ if (LIVE) {
   ok(strip.res.body.result === "Hello & world" && strip.res.body.mode === "strip", "html-escape: strip mode removes tags and decodes entities");
 }
 
+// ---------- x402-duration-format ----------
+{
+  let r = await call("x402-duration-format", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "duration missing value -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-duration-format", { value: "8130" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.human === "2h 15m 30s" && r.res.body.iso === "PT2H15M30S" && r.calls.includes("settle"), "duration paid: seconds to human + ISO");
+  const parse = await call("x402-duration-format", { value: "1h 5m", mode: "parse" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(parse.res.body.total_seconds === 3900 && parse.res.body.iso === "PT1H5M", "duration: parse mode human string to seconds");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

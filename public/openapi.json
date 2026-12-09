@@ -5237,6 +5237,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-duration-format": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Duration format: seconds to human/ISO-8601 durations, and back",
+        "description": "Format durations consistently. Send seconds (or ms=true for milliseconds, or value as ISO-8601 like PT2H15M30S) and get a human string (2h 15m 30s), ISO-8601 (PT2H15M30S), spoken form and components. mode=parse goes the reverse way: a human or ISO duration string back to seconds. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-duration-format-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "value",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Seconds or duration string"
+          },
+          {
+            "name": "ms",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "true if milliseconds"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "format (default) or parse"
+          }
+        ]
+      }
     }
   }
 }
