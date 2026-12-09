@@ -5,7 +5,7 @@
 // Charged when the receipt resolves; not_found and unparseable hashes cost nothing.
 
 const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df3231c";
+const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 const RPC = "https://base-rpc.publicnode.com";
 async function rpc(method, params) {
   const r = await fetch(RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
