@@ -17,7 +17,7 @@ export const textStatsTool = {
   serviceName: "Sipiteno x402 Text Stats",
   tags: ["text", "stats", "dev"],
   description:
-    "Raw text counts and word frequency, offline. Send text and get characters (with and without spaces), words, sentences, lines, paragraphs, average word length, the longest word, top-N word frequency (top=5, lowercase, punctuation stripped, stop words kept) and letter frequency. No readability scoring, no reading time: just the numbers, for trimming to token limits, checking draft lengths and spotting repeated words. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-text-stats-preview.",
+    "Raw text counts and word frequency, offline. Characters (with and without spaces), words, sentences, lines, paragraphs, average word length, the longest word, top-N word frequency (lowercase, punctuation stripped, stop words kept) and letter frequency. No readability scoring: just the numbers. For token-limit trims, draft checks and spotting repeated words. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-text-stats-preview.",
   params: {
     text: { description: "The text to analyze", example: "To be or not to be." },
     top: { description: "How many top words, default 5", example: "5" },
