@@ -958,5 +958,20 @@ if (LIVE) {
   ok(/1 of 1 tokens priced/.test(r.res.body.verdict), "token-snapshot: batch verdict");
 }
 
+// ---------- x402-token-compare ----------
+{
+  let r = await call("x402-token-compare", { tokens: "coingecko:a" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "token-compare one token -> 400 before verify");
+  const chart = (id, p0, p1) => new Response(JSON.stringify({ coins: { [id]: { prices: [ { timestamp: Math.floor(Date.now() / 1000) - 31 * 86400, price: p0 }, { timestamp: Math.floor(Date.now() / 1000), price: p1 } ] } } }), { status: 200 });
+  r = await call("x402-token-compare", { tokens: "coingecko:a,coingecko:b" }, { headers: { "payment-signature": sig }, upstream: (u) => {
+    const s = decodeURIComponent(String(u));
+    if (s.includes("coingecko:a")) return chart("coingecko:a", 100, 110);
+    if (s.includes("coingecko:b")) return chart("coingecko:b", 200, 190);
+    return new Response("{}", { status: 500 });
+  } });
+  ok(r.res.code === 200 && r.res.body.winner === "coingecko:a" && r.res.body.margin_pp_7d === 0 && r.res.body.lead_30d.margin_pp === 15 && r.calls.includes("settle"), "token-compare paid: winner + 30d lead computed");
+  ok(/outperformed by 0pp over 7d; over 30d coingecko:a leads by 15pp/.test(r.res.body.verdict), "token-compare: relative verdict");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
