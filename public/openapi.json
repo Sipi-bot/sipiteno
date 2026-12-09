@@ -4925,6 +4925,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-color-contrast": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Color contrast: WCAG ratio + AA/AAA pass-fail + fix hint for fg/bg hex pair",
+        "description": "Will this text be readable on this background? Send fg and bg hex colors and I compute the WCAG contrast ratio (1-21), pass/fail for AA and AAA at normal and large text sizes, and a plain fix hint (darken the text or lighten the background) when it fails. Deterministic, no external calls. Charged immediately. $0.003 USDC on Base. Preview at /api/x402/x402-color-contrast-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "fg",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Foreground hex"
+          },
+          {
+            "name": "bg",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Background hex"
+          }
+        ]
+      }
     }
   }
 }

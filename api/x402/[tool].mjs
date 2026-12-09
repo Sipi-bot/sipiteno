@@ -82,6 +82,7 @@ import { tokenRangeTool } from "../_lib/x402tools/x402-token-range.mjs";
 import { tokenVolatilityTool } from "../_lib/x402tools/x402-token-volatility.mjs";
 import { nicheAuditTool } from "../_lib/x402tools/x402-niche-audit.mjs";
 import { listingQualityTool } from "../_lib/x402tools/x402-listing-quality.mjs";
+import { colorContrastTool } from "../_lib/x402tools/x402-color-contrast.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -167,6 +168,7 @@ export const TOOLS = {
   "x402-token-volatility": tokenVolatilityTool,
   "x402-niche-audit": nicheAuditTool,
   "x402-listing-quality": listingQualityTool,
+  "x402-color-contrast": colorContrastTool,
 };
 
 export default async function handler(req, res, deps = {}) {

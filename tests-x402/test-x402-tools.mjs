@@ -1024,5 +1024,16 @@ if (LIVE) {
   ok(good.res.body.score >= 90, "listing-quality: strong draft scores 90+");
 }
 
+// ---------- x402-color-contrast ----------
+{
+  let r = await call("x402-color-contrast", { fg: "zzz", bg: "#fff" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "color-contrast invalid hex -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-color-contrast", { fg: "#767676", bg: "#ffffff" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.ratio === 4.54 && r.res.body.aa_normal === true && r.res.body.aaa_normal === false && r.calls.includes("settle"), "color-contrast paid: 4.54 AA-pass AAA-fail known pair");
+  const dark = await call("x402-color-contrast", { fg: "#999999", bg: "#ffffff" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(dark.res.body.ratio === 2.85 && /fails WCAG AA/.test(dark.res.body.verdict), "color-contrast: failing pair flagged with fix hint");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
