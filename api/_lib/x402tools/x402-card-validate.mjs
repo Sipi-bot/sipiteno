@@ -53,7 +53,7 @@ export const cardValidateTool = {
   serviceName: "Sipiteno x402 Card Validate",
   tags: ["payments", "validation", "dev", "security"],
   description:
-    "Validate a card number offline: Luhn checksum, brand detection (Visa, Mastercard, Amex, Discover, JCB, Diners Club, Maestro, UnionPay), expected length and CVV size. Privacy-first: the response echoes only a mask (first digit + last 4); the full number is never echoed or stored. Structure check only, NOT a payment authorization. Useful for test fixtures and checkout handoffs. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-card-validate-preview.",
+    "Validate a card number offline: Luhn checksum, brand detection (Visa, Mastercard, Amex, Discover, JCB, Diners Club, Maestro, UnionPay), expected length and CVV size. Privacy-first: echoes only a mask (first digit + last 4). Structure check only, NOT a payment authorization. For test fixtures and checkout handoffs. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-card-validate-preview.",
   params: {
     number: { description: "Card number, spaces and dashes allowed", example: "4111 1111 1111 1111" },
   },
