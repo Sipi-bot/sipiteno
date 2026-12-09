@@ -4068,6 +4068,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-compat-check": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Protocol compatibility audit of a 402 challenge",
+        "description": "Will x402 clients and directories actually accept your challenge? Send an endpoint URL and I fetch its free 402 challenge and audit the fields buyers depend on: x402Version 2, exact scheme, eip155:8453 network, genuine USDC asset address, payTo wallet, sane maxTimeoutSeconds, and Bazaar metadata. Returns a verdict plus a fix list. Charged when the check resolves. $0.003 USDC on Base. Preview at /api/x402/x402-compat-check-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "endpoint",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Paid endpoint URL to audit"
+          }
+        ]
+      }
     }
   }
 }

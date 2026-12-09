@@ -801,5 +801,21 @@ if (LIVE) {
   ok(/identical: 1 resources on both sides/.test(r.res.body.verdict), "manifest-diff: identical verdict");
 }
 
+// ---------- x402-compat-check ----------
+{
+  let r = await call("x402-compat-check", { endpoint: "nope" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "compat-check bad endpoint -> 400 before verify");
+  const good = () => new Response(JSON.stringify({ x402Version: 2, accepts: [{ scheme: "exact", network: "eip155:8453", amount: "3000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: "0xabc", maxTimeoutSeconds: 60 }], extensions: { bazaar: {} } }), { status: 402 });
+  r = await call("x402-compat-check", { endpoint: "https://a.com/x" }, { headers: { "payment-signature": sig }, upstream: good });
+  ok(r.res.code === 200 && r.res.body.challenge_ok === true && r.res.body.fields.bazaar === true && r.res.body.fixes.length === 0 && r.calls.includes("settle"), "compat-check paid: all fields pass on a good challenge, settled");
+  ok(/compatible: challenge passes/.test(r.res.body.verdict), "compat-check: compatible verdict");
+  const bad = () => new Response(JSON.stringify({ x402Version: 1, accepts: [{ scheme: "exact", network: "eip155:1", amount: "3000", asset: "0xdead", payTo: "0xabc", maxTimeoutSeconds: 900 }] }), { status: 402 });
+  r = await call("x402-compat-check", { endpoint: "https://a.com/x" }, { headers: { "payment-signature": sig }, upstream: bad });
+  ok(r.res.body.fixes.length >= 3 && /set x402Version to 2/.test(r.res.body.fixes.join(" ")) && /Base USDC/.test(r.res.body.fixes.join(" ")), "compat-check: fix list flags version, network, asset");
+  const notpaid = () => new Response("hi", { status: 200 });
+  r = await call("x402-compat-check", { endpoint: "https://a.com/x" }, { headers: { "payment-signature": sig }, upstream: notpaid });
+  ok(/no 402 challenge: endpoint answered HTTP 200/.test(r.res.body.verdict), "compat-check: no-402 verdict");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

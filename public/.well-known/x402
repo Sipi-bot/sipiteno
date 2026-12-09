@@ -1159,6 +1159,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-compat-check",
+      "method": "GET",
+      "description": "Will x402 clients and directories actually accept your challenge? Send an endpoint URL and I fetch its free 402 challenge and audit the fields buyers depend on: x402Version 2, exact scheme, eip155:8453 network, genuine USDC asset address, payTo wallet, sane maxTimeoutSeconds, and Bazaar metadata. Returns a verdict plus a fix list. Charged when the check resolves. $0.003 USDC on Base. Preview at /api/x402/x402-compat-check-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "3000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
