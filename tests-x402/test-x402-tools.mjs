@@ -1201,5 +1201,16 @@ if (LIVE) {
   ok(rt.res.body.toml.includes("[a.b]") && rt.res.body.toml.includes("c = 1"), "toml: nested JSON emits [a.b] header");
 }
 
+// ---------- x402-list-format ----------
+{
+  let r = await call("x402-list-format", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "list missing items -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-list-format", { items: "apple,pear,plum" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.formatted === "apple, pear, and plum" && r.calls.includes("settle"), "list paid: Oxford comma");
+  const sp = await call("x402-list-format", { items: "[\"b\",\"a\",\"b\"]", noun: "file" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(sp.res.body.count === 2 && sp.res.body.sentence === "2 files: a and b", "list: dedupe+sort+plural count sentence");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

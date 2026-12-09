@@ -5843,6 +5843,81 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-list-format": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "List format: natural comma lists, Oxford comma, bullets, numbered lines, count sentences",
+        "description": "Turn an array into the string agents should have sent. Items (JSON array or comma/newline separated) become the natural list: \"a\", \"a and b\", \"a, b, and c\" (Oxford comma), custom conjunction (or), bullet lines, numbered lines, or a count sentence via noun= (\"3 files: a, b, and c\"). Sorts, dedupes and drops empties unless keep=raw. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-list-format-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "items",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON array or comma/newline separated values"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "comma (default) | bullet | numbered"
+          },
+          {
+            "name": "conjunction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "and (default) | or | nor | none"
+          },
+          {
+            "name": "noun",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Adds a count sentence when set"
+          }
+        ]
+      }
     }
   }
 }
