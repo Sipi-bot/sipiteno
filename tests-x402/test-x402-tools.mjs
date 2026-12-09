@@ -581,5 +581,23 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.live_price === null && /not a paid endpoint/.test(r.res.body.verdict) && r.calls.includes("settle"), "bill-audit: open endpoint -> not_paid verdict, settled");
 }
 
+// ---------- x402-seller-score ----------
+{
+  let r = await call("x402-seller-score", { domain: "nope" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "seller-score invalid domain -> 400 before verify");
+  const cat = { count: 3, results: [
+    { endpoint_url: "https://vendor.io/a", price_amount: 0.002, category: "data", status: "verified" },
+    { endpoint_url: "https://vendor.io/b", price_amount: 0.004, category: "data", status: "unverified" },
+    { endpoint_url: "https://other.com/c", price_amount: 0.01, category: "payments", status: "verified" },
+  ] };
+  const up = (u) => { if (String(u).includes("nohumans")) return new Response(JSON.stringify(cat)); throw new Error("unexpected " + u); };
+  r = await call("x402-seller-score", { domain: "vendor.io" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.listings === 2 && r.res.body.verified === 1 && r.res.body.avg_price === 0.003 && r.calls.includes("settle"), "seller-score paid: vendor.io -> 2 listings, 1 verified, avg 0.003, settled");
+  ok(/active: 2 listings/.test(r.res.body.verdict), "seller-score: active verdict for 2 listings with 1 verified");
+  const up0 = (u) => { if (String(u).includes("nohumans")) return new Response(JSON.stringify({ count: 0, results: [] })); throw new Error("unexpected " + u); };
+  r = await call("x402-seller-score", { domain: "ghost.io" }, { headers: { "payment-signature": sig }, upstream: up0 });
+  ok(r.res.code === 200 && r.res.body.listings === 0 && /absent/.test(r.res.body.verdict), "seller-score: unknown seller -> absent verdict, settled");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
