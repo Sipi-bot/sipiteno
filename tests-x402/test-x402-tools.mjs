@@ -649,5 +649,28 @@ if (LIVE) {
   ok(/market gaps: sms/.test(r.res.body.verdict) && /thin \(1-2 tools\): calendar/.test(r.res.body.verdict), "niche-scanner: verdict names gap and thin niches");
 }
 
+// ---------- x402-buy-advisor ----------
+{
+  let r = await call("x402-buy-advisor", { q: "x" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "buy-advisor short query -> 400 before verify");
+  const up = (u) => {
+    if (String(u).includes("q=vendor.io")) return new Response(JSON.stringify({ results: [
+      { name: "V1", endpoint_url: "https://vendor.io/a", price_amount: 0.004, status: "verified" },
+      { name: "V2", endpoint_url: "https://vendor.io/b", price_amount: 0.002, status: "unverified" },
+    ] }));
+    if (String(u).includes("q=weather")) return new Response(JSON.stringify({ results: [
+      { name: "CheapW", endpoint_url: "https://cheap.io/w", price_amount: 0.001, status: "verified" },
+      { name: "EstW", endpoint_url: "https://vendor.io/e", price_amount: 0.003, status: "verified" },
+    ] }));
+    throw new Error("unexpected " + u);
+  };
+  r = await call("x402-buy-advisor", { q: "weather" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.pick && r.res.body.pick.price === 0.001 && r.calls.includes("settle"), "buy-advisor paid: picks cheapest established candidate, settled");
+  ok(/pick: cheapest 0.001/.test(r.res.body.verdict), "buy-advisor: verdict names the pick");
+  const up0 = (u) => { if (String(u).includes("q=ghost")) return new Response(JSON.stringify({ results: [] })); throw new Error("unexpected " + u); };
+  r = await call("x402-buy-advisor", { q: "ghost" }, { headers: { "payment-signature": sig }, upstream: up0 });
+  ok(r.res.code === 200 && r.res.body.matched === 0 && /nothing to advise/.test(r.res.body.verdict), "buy-advisor: no matches -> nothing-to-advice verdict, settled");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
