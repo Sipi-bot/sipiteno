@@ -1013,5 +1013,16 @@ if (LIVE) {
   ok(r.res.body.suggested_price === 0.003, "niche-audit: undercut price 0.003");
 }
 
+// ---------- x402-listing-quality ----------
+{
+  let r = await call("x402-listing-quality", { name: "x", description: "d", price: "abc" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "listing-quality invalid price -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-listing-quality", { name: "My tool", description: "does stuff", price: "0.005" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.score === 20 && r.res.body.issues.length >= 5 && r.calls.includes("settle"), "listing-quality paid: weak draft scores 20 with fix list");
+  const good = await call("x402-listing-quality", { name: "Gas Cost Estimator for Base txs", description: "Estimates gas cost for a Base transaction in USDC before you send. Price 0.005 USDC. Preview at /preview. Try the example below.", price: "0.005", example: "gas=21000", tags: "crypto,gas,base" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(good.res.body.score >= 90, "listing-quality: strong draft scores 90+");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

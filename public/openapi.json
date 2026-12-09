@@ -4841,6 +4841,90 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-listing-quality": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Listing quality: score an x402 listing draft 0-100 before you pay and submit it",
+        "description": "Score your x402 listing draft BEFORE you pay and submit. Send name, description, price, example query and tags, and I score it 0-100 against the pattern that shipped 30+ accepted endpoints: description completeness, name clarity, price-tier sanity, example presence and tag quality - then list the fixable issues in priority order. Deterministic, no external calls. Charged immediately. $0.005 USDC on Base. Preview at /api/x402/x402-listing-quality-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Listing name"
+          },
+          {
+            "name": "description",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Description text"
+          },
+          {
+            "name": "price",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Price in USDC"
+          },
+          {
+            "name": "example",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Example query or none"
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma tags or none"
+          }
+        ]
+      }
     }
   }
 }
