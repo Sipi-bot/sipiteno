@@ -2356,6 +2356,72 @@
      }
     ]
    }
+  },
+  "/api/x402/erc20-allowance": {
+   "get": {
+    "operationId": "api_x402_erc20_allowance",
+    "summary": "Sipiteno ERC20 Allowance",
+    "description": "Per-call ERC20 approval check on Base: exactly how much of a token a spender contract may still pull from a wallet, read straight from the token contract. Keyless. Use it before spending from an approval or to audit a wallets open approvals. Charged only when the token contract answers. $0.002 USDC on Base. Free preview at /api/x402/erc20-allowance-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "wallet",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "0x owner wallet address"
+     },
+     {
+      "name": "spender",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "0x spender contract address"
+     },
+     {
+      "name": "token",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "usdc, eth, or a 0x token address (default usdc)"
+     }
+    ]
+   }
   }
  }
 }
