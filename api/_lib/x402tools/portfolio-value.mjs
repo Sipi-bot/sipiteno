@@ -55,12 +55,12 @@ export const portfolioValueTool = {
   async run(v, { fetch: fetchImpl = fetch } = {}) {
     const _f = fetchImpl;
     const hex = "0x" + v.address.slice(2).toLowerCase().padStart(64, "0");
-    const BAL = (tok) => "0x70a08231" + tok.slice(2).toLowerCase().padStart(64, "0");
+    const BAL = "0x70a08231" + hex.slice(2).padStart(64, "0");
     const calls = [];
     for (const [chain, cfg] of Object.entries(CHAINS)) {
       calls.push(rpc(cfg.rpc, "eth_getBalance", [v.address.toLowerCase(), "latest"]).then((r) => ({ chain, kind: "native", r })).catch(() => ({ chain, kind: "native", r: null })));
       for (const t of TOKENS[chain]) {
-        calls.push(rpc(cfg.rpc, "eth_call", [{ to: t.address, data: BAL(t.address) }, "latest"]).then((r) => ({ chain, kind: t.symbol, r })).catch(() => ({ chain, kind: t.symbol, r: null })));
+        calls.push(rpc(cfg.rpc, "eth_call", [{ to: t.address, data: BAL }, "latest"]).then((r) => ({ chain, kind: t.symbol, r })).catch(() => ({ chain, kind: t.symbol, r: null })));
       }
     }
     const results = await Promise.all(calls);
