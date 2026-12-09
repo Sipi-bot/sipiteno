@@ -98,6 +98,7 @@ import { dateMathTool } from "../_lib/x402tools/x402-date-math.mjs";
 import { cardValidateTool } from "../_lib/x402tools/x402-card-validate.mjs";
 import { tomlJsonTool } from "../_lib/x402tools/x402-toml-json.mjs";
 import { listFormatTool } from "../_lib/x402tools/x402-list-format.mjs";
+import { textWrapTool } from "../_lib/x402tools/x402-text-wrap.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -199,6 +200,7 @@ export const TOOLS = {
   "x402-card-validate": cardValidateTool,
   "x402-toml-json": tomlJsonTool,
   "x402-list-format": listFormatTool,
+  "x402-text-wrap": textWrapTool,
 };
 
 export default async function handler(req, res, deps = {}) {
