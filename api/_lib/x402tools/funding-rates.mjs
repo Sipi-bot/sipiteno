@@ -61,6 +61,24 @@ async function okx(symbol, fetchImpl) {
 
 const UA = { "User-Agent": "sipiteno-x402/2.2", Accept: "application/json" };
 
+// CoinGecko aggregates derivatives funding rates and is reachable from any Vercel region,
+// giving a stable fallback when an exchange API geo-blocks the egress IP.
+async function cgDerivative(exchangeId, venueLabel, symbol, fetchImpl) {
+  const res = await fetchImpl(`https://api.coingecko.com/api/v3/derivatives/exchanges/${exchangeId}?include_tickers=details`, { signal: AbortSignal.timeout(15000), headers: UA });
+  if (!res.ok) throw new Error(`cg_${exchangeId}_${res.status}`);
+  const d = await res.json();
+  const row = (d?.tickers || []).find((t) => (t.symbol || "").toUpperCase() === symbol);
+  const rate = typeof row?.funding_rate === "number" ? row.funding_rate : null;
+  if (rate === null || !isFinite(rate)) throw new Error(`cg_${exchangeId}_no_rate`);
+  return {
+    venue: venueLabel + " (via CoinGecko)",
+    funding_rate_pct: Math.round(rate * 10000) / 100,
+    funding_rate_8h_pct: Math.round(rate * 100 * 100) / 100,
+    mark_price: typeof row?.price === "number" ? row.price : null,
+    next_funding_ms: null,
+  };
+}
+
 async function bitget(symbol, fetchImpl) {
   const res = await fetchImpl(`https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES&symbol=${symbol}`, { signal: AbortSignal.timeout(15000), headers: UA });
   if (!res.ok) throw new Error(`bitget_${res.status}`);
@@ -169,6 +187,8 @@ export const fundingRatesTool = {
     // Binance/Bybit geo-block some cloud IPs (451/403); gather from all venues, need at least 2.
     const VENUES = [
       ["Bitget USDT-FUTURES", bitget],
+      ["Binance USD-M via CoinGecko", (s, f) => cgDerivative("binance_futures", "Binance USD-M", s, f)],
+      ["Bybit linear via CoinGecko", (s, f) => cgDerivative("bybit_perpetuals_usd", "Bybit linear", s, f)],
       ["Kraken Futures PF (USD-margined, hourly funding)", kraken],
       ["Gate.io USDT futures", gate],
       ["MEXC USDT futures", mexc],
