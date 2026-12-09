@@ -68,7 +68,8 @@ export const gasCostEstimateTool = {
   async run(v, { fetch: fetchImpl = fetch } = {}) {
     const _f = fetchImpl;
     const valueWei = BigInt(Math.round(v.value * 1e18));
-    const tx = { to: v.to, value: "0x" + valueWei.toString(16), from: v.from || "0x0000000000000000000000000000000000000000" };
+    const tx = { to: v.to, value: "0x" + valueWei.toString(16) };
+    if (v.from) tx.from = v.from;
     if (v.data) tx.data = v.data;
     let gasUnits;
     try {
