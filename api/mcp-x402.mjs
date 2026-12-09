@@ -28,7 +28,7 @@ const STORE_CHECK = {
 };
 
 // MCP tool name -> backing HTTP tool. Order = the order in /openapi.json.
-const ORDER = ["preflight", "trust-check", "package-guard", "token-safety", "domain-trust", "email-check", "vat-check", "fx-rate", "page-read", "store-policy", "injection-screen", "store-check", "sanctions-screen", "tx-guard", "iban-check", "sign-or-stop", "source-search", "csv-preflight", "company-enrich", "web-search", "weather", "rtl-fix", "uk-officers-psc", "email-send", "grants-search", "crypto-price", "weather-forecast", "funding-rates", "polymarket-odds", "stock-quote", "gas-fees", "trending-coins", "crypto-news", "swap-quote", "ens-lookup", "defi-yields", "wallet-balance", "base-tx", "erc20-allowance", "stablecoin-peg", "payment-qr"];
+const ORDER = ["preflight", "trust-check", "package-guard", "token-safety", "domain-trust", "email-check", "vat-check", "fx-rate", "page-read", "store-policy", "injection-screen", "store-check", "sanctions-screen", "tx-guard", "iban-check", "sign-or-stop", "source-search", "csv-preflight", "company-enrich", "web-search", "weather", "rtl-fix", "uk-officers-psc", "email-send", "grants-search", "crypto-price", "weather-forecast", "funding-rates", "polymarket-odds", "stock-quote", "gas-fees", "trending-coins", "crypto-news", "swap-quote", "ens-lookup", "defi-yields", "wallet-balance", "base-tx", "erc20-allowance", "stablecoin-peg", "payment-qr", "sig-verify"];
 export const PAID = ORDER.map((slug) => {
   const t = slug === "store-check" ? STORE_CHECK : HTTP_TOOLS[slug];
   if (!t) throw new Error("missing tool " + slug);
