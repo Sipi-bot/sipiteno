@@ -3259,6 +3259,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-bill-audit": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Audit a paid x402 endpoint: live 402 price vs catalog",
+        "description": "Is this paid API about to overcharge me? Send any x402 endpoint URL (plus an optional expected price) and I probe it live, parse the real 402 challenge, and compare the on-the-wire price with the catalog: exact charge, listed price, markup ratio, plain verdict. Charged when the audit resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-bill-audit-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "endpoint",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The paid endpoint URL to audit"
+          },
+          {
+            "name": "expected_price",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional expected price in USDC"
+          }
+        ]
+      }
     }
   }
 }

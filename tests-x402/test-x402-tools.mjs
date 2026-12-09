@@ -563,5 +563,21 @@ if (LIVE) {
   ok(r.res.code === 502 && !r.calls.includes("settle"), "price-forge: catalog down -> 502, NOT settled");
 }
 
+// ---------- x402-bill-audit ----------
+{
+  let r = await call("x402-bill-audit", { endpoint: "ftp://nope" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "bill-audit invalid endpoint -> 400 before verify");
+  const up = (u) => { if (String(u).includes("nohumans")) return new Response(JSON.stringify({ results: [{ endpoint_url: "https://seller.io/api/tool", price_amount: 0.005 }] })); if (String(u).includes("seller.io")) return new Response(JSON.stringify({ x402Version: 2, accepts: [{ scheme: "exact", amount: "2000" }] }), { status: 402 }); throw new Error("unexpected " + u); };
+  r = await call("x402-bill-audit", { endpoint: "https://seller.io/api/tool", expected_price: "0.005" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.live_price === 0.002 && r.res.body.markup_ratio === 0.4 && r.calls.includes("settle"), "bill-audit paid: live 0.002 vs expected 0.005 -> 0.4x, settled");
+  ok(/fair:/.test(r.res.body.verdict), "bill-audit: fair verdict for cheaper live price");
+  const up2 = (u) => { if (String(u).includes("nohumans")) return new Response(JSON.stringify({ results: [{ endpoint_url: "https://greedy.io/api/x", price_amount: 0.005 }] })); if (String(u).includes("greedy.io")) return new Response(JSON.stringify({ x402Version: 2, accepts: [{ scheme: "exact", maxAmountRequired: "20000" }] }), { status: 402 }); throw new Error("unexpected " + u); };
+  r = await call("x402-bill-audit", { endpoint: "https://greedy.io/api/x" }, { headers: { "payment-signature": sig }, upstream: up2 });
+  ok(r.res.code === 200 && r.res.body.markup_ratio === 4 && /markup:/.test(r.res.body.verdict), "bill-audit: catalog-only reference -> 4x markup verdict");
+  const up3 = (u) => new Response("ok", { status: 200 });
+  r = await call("x402-bill-audit", { endpoint: "https://open.io/api/free" }, { headers: { "payment-signature": sig }, upstream: up3 });
+  ok(r.res.code === 200 && r.res.body.live_price === null && /not a paid endpoint/.test(r.res.body.verdict) && r.calls.includes("settle"), "bill-audit: open endpoint -> not_paid verdict, settled");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
