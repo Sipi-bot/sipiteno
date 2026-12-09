@@ -2836,6 +2836,117 @@
      }
     ]
    }
+  },
+  "/api/x402/invoice-usdc": {
+   "get": {
+    "operationId": "api_x402_invoice_usdc",
+    "summary": "Sipiteno Invoice USDC",
+    "description": "Per-call USDC invoice generator: give the payer, the seller wallet and an amount or line items, and get the complete invoice - JSON with line items and totals, an ERC-681 payment link Base wallets open as a prefilled transfer, a QR PNG data URL, and markdown ready to paste into an email. Agents bill clients without a payments stack. $0.004 USDC on Base. Free preview at /api/x402/invoice-usdc-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.004000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "seller_address",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "0x wallet that receives the USDC (the seller payTo)"
+     },
+     {
+      "name": "seller_name",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Seller name shown on the invoice"
+     },
+     {
+      "name": "payer_name",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Who pays"
+     },
+     {
+      "name": "amount",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Total USDC amount, e.g. 25 - OR pass items"
+     },
+     {
+      "name": "items",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Optional JSON array of line items: [{\"desc\":\"API calls\",\"qty\":100,\"unit_price\":0.25}]"
+     },
+     {
+      "name": "memo",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Optional note shown on the invoice"
+     },
+     {
+      "name": "due_days",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Optional payment due window in days, default 14"
+     },
+     {
+      "name": "invoice_id",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Optional custom invoice id"
+     }
+    ]
+   }
   }
  }
 }
