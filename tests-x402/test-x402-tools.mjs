@@ -722,5 +722,21 @@ if (LIVE) {
   ok(/over budget/.test(r.res.body.verdict) && /lasts 25 days/.test(r.res.body.verdict), "spend-forecast: over-budget verdict names days-to-cap");
 }
 
+// ---------- x402-latency-probe ----------
+{
+  let r = await call("x402-latency-probe", { endpoint: "http://127.0.0.1:8080/x" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "latency-probe private host -> 400 before verify");
+  const up = (u) => new Response(JSON.stringify({ accepts: [{ maxAmountRequired: "3000" }] }), { status: 402 });
+  r = await call("x402-latency-probe", { endpoint: "https://seller.com/api/x402/tool" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.median_ms >= 0 && r.res.body.challenge_price === 0.003 && r.calls.includes("settle"), "latency-probe paid: 3 stable 402 probes, challenge price parsed, settled");
+  ok(/(fast|acceptable|slow|flaky): median/.test(r.res.body.verdict), "latency-probe: verdict grades speed");
+  const upN = (u) => { throw new TypeError("fetch failed"); };
+  r = await call("x402-latency-probe", { endpoint: "https://dead.io/x" }, { headers: { "payment-signature": sig }, upstream: upN });
+  ok(/unreachable/.test(r.res.body.verdict), "latency-probe: all-fail -> unreachable verdict");
+  const upNP = (u) => new Response("hello", { status: 200 });
+  r = await call("x402-latency-probe", { endpoint: "https://free.io/x" }, { headers: { "payment-signature": sig }, upstream: upNP });
+  ok(/not-paid/.test(r.res.body.verdict), "latency-probe: 200-only -> not-paid verdict");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
