@@ -672,5 +672,27 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.matched === 0 && /nothing to advise/.test(r.res.body.verdict), "buy-advisor: no matches -> nothing-to-advice verdict, settled");
 }
 
+// ---------- x402-seller-compare ----------
+{
+  let r = await call("x402-seller-compare", { domain_a: "bad", domain_b: "ok.com" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "seller-compare invalid domain_a -> 400 before verify");
+  const up = (u) => {
+    if (String(u).includes("q=big.io")) return new Response(JSON.stringify({ results: [
+      { endpoint_url: "https://big.io/1", price_amount: 0.002, status: "verified" },
+      { endpoint_url: "https://big.io/2", price_amount: 0.004, status: "verified" },
+      { endpoint_url: "https://big.io/3", price_amount: 0.006, status: "unverified" },
+      { endpoint_url: "https://big.io/4", price_amount: 0.002, status: "verified" },
+      { endpoint_url: "https://big.io/5", price_amount: 0.003, status: "verified" },
+    ] }));
+    if (String(u).includes("q=small.io")) return new Response(JSON.stringify({ results: [
+      { endpoint_url: "https://small.io/1", price_amount: 0.01, status: "unverified" },
+    ] }));
+    throw new Error("unexpected " + u);
+  };
+  r = await call("x402-seller-compare", { domain_a: "small.io", domain_b: "big.io" }, { headers: { "payment-signature": sig }, upstream: up });
+  ok(r.res.code === 200 && r.res.body.winner === "big.io" && r.calls.includes("settle"), "seller-compare paid: big.io wins on trust verdict, settled");
+  ok(/buy from big.io/.test(r.res.body.verdict), "seller-compare: verdict names the winner");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
