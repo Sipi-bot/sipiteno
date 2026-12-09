@@ -2308,6 +2308,54 @@
      }
     ]
    }
+  },
+  "/api/x402/base-tx": {
+   "get": {
+    "operationId": "api_x402_base_tx",
+    "summary": "Sipiteno Base Tx Check",
+    "description": "Per-call transaction receipt check on Base, read straight from the node: success or reverted status, block, timestamp, gas used, value, and ERC20 Transfer events decoded. Keyless. Use it to confirm an x402 settlement actually landed. Charged only when the tx has a final status. $0.002 USDC on Base. Free preview at /api/x402/base-tx-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "tx",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Transaction hash (0x...)"
+     }
+    ]
+   }
   }
  }
 }
