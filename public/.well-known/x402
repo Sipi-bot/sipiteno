@@ -1299,6 +1299,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-token-snapshot",
+      "method": "GET",
+      "description": "Check a whole watchlist in ONE paid call: send up to 10 token ids and I fetch each token's price path and return per token: current price, 24h / 7d / 30d change percent, and a trend verdict up/down/flat, plus a batch summary of how many are up. The fastest read on a basket of tokens before an agent acts. Charged when the snapshot resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-snapshot-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

@@ -945,5 +945,18 @@ if (LIVE) {
   ok(/2 of 3 endpoints healthy; cheapest 0.003, priciest 0.005/.test(r.res.body.verdict), "bulk-probe: batch verdict with price range");
 }
 
+// ---------- x402-token-snapshot ----------
+{
+  let r = await call("x402-token-snapshot", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "token-snapshot missing tokens -> 400 before verify");
+  const chart = (p0, p1) => new Response(JSON.stringify({ coins: { "coingecko:test": { prices: [ { timestamp: Math.floor(Date.now() / 1000) - 31 * 86400, price: p0 }, { timestamp: Math.floor(Date.now() / 1000), price: p1 } ] } } }), { status: 200 });
+  r = await call("x402-token-snapshot", { tokens: "coingecko:test" }, { headers: { "payment-signature": sig }, upstream: (u) => {
+    if (String(u).includes("coins.llama.fi")) return chart(100, 105);
+    return new Response("{}", { status: 500 });
+  } });
+  ok(r.res.code === 200 && r.res.body.count === 1 && r.res.body.tokens[0].price === 105 && r.res.body.tokens[0].change_30d === 5 && r.calls.includes("settle"), "token-snapshot paid: price + 30d change computed");
+  ok(/1 of 1 tokens priced/.test(r.res.body.verdict), "token-snapshot: batch verdict");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
