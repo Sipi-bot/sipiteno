@@ -92,6 +92,7 @@ import { macInfoTool } from "../_lib/x402tools/x402-mac-info.mjs";
 import { jwtDecodeTool } from "../_lib/x402tools/x402-jwt-decode.mjs";
 import { filenameCleanTool } from "../_lib/x402tools/x402-filename-clean.mjs";
 import { percentTool } from "../_lib/x402tools/x402-percent.mjs";
+import { geoDistanceTool } from "../_lib/x402tools/x402-geo-distance.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -187,6 +188,7 @@ export const TOOLS = {
   "x402-jwt-decode": jwtDecodeTool,
   "x402-filename-clean": filenameCleanTool,
   "x402-percent": percentTool,
+  "x402-geo-distance": geoDistanceTool,
 };
 
 export default async function handler(req, res, deps = {}) {
