@@ -71,7 +71,8 @@ export const walletMulticallTool = {
     }
     const decoded = decodeFunctionResult({ abi: AGG3, functionName: "aggregate3", data: m3res });
     // decodeFunctionResult unwraps a single tuple[] output: decoded IS the results array
-    const ret = Array.isArray(decoded) && Array.isArray(decoded[0]) ? decoded : decoded[0];
+    // (if viem ever wraps it, decoded[0] would itself be an array)
+    const ret = Array.isArray(decoded[0]) ? decoded[0] : decoded;
     const nonZeroIds = [];
     const tokens = v.tokens.map((t, i) => {
       const okRes = ret[i]?.success === true;
