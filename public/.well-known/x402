@@ -617,6 +617,25 @@
      }
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/swap-quote",
+   "method": "GET",
+   "description": "Per-call Uniswap V3 swap quote on Base: best output amount for one swap across fee tiers, with the effective unit price and gas estimate, straight from the on-chain QuoterV2 read call. Keyless. Supports ETH and USDC by symbol, or any token address with its decimals. Charged only when a pool quotes. $0.004 USDC on Base. Free preview at /api/x402/swap-quote-preview.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "4000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ]
   }
  ]
 }
