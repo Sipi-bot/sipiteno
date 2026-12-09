@@ -4392,6 +4392,44 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-market-pulse": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Market pulse: total paid x402 listings, 7-day growth, category histogram, median price",
+        "description": "How big is the paid x402 market right now? One call samples the live nohumans catalog: total paid listings, how many appeared in the last 7 days (growth), the top 10 categories by count, and the median + p90 price. For builders deciding whether the market is real and where the gaps are. Charged when the pulse resolves. $0.003 USDC on Base. Preview at /api/x402/x402-market-pulse-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": []
+      }
     }
   }
 }
