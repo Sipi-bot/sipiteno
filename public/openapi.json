@@ -4592,6 +4592,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-token-snapshot": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Token snapshot: up to 10 tokens, price + 24h/7d/30d change + trend in one call",
+        "description": "Check a whole watchlist in ONE paid call: send up to 10 token ids and I fetch each token's price path and return per token: current price, 24h / 7d / 30d change percent, and a trend verdict up/down/flat, plus a batch summary of how many are up. The fastest read on a basket of tokens before an agent acts. Charged when the snapshot resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-snapshot-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated token ids, max 10"
+          }
+        ]
+      }
     }
   }
 }
