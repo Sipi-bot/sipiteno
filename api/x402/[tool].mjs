@@ -100,6 +100,7 @@ import { tomlJsonTool } from "../_lib/x402tools/x402-toml-json.mjs";
 import { listFormatTool } from "../_lib/x402tools/x402-list-format.mjs";
 import { textWrapTool } from "../_lib/x402tools/x402-text-wrap.mjs";
 import { textStatsTool } from "../_lib/x402tools/x402-text-stats.mjs";
+import { rotShiftTool } from "../_lib/x402tools/x402-rot-shift.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -203,6 +204,7 @@ export const TOOLS = {
   "x402-list-format": listFormatTool,
   "x402-text-wrap": textWrapTool,
   "x402-text-stats": textStatsTool,
+  "x402-rot-shift": rotShiftTool,
 };
 
 export default async function handler(req, res, deps = {}) {

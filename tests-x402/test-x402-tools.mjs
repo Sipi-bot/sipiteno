@@ -1236,5 +1236,18 @@ if (LIVE) {
   ok(p2.res.body.paragraphs === 2 && Object.keys(p2.res.body.top_words).length === 0, "stats: paragraphs + top=0");
 }
 
+// ---------- x402-rot-shift ----------
+{
+  let r = await call("x402-rot-shift", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "rot missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-rot-shift", { text: "Uryyb Jbeyq" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.result === "Hello World", "rot paid: rot13 decode");
+  const at = await call("x402-rot-shift", { text: "abc XYZ", shift: "atbash" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(at.res.body.result === "zyx CBA", "rot: atbash");
+  const rt = await call("x402-rot-shift", { text: "Hello", shift: "1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(rt.res.body.result === "Ifmmp", "rot: rot-1 case preserved");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

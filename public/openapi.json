@@ -6050,6 +6050,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-rot-shift": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Rot shift: rot13, rot-N and atbash, offline",
+        "description": "rot13, rot-N and atbash, offline. Send text with shift=13 (default, rot13) or any integer: letters shift with case preserved, everything else passes through. Decoding is the same call with a negative shift (rot13 is its own inverse). shift=atbash flips a-z. For spoilers, puzzle answers, CTF hints and old forum posts. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-rot-shift-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The text to transform"
+          },
+          {
+            "name": "shift",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "13 (default), any integer, or atbash"
+          }
+        ]
+      }
     }
   }
 }

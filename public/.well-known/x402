@@ -1635,6 +1635,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-rot-shift",
+      "method": "GET",
+      "description": "rot13, rot-N and atbash, offline. Send text with shift=13 (default, rot13) or any integer: letters shift with case preserved, everything else passes through. Decoding is the same call with a negative shift (rot13 is its own inverse). shift=atbash flips a-z. For spoilers, puzzle answers, CTF hints and old forum posts. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-rot-shift-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
