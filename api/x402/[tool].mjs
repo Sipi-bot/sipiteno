@@ -47,6 +47,7 @@ import { walletMulticallTool } from "../_lib/x402tools/wallet-multicall.mjs";
 import { cryptoHistoryTool } from "../_lib/x402tools/crypto-history.mjs";
 import { invoiceUsdcTool } from "../_lib/x402tools/invoice-usdc.mjs";
 import { portfolioValueTool } from "../_lib/x402tools/portfolio-value.mjs";
+import { paymentProofTool } from "../_lib/x402tools/payment-proof.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -97,6 +98,7 @@ export const TOOLS = {
   "crypto-history": cryptoHistoryTool,
   "invoice-usdc": invoiceUsdcTool,
   "portfolio-value": portfolioValueTool,
+  "payment-proof": paymentProofTool,
 };
 
 export default async function handler(req, res, deps = {}) {
