@@ -33,7 +33,7 @@ export const cryptoHistoryTool = {
     required: ["price", "change_pct"],
   },
   outputExample: {
-    token: "coingecko:ethereum", price: 3039.05,
+    token: "coingecko:ethereum", price: 3039.05, change_pct: 2.3,
     change_24h_pct: -0.4, change_7d_pct: 2.3, change_30d_pct: null,
     points: [{ t: "2026-12-02", price: 2990.9 }],
   },
