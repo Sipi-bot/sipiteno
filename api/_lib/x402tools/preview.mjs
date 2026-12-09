@@ -35,6 +35,18 @@ export async function serveGenericPreview(tool, req, res) {
   if (!v.ok) {
     return res.status(400).json({ preview: true, charged: false, error: v.error, hint: v.hint, paid_endpoint: tool.path, example_query: tool.exampleQuery });
   }
+  // side-effect tools (sends, writes) must never run inside a free preview: validate only
+  if (tool.sideEffects) {
+    return res.status(200).json({
+      preview: true,
+      charged: false,
+      would_charge: true,
+      decision: `validate-only preview: params accepted, the paid call performs a real send for $${tool.priceLabel}`,
+      result: { accepted_params: Object.keys(v.value), charged_on_success: true },
+      paid_endpoint: tool.path,
+      full_call: tool.method === "POST" ? `POST ${tool.path} JSON ${JSON.stringify(tool.exampleQuery || {})}` : `GET ${tool.path}?${new URLSearchParams(tool.exampleQuery || {}).toString()}`,
+    });
+  }
   let out;
   try {
     out = await Promise.resolve(tool.run(v.value, { fetch: globalThis.fetch }));
