@@ -1833,6 +1833,102 @@
      }
     ]
    }
+  },
+  "/api/x402/polymarket-odds": {
+   "get": {
+    "operationId": "api_x402_polymarket_odds",
+    "summary": "Sipiteno Polymarket Odds",
+    "description": "Per-call prediction-market odds from Polymarket for one search term: matching active markets with their outcomes and current prices (Yes/No implied probabilities), volumes and end dates, straight from the keyless Gamma API. Charged only when at least one active market resolves. $0.003 USDC on Base. Free preview at /api/x402/polymarket-odds-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.003000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Search term, e.g. bitcoin, fed rates, ethereum"
+     }
+    ]
+   }
+  },
+  "/api/x402/stock-quote": {
+   "get": {
+    "operationId": "api_x402_stock_quote",
+    "summary": "Sipiteno Stock Quote",
+    "description": "Per-call US stock quote for one ticker: last price, previous close, change and percent change, day range and 52-week range, market state, straight from Yahoo Finance. No API key. Charged only when the ticker resolves to a live quote. $0.002 USDC on Base. Free preview at /api/x402/stock-quote-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "symbol",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "US ticker, e.g. AAPL, TSLA, MSFT"
+     }
+    ]
+   }
   }
  }
 }

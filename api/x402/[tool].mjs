@@ -28,6 +28,8 @@ import { grantsSearchTool } from "../_lib/x402tools/grants-search.mjs";
 import { cryptoPriceTool } from "../_lib/x402tools/crypto-price.mjs";
 import { weatherForecastTool } from "../_lib/x402tools/weather-forecast.mjs";
 import { fundingRatesTool } from "../_lib/x402tools/funding-rates.mjs";
+import { polymarketOddsTool } from "../_lib/x402tools/polymarket-odds.mjs";
+import { stockQuoteTool } from "../_lib/x402tools/stock-quote.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -59,6 +61,8 @@ export const TOOLS = {
   "crypto-price": cryptoPriceTool,
   "weather-forecast": weatherForecastTool,
   "funding-rates": fundingRatesTool,
+  "polymarket-odds": polymarketOddsTool,
+  "stock-quote": stockQuoteTool,
 };
 
 export default async function handler(req, res, deps = {}) {
