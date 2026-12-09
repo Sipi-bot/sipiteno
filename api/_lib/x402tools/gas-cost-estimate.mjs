@@ -4,18 +4,29 @@
 // returns the breakdown: gas units, gas price gwei, fee ETH, fee USD.
 // Charged when the simulation resolves; a reverting call returns the revert reason free.
 
-const RPCS = ["https://base-rpc.publicnode.com", "https://base.drpc.org", "https://mainnet.base.org", "https://base-mainnet.public.blastapi.io"];
+const RPCS = ["https://base-pokt.nodies.app", "https://base.meowrpc.com", "https://base.drpc.org", "https://base-rpc.publicnode.com", "https://mainnet.base.org", "https://base-mainnet.public.blastapi.io"];
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function rpcOnce(url, method, params) {
+  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+  const d = await r.json();
+  if (d.error) throw new Error(d.error.message || "rpc_error");
+  return d.result;
+}
 async function rpc(method, params) {
   let last = null;
-  for (const url of RPCS) {
-    try {
-      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-      const d = await r.json();
-      if (d.error) throw new Error(d.error.message || "rpc_error");
-      return d.result;
-    } catch (e) { last = e; }
+  const log = [];
+  for (let round = 0; round < 3; round++) {
+    for (const url of RPCS) {
+      try { return await rpcOnce(url, method, params); } catch (e) {
+        last = e;
+        if (round === 0) log.push(url.replace("https://", "").split("/")[0] + ": " + String(e?.message || e).slice(0, 60));
+      }
+    }
+    if (round < 2) await sleep(600 + round * 600); // per-second CU limits refill; retry the whole chain
   }
-  throw last || new Error("all_rpcs_failed");
+  const err = last || new Error("all_rpcs_failed");
+  err.message = err.message + " [" + log.join(" | ") + "]";
+  throw err;
 }
 function norm(a) {
   try { return getAddress(a); } catch { return null; }
@@ -38,7 +49,7 @@ export const gasCostEstimateTool = {
     from: { description: "Optional 0x sender address for the simulation (defaults to the zero address)" },
   },
   required: ["to"],
-  exampleQuery: { to: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", data: "0xa9059cbb000000000000000000000000e30f9cf88d8a89b7265685318a7ab085d8e4b850000000000000000000000000000000000000000000000000de0b6b3a7640000", from: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
+  exampleQuery: { to: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", data: "0xa9059cbb000000000000000000000000e30f9cf88d8aa89b7265685318a7ab085d8e4b8500000000000000000000000000000000000000000000000000000000000f4240", from: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
   outputSchema: {
     type: "object",
     properties: { gas_units: { type: "number" }, fee_usd: { type: "number" } },
@@ -76,8 +87,10 @@ export const gasCostEstimateTool = {
       gasUnits = await rpc("eth_estimateGas", [tx]);
     } catch (e) {
       const msg = String(e?.message || e);
+      let conn = null;
+      try { conn = await rpc("eth_getBalance", ["0x0000000000000000000000000000000000000000", "latest"]); } catch (e2) { conn = "conn_fail: " + String(e2?.message || e2).slice(0, 80); }
       if (/revert|execution/i.test(msg)) return { ok: false, status: 400, error: "call_would_revert", note: "no payment was taken", detail: msg.slice(0, 200) };
-      return { ok: false, status: 502, error: "rpc_unreachable", note: "no payment was taken", detail: msg.slice(0, 120) };
+      return { ok: false, status: 502, error: "rpc_unreachable", note: "no payment was taken", detail: msg.slice(0, 400), body: { estimate_gas_error: msg.slice(0, 400), conn_check: conn } };
     }
     const gasPriceHex = await rpc("eth_gasPrice", []);
     const gasUnitsN = Number(BigInt(gasUnits));
