@@ -1579,6 +1579,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-toml-json",
+      "method": "GET",
+      "description": "TOML to JSON and JSON to TOML, offline. mode=toml (default) parses a TOML document (pyproject.toml, Cargo.toml, wrangler.toml) into JSON: tables, dotted keys, arrays of tables, inline tables, strings, ints, floats, booleans; dates as strings. mode=json converts a JSON object to clean TOML with escaped strings and valid nesting. Hand-editing config is how agents break builds. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-toml-json-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

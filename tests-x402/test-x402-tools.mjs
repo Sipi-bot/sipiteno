@@ -1190,5 +1190,16 @@ if (LIVE) {
   ok(bad.res.body.luhn === false, "card: Luhn failure flagged");
 }
 
+// ---------- x402-toml-json ----------
+{
+  let r = await call("x402-toml-json", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "toml missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-toml-json", { mode: "toml", input: "[project]\nname = \"demo\"\n[[servers]]\nhost = \"a.com\"\n[[servers]]\nhost = \"b.com\"" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.json.servers.length === 2 && r.res.body.json.servers[1].host === "b.com" && r.calls.includes("settle"), "toml paid: tables + arrays of tables parsed");
+  const rt = await call("x402-toml-json", { mode: "json", input: "{\"a\":{\"b\":{\"c\":1}},\"top\":true}" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(rt.res.body.toml.includes("[a.b]") && rt.res.body.toml.includes("c = 1"), "toml: nested JSON emits [a.b] header");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
