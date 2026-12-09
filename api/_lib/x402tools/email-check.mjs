@@ -34,9 +34,9 @@ export const emailCheckTool = {
   priceAtomic: 3000,
   priceLabel: "0.003",
   serviceName: "Sipiteno Email Check",
-  tags: ["email", "verification", "deliverability", "disposable", "lead-quality", "outreach"],
+  tags: ["email", "verification", "deliverability", "disposable", "spf", "dmarc", "mx", "lead-quality", "outreach"],
   description:
-    "Check an e-mail address before an agent sends to it or stores it. Validates syntax, looks up the domain's MX records, flags disposable-mail domains (10,000+ listed), free providers and role accounts (info@, sales@), suggests a fix for typo domains (gmial.com) and detects null-MX domains that refuse mail. Does not contact the mailbox. Returns deliverability signal and reasons. $0.003 USDC on Base. Not charged if DNS cannot be reached.",
+    "Check an e-mail before an agent sends to it or stores it. Validates syntax, looks up the domain's MX records and mail authentication (SPF and DMARC), flags disposable domains (10,000+ listed), free providers and role accounts (info@, sales@), suggests a fix for typo domains (gmial.com) and detects null-MX domains that refuse mail. Does not contact the mailbox. Returns deliverability signal, SPF/DMARC status and reasons. $0.003 USDC on Base. Not charged if DNS cannot be reached.",
   params: { email: { description: "E-mail address to check, e.g. jane@example.com" } },
   required: ["email"],
   exampleQuery: { email: "jane.doe@gmial.com" },
@@ -52,13 +52,26 @@ export const emailCheckTool = {
     return { ok: true, value: p };
   },
   async run({ local, domain, address }, { fetch: fetchImpl }) {
-    let mx, a;
+    let mx, a, spf, dmarc;
     try {
       mx = await doh(fetchImpl, domain, "MX");
       a = mx.answers.length ? { answers: [], status: 0 } : await doh(fetchImpl, domain, "A");
     } catch (e) {
       return { ok: false, status: 502, error: "dns_unreachable", note: "DNS could not be reached, so no payment was taken", details: String(e.message || e).slice(0, 100) };
     }
+    // SPF and DMARC via the same DoH helper (TXT records), both best-effort
+    const txtRecords = async (name) => {
+      try {
+        const r = await doh(fetchImpl, name, "TXT");
+        return r.answers.map((x) => x.data.replace(/^"|"$/g, ""));
+      } catch {
+        return [];
+      }
+    };
+    [spf, dmarc] = await Promise.all([
+      txtRecords(domain).then((t) => t.find((x) => x.toLowerCase().startsWith("v=spf1")) ?? null),
+      txtRecords("_dmarc." + domain).then((t) => t.find((x) => x.toLowerCase().startsWith("v=dmarc1")) ?? null),
+    ]);
     const records = mx.answers.map((r) => { const [pri, ...h] = r.data.split(" "); return { priority: Number(pri), host: h.join(" ").replace(/\.$/, "") }; }).sort((x, y) => x.priority - y.priority);
     const nullMx = records.length === 1 && records[0].host === "";
     const nx = mx.status === 3;
@@ -78,7 +91,9 @@ export const emailCheckTool = {
     if (typo) { if (signal === "likely_deliverable") signal = "risky"; reasons.push("possible_typo_domain:" + typo); }
     if (role) { if (signal === "likely_deliverable") signal = "risky"; reasons.push("role_account_not_a_person"); }
     if (free) reasons.push("free_provider");
+    const auth = { spf_record: spf, dmarc_record: dmarc, spf_present: !!spf, dmarc_present: !!dmarc };
+    if (signal === "likely_deliverable" && !auth.spf_present && !auth.dmarc_present && !free) { signal = "risky"; reasons.push("no_spf_and_no_dmarc_on_domain"); }
     if (signal === "likely_deliverable" && !reasons.length) reasons.push("domain_accepts_mail");
-    return { ok: true, result: { email: address, domain, syntax_valid: true, signal, reasons, did_you_mean: typo ? local + "@" + typo : null, mx: { has_mx: hasMx, null_mx: nullMx, records: records.slice(0, 5) }, disposable, free_provider: free, role_account: role, mailbox_probed: false, checked_at: new Date().toISOString(), sources: ["DNS-over-HTTPS (Cloudflare/Google)", "disposable-email-domains (CC0)"], note: "Domain-level checks only. The mailbox itself is never contacted, so a likely_deliverable result is not a guarantee." } };
+    return { ok: true, result: { email: address, domain, syntax_valid: true, signal, reasons, did_you_mean: typo ? local + "@" + typo : null, mx: { has_mx: hasMx, null_mx: nullMx, records: records.slice(0, 5) }, authentication: auth, disposable, free_provider: free, role_account: role, mailbox_probed: false, checked_at: new Date().toISOString(), sources: ["DNS-over-HTTPS (Cloudflare/Google)", "disposable-email-domains (CC0)"], note: "Domain-level checks only. The mailbox itself is never contacted, so a likely_deliverable result is not a guarantee." } };
   },
 };
