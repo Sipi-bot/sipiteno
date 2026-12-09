@@ -1165,5 +1165,18 @@ if (LIVE) {
   ok(pl.res.body.plural === "people" && pl.res.body.singular === "person", "grammar: plural input normalized, no double plural");
 }
 
+// ---------- x402-date-math ----------
+{
+  let r = await call("x402-date-math", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "date missing date -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-date-math", { date: "2026-01-31", add: "+1m" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.result === "2026-02-28" && r.res.body.clamped === true && r.calls.includes("settle"), "date paid: Jan 31 +1m clamps to Feb 28");
+  const bt = await call("x402-date-math", { date: "2026-12-09", between: "2026-12-24" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bt.res.body.days_between === 15 && bt.res.body.business_days_between === 11, "date: 15 days, 11 business days between");
+  const me = await call("x402-date-math", { date: "2026-12-09", meta: "true" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(me.res.body.meta.quarter === 4 && me.res.body.meta.weekday === "Wednesday" && me.res.body.meta.iso_week === 50, "date: meta ISO week 50, Q4, Wednesday");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
