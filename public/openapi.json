@@ -3660,6 +3660,81 @@
         },
         "parameters": []
       }
+    },
+    "/api/x402/x402-spend-forecast": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Forecast monthly agent spend on a paid tool",
+        "description": "How much will my agent spend on this paid tool? Send the price per call in USDC, expected calls per day, an optional busy-day multiplier, and an optional monthly budget cap, and get the forecast: daily and monthly spend, p90 month with bursts, calls before the cap is hit, and a plain verdict: within budget / tight / over. Charged when the forecast resolves. $0.003 USDC on Base. Preview at /api/x402/x402-spend-forecast-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "price_per_call",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Price per call in USDC"
+          },
+          {
+            "name": "calls_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Expected calls per day"
+          },
+          {
+            "name": "burst",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Busy-day multiplier, default 1.5"
+          },
+          {
+            "name": "budget",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Monthly budget cap in USDC"
+          }
+        ]
+      }
     }
   }
 }

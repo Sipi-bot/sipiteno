@@ -711,5 +711,16 @@ if (LIVE) {
   ok(r.res.code === 200 && !r.calls.includes("upstream"), "catalog-stats: 15-min cache serves without new upstream calls");
 }
 
+// ---------- x402-spend-forecast ----------
+{
+  let r = await call("x402-spend-forecast", { price_per_call: "0.003" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "spend-forecast missing calls_per_day -> 400 before verify");
+  r = await call("x402-spend-forecast", { price_per_call: 0.003, calls_per_day: 200, budget: 30 }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 200 && r.res.body.daily === 0.6 && r.res.body.monthly === 18 && r.res.body.monthly_p90 === 27 && r.calls.includes("settle"), "spend-forecast paid: 0.6/day, 18/month, p90 27, settled");
+  ok(/within budget/.test(r.res.body.verdict) && /headroom/.test(r.res.body.verdict), "spend-forecast: verdict says within budget with headroom");
+  r = await call("x402-spend-forecast", { price_per_call: 0.003, calls_per_day: 200, budget: 15 }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(/over budget/.test(r.res.body.verdict) && /lasts 25 days/.test(r.res.body.verdict), "spend-forecast: over-budget verdict names days-to-cap");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
