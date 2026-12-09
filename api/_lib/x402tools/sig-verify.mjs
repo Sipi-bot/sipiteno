@@ -58,7 +58,8 @@ export const sigVerifyTool = {
     try {
       valid = await _verifyMessage({ address: v.address, message: v.message, signature: v.signature });
     } catch (e) {
-      return { ok: false, status: 500, error: "verify_failed", note: "no payment was taken", detail: String(e).slice(0, 60) };
+      // an invalid signature point (bad r/s/v) is a deterministic "not valid" answer, not an error
+      valid = false;
     }
     const result = { valid, siwe: false, parsed_domain: null, parsed_nonce: null, parsed_address: null, source: "offline ecrecover (EIP-191), no chain call" };
     const looksSiwe = /wants you to sign in with your Ethereum account/i.test(v.message);
