@@ -70,7 +70,8 @@ export const walletMulticallTool = {
       return { ok: false, status: 502, error: "rpc_unreachable", note: "no payment was taken", detail: String(e).slice(0, 60) };
     }
     const decoded = decodeFunctionResult({ abi: AGG3, functionName: "aggregate3", data: m3res });
-    const ret = decoded[0];
+    // decodeFunctionResult unwraps a single tuple[] output: decoded IS the results array
+    const ret = Array.isArray(decoded) && Array.isArray(decoded[0]) ? decoded : decoded[0];
     const nonZeroIds = [];
     const tokens = v.tokens.map((t, i) => {
       const okRes = ret[i]?.success === true;
