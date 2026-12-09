@@ -2053,6 +2053,72 @@
      }
     ]
    }
+  },
+  "/api/x402/swap-quote": {
+   "get": {
+    "operationId": "api_x402_swap_quote",
+    "summary": "Sipiteno Swap Quote",
+    "description": "Per-call Uniswap V3 swap quote on Base: best output amount for one swap across fee tiers, with the effective unit price and gas estimate, straight from the on-chain QuoterV2 read call. Keyless. Supports ETH and USDC by symbol, or any token address with its decimals. Charged only when a pool quotes. $0.004 USDC on Base. Free preview at /api/x402/swap-quote-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.004000",
+      "protocols": [
+       {
+        "x402": {}
+       }
+      ]
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "from",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Token to sell: eth, usdc, or 0x address"
+     },
+     {
+      "name": "to",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Token to buy: eth, usdc, or 0x address"
+     },
+     {
+      "name": "amount",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "Amount of the from-token to sell, human units (e.g. 0.01)"
+     }
+    ]
+   }
   }
  }
 }
