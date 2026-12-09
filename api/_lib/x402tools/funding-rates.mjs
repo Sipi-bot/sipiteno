@@ -59,6 +59,56 @@ async function okx(symbol, fetchImpl) {
   };
 }
 
+async function bitget(symbol, fetchImpl) {
+  const res = await fetchImpl(`https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES&symbol=${symbol}`, { signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error(`bitget_${res.status}`);
+  const d = await res.json();
+  const row = (d?.data || [])[0];
+  const rate = typeof row?.fundingRate === "string" ? parseFloat(row.fundingRate) : null;
+  if (rate === null || !isFinite(rate)) throw new Error("bitget_no_rate");
+  return {
+    venue: "Bitget USDT-FUTURES",
+    funding_rate_pct: Math.round(rate * 10000) / 100,
+    funding_rate_8h_pct: Math.round(rate * 100 * 100) / 100,
+    mark_price: null,
+    next_funding_ms: row?.nextFundingTime ? Number(row.nextFundingTime) || null : null,
+  };
+}
+
+async function gate(symbol, fetchImpl) {
+  const inst = symbol.slice(0, -5) + "_USDT";
+  const res = await fetchImpl(`https://api.gateio.ws/api/v4/futures/usdt/contracts/${inst}`, { signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error(`gate_${res.status}`);
+  const d = await res.json();
+  const rate = typeof d?.funding_rate === "number" ? d.funding_rate : null;
+  if (rate === null || !isFinite(rate)) throw new Error("gate_no_rate");
+  return {
+    venue: "Gate.io USDT futures",
+    funding_rate_pct: Math.round(rate * 10000) / 100,
+    funding_rate_8h_pct: Math.round(rate * 100 * 100) / 100,
+    mark_price: typeof d?.mark_price === "string" ? parseFloat(d.mark_price) : null,
+    next_funding_ms: d?.funding_next_apply ? d.funding_next_apply * 1000 : null,
+  };
+}
+
+async function mexc(symbol, fetchImpl) {
+  const inst = symbol.slice(0, -5) + "_USDT";
+  const res = await fetchImpl(`https://contract.mexc.com/api/v1/contract/funding_rate/${inst}`, { signal: AbortSignal.timeout(15000) });
+  if (!res.ok) throw new Error(`mexc_${res.status}`);
+  const d = await res.json();
+  const row = d?.data;
+  const raw = row?.fundingRate;
+  const rate = typeof raw === "number" ? raw : typeof raw === "string" ? parseFloat(raw) : null;
+  if (rate === null || !isFinite(rate)) throw new Error("mexc_no_rate");
+  return {
+    venue: "MEXC USDT futures",
+    funding_rate_pct: Math.round(rate * 10000) / 100,
+    funding_rate_8h_pct: Math.round(rate * 100 * 100) / 100,
+    mark_price: typeof row?.fairPrice === "number" ? row.fairPrice : null,
+    next_funding_ms: row?.nextSettleTime ? Number(row.nextSettleTime) : null,
+  };
+}
+
 export const fundingRatesTool = {
   slug: "funding-rates",
   path: "/api/x402/funding-rates",
@@ -81,8 +131,8 @@ export const fundingRatesTool = {
   outputExample: {
     symbol: "ETHUSDT",
     cross_venue_spread_pct: 0.0042,
-    venues: [{ venue: "Binance USD-M", funding_rate_pct: 0.0085, mark_price: 1420.5, next_funding_ms: 1733731200000 }, { venue: "Bybit linear", funding_rate_pct: 0.0043, mark_price: 1420.7, next_funding_ms: 1733731200000 }],
-    source: "Binance + Bybit public market APIs",
+    venues: [{ venue: "Bitget USDT-FUTURES", funding_rate_pct: 0.0085, mark_price: 1420.5, next_funding_ms: 1733731200000 }, { venue: "Gate.io USDT futures", funding_rate_pct: 0.0043, mark_price: 1420.7, next_funding_ms: 1733731200000 }],
+    source: "Bitget / Gate.io / MEXC / Binance / Bybit public market APIs",
   },
   validate(q) {
     let symbol = String(q.symbol ?? "").trim().toUpperCase();
@@ -94,17 +144,21 @@ export const fundingRatesTool = {
     return { ok: true, value: { symbol } };
   },
   async run({ symbol }, { fetch: fetchImpl }) {
-    // Binance geo-blocks some cloud IPs (451); gather from all venues, need at least 2.
-    const attempts = [
-      ["Binance USD-M", binance(symbol, fetchImpl)],
-      ["Bybit linear", bybit(symbol, fetchImpl)],
-      ["OKX swap", okx(symbol, fetchImpl)],
+    // Binance/Bybit geo-block some cloud IPs (451/403); gather from all venues, need at least 2.
+    const VENUES = [
+      ["Bitget USDT-FUTURES", bitget],
+      ["Gate.io USDT futures", gate],
+      ["MEXC USDT futures", mexc],
+      ["Binance USD-M", binance],
+      ["Bybit linear", bybit],
     ];
+    const settled = await Promise.allSettled(VENUES.map(([, fn]) => fn(symbol, fetchImpl)));
     const venues = [];
     const errors = [];
-    for (const [venue, p] of attempts) {
-      try { venues.push(await p); } catch (e) { errors.push(`${venue}: ${(e && e.message) || "error"}`); }
-    }
+    settled.forEach((s, i) => {
+      if (s.status === "fulfilled") venues.push(s.value);
+      else errors.push(`${VENUES[i][0]}: ${(s.reason && s.reason.message) || "error"}`);
+    });
     if (venues.length < 2) {
       return { ok: false, status: 502, error: "not_enough_venues", note: "no payment was taken", details: errors.join("; ").slice(0, 200) };
     }
@@ -117,7 +171,7 @@ export const fundingRatesTool = {
         venues,
         cross_venue_spread_pct: spread,
         next_funding_iso: nextMs ? new Date(nextMs).toISOString() : null,
-        source: "Binance / Bybit / OKX public market APIs",
+        source: "Bitget / Gate.io / MEXC / Binance / Bybit public market APIs",
         note: "funding_rate_pct is the current per-8h rate as a percent. cross_venue_spread_pct = first venue minus second venue (exchange order as resolved); positive means longs pay more on the first venue. Charged only when at least two venues resolved.",
       },
     };
