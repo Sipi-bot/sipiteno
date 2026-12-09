@@ -6,12 +6,18 @@
 
 const USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
-const RPC = "https://base-rpc.publicnode.com";
+const RPCS = ["https://base-rpc.publicnode.com", "https://base.drpc.org", "https://mainnet.base.org", "https://base-mainnet.public.blastapi.io"];
 async function rpc(method, params) {
-  const r = await fetch(RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-  const d = await r.json();
-  if (d.error) throw new Error(d.error.message || "rpc_error");
-  return d.result;
+  let last = null;
+  for (const url of RPCS) {
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const d = await r.json();
+      if (d.error) throw new Error(d.error.message || "rpc_error");
+      return d.result;
+    } catch (e) { last = e; }
+  }
+  throw last || new Error("all_rpcs_failed");
 }
 function norm(a) {
   try { return getAddress(a).toLowerCase(); } catch { return null; }

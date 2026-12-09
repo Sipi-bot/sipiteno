@@ -4,11 +4,11 @@
 // Charged when the address resolves on at least one chain.
 
 const CHAINS = {
-  ethereum: { rpc: "https://ethereum-rpc.publicnode.com", native: "ETH", nativePriceId: "coingecko:ethereum" },
-  base: { rpc: "https://base-rpc.publicnode.com", native: "ETH", nativePriceId: "coingecko:ethereum" },
-  arbitrum: { rpc: "https://arbitrum-one-rpc.publicnode.com", native: "ETH", nativePriceId: "coingecko:ethereum" },
-  optimism: { rpc: "https://optimism-rpc.publicnode.com", native: "ETH", nativePriceId: "coingecko:ethereum" },
-  polygon: { rpc: "https://polygon-bor-rpc.publicnode.com", native: "POL", nativePriceId: "coingecko:matic-network" },
+  ethereum: { rpc: "https://ethereum-rpc.publicnode.com", rpcs: ["https://ethereum-rpc.publicnode.com", "https://ethereum.drpc.org", "https://eth.llamarpc.com", "https://rpc.ankr.com/eth"], native: "ETH", nativePriceId: "coingecko:ethereum" },
+  base: { rpc: "https://base-rpc.publicnode.com", rpcs: ["https://base-rpc.publicnode.com", "https://base.drpc.org", "https://mainnet.base.org", "https://base-mainnet.public.blastapi.io"], native: "ETH", nativePriceId: "coingecko:ethereum" },
+  arbitrum: { rpc: "https://arbitrum-one-rpc.publicnode.com", rpcs: ["https://arbitrum-one-rpc.publicnode.com", "https://arbitrum.drpc.org", "https://arb1.arbitrum.io/rpc"], native: "ETH", nativePriceId: "coingecko:ethereum" },
+  optimism: { rpc: "https://optimism-rpc.publicnode.com", rpcs: ["https://optimism-rpc.publicnode.com", "https://optimism.drpc.org", "https://mainnet.optimism.io"], native: "ETH", nativePriceId: "coingecko:ethereum" },
+  polygon: { rpc: "https://polygon-bor-rpc.publicnode.com", rpcs: ["https://polygon-bor-rpc.publicnode.com", "https://polygon.drpc.org", "https://polygon-rpc.com"], native: "POL", nativePriceId: "coingecko:matic-network" },
 };
 const TOKENS = {
   ethereum: [{ symbol: "USDC", address: "0xA0b86991c6218b36C1d19D4a2e9Eb0cE3606eB48" }, { symbol: "USDT", address: "0xdAC17F958D2ee523a2206206994597C13D831ec7" }],
@@ -17,11 +17,18 @@ const TOKENS = {
   optimism: [{ symbol: "USDC", address: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85" }, { symbol: "USDT", address: "0x94b008aA00379f2daCc0C83aa3dFE50A20eCCC5B" }],
   polygon: [{ symbol: "USDC", address: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359" }, { symbol: "USDT", address: "0xc2132D05D31c914a87C6611C10748AEb04B58e8F" }],
 };
-async function rpc(url, method, params) {
-  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-  const d = await r.json();
-  if (d.error) throw new Error(d.error.message || "rpc_error");
-  return d.result;
+async function rpc(urlOrUrls, method, params) {
+  const urls = Array.isArray(urlOrUrls) ? urlOrUrls : [urlOrUrls];
+  let last = null;
+  for (const url of urls) {
+    try {
+      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const d = await r.json();
+      if (d.error) throw new Error(d.error.message || "rpc_error");
+      return d.result;
+    } catch (e) { last = e; }
+  }
+  throw last || new Error("all_rpcs_failed");
 }
 
 export const portfolioValueTool = {
@@ -58,9 +65,9 @@ export const portfolioValueTool = {
     const BAL = "0x70a08231" + hex.slice(2).padStart(64, "0");
     const calls = [];
     for (const [chain, cfg] of Object.entries(CHAINS)) {
-      calls.push(rpc(cfg.rpc, "eth_getBalance", [v.address.toLowerCase(), "latest"]).then((r) => ({ chain, kind: "native", r })).catch(() => ({ chain, kind: "native", r: null })));
+      calls.push(rpc(cfg.rpcs, "eth_getBalance", [v.address.toLowerCase(), "latest"]).then((r) => ({ chain, kind: "native", r })).catch(() => ({ chain, kind: "native", r: null })));
       for (const t of TOKENS[chain]) {
-        calls.push(rpc(cfg.rpc, "eth_call", [{ to: t.address, data: BAL }, "latest"]).then((r) => ({ chain, kind: t.symbol, r })).catch(() => ({ chain, kind: t.symbol, r: null })));
+        calls.push(rpc(cfg.rpcs, "eth_call", [{ to: t.address, data: BAL }, "latest"]).then((r) => ({ chain, kind: t.symbol, r })).catch(() => ({ chain, kind: t.symbol, r: null })));
       }
     }
     const results = await Promise.all(calls);
