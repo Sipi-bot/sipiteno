@@ -1141,5 +1141,18 @@ if (LIVE) {
   ok(bad.res.code === 400 && bad.calls.length === 0, "percent: divide-by-zero rejected before payment");
 }
 
+// ---------- x402-geo-distance ----------
+{
+  let r = await call("x402-geo-distance", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "geo missing points -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-geo-distance", { points: "40.7128,-74.0060|34.0522,-118.2437" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && Math.abs(r.res.body.distance_km - 3935.75) < 1 && r.calls.includes("settle"), "geo paid: haversine NY-LA distance");
+  const dms = await call("x402-geo-distance", { points: "40\u00b042'46.1\"N 74\u00b000'21\"W|40.7128,-74.0060", mode: "dms" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(Math.abs(dms.res.body.points[0].lat - 40.7128) < 0.001 && dms.res.body.points[0].lon < 0, "geo: DMS parsed with W hemisphere negative");
+  const bad = await call("x402-geo-distance", { points: "40.7128,-74.0060" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400 && bad.calls.length === 0, "geo: one point rejected before payment");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
