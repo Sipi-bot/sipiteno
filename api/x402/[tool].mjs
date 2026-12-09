@@ -61,6 +61,7 @@ import { sellerCompareTool } from "../_lib/x402tools/x402-seller-compare.mjs";
 import { catalogStatsTool } from "../_lib/x402tools/x402-catalog-stats.mjs";
 import { spendForecastTool } from "../_lib/x402tools/x402-spend-forecast.mjs";
 import { latencyProbeTool } from "../_lib/x402tools/x402-latency-probe.mjs";
+import { bulkQuoteTool } from "../_lib/x402tools/x402-bulk-quote.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -125,6 +126,7 @@ export const TOOLS = {
   "x402-catalog-stats": catalogStatsTool,
   "x402-spend-forecast": spendForecastTool,
   "x402-latency-probe": latencyProbeTool,
+  "x402-bulk-quote": bulkQuoteTool,
 };
 
 export default async function handler(req, res, deps = {}) {

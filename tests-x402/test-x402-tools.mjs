@@ -738,5 +738,15 @@ if (LIVE) {
   ok(/not-paid/.test(r.res.body.verdict), "latency-probe: 200-only -> not-paid verdict");
 }
 
+// ---------- x402-bulk-quote ----------
+{
+  let r = await call("x402-bulk-quote", { endpoints: "https://a.com/x,https://a.com/y,https://a.com/z,https://a.com/a,https://a.com/b,https://a.com/c,https://a.com/d,https://a.com/e,https://a.com/f,https://a.com/g,https://a.com/h" }, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0 && /no payment/.test(r.res.body.note || ""), "bulk-quote 11 endpoints -> 400 before verify");
+  const chal = (price) => (u) => new Response(JSON.stringify({ accepts: [{ amount: price }] }), { status: 402 });
+  r = await call("x402-bulk-quote", { endpoints: "https://a.com/1,https://b.com/2,https://free.io/3" }, { headers: { "payment-signature": sig }, upstream: (u) => { if (u.includes("free.io")) return new Response("hi", { status: 200 }); if (u.includes("a.com")) return chal("2000")(u); return chal("5000")(u); } });
+  ok(r.res.code === 200 && r.res.body.quotes.length === 3 && r.res.body.quotes[0].price === 0.002 && r.res.body.quotes[1].price === 0.005 && r.res.body.quotes[2].valid_challenge === false, "bulk-quote paid: 3 quotes with prices from amount field, free one invalid");
+  ok(/cheapest of 3 quoted: https:\/\/a.com\/1 at 0.002/.test(r.res.body.verdict) && r.calls.includes("settle"), "bulk-quote: cheapest verdict + settled");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

@@ -68,7 +68,11 @@ export const latencyProbeTool = {
             const body = JSON.parse(text);
             const accepts = (body && body.accepts) || (body && body.error && body.error.accepts) || [];
             const first = Array.isArray(accepts) ? accepts[0] : null;
-            if (first && num(first.maxAmountRequired) != null) challengePrice = num(first.maxAmountRequired) / 1e6;
+            if (first) {
+              const raw = first.maxAmountRequired != null ? first.maxAmountRequired : first.amount;
+              const n = raw != null ? Number(raw) : null;
+              if (n != null && Number.isFinite(n) && n > 0) challengePrice = n / 1e6;
+            }
           } catch {}
         }
       } catch {
