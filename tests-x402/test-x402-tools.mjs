@@ -1911,5 +1911,17 @@ if (LIVE) {
   ok(bad.res.body.count === 0, "nwx: bare prose words skipped");
 }
 
+// ---------- x402-extract-quotes ----------
+{
+  let r = await call("x402-extract-quotes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "qtx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = 'she said "fast delivery" and \'will buy again\' plus \u201csmart\u201d';
+  r = await call("x402-extract-quotes", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3 && r.res.body.quotes.find((x) => x.kind === "curly-double"), "qtx paid: double/single/curly kinds separated");
+  const un = await call("x402-extract-quotes", { text: 'unmatched "quote only' }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(un.res.body.count === 0, "qtx: unmatched opener skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

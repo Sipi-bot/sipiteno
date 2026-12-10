@@ -9167,6 +9167,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-quotes": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract quoted strings from text",
+        "description": "Pull quoted strings out of text, offline. Reviews, dialogs, chat logs and prompts carry quoted phrases like fast delivery inside quotes. text= returns each quoted span found, deduplicated, with first-seen position, the inner text and which kind wrapped it: double, single, curly double or curly single. Unmatched openers stay out, so a lone quotation mark yields nothing, and smart curly forms count. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-quotes-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
