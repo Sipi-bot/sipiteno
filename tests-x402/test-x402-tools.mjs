@@ -1601,5 +1601,19 @@ if (LIVE) {
   ok(bad.res.code === 400, "alphaidx: multi-char letter without excel -> 400");
 }
 
+// ---------- x402-extract-ips ----------
+{
+  let r = await call("x402-extract-ips", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "extips missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-ips", { text: "from 10.0.0.5 then 999.1.1.1 and 10.0.0.5" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.unique === 2 && r.res.body.ips.find((x) => x.ip === "999.1.1.1").valid === false, "extips paid: invalid octet flagged");
+  const v6 = await call("x402-extract-ips", { text: "hit 2001:db8::1 and ::1, junk ::::", ipv6: "1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  const v6ips = v6.res.body.ips.map((x) => x.ip);
+  ok(v6ips.includes("2001:db8::1") && v6ips.includes("::1") && !v6ips.includes("::::"), "extips: ipv6 scan, junk rejected");
+  const bad = await call("x402-extract-ips", { text: "x", ipv6: "2" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "extips: bad ipv6 flag -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
