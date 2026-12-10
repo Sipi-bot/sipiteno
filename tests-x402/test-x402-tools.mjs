@@ -1660,5 +1660,20 @@ if (LIVE) {
   ok(bad.res.code === 400, "strmd: blank text -> 400");
 }
 
+// ---------- x402-url-resolve ----------
+{
+  let r = await call("x402-url-resolve", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "urlres missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-url-resolve", { base: "https://example.com/blog/post", rel: "../img/logo.png" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.resolved === "https://example.com/img/logo.png", "urlres paid: ../ climb");
+  const a = await call("x402-url-resolve", { base: "https://example.com/page", rel: "//cdn.example.com/lib.js" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(a.res.body.resolved === "https://cdn.example.com/lib.js", "urlres: protocol-relative");
+  const o = await call("x402-url-resolve", { base: "https://example.com/blog/post", rel: "/about", origin: "1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(o.res.body.resolved === "https://example.com", "urlres: origin mode");
+  const bad = await call("x402-url-resolve", { base: "notaurl", rel: "/c" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "urlres: bad base -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
