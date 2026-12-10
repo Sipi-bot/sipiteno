@@ -1406,5 +1406,16 @@ if (LIVE) {
   ok(dec.res.body.text === "hello world ok", "urlenc: decode + and %20");
 }
 
+// ---------- x402-ini-json ----------
+{
+  let r = await call("x402-ini-json", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "inij missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-ini-json", { ini: "[server]\nport = 8080\n; c\nname = \"app\"" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.text.server.port === "8080" && r.res.body.text.server.name === "app", "inij paid: parse sections");
+  const back = await call("x402-ini-json", { json: '{"top":"x","server":{"port":"8080"}}', mode: "ini" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(back.res.body.text.includes("[server]\nport=8080") && back.res.body.text.startsWith("top=x"), "inij: object back to INI");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

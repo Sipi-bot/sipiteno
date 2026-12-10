@@ -1831,6 +1831,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ini-json",
+      "method": "GET",
+      "description": "INI config to JSON and back, offline. ini= with mode=json (default) parses INI text: sections become nested objects, key=value pairs, ; and # comments stripped, values stay strings. mode=ini with json= converts an object back to INI text: scalars become top-level keys, objects become [sections]. Returns the converted text plus section and key counts. For config files and dotfiles. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-ini-json-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
