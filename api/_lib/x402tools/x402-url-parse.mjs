@@ -16,7 +16,7 @@ export const urlParseTool = {
   serviceName: "Sipiteno x402 URL Parse",
   tags: ["url", "dev", "web"],
   description:
-    "Break a URL into components and rebuild with changes. Send url= and get protocol, host, port, path, query as an object, hash and a normalized rebuild. Modify in the same call: set_host=, set_path=, set_hash=, set_scheme=, set_param=key=value (&-joined, re-encoded) or del_param=key (repeatable) and get the corrected URL back with the query string properly re-encoded. Stops regex URL surgery. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-url-parse-preview.",
+    "Break a URL into components and rebuild with changes. Send url= and get protocol, host, port, path, query as an object, hash and a normalized rebuild. Modify in the same call: set_host=, set_path=, set_hash=, set_scheme=, set_param=key=value (&-joined, re-encoded) or del_param=key and get the corrected URL back with the query properly re-encoded. Stops regex URL surgery. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-url-parse-preview.",
   params: {
     url: { description: "The URL to parse", example: "https://example.com:8443/a/b?x=1&x=2&y=3#top" },
     set_host: { description: "Replace the host", example: "api.example.com" },
