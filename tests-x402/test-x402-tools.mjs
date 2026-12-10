@@ -1923,5 +1923,17 @@ if (LIVE) {
   ok(un.res.body.count === 0, "qtx: unmatched opener skipped");
 }
 
+// ---------- x402-extract-file-paths ----------
+{
+  let r = await call("x402-extract-file-paths", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "fpx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "error in /var/log/app.log then fix ./src/index.js and C:\\Users\\me\\file.txt plus ~/notes/todo.md";
+  r = await call("x402-extract-file-paths", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "fpx paid: posix/relative/windows/home styles all matched");
+  const bad = await call("x402-extract-file-paths", { text: "not a path: https://example.com/x.js and bare /" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.body.count === 0, "fpx: URLs and lone slashes skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
