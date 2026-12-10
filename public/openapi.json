@@ -3141,7 +3141,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Benchmark a tool price vs the live x402 market",
-        "description": "Am I overpaying for this tool? Send a USDC price (plus an optional description or category hint) and get the live market picture from the nohumans x402 catalog: median, p25 and p75 in the closest category, how many active listings are cheaper, your percentile, and a plain verdict: under market / at market / above market. Use it before an agent buys a tool or prices its own. Charged when the catalog stats resolve. $0.003 USDC on Base. Free preview at /api/x402/x402-price-bench-preview.",
+        "description": "Am I overpaying for this tool? Send a USDC price (plus an optional description or category hint) and get the live market picture from the nohumans x402 catalog: median, p25 and p75 in the closest category, how many active listings are cheaper, your percentile, and a plain verdict: under market / at market / above market. Use it before an agent buys a tool or prices its own. Charged when the catalog stats resolve. $0.005 USDC on Base. Free preview at /api/x402/x402-price-bench-preview.",
         "tags": [
           "x402"
         ],
@@ -3198,7 +3198,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Price your x402 tool: cost+margin -> suggested price vs market",
-        "description": "How should I price my x402 tool? Send your variable cost per call in USDC (LLM tokens, infra, data fees) plus an optional target margin and category hint, and get a suggested pay-per-call price: margin math (suggested = cost / (1 - margin)), break-even calls per dollar of fixed costs, and how that price sits against the live nohumans catalog market - median, percentile, and a plain verdict on whether the market will pay it. Charged when the recommendation resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-price-forge-preview.",
+        "description": "How should I price my x402 tool? Send your variable cost per call in USDC (LLM tokens, infra, data fees) plus an optional target margin and category hint, and get a suggested pay-per-call price: margin math (suggested = cost / (1 - margin)), break-even calls per dollar of fixed costs, and how that price sits against the live nohumans catalog market - median, percentile, and a plain verdict on whether the market will pay it. Charged when the recommendation resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-price-forge-preview.",
         "tags": [
           "x402"
         ],
@@ -3264,7 +3264,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Audit a paid x402 endpoint: live 402 price vs catalog",
-        "description": "Is this paid API about to overcharge me? Send any x402 endpoint URL (plus an optional expected price) and I probe it live, parse the real 402 challenge, and compare the on-the-wire price with the catalog: exact charge, listed price, markup ratio, plain verdict. Charged when the audit resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-bill-audit-preview.",
+        "description": "Is this paid API about to overcharge me? Send any x402 endpoint URL (plus an optional expected price) and I probe it live, parse the real 402 challenge, and compare the on-the-wire price with the catalog: exact charge, listed price, markup ratio, plain verdict. Charged when the audit resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-bill-audit-preview.",
         "tags": [
           "x402"
         ],
@@ -3321,7 +3321,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Score an x402 seller: catalog footprint, verified probes, verdict",
-        "description": "Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established, active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
+        "description": "Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established, active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
         "tags": [
           "x402"
         ],
@@ -3417,7 +3417,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Find the cheapest x402 tool for keywords",
-        "description": "What is the cheapest tool that does this? Send keywords and I search the live nohumans x402 catalog, keep the paid listings, sort by price, and return up to 5 matches: price, endpoint, category, probe-verified status, plus a market verdict: cheapest match / median / pricier, and how many listings matched. Charged when the search resolves. $0.003 USDC on Base. Free preview at /api/x402/x402-tool-finder-preview.",
+        "description": "What is the cheapest tool that does this? Send keywords and I search the live nohumans x402 catalog, keep the paid listings, sort by price, and return up to 5 matches: price, endpoint, category, probe-verified status, plus a market verdict: cheapest match / median / pricier, and how many listings matched. Charged when the search resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-tool-finder-preview.",
         "tags": [
           "x402"
         ],
@@ -3474,7 +3474,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Scan the x402 catalog for market gaps",
-        "description": "What x402 tools are missing from the market? Send optional keywords and I scan the live nohumans catalog for each one and rank scarcity: zero paid matches = market gap (build first), 1-2 = thin market, more = crowded. Default scan covers 25 agent niches: sms, calendar, whois, pdf, ocr and more. For sellers picking what to build next. Charged when the scan resolves. $0.003 USDC on Base. Preview at /api/x402/x402-niche-scanner-preview.",
+        "description": "What x402 tools are missing from the market? Send optional keywords and I scan the live nohumans catalog for each one and rank scarcity: zero paid matches = market gap (build first), 1-2 = thin market, more = crowded. Default scan covers 25 agent niches: sms, calendar, whois, pdf, ocr and more. For sellers picking what to build next. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-niche-scanner-preview.",
         "tags": [
           "x402"
         ],
@@ -3570,7 +3570,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Compare two x402 sellers head-to-head",
-        "description": "Two x402 sellers, one budget: who do I buy from? Send two domains and I score both from their live nohumans catalog footprints (listings count, probe-verified count, average price, established/active/new verdict) and return a plain winner with reasons: more tools, more verified probes, cheaper average, or a tie. Charged when the comparison resolves. $0.003 USDC on Base. Preview at /api/x402/x402-seller-compare-preview.",
+        "description": "Two x402 sellers, one budget: who do I buy from? Send two domains and I score both from their live nohumans catalog footprints (listings count, probe-verified count, average price, established/active/new verdict) and return a plain winner with reasons: more tools, more verified probes, cheaper average, or a tie. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-seller-compare-preview.",
         "tags": [
           "x402"
         ],
@@ -3627,7 +3627,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Live market snapshot of the x402 catalog",
-        "description": "How big is the x402 tool market right now? One call returns the live nohumans catalog snapshot: total listings (from the index count), verified vs unverified split, paid-share and median price, top categories, and the biggest sellers. Use it for market sizing, seller research, or a health check before launching a tool. Charged when the snapshot resolves. $0.003 USDC on Base. Preview at /api/x402/x402-catalog-stats-preview.",
+        "description": "How big is the x402 tool market right now? One call returns the live nohumans catalog snapshot: total listings (from the index count), verified vs unverified split, paid-share and median price, top categories, and the biggest sellers. Use it for market sizing, seller research, or a health check before launching a tool. Charged when the snapshot resolves. $0.005 USDC on Base. Preview at /api/x402/x402-catalog-stats-preview.",
         "tags": [
           "x402"
         ],
@@ -3665,7 +3665,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Forecast monthly agent spend on a paid tool",
-        "description": "How much will my agent spend on this paid tool? Send the price per call in USDC, expected calls per day, an optional busy-day multiplier, and an optional monthly budget cap, and get the forecast: daily and monthly spend, p90 month with bursts, calls before the cap is hit, and a plain verdict: within budget / tight / over. Charged when the forecast resolves. $0.003 USDC on Base. Preview at /api/x402/x402-spend-forecast-preview.",
+        "description": "How much will my agent spend on this paid tool? Send the price per call in USDC, expected calls per day, an optional busy-day multiplier, and an optional monthly budget cap, and get the forecast: daily and monthly spend, p90 month with bursts, calls before the cap is hit, and a plain verdict: within budget / tight / over. Charged when the forecast resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-forecast-preview.",
         "tags": [
           "x402"
         ],
@@ -3740,7 +3740,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Benchmark a paid x402 endpoint latency before committing",
-        "description": "Is this paid API fast enough for my agent before I commit budget? Send any x402 endpoint URL and I probe its 402 challenge 3 times: median and first-byte latency in ms, challenge payload size, status stability, and a plain verdict: fast / slow / flaky. No payment reaches the target - free challenge probes only. Charged when the benchmark resolves. $0.003 USDC on Base. Preview at /api/x402/x402-latency-probe-preview.",
+        "description": "Is this paid API fast enough for my agent before I commit budget? Send any x402 endpoint URL and I probe its 402 challenge 3 times: median and first-byte latency in ms, challenge payload size, status stability, and a plain verdict: fast / slow / flaky. No payment reaches the target - free challenge probes only. Charged when the benchmark resolves. $0.005 USDC on Base. Preview at /api/x402/x402-latency-probe-preview.",
         "tags": [
           "x402"
         ],
@@ -3836,7 +3836,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Generate a compliant x402 v2 manifest entry for a paid tool",
-        "description": "Selling a paid API and stuck on the /.well-known/x402 manifest? Send your tool name, endpoint URL, price in USDC and description, and get back a ready-to-paste x402 v2 resource JSON: exact scheme on Base USDC, sanity-checked description length (500-char limit), price multiplied to atomic units, plus Bazaar metadata hints that directories parse. Charged when the manifest resolves. $0.003 USDC on Base. Preview at /api/x402/x402-manifest-forge-preview.",
+        "description": "Selling a paid API and stuck on the /.well-known/x402 manifest? Send your tool name, endpoint URL, price in USDC and description, and get back a ready-to-paste x402 v2 resource JSON: exact scheme on Base USDC, sanity-checked description length (500-char limit), price multiplied to atomic units, plus Bazaar metadata hints that directories parse. Charged when the manifest resolves. $0.005 USDC on Base. Preview at /api/x402/x402-manifest-forge-preview.",
         "tags": [
           "x402"
         ],
@@ -3911,7 +3911,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Health-check an x402 facilitator verify endpoint",
-        "description": "Is your x402 facilitator actually working before your buyers hit it? Send a facilitator base URL (or cdp / payai) and I probe its verify endpoint free (no real payment payloads): reachability, response latency, whether it answers with structured JSON, and a plain verdict: healthy / degraded / down. Charged when the check resolves. $0.003 USDC on Base. Preview at /api/x402/x402-facilitator-check-preview.",
+        "description": "Is your x402 facilitator actually working before your buyers hit it? Send a facilitator base URL (or cdp / payai) and I probe its verify endpoint free (no real payment payloads): reachability, response latency, whether it answers with structured JSON, and a plain verdict: healthy / degraded / down. Charged when the check resolves. $0.005 USDC on Base. Preview at /api/x402/x402-facilitator-check-preview.",
         "tags": [
           "x402"
         ],
@@ -4016,7 +4016,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Diff two x402 manifests: added, removed, price changes",
-        "description": "Did your x402 catalog drift? Send two domains (or staging vs prod) and I fetch both /.well-known/x402 manifests free, then report: resources only in A, only in B, price changes on shared ones, and counts per side with a plain verdict: identical, minor drift, or diverged. Charged when the diff resolves. $0.003 USDC on Base. Preview at /api/x402/x402-manifest-diff-preview.",
+        "description": "Did your x402 catalog drift? Send two domains (or staging vs prod) and I fetch both /.well-known/x402 manifests free, then report: resources only in A, only in B, price changes on shared ones, and counts per side with a plain verdict: identical, minor drift, or diverged. Charged when the diff resolves. $0.005 USDC on Base. Preview at /api/x402/x402-manifest-diff-preview.",
         "tags": [
           "x402"
         ],
@@ -4073,7 +4073,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Protocol compatibility audit of a 402 challenge",
-        "description": "Will x402 clients and directories actually accept your challenge? Send an endpoint URL and I fetch its free 402 challenge and audit the fields buyers depend on: x402Version 2, exact scheme, eip155:8453 network, genuine USDC asset address, payTo wallet, sane maxTimeoutSeconds, and Bazaar metadata. Returns a verdict plus a fix list. Charged when the check resolves. $0.003 USDC on Base. Preview at /api/x402/x402-compat-check-preview.",
+        "description": "Will x402 clients and directories actually accept your challenge? Send an endpoint URL and I fetch its free 402 challenge and audit the fields buyers depend on: x402Version 2, exact scheme, eip155:8453 network, genuine USDC asset address, payTo wallet, sane maxTimeoutSeconds, and Bazaar metadata. Returns a verdict plus a fix list. Charged when the check resolves. $0.005 USDC on Base. Preview at /api/x402/x402-compat-check-preview.",
         "tags": [
           "x402"
         ],
@@ -4169,7 +4169,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Compare advertised manifest price vs live 402 challenge price",
-        "description": "Does your advertised price match what buyers actually pay? Send an endpoint URL and I compare two sources in one call: the price in the domain's /.well-known/x402 manifest (what directories advertise) and the live 402 challenge (what wallets get charged). Returns both values and a verdict: match, mismatch (with the delta), manifest-missing, or challenge-broken. Charged when the comparison resolves. $0.003 USDC on Base. Preview at /api/x402/x402-price-check-preview.",
+        "description": "Does your advertised price match what buyers actually pay? Send an endpoint URL and I compare two sources in one call: the price in the domain's /.well-known/x402 manifest (what directories advertise) and the live 402 challenge (what wallets get charged). Returns both values and a verdict: match, mismatch (with the delta), manifest-missing, or challenge-broken. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-check-preview.",
         "tags": [
           "x402"
         ],
@@ -4331,7 +4331,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Rank a tool price against same-category x402 listings",
-        "description": "Is your x402 tool priced to sell? Send a category (or a paid endpoint URL) plus your price and I sample the live nohumans catalog, filter to the same category, and return: median, p90, count of same-category listings, your percentile, and a verdict: cheap, in-market, or premium with how far above median. Charged when the rank resolves. $0.003 USDC on Base. Preview at /api/x402/x402-price-rank-preview.",
+        "description": "Is your x402 tool priced to sell? Send a category (or a paid endpoint URL) plus your price and I sample the live nohumans catalog, filter to the same category, and return: median, p90, count of same-category listings, your percentile, and a verdict: cheap, in-market, or premium with how far above median. Charged when the rank resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-rank-preview.",
         "tags": [
           "x402"
         ],
@@ -4397,7 +4397,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Market pulse: total paid x402 listings, 7-day growth, category histogram, median price",
-        "description": "How big is the paid x402 market right now? One call samples the live nohumans catalog: total paid listings, how many appeared in the last 7 days (growth), the top 10 categories by count, and the median + p90 price. For builders deciding whether the market is real and where the gaps are. Charged when the pulse resolves. $0.003 USDC on Base. Preview at /api/x402/x402-market-pulse-preview.",
+        "description": "How big is the paid x402 market right now? One call samples the live nohumans catalog: total paid listings, how many appeared in the last 7 days (growth), the top 10 categories by count, and the median + p90 price. For builders deciding whether the market is real and where the gaps are. Charged when the pulse resolves. $0.005 USDC on Base. Preview at /api/x402/x402-market-pulse-preview.",
         "tags": [
           "x402"
         ],
@@ -4435,7 +4435,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Verify a settlement against expected payTo and minimum amount",
-        "description": "Did that x402 payment settle exactly as promised? Send a Base tx hash plus the payTo address and minimum amount you expected, and I decode the on-chain USDC Transfer and answer: settled-exactly, underpaid, overpaid, wrong-recipient, or not-found/pending/reverted. Refund-dispute evidence in one call. Charged when the verdict resolves. $0.003 USDC on Base. Preview at /api/x402/x402-settle-verify-preview.",
+        "description": "Did that x402 payment settle exactly as promised? Send a Base tx hash plus the payTo address and minimum amount you expected, and I decode the on-chain USDC Transfer and answer: settled-exactly, underpaid, overpaid, wrong-recipient, or not-found/pending/reverted. Refund-dispute evidence in one call. Charged when the verdict resolves. $0.005 USDC on Base. Preview at /api/x402/x402-settle-verify-preview.",
         "tags": [
           "x402"
         ],
@@ -7166,6 +7166,81 @@
               "type": "string"
             },
             "description": "json (default) or plist"
+          }
+        ]
+      }
+    },
+    "/api/x402/x402-env-parse": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Env parse: .env file text to JSON and back",
+        "description": ".env file text to JSON and back, offline. env= with mode=json (default) parses .env text: KEY=VALUE pairs, quotes stripped, comments and blank lines skipped. expand=true interpolates ${VAR} references from keys parsed earlier. mode=env with json= converts an object back to .env text (values with spaces get quotes). Returns the converted value plus the key count. For deployment configs and dotfiles. $0.002 USDC on Base. Preview at /api/x402/x402-env-parse-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "env",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": ".env text to parse (mode=json)"
+          },
+          {
+            "name": "json",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON object to render (mode=env)"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "json (default) or env"
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "true to interpolate ${VAR} references"
           }
         ]
       }
