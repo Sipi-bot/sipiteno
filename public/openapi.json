@@ -6107,6 +6107,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-text-extract": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Text extract: strip HTML or Markdown to clean plain text, offline",
+        "description": "Strip HTML or Markdown to clean plain text, offline. mode=html (default) drops tags, decodes common entities, turns block tags into line breaks, removes script and style contents and collapses whitespace. mode=markdown strips headers, bold and italic markers, code fences, images, and links to their text. Stops the token tax of feeding raw markup to a model. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-text-extract-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "input",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "HTML or Markdown source"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "html (default) or markdown"
+          }
+        ]
+      }
     }
   }
 }
