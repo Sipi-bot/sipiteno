@@ -1959,5 +1959,19 @@ if (LIVE) {
   ok(bad.res.body.count === 0, "vsx: number+unit skipped");
 }
 
+// ---------- x402-extract-palindromes ----------
+{
+  let r = await call("x402-extract-palindromes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "pdx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "Level up at noon with the radar; Madam saw civic stats";
+  r = await call("x402-extract-palindromes", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 6, "pdx paid: case-insensitive dedupe, 6 palindromes");
+  const min5 = await call("x402-extract-palindromes", { text: txt, min_length: "5" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(min5.res.body.count === 5 && !min5.res.body.palindromes.some((x) => x.word.toLowerCase() === "noon"), "pdx: min_length filters");
+  const none = await call("x402-extract-palindromes", { text: "no mirrors here" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(none.res.body.count === 0, "pdx: no palindromes -> empty");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
