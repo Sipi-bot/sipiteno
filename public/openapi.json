@@ -9359,6 +9359,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-palindromes": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Find palindrome words in text",
+        "description": "Find words that read the same both ways, offline. Puzzle apps, copy checks and word games need palindromes like level, radar or noon. text= returns each palindrome found, deduplicated case-insensitively, with first-seen position, the original casing and its length. Only words of 3 or more letters count, so single letters and two-letter echoes stay out. Optional min_length raises the bar. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-palindromes-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          },
+          {
+            "name": "min_length",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Minimum word length, default 3"
+          }
+        ]
+      }
     }
   }
 }
