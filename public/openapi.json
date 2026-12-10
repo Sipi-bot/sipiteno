@@ -9464,6 +9464,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-acronyms": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract acronyms with expansions",
+        "description": "Pull acronym words out of text, offline. Docs, reports and tickets are full of acronyms like NASA, API or OKR, sometimes spelled out in brackets. text= returns each acronym found, deduplicated case-insensitively, with first-seen position, letter count and the parenthesised expansion when one follows it. Two letters minimum, so stray capitals stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-acronyms-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }

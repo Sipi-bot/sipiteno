@@ -1984,5 +1984,18 @@ if (LIVE) {
   ok(r.res.body.hashtags.find((x) => x.tag === "launch" && x.occurrences === 2 && x.casing === "launch"), "htx: occurrences counted, casing kept");
 }
 
+// ---------- x402-extract-acronyms ----------
+{
+  let r = await call("x402-extract-acronyms", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "acx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "NASA and the API use OKR (objectives and key results); NOT-scream, HTTP/2";
+  r = await call("x402-extract-acronyms", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3, "acx paid: 3 acronyms, hyphen/slash words skipped");
+  const okr = r.res.body.acronyms.find((x) => x.acronym === "OKR");
+  ok(okr && okr.expansion === "objectives and key results", "acx: expansion bound to its own acronym only");
+  ok(!r.res.body.acronyms.some((x) => x.expansion && x.acronym !== "OKR"), "acx: no expansion leakage");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
