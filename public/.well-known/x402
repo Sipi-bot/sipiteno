@@ -1915,6 +1915,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-emails",
+      "method": "GET",
+      "description": "Pull email addresses out of text, offline. text= returns a deduplicated list of every address it contains with total and unique counts. Trailing punctuation like a comma or period is dropped, matches are lowercased for dedupe, md5-like hex strings and bare file names are skipped. Useful on scraped pages, letter bodies and PDF text before outreach. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-extract-emails-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

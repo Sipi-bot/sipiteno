@@ -7433,6 +7433,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-emails": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract emails: pull email addresses out of text",
+        "description": "Pull email addresses out of text, offline. text= returns a deduplicated list of every address it contains with total and unique counts. Trailing punctuation like a comma or period is dropped, matches are lowercased for dedupe, md5-like hex strings and bare file names are skipped. Useful on scraped pages, letter bodies and PDF text before outreach. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-extract-emails-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
