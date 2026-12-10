@@ -2363,6 +2363,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-quotes",
+      "method": "GET",
+      "description": "Pull quoted strings out of text, offline. Reviews, dialogs, chat logs and prompts carry quoted phrases like fast delivery inside quotes. text= returns each quoted span found, deduplicated, with first-seen position, the inner text and which kind wrapped it: double, single, curly double or curly single. Unmatched openers stay out, so a lone quotation mark yields nothing, and smart curly forms count. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-quotes-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
