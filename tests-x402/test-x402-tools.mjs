@@ -1864,5 +1864,17 @@ if (LIVE) {
   ok(pl.res.body.count === 0, "emjx: plain text empty");
 }
 
+// ---------- x402-extract-code-blocks ----------
+{
+  let r = await call("x402-extract-code-blocks", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "cbx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const md = "run:\n```python\nprint(1)\nprint(2)\n```\ninline `x = 1` here\n```js\nlet a = 1\n```";
+  r = await call("x402-extract-code-blocks", { text: md }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2 && r.res.body.blocks[0].lang === "python" && r.res.body.blocks[0].line_count === 2, "cbx paid: lang tag + line count");
+  const nc = await call("x402-extract-code-blocks", { text: "unclosed:\n```python\nprint(1)" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(nc.res.body.count === 0, "cbx: unclosed fence skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
