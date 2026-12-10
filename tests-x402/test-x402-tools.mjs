@@ -1817,5 +1817,16 @@ if (LIVE) {
   ok(bad.res.body.count === 0, "portsx: out-of-range ports skipped");
 }
 
+// ---------- x402-extract-measurements ----------
+{
+  let r = await call("x402-extract-measurements", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "measx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-measurements", { text: "5kg flour, 12.5 km run, 100°F, 250 ml" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4 && r.res.body.measurements.find((x) => x.unit === "°F" && x.canonical_value === 37.78), "measx paid: families, conversions, F->C");
+  const pc = await call("x402-extract-measurements", { text: "2024 m1 chip, 5 x 3" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(pc.res.body.count === 0, "measx: product codes and matrix text ignored");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
