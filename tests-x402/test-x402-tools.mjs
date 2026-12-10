@@ -1430,5 +1430,18 @@ if (LIVE) {
   ok(rt.res.body.text.a === 1 && rt.res.body.text.b.c === true, "plist: roundtrip json->plist->json");
 }
 
+// ---------- x402-env-parse ----------
+{
+  let r = await call("x402-env-parse", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "envp missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-env-parse", { env: "# c\nexport HOST=localhost\nNAME=\"my app\nPORT=8080" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.text.HOST === "localhost" && r.res.body.text.NAME === "my app", "envp paid: parse quotes+export");
+  const exp = await call("x402-env-parse", { env: "HOST=localhost\nDB=${HOST}:5432", expand: "true" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(exp.res.body.text.DB === "localhost:5432", "envp: ${VAR} expansion");
+  const back = await call("x402-env-parse", { json: '{"A":"my app","B":1}', mode: "env" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(back.res.body.text === 'A="my app"\nB=1', "envp: object back to .env");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
