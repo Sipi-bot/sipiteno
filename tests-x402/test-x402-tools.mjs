@@ -1720,5 +1720,20 @@ if (LIVE) {
   ok(bad.res.code === 400, "isoweek: bad date -> 400");
 }
 
+// ---------- x402-extract-macs ----------
+{
+  let r = await call("x402-extract-macs", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "extmacs missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-macs", { text: "dhcp: AA-BB-CC-DD-EE-FF leased, alt aabb.ccdd.eeff" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 1 && r.res.body.macs[0].mac === "aa:bb:cc:dd:ee:ff", "extmacs paid: all formats deduped");
+  const vf = await call("x402-extract-macs", { text: "02:11:22:33:44:55 and 01:00:5e:00:00:01", vendor: "1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(vf.res.body.macs.find((x) => x.mac === "02:11:22:33:44:55").flags.includes("locally_administered") && vf.res.body.macs.find((x) => x.mac === "01:00:5e:00:00:01").flags.includes("multicast"), "extmacs: vendor flags");
+  const nm = await call("x402-extract-macs", { text: "123456789012 not a mac" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(nm.res.body.count === 0, "extmacs: bare digit run skipped");
+  const bad = await call("x402-extract-macs", { text: " " }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "extmacs: blank text -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

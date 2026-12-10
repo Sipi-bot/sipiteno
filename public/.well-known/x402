@@ -2153,6 +2153,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-macs",
+      "method": "GET",
+      "description": "Pull MAC addresses out of text, offline. Logs, DHCP leases and dumps write hardware addresses every local way: aa:bb:cc:dd:ee:ff, AA-BB-..., aabbccddeeff and Cisco aabb.ccdd.eeff. text= returns each MAC normalized to lowercase colon form, deduplicated, with first-seen position and the raw form. vendor=1 flags locally-administered and multicast first bytes to spot randomized MACs. No vendor-DB lookups, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-macs-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

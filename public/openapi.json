@@ -8393,6 +8393,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-macs": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract MACs: hardware addresses from text",
+        "description": "Pull MAC addresses out of text, offline. Logs, DHCP leases and dumps write hardware addresses every local way: aa:bb:cc:dd:ee:ff, AA-BB-..., aabbccddeeff and Cisco aabb.ccdd.eeff. text= returns each MAC normalized to lowercase colon form, deduplicated, with first-seen position and the raw form. vendor=1 flags locally-administered and multicast first bytes to spot randomized MACs. No vendor-DB lookups, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-macs-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          },
+          {
+            "name": "vendor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 = flag local/multicast bytes"
+          }
+        ]
+      }
     }
   }
 }
