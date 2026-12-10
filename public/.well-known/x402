@@ -1719,6 +1719,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-text-case",
+      "method": "GET",
+      "description": "Convert text case in eight styles, offline. mode=title is smart: small words like \"a\", \"of\", \"and\" stay lowercase unless first or last (no more naive .title() messes). Also upper, lower, sentence, and identifier modes camel, pascal, snake, kebab, constant that split words on spaces, hyphens, underscores and camelCase boundaries first. Send text= and mode=. For headings, slugs and renames. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-text-case-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

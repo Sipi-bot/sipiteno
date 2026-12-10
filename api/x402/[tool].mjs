@@ -106,6 +106,7 @@ import { byteSizeTool } from "../_lib/x402tools/x402-byte-size.mjs";
 import { urlParseTool } from "../_lib/x402tools/x402-url-parse.mjs";
 import { sentencesTool } from "../_lib/x402tools/x402-sentences.mjs";
 import { wordFrequencyTool } from "../_lib/x402tools/x402-word-frequency.mjs";
+import { textCaseTool } from "../_lib/x402tools/x402-text-case.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -215,6 +216,7 @@ export const TOOLS = {
   "x402-url-parse": urlParseTool,
   "x402-sentences": sentencesTool,
   "x402-word-frequency": wordFrequencyTool,
+  "x402-text-case": textCaseTool,
 };
 
 export default async function handler(req, res, deps = {}) {
