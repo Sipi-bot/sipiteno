@@ -2209,6 +2209,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-rgb-colors",
+      "method": "GET",
+      "description": "Pull rgb()/rgba() colors from text, offline. CSS dumps and docs write colors as rgb(255, 0, 128), rgba(26, 43, 60, 0.5) or rgb(50%, 25%, 60%). text= returns each color found, deduplicated, with first-seen position, r/g/b values, a hex form and alpha when present. Out-of-range channels come back clamped and flagged, so messy input still yields every color. Percent syntax accepted. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-rgb-colors-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

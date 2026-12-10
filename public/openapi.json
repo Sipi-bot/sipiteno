@@ -8639,6 +8639,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-rgb-colors": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract rgb()/rgba() colors from text",
+        "description": "Pull rgb()/rgba() colors from text, offline. CSS dumps and docs write colors as rgb(255, 0, 128), rgba(26, 43, 60, 0.5) or rgb(50%, 25%, 60%). text= returns each color found, deduplicated, with first-seen position, r/g/b values, a hex form and alpha when present. Out-of-range channels come back clamped and flagged, so messy input still yields every color. Percent syntax accepted. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-rgb-colors-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
