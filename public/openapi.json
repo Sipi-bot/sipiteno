@@ -6239,6 +6239,108 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-url-parse": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "URL parse: break a URL into components and rebuild with changes",
+        "description": "Break a URL into components and rebuild with changes. Send url= and get protocol, host, port, path, query as an object, hash and a normalized rebuild. Modify in the same call: set_host=, set_path=, set_hash=, set_scheme=, set_param=key=value (&-joined, re-encoded) or del_param=key (repeatable) and get the corrected URL back with the query string properly re-encoded. Stops regex URL surgery. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-url-parse-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The URL to parse"
+          },
+          {
+            "name": "set_host",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Replace the host"
+          },
+          {
+            "name": "set_path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Replace the path"
+          },
+          {
+            "name": "set_param",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "key=value pairs to set, &-joined"
+          },
+          {
+            "name": "del_param",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Keys to delete, &-joined"
+          },
+          {
+            "name": "set_hash",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Replace the hash (without #)"
+          },
+          {
+            "name": "set_scheme",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Replace the scheme"
+          }
+        ]
+      }
     }
   }
 }

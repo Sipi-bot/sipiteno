@@ -1273,5 +1273,16 @@ if (LIVE) {
   ok(pa.res.body.bytes === 524288 && pa.res.body.readable === "512.0 KiB", "byte: parse kib -> IEC echo");
 }
 
+// ---------- x402-url-parse ----------
+{
+  let r = await call("x402-url-parse", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "urlparse missing url -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-url-parse", { url: "https://example.com:8443/a/b?x=1&x=2&y=3#top" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.port === "8443" && Array.isArray(r.res.body.query.x) && r.res.body.query.x.length === 2, "urlparse paid: components + repeated params");
+  const mod = await call("x402-url-parse", { url: "https://x.io/old?a=1&b=2", set_host: "api.x.io", set_param: "a=9&page=2", del_param: "b" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(mod.res.body.url === "https://api.x.io/old?a=9&page=2" && mod.res.body.changed === true, "urlparse: rebuild with overrides");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
