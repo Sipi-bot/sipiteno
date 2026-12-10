@@ -18,7 +18,7 @@ export const tokenRangeTool = {
   serviceName: "Sipiteno x402 Token Range",
   tags: ["crypto", "tokens", "range", "analytics"],
   description:
-    "Where is a token inside its own recent price range? Send a token id and I compute the 30-day high and low, where the current price sits as a percentile of that range (0 = at the low, 100 = at the high), and a plain verdict: near the top, mid-range or near the bottom. Plus distance from the high and low in percent, so an agent can judge entry vs local top in one call. Charged when the range resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-range-preview.",
+    "Use when you need to know whether a token trades near its 30-day high or low. Where is a token inside its own recent price range? Send a token id and I compute the 30-day high and low, where the current price sits as a percentile of that range (0 = at the low, 100 = at the high), and a plain verdict: near the top, mid-range or near the bottom. Plus distance from the high and low in percent. Charged when the range resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-range-preview.",
   params: {
     token: { description: "Token id, e.g. coingecko:ethereum", example: "coingecko:ethereum" },
     days: { description: "Range window: 7, 30 or 90 days (default 30)", example: "30" },

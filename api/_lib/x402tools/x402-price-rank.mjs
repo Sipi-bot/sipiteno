@@ -30,7 +30,7 @@ export const priceRankTool = {
   serviceName: "Sipiteno x402 Price Rank",
   tags: ["x402", "pricing", "market", "seller", "rank"],
   description:
-    "Is your x402 tool priced to sell? Send a category (or a paid endpoint URL) plus your price and I sample the live nohumans catalog, filter to the same category, and return: median, p90, count of same-category listings, your percentile, and a verdict: cheap, in-market, or premium with how far above median. Charged when the rank resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-rank-preview.",
+    "Use when you are pricing an x402 tool and want the category median and p90. Is your x402 tool priced to sell? Send a category (or a paid endpoint URL) plus your price and I sample the live nohumans catalog, filter to the same category, and return: median, p90, count of same-category listings, your percentile, and a verdict: cheap, in-market, or premium with how far above median. Charged when the rank resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-rank-preview.",
   params: {
     category: { description: "Catalog category, e.g. data.defi" },
     endpoint: { description: "Optional: paid endpoint URL - its category and price come from the domain manifest" },

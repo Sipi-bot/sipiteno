@@ -26,7 +26,7 @@ export const billAuditTool = {
   serviceName: "Sipiteno x402 Bill Audit",
   tags: ["x402", "billing", "audit", "markup", "protection", "agents"],
   description:
-    "Is this paid API about to overcharge me? Send any x402 endpoint URL (plus an optional expected price) and I probe it live, parse the real 402 challenge, and compare the on-the-wire price with the catalog: exact charge, listed price, markup ratio, plain verdict. Charged when the audit resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-bill-audit-preview.",
+    "Use when your agent is about to pay an x402 endpoint and you want the real charge checked first. Is this paid API about to overcharge me? Send any x402 endpoint URL (plus an optional expected price) and I probe it live, parse the real 402 challenge, and compare the on-the-wire price with the catalog: exact charge, listed price, markup ratio, plain verdict. Charged when the audit resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-bill-audit-preview.",
   params: {
     endpoint: { description: "The paid endpoint URL to audit, e.g. https://seller.com/api/x402/tool" },
     expected_price: { description: "Optional price in USDC you expected from a catalog listing" },

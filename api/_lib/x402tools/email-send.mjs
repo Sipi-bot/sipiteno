@@ -47,7 +47,7 @@ export const emailSendTool = {
   serviceName: "Sipiteno Email Send",
   tags: ["email", "send", "transactional", "smtp-relay", "notifications", "agents"],
   description:
-    "Send one transactional e-mail: a confirmation, a notification, a report or a reply, delivered from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. Built-in daily limit per payer, spam blast screening and an audit copy to the sender, so it stays off blocklists. Charged only when the relay accepts the message. $0.01 USDC on Base.",
+    "Use when your agent must send one transactional email from a verified domain. Send one transactional e-mail: a confirmation, a notification, a report or a reply, delivered from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. Built-in daily limit per payer, spam blast screening and an audit copy to the sender, so it stays off blocklists. Charged only when the relay accepts the message. $0.01 USDC on Base.",
   params: {
     to: { description: "One recipient e-mail address" },
     subject: { description: "Subject line, 1-200 chars" },

@@ -28,7 +28,7 @@ export const sellerCompareTool = {
   serviceName: "Sipiteno x402 Seller Compare",
   tags: ["x402", "compare", "trust", "vendor", "agents"],
   description:
-    "Two x402 sellers, one budget: who do I buy from? Send two domains and I score both from their live nohumans catalog footprints (listings count, probe-verified count, average price, established/active/new verdict) and return a plain winner with reasons: more tools, more verified probes, cheaper average, or a tie. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-seller-compare-preview.",
+    "Use when two x402 sellers offer the same thing and your agent must pick one. Two x402 sellers, one budget: who do I buy from? Send two domains and I score both from their live nohumans catalog footprints (listings count, probe-verified count, average price, established/active/new verdict) and return a plain winner with reasons: more tools, more verified probes, cheaper average, or a tie. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-seller-compare-preview.",
   params: {
     domain_a: { description: "First seller domain, e.g. seller-a.com" },
     domain_b: { description: "Second seller domain, e.g. seller-b.com" },

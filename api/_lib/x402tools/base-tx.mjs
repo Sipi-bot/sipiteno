@@ -21,7 +21,7 @@ export const baseTxTool = {
   serviceName: "Sipiteno Base Tx Check",
   tags: ["base", "tx", "receipt", "payment", "agents", "settlement"],
   description:
-    "Per-call transaction receipt check on Base, read straight from the node: success or reverted status, block, timestamp, gas used, value, and USDC Transfer events decoded (from, to, amount). Keyless. Use it to confirm an x402 settlement actually landed. Charged only when the tx has a final status. $0.002 USDC on Base. Free preview at /api/x402/base-tx-preview.",
+    "Use when you need to confirm that a Base transaction (for example an x402 settlement) succeeded. Per-call transaction receipt check on Base, read straight from the node: success or reverted status, block, timestamp, gas used, value, and USDC Transfer events decoded (from, to, amount). Keyless. Use it to confirm an x402 settlement actually landed. Charged only when the tx has a final status. $0.002 USDC on Base. Free preview at /api/x402/base-tx-preview.",
   params: {
     tx: { description: "Transaction hash (0x...)" },
   },

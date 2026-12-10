@@ -40,7 +40,7 @@ export const geoDistanceTool = {
   serviceName: "Sipiteno x402 Geo Distance",
   tags: ["geo", "math", "logistics", "dev"],
   description:
-    "Coordinate math, fully offline. Parse decimal or DMS coordinates (40.7128,-74.0060 or 40deg42'46\"N 74deg0'21\"W), convert DMS to decimal and decimal to DMS (mode=dms), or compute the great-circle distance between two points (points=A|B) in km, miles and nautical miles. No geocoding, no upstream calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-geo-distance-preview.",
+    "Use when you need coordinate parsing or great-circle distance offline. Coordinate math, fully offline. Parse decimal or DMS coordinates (40.7128,-74.0060 or 40deg42'46\"N 74deg0'21\"W), convert DMS to decimal and decimal to DMS (mode=dms), or compute the great-circle distance between two points (points=A|B) in km, miles and nautical miles. No geocoding, no upstream calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-geo-distance-preview.",
   params: {
     points: { description: "Two points joined by | , each decimal or DMS", example: "40.7128,-74.0060|34.0522,-118.2437" },
     mode: { description: "distance (default) or dms (convert a and b to DMS)", example: "distance" },

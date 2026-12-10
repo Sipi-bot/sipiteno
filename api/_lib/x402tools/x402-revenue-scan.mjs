@@ -28,7 +28,7 @@ export const revenueScanTool = {
   serviceName: "Sipiteno x402 Revenue Scan",
   tags: ["x402", "revenue", "monitoring", "usdc", "base"],
   description:
-    "How much does an x402 seller actually earn? Send a payTo wallet address and I scan Base USDC transfers RECEIVED BY it over the last 1-24 hours: total earned, payment count, top 5 payers with amounts. The mirror of a spend scan, for the seller side. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-revenue-scan-preview.",
+    "Use when you need to know what an x402 seller wallet actually earned in the last 1-24 h. How much does an x402 seller actually earn? Send a payTo wallet address and I scan Base USDC transfers RECEIVED BY it over the last 1-24 hours: total earned, payment count, top 5 payers with amounts. The mirror of a spend scan, for the seller side. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-revenue-scan-preview.",
   params: {
     wallet: { description: "Wallet address to scan (use the seller's payTo)" },
     hours: { description: "Optional lookback 1-24 hours, default 24" },
