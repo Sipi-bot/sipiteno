@@ -2009,5 +2009,17 @@ if (LIVE) {
   ok(ldn && ldn.latitude === 51.5072 && ldn.longitude === -0.1275, "crd: DMS converted to decimal, W negative");
 }
 
+// ---------- x402-extract-distances ----------
+{
+  let r = await call("x402-extract-distances", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "dst missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "ran 5 km, walked 3.2 miles, climb 1,200 ft, spelled three kilometers; not 12 kg";
+  r = await call("x402-extract-distances", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "dst paid: 4 distances, weights excluded");
+  ok(r.res.body.distances.find((x) => x.raw === "1,200 ft" && x.value === 1200 && x.meters === 365.76), "dst: thousands separator handled");
+  ok(r.res.body.distances.find((x) => x.raw === "three kilometers" && x.meters === 3000), "dst: spelled number parsed");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
