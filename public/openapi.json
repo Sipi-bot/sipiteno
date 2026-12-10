@@ -8222,6 +8222,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-times": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract times: clock times from text",
+        "description": "Pull clock times out of text, offline. Meeting notes, logs and transcripts mention times in every shape: 14:05, 2:30pm, 9 AM. text= returns each hit normalized to 24-hour HH:MM, deduplicated, with first-seen position and the raw form as written. tz= shifts every hit by whole hours for a quick local view (tz=-2 shows the list two hours earlier); the summary carries count and span. No date logic, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-times-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Shift all times by N hours"
+          }
+        ]
+      }
     }
   }
 }
