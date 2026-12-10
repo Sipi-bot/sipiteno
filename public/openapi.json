@@ -7928,6 +7928,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-ips": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract IPs: pull IP addresses out of text",
+        "description": "Pull IP addresses out of text, offline. text= returns every IPv4 found in logs or reports, validated octet by octet: 999.1.1.1 comes back flagged invalid, not silently kept. Hits are deduplicated with a first-seen position, and ipv6=1 adds IPv6 addresses to the scan. No ownership lookup, just clean extraction with a valid flag per address. Useful for log filtering, abuse reports and inventory. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-extract-ips-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          },
+          {
+            "name": "ipv6",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 also scans IPv6"
+          }
+        ]
+      }
     }
   }
 }
