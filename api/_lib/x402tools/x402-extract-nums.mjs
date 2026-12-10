@@ -25,8 +25,8 @@ export const extractNumbersTool = {
   },
   required: [],
   exampleQuery: { text: "invoice 41: $1,250.50 and $980; total 2230.5" },
-  outputSchema: { type: "object", properties: { numbers: { type: "array" }, count: { type: "number" }, sum: { type: "number" } }, required: ["numbers", "count", "sum", "min", "max"] },
-  outputExample: { numbers: [{ value: 1250.5, first_at: 12 }], count: 3, sum: 4461 },
+  outputSchema: { type: "object", properties: { numbers: { type: "array" }, count: { type: "number" }, sum: { type: "number" } }, required: ["numbers", "count", "sum"] },
+  outputExample: { numbers: [{ value: 1250.5, raw: "1,250.50", first_at: 12 }], count: 3, sum: 4461, min: 980, max: 2230.5 },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };
