@@ -1458,5 +1458,18 @@ if (LIVE) {
   ok(badtz.res.code === 400 && badtz.calls.length === 0 && badtz.res.body.error === "invalid_tz", "tsconv: bad tz -> 400 before verify");
 }
 
+// ---------- x402-soundex ----------
+{
+  let r = await call("x402-soundex", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "soundex missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-soundex", { soundex: "Robert" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.code === "R163", "soundex paid: Robert -> R163");
+  const p = await call("x402-soundex", { a: "Smith", b: "Smyth" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(p.res.body.verdict === "match" && p.res.body.a.code === "S530", "soundex: Smith/Smyth match");
+  const ty = await call("x402-soundex", { soundex: "Tymczak" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(ty.res.body.code === "T522", "soundex: Tymczak vector");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
