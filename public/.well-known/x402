@@ -2167,6 +2167,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-fiscal-quarter",
+      "method": "GET",
+      "description": "Map dates to fiscal quarters, offline. Fiscal years rarely start in January: April, July, October. date= plus fy_start= (the month the fiscal year begins, 1-12, default 1) returns the fiscal year, a label like FY2027-Q1, and the quarter's start and end dates. q= plus fy= goes the other way and returns any fiscal quarter's date range. The fiscal-year offset is handled across the New Year boundary. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-fiscal-quarter-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
