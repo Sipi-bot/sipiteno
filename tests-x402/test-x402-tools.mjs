@@ -1543,5 +1543,20 @@ if (LIVE) {
   ok(b.res.body.total === 0, "extdom: numbers skipped");
 }
 
+// ---------- x402-parse-name ----------
+{
+  let r = await call("x402-parse-name", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "prsname missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-parse-name", { name: "Dr. Jane A. Doe Jr." }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.first_name === "Jane" && r.res.body.last_name === "Doe" && r.res.body.salutation === "Dr" && r.res.body.suffix === "Jr", "prsname paid: honorific + suffix");
+  const c = await call("x402-parse-name", { name: "Kondratyuk, Maryan" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(c.res.body.first_name === "Maryan" && c.res.body.last_name === "Kondratyuk", "prsname: comma form");
+  const v = await call("x402-parse-name", { name: "Ludwig van Beethoven" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(v.res.body.last_name === "van Beethoven", "prsname: particle attached");
+  const m2 = await call("x402-parse-name", { name: "Prof. Ann-Marie de la Cruz III, PhD" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(m2.res.body.first_name === "Ann-Marie" && m2.res.body.last_name === "de la Cruz", "prsname: mixed decorations form");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

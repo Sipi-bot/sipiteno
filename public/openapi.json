@@ -7700,6 +7700,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-parse-name": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Parse name: split a full person name into parts",
+        "description": "Split a full person name into parts, offline. name= handles Maryan K., Kondratyuk, Maryan and Dr. Jane A. Doe Jr.: first, middle, last, initials, salutation and suffix come back separated. The comma form is read as last, first; honorifics like Dr or Prof and suffixes like Jr or PhD are recognized; particles like van or de stay attached to the last name. Single-token input counts as a last name. Heuristic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-parse-name-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Full name to split"
+          }
+        ]
+      }
     }
   }
 }
