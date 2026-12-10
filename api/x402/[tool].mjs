@@ -121,6 +121,7 @@ import { timestampConvertTool } from "../_lib/x402tools/x402-timestamp-convert.m
 import { soundexTool } from "../_lib/x402tools/x402-soundex.mjs";
 import { readingTimeTool } from "../_lib/x402tools/x402-reading-time.mjs";
 import { extractEmailsTool } from "../_lib/x402tools/x402-extract-emails.mjs";
+import { colorConvertTool } from "../_lib/x402tools/x402-color-convert.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -245,6 +246,7 @@ export const TOOLS = {
   "x402-soundex": soundexTool,
   "x402-reading-time": readingTimeTool,
   "x402-extract-emails": extractEmailsTool,
+  "x402-color-convert": colorConvertTool,
 };
 
 export default async function handler(req, res, deps = {}) {

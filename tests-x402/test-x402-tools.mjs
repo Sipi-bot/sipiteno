@@ -1493,5 +1493,18 @@ if (LIVE) {
   ok(h.res.body.total === 0, "extemail: hex-like local part skipped");
 }
 
+// ---------- x402-color-convert ----------
+{
+  let r = await call("x402-color-convert", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "colconv missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-color-convert", { hex: "#f80" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.hex === "#ff8800" && r.res.body.hsl[0] === 32, "colconv paid: hex3 shorthand");
+  const h = await call("x402-color-convert", { hsl: "32,100,50" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(h.res.body.rgb[0] === 255 && h.res.body.rgb[1] === 136, "colconv: hsl -> rgb");
+  const bad = await call("x402-color-convert", { rgb: "300,0,0" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400 && bad.calls.length === 0 && bad.res.body.error === "invalid_rgb", "colconv: rgb out of range -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

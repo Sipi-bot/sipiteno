@@ -7481,6 +7481,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-color-convert": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Color convert: hex, rgb and hsl in one call",
+        "description": "Hex, rgb and hsl color conversions, offline. hex= like #ff8800, rgb= like 255,136,0 or hsl= like 32,100,50 returns the same color in all three formats. 3-digit hex shorthand like #f80 works, rgb values are 0-255 and hsl takes degrees 0-360 with saturation and lightness 0-100. Useful when styling charts, emails or generated pages with one consistent palette. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-color-convert-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "hex",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Hex color, e.g. #ff8800 or #f80"
+          },
+          {
+            "name": "rgb",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma rgb, e.g. 255,136,0"
+          },
+          {
+            "name": "hsl",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma hsl, e.g. 32,100,50"
+          }
+        ]
+      }
     }
   }
 }
