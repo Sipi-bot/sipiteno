@@ -9311,6 +9311,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-versions": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract version strings with prerelease and range operators",
+        "description": "Pull version strings out of text, offline. Changelogs, package files and tickets carry versions like v1.2.3, 2.0.0-beta.1 or ranges like >=1.0.0. text= returns each version found, deduplicated, with position, major.minor.patch parts, a prerelease tag when present and a range operator when one prefixes it. Loose 2-part versions match; numbers with units like km or hours stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-versions-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
