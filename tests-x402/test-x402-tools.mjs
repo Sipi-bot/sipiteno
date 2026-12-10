@@ -1395,5 +1395,16 @@ if (LIVE) {
   ok(skip.res.body.text === "1|x\n\n3|y", "linenum: blanks stay unnumbered");
 }
 
+// ---------- x402-url-encode ----------
+{
+  let r = await call("x402-url-encode", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "urlenc missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-url-encode", { text: "hello world&more" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.text === "hello%20world%26more", "urlenc paid: component encode");
+  const dec = await call("x402-url-encode", { text: "hello%20world+ok", mode: "decode" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(dec.res.body.text === "hello world ok", "urlenc: decode + and %20");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
