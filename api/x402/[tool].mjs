@@ -124,6 +124,7 @@ import { extractEmailsTool } from "../_lib/x402tools/x402-extract-emails.mjs";
 import { colorConvertTool } from "../_lib/x402tools/x402-color-convert.mjs";
 import { passwordStrengthTool } from "../_lib/x402tools/x402-password-strength.mjs";
 import { extractPhonesTool } from "../_lib/x402tools/x402-extract-phones.mjs";
+import { extractDomainsTool } from "../_lib/x402tools/x402-extract-domains.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -251,6 +252,7 @@ export const TOOLS = {
   "x402-color-convert": colorConvertTool,
   "x402-password-strength": passwordStrengthTool,
   "x402-extract-phones": extractPhonesTool,
+  "x402-extract-domains": extractDomainsTool,
 };
 
 export default async function handler(req, res, deps = {}) {

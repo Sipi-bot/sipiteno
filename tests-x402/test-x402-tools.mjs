@@ -1532,5 +1532,16 @@ if (LIVE) {
   ok(bad.res.code === 400 && bad.res.body.error === "invalid_cc", "extphone: bad cc -> 400");
 }
 
+// ---------- x402-extract-domains ----------
+{
+  let r = await call("x402-extract-domains", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "extdom missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-domains", { text: "See https://www.sipiteno.com/docs or email ops@acme.io. Report at sipiteno.com. logo.png" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.unique === 2 && !r.res.body.domains.includes("www.sipiteno.com") && !r.res.body.domains.includes("logo.png"), "extdom paid: www stripped, files skipped");
+  const b = await call("x402-extract-domains", { text: "nothing here 123.45" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(b.res.body.total === 0, "extdom: numbers skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

@@ -7652,6 +7652,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-domains": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract domains: pull domain names out of text",
+        "description": "Pull domain names out of text, offline. text= returns a deduplicated lowercased list of every domain found in prose, inside URLs or after the @ of an email address, with scheme, www prefix and trailing punctuation stripped. File names like report.pdf or logo.png are skipped via an extension list. Nothing is resolved over DNS. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-extract-domains-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
