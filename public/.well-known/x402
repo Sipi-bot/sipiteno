@@ -1971,6 +1971,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-domains",
+      "method": "GET",
+      "description": "Pull domain names out of text, offline. text= returns a deduplicated lowercased list of every domain found in prose, inside URLs or after the @ of an email address, with scheme, www prefix and trailing punctuation stripped. File names like report.pdf or logo.png are skipped via an extension list. Nothing is resolved over DNS. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-extract-domains-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
