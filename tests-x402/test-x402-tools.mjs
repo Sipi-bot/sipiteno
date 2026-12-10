@@ -1876,5 +1876,17 @@ if (LIVE) {
   ok(nc.res.body.count === 0, "cbx: unclosed fence skipped");
 }
 
+// ---------- x402-extract-uuids ----------
+{
+  let r = await call("x402-extract-uuids", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "uux missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "trace 550e8400-E29B-41D4-a716-446655440000 plus {6fa459ea-ee8a-3ca4-894e-db77e160355e}";
+  r = await call("x402-extract-uuids", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2 && r.res.body.uuids.find((x) => x.version === 3 && x.raw.startsWith("{")), "uux paid: braced + version detected, canonical lowercase");
+  const bad = await call("x402-extract-uuids", { text: "malformed 550e8400-e29b-41d4-a716-44665544000z" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.body.count === 0, "uux: malformed hex skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
