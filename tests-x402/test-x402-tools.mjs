@@ -1852,5 +1852,17 @@ if (LIVE) {
   ok(em.res.body.count === 0, "hndx: emails and digit-first skipped");
 }
 
+// ---------- x402-extract-emojis ----------
+{
+  let r = await call("x402-extract-emojis", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "emjx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-emojis", { text: "party 🎉 x2 🎉 then 👨‍👩‍👧 and 🇺🇦🇵🇱" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4 && r.res.body.total === 5 && r.res.body.emojis.find((x) => x.occurrences === 2 && x.emoji === "🎉"), "emjx paid: ZWJ family whole, adjacent emoji counted separately");
+  ok(r.res.body.emojis.filter((x) => x.flag === true).length === 2, "emjx: adjacent flag pairs kept separate with flag marker");
+  const pl = await call("x402-extract-emojis", { text: "plain text a1, no emoji" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(pl.res.body.count === 0, "emjx: plain text empty");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

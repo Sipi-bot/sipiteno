@@ -2293,6 +2293,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-emojis",
+      "method": "GET",
+      "description": "Pull emoji graphemes out of text, offline. Social posts, reviews and chat logs carry emoji sentiment. text= returns each emoji found, deduplicated, with first-seen position and a total count. Multi-codepoint sequences stay whole: skin-tone modifiers, ZWJ families and regional-indicator flags are one grapheme instead of broken parts, and flag emoji get a flag marker. Counts across the text included. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-emojis-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
