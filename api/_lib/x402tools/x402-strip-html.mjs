@@ -21,7 +21,7 @@ export const stripHtmlTool = {
   serviceName: "Sipiteno x402 Strip HTML",
   tags: ["text", "scrape", "dev"],
   description:
-    "HTML to plain text, offline. script/style/noscript contents dropped, block tags become line breaks, inline tags vanish, common named and numeric entities decoded (from &amp; to &#39;). keep_lines=true (default) preserves line structure; keep_lines=false collapses to single spaces. Returns the text, tags-removed count and word count. For cleaning scraped pages before LLM input. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-strip-html-preview.",
+    "HTML to plain text, offline. script/style/noscript contents dropped, block tags become line breaks, inline tags vanish, common named and numeric entities decoded (from &amp; to &#39;). keep_lines=true (default) preserves line structure; keep_lines=false collapses to single spaces. Returns the text, tags-removed count and word count. For cleaning scraped pages before LLM input. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-strip-html-preview.",
   params: {
     html: { description: "The HTML to convert to plain text", example: "<p>Hello &amp; welcome</p>" },
     keep_lines: { description: "false to collapse all whitespace to single spaces (default true)", example: "true" },
