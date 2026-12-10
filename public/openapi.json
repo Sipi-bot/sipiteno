@@ -904,7 +904,7 @@
       "get": {
         "operationId": "api_x402_source_search",
         "summary": "Sipiteno Source Search (pay only for useful results)",
-        "description": "Citable search over Wikipedia, Crossref and OpenAlex. Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence/attribution line. Charged $0.003 USDC on Base ONLY if at least min_useful results contain the query terms; otherwise HTTP 404 no_useful_results and nothing is charged. No LLM, no personal data, no publisher-copyright abstracts. Free: 20 useful searches per wallet per UTC day via Sign-In-With-X.",
+        "description": "Citable search over Wikipedia, Crossref and OpenAlex. Returns deduplicated results with title, https URL or DOI, year, venue, citation count and a licence/attribution line. Charged $0.005 USDC on Base ONLY if at least min_useful results contain the query terms; otherwise HTTP 404 no_useful_results and nothing is charged. No LLM, no personal data, no publisher-copyright abstracts. Free: 20 useful searches per wallet per UTC day via Sign-In-With-X.",
         "tags": [
           "x402",
           "search"
@@ -913,7 +913,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.003000"
+            "amount": "0.005000"
           },
           "protocols": [
             {
@@ -922,7 +922,7 @@
                 "network": "eip155:8453",
                 "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
-                "amountAtomic": "3000",
+                "amountAtomic": "5000",
                 "chargeRule": "settle only when useful_count >= min_useful"
               }
             }
@@ -1022,7 +1022,7 @@
             }
           },
           "402": {
-            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 3000 atomic USDC on Base."
+            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 5000 atomic USDC on Base."
           },
           "404": {
             "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."

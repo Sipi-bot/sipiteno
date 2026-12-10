@@ -42,7 +42,7 @@ for (const p of PAID) {
 // pricing tool
 r = await rpc({ jsonrpc: "2.0", id: 5, method: "tools/call", params: { name: "list_tools_pricing", arguments: {} } });
 const pr = r.body.result.structuredContent;
-ok(!r.body.result.isError && pr.payTo === PAYTO && pr.tools.length === 17 && pr.tools.find((t) => t.tool === "source_search").price_usd === "$0.003" && pr.tools.find((t) => t.tool === "tx_guard").price_usd === "$0.01", "list_tools_pricing free, 17 prices incl. source_search $0.003, payTo");
+ok(!r.body.result.isError && pr.payTo === PAYTO && pr.tools.length === 17 && pr.tools.find((t) => t.tool === "source_search").price_usd === "$0.005" && pr.tools.find((t) => t.tool === "tx_guard").price_usd === "$0.01", "list_tools_pricing free, 17 prices incl. source_search $0.005, payTo");
 
 // paid flow with mocked facilitator (iban_check is offline)
 const calls = [];

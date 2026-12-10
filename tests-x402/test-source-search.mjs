@@ -93,7 +93,7 @@ ok(r.res.code === 404 && !r.calls.includes("settle") && r.res.body.useful_count 
 r = await call({ q: "solid state battery" }, { upstream: (u) => (u.includes("wikipedia") ? wiki(["Solid-state battery"]) : (() => { throw new Error("down"); })()) });
 ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.sources_failed.length === 2, "partial outage but useful result -> charged, failures reported");
 r = await call({ q: "solid state battery" }, { headers: {}, upstream: () => { throw new Error("must not run"); } });
-ok(r.res.code === 402 && r.res.body.accepts[0].amount === "3000" && r.res.body.accepts[0].payTo === PAYTO && !r.calls.some((c) => c.startsWith("upstream")), "no payment -> 402 challenge $0.003 to our payTo, search not run");
+ok(r.res.code === 402 && r.res.body.accepts[0].amount === "5000" && r.res.body.accepts[0].payTo === PAYTO && !r.calls.some((c) => c.startsWith("upstream")), "no payment -> 402 challenge $0.005 to our payTo, search not run");
 r = await call({ q: "ab" }, { upstream: () => { throw new Error("no"); } });
 ok(r.res.code === 400 && !r.calls.includes("verify"), "invalid query -> 400 before verify");
 r = await call({ q: "solid state battery" }, { settle: { success: false, errorReason: "x" }, upstream: (u) => wiki(["Solid-state battery"]) });
