@@ -2265,6 +2265,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-md-links",
+      "method": "GET",
+      "description": "Pull markdown links and images out of text, offline. Agent pipelines, docs and READMEs are full of links [text](url) and images ![alt](src). text= returns each target found, deduplicated by URL, with first-seen position, the link text, the raw URL and an image flag. Nested brackets and empty links are skipped, so broken syntax stays out. No fetching, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-md-links-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

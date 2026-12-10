@@ -145,6 +145,7 @@ import { extractRgbColorsTool } from "../_lib/x402tools/x402-extract-rgb-colors.
 import { extractTimezonesTool } from "../_lib/x402tools/x402-extract-timezones.mjs";
 import { extractPortsTool } from "../_lib/x402tools/x402-extract-ports.mjs";
 import { extractMeasurementsTool } from "../_lib/x402tools/x402-extract-measurements.mjs";
+import { extractMdLinksTool } from "../_lib/x402tools/x402-extract-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -293,6 +294,7 @@ export const TOOLS = {
   "x402-extract-timezones": extractTimezonesTool,
   "x402-extract-ports": extractPortsTool,
   "x402-extract-measurements": extractMeasurementsTool,
+  "x402-extract-md-links": extractMdLinksTool,
 };
 
 export default async function handler(req, res, deps = {}) {
