@@ -1677,6 +1677,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-duration",
+      "method": "GET",
+      "description": "Convert durations between ISO 8601, seconds and human text. Send input= in any of the three: ISO 8601 (PT1H30M, P2DT4H, fractional seconds ok), a bare number of seconds, or a loose string (\"90m\", \"1h30m\", \"2d 4h\", \"45s 500ms\"). Returns all three: iso, seconds and human (\"1h 30m\", biggest unit first, zero units dropped). For timeouts, SLAs, backoffs and video lengths. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-duration-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
