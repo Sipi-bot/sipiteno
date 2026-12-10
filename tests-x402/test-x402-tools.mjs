@@ -1249,5 +1249,16 @@ if (LIVE) {
   ok(rt.res.body.result === "Ifmmp", "rot: rot-1 case preserved");
 }
 
+// ---------- x402-text-extract ----------
+{
+  let r = await call("x402-text-extract", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "extract missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-text-extract", { input: "<p>Hello <b>world</b></p><script>alert(1)</script>" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.text === "Hello world" && !r.res.body.text.includes("alert"), "extract paid: strip tags + drop script");
+  const md = await call("x402-text-extract", { input: "# H\n\n**bold** and [x](http://y)", mode: "markdown" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(md.res.body.text === "H\n\nbold and x", "extract: markdown stripped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
