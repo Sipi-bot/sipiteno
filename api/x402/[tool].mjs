@@ -102,6 +102,7 @@ import { textWrapTool } from "../_lib/x402tools/x402-text-wrap.mjs";
 import { textStatsTool } from "../_lib/x402tools/x402-text-stats.mjs";
 import { rotShiftTool } from "../_lib/x402tools/x402-rot-shift.mjs";
 import { textExtractTool } from "../_lib/x402tools/x402-text-extract.mjs";
+import { byteSizeTool } from "../_lib/x402tools/x402-byte-size.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -207,6 +208,7 @@ export const TOOLS = {
   "x402-text-stats": textStatsTool,
   "x402-rot-shift": rotShiftTool,
   "x402-text-extract": textExtractTool,
+  "x402-byte-size": byteSizeTool,
 };
 
 export default async function handler(req, res, deps = {}) {

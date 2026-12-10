@@ -1260,5 +1260,18 @@ if (LIVE) {
   ok(md.res.body.text === "H\n\nbold and x", "extract: markdown stripped");
 }
 
+// ---------- x402-byte-size ----------
+{
+  let r = await call("x402-byte-size", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "byte missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-byte-size", { bytes: "1536000" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.readable === "1.5 MB", "byte paid: humanize 1000");
+  const bi = await call("x402-byte-size", { bytes: "1536000", base: "1024" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bi.res.body.readable === "1.5 MiB", "byte: humanize 1024");
+  const pa = await call("x402-byte-size", { size: "512kib" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(pa.res.body.bytes === 524288 && pa.res.body.readable === "512.0 KiB", "byte: parse kib -> IEC echo");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
