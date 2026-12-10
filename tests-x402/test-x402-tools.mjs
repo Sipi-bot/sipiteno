@@ -1384,5 +1384,16 @@ if (LIVE) {
   ok(dd.res.body.text === "a\nb\nc", "sortlines: dedupe + blank drop");
 }
 
+// ---------- x402-line-numbers ----------
+{
+  let r = await call("x402-line-numbers", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "linenum missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-line-numbers", { text: "a\nb\nc", start: "10", pad: "true" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.text.startsWith("10|a\n11|b"), "linenum paid: start+pad");
+  const skip = await call("x402-line-numbers", { text: "x\n\ny", skip_blanks: "true" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(skip.res.body.text === "1|x\n\n3|y", "linenum: blanks stay unnumbered");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
