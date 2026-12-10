@@ -159,6 +159,7 @@ import { extractVersionsTool } from "../_lib/x402tools/x402-extract-versions.mjs
 import { extractPalindromesTool } from "../_lib/x402tools/x402-extract-palindromes.mjs";
 import { extractHashtagsTool } from "../_lib/x402tools/x402-extract-hashtags.mjs";
 import { extractAcronymsTool } from "../_lib/x402tools/x402-extract-acronyms.mjs";
+import { extractCoordinatesTool } from "../_lib/x402tools/x402-extract-coordinates.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -321,6 +322,7 @@ export const TOOLS = {
   "x402-extract-palindromes": extractPalindromesTool,
   "x402-extract-hashtags": extractHashtagsTool,
   "x402-extract-acronyms": extractAcronymsTool,
+  "x402-extract-coordinates": extractCoordinatesTool,
 };
 
 export default async function handler(req, res, deps = {}) {

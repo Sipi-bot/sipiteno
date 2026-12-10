@@ -1997,5 +1997,17 @@ if (LIVE) {
   ok(!r.res.body.acronyms.some((x) => x.expansion && x.acronym !== "OKR"), "acx: no expansion leakage");
 }
 
+// ---------- x402-extract-coordinates ----------
+{
+  let r = await call("x402-extract-coordinates", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "crd missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "Eiffel 48.8566, 2.3522; London 51\u00b030'26\"N 0\u00b07'39\"W; bad 999.5, 12.3";
+  r = await call("x402-extract-coordinates", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2, "crd paid: decimal + DMS pair, out-of-range skipped");
+  const ldn = r.res.body.coordinates.find((x) => x.lat_hemi === "N");
+  ok(ldn && ldn.latitude === 51.5072 && ldn.longitude === -0.1275, "crd: DMS converted to decimal, W negative");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
