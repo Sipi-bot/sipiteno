@@ -1935,5 +1935,16 @@ if (LIVE) {
   ok(bad.res.body.count === 0, "fpx: URLs and lone slashes skipped");
 }
 
+// ---------- x402-extract-temperatures ----------
+{
+  let r = await call("x402-extract-temperatures", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "tmpx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "23C and 75F plus 300 K";
+  r = await call("x402-extract-temperatures", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3, "tmpx paid: three unit forms matched");
+  ok(r.res.body.readings.find((x) => x.unit === "fahrenheit" && x.celsius === 23.9), "tmpx: F->C conversion correct");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

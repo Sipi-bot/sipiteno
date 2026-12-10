@@ -9263,6 +9263,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-temperatures": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract temperature readings with conversions",
+        "description": "Pull temperature readings out of text, offline. Weather reports, IoT logs and recipes mix units: 23C, 75F, 300 K, minus five degrees Celsius. text= returns each reading found, deduplicated, with first-seen position, the raw text, its unit and conversions to the other two units rounded to 1 decimal. Word forms parse too: Celsius, Fahrenheit, kelvin, minus, degrees. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-temperatures-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
