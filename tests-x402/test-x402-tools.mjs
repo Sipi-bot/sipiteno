@@ -1334,5 +1334,16 @@ if (LIVE) {
   ok(semi.res.body.rows === 2 && semi.res.body.csv.includes('"x;1"'), "csvtranspose: semicolon + quoted field");
 }
 
+// ---------- x402-strip-html ----------
+{
+  let r = await call("x402-strip-html", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "striphtml missing html -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-strip-html", { html: "<h1>Title</h1><p>Hello &amp; welcome.</p><script>bad()</script>" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.text.includes("Hello & welcome.") && !r.res.body.text.includes("bad()"), "striphtml paid: entities + script drop");
+  const flat = await call("x402-strip-html", { html: "<div>line one</div><div>line two</div>", keep_lines: "false" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(flat.res.body.text === "line one line two", "striphtml: collapsed whitespace");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
