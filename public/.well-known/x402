@@ -2027,6 +2027,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-alphabet-index",
+      "method": "GET",
+      "description": "Letter positions both ways, offline. letter= gives the 1-based position (g becomes 7), index= gives the letter back (7 becomes g), word= maps every letter of a word at once (cab becomes 3,1,2), and index= with excel=1 converts spreadsheet column names in both directions (702 becomes ZZ, AA becomes 27). Case does not matter. Built for A1Z26 ciphers, puzzle solving and spreadsheet columns. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-alphabet-index-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

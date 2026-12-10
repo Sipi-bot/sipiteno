@@ -128,6 +128,7 @@ import { extractDomainsTool } from "../_lib/x402tools/x402-extract-domains.mjs";
 import { parseNameTool } from "../_lib/x402tools/x402-parse-name.mjs";
 import { stripAccentsTool } from "../_lib/x402tools/x402-strip-accents.mjs";
 import { normalizeWhitespaceTool } from "../_lib/x402tools/x402-normalize-whitespace.mjs";
+import { alphabetIndexTool } from "../_lib/x402tools/x402-alphabet-index.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -259,6 +260,7 @@ export const TOOLS = {
   "x402-parse-name": parseNameTool,
   "x402-strip-accents": stripAccentsTool,
   "x402-normalize-whitespace": normalizeWhitespaceTool,
+  "x402-alphabet-index": alphabetIndexTool,
 };
 
 export default async function handler(req, res, deps = {}) {

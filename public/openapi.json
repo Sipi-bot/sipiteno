@@ -7853,6 +7853,81 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-alphabet-index": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Alphabet index: letter positions both ways",
+        "description": "Letter positions both ways, offline. letter= gives the 1-based position (g becomes 7), index= gives the letter back (7 becomes g), word= maps every letter of a word at once (cab becomes 3,1,2), and index= with excel=1 converts spreadsheet column names in both directions (702 becomes ZZ, AA becomes 27). Case does not matter. Built for A1Z26 ciphers, puzzle solving and spreadsheet columns. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-alphabet-index-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "letter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Single letter, a-z (or a column name with excel=1)"
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1-based number (or column number with excel=1)"
+          },
+          {
+            "name": "word",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Word to map letter by letter"
+          },
+          {
+            "name": "excel",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 = spreadsheet column mode"
+          }
+        ]
+      }
     }
   }
 }
