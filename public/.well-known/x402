@@ -1817,6 +1817,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-url-encode",
+      "method": "GET",
+      "description": "URL percent-encode and decode, offline. text= with mode=encode (default) or decode. component=true (default) escapes ?&=/# so the value is safe inside one query parameter; component=false keeps :/?#&= intact for a whole URL. spaces=plus writes spaces as +. Decode accepts both %XX and +. Returns the transformed string plus its length. For building query strings and recovering mangled links. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-url-encode-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

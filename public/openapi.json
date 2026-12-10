@@ -6962,6 +6962,81 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-url-encode": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "URL encode/decode: percent-encoding for query strings",
+        "description": "URL percent-encode and decode, offline. text= with mode=encode (default) or decode. component=true (default) escapes ?&=/# so the value is safe inside one query parameter; component=false keeps :/?#&= intact for a whole URL. spaces=plus writes spaces as +. Decode accepts both %XX and +. Returns the transformed string plus its length. For building query strings and recovering mangled links. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-url-encode-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The string to encode or decode"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "encode (default) or decode"
+          },
+          {
+            "name": "component",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "true (default) escapes reserved chars, false keeps :/?#&="
+          },
+          {
+            "name": "spaces",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "plus to write spaces as +"
+          }
+        ]
+      }
     }
   }
 }

@@ -113,6 +113,7 @@ import { timeAgoTool } from "../_lib/x402tools/x402-time-ago.mjs";
 import { numAbbreviateTool } from "../_lib/x402tools/x402-num-abbreviate.mjs";
 import { sortLinesTool } from "../_lib/x402tools/x402-sort-lines.mjs";
 import { lineNumbersTool } from "../_lib/x402tools/x402-line-numbers.mjs";
+import { urlEncodeTool } from "../_lib/x402tools/x402-url-encode.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -229,6 +230,7 @@ export const TOOLS = {
   "x402-num-abbreviate": numAbbreviateTool,
   "x402-sort-lines": sortLinesTool,
   "x402-line-numbers": lineNumbersTool,
+  "x402-url-encode": urlEncodeTool,
 };
 
 export default async function handler(req, res, deps = {}) {
