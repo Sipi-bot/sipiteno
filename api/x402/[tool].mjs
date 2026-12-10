@@ -115,6 +115,7 @@ import { sortLinesTool } from "../_lib/x402tools/x402-sort-lines.mjs";
 import { lineNumbersTool } from "../_lib/x402tools/x402-line-numbers.mjs";
 import { urlEncodeTool } from "../_lib/x402tools/x402-url-encode.mjs";
 import { iniJsonTool } from "../_lib/x402tools/x402-ini-json.mjs";
+import { plistJsonTool } from "../_lib/x402tools/x402-plist-json.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -233,6 +234,7 @@ export const TOOLS = {
   "x402-line-numbers": lineNumbersTool,
   "x402-url-encode": urlEncodeTool,
   "x402-ini-json": iniJsonTool,
+  "x402-plist-json": plistJsonTool,
 };
 
 export default async function handler(req, res, deps = {}) {

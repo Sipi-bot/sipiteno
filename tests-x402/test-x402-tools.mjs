@@ -1417,5 +1417,18 @@ if (LIVE) {
   ok(back.res.body.text.includes("[server]\nport=8080") && back.res.body.text.startsWith("top=x"), "inij: object back to INI");
 }
 
+// ---------- x402-plist-json ----------
+{
+  let r = await call("x402-plist-json", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "plist missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const PL = "<plist><dict><key>id</key><string>com.x</string><key>on</key><true/><key>items</key><array><integer>1</integer><integer>2</integer></array><key>nested</key><dict><key>deep</key><false/></dict></dict></plist>";
+  r = await call("x402-plist-json", { plist: PL }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.text.id === "com.x" && r.res.body.text.on === true && JSON.stringify(r.res.body.text.items) === "[1,2]" && r.res.body.text.nested.deep === false, "plist paid: dict/array/bool/nested");
+  const back = await call("x402-plist-json", { json: '{"a":1,"b":{"c":true}}', mode: "plist" }, { headers: { "payment-signature": sig }, upstream: mk });
+  const rt = await call("x402-plist-json", { plist: back.res.body.text }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(rt.res.body.text.a === 1 && rt.res.body.text.b.c === true, "plist: roundtrip json->plist->json");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
