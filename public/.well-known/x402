@@ -2111,6 +2111,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-times",
+      "method": "GET",
+      "description": "Pull clock times out of text, offline. Meeting notes, logs and transcripts mention times in every shape: 14:05, 2:30pm, 9 AM. text= returns each hit normalized to 24-hour HH:MM, deduplicated, with first-seen position and the raw form as written. tz= shifts every hit by whole hours for a quick local view (tz=-2 shows the list two hours earlier); the summary carries count and span. No date logic, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-times-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

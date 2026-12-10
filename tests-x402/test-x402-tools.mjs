@@ -1675,5 +1675,20 @@ if (LIVE) {
   ok(bad.res.code === 400, "urlres: bad base -> 400");
 }
 
+// ---------- x402-extract-times ----------
+{
+  let r = await call("x402-extract-times", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "exttimes missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-times", { text: "standup 14:05, sync 2:30pm, deploy 9 AM" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3 && r.res.body.times.find((x) => x.raw === "2:30pm").hhmm === "14:30", "exttimes paid: 12h normalized");
+  const sh = await call("x402-extract-times", { text: "7:00 and 19:45", tz: "-2" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(sh.res.body.times[0].hhmm === "05:00", "exttimes: tz shift");
+  const badm = await call("x402-extract-times", { text: "at 9:60 nope 14:05 ok" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(badm.res.body.count === 1, "exttimes: minute>59 skipped");
+  const bad = await call("x402-extract-times", { text: "x", tz: "25" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "exttimes: bad tz -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

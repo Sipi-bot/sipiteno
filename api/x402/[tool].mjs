@@ -134,6 +134,7 @@ import { countryCodesTool } from "../_lib/x402tools/x402-country-codes.mjs";
 import { extractNumbersTool } from "../_lib/x402tools/x402-extract-nums.mjs";
 import { stripMarkdownTool } from "../_lib/x402tools/x402-strip-markdown.mjs";
 import { urlResolveTool } from "../_lib/x402tools/x402-url-resolve.mjs";
+import { extractTimesTool } from "../_lib/x402tools/x402-extract-times.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -271,6 +272,7 @@ export const TOOLS = {
   "x402-extract-nums": extractNumbersTool,
   "x402-strip-markdown": stripMarkdownTool,
   "x402-url-resolve": urlResolveTool,
+  "x402-extract-times": extractTimesTool,
 };
 
 export default async function handler(req, res, deps = {}) {
