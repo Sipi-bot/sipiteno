@@ -7244,6 +7244,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-timestamp-convert": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Timestamp convert: unix to ISO 8601 and back",
+        "description": "Unix timestamps to ISO 8601 and back, offline. ts= takes a unix time in seconds or milliseconds (auto-detected) and returns the ISO string, a human readout and the weekday; tz= names an IANA zone like Europe/Athens (default UTC, built-in Intl database, no network). iso= takes an ISO 8601 string or now and returns unix seconds and milliseconds. Values above 1e12 are read as milliseconds. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-timestamp-convert-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ts",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Unix timestamp in seconds or milliseconds"
+          },
+          {
+            "name": "iso",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ISO 8601 string or now"
+          },
+          {
+            "name": "tz",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "IANA zone, default UTC"
+          }
+        ]
+      }
     }
   }
 }

@@ -1873,6 +1873,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-timestamp-convert",
+      "method": "GET",
+      "description": "Unix timestamps to ISO 8601 and back, offline. ts= takes a unix time in seconds or milliseconds (auto-detected) and returns the ISO string, a human readout and the weekday; tz= names an IANA zone like Europe/Athens (default UTC, built-in Intl database, no network). iso= takes an ISO 8601 string or now and returns unix seconds and milliseconds. Values above 1e12 are read as milliseconds. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-timestamp-convert-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
