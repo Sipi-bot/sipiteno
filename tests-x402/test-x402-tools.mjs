@@ -1284,5 +1284,18 @@ if (LIVE) {
   ok(mod.res.body.url === "https://api.x.io/old?a=9&page=2" && mod.res.body.changed === true, "urlparse: rebuild with overrides");
 }
 
+// ---------- x402-sentences ----------
+{
+  let r = await call("x402-sentences", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "sentences missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-sentences", { text: "First one. Second one! Third? Fourth..." }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "sentences paid: 4 sentences");
+  const abbr = await call("x402-sentences", { text: "Dr. Smith paid $3.14 in the U.S.A. on Dec. 5th. Then he left." }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(abbr.res.body.count === 2 && abbr.res.body.sentences[0].includes("U.S.A."), "sentences: abbreviations kept");
+  const idx = await call("x402-sentences", { text: "Aa. Bb.", mode: "indexes" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(idx.res.body.indexes.length === 2 && idx.res.body.indexes[0].words === 1, "sentences: indexes mode");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
