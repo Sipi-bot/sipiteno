@@ -7310,6 +7310,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-soundex": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Soundex: American phonetic codes for name matching",
+        "description": "American Soundex phonetic codes, offline. soundex= with a word returns its classic code like B250 for \"Robert\", so names spelled differently can match. a= and b= compare two words: both codes plus a verdict - \"match\" when codes are equal, \"close\" when codes differ by one character, \"different\" otherwise, with the code edit distance. For deduping contact lists and name matching. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-soundex-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "soundex",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Word to encode"
+          },
+          {
+            "name": "a",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "First word to compare (with b=)"
+          },
+          {
+            "name": "b",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Second word to compare"
+          }
+        ]
+      }
     }
   }
 }
