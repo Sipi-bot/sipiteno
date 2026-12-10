@@ -1765,5 +1765,20 @@ if (LIVE) {
   ok(bad.res.code === 400, "extcash: empty whitelist -> 400");
 }
 
+// ---------- x402-extract-hex-colors ----------
+{
+  let r = await call("x402-extract-hex-colors", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "hexcolors missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-hex-colors", { text: "primary #1A2b3C, short #f08, dup #1a2b3c" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2 && r.res.body.colors.find((x) => x.hex === "#ff0088"), "hexcolors paid: short form expanded, dup merged");
+  const al = await call("x402-extract-hex-colors", { text: "ghost #11223344" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(al.res.body.colors[0].alpha === "44", "hexcolors: alpha extracted");
+  const keep = await call("x402-extract-hex-colors", { text: "brand #ABC", lowercase: "0" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(keep.res.body.colors[0].hex === "#ABC", "hexcolors: lowercase=0 keeps raw");
+  const bad = await call("x402-extract-hex-colors", { text: "#12345 #abcdef0" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.body.count === 0, "hexcolors: wrong lengths ignored");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

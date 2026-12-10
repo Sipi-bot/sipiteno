@@ -140,6 +140,7 @@ import { isoWeekTool } from "../_lib/x402tools/x402-iso-week.mjs";
 import { extractMacsTool } from "../_lib/x402tools/x402-extract-macs.mjs";
 import { fiscalQuarterTool } from "../_lib/x402tools/x402-fiscal-quarter.mjs";
 import { extractCashtagsTool } from "../_lib/x402tools/x402-extract-cashtags.mjs";
+import { extractHexColorsTool } from "../_lib/x402tools/x402-extract-hex-colors.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -283,6 +284,7 @@ export const TOOLS = {
   "x402-extract-macs": extractMacsTool,
   "x402-fiscal-quarter": fiscalQuarterTool,
   "x402-extract-cashtags": extractCashtagsTool,
+  "x402-extract-hex-colors": extractHexColorsTool,
 };
 
 export default async function handler(req, res, deps = {}) {

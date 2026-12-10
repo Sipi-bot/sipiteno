@@ -8582,6 +8582,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-hex-colors": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract hex colors from text",
+        "description": "Pull hex color codes out of text, offline. Briefs, CSS dumps and threads mention colors as #RRGGBB, short #RGB or with alpha #RRGGBBAA. text= returns each hex color found, deduplicated, with first-seen position, normalized to lowercase full form with short forms expanded, plus the raw form. Codes with alpha keep an alpha field. lowercase=0 keeps results exactly as written. No palette lookups, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-hex-colors-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          },
+          {
+            "name": "lowercase",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "0 = keep original case"
+          }
+        ]
+      }
     }
   }
 }

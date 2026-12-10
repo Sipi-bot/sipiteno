@@ -2195,6 +2195,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-hex-colors",
+      "method": "GET",
+      "description": "Pull hex color codes out of text, offline. Briefs, CSS dumps and threads mention colors as #RRGGBB, short #RGB or with alpha #RRGGBBAA. text= returns each hex color found, deduplicated, with first-seen position, normalized to lowercase full form with short forms expanded, plus the raw form. Codes with alpha keep an alpha field. lowercase=0 keeps results exactly as written. No palette lookups, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-hex-colors-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
