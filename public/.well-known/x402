@@ -1751,7 +1751,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-strip-html",
       "method": "GET",
-      "description": "HTML to plain text, offline. script/style/noscript contents dropped, block tags become line breaks, inline tags vanish, common named and numeric entities decoded (from &amp; to &#39;). keep_lines=true (default) preserves line structure; keep_lines=false collapses to single spaces. Returns the text, tags-removed count and word count. For cleaning scraped pages before LLM input. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-strip-html-preview.",
+      "description": "HTML to plain text, offline. script/style/noscript contents dropped, block tags become line breaks, inline tags vanish, common named and numeric entities decoded (from &amp; to &#39;). keep_lines=true (default) preserves line structure; keep_lines=false collapses to single spaces. Returns the text, tags-removed count and word count. For cleaning scraped pages before LLM input. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-strip-html-preview.",
       "accepts": [
         {
           "scheme": "exact",
