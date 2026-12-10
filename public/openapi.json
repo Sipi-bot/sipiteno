@@ -6164,6 +6164,81 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-byte-size": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Byte size: humanize or parse byte sizes, offline",
+        "description": "Humanize or parse byte sizes, offline. Send bytes= (number) to humanize: base=1000 (default, kB/MB/GB) or base=1024 (KiB/MiB/GiB), precision=1 decimal (0-6). Send size= (string like \"1.5MB\", \"512kib\", \"2 GiB\") to parse back into bytes, honoring base for KB vs KiB. For uploads, payload limits and memory numbers. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-byte-size-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "bytes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Number of bytes to humanize"
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Size string to parse (use this OR bytes)"
+          },
+          {
+            "name": "base",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "1000 (default) or 1024"
+          },
+          {
+            "name": "precision",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Decimals 0-6, default 1"
+          }
+        ]
+      }
     }
   }
 }
