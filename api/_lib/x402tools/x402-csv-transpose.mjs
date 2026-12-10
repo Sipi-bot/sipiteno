@@ -63,7 +63,7 @@ export const csvTransposeTool = {
   serviceName: "Sipiteno x402 CSV Transpose",
   tags: ["csv", "data", "dev"],
   description:
-    "Swap rows and columns of a CSV, offline. Rows become columns and columns become rows for wide tables, pivots and reports. RFC-4180 quoted fields, escaped quotes and embedded newlines are respected; delimiter= supports comma, semicolon, tab and pipe with auto-detection by default; out_delimiter= changes the output delimiter. Send csv=. Hand-rolled text.split() breaks on quoted commas; this does not. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-csv-transpose-preview.",
+    "Swap rows and columns of a CSV, offline. Rows become columns and columns become rows for wide tables, pivots and reports. RFC-4180 quoted fields, escaped quotes and embedded newlines respected; delimiter= takes comma, semicolon, tab or pipe with auto-detection; out_delimiter= changes the output delimiter. Send csv=. Hand-rolled text.split() breaks on quoted commas. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-csv-transpose-preview.",
   params: {
     csv: { description: "The CSV text to transpose", example: "name,age\nAda,36\nAlan,41" },
     delimiter: { description: "Input delimiter, default auto-detect", example: "," },
