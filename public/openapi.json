@@ -7748,6 +7748,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-strip-accents": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Strip accents: remove diacritics from text",
+        "description": "Remove diacritics from text, offline. text= returns the accent-free form: each character is decomposed and combining marks are dropped, so accented cafe and Zoe become plain cafe and Zoe. Non-Latin scripts pass through unchanged; the character count is returned so odd cases stand out. Useful for search keys, slugs and deduping records where accents break matching. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-strip-accents-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to strip"
+          }
+        ]
+      }
     }
   }
 }

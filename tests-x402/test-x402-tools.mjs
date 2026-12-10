@@ -1558,5 +1558,16 @@ if (LIVE) {
   ok(m2.res.body.first_name === "Ann-Marie" && m2.res.body.last_name === "de la Cruz", "prsname: mixed decorations form");
 }
 
+// ---------- x402-strip-accents ----------
+{
+  let r = await call("x402-strip-accents", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "stripacc missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-strip-accents", { text: "café Zoë naïve" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.result === "cafe Zoe naive", "stripacc paid: accents removed");
+  const u = await call("x402-strip-accents", { text: "\u0645\u0631\u062d\u0628\u0627" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(u.res.body.result === "\u0645\u0631\u062d\u0628\u0627", "stripacc: non-Latin passthrough");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
