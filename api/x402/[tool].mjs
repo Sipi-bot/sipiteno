@@ -119,6 +119,7 @@ import { plistJsonTool } from "../_lib/x402tools/x402-plist-json.mjs";
 import { envParseTool } from "../_lib/x402tools/x402-env-parse.mjs";
 import { timestampConvertTool } from "../_lib/x402tools/x402-timestamp-convert.mjs";
 import { soundexTool } from "../_lib/x402tools/x402-soundex.mjs";
+import { readingTimeTool } from "../_lib/x402tools/x402-reading-time.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -241,6 +242,7 @@ export const TOOLS = {
   "x402-env-parse": envParseTool,
   "x402-timestamp-convert": timestampConvertTool,
   "x402-soundex": soundexTool,
+  "x402-reading-time": readingTimeTool,
 };
 
 export default async function handler(req, res, deps = {}) {

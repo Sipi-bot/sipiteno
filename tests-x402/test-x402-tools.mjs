@@ -1471,5 +1471,16 @@ if (LIVE) {
   ok(ty.res.body.code === "T522", "soundex: Tymczak vector");
 }
 
+// ---------- x402-reading-time ----------
+{
+  let r = await call("x402-reading-time", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "readtime missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-reading-time", { text: "One two three four five. Six seven." }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.words === 7 && r.res.body.sentences === 2, "readtime paid: words+sentences");
+  const w = await call("x402-reading-time", { text: "hello world", wpm: "120" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(w.res.body.wpm === 120 && w.res.body.minutes === 0.017, "readtime: custom wpm");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

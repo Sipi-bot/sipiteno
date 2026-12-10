@@ -7376,6 +7376,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-reading-time": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Reading time: word count and reading minutes",
+        "description": "Word count and reading time, offline. text= returns the word count, reading minutes at wpm= words per minute (default 225, the average adult), character count and a sentence estimate split on sentence-ending punctuation. Short reads also show seconds. Useful before summarizing or forwarding a document to a user. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-reading-time-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to measure"
+          },
+          {
+            "name": "wpm",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Words per minute, default 225"
+          }
+        ]
+      }
     }
   }
 }
