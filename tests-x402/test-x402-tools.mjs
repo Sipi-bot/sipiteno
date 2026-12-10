@@ -1358,5 +1358,18 @@ if (LIVE) {
   ok(ep.res.body.phrase === "1 day ago", "timeago: epoch seconds input");
 }
 
+// ---------- x402-num-abbreviate ----------
+{
+  let r = await call("x402-num-abbreviate", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "numabbr missing number -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-num-abbreviate", { number: "1234567", trim: "true" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.abbreviated === "1.23M", "numabbr paid: 1.23M");
+  const low = await call("x402-num-abbreviate", { number: "-25000", lowercase: "true", decimals: "1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(low.res.body.abbreviated === "-25.0k", "numabbr: negative lowercase");
+  const sci = await call("x402-num-abbreviate", { number: "1e9", trim: "true" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(sci.res.body.abbreviated === "1B", "numabbr: scientific notation");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
