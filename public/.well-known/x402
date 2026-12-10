@@ -118,12 +118,12 @@
     {
       "url": "https://sipiteno.com/api/x402/email-check",
       "method": "GET",
-      "description": "Check an e-mail address before an agent sends to it or stores it. Validates syntax, looks up the domain's MX records, flags disposable-mail domains (10,000+ listed), free providers and role accounts (info@, sales@), suggests a fix for typo domains (gmial.com) and detects null-MX domains that refuse mail. Does not contact the mailbox. Returns deliverability signal and reasons. $0.003 USDC on Base. Not charged if DNS cannot be reached.",
+      "description": "Check an e-mail address before an agent sends to it or stores it. Validates syntax, looks up the domain's MX records, flags disposable-mail domains (10,000+ listed), free providers and role accounts (info@, sales@), suggests a fix for typo domains (gmial.com) and detects null-MX domains that refuse mail. Does not contact the mailbox. Returns deliverability signal and reasons. $0.005 USDC on Base. Not charged if DNS cannot be reached.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -213,12 +213,12 @@
     {
       "url": "https://sipiteno.com/api/x402/injection-screen",
       "method": "POST",
-      "description": "Screen text an agent is about to read (web page, e-mail, tool output, document) for embedded orders aimed at the agent: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.003 USDC on Base.",
+      "description": "Screen text an agent is about to read (web page, e-mail, tool output, document) for embedded orders aimed at the agent: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -289,12 +289,12 @@
     {
       "url": "https://sipiteno.com/api/x402/iban-check",
       "method": "GET",
-      "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.003 USDC on Base.",
+      "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -488,12 +488,12 @@
     {
       "url": "https://sipiteno.com/api/x402/weather-forecast",
       "method": "GET",
-      "description": "7-day weather forecast for any city worldwide: daily highs and lows, precipitation, wind and a plain-language condition per day, plus a notable-weather flag for agents (thunderstorm, snow, heavy rain, extreme heat or cold). Keyless upstream, charged only when a city resolves. $0.003 USDC on Base. Free preview at /api/x402/weather-forecast-preview.",
+      "description": "7-day weather forecast for any city worldwide: daily highs and lows, precipitation, wind and a plain-language condition per day, plus a notable-weather flag for agents (thunderstorm, snow, heavy rain, extreme heat or cold). Keyless upstream, charged only when a city resolves. $0.005 USDC on Base. Free preview at /api/x402/weather-forecast-preview.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -507,12 +507,12 @@
     {
       "url": "https://sipiteno.com/api/x402/funding-rates",
       "method": "GET",
-      "description": "Per-call perpetual futures funding rates across venues: Binance USD-M and Bybit linear side by side for one USDT pair, with mark prices, next funding times and the cross-venue funding spread (the arb signal). Keyless public APIs, charged only when the pair resolves on both venues. $0.003 USDC on Base. Free preview at /api/x402/funding-rates-preview.",
+      "description": "Per-call perpetual futures funding rates across venues: Binance USD-M and Bybit linear side by side for one USDT pair, with mark prices, next funding times and the cross-venue funding spread (the arb signal). Keyless public APIs, charged only when the pair resolves on both venues. $0.005 USDC on Base. Free preview at /api/x402/funding-rates-preview.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -526,12 +526,12 @@
     {
       "url": "https://sipiteno.com/api/x402/polymarket-odds",
       "method": "GET",
-      "description": "Per-call prediction-market odds from Polymarket for one search term: matching active markets with their outcomes and current prices (Yes/No implied probabilities), volumes and end dates, straight from the keyless Gamma API. Charged only when at least one active market resolves. $0.003 USDC on Base. Free preview at /api/x402/polymarket-odds-preview.",
+      "description": "Per-call prediction-market odds from Polymarket for one search term: matching active markets with their outcomes and current prices (Yes/No implied probabilities), volumes and end dates, straight from the keyless Gamma API. Charged only when at least one active market resolves. $0.005 USDC on Base. Free preview at /api/x402/polymarket-odds-preview.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -602,12 +602,12 @@
     {
       "url": "https://sipiteno.com/api/x402/crypto-news",
       "method": "GET",
-      "description": "Per-call latest crypto news pulled from Cointelegraph, Decrypt and The Block RSS feeds: headlines with source, summary, link and publish time, newest first, optionally filtered by a search term. Keyless, no API key. Charged only when at least one item is returned. $0.003 USDC on Base. Free preview at /api/x402/crypto-news-preview.",
+      "description": "Per-call latest crypto news pulled from Cointelegraph, Decrypt and The Block RSS feeds: headlines with source, summary, link and publish time, newest first, optionally filtered by a search term. Keyless, no API key. Charged only when at least one item is returned. $0.005 USDC on Base. Free preview at /api/x402/crypto-news-preview.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -640,12 +640,12 @@
     {
       "url": "https://sipiteno.com/api/x402/ens-lookup",
       "method": "GET",
-      "description": "Per-call ENS resolution straight from the Ethereum name registry: .eth name to address, address to primary .eth name, plus profile text records (twitter, url, email). Keyless, on-chain source of truth. Charged only when the record resolves. $0.003 USDC on Base. Free preview at /api/x402/ens-lookup-preview.",
+      "description": "Per-call ENS resolution straight from the Ethereum name registry: .eth name to address, address to primary .eth name, plus profile text records (twitter, url, email). Keyless, on-chain source of truth. Charged only when the record resolves. $0.005 USDC on Base. Free preview at /api/x402/ens-lookup-preview.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -678,12 +678,12 @@
     {
       "url": "https://sipiteno.com/api/x402/wallet-balance",
       "method": "GET",
-      "description": "Per-call on-chain token balances for any wallet on Base, read straight from the ERC20 contracts: USDC and ETH by symbol, or any token address with its symbol and decimals auto-read. Keyless. Use it to check a payer balance before attempting an x402 payment. Charged only when at least one balance is read. $0.003 USDC on Base. Free preview at /api/x402/wallet-balance-preview.",
+      "description": "Per-call on-chain token balances for any wallet on Base, read straight from the ERC20 contracts: USDC and ETH by symbol, or any token address with its symbol and decimals auto-read. Keyless. Use it to check a payer balance before attempting an x402 payment. Charged only when at least one balance is read. $0.005 USDC on Base. Free preview at /api/x402/wallet-balance-preview.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -773,12 +773,12 @@
     {
       "url": "https://sipiteno.com/api/x402/sig-verify",
       "method": "GET",
-      "description": "Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.003 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
+      "description": "Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.005 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -830,12 +830,12 @@
     {
       "url": "https://sipiteno.com/api/x402/crypto-history",
       "method": "GET",
-      "description": "Per-call price trend for any token DeFiLlama knows: current price plus change over 24h, 7d and 30d with daily data points. Use it before a trade or to report how a token moved. Charged when the token resolves. $0.003 USDC on Base. Free preview at /api/x402/crypto-history-preview.",
+      "description": "Per-call price trend for any token DeFiLlama knows: current price plus change over 24h, 7d and 30d with daily data points. Use it before a trade or to report how a token moved. Charged when the token resolves. $0.005 USDC on Base. Free preview at /api/x402/crypto-history-preview.",
       "accepts": [
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "3000",
+          "amount": "5000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
