@@ -1443,5 +1443,20 @@ if (LIVE) {
   ok(back.res.body.text === 'A="my app"\nB=1', "envp: object back to .env");
 }
 
+// ---------- x402-timestamp-convert ----------
+{
+  let r = await call("x402-timestamp-convert", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "tsconv missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-timestamp-convert", { ts: "1765410600", tz: "Europe/Athens" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.iso === "2025-12-10T23:50:00.000Z" && r.res.body.human.includes("GMT+2"), "tsconv paid: ts->iso+tz human");
+  const ms = await call("x402-timestamp-convert", { ts: "1765410600000" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(ms.res.body.iso === "2025-12-10T23:50:00.000Z" && ms.res.body.ms_detected === true, "tsconv: ms auto-detect");
+  const back = await call("x402-timestamp-convert", { iso: "2026-12-11T09:30:00Z" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(back.res.body.seconds === 1796981400 && back.res.body.milliseconds === 1796981400000, "tsconv: iso->unix");
+  const badtz = await call("x402-timestamp-convert", { ts: "1", tz: "Mars/Olympus" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(badtz.res.code === 200 && badtz.res.body.error === "invalid_tz", "tsconv: bad tz -> invalid_tz");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
