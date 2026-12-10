@@ -8687,6 +8687,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-timezones": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract IANA timezone names from text",
+        "description": "Pull IANA timezone names out of text, offline. Scheduling tools, logs and configs mention zones like Europe/Kyiv, America/New_York or UTC. text= returns each IANA-shaped timezone found, deduplicated, with first-seen position, normalized to canonical casing and a utc flag on UTC/GMT. Path-like strings with version segments (api/v1/users) and GMT offsets (GMT-5) are ignored. No tz database lookups, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-timezones-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
