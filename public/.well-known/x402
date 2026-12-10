@@ -2069,6 +2069,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-nums",
+      "method": "GET",
+      "description": "Pull numbers out of text, offline. text= returns every number in plain text: integers and decimals, comma thousands handled (1,234.5 becomes 1234.5), hits deduplicated with first-seen position. min= and max= filter the results; the summary carries count, sum, min and max so one call covers totals and ranking. No interpretation of meaning. Built for invoices, logs and scraped pages. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-extract-nums-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

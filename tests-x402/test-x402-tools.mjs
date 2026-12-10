@@ -1632,5 +1632,18 @@ if (LIVE) {
   ok(bad.res.code === 400, "ctrycode: bad code length -> 400");
 }
 
+// ---------- x402-extract-nums ----------
+{
+  let r = await call("x402-extract-nums", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "extnums missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-nums", { text: "invoice 41: $1,250.50 and $980" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3 && r.res.body.numbers.find((x) => x.raw === "1,250.50").value === 1250.5, "extnums paid: commas handled");
+  const f = await call("x402-extract-nums", { text: "a 100, 5000 b", min: "1000" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(f.res.body.count === 1 && f.res.body.numbers[0].value === 5000, "extnums: min filter");
+  const bad = await call("x402-extract-nums", { text: "x", min: "abc" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "extnums: bad min -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

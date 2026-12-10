@@ -8042,6 +8042,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-nums": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract numbers: pull numbers out of text",
+        "description": "Pull numbers out of text, offline. text= returns every number in plain text: integers and decimals, comma thousands handled (1,234.5 becomes 1234.5), hits deduplicated with first-seen position. min= and max= filter the results; the summary carries count, sum, min and max so one call covers totals and ranking. No interpretation of meaning. Built for invoices, logs and scraped pages. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-extract-nums-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          },
+          {
+            "name": "min",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Keep numbers >= min"
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Keep numbers <= max"
+          }
+        ]
+      }
     }
   }
 }
