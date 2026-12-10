@@ -1705,5 +1705,20 @@ if (LIVE) {
   ok(bad.res.code === 400, "extmoney: blank text -> 400");
 }
 
+// ---------- x402-iso-week ----------
+{
+  let r = await call("x402-iso-week", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "isoweek missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-iso-week", { date: "2026-12-11" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.iso_week === 50 && r.res.body.monday === "2026-12-07", "isoweek paid: date -> week");
+  const yb = await call("x402-iso-week", { date: "2027-01-01" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(yb.res.body.iso_week === 53 && yb.res.body.week_year === 2026, "isoweek: year boundary");
+  const rev = await call("x402-iso-week", { week: "1", year: "2026" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(rev.res.body.monday === "2025-12-29" && rev.res.body.sunday === "2026-01-04", "isoweek: week -> range");
+  const bad = await call("x402-iso-week", { date: "2026-13-40" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "isoweek: bad date -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
