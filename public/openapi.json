@@ -7103,6 +7103,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-plist-json": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Plist JSON: Apple property list to JSON and back",
+        "description": "Apple property list (XML plist) to JSON and back, offline. plist= with mode=json (default) parses plist XML: dict becomes an object, array a list, integer/real numbers, true/false booleans, date an ISO string, data its base64 string. mode=plist with json= converts an object back to plist XML. Works on Info.plist and .mobileconfig text. Returns the converted value plus the top-level type. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-plist-json-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "plist",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Plist XML text to parse (mode=json)"
+          },
+          {
+            "name": "json",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON object to render (mode=plist)"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "json (default) or plist"
+          }
+        ]
+      }
     }
   }
 }
