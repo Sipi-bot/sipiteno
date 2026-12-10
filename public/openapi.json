@@ -6398,6 +6398,99 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-word-frequency": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Word frequency: top-N words with counts",
+        "description": "Top-N words with counts, offline. Case-insensitive, punctuation stripped, common English stopwords skipped by default (stopwords=false keeps them), numbers optional (include_numbers=true), min word length filter, n=10 default (1-50). Returns top-N [word, count] pairs sorted by count then alphabetically; mode=full adds every word's count and total tokens. For SEO briefs, keyword reports and summaries. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-word-frequency-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The text to analyze"
+          },
+          {
+            "name": "n",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "How many top words, 1-50, default 10"
+          },
+          {
+            "name": "stopwords",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "false to keep stopwords"
+          },
+          {
+            "name": "include_numbers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "true to count numeric tokens"
+          },
+          {
+            "name": "min_len",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Minimum word length, default 1"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "basic (default) or full"
+          }
+        ]
+      }
     }
   }
 }
