@@ -6548,6 +6548,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-csv-transpose": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "CSV transpose: swap rows and columns with RFC-4180 handling",
+        "description": "Swap rows and columns of a CSV, offline. Rows become columns and columns become rows for wide tables, pivots and reports. RFC-4180 quoted fields, escaped quotes and embedded newlines are respected; delimiter= supports comma, semicolon, tab and pipe with auto-detection by default; out_delimiter= changes the output delimiter. Send csv=. Hand-rolled text.split() breaks on quoted commas; this does not. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-csv-transpose-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "csv",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The CSV text to transpose"
+          },
+          {
+            "name": "delimiter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Input delimiter, default auto-detect"
+          },
+          {
+            "name": "out_delimiter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Output delimiter, defaults to input delimiter"
+          }
+        ]
+      }
     }
   }
 }

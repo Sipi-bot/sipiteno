@@ -1323,5 +1323,16 @@ if (LIVE) {
   ok(kebab.res.body.result === "user-profile-url", "textcase: camelCase split");
 }
 
+// ---------- x402-csv-transpose ----------
+{
+  let r = await call("x402-csv-transpose", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "csvtranspose missing csv -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-csv-transpose", { csv: "name,age\nAda,36\nAlan,41" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.csv.startsWith("name,Ada,Alan\nage,36,41"), "csvtranspose paid: 2x3 -> 3x2 grid");
+  const semi = await call("x402-csv-transpose", { csv: "a;b\n\"x;1\";y\nz;w" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(semi.res.body.rows === 2 && semi.res.body.csv.includes('"x;1"'), "csvtranspose: semicolon + quoted field");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
