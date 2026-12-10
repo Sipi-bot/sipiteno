@@ -9560,6 +9560,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-distances": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract distance values with meters conversion",
+        "description": "Pull distance values out of text, offline. Logistics notes, run logs and delivery tickets carry distances like 5 km, 3.2 miles or 150 m. text= returns each distance found, deduplicated, with first-seen position, the raw text, its unit and a conversion to meters. Common spellings work too, such as kilometers and feet, and numbers without a distance unit stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-distances-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
