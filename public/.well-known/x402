@@ -2125,6 +2125,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-money",
+      "method": "GET",
+      "description": "Pull money amounts out of text, offline. Invoices and pages mention money as $1,250.50, EUR 100 or 50 USD. text= returns each amount normalized: numeric value, ISO currency code and the raw form, deduplicated with first-seen position. The summary groups totals per currency so one call answers how much. Covers USD, EUR, GBP, JPY, CNY, CHF, CAD, AUD, INR, UAH, PLN, SEK, NOK, DKK, BRL, MXN, ZAR, TRY, SGD, HKD. No conversion. Deterministic. Preview at /api/x402/x402-extract-money-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

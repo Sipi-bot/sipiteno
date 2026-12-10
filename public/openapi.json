@@ -8279,6 +8279,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-money": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract money: amounts and currencies from text",
+        "description": "Pull money amounts out of text, offline. Invoices and pages mention money as $1,250.50, EUR 100 or 50 USD. text= returns each amount normalized: numeric value, ISO currency code and the raw form, deduplicated with first-seen position. The summary groups totals per currency so one call answers how much. Covers USD, EUR, GBP, JPY, CNY, CHF, CAD, AUD, INR, UAH, PLN, SEK, NOK, DKK, BRL, MXN, ZAR, TRY, SGD, HKD. No conversion. Deterministic. Preview at /api/x402/x402-extract-money-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
