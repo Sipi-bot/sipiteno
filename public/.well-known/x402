@@ -1761,6 +1761,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-time-ago",
+      "method": "GET",
+      "description": "Timestamps to human relative time, offline. \"2026-12-08T10:00:00Z\" becomes \"2 days ago\" or \"in 3 hours\", auto-unit from seconds to years. Accepts ISO 8601 or epoch seconds/millis. now= pins the reference point for reproducible output; direction=auto picks ago/in, or force past/future. Returns the phrase, a unit breakdown and diff_seconds. For feeds, changelogs and log digests. Deterministic with now=. No external calls. $0.002 USDC on Base. Preview at /api/x402/x402-time-ago-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

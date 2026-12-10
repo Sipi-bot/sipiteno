@@ -1345,5 +1345,18 @@ if (LIVE) {
   ok(flat.res.body.text === "line one line two", "striphtml: collapsed whitespace");
 }
 
+// ---------- x402-time-ago ----------
+{
+  let r = await call("x402-time-ago", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "timeago missing time -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-time-ago", { time: "2026-12-08T10:00:00Z", now: "2026-12-10T10:00:00Z" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.phrase === "2 days ago" && r.res.body.diff_seconds === 172800, "timeago paid: 2 days ago");
+  const fut = await call("x402-time-ago", { time: "2026-12-10T13:00:00Z", now: "2026-12-10T10:00:00Z" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(fut.res.body.phrase === "in 3 hours from now", "timeago: future phrase");
+  const ep = await call("x402-time-ago", { time: "1765413600", now: "1765500000" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(ep.res.body.phrase === "1 day ago", "timeago: epoch seconds input");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
