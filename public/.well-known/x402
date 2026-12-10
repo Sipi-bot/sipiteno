@@ -2013,6 +2013,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-normalize-whitespace",
+      "method": "GET",
+      "description": "Clean messy spacing in text, offline. text= collapses runs of spaces and tabs to one space, strips trailing blanks at every line end and turns Windows CRLF endings into LF, so pasted or scraped documents stop breaking matches. keep_newlines=0 flattens the whole text to one line instead. The character count before and after is returned so the shrink is visible. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-normalize-whitespace-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
