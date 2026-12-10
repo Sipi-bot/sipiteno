@@ -1775,6 +1775,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-num-abbreviate",
+      "method": "GET",
+      "description": "Numbers to compact form, offline. 1234567 becomes \"1.23M\" with suffix K, M, B or T. decimals= sets precision (default 2), trim=true drops trailing zeros (\"1.5M\" not \"1.50M\"), lowercase=true gives \"1.5m\". mode=full adds the comma-formatted original and the exact value behind the abbreviation. Accepts integers, decimals, negatives, comma-separated and $-prefixed strings. For dashboards, tweets and table cells. $0.002 USDC on Base. Preview at /api/x402/x402-num-abbreviate-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

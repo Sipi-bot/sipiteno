@@ -110,6 +110,7 @@ import { textCaseTool } from "../_lib/x402tools/x402-text-case.mjs";
 import { csvTransposeTool } from "../_lib/x402tools/x402-csv-transpose.mjs";
 import { stripHtmlTool } from "../_lib/x402tools/x402-strip-html.mjs";
 import { timeAgoTool } from "../_lib/x402tools/x402-time-ago.mjs";
+import { numAbbreviateTool } from "../_lib/x402tools/x402-num-abbreviate.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -223,6 +224,7 @@ export const TOOLS = {
   "x402-csv-transpose": csvTransposeTool,
   "x402-strip-html": stripHtmlTool,
   "x402-time-ago": timeAgoTool,
+  "x402-num-abbreviate": numAbbreviateTool,
 };
 
 export default async function handler(req, res, deps = {}) {
