@@ -1737,7 +1737,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-csv-transpose",
       "method": "GET",
-      "description": "Swap rows and columns of a CSV, offline. Rows become columns and columns become rows for wide tables, pivots and reports. RFC-4180 quoted fields, escaped quotes and embedded newlines are respected; delimiter= supports comma, semicolon, tab and pipe with auto-detection by default; out_delimiter= changes the output delimiter. Send csv=. Hand-rolled text.split() breaks on quoted commas; this does not. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-csv-transpose-preview.",
+      "description": "Swap rows and columns of a CSV, offline. Rows become columns and columns become rows for wide tables, pivots and reports. RFC-4180 quoted fields, escaped quotes and embedded newlines respected; delimiter= takes comma, semicolon, tab or pipe with auto-detection; out_delimiter= changes the output delimiter. Send csv=. Hand-rolled text.split() breaks on quoted commas. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-csv-transpose-preview.",
       "accepts": [
         {
           "scheme": "exact",
