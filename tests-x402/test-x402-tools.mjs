@@ -1690,5 +1690,20 @@ if (LIVE) {
   ok(bad.res.code === 400, "exttimes: bad tz -> 400");
 }
 
+// ---------- x402-extract-money ----------
+{
+  let r = await call("x402-extract-money", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "extmoney missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-money", { text: "invoice $1,250.50, deposit EUR 100, fee 50 USD" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.totals.USD === 1300.5 && r.res.body.totals.EUR === 100, "extmoney paid: totals per currency");
+  const zl = await call("x402-extract-money", { text: "42.50 z\u0142" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(zl.res.body.totals.PLN === 42.5, "extmoney: zl suffix");
+  const nm = await call("x402-extract-money", { text: "no money here" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(nm.res.body.amounts.length === 0, "extmoney: empty text ok");
+  const bad = await call("x402-extract-money", { text: " " }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "extmoney: blank text -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
