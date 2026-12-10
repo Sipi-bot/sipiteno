@@ -1780,5 +1780,18 @@ if (LIVE) {
   ok(bad.res.body.count === 0, "hexcolors: wrong lengths ignored");
 }
 
+// ---------- x402-extract-rgb-colors ----------
+{
+  let r = await call("x402-extract-rgb-colors", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "rgbcolors missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-rgb-colors", { text: "bg rgb(26, 43, 60) fg rgba(255,0,128,0.5) pct rgb(50%, 25%, 60%)" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3 && r.res.body.colors.find((x) => x.hex === "#ff0080" && x.alpha === 0.5), "rgbcolors paid: number, alpha, percent forms");
+  const cl = await call("x402-extract-rgb-colors", { text: "messy rgb(300, -5, 128)" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(cl.res.body.colors[0].clamped === true && cl.res.body.colors[0].rgb[0] === 255 && cl.res.body.colors[0].rgb[1] === 0, "rgbcolors: out-of-range clamped and flagged");
+  const bad = await call("x402-extract-rgb-colors", { text: "rgb() rgb(1,2)" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.body.count === 0, "rgbcolors: malformed ignored");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
