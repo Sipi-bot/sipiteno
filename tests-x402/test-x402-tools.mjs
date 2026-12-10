@@ -2021,5 +2021,17 @@ if (LIVE) {
   ok(r.res.body.distances.find((x) => x.raw === "three kilometers" && x.meters === 3000), "dst: spelled number parsed");
 }
 
+// ---------- x402-extract-volumes ----------
+{
+  let r = await call("x402-extract-volumes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "vlx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "add 500 ml water, 1.5 gallons fuel, pour 2 cups, spelled three liters; not 12 kg";
+  r = await call("x402-extract-volumes", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "vlx paid: 4 volumes, weights excluded");
+  ok(r.res.body.volumes.find((x) => x.raw === "1.5 gallons" && Math.abs(x.liters - 5.6781) < 0.001), "vlx: gallons to liters");
+  ok(r.res.body.volumes.find((x) => x.raw === "three liters" && x.liters === 3), "vlx: spelled number parsed");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

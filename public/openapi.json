@@ -9608,6 +9608,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-volumes": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract volume values with liters conversion",
+        "description": "Pull volume values out of text, offline. Recipes, fuel logs and lab notes carry volumes like 2 L, 500 ml or 1.5 gallons. text= returns each volume found, deduplicated, with first-seen position, the raw text, its unit and a conversion to liters. Spelled units work too, such as liters, gallons, quarts, pints, cups and fluid ounces, and numbers without a volume unit stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-volumes-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
