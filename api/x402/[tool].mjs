@@ -148,6 +148,7 @@ import { extractMeasurementsTool } from "../_lib/x402tools/x402-extract-measurem
 import { extractMdLinksTool } from "../_lib/x402tools/x402-extract-md-links.mjs";
 import { extractHandlesTool } from "../_lib/x402tools/x402-extract-handles.mjs";
 import { extractEmojisTool } from "../_lib/x402tools/x402-extract-emojis.mjs";
+import { extractCodeBlocksTool } from "../_lib/x402tools/x402-extract-code-blocks.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -299,6 +300,7 @@ export const TOOLS = {
   "x402-extract-md-links": extractMdLinksTool,
   "x402-extract-handles": extractHandlesTool,
   "x402-extract-emojis": extractEmojisTool,
+  "x402-extract-code-blocks": extractCodeBlocksTool,
 };
 
 export default async function handler(req, res, deps = {}) {

@@ -8975,6 +8975,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-code-blocks": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract fenced code blocks from markdown",
+        "description": "Pull fenced code blocks out of markdown text, offline. Docs, READMEs and agent transcripts carry fenced blocks like ```python ... ```. text= returns each fenced block found, deduplicated, with first-seen position, the language tag if one was written, the code as-is and its line count. Unclosed fences are skipped and inline backtick spans are not matched. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-code-blocks-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Markdown text to scan"
+          }
+        ]
+      }
     }
   }
 }
