@@ -7037,6 +7037,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-ini-json": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "INI JSON: INI config to JSON and back",
+        "description": "INI config to JSON and back, offline. ini= with mode=json (default) parses INI text: sections become nested objects, key=value pairs, ; and # comments stripped, values stay strings. mode=ini with json= converts an object back to INI text: scalars become top-level keys, objects become [sections]. Returns the converted text plus section and key counts. For config files and dotfiles. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-ini-json-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ini",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "INI text to parse (mode=json)"
+          },
+          {
+            "name": "json",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON object to render (mode=ini)"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "json (default) or ini"
+          }
+        ]
+      }
     }
   }
 }
