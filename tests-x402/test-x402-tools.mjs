@@ -1973,5 +1973,16 @@ if (LIVE) {
   ok(none.res.body.count === 0, "pdx: no palindromes -> empty");
 }
 
+// ---------- x402-extract-hashtags ----------
+{
+  let r = await call("x402-extract-hashtags", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "htx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "go #launch #DevLife and #launch again, bare # alone";
+  r = await call("x402-extract-hashtags", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2, "htx paid: dedupe + bare hash skipped");
+  ok(r.res.body.hashtags.find((x) => x.tag === "launch" && x.occurrences === 2 && x.casing === "launch"), "htx: occurrences counted, casing kept");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
