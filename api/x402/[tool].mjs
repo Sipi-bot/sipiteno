@@ -155,6 +155,7 @@ import { numberWordsTool } from "../_lib/x402tools/x402-number-words.mjs";
 import { extractQuotesTool } from "../_lib/x402tools/x402-extract-quotes.mjs";
 import { extractFilePathsTool } from "../_lib/x402tools/x402-extract-file-paths.mjs";
 import { extractTemperaturesTool } from "../_lib/x402tools/x402-extract-temperatures.mjs";
+import { extractVersionsTool } from "../_lib/x402tools/x402-extract-versions.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -313,6 +314,7 @@ export const TOOLS = {
   "x402-extract-quotes": extractQuotesTool,
   "x402-extract-file-paths": extractFilePathsTool,
   "x402-extract-temperatures": extractTemperaturesTool,
+  "x402-extract-versions": extractVersionsTool,
 };
 
 export default async function handler(req, res, deps = {}) {

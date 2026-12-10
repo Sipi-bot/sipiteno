@@ -1946,5 +1946,18 @@ if (LIVE) {
   ok(r.res.body.readings.find((x) => x.unit === "fahrenheit" && x.celsius === 23.9), "tmpx: F->C conversion correct");
 }
 
+// ---------- x402-extract-versions ----------
+{
+  let r = await call("x402-extract-versions", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "vsx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "upgraded to v2.1.0-beta.1, needs >=1.5.0 and ~1.2.3, loose 1.9";
+  r = await call("x402-extract-versions", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "vsx paid: prerelease + operators + loose 2-part");
+  ok(r.res.body.versions.find((x) => x.prerelease === "beta.1"), "vsx: prerelease tag extracted");
+  const bad = await call("x402-extract-versions", { text: "drove 4.2 hours" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.body.count === 0, "vsx: number+unit skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
