@@ -1803,7 +1803,7 @@ if (LIVE) {
   const pv = await call("x402-extract-timezones", { text: "api/v1/users and v2.3-alpha skipped" }, { headers: { "payment-signature": sig }, upstream: mk });
   ok(pv.res.body.count === 0, "tzx: version paths and bare versions ignored");
   const gm = await call("x402-extract-timezones", { text: "GMT-5 offset vs GMT zone" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(gm.res.body.count === 1 && gm.res.body.timezones[0].first_at === 19, "tzx: GMT offsets skipped, bare GMT kept");
+  ok(gm.res.body.count === 1 && gm.res.body.timezones[0].first_at === 16, "tzx: GMT offsets skipped, bare GMT kept");
 }
 
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
