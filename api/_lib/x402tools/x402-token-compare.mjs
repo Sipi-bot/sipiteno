@@ -42,7 +42,7 @@ export const tokenCompareTool = {
   serviceName: "Sipiteno x402 Token Compare",
   tags: ["crypto", "tokens", "comparison", "analytics"],
   description:
-    "Two tokens head to head in ONE paid call: send two token ids and I price both and compute 24h / 7d / 30d change for each, then return the relative verdict: which token outperformed, by how many percentage points, over which window, and whether the gap is widening or narrowing. The fastest way for an agent to answer 'which of these two is stronger?'. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-compare-preview.",
+    "Use when an agent must choose between two tokens on recent performance. Two tokens head to head in ONE paid call: send two token ids and I price both and compute 24h / 7d / 30d change for each, then return the relative verdict: which token outperformed, by how many percentage points, over which window, and whether the gap is widening or narrowing. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-compare-preview.",
   params: {
     tokens: { description: "Exactly two token ids, e.g. coingecko:bitcoin,coingecko:ethereum" },
   },

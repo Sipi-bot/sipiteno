@@ -32,7 +32,7 @@ export const paymentProofTool = {
   serviceName: "Sipiteno Payment Proof",
   tags: ["payment", "proof", "verification", "usdc", "trust", "agents"],
   description:
-    "Per-call verification that a claimed Base payment actually happened: pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Agents use it to prove a payment to a counterparty before delivering work. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview.",
+    "Use when a counterparty says 'I paid' and you need a yes/no from Base before you deliver. Per-call verification that a claimed Base payment actually happened: pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview.",
   params: {
     tx_hash: { description: "0x transaction hash of the claimed payment on Base" },
     payee: { description: "0x address the payment should have gone to" },

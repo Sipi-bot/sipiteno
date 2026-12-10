@@ -16,7 +16,7 @@ export const tokenVolatilityTool = {
   serviceName: "Sipiteno x402 Token Volatility",
   tags: ["crypto", "tokens", "volatility", "risk"],
   description:
-    "How bumpy is each token in a watchlist? Send up to 10 token ids and I compute each token's 30-day volatility (standard deviation of daily returns, in percent), rank them from calmest to wildest, and give a plain verdict per token: calm, moderate or wild. The cheapest competitor in the catalog charges 0.01 for a single token; this covers a whole watchlist in one call for $0.005 USDC on Base. Charged when the ranking resolves. Preview at /api/x402/x402-token-volatility-preview.",
+    "Use when an agent must rank a watchlist by risk before allocating. How bumpy is each token in a watchlist? Send up to 10 token ids and I compute each token's 30-day volatility (standard deviation of daily returns, in percent), rank them from calmest to wildest, and give a plain verdict per token: calm, moderate or wild. Covers a whole watchlist in one call for $0.005 USDC on Base. Charged when the ranking resolves. Preview at /api/x402/x402-token-volatility-preview.",
   params: {
     tokens: { description: "Comma-separated token ids, max 10", example: "coingecko:bitcoin,coingecko:ethereum,coingecko:solana" },
   },

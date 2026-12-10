@@ -17,7 +17,7 @@ export const sigVerifyTool = {
   serviceName: "Sipiteno Sig Verify",
   tags: ["signature", "siwe", "wallet", "auth", "verification", "agents"],
   description:
-    "Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.005 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
+    "Use when an agent or wallet claims an identity and you need proof that it signed a message. Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.005 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
   params: {
     address: { description: "0x address claimed to have signed" },
     message: { description: "Exact signed message text" },
