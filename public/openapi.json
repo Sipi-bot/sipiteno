@@ -8879,6 +8879,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-handles": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract @usernames from text",
+        "description": "Pull @usernames out of text, offline. Social pipelines, chat logs and tickets mention people as @maryan or @support_team. text= returns each handle found, deduplicated, with first-seen position, the handle lowercased and the raw form. Shape follows platform rules: @ then 1-15 letters, digits or underscores, not starting with a digit, so @2024 and email addresses are not matches. No network lookups, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-handles-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }

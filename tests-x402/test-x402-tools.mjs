@@ -1841,5 +1841,16 @@ if (LIVE) {
   ok(nk.res.body.count === 0, "mdlx: empty and nested-bracket matches skipped");
 }
 
+// ---------- x402-extract-handles ----------
+{
+  let r = await call("x402-extract-handles", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "hndx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-handles", { text: "ping @Maryan_K and @support_team" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2 && r.res.body.handles[0].handle === "maryan_k", "hndx paid: lowercase + raw kept");
+  const em = await call("x402-extract-handles", { text: "john@example.com and @2024new skip" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(em.res.body.count === 0, "hndx: emails and digit-first skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
