@@ -9512,6 +9512,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-coordinates": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract GPS coordinates with DMS conversion",
+        "description": "Pull GPS coordinates out of text, offline. Travel logs, delivery notes and sensor dumps carry pairs like 48.8566, 2.3522 or degrees-minutes-seconds forms like 48 51 24 N. text= returns each pair found, deduplicated, with position, decimal latitude and longitude converted when needed, and hemisphere letters when present. Out-of-range values stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-coordinates-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
