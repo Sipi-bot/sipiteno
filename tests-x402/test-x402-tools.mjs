@@ -1888,5 +1888,16 @@ if (LIVE) {
   ok(bad.res.body.count === 0, "uux: malformed hex skipped");
 }
 
+// ---------- x402-extract-roman-numerals ----------
+{
+  let r = await call("x402-extract-roman-numerals", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "rnx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "Chapter XIV, year MCMXCIV, section V. Bad: IL DIM IXI";
+  r = await call("x402-extract-roman-numerals", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3 && r.res.body.numerals.find((x) => x.numeral === "MCMXCIV" && x.value === 1994), "rnx paid: strict grammar, values correct, V. single matched");
+  ok(!r.res.body.numerals.some((x) => ["IL", "DIM", "IXI"].includes(x.numeral)), "rnx: noncanonical forms rejected");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

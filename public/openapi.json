@@ -9071,6 +9071,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-roman-numerals": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract Roman numerals with decimal values",
+        "description": "Pull Roman numerals out of text, offline. Legal docs, book chapters, movie titles and outlines carry numerals like XIV, MCMXCIV or chapter V. text= returns each Roman numeral found, deduplicated, with first-seen position and its decimal value. Grammar is validated canonically with standard subtractive pairs only, so DIM, IL and IXI are not matches, and lowercase text stays out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-roman-numerals-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
