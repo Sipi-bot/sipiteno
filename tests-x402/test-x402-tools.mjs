@@ -1378,7 +1378,7 @@ if (LIVE) {
   const mk = () => new Response("{}", { status: 200 });
   r = await call("x402-sort-lines", { text: "banana\napple\ncherry" }, { headers: { "payment-signature": sig }, upstream: mk });
   ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.text === "apple\nbanana\ncherry", "sortlines paid: alpha sort");
-  const num = await call("x402-sort-lines", { text: "10\n2\n1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  const num = await call("x402-sort-lines", { text: "10\n2\n1", order: "numeric" }, { headers: { "payment-signature": sig }, upstream: mk });
   ok(num.res.body.text === "1\n2\n10", "sortlines: numeric order");
   const dd = await call("x402-sort-lines", { text: "b\na\nb\n\nc", dedupe: "true" }, { headers: { "payment-signature": sig }, upstream: mk });
   ok(dd.res.body.text === "a\nb\nc", "sortlines: dedupe + blank drop");
