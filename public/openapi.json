@@ -9215,6 +9215,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-file-paths": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract file paths from text",
+        "description": "Pull file paths out of text, offline. Logs, error traces and tickets carry paths like /var/log/app.log or ./src/index.js. text= returns each path found, deduplicated, with first-seen position and a style tag: posix for leading slash, windows for drive letters or backslashes, relative for ./ or ../ starts, home for ~. Segments are validated, so lone slashes, URLs or bare words stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-file-paths-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
