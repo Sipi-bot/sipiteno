@@ -9416,6 +9416,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-hashtags": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract hashtags from text",
+        "description": "Pull hashtags out of text, offline. Social posts, campaign reports and support tickets carry tags like #launch, #BlackFriday or #devlife. text= returns each hashtag found, deduplicated case-insensitively, with first-seen position, the original casing and a total-occurrences count across the text. Digits and underscores are allowed inside tags, and a bare hash sign with nothing after it stays out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-hashtags-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }

@@ -2433,6 +2433,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-hashtags",
+      "method": "GET",
+      "description": "Pull hashtags out of text, offline. Social posts, campaign reports and support tickets carry tags like #launch, #BlackFriday or #devlife. text= returns each hashtag found, deduplicated case-insensitively, with first-seen position, the original casing and a total-occurrences count across the text. Digits and underscores are allowed inside tags, and a bare hash sign with nothing after it stays out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-hashtags-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
