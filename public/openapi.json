@@ -8525,6 +8525,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-cashtags": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract cashtags: $TICKER symbols from text",
+        "description": "Pull $TICKER cashtags out of text, offline. Financial posts flag tickers as $AAPL, $BTC or $TSLA. text= returns each cashtag found, deduplicated, with first-seen position and the ticker without the dollar sign. Only strict shapes count: $ followed by 1-5 uppercase letters, so $10 and lowercase forms are ignored. valid=AAPL,BTC keeps only tickers on your own comma-separated list. No price lookups, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-cashtags-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          },
+          {
+            "name": "valid",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Comma-separated ticker whitelist"
+          }
+        ]
+      }
     }
   }
 }

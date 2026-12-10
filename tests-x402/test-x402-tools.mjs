@@ -1750,5 +1750,20 @@ if (LIVE) {
   ok(bad.res.code === 400, "fyq: impossible date -> 400");
 }
 
+// ---------- x402-extract-cashtags ----------
+{
+  let r = await call("x402-extract-cashtags", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "extcash missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-cashtags", { text: "watch $AAPL and $BTC, skip $10 and $hello" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2 && r.res.body.cashtags[0].ticker === "AAPL", "extcash paid: strict cashtags only");
+  const vf = await call("x402-extract-cashtags", { text: "$MSFT $TSLA $NVDA", valid: "NVDA,TSLA" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(vf.res.body.count === 2 && !vf.res.body.cashtags.find((x) => x.ticker === "MSFT"), "extcash: whitelist filter");
+  const low = await call("x402-extract-cashtags", { text: "$nvda lowercase" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(low.res.body.count === 0, "extcash: lowercase ignored");
+  const bad = await call("x402-extract-cashtags", { text: " ", valid: ",," }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "extcash: empty whitelist -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
