@@ -2139,6 +2139,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-iso-week",
+      "method": "GET",
+      "description": "ISO-8601 week numbers, offline. Guessing week numbers from a calendar is how off-by-one bugs happen. date= takes YYYY-MM-DD and returns the ISO week number and week-year, plus the Monday and Sunday of that week. week= plus year= goes the other way and returns the date range of that week. Week 1 is the week holding the year's first Thursday, per the standard. Deterministic, no network, no locale dependence. $0.002 USDC on Base. Preview at /api/x402/x402-iso-week-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

@@ -136,6 +136,7 @@ import { stripMarkdownTool } from "../_lib/x402tools/x402-strip-markdown.mjs";
 import { urlResolveTool } from "../_lib/x402tools/x402-url-resolve.mjs";
 import { extractTimesTool } from "../_lib/x402tools/x402-extract-times.mjs";
 import { extractMoneyTool } from "../_lib/x402tools/x402-extract-money.mjs";
+import { isoWeekTool } from "../_lib/x402tools/x402-iso-week.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -275,6 +276,7 @@ export const TOOLS = {
   "x402-url-resolve": urlResolveTool,
   "x402-extract-times": extractTimesTool,
   "x402-extract-money": extractMoneyTool,
+  "x402-iso-week": isoWeekTool,
 };
 
 export default async function handler(req, res, deps = {}) {
