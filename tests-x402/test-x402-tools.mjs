@@ -1519,5 +1519,18 @@ if (LIVE) {
   ok(a.res.body.weaknesses.includes("single_repeated_character") && a.res.body.verdict === "weak", "pwstr: repeats demoted");
 }
 
+// ---------- x402-extract-phones ----------
+{
+  let r = await call("x402-extract-phones", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "extphone missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-phones", { text: "Call +1 (555) 123-4567 or 020 7946 0958.", cc: "44" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.unique === 2 && r.res.body.phones[0].normalized === "+155" + "51234567", "extphone paid: two numbers");
+  const b = await call("x402-extract-phones", { text: "In 2024 revenue was 1234567 dollars" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(b.res.body.total === 0, "extphone: bare digit run skipped");
+  const bad = await call("x402-extract-phones", { text: "x", cc: "uk" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400 && bad.res.body.error === "invalid_cc", "extphone: bad cc -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
