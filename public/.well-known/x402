@@ -1709,7 +1709,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-word-frequency",
       "method": "GET",
-      "description": "Top-N words with counts, offline. Case-insensitive, punctuation stripped, common English stopwords skipped by default (stopwords=false keeps them), numbers optional (include_numbers=true), min word length filter, n=10 default (1-50). Returns top-N [word, count] pairs sorted by count then alphabetically; mode=full adds every word's count and total tokens. For SEO briefs, keyword reports and summaries. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-word-frequency-preview.",
+      "description": "Top-N words with counts, offline. Case-insensitive, punctuation stripped, common English stopwords skipped by default (stopwords=false keeps them), numbers optional, min word length filter, n=10 default (1-50). Returns top-N [word, count] pairs sorted by count then alphabetically; mode=full adds every word count plus totals. For SEO briefs, keyword reports and summaries. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-word-frequency-preview.",
       "accepts": [
         {
           "scheme": "exact",
