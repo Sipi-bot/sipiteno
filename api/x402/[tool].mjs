@@ -143,6 +143,7 @@ import { extractCashtagsTool } from "../_lib/x402tools/x402-extract-cashtags.mjs
 import { extractHexColorsTool } from "../_lib/x402tools/x402-extract-hex-colors.mjs";
 import { extractRgbColorsTool } from "../_lib/x402tools/x402-extract-rgb-colors.mjs";
 import { extractTimezonesTool } from "../_lib/x402tools/x402-extract-timezones.mjs";
+import { extractPortsTool } from "../_lib/x402tools/x402-extract-ports.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -289,6 +290,7 @@ export const TOOLS = {
   "x402-extract-hex-colors": extractHexColorsTool,
   "x402-extract-rgb-colors": extractRgbColorsTool,
   "x402-extract-timezones": extractTimezonesTool,
+  "x402-extract-ports": extractPortsTool,
 };
 
 export default async function handler(req, res, deps = {}) {
