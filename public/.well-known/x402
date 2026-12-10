@@ -2083,6 +2083,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-strip-markdown",
+      "method": "GET",
+      "description": "Turn Markdown into plain text, offline. LLM output arrives wrapped in **bold**, [links](url), code fences and tables that downstream systems cannot display. text= strips the markers: link labels survive, fenced code keeps its content without the backticks, tables keep cell text space-separated, headers and list bullets become ordinary lines. The Markdown is never parsed to HTML, just cleaned. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-strip-markdown-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

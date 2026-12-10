@@ -1645,5 +1645,20 @@ if (LIVE) {
   ok(bad.res.code === 400, "extnums: bad min -> 400");
 }
 
+// ---------- x402-strip-markdown ----------
+{
+  let r = await call("x402-strip-markdown", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "strmd missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-strip-markdown", { text: "# Title\n**bold** and [x](https://y.z)" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.plain === "Title\nbold and x", "strmd paid: markers stripped");
+  const tb = await call("x402-strip-markdown", { text: "| a | b |\n|---|---|\n| 1 | 2 |" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(tb.res.body.plain === "a b\n1 2", "strmd: table, separator dropped");
+  const cd = await call("x402-strip-markdown", { text: "```js\nconst a = 1;\n```" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(cd.res.body.plain === "const a = 1;", "strmd: fence keeps code, drops backticks");
+  const bad = await call("x402-strip-markdown", { text: "  " }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "strmd: blank text -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

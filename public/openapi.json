@@ -8108,6 +8108,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-strip-markdown": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Strip Markdown: Markdown to plain text",
+        "description": "Turn Markdown into plain text, offline. LLM output arrives wrapped in **bold**, [links](url), code fences and tables that downstream systems cannot display. text= strips the markers: link labels survive, fenced code keeps its content without the backticks, tables keep cell text space-separated, headers and list bullets become ordinary lines. The Markdown is never parsed to HTML, just cleaned. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-strip-markdown-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Markdown to strip"
+          }
+        ]
+      }
     }
   }
 }
