@@ -213,7 +213,7 @@
     {
       "url": "https://sipiteno.com/api/x402/injection-screen",
       "method": "POST",
-      "description": "Screen text an agent is about to read (web page, e-mail, tool output, document) for embedded orders aimed at the agent: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base.",
+      "description": "Use when your agent is about to read untrusted text (web page, email, tool output) and must not follow orders hidden in it. Detects embedded orders: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base.",
       "accepts": [
         {
           "scheme": "exact",
@@ -431,7 +431,7 @@
     {
       "url": "https://sipiteno.com/api/x402/email-send",
       "method": "GET",
-      "description": "Send one transactional e-mail: a confirmation, a notification, a report or a reply, delivered from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. Daily limit per payer, spam screening, audit copy. Charged only when the relay accepts. $0.01 USDC on Base. Free preview at /api/x402/email-send-preview.",
+      "description": "Use when your agent must send one transactional email from a verified domain. Send one transactional e-mail: a confirmation, a notification, a report or a reply, delivered from a verified domain over a real SMTP relay. Plain text, one recipient, reply_to supported. Daily limit per payer, spam screening, audit copy. Charged only when the relay accepts. $0.01 USDC on Base. Free preview at /api/x402/email-send-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -697,7 +697,7 @@
     {
       "url": "https://sipiteno.com/api/x402/base-tx",
       "method": "GET",
-      "description": "Per-call transaction receipt check on Base, read straight from the node: success or reverted status, block, timestamp, gas used, value, and ERC20 Transfer events decoded. Keyless. Use it to confirm an x402 settlement actually landed. Charged only when the tx has a final status. $0.002 USDC on Base. Free preview at /api/x402/base-tx-preview.",
+      "description": "Use when you need to confirm that a Base transaction (for example an x402 settlement) succeeded. Per-call transaction receipt check on Base, read straight from the node: success or reverted status, block, timestamp, gas used, value, and ERC20 Transfer events decoded. Keyless. Use it to confirm an x402 settlement actually landed. Charged only when the tx has a final status. $0.002 USDC on Base. Free preview at /api/x402/base-tx-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -773,7 +773,7 @@
     {
       "url": "https://sipiteno.com/api/x402/sig-verify",
       "method": "GET",
-      "description": "Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.005 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
+      "description": "Use when an agent or wallet claims an identity and you need proof that it signed a message. Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.005 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -887,7 +887,7 @@
     {
       "url": "https://sipiteno.com/api/x402/payment-proof",
       "method": "GET",
-      "description": "Per-call verification that a claimed Base payment actually happened: pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Agents use it to prove a payment to a counterparty before delivering work. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview.",
+      "description": "Use when a counterparty says 'I paid' and you need a yes/no from Base before you deliver. Per-call verification that a claimed Base payment actually happened: pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -953,7 +953,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-bill-audit",
       "method": "GET",
-      "description": "Is this paid API about to overcharge me? Send any x402 endpoint URL (plus an optional expected price) and I probe it live, parse the real 402 challenge, and compare the on-the-wire price with the catalog: exact charge, listed price, markup ratio, plain verdict. Charged when the audit resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-bill-audit-preview.",
+      "description": "Use when your agent is about to pay an x402 endpoint and you want the real charge checked first. Is this paid API about to overcharge me? Send any x402 endpoint URL (plus an optional expected price) and I probe it live, parse the real 402 challenge, and compare the on-the-wire price with the catalog: exact charge, listed price, markup ratio, plain verdict. Charged when the audit resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-bill-audit-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -1037,7 +1037,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-seller-compare",
       "method": "GET",
-      "description": "Two x402 sellers, one budget: who do I buy from? Send two domains and I score both from their live nohumans catalog footprints (listings count, probe-verified count, average price, established/active/new verdict) and return a plain winner with reasons: more tools, more verified probes, cheaper average, or a tie. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-seller-compare-preview.",
+      "description": "Use when two x402 sellers offer the same thing and your agent must pick one. Two x402 sellers, one budget: who do I buy from? Send two domains and I score both from their live nohumans catalog footprints (listings count, probe-verified count, average price, established/active/new verdict) and return a plain winner with reasons: more tools, more verified probes, cheaper average, or a tie. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-seller-compare-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -1219,7 +1219,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-revenue-scan",
       "method": "GET",
-      "description": "How much does an x402 seller actually earn? Send a payTo wallet address and I scan Base USDC transfers RECEIVED BY it over the last 1-24 hours: total earned, payment count, top 5 payers with amounts. The mirror of a spend scan, for the seller side. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-revenue-scan-preview.",
+      "description": "Use when you need to know what an x402 seller wallet actually earned in the last 1-24 h. How much does an x402 seller actually earn? Send a payTo wallet address and I scan Base USDC transfers RECEIVED BY it over the last 1-24 hours: total earned, payment count, top 5 payers with amounts. The mirror of a spend scan, for the seller side. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-revenue-scan-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -1233,7 +1233,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-price-rank",
       "method": "GET",
-      "description": "Is your x402 tool priced to sell? Send a category (or a paid endpoint URL) plus your price and I sample the live nohumans catalog, filter to the same category, and return: median, p90, count of same-category listings, your percentile, and a verdict: cheap, in-market, or premium with how far above median. Charged when the rank resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-rank-preview.",
+      "description": "Use when you are pricing an x402 tool and want the category median and p90. Is your x402 tool priced to sell? Send a category (or a paid endpoint URL) plus your price and I sample the live nohumans catalog, filter to the same category, and return: median, p90, count of same-category listings, your percentile, and a verdict: cheap, in-market, or premium with how far above median. Charged when the rank resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-rank-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -1317,7 +1317,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-token-compare",
       "method": "GET",
-      "description": "Two tokens head to head in ONE paid call: send two token ids and I price both and compute 24h / 7d / 30d change for each, then return the relative verdict: which token outperformed, by how many percentage points, over which window. The fastest way for an agent to answer which of these two is stronger. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-compare-preview.",
+      "description": "Use when an agent must choose between two tokens on recent performance. Two tokens head to head in ONE paid call: send two token ids and I price both and compute 24h / 7d / 30d change for each, then return the relative verdict: which token outperformed, by how many percentage points, over which window. The fastest way for an agent to answer which of these two is stronger. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-compare-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -1331,7 +1331,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-token-range",
       "method": "GET",
-      "description": "Where is a token inside its own recent price range? Send a token id and I compute the 30-day high and low, where the current price sits as a percentile of that range (0 = at the low, 100 = at the high), and a plain verdict: near the top, mid-range or near the bottom. Plus distance from the high and low in percent, so an agent can judge entry vs local top in one call. Charged when the range resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-range-preview.",
+      "description": "Use when you need to know whether a token trades near its 30-day high or low. Where is a token inside its own recent price range? Send a token id and I compute the 30-day high and low, where the current price sits as a percentile of that range (0 = at the low, 100 = at the high), and a plain verdict: near the top, mid-range or near the bottom. Plus distance from the high and low in percent. Charged when the range resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-range-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -1345,7 +1345,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-token-volatility",
       "method": "GET",
-      "description": "How bumpy is each token in a watchlist? Send up to 10 token ids and I compute each token's 30-day volatility (standard deviation of daily returns, in percent), rank them from calmest to wildest, and give a plain verdict per token: calm, moderate or wild. The cheapest competitor charges 0.01 for a single token; this covers a whole watchlist in one call. Charged when the ranking resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-volatility-preview.",
+      "description": "Use when an agent must rank a watchlist by risk before allocating. How bumpy is each token in a watchlist? Send up to 10 token ids and I compute each token's 30-day volatility (standard deviation of daily returns, in percent), rank them from calmest to wildest, and give a plain verdict per token: calm, moderate or wild. Covers a whole watchlist in one call for $0.005 USDC on Base. Charged when the ranking resolves. Preview at /api/x402/x402-token-volatility-preview.",
       "accepts": [
         {
           "scheme": "exact",
@@ -1527,7 +1527,7 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-geo-distance",
       "method": "GET",
-      "description": "Coordinate math, fully offline. Parse decimal or DMS coordinates (40.7128,-74.0060 or 40deg42'46\"N 74deg0'21\"W), convert to DMS (mode=dms), or compute the great-circle distance between two points (points=A|B) in km, miles and nautical miles. No geocoding, no upstream calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-geo-distance-preview.",
+      "description": "Use when you need coordinate parsing or great-circle distance offline. Coordinate math, fully offline. Parse decimal or DMS coordinates (40.7128,-74.0060 or 40deg42'46\"N 74deg0'21\"W), convert to DMS (mode=dms), or compute the great-circle distance between two points (points=A|B) in km, miles and nautical miles. No geocoding, no upstream calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-geo-distance-preview.",
       "accepts": [
         {
           "scheme": "exact",
