@@ -41,8 +41,8 @@ export const byteSizeTool = {
     let precision = parseInt(q?.precision, 10);
     if (isNaN(precision)) precision = 1;
     if (precision < 0 || precision > 6) return { ok: false, error: "invalid_precision", hint: "0..6" };
-    const bytesRaw = q?.bytes;
     const sizeRaw = String(q?.size || "").trim();
+    const bytesRaw = sizeRaw ? undefined : q?.bytes;
     let bytes = null;
     if (bytesRaw !== undefined && bytesRaw !== null && String(bytesRaw).trim() !== "") {
       bytes = Number(bytesRaw);
