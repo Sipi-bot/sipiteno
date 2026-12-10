@@ -2335,6 +2335,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-roman-numerals",
+      "method": "GET",
+      "description": "Pull Roman numerals out of text, offline. Legal docs, book chapters, movie titles and outlines carry numerals like XIV, MCMXCIV or chapter V. text= returns each Roman numeral found, deduplicated, with first-seen position and its decimal value. Grammar is validated canonically with standard subtractive pairs only, so DIM, IL and IXI are not matches, and lowercase text stays out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-roman-numerals-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
