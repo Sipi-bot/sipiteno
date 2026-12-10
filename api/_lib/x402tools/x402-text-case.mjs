@@ -49,7 +49,7 @@ export const textCaseTool = {
   serviceName: "Sipiteno x402 Text Case",
   tags: ["text", "dev"],
   description:
-    "Convert text case in eight styles, offline. mode=title is smart: small words like \"a\", \"of\", \"and\" stay lowercase unless first or last (no more naive .title() messes). Also upper, lower, sentence, and identifier modes camel, pascal, snake, kebab, constant that split words on spaces, hyphens, underscores and camelCase boundaries first. Send text= and mode=. For headings, slugs and renames. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-text-case-preview.",
+    "Convert text case in eight styles, offline. mode=title is smart: small words like 'a', 'of', 'and' stay lowercase unless first or last (no naive .title() messes). Also upper, lower, sentence, and identifiers: camel, pascal, snake, kebab, constant, which split words on spaces, hyphens, underscores and camelCase boundaries. Send text= and mode=. For headings, slugs and renames. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-text-case-preview.",
   params: {
     text: { description: "The text to convert", example: "the quick brown fox jumps" },
     mode: { description: "title (default), upper, lower, sentence, camel, pascal, snake, kebab, constant", example: "title" },
