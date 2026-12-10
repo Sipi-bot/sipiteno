@@ -1943,6 +1943,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-password-strength",
+      "method": "GET",
+      "description": "Estimate password strength, offline. password= returns entropy bits (length times the size of its character pool), a verdict from very_weak to excellent, and weaknesses found: a single repeated character, keyboard runs like abc or 123, year-like numbers and common words like password or qwerty. Nothing is stored or logged. Useful when generating or checking credentials for an agent. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-password-strength-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

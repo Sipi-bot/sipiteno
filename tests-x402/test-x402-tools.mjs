@@ -1506,5 +1506,18 @@ if (LIVE) {
   ok(bad.res.code === 400 && bad.calls.length === 0 && bad.res.body.error === "invalid_rgb", "colconv: rgb out of range -> 400");
 }
 
+// ---------- x402-password-strength ----------
+{
+  let r = await call("x402-password-strength", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "pwstr missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-password-strength", { password: "password1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.verdict === "weak" && r.res.body.weaknesses.includes("common_word"), "pwstr paid: common word demoted");
+  const g = await call("x402-password-strength", { password: "Xk9#mQ2vLp" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(g.res.body.verdict === "strong" && g.res.body.entropy_bits === 65.7, "pwstr: strong random");
+  const a = await call("x402-password-strength", { password: "aaaaaaaaaa" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(a.res.body.weaknesses.includes("single_repeated_character") && a.res.body.verdict === "weak", "pwstr: repeats demoted");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
