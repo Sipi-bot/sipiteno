@@ -2097,6 +2097,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-url-resolve",
+      "method": "GET",
+      "description": "Make URLs absolute, offline. Crawlers find relative links like /about or ../img.png that mean nothing without a base. base= takes the page the link came from, rel= the link itself; the return is the joined absolute URL: ../ climbs, query strings, fragments and protocol-relative //cdn URLs follow the URL standard. origin=1 returns just scheme and host; an absolute rel= comes back normalized as-is. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-url-resolve-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

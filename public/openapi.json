@@ -8156,6 +8156,72 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-url-resolve": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "URL resolve: relative link to absolute URL",
+        "description": "Make URLs absolute, offline. Crawlers find relative links like /about or ../img.png that mean nothing without a base. base= takes the page the link came from, rel= the link itself; the return is the joined absolute URL: ../ climbs, query strings, fragments and protocol-relative //cdn URLs follow the URL standard. origin=1 returns just scheme and host; an absolute rel= comes back normalized as-is. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-url-resolve-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "base",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Page the link came from"
+          },
+          {
+            "name": "rel",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Link to resolve"
+          },
+          {
+            "name": "origin",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 = return origin only"
+          }
+        ]
+      }
     }
   }
 }
