@@ -1828,5 +1828,18 @@ if (LIVE) {
   ok(pc.res.body.count === 0, "measx: product codes and matrix text ignored");
 }
 
+// ---------- x402-extract-md-links ----------
+{
+  let r = await call("x402-extract-md-links", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "mdlx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-md-links", { text: 'see [docs](https://x.com/a "title") and ![logo](/img.png)' }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2 && r.res.body.links.find((x) => x.image === true && x.url === "/img.png"), "mdlx paid: links + images, title stripped");
+  const dp = await call("x402-extract-md-links", { text: "[a](/u) dup [b](/u)" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(dp.res.body.count === 1 && dp.res.body.links[0].text === "a", "mdlx: dedupe by url keeps first");
+  const nk = await call("x402-extract-md-links", { text: "broken [text]() and [nested [x](y)](z)" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(nk.res.body.count === 0, "mdlx: empty and nested-bracket matches skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
