@@ -2033,5 +2033,17 @@ if (LIVE) {
   ok(r.res.body.volumes.find((x) => x.raw === "three liters" && x.liters === 3), "vlx: spelled number parsed");
 }
 
+// ---------- x402-extract-speeds ----------
+{
+  let r = await call("x402-extract-speeds", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "spd missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "drove 90 km/h, cruised 55 mph, wind 12 knots, spelled twenty knots; not 12 kg";
+  r = await call("x402-extract-speeds", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "spd paid: 4 speeds, weights excluded");
+  ok(r.res.body.speeds.find((x) => x.raw === "90 km/h" && x.mps === 25), "spd: km/h to m/s");
+  ok(r.res.body.speeds.find((x) => x.raw === "twenty knots" && Math.abs(x.mps - 10.289) < 0.01), "spd: spelled number parsed");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

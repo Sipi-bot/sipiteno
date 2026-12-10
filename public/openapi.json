@@ -9656,6 +9656,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-speeds": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract speed values with m/s conversion",
+        "description": "Pull speed values out of text, offline. Fleet reports, sport logs and flight notes carry speeds like 90 km/h, 55 mph or 18 knots. text= returns each speed found, deduplicated, with first-seen position, the raw text, its unit and a conversion to meters per second. Spelled forms work too, such as kmh, kph, kilometers per hour and knots, and numbers without a speed unit stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-speeds-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
