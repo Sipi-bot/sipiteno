@@ -2181,6 +2181,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-cashtags",
+      "method": "GET",
+      "description": "Pull $TICKER cashtags out of text, offline. Financial posts flag tickers as $AAPL, $BTC or $TSLA. text= returns each cashtag found, deduplicated, with first-seen position and the ticker without the dollar sign. Only strict shapes count: $ followed by 1-5 uppercase letters, so $10 and lowercase forms are ignored. valid=AAPL,BTC keeps only tickers on your own comma-separated list. No price lookups, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-cashtags-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
