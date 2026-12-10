@@ -9023,6 +9023,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-uuids": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract UUIDs from text with version detection",
+        "description": "Pull UUID identifiers out of text, offline. Logs, traces and tickets carry ids like 550e8400-e29b-41d4-a716-446655440000, sometimes braced or as uuid: URN. text= returns each UUID found, deduplicated, with first-seen position, the canonical lowercase form, the raw form as written and a version number when the text encodes one (RFC 4122 versions 1-8, e for etid). Malformed groups are skipped. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-uuids-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }

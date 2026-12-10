@@ -2321,6 +2321,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-uuids",
+      "method": "GET",
+      "description": "Pull UUID identifiers out of text, offline. Logs, traces and tickets carry ids like 550e8400-e29b-41d4-a716-446655440000, sometimes braced or as uuid: URN. text= returns each UUID found, deduplicated, with first-seen position, the canonical lowercase form, the raw form as written and a version number when the text encodes one (RFC 4122 versions 1-8, e for etid). Malformed groups are skipped. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-uuids-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
