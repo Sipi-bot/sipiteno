@@ -1297,5 +1297,18 @@ if (LIVE) {
   ok(idx.res.body.indexes.length === 2 && idx.res.body.indexes[0].words === 1, "sentences: indexes mode");
 }
 
+// ---------- x402-word-frequency ----------
+{
+  let r = await call("x402-word-frequency", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "wordfreq missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-word-frequency", { text: "The cat sat on the mat. The cat napped.", n: "3" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.top[0][0] === "cat" && r.res.body.top[0][1] === 2, "wordfreq paid: cat=2 top");
+  const st = await call("x402-word-frequency", { text: "It is a test. It is only a test.", stopwords: "false", n: "5" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(st.res.body.top[0][0] === "a" && st.res.body.tokens === 9, "wordfreq: stopwords kept");
+  const full = await call("x402-word-frequency", { text: "Amazing amazing AMAZING good!", n: "5", mode: "full" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(full.res.body.top[0][0] === "amazing" && full.res.body.all.good === 1, "wordfreq: full mode + case fold");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
