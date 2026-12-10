@@ -2223,6 +2223,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-timezones",
+      "method": "GET",
+      "description": "Pull IANA timezone names out of text, offline. Scheduling tools, logs and configs mention zones like Europe/Kyiv, America/New_York or UTC. text= returns each IANA-shaped timezone found, deduplicated, with first-seen position, normalized to canonical casing and a utc flag on UTC/GMT. Path-like strings with version segments (api/v1/users) and GMT offsets (GMT-5) are ignored. No tz database lookups, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-timezones-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

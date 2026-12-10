@@ -1793,5 +1793,18 @@ if (LIVE) {
   ok(bad.res.body.count === 0, "rgbcolors: malformed ignored");
 }
 
+// ---------- x402-extract-timezones ----------
+{
+  let r = await call("x402-extract-timezones", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "tzx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-timezones", { text: "cron runs at europe/kyiv 09:00, fallback UTC and Asia/Shanghai" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3 && r.res.body.timezones[0].tz === "Europe/Kyiv", "tzx paid: canonical casing + utc flag");
+  const pv = await call("x402-extract-timezones", { text: "api/v1/users and v2.3-alpha skipped" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(pv.res.body.count === 0, "tzx: version paths and bare versions ignored");
+  const gm = await call("x402-extract-timezones", { text: "GMT-5 offset vs GMT zone" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(gm.res.body.count === 1 && gm.res.body.timezones[0].first_at === 19, "tzx: GMT offsets skipped, bare GMT kept");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
