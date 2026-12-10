@@ -284,8 +284,8 @@
     }
   ],
   "headers": [
-  {
-   "source": "/.well-known/mcp/server-card.json",
+    {
+      "source": "/.well-known/mcp/server-card.json",
       "headers": [
         {
           "key": "Content-Type",
@@ -508,6 +508,21 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/agent-store-checklist",
+      "destination": "/shopify-agent-ready",
+      "statusCode": 307
+    },
+    {
+      "source": "/agent-readiness-checklist",
+      "destination": "/shopify-agent-ready",
+      "statusCode": 307
+    },
+    {
+      "source": "/free/black-friday-agent-leaderboard",
+      "destination": "/free/ai-agent-store-checker",
+      "statusCode": 307
+    },
     {
       "source": "/readiness-checklist",
       "destination": "/agent-readiness-checklist",
