@@ -1735,5 +1735,20 @@ if (LIVE) {
   ok(bad.res.code === 400, "extmacs: blank text -> 400");
 }
 
+// ---------- x402-fiscal-quarter ----------
+{
+  let r = await call("x402-fiscal-quarter", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "fyq missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-fiscal-quarter", { date: "2026-03-15", fy_start: "4" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.label === "FY2025-Q4" && r.res.body.end === "2026-03-31", "fyq paid: offset fiscal year");
+  const cal = await call("x402-fiscal-quarter", { date: "2026-07-01" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(cal.res.body.label === "FY2026-Q3", "fyq: calendar default");
+  const rev = await call("x402-fiscal-quarter", { q: "1", fy: "2026", fy_start: "10" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(rev.res.body.start === "2026-10-01" && rev.res.body.end === "2026-12-31", "fyq: range lookup");
+  const bad = await call("x402-fiscal-quarter", { date: "2026-02-30" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "fyq: impossible date -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

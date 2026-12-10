@@ -8450,6 +8450,81 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-fiscal-quarter": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Fiscal quarter: date to FY-Q label and range",
+        "description": "Map dates to fiscal quarters, offline. Fiscal years rarely start in January: April, July, October. date= plus fy_start= (the month the fiscal year begins, 1-12, default 1) returns the fiscal year, a label like FY2027-Q1, and the quarter's start and end dates. q= plus fy= goes the other way and returns any fiscal quarter's date range. The fiscal-year offset is handled across the New Year boundary. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-fiscal-quarter-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Date, YYYY-MM-DD"
+          },
+          {
+            "name": "fy_start",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fiscal year start month, 1-12"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Quarter 1-4"
+          },
+          {
+            "name": "fy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Fiscal year"
+          }
+        ]
+      }
     }
   }
 }
