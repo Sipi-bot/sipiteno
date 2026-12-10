@@ -43,7 +43,7 @@ export const timestampConvertTool = {
     tz: { description: "IANA zone, default UTC", example: "Europe/Athens" },
   },
   required: [],
-  exampleQuery: { ts: "1765410600", tz: "Europe/Athens" },
+  exampleQuery: { ts: "1765410600" },
   outputSchema: { type: "object", properties: { iso: { type: "string" }, human: { type: "string" }, weekday: { type: "string" } }, required: ["iso", "human"] },
   outputExample: { iso: "2026-12-11T07:30:00.000Z", human: "Thu, 11 Dec 2026, 09:30:00 GMT+2", weekday: "Thursday" },
   validate(q) {
