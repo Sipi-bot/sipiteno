@@ -2391,6 +2391,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-temperatures",
+      "method": "GET",
+      "description": "Pull temperature readings out of text, offline. Weather reports, IoT logs and recipes mix units: 23C, 75F, 300 K, minus five degrees Celsius. text= returns each reading found, deduplicated, with first-seen position, the raw text, its unit and conversions to the other two units rounded to 1 decimal. Word forms parse too: Celsius, Fahrenheit, kelvin, minus, degrees. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-temperatures-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
