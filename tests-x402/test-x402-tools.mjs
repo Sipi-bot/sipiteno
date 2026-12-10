@@ -1615,5 +1615,22 @@ if (LIVE) {
   ok(bad.res.code === 400, "extips: bad ipv6 flag -> 400");
 }
 
+// ---------- x402-country-codes ----------
+{
+  let r = await call("x402-country-codes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "ctrycode missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-country-codes", { country: "Ukraine" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.code === "UA" && r.res.body.currency === "UAH", "ctrycode paid: name -> code+currency");
+  const a = await call("x402-country-codes", { country: "USA" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(a.res.body.code === "US" && a.res.body.currency === "USD", "ctrycode: alias USA");
+  const c = await call("x402-country-codes", { code: "DE" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(c.res.body.name === "Germany", "ctrycode: code -> name");
+  const miss = await call("x402-country-codes", { country: "germxx" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(miss.res.body.hit === false, "ctrycode: no-hit shape");
+  const bad = await call("x402-country-codes", { code: "ZZZ" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "ctrycode: bad code length -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

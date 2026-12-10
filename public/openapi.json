@@ -7985,6 +7985,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-country-codes": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Country codes: ISO names, codes and currencies",
+        "description": "Country names, ISO codes and currencies, offline. country= takes a name or a nickname like USA, UK or UAE and returns the ISO-3166 two-letter code, the name and the ISO-4217 currency (Ukraine becomes UA and UAH); code= does the reverse from a two-letter code. The built-in table covers all 250 countries, matching ignores case and unique partial names; misses list close names. No network lookups. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-country-codes-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Country name or nickname"
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Two-letter ISO code"
+          }
+        ]
+      }
     }
   }
 }

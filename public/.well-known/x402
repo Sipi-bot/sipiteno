@@ -2055,6 +2055,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-country-codes",
+      "method": "GET",
+      "description": "Country names, ISO codes and currencies, offline. country= takes a name or a nickname like USA, UK or UAE and returns the ISO-3166 two-letter code, the name and the ISO-4217 currency (Ukraine becomes UA and UAH); code= does the reverse from a two-letter code. The built-in table covers all 250 countries, matching ignores case and unique partial names; misses list close names. No network lookups. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-country-codes-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

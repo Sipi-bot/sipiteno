@@ -130,6 +130,7 @@ import { stripAccentsTool } from "../_lib/x402tools/x402-strip-accents.mjs";
 import { normalizeWhitespaceTool } from "../_lib/x402tools/x402-normalize-whitespace.mjs";
 import { alphabetIndexTool } from "../_lib/x402tools/x402-alphabet-index.mjs";
 import { extractIpsTool } from "../_lib/x402tools/x402-extract-ips.mjs";
+import { countryCodesTool } from "../_lib/x402tools/x402-country-codes.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -263,6 +264,7 @@ export const TOOLS = {
   "x402-normalize-whitespace": normalizeWhitespaceTool,
   "x402-alphabet-index": alphabetIndexTool,
   "x402-extract-ips": extractIpsTool,
+  "x402-country-codes": countryCodesTool,
 };
 
 export default async function handler(req, res, deps = {}) {
