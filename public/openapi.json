@@ -7547,6 +7547,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-password-strength": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Password strength: entropy and weakness check",
+        "description": "Estimate password strength, offline. password= returns entropy bits (length times the size of its character pool), a verdict from very_weak to excellent, and weaknesses found: a single repeated character, keyboard runs like abc or 123, year-like numbers and common words like password or qwerty. Nothing is stored or logged. Useful when generating or checking credentials for an agent. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-password-strength-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "password",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Password to check (not stored)"
+          }
+        ]
+      }
     }
   }
 }
