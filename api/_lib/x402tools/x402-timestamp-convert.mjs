@@ -48,6 +48,7 @@ export const timestampConvertTool = {
   outputExample: { iso: "2026-12-11T07:30:00.000Z", human: "Thu, 11 Dec 2026, 09:30:00 GMT+2", weekday: "Thursday" },
   validate(q) {
     const tz = String(q?.tz || "UTC");
+    try { new Intl.DateTimeFormat("en", { timeZone: tz }); } catch { return { ok: false, error: "invalid_tz", hint: "IANA zone name" }; }
     if (q?.ts !== undefined && String(q.ts).trim() !== "") {
       const n = Number(String(q.ts).trim());
       if (!Number.isFinite(n) || n < 0 || n > 1e14) return { ok: false, error: "invalid_ts", hint: "unix seconds or milliseconds" };

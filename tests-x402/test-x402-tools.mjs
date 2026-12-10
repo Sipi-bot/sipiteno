@@ -1455,7 +1455,7 @@ if (LIVE) {
   const back = await call("x402-timestamp-convert", { iso: "2026-12-11T09:30:00Z" }, { headers: { "payment-signature": sig }, upstream: mk });
   ok(back.res.body.seconds === 1796981400 && back.res.body.milliseconds === 1796981400000, "tsconv: iso->unix");
   const badtz = await call("x402-timestamp-convert", { ts: "1", tz: "Mars/Olympus" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(badtz.res.code === 200 && badtz.res.body.error === "invalid_tz", "tsconv: bad tz -> invalid_tz");
+  ok(badtz.res.code === 400 && badtz.calls.length === 0 && badtz.res.body.error === "invalid_tz", "tsconv: bad tz -> 400 before verify");
 }
 
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
