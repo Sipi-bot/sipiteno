@@ -1569,5 +1569,18 @@ if (LIVE) {
   ok(u.res.body.result === "\u0645\u0631\u062d\u0628\u0627", "stripacc: non-Latin passthrough");
 }
 
+// ---------- x402-normalize-whitespace ----------
+{
+  let r = await call("x402-normalize-whitespace", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "normws missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-normalize-whitespace", { text: "hello   world \r\n next\t line  " }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.result === "hello world\nnext line" && r.res.body.chars_after === 21, "normws paid: spacing cleaned");
+  const f = await call("x402-normalize-whitespace", { text: "a \n\n b", keep_newlines: "0" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(f.res.body.result === "a b", "normws: flatten single-spaced");
+  const bad = await call("x402-normalize-whitespace", { text: "x", keep_newlines: "2" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400 && bad.res.body.error === "invalid_keep_newlines", "normws: bad flag -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
