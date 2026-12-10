@@ -1806,5 +1806,16 @@ if (LIVE) {
   ok(gm.res.body.count === 1 && gm.res.body.timezones[0].first_at === 16, "tzx: GMT offsets skipped, bare GMT kept");
 }
 
+// ---------- x402-extract-ports ----------
+{
+  let r = await call("x402-extract-ports", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "portsx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-ports", { text: "db.prod.internal:5432 and 10.0.0.7:8080, meeting 09:41" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2 && r.res.body.ports.find((x) => x.service === "postgres" && x.host === "db.prod.internal"), "portsx paid: host captured, service guessed, times skipped");
+  const bad = await call("x402-extract-ports", { text: "example.com:99999 and host:0" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.body.count === 0, "portsx: out-of-range ports skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

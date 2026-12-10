@@ -8735,6 +8735,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-ports": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract host:port endpoints from text",
+        "description": "Pull port numbers out of text, offline. Server configs and connection strings write endpoints as db.prod.internal:5432 or 10.0.0.7:8080. text= returns each port found, deduplicated, with first-seen position, its host and raw match. Valid ports only (1-65535); well-known ones get a service name guess (443 -> https, 5432 -> postgres). Times like 09:41 and invalid ports are ignored. No network scans, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-ports-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
