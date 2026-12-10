@@ -1929,6 +1929,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-color-convert",
+      "method": "GET",
+      "description": "Hex, rgb and hsl color conversions, offline. hex= like #ff8800, rgb= like 255,136,0 or hsl= like 32,100,50 returns the same color in all three formats. 3-digit hex shorthand like #f80 works, rgb values are 0-255 and hsl takes degrees 0-360 with saturation and lightness 0-100. Useful when styling charts, emails or generated pages with one consistent palette. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-color-convert-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
