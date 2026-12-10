@@ -1482,5 +1482,16 @@ if (LIVE) {
   ok(w.res.body.wpm === 120 && w.res.body.minutes === 0.017, "readtime: custom wpm");
 }
 
+// ---------- x402-extract-emails ----------
+{
+  let r = await call("x402-extract-emails", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "extemail missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-emails", { text: "Contact Sales@Sipiteno.com, ops@acme.io. Again sales@sipiteno.com" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.total === 3 && r.res.body.unique === 2 && r.res.body.emails[0] === "sales@sipiteno.com", "extemail paid: dedupe+trailing comma");
+  const h = await call("x402-extract-emails", { text: "a1b2c3d4e5f6a7b8@example.com ok" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(h.res.body.total === 0, "extemail: hex-like local part skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
