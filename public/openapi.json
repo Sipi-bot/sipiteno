@@ -8927,6 +8927,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-emojis": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract emoji graphemes from text",
+        "description": "Pull emoji graphemes out of text, offline. Social posts, reviews and chat logs carry emoji sentiment. text= returns each emoji found, deduplicated, with first-seen position and a total count. Multi-codepoint sequences stay whole: skin-tone modifiers, ZWJ families and regional-indicator flags are one grapheme instead of broken parts, and flag emoji get a flag marker. Counts across the text included. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-emojis-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
