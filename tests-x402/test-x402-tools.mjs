@@ -1310,5 +1310,18 @@ if (LIVE) {
   ok(full.res.body.top[0][0] === "amazing" && full.res.body.all.good === 1, "wordfreq: full mode + case fold");
 }
 
+// ---------- x402-text-case ----------
+{
+  let r = await call("x402-text-case", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "textcase missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-text-case", { text: "war and peace of the lost art", mode: "title" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.result === "War and Peace of the Lost Art", "textcase paid: smart title keeps small words low");
+  const snake = await call("x402-text-case", { text: "user profile Image URL", mode: "snake" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(snake.res.body.result === "user_profile_image_url", "textcase: snake");
+  const kebab = await call("x402-text-case", { text: "UserProfile URL", mode: "kebab" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(kebab.res.body.result === "user-profile-url", "textcase: camelCase split");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

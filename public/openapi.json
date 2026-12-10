@@ -6491,6 +6491,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-text-case": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Text case: convert case in eight styles with smart title mode",
+        "description": "Convert text case in eight styles, offline. mode=title is smart: small words like \"a\", \"of\", \"and\" stay lowercase unless first or last (no more naive .title() messes). Also upper, lower, sentence, and identifier modes camel, pascal, snake, kebab, constant that split words on spaces, hyphens, underscores and camelCase boundaries first. Send text= and mode=. For headings, slugs and renames. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-text-case-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The text to convert"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "title (default), upper, lower, sentence, camel, pascal, snake, kebab, constant"
+          }
+        ]
+      }
     }
   }
 }
