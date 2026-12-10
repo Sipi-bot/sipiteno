@@ -2503,6 +2503,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-speeds",
+      "method": "GET",
+      "description": "Pull speed values out of text, offline. Fleet reports, sport logs and flight notes carry speeds like 90 km/h, 55 mph or 18 knots. text= returns each speed found, deduplicated, with first-seen position, the raw text, its unit and a conversion to meters per second. Spelled forms work too, such as kmh, kph, kilometers per hour and knots, and numbers without a speed unit stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-speeds-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
