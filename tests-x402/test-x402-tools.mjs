@@ -1899,5 +1899,17 @@ if (LIVE) {
   ok(!r.res.body.numerals.some((x) => ["IL", "DIM", "IXI"].includes(x.numeral)), "rnx: noncanonical forms rejected");
 }
 
+// ---------- x402-number-words ----------
+{
+  let r = await call("x402-number-words", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "nwx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "pay twenty-five dollars; total one thousand two hundred units; see Forty-Two items";
+  r = await call("x402-number-words", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3 && r.res.body.numbers.find((x) => x.value === 1200), "nwx paid: hyphen tens + scale phrases parsed");
+  const bad = await call("x402-number-words", { text: "once upon one time gone" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.body.count === 0, "nwx: bare prose words skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

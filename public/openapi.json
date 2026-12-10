@@ -9119,6 +9119,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-number-words": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Convert spelled-out English numbers to digits",
+        "description": "Turn spelled-out English numbers into digits, offline. Invoices, contracts and transcripts write amounts as words: twenty-five dollars, three hundred units. text= returns each number phrase found, deduplicated, with its position, digit value and raw words. Units, teens, hyphenated tens, hundreds, thousands and millions, case-insensitive. Broken phrases and bare prose words like one time are skipped. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-number-words-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
