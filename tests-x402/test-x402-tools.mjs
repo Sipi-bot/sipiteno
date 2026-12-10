@@ -1582,5 +1582,24 @@ if (LIVE) {
   ok(bad.res.code === 400 && bad.res.body.error === "invalid_keep_newlines", "normws: bad flag -> 400");
 }
 
+// ---------- x402-alphabet-index ----------
+{
+  let r = await call("x402-alphabet-index", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "alphaidx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-alphabet-index", { letter: "g" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.output === 7, "alphaidx paid: g -> 7");
+  const i = await call("x402-alphabet-index", { index: "7" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(i.res.body.output === "g", "alphaidx: 7 -> g");
+  const w = await call("x402-alphabet-index", { word: "cab" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(w.res.body.output === "3,1,2", "alphaidx: word mode");
+  const x = await call("x402-alphabet-index", { index: "702", excel: "1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(x.res.body.output === "ZZ", "alphaidx: excel 702 -> ZZ");
+  const xr = await call("x402-alphabet-index", { letter: "AA", excel: "1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(xr.res.body.output === 27, "alphaidx: excel AA -> 27");
+  const bad = await call("x402-alphabet-index", { letter: "xy" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(bad.res.code === 400, "alphaidx: multi-char letter without excel -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
