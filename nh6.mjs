@@ -11,13 +11,13 @@ const client = new x402Client().register('eip155:8453', new ExactEvmScheme(signe
 const http = new x402HTTPClient(client);
 const UA = { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' };
 const manifest = JSON.parse(readFileSync('/Users/sipi/sipiteno/public/.well-known/x402', 'utf8'));
-const MISSING = ["niche-audit", "listing-quality", "color-contrast", "utm-builder", "pay-decode", "company-enrich", "csv-preflight", "gas-cost-estimate", "source-search", "x402-bill-audit", "x402-bulk-probe", "x402-bulk-quote", "x402-buy-advisor", "x402-catalog-stats", "x402-compat-check", "x402-facilitator-check", "x402-latency-probe", "x402-manifest-diff", "x402-manifest-forge", "x402-market-pulse", "x402-niche-scanner", "x402-price-check", "x402-price-forge", "x402-price-rank", "x402-revenue-scan", "x402-seller-compare", "x402-seller-dashboard", "x402-seller-health", "x402-seller-score", "x402-settle-verify", "x402-sla-probe", "x402-spend-forecast", "x402-spend-scan", "x402-store-check", "x402-tool-finder", "x402-tx-audit"];
+const MISSING = ["x402-word-frequency", "x402-sentences", "x402-url-parse", "x402-byte-size", "x402-text-extract", "x402-rot-shift", "x402-text-stats", "x402-text-wrap", "x402-list-format", "x402-toml-json", "x402-card-validate", "x402-date-math", "x402-grammar-count", "x402-geo-distance", "x402-percent", "x402-filename-clean", "x402-jwt-decode", "x402-mac-info", "x402-duration-format", "x402-html-escape", "x402-md-table", "x402-niche-audit", "x402-listing-quality", "x402-color-contrast", "x402-utm-builder", "x402-pay-decode", "company-enrich", "csv-preflight", "gas-cost-estimate", "source-search", "x402-bill-audit", "x402-bulk-probe", "x402-bulk-quote", "x402-buy-advisor", "x402-catalog-stats", "x402-compat-check", "x402-facilitator-check", "x402-latency-probe", "x402-manifest-diff", "x402-manifest-forge", "x402-market-pulse", "x402-niche-scanner", "x402-price-check", "x402-price-forge", "x402-price-rank", "x402-revenue-scan", "x402-seller-compare", "x402-seller-dashboard", "x402-seller-health", "x402-seller-score", "x402-settle-verify", "x402-sla-probe", "x402-spend-forecast", "x402-spend-scan", "x402-store-check", "x402-tool-finder", "x402-tx-audit", "x402-text-case", "x402-csv-transpose", "x402-strip-html", "x402-time-ago", "x402-num-abbreviate", "x402-sort-lines", "x402-line-numbers", "x402-url-encode", "x402-ini-json", "x402-plist-json", "x402-env-parse", "x402-timestamp-convert", "x402-soundex", "x402-reading-time", "x402-extract-emails", "x402-color-convert", "x402-password-strength", "x402-extract-phones"];
 const bySlug = Object.fromEntries(manifest.resources.map((r) => [r.url.split('/').pop(), r]));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const ts = () => new Date(Date.now()).toISOString().slice(11, 19);
 const log = (...a) => writeSync(1, a.join(' ') + '\n');
 const results = {};
-await sleep(20 * 60 * 1000);
+await sleep(30 * 1000); // short stagger on restart
 for (const slug of MISSING) {
   const r = bySlug[slug];
   if (!r) { log(ts(), slug, 'NOT IN MANIFEST'); continue; }
