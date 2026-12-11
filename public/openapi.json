@@ -12209,6 +12209,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-json2csv": {
+   "get": {
+    "operationId": "api_x402_json2csv",
+    "summary": "JSON to CSV",
+    "description": "Convert a JSON array of objects to CSV or TSV, fully offline: proper quoting, custom delimiter, field selection, optional header. Send items=[...] URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-json2csv-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
