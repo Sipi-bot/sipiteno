@@ -276,6 +276,7 @@ import { toolResponseCostTool } from "../_lib/x402tools/x402-tool-response-cost.
 import { registryAuditTool } from "../_lib/x402tools/x402-tool-registry-audit.mjs";
 import { retryCostTool } from "../_lib/x402tools/x402-agent-retry-cost.mjs";
 import { fanoutCostTool } from "../_lib/x402tools/x402-fanout-cost.mjs";
+import { sessionGrowthTool } from "../_lib/x402tools/x402-session-growth-cost.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -557,6 +558,7 @@ export const TOOLS = {
   "x402-tool-registry-audit": registryAuditTool,
   "x402-agent-retry-cost": retryCostTool,
   "x402-fanout-cost": fanoutCostTool,
+  "x402-session-growth-cost": sessionGrowthTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
