@@ -11691,6 +11691,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-geocode": {
+   "get": {
+    "operationId": "api_x402_geocode",
+    "summary": "Geocode",
+    "description": "Forward and reverse geocoding via OpenStreetMap Nominatim, keyless: place name to lat/lon, or lat/lon to address with country, city, street, postcode. Send q=Kyiv or lat=&lon=. $0.002 USDC on Base. Preview at /api/x402/x402-geocode-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
