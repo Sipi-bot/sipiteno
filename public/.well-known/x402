@@ -3163,6 +3163,14 @@
     "GET"
    ],
    "category": "Language"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-cron",
+   "description": "Parse any 5-field cron expression: human description plus the next N run times in any IANA timezone, fully offline, keyless. Send cron=...&count=3&tz=Europe/Kyiv (URL-encoded). No upstream, never rate-limited. $0.002 USDC on Base. Preview at /api/x402/x402-cron-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Utilities"
   }
  ]
 }

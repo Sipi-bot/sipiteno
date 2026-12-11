@@ -12098,6 +12098,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-cron": {
+   "get": {
+    "operationId": "api_x402_cron",
+    "summary": "Cron Parser",
+    "description": "Parse any 5-field cron expression: human description plus the next N run times in any IANA timezone, fully offline, keyless. Send cron=...&count=3&tz=Europe/Kyiv (URL-encoded). No upstream, never rate-limited. $0.002 USDC on Base. Preview at /api/x402/x402-cron-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
