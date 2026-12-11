@@ -174,3 +174,5 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Webhook Verify: Stripe/GitHub/Shopify/Slack HMAC signature checks](https://sipiteno.com/api/x402/x402-webhook-verify) - GET provider=stripe&secret=&payload=&sig=. $0.002 USDC on Base.
 - [Secret Token: crypto-random tokens, ids, nonces](https://sipiteno.com/api/x402/x402-secret-token) - GET format=hex&len=32&count=3. $0.002 USDC on Base.
 - [list402: preflight + ownership + catalog submission in one paid call](https://sipiteno.com/api/x402/list402) - POST; free preflight at /api/x402/list402/preflight?url=. $0.50 USDC on Base.
+- [Dns Lookup: x402-dns-lookup](https://sipiteno.com/api/x402/x402-dns-lookup) - $0.002 USDC on Base.
+- [Mercator: x402-mercator](https://sipiteno.com/api/x402/x402-mercator) - $0.002 USDC on Base.

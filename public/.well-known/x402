@@ -2993,6 +2993,34 @@
      "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-dns-lookup",
+   "method": "GET",
+   "description": "Live DNS records for a host: A, AAAA, MX, TXT, NS and CNAME in one call, optional SPF extraction. Agents need this before scraping, sending mail or trusting a domain. Send host= a domain and types= comma list from A,AAAA,MX,TXT,NS,CNAME (default A,AAAA,MX); spf=true pulls the v=spf1 record from TXT. Result lists records per type and flags NXDOMAIN versus empty. Queries public DNS, never the mail server. $0.002 USDC on Base. Preview at /api/x402/x402-dns-lookup-preview.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "maxAmountRequired": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+    }
+   ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-mercator",
+   "method": "GET",
+   "description": "Web Mercator math for agent maps, offline. Forward mode: lat/lon to tile numbers and pixel offsets at a zoom 0-18 (256px tiles). Unproject mode (mode=unproject&x=&y=&zoom=): tile coords back to lat/lon. Agents building static maps or geohash previews need exact tile math. Send lat=&lon=&zoom= (default 10) or mode=unproject with x,y,zoom. Result carries tile numbers, pixel offsets and world size. Bad coordinates are rejected. $0.002 USDC on Base. Preview at /api/x402/x402-mercator-preview.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "maxAmountRequired": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+    }
+   ]
   }
  ]
 }
