@@ -3107,6 +3107,14 @@
     "GET"
    ],
    "category": "Data"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-fx",
+   "description": "Currency conversion, keyless via Frankfurter (ECB reference rates): convert an amount between 30+ fiat currencies, or list supported codes. Send from=USD&to=EUR&amount=100. $0.002 USDC on Base. Preview at /api/x402/x402-fx-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Finance"
   }
  ]
 }
