@@ -11469,6 +11469,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-check-endpoint": {
+   "get": {
+    "operationId": "api_x402_check_endpoint",
+    "summary": "Endpoint Check",
+    "description": "Pre-payment safety check for any x402 endpoint. We GET the endpoint without paying and grade the payment request: 402 answered, challenge valid base64 JSON, scheme exact, network base, payTo well-formed, price sane. Flags malformed payTo, unknown network, price above $1, or an endpoint answering 200 without charging. Send url=. $0.002 USDC on Base. Preview at /api/x402/x402-check-endpoint-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

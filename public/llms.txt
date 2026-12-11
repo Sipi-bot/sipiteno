@@ -176,3 +176,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [list402: preflight + ownership + catalog submission in one paid call](https://sipiteno.com/api/x402/list402) - POST; free preflight at /api/x402/list402/preflight?url=. $0.50 USDC on Base.
 - [Dns Lookup: x402-dns-lookup](https://sipiteno.com/api/x402/x402-dns-lookup) - $0.002 USDC on Base.
 - [Mercator: x402-mercator](https://sipiteno.com/api/x402/x402-mercator) - $0.002 USDC on Base.
+- [Endpoint Check: pre-payment x402 safety check](https://sipiteno.com/api/x402/x402-check-endpoint) - $0.002 USDC on Base.
