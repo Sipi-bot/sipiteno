@@ -13662,6 +13662,67 @@
           }
         }
       }
+    },
+    "/api/x402/x402-guarantee-economics": {
+      "get": {
+        "summary": "Should you offer a money-back guarantee",
+        "description": "Profit with and without the guarantee per 100 visitors, the break-even refund rate, and a verdict with the number to hold the guarantee to. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "aov_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "average order value, USD"
+          },
+          {
+            "name": "margin_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "gross margin per order, percent"
+          },
+          {
+            "name": "current_conversion_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "conversion without the guarantee, percent"
+          },
+          {
+            "name": "conversion_lift_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "relative conversion lift expected, percent"
+          },
+          {
+            "name": "refund_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "orders refunded under the guarantee, percent"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "guarantee result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
