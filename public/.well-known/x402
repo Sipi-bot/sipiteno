@@ -2723,6 +2723,48 @@
         },
         "description": "Handoff tax: passing a task to another agent re-reads the brief and all work done so far, and a chain of agents re-bills the whole file at every hop. Prices full-history handoffs, the same chain with checkpoint summaries, savings, and verdicts: chain longer than 3 handoffs so cut the chain, 2 to 3 so checkpoint each handoff, or at most 1 so the chain is short. Offline arithmetic, JSON, no API key, free preview endpoint."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-crash-redo-cost",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "crashed_sessions": "3",
+          "work_tokens": "40000",
+          "crash_pct": "60",
+          "checkpoint_tokens": "400",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "crashed_sessions": {
+              "type": "string"
+            },
+            "work_tokens": {
+              "type": "string"
+            },
+            "crash_pct": {
+              "type": "string"
+            },
+            "checkpoint_tokens": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            },
+            "price_out_per_M": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Crash tax: a session without checkpoints that dies at 60 percent done pays for 60 percent of its work again, and repeated crashes stack the bill for the same result. Prices total redo spend across crashes, the cost of checkpointing, savings, and verdicts: crashes past half-done so checkpoint every turn, 20 to 50 percent so checkpoint at milestones, or under 20 percent so crashes are rare. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }

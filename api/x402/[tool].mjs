@@ -282,6 +282,7 @@ import { planChurnTool } from "../_lib/x402tools/x402-plan-churn-cost.mjs";
 import { loopOverrunTool } from "../_lib/x402tools/x402-loop-overrun-cost.mjs";
 import { idleRunTool } from "../_lib/x402tools/x402-idle-run-cost.mjs";
 import { handoffTool } from "../_lib/x402tools/x402-handoff-cost.mjs";
+import { crashRedoTool } from "../_lib/x402tools/x402-crash-redo-cost.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -569,6 +570,7 @@ export const TOOLS = {
   "x402-loop-overrun-cost": loopOverrunTool,
   "x402-idle-run-cost": idleRunTool,
   "x402-handoff-cost": handoffTool,
+  "x402-crash-redo-cost": crashRedoTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
