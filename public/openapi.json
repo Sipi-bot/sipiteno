@@ -15342,6 +15342,74 @@
           "price_out_per_M"
         ]
       }
+    },
+    "/api/x402/x402-handoff-cost": {
+      "get": {
+        "summary": "Handoff tax: agent-to-agent task passes re-reading brief plus work",
+        "description": "Handoff tax: passing a task to another agent re-reads the brief and all work done so far, and a chain of agents re-bills the whole file at every hop. Prices full-history handoffs, the same chain with checkpoint summaries, savings, and verdicts: chain longer than 3 handoffs so cut the chain, 2 to 3 so checkpoint each handoff, or at most 1 so the chain is short. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "handoffs": "4",
+          "brief_tokens": "2000",
+          "work_tokens": "12000",
+          "summary_tokens": "800",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "x-sipiteno-params": [
+          "handoffs",
+          "brief_tokens",
+          "work_tokens",
+          "summary_tokens",
+          "price_in_per_M",
+          "price_out_per_M"
+        ]
+      }
     }
   }
 }
