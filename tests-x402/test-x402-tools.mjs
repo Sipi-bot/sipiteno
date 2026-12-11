@@ -2045,5 +2045,18 @@ if (LIVE) {
   ok(r.res.body.speeds.find((x) => x.raw === "twenty knots" && Math.abs(x.mps - 10.289) < 0.01), "spd: spelled number parsed");
 }
 
+// ---------- x402-extract-fractions ----------
+{
+  let r = await call("x402-extract-fractions", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "frx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "use 1/2 cup, add 2 1/4 cups, three quarters done, dates 10/5/2026 skipped, 6/8 simplifies";
+  r = await call("x402-extract-fractions", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "frx paid: mixed+plain+spelled, date triple skipped");
+  ok(r.res.body.fractions.find((x) => x.raw === "2 1/4" && x.decimal === 2.25), "frx: mixed fraction converted");
+  ok(!r.res.body.fractions.some((x) => x.raw === "1/4" && x.first_at === 19), "frx: no inner duplicate of mixed span");
+  ok(r.res.body.fractions.find((x) => x.raw === "6/8" && x.simplified === "3/4"), "frx: simplified form computed");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
