@@ -12061,6 +12061,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-language": {
+   "get": {
+    "operationId": "api_x402_language",
+    "summary": "Language Detection",
+    "description": "Detects the language of any text snippet, fully offline: trigram similarity across English, Ukrainian, Polish, German, French, Spanish, Portuguese, Italian, Dutch, Russian. No upstream, never rate-limited. Send text=... URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-language-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
