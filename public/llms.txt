@@ -193,3 +193,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Header Check: HTTP security header grade for any URL](https://sipiteno.com/api/x402/x402-header-check) - $0.002 USDC on Base.
 - [Units: offline unit conversion, 6 categories](https://sipiteno.com/api/x402/x402-units) - $0.002 USDC on Base.
 - [OG Meta: link unfurl data for any URL](https://sipiteno.com/api/x402/x402-og-meta) - $0.002 USDC on Base.
+- [PDF Text: plain text from any PDF URL](https://sipiteno.com/api/x402/x402-pdf-text) - $0.002 USDC on Base.

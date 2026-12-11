@@ -12024,6 +12024,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-pdf-text": {
+   "get": {
+    "operationId": "api_x402_pdf_text",
+    "summary": "PDF Text",
+    "description": "Plain-text extraction from any PDF URL, keyless, dependency-free: inflates content streams, pulls text operators, reports page count. Scanned image PDFs get a clear note. Send url=https://example.com/file.pdf. $0.002 USDC on Base. Preview at /api/x402/x402-pdf-text-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

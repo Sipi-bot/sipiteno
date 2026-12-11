@@ -3147,6 +3147,14 @@
     "GET"
    ],
    "category": "Web"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-pdf-text",
+   "description": "Plain-text extraction from any PDF URL, keyless, dependency-free: inflates content streams, pulls text operators, reports page count. Scanned image PDFs get a clear note. Send url=https://example.com/file.pdf. $0.002 USDC on Base. Preview at /api/x402/x402-pdf-text-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Documents"
   }
  ]
 }
