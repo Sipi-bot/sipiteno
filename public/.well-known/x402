@@ -3421,6 +3421,14 @@
    "category": "Agents"
   },
   {
+   "url": "https://sipiteno.com/api/x402/x402-free-credit-breakeven",
+   "description": "Price the free tier before you launch it: free credits times price per call is the cost of every signup, paid calls per user repay it, and your real conversion against the breakeven conversion says whether the funnel pays for itself. Offline arithmetic. Send free_credits_per_user=, price_per_call_usd=, paid_calls_per_user=, conversion_pct=. $0.002 USDC on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Growth"
+  },
+  {
    "url": "https://sipiteno.com/api/x402/x402-rate-limit-budget",
    "description": "Agent budget pacing before the wallet runs dry mid-task: calls it affords, days it lasts at your rate, and whether the plan rate limit can carry the schedule. Offline arithmetic. Send budget_usd=, call_cost=, calls_per_day=, rate_limit_per_min=. $0.002 USDC on Base.",
    "methods": [

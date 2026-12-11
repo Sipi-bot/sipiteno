@@ -13384,6 +13384,58 @@
           }
         }
       }
+    },
+    "/api/x402/x402-free-credit-breakeven": {
+      "get": {
+        "summary": "Price the free tier before you launch it: credits giveaway cost vs paying-user revenue",
+        "description": "Cost per signup in free credits, revenue per paying user, the breakeven conversion, and whether your real conversion funds the funnel. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "free_credits_per_user",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "free calls per new user"
+          },
+          {
+            "name": "price_per_call_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "price per call, USD"
+          },
+          {
+            "name": "paid_calls_per_user",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "expected paid calls per converting user"
+          },
+          {
+            "name": "conversion_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "signup-to-paying conversion, percent"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "breakeven result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
