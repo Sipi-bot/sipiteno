@@ -221,6 +221,10 @@ What a high-priced anchor option is worth next to your main offer: extra orders 
 GET https://sipiteno.com/api/x402/x402-referral-loop
 What a referral program is really worth: k-factor, new customers in 6 months, reward cost vs delivered margin, max safe reward. Params: customers_count, invites_per_customer_monthly, accept_pct, reward_usd, margin_per_customer_usd. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-referral-loop-preview
 
+## x402-trial-conversion
+GET https://sipiteno.com/api/x402/x402-trial-conversion
+What your free trial actually earns and costs: paid conversions, first-month margin vs trial cost, value per conversion point, break-even conversion rate. Params: trial_signups, trial_to_paid_pct, price_usd_monthly, margin_pct, trial_cost_usd. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-trial-conversion-preview
+
 - [Translate: ~100 language pairs, keyless](https://sipiteno.com/api/x402/x402-translate) - $0.002 USDC on Base.
 - [IP Geo: country, city, ASN, timezone, keyless](https://sipiteno.com/api/x402/x402-ip-geo) - $0.002 USDC on Base.
 - [Define: Wiktionary definitions, keyless](https://sipiteno.com/api/x402/x402-define) - $0.002 USDC on Base.

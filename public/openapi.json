@@ -13845,6 +13845,67 @@
           }
         }
       }
+    },
+    "/api/x402/x402-trial-conversion": {
+      "get": {
+        "summary": "What your free trial actually earns and costs",
+        "description": "Trial signups to paid customers, first-month revenue, the cost of serving trials, what one conversion point is worth, and the break-even conversion rate the trial must hit. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "trial_signups",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "trials started in the period"
+          },
+          {
+            "name": "trial_to_paid_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "trials converting to paid, percent"
+          },
+          {
+            "name": "price_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly price once converted, USD"
+          },
+          {
+            "name": "margin_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "gross margin per paying customer, percent"
+          },
+          {
+            "name": "trial_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "average cost to serve one trial, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "trial result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
