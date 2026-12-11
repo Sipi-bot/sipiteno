@@ -15070,6 +15070,76 @@
           "compact_cap_tokens"
         ]
       }
+    },
+    "/api/x402/x402-duplicate-work-tax": {
+      "get": {
+        "summary": "Coordination tax: duplicated work across agents without shared memory",
+        "description": "Coordination tax: when several agents work without shared memory, some do the same job twice, and every duplicate burns a full call bill for a result that already existed. Prices duplicated spend per month, clean spend, the waste share, and verdicts: overlap over 20 percent so give the agents a shared task board or memory, 5 to 20 percent so assign one owner per task type, or under 5 percent so coordination is fine. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "agent_count": "3",
+          "calls_per_agent": "5000",
+          "overlap_pct": "25",
+          "tokens_in": "4000",
+          "tokens_out": "500",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "x-sipiteno-params": [
+          "agent_count",
+          "calls_per_agent",
+          "overlap_pct",
+          "tokens_in",
+          "tokens_out",
+          "price_in_per_M",
+          "price_out_per_M"
+        ]
+      }
     }
   }
 }
