@@ -3315,6 +3315,14 @@
     "GET"
    ],
    "category": "Agents"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-deadline-check",
+   "description": "Deadline feasibility check for agent tasks: deadline + work remaining + real pace gives yes/no, slack, latest safe start and the catch-up speed needed. Offline arithmetic. Send deadline=, now=, remaining_s=, pace_s=. $0.002 USDC on Base. Preview at /api/x402/x402-deadline-check-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
   }
  ]
 }
