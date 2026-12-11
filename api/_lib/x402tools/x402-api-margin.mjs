@@ -18,8 +18,7 @@ export const apiMarginTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno API Margin",
   tags: ["apis", "economics", "pricing"],
-  description:
-    "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+  description: "Margin economics of a paid API endpoint: gross profit per call, margin percent, monthly gross profit, monthly net after fixed costs, break-even calls per month, annual net projection. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
   params: {
     price_per_call_usd: { description: "what a customer pays per API call, USD" },
     cost_per_call_usd: { description: "what each call costs you (inference, provider fees, hosting), USD" },

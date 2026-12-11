@@ -21,8 +21,7 @@ export const sessionGrowthTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Session Growth Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Session history tax: in a long agent session every turn re-reads all prior turns, so the bill grows with the square of session length while output stays linear. Prices total session cost, average cost per turn, the share that is pure history re-read, the same session with a compact cap, and verdicts: history share over 80 percent so compact or summarize, 40 to 80 percent so watch it, or under 40 percent so the session is lean. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns=, new_tokens_per_turn=, output_tokens_per_turn=, price_in_per_M=, price_out_per_M=, compact_cap_tokens= (optional, default 6000). $0.002 USDC on Base. Preview at /api/x402/x402-session-growth-cost-preview.",
+  description: "Session history tax: in a long agent session every turn re-reads all prior turns, so the bill grows with the square of session length while output stays linear. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns=, new_tokens_per_turn=, output_tokens_per_turn=, price_in_per_M=, price_out_per_M=, compact_cap_tokens= (optional, default 6000). $0.002 USDC on Base. Preview at /api/x402/x402-session-growth-cost-preview.",
   params: {
     turns: { description: "turns in the agent session, whole number, 1 or more" },
     new_tokens_per_turn: { description: "new context tokens each turn adds to the history" },

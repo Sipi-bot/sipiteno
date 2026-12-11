@@ -19,8 +19,7 @@ export const handoffTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Handoff Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Handoff tax: passing a task to another agent re-reads the brief and all work done so far, and a chain of agents re-bills the whole file at every hop. Prices full-history handoffs, the same chain with checkpoint summaries, savings, and verdicts: chain longer than 3 handoffs so cut the chain, 2 to 3 so checkpoint each handoff, or at most 1 so the chain is short. Offline arithmetic, JSON, no API key, free preview endpoint. Send handoffs=, brief_tokens=, work_tokens=, summary_tokens=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-handoff-cost-preview.",
+  description: "Handoff tax: passing a task to another agent re-reads the brief and all work done so far, and a chain of agents re-bills the whole file at every hop. Prices full-history handoffs, the same chain with checkpoint summaries, savings, and verdicts: chain longer than 3 handoffs so cut the chain, 2 to 3 so checkpoint each handoff, or at most 1 so the chain is short. Offline arithmetic, JSON, no API key, free preview endpoint. $0.002 USDC on Base. Preview at /api/x402/x402-handoff-cost-preview.",
   params: {
     handoffs: { description: "times the task changes hands, whole number" },
     brief_tokens: { description: "tokens of the task brief, re-read at every handoff either way" },

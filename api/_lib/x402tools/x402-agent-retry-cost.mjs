@@ -21,8 +21,7 @@ export const retryCostTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Agent Retry Cost",
   tags: ["apis", "economics", "reliability"],
-  description:
-    "Retry waste in agent loops: every failed tool call that gets retried burns a full input and output bill for nothing. Prices wasted spend per month at your failure rate and retry count, the effective cost per successful call, a one-retry policy scenario, and verdicts: failures are noise so keep the policy, 2 to 8 percent so fix the retry policy and save, or 8 percent plus so fix the root cause because retries are a band-aid. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=, failure_rate_pct=, retries_per_failure=. $0.002 USDC on Base. Preview at /api/x402/x402-agent-retry-cost-preview.",
+  description: "Retry waste in agent loops: every failed tool call that gets retried burns a full input and output bill for nothing. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=, failure_rate_pct=, retries_per_failure=. $0.002 USDC on Base. Preview at /api/x402/x402-agent-retry-cost-preview.",
   params: {
     calls_per_month: { description: "tool calls attempted per month, whole number, 1 or more" },
     tokens_in: { description: "input tokens per call attempt" },

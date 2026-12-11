@@ -22,8 +22,7 @@ export const historyRereadTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno History Reread Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "History re-read tax: an agent that re-reads 8k tokens of chat history on every one of 3000 turns bills 24M tokens a month, when a running summary at 10 percent of the history covers the same recall. Prices the full-reread month, the summary month, savings, and verdicts: history past 20k tokens so summarize per session, 5k to 20k so compact every few turns, or under 5k so the history is cheap enough to re-read. Differs from prompt-cache-economics: that tool prices caching a static prefix, this one prices cutting the re-read itself. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns_per_month=, history_tokens=, summary_pct=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-history-reread-cost-preview.",
+  description: "History re-read tax: re-reading 8k tokens of chat history on every one of 3000 turns bills 24M tokens a month, when a running summary at 10 percent of the history covers the same recall. Prices the full-reread month, the summary month, savings, verdicts: history past 20k tokens so summarize per session, 5k to 20k so compact every few turns, under 5k so the history is cheap enough to re-read. $0.002 USDC on Base. Preview at /api/x402/x402-history-reread-cost-preview.",
   params: {
     turns_per_month: { description: "agent turns per month, whole number" },
     history_tokens: { description: "tokens of chat history re-read on every turn" },

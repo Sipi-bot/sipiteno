@@ -19,8 +19,7 @@ export const agentTaskCostTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Agent Task Cost",
   tags: ["agents", "economics", "pricing"],
-  description:
-    "Full unit economics of one AI agent task: model token cost from input and output tokens at per-million prices, API and tool call cost, a retry overhead multiplier for failed and re-run attempts, and the true cost per delivered task after dividing by the success rate. Then the price you must charge per task to hold a target margin, your gross margin at that price, and a verdict: a cost per delivered task above your sell price means every task loses money, a retry rate over 30 percent means your biggest cost is failure not tokens, and thin margins mean sell multi-task bundles not single calls. Offline arithmetic, JSON, no API key, free preview endpoint. Send input_tokens=, output_tokens=, input_price_per_m=, output_price_per_m=, api_calls=, api_price_per_call=, success_rate_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-agent-task-cost-preview.",
+  description: "Unit economics of one AI agent task: token cost at per-million prices, API call cost, a retry multiplier, and true cost per delivered task after the success rate, then the price per task to hold a target margin. Verdicts: cost per delivered task above your sell price means every task loses money, retry rate over 30 percent means failure not tokens costs most, thin margins mean sell multi-task bundles. $0.002 USDC on Base. Preview at /api/x402/x402-agent-task-cost-preview.",
   params: {
     input_tokens: { description: "input tokens per task attempt, whole number" },
     output_tokens: { description: "output tokens per task attempt, whole number" },

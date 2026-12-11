@@ -23,8 +23,7 @@ export const modelMixTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Model Mix",
   tags: ["apis", "economics", "llm-cost"],
-  description:
-    "LLM routing economics: price your all-premium agent setup against a routed setup that sends the routeable share of tasks to a cheap model, capped by a quality risk allowance, and get savings per month and year with a verdict. Verdicts: mix too premium-heavy to route, savings under 15 percent not worth the routing complexity, route now at this cap. Offline arithmetic, JSON, no API key, free preview endpoint. Send tasks_per_month=, share_easy_pct=, premium_in_per_M=, premium_out_per_M=, cheap_in_per_M=, cheap_out_per_M=, avg_tokens_in=, avg_tokens_out=, quality_risk_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-model-mix-preview.",
+  description: "LLM routing economics: price your all-premium agent setup against a routed setup that sends the routeable share of tasks to a cheap model, capped by a quality risk allowance, and get savings per month and year with a verdict. Verdicts: mix too premium-heavy to route, savings under 15 percent not worth the routing complexity, route now at this cap. Offline arithmetic, JSON, no API key, free preview endpoint. $0.002 USDC on Base. Preview at /api/x402/x402-model-mix-preview.",
   params: {
     tasks_per_month: { description: "model calls per month, whole number, 1 or more" },
     share_easy_pct: { description: "share of tasks a cheap model can handle, percent" },

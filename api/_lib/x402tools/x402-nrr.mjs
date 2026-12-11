@@ -19,8 +19,7 @@ export const nrrTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno NRR",
   tags: ["saas", "retention", "growth"],
-  description:
-    "Does your customer base grow itself? Net revenue retention is churn minus upgrades in one number: above 100% means existing customers pay more every month even with zero new sales. From MRR, monthly churn and monthly expansion it returns the NRR percentage, MRR after 12 months with no new customers, and a verdict on whether the base compounds or needs constant refilling. Offline arithmetic. Send customers_count=, price_usd_monthly=, monthly_churn_pct=, monthly_expansion_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-nrr-preview.",
+  description: "Does your customer base grow itself? Net revenue retention is churn minus upgrades in one number: above 100% means existing customers pay more every month even with zero new sales. From MRR, monthly churn and monthly expansion it returns the NRR percentage, MRR after 12 months with no new customers, and a verdict on whether the base compounds or needs constant refilling. Offline arithmetic. $0.002 USDC on Base. Preview at /api/x402/x402-nrr-preview.",
   params: {
     customers_count: { description: "paying customers now" },
     price_usd_monthly: { description: "average monthly price per customer, USD" },

@@ -24,8 +24,7 @@ export const promptCacheTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Prompt Cache Economics",
   tags: ["apis", "economics", "llm-cost"],
-  description:
-    "Prompt cache economics: price your agent calls without caching against the cached setup (cache-hit share of input tokens billed at the provider cache-read discount) and get cost both ways per month, savings monthly and annual, savings percent, cacheable token budget per call, and verdicts: no repeatable prefix worth caching, savings under 10 percent not worth the plumbing, or turn caching on now with the exact token budget to mark cacheable. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, avg_tokens_in=, avg_tokens_out=, price_in_per_M=, price_out_per_M=, cache_read_pct=, cache_hit_share_pct=, cache_write_markup_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-prompt-cache-economics-preview.",
+  description: "Prompt cache economics: price your agent calls without caching against the cached setup (cache-hit share of input tokens billed at the provider cache-read discount) and get cost both ways per month, savings monthly and annual, and verdicts: no repeatable prefix worth caching, savings under 10 percent not worth the plumbing, or turn caching on now with the exact cacheable token budget per call. $0.002 USDC on Base. Preview at /api/x402/x402-prompt-cache-economics-preview.",
   params: {
     calls_per_month: { description: "model calls per month, whole number, 1 or more" },
     avg_tokens_in: { description: "average input tokens per call" },

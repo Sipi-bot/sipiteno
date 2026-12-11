@@ -19,8 +19,7 @@ export const priceElasticityTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Price Elasticity",
   tags: ["saas", "pricing", "unit-economics"],
-  description:
-    "Price elasticity of demand from a real A/B or price change: arc elasticity = percent change in units divided by percent change in price, plus a verdict (elastic, inelastic, or unit elastic), the revenue delta between the two price points, and a Hormozi-style action: inelastic plus a raise means keep raising, inelastic plus a cut means raise back, elastic plus a cut worked, elastic plus a raise means roll back. Also shows the unit count needed at the new price to match old revenue. Offline arithmetic. Send baseline_price_usd=, baseline_units_sold=, new_price_usd=, new_units_sold=. $0.002 USDC on Base. Preview at /api/x402/x402-price-elasticity-preview.",
+  description: "Price elasticity of demand from a real A/B or price change: arc elasticity = units change pct over price change pct, verdict elastic, inelastic, or unit elastic, revenue delta between the two price points, and the action: inelastic plus a raise so keep raising, inelastic plus a cut so raise back, elastic plus a cut worked, elastic plus a raise so roll back. Also the unit count at the new price to match old revenue. $0.002 USDC on Base. Preview at /api/x402/x402-price-elasticity-preview.",
   params: {
     baseline_price_usd: { description: "the price you charged before, USD, positive number" },
     baseline_units_sold: { description: "units sold at the old price in the period, positive number" },

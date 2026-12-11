@@ -20,8 +20,7 @@ export const crashRedoTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Crash Redo Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Crash tax: a session without checkpoints that dies at 60 percent done pays for 60 percent of its work again, and repeated crashes stack the bill for the same result. Prices total redo spend across crashes, the cost of checkpointing, savings, and verdicts: crashes past half-done so checkpoint every turn, 20 to 50 percent so checkpoint at milestones, or under 20 percent so crashes are rare. Offline arithmetic, JSON, no API key, free preview endpoint. Send crashed_sessions=, work_tokens=, crash_pct=, checkpoint_tokens=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-crash-redo-cost-preview.",
+  description: "Crash tax: a session without checkpoints that dies at 60 percent done pays for 60 percent of its work again, and repeated crashes stack the bill for the same result. Offline arithmetic, JSON, no API key, free preview endpoint. Send crashed_sessions=, work_tokens=, crash_pct=, checkpoint_tokens=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-crash-redo-cost-preview.",
   params: {
     crashed_sessions: { description: "sessions that died before finishing, whole number" },
     work_tokens: { description: "tokens of work in a full session run" },

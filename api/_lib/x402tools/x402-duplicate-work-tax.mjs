@@ -20,8 +20,7 @@ export const duplicateWorkTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Duplicate Work Tax",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Coordination tax: when several agents work without shared memory, some do the same job twice, and every duplicate burns a full call bill for a result that already existed. Prices duplicated spend per month, clean spend, the waste share, and verdicts: overlap over 20 percent so give the agents a shared task board or memory, 5 to 20 percent so assign one owner per task type, or under 5 percent so coordination is fine. Offline arithmetic, JSON, no API key, free preview endpoint. Send agent_count=, calls_per_agent=, overlap_pct=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-duplicate-work-tax-preview.",
+  description: "Coordination tax: when several agents work without shared memory, some do the same job twice, and every duplicate burns a full call bill for a result that already existed. Offline arithmetic, JSON, no API key, free preview endpoint. Send agent_count=, calls_per_agent=, overlap_pct=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-duplicate-work-tax-preview.",
   params: {
     agent_count: { description: "agents doing similar work, whole number, 2 or more" },
     calls_per_agent: { description: "tool or model calls per agent per month" },

@@ -21,8 +21,7 @@ export const memoryBloatTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Memory Bloat Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Memory bloat tax: an agent whose persistent memory grows every session re-reads a bigger file each time, so 30 sessions with 500 growth tokens read about 50 percent more than the base file by month end. Prices unbounded memory spend, the same month with a size cap, savings, and verdicts: memory past the cap so trim to a cap, over 50 percent above base so prune periodically, or within 50 percent so growth is fine. Offline arithmetic, JSON, no API key, free preview endpoint. Send sessions_per_month=, base_memory_tokens=, growth_tokens_per_session=, cap_tokens=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-memory-bloat-cost-preview.",
+  description: "Memory bloat tax: an agent whose persistent memory grows every session re-reads a bigger file each time, so 30 sessions with 500 growth tokens read about 50 percent more than the base file by month end. Offline arithmetic, JSON, no API key, free preview endpoint. Send sessions_per_month=, base_memory_tokens=, growth_tokens_per_session=, cap_tokens=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-memory-bloat-cost-preview.",
   params: {
     sessions_per_month: { description: "agent sessions per month, whole number" },
     base_memory_tokens: { description: "tokens of persistent memory at month start" },

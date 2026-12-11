@@ -20,8 +20,7 @@ export const evalSuiteTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Eval Suite Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Eval battery tax: running the full eval suite on every commit bills 30k tokens x 200 runs even when an 8 percent smoke subset catches the same regressions, so 92 percent of the eval bill buys nothing extra. Prices the full-battery month, the smoke-per-run month with a full nightly or weekly run, savings, and verdicts: more than 20 eval runs a month so smoke per run and go full nightly, 5 to 20 so go full weekly, or under 5 so the battery is cheap enough as is. Offline arithmetic, JSON, no API key, free preview endpoint. Send eval_runs_per_month=, suite_tokens=, smoke_pct=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-eval-suite-cost-preview.",
+  description: "Eval battery tax: running the full eval suite on every commit bills 30k tokens x 200 runs even when an 8 percent smoke subset catches the same regressions, so 92 percent of the eval bill buys nothing extra. Offline arithmetic, JSON, no API key, free preview endpoint. Send eval_runs_per_month=, suite_tokens=, smoke_pct=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-eval-suite-cost-preview.",
   params: {
     eval_runs_per_month: { description: "full eval-suite runs per month, whole number" },
     suite_tokens: { description: "tokens one full-suite run bills" },
