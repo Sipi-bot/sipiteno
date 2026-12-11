@@ -14867,6 +14867,76 @@
           "prune_pct"
         ]
       }
+    },
+    "/api/x402/x402-agent-retry-cost": {
+      "get": {
+        "summary": "Agent retry waste: failed-call burn, effective cost, retry policy verdict",
+        "description": "Retry waste in agent loops: every failed tool call that gets retried burns a full input and output bill for nothing. Prices wasted spend per month at your failure rate and retry count, the effective cost per successful call, a one-retry policy scenario, and verdicts: failures are noise so keep the policy, 2 to 8 percent so fix the retry policy and save, or 8 percent plus so fix the root cause because retries are a band-aid. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "calls_per_month": "200000",
+          "tokens_in": "4000",
+          "tokens_out": "500",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15",
+          "failure_rate_pct": "8",
+          "retries_per_failure": "3"
+        },
+        "x-sipiteno-params": [
+          "calls_per_month",
+          "tokens_in",
+          "tokens_out",
+          "price_in_per_M",
+          "price_out_per_M",
+          "failure_rate_pct",
+          "retries_per_failure"
+        ]
+      }
     }
   }
 }

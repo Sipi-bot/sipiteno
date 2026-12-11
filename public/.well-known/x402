@@ -2388,6 +2388,52 @@
         },
         "description": "Static registry tax on agent calls: every tool schema in the registry rides in the system prompt of every call and is billed each time. Prices registry tokens per call, overhead in USD per call and per month, the share of a 200k context window the registry eats, the equivalent number of tool calls per month its cost could fund for free, a pruned scenario, and verdicts: registry is lean under 5000 tokens, prune now at this target with savings per month and year, or the prune target is too small so find duplicates and unused tools first. Offline arithmetic, JSON, no API key, free preview endpoint."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-retry-cost",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "calls_per_month": "200000",
+          "tokens_in": "4000",
+          "tokens_out": "500",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15",
+          "failure_rate_pct": "8",
+          "retries_per_failure": "3"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "calls_per_month": {
+              "type": "string"
+            },
+            "tokens_in": {
+              "type": "string"
+            },
+            "tokens_out": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            },
+            "price_out_per_M": {
+              "type": "string"
+            },
+            "failure_rate_pct": {
+              "type": "string"
+            },
+            "retries_per_failure": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Retry waste in agent loops: every failed tool call that gets retried burns a full input and output bill for nothing. Prices wasted spend per month at your failure rate and retry count, the effective cost per successful call, a one-retry policy scenario, and verdicts: failures are noise so keep the policy, 2 to 8 percent so fix the retry policy and save, or 8 percent plus so fix the root cause because retries are a band-aid. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }
