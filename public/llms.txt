@@ -149,3 +149,5 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Roman Convert: Roman numerals <-> integers, strict-form validation](https://sipiteno.com/api/x402/x402-roman-convert) - GET roman=XIV or arabic=2024. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-roman-convert-preview.
 
 - [Extract Dates: find dates in text, ISO 8601 normalized, ambiguity flagged](https://sipiteno.com/api/x402/x402-extract-dates) - GET text=Due+03/15/2024. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-extract-dates-preview.
+
+- [Morse Code: encode text to Morse and decode back, word sep /](https://sipiteno.com/api/x402/x402-morse-code) - GET text=SOS or morse=...+---+... $0.002 USDC on Base via x402. Free preview: /api/x402/x402-morse-code-preview.
