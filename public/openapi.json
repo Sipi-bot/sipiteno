@@ -11950,6 +11950,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-units": {
+   "get": {
+    "operationId": "api_x402_units",
+    "summary": "Units",
+    "description": "Unit conversion, offline: length, mass, volume, speed, area, temperature. Send category=length&from=mi&to=km&value=100. Aliases accepted (miles, celsius). Lists codes with list=1. $0.002 USDC on Base. Preview at /api/x402/x402-units-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

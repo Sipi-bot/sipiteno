@@ -191,3 +191,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [FX: fiat conversion via ECB rates, keyless](https://sipiteno.com/api/x402/x402-fx) - $0.002 USDC on Base.
 - [Holidays: public holidays by country, keyless](https://sipiteno.com/api/x402/x402-holidays) - $0.002 USDC on Base.
 - [Header Check: HTTP security header grade for any URL](https://sipiteno.com/api/x402/x402-header-check) - $0.002 USDC on Base.
+- [Units: offline unit conversion, 6 categories](https://sipiteno.com/api/x402/x402-units) - $0.002 USDC on Base.

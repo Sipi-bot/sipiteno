@@ -3131,6 +3131,14 @@
     "GET"
    ],
    "category": "Security"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-units",
+   "description": "Unit conversion, offline: length, mass, volume, speed, area, temperature. Send category=length&from=mi&to=km&value=100. Aliases accepted (miles, celsius). Lists codes with list=1. $0.002 USDC on Base. Preview at /api/x402/x402-units-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Math"
   }
  ]
 }
