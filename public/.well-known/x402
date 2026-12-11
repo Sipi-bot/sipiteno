@@ -3387,6 +3387,14 @@
     "GET"
    ],
    "category": "Agents"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-batch-cost-compare",
+   "description": "Pricing-plan compare for agent spend: pay-per-call vs batch vs monthly plan for your call volume, with the winner and monthly savings. Offline arithmetic. Send calls=, call_cost=. $0.002 USDC on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
   }
  ]
 }

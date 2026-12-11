@@ -13134,6 +13134,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-batch-cost-compare": {
+   "get": {
+    "operationId": "api_x402_batch_cost_compare",
+    "summary": "Batch Cost Compare",
+    "description": "Pricing-plan compare for agent spend: pay-per-call vs batch vs monthly plan for your call volume, with the winner and monthly savings. Offline arithmetic. Send calls=, call_cost=. $0.002 USDC on Base.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
