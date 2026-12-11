@@ -3,6 +3,26 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/openapi.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "checks.sipiteno.com"
+        }
+      ],
+      "destination": "/checks/openapi.json"
+    },
+    {
+      "source": "/.well-known/x402",
+      "has": [
+        {
+          "type": "host",
+          "value": "checks.sipiteno.com"
+        }
+      ],
+      "destination": "/checks/well-known-x402.json"
+    },
+    {
       "source": "/agent-store-checklist",
       "destination": "/agent-store-checklist.html"
     },
