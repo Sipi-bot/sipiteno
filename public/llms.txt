@@ -212,3 +212,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Tax Rate Check: verify labeled vs implied tax rates, offline](https://sipiteno.com/api/x402/x402-tax-rate-check) - $0.003 USDC on Base.
 - [Prompt Budget: token estimate, context-window fit and inference cost before you spend](https://sipiteno.com/api/x402/x402-prompt-budget) - $0.003 USDC on Base.
 - [Rate Plan: 429-proof pacing and retry ladder for agent call loops](https://sipiteno.com/api/x402/x402-rate-plan) - $0.002 USDC on Base.
+- [Circuit Breaker: trip open on a failing API window and cap the burn](https://sipiteno.com/api/x402/x402-circuit-breaker) - $0.002 USDC on Base.
