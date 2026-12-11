@@ -12912,6 +12912,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-poll-interval": {
+   "get": {
+    "operationId": "api_x402_poll_interval",
+    "summary": "Poll Interval",
+    "description": "Optimal polling cadence for agent jobs waiting on long tasks: expected job duration and per-check cost give the poll interval, expected checks, and total wait cost, contrasted with naive fixed polling. Offline arithmetic. Send job_s=, check_cost=, max_late_s=. $0.002 USDC on Base. Preview at /api/x402/x402-poll-interval-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
