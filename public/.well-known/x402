@@ -3059,6 +3059,14 @@
     "GET"
    ],
    "category": "Text"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-ip-geo",
+   "description": "IP geolocation, keyless: country, region, city, lat/lon, timezone, currency, ASN and carrier for any IPv4/IPv6. Send ip=8.8.8.8. Normalized JSON via ipwho.is. For log analysis, signup fraud checks and geo-routing. $0.002 USDC on Base. Preview at /api/x402/x402-ip-geo-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Network"
   }
  ]
 }

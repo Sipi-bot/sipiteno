@@ -202,6 +202,7 @@ import { mercatorTool } from "../_lib/x402tools/x402-mercator.mjs";
 import { checkEndpointTool } from "../_lib/x402tools/x402-check-endpoint.mjs";
 import { whoisTool } from "../_lib/x402tools/x402-whois.mjs";
 import { translateTool } from "../_lib/x402tools/x402-translate.mjs";
+import { ipGeoTool } from "../_lib/x402tools/x402-ip-geo.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -408,6 +409,7 @@ export const TOOLS = {
   "x402-check-endpoint": checkEndpointTool,
   "x402-whois": whoisTool,
   "x402-translate": translateTool,
+  "x402-ip-geo": ipGeoTool,
   "x402-md-links": mdLinksTool,
 };
 
