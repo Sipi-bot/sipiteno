@@ -233,6 +233,7 @@ import { taxRateCheckTool } from "../_lib/x402tools/x402-tax-rate-check.mjs";
 import { promptBudgetTool } from "../_lib/x402tools/x402-prompt-budget.mjs";
 import { ratePlanTool } from "../_lib/x402tools/x402-rate-plan.mjs";
 import { circuitBreakerTool } from "../_lib/x402tools/x402-circuit-breaker.mjs";
+import { queueDepthTool } from "../_lib/x402tools/x402-queue-depth.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -470,6 +471,7 @@ export const TOOLS = {
   "x402-prompt-budget": promptBudgetTool,
   "x402-rate-plan": ratePlanTool,
   "x402-circuit-breaker": circuitBreakerTool,
+  "x402-queue-depth": queueDepthTool,
   "x402-md-links": mdLinksTool,
 };
 
