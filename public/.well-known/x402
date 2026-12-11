@@ -3517,6 +3517,14 @@
    "category": "SaaS"
   },
   {
+   "url": "https://sipiteno.com/api/x402/x402-exit-valuation",
+   "description": "What your MRR business is actually worth to a buyer: monthly profit, the multiple your churn earns (1x to 4x), a fair asking price with range, and what to fix before selling. Offline arithmetic. Send mrr_usd=, profit_margin_pct=, monthly_churn_pct=. $0.002 USDC on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Exit"
+  },
+  {
    "url": "https://sipiteno.com/api/x402/x402-rate-limit-budget",
    "description": "Agent budget pacing before the wallet runs dry mid-task: calls it affords, days it lasts at your rate, and whether the plan rate limit can carry the schedule. Offline arithmetic. Send budget_usd=, call_cost=, calls_per_day=, rate_limit_per_min=. $0.002 USDC on Base.",
    "methods": [
