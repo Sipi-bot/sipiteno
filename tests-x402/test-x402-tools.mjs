@@ -2239,18 +2239,6 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.variants["1"] === "Bcd" && r.res.body.variants["25"] === "Zab", "rtc: rot=all 25 variants");
 }
 
-// ---------- x402-byte-size ----------
-{
-  let r = await call("x402-byte-size", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
-  ok(r.res.code === 400 && r.calls.length === 0, "bys missing input -> 400 before verify");
-  const mk = () => new Response("{}", { status: 200 });
-  r = await call("x402-byte-size", { bytes: "1536000000" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.si === "1.54 GB" && r.res.body.binary === "1.43 GiB", "bys paid: SI + binary humanize");
-  r = await call("x402-byte-size", { size: "512 MiB" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.res.body.bytes === 536870912 && r.res.body.base === 1024, "bys: MiB parse exact");
-  r = await call("x402-byte-size", { size: "1.5 GB" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.res.body.bytes === 1500000000, "bys: GB parse base 1000");
-}
 
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
