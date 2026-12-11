@@ -164,6 +164,7 @@ import { extractDistancesTool } from "../_lib/x402tools/x402-extract-distances.m
 import { extractVolumesTool } from "../_lib/x402tools/x402-extract-volumes.mjs";
 import { extractSpeedsTool } from "../_lib/x402tools/x402-extract-speeds.mjs";
 import { extractFractionsTool } from "../_lib/x402tools/x402-extract-fractions.mjs";
+import { extractElevationsTool } from "../_lib/x402tools/x402-extract-elevations.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -331,6 +332,7 @@ export const TOOLS = {
   "x402-extract-volumes": extractVolumesTool,
   "x402-extract-speeds": extractSpeedsTool,
   "x402-extract-fractions": extractFractionsTool,
+  "x402-extract-elevations": extractElevationsTool,
 };
 
 export default async function handler(req, res, deps = {}) {

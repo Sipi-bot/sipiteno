@@ -2531,6 +2531,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-elevations",
+      "method": "GET",
+      "description": "Pull elevation and altitude values out of text, offline. Hiking logs, flight notes and survey reports carry heights like 1,500 m above sea level or 3,000 ft elevation. text= returns each value found, deduplicated, with first-seen position, the raw text, its unit and a conversion to meters. Requires an elevation or altitude context word nearby, so plain lengths stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-elevations-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
