@@ -2434,6 +2434,44 @@
         },
         "description": "Retry waste in agent loops: every failed tool call that gets retried burns a full input and output bill for nothing. Prices wasted spend per month at your failure rate and retry count, the effective cost per successful call, a one-retry policy scenario, and verdicts: failures are noise so keep the policy, 2 to 8 percent so fix the retry policy and save, or 8 percent plus so fix the root cause because retries are a band-aid. Offline arithmetic, JSON, no API key, free preview endpoint."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-fanout-cost",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "subagents": "5",
+          "context_tokens": "8000",
+          "output_tokens_per_sub": "500",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "subagents": {
+              "type": "string"
+            },
+            "context_tokens": {
+              "type": "string"
+            },
+            "output_tokens_per_sub": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            },
+            "price_out_per_M": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Parallel agent fanout tax: when an agent spawns N subagents, each carries the same context, so input is billed N times per step while sequential work reads each result once. Prices fanout vs sequential per step, the duplication premium percent, and verdicts: premium over 50 percent so batch the tasks into one prompt, 0 to 50 percent so parallelism is acceptable, or negative so fanout is cheaper and keep it. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }

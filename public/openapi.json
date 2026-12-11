@@ -14937,6 +14937,72 @@
           "retries_per_failure"
         ]
       }
+    },
+    "/api/x402/x402-fanout-cost": {
+      "get": {
+        "summary": "Agent fanout tax: parallel subagent context duplication vs sequential",
+        "description": "Parallel agent fanout tax: when an agent spawns N subagents, each carries the same context, so input is billed N times per step while sequential work reads each result once. Prices fanout vs sequential per step, the duplication premium percent, and verdicts: premium over 50 percent so batch the tasks into one prompt, 0 to 50 percent so parallelism is acceptable, or negative so fanout is cheaper and keep it. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "subagents": "5",
+          "context_tokens": "8000",
+          "output_tokens_per_sub": "500",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "x-sipiteno-params": [
+          "subagents",
+          "context_tokens",
+          "output_tokens_per_sub",
+          "price_in_per_M",
+          "price_out_per_M"
+        ]
+      }
     }
   }
 }
