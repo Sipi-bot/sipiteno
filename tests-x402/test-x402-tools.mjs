@@ -2116,5 +2116,17 @@ if (LIVE) {
   ok(r.res.body.angles.find((x) => x.raw === "30°" && Math.abs(x.radians - 0.5236) < 0.001), "anx: degree symbol to radians");
 }
 
+// ---------- x402-extract-geohashes ----------
+{
+  let r = await call("x402-extract-geohashes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "ghx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "sighting at geohash u4pruydqqvj, grid code 9q8yy; hello stays out";
+  r = await call("x402-extract-geohashes", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2, "ghx paid: 2 geohashes, plain word excluded");
+  ok(r.res.body.geohashes.find((x) => x.raw === "u4pruydqqvj" && Math.abs(x.latitude - 57.64911) < 0.01), "ghx: 11-char decode near Denmark");
+  ok(r.res.body.geohashes.find((x) => x.raw === "9q8yy" && Math.abs(x.longitude + 122.41) < 0.1), "ghx: 5-char decode near SF");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
