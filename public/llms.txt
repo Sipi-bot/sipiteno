@@ -165,3 +165,5 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Support Reply: draft a customer support reply email from issue, tone and facts](https://sipiteno.com/api/x402/x402-support-reply) - GET issue=refund. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-support-reply-preview.
 
 - [Phone Validate: E.164 checks with country from calling code](https://sipiteno.com/api/x402/x402-phone-validate) - GET phone=%2B380671234567. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-phone-validate-preview.
+
+- [Lottery: quick picks + exact jackpot odds for powerball, megamillions, euromillions, 649](https://sipiteno.com/api/x402/x402-lottery) - GET game=powerball. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-lottery-preview.

@@ -2895,6 +2895,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-lottery",
+      "method": "GET",
+      "description": "Quick picks and exact jackpot odds for the big lotteries, all offline. Assistants asked for lottery numbers need real game rules, not generic random. Send game= powerball, megamillions, euromillions, lotto649, plus picks= how many lines 1-10 (default 1). Odds mode: odds=true returns the exact jackpot probability with the combination math shown. Picks are random, odds are deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-lottery-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

@@ -190,6 +190,7 @@ import { slugifyTool } from "../_lib/x402tools/x402-slugify.mjs";
 import { srtShiftTool } from "../_lib/x402tools/x402-srt-shift.mjs";
 import { supportReplyTool } from "../_lib/x402tools/x402-support-reply.mjs";
 import { phoneValidateTool } from "../_lib/x402tools/x402-phone-validate.mjs";
+import { lotteryTool } from "../_lib/x402tools/x402-lottery.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -383,6 +384,7 @@ export const TOOLS = {
   "x402-srt-shift": srtShiftTool,
   "x402-support-reply": supportReplyTool,
   "x402-phone-validate": phoneValidateTool,
+  "x402-lottery": lotteryTool,
 };
 
 export default async function handler(req, res, deps = {}) {
