@@ -2240,5 +2240,20 @@ if (LIVE) {
 }
 
 
+// ---------- x402-roman-convert ----------
+{
+  let r = await call("x402-roman-convert", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "rmc missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-roman-convert", { roman: "MCMXCIV" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.value === 1994, "rmc paid: subtractive parse MCMXCIV=1994");
+  r = await call("x402-roman-convert", { arabic: 2024 }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.roman === "MMXXIV", "rmc: arabic to roman 2024");
+  r = await call("x402-roman-convert", { roman: "IIII" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.error === "roman_invalid", "rmc: IIII rejected");
+  r = await call("x402-roman-convert", { arabic: 4000 }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 400, "rmc: arabic 4000 out of range -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
