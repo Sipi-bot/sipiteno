@@ -212,6 +212,7 @@ import { fxTool } from "../_lib/x402tools/x402-fx.mjs";
 import { holidaysTool } from "../_lib/x402tools/x402-holidays.mjs";
 import { headerCheckTool } from "../_lib/x402tools/x402-header-check.mjs";
 import { unitsTool } from "../_lib/x402tools/x402-units.mjs";
+import { ogMetaTool } from "../_lib/x402tools/x402-og-meta.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -428,6 +429,7 @@ export const TOOLS = {
   "x402-holidays": holidaysTool,
   "x402-header-check": headerCheckTool,
   "x402-units": unitsTool,
+  "x402-og-meta": ogMetaTool,
   "x402-md-links": mdLinksTool,
 };
 

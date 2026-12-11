@@ -1,0 +1,61 @@
+// x402-og-meta: link unfurl data for any URL, keyless.
+// Agents composing chats, emails and dashboards constantly
+// need the title, description and preview image of a link.
+// We fetch the URL and return Open Graph + Twitter card meta
+// with sane fallbacks to <title>. Charged $0.002 USDC on
+// Base. Preview at /api/x402/x402-og-meta-preview.
+
+function pick(html, prop) {
+  const re = new RegExp(`<meta[^>]+(?:property|name)=["']${prop}["'][^>]+content=["']([^"']*)["']`, "i");
+  const alt = new RegExp(`<meta[^>]+content=["']([^"']*)["'][^>]+(?:property|name)=["']${prop}["']`, "i");
+  const m = html.match(re) || html.match(alt);
+  return m ? m[1].trim() : null;
+}
+
+export const ogMetaTool = {
+  slug: "x402-og-meta",
+  path: "/api/x402/x402-og-meta",
+  method: "GET",
+  priceAtomic: 2000,
+  priceLabel: "0.002",
+  serviceName: "Sipiteno OG Meta",
+  tags: ["web", "link-preview", "content"],
+  description:
+    "Link unfurl data for any URL, keyless: fetches the page and returns Open Graph title, description, image, site name, Twitter card fields and favicon, falling back to <title> and meta description. Send url=https://example.com. $0.002 USDC on Base. Preview at /api/x402/x402-og-meta-preview.",
+  params: {
+    url: { description: "URL to unfurl, e.g. https://example.com" },
+  },
+  required: ["url"],
+  exampleQuery: { url: "https://github.com" },
+  outputSchema: { type: "object", properties: { title: { type: "string" } }, required: ["title"] },
+  outputExample: { title: "GitHub", description: "Where the world builds software" },
+  validate(q) {
+    let u = String(q?.url ?? "").trim();
+    if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = "https://" + u;
+    try { const p = new URL(u); if (p.protocol !== "https:" && p.protocol !== "http:") return { ok: false, error: "bad_url" }; return { ok: true, value: { url: u } }; }
+    catch { return { ok: false, error: "bad_url" }; }
+  },
+  async run(v) {
+    try {
+      const res = await fetch(v.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; SipiBot/1.0)" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
+      const ct = res.headers.get("content-type") || "";
+      if (!ct.includes("html")) return { ok: true, result: { url: v.url, status: res.status, content_type: ct, title: null, note: "not_html" } };
+      let html = await res.text();
+      html = html.slice(0, 400000);
+      const titleTag = (html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1]?.trim() || null;
+      const out = {
+        url: v.url,
+        final_url: res.url,
+        status: res.status,
+        title: pick(html, "og:title") || titleTag,
+        description: pick(html, "og:description") || pick(html, "description"),
+        image: pick(html, "og:image") || pick(html, "twitter:image"),
+        site_name: pick(html, "og:site_name"),
+        type: pick(html, "og:type"),
+        twitter_card: pick(html, "twitter:card"),
+        favicon: `https://${new URL(res.url).host}/favicon.ico`,
+      };
+      return { ok: true, result: out };
+    } catch (e) { return { ok: true, result: { error: "fetch_failed", url: v.url } }; }
+  },
+};
