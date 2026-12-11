@@ -168,6 +168,29 @@ lines.append(f"with attribution. Organization schema at {DOMAIN}/#organization."
 lines.append(f"Contact: sales@sipiteno.com")
 lines.append(f"")
 
+
+# 2026-12-11: append the full machine-payable x402 tool registry from the
+# normalized .well-known manifest so AI agents see all tools, not only pSEO pages.
+import json as _json
+_wk_path = PUBLIC / ".well-known" / "x402"
+if _wk_path.exists():
+    _res = _json.loads(_wk_path.read_text())
+    if isinstance(_res, dict):
+        _res = _res.get("resources", [])
+    tools = [e for e in _res if "/x402/" in e.get("url", "")]
+    lines.append("## x402 Machine-Payable Tools")
+    lines.append("")
+    lines.append(f"{len(tools)} tools an AI agent can call with x402: pay per call in USDC on Base, no API key. Free preview at any tool URL + '-preview'.")
+    lines.append("")
+    bycat = {}
+    for e in tools:
+        bycat.setdefault(e.get("category", "Utilities"), []).append(e)
+    for cat in sorted(bycat):
+        lines.append(f"### {cat}")
+        lines.append("")
+        for e in bycat[cat]:
+            lines.append(f"- [{e['url'].split('/x402/')[-1]}]({e['url']}) - {'/'.join(e.get('methods', ['GET']))}. {e.get('description', '')}")
+        lines.append("")
 output = "\n".join(lines)
 out_path = PUBLIC / "llms.txt"
 out_path.write_text(output)
