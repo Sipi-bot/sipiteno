@@ -203,3 +203,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [HTML to Text: clean text, title, word count](https://sipiteno.com/api/x402/x402-html-text) - $0.002 USDC on Base.
 - [Case Converter: camel, snake, kebab, title, slug](https://sipiteno.com/api/x402/x402-case) - $0.002 USDC on Base.
 - [Phone Normalizer: E.164, country detect, validity](https://sipiteno.com/api/x402/x402-phone) - $0.002 USDC on Base.
+- [CSV to JSON: typed rows, delimiter detect](https://sipiteno.com/api/x402/x402-csv2json) - $0.002 USDC on Base.

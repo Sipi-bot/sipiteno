@@ -12394,6 +12394,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-csv2json": {
+   "get": {
+    "operationId": "api_x402_csv2json",
+    "summary": "CSV to JSON",
+    "description": "Parse CSV into JSON rows, fully offline: quoted fields, embedded commas/newlines, delimiter auto-detect (comma, semicolon, tab, pipe), type inference. Send csv=... URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-csv2json-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
