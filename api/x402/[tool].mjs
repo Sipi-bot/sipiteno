@@ -230,6 +230,8 @@ import { loanTool } from "../_lib/x402tools/x402-loan-payment.mjs";
 import { invoiceCheckTool } from "../_lib/x402tools/x402-invoice-check.mjs";
 import { receiptCheckTool } from "../_lib/x402tools/x402-receipt-check.mjs";
 import { taxRateCheckTool } from "../_lib/x402tools/x402-tax-rate-check.mjs";
+import { promptBudgetTool } from "../_lib/x402tools/x402-prompt-budget.mjs";
+import { ratePlanTool } from "../_lib/x402tools/x402-rate-plan.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -464,6 +466,8 @@ export const TOOLS = {
   "x402-invoice-check": invoiceCheckTool,
   "x402-receipt-check": receiptCheckTool,
   "x402-tax-rate-check": taxRateCheckTool,
+  "x402-prompt-budget": promptBudgetTool,
+  "x402-rate-plan": ratePlanTool,
   "x402-md-links": mdLinksTool,
 };
 

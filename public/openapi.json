@@ -12653,6 +12653,80 @@
      }
     }
    }
+  },
+  "/api/x402/x402-prompt-budget": {
+   "get": {
+    "operationId": "api_x402_prompt_budget",
+    "summary": "Prompt Cost Budgeter",
+    "description": "Know what a prompt will cost BEFORE you spend on inference: estimates token counts from prompt text, checks it fits a context window, prices the call from per-million-token rates (input + expected output), cost per 1000 calls. Offline arithmetic. Send text= (URL-encoded), window=, price_in=, price_out=, expected_out=. $0.003 USDC on Base. Preview at /api/x402/x402-prompt-budget-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
+  },
+  "/api/x402/x402-rate-plan": {
+   "get": {
+    "operationId": "api_x402_rate_plan",
+    "summary": "Rate-Limit Pacing Plan",
+    "description": "429-proof pacing plan for agent call loops: turn a call budget + rate limit into send interval, batch size per window, windows needed, ETA and an exponential-backoff retry ladder. Offline arithmetic. Send budget=, qps=, window_s=, backoff_ms=. $0.002 USDC on Base. Preview at /api/x402/x402-rate-plan-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
