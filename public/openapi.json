@@ -13097,6 +13097,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-context-window-check": {
+   "get": {
+    "operationId": "api_x402_context_window_check",
+    "summary": "Context Window Check",
+    "description": "Context-window fit check for paid LLM calls: tells you if your prompt plus the expected reply fits the model's window, how much headroom is left, and what a rerun costs if it overflows. Offline arithmetic. Send chars=, model=. $0.002 USDC on Base.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
