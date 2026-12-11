@@ -2172,5 +2172,16 @@ if (LIVE) {
   ok(r.res.body.ratios.find((x) => x.raw === "1.85:1" && x.decimal === 1.85), "rtx: decimal ratio kept");
 }
 
+// ---------- x402-extract-pluscodes ----------
+{
+  let r = await call("x402-extract-pluscodes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "pcx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-pluscodes", { text: "deliver to plus code 8FVC9G8F+6W, also OLC 8FVC9G8F+6WX2M9; hex DEADBEEF+CAFE stays out" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2, "pcx paid: 2 codes, hex without context excluded");
+  ok(r.res.body.pluscodes.find((x) => x.code === "8FVC9G8F+6W" && Math.abs(x.latitude - 47.365562) < 0.000001 && Math.abs(x.longitude - 8.524813) < 0.000001), "pcx: decode matches plus.codes API ground truth");
+  ok(r.res.body.pluscodes.find((x) => x.code === "8FVC9G8F+6WX2M9" && Math.abs(x.latitude - 47.365603) < 0.000001), "pcx: grid refinement level");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

@@ -174,6 +174,7 @@ import { extractIsbnsTool } from "../_lib/x402tools/x402-extract-isbns.mjs";
 import { extractVinsTool } from "../_lib/x402tools/x402-extract-vins.mjs";
 import { extractImeisTool } from "../_lib/x402tools/x402-extract-imeis.mjs";
 import { extractRatiosTool } from "../_lib/x402tools/x402-extract-ratios.mjs";
+import { extractPluscodesTool } from "../_lib/x402tools/x402-extract-pluscodes.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -351,6 +352,7 @@ export const TOOLS = {
   "x402-extract-vins": extractVinsTool,
   "x402-extract-imeis": extractImeisTool,
   "x402-extract-ratios": extractRatiosTool,
+  "x402-extract-pluscodes": extractPluscodesTool,
 };
 
 export default async function handler(req, res, deps = {}) {
