@@ -2951,6 +2951,20 @@
      "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-webhook-verify",
+   "method": "GET",
+   "description": "Verify HMAC webhook signatures offline, timing-safe, for Stripe, GitHub, Shopify and Slack. Agents receiving webhooks must authenticate them before trusting the payload. Send provider=, secret=, payload= the raw body and sig= the signature header (stripe t=,v1=; github sha256=; shopify base64; slack v0:t=,v0=). tolerance= seconds for timestamped providers, default 300. Result says valid plus the recomputed digest for debugging. $0.002 USDC on Base. Preview at /api/x402/x402-webhook-verify.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "maxAmountRequired": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+    }
+   ]
   }
  ]
 }

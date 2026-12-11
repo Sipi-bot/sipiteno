@@ -194,6 +194,7 @@ import { lotteryTool } from "../_lib/x402tools/x402-lottery.mjs";
 import { barcodeTool } from "../_lib/x402tools/x402-barcode.mjs";
 import { hashTool } from "../_lib/x402tools/x402-hash.mjs";
 import { uuidGenTool } from "../_lib/x402tools/x402-uuid-gen.mjs";
+import { webhookVerifyTool } from "../_lib/x402tools/x402-webhook-verify.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -391,6 +392,7 @@ export const TOOLS = {
   "x402-barcode": barcodeTool,
   "x402-hash": hashTool,
   "x402-uuid-gen": uuidGenTool,
+  "x402-webhook-verify": webhookVerifyTool,
 };
 
 export default async function handler(req, res, deps = {}) {
