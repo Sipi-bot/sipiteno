@@ -3035,6 +3035,14 @@
      "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-whois",
+   "description": "Domain whois via RDAP: registrar, creation, expiry, status flags and nameservers, normalized JSON, no keys. Send domain=example.com. Useful for lead lists, fraud checks and expiry monitoring. $0.002 USDC on Base. Preview at /api/x402/x402-whois-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Domains"
   }
  ]
 }
