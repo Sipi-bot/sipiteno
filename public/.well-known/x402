@@ -2308,6 +2308,48 @@
         },
         "description": "Prompt cache economics: price agent calls without caching against the cached setup (cache-hit share of input billed at the cache-read discount), savings per month/year and percent, cacheable token budget per call, verdicts: no repeatable prefix worth caching / savings under 10 percent not worth the plumbing / turn caching on now with the exact token budget to mark cacheable. Offline math, free preview."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-tool-response-cost",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "calls_per_month": "10000",
+          "tool_price": "0.002",
+          "response_tokens": "2000",
+          "turns_after": "20",
+          "price_in_per_M": "3",
+          "response_reduction_pct": "80"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "calls_per_month": {
+              "type": "string"
+            },
+            "tool_price": {
+              "type": "string"
+            },
+            "response_tokens": {
+              "type": "string"
+            },
+            "turns_after": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            },
+            "response_reduction_pct": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "True cost of a tool call inside an agent loop: sticker price plus the context tax (the response rides in the context window and is re-billed on every later LLM turn). Prices sticker-only vs true cost vs a trimmed response, returns tax ratio, savings per month/year and percent, and verdicts: the response dies with the call, the tax is 10x or more of the sticker so trim the response or drop the tool, trim now at this reduction, or keep as is. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }
