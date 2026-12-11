@@ -250,6 +250,7 @@ import { apiLatencyCreditTool } from "../_lib/x402tools/x402-api-latency-credit.
 import { humanVsAgentCostTool } from "../_lib/x402tools/x402-human-vs-agent-cost.mjs";
 import { freeCreditBreakevenTool } from "../_lib/x402tools/x402-free-credit-breakeven.mjs";
 import { irresistibleOfferTool } from "../_lib/x402tools/x402-irresistible-offer.mjs";
+import { valueLadderTool } from "../_lib/x402tools/x402-value-ladder.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -505,6 +506,7 @@ export const TOOLS = {
   "x402-human-vs-agent-cost": humanVsAgentCostTool,
   "x402-free-credit-breakeven": freeCreditBreakevenTool,
   "x402-irresistible-offer": irresistibleOfferTool,
+  "x402-value-ladder": valueLadderTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
