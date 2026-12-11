@@ -15804,6 +15804,70 @@
           "price_in_per_M"
         ]
       }
+    },
+    "/api/x402/x402-history-reread-cost": {
+      "get": {
+        "summary": "History re-read tax: the transcript billed again on every turn",
+        "description": "History re-read tax: an agent that re-reads 8k tokens of chat history on every one of 3000 turns bills 24M tokens a month, when a running summary at 10 percent of the history covers the same recall. Prices the full-reread month, the summary month, savings, and verdicts: history past 20k tokens so summarize per session, 5k to 20k so compact every few turns, or under 5k so the history is cheap enough to re-read. Differs from prompt-cache-economics: that tool prices caching a static prefix, this one prices cutting the re-read itself. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "turns_per_month": "3000",
+          "history_tokens": "8000",
+          "summary_pct": "10",
+          "price_in_per_M": "3"
+        },
+        "x-sipiteno-params": [
+          "turns_per_month",
+          "history_tokens",
+          "summary_pct",
+          "price_in_per_M"
+        ]
+      }
     }
   }
 }

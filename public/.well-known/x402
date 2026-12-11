@@ -2947,6 +2947,40 @@
         },
         "description": "Agent overlap tax: three agents on one task each re-read the same 5k-token brief and produce three versions of overlapping work, when one coordinator plus a 20 percent summary read would cover the same ground. Prices the parallel fleet month, the coordinator month, savings, and verdicts: more than three agents per task so one coordinator with a summary, 2 to 3 so a shared doc, or solo already so nothing to save. Offline arithmetic, JSON, no API key, free preview endpoint."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-history-reread-cost",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "turns_per_month": "3000",
+          "history_tokens": "8000",
+          "summary_pct": "10",
+          "price_in_per_M": "3"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "turns_per_month": {
+              "type": "string"
+            },
+            "history_tokens": {
+              "type": "string"
+            },
+            "summary_pct": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "History re-read tax: an agent that re-reads 8k tokens of chat history on every one of 3000 turns bills 24M tokens a month, when a running summary at 10 percent of the history covers the same recall. Prices the full-reread month, the summary month, savings, and verdicts: history past 20k tokens so summarize per session, 5k to 20k so compact every few turns, or under 5k so the history is cheap enough to re-read. Differs from prompt-cache-economics: that tool prices caching a static prefix, this one prices cutting the re-read itself. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }
