@@ -10520,6 +10520,61 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-roman-convert": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Roman numerals <-> integers converter",
+        "description": "Convert between Roman numerals and integers, offline. Years, chapter numbers, monarch names and build versions use Roman numerals. Send roman=XIV to get 14, or arabic=2024 to get MMXXIV. Subtractive notation (IV, IX, XL, XC, CD, CM) parses correctly; invalid forms like IIII, VX or IC are rejected with roman_invalid. Range 1-3999. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-roman-convert-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "roman",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Roman numeral"
+          },
+          {
+            "name": "arabic",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Integer"
+          }
+        ]
+      }
     }
   }
 }

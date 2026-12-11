@@ -145,3 +145,5 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 # Updates 2026-12-11 batch 2
 
 - [Rot Cipher: ROT13, all 25 rotations or Atbash, offline](https://sipiteno.com/api/x402/x402-rot-cipher) - GET text=Hello. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-rot-cipher-preview.
+
+- [Roman Convert: Roman numerals <-> integers, strict-form validation](https://sipiteno.com/api/x402/x402-roman-convert) - GET roman=XIV or arabic=2024. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-roman-convert-preview.

@@ -2755,6 +2755,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-roman-convert",
+      "method": "GET",
+      "description": "Convert between Roman numerals and integers, offline. Years, chapter numbers, monarch names and build versions use Roman numerals. Send roman=XIV to get 14, or arabic=2024 to get MMXXIV. Subtractive notation (IV, IX, XL, XC, CD, CM) parses correctly; invalid forms like IIII, VX or IC are rejected with roman_invalid. Range 1-3999. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-roman-convert-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
