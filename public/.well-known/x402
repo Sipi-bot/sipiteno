@@ -3501,6 +3501,14 @@
    "category": "Ads"
   },
   {
+   "url": "https://sipiteno.com/api/x402/x402-ltv-cac",
+   "description": "The one number that decides whether your business model works: customer lifetime value from price, margin and churn, CAC payback months, the LTV:CAC ratio, max CAC at a healthy 3:1, and a verdict on scaling acquisition. Offline arithmetic. Send price_usd_monthly=, gross_margin_pct=, monthly_churn_pct=, cac_usd=. $0.002 USDC on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "SaaS"
+  },
+  {
    "url": "https://sipiteno.com/api/x402/x402-rate-limit-budget",
    "description": "Agent budget pacing before the wallet runs dry mid-task: calls it affords, days it lasts at your rate, and whether the plan rate limit can carry the schedule. Offline arithmetic. Send budget_usd=, call_cost=, calls_per_day=, rate_limit_per_min=. $0.002 USDC on Base.",
    "methods": [
