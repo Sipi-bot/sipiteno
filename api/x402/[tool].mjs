@@ -290,6 +290,7 @@ import { verbosityTool } from "../_lib/x402tools/x402-verbosity-cost.mjs";
 import { agentOverlapTool } from "../_lib/x402tools/x402-agent-overlap-cost.mjs";
 import { historyRereadTool } from "../_lib/x402tools/x402-history-reread-cost.mjs";
 import { modelEscalationTool } from "../_lib/x402tools/x402-model-escalation-cost.mjs";
+import { thinkingTokenTool } from "../_lib/x402tools/x402-thinking-token-tax.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -585,6 +586,7 @@ export const TOOLS = {
   "x402-agent-overlap-cost": agentOverlapTool,
   "x402-history-reread-cost": historyRereadTool,
   "x402-model-escalation-cost": modelEscalationTool,
+  "x402-thinking-token-tax": thinkingTokenTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
