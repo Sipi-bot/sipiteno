@@ -179,6 +179,8 @@ import { extractBloodtypesTool } from "../_lib/x402tools/x402-extract-bloodtypes
 import { extractShoesizesTool } from "../_lib/x402tools/x402-extract-shoesizes.mjs";
 import { cronNextRunTool } from "../_lib/x402tools/x402-cron-next-run.mjs";
 import { urlNormalizeTool } from "../_lib/x402tools/x402-url-normalize.mjs";
+import { rotCipherTool } from "../_lib/x402tools/x402-rot-cipher.mjs";
+import { byteSizeTool } from "../_lib/x402tools/x402-byte-size.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -361,6 +363,8 @@ export const TOOLS = {
   "x402-extract-shoesizes": extractShoesizesTool,
   "x402-cron-next-run": cronNextRunTool,
   "x402-url-normalize": urlNormalizeTool,
+  "x402-rot-cipher": rotCipherTool,
+  "x402-byte-size": byteSizeTool,
 };
 
 export default async function handler(req, res, deps = {}) {
