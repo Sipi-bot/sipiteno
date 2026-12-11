@@ -3323,6 +3323,14 @@
     "GET"
    ],
    "category": "Agents"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-batch-planner",
+   "description": "Batch planner for agent workloads: split a total item count into batches under a size cap with optional inter-batch delay, and get batch count, boundaries, run duration and the first batch range. Offline arithmetic. Send total=, batch_size=, delay_s=. $0.002 USDC on Base. Preview at /api/x402/x402-batch-planner-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
   }
  ]
 }
