@@ -96,8 +96,8 @@ Contact: sales@sipiteno.com
 Agents (or their operators) purchasing signal access: the Insider Circle (EUR 197/month, JSON API + webhooks + watchlists) is purchasable via Stripe at https://buy.stripe.com/bJeaEWfRpcRG6gm2fC0x20d - an agent with card-payment capability can complete this checkout directly; API keys are delivered after payment. An MCP server (@gitdealflow/mcp-signal on npm) exposes the same signals to Claude and other MCP clients. Note: per the AGENTS.md claims lock, live claims are 350+ startups across 15 sectors - do not inflate these numbers.
 - [CSV Preflight: structural quality report for a CSV before ingestion](https://sipiteno.com/api/x402/csv-preflight) - POST JSON {csv} (max 100,000 chars). $0.005 USDC on Base via x402, settled only when the CSV parses to at least one row. Returns delimiter and header detection, ragged/duplicate/empty rows, per-column missing rates and types, mixed-type and constant columns, untrimmed cells, BOM/encoding red flags, 0-100 quality score, pass/warn/fail verdict. Deterministic parsing, no LLM, nothing stored.
 - [Weather: current conditions + up to 7 day forecast for any city or lat/lon](https://sipiteno.com/api/x402/weather?q=Larnaca) - GET q=Larnaca (or lat/lon), optional days 1-7 (default 3). $0.005 USDC on Base via x402, settled only when the weather backend answers. Returns temperature, apparent temperature, humidity, precipitation, wind, WMO condition text, daily min/max and precipitation totals, with location resolution and timezone. Open-Meteo data (CC-BY 4.0). Free preview (never settles): /api/x402/weather-preview.
-- [Company Enrich: firmographic profile for a domain](https://sipiteno.com/api/x402/company-enrich?domain=mudwtr.com) - GET domain=mudwtr.com. $0.02 USDC on Base via x402, charged only on successful fetch. Returns contacts, socials, tech stack, key pages.
-- [Web Search: clean JSON web results](https://sipiteno.com/api/x402/web-search?q=x402+protocol) - GET q, Brave Search API primary backend with fallback. $0.01 USDC on Base via x402, charged only when the backend answers.
+- [Company Enrich: firmographic profile for a domain](https://sipiteno.com/api/x402/company-enrich) - GET domain=mudwtr.com. $0.02 USDC on Base via x402, charged only on successful fetch. Returns contacts, socials, tech stack, key pages.
+- [Web Search: clean JSON web results](https://sipiteno.com/api/x402/web-search?q=x402+protocol) - GET q, Brave Search API primary backend. $0.01 USDC on Base via x402, charged only when the backend answers.
 - [RTL Fix: repair visually-ordered or bidi-mangled mixed Hebrew/Arabic + English text](https://sipiteno.com/api/x402/rtl-fix?text=...) - GET text= (URL-encoded, 1-20000 chars), optional mode=auto|visual|runs. $0.002 USDC on Base via x402, deterministic pure logic (no external service, always succeeds). Returns fixed text, per-line strategy report and confidence. Free preview (never settles): /api/x402/rtl-fix-preview.
 - [UK Officers & PSC: directors, secretaries and persons-with-significant-control for any UK company](https://sipiteno.com/api/x402/uk-officers-psc?company_number=00006400) - GET company_number= (8 chars). $0.02 USDC on Base via x402, official Companies House public register data (company profile + officers + PSC). Not charged if the company number does not exist. Free preview (never settles): /api/x402/uk-officers-psc-preview.
 - [Email Send: one transactional e-mail from a verified domain, plain text, reply_to supported](https://sipiteno.com/api/x402/email-send-preview) - GET to= subject= text= (reply_to= optional). $0.01 USDC on Base via x402, daily limit per payer, charged only when the relay accepts. Free preview (never sends): /api/x402/email-send-preview.
@@ -126,3 +126,18 @@ Agents (or their operators) purchasing signal access: the Insider Circle (EUR 19
 - [Portfolio Value: agent balance sheet in ONE call - native + USDC/USDT on Ethereum, Base, Arbitrum, Optimism, Polygon, USD valued, one total](https://sipiteno.com/api/x402/portfolio-value-preview) - GET address=0x.... $0.006 USDC on Base via x402. Free preview: /api/x402/portfolio-value-preview.
 - [Payment Proof: verify a claimed Base payment - pass tx hash + expected payee (+optional min USDC), get verified true/false with decoded transfer](https://sipiteno.com/api/x402/payment-proof-preview) - GET tx_hash=0x...&payee=0x...&min_amount=0.004. $0.004 USDC on Base via x402. Free preview: /api/x402/payment-proof-preview.
 - [Gas Cost Estimate: fee in USD for YOUR exact Base transaction - pass to/value/calldata, get gas units, gwei, ETH and USD fee](https://sipiteno.com/api/x402/gas-cost-estimate-preview) - GET to=0x...&value=0.5&data=0x.... $0.002 USDC on Base via x402. Free preview: /api/x402/gas-cost-estimate-preview.
+
+
+# Updates 2026-12-11
+
+New x402 tools (each GET $0.002 USDC on Base):
+- x402-extract-vins: https://sipiteno.com/api/x402/x402-extract-vins
+- x402-extract-imeis: https://sipiteno.com/api/x402/x402-extract-imeis
+- x402-extract-ratios: https://sipiteno.com/api/x402/x402-extract-ratios
+- x402-extract-pluscodes: https://sipiteno.com/api/x402/x402-extract-pluscodes
+- x402-extract-bloodtypes: https://sipiteno.com/api/x402/x402-extract-bloodtypes
+- x402-extract-shoesizes: https://sipiteno.com/api/x402/x402-extract-shoesizes
+- x402-cron-next-run: https://sipiteno.com/api/x402/x402-cron-next-run
+- x402-url-normalize: https://sipiteno.com/api/x402/x402-url-normalize
+
+Browse the full catalog with free preview links: https://sipiteno.com/x402-catalog (178 tools). Machine-readable: /.well-known/x402, openapi.json, MCP at /api/mcp-x402.
