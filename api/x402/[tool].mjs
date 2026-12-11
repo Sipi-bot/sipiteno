@@ -199,6 +199,7 @@ import { secretTokenTool } from "../_lib/x402tools/x402-secret-token.mjs";
 import { list402Tool } from "../_lib/x402tools/list402.mjs";
 import { dnsLookupTool } from "../_lib/x402tools/x402-dns-lookup.mjs";
 import { mercatorTool } from "../_lib/x402tools/x402-mercator.mjs";
+import { checkEndpointTool } from "../_lib/x402tools/x402-check-endpoint.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -401,6 +402,7 @@ export const TOOLS = {
   "list402": list402Tool,
   "x402-dns-lookup": dnsLookupTool,
   "x402-mercator": mercatorTool,
+  "x402-check-endpoint": checkEndpointTool,
 };
 
 export default async function handler(req, res, deps = {}) {

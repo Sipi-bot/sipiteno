@@ -3021,6 +3021,20 @@
      "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-check-endpoint",
+   "method": "GET",
+   "description": "Pre-payment safety check for any x402 endpoint. We GET the endpoint without paying and grade the payment request: 402 answered, challenge valid base64 JSON, scheme exact, network base, payTo well-formed, price sane. Flags malformed payTo, unknown network, price above $1, or an endpoint answering 200 without charging. Send url=. $0.002 USDC on Base. Preview at /api/x402/x402-check-endpoint-preview.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "maxAmountRequired": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+    }
+   ]
   }
  ]
 }
