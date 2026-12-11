@@ -11802,6 +11802,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-covid-stats": {
+   "get": {
+    "operationId": "api_x402_covid_stats",
+    "summary": "Covid Stats",
+    "description": "COVID-19 statistics, keyless via disease.sh: global totals or per country (cases, deaths, recoveries, per-million rates). Send country=Poland, or nothing for global. $0.002 USDC on Base. Preview at /api/x402/x402-covid-stats-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

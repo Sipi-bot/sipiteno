@@ -207,6 +207,7 @@ import { defineTool } from "../_lib/x402tools/x402-define.mjs";
 import { geocodeTool } from "../_lib/x402tools/x402-geocode.mjs";
 import { jokesTool } from "../_lib/x402tools/x402-jokes.mjs";
 import { quotesTool } from "../_lib/x402tools/x402-quotes.mjs";
+import { covidStatsTool } from "../_lib/x402tools/x402-covid-stats.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -418,6 +419,7 @@ export const TOOLS = {
   "x402-geocode": geocodeTool,
   "x402-jokes": jokesTool,
   "x402-quotes": quotesTool,
+  "x402-covid-stats": covidStatsTool,
   "x402-md-links": mdLinksTool,
 };
 
