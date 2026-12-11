@@ -13436,6 +13436,58 @@
           }
         }
       }
+    },
+    "/api/x402/x402-irresistible-offer": {
+      "get": {
+        "summary": "Score an offer with the Hormozi value equation before you price it",
+        "description": "Dream outcome x perceived likelihood over time delay and buyer effort: offer strength score, the biggest leak to fix first, and a verdict on premium-price headroom. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "dream_outcome_score",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "1-10, how big the result is"
+          },
+          {
+            "name": "likelihood_score",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "1-10, how certain the buyer feels"
+          },
+          {
+            "name": "time_delay_days",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "days to the result"
+          },
+          {
+            "name": "effort_score",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "1-10 buyer effort and sacrifice"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "offer score result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
