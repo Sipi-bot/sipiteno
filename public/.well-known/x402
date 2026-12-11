@@ -2615,6 +2615,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-isbns",
+      "method": "GET",
+      "description": "Pull ISBN-10 and ISBN-13 codes out of text, offline. Bookstore listings, library exports and metadata sheets carry ISBNs like 978-3-16-148410-0 or 0-306-40615-2. text= returns each valid ISBN found, deduplicated, with first-seen position, its raw form, normalized digits and ISBN-10 vs ISBN-13. Every candidate must pass the real checksum (mod-10 for 13, mod-11 for 10), so made-up codes stay out. $0.002 USDC on Base. Preview at /api/x402/x402-extract-isbns-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

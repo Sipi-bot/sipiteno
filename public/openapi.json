@@ -10040,6 +10040,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-isbns": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract valid ISBN-10 and ISBN-13 codes with checksum",
+        "description": "Pull ISBN-10 and ISBN-13 codes out of text, offline. Bookstore listings, library exports and metadata sheets carry ISBNs like 978-3-16-148410-0 or 0-306-40615-2. text= returns each valid ISBN found, deduplicated, with first-seen position, its raw form, normalized digits and ISBN-10 vs ISBN-13. Every candidate must pass the real checksum (mod-10 for 13, mod-11 for 10), so made-up codes stay out. $0.002 USDC on Base. Preview at /api/x402/x402-extract-isbns-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
