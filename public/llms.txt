@@ -205,3 +205,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Phone Normalizer: E.164, country detect, validity](https://sipiteno.com/api/x402/x402-phone) - $0.002 USDC on Base.
 - [CSV to JSON: typed rows, delimiter detect](https://sipiteno.com/api/x402/x402-csv2json) - $0.002 USDC on Base.
 - [IBAN Validator: MOD-97 checksum, 80 countries](https://sipiteno.com/api/x402/x402-iban) - $0.002 USDC on Base.
+- [Duration Converter: ISO 8601 parse/build/humanize](https://sipiteno.com/api/x402/x402-duration) - $0.002 USDC on Base.

@@ -12468,6 +12468,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-duration": {
+   "get": {
+    "operationId": "api_x402_duration",
+    "summary": "ISO 8601 Duration Converter",
+    "description": "Parse, convert and humanize ISO 8601 durations offline: PT1H30M to seconds, seconds back to ISO, plain-text humanization. direction=parse|build|human. $0.002 USDC on Base. Preview at /api/x402/x402-duration-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
