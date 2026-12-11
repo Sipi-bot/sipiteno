@@ -182,3 +182,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Markdown Links: extract markdown links offline](https://sipiteno.com/api/x402/x402-md-links) - $0.002 USDC on Base.
 
 - [Translate: ~100 language pairs, keyless](https://sipiteno.com/api/x402/x402-translate) - $0.002 USDC on Base.
+- [IP Geo: country, city, ASN, timezone, keyless](https://sipiteno.com/api/x402/x402-ip-geo) - $0.002 USDC on Base.

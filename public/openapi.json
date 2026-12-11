@@ -11617,6 +11617,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-ip-geo": {
+   "get": {
+    "operationId": "api_x402_ip_geo",
+    "summary": "IP Geo",
+    "description": "IP geolocation, keyless: country, region, city, lat/lon, timezone, currency, ASN and carrier for any IPv4/IPv6. Send ip=8.8.8.8. Normalized JSON via ipwho.is. For log analysis, signup fraud checks and geo-routing. $0.002 USDC on Base. Preview at /api/x402/x402-ip-geo-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
