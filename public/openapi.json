@@ -10280,6 +10280,102 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-bloodtypes": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract blood type mentions with ABO group and Rh",
+        "description": "Pull blood type mentions out of text, offline. Medical forms, donor cards and character sheets carry blood types like A+, O-, AB+ or B Rh negative. text= returns each blood type found, deduplicated, with first-seen position, the raw form, the normalized ABO group and the Rh sign. A blood context word must sit nearby, so chemistry ions stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-bloodtypes-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
+    },
+    "/api/x402/x402-extract-shoesizes": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract shoe sizes with system detection and EU equivalent",
+        "description": "Pull shoe size mentions out of text, offline. Marketplace listings, returns sheets and fit guides carry shoe sizes like EU 42, US 10.5, UK 8 or size 43. text= returns each shoe size found, deduplicated, with first-seen position, the raw form, the detected sizing system and an approximate men's EU equivalent. A size context word must sit nearby, so plain numbers stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-shoesizes-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
