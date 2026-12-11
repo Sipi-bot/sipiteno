@@ -252,6 +252,7 @@ import { freeCreditBreakevenTool } from "../_lib/x402tools/x402-free-credit-brea
 import { irresistibleOfferTool } from "../_lib/x402tools/x402-irresistible-offer.mjs";
 import { valueLadderTool } from "../_lib/x402tools/x402-value-ladder.mjs";
 import { cacPaybackTool } from "../_lib/x402tools/x402-cac-payback.mjs";
+import { annualPlanPricerTool } from "../_lib/x402tools/x402-annual-plan-pricer.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -509,6 +510,7 @@ export const TOOLS = {
   "x402-irresistible-offer": irresistibleOfferTool,
   "x402-value-ladder": valueLadderTool,
   "x402-cac-payback": cacPaybackTool,
+  "x402-annual-plan-pricer": annualPlanPricerTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
