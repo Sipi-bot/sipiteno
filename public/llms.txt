@@ -226,3 +226,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Batch Cost Compare: pay per call, batch or monthly plan](https://sipiteno.com/api/x402/x402-batch-cost-compare) - $0.002 USDC on Base.
 - [Webhook Health Check: price a dead webhook before it happens](https://sipiteno.com/api/x402/x402-webhook-health-check) - $0.002 USDC on Base.
 - [Uptime SLA Calculator: price the promise before you sign it](https://sipiteno.com/api/x402/x402-uptime-sla-calculator) - $0.002 USDC on Base.
+- x402-rate-limit-budget: agent budget pacing before the wallet runs dry mid-task: affordable calls, days left at your rate, rate-limit fit. GET /api/x402/x402-rate-limit-budget?budget_usd=&call_cost=&calls_per_day=&rate_limit_per_min=. $0.002 USDC on Base. Preview: /api/x402/x402-rate-limit-budget-preview
