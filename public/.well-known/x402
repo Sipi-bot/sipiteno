@@ -3099,6 +3099,14 @@
     "GET"
    ],
    "category": "Content"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-covid-stats",
+   "description": "COVID-19 statistics, keyless via disease.sh: global totals or per country (cases, deaths, recoveries, per-million rates). Send country=Poland, or nothing for global. $0.002 USDC on Base. Preview at /api/x402/x402-covid-stats-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Data"
   }
  ]
 }

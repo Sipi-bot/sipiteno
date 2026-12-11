@@ -1,0 +1,52 @@
+// x402-covid-stats: COVID-19 statistics via the keyless
+// disease.sh API. Agents answering health-data questions or
+// building dashboards want numbers without scraping. We
+// return global totals or per-country totals with per-million
+// rates and today deltas. Charged $0.002 USDC on Base.
+// Preview at /api/x402/x402-covid-stats-preview.
+
+export const covidStatsTool = {
+  slug: "x402-covid-stats",
+  path: "/api/x402/x402-covid-stats",
+  method: "GET",
+  priceAtomic: 2000,
+  priceLabel: "0.002",
+  serviceName: "Sipiteno Covid Stats",
+  tags: ["health", "data", "dashboards"],
+  description:
+    "COVID-19 statistics, keyless via disease.sh: global totals (cases, deaths, recoveries, today deltas, per-million rates) or per country. Send country=Poland, or nothing for global. $0.002 USDC on Base. Preview at /api/x402/x402-covid-stats-preview.",
+  params: {
+    country: { description: "optional country name, e.g. Poland" },
+  },
+  required: [],
+  exampleQuery: {},
+  outputSchema: { type: "object", properties: { cases: { type: "integer" } }, required: ["cases"] },
+  outputExample: { cases: 704753890, deaths: 7106891 },
+  validate(q) {
+    const c = q?.country ? String(q.country).trim() : null;
+    if (c && (c.length < 2 || c.length > 60)) return { ok: false, error: "bad_country" };
+    return { ok: true, value: { country: c } };
+  },
+  async run(v) {
+    try {
+      const url = v.country
+        ? `https://disease.sh/v3/covid-19/countries/${encodeURIComponent(v.country)}`
+        : "https://disease.sh/v3/covid-19/all";
+      const res = await fetch(url, { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
+      if (res.status === 404) return { ok: true, result: { error: "country_not_found", country: v.country } };
+      if (!res.ok) return { ok: true, result: { error: "disease_sh_http_" + res.status } };
+      const d = await res.json();
+      return {
+        ok: true,
+        result: {
+          scope: v.country || "global",
+          country: d.country || null,
+          cases: d.cases, today_cases: d.todayCases, deaths: d.deaths, today_deaths: d.todayDeaths,
+          recovered: d.recovered, active: d.active, critical: d.critical,
+          cases_per_million: d.casesPerOneMillion, deaths_per_million: d.deathsPerOneMillion,
+          population: d.population, updated: d.updated,
+        },
+      };
+    } catch (e) { return { ok: true, result: { error: "disease_sh_unreachable" } }; }
+  },
+};
