@@ -12505,6 +12505,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-loan-payment": {
+   "get": {
+    "operationId": "api_x402_loan_payment",
+    "summary": "Loan Payment Calculator",
+    "description": "Amortized loan payment calculator, offline: monthly P&I payment, total paid, total interest, payoff length. Standard annuity formula. Send principal, annual_rate and months (or years). $0.002 USDC on Base. Preview at /api/x402/x402-loan-payment-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
