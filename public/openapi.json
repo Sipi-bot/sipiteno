@@ -21750,6 +21750,83 @@
      "waits_per_month": "such waits per month, whole number"
     }
    }
+  },
+  "/api/x402/x402-cold-start-cost": {
+   "get": {
+    "summary": "Sipiteno Cold Start Cost",
+    "description": "Cold start cost: an on-demand runner pays an init bill per cold invocation while a warm runner bills idle hours 24/7. 50 runs a day at $0.02 a run with $0.03 init is $75/mo cold versus $40.95 warm. Prices both months, savings, verdicts: init past half the bill so keep a warm runner, 20 to 50 so trim init, under 20 so serverless is fine. Send runs_per_day=, run_cost_usd=, init_cost_usd=, warm_idle_usd_per_hour=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "parameters": [
+     {
+      "name": "runs_per_day",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "runs per day, whole number"
+     },
+     {
+      "name": "run_cost_usd",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "cost of one run excluding init, USD"
+     },
+     {
+      "name": "init_cost_usd",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "init bill per cold invocation, USD"
+     },
+     {
+      "name": "warm_idle_usd_per_hour",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "idle hour bill of a provisioned warm runner, USD"
+     },
+     {
+      "name": "days_per_month",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "running days per month, whole number"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "wait strategy cost result"
+     },
+     "402": {
+      "description": "payment required"
+     }
+    },
+    "x-sipiteno-example-query": {
+     "duration_min": "120",
+     "poll_interval_min": "5",
+     "poll_tokens_per_poll": "8000",
+     "resume_tokens": "8000",
+     "price_in_per_M": "0.25",
+     "waits_per_month": "200"
+    },
+    "x-sipiteno-params": {
+     "duration_min": "job duration in minutes",
+     "poll_interval_min": "minutes between poll turns",
+     "poll_tokens_per_poll": "context tokens billed on each poll turn",
+     "resume_tokens": "context tokens billed on one sleep or webhook resume",
+     "price_in_per_M": "input token price per 1M tokens, USD",
+     "waits_per_month": "such waits per month, whole number"
+    }
+   }
   }
  }
 }
