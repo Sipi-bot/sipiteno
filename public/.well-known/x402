@@ -3051,6 +3051,14 @@
     "POST"
    ],
    "category": "Text"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-translate",
+   "description": "Translate text between ~100 language pairs via MyMemory, keyless: text= and langpair=en|uk (ISO codes). Returns translation, quality score, match source, up to 500 chars per call. $0.002 USDC on Base. Preview at /api/x402/x402-translate-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Text"
   }
  ]
 }
