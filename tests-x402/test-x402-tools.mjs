@@ -2384,5 +2384,23 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.valid === false, "ph: too short -> valid false");
 }
 
+// ---------- x402-lottery ----------
+{
+  let r = await call("x402-lottery", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "lot missing game -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-lottery", { game: "powerball", picks: 2 }, { headers: { "payment-signature": sig }, upstream: mk });
+  const picks = r.res.body && r.res.body.picks;
+  ok(r.res.code === 200 && r.calls.includes("settle") && Array.isArray(picks) && picks.length === 2 && picks[0].numbers.length === 5, "lot paid: powerball picks");
+  const sorted = picks && picks.every((l) => l.numbers.every((n, i) => i === 0 || n > l.numbers[i - 1]));
+  ok(sorted, "lot: picks sorted ascending");
+  r = await call("x402-lottery", { game: "euromillions", odds: "true" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.combinations === 25425120, "lot: exact euromillions odds");
+  r = await call("x402-lottery", { game: "lotto649" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.picks[0].numbers.length === 6 && r.res.body.picks[0].special === undefined, "lot: 649 no special ball");
+  r = await call("x402-lottery", { game: "keno" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 400, "lot: bad game -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

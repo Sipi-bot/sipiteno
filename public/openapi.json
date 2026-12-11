@@ -11090,6 +11090,70 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-lottery": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Lottery quick picks and exact jackpot odds",
+        "description": "Quick picks and exact jackpot odds for the big lotteries, all offline. Assistants asked for lottery numbers need real game rules, not generic random. Send game= powerball, megamillions, euromillions, lotto649, plus picks= how many lines 1-10 (default 1). Odds mode: odds=true returns the exact jackpot probability with the combination math shown. Picks are random, odds are deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-lottery-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "game",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Game"
+          },
+          {
+            "name": "picks",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Lines"
+          },
+          {
+            "name": "odds",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "true for odds"
+          }
+        ]
+      }
     }
   }
 }
