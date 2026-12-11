@@ -3363,6 +3363,14 @@
     "GET"
    ],
    "category": "Agents"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-idempotency-key",
+   "description": "Idempotency-key advisor for paid agent calls: builds the key format that stops double charges on retries and estimates the money wasted without one. Offline arithmetic. Send ops_per_day=, failure_rate= (0..1), call_cost=. $0.002 USDC on Base. Preview at /api/x402/x402-idempotency-key-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
   }
  ]
 }

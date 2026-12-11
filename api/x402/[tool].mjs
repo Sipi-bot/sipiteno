@@ -240,6 +240,7 @@ import { cooldownJitterTool } from "../_lib/x402tools/x402-cooldown-jitter.mjs";
 import { pollIntervalTool } from "../_lib/x402tools/x402-poll-interval.mjs";
 import { timeoutAdvisorTool } from "../_lib/x402tools/x402-timeout-advisor.mjs";
 import { retryBudgetTool } from "../_lib/x402tools/x402-retry-budget.mjs";
+import { idempotencyKeyTool } from "../_lib/x402tools/x402-idempotency-key.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -484,6 +485,7 @@ export const TOOLS = {
   "x402-poll-interval": pollIntervalTool,
   "x402-timeout-advisor": timeoutAdvisorTool,
   "x402-retry-budget": retryBudgetTool,
+    "x402-idempotency-key": idempotencyKeyTool,
   "x402-md-links": mdLinksTool,
 };
 

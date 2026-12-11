@@ -13023,6 +13023,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-idempotency-key": {
+   "get": {
+    "operationId": "api_x402_idempotency_key",
+    "summary": "Idempotency Key",
+    "description": "Idempotency-key advisor for paid agent calls: builds the key format that stops double charges on retries and estimates the money wasted without one. Offline arithmetic. Send ops_per_day=, failure_rate= (0..1), call_cost=. $0.002 USDC on Base. Preview at /api/x402/x402-idempotency-key-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
