@@ -297,7 +297,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Token contract address on Base (0x\u202640 hex)"
+            "description": "Token contract address on Base (0x…40 hex)"
           }
         ]
       }
@@ -1021,14 +1021,14 @@
               }
             }
           },
+          "400": {
+            "description": "Invalid input; no payment was taken."
+          },
           "402": {
-            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 5000 atomic USDC on Base."
+            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f…4b85, amount 5000 atomic USDC on Base."
           },
           "404": {
             "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
-          },
-          "400": {
-            "description": "Invalid input; no payment was taken."
           },
           "502": {
             "description": "Every upstream source failed; no payment was taken."
@@ -8788,7 +8788,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Extract measurements (value + unit) from text",
-        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
         "tags": [
           "x402"
         ],
@@ -14162,6 +14162,58 @@
       "get": {
         "summary": "How many sales you must make just to keep the lights on",
         "description": "Contribution margin per unit, break-even units and revenue per month, units for a target profit, margin share of price, and a verdict including a warning when every sale loses money. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-burn-multiple": {
+      "get": {
+        "summary": "Burn multiple: cash burned per dollar of net new ARR",
+        "description": "Cash efficiency of growth: burn multiple = net cash burned divided by net new ARR added in the same period, so you know how many dollars it costs to create one dollar of annual recurring revenue, plus a verdict band (under 1 great, 1 to 2 good, 2 to 3 watch it, above 3 expensive, negative ARR means churn is winning). Offline arithmetic. Send net_cash_burn_usd=, net_new_arr_usd=, period_months=. $0.002 USDC on Base. Preview at /api/x402/x402-burn-multiple-preview.",
         "parameters": [
           {
             "name": "fixed_costs_usd_monthly",
