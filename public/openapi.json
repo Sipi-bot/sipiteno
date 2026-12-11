@@ -15738,6 +15738,72 @@
           "price_out_per_M"
         ]
       }
+    },
+    "/api/x402/x402-agent-overlap-cost": {
+      "get": {
+        "summary": "Agent overlap tax: every parallel agent re-reads the same brief",
+        "description": "Agent overlap tax: three agents on one task each re-read the same 5k-token brief and produce three versions of overlapping work, when one coordinator plus a 20 percent summary read would cover the same ground. Prices the parallel fleet month, the coordinator month, savings, and verdicts: more than three agents per task so one coordinator with a summary, 2 to 3 so a shared doc, or solo already so nothing to save. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "tasks_per_month": "100",
+          "agents_per_task": "3",
+          "context_tokens": "5000",
+          "read_share_pct": "20",
+          "price_in_per_M": "3"
+        },
+        "x-sipiteno-params": [
+          "tasks_per_month",
+          "agents_per_task",
+          "context_tokens",
+          "read_share_pct",
+          "price_in_per_M"
+        ]
+      }
     }
   }
 }
