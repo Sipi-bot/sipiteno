@@ -14733,6 +14733,74 @@
           "cache_write_markup_pct"
         ]
       }
+    },
+    "/api/x402/x402-tool-response-cost": {
+      "get": {
+        "summary": "True tool-call cost: sticker plus context tax, trim verdict",
+        "description": "True cost of a tool call inside an agent loop: sticker price plus the context tax (the response rides in the context window and is re-billed on every later LLM turn). Prices sticker-only vs true cost vs a trimmed response, returns tax ratio, savings per month/year and percent, and verdicts: the response dies with the call, the tax is 10x or more of the sticker so trim the response or drop the tool, trim now at this reduction, or keep as is. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "calls_per_month": "10000",
+          "tool_price": "0.002",
+          "response_tokens": "2000",
+          "turns_after": "20",
+          "price_in_per_M": "3",
+          "response_reduction_pct": "80"
+        },
+        "x-sipiteno-params": [
+          "calls_per_month",
+          "tool_price",
+          "response_tokens",
+          "turns_after",
+          "price_in_per_M",
+          "response_reduction_pct"
+        ]
+      }
     }
   }
 }
