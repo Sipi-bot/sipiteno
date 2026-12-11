@@ -10575,6 +10575,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-dates": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract calendar dates from text, normalized to ISO",
+        "description": "Find calendar dates in text and return them normalized to ISO 8601, offline. Contracts, invoices, emails and notes carry dates as 2024-03-15, 03/15/2024, 15.03.2024, March 15 2024 or 15 Mar. Send text= to get each match with its raw form and ISO date. Numeric day/month order is marked ambiguous when both readings are valid (03/04/2024); day over 12 or month over 12 disambiguates. Years 1900-2099. No network calls. $0.002 USDC on Base. Preview at /api/x402/x402-extract-dates-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text"
+          }
+        ]
+      }
     }
   }
 }

@@ -2255,5 +2255,20 @@ if (LIVE) {
   ok(r.res.code === 400, "rmc: arabic 4000 out of range -> 400");
 }
 
+// ---------- x402-extract-dates ----------
+{
+  let r = await call("x402-extract-dates", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "edt missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-dates", { text: "Meeting 25.12.2024" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.dates.all[0].iso === "2024-12-25" && r.res.body.dates.all[0].ambiguous === false, "edt paid: EU numeric unambiguous");
+  r = await call("x402-extract-dates", { text: "Due 03/04/2024" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.dates.all[0].ambiguous === true && r.res.body.dates.all[0].iso === "2024-03-04", "edt: MM/DD ambiguity flagged");
+  r = await call("x402-extract-dates", { text: "Due Mar 15th 2025" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.dates.all[0].iso === "2025-03-15", "edt: month-name form");
+  r = await call("x402-extract-dates", { text: "junk 99/99/9999" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.dates.all.length === 0, "edt: invalid dates skipped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

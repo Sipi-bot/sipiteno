@@ -2769,6 +2769,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-dates",
+      "method": "GET",
+      "description": "Find calendar dates in text and return them normalized to ISO 8601, offline. Contracts, invoices, emails and notes carry dates as 2024-03-15, 03/15/2024, 15.03.2024, March 15 2024 or 15 Mar. Send text= to get each match with its raw form and ISO date. Numeric day/month order is marked ambiguous when both readings are valid (03/04/2024); day over 12 or month over 12 disambiguates. Years 1900-2099. No network calls. $0.002 USDC on Base. Preview at /api/x402/x402-extract-dates-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
