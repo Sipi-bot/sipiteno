@@ -3259,6 +3259,14 @@
     "GET"
    ],
    "category": "Finance"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-invoice-check",
+   "description": "Extract labeled amounts (subtotal, tax/VAT, total) from raw invoice or receipt text and VERIFY the math offline: subtotal + tax == total within a cent, with a discrepancy report. Send text= (URL-encoded, max 60000 chars). $0.003 USDC on Base. Preview at /api/x402/x402-invoice-check-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Accounting"
   }
  ]
 }
