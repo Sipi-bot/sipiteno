@@ -126,3 +126,18 @@ Agents (or their operators) purchasing signal access: the Insider Circle (EUR 19
 - [Portfolio Value: agent balance sheet in ONE call - native + USDC/USDT on Ethereum, Base, Arbitrum, Optimism, Polygon, USD valued, one total](https://sipiteno.com/api/x402/portfolio-value-preview) - GET address=0x.... $0.006 USDC on Base via x402. Free preview: /api/x402/portfolio-value-preview.
 - [Payment Proof: verify a claimed Base payment - pass tx hash + expected payee (+optional min USDC), get verified true/false with decoded transfer](https://sipiteno.com/api/x402/payment-proof-preview) - GET tx_hash=0x...&payee=0x...&min_amount=0.004. $0.004 USDC on Base via x402. Free preview: /api/x402/payment-proof-preview.
 - [Gas Cost Estimate: fee in USD for YOUR exact Base transaction - pass to/value/calldata, get gas units, gwei, ETH and USD fee](https://sipiteno.com/api/x402/gas-cost-estimate-preview) - GET to=0x...&value=0.5&data=0x.... $0.002 USDC on Base via x402. Free preview: /api/x402/gas-cost-estimate-preview.
+
+
+# Updates 2026-12-11
+
+New x402 tools (each GET $0.002 USDC on Base):
+- x402-extract-vins: https://sipiteno.com/api/x402/x402-extract-vins
+- x402-extract-imeis: https://sipiteno.com/api/x402/x402-extract-imeis
+- x402-extract-ratios: https://sipiteno.com/api/x402/x402-extract-ratios
+- x402-extract-pluscodes: https://sipiteno.com/api/x402/x402-extract-pluscodes
+- x402-extract-bloodtypes: https://sipiteno.com/api/x402/x402-extract-bloodtypes
+- x402-extract-shoesizes: https://sipiteno.com/api/x402/x402-extract-shoesizes
+- x402-cron-next-run: https://sipiteno.com/api/x402/x402-cron-next-run
+- x402-url-normalize: https://sipiteno.com/api/x402/x402-url-normalize
+
+Browse the full catalog with free preview links: https://sipiteno.com/x402-catalog (178 tools). Machine-readable: /.well-known/x402, openapi.json, MCP at /api/mcp-x402.

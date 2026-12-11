@@ -2713,6 +2713,34 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cron-next-run",
+      "method": "GET",
+      "description": "Given a cron expression and a start time, compute the next run times, offline. Scheduling agents, queue builders and ops scripts pass cron strings like */15 9-17 * * 1-5. Send cron= plus optional from= (ISO datetime, default now) and count= (default 5, max 50) to get each occurrence as ISO UTC with matched fields echoed. Standard 5-field syntax: minute, hour, day-of-month, month, day-of-week (0 or 7 is Sunday), with *, ranges, lists and steps. No network, deterministic. $0.002 USDC on Base.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-url-normalize",
+      "method": "GET",
+      "description": "Normalize a list of URLs so duplicates collapse, offline. Crawlers, sitemaps and analytics exports carry the same page as example.com/page, https://Example.com/page/ and example.com/page?utm_source=x. Send urls= (newline or comma separated, up to 5000) to get each URL normalized: lowercase scheme and host, default ports dropped, trailing slashes dropped, tracking params utm_*, gclid, fbclid, msclkid, ref stripped, empty queries and fragments removed, plus a canonical key and the deduplicated",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
