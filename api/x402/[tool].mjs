@@ -261,6 +261,7 @@ import { adBreakevenTool } from "../_lib/x402tools/x402-ad-breakeven.mjs";
 import { ltvCacTool } from "../_lib/x402tools/x402-ltv-cac.mjs";
 import { nrrTool } from "../_lib/x402tools/x402-nrr.mjs";
 import { exitValuationTool } from "../_lib/x402tools/x402-exit-valuation.mjs";
+import { runwayTool } from "../_lib/x402tools/x402-runway.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -527,6 +528,7 @@ export const TOOLS = {
   "x402-ltv-cac": ltvCacTool,
   "x402-nrr": nrrTool,
   "x402-exit-valuation": exitValuationTool,
+  "x402-runway": runwayTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
