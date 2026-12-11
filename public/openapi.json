@@ -14801,6 +14801,72 @@
           "response_reduction_pct"
         ]
       }
+    },
+    "/api/x402/x402-tool-registry-audit": {
+      "get": {
+        "summary": "Agent tool registry audit: static schema tax, prune verdict",
+        "description": "Static registry tax on agent calls: every tool schema in the registry rides in the system prompt of every call and is billed each time. Prices registry tokens per call, overhead in USD per call and per month, the share of a 200k context window the registry eats, the equivalent number of tool calls per month its cost could fund for free, a pruned scenario, and verdicts: registry is lean under 5000 tokens, prune now at this target with savings per month and year, or the prune target is too small so find duplicates and unused tools first. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "calls_per_month": "50000",
+          "num_tools": "100",
+          "avg_schema_tokens": "800",
+          "price_in_per_M": "3",
+          "prune_pct": "40"
+        },
+        "x-sipiteno-params": [
+          "calls_per_month",
+          "num_tools",
+          "avg_schema_tokens",
+          "price_in_per_M",
+          "prune_pct"
+        ]
+      }
     }
   }
 }

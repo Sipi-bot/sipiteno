@@ -273,6 +273,7 @@ import { feeErosionTool } from "../_lib/x402tools/x402-fee-erosion.mjs";
 import { modelMixTool } from "../_lib/x402tools/x402-model-mix.mjs";
 import { promptCacheTool } from "../_lib/x402tools/x402-prompt-cache-economics.mjs";
 import { toolResponseCostTool } from "../_lib/x402tools/x402-tool-response-cost.mjs";
+import { registryAuditTool } from "../_lib/x402tools/x402-tool-registry-audit.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -551,6 +552,7 @@ export const TOOLS = {
   "x402-model-mix": modelMixTool,
   "x402-prompt-cache-economics": promptCacheTool,
   "x402-tool-response-cost": toolResponseCostTool,
+  "x402-tool-registry-audit": registryAuditTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };

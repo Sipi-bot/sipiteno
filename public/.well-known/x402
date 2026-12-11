@@ -2350,6 +2350,44 @@
         },
         "description": "True cost of a tool call inside an agent loop: sticker price plus the context tax (the response rides in the context window and is re-billed on every later LLM turn). Prices sticker-only vs true cost vs a trimmed response, returns tax ratio, savings per month/year and percent, and verdicts: the response dies with the call, the tax is 10x or more of the sticker so trim the response or drop the tool, trim now at this reduction, or keep as is. Offline arithmetic, JSON, no API key, free preview endpoint."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-tool-registry-audit",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "calls_per_month": "50000",
+          "num_tools": "100",
+          "avg_schema_tokens": "800",
+          "price_in_per_M": "3",
+          "prune_pct": "40"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "calls_per_month": {
+              "type": "string"
+            },
+            "num_tools": {
+              "type": "string"
+            },
+            "avg_schema_tokens": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            },
+            "prune_pct": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Static registry tax on agent calls: every tool schema in the registry rides in the system prompt of every call and is billed each time. Prices registry tokens per call, overhead in USD per call and per month, the share of a 200k context window the registry eats, the equivalent number of tool calls per month its cost could fund for free, a pruned scenario, and verdicts: registry is lean under 5000 tokens, prune now at this target with savings per month and year, or the prune target is too small so find duplicates and unused tools first. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }
