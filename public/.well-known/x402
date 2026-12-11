@@ -3437,6 +3437,14 @@
    "category": "Offers"
   },
   {
+   "url": "https://sipiteno.com/api/x402/x402-value-ladder",
+   "description": "Run your leads through the Brunson value ladder: free magnet, tripwire, core, monthly continuity. Buyers and revenue per rung, revenue per lead, the leakiest rung, and what a one-point conversion lift there is worth. Offline arithmetic. Send leads=, tripwire_conv_pct=, tripwire_price_usd=, core_conv_pct=, core_price_usd=, continuity_conv_pct=, continuity_price_usd=. $0.002 USDC on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Funnels"
+  },
+  {
    "url": "https://sipiteno.com/api/x402/x402-rate-limit-budget",
    "description": "Agent budget pacing before the wallet runs dry mid-task: calls it affords, days it lasts at your rate, and whether the plan rate limit can carry the schedule. Offline arithmetic. Send budget_usd=, call_cost=, calls_per_day=, rate_limit_per_min=. $0.002 USDC on Base.",
    "methods": [

@@ -13488,6 +13488,85 @@
           }
         }
       }
+    },
+    "/api/x402/x402-value-ladder": {
+      "get": {
+        "summary": "Run leads through the Brunson value ladder and find the leakiest rung",
+        "description": "Free magnet, tripwire, core, monthly continuity: buyers and revenue per rung, revenue per lead, the weakest rung, and what a one-point lift there is worth. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "leads",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "leads entering the ladder"
+          },
+          {
+            "name": "tripwire_conv_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "lead to tripwire conversion, percent"
+          },
+          {
+            "name": "tripwire_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "tripwire price, USD"
+          },
+          {
+            "name": "core_conv_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "tripwire to core conversion, percent"
+          },
+          {
+            "name": "core_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "core price, USD"
+          },
+          {
+            "name": "continuity_conv_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "core to continuity conversion, percent"
+          },
+          {
+            "name": "continuity_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "continuity monthly price, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ladder result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
