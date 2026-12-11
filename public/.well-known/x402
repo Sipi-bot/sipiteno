@@ -3179,6 +3179,14 @@
     "GET"
    ],
    "category": "Utilities"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-diff",
+   "description": "Compare two texts line by line: classic LCS diff, fully offline. Send a=old&b=new URL-encoded, changes_only=true to omit unchanged lines. Returns change list and summary. $0.002 USDC on Base. Preview at /api/x402/x402-diff-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Utilities"
   }
  ]
 }

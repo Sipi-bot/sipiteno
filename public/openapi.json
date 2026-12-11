@@ -12172,6 +12172,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-diff": {
+   "get": {
+    "operationId": "api_x402_diff",
+    "summary": "Text Diff",
+    "description": "Compare two texts line by line: classic LCS diff, fully offline. Send a=old&b=new URL-encoded, changes_only=true to omit unchanged lines. Returns change list and summary. $0.002 USDC on Base. Preview at /api/x402/x402-diff-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
