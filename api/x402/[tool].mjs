@@ -268,6 +268,7 @@ import { priceElasticityTool } from "../_lib/x402tools/x402-price-elasticity.mjs
 import { npsTool } from "../_lib/x402tools/x402-nps.mjs";
 import { revenueChurnTool } from "../_lib/x402tools/x402-revenue-churn.mjs";
 import { agentTaskCostTool } from "../_lib/x402tools/x402-agent-task-cost.mjs";
+import { apiMarginTool } from "../_lib/x402tools/x402-api-margin.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -541,6 +542,7 @@ export const TOOLS = {
   "x402-nps": npsTool,
   "x402-revenue-churn": revenueChurnTool,
   "x402-agent-task-cost": agentTaskCostTool,
+  "x402-api-margin": apiMarginTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
