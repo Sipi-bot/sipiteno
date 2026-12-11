@@ -2204,6 +2204,60 @@
           }
         }
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-model-mix",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "tasks_per_month": "500000",
+          "share_easy_pct": "70",
+          "premium_in_per_M": "3",
+          "premium_out_per_M": "15",
+          "cheap_in_per_M": "0.25",
+          "cheap_out_per_M": "1",
+          "avg_tokens_in": "4000",
+          "avg_tokens_out": "500",
+          "quality_risk_pct": "5"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "tasks_per_month": {
+              "type": "string"
+            },
+            "share_easy_pct": {
+              "type": "string"
+            },
+            "premium_in_per_M": {
+              "type": "string"
+            },
+            "premium_out_per_M": {
+              "type": "string"
+            },
+            "cheap_in_per_M": {
+              "type": "string"
+            },
+            "cheap_out_per_M": {
+              "type": "string"
+            },
+            "avg_tokens_in": {
+              "type": "string"
+            },
+            "avg_tokens_out": {
+              "type": "string"
+            },
+            "quality_risk_pct": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "LLM routing economics: price all-premium vs routed setup (easy tasks to cheap model, quality-risk cap), savings per month/year, verdicts: nothing routeable / under 15% not worth it / route now at this cap. Offline math, free preview."
+      }
     }
   ]
 }
