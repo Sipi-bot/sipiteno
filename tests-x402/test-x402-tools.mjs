@@ -2332,5 +2332,20 @@ if (LIVE) {
   ok(r.res.code === 400, "t9: digit 0 -> 400");
 }
 
+// ---------- x402-slugify ----------
+{
+  let r = await call("x402-slugify", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "slg missing text -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-slugify", { text: "Caf\u00e9 Gr\u00fcnde: Best Coffee!" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.slug === "cafe-grunde-best-coffee", "slg paid: accents folded");
+  r = await call("x402-slugify", { text: "\u041f\u0440\u0456\u0432\u0456\u0442, \u0421\u0432\u0456\u0442!" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.slug === "privit-svit", "slg: cyrillic transliterated");
+  r = await call("x402-slugify", { text: "A Very Long Title For Testing Slug Cut", max: 20 }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.slug === "a-very-long-title", "slg: max cut at word boundary");
+  r = await call("x402-slugify", { text: "Ok", max: 501 }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 400, "slg: max out of range -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

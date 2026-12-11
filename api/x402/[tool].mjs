@@ -186,6 +186,7 @@ import { morseCodeTool } from "../_lib/x402tools/x402-morse-code.mjs";
 import { swiftBicTool } from "../_lib/x402tools/x402-swift-bic.mjs";
 import { natoAlphabetTool } from "../_lib/x402tools/x402-nato-alphabet.mjs";
 import { t9Tool } from "../_lib/x402tools/x402-t9.mjs";
+import { slugifyTool } from "../_lib/x402tools/x402-slugify.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -375,6 +376,7 @@ export const TOOLS = {
   "x402-swift-bic": swiftBicTool,
   "x402-nato-alphabet": natoAlphabetTool,
   "x402-t9": t9Tool,
+  "x402-slugify": slugifyTool,
 };
 
 export default async function handler(req, res, deps = {}) {

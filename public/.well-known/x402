@@ -2839,6 +2839,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-slugify",
+      "method": "GET",
+      "description": "Turn any title or heading into a clean URL slug, offline. CMS entries, blog posts, file names and product pages need URL-safe slugs. Send text= to get the slug: Cyrillic transliterated and accents folded to ASCII, lowercase, spaces to hyphens, punctuation dropped, duplicate hyphens collapsed. Optional max= to cut at a word boundary. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-slugify-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
