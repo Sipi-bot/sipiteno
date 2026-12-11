@@ -20,6 +20,12 @@ const jsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "Item
       description: ((res.metadata || {}).description || "").slice(0, 150),
       applicationCategory: "API", offers: { "@type": "Offer", price: "0.002", priceCurrency: "USDC" } };
   }) });
+const faqJsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
+  { "@type": "Question", name: "What is x402 and how do agents pay per call?", acceptedAnswer: { "@type": "Answer", text: "x402 is the HTTP 402 payment protocol on Base. An agent calls an endpoint, receives a 402 challenge with the $0.002 USDC price, pays from its x402 wallet in the retry header, and gets the JSON result. No signup, no API keys, no subscriptions." } },
+  { "@type": "Question", name: "Is there a free way to try each API before paying?", acceptedAnswer: { "@type": "Answer", text: "Yes. Every tool has a /api/x402/<tool>-preview endpoint that returns real output labeled preview:true with no charge. Click any tool below to try it free in the browser." } },
+  { "@type": "Question", name: "What can AI agents use these pay-per-use APIs for?", acceptedAnswer: { "@type": "Answer", text: "Cost economics (serverless vs warm, retries, cold starts), safety checks (prompt injection, disposable domains, OFAC), crypto data (prices, gas, yields, ENS), text extraction, and agent infra utilities like UUIDs, QR codes and secure random draws." } },
+  { "@type": "Question", name: "How do agents discover all 295 tools programmatically?", acceptedAnswer: { "@type": "Answer", text: "GET https://sipiteno.com/.well-known/x402 for the machine-readable registry with descriptions and input schemas, or openapi.json for OpenAPI 3. Both are free to fetch." } },
+] });
 const page = `<!doctype html>
 <html lang="en">
 <head>
@@ -32,7 +38,8 @@ const page = `<!doctype html>
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://sipiteno.com/x402-catalog">
 ${style}
-<script type="application/ld+json">${jsonld}</script></head>
+<script type="application/ld+json">${jsonld}</script>
+<script type="application/ld+json">${faqJsonld}</script></head>
 <body>
 <h1>X402 Tool Catalog</h1>
 <p class="sub">${n} pay-per-use tools for AI agents &middot; <span class="badge">$0.002 USDC per call</span> &middot; Base network &middot; no signup &middot; x402 protocol</p>
@@ -41,7 +48,14 @@ ${style}
 ${links}
 </div>
 <p>Full machine-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; MCP endpoint at <code>/api/mcp-x402</code>.</p>
-<footer><p>Sipiteno &middot; updated 2026-12-11 &middot; <a href="/">sipiteno.com</a></p></footer>
+<h2>Frequently asked questions</h2>
+<h3>What is x402 and how do agents pay per call?</h3>
+<p>x402 is the HTTP 402 payment protocol on Base. An agent calls an endpoint, receives a 402 challenge with the $0.002 USDC price, pays from its x402 wallet in the retry header, and gets the JSON result. No signup, no API keys, no subscriptions.</p>
+<h3>Is there a free way to try each API before paying?</h3>
+<p>Yes. Every tool has a <code>/api/x402/&lt;tool&gt;-preview</code> endpoint that returns real output labeled preview:true with no charge.</p>
+<h3>What can AI agents use these pay-per-use APIs for?</h3>
+<p>Cost economics (serverless vs warm, retries, cold starts), safety checks (prompt injection, disposable domains, OFAC), crypto data (prices, gas, yields, ENS), text extraction, and agent infra utilities like UUIDs, QR codes and secure random draws.</p>
+<footer><p>Sipiteno &middot; updated 2026-12-12 &middot; <a href="/">sipiteno.com</a></p></footer>
 </body>
 </html>
 `;

@@ -21827,6 +21827,116 @@
      "waits_per_month": "such waits per month, whole number"
     }
    }
+  },
+  "/api/x402/x402-secure-random": {
+   "get": {
+    "operationId": "api_x402_uuid_gen",
+    "summary": "Sipiteno x402 Secure Random",
+    "description": "Cryptographic random values, offline. Agents need draws for jitter, backoff, sampling, test fixtures, keys and dice. Send mode=int|float|hex|base64|dice (default int), count 1-100, min/max for int, bits for hex, len for base64, sides for dice. Every draw uses a crypto strong random source, never Math.random, with rejection sampling so ranges stay unbiased. $0.002 USDC on Base. Free preview at /api/x402/x402-secure-random-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    },
+    "parameters": [
+     {
+      "name": "mode",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "int|float|hex|base64|dice"
+     },
+     {
+      "name": "count",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "draws, 1-100"
+     },
+     {
+      "name": "min",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "int lower bound"
+     },
+     {
+      "name": "max",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "int upper bound"
+     },
+     {
+      "name": "bits",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "hex bits, 8-256"
+     },
+     {
+      "name": "len",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "base64 length, 8-64"
+     },
+     {
+      "name": "sides",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      },
+      "description": "dice sides, 2-100"
+     }
+    ],
+    "x-sipiteno-example-query": {
+     "count": "3"
+    },
+    "x-sipiteno-params": {
+     "count": {
+      "type": "string"
+     }
+    }
+   }
   }
  }
 }
