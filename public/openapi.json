@@ -15410,6 +15410,74 @@
           "price_out_per_M"
         ]
       }
+    },
+    "/api/x402/x402-crash-redo-cost": {
+      "get": {
+        "summary": "Crash tax: sessions without checkpoints replay their work after a crash",
+        "description": "Crash tax: a session without checkpoints that dies at 60 percent done pays for 60 percent of its work again, and repeated crashes stack the bill for the same result. Prices total redo spend across crashes, the cost of checkpointing, savings, and verdicts: crashes past half-done so checkpoint every turn, 20 to 50 percent so checkpoint at milestones, or under 20 percent so crashes are rare. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "crashed_sessions": "3",
+          "work_tokens": "40000",
+          "crash_pct": "60",
+          "checkpoint_tokens": "400",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "x-sipiteno-params": [
+          "crashed_sessions",
+          "work_tokens",
+          "crash_pct",
+          "checkpoint_tokens",
+          "price_in_per_M",
+          "price_out_per_M"
+        ]
+      }
     }
   }
 }
