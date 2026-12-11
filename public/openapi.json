@@ -10781,6 +10781,61 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-t9": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "T9 keypad text encode and digit expansion",
+        "description": "Convert text to old-phone T9 keypad digits and expand digit sequences to their letters, offline. Predictive texting puzzles, legacy SMS archives and word games use T9. Send text= to encode (hello becomes 43556), or digits= to get the letter group for each digit position (43556 becomes ghi def jkl jkl mno). Decoding digits alone is ambiguous, so expansion returns the letters, not one word. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-t9-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text"
+          },
+          {
+            "name": "digits",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Digit sequence"
+          }
+        ]
+      }
     }
   }
 }

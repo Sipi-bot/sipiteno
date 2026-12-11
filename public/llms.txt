@@ -155,3 +155,5 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Swift BIC: validate and decode SWIFT/BIC bank codes offline](https://sipiteno.com/api/x402/x402-swift-bic) - GET bic=DEUTDEFF. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-swift-bic-preview.
 
 - [NATO Alphabet: encode text to NATO phonetic, decode spelled words back](https://sipiteno.com/api/x402/x402-nato-alphabet) - GET text=SOS. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-nato-alphabet-preview.
+
+- [T9: encode text to old-phone keypad digits, expand digit sequences to letters](https://sipiteno.com/api/x402/x402-t9) - GET text=hello. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-t9-preview.
