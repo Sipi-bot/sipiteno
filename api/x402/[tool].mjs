@@ -248,6 +248,7 @@ import { webhookHealthCheckTool } from "../_lib/x402tools/x402-webhook-health-ch
 import { rateLimitBudgetTool } from "../_lib/x402tools/x402-rate-limit-budget.mjs";
 import { apiLatencyCreditTool } from "../_lib/x402tools/x402-api-latency-credit.mjs";
 import { humanVsAgentCostTool } from "../_lib/x402tools/x402-human-vs-agent-cost.mjs";
+import { freeCreditBreakevenTool } from "../_lib/x402tools/x402-free-credit-breakeven.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -501,6 +502,7 @@ export const TOOLS = {
     "x402-rate-limit-budget": rateLimitBudgetTool,
     "x402-api-latency-credit": apiLatencyCreditTool,
   "x402-human-vs-agent-cost": humanVsAgentCostTool,
+  "x402-free-credit-breakeven": freeCreditBreakevenTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
