@@ -1,0 +1,8 @@
+{
+  "updated": "2026-12-12T00:20Z",
+  "note": "Tools not yet registered on x402dash (API rate limit 5/hour). Register top 5 from this list each niche pass until empty. page-read/email-check/injection-screen/domain-trust/fx-rate attempted 00:20Z, retry them first.",
+  "dash_total": 295,
+  "dash_covered": 49,
+  "priority": ["page-read", "email-check", "injection-screen", "domain-trust", "fx-rate", "list402", "preflight", "package-guard", "csv-preflight", "invoice-usdc", "gas-cost-estimate", "net", "countries-snapshot", "ens-lookup", "ofac-evm", "grants-search", "company-enrich", "defi-yields", "crypto-price", "crypto-news", "crypto-history", "gas-fees", "funding-rates", "bridge-quote", "base-tx", "sanctions-screen", "endpoint-trust", "disposable-domains"],
+  "jaypay_submitted": ["x402-thinking-token-tax (1115)", "x402-wait-strategy-cost (1116)", "x402-cold-start-cost (1117)", "x402-secure-random (1118)"]
+}
