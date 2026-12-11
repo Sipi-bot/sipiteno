@@ -12542,6 +12542,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-invoice-check": {
+   "get": {
+    "operationId": "api_x402_invoice_check",
+    "summary": "Invoice Math Checker",
+    "description": "Extract labeled amounts (subtotal, tax/VAT, total) from raw invoice or receipt text and VERIFY the math offline: subtotal + tax == total within a cent, with a discrepancy report. Send text= (URL-encoded, max 60000 chars). $0.003 USDC on Base. Preview at /api/x402/x402-invoice-check-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
