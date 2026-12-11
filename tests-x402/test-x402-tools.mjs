@@ -2359,5 +2359,30 @@ if (LIVE) {
   ok(r.res.code === 400, "srt: missing offset -> 400");
 }
 
+// ---------- x402-support-reply ----------
+{
+  let r = await call("x402-support-reply", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "sup missing issue -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-support-reply", { issue: "refund", customer: "Dana", order: "1042-A" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && typeof r.res.body.subject === "string" && r.res.body.body.includes("Hi Dana"), "sup paid: refund draft");
+  r = await call("x402-support-reply", { issue: "bug", tone: "angry" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 400, "sup: bad tone -> 400");
+}
+// ---------- x402-phone-validate ----------
+{
+  let r = await call("x402-phone-validate", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "ph missing phone -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-phone-validate", { phone: "+380 67 123 4567" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.valid === true && r.res.body.country === "UA", "ph paid: E.164 valid UA");
+  r = await call("x402-phone-validate", { phone: "067 123 4567", country: "UA" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.valid === true && r.res.body.matches_expected === true, "ph: national form with country");
+  r = await call("x402-phone-validate", { phone: "+380671234567", country: "US" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.matches_expected === false, "ph: country mismatch flagged");
+  r = await call("x402-phone-validate", { phone: "12345" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.valid === false, "ph: too short -> valid false");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

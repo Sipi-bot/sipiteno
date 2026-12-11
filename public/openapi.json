@@ -10949,6 +10949,147 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-support-reply": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Customer support reply drafts",
+        "description": "Draft a complete customer support reply email from a few facts, offline. Support agents and AI assistants need consistent replies for common issue types. Send issue= refund, delay, bug, billing, shipping or account; tone= apologetic, friendly or formal (default apologetic); optional customer= name, order= ref and details= context. Returns subject and body, ready after review. Deterministic templates, no network. $0.002 USDC on Base. Preview at /api/x402/x402-support-reply-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "issue",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Issue type"
+          },
+          {
+            "name": "customer",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Name"
+          },
+          {
+            "name": "order",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Ref"
+          },
+          {
+            "name": "details",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Context"
+          },
+          {
+            "name": "tone",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Tone"
+          }
+        ]
+      }
+    },
+    "/api/x402/x402-phone-validate": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "E.164 phone validation with country",
+        "description": "Check a phone number against E.164 rules and identify the country from its calling code, all offline. Outreach lists, signup forms and CRM imports need bad numbers caught before sending. Send phone= in any format, with or without +. Optional country= an ISO code like UA or US to add the number or fill it in when missing, and check it matches. Returns valid, E.164 form, country, digit count. No carrier lookup. $0.002 USDC on Base. Preview at /api/x402/x402-phone-validate-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "phone",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Number"
+          },
+          {
+            "name": "country",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ISO code"
+          }
+        ]
+      }
     }
   }
 }

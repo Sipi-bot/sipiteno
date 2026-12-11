@@ -161,3 +161,7 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Slugify: clean URL slugs from any title, Cyrillic transliteration, word-boundary max](https://sipiteno.com/api/x402/x402-slugify) - GET text=My+Title. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-slugify-preview.
 
 - [SRT Shift: desync fix - shift SRT subtitle timestamps by seconds](https://sipiteno.com/api/x402/x402-srt-shift) - GET srt=...&offset=1.5. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-srt-shift-preview.
+
+- [Support Reply: draft a customer support reply email from issue, tone and facts](https://sipiteno.com/api/x402/x402-support-reply) - GET issue=refund. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-support-reply-preview.
+
+- [Phone Validate: E.164 checks with country from calling code](https://sipiteno.com/api/x402/x402-phone-validate) - GET phone=%2B380671234567. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-phone-validate-preview.

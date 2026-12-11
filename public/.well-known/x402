@@ -2867,6 +2867,34 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-support-reply",
+      "method": "GET",
+      "description": "Draft a complete customer support reply email from a few facts, offline. Support agents and AI assistants need consistent replies for common issue types. Send issue= refund, delay, bug, billing, shipping or account; tone= apologetic, friendly or formal (default apologetic); optional customer= name, order= ref and details= context. Returns subject and body, ready after review. Deterministic templates, no network. $0.002 USDC on Base. Preview at /api/x402/x402-support-reply-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-phone-validate",
+      "method": "GET",
+      "description": "Check a phone number against E.164 rules and identify the country from its calling code, all offline. Outreach lists, signup forms and CRM imports need bad numbers caught before sending. Send phone= in any format, with or without +. Optional country= an ISO code like UA or US to add the number or fill it in when missing, and check it matches. Returns valid, E.164 form, country, digit count. No carrier lookup. $0.002 USDC on Base. Preview at /api/x402/x402-phone-validate-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
