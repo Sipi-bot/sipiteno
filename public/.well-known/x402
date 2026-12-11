@@ -3267,6 +3267,14 @@
     "GET"
    ],
    "category": "Accounting"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-receipt-check",
+   "description": "Verify receipt line items against the receipt total, offline: parses item amounts, subtotal, tax and total from raw receipt text, sums items, reports whether the math closes within tolerance. Send text= (URL-encoded, max 60000 chars). $0.003 USDC on Base. Preview at /api/x402/x402-receipt-check-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Accounting"
   }
  ]
 }
