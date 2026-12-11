@@ -14062,6 +14062,49 @@
           }
         }
       }
+    },
+    "/api/x402/x402-exit-valuation": {
+      "get": {
+        "summary": "What your MRR business is actually worth to a buyer",
+        "description": "Monthly profit, the multiple your churn earns (1x to 4x), a fair asking price with range, and what to fix before selling. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "mrr_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly recurring revenue, USD"
+          },
+          {
+            "name": "profit_margin_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "profit margin, percent"
+          },
+          {
+            "name": "monthly_churn_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly churn, percent"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "valuation result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
