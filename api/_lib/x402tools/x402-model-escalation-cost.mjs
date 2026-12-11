@@ -21,8 +21,7 @@ export const modelEscalationTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Model Escalation Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Model escalation tax: routing all 5000 calls to the flagship at $15/1M when a mid-tier at $0.60/1M handles 70 percent of them bills $300 a month where $98 does the job. Prices the all-flagship month, the routed month, savings, and verdicts: savings past 50 percent so default to the cheap model and escalate on demand, 25 to 50 so escalate only flagged hard tasks, or under 25 percent so the flagship everywhere is worth its simplicity. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tokens_per_call=, flagship_price_per_M=, cheap_price_per_M=, cheap_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-model-escalation-cost-preview.",
+  description: "Model escalation tax: routing all 5000 calls to the flagship at $15/1M when a mid-tier at $0.60/1M handles 70 percent of them bills $300 a month where $98 does the job. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tokens_per_call=, flagship_price_per_M=, cheap_price_per_M=, cheap_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-model-escalation-cost-preview.",
   params: {
     calls_per_month: { description: "model calls per month, whole number" },
     tokens_per_call: { description: "billed tokens per call, input plus output combined" },

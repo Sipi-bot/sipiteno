@@ -24,8 +24,7 @@ export const toolResponseCostTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Tool Response Cost",
   tags: ["apis", "economics", "agent-cost"],
-  description:
-    "True cost of a tool call inside an agent loop: the sticker price plus the context tax (the response rides in the context window and is re-billed on every later LLM turn). Prices sticker-only vs true cost vs a trimmed response, returns tax ratio (context tax as multiple of the sticker), savings per month and year, and verdicts: the response dies with the call, the tax is 10x or more of the sticker so trim the response or drop the tool, trim now at this reduction, or keep as is. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tool_price=, response_tokens=, turns_after=, price_in_per_M=, response_reduction_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-response-cost-preview.",
+  description: "True cost of a tool call inside an agent loop: the sticker price plus the context tax (the response rides in the context window and is re-billed on every later LLM turn). Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tool_price=, response_tokens=, turns_after=, price_in_per_M=, response_reduction_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-response-cost-preview.",
   params: {
     calls_per_month: { description: "tool calls per month, whole number, 1 or more" },
     tool_price: { description: "tool sticker price per call, USD (e.g. 0.002)" },

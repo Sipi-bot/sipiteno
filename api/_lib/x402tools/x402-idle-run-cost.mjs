@@ -21,8 +21,7 @@ export const idleRunTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Idle Run Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Empty-run tax: a scheduled agent pays its full context load on every run even when there is nothing to do, so a cron with 30 percent empty runs burns 30 percent of the bill on runs that produced nothing. Prices monthly spend, the empty-run waste, savings from event triggers, savings from doubling the interval, and verdicts: empty share over 40 percent so switch to event triggers, 10 to 40 percent so double the interval first, or under 10 percent so the schedule is tight. Offline arithmetic, JSON, no API key, free preview endpoint. Send runs_per_month=, empty_pct=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-idle-run-cost-preview.",
+  description: "Empty-run tax: a scheduled agent pays its full context load on every run even when there is nothing to do, so a cron with 30 percent empty runs burns 30 percent of the bill on runs that produced nothing. Offline arithmetic, JSON, no API key, free preview endpoint. Send runs_per_month=, empty_pct=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-idle-run-cost-preview.",
   params: {
     runs_per_month: { description: "scheduled runs of the agent per month, whole number" },
     empty_pct: { description: "share of runs that found nothing to do, percent" },

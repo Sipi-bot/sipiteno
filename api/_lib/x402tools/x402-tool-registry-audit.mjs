@@ -22,8 +22,7 @@ export const registryAuditTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Tool Registry Audit",
   tags: ["apis", "economics", "agent-cost"],
-  description:
-    "Static registry tax on agent calls: every tool schema in the registry rides in the system prompt of every call and is billed each time. Prices registry tokens per call, overhead in USD per call and per month, the share of a 200k context window the registry eats, the equivalent number of tool calls per month its cost could fund for free, a pruned scenario, and verdicts: registry is lean under 5000 tokens, prune now at this target with savings per month and year, or the prune target is too small so find duplicates and unused tools first. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, num_tools=, avg_schema_tokens=, price_in_per_M=, prune_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-registry-audit-preview.",
+  description: "Static registry tax on agent calls: every tool schema in the registry rides in the system prompt of every call and is billed each time. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, num_tools=, avg_schema_tokens=, price_in_per_M=, prune_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-registry-audit-preview.",
   params: {
     calls_per_month: { description: "agent LLM calls per month, whole number, 1 or more" },
     num_tools: { description: "tools in the agent registry, whole number, 1 or more" },

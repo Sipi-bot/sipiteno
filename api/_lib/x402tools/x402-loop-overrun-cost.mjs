@@ -20,8 +20,7 @@ export const loopOverrunTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Loop Overrun Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Runaway loop tax: an agent without a per-task call cap keeps issuing calls after the job is done, and a loop that runs 3x over budget burns 3x the bill for the same result. Prices budgeted spend, actual spend at the overrun factor, the overrun bill, and verdicts: factor over 2 so add a hard call cap, 1.2 to 2 so add a duplicate-result guard, or at or under 1.2 so the loop is disciplined. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_needed=, overrun_factor=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-loop-overrun-cost-preview.",
+  description: "Runaway loop tax: an agent without a per-task call cap keeps issuing calls after the job is done, and a loop that runs 3x over budget burns 3x the bill for the same result. 2 to 2 so add a duplicate-result guard, or at or under 1.2 so the loop is disciplined. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_needed=, overrun_factor=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-loop-overrun-cost-preview.",
   params: {
     calls_needed: { description: "calls the task actually needs, whole number" },
     overrun_factor: { description: "how many times the loop actually ran versus needed, like 1, 1.5, 3" },

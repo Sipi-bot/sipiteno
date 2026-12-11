@@ -19,8 +19,7 @@ export const verbosityTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Verbosity Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Verbosity tax: output tokens bill 3 to 4 times the input price, and an agent whose answers are 30 percent padding pays for re-explaining things the user never asked to hear again on every single turn. Prices the padded month, the same month with tight answers, savings, and verdicts: padding past 50 percent so cut the style, 20 to 50 so trim the examples, or under 20 percent so the voice is already tight. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns_per_month=, avg_tokens_out=, verbose_pct=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-verbosity-cost-preview.",
+  description: "Verbosity tax: output tokens bill 3 to 4 times the input price, and an agent whose answers are 30 percent padding pays for re-explaining things the user never asked to hear again on every single turn. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns_per_month=, avg_tokens_out=, verbose_pct=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-verbosity-cost-preview.",
   params: {
     turns_per_month: { description: "agent answer turns per month, whole number" },
     avg_tokens_out: { description: "output tokens per answer, average" },

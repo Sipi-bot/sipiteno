@@ -20,8 +20,7 @@ export const planChurnTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Plan Churn Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Replanning tax: an agent that rewrites its full plan again and again pays a full write and read bill for every rewrite, and sessions that replan on half their turns are planning, not executing. Prices total replan spend per session, the spend with a plan-once policy, savings, the replan ratio, and verdicts: ratio over 40 percent so plan once and execute, 10 to 40 percent so replan only at milestones, or under 10 percent so the replanning is fine. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns=, plan_tokens=, replans=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-plan-churn-cost-preview.",
+  description: "Replanning tax: an agent that rewrites its full plan again and again pays a full write and read bill for every rewrite, and sessions that replan on half their turns are planning, not executing. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns=, plan_tokens=, replans=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-plan-churn-cost-preview.",
   params: {
     turns: { description: "turns in the session, whole number, 1 or more" },
     plan_tokens: { description: "tokens of the plan document, one rewrite is about one plan read plus one plan write" },

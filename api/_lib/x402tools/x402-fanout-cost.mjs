@@ -20,8 +20,7 @@ export const fanoutCostTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Agent Fanout Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Parallel agent fanout tax: when an agent spawns N subagents, each carries the same context, so input is billed N times per step while sequential work reads each result once. Prices fanout vs sequential per step, the duplication premium percent, and verdicts: premium over 50 percent so batch the tasks into one prompt, 0 to 50 percent so parallelism is acceptable, or negative so fanout is cheaper and keep it. Offline arithmetic, JSON, no API key, free preview endpoint. Send subagents=, context_tokens=, output_tokens_per_sub=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-fanout-cost-preview.",
+  description: "Parallel agent fanout tax: when an agent spawns N subagents, each carries the same context, so input is billed N times per step while sequential work reads each result once. Offline arithmetic, JSON, no API key, free preview endpoint. Send subagents=, context_tokens=, output_tokens_per_sub=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-fanout-cost-preview.",
   params: {
     subagents: { description: "parallel subagents per fanout step, whole number, 2 or more" },
     context_tokens: { description: "shared context tokens each subagent receives" },

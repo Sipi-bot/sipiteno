@@ -22,8 +22,7 @@ export const feeErosionTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Fee Erosion",
   tags: ["apis", "economics", "pricing"],
-  description:
-    "What settlement fees take from your x402 revenue: fee share of each settlement, net revenue per call after gas and facilitator cut, monthly and annual net, the minimum sale price that keeps fees under 10 percent, and the calls-per-settlement batch size that gets you there at your current price. Verdicts: facilitator fee alone at 10 percent or more can never hit the target, fees eating 25 percent or more means raise price or batch calls, fees under 10 percent means mechanics are fine and volume is the lever. Offline arithmetic, JSON, no API key, free preview endpoint. Send sale_price_usd=, calls_per_month=, gas_usd_per_settlement=, facilitator_fee_pct=, calls_per_settlement=. $0.002 USDC on Base. Preview at /api/x402/x402-fee-erosion-preview.",
+  description: "What settlement fees take from your x402 revenue: fee share of each settlement, net revenue per call after gas and facilitator cut, monthly and annual net, the minimum sale price keeping fees under 10 percent, and the batch size that gets you there. Verdicts: facilitator fee at 10 percent or more can never hit the target, fees at 25 percent or more mean raise price or batch calls, fees under 10 percent mean volume is the lever. $0.002 USDC on Base. Preview at /api/x402/x402-fee-erosion-preview.",
   params: {
     sale_price_usd: { description: "what a customer pays per call, USD" },
     calls_per_month: { description: "calls per month, whole number, 1 or more" },

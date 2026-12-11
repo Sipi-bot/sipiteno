@@ -18,8 +18,7 @@ export const revenueChurnTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Revenue Churn",
   tags: ["saas", "retention", "revenue"],
-  description:
-    "Gross vs net revenue churn from real MRR numbers: gross churn rate (cancellations plus downgrades over starting MRR), net revenue retention (what remains after expansion revenue), net churn rate, a quick ratio (expansion divided by churned: 4+ excellent, 2-4 healthy, under 1 shrinking), and the projected MRR 12 months out if the same rates keep repeating, plus a direct verdict: net negative churn means customers grow revenue with no new sales, under 90 percent retention means the bucket leaks faster than you pour. Works for any period length. Offline arithmetic. Send starting_mrr_usd=, lost_mrr_usd=, expansion_mrr_usd=, period_months=. $0.002 USDC on Base. Preview at /api/x402/x402-revenue-churn-preview.",
+  description: "Gross vs net revenue churn from real MRR numbers: gross churn rate, net revenue retention, net churn rate, quick ratio verdict (4+ excellent, 2-4 healthy, under 1 shrinking), projected MRR 12 months out, and a verdict: net negative churn means customers grow revenue with no new sales, under 90 percent retention means the bucket leaks faster than you pour. Works for any period length. $0.002 USDC on Base. Preview at /api/x402/x402-revenue-churn-preview.",
   params: {
     starting_mrr_usd: { description: "MRR at the start of the period, USD, positive number" },
     lost_mrr_usd: { description: "MRR lost to cancellations and downgrades in the period, USD, 0 or more" },

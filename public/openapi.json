@@ -18883,8 +18883,8 @@
   },
   "/api/x402/x402-nrr": {
    "get": {
-    "summary": "Does your customer base grow itself? Net revenue retention is churn minus u...",
-    "description": "Does your customer base grow itself? Net revenue retention is churn minus upgrades in one number: above 100% means existing customers pay more every month even with zero new sales. From MRR, monthly churn and monthly expansion it returns the NRR percentage, MRR after 12 months with no new customers, and a verdict on whether the base compounds or needs constant refilling. Offline arithmetic. Send customers_count=, price_usd_monthly=, monthly_churn_pct=, monthly_expansion_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-nrr-preview.",
+    "summary": "Does your customer base grow itself? Net revenue retention is churn minus upgrad",
+    "description": "Does your customer base grow itself? Net revenue retention is churn minus upgrades in one number: above 100% means existing customers pay more every month even with zero new sales. From MRR, monthly churn and monthly expansion it returns the NRR percentage, MRR after 12 months with no new customers, and a verdict on whether the base compounds or needs constant refilling. Offline arithmetic. $0.002 USDC on Base. Preview at /api/x402/x402-nrr-preview.",
     "parameters": [
      {
       "name": "customers_count",
@@ -19217,8 +19217,8 @@
   },
   "/api/x402/x402-price-elasticity": {
    "get": {
-    "summary": "Price elasticity of demand from a real A/B or price change: arc elasticity...",
-    "description": "Price elasticity of demand from a real A/B or price change: arc elasticity = percent change in units divided by percent change in price, plus a verdict (elastic, inelastic, or unit elastic), the revenue delta between the two price points, and a Hormozi-style action: inelastic plus a raise means keep raising, inelastic plus a cut means raise back, elastic plus a cut worked, elastic plus a raise means roll back. Also shows the unit count needed at the new price to match old revenue. Offline arithmetic. Send baseline_price_usd=, baseline_units_sold=, new_price_usd=, new_units_sold=. $0.002 USDC on Base. Preview at /api/x402/x402-price-elasticity-preview.",
+    "summary": "Price elasticity of demand from a real A/B or price change: arc elasticity = uni",
+    "description": "Price elasticity of demand from a real A/B or price change: arc elasticity = units change pct over price change pct, verdict elastic, inelastic, or unit elastic, revenue delta between the two price points, and the action: inelastic plus a raise so keep raising, inelastic plus a cut so raise back, elastic plus a cut worked, elastic plus a raise so roll back. Also the unit count at the new price to match old revenue. $0.002 USDC on Base. Preview at /api/x402/x402-price-elasticity-preview.",
     "parameters": [
      {
       "name": "baseline_price_usd",
@@ -19289,8 +19289,8 @@
   },
   "/api/x402/x402-nps": {
    "get": {
-    "summary": "Net promoter score from raw survey counts: promoters minus detractors as a...",
-    "description": "Net promoter score from raw survey counts: promoters minus detractors as a percent of all answers, from -100 to +100, with the promoter, passive, and detractor mix, a verdict band (70+ world-class, 50-69 excellent, 30-49 good, 0-29 needs work, under 0 churn is winning), the exact number of detractors you would need to move to passives or promoters to reach the next band up, and what to do at this score. Works with any survey size. Offline arithmetic. Send promoters=, passives=, detractors=. $0.002 USDC on Base. Preview at /api/x402/x402-nps-preview.",
+    "summary": "Net promoter score from raw survey counts: promoters minus detractors as a perce",
+    "description": "Net promoter score from raw survey counts: promoters minus detractors as a percent of all answers, from -100 to +100, with the promoter, passive, and detractor mix, a verdict band (70+ world-class, 50-69 excellent, 30-49 good, 0-29 needs work, under 0 churn is winning), the exact number of detractors you would need to move to passives or promoters to reach the next band up, and what to do at this score. Works with any survey size. $0.002 USDC on Base. Preview at /api/x402/x402-nps-preview.",
     "parameters": [
      {
       "name": "promoters",
@@ -19348,8 +19348,8 @@
   },
   "/api/x402/x402-revenue-churn": {
    "get": {
-    "summary": "Gross vs net revenue churn from real MRR numbers: gross churn rate (cancell...",
-    "description": "Gross vs net revenue churn from real MRR numbers: gross churn rate (cancellations plus downgrades over starting MRR), net revenue retention (what remains after expansion revenue), net churn rate, a quick ratio (expansion divided by churned: 4+ excellent, 2-4 healthy, under 1 shrinking), and the projected MRR 12 months out if the same rates keep repeating, plus a direct verdict: net negative churn means customers grow revenue with no new sales, under 90 percent retention means the bucket leaks faster than you pour. Works for any period length. Offline arithmetic. Send starting_mrr_usd=, lost_mrr_usd=, expansion_mrr_usd=, period_months=. $0.002 USDC on Base. Preview at /api/x402/x402-revenue-churn-preview.",
+    "summary": "Gross vs net revenue churn from real MRR numbers: gross churn rate, net revenue ",
+    "description": "Gross vs net revenue churn from real MRR numbers: gross churn rate, net revenue retention, net churn rate, quick ratio verdict (4+ excellent, 2-4 healthy, under 1 shrinking), projected MRR 12 months out, and a verdict: net negative churn means customers grow revenue with no new sales, under 90 percent retention means the bucket leaks faster than you pour. Works for any period length. $0.002 USDC on Base. Preview at /api/x402/x402-revenue-churn-preview.",
     "parameters": [
      {
       "name": "starting_mrr_usd",
@@ -19420,8 +19420,8 @@
   },
   "/api/x402/x402-agent-task-cost": {
    "get": {
-    "summary": "Full unit economics of one AI agent task: model token cost from input and o...",
-    "description": "Full unit economics of one AI agent task: model token cost from input and output tokens at per-million prices, API and tool call cost, a retry overhead multiplier for failed and re-run attempts, and the true cost per delivered task after dividing by the success rate. Then the price you must charge per task to hold a target margin, your gross margin at that price, and a verdict: a cost per delivered task above your sell price means every task loses money, a retry rate over 30 percent means your biggest cost is failure not tokens, and thin margins mean sell multi-task bundles not single calls. Offline arithmetic, JSON, no API key, free preview endpoint. Send input_tokens=, output_tokens=, input_price_per_m=, output_price_per_m=, api_calls=, api_price_per_call=, success_rate_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-agent-task-cost-preview.",
+    "summary": "Unit economics of one AI agent task: token cost at per-million prices, API call ",
+    "description": "Unit economics of one AI agent task: token cost at per-million prices, API call cost, a retry multiplier, and true cost per delivered task after the success rate, then the price per task to hold a target margin. Verdicts: cost per delivered task above your sell price means every task loses money, retry rate over 30 percent means failure not tokens costs most, thin margins mean sell multi-task bundles. $0.002 USDC on Base. Preview at /api/x402/x402-agent-task-cost-preview.",
     "parameters": [
      {
       "name": "input_tokens",
@@ -19544,8 +19544,8 @@
   },
   "/api/x402/x402-api-margin": {
    "get": {
-    "summary": "Margin economics of a paid API endpoint: gross profit per call (price minus...",
-    "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+    "summary": "Margin economics of a paid API endpoint: gross profit per call, margin percent, ",
+    "description": "Margin economics of a paid API endpoint: gross profit per call, margin percent, monthly gross profit, monthly net after fixed costs, break-even calls per month, annual net projection. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
     "parameters": [
      {
       "name": "price_per_call_usd",
@@ -19616,8 +19616,8 @@
   },
   "/api/x402/x402-fee-erosion": {
    "get": {
-    "summary": "What settlement fees take from your x402 revenue: fee share of each settlem...",
-    "description": "What settlement fees take from your x402 revenue: fee share of each settlement, net revenue per call after gas and facilitator cut, monthly and annual net, the minimum sale price that keeps fees under 10 percent, and the calls-per-settlement batch size that gets you there at your current price. Verdicts: facilitator fee alone at 10 percent or more can never hit the target, fees eating 25 percent or more means raise price or batch calls, fees under 10 percent means mechanics are fine and volume is the lever. Offline arithmetic, JSON, no API key, free preview endpoint. Send sale_price_usd=, calls_per_month=, gas_usd_per_settlement=, facilitator_fee_pct=, calls_per_settlement=. $0.002 USDC on Base. Preview at /api/x402/x402-fee-erosion-preview.",
+    "summary": "What settlement fees take from your x402 revenue: fee share of each settlement, ",
+    "description": "What settlement fees take from your x402 revenue: fee share of each settlement, net revenue per call after gas and facilitator cut, monthly and annual net, the minimum sale price keeping fees under 10 percent, and the batch size that gets you there. Verdicts: facilitator fee at 10 percent or more can never hit the target, fees at 25 percent or more mean raise price or batch calls, fees under 10 percent mean volume is the lever. $0.002 USDC on Base. Preview at /api/x402/x402-fee-erosion-preview.",
     "parameters": [
      {
       "name": "sale_price_usd",
@@ -19701,8 +19701,8 @@
   },
   "/api/x402/x402-model-mix": {
    "get": {
-    "summary": "LLM routing economics: price your all-premium agent setup against a routed...",
-    "description": "LLM routing economics: price your all-premium agent setup against a routed setup that sends the routeable share of tasks to a cheap model, capped by a quality risk allowance, and get savings per month and year with a verdict. Verdicts: mix too premium-heavy to route, savings under 15 percent not worth the routing complexity, route now at this cap. Offline arithmetic, JSON, no API key, free preview endpoint. Send tasks_per_month=, share_easy_pct=, premium_in_per_M=, premium_out_per_M=, cheap_in_per_M=, cheap_out_per_M=, avg_tokens_in=, avg_tokens_out=, quality_risk_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-model-mix-preview.",
+    "summary": "LLM routing economics: price your all-premium agent setup against a routed setup",
+    "description": "LLM routing economics: price your all-premium agent setup against a routed setup that sends the routeable share of tasks to a cheap model, capped by a quality risk allowance, and get savings per month and year with a verdict. Verdicts: mix too premium-heavy to route, savings under 15 percent not worth the routing complexity, route now at this cap. Offline arithmetic, JSON, no API key, free preview endpoint. $0.002 USDC on Base. Preview at /api/x402/x402-model-mix-preview.",
     "parameters": [
      {
       "name": "tasks_per_month",
@@ -19838,8 +19838,8 @@
   },
   "/api/x402/x402-prompt-cache-economics": {
    "get": {
-    "summary": "Prompt cache economics: price your agent calls without caching against the...",
-    "description": "Prompt cache economics: price your agent calls without caching against the cached setup (cache-hit share of input tokens billed at the provider cache-read discount) and get cost both ways per month, savings monthly and annual, savings percent, cacheable token budget per call, and verdicts: no repeatable prefix worth caching, savings under 10 percent not worth the plumbing, or turn caching on now with the exact token budget to mark cacheable. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, avg_tokens_in=, avg_tokens_out=, price_in_per_M=, price_out_per_M=, cache_read_pct=, cache_hit_share_pct=, cache_write_markup_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-prompt-cache-economics-preview.",
+    "summary": "Prompt cache economics: price your agent calls without caching against the cache",
+    "description": "Prompt cache economics: price your agent calls without caching against the cached setup (cache-hit share of input tokens billed at the provider cache-read discount) and get cost both ways per month, savings monthly and annual, and verdicts: no repeatable prefix worth caching, savings under 10 percent not worth the plumbing, or turn caching on now with the exact cacheable token budget per call. $0.002 USDC on Base. Preview at /api/x402/x402-prompt-cache-economics-preview.",
     "parameters": [
      {
       "name": "calls_per_month",
@@ -19962,8 +19962,8 @@
   },
   "/api/x402/x402-tool-response-cost": {
    "get": {
-    "summary": "True cost of a tool call inside an agent loop: the sticker price plus the c...",
-    "description": "True cost of a tool call inside an agent loop: the sticker price plus the context tax (the response rides in the context window and is re-billed on every later LLM turn). Prices sticker-only vs true cost vs a trimmed response, returns tax ratio (context tax as multiple of the sticker), savings per month and year, and verdicts: the response dies with the call, the tax is 10x or more of the sticker so trim the response or drop the tool, trim now at this reduction, or keep as is. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tool_price=, response_tokens=, turns_after=, price_in_per_M=, response_reduction_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-response-cost-preview.",
+    "summary": "True cost of a tool call inside an agent loop: the sticker price plus the contex",
+    "description": "True cost of a tool call inside an agent loop: the sticker price plus the context tax (the response rides in the context window and is re-billed on every later LLM turn). Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tool_price=, response_tokens=, turns_after=, price_in_per_M=, response_reduction_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-response-cost-preview.",
     "parameters": [
      {
       "name": "calls_per_month",
@@ -20060,8 +20060,8 @@
   },
   "/api/x402/x402-tool-registry-audit": {
    "get": {
-    "summary": "Static registry tax on agent calls: every tool schema in the registry rides...",
-    "description": "Static registry tax on agent calls: every tool schema in the registry rides in the system prompt of every call and is billed each time. Prices registry tokens per call, overhead in USD per call and per month, the share of a 200k context window the registry eats, the equivalent number of tool calls per month its cost could fund for free, a pruned scenario, and verdicts: registry is lean under 5000 tokens, prune now at this target with savings per month and year, or the prune target is too small so find duplicates and unused tools first. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, num_tools=, avg_schema_tokens=, price_in_per_M=, prune_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-registry-audit-preview.",
+    "summary": "Static registry tax on agent calls: every tool schema in the registry rides in t",
+    "description": "Static registry tax on agent calls: every tool schema in the registry rides in the system prompt of every call and is billed each time. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, num_tools=, avg_schema_tokens=, price_in_per_M=, prune_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-registry-audit-preview.",
     "parameters": [
      {
       "name": "calls_per_month",
@@ -20145,8 +20145,8 @@
   },
   "/api/x402/x402-agent-retry-cost": {
    "get": {
-    "summary": "Retry waste in agent loops: every failed tool call that gets retried burns...",
-    "description": "Retry waste in agent loops: every failed tool call that gets retried burns a full input and output bill for nothing. Prices wasted spend per month at your failure rate and retry count, the effective cost per successful call, a one-retry policy scenario, and verdicts: failures are noise so keep the policy, 2 to 8 percent so fix the retry policy and save, or 8 percent plus so fix the root cause because retries are a band-aid. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=, failure_rate_pct=, retries_per_failure=. $0.002 USDC on Base. Preview at /api/x402/x402-agent-retry-cost-preview.",
+    "summary": "Retry waste in agent loops: every failed tool call that gets retried burns a ful",
+    "description": "Retry waste in agent loops: every failed tool call that gets retried burns a full input and output bill for nothing. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=, failure_rate_pct=, retries_per_failure=. $0.002 USDC on Base. Preview at /api/x402/x402-agent-retry-cost-preview.",
     "parameters": [
      {
       "name": "calls_per_month",
@@ -20256,8 +20256,8 @@
   },
   "/api/x402/x402-fanout-cost": {
    "get": {
-    "summary": "Parallel agent fanout tax: when an agent spawns N subagents, each carries t...",
-    "description": "Parallel agent fanout tax: when an agent spawns N subagents, each carries the same context, so input is billed N times per step while sequential work reads each result once. Prices fanout vs sequential per step, the duplication premium percent, and verdicts: premium over 50 percent so batch the tasks into one prompt, 0 to 50 percent so parallelism is acceptable, or negative so fanout is cheaper and keep it. Offline arithmetic, JSON, no API key, free preview endpoint. Send subagents=, context_tokens=, output_tokens_per_sub=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-fanout-cost-preview.",
+    "summary": "Parallel agent fanout tax: when an agent spawns N subagents, each carries the sa",
+    "description": "Parallel agent fanout tax: when an agent spawns N subagents, each carries the same context, so input is billed N times per step while sequential work reads each result once. Offline arithmetic, JSON, no API key, free preview endpoint. Send subagents=, context_tokens=, output_tokens_per_sub=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-fanout-cost-preview.",
     "parameters": [
      {
       "name": "subagents",
@@ -20341,8 +20341,8 @@
   },
   "/api/x402/x402-session-growth-cost": {
    "get": {
-    "summary": "Session history tax: in a long agent session every turn re-reads all prior...",
-    "description": "Session history tax: in a long agent session every turn re-reads all prior turns, so the bill grows with the square of session length while output stays linear. Prices total session cost, average cost per turn, the share that is pure history re-read, the same session with a compact cap, and verdicts: history share over 80 percent so compact or summarize, 40 to 80 percent so watch it, or under 40 percent so the session is lean. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns=, new_tokens_per_turn=, output_tokens_per_turn=, price_in_per_M=, price_out_per_M=, compact_cap_tokens= (optional, default 6000). $0.002 USDC on Base. Preview at /api/x402/x402-session-growth-cost-preview.",
+    "summary": "Session history tax: in a long agent session every turn re-reads all prior turns",
+    "description": "Session history tax: in a long agent session every turn re-reads all prior turns, so the bill grows with the square of session length while output stays linear. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns=, new_tokens_per_turn=, output_tokens_per_turn=, price_in_per_M=, price_out_per_M=, compact_cap_tokens= (optional, default 6000). $0.002 USDC on Base. Preview at /api/x402/x402-session-growth-cost-preview.",
     "parameters": [
      {
       "name": "turns",
@@ -20438,8 +20438,8 @@
   },
   "/api/x402/x402-duplicate-work-tax": {
    "get": {
-    "summary": "Coordination tax: when several agents work without shared memory, some do t...",
-    "description": "Coordination tax: when several agents work without shared memory, some do the same job twice, and every duplicate burns a full call bill for a result that already existed. Prices duplicated spend per month, clean spend, the waste share, and verdicts: overlap over 20 percent so give the agents a shared task board or memory, 5 to 20 percent so assign one owner per task type, or under 5 percent so coordination is fine. Offline arithmetic, JSON, no API key, free preview endpoint. Send agent_count=, calls_per_agent=, overlap_pct=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-duplicate-work-tax-preview.",
+    "summary": "Coordination tax: when several agents work without shared memory, some do the sa",
+    "description": "Coordination tax: when several agents work without shared memory, some do the same job twice, and every duplicate burns a full call bill for a result that already existed. Offline arithmetic, JSON, no API key, free preview endpoint. Send agent_count=, calls_per_agent=, overlap_pct=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-duplicate-work-tax-preview.",
     "parameters": [
      {
       "name": "agent_count",
@@ -20549,8 +20549,8 @@
   },
   "/api/x402/x402-plan-churn-cost": {
    "get": {
-    "summary": "Replanning tax: an agent that rewrites its full plan again and again pays a...",
-    "description": "Replanning tax: an agent that rewrites its full plan again and again pays a full write and read bill for every rewrite, and sessions that replan on half their turns are planning, not executing. Prices total replan spend per session, the spend with a plan-once policy, savings, the replan ratio, and verdicts: ratio over 40 percent so plan once and execute, 10 to 40 percent so replan only at milestones, or under 10 percent so the replanning is fine. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns=, plan_tokens=, replans=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-plan-churn-cost-preview.",
+    "summary": "Replanning tax: an agent that rewrites its full plan again and again pays a full",
+    "description": "Replanning tax: an agent that rewrites its full plan again and again pays a full write and read bill for every rewrite, and sessions that replan on half their turns are planning, not executing. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns=, plan_tokens=, replans=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-plan-churn-cost-preview.",
     "parameters": [
      {
       "name": "turns",
@@ -20634,8 +20634,8 @@
   },
   "/api/x402/x402-loop-overrun-cost": {
    "get": {
-    "summary": "Runaway loop tax: an agent without a per-task call cap keeps issuing calls...",
-    "description": "Runaway loop tax: an agent without a per-task call cap keeps issuing calls after the job is done, and a loop that runs 3x over budget burns 3x the bill for the same result. Prices budgeted spend, actual spend at the overrun factor, the overrun bill, and verdicts: factor over 2 so add a hard call cap, 1.2 to 2 so add a duplicate-result guard, or at or under 1.2 so the loop is disciplined. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_needed=, overrun_factor=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-loop-overrun-cost-preview.",
+    "summary": "Runaway loop tax: an agent without a per-task call cap keeps issuing calls after",
+    "description": "Runaway loop tax: an agent without a per-task call cap keeps issuing calls after the job is done, and a loop that runs 3x over budget burns 3x the bill for the same result. 2 to 2 so add a duplicate-result guard, or at or under 1.2 so the loop is disciplined. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_needed=, overrun_factor=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-loop-overrun-cost-preview.",
     "parameters": [
      {
       "name": "calls_needed",
@@ -20732,8 +20732,8 @@
   },
   "/api/x402/x402-idle-run-cost": {
    "get": {
-    "summary": "Empty-run tax: a scheduled agent pays its full context load on every run ev...",
-    "description": "Empty-run tax: a scheduled agent pays its full context load on every run even when there is nothing to do, so a cron with 30 percent empty runs burns 30 percent of the bill on runs that produced nothing. Prices monthly spend, the empty-run waste, savings from event triggers, savings from doubling the interval, and verdicts: empty share over 40 percent so switch to event triggers, 10 to 40 percent so double the interval first, or under 10 percent so the schedule is tight. Offline arithmetic, JSON, no API key, free preview endpoint. Send runs_per_month=, empty_pct=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-idle-run-cost-preview.",
+    "summary": "Empty-run tax: a scheduled agent pays its full context load on every run even wh",
+    "description": "Empty-run tax: a scheduled agent pays its full context load on every run even when there is nothing to do, so a cron with 30 percent empty runs burns 30 percent of the bill on runs that produced nothing. Offline arithmetic, JSON, no API key, free preview endpoint. Send runs_per_month=, empty_pct=, tokens_in=, tokens_out=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-idle-run-cost-preview.",
     "parameters": [
      {
       "name": "runs_per_month",
@@ -20830,8 +20830,8 @@
   },
   "/api/x402/x402-handoff-cost": {
    "get": {
-    "summary": "Handoff tax: passing a task to another agent re-reads the brief and all wor...",
-    "description": "Handoff tax: passing a task to another agent re-reads the brief and all work done so far, and a chain of agents re-bills the whole file at every hop. Prices full-history handoffs, the same chain with checkpoint summaries, savings, and verdicts: chain longer than 3 handoffs so cut the chain, 2 to 3 so checkpoint each handoff, or at most 1 so the chain is short. Offline arithmetic, JSON, no API key, free preview endpoint. Send handoffs=, brief_tokens=, work_tokens=, summary_tokens=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-handoff-cost-preview.",
+    "summary": "Handoff tax: passing a task to another agent re-reads the brief and all work don",
+    "description": "Handoff tax: passing a task to another agent re-reads the brief and all work done so far, and a chain of agents re-bills the whole file at every hop. Prices full-history handoffs, the same chain with checkpoint summaries, savings, and verdicts: chain longer than 3 handoffs so cut the chain, 2 to 3 so checkpoint each handoff, or at most 1 so the chain is short. Offline arithmetic, JSON, no API key, free preview endpoint. $0.002 USDC on Base. Preview at /api/x402/x402-handoff-cost-preview.",
     "parameters": [
      {
       "name": "handoffs",
@@ -20928,8 +20928,8 @@
   },
   "/api/x402/x402-crash-redo-cost": {
    "get": {
-    "summary": "Crash tax: a session without checkpoints that dies at 60 percent done pays...",
-    "description": "Crash tax: a session without checkpoints that dies at 60 percent done pays for 60 percent of its work again, and repeated crashes stack the bill for the same result. Prices total redo spend across crashes, the cost of checkpointing, savings, and verdicts: crashes past half-done so checkpoint every turn, 20 to 50 percent so checkpoint at milestones, or under 20 percent so crashes are rare. Offline arithmetic, JSON, no API key, free preview endpoint. Send crashed_sessions=, work_tokens=, crash_pct=, checkpoint_tokens=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-crash-redo-cost-preview.",
+    "summary": "Crash tax: a session without checkpoints that dies at 60 percent done pays for 6",
+    "description": "Crash tax: a session without checkpoints that dies at 60 percent done pays for 60 percent of its work again, and repeated crashes stack the bill for the same result. Offline arithmetic, JSON, no API key, free preview endpoint. Send crashed_sessions=, work_tokens=, crash_pct=, checkpoint_tokens=, price_in_per_M=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-crash-redo-cost-preview.",
     "parameters": [
      {
       "name": "crashed_sessions",
@@ -21026,8 +21026,8 @@
   },
   "/api/x402/x402-memory-bloat-cost": {
    "get": {
-    "summary": "Memory bloat tax: an agent whose persistent memory grows every session re-r...",
-    "description": "Memory bloat tax: an agent whose persistent memory grows every session re-reads a bigger file each time, so 30 sessions with 500 growth tokens read about 50 percent more than the base file by month end. Prices unbounded memory spend, the same month with a size cap, savings, and verdicts: memory past the cap so trim to a cap, over 50 percent above base so prune periodically, or within 50 percent so growth is fine. Offline arithmetic, JSON, no API key, free preview endpoint. Send sessions_per_month=, base_memory_tokens=, growth_tokens_per_session=, cap_tokens=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-memory-bloat-cost-preview.",
+    "summary": "Memory bloat tax: an agent whose persistent memory grows every session re-reads ",
+    "description": "Memory bloat tax: an agent whose persistent memory grows every session re-reads a bigger file each time, so 30 sessions with 500 growth tokens read about 50 percent more than the base file by month end. Offline arithmetic, JSON, no API key, free preview endpoint. Send sessions_per_month=, base_memory_tokens=, growth_tokens_per_session=, cap_tokens=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-memory-bloat-cost-preview.",
     "parameters": [
      {
       "name": "sessions_per_month",
@@ -21111,8 +21111,8 @@
   },
   "/api/x402/x402-tool-schema-cost": {
    "get": {
-    "summary": "Tool list tax: an agent that loads 50 tool definitions into every request p...",
-    "description": "Tool list tax: an agent that loads 50 tool definitions into every request pays for 50 x 800 tokens on each call even when it uses 8, so the unused schemas are most of the context bill. Prices the fat tool list, the same month loading only the used schemas, savings, and verdicts: more than 30 tools loaded so load on demand, 10 to 30 so trim unused, or under 10 so the list is lean. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tools_loaded=, tokens_per_schema=, tools_used_avg=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-schema-cost-preview.",
+    "summary": "Tool list tax: an agent that loads 50 tool definitions into every request pays f",
+    "description": "Tool list tax: an agent that loads 50 tool definitions into every request pays for 50 x 800 tokens on each call even when it uses 8, so the unused schemas are most of the context bill. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tools_loaded=, tokens_per_schema=, tools_used_avg=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-schema-cost-preview.",
     "parameters": [
      {
       "name": "calls_per_month",
@@ -21196,8 +21196,8 @@
   },
   "/api/x402/x402-eval-suite-cost": {
    "get": {
-    "summary": "Eval battery tax: running the full eval suite on every commit bills 30k tok...",
-    "description": "Eval battery tax: running the full eval suite on every commit bills 30k tokens x 200 runs even when an 8 percent smoke subset catches the same regressions, so 92 percent of the eval bill buys nothing extra. Prices the full-battery month, the smoke-per-run month with a full nightly or weekly run, savings, and verdicts: more than 20 eval runs a month so smoke per run and go full nightly, 5 to 20 so go full weekly, or under 5 so the battery is cheap enough as is. Offline arithmetic, JSON, no API key, free preview endpoint. Send eval_runs_per_month=, suite_tokens=, smoke_pct=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-eval-suite-cost-preview.",
+    "summary": "Eval battery tax: running the full eval suite on every commit bills 30k tokens x",
+    "description": "Eval battery tax: running the full eval suite on every commit bills 30k tokens x 200 runs even when an 8 percent smoke subset catches the same regressions, so 92 percent of the eval bill buys nothing extra. Offline arithmetic, JSON, no API key, free preview endpoint. Send eval_runs_per_month=, suite_tokens=, smoke_pct=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-eval-suite-cost-preview.",
     "parameters": [
      {
       "name": "eval_runs_per_month",
@@ -21268,8 +21268,8 @@
   },
   "/api/x402/x402-verbosity-cost": {
    "get": {
-    "summary": "Verbosity tax: output tokens bill 3 to 4 times the input price, and an agen...",
-    "description": "Verbosity tax: output tokens bill 3 to 4 times the input price, and an agent whose answers are 30 percent padding pays for re-explaining things the user never asked to hear again on every single turn. Prices the padded month, the same month with tight answers, savings, and verdicts: padding past 50 percent so cut the style, 20 to 50 so trim the examples, or under 20 percent so the voice is already tight. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns_per_month=, avg_tokens_out=, verbose_pct=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-verbosity-cost-preview.",
+    "summary": "Verbosity tax: output tokens bill 3 to 4 times the input price, and an agent who",
+    "description": "Verbosity tax: output tokens bill 3 to 4 times the input price, and an agent whose answers are 30 percent padding pays for re-explaining things the user never asked to hear again on every single turn. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns_per_month=, avg_tokens_out=, verbose_pct=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-verbosity-cost-preview.",
     "parameters": [
      {
       "name": "turns_per_month",
@@ -21340,8 +21340,8 @@
   },
   "/api/x402/x402-agent-overlap-cost": {
    "get": {
-    "summary": "Agent overlap tax: three agents on one task each re-read the same 5k-token...",
-    "description": "Agent overlap tax: three agents on one task each re-read the same 5k-token brief and produce three versions of overlapping work, when one coordinator plus a 20 percent summary read would cover the same ground. Prices the parallel fleet month, the coordinator month, savings, and verdicts: more than three agents per task so one coordinator with a summary, 2 to 3 so a shared doc, or solo already so nothing to save. Offline arithmetic, JSON, no API key, free preview endpoint. Send tasks_per_month=, agents_per_task=, context_tokens=, read_share_pct=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-agent-overlap-cost-preview.",
+    "summary": "Agent overlap tax: three agents on one task each re-read the same 5k-token brief",
+    "description": "Agent overlap tax: three agents on one task each re-read the same 5k-token brief and produce three versions of overlapping work, when one coordinator plus a 20 percent summary read would cover the same ground. Offline arithmetic, JSON, no API key, free preview endpoint. Send tasks_per_month=, agents_per_task=, context_tokens=, read_share_pct=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-agent-overlap-cost-preview.",
     "parameters": [
      {
       "name": "tasks_per_month",
@@ -21425,8 +21425,8 @@
   },
   "/api/x402/x402-history-reread-cost": {
    "get": {
-    "summary": "History re-read tax: an agent that re-reads 8k tokens of chat history on ev...",
-    "description": "History re-read tax: an agent that re-reads 8k tokens of chat history on every one of 3000 turns bills 24M tokens a month, when a running summary at 10 percent of the history covers the same recall. Prices the full-reread month, the summary month, savings, and verdicts: history past 20k tokens so summarize per session, 5k to 20k so compact every few turns, or under 5k so the history is cheap enough to re-read. Differs from prompt-cache-economics: that tool prices caching a static prefix, this one prices cutting the re-read itself. Offline arithmetic, JSON, no API key, free preview endpoint. Send turns_per_month=, history_tokens=, summary_pct=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-history-reread-cost-preview.",
+    "summary": "History re-read tax: re-reading 8k tokens of chat history on every one of 3000 t",
+    "description": "History re-read tax: re-reading 8k tokens of chat history on every one of 3000 turns bills 24M tokens a month, when a running summary at 10 percent of the history covers the same recall. Prices the full-reread month, the summary month, savings, verdicts: history past 20k tokens so summarize per session, 5k to 20k so compact every few turns, under 5k so the history is cheap enough to re-read. $0.002 USDC on Base. Preview at /api/x402/x402-history-reread-cost-preview.",
     "parameters": [
      {
       "name": "turns_per_month",
@@ -21497,8 +21497,8 @@
   },
   "/api/x402/x402-model-escalation-cost": {
    "get": {
-    "summary": "Model escalation tax: routing all 5000 calls to the flagship at $15/1M when...",
-    "description": "Model escalation tax: routing all 5000 calls to the flagship at $15/1M when a mid-tier at $0.60/1M handles 70 percent of them bills $300 a month where $98 does the job. Prices the all-flagship month, the routed month, savings, and verdicts: savings past 50 percent so default to the cheap model and escalate on demand, 25 to 50 so escalate only flagged hard tasks, or under 25 percent so the flagship everywhere is worth its simplicity. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tokens_per_call=, flagship_price_per_M=, cheap_price_per_M=, cheap_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-model-escalation-cost-preview.",
+    "summary": "Model escalation tax: routing all 5000 calls to the flagship at $15/1M when a mi",
+    "description": "Model escalation tax: routing all 5000 calls to the flagship at $15/1M when a mid-tier at $0.60/1M handles 70 percent of them bills $300 a month where $98 does the job. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tokens_per_call=, flagship_price_per_M=, cheap_price_per_M=, cheap_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-model-escalation-cost-preview.",
     "parameters": [
      {
       "name": "calls_per_month",
@@ -21582,8 +21582,8 @@
   },
   "/api/x402/x402-thinking-token-tax": {
    "get": {
-    "summary": "Thinking token tax: reasoning tokens bill at output rate, so an agent on au...",
-    "description": "Thinking token tax: reasoning tokens bill at output rate, so an agent on auto effort burning 60 percent of 1200 output tokens as hidden thinking on 2000 simple calls pays $4.32/mo for thinking nobody asked for and trimming effort cuts the month from $7.20 to $3.74. Prices the auto-effort month, the trimmed-effort month, savings, and verdicts: reasoning share past 50 percent so trim effort on routine calls, 20 to 50 so enable reasoning only on flagged hard tasks, or under 20 percent so keep it everywhere. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, output_tokens_per_call=, reasoning_share_pct=, trim_reduction_pct=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-thinking-token-tax-preview.",
+    "summary": "Thinking token tax: reasoning tokens bill at output rate, so an agent on auto ef",
+    "description": "Thinking token tax: reasoning tokens bill at output rate, so an agent on auto effort burning 60 percent of 1200 output tokens as hidden thinking on 2000 simple calls pays $4.32/mo and trimming effort cuts the month from $7.20 to $3.74. Prices both months, savings, verdicts: reasoning share past 50 percent so trim effort on routine calls, 20 to 50 so enable reasoning only on hard tasks, under 20 so keep it. $0.002 USDC on Base. Preview at /api/x402/x402-thinking-token-tax-preview.",
     "parameters": [
      {
       "name": "calls_per_month",

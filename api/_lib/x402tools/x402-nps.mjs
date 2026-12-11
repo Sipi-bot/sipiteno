@@ -16,8 +16,7 @@ export const npsTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno NPS",
   tags: ["saas", "customer", "retention"],
-  description:
-    "Net promoter score from raw survey counts: promoters minus detractors as a percent of all answers, from -100 to +100, with the promoter, passive, and detractor mix, a verdict band (70+ world-class, 50-69 excellent, 30-49 good, 0-29 needs work, under 0 churn is winning), the exact number of detractors you would need to move to passives or promoters to reach the next band up, and what to do at this score. Works with any survey size. Offline arithmetic. Send promoters=, passives=, detractors=. $0.002 USDC on Base. Preview at /api/x402/x402-nps-preview.",
+  description: "Net promoter score from raw survey counts: promoters minus detractors as a percent of all answers, from -100 to +100, with the promoter, passive, and detractor mix, a verdict band (70+ world-class, 50-69 excellent, 30-49 good, 0-29 needs work, under 0 churn is winning), the exact number of detractors you would need to move to passives or promoters to reach the next band up, and what to do at this score. Works with any survey size. $0.002 USDC on Base. Preview at /api/x402/x402-nps-preview.",
   params: {
     promoters: { description: "survey answers scoring 9 or 10, whole number" },
     passives: { description: "survey answers scoring 7 or 8, whole number" },

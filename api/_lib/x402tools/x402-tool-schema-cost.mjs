@@ -19,8 +19,7 @@ export const toolSchemaTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Tool Schema Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Tool list tax: an agent that loads 50 tool definitions into every request pays for 50 x 800 tokens on each call even when it uses 8, so the unused schemas are most of the context bill. Prices the fat tool list, the same month loading only the used schemas, savings, and verdicts: more than 30 tools loaded so load on demand, 10 to 30 so trim unused, or under 10 so the list is lean. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tools_loaded=, tokens_per_schema=, tools_used_avg=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-schema-cost-preview.",
+  description: "Tool list tax: an agent that loads 50 tool definitions into every request pays for 50 x 800 tokens on each call even when it uses 8, so the unused schemas are most of the context bill. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tools_loaded=, tokens_per_schema=, tools_used_avg=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-tool-schema-cost-preview.",
   params: {
     calls_per_month: { description: "model calls per month, whole number" },
     tools_loaded: { description: "tool definitions injected into every call, whole number" },

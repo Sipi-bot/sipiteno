@@ -23,8 +23,7 @@ export const thinkingTokenTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Thinking Token Tax",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Thinking token tax: reasoning tokens bill at output rate, so an agent on auto effort burning 60 percent of 1200 output tokens as hidden thinking on 2000 simple calls pays $4.32/mo for thinking nobody asked for and trimming effort cuts the month from $7.20 to $3.74. Prices the auto-effort month, the trimmed-effort month, savings, and verdicts: reasoning share past 50 percent so trim effort on routine calls, 20 to 50 so enable reasoning only on flagged hard tasks, or under 20 percent so keep it everywhere. Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, output_tokens_per_call=, reasoning_share_pct=, trim_reduction_pct=, price_out_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-thinking-token-tax-preview.",
+  description: "Thinking token tax: reasoning tokens bill at output rate, so an agent on auto effort burning 60 percent of 1200 output tokens as hidden thinking on 2000 simple calls pays $4.32/mo and trimming effort cuts the month from $7.20 to $3.74. Prices both months, savings, verdicts: reasoning share past 50 percent so trim effort on routine calls, 20 to 50 so enable reasoning only on hard tasks, under 20 so keep it. $0.002 USDC on Base. Preview at /api/x402/x402-thinking-token-tax-preview.",
   params: {
     calls_per_month: { description: "model calls per month, whole number" },
     output_tokens_per_call: { description: "billed output tokens per call including reasoning, whole number" },

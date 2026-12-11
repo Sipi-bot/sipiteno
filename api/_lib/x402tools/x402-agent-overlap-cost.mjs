@@ -20,8 +20,7 @@ export const agentOverlapTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno Agent Overlap Cost",
   tags: ["apis", "economics", "ai-agents"],
-  description:
-    "Agent overlap tax: three agents on one task each re-read the same 5k-token brief and produce three versions of overlapping work, when one coordinator plus a 20 percent summary read would cover the same ground. Prices the parallel fleet month, the coordinator month, savings, and verdicts: more than three agents per task so one coordinator with a summary, 2 to 3 so a shared doc, or solo already so nothing to save. Offline arithmetic, JSON, no API key, free preview endpoint. Send tasks_per_month=, agents_per_task=, context_tokens=, read_share_pct=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-agent-overlap-cost-preview.",
+  description: "Agent overlap tax: three agents on one task each re-read the same 5k-token brief and produce three versions of overlapping work, when one coordinator plus a 20 percent summary read would cover the same ground. Offline arithmetic, JSON, no API key, free preview endpoint. Send tasks_per_month=, agents_per_task=, context_tokens=, read_share_pct=, price_in_per_M=. $0.002 USDC on Base. Preview at /api/x402/x402-agent-overlap-cost-preview.",
   params: {
     tasks_per_month: { description: "tasks run through the multi-agent flow per month, whole number" },
     agents_per_task: { description: "agents working each task in parallel, whole number" },
