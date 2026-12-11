@@ -15478,6 +15478,72 @@
           "price_out_per_M"
         ]
       }
+    },
+    "/api/x402/x402-memory-bloat-cost": {
+      "get": {
+        "summary": "Memory bloat tax: growing persistent memory re-read every session",
+        "description": "Memory bloat tax: an agent whose persistent memory grows every session re-reads a bigger file each time, so 30 sessions with 500 growth tokens read about 50 percent more than the base file by month end. Prices unbounded memory spend, the same month with a size cap, savings, and verdicts: memory past the cap so trim to a cap, over 50 percent above base so prune periodically, or within 50 percent so growth is fine. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "sessions_per_month": "30",
+          "base_memory_tokens": "2000",
+          "growth_tokens_per_session": "500",
+          "cap_tokens": "8000",
+          "price_in_per_M": "3"
+        },
+        "x-sipiteno-params": [
+          "sessions_per_month",
+          "base_memory_tokens",
+          "growth_tokens_per_session",
+          "cap_tokens",
+          "price_in_per_M"
+        ]
+      }
     }
   }
 }
