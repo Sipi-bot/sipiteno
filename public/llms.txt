@@ -851,6 +851,12 @@ Free preview: https://sipiteno.com/api/x402/x402-url-normalize-preview
 
 ## SaaS
 
+### x402-revenue-churn
+GET https://sipiteno.com/api/x402/x402-revenue-churn
+Gross vs net revenue churn from real MRR numbers: gross churn rate (cancellations plus downgrades over starting MRR), net revenue retention (what remains after expansion revenue), net churn rate, a quick ratio (expansion divided by churned: 4+ excellent, 2-4 healthy, under 1 shrinking), and the projected MRR 12 months out if the same rates keep repeating, plus a direct verdict: net negative churn means customers grow revenue with no new sales, under 90 percent retention means the bucket leaks faster than you pour. Works for any period length. Offline arithmetic. Send starting_mrr_usd=, lost_mrr_usd=, expansion_mrr_usd=, period_months=. $0.002 USDC on Base. Preview at /api/x402/x402-revenue-churn-preview.
+Params: starting_mrr_usd (MRR at the start of the period, USD, positive number); lost_mrr_usd (MRR lost to cancellations and downgrades in the period, USD, 0 or more); expansion_mrr_usd (MRR gained from upgrades and add-ons from existing customers, USD, 0 or more); period_months (length of the period in months, 1 to 12)
+Free preview: https://sipiteno.com/api/x402/x402-revenue-churn-preview
+
 ### x402-nps
 GET https://sipiteno.com/api/x402/x402-nps
 Net promoter score from raw survey counts: promoters minus detractors as a percent of all answers, from -100 to +100, with the promoter, passive, and detractor mix, a verdict band (70+ world-class, 50-69 excellent, 30-49 good, 0-29 needs work, under 0 churn is winning), the exact number of detractors you would need to move to passives or promoters to reach the next band up, and what to do at this score. Works with any survey size. Offline arithmetic. Send promoters=, passives=, detractors=. $0.002 USDC on Base. Preview at /api/x402/x402-nps-preview.
