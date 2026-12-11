@@ -3405,6 +3405,14 @@
    "category": "Agents"
   },
   {
+   "url": "https://sipiteno.com/api/x402/x402-rate-limit-budget",
+   "description": "Agent budget pacing before the wallet runs dry mid-task: calls it affords, days it lasts at your rate, and whether the plan rate limit can carry the schedule. Offline arithmetic. Send budget_usd=, call_cost=, calls_per_day=, rate_limit_per_min=. $0.002 USDC on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
+  },
+  {
    "url": "https://sipiteno.com/api/x402/x402-uptime-sla-calculator",
    "description": "Price an SLA before you sign it: allowed downtime per month, credits owed at a real outage level, and revenue at risk. Offline arithmetic. Send sla_pct=, monthly_revenue=, actual_downtime_min=. $0.002 USDC on Base.",
    "methods": [
