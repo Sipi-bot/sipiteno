@@ -3283,6 +3283,22 @@
     "GET"
    ],
    "category": "Accounting"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-prompt-budget",
+   "description": "Know what a prompt will cost BEFORE you spend on inference: estimates token counts from prompt text, checks it fits a context window, prices the call from per-million-token rates (input + expected output), cost per 1000 calls. Offline arithmetic. Send text= (URL-encoded), window=, price_in=, price_out=, expected_out=. $0.003 USDC on Base. Preview at /api/x402/x402-prompt-budget-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "AI Cost"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-rate-plan",
+   "description": "429-proof pacing plan for agent call loops: turn a call budget + rate limit into send interval, batch size per window, windows needed, ETA and an exponential-backoff retry ladder. Offline arithmetic. Send budget=, qps=, window_s=, backoff_ms=. $0.002 USDC on Base. Preview at /api/x402/x402-rate-plan-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
   }
  ]
 }
