@@ -2317,5 +2317,20 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.error === "bad_input", "nato: non-ascii rejected");
 }
 
+// ---------- x402-t9 ----------
+{
+  let r = await call("x402-t9", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "t9 missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-t9", { text: "hello" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.result === "43556", "t9 paid: hello -> 43556");
+  r = await call("x402-t9", { digits: "43556" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && Array.isArray(r.res.body.letters) && r.res.body.letters[0] === "ghi", "t9: digit expansion");
+  r = await call("x402-t9", { text: "cafe1" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.error === "bad_input", "t9: 1 has no letters -> bad_input");
+  r = await call("x402-t9", { digits: "435560" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 400, "t9: digit 0 -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
