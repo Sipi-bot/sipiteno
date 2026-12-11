@@ -9704,6 +9704,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-fractions": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract fractions with decimal and simplified forms",
+        "description": "Pull fractions out of text, offline. Recipes, blueprints and school notes carry fractions like 1/2, 3/4, 2 1/2 cups or spelled ones such as three quarters. text= returns each fraction found, deduplicated, with first-seen position, numerator and denominator, a decimal value and a simplified form. Plain whole numbers stay out and a zero denominator is rejected. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-fractions-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
