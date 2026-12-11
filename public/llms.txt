@@ -851,6 +851,12 @@ Free preview: https://sipiteno.com/api/x402/x402-url-normalize-preview
 
 ## SaaS
 
+### x402-burn-multiple
+GET https://sipiteno.com/api/x402/x402-burn-multiple
+Cash efficiency of growth: burn multiple = net cash burned divided by net new ARR added in the same period, so you know how many dollars it costs to create one dollar of annual recurring revenue, plus a verdict band (under 1 great, 1 to 2 good, 2 to 3 watch it, above 3 expensive, negative ARR means churn is winning). Offline arithmetic. Send net_cash_burn_usd=, net_new_arr_usd=, period_months=. $0.002 USDC on Base. Preview at /api/x402/x402-burn-multiple-preview.
+Params: net_cash_burn_usd (total cash burned over the period: expenses minus revenue, USD, positive number); net_new_arr_usd (annual recurring revenue added in the same period, after churn, USD, can be negative); period_months (length of the measurement period in months, usually 3 or 6)
+Free preview: https://sipiteno.com/api/x402/x402-burn-multiple-preview
+
 ### x402-ltv-cac
 GET https://sipiteno.com/api/x402/x402-ltv-cac
 The one number that decides whether your business model works: customer lifetime value from price, margin and churn, CAC payback months, the LTV:CAC ratio, and a verdict on whether to scale acquisition or fix the model first. Offline arithmetic. Send price_usd_monthly=, gross_margin_pct=, monthly_churn_pct=, cac_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-ltv-cac-preview.
