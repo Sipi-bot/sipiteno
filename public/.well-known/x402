@@ -3115,6 +3115,14 @@
     "GET"
    ],
    "category": "Finance"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-holidays",
+   "description": "Public holidays by country and year, keyless via Nager.Date: full calendar with dates, local and English names, types. Send country=PL&year=2026, add upcoming=1 for future only. 100+ countries. $0.002 USDC on Base. Preview at /api/x402/x402-holidays-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Calendar"
   }
  ]
 }
