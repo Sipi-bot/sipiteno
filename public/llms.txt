@@ -202,3 +202,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Readability Score: Flesch ease + FK grade](https://sipiteno.com/api/x402/x402-readability) - $0.002 USDC on Base.
 - [HTML to Text: clean text, title, word count](https://sipiteno.com/api/x402/x402-html-text) - $0.002 USDC on Base.
 - [Case Converter: camel, snake, kebab, title, slug](https://sipiteno.com/api/x402/x402-case) - $0.002 USDC on Base.
+- [Phone Normalizer: E.164, country detect, validity](https://sipiteno.com/api/x402/x402-phone) - $0.002 USDC on Base.
