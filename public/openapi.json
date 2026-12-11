@@ -9752,6 +9752,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-elevations": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract elevation and altitude values with meters conversion",
+        "description": "Pull elevation and altitude values out of text, offline. Hiking logs, flight notes and survey reports carry heights like 1,500 m above sea level or 3,000 ft elevation. text= returns each value found, deduplicated, with first-seen position, the raw text, its unit and a conversion to meters. Requires an elevation or altitude context word nearby, so plain lengths stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-elevations-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000",
+            "protocols": [
+              {
+                "x402": {}
+              }
+            ]
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }

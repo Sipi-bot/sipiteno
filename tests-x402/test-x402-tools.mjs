@@ -2058,5 +2058,16 @@ if (LIVE) {
   ok(r.res.body.fractions.find((x) => x.raw === "6/8" && x.simplified === "3/4"), "frx: simplified form computed");
 }
 
+// ---------- x402-extract-elevations ----------
+{
+  let r = await call("x402-extract-elevations", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "elx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "summit at 1,500 m above sea level, cruise altitude 25,000 ft; the pool is 25 m long so no";
+  r = await call("x402-extract-elevations", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2, "elx paid: 2 elevations, plain length excluded");
+  ok(r.res.body.elevations.find((x) => x.raw === "25,000 ft" && x.meters === 7620), "elx: feet to meters");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
