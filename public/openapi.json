@@ -1846,13 +1846,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -1894,13 +1894,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -1942,13 +1942,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -1980,13 +1980,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2018,13 +2018,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2066,13 +2066,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.004000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.004000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2132,13 +2132,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2180,13 +2180,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.004000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.004000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2264,13 +2264,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2321,13 +2321,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2369,13 +2369,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2435,13 +2435,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2483,13 +2483,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2558,13 +2558,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2642,13 +2642,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2735,13 +2735,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.004000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.004000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2792,13 +2792,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2849,13 +2849,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.004000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.004000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -2960,13 +2960,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.006000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.006000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3008,13 +3008,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.004000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.004000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3074,13 +3074,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3149,13 +3149,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3206,13 +3206,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3272,13 +3272,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3329,13 +3329,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3377,13 +3377,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3425,13 +3425,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3482,13 +3482,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3530,13 +3530,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3578,13 +3578,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3635,13 +3635,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3673,13 +3673,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3748,13 +3748,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3796,13 +3796,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3844,13 +3844,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3919,13 +3919,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -3967,13 +3967,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4024,13 +4024,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4081,13 +4081,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4129,13 +4129,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4177,13 +4177,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4225,13 +4225,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4282,13 +4282,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4339,13 +4339,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4405,13 +4405,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4443,13 +4443,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4509,13 +4509,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4557,13 +4557,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4605,13 +4605,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4653,13 +4653,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4701,13 +4701,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4758,13 +4758,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4806,13 +4806,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.010000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4854,13 +4854,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.005000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4938,13 +4938,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.003000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -4995,13 +4995,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5088,13 +5088,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5136,13 +5136,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5193,13 +5193,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5250,13 +5250,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5316,13 +5316,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5364,13 +5364,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5421,13 +5421,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5487,13 +5487,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5553,13 +5553,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5610,13 +5610,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5676,13 +5676,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5751,13 +5751,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5799,13 +5799,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5856,13 +5856,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -5931,13 +5931,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6006,13 +6006,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6063,13 +6063,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6120,13 +6120,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6177,13 +6177,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6252,13 +6252,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6354,13 +6354,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6411,13 +6411,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6504,13 +6504,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6561,13 +6561,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6627,13 +6627,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6684,13 +6684,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6750,13 +6750,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6825,13 +6825,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6900,13 +6900,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -6975,13 +6975,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7050,13 +7050,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7116,13 +7116,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7182,13 +7182,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7257,13 +7257,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7323,13 +7323,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7389,13 +7389,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7446,13 +7446,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7494,13 +7494,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7560,13 +7560,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7608,13 +7608,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7665,13 +7665,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7713,13 +7713,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7761,13 +7761,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7809,13 +7809,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7866,13 +7866,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7941,13 +7941,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -7998,13 +7998,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8055,13 +8055,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8121,13 +8121,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8169,13 +8169,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8235,13 +8235,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8292,13 +8292,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8340,13 +8340,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8406,13 +8406,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8463,13 +8463,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8538,13 +8538,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8595,13 +8595,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8652,13 +8652,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8700,13 +8700,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8748,13 +8748,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8796,13 +8796,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8844,13 +8844,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8892,13 +8892,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8940,13 +8940,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -8988,13 +8988,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9036,13 +9036,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9084,13 +9084,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9132,13 +9132,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9180,13 +9180,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9228,13 +9228,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9276,13 +9276,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9324,13 +9324,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9372,13 +9372,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9429,13 +9429,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9477,13 +9477,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9525,13 +9525,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9573,13 +9573,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9621,13 +9621,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9669,13 +9669,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9717,13 +9717,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
@@ -9765,13 +9765,13 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.002000",
-            "protocols": [
-              {
-                "x402": {}
-              }
-            ]
-          }
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
         },
         "responses": {
           "200": {
