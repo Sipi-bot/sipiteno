@@ -254,6 +254,7 @@ import { valueLadderTool } from "../_lib/x402tools/x402-value-ladder.mjs";
 import { cacPaybackTool } from "../_lib/x402tools/x402-cac-payback.mjs";
 import { annualPlanPricerTool } from "../_lib/x402tools/x402-annual-plan-pricer.mjs";
 import { guaranteeEconomicsTool } from "../_lib/x402tools/x402-guarantee-economics.mjs";
+import { priceAnchorTool } from "../_lib/x402tools/x402-price-anchor.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -513,6 +514,7 @@ export const TOOLS = {
   "x402-cac-payback": cacPaybackTool,
   "x402-annual-plan-pricer": annualPlanPricerTool,
   "x402-guarantee-economics": guaranteeEconomicsTool,
+  "x402-price-anchor": priceAnchorTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
