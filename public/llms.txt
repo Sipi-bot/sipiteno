@@ -216,3 +216,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Queue Depth: Little's-law backlog and worker-count forecast](https://sipiteno.com/api/x402/x402-queue-depth) - $0.002 USDC on Base.
 - [Deadline Check: can an agent still make the deadline? Slack + latest safe start](https://sipiteno.com/api/x402/x402-deadline-check) - $0.002 USDC on Base.
 - [Batch Planner: split work into batches under a size cap, with run time](https://sipiteno.com/api/x402/x402-batch-planner) - $0.002 USDC on Base.
+- [Cooldown Jitter: spread agent retries, no stampede](https://sipiteno.com/api/x402/x402-cooldown-jitter) - $0.002 USDC on Base.

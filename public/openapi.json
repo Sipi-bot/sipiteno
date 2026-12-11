@@ -12875,6 +12875,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-cooldown-jitter": {
+   "get": {
+    "operationId": "api_x402_cooldown_jitter",
+    "summary": "Cooldown Jitter",
+    "description": "Cooldown with jitter for agent retry loops: base wait + jitter strategy (full/equal) + attempt gives the wait range and a deterministic per-agent slot so a fleet does not stampede one endpoint. Offline arithmetic. Send base_s=, attempt=, jitter=. $0.002 USDC on Base. Preview at /api/x402/x402-cooldown-jitter-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
