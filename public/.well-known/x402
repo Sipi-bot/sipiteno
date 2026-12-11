@@ -3211,6 +3211,14 @@
     "GET"
    ],
    "category": "Utilities"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-case",
+   "description": "Convert text between naming notations in one call, fully offline: camelCase, PascalCase, snake_case, kebab-case, Title Case, UPPER, slug. Send text=... URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-case-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Utilities"
   }
  ]
 }

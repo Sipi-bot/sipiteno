@@ -12320,6 +12320,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-case": {
+   "get": {
+    "operationId": "api_x402_case",
+    "summary": "Case Converter",
+    "description": "Convert text between naming notations in one call, fully offline: camelCase, PascalCase, snake_case, kebab-case, Title Case, UPPER, slug. Send text=... URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-case-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

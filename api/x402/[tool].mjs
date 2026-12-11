@@ -221,6 +221,7 @@ import { diffTool } from "../_lib/x402tools/x402-diff.mjs";
 import { json2csvTool } from "../_lib/x402tools/x402-json2csv.mjs";
 import { readabilityTool } from "../_lib/x402tools/x402-readability.mjs";
 import { htmlTextTool } from "../_lib/x402tools/x402-html-text.mjs";
+import { caseTool } from "../_lib/x402tools/x402-case.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -446,6 +447,7 @@ export const TOOLS = {
   "x402-json2csv": json2csvTool,
   "x402-readability": readabilityTool,
   "x402-html-text": htmlTextTool,
+  "x402-case": caseTool,
   "x402-md-links": mdLinksTool,
 };
 
