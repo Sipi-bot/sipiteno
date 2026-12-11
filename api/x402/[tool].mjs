@@ -244,6 +244,7 @@ import { idempotencyKeyTool } from "../_lib/x402tools/x402-idempotency-key.mjs";
 import { tokenEstimatorTool } from "../_lib/x402tools/x402-token-estimator.mjs";
 import { contextWindowCheckTool } from "../_lib/x402tools/x402-context-window-check.mjs";
 import { batchCostCompareTool } from "../_lib/x402tools/x402-batch-cost-compare.mjs";
+import { webhookHealthCheckTool } from "../_lib/x402tools/x402-webhook-health-check.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -492,6 +493,7 @@ export const TOOLS = {
     "x402-token-estimator": tokenEstimatorTool,
     "x402-context-window-check": contextWindowCheckTool,
     "x402-batch-cost-compare": batchCostCompareTool,
+    "x402-webhook-health-check": webhookHealthCheckTool,
   "x402-md-links": mdLinksTool,
 };
 
