@@ -2643,6 +2643,34 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-imeis",
+      "method": "GET",
+      "description": "Pull IMEI numbers out of text, offline. Repair tickets, carrier logs and asset sheets carry IMEIs like 356938035643809. text= returns each valid IMEI found, deduplicated, with first-seen position, normalized digits and the TAC (first 8). Every candidate must pass the real Luhn check, so phone numbers and serials stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-imeis-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-ratios",
+      "method": "GET",
+      "description": "Pull ratio expressions out of text, offline. Design specs, video briefs and engineering docs carry ratios like 16:9, 4:3, 1.85:1 or 16 by 9. text= returns each ratio found, deduplicated, with first-seen position, the raw form, the simplified whole-number form and the decimal value. Requires a colon, by or a ratio context word, so clock times like 16:45 stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-ratios-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

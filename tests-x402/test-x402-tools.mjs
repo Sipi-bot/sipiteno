@@ -2151,5 +2151,26 @@ if (LIVE) {
   ok(r.res.body.vins.find((x) => x.vin === "1HGCM82633A004352" && x.wmi === "1HG"), "vnx: wmi + uppercase normalization");
 }
 
+// ---------- x402-extract-imeis ----------
+{
+  let r = await call("x402-extract-imeis", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "imx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-imeis", { text: "imei 356938035643809, bad 356938035643808, phone 555123456789012" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 1, "imx paid: Luhn filters bad IMEI + phone");
+  ok(r.res.body.imeis.find((x) => x.tac === "35693803"), "imx: tac first 8");
+}
+
+// ---------- x402-extract-ratios ----------
+{
+  let r = await call("x402-extract-ratios", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "rtx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-ratios", { text: "aspect ratio 16:9, print 4 by 3, cinema 1.85:1, meet at 16:45, ratio 6:4" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "rtx paid: 4 ratios, clock 16:45 excluded");
+  ok(r.res.body.ratios.find((x) => x.simplified === "3:2" && x.raw === "6:4"), "rtx: gcd simplification");
+  ok(r.res.body.ratios.find((x) => x.raw === "1.85:1" && x.decimal === 1.85), "rtx: decimal ratio kept");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
