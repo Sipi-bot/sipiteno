@@ -3371,6 +3371,14 @@
     "GET"
    ],
    "category": "Agents"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-token-estimator",
+   "description": "Token and cost estimator for paid LLM calls: converts your prompt length into estimated tokens and dollars before you send it, with a per-request and per-1k-requests bill. Offline arithmetic. Send chars=, model=. $0.002 USDC on Base. Preview at /api/x402/x402-token-estimator-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
   }
  ]
 }
