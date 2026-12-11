@@ -11321,6 +11321,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-secret-token": {
+   "get": {
+    "operationId": "api_x402_secret_token",
+    "summary": "Crypto-random secret tokens",
+    "description": "Crypto-random tokens and ids, offline. Agents mint test credentials, correlation ids, nonces and API-key-like strings all the time. Send format= hex|base64url|groups (default hex), len= 8-128 characters (default 32), count= 1-20 tokens (default 1), and optional prefix= a literal prefix like sk_test_ (max 24 chars, counts toward len). Result is one string per token from node:crypto random bytes, no seed, no reuse. $0.002 USDC on Base. Preview at /api/x402/x402-secret-token-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
