@@ -13723,6 +13723,67 @@
           }
         }
       }
+    },
+    "/api/x402/x402-price-anchor": {
+      "get": {
+        "summary": "What a high-priced anchor option is worth next to your main offer",
+        "description": "Expected extra orders and revenue from a given anchor lift, whether the anchor is priced high enough to pull perception (2.5x rule), and a verdict. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "traffic_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "visitors over the period"
+          },
+          {
+            "name": "mid_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "main offer price, USD"
+          },
+          {
+            "name": "high_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "anchor option price, USD"
+          },
+          {
+            "name": "mid_conversion_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "current conversion, percent"
+          },
+          {
+            "name": "anchor_lift_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "expected relative lift from anchoring, percent"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "anchor result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
