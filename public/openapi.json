@@ -14587,6 +14587,80 @@
           "calls_per_settlement"
         ]
       }
+    },
+    "/api/x402/x402-model-mix": {
+      "get": {
+        "summary": "LLM model-mix economics: all-premium vs routed cost, savings, routing verdict",
+        "description": "Prices an all-premium agent setup against a routed setup that sends the routeable share of tasks (capped by a quality risk allowance, default 5 percent) to a cheap model. Returns cost both ways per month, savings monthly and annual, savings percent, premium tasks kept, and verdicts: nothing routeable, savings under 15 percent not worth the routing complexity, or route now at this cap with a weekly quality spot-check count. Offline arithmetic. Preview: /api/x402/x402-model-mix-preview.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "tasks_per_month": "500000",
+          "share_easy_pct": "70",
+          "premium_in_per_M": "3",
+          "premium_out_per_M": "15",
+          "cheap_in_per_M": "0.25",
+          "cheap_out_per_M": "1",
+          "avg_tokens_in": "4000",
+          "avg_tokens_out": "500",
+          "quality_risk_pct": "5"
+        },
+        "x-sipiteno-params": [
+          "tasks_per_month",
+          "share_easy_pct",
+          "premium_in_per_M",
+          "premium_out_per_M",
+          "cheap_in_per_M",
+          "cheap_out_per_M",
+          "avg_tokens_in",
+          "avg_tokens_out",
+          "quality_risk_pct"
+        ]
+      }
     }
   }
 }
