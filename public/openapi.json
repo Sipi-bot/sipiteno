@@ -10088,6 +10088,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-vins": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract valid VINs with check digit validation",
+        "description": "Pull vehicle identification numbers out of text, offline. Fleet sheets, insurance claims and auction listings carry VINs like 1HGCM82633A004352. text= returns each VIN that passes the 17-character format (no I, O or Q) and the North American check digit at position 9, deduplicated, with first-seen position, upper case form, model year digit and WMI. Invalid check digits are excluded, so serials and typos stay out. $0.002 USDC on Base. Preview at /api/x402/x402-extract-vins-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }

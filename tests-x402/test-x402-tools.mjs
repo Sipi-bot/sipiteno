@@ -2140,5 +2140,16 @@ if (LIVE) {
   ok(r.res.body.isbns.find((x) => x.normalized === "0306406152" && x.kind === "ISBN-10"), "ibx: ISBN-10 normalized");
 }
 
+// ---------- x402-extract-vins ----------
+{
+  let r = await call("x402-extract-vins", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "vnx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "vin 1HGCM82633A004352, fake 1HGCM82633A004353, lowercase 1hgcm82633a004352 dup";
+  r = await call("x402-extract-vins", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 1, "vnx paid: 1 valid, bad check digit + dup excluded");
+  ok(r.res.body.vins.find((x) => x.vin === "1HGCM82633A004352" && x.wmi === "1HG"), "vnx: wmi + uppercase normalization");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
