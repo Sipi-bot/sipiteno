@@ -12283,6 +12283,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-html-text": {
+   "get": {
+    "operationId": "api_x402_html_text",
+    "summary": "HTML to Text",
+    "description": "Extract clean plain text from HTML, fully offline: strips tags/scripts/styles, decodes entities, returns title and word count. Send html=... URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-html-text-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
