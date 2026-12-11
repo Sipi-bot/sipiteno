@@ -11358,6 +11358,43 @@
      }
     }
    }
+  },
+  "/api/x402/list402": {
+   "get": {
+    "operationId": "api_x402_list402",
+    "summary": "list402: preflight + ownership + catalog submission",
+    "description": "One call that makes your x402 endpoint listable: preflight, ownership token proof, submission to free catalogs that accept third-party registration. Uncharged on failure. $0.50.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

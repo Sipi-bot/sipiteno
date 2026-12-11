@@ -2979,6 +2979,20 @@
      "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
     }
    ]
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/list402",
+   "method": "GET",
+   "description": "One call that makes your x402 endpoint listable: we preflight your host (402 challenge, discoverable payload, discovery file), verify you own the host via a one-line token file, then submit your service to the free API-only catalogs that accept third-party registration. Fails without charging if preflight or ownership proof fails. Send url, name, description, category, contact, price_usdc; dry_run=true returns the plan without submitting. $0.50 USDC on Base.",
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "maxAmountRequired": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+    }
+   ]
   }
  ]
 }

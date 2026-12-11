@@ -173,3 +173,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [UUID Gen: fresh UUID v4 identifiers](https://sipiteno.com/api/x402/x402-uuid-gen) - GET count=1-50. $0.002 USDC on Base.
 - [Webhook Verify: Stripe/GitHub/Shopify/Slack HMAC signature checks](https://sipiteno.com/api/x402/x402-webhook-verify) - GET provider=stripe&secret=&payload=&sig=. $0.002 USDC on Base.
 - [Secret Token: crypto-random tokens, ids, nonces](https://sipiteno.com/api/x402/x402-secret-token) - GET format=hex&len=32&count=3. $0.002 USDC on Base.
+- [list402: preflight + ownership + catalog submission in one paid call](https://sipiteno.com/api/x402/list402) - POST; free preflight at /api/x402/list402/preflight?url=. $0.50 USDC on Base.
