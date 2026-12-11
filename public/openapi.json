@@ -13567,6 +13567,58 @@
           }
         }
       }
+    },
+    "/api/x402/x402-cac-payback": {
+      "get": {
+        "summary": "Payback months on customer acquisition cost, LTV to CAC, and the fastest lever",
+        "description": "How many months until a customer pays back what you paid to win them, average lifetime, LTV to CAC ratio, and a verdict with the fastest lever: price, retention, or annual plans. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "cac_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost to acquire one customer, USD"
+          },
+          {
+            "name": "price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "price per month, USD"
+          },
+          {
+            "name": "gross_margin_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "gross margin, percent"
+          },
+          {
+            "name": "churn_pct_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly churn, percent"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "payback result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
