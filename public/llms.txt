@@ -181,6 +181,10 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Whois via RDAP: registrar, expiry, nameservers](https://sipiteno.com/api/x402/x402-whois) - $0.002 USDC on Base.
 - [Markdown Links: extract markdown links offline](https://sipiteno.com/api/x402/x402-md-links) - $0.002 USDC on Base.
 
+## x402-api-latency-credit
+GET https://sipiteno.com/api/x402/x402-api-latency-credit
+Price an API latency SLA miss before it happens: severity ratio, credit tier, dollar value of the month at stake. Params: promised_ms, actual_p99_ms, monthly_revenue. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-api-latency-credit-preview
+
 - [Translate: ~100 language pairs, keyless](https://sipiteno.com/api/x402/x402-translate) - $0.002 USDC on Base.
 - [IP Geo: country, city, ASN, timezone, keyless](https://sipiteno.com/api/x402/x402-ip-geo) - $0.002 USDC on Base.
 - [Define: Wiktionary definitions, keyless](https://sipiteno.com/api/x402/x402-define) - $0.002 USDC on Base.
