@@ -12727,6 +12727,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-circuit-breaker": {
+   "get": {
+    "operationId": "api_x402_circuit_breaker",
+    "summary": "Agent Circuit Breaker",
+    "description": "Circuit-breaker decision for agent call loops: read a sliding window of call outcomes and get the breaker state (closed / open / half-open), failure rate and the cooldown before the next probe call. Stop paying into a dead API. Offline arithmetic. $0.002 USDC on Base. Preview at /api/x402/x402-circuit-breaker-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
