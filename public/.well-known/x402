@@ -3219,6 +3219,14 @@
     "GET"
    ],
    "category": "Utilities"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-phone",
+   "description": "Normalize phone numbers to E.164 offline: country detection from 70+ dialing codes, optional default country, validity check, national format. $0.002 USDC on Base. Preview at /api/x402/x402-phone-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Utilities"
   }
  ]
 }
