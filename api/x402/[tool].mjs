@@ -246,6 +246,7 @@ import { contextWindowCheckTool } from "../_lib/x402tools/x402-context-window-ch
 import { batchCostCompareTool } from "../_lib/x402tools/x402-batch-cost-compare.mjs";
 import { webhookHealthCheckTool } from "../_lib/x402tools/x402-webhook-health-check.mjs";
 import { rateLimitBudgetTool } from "../_lib/x402tools/x402-rate-limit-budget.mjs";
+import { apiLatencyCreditTool } from "../_lib/x402tools/x402-api-latency-credit.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -497,6 +498,7 @@ export const TOOLS = {
     "x402-batch-cost-compare": batchCostCompareTool,
     "x402-webhook-health-check": webhookHealthCheckTool,
     "x402-rate-limit-budget": rateLimitBudgetTool,
+    "x402-api-latency-credit": apiLatencyCreditTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
