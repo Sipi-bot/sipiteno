@@ -10136,6 +10136,102 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-imeis": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract valid IMEI numbers with Luhn check",
+        "description": "Pull IMEI numbers out of text, offline. Repair tickets, carrier logs and asset sheets carry IMEIs like 356938035643809. text= returns each valid IMEI found, deduplicated, with first-seen position, normalized digits and the TAC (first 8). Every candidate must pass the real Luhn check, so phone numbers and serials stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-imeis-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
+    },
+    "/api/x402/x402-extract-ratios": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract ratio expressions simplified and decimal",
+        "description": "Pull ratio expressions out of text, offline. Design specs, video briefs and engineering docs carry ratios like 16:9, 4:3, 1.85:1 or 16 by 9. text= returns each ratio found, deduplicated, with first-seen position, the raw form, the simplified whole-number form and the decimal value. Requires a colon, by or a ratio context word, so clock times like 16:45 stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-ratios-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
