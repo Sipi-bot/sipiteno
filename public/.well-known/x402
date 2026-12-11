@@ -3203,6 +3203,14 @@
     "GET"
    ],
    "category": "Utilities"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-html-text",
+   "description": "Extract clean plain text from HTML, fully offline: strips tags/scripts/styles, decodes entities, returns title and word count. Send html=... URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-html-text-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Utilities"
   }
  ]
 }
