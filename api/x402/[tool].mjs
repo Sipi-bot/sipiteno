@@ -265,6 +265,7 @@ import { runwayTool } from "../_lib/x402tools/x402-runway.mjs";
 import { breakEvenUnitsTool } from "../_lib/x402tools/x402-break-even-units.mjs";
 import { burnMultipleTool } from "../_lib/x402tools/x402-burn-multiple.mjs";
 import { priceElasticityTool } from "../_lib/x402tools/x402-price-elasticity.mjs";
+import { npsTool } from "../_lib/x402tools/x402-nps.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -535,6 +536,7 @@ export const TOOLS = {
   "x402-break-even-units": breakEvenUnitsTool,
   "x402-burn-multiple": burnMultipleTool,
   "x402-price-elasticity": priceElasticityTool,
+  "x402-nps": npsTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
