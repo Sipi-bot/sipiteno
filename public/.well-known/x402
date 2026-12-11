@@ -3251,6 +3251,14 @@
     "GET"
    ],
    "category": "Utilities"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-loan-payment",
+   "description": "Amortized loan payment calculator, offline: monthly P&I payment, total paid, total interest, payoff length. Standard annuity formula. Send principal, annual_rate and months (or years). $0.002 USDC on Base. Preview at /api/x402/x402-loan-payment-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Finance"
   }
  ]
 }
