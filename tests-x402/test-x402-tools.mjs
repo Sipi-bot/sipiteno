@@ -2183,5 +2183,25 @@ if (LIVE) {
   ok(r.res.body.pluscodes.find((x) => x.code === "8FVC9G8F+6WX2M9" && Math.abs(x.latitude - 47.365603) < 0.000001), "pcx: grid refinement level");
 }
 
+// ---------- x402-extract-bloodtypes ----------
+{
+  let r = await call("x402-extract-bloodtypes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "btx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-bloodtypes", { text: "blood type: A+, donor O-, patient AB Rh positive; water H2O stays out" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3, "btx paid: 3 types, H2O excluded");
+  ok(r.res.body.bloodtypes.find((x) => x.group === "AB" && x.rh === "+"), "btx: word form Rh positive");
+}
+
+// ---------- x402-extract-shoesizes ----------
+{
+  let r = await call("x402-extract-shoesizes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "ssx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-extract-shoesizes", { text: "sneakers size 42 EU, US 10.5, UK 8; room 42 stays out" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3, "ssx paid: 3 sizes, room 42 excluded");
+  ok(r.res.body.shoesizes.find((x) => x.system === "UK" && x.value === 8 && x.eu_equivalent === 42), "ssx: UK single digit converted");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
