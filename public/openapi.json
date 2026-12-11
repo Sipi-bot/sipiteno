@@ -11876,6 +11876,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-holidays": {
+   "get": {
+    "operationId": "api_x402_holidays",
+    "summary": "Holidays",
+    "description": "Public holidays by country and year, keyless via Nager.Date: full calendar with dates, local and English names, types. Send country=PL&year=2026, add upcoming=1 for future only. 100+ countries. $0.002 USDC on Base. Preview at /api/x402/x402-holidays-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
