@@ -11580,6 +11580,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-translate": {
+   "get": {
+    "operationId": "api_x402_translate",
+    "summary": "Translate",
+    "description": "Translate text between ~100 language pairs via MyMemory, keyless: text= and langpair=en|uk (ISO codes). Returns translation, quality score, match source, up to 500 chars per call. $0.002 USDC on Base. Preview at /api/x402/x402-translate-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
