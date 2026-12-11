@@ -15610,6 +15610,70 @@
           "price_in_per_M"
         ]
       }
+    },
+    "/api/x402/x402-eval-suite-cost": {
+      "get": {
+        "summary": "Eval battery tax: full suite on every run when smoke catches the same",
+        "description": "Eval battery tax: running the full eval suite on every commit bills 30k tokens x 200 runs even when an 8 percent smoke subset catches the same regressions, so 92 percent of the eval bill buys nothing extra. Prices the full-battery month, the smoke-per-run month with a full nightly or weekly run, savings, and verdicts: more than 20 eval runs a month so smoke per run and go full nightly, 5 to 20 so go full weekly, or under 5 so the battery is cheap enough as is. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "eval_runs_per_month": "200",
+          "suite_tokens": "30000",
+          "smoke_pct": "8",
+          "price_in_per_M": "3"
+        },
+        "x-sipiteno-params": [
+          "eval_runs_per_month",
+          "suite_tokens",
+          "smoke_pct",
+          "price_in_per_M"
+        ]
+      }
     }
   }
 }
