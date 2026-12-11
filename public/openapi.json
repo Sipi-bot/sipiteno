@@ -309,7 +309,7 @@
       "schema": {
        "type": "string"
       },
-      "description": "Token contract address on Base (0x…40 hex)"
+      "description": "Token contract address on Base (0x\u202640 hex)"
      }
     ],
     "x-sipiteno-example-query": {
@@ -1118,7 +1118,7 @@
       "description": "Invalid input; no payment was taken."
      },
      "402": {
-      "description": "Payment Required (x402 v2 challenge). payTo 0xe30f…4b85, amount 5000 atomic USDC on Base."
+      "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 5000 atomic USDC on Base."
      },
      "404": {
       "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
@@ -9309,7 +9309,7 @@
      }
     ],
     "x-sipiteno-example-query": {
-     "text": "café Zoë naïve"
+     "text": "caf\u00e9 Zo\u00eb na\u00efve"
     },
     "x-sipiteno-params": {
      "text": {
@@ -10505,7 +10505,7 @@
    "get": {
     "operationId": "api_x402_gas_cost_estimate",
     "summary": "Pull quantity+unit pairs from text, offline",
-    "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+    "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
     "tags": [
      "x402"
     ],
@@ -10716,7 +10716,7 @@
      }
     ],
     "x-sipiteno-example-query": {
-     "text": "great launch 🎉🎉 thanks 👍🏽"
+     "text": "great launch \ud83c\udf89\ud83c\udf89 thanks \ud83d\udc4d\ud83c\udffd"
     },
     "x-sipiteno-params": {
      "text": {
@@ -13017,7 +13017,7 @@
      }
     ],
     "x-sipiteno-example-query": {
-     "text": "Café Gründe: Best Coffee!"
+     "text": "Caf\u00e9 Gr\u00fcnde: Best Coffee!"
     },
     "x-sipiteno-params": {
      "text": {
@@ -21935,6 +21935,92 @@
      "count": {
       "type": "string"
      }
+    }
+   }
+  },
+  "/api/x402/x402-vision-token-cost": {
+   "get": {
+    "summary": "Sipiteno Vision Token Cost",
+    "description": "Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat-floor fine / downscale / switch to low / noise. Send images_per_day=, image_width=, image_height=, detail=, input_usd_per_mtok=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "parameters": [
+     {
+      "name": "images_per_day",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "images sent per day, whole number"
+     },
+     {
+      "name": "image_width",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "native image width in pixels"
+     },
+     {
+      "name": "image_height",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "native image height in pixels"
+     },
+     {
+      "name": "detail",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "low|high vision detail tier"
+     },
+     {
+      "name": "input_usd_per_mtok",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "model input price per 1M tokens, USD"
+     },
+     {
+      "name": "days_per_month",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "sending days per month, whole number"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "vision token cost result"
+     },
+     "402": {
+      "description": "payment required"
+     }
+    },
+    "x-sipiteno-example-query": {
+     "images_per_day": "500",
+     "image_width": "1024",
+     "image_height": "1024",
+     "detail": "high",
+     "input_usd_per_mtok": "2.5",
+     "days_per_month": "30"
+    },
+    "x-sipiteno-params": {
+     "images_per_day": "images sent per day, whole number",
+     "image_width": "native image width in pixels",
+     "image_height": "native image height in pixels",
+     "detail": "low|high vision detail tier",
+     "input_usd_per_mtok": "model input price per 1M tokens, USD",
+     "days_per_month": "sending days per month, whole number"
     }
    }
   }

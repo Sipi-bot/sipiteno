@@ -1146,7 +1146,7 @@
   },
   {
    "url": "https://sipiteno.com/api/x402/x402-extract-measurements",
-   "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+   "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
    "methods": [
     "GET"
    ],
@@ -3221,6 +3221,48 @@
      }
     },
     "description": "Cryptographic random values, offline. Agents need draws for jitter, backoff, sampling, test fixtures, keys and dice. Send mode=int|float|hex|base64|dice (default int), count 1-100, min/max for int, bits for hex, len for base64, sides for dice. Every draw uses a crypto strong random source, never Math.random, with rejection sampling so ranges stay unbiased. $0.002 USDC on Base. Free preview at /api/x402/x402-secure-random-preview."
+   }
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-vision-token-cost",
+   "description": "Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat-floor fine / downscale / switch to low / noise. Send images_per_day=, image_width=, image_height=, detail=, input_usd_per_mtok=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Apis",
+   "metadata": {
+    "exampleQuery": {
+     "images_per_day": "500",
+     "image_width": "1024",
+     "image_height": "1024",
+     "detail": "high",
+     "input_usd_per_mtok": "2.5",
+     "days_per_month": "30"
+    },
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "images_per_day": {
+       "type": "string"
+      },
+      "image_width": {
+       "type": "string"
+      },
+      "image_height": {
+       "type": "string"
+      },
+      "detail": {
+       "type": "string"
+      },
+      "input_usd_per_mtok": {
+       "type": "string"
+      },
+      "days_per_month": {
+       "type": "string"
+      }
+     }
+    },
+    "description": "Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat-floor fine / downscale / switch to low / noise. Send images_per_day=, image_width=, image_height=, detail=, input_usd_per_mtok=, days_per_month=. $0.002 on Base. Preview at the -preview URL."
    }
   }
  ]
