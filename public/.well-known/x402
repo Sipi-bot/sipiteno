@@ -3243,6 +3243,14 @@
     "GET"
    ],
    "category": "Finance"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-duration",
+   "description": "Parse, convert and humanize ISO 8601 durations offline: PT1H30M to seconds, seconds back to ISO, plain-text humanization. direction=parse|build|human. $0.002 USDC on Base. Preview at /api/x402/x402-duration-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Utilities"
   }
  ]
 }
