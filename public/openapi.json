@@ -10726,6 +10726,61 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-nato-alphabet": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "NATO phonetic alphabet encode/decode",
+        "description": "Encode text to the NATO phonetic alphabet and decode spelled words back, offline. Radio callsigns, aviation, customer service readbacks and games use NATO spellings. Send text= to encode (e.g. SOS becomes Sierra Oscar Sierra), or nato= to decode spelled words back, where words are separated by commas or newlines. Unknown characters are rejected with bad_input. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-nato-alphabet-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text"
+          },
+          {
+            "name": "nato",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Spelled words"
+          }
+        ]
+      }
     }
   }
 }

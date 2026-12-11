@@ -184,6 +184,7 @@ import { romanConvertTool } from "../_lib/x402tools/x402-roman-convert.mjs";
 import { extractDatesTool } from "../_lib/x402tools/x402-extract-dates.mjs";
 import { morseCodeTool } from "../_lib/x402tools/x402-morse-code.mjs";
 import { swiftBicTool } from "../_lib/x402tools/x402-swift-bic.mjs";
+import { natoAlphabetTool } from "../_lib/x402tools/x402-nato-alphabet.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -371,6 +372,7 @@ export const TOOLS = {
   "x402-extract-dates": extractDatesTool,
   "x402-morse-code": morseCodeTool,
   "x402-swift-bic": swiftBicTool,
+  "x402-nato-alphabet": natoAlphabetTool,
 };
 
 export default async function handler(req, res, deps = {}) {
