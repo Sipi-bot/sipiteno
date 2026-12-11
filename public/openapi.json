@@ -11543,6 +11543,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-md-links": {
+   "get": {
+    "operationId": "api_x402_md_links",
+    "summary": "Markdown Links",
+    "description": "Extract links from markdown, offline: inline, images and reference-style links, deduped, with internal/external split and optional domain filter. POST markdown= as JSON body. $0.002 USDC on Base. Preview at /api/x402/x402-md-links-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
