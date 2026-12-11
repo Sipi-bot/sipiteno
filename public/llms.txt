@@ -851,6 +851,12 @@ Free preview: https://sipiteno.com/api/x402/x402-url-normalize-preview
 
 ## SaaS
 
+### x402-price-elasticity
+GET https://sipiteno.com/api/x402/x402-price-elasticity
+Price elasticity of demand from a real A/B or price change: arc elasticity = percent change in units divided by percent change in price, plus a verdict (elastic, inelastic, or unit elastic), the revenue delta between the two price points, and a Hormozi-style action: inelastic plus a raise means keep raising, inelastic plus a cut means raise back, elastic plus a cut worked, elastic plus a raise means roll back. Also shows the unit count needed at the new price to match old revenue. Offline arithmetic. Send baseline_price_usd=, baseline_units_sold=, new_price_usd=, new_units_sold=. $0.002 USDC on Base. Preview at /api/x402/x402-price-elasticity-preview.
+Params: baseline_price_usd (the price you charged before, USD, positive number); baseline_units_sold (units sold at the old price in the period, positive number); new_price_usd (the price you charged after the change, USD, positive number); new_units_sold (units sold at the new price over the same-length period, positive number)
+Free preview: https://sipiteno.com/api/x402/x402-price-elasticity-preview
+
 ### x402-burn-multiple
 GET https://sipiteno.com/api/x402/x402-burn-multiple
 Cash efficiency of growth: burn multiple = net cash burned divided by net new ARR added in the same period, so you know how many dollars it costs to create one dollar of annual recurring revenue, plus a verdict band (under 1 great, 1 to 2 good, 2 to 3 watch it, above 3 expensive, negative ARR means churn is winning). Offline arithmetic. Send net_cash_burn_usd=, net_new_arr_usd=, period_months=. $0.002 USDC on Base. Preview at /api/x402/x402-burn-multiple-preview.

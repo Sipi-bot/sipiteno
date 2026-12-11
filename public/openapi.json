@@ -14261,6 +14261,58 @@
           }
         }
       }
+    },
+    "/api/x402/x402-price-elasticity": {
+      "get": {
+        "summary": "Price elasticity of demand from a real price change",
+        "description": "Price elasticity of demand from a real A/B or price change: arc elasticity = percent change in units divided by percent change in price, plus a verdict (elastic, inelastic, or unit elastic), the revenue delta between the two price points, and a Hormozi-style action: inelastic plus a raise means keep raising, inelastic plus a cut means raise back, elastic plus a cut worked, elastic plus a raise means roll back. Also shows the unit count needed at the new price to match old revenue. Offline arithmetic. Send baseline_price_usd=, baseline_units_sold=, new_price_usd=, new_units_sold=. $0.002 USDC on Base. Preview at /api/x402/x402-price-elasticity-preview.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
