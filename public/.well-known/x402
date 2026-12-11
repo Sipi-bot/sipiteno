@@ -3075,6 +3075,14 @@
     "GET"
    ],
    "category": "Text"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-geocode",
+   "description": "Forward and reverse geocoding via OpenStreetMap Nominatim, keyless: place name to lat/lon, or lat/lon to address with country, city, street, postcode. Send q=Kyiv or lat=&lon=. $0.002 USDC on Base. Preview at /api/x402/x402-geocode-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Maps"
   }
  ]
 }
