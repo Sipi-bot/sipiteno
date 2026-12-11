@@ -10836,6 +10836,62 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-slugify": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "URL slugify with Cyrillic transliteration",
+        "description": "Turn any title or heading into a clean URL slug, offline. CMS entries, blog posts, file names and product pages need URL-safe slugs. Send text= to get the slug: Cyrillic transliterated and accents folded to ASCII, lowercase, spaces to hyphens, punctuation dropped, duplicate hyphens collapsed. Optional max= to cut at a word boundary. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-slugify-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Title"
+          },
+          {
+            "name": "max",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Max length"
+          }
+        ]
+      }
     }
   }
 }
