@@ -14105,6 +14105,58 @@
           }
         }
       }
+    },
+    "/api/x402/x402-runway": {
+      "get": {
+        "summary": "How many months your company lives",
+        "description": "Net burn from cash, MRR and expenses, months of runway, the cash-out month, target-MRR gap for your horizon, and a verdict on earning versus raising. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "cash_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cash in bank, USD"
+          },
+          {
+            "name": "mrr_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly recurring revenue, USD"
+          },
+          {
+            "name": "monthly_expenses_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "all monthly costs, USD"
+          },
+          {
+            "name": "target_runway_months",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "desired runway horizon, months"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "runway result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
