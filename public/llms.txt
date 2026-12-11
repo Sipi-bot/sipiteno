@@ -245,6 +245,10 @@ What your MRR business is actually worth to a buyer: monthly profit, churn-based
 GET https://sipiteno.com/api/x402/x402-runway
 How many months your company lives: net burn, months of runway, cash-out month, target-MRR gap, earn-vs-raise verdict. Params: cash_usd, mrr_usd, monthly_expenses_usd, target_runway_months. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-runway-preview
 
+## x402-break-even-units
+GET https://sipiteno.com/api/x402/x402-break-even-units
+How many sales to keep the lights on: contribution margin, break-even units and revenue, units for target profit, verdict. Params: fixed_costs_usd_monthly, price_per_unit, variable_cost_per_unit, target_profit_usd_monthly. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-break-even-units-preview
+
 - [Translate: ~100 language pairs, keyless](https://sipiteno.com/api/x402/x402-translate) - $0.002 USDC on Base.
 - [IP Geo: country, city, ASN, timezone, keyless](https://sipiteno.com/api/x402/x402-ip-geo) - $0.002 USDC on Base.
 - [Define: Wiktionary definitions, keyless](https://sipiteno.com/api/x402/x402-define) - $0.002 USDC on Base.

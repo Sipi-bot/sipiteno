@@ -3533,6 +3533,14 @@
    "category": "Finance"
   },
   {
+   "url": "https://sipiteno.com/api/x402/x402-break-even-units",
+   "description": "How many sales you must make just to keep the lights on: contribution margin per unit, break-even units and revenue per month, units for a target profit, margin share of price, and a verdict including a warning when every sale loses money. Offline arithmetic. Send fixed_costs_usd_monthly=, price_per_unit=, variable_cost_per_unit=, target_profit_usd_monthly=. $0.002 USDC on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Finance"
+  },
+  {
    "url": "https://sipiteno.com/api/x402/x402-rate-limit-budget",
    "description": "Agent budget pacing before the wallet runs dry mid-task: calls it affords, days it lasts at your rate, and whether the plan rate limit can carry the schedule. Offline arithmetic. Send budget_usd=, call_cost=, calls_per_day=, rate_limit_per_min=. $0.002 USDC on Base.",
    "methods": [
