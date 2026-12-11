@@ -2069,5 +2069,17 @@ if (LIVE) {
   ok(r.res.body.elevations.find((x) => x.raw === "25,000 ft" && x.meters === 7620), "elx: feet to meters");
 }
 
+// ---------- x402-extract-bearings ----------
+{
+  let r = await call("x402-extract-bearings", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "brx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "heading 45 degrees, then NE, wind from southwest, 370 degrees wraps";
+  r = await call("x402-extract-bearings", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "brx paid: 4 bearings incl degree wrap");
+  ok(r.res.body.bearings.find((x) => x.raw === "370 degrees" && x.degrees === 10 && x.compass === "N"), "brx: wrap into 0-359");
+  ok(r.res.body.bearings.find((x) => x.raw === "southwest" && x.compass === "SW"), "brx: cardinal word mapped");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

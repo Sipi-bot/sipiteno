@@ -9800,6 +9800,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-bearings": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract bearings and compass directions with degrees",
+        "description": "Pull bearings and compass directions out of text, offline. Navigation notes, drone logs and sailing reports carry headings like 45 degrees, heading NE or wind from the southwest. text= returns each bearing found, deduplicated, with first-seen position, its degrees value and a 16-point compass name. Degree values wrap into 0 to 359, cardinal words alone are included and plain numbers stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-bearings-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
