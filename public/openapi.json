@@ -12838,6 +12838,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-batch-planner": {
+   "get": {
+    "operationId": "api_x402_batch_planner",
+    "summary": "Batch Planner",
+    "description": "Batch planner for agent workloads: split a total item count into batches under a size cap with optional inter-batch delay, and get batch count, boundaries, run duration and the first batch range. Offline arithmetic. Send total=, batch_size=, delay_s=. $0.002 USDC on Base. Preview at /api/x402/x402-batch-planner-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
