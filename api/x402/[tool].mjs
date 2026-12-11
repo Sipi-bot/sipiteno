@@ -168,6 +168,7 @@ import { extractElevationsTool } from "../_lib/x402tools/x402-extract-elevations
 import { extractBearingsTool } from "../_lib/x402tools/x402-extract-bearings.mjs";
 import { extractDimensionsTool } from "../_lib/x402tools/x402-extract-dimensions.mjs";
 import { extractAgesTool } from "../_lib/x402tools/x402-extract-ages.mjs";
+import { extractAnglesTool } from "../_lib/x402tools/x402-extract-angles.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -339,6 +340,7 @@ export const TOOLS = {
   "x402-extract-bearings": extractBearingsTool,
   "x402-extract-dimensions": extractDimensionsTool,
   "x402-extract-ages": extractAgesTool,
+  "x402-extract-angles": extractAnglesTool,
 };
 
 export default async function handler(req, res, deps = {}) {

@@ -2104,5 +2104,17 @@ if (LIVE) {
   ok(r.res.body.ages.find((x) => x.raw === "age 18+" && x.years === 18), "agx: age N+ form");
 }
 
+// ---------- x402-extract-angles ----------
+{
+  let r = await call("x402-extract-angles", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "anx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "turn 45 degrees, then 1.57 rad, angle: 30°";
+  r = await call("x402-extract-angles", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3, "anx paid: degrees + radians + symbol");
+  ok(r.res.body.angles.find((x) => x.raw === "1.57 rad" && Math.abs(x.degrees - 89.95) < 0.01 && x.unit === "rad"), "anx: radians to degrees");
+  ok(r.res.body.angles.find((x) => x.raw === "30°" && Math.abs(x.radians - 0.5236) < 0.001), "anx: degree symbol to radians");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

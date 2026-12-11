@@ -9944,6 +9944,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-angles": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract angles with degrees and radians",
+        "description": "Pull angle values out of text, offline. Engineering notes, game logs and geometry homework carry angles like 45 degrees, a 90 degree turn or 1.57 rad. text= returns each angle found, deduplicated, with first-seen position, its unit, the value in degrees and in radians. Requires a degree or radian marker, so plain numbers stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-angles-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }

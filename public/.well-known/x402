@@ -2587,6 +2587,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-angles",
+      "method": "GET",
+      "description": "Pull angle values out of text, offline. Engineering notes, game logs and geometry homework carry angles like 45 degrees, a 90 degree turn or 1.57 rad. text= returns each angle found, deduplicated, with first-seen position, its unit, the value in degrees and in radians. Requires a degree or radian marker, so plain numbers stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-angles-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
