@@ -185,6 +185,10 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 GET https://sipiteno.com/api/x402/x402-api-latency-credit
 Price an API latency SLA miss before it happens: severity ratio, credit tier, dollar value of the month at stake. Params: promised_ms, actual_p99_ms, monthly_revenue. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-api-latency-credit-preview
 
+## x402-human-vs-agent-cost
+GET https://sipiteno.com/api/x402/x402-human-vs-agent-cost
+Price the hire before you make it: monthly cost of a repetitive task done by a human vs by an agent, savings, hours freed, and a verdict. Params: human_minutes, human_hourly_usd, runs_per_month, agent_cost_per_run. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-human-vs-agent-cost-preview
+
 - [Translate: ~100 language pairs, keyless](https://sipiteno.com/api/x402/x402-translate) - $0.002 USDC on Base.
 - [IP Geo: country, city, ASN, timezone, keyless](https://sipiteno.com/api/x402/x402-ip-geo) - $0.002 USDC on Base.
 - [Define: Wiktionary definitions, keyless](https://sipiteno.com/api/x402/x402-define) - $0.002 USDC on Base.
