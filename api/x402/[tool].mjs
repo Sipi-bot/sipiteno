@@ -257,6 +257,7 @@ import { guaranteeEconomicsTool } from "../_lib/x402tools/x402-guarantee-economi
 import { priceAnchorTool } from "../_lib/x402tools/x402-price-anchor.mjs";
 import { referralLoopTool } from "../_lib/x402tools/x402-referral-loop.mjs";
 import { trialConversionTool } from "../_lib/x402tools/x402-trial-conversion.mjs";
+import { adBreakevenTool } from "../_lib/x402tools/x402-ad-breakeven.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -519,6 +520,7 @@ export const TOOLS = {
   "x402-price-anchor": priceAnchorTool,
   "x402-referral-loop": referralLoopTool,
   "x402-trial-conversion": trialConversionTool,
+  "x402-ad-breakeven": adBreakevenTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
