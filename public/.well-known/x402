@@ -3043,6 +3043,14 @@
     "GET"
    ],
    "category": "Domains"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-md-links",
+   "description": "Extract links from markdown, offline: inline, images and reference-style links, deduped, with internal/external split and optional domain filter. POST markdown= as JSON body. $0.002 USDC on Base. Preview at /api/x402/x402-md-links-preview.",
+   "methods": [
+    "POST"
+   ],
+   "category": "Text"
   }
  ]
 }

@@ -179,3 +179,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Endpoint Check: pre-payment x402 safety check](https://sipiteno.com/api/x402/x402-check-endpoint) - $0.002 USDC on Base.
 
 - [Whois via RDAP: registrar, expiry, nameservers](https://sipiteno.com/api/x402/x402-whois) - $0.002 USDC on Base.
+- [Markdown Links: extract markdown links offline](https://sipiteno.com/api/x402/x402-md-links) - $0.002 USDC on Base.
