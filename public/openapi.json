@@ -9848,6 +9848,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-dimensions": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract width x height dimensions with aspect ratio",
+        "description": "Pull width x height dimensions out of text, offline. Product listings, design specs and shipping labels carry sizes like 1920x1080, 2m x 3m or 10 by 15 cm. text= returns each pair found, deduplicated, with first-seen position, width, height, a shared unit and the aspect ratio. A unit on one side applies to both, so 2m x 3 reads as 2m x 3m. Numbers without an x or by between them stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-dimensions-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }

@@ -2559,6 +2559,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-dimensions",
+      "method": "GET",
+      "description": "Pull width x height dimensions out of text, offline. Product listings, design specs and shipping labels carry sizes like 1920x1080, 2m x 3m or 10 by 15 cm. text= returns each pair found, deduplicated, with first-seen position, width, height, a shared unit and the aspect ratio. A unit on one side applies to both, so 2m x 3 reads as 2m x 3m. Numbers without an x or by between them stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-dimensions-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

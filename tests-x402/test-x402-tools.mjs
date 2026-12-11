@@ -2081,5 +2081,17 @@ if (LIVE) {
   ok(r.res.body.bearings.find((x) => x.raw === "southwest" && x.compass === "SW"), "brx: cardinal word mapped");
 }
 
+// ---------- x402-extract-dimensions ----------
+{
+  let r = await call("x402-extract-dimensions", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "dmx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "screen 1920x1080, canvas 2m x 3m, photo 10 by 15 cm, 5 apples no pair";
+  r = await call("x402-extract-dimensions", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3, "dmx paid: 3 pairs, unpaired numbers excluded");
+  ok(r.res.body.dimensions.find((x) => x.raw === "10 by 15 cm" && x.unit === "cm" && x.ratio === 0.67), "dmx: by-form with shared unit");
+  ok(r.res.body.dimensions.find((x) => x.raw === "1920x1080" && x.ratio === 1.78), "dmx: pixel pair ratio");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
