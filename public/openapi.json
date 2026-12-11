@@ -12246,6 +12246,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-readability": {
+   "get": {
+    "operationId": "api_x402_readability",
+    "summary": "Readability Score",
+    "description": "Readability scoring, fully offline: Flesch Reading Ease, Flesch-Kincaid Grade, word/sentence counts. Send text=... URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-readability-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

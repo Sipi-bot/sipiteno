@@ -3195,6 +3195,14 @@
     "GET"
    ],
    "category": "Utilities"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-readability",
+   "description": "Readability scoring, fully offline: Flesch Reading Ease, Flesch-Kincaid Grade, word/sentence counts. Send text=... URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-readability-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Utilities"
   }
  ]
 }
