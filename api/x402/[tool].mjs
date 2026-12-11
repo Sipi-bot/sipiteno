@@ -177,6 +177,8 @@ import { extractRatiosTool } from "../_lib/x402tools/x402-extract-ratios.mjs";
 import { extractPluscodesTool } from "../_lib/x402tools/x402-extract-pluscodes.mjs";
 import { extractBloodtypesTool } from "../_lib/x402tools/x402-extract-bloodtypes.mjs";
 import { extractShoesizesTool } from "../_lib/x402tools/x402-extract-shoesizes.mjs";
+import { cronNextRunTool } from "../_lib/x402tools/x402-cron-next-run.mjs";
+import { urlNormalizeTool } from "../_lib/x402tools/x402-url-normalize.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -357,6 +359,8 @@ export const TOOLS = {
   "x402-extract-pluscodes": extractPluscodesTool,
   "x402-extract-bloodtypes": extractBloodtypesTool,
   "x402-extract-shoesizes": extractShoesizesTool,
+  "x402-cron-next-run": cronNextRunTool,
+  "x402-url-normalize": urlNormalizeTool,
 };
 
 export default async function handler(req, res, deps = {}) {

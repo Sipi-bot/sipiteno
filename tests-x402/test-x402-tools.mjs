@@ -2203,5 +2203,28 @@ if (LIVE) {
   ok(r.res.body.shoesizes.find((x) => x.system === "UK" && x.value === 8 && x.eu_equivalent === 42), "ssx: UK single digit converted");
 }
 
+// ---------- x402-cron-next-run ----------
+{
+  let r = await call("x402-cron-next-run", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "crx missing cron -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-cron-next-run", { cron: "*/15 9-17 * * 1-5", from: "2026-12-11T09:00:00Z", count: 4 }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "crx paid: 4 occurrences computed");
+  ok(r.res.body.next[0] === "2026-12-11T09:15:00Z", "crx: first occurrence correct");
+  r = await call("x402-cron-next-run", { cron: "0 12 * * 7", from: "2026-12-11T00:00:00Z", count: 1 }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.next[0] === "2026-12-13T12:00:00Z", "crx: dow 7 accepted as Sunday");
+}
+
+// ---------- x402-url-normalize ----------
+{
+  let r = await call("x402-url-normalize", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "unx missing urls -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-url-normalize", { urls: "https://Example.com/Page/?utm_source=x, example.com/page, https://site.org:443/a?b=1&gclid=z#frag" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3, "unx paid: 3 urls normalized");
+  ok(r.res.body.normalized.find((x) => x.canonical === "https://example.com/Page"), "unx: host lowercased, port dropped, utm+gclid+frag stripped");
+  ok(r.res.body.unique_count === 3, "unx: dedupe keys present");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
