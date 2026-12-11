@@ -12579,6 +12579,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-receipt-check": {
+   "get": {
+    "operationId": "api_x402_receipt_check",
+    "summary": "Receipt Math Checker",
+    "description": "Verify receipt line items against the receipt total, offline: parses item amounts, subtotal, tax and total from raw receipt text, sums items, reports whether the math closes within tolerance. Send text= (URL-encoded, max 60000 chars). $0.003 USDC on Base. Preview at /api/x402/x402-receipt-check-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
