@@ -131,9 +131,37 @@ export async function proveOwnership(origin, host) {
   }
 }
 
-// Run registry (per serverless instance; the paid response
-// carries the full receipt, status endpoint is a convenience).
+// Run registry: in-memory first, best-effort JSON mirror on
+// disk (/tmp survives a warm serverless instance but is NOT
+// durable across instances). The receipt returned by the paid
+// call remains the source of truth.
 const runs = new Map();
-export function saveRun(run) { runs.set(run.run_id, run); if (runs.size > 500) runs.delete(runs.keys().next().value); }
-export function getRun(id) { return runs.get(String(id || "")) || null; }
+const RUNS_DIR = "/tmp/list402-runs";
+function persistRun(run) {
+  try {
+    const fs = require_node_fs();
+    fs.mkdirSync(RUNS_DIR, { recursive: true });
+    fs.writeFileSync(`${RUNS_DIR}/${run.run_id}.json`, JSON.stringify(run));
+  } catch { /* best effort */ }
+}
+function readRunFromDisk(id) {
+  try { return JSON.parse(require_node_fs().readFileSync(`${RUNS_DIR}/${id}.json`, "utf8")); }
+  catch { return null; }
+}
+function require_node_fs() {
+  // eslint-disable-next-line no-undef
+  return process.getBuiltinModule ? process.getBuiltinModule("node:fs") : require("node:fs");
+}
+export function saveRun(run) {
+  runs.set(run.run_id, run);
+  if (runs.size > 500) runs.delete(runs.keys().next().value);
+  persistRun(run);
+}
+export function getRun(id) {
+  id = String(id || "");
+  if (runs.has(id)) return runs.get(id);
+  const fromDisk = readRunFromDisk(id);
+  if (fromDisk) { runs.set(id, fromDisk); return fromDisk; }
+  return null;
+}
 export function newRunId(host) { return "run_" + crypto.createHash("sha256").update(host + ":" + Date.now() + ":" + crypto.randomBytes(8)).digest("hex").slice(0, 16); }
