@@ -242,6 +242,7 @@ import { timeoutAdvisorTool } from "../_lib/x402tools/x402-timeout-advisor.mjs";
 import { retryBudgetTool } from "../_lib/x402tools/x402-retry-budget.mjs";
 import { idempotencyKeyTool } from "../_lib/x402tools/x402-idempotency-key.mjs";
 import { tokenEstimatorTool } from "../_lib/x402tools/x402-token-estimator.mjs";
+import { contextWindowCheckTool } from "../_lib/x402tools/x402-context-window-check.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -488,6 +489,7 @@ export const TOOLS = {
   "x402-retry-budget": retryBudgetTool,
     "x402-idempotency-key": idempotencyKeyTool,
     "x402-token-estimator": tokenEstimatorTool,
+    "x402-context-window-check": contextWindowCheckTool,
   "x402-md-links": mdLinksTool,
 };
 

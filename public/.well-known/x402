@@ -3379,6 +3379,14 @@
     "GET"
    ],
    "category": "Agents"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-context-window-check",
+   "description": "Context-window fit check for paid LLM calls: tells you if your prompt plus the expected reply fits the model's window, how much headroom is left, and what a rerun costs if it overflows. Offline arithmetic. Send chars=, model=. $0.002 USDC on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
   }
  ]
 }
