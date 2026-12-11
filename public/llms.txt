@@ -169,3 +169,5 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Lottery: quick picks + exact jackpot odds for powerball, megamillions, euromillions, 649](https://sipiteno.com/api/x402/x402-lottery) - GET game=powerball. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-lottery-preview.
 
 - [Barcode: EAN-13 / UPC-A check digit validation or fill-in, SVG generation](https://sipiteno.com/api/x402/x402-barcode) - GET ean=590123412345. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-barcode-preview.
+- [Hash: SHA-2 / MD5 digest and HMAC signatures](https://sipiteno.com/api/x402/x402-hash) - GET text=hello&algo=sha256&key=. $0.002 USDC on Base.
+- [UUID Gen: fresh UUID v4 identifiers](https://sipiteno.com/api/x402/x402-uuid-gen) - GET count=1-50. $0.002 USDC on Base.
