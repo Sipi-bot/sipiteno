@@ -10472,6 +10472,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-rot-cipher": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "ROT13/ROT-N/Atbash text rotation",
+        "description": "Rotate letters in text, offline. Puzzle solvers, CTF writeups and game hints carry ROT13, ROT-N and Atbash encodings. Send text= to get the rotated text (default ROT13), all 25 rotation variants at once with rot=all, or mode=atbash for the mirror alphabet. Digits and punctuation pass through unchanged. Deterministic, reversible, no network. $0.002 USDC on Base. Preview at /api/x402/x402-rot-cipher-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text"
+          }
+        ]
+      }
     }
   }
 }

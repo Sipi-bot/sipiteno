@@ -2741,6 +2741,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-rot-cipher",
+      "method": "GET",
+      "description": "Rotate letters in text, offline. Puzzle solvers, CTF writeups and game hints carry ROT13, ROT-N and Atbash encodings. Send text= to get the rotated text (default ROT13), all 25 rotation variants at once with rot=all, or mode=atbash for the mirror alphabet. Digits and punctuation pass through unchanged. Deterministic, reversible, no network. $0.002 USDC on Base. Preview at /api/x402/x402-rot-cipher-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
