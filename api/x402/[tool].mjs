@@ -197,6 +197,8 @@ import { uuidGenTool } from "../_lib/x402tools/x402-uuid-gen.mjs";
 import { webhookVerifyTool } from "../_lib/x402tools/x402-webhook-verify.mjs";
 import { secretTokenTool } from "../_lib/x402tools/x402-secret-token.mjs";
 import { list402Tool } from "../_lib/x402tools/list402.mjs";
+import { dnsLookupTool } from "../_lib/x402tools/x402-dns-lookup.mjs";
+import { mercatorTool } from "../_lib/x402tools/x402-mercator.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -397,6 +399,8 @@ export const TOOLS = {
   "x402-webhook-verify": webhookVerifyTool,
   "x402-secret-token": secretTokenTool,
   "list402": list402Tool,
+  "x402-dns-lookup": dnsLookupTool,
+  "x402-mercator": mercatorTool,
 };
 
 export default async function handler(req, res, deps = {}) {
