@@ -2573,6 +2573,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-ages",
+      "method": "GET",
+      "description": "Pull ages out of text, offline. Profiles, case notes and support tickets carry ages like 32 years old, aged 45 or age 18 plus. text= returns each age found, deduplicated, with first-seen position, the raw text and the age in years. Requires an age context word nearby, so plain numbers stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-ages-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

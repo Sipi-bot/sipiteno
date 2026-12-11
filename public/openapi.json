@@ -9896,6 +9896,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-ages": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract ages in years from text",
+        "description": "Pull ages out of text, offline. Profiles, case notes and support tickets carry ages like 32 years old, aged 45 or age 18 plus. text= returns each age found, deduplicated, with first-seen position, the raw text and the age in years. Requires an age context word nearby, so plain numbers stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-ages-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
