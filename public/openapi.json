@@ -15003,6 +15003,73 @@
           "price_out_per_M"
         ]
       }
+    },
+    "/api/x402/x402-session-growth-cost": {
+      "get": {
+        "summary": "Session history tax: long-session cost growth vs compact cap",
+        "description": "Session history tax: in a long agent session every turn re-reads all prior turns, so the bill grows with the square of session length while output stays linear. Prices total session cost, average cost per turn, the share that is pure history re-read, the same session with a compact cap, and verdicts: history share over 80 percent so compact or summarize, 40 to 80 percent so watch it, or under 40 percent so the session is lean. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "turns": "40",
+          "new_tokens_per_turn": "3000",
+          "output_tokens_per_turn": "400",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "x-sipiteno-params": [
+          "turns",
+          "new_tokens_per_turn",
+          "output_tokens_per_turn",
+          "price_in_per_M",
+          "price_out_per_M",
+          "compact_cap_tokens"
+        ]
+      }
     }
   }
 }
