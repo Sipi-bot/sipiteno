@@ -2093,5 +2093,16 @@ if (LIVE) {
   ok(r.res.body.dimensions.find((x) => x.raw === "1920x1080" && x.ratio === 1.78), "dmx: pixel pair ratio");
 }
 
+// ---------- x402-extract-ages ----------
+{
+  let r = await call("x402-extract-ages", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "agx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "client is 32 years old, aged 45, minimum age 18+, 300 years old absurd";
+  r = await call("x402-extract-ages", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3, "agx paid: 3 ages, absurd 300 excluded");
+  ok(r.res.body.ages.find((x) => x.raw === "age 18+" && x.years === 18), "agx: age N+ form");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
