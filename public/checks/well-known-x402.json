@@ -1,0 +1,275 @@
+{
+  "x402Version": 2,
+  "resources": [
+    {
+      "url": "https://sipiteno.com/api/x402/sign-or-stop",
+      "method": "POST",
+      "description": "Ask before your agent signs: send a Base transaction or EIP-712 payload, get allow, warn or block with reasons. Flags approvals to plain wallets, unlimited allowances, Permit2/Seaport drains, OFAC addresses, failing simulations. Never signs. $0.01 USDC, settled only after a verdict; RPC failure or unknown verdict = no charge. Free: 20/wallet/UTC day via Sign-In-With-X, global cap 1,000/day.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/preflight",
+      "method": "GET",
+      "description": "Check an x402 endpoint before your agent pays it. Reads the endpoint's unpaid 402 (never pays it), decodes v1/v2 challenges, confirms the asset is real USDC, gives the price in USD, payTo and network, and looks it up in the Coinbase x402 Bazaar for 30-day payers and calls. Returns allow, warn or block with reasons. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/trust-check",
+      "method": "GET",
+      "description": "Public-signal check of an x402 endpoint (never pays it): 402 challenge, Coinbase Bazaar 30-day payers and calls, PayAPI Market listed or settlement-verified flag, domain age, OFAC SDN ETH-address snapshot of payTo (123 addresses, 2026-12-04, 0xB10C list) and price vs the market. Returns a 0-100 score with reasons. Signals, not guarantees: a high score does not prove the API returns correct data. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/token-safety",
+      "method": "GET",
+      "description": "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.02 USDC on Base. Not charged if the chain cannot be read.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "20000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/injection-screen",
+      "method": "POST",
+      "description": "Use when your agent is about to read untrusted text (web page, email, tool output) and must not follow orders hidden in it. Detects embedded orders: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/sanctions-screen",
+      "method": "GET",
+      "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Not charged if OFAC is unreachable.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/tx-guard",
+      "method": "POST",
+      "description": "Check a Base transaction or EIP-712 signature before your agent signs it. Decodes approve, setApprovalForAll, transfers, EIP-2612 and Permit2 permits, Seaport orders and multicall; flags unlimited approvals, approvals to plain wallets, unverified spenders, OFAC-listed addresses and failing simulations (eth_call). Returns allow, warn or block with reasons. Never signs or sends. POST JSON {to,data,value,from} or {typed_data}. $0.01 USDC on Base. Not charged if Base RPC is unreachable.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/funding-rates",
+      "method": "GET",
+      "description": "Per-call perpetual futures funding rates across venues: Binance USD-M and Bybit linear side by side for one USDT pair, with mark prices, next funding times and the cross-venue funding spread (the arb signal). Keyless public APIs, charged only when the pair resolves on both venues. $0.005 USDC on Base. Free preview at /api/x402/funding-rates-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/wallet-balance",
+      "method": "GET",
+      "description": "Per-call on-chain token balances for any wallet on Base, read straight from the ERC20 contracts: USDC and ETH by symbol, or any token address with its symbol and decimals auto-read. Keyless. Use it to check a payer balance before attempting an x402 payment. Charged only when at least one balance is read. $0.005 USDC on Base. Free preview at /api/x402/wallet-balance-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/base-tx",
+      "method": "GET",
+      "description": "Use when you need to confirm that a Base transaction (for example an x402 settlement) succeeded. Per-call transaction receipt check on Base, read straight from the node: success or reverted status, block, timestamp, gas used, value, and ERC20 Transfer events decoded. Keyless. Use it to confirm an x402 settlement actually landed. Charged only when the tx has a final status. $0.002 USDC on Base. Free preview at /api/x402/base-tx-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/sig-verify",
+      "method": "GET",
+      "description": "Use when an agent or wallet claims an identity and you need proof that it signed a message. Per-call wallet-signature verification, pure cryptography, no chain calls: confirm a signature over a message really came from the claimed address, with optional SIWE binding (domain and nonce). Use it to authenticate an agent or user by wallet ownership. $0.005 USDC on Base. Free preview at /api/x402/sig-verify-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/payment-proof",
+      "method": "GET",
+      "description": "Use when a counterparty says 'I paid' and you need a yes/no from Base before you deliver. Per-call verification that a claimed Base payment actually happened: pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "4000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-token-compare",
+      "method": "GET",
+      "description": "Use when an agent must choose between two tokens on recent performance. Two tokens head to head in ONE paid call: send two token ids and I price both and compute 24h / 7d / 30d change for each, then return the relative verdict: which token outperformed, by how many percentage points, over which window. The fastest way for an agent to answer which of these two is stronger. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-compare-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-token-range",
+      "method": "GET",
+      "description": "Use when you need to know whether a token trades near its 30-day high or low. Where is a token inside its own recent price range? Send a token id and I compute the 30-day high and low, where the current price sits as a percentile of that range (0 = at the low, 100 = at the high), and a plain verdict: near the top, mid-range or near the bottom. Plus distance from the high and low in percent. Charged when the range resolves. $0.005 USDC on Base. Preview at /api/x402/x402-token-range-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-token-volatility",
+      "method": "GET",
+      "description": "Use when an agent must rank a watchlist by risk before allocating. How bumpy is each token in a watchlist? Send up to 10 token ids and I compute each token's 30-day volatility (standard deviation of daily returns, in percent), rank them from calmest to wildest, and give a plain verdict per token: calm, moderate or wild. Covers a whole watchlist in one call for $0.005 USDC on Base. Charged when the ranking resolves. Preview at /api/x402/x402-token-volatility-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
+    }
+  ]
+}
