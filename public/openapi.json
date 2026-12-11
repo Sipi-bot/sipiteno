@@ -15544,6 +15544,72 @@
           "price_in_per_M"
         ]
       }
+    },
+    "/api/x402/x402-tool-schema-cost": {
+      "get": {
+        "summary": "Tool list tax: unused tool schemas ride every call",
+        "description": "Tool list tax: an agent that loads 50 tool definitions into every request pays for 50 x 800 tokens on each call even when it uses 8, so the unused schemas are most of the context bill. Prices the fat tool list, the same month loading only the used schemas, savings, and verdicts: more than 30 tools loaded so load on demand, 10 to 30 so trim unused, or under 10 so the list is lean. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "calls_per_month": "1000",
+          "tools_loaded": "50",
+          "tokens_per_schema": "800",
+          "tools_used_avg": "8",
+          "price_in_per_M": "3"
+        },
+        "x-sipiteno-params": [
+          "calls_per_month",
+          "tools_loaded",
+          "tokens_per_schema",
+          "tools_used_avg",
+          "price_in_per_M"
+        ]
+      }
     }
   }
 }

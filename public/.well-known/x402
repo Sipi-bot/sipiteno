@@ -2803,6 +2803,44 @@
         },
         "description": "Memory bloat tax: an agent whose persistent memory grows every session re-reads a bigger file each time, so 30 sessions with 500 growth tokens read about 50 percent more than the base file by month end. Prices unbounded memory spend, the same month with a size cap, savings, and verdicts: memory past the cap so trim to a cap, over 50 percent above base so prune periodically, or within 50 percent so growth is fine. Offline arithmetic, JSON, no API key, free preview endpoint."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-tool-schema-cost",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "calls_per_month": "1000",
+          "tools_loaded": "50",
+          "tokens_per_schema": "800",
+          "tools_used_avg": "8",
+          "price_in_per_M": "3"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "calls_per_month": {
+              "type": "string"
+            },
+            "tools_loaded": {
+              "type": "string"
+            },
+            "tokens_per_schema": {
+              "type": "string"
+            },
+            "tools_used_avg": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Tool list tax: an agent that loads 50 tool definitions into every request pays for 50 x 800 tokens on each call even when it uses 8, so the unused schemas are most of the context bill. Prices the fat tool list, the same month loading only the used schemas, savings, and verdicts: more than 30 tools loaded so load on demand, 10 to 30 so trim unused, or under 10 so the list is lean. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }
