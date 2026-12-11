@@ -2875,6 +2875,40 @@
         },
         "description": "Eval battery tax: running the full eval suite on every commit bills 30k tokens x 200 runs even when an 8 percent smoke subset catches the same regressions, so 92 percent of the eval bill buys nothing extra. Prices the full-battery month, the smoke-per-run month with a full nightly or weekly run, savings, and verdicts: more than 20 eval runs a month so smoke per run and go full nightly, 5 to 20 so go full weekly, or under 5 so the battery is cheap enough as is. Offline arithmetic, JSON, no API key, free preview endpoint."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-verbosity-cost",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "turns_per_month": "2000",
+          "avg_tokens_out": "600",
+          "verbose_pct": "30",
+          "price_out_per_M": "15"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "turns_per_month": {
+              "type": "string"
+            },
+            "avg_tokens_out": {
+              "type": "string"
+            },
+            "verbose_pct": {
+              "type": "string"
+            },
+            "price_out_per_M": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Verbosity tax: output tokens bill 3 to 4 times the input price, and an agent whose answers are 30 percent padding pays for re-explaining things the user never asked to hear again on every single turn. Prices the padded month, the same month with tight answers, savings, and verdicts: padding past 50 percent so cut the style, 20 to 50 so trim the examples, or under 20 percent so the voice is already tight. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }

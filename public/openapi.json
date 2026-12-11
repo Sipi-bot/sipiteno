@@ -15674,6 +15674,70 @@
           "price_in_per_M"
         ]
       }
+    },
+    "/api/x402/x402-verbosity-cost": {
+      "get": {
+        "summary": "Verbosity tax: padded output bills the expensive side every turn",
+        "description": "Verbosity tax: output tokens bill 3 to 4 times the input price, and an agent whose answers are 30 percent padding pays for re-explaining things the user never asked to hear again on every single turn. Prices the padded month, the same month with tight answers, savings, and verdicts: padding past 50 percent so cut the style, 20 to 50 so trim the examples, or under 20 percent so the voice is already tight. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "turns_per_month": "2000",
+          "avg_tokens_out": "600",
+          "verbose_pct": "30",
+          "price_out_per_M": "15"
+        },
+        "x-sipiteno-params": [
+          "turns_per_month",
+          "avg_tokens_out",
+          "verbose_pct",
+          "price_out_per_M"
+        ]
+      }
     }
   }
 }
