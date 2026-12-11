@@ -215,6 +215,7 @@ import { unitsTool } from "../_lib/x402tools/x402-units.mjs";
 import { ogMetaTool } from "../_lib/x402tools/x402-og-meta.mjs";
 import { pdfTextTool } from "../_lib/x402tools/x402-pdf-text.mjs";
 import { languageTool } from "../_lib/x402tools/x402-language.mjs";
+import { cronTool } from "../_lib/x402tools/x402-cron.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -434,6 +435,7 @@ export const TOOLS = {
   "x402-og-meta": ogMetaTool,
   "x402-pdf-text": pdfTextTool,
   "x402-language": languageTool,
+  "x402-cron": cronTool,
   "x402-md-links": mdLinksTool,
 };
 
