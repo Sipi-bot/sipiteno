@@ -14521,6 +14521,72 @@
           }
         }
       }
+    },
+    "/api/x402/x402-fee-erosion": {
+      "get": {
+        "summary": "Fee erosion on micropayment revenue: fee share per settlement, net per call, min price under 10% fees, batch size",
+        "description": "Computes fee share of each settlement (gas plus facilitator cut), net revenue per call, monthly and annual net, minimum sale price that keeps fees under 10 percent, and the calls-per-settlement batch size to get there at the current price. Verdict branches: facilitator alone at 10 percent or more can never reach the target, 25 percent or more means raise price or batch, 10 to 25 percent means batching is the free fix, under 10 percent means volume is the lever. Offline arithmetic. Preview: /api/x402/x402-fee-erosion-preview.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "sale_price_usd": "0.002",
+          "calls_per_month": "50000",
+          "gas_usd_per_settlement": "0.0005",
+          "facilitator_fee_pct": "1",
+          "calls_per_settlement": "1"
+        },
+        "x-sipiteno-params": [
+          "sale_price_usd",
+          "calls_per_month",
+          "gas_usd_per_settlement",
+          "facilitator_fee_pct",
+          "calls_per_settlement"
+        ]
+      }
     }
   }
 }
