@@ -11765,6 +11765,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-quotes": {
+   "get": {
+    "operationId": "api_x402_quotes",
+    "summary": "Quotes",
+    "description": "Inspirational quotes, keyless: one random quote with author via ZenQuotes. No parameters needed. For newsletters, decks and onboarding copy. Upstream limit 5 req/30s. $0.002 USDC on Base. Preview at /api/x402/x402-quotes-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

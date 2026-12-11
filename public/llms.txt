@@ -186,3 +186,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Define: Wiktionary definitions, keyless](https://sipiteno.com/api/x402/x402-define) - $0.002 USDC on Base.
 - [Geocode: forward+reverse via OpenStreetMap, keyless](https://sipiteno.com/api/x402/x402-geocode) - $0.002 USDC on Base.
 - [Jokes: family-safe dad jokes + search, keyless](https://sipiteno.com/api/x402/x402-jokes) - $0.002 USDC on Base.
+- [Quotes: inspirational quotes with author, keyless](https://sipiteno.com/api/x402/x402-quotes) - $0.002 USDC on Base.
