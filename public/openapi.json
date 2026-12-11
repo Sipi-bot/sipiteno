@@ -15206,6 +15206,74 @@
           "price_out_per_M"
         ]
       }
+    },
+    "/api/x402/x402-loop-overrun-cost": {
+      "get": {
+        "summary": "Runaway loop tax: agent loops past the call budget",
+        "description": "Runaway loop tax: an agent without a per-task call cap keeps issuing calls after the job is done, and a loop that runs 3x over budget burns 3x the bill for the same result. Prices budgeted spend, actual spend at the overrun factor, the overrun bill, and verdicts: factor over 2 so add a hard call cap, 1.2 to 2 so add a duplicate-result guard, or at or under 1.2 so the loop is disciplined. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "calls_needed": "200",
+          "overrun_factor": "3",
+          "tokens_in": "4000",
+          "tokens_out": "500",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "x-sipiteno-params": [
+          "calls_needed",
+          "overrun_factor",
+          "tokens_in",
+          "tokens_out",
+          "price_in_per_M",
+          "price_out_per_M"
+        ]
+      }
     }
   }
 }
