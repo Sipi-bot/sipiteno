@@ -2285,5 +2285,22 @@ if (LIVE) {
   ok(r.res.code === 400, "mrs: invalid morse chars -> 400");
 }
 
+// ---------- x402-swift-bic ----------
+{
+  let r = await call("x402-swift-bic", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "swf missing bic -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-swift-bic", { bic: "DEUTDEFF" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.valid === true && r.res.body.bank_code === "DEUT" && r.res.body.country === "DE", "swf paid: DEUTDEFF decoded");
+  r = await call("x402-swift-bic", { bic: "BNPAFRPPXXX" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.branch_code === "XXX", "swf: branch code extracted");
+  r = await call("x402-swift-bic", { bic: "DEUTDE00" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.test_flag === true, "swf: test BIC flagged");
+  r = await call("x402-swift-bic", { bic: "DEU1DEFF" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.valid === false, "swf: digit in country -> valid false");
+  r = await call("x402-swift-bic", { bic: "DEUT" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 400, "swf: too short -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

@@ -10678,6 +10678,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-swift-bic": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "SWIFT/BIC bank code validation and decode",
+        "description": "Validate SWIFT/BIC bank codes and decode their parts, offline. Payment forms, bank integrations and invoice checks need BIC validation before money moves. Send bic= to validate: DEUTDEFF, CHASUS33, BNPAFRPPXXX. Returns valid plus the decoded structure: bank code, ISO country, city code, optional branch code and test flag (location code ending in 0 = test BIC). Format check only, no network lookup. $0.002 USDC on Base. Preview at /api/x402/x402-swift-bic-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "bic",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "BIC"
+          }
+        ]
+      }
     }
   }
 }
