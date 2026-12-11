@@ -11728,6 +11728,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-jokes": {
+   "get": {
+    "operationId": "api_x402_jokes",
+    "summary": "Jokes",
+    "description": "Family-safe dad jokes, keyless: one random joke, or search by term with up to 10 hits and total count. Send term=coffee for search. For bots, newsletters and ice-breakers. $0.002 USDC on Base. Preview at /api/x402/x402-jokes-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

@@ -3083,6 +3083,14 @@
     "GET"
    ],
    "category": "Maps"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-jokes",
+   "description": "Family-safe dad jokes, keyless: one random joke, or search by term with up to 10 hits and total count. Send term=coffee for search. For bots, newsletters and ice-breakers. $0.002 USDC on Base. Preview at /api/x402/x402-jokes-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Content"
   }
  ]
 }
