@@ -233,6 +233,10 @@ The most you can pay for traffic without losing money: max CPA, CPL, CPC, ROAS f
 GET https://sipiteno.com/api/x402/x402-ltv-cac
 The one number that decides whether your business model works: LTV, CAC payback months, LTV:CAC ratio, max CAC at 3:1, verdict. Params: price_usd_monthly, gross_margin_pct, monthly_churn_pct, cac_usd. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-ltv-cac-preview
 
+## x402-nrr
+GET https://sipiteno.com/api/x402/x402-nrr
+Does your customer base grow itself? NRR percentage, MRR after 12 months with zero new sales, churned MRR, new customers needed to stand still. Params: customers_count, price_usd_monthly, monthly_churn_pct, monthly_expansion_pct. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-nrr-preview
+
 - [Translate: ~100 language pairs, keyless](https://sipiteno.com/api/x402/x402-translate) - $0.002 USDC on Base.
 - [IP Geo: country, city, ASN, timezone, keyless](https://sipiteno.com/api/x402/x402-ip-geo) - $0.002 USDC on Base.
 - [Define: Wiktionary definitions, keyless](https://sipiteno.com/api/x402/x402-define) - $0.002 USDC on Base.

@@ -14010,6 +14010,58 @@
           }
         }
       }
+    },
+    "/api/x402/x402-nrr": {
+      "get": {
+        "summary": "Does your customer base grow itself?",
+        "description": "Net revenue retention from churn minus upgrades: NRR percentage, MRR after 12 months with zero new sales, churned MRR, new customers needed just to stand still, and a verdict on whether the base compounds or leaks. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "customers_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "paying customers now"
+          },
+          {
+            "name": "price_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "average monthly price, USD"
+          },
+          {
+            "name": "monthly_churn_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "customers lost per month, percent"
+          },
+          {
+            "name": "monthly_expansion_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly revenue added from upgrades per customer, percent"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "nrr result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
