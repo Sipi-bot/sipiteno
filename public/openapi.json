@@ -14313,6 +14313,58 @@
           }
         }
       }
+    },
+    "/api/x402/x402-nps": {
+      "get": {
+        "summary": "Net promoter score from raw survey counts",
+        "description": "Net promoter score from raw survey counts: promoters minus detractors as a percent of all answers, from -100 to +100, with the promoter, passive, and detractor mix, a verdict band (70+ world-class, 50-69 excellent, 30-49 good, 0-29 needs work, under 0 churn is winning), the exact number of detractors you would need to move to passives or promoters to reach the next band up, and what to do at this score. Works with any survey size. Offline arithmetic. Send promoters=, passives=, detractors=. $0.002 USDC on Base. Preview at /api/x402/x402-nps-preview.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }

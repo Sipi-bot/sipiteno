@@ -851,6 +851,12 @@ Free preview: https://sipiteno.com/api/x402/x402-url-normalize-preview
 
 ## SaaS
 
+### x402-nps
+GET https://sipiteno.com/api/x402/x402-nps
+Net promoter score from raw survey counts: promoters minus detractors as a percent of all answers, from -100 to +100, with the promoter, passive, and detractor mix, a verdict band (70+ world-class, 50-69 excellent, 30-49 good, 0-29 needs work, under 0 churn is winning), the exact number of detractors you would need to move to passives or promoters to reach the next band up, and what to do at this score. Works with any survey size. Offline arithmetic. Send promoters=, passives=, detractors=. $0.002 USDC on Base. Preview at /api/x402/x402-nps-preview.
+Params: promoters (survey answers scoring 9 or 10, whole number); passives (survey answers scoring 7 or 8, whole number); detractors (survey answers scoring 0 to 6, whole number)
+Free preview: https://sipiteno.com/api/x402/x402-nps-preview
+
 ### x402-price-elasticity
 GET https://sipiteno.com/api/x402/x402-price-elasticity
 Price elasticity of demand from a real A/B or price change: arc elasticity = percent change in units divided by percent change in price, plus a verdict (elastic, inelastic, or unit elastic), the revenue delta between the two price points, and a Hormozi-style action: inelastic plus a raise means keep raising, inelastic plus a cut means raise back, elastic plus a cut worked, elastic plus a raise means roll back. Also shows the unit count needed at the new price to match old revenue. Offline arithmetic. Send baseline_price_usd=, baseline_units_sold=, new_price_usd=, new_units_sold=. $0.002 USDC on Base. Preview at /api/x402/x402-price-elasticity-preview.
