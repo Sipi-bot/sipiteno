@@ -3493,6 +3493,14 @@
    "category": "Onboarding"
   },
   {
+   "url": "https://sipiteno.com/api/x402/x402-ad-breakeven",
+   "description": "The most you can pay for traffic without losing money: max CPA per customer, max CPL per lead, max CPC per click, the ROAS floor, and a safe bid target at a 50% profit buffer. Offline arithmetic. Send price_usd=, margin_pct=, click_to_lead_pct=, lead_to_customer_pct=. $0.002 USDC on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Ads"
+  },
+  {
    "url": "https://sipiteno.com/api/x402/x402-rate-limit-budget",
    "description": "Agent budget pacing before the wallet runs dry mid-task: calls it affords, days it lasts at your rate, and whether the plan rate limit can carry the schedule. Offline arithmetic. Send budget_usd=, call_cost=, calls_per_day=, rate_limit_per_min=. $0.002 USDC on Base.",
    "methods": [

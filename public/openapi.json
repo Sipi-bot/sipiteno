@@ -13906,6 +13906,58 @@
           }
         }
       }
+    },
+    "/api/x402/x402-ad-breakeven": {
+      "get": {
+        "summary": "The most you can pay for traffic without losing money",
+        "description": "Max CPA per customer, max CPL per lead, max CPC per click, the ROAS floor, and a safe bid target at a 50% profit buffer. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "price per customer, USD"
+          },
+          {
+            "name": "margin_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "gross margin per sale, percent"
+          },
+          {
+            "name": "click_to_lead_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "clicks becoming leads, percent"
+          },
+          {
+            "name": "lead_to_customer_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "leads becoming customers, percent"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "breakeven result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }

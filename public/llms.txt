@@ -225,6 +225,10 @@ What a referral program is really worth: k-factor, new customers in 6 months, re
 GET https://sipiteno.com/api/x402/x402-trial-conversion
 What your free trial actually earns and costs: paid conversions, first-month margin vs trial cost, value per conversion point, break-even conversion rate. Params: trial_signups, trial_to_paid_pct, price_usd_monthly, margin_pct, trial_cost_usd. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-trial-conversion-preview
 
+## x402-ad-breakeven
+GET https://sipiteno.com/api/x402/x402-ad-breakeven
+The most you can pay for traffic without losing money: max CPA, CPL, CPC, ROAS floor, safe bid target. Params: price_usd, margin_pct, click_to_lead_pct, lead_to_customer_pct. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-ad-breakeven-preview
+
 - [Translate: ~100 language pairs, keyless](https://sipiteno.com/api/x402/x402-translate) - $0.002 USDC on Base.
 - [IP Geo: country, city, ASN, timezone, keyless](https://sipiteno.com/api/x402/x402-ip-geo) - $0.002 USDC on Base.
 - [Define: Wiktionary definitions, keyless](https://sipiteno.com/api/x402/x402-define) - $0.002 USDC on Base.
