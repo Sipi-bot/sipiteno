@@ -13060,6 +13060,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-token-estimator": {
+   "get": {
+    "operationId": "api_x402_token_estimator",
+    "summary": "Token Estimator",
+    "description": "Token and cost estimator for paid LLM calls: converts your prompt length into estimated tokens and dollars before you send it, with a per-request and per-1k-requests bill. Offline arithmetic. Send chars=, model=. $0.002 USDC on Base. Preview at /api/x402/x402-token-estimator-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
