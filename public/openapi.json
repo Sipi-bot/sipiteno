@@ -12135,6 +12135,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-ua-parse": {
+   "get": {
+    "operationId": "api_x402_ua_parse",
+    "summary": "User-Agent Parser",
+    "description": "Parse any User-Agent header, fully offline: browser + version, OS + version, device type, bot detection with bot name. Send ua=... URL-encoded. No upstream, never rate-limited. $0.002 USDC on Base. Preview at /api/x402/x402-ua-parse-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

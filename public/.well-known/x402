@@ -3171,6 +3171,14 @@
     "GET"
    ],
    "category": "Utilities"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-ua-parse",
+   "description": "Parse any User-Agent header, fully offline: browser + version, OS + version, device type, bot detection with bot name. Send ua=... URL-encoded. No upstream, never rate-limited. $0.002 USDC on Base. Preview at /api/x402/x402-ua-parse-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Utilities"
   }
  ]
 }

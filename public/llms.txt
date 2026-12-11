@@ -196,3 +196,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [PDF Text: plain text from any PDF URL](https://sipiteno.com/api/x402/x402-pdf-text) - $0.002 USDC on Base.
 - [Language Detection: offline, 10 languages](https://sipiteno.com/api/x402/x402-language) - $0.002 USDC on Base.
 - [Cron Parser: description + next N runs, any timezone](https://sipiteno.com/api/x402/x402-cron) - $0.002 USDC on Base.
+- [User-Agent Parser: browser, OS, device, bot detection](https://sipiteno.com/api/x402/x402-ua-parse) - $0.002 USDC on Base.
