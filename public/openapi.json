@@ -12986,6 +12986,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-retry-budget": {
+   "get": {
+    "operationId": "api_x402_retry_budget",
+    "summary": "Retry Budget",
+    "description": "Retry budget for agent jobs: given call cost, success rate and total budget, returns how many retries fit, the odds the job lands, and expected spend, with a recommended cap. Offline arithmetic. Send success_rate= (0..1), call_cost=, budget=. $0.002 USDC on Base. Preview at /api/x402/x402-retry-budget-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

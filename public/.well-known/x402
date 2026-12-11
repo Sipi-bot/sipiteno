@@ -3355,6 +3355,14 @@
     "GET"
    ],
    "category": "Agents"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-retry-budget",
+   "description": "Retry budget for agent jobs: given call cost, success rate and total budget, returns how many retries fit, the odds the job lands, and expected spend, with a recommended cap. Offline arithmetic. Send success_rate= (0..1), call_cost=, budget=. $0.002 USDC on Base. Preview at /api/x402/x402-retry-budget-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
   }
  ]
 }
