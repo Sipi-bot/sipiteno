@@ -2797,6 +2797,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-swift-bic",
+      "method": "GET",
+      "description": "Validate SWIFT/BIC bank codes and decode their parts, offline. Payment forms, bank integrations and invoice checks need BIC validation before money moves. Send bic= to validate: DEUTDEFF, CHASUS33, BNPAFRPPXXX. Returns valid plus the decoded structure: bank code, ISO country, city code, optional branch code and test flag (location code ending in 0 = test BIC). Format check only, no network lookup. $0.002 USDC on Base. Preview at /api/x402/x402-swift-bic-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
