@@ -3347,6 +3347,14 @@
     "GET"
    ],
    "category": "Agents"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-timeout-advisor",
+   "description": "Timeout advisor for agent API calls: given typical and slow-call durations, recommends a timeout, estimates how many calls it would cut, and shows wasted budget from overly generous timeouts. Offline arithmetic. Send typical_s= and slow_s=. $0.002 USDC on Base. Preview at /api/x402/x402-timeout-advisor-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
   }
  ]
 }
