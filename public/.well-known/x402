@@ -2601,6 +2601,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-extract-geohashes",
+      "method": "GET",
+      "description": "Pull geohash codes out of text, offline. Logistics notes, wildlife sightings and geo datasets carry geohashes like u4pruydqqvj or 9q8yy. text= returns each geohash found, deduplicated, with first-seen position, its length, the decoded latitude and longitude center and the cell size in degrees. A geohash context word must sit nearby, so random base32-looking words stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-geohashes-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
