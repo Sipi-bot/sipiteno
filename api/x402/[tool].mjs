@@ -280,6 +280,7 @@ import { sessionGrowthTool } from "../_lib/x402tools/x402-session-growth-cost.mj
 import { duplicateWorkTool } from "../_lib/x402tools/x402-duplicate-work-tax.mjs";
 import { planChurnTool } from "../_lib/x402tools/x402-plan-churn-cost.mjs";
 import { loopOverrunTool } from "../_lib/x402tools/x402-loop-overrun-cost.mjs";
+import { idleRunTool } from "../_lib/x402tools/x402-idle-run-cost.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -565,6 +566,7 @@ export const TOOLS = {
   "x402-duplicate-work-tax": duplicateWorkTool,
   "x402-plan-churn-cost": planChurnTool,
   "x402-loop-overrun-cost": loopOverrunTool,
+  "x402-idle-run-cost": idleRunTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };

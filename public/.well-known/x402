@@ -2639,6 +2639,48 @@
         },
         "description": "Runaway loop tax: an agent without a per-task call cap keeps issuing calls after the job is done, and a loop that runs 3x over budget burns 3x the bill for the same result. Prices budgeted spend, actual spend at the overrun factor, the overrun bill, and verdicts: factor over 2 so add a hard call cap, 1.2 to 2 so add a duplicate-result guard, or at or under 1.2 so the loop is disciplined. Offline arithmetic, JSON, no API key, free preview endpoint."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-idle-run-cost",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "runs_per_month": "2000",
+          "empty_pct": "30",
+          "tokens_in": "8000",
+          "tokens_out": "200",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "runs_per_month": {
+              "type": "string"
+            },
+            "empty_pct": {
+              "type": "string"
+            },
+            "tokens_in": {
+              "type": "string"
+            },
+            "tokens_out": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            },
+            "price_out_per_M": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Empty-run tax: a scheduled agent pays its full context load on every run even when there is nothing to do, so a cron with 30 percent empty runs burns 30 percent of the bill on runs that produced nothing. Prices monthly spend, the empty-run waste, savings from event triggers, savings from doubling the interval, and verdicts: empty share over 40 percent so switch to event triggers, 10 to 40 percent so double the interval first, or under 10 percent so the schedule is tight. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }

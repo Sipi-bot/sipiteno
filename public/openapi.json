@@ -15274,6 +15274,74 @@
           "price_out_per_M"
         ]
       }
+    },
+    "/api/x402/x402-idle-run-cost": {
+      "get": {
+        "summary": "Empty-run tax: scheduled agent runs that find nothing to do",
+        "description": "Empty-run tax: a scheduled agent pays its full context load on every run even when there is nothing to do, so a cron with 30 percent empty runs burns 30 percent of the bill on runs that produced nothing. Prices monthly spend, the empty-run waste, savings from event triggers, savings from doubling the interval, and verdicts: empty share over 40 percent so switch to event triggers, 10 to 40 percent so double the interval first, or under 10 percent so the schedule is tight. Offline arithmetic, JSON, no API key, free preview endpoint.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "runs_per_month": "2000",
+          "empty_pct": "30",
+          "tokens_in": "8000",
+          "tokens_out": "200",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "x-sipiteno-params": [
+          "runs_per_month",
+          "empty_pct",
+          "tokens_in",
+          "tokens_out",
+          "price_in_per_M",
+          "price_out_per_M"
+        ]
+      }
     }
   }
 }
