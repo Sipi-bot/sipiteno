@@ -2302,5 +2302,20 @@ if (LIVE) {
   ok(r.res.code === 400, "swf: too short -> 400");
 }
 
+// ---------- x402-nato-alphabet ----------
+{
+  let r = await call("x402-nato-alphabet", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "nato missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-nato-alphabet", { text: "SOS" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.result === "Sierra Oscar Sierra", "nato paid: encode SOS");
+  r = await call("x402-nato-alphabet", { nato: "Sierra, Oscar, Sierra" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.result === "sos", "nato: decode comma words");
+  r = await call("x402-nato-alphabet", { nato: "Nonsense" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.error === "bad_input", "nato: unknown word rejected");
+  r = await call("x402-nato-alphabet", { text: "caf\u00e9" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.error === "bad_input", "nato: non-ascii rejected");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

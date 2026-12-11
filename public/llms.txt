@@ -153,3 +153,5 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Morse Code: encode text to Morse and decode back, word sep /](https://sipiteno.com/api/x402/x402-morse-code) - GET text=SOS or morse=...+---+... $0.002 USDC on Base via x402. Free preview: /api/x402/x402-morse-code-preview.
 
 - [Swift BIC: validate and decode SWIFT/BIC bank codes offline](https://sipiteno.com/api/x402/x402-swift-bic) - GET bic=DEUTDEFF. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-swift-bic-preview.
+
+- [NATO Alphabet: encode text to NATO phonetic, decode spelled words back](https://sipiteno.com/api/x402/x402-nato-alphabet) - GET text=SOS. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-nato-alphabet-preview.

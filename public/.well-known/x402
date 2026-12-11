@@ -2811,6 +2811,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-nato-alphabet",
+      "method": "GET",
+      "description": "Encode text to the NATO phonetic alphabet and decode spelled words back, offline. Radio callsigns, aviation, customer service readbacks and games use NATO spellings. Send text= to encode (e.g. SOS becomes Sierra Oscar Sierra), or nato= to decode spelled words back, where words are separated by commas or newlines. Unknown characters are rejected with bad_input. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-nato-alphabet-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }
