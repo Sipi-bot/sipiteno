@@ -47,7 +47,7 @@ export const urlNormalizeTool = {
       if ((u.protocol === "http:" && u.port === "80") || (u.protocol === "https:" && u.port === "443")) u.port = "";
       u.hash = "";
       const keep = new URLSearchParams();
-      for (const [k, val] of u.searchParams) if (!TRACK.test(k.toLowerCase())) keep.append(k.toLowerCase(), val);
+      for (const [k, val] of u.searchParams) { const lk = k.toLowerCase(); if (!TRACK.test(lk) && !lk.startsWith("utm_")) keep.append(lk, val); }
       u.search = keep.toString();
       let path = u.pathname.replace(/\/+$/, "") || "/";
       return u.origin + path + u.search;
