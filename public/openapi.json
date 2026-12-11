@@ -11506,6 +11506,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-whois": {
+   "get": {
+    "operationId": "api_x402_whois",
+    "summary": "Whois (RDAP)",
+    "description": "Domain whois via RDAP: registrar, creation, expiry, status flags and nameservers, normalized JSON, no keys. Send domain=example.com. Useful for lead lists, fraud checks and expiry monitoring. $0.002 USDC on Base. Preview at /api/x402/x402-whois-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
