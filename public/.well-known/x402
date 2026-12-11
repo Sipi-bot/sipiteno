@@ -2909,6 +2909,20 @@
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
         }
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-barcode",
+      "method": "GET",
+      "description": "EAN-13 and UPC-A barcode validation with clean SVG output, all offline. Commerce and inventory agents need a scannable barcode from a product code. Send ean= the 12 or 13 digit code. The check digit is validated or filled in, format detected, and svg=true returns a ready-to-render SVG. Wrong input returns the correct check digit so the agent can repair the code. $0.002 USDC on Base. Preview at /api/x402/x402-barcode-preview.",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "maxAmountRequired": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        }
+      ]
     }
   ]
 }

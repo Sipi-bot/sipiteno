@@ -11154,6 +11154,62 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-barcode": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "EAN-13 / UPC-A barcode check and SVG",
+        "description": "EAN-13 and UPC-A barcode validation with clean SVG output, all offline. Commerce and inventory agents need a scannable barcode from a product code. Send ean= the 12 or 13 digit code. The check digit is validated or filled in, format detected, and svg=true returns a ready-to-render SVG. Wrong input returns the correct check digit so the agent can repair the code. $0.002 USDC on Base. Preview at /api/x402/x402-barcode-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "ean",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Code"
+          },
+          {
+            "name": "svg",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "true for SVG"
+          }
+        ]
+      }
     }
   }
 }

@@ -2402,5 +2402,20 @@ if (LIVE) {
   ok(r.res.code === 400, "lot: bad game -> 400");
 }
 
+// ---------- x402-barcode ----------
+{
+  let r = await call("x402-barcode", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "bc missing ean -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-barcode", { ean: "590123412345" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.valid === true && r.res.body.ean13 === "5901234123457", "bc paid: 12 -> 13 with check digit");
+  r = await call("x402-barcode", { ean: "5901234123458" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.valid === false && r.res.body.correct_check_digit === "7", "bc: wrong check digit repaired");
+  r = await call("x402-barcode", { ean: "0360002914522", svg: "true" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.svg && r.res.body.svg.startsWith("<svg"), "bc: svg generated");
+  r = await call("x402-barcode", { ean: "123" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 400, "bc: bad length -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
