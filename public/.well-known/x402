@@ -3180,6 +3180,48 @@
     },
     "description": "Cold start cost: an on-demand runner pays an init bill per cold invocation while a warm runner bills idle hours 24/7. 50 runs a day at $0.02 a run with $0.03 init is $75/mo cold versus $40.95 warm. Prices both months, savings, verdicts: init past half the bill so keep a warm runner, 20 to 50 so trim init, under 20 so serverless is fine. Send runs_per_day=, run_cost_usd=, init_cost_usd=, warm_idle_usd_per_hour=, days_per_month=. $0.002 on Base. Preview at the -preview URL."
    }
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-secure-random",
+   "description": "Cryptographic random values, offline. Agents need draws for jitter, backoff, sampling, test fixtures, keys and dice. Send mode=int|float|hex|base64|dice (default int), count 1-100, min/max for int, bits for hex, len for base64, sides for dice. Every draw uses a crypto strong random source, never Math.random, with rejection sampling so ranges stay unbiased. $0.002 USDC on Base. Free preview at /api/x402/x402-secure-random-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Data",
+   "metadata": {
+    "exampleQuery": {
+     "mode": "hex",
+     "bits": "64",
+     "count": "3"
+    },
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "mode": {
+       "type": "string"
+      },
+      "count": {
+       "type": "string"
+      },
+      "min": {
+       "type": "string"
+      },
+      "max": {
+       "type": "string"
+      },
+      "bits": {
+       "type": "string"
+      },
+      "len": {
+       "type": "string"
+      },
+      "sides": {
+       "type": "string"
+      }
+     }
+    },
+    "description": "Cryptographic random values, offline. Agents need draws for jitter, backoff, sampling, test fixtures, keys and dice. Send mode=int|float|hex|base64|dice (default int), count 1-100, min/max for int, bits for hex, len for base64, sides for dice. Every draw uses a crypto strong random source, never Math.random, with rejection sampling so ranges stay unbiased. $0.002 USDC on Base. Free preview at /api/x402/x402-secure-random-preview."
+   }
   }
  ]
 }
