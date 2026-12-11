@@ -10892,6 +10892,63 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-srt-shift": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Shift SRT subtitle timestamps",
+        "description": "Shift SRT subtitle timestamps forward or backward to fix desynced subs, offline. Anyone pairing subtitles with a different video cut needs a time offset. Send srt= the SRT text and offset= a signed number of seconds (positive delays subs, negative pulls them earlier; fractions work). Timestamps are clamped at zero. Returns the full shifted SRT. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-srt-shift-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "srt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "SRT text"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Seconds, signed"
+          }
+        ]
+      }
     }
   }
 }
