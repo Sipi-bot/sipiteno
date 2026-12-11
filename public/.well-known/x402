@@ -2681,6 +2681,48 @@
         },
         "description": "Empty-run tax: a scheduled agent pays its full context load on every run even when there is nothing to do, so a cron with 30 percent empty runs burns 30 percent of the bill on runs that produced nothing. Prices monthly spend, the empty-run waste, savings from event triggers, savings from doubling the interval, and verdicts: empty share over 40 percent so switch to event triggers, 10 to 40 percent so double the interval first, or under 10 percent so the schedule is tight. Offline arithmetic, JSON, no API key, free preview endpoint."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-handoff-cost",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "handoffs": "4",
+          "brief_tokens": "2000",
+          "work_tokens": "12000",
+          "summary_tokens": "800",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "handoffs": {
+              "type": "string"
+            },
+            "brief_tokens": {
+              "type": "string"
+            },
+            "work_tokens": {
+              "type": "string"
+            },
+            "summary_tokens": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            },
+            "price_out_per_M": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Handoff tax: passing a task to another agent re-reads the brief and all work done so far, and a chain of agents re-bills the whole file at every hop. Prices full-history handoffs, the same chain with checkpoint summaries, savings, and verdicts: chain longer than 3 handoffs so cut the chain, 2 to 3 so checkpoint each handoff, or at most 1 so the chain is short. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }
