@@ -2270,5 +2270,20 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.dates.all.length === 0, "edt: invalid dates skipped");
 }
 
+// ---------- x402-morse-code ----------
+{
+  let r = await call("x402-morse-code", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "mrs missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  r = await call("x402-morse-code", { text: "SOS" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.result === "... --- ...", "mrs paid: encode SOS");
+  r = await call("x402-morse-code", { morse: ".... .. / -.. ---" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.result === "HI DO", "mrs: decode words");
+  r = await call("x402-morse-code", { text: "he\u0301llo" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.res.body.error === "bad_input", "mrs: unknown char rejected");
+  r = await call("x402-morse-code", { morse: "###" }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 400, "mrs: invalid morse chars -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);

@@ -182,6 +182,7 @@ import { urlNormalizeTool } from "../_lib/x402tools/x402-url-normalize.mjs";
 import { rotCipherTool } from "../_lib/x402tools/x402-rot-cipher.mjs";
 import { romanConvertTool } from "../_lib/x402tools/x402-roman-convert.mjs";
 import { extractDatesTool } from "../_lib/x402tools/x402-extract-dates.mjs";
+import { morseCodeTool } from "../_lib/x402tools/x402-morse-code.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -367,6 +368,7 @@ export const TOOLS = {
   "x402-rot-cipher": rotCipherTool,
   "x402-roman-convert": romanConvertTool,
   "x402-extract-dates": extractDatesTool,
+  "x402-morse-code": morseCodeTool,
 };
 
 export default async function handler(req, res, deps = {}) {
