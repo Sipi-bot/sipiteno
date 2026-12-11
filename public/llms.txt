@@ -224,3 +224,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Token Estimator: prompt tokens and cost before you send](https://sipiteno.com/api/x402/x402-token-estimator) - $0.002 USDC on Base.
 - [Context Window Check: will the prompt fit the model](https://sipiteno.com/api/x402/x402-context-window-check) - $0.002 USDC on Base.
 - [Batch Cost Compare: pay per call, batch or monthly plan](https://sipiteno.com/api/x402/x402-batch-cost-compare) - $0.002 USDC on Base.
+- [Webhook Health Check: price a dead webhook before it happens](https://sipiteno.com/api/x402/x402-webhook-health-check) - $0.002 USDC on Base.

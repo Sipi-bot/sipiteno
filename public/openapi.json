@@ -13171,6 +13171,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-webhook-health-check": {
+   "get": {
+    "operationId": "api_x402_webhook_health_check",
+    "summary": "Webhook Health Check",
+    "description": "Price a dead webhook before it happens: expected lost events per day, revenue at risk per month, and whether your retry budget covers it. Offline arithmetic. Send events_per_day=, value_per_event=, missed_pct=, retries=. $0.002 USDC on Base.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
