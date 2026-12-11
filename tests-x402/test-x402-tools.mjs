@@ -2128,5 +2128,17 @@ if (LIVE) {
   ok(r.res.body.geohashes.find((x) => x.raw === "9q8yy" && Math.abs(x.longitude + 122.41) < 0.1), "ghx: 5-char decode near SF");
 }
 
+// ---------- x402-extract-isbns ----------
+{
+  let r = await call("x402-extract-isbns", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
+  ok(r.res.code === 400 && r.calls.length === 0, "ibx missing input -> 400 before verify");
+  const mk = () => new Response("{}", { status: 200 });
+  const txt = "isbn 978-3-16-148410-0, also 0-306-40615-2; fake 978-3-16-148410-1, spaced dup 978 3 16 148410 0";
+  r = await call("x402-extract-isbns", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2, "ibx paid: 2 valid, fake checksum + dup excluded");
+  ok(r.res.body.isbns.find((x) => x.normalized === "9783161484100" && x.kind === "ISBN-13"), "ibx: ISBN-13 normalized");
+  ok(r.res.body.isbns.find((x) => x.normalized === "0306406152" && x.kind === "ISBN-10"), "ibx: ISBN-10 normalized");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
