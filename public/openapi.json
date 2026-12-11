@@ -10232,6 +10232,54 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-extract-pluscodes": {
+      "get": {
+        "operationId": "api_x402_gas_cost_estimate",
+        "summary": "Extract Open Location Code (plus code) strings with lat/lon decode",
+        "description": "Pull Open Location Code strings from text, offline. Addresses, delivery notes and mapping datasets carry plus codes like 8FVC9G8F+6W or 8FVC9G8F+6WX2M9. text= returns each valid full plus code found, deduplicated, with first-seen position, normalized form, decoded latitude and longitude center and cell size. The 8+2..6 shape must decode in bounds and a plus code context word must sit nearby, so hex strings stay out. $0.002 USDC on Base. Preview at /api/x402/x402-extract-pluscodes-preview.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        },
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scan"
+          }
+        ]
+      }
     }
   }
 }
