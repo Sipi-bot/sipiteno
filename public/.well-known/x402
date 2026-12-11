@@ -3187,6 +3187,14 @@
     "GET"
    ],
    "category": "Utilities"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-json2csv",
+   "description": "Convert a JSON array of objects to CSV or TSV, fully offline: proper quoting, custom delimiter, field selection, optional header. Send items=[...] URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-json2csv-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Utilities"
   }
  ]
 }
