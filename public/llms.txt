@@ -217,6 +217,10 @@ Should you offer a money-back guarantee? Profit with and without per 100 visitor
 GET https://sipiteno.com/api/x402/x402-price-anchor
 What a high-priced anchor option is worth next to your main offer: extra orders and revenue from a given lift, 2.5x anchor check, verdict. Params: traffic_count, mid_price_usd, high_price_usd, mid_conversion_pct, anchor_lift_pct. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-price-anchor-preview
 
+## x402-referral-loop
+GET https://sipiteno.com/api/x402/x402-referral-loop
+What a referral program is really worth: k-factor, new customers in 6 months, reward cost vs delivered margin, max safe reward. Params: customers_count, invites_per_customer_monthly, accept_pct, reward_usd, margin_per_customer_usd. $0.002 USDC on Base. Free preview: https://sipiteno.com/api/x402/x402-referral-loop-preview
+
 - [Translate: ~100 language pairs, keyless](https://sipiteno.com/api/x402/x402-translate) - $0.002 USDC on Base.
 - [IP Geo: country, city, ASN, timezone, keyless](https://sipiteno.com/api/x402/x402-ip-geo) - $0.002 USDC on Base.
 - [Define: Wiktionary definitions, keyless](https://sipiteno.com/api/x402/x402-define) - $0.002 USDC on Base.

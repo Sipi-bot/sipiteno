@@ -13784,6 +13784,67 @@
           }
         }
       }
+    },
+    "/api/x402/x402-referral-loop": {
+      "get": {
+        "summary": "What a referral program is really worth",
+        "description": "k-factor from invites and accept rate, new customers compounded over 6 months, reward cost versus the margin each referred customer brings, and a verdict with the max reward you can afford. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "customers_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "customers who can refer today"
+          },
+          {
+            "name": "invites_per_customer_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "invites each customer sends per month"
+          },
+          {
+            "name": "accept_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "invites turning into customers, percent"
+          },
+          {
+            "name": "reward_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "reward per successful referral, USD"
+          },
+          {
+            "name": "margin_per_customer_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "contribution margin per referred customer, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "referral result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
