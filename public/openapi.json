@@ -13619,6 +13619,49 @@
           }
         }
       }
+    },
+    "/api/x402/x402-annual-plan-pricer": {
+      "get": {
+        "summary": "Should your annual plan exist, and at what discount",
+        "description": "One annual customer versus what an average monthly payer really delivers in 12 months given churn: max safe discount, whether yours is safe, and a verdict with the number to quote. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "price_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly plan price, USD"
+          },
+          {
+            "name": "discount_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "annual discount off 12x monthly, percent"
+          },
+          {
+            "name": "churn_pct_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly churn, percent"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "annual plan result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
