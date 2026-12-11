@@ -11654,6 +11654,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-define": {
+   "get": {
+    "operationId": "api_x402_define",
+    "summary": "Define",
+    "description": "Dictionary definitions from English Wiktionary, keyless: part of speech, plain-text definitions, examples and IPA pronunciation. Send word=serendipity. For copywriting, essay grading and document parsing. $0.002 USDC on Base. Preview at /api/x402/x402-define-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

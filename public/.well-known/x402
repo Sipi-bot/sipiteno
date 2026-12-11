@@ -3067,6 +3067,14 @@
     "GET"
    ],
    "category": "Network"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-define",
+   "description": "Dictionary definitions from English Wiktionary, keyless: part of speech, plain-text definitions, examples and IPA pronunciation. Send word=serendipity. For copywriting, essay grading and document parsing. $0.002 USDC on Base. Preview at /api/x402/x402-define-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Text"
   }
  ]
 }
