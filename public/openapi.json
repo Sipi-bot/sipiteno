@@ -12764,6 +12764,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-queue-depth": {
+   "get": {
+    "operationId": "api_x402_queue_depth",
+    "summary": "Queue Depth Forecast",
+    "description": "Queue-depth forecast for agent pipelines: arrival rate vs service rate gives utilization, expected wait (Little's law), backlog growth and verdict stable / overloaded / starved. Plan worker counts before you pay for them. Offline arithmetic. $0.002 USDC on Base. Preview at /api/x402/x402-queue-depth-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }

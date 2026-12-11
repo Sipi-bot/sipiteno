@@ -3307,6 +3307,14 @@
     "GET"
    ],
    "category": "Agents"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-queue-depth",
+   "description": "Queue-depth forecast for agent pipelines: arrival rate vs service rate gives utilization, expected wait (Little's law), backlog growth and verdict stable / overloaded / starved. Plan worker counts before you pay for them. Offline arithmetic. $0.002 USDC on Base. Preview at /api/x402/x402-queue-depth-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Agents"
   }
  ]
 }
