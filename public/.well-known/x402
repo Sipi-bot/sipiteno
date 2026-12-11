@@ -2513,6 +2513,52 @@
         },
         "description": "Session history tax: in a long agent session every turn re-reads all prior turns, so the bill grows with the square of session length while output stays linear. Prices total session cost, average cost per turn, the share that is pure history re-read, the same session with a compact cap, and verdicts: history share over 80 percent so compact or summarize, 40 to 80 percent so watch it, or under 40 percent so the session is lean. Offline arithmetic, JSON, no API key, free preview endpoint."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-duplicate-work-tax",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "agent_count": "3",
+          "calls_per_agent": "5000",
+          "overlap_pct": "25",
+          "tokens_in": "4000",
+          "tokens_out": "500",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "agent_count": {
+              "type": "string"
+            },
+            "calls_per_agent": {
+              "type": "string"
+            },
+            "overlap_pct": {
+              "type": "string"
+            },
+            "tokens_in": {
+              "type": "string"
+            },
+            "tokens_out": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            },
+            "price_out_per_M": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Coordination tax: when several agents work without shared memory, some do the same job twice, and every duplicate burns a full call bill for a result that already existed. Prices duplicated spend per month, clean spend, the waste share, and verdicts: overlap over 20 percent so give the agents a shared task board or memory, 5 to 20 percent so assign one owner per task type, or under 5 percent so coordination is fine. Offline arithmetic, JSON, no API key, free preview endpoint."
+      }
     }
   ]
 }
