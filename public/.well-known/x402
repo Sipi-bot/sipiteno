@@ -3139,6 +3139,14 @@
     "GET"
    ],
    "category": "Math"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-og-meta",
+   "description": "Link unfurl data for any URL, keyless: Open Graph title, description, image, site name, Twitter card, favicon, with fallbacks to <title>. Send url=https://example.com. $0.002 USDC on Base. Preview at /api/x402/x402-og-meta-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Web"
   }
  ]
 }
