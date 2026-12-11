@@ -159,3 +159,5 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [T9: encode text to old-phone keypad digits, expand digit sequences to letters](https://sipiteno.com/api/x402/x402-t9) - GET text=hello. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-t9-preview.
 
 - [Slugify: clean URL slugs from any title, Cyrillic transliteration, word-boundary max](https://sipiteno.com/api/x402/x402-slugify) - GET text=My+Title. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-slugify-preview.
+
+- [SRT Shift: desync fix - shift SRT subtitle timestamps by seconds](https://sipiteno.com/api/x402/x402-srt-shift) - GET srt=...&offset=1.5. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-srt-shift-preview.

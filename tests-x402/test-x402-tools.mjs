@@ -2347,5 +2347,17 @@ if (LIVE) {
   ok(r.res.code === 400, "slg: max out of range -> 400");
 }
 
+// ---------- x402-srt-shift ----------
+{
+  let r = await call("x402-srt-shift", { srt: "1\n00:00:01,000 --> 00:00:03,000\nHi", offset: "1.5" }, { headers: { "payment-signature": sig }, upstream: () => new Response("{}", { status: 200 }) });
+  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.srt.includes("00:00:02,500"), "srt paid: delay 1.5s applied");
+  r = await call("x402-srt-shift", { srt: "1\n00:00:01,000 --> 00:00:03,000\nHi", offset: "-2" }, { headers: { "payment-signature": sig }, upstream: () => new Response("{}", { status: 200 }) });
+  ok(r.res.code === 200 && r.res.body.srt.includes("00:00:00,000"), "srt: negative shift clamps at zero");
+  r = await call("x402-srt-shift", { srt: "random text", offset: "1" }, { headers: { "payment-signature": sig }, upstream: () => new Response("{}", { status: 200 }) });
+  ok(r.res.code === 400, "srt: non-SRT -> 400");
+  r = await call("x402-srt-shift", { srt: "1\n00:00:01,000 --> 00:00:03,000\nHi" }, { headers: { "payment-signature": sig }, upstream: () => new Response("{}", { status: 200 }) });
+  ok(r.res.code === 400, "srt: missing offset -> 400");
+}
+
 console.log(`\n${passes} passed, ${fails} failed${LIVE ? " (with live upstreams)" : ""}`);
 process.exit(fails ? 1 : 0);
