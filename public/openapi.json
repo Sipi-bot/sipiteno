@@ -14661,6 +14661,78 @@
           "quality_risk_pct"
         ]
       }
+    },
+    "/api/x402/x402-prompt-cache-economics": {
+      "get": {
+        "summary": "Prompt cache economics: no-cache vs cached cost, savings, cache-on verdict",
+        "description": "Prices agent model calls without caching against a cached setup where the cache-hit share of input tokens is billed at the provider cache-read discount and cache misses carry a write markup. Returns cost both ways per month, savings monthly and annual, savings percent, cacheable token budget per call, the minimum cache-hit share that halves the input bill, and verdicts: no repeatable prefix worth caching, savings under 10 percent not worth the plumbing, or turn caching on now with the exact token budget to mark cacheable. Offline arithmetic. Preview: /api/x402/x402-prompt-cache-economics-preview.",
+        "parameters": [
+          {
+            "name": "fixed_costs_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "fixed costs even at zero sales, USD/month"
+          },
+          {
+            "name": "price_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "selling price per unit, USD"
+          },
+          {
+            "name": "variable_cost_per_unit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost of goods + fees per unit, USD"
+          },
+          {
+            "name": "target_profit_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly profit goal, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "break-even result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        },
+        "x-sipiteno-example-query": {
+          "calls_per_month": "100000",
+          "avg_tokens_in": "12000",
+          "avg_tokens_out": "800",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15",
+          "cache_read_pct": "10",
+          "cache_hit_share_pct": "70",
+          "cache_write_markup_pct": "25"
+        },
+        "x-sipiteno-params": [
+          "calls_per_month",
+          "avg_tokens_in",
+          "avg_tokens_out",
+          "price_in_per_M",
+          "price_out_per_M",
+          "cache_read_pct",
+          "cache_hit_share_pct",
+          "cache_write_markup_pct"
+        ]
+      }
     }
   }
 }

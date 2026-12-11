@@ -2258,6 +2258,56 @@
         },
         "description": "LLM routing economics: price all-premium vs routed setup (easy tasks to cheap model, quality-risk cap), savings per month/year, verdicts: nothing routeable / under 15% not worth it / route now at this cap. Offline math, free preview."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-prompt-cache-economics",
+      "description": "Margin economics of a paid API endpoint: gross profit per call (price minus cost per call), margin percent, monthly gross profit at your volume, monthly net after fixed costs, the break-even calls per month that just cover fixed costs, and the annual net projection if volume holds. Verdicts: margin per call under one tenth of a cent means you need volume you do not have, margin under 50 percent leaves nothing for failed calls and retries, price below cost per call means every call burns money and volume makes it worse. Offline arithmetic, JSON, no API key, free preview endpoint. Send price_per_call_usd=, cost_per_call_usd=, calls_per_month=, fixed_monthly_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-api-margin-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "calls_per_month": "100000",
+          "avg_tokens_in": "12000",
+          "avg_tokens_out": "800",
+          "price_in_per_M": "3",
+          "price_out_per_M": "15",
+          "cache_read_pct": "10",
+          "cache_hit_share_pct": "70",
+          "cache_write_markup_pct": "25"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "calls_per_month": {
+              "type": "string"
+            },
+            "avg_tokens_in": {
+              "type": "string"
+            },
+            "avg_tokens_out": {
+              "type": "string"
+            },
+            "price_in_per_M": {
+              "type": "string"
+            },
+            "price_out_per_M": {
+              "type": "string"
+            },
+            "cache_read_pct": {
+              "type": "string"
+            },
+            "cache_hit_share_pct": {
+              "type": "string"
+            },
+            "cache_write_markup_pct": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Prompt cache economics: price agent calls without caching against the cached setup (cache-hit share of input billed at the cache-read discount), savings per month/year and percent, cacheable token budget per call, verdicts: no repeatable prefix worth caching / savings under 10 percent not worth the plumbing / turn caching on now with the exact token budget to mark cacheable. Offline math, free preview."
+      }
     }
   ]
 }
