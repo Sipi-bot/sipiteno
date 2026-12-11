@@ -11913,6 +11913,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-header-check": {
+   "get": {
+    "operationId": "api_x402_header_check",
+    "summary": "Header Check",
+    "description": "HTTP response header inspection with security grade, keyless: fetches any URL, returns all headers plus per-header score for HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. Send url=https://example.com. $0.002 USDC on Base. Preview at /api/x402/x402-header-check-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
