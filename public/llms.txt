@@ -209,3 +209,4 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 - [Loan Payment: amortized monthly P&I, offline](https://sipiteno.com/api/x402/x402-loan-payment) - $0.002 USDC on Base.
 - [Invoice Check: verify invoice math offline, first premium tier](https://sipiteno.com/api/x402/x402-invoice-check) - $0.003 USDC on Base.
 - [Receipt Check: verify receipt line items vs total, offline](https://sipiteno.com/api/x402/x402-receipt-check) - $0.003 USDC on Base.
+- [Tax Rate Check: verify labeled vs implied tax rates, offline](https://sipiteno.com/api/x402/x402-tax-rate-check) - $0.003 USDC on Base.

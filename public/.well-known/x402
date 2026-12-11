@@ -3275,6 +3275,14 @@
     "GET"
    ],
    "category": "Accounting"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-tax-rate-check",
+   "description": "Extract tax lines (VAT/GST/sales tax) with amounts and labeled rates from raw invoice or receipt text and VERIFY consistency offline: implied rate vs labeled rate, tax == base * rate. Mixed-rate invoices allowed; only mismatches are flagged. Send text= (URL-encoded, max 60000 chars). $0.003 USDC on Base. Preview at /api/x402/x402-tax-rate-check-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Accounting"
   }
  ]
 }

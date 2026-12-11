@@ -12616,6 +12616,43 @@
      }
     }
    }
+  },
+  "/api/x402/x402-tax-rate-check": {
+   "get": {
+    "operationId": "api_x402_tax_rate_check",
+    "summary": "Tax Rate Consistency Checker",
+    "description": "Extract tax lines (VAT/GST/sales tax) with amounts and labeled rates from raw invoice or receipt text and VERIFY consistency offline: implied rate vs labeled rate, tax == base * rate. Mixed-rate invoices allowed; only mismatches are flagged. Send text= (URL-encoded, max 60000 chars). $0.003 USDC on Base. Preview at /api/x402/x402-tax-rate-check-preview.",
+    "tags": [
+     "x402"
+    ],
+    "x-payment-info": {
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002000"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      }
+     ]
+    },
+    "responses": {
+     "200": {
+      "description": "Successful response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Payment Required"
+     }
+    }
+   }
   }
  }
 }
