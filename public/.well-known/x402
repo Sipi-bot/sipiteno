@@ -3227,6 +3227,14 @@
     "GET"
    ],
    "category": "Utilities"
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-csv2json",
+   "description": "Parse CSV into JSON rows, fully offline: quoted fields, embedded commas/newlines, delimiter auto-detect (comma, semicolon, tab, pipe), type inference. Send csv=... URL-encoded. $0.002 USDC on Base. Preview at /api/x402/x402-csv2json-preview.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Utilities"
   }
  ]
 }
