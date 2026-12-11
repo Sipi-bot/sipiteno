@@ -3142,6 +3142,44 @@
     },
     "description": "Wait strategy cost: polling a 2 hour job every 5 minutes burns 24 full-context polls; 8000 tokens per poll means $9.60/mo over 200 waits, one sleep or webhook resume bills $0.40. Prices both months, savings, verdicts: over 10 min so switch to webhook or sleep, 2 to 10 so double the interval, under 2 keep polling. Send duration_min=, poll_interval_min=, poll_tokens_per_poll=, resume_tokens=, price_in_per_M=, waits_per_month=. $0.002 on Base. Preview at /api/x402/x402-wait-strategy-cost-preview."
    }
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-cold-start-cost",
+   "description": "Cold start cost: an on-demand runner pays an init bill per cold invocation while a warm runner bills idle hours 24/7. 50 runs a day at $0.02 a run with $0.03 init is $75/mo cold versus $40.95 warm. Prices both months, savings, verdicts: init past half the bill so keep a warm runner, 20 to 50 so trim init, under 20 so serverless is fine. Send runs_per_day=, run_cost_usd=, init_cost_usd=, warm_idle_usd_per_hour=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Apis",
+   "metadata": {
+    "exampleQuery": {
+     "runs_per_day": "50",
+     "run_cost_usd": "0.02",
+     "init_cost_usd": "0.03",
+     "warm_idle_usd_per_hour": "0.015",
+     "days_per_month": "30"
+    },
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "runs_per_day": {
+       "type": "string"
+      },
+      "run_cost_usd": {
+       "type": "string"
+      },
+      "init_cost_usd": {
+       "type": "string"
+      },
+      "warm_idle_usd_per_hour": {
+       "type": "string"
+      },
+      "days_per_month": {
+       "type": "string"
+      }
+     }
+    },
+    "description": "Cold start cost: an on-demand runner pays an init bill per cold invocation while a warm runner bills idle hours 24/7. 50 runs a day at $0.02 a run with $0.03 init is $75/mo cold versus $40.95 warm. Prices both months, savings, verdicts: init past half the bill so keep a warm runner, 20 to 50 so trim init, under 20 so serverless is fine. Send runs_per_day=, run_cost_usd=, init_cost_usd=, warm_idle_usd_per_hour=, days_per_month=. $0.002 on Base. Preview at the -preview URL."
+   }
   }
  ]
 }
