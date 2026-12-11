@@ -13958,6 +13958,58 @@
           }
         }
       }
+    },
+    "/api/x402/x402-ltv-cac": {
+      "get": {
+        "summary": "The one number that decides whether your business model works",
+        "description": "Customer lifetime value from price, margin and churn, CAC payback months, the LTV:CAC ratio, max CAC at a healthy 3:1, and a verdict on scaling acquisition. Offline arithmetic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "price_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly price, USD"
+          },
+          {
+            "name": "gross_margin_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "gross margin, percent"
+          },
+          {
+            "name": "monthly_churn_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "monthly churn, percent"
+          },
+          {
+            "name": "cac_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number"
+            },
+            "description": "cost to acquire one customer, USD"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ltv result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
