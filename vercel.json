@@ -525,6 +525,177 @@
           "value": "application/json; charset=utf-8"
         }
       ]
+    },
+    {
+      "source": "/api/x402/x402-dns-lookup",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "a4dbcdd5cc0607e82d9fdfc7754db8af927e89e0e59c02e8"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-mercator",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "d7b20050f12b57bf29780d4bbc3b114e4c7149fee40c4c7a"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-uuid-gen",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "83c3ce5d9d55d97204eb0286cd2a6b77e4222148ae26b5bd"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-barcode",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "648fecf6085bd0fc61768ccc0e9a9bd75917618fc9b27431"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-webhook-verify",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "88495dbc0e4014a8ffac61fb827cff2da961da81fc273c32"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-secret-token",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "337b71a3663f0c2328839b8d50b4503f0e144695141f40d3"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-hash",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "500b22cae6363bf56486acf338f0901edeb4744568946713"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-check-endpoint",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "333f3007c6e314c6f56aee5b91d3e9852d757b796c1b5fd1"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-ip-geo",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "1bbda2fe9af5c9ba8a05f04e45af945e152b5256f03f6933"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-og-meta",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "711e0ba1b8d6a022bd0e071ace077445c897dc4229fbffe3"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-translate",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "62cb7826fc6d1d6b493a1ebed61496bfcc4e2e87a3399a29"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-whois",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "bde7f97d06a70df48e26242571e68cb0b316c6049a8ca9b9"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-md-links",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "5d9f4f942ec3930d07399197cb50ec0646787207add70c11"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-define",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "43f686c3779edf8386d5e66c4edb61003b1892776e5b38bb"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-geocode",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "2a6adfcc498f84d68de20a368455eb43bb250d2b95adb4d6"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-jokes",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "26b324bf3a19c7fb4173062d3a3d95e9100d8dc9c794cf13"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-quotes",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "4e3adcbb42443c466a123a419343d31241dd3fdd70faa5a2"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-covid-stats",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "511ca18160bb31f5a1e423d0c6ccefb33b40a042f7d3c753"
+        }
+      ]
+    },
+    {
+      "source": "/api/x402/x402-fx",
+      "headers": [
+        {
+          "key": "x-nohumans-claim",
+          "value": "df2bccedd537bd4f34f5ab56dffa1f286f071b2c699f4c7a"
+        }
+      ]
     }
   ],
   "redirects": [
