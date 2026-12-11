@@ -30,7 +30,8 @@ export async function serveGenericPreview(tool, req, res) {
   const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
   if (list.length >= RATE) return res.status(429).json({ error: "preview_limit", limit: `${RATE} previews per hour per IP`, paid: tool.path, charged: false });
   list.push(now); hits.set(ip, list);
-  const input = { ...(tool.exampleQuery || {}), ...(req.query || {}) };
+  const q = req.query || {};
+  const input = Object.keys(q).length ? q : { ...(tool.exampleQuery || {}) };
   const v = typeof tool.validate === "function" ? tool.validate(input) : { ok: true, value: input };
   if (!v.ok) {
     return res.status(400).json({ preview: true, charged: false, error: v.error, hint: v.hint, paid_endpoint: tool.path, example_query: tool.exampleQuery });
