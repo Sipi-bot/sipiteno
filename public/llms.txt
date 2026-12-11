@@ -145,4 +145,3 @@ Browse the full catalog with free preview links: https://sipiteno.com/x402-catal
 # Updates 2026-12-11 batch 2
 
 - [Rot Cipher: ROT13, all 25 rotations or Atbash, offline](https://sipiteno.com/api/x402/x402-rot-cipher) - GET text=Hello. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-rot-cipher-preview.
-- [Byte Size: humanize byte counts and parse size strings both ways](https://sipiteno.com/api/x402/x402-byte-size) - GET bytes=1536000000 or size=1.5 GB. $0.002 USDC on Base via x402. Free preview: /api/x402/x402-byte-size-preview.
