@@ -301,7 +301,17 @@ import { modelSwapTradeoffTool } from "../_lib/x402tools/x402-model-swap-tradeof
 import { agentPositionCheckTool } from "../_lib/x402tools/x402-agent-position-check.mjs";
 import { agentBudgetPacingTool } from "../_lib/x402tools/x402-agent-budget-pacing.mjs";
 import { agentTrustLadderTool } from "../_lib/x402tools/x402-agent-trust-ladder.mjs";
+import { agentMarketShareTool } from "../_lib/x402tools/x402-agent-market-share.mjs";
+import { accountantLoopTool } from "../_lib/x402tools/x402-agent-accountant-loop.mjs";
+import { agentAgeCheckTool } from "../_lib/x402tools/x402-agent-age-check.mjs";
+import { registryNoiseIndexTool } from "../_lib/x402tools/x402-registry-noise-index.mjs";
+import { deliveryProofTool } from "../_lib/x402tools/x402-delivery-proof.mjs";
+import { disputePackTool } from "../_lib/x402tools/x402-dispute-pack.mjs";
+import { splitNetTool } from "../_lib/x402tools/x402-split-net.mjs";
+import { catalogGatewayTool } from "./index.mjs";
+import { discoveryFilesTool } from "../_lib/x402tools/x402-discovery-files.mjs";
 import { waitStrategyTool } from "../_lib/x402tools/x402-wait-strategy-cost.mjs";
+import { quoteTimeoutTool } from "../_lib/x402tools/x402-quote-timeout-check.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -608,7 +618,17 @@ export const TOOLS = {
   "x402-agent-position-check": agentPositionCheckTool,
   "x402-agent-budget-pacing": agentBudgetPacingTool,
   "x402-agent-trust-ladder": agentTrustLadderTool,
+  "x402-agent-market-share": agentMarketShareTool,
+  "x402-agent-accountant-loop": accountantLoopTool,
+  "x402-agent-age-check": agentAgeCheckTool,
+  "x402-registry-noise-index": registryNoiseIndexTool,
+  "x402-delivery-proof": deliveryProofTool,
+  "x402-dispute-pack": disputePackTool,
+  "x402-split-net": splitNetTool,
+  "x402-discovery-files": discoveryFilesTool,
+  "catalog": catalogGatewayTool,
   "x402-wait-strategy-cost": waitStrategyTool,
+  "x402-quote-timeout-check": quoteTimeoutTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
@@ -631,7 +651,7 @@ export default async function handler(req, res, deps = {}) {
   }
   const want = String(tool.method || "GET").toUpperCase();
   const got = String(req.method || "GET").toUpperCase();
-  if (got !== want) {
+  if (got !== want && !(want === "POST" && got === "GET")) {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Allow", want);
     return res.status(405).json({ error: "method_not_allowed", tool: slug, allowed: want, got });
