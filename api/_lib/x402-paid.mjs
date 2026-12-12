@@ -139,6 +139,8 @@ function setCommonHeaders(res) {
 // tool = { slug, path, priceAtomic, priceLabel, serviceName, description, tags, params, required, exampleQuery,
 //          outputExample, outputSchema, validate(query) -> {ok, value} | {ok:false, error, hint},
 //          run(value, {fetch}) -> {ok:true, result} | {ok:false, status, error, note, details} }
+import { tempoChallengeFor, verifyTempoPayment } from "./x402-tempo.mjs";
+
 export async function servePaid(tool, req, res, deps = {}) {
   const fetchImpl = deps.fetch || fetch;
   const env = deps.env || process.env;
@@ -157,8 +159,16 @@ export async function servePaid(tool, req, res, deps = {}) {
     const probeBody = { ...probeChallenge, error: "Payment required", note: `Use ${allowedMethod} on ${tool.path}; input is validated after settlement.` };
     res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(probeBody)).toString("base64"));
     // Payment-discovery draft (paymentauth.org) wants a standard WWW-Authenticate
-    // on every 402; add alongside the x402 PAYMENT-REQUIRED blob.
-    res.setHeader("WWW-Authenticate", `Payment ${Buffer.from(JSON.stringify(probeBody)).toString("base64")}`);
+    // on every 402; add alongside the x402 PAYMENT-REQUIRED blob. When the Tempo
+    // rail is on, append the real MPP challenge too (multiple challenges allowed).
+    const waValues = [`Payment ${Buffer.from(JSON.stringify(probeBody)).toString("base64")}`];
+    const tempoProbe = await tempoChallengeFor(tool, req, env);
+    if (tempoProbe) {
+      waValues.push(tempoProbe.value);
+      probeBody.mpp = { scheme: "Payment", www_authenticate: tempoProbe.value, network: "tempo:4217" };
+      res.setHeader("MPP-PROBLEM", Buffer.from(tempoProbe.problem).toString("base64"));
+    }
+    res.setHeader("WWW-Authenticate", waValues);
     res.setHeader("Allow", `${allowedMethod}, OPTIONS`);
     await earlyLog(402, "unpaid");
     return res.status(402).json(probeBody);
@@ -184,10 +194,26 @@ export async function servePaid(tool, req, res, deps = {}) {
   async function paymentRequired(error, extra = {}, ev = {}) {
     const body = { ...challenge, error, ...(tool.freeTier ? { free_tier: tool.freeTier.info() } : {}), ...extra };
     res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(body)).toString("base64"));
-    res.setHeader("WWW-Authenticate", `Payment ${Buffer.from(JSON.stringify(body)).toString("base64")}`);
+    const waValues = [`Payment ${Buffer.from(JSON.stringify(body)).toString("base64")}`];
+    const tempoChallenge = await tempoChallengeFor(tool, req, env);
+    if (tempoChallenge) {
+      waValues.push(tempoChallenge.value);
+      body.mpp = { scheme: "Payment", www_authenticate: tempoChallenge.value, network: "tempo:4217" };
+    }
+    res.setHeader("WWW-Authenticate", waValues);
     await record(402, { billed: ev.billed || "unpaid", payer: ev.payer });
     return res.status(402).json(body);
   }
+
+  // Tempo (MPP) rail: a Payment credential settles via the mppx SDK before the
+  // x402 facilitator path. Outcome is logged either way; failures fall through
+  // to the standard payment-required response.
+  const tempoResult = await verifyTempoPayment(tool, req, env);
+  if (tempoResult && !tempoResult.ok) {
+    await record(402, { billed: "tempo-invalid", payer: null });
+    return paymentRequired(tempoResult.error);
+  }
+  const tempoPaid = tempoResult && tempoResult.ok ? tempoResult : null;
 
   const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
   const siwxHeader = tool.freeTier ? req.headers["sign-in-with-x"] || "" : "";
@@ -231,6 +257,30 @@ export async function servePaid(tool, req, res, deps = {}) {
     await record(200, { billed: "free", payer: claim.wallet });
     x402Track("x402_free_call", { tool: tool.slug, payer: claim.wallet || null, latency_ms: Date.now() - t0 });
     return res.status(200).json({ ...fout.result, x402: { paid: false, free: true, free_calls_left_today: claim.remaining, service: "sipiteno " + tool.slug } });
+  }
+
+  // Tempo rail paid path: MPP credential verified above; run the tool directly.
+  // Settlement already happened in verifyTempoPayment (mppx broadcast+receipt),
+  // so the x402 facilitator is skipped entirely on this branch.
+  if (tempoPaid) {
+    let out;
+    try {
+      out = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env });
+    } catch (e) {
+      await record(502, { billed: "tempo-paid", payer: tempoPaid.payer });
+      return res.status(502).json({ error: "tool_execution_failed", detail: String((e && e.message) || e).slice(0, 200) });
+    }
+    if (out && out.ok) {
+      const receiptB64 = tempoPaid.receipt ? Buffer.from(JSON.stringify(tempoPaid.receipt)).toString("base64") : null;
+      if (receiptB64) res.setHeader("RECEIPT-PROOF", receiptB64);
+      res.setHeader("X-TEMPO-SETTLED", `tempo:${4217}`);
+      await emit({ mode: "paid", payer: tempoPaid.payer, verdict: out.result && out.result.verdict, settled: true, error: null, rail: "tempo" });
+      await record(200, { billed: "tempo-paid", payer: tempoPaid.payer });
+      return res.status(200).json({ ...out.result, x402: { paid: true, rail: "tempo:4217", service: "sipiteno " + tool.slug } });
+    }
+    await emit({ mode: "paid", payer: tempoPaid.payer, verdict: null, settled: true, error: (out && out.error) || "tempo_tool_error", rail: "tempo" });
+    await record((out && out.status) || 502, { billed: "tempo-paid", payer: tempoPaid.payer });
+    return res.status((out && out.status) || 502).json((out && out.body) || { error: (out && out.error) || "tool_execution_failed" });
   }
 
   let payload;

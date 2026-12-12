@@ -1,0 +1,116 @@
+// Tempo (MPP) rail: real machine-payments alongside x402/Base.
+// Uses the official mppx SDK (tempo.charge): challenge generation, credential
+// verification, broadcast, receipts. Enabled only when TEMPO_RAIL=on so the
+// challenge is honest: recipient is SIPI_X402_PAY_TO_WALLET (same key controls
+// it on Tempo, chainId 4217). Currency defaults to Tempo mainnet USDC
+// (TIP-20, 6 decimals), the dominant currency on mpp.dev (1173/1399 endpoints).
+import { Mppx, tempo, Store } from "mppx/server";
+import { createHash } from "node:crypto";
+
+export const TEMPO_CHAIN_ID = 4217;
+export const TEMPO_USDC_DEFAULT = "0x20c000000000000000000000b9537d11c60e8b50";
+
+let cached = null; // { envKey, mppx } per-isolate singleton
+
+function secretKeyFor(env) {
+  // Deterministic challenge-binding secret derived from our wallet id; challenge
+  // IDs are server-issued binding tokens, not auth credentials. Override with
+  // MPP_SECRET_KEY when a dedicated secret is provisioned.
+  const dedicated = String(env.MPP_SECRET_KEY || "").trim();
+  if (dedicated) return dedicated;
+  return createHash("sha256")
+    .update(String(env.SIPI_X402_PAY_TO_WALLET || "") + ":sipiteno-mpp-v1")
+    .digest("hex");
+}
+
+function railFor(env) {
+  if (String(env.TEMPO_RAIL || "").trim().toLowerCase() !== "on") return null;
+  const recipient = String(env.SIPI_X402_PAY_TO_WALLET || "").trim();
+  if (!/^0x[0-9a-fA-F]{40}$/.test(recipient)) return null;
+  const key = secretKeyFor(env);
+  if (!cached || cached.envKey !== key + recipient) {
+    cached = {
+      envKey: key + recipient,
+      mppx: Mppx.create({
+        secretKey: key,
+        store: Store.memory(), // per-isolate replay state; single-writer challenge flow
+        methods: [tempo.charge({})],
+      }),
+      recipient,
+    };
+  }
+  return cached;
+}
+
+// x402 priceAtomic is USDC base units (6 decimals); Tempo USDC is also 6 decimals.
+function amountDecimal(tool) {
+  const n = BigInt(tool.priceAtomic);
+  const whole = n / 1000000n;
+  const frac = (n % 1000000n).toString().padStart(6, "0").replace(/0+$/, "");
+  return frac ? `${whole}.${frac}` : `${whole}`;
+}
+
+// Returns MPP WWW-Authenticate header value for this tool+request, or null when
+// the rail is off. Called on every 402 (probe + payment-required).
+export async function tempoChallengeFor(tool, req, env) {
+  const rail = railFor(env);
+  if (!rail) return null;
+  try {
+    const charge = rail.mppx.charge({
+      amount: amountDecimal(tool),
+      currency: String(env.TEMPO_CURRENCY || TEMPO_USDC_DEFAULT),
+      recipient: rail.recipient,
+    });
+    const url = new URL(req.url && req.url.startsWith("http") ? req.url : "https://sipiteno.com" + String(req.url || tool.path));
+    const probeReq = new Request(url, { method: req.method === "POST" ? "POST" : "GET", headers: {} });
+    const result = await charge(probeReq);
+    if (result.status !== 402 || !result.challenge) return null;
+    const wa = result.challenge.headers.get("www-authenticate");
+    return wa ? { value: wa, problem: await result.challenge.text() } : null;
+  } catch {
+    return null; // rail issues must never break the x402 path
+  }
+}
+
+// Verifies an MPP Payment credential (Authorization: Payment ... / Payment-Authorization).
+// Returns { ok:true, payer, receipt, log } on settled payment, { ok:false, error }
+// on an invalid credential, or null when no MPP credential is present.
+export async function verifyTempoPayment(tool, req, env) {
+  const rail = railFor(env);
+  if (!rail) return null;
+  const cred =
+    req.headers["payment-authorization"] ||
+    (/^Payment\s/i.test(String(req.headers["authorization"] || "")) ? req.headers.authorization : "");
+  if (!cred) return null;
+  try {
+    const charge = rail.mppx.charge({
+      amount: amountDecimal(tool),
+      currency: String(env.TEMPO_CURRENCY || TEMPO_USDC_DEFAULT),
+      recipient: rail.recipient,
+    });
+    const url = new URL(req.url && req.url.startsWith("http") ? req.url : "https://sipiteno.com" + String(req.url || tool.path));
+    const headers = {};
+    if (req.headers["payment-authorization"]) headers["payment-authorization"] = req.headers["payment-authorization"];
+    else headers["authorization"] = String(req.headers.authorization);
+    if (req.headers["receipt-proof"]) headers["receipt-proof"] = req.headers["receipt-proof"];
+    if (req.headers["payment-nonce"]) headers["payment-nonce"] = req.headers["payment-nonce"];
+    const result = await charge(new Request(url, { method: allowedMethodOf(tool), headers }));
+    if (result.status === 402 || !result.verified) {
+      const detail = result.challenge ? await result.challenge.text() : "";
+      return { ok: false, error: "tempo_payment_invalid", detail: detail.slice(0, 300) };
+    }
+    const payer = result.payer || result.source || null;
+    return {
+      ok: true,
+      payer: payer ? String(payer) : "tempo-payer",
+      receipt: typeof result.receipt === "object" ? result.receipt : null,
+      log: { billed: "tempo-charge", network: `tempo:${TEMPO_CHAIN_ID}`, amount: amountDecimal(tool) },
+    };
+  } catch (e) {
+    return { ok: false, error: "tempo_verify_error", detail: String(e && e.message || e).slice(0, 200) };
+  }
+}
+
+function allowedMethodOf(tool) {
+  return tool.method === "POST" ? "POST" : "GET";
+}
