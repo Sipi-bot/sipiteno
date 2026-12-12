@@ -1950,3 +1950,9 @@ Agent position check: can this agent pay for its call plan? Free balance after p
 Params: wallet_balance_usdc (agent wallet balance, USDC); price_per_call (price per paid call, USDC); planned_calls (calls the agent plans to make, whole number); pending_commitments_usd (USDC already committed elsewhere and not yet spent); daily_topup_usd (expected top-up inflow per day, USDC); days (window of the plan, days, whole number)
 Free preview: https://sipiteno.com/api/x402/x402-agent-position-check-preview
 
+### x402-agent-budget-pacing
+GET https://sipiteno.com/api/x402/x402-agent-budget-pacing
+Agent budget pacing: split an agent's x402 budget across a plan window of cheap probe calls and expensive heavy calls. Safe daily call allowance per tier, the day the budget runs dry, verdicts: paced / squeezed / insolvent. Send budget_usdc=, days=, cheap_calls_per_day=, cheap_price_usd=, heavy_calls_per_day=, heavy_price_usd=. $0.002 on Base. Preview at the -preview URL.
+Params: budget_usdc (total budget the agent may spend, USDC); days (plan window, days, whole number); cheap_calls_per_day (planned cheap calls per day, whole number); cheap_price_usd (price of a cheap call, USDC); heavy_calls_per_day (planned heavy calls per day, whole number); heavy_price_usd (price of a heavy call, USDC)
+Free preview: https://sipiteno.com/api/x402/x402-agent-budget-pacing-preview
+

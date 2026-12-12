@@ -80,3 +80,10 @@
 ## Distribution addendum pass 126b (12 Dec 2026 ~13:35 EET)
 - 402directory batch: fx-rate 201 id=1163, invoice-usdc 201 id=1164, gas-cost-estimate 201 id=1165, ens-lookup 201 id=1166 (all approved, intake probe v2). jaypay_submitted lane now 9 total incl. 1115-1118, 1161-1162.
 - Backlog updated: countries-snapshot and net are not /api/x402/ paths, skipped from directory submissions.
+
+## Pass 127 (12 Dec ~14:10 EET) tool #256 x402-agent-budget-pacing
+- ax1 recon: demand engine = own agents as payers, on-chain settlement as proof, weekly contests ($30K pools, Bankr collab), closed console catalog (no public well-known; twin IS in CDP Bazaar). Pattern to take: cheap repeated checks + visible proof + contest retention; do NOT clone quest economy.
+- Tool #256 x402-agent-budget-pacing $0.002: budget split across plan window of cheap probe + heavy calls; daily burn, dry-day, safe allowance per tier; verdicts paced/squeezed/insolvent. Niche empty.
+- Wired module + [tool].mjs import/registry + sync 256 (wk 303 resources) + catalog regen (302 tools). Tests 19/19; suite 3749/0 (known 405s). Miss: deployed before [tool].mjs wiring -> 404, fixed second deploy; lesson: wire [tool].mjs BEFORE vercel build.
+- Live: preview 200 (verdict insolvent, burn 2.9, dry 17), paid 402 v2. Distribution: 402directory id=1167 approved (201, intake x402-challenge v2); IndexNow done; x402dash 429 (5/h window consumed by #254 retries) - retry next window; agent402 skipped (flaky).
+- CDP Bazaar discovery: query param non-filtering; our exact presence there unverified - open tail.
