@@ -29737,6 +29737,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-price-drift": {
+      "get": {
+        "summary": "x402-price-drift",
+        "description": "x402-price-drift: did the seller you budgeted quietly change their price? Pulls their price_changed timeline from x402-list's public change log for your look-back window, compares old vs new prices per endpoint. Verdicts price_stable / price_moved / price_escalating / not_listed. Send url or slug, optional days_back 7-90. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
+            "example": "https%3A//sipiteno.com"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
+            "example": "sipiteno-agent-pre-checks"
+          },
+          {
+            "name": "days_back",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "look-back window in days, 7-90, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
