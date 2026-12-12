@@ -4538,6 +4538,14 @@
         "GET"
       ],
       "category": "distribution"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-safety",
+      "description": "x402-seller-safety: one-call composite verdict before your agent pays a new x402 seller. Combines payTo-change history (rug signal), delist-risk clock (30-day offline wall) and price-drift record into safe / acceptable / risky with the exact red flags. Send url or slug, optional days_back 7-90. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "distribution"
     }
   ]
 }
