@@ -317,6 +317,7 @@ import { descriptionQualityTool } from "../_lib/x402tools/x402-description-quali
 import { railFitTool } from "../_lib/x402tools/x402-rail-fit.mjs";
 import { uptoFitTool } from "../_lib/x402tools/x402-upto-fit.mjs";
 import { clearingFitTool } from "../_lib/x402tools/x402-clearing-fit.mjs";
+import { batchSettleFitTool } from "../_lib/x402tools/x402-batch-settle-fit.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -639,6 +640,7 @@ export const TOOLS = {
   "x402-rail-fit": railFitTool,
   "x402-upto-fit": uptoFitTool,
   "x402-clearing-fit": clearingFitTool,
+  "x402-batch-settle-fit": batchSettleFitTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };

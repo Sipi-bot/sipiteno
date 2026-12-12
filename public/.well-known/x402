@@ -4356,6 +4356,14 @@
         "GET"
       ],
       "category": "apis"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-batch-settle-fit",
+      "description": "Batch-settlement scheme fit for x402 API sellers: buyer commits an escrow session, every call carries a signed cumulative voucher (signature math only, no chain lookups on the hot path), and you settle onchain in bulk - no operator holds funds, unlike clearing. Send price_per_call_usd and calls_per_day, get one verdict (batch_wins / upto_instead / direct_instead) with volume and settlement math. $0.002 on Base. Preview at /api/x402/x402-batch-settle-fit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "apis"
     }
   ]
 }
