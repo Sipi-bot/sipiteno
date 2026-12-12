@@ -196,10 +196,11 @@ export async function servePaid(tool, req, res, deps = {}) {
     res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(body)).toString("base64"));
     const waValues = [`Payment ${Buffer.from(JSON.stringify(body)).toString("base64")}`];
     const tempoChallenge = await tempoChallengeFor(tool, req, env);
-    if (tempoChallenge) {
+    if (tempoChallenge && tempoChallenge.value) {
       waValues.push(tempoChallenge.value);
       body.mpp = { scheme: "Payment", www_authenticate: tempoChallenge.value, network: "tempo:4217" };
     }
+    if (tempoChallenge && tempoChallenge.debug) body.tempoDebug = tempoChallenge.debug;
     res.setHeader("WWW-Authenticate", waValues);
     await record(402, { billed: ev.billed || "unpaid", payer: ev.payer });
     return res.status(402).json(body);
