@@ -2085,6 +2085,72 @@
       }
     },
     {
+      "url": "https://sipiteno.com/api/x402/x402-agent-position-check",
+      "description": "Agent position check: can this agent pay for its call plan? Free balance after pending commitments, total plan cost, top-up inflow over the window, max affordable calls, verdicts: pay / partial / skip. Send wallet_balance_usdc=, price_per_call=, planned_calls=, pending_commitments_usd=, daily_topup_usd=, days=. $0.002 on Base. Preview at the -preview URL.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "requests_per_day": "10000",
+          "input_tokens": "2000",
+          "output_tokens": "600",
+          "current_input_usd_per_mtok": "1.2",
+          "current_output_usd_per_mtok": "6",
+          "new_input_usd_per_mtok": "0.5",
+          "new_output_usd_per_mtok": "2.5",
+          "quality_delta_pct": "-3",
+          "quality_usd_per_pct_month": "200",
+          "migration_hours": "40",
+          "hourly_usd": "80",
+          "days_per_month": "30"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wallet_balance_usdc": {
+              "type": "string"
+            },
+            "price_per_call": {
+              "type": "string"
+            },
+            "planned_calls": {
+              "type": "string"
+            },
+            "pending_commitments_usd": {
+              "type": "string"
+            },
+            "daily_topup_usd": {
+              "type": "string"
+            },
+            "days": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "wallet_balance_usdc",
+            "price_per_call",
+            "planned_calls",
+            "pending_commitments_usd",
+            "daily_topup_usd",
+            "days"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "net_monthly_usd": {
+              "type": "number"
+            }
+          }
+        },
+        "exampleOutput": {
+          "net_monthly_usd": 450
+        }
+      }
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-model-swap-tradeoff",
       "description": "Model swap tradeoff: what moving a workload between models nets. Prices both monthly bills, prices the quality drop or gain per month, adds the one-time migration cost, then net monthly saving, breakeven payback months, verdicts: migrate now / migrate / wash / stay. Send requests_per_day=, input_tokens=, output_tokens=, both models' USD per Mtok prices, quality_delta_pct=, quality_usd_per_pct_month=, migration_hours=, hourly_usd=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
       "methods": [

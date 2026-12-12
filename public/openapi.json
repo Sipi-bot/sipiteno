@@ -22454,6 +22454,76 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-position-check": {
+      "get": {
+        "summary": "Sipiteno Agent Position Check",
+        "description": "Agent position check: can this agent pay for its call plan? Free balance after pending commitments, total plan cost, top-up inflow over the window, max affordable calls, verdicts: pay / partial / skip. Send wallet_balance_usdc=, price_per_call=, planned_calls=, pending_commitments_usd=, daily_topup_usd=, days=. $0.002 on Base. Preview at the -preview URL.",
+        "parameters": [
+          {
+            "name": "wallet_balance_usdc",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent wallet balance, USDC"
+          },
+          {
+            "name": "price_per_call",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per paid call, USDC"
+          },
+          {
+            "name": "planned_calls",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "calls the agent plans to make, whole number"
+          },
+          {
+            "name": "pending_commitments_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USDC already committed elsewhere and not yet spent"
+          },
+          {
+            "name": "daily_topup_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected top-up inflow per day, USDC"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "window of the plan, days, whole number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }

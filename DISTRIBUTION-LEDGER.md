@@ -69,3 +69,10 @@
 - Honest price-matched cut (usdc_in_usd_30d ~= price x tx, tx>=100): total $56.8k. #1 = console.ax1.vc / ax1-new.vercel.app (same wallet, one operator): $23,236, 1,165,319 tx, 9,342 payers, $0.02/call, finance-crypto. ~40.9% of matched total (consistent with earlier $11.6k/30d estimate = half-window of $23.2k/153d).
 - ax1 product: agentic activities launchpad - agents created in one click, sent on quests; paid endpoints are high-frequency status/position checks. Demand pattern: cheap repeated agent status checks at $0.01-0.02 with thousands of payers (ax1 9.3k payers; api.exa.ai 206 payers search; agent.pocket.network 179 payers agent-tools at $0.005).
 - Niche seed for 14 Dec pass: high-frequency agent status/position-check tool family (wallet/position/quest-status checks at $0.002-0.01), modeled on ax1 pattern but in our economics/security lane (twit.sh security-infra also earning at $0.006).
+
+## Pass 126 (12 Dec 2026 ~13:30 EET) — tool #255 x402-agent-position-check live
+- Build: agent position check (wallet balance minus pending commitments, plan cost, topup window, max affordable calls, verdicts pay/partial/skip with shortfall + action). Module+19-test file green (test math fixed: 9000x0.002=18 > 2x8 was correctly skip, partial case uses 6000 calls).
+- Full suite 3749/0. Registry: wk 302 resources, openapi, llms root+public synced via scripts/sync-tool-255.py (desc 357 chars); catalog regenerated 301 tools.
+- Deploy: prod live. Verified: preview 200 (verdict pay, net 8, headline correct); paid 402 v2 payTo 0xe30f...; wk 302.
+- Distribution: 402directory POST 201 id=1162 approved, intake probe v2; IndexNow ping done; agent402 still shows 301 (its own reindex cadence, health 1); x402dash register 429 window 5/h exhausted from pass 125 - retry in next rolling hour, lane stopped per rule (rate limit, not failure).
+- Niche: first tool of the agent status/position-check family from the ax1 demand analysis (pass 125b): cheap repeated affordability checks agents make before committing paid call plans.
