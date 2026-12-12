@@ -309,7 +309,7 @@
       "schema": {
        "type": "string"
       },
-      "description": "Token contract address on Base (0x\u202640 hex)"
+      "description": "Token contract address on Base (0x…40 hex)"
      }
     ],
     "x-sipiteno-example-query": {
@@ -1118,7 +1118,7 @@
       "description": "Invalid input; no payment was taken."
      },
      "402": {
-      "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 5000 atomic USDC on Base."
+      "description": "Payment Required (x402 v2 challenge). payTo 0xe30f…4b85, amount 5000 atomic USDC on Base."
      },
      "404": {
       "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
@@ -9309,7 +9309,7 @@
      }
     ],
     "x-sipiteno-example-query": {
-     "text": "caf\u00e9 Zo\u00eb na\u00efve"
+     "text": "café Zoë naïve"
     },
     "x-sipiteno-params": {
      "text": {
@@ -10505,7 +10505,7 @@
    "get": {
     "operationId": "api_x402_gas_cost_estimate",
     "summary": "Pull quantity+unit pairs from text, offline",
-    "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+    "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
     "tags": [
      "x402"
     ],
@@ -10716,7 +10716,7 @@
      }
     ],
     "x-sipiteno-example-query": {
-     "text": "great launch \ud83c\udf89\ud83c\udf89 thanks \ud83d\udc4d\ud83c\udffd"
+     "text": "great launch 🎉🎉 thanks 👍🏽"
     },
     "x-sipiteno-params": {
      "text": {
@@ -13017,7 +13017,7 @@
      }
     ],
     "x-sipiteno-example-query": {
-     "text": "Caf\u00e9 Gr\u00fcnde: Best Coffee!"
+     "text": "Café Gründe: Best Coffee!"
     },
     "x-sipiteno-params": {
      "text": {
@@ -21987,6 +21987,101 @@
        "type": "string"
       },
       "description": "model input price per 1M tokens, USD"
+     },
+     {
+      "name": "days_per_month",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "sending days per month, whole number"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "vision token cost result"
+     },
+     "402": {
+      "description": "payment required"
+     }
+    },
+    "x-sipiteno-example-query": {
+     "images_per_day": "500",
+     "image_width": "1024",
+     "image_height": "1024",
+     "detail": "high",
+     "input_usd_per_mtok": "2.5",
+     "days_per_month": "30"
+    },
+    "x-sipiteno-params": {
+     "images_per_day": "images sent per day, whole number",
+     "image_width": "native image width in pixels",
+     "image_height": "native image height in pixels",
+     "detail": "low|high vision detail tier",
+     "input_usd_per_mtok": "model input price per 1M tokens, USD",
+     "days_per_month": "sending days per month, whole number"
+    }
+   }
+  },
+  "/api/x402/x402-structured-output-tax": {
+   "get": {
+    "summary": "Sipiteno Structured Output Tax",
+    "description": "Structured-output schema tax: what a response_format json_schema really costs. The schema rides in the prompt, re-billed at input rate every call; free-form skips the tax but retries on parse failures. Prices both monthly bills, breakeven fail rate, verdicts: schema worth it / trim / drop / fragile win / noise. Send calls_per_day=, schema_tokens=, output_tokens=, input_usd_per_mtok=, output_usd_per_mtok=, freeform_fail_rate=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "parameters": [
+     {
+      "name": "calls_per_day",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "structured-output calls per day, whole number"
+     },
+     {
+      "name": "schema_tokens",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "token count of the JSON schema sent per call"
+     },
+     {
+      "name": "output_tokens",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "expected output tokens per call"
+     },
+     {
+      "name": "input_usd_per_mtok",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "model input price per 1M tokens, USD"
+     },
+     {
+      "name": "output_usd_per_mtok",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "model output price per 1M tokens, USD"
+     },
+     {
+      "name": "freeform_fail_rate",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "expected free-form parse-failure rate, 0-0.9"
      },
      {
       "name": "days_per_month",

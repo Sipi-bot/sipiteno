@@ -1146,7 +1146,7 @@
   },
   {
    "url": "https://sipiteno.com/api/x402/x402-extract-measurements",
-   "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+   "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
    "methods": [
     "GET"
    ],
@@ -3263,6 +3263,60 @@
      }
     },
     "description": "Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat-floor fine / downscale / switch to low / noise. Send images_per_day=, image_width=, image_height=, detail=, input_usd_per_mtok=, days_per_month=. $0.002 on Base. Preview at the -preview URL."
+   }
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-structured-output-tax",
+   "description": "Structured-output schema tax: what a response_format json_schema really costs. The schema rides in the prompt, re-billed at input rate every call; free-form skips the tax but retries on parse failures. Prices both monthly bills, breakeven fail rate, verdicts: schema worth it / trim / drop / fragile win / noise. Send calls_per_day=, schema_tokens=, output_tokens=, input_usd_per_mtok=, output_usd_per_mtok=, freeform_fail_rate=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Apis",
+   "metadata": {
+    "exampleQuery": {
+     "calls_per_day": "2000",
+     "schema_tokens": "1200",
+     "output_tokens": "400",
+     "input_usd_per_mtok": "2.5",
+     "output_usd_per_mtok": "10",
+     "freeform_fail_rate": "0.05",
+     "days_per_month": "30"
+    },
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "calls_per_day": {
+       "type": "string"
+      },
+      "schema_tokens": {
+       "type": "string"
+      },
+      "output_tokens": {
+       "type": "string"
+      },
+      "input_usd_per_mtok": {
+       "type": "string"
+      },
+      "output_usd_per_mtok": {
+       "type": "string"
+      },
+      "freeform_fail_rate": {
+       "type": "string"
+      },
+      "days_per_month": {
+       "type": "string"
+      }
+     }
+    },
+    "description": "Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat-floor fine / downscale / switch to low / noise. Send images_per_day=, image_width=, image_height=, detail=, input_usd_per_mtok=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "outputSchema": {
+     "type": "object",
+     "properties": {
+      "structured_month_usd": {
+       "type": "number"
+      }
+     }
+    }
    }
   }
  ]
