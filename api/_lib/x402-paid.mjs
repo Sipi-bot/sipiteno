@@ -156,6 +156,9 @@ export async function servePaid(tool, req, res, deps = {}) {
     const { challenge: probeChallenge } = challengeFor(tool, PAY_TO);
     const probeBody = { ...probeChallenge, error: "Payment required", note: `Use ${allowedMethod} on ${tool.path}; input is validated after settlement.` };
     res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(probeBody)).toString("base64"));
+    // Payment-discovery draft (paymentauth.org) wants a standard WWW-Authenticate
+    // on every 402; add alongside the x402 PAYMENT-REQUIRED blob.
+    res.setHeader("WWW-Authenticate", `Payment ${Buffer.from(JSON.stringify(probeBody)).toString("base64")}`);
     res.setHeader("Allow", `${allowedMethod}, OPTIONS`);
     await earlyLog(402, "unpaid");
     return res.status(402).json(probeBody);
@@ -181,6 +184,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   async function paymentRequired(error, extra = {}, ev = {}) {
     const body = { ...challenge, error, ...(tool.freeTier ? { free_tier: tool.freeTier.info() } : {}), ...extra };
     res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(body)).toString("base64"));
+    res.setHeader("WWW-Authenticate", `Payment ${Buffer.from(JSON.stringify(body)).toString("base64")}`);
     await record(402, { billed: ev.billed || "unpaid", payer: ev.payer });
     return res.status(402).json(body);
   }
