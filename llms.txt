@@ -1944,3 +1944,9 @@ Model swap tradeoff: what moving a workload between models nets. Prices both mon
 Params: requests_per_day (calls per day, whole number); input_tokens (input tokens per call, whole number); output_tokens (output tokens per call, whole number); current_input_usd_per_mtok (current model input price per 1M tokens, USD); current_output_usd_per_mtok (current model output price per 1M tokens, USD); new_input_usd_per_mtok (new model input price per 1M tokens, USD); new_output_usd_per_mtok (new model output price per 1M tokens, USD); quality_delta_pct (quality change of the new model vs current, percentage points (negative = worse)); quality_usd_per_pct_month (what one percentage point of quality costs or earns per month, USD); migration_hours (one-time migration work: prompt rewrites, eval reruns, regression checks, hours); hourly_usd (cost of one hour of migration work, USD); days_per_month (sending days per month, whole number)
 Free preview: https://sipiteno.com/api/x402/x402-model-swap-tradeoff-preview
 
+### x402-agent-position-check
+GET https://sipiteno.com/api/x402/x402-agent-position-check
+Agent position check: can this agent pay for its call plan? Free balance after pending commitments, total plan cost, top-up inflow over the window, max affordable calls, verdicts: pay / partial / skip. Send wallet_balance_usdc=, price_per_call=, planned_calls=, pending_commitments_usd=, daily_topup_usd=, days=. $0.002 on Base. Preview at the -preview URL.
+Params: wallet_balance_usdc (agent wallet balance, USDC); price_per_call (price per paid call, USDC); planned_calls (calls the agent plans to make, whole number); pending_commitments_usd (USDC already committed elsewhere and not yet spent); daily_topup_usd (expected top-up inflow per day, USDC); days (window of the plan, days, whole number)
+Free preview: https://sipiteno.com/api/x402/x402-agent-position-check-preview
+
