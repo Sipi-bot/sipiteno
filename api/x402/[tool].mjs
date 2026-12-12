@@ -297,6 +297,7 @@ import { visionTokenCostTool } from "../_lib/x402tools/x402-vision-token-cost.mj
 import { structuredOutputTaxTool } from "../_lib/x402tools/x402-structured-output-tax.mjs";
 import { modelFallbackCostTool } from "../_lib/x402tools/x402-model-fallback-cost.mjs";
 import { tokenLatencyBudgetTool } from "../_lib/x402tools/x402-token-latency-budget.mjs";
+import { modelSwapTradeoffTool } from "../_lib/x402tools/x402-model-swap-tradeoff.mjs";
 import { waitStrategyTool } from "../_lib/x402tools/x402-wait-strategy-cost.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
@@ -600,6 +601,7 @@ export const TOOLS = {
   "x402-structured-output-tax": structuredOutputTaxTool,
   "x402-model-fallback-cost": modelFallbackCostTool,
   "x402-token-latency-budget": tokenLatencyBudgetTool,
+  "x402-model-swap-tradeoff": modelSwapTradeoffTool,
   "x402-wait-strategy-cost": waitStrategyTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
@@ -620,6 +622,13 @@ export default async function handler(req, res, deps = {}) {
   if (!tool) {
     res.setHeader("Access-Control-Allow-Origin", "*");
     return res.status(404).json({ error: "unknown_tool", tools: Object.keys(TOOLS).map((k) => `/api/x402/${k}`) });
+  }
+  const want = String(tool.method || "GET").toUpperCase();
+  const got = String(req.method || "GET").toUpperCase();
+  if (got !== want) {
+    res.setHeader("Access-Control-Allow-Origin", "*");
+    res.setHeader("Allow", want);
+    return res.status(405).json({ error: "method_not_allowed", tool: slug, allowed: want, got });
   }
   return servePaid(tool, req, res, deps);
 }
