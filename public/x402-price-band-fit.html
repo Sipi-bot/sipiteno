@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Much to Charge for an x402 API? Free Price Band Calculator (2026)</title>
+<meta name="description" content="What price actually earns on the x402 Bazaar? Free calculator compares your price against the 12 Dec 2026 snapshot of 66,843 listings - micro averaged $0.25 per listing while cheap averaged $3.91, and every band still got paid.">
+<link rel="canonical" href="https://sipiteno.com/x402-price-band-fit">
+<meta property="og:title" content="X402 Price Bands: What Actually Earns - Free Calculator">
+<meta property="og:description" content="Send your price and calls per day, get one verdict: raise_band, hold or premium_watch - with the full 5-band market table from 66,843 live listings.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sipiteno.com/x402-price-band-fit">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--dim:#8b949e;--ok:#3fb950;--warn:#d29922;--acc:#58a6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:860px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin-bottom:.75rem}
+h2{font-size:1.35rem;margin:2.5rem 0 1rem}
+p{margin:.6rem 0}
+.lead{color:var(--dim);font-size:1.05rem}
+a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.25rem;margin:1rem 0}
+.calc label{display:block;font-weight:600;margin:.6rem 0 .3rem}
+.calc input{width:100%;max-width:220px;font-size:1.1rem;padding:.55rem .7rem;background:#0d1117;border:1px solid var(--line);border-radius:8px;color:var(--txt)}
+.calc button{margin-top:.9rem;padding:.6rem 1.4rem;font-size:1rem;font-weight:600;background:var(--acc);color:#0d1117;border:0;border-radius:8px;cursor:pointer}
+.calc button:disabled{opacity:.6;cursor:wait}
+.err{color:#f85149;margin-top:.6rem}
+.verdict-badge{display:inline-block;padding:.2rem .7rem;border-radius:6px;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.03em}
+.v-raise_band{background:rgba(210,153,34,.15);color:var(--warn)}
+.v-hold{background:rgba(63,185,80,.15);color:var(--ok)}
+.v-premium_watch{background:rgba(88,166,255,.15);color:var(--acc)}
+.headline{font-size:1.15rem;font-weight:700;margin:.9rem 0 .4rem}
+.action,.money{color:var(--dim)}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left}
+th{background:#1c2128}
+.you-row{background:rgba(88,166,255,.1)}
+.qa dt{font-weight:700;margin-top:1.1rem}
+.qa dd{color:var(--dim);margin-top:.25rem}
+code{background:#1c2128;padding:.1rem .4rem;border-radius:4px;font-size:.9em}
+.cta{border-left:4px solid var(--acc);padding-left:1rem}
+footer{margin-top:3rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+.src{color:var(--dim);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"X402 Price Band Calculator","url":"https://sipiteno.com/x402-price-band-fit","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator that compares your x402 API price against the live market: 5 price bands from the 12 December 2026 snapshot of 66,843 Bazaar listings, with a raise_band / hold / premium_watch verdict and monthly revenue math."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much should I charge for an x402 API?","acceptedAnswer":{"@type":"Answer","text":"The 12 December 2026 snapshot of 66,843 Bazaar listings shows the micro band (up to $0.005) averaged $0.25 per listing over 30 days while the cheap band ($0.005-$0.05) averaged $3.91, and 99-100% of listings in every band still got paid. Run your price and call volume through the free calculator for a verdict on your exact numbers."}},
+{"@type":"Question","name":"Does raising the price cost me payers?","acceptedAnswer":{"@type":"Answer","text":"In the 30-day snapshot, the premium band ($0.50-$5) earned $41,553 from only 470 listings - the highest revenue per listing of any band - with 99% of listings getting paid. Higher prices did not cost traffic in the aggregate data, but test upward moves for two weeks and watch unique payers."}},
+{"@type":"Question","name":"What are the five x402 price bands?","acceptedAnswer":{"@type":"Answer","text":"micro up to $0.005, cheap $0.005-$0.05, mid $0.05-$0.50, premium $0.50-$5, and high $5+. The calculator shows listings, paid share and average revenue per listing for each band, and where your price sits."}},
+{"@type":"Question","name":"Is the calculator free?","acceptedAnswer":{"@type":"Answer","text":"Yes, unlimited on this page - it calls the free preview API. The paid endpoint for programmatic agents is GET https://sipiteno.com/api/x402/x402-price-band-fit, 0.002 USDC on Base."}}]}
+</script>
+</head>
+<body>
+<h1>How much should you charge for your x402 API?</h1>
+<p class="lead">Most x402 sellers default to $0.002 per call and leave money on the table. The 12 December 2026 market snapshot says otherwise: 66,843 listings, $141,300 in 30-day volume, and every price band got paid. Your price is a positioning decision, not a rounding error.</p>
+
+<div class="card calc">
+<label for="p">Your price per call, USD</label>
+<input id="p" type="number" step="0.001" min="0" placeholder="0.002" inputmode="decimal">
+<label for="c">Expected paid calls per day</label>
+<input id="c" type="number" step="1" min="1" placeholder="50" inputmode="numeric">
+<br><button id="go">Check my band</button>
+<div id="out" aria-live="polite"></div>
+</div>
+<p class="src">Live math from the x402-price-band-fit engine. Nothing is charged on this page.</p>
+
+<h2>The five bands, from 66,843 live listings</h2>
+<table id="bandtable">
+<tr><th>Band</th><th>Price range</th><th>Listings</th><th>Got paid</th><th>Avg revenue / listing / 30d</th></tr>
+</table>
+<p class="src">Snapshot 2026-12-11, source vibesprings.net/state-of-x402 daily Bazaar snapshot: $141,300.48 GMV / 30d, 4,994,070 paid calls.</p>
+
+<h2>The surprising part</h2>
+<p>The premium band ($0.50-$5) earned $41,553 from only 470 listings - about 15x more per listing than the micro band with its 30,324 listings. Pricing high did not kill demand in the aggregate. That is why the engine's verdict for a $0.002 API is usually <strong>raise_band</strong>: test the cheap band, watch unique payers for two weeks, keep the raise if payers hold.</p>
+
+<h2>Get the verdict as an API</h2>
+<div class="card cta">
+<p><strong>Free:</strong> <code>GET https://sipiteno.com/api/x402/x402-price-band-fit-preview?current_price_usd=0.002&amp;calls_per_day=50</code> - unlimited preview.</p>
+<p><strong>Paid (agents):</strong> <code>GET https://sipiteno.com/api/x402/x402-price-band-fit</code> - 0.002 USDC on Base, x402 v2.</p>
+<p><strong>Not earning yet?</strong> The <a href="https://kit.sipi.bot">x402 Listing Kit</a> covers discovery and trust, and the <a href="/x402-payment-rail-fit">rail fit calculator</a> covers which payment rail fits your price.</p>
+</div>
+
+<h2>FAQ</h2>
+<dl class="qa">
+<dt>What price do most x402 sellers use?</dt>
+<dd>The micro band (up to $0.005) holds 30,324 of the 66,843 listings - the default reflex is near-zero pricing. It is also the band with the lowest average revenue per listing.</dd>
+<dt>Did higher prices lose payers in the data?</dt>
+<dd>No. Every band showed 99-100% of listings getting paid over 30 days, and premium earned the most per listing by far.</dd>
+<dt>How do I test a raise safely?</dt>
+<dd>One step up at a time: micro to cheap, cheap to mid. Keep traffic constant, watch unique payers for two weeks before you keep the change - the engine's action text says exactly this for underpriced APIs.</dd>
+<dt>Does the calculator know my exact niche?</dt>
+<dd>It compares against the whole live Bazaar, not your sub-niche. The band math is directional: it tells you whether you are dramatically under or over the market's money bands.</dd>
+</dl>
+
+<footer>Sipiteno - x402 decision tools for API sellers. Market figures from the 2026-12-11 vibesprings.net snapshot via the x402-price-band-fit engine, checked 12 December 2026.</footer>
+
+<script>
+(function(){
+var btn=document.getElementById('go'),pin=document.getElementById('p'),cin=document.getElementById('c'),out=document.getElementById('out'),bt=document.getElementById('bandtable');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+var bands=[
+ ['micro','up to $0.005','30,324','100%','$0.25'],
+ ['cheap','$0.005 - $0.05','14,377','99%','$3.91'],
+ ['mid','$0.05 - $0.50','2,085','100%','$1.18'],
+ ['premium','$0.50 - $5','470','99%','$88.41'],
+ ['high','$5+','51','100%','$658.60']
+];
+bands.forEach(function(b){
+ var tr=el('tr');
+ b.forEach(function(v){tr.appendChild(el('td',null,v));});
+ bt.appendChild(tr);
+});
+function render(r){
+ out.textContent='';
+ var res=r.result||{};
+ var badge=el('span','verdict-badge v-'+(res.verdict||''),(res.verdict||'no verdict').replace(/_/g,' '));
+ var box=el('div','card');box.style.marginTop='1rem';
+ var vl=el('div',null,'Verdict: ');vl.appendChild(badge);box.appendChild(vl);
+ box.appendChild(el('p',null,'Your band: '+(res.band||'?')+' - $'+(res.revenue_month_usd!=null?res.revenue_month_usd:res.current_price_usd)+' / month at '+(res.calls_per_day||'?')+' paid calls/day'));
+ if(res.headline)box.appendChild(el('p','headline',res.headline));
+ if(res.action)box.appendChild(el('p','action',res.action));
+ if(res.money_note)box.appendChild(el('p','money','Economics: '+res.money_note));
+ out.appendChild(box);
+ // highlight the user's row
+ var map={'micro':0,'cheap':1,'mid':2,'premium':3,'high':4};
+ var rows=bt.querySelectorAll('tr');
+ for(var i=1;i<rows.length;i++)rows[i].classList.remove('you-row');
+ var idx=map[res.band];
+ if(idx!=null&&rows[idx+1])rows[idx+1].classList.add('you-row');
+}
+btn.addEventListener('click',function(){
+ var p=parseFloat(pin.value),c=parseInt(cin.value,10);
+ if(!(p>0)||!(c>0)){out.textContent='';out.appendChild(el('p','err','Enter your price in USD and expected paid calls per day, e.g. 0.002 and 50'));return;}
+ btn.disabled=true;out.textContent='';
+ fetch('/api/x402/x402-price-band-fit-preview?current_price_usd='+p+'&calls_per_day='+c,{headers:{'Accept':'application/json'}})
+ .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+ .then(render)
+ .catch(function(e){out.textContent='';out.appendChild(el('p','err','Check failed ('+e.message+'). Try again in a minute - the calculator calls the live preview API.'));})
+ .finally(function(){btn.disabled=false;});
+});
+})();
+</script>
+</body>
+</html>
