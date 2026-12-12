@@ -29568,6 +29568,67 @@
           }
         }
       }
+    },
+    "/api/x402/x402-auth-split-fit": {
+      "get": {
+        "summary": "Sipiteno Auth Split Fit",
+        "description": "Auth-split fit for x402 sellers: two-stage authorization-then-settlement (Coinbase x402 Checkouts style) vs direct settle. Monthly volume, money lost to settled-then-refunded calls in direct mode, extra per-call split overhead, breakeven refund rate. Verdicts: split_wins / wash / direct_wins. Send price_per_call=, calls_per_month=, refund_rate_pct=, unrecoverable_fee_pct=, split_fee_per_call=. $0.002 on Base. Preview at the -preview URL.",
+        "parameters": [
+          {
+            "name": "price_per_call",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per paid call, USDC"
+          },
+          {
+            "name": "calls_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid calls per month, whole number"
+          },
+          {
+            "name": "refund_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of paid calls refunded after settlement"
+          },
+          {
+            "name": "unrecoverable_fee_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of a refunded call's amount permanently lost in direct mode, percent"
+          },
+          {
+            "name": "split_fee_per_call",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "extra per-call cost of running the split, USDC"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
