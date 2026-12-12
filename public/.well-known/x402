@@ -4522,6 +4522,14 @@
         "GET"
       ],
       "category": "distribution"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-delist-risk",
+      "description": "x402-delist-risk: will your x402 directory listing survive? x402-list delists services after 30 days offline (239 already delisted) and agents stop finding you. Pulls the seller's live record (status, uptime 30d, last check) and grades healthy / at_risk / delist_imminent with days-left against the wall. Send url or slug, optional days_offline. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "distribution"
     }
   ]
 }

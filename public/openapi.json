@@ -29691,6 +29691,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-delist-risk": {
+      "get": {
+        "summary": "x402-delist-risk",
+        "description": "x402-delist-risk: will your x402 directory listing survive? x402-list delists services after 30 days offline (239 already delisted) and agents stop finding you. Pulls the seller's live record (status, uptime 30d, last check) and grades healthy / at_risk / delist_imminent with days-left against the wall. Send url or slug, optional days_offline. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
+            "example": "https%3A//sipiteno.com"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
+            "example": "sipiteno-agent-pre-checks"
+          },
+          {
+            "name": "days_offline",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "if your endpoint is down, how many days it has been down, e.g. 12",
+            "example": "12"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
