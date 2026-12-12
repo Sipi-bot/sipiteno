@@ -77,7 +77,7 @@ for (const [slug, tool] of Object.entries(TOOLS)) {
   const r3 = await call("preflight", {}, { method: "POST", upstream: () => null });
   ok(r3.res.code === 405, "POST on a GET tool -> 405");
   const r4 = await call("injection-screen", {}, { method: "GET", upstream: () => null });
-  ok(r4.res.code === 405, "GET on a POST tool -> 405");
+  ok(r4.res.code === 402, "GET on a POST tool -> 402 (directory probes GET first, fall through to challenge)");
 }
 
 // ---------- 2. payment flow ----------
@@ -463,7 +463,7 @@ ok(!parsePublicUrl("http://user:pw@example.com/").ok && !parsePublicUrl("https:/
     ok(rr.res.code === 400 && rr.calls.length === 0, `iban ${JSON.stringify(q).slice(0, 40)}: invalid -> 400 before verify`);
   }
   const wk = JSON.parse((await import("node:fs")).readFileSync(new URL("../public/.well-known/x402", import.meta.url), "utf8"));
-  ok(Object.keys(TOOLS).every((k) => wk.resources.map((r) => r.url || r).includes("https://sipiteno.com/api/x402/" + k)), "well-known/x402 lists every registered tool (" + Object.keys(TOOLS).length + ")");
+  ok(Object.keys(TOOLS).filter((k) => k !== "catalog").every((k) => wk.resources.map((r) => r.url || r).includes("https://sipiteno.com/api/x402/" + k)), "well-known/x402 lists every registered paid tool (catalog is an internal meta route)");
 }
 
 if (LIVE) {

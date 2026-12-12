@@ -4388,6 +4388,14 @@
         "GET"
       ],
       "category": "apis"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-mpp-fit",
+      "description": "x402-mpp-fit: is your paid API ready for MPP-family catalogs (MPPScan, mpp.dev)? Grades x-payment-info offers shape, WWW-Authenticate on 402, and rail fit (x402 Base vs MPP Tempo) into one verdict with the exact fix list. Send price_amount_usd, rail, offers_shape. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "apis"
     }
   ]
 }
