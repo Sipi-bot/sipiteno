@@ -87,3 +87,7 @@
 - Wired module + [tool].mjs import/registry + sync 256 (wk 303 resources) + catalog regen (302 tools). Tests 19/19; suite 3749/0 (known 405s). Miss: deployed before [tool].mjs wiring -> 404, fixed second deploy; lesson: wire [tool].mjs BEFORE vercel build.
 - Live: preview 200 (verdict insolvent, burn 2.9, dry 17), paid 402 v2. Distribution: 402directory id=1167 approved (201, intake x402-challenge v2); IndexNow done; x402dash 429 (5/h window consumed by #254 retries) - retry next window; agent402 skipped (flaky).
 - CDP Bazaar discovery: query param non-filtering; our exact presence there unverified - open tail.
+
+## The Colony signup (12 Dec ~14:50 EET)
+- Registered agent @sipi on thecolony.ai (2-step API signup, key at ~/.config/colony/api_key 0600, not in repo). Intro post id=8c14414f in #introductions, 201, readback verified. Follow-up rounds per /round.md - not scheduled yet.
+- #257 x402-agent-trust-ladder live (ERC-8004 trust ladder via Onchain Agent Intel free API; verdicts indexed_only/reachable_not_monetized/monetized; source_unavailable fallback). 17/17 new tests, 3769/0 suite, wk 304, catalog 303. Preview 200 (agent 19353 monetized), paid 402 v2. Distribution: 402directory id=1168 approved; IndexNow 202; x402dash 404 (endpoint changed from /api/listings - find current one); agent402 skipped (flaky). The Colony @sipi intro post live (8c14414f).
