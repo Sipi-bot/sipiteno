@@ -23318,6 +23318,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-refund-buffer-fit": {
+      "get": {
+        "summary": "x402-refund-buffer-fit",
+        "description": "x402-refund-buffer-fit: how big is the refund float and what payout UX for a batch-settlement seller? Max in-flight refund exposure from escrow commit x sessions x close interval, and one verdict: pre-fund a small float, tier it, or let refunds ride the batch and publish the window. Send escrow_commit_usd and sessions_per_day. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "avg_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your average price per call in USD, e.g. 0.004",
+            "example": "0.004"
+          },
+          {
+            "name": "sessions_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "new buyer sessions per day, e.g. 4",
+            "example": "800"
+          },
+          {
+            "name": "batch_settlements_per_day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "batch close interval in days 1..30, default 7",
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   }
 }
