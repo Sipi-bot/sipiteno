@@ -4554,6 +4554,14 @@
         "GET"
       ],
       "category": "distribution"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ontario-visibility",
+      "description": "x402-ontario-visibility: is your API in the Ontario Protocol agent-pay directory, and at which readiness tier? Ontario ranks services by agent_pay_visibility (listings-only, first-party catalog, strict-discover), buyer_catalog_status and verification evidence. This audit returns your tier and entry data, or if you are absent, whether your /.well-known/x402 manifest is crawler-ready (submit_ready vs manifest_missing). $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "distribution"
     }
   ]
 }
