@@ -2085,6 +2085,56 @@
       }
     },
     {
+      "url": "https://sipiteno.com/api/x402/x402-agent-trust-ladder",
+      "description": "Agent trust ladder: where does an ERC-8004 agent sit before you pay it. Live check against the public Onchain Agent Intel index: reachable, x402 support, settled payments, MCP/OpenAPI tool counts. Verdicts: indexed_only / reachable_not_monetized / monetized. Send agent_id= and chain=base|ethereum. $0.002 on Base. Preview at the -preview URL.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "requests_per_day": "10000",
+          "input_tokens": "2000",
+          "output_tokens": "600",
+          "current_input_usd_per_mtok": "1.2",
+          "current_output_usd_per_mtok": "6",
+          "new_input_usd_per_mtok": "0.5",
+          "new_output_usd_per_mtok": "2.5",
+          "quality_delta_pct": "-3",
+          "quality_usd_per_pct_month": "200",
+          "migration_hours": "40",
+          "hourly_usd": "80",
+          "days_per_month": "30"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "agent_id": {
+              "type": "string"
+            },
+            "chain": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "agent_id",
+            "chain"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "net_monthly_usd": {
+              "type": "number"
+            }
+          }
+        },
+        "exampleOutput": {
+          "net_monthly_usd": 450
+        }
+      }
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-agent-budget-pacing",
       "description": "Agent budget pacing: split an agent's x402 budget across a plan window of cheap probe calls and expensive heavy calls. Safe daily call allowance per tier, the day the budget runs dry, verdicts: paced / squeezed / insolvent. Send budget_usdc=, days=, cheap_calls_per_day=, cheap_price_usd=, heavy_calls_per_day=, heavy_price_usd=. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
