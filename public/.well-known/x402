@@ -1232,7 +1232,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-extract-measurements",
-      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
       "methods": [
         "GET"
       ],
@@ -4506,6 +4506,14 @@
         "GET"
       ],
       "category": "apis"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payto-stability",
+      "description": "x402-payto-stability: is an x402 seller's payTo address and pricing stable before your agent pays them? Pulls the seller's live x402-list.com record (uptime 30d, conformance grade, price stability, distinct prices, risk level) plus their 90-day payTo-change history; one verdict (stable / watch / drift_risk / not_listed) with the exact signals. Send url or slug. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security"
     }
   ]
 }
