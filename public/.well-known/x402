@@ -3308,11 +3308,73 @@
       }
      }
     },
-    "description": "Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat-floor fine / downscale / switch to low / noise. Send images_per_day=, image_width=, image_height=, detail=, input_usd_per_mtok=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "description": "Structured-output schema tax: what a response_format json_schema really costs. The schema rides in the prompt, re-billed at input rate every call; free-form skips the tax but retries on parse failures. Prices both monthly bills, breakeven fail rate, verdicts: schema worth it / trim / drop / fragile win / noise. Send calls_per_day=, schema_tokens=, output_tokens=, input_usd_per_mtok=, output_usd_per_mtok=, freeform_fail_rate=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
     "outputSchema": {
      "type": "object",
      "properties": {
       "structured_month_usd": {
+       "type": "number"
+      }
+     }
+    }
+   }
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-model-fallback-cost",
+   "description": "Model fallback premium: what spilling rate-limited calls to a pricier fallback model really costs. Prices the monthly bill as keep-on-primary plus spill-to-fallback, the premium per call, its share of the bill, verdicts: fallback is the deal / noise / cheap insurance / cap the spill. Send calls_per_day=, input_tokens=, output_tokens=, primary_input_usd_per_mtok=, primary_output_usd_per_mtok=, fallback_input_usd_per_mtok=, fallback_output_usd_per_mtok=, spill_rate=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Apis",
+   "metadata": {
+    "exampleQuery": {
+     "calls_per_day": "5000",
+     "input_tokens": "3000",
+     "output_tokens": "500",
+     "primary_input_usd_per_mtok": "2.5",
+     "primary_output_usd_per_mtok": "10",
+     "fallback_input_usd_per_mtok": "6",
+     "fallback_output_usd_per_mtok": "30",
+     "spill_rate": "0.08",
+     "days_per_month": "30"
+    },
+    "inputSchema": {
+     "type": "object",
+     "properties": {
+      "calls_per_day": {
+       "type": "string"
+      },
+      "input_tokens": {
+       "type": "string"
+      },
+      "output_tokens": {
+       "type": "string"
+      },
+      "primary_input_usd_per_mtok": {
+       "type": "string"
+      },
+      "primary_output_usd_per_mtok": {
+       "type": "string"
+      },
+      "fallback_input_usd_per_mtok": {
+       "type": "string"
+      },
+      "fallback_output_usd_per_mtok": {
+       "type": "string"
+      },
+      "spill_rate": {
+       "type": "string"
+      },
+      "days_per_month": {
+       "type": "string"
+      }
+     }
+    },
+    "description": "Model fallback premium: what spilling rate-limited calls to a pricier fallback model really costs. Prices the monthly bill as keep-on-primary plus spill-to-fallback, the premium per call, its share of the bill, verdicts: fallback is the deal / noise / cheap insurance / cap the spill. Send calls_per_day=, input_tokens=, output_tokens=, primary_input_usd_per_mtok=, primary_output_usd_per_mtok=, fallback_input_usd_per_mtok=, fallback_output_usd_per_mtok=, spill_rate=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "outputSchema": {
+     "type": "object",
+     "properties": {
+      "total_month_usd": {
        "type": "number"
       }
      }
