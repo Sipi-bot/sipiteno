@@ -303,6 +303,7 @@ import { agentBudgetPacingTool } from "../_lib/x402tools/x402-agent-budget-pacin
 import { authSplitFitTool } from "../_lib/x402tools/x402-auth-split-fit.mjs";
 import { paytoStabilityTool } from "../_lib/x402tools/x402-payto-stability.mjs";
 import { directoryCoverageTool } from "../_lib/x402tools/x402-directory-coverage.mjs";
+import { delistRiskTool } from "../_lib/x402tools/x402-delist-risk.mjs";
 import { agentFleetBudgetTool } from "../_lib/x402tools/x402-agent-fleet-budget.mjs";
 import { agentTrustLadderTool } from "../_lib/x402tools/x402-agent-trust-ladder.mjs";
 import { agentMarketShareTool } from "../_lib/x402tools/x402-agent-market-share.mjs";
@@ -635,6 +636,7 @@ export const TOOLS = {
   "x402-auth-split-fit": authSplitFitTool,
   "x402-payto-stability": paytoStabilityTool,
   "x402-directory-coverage": directoryCoverageTool,
+  "x402-delist-risk": delistRiskTool,
   "x402-agent-trust-ladder": agentTrustLadderTool,
   "x402-agent-market-share": agentMarketShareTool,
   "x402-agent-accountant-loop": accountantLoopTool,
