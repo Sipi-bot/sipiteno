@@ -76,3 +76,7 @@
 - Deploy: prod live. Verified: preview 200 (verdict pay, net 8, headline correct); paid 402 v2 payTo 0xe30f...; wk 302.
 - Distribution: 402directory POST 201 id=1162 approved, intake probe v2; IndexNow ping done; agent402 still shows 301 (its own reindex cadence, health 1); x402dash register 429 window 5/h exhausted from pass 125 - retry in next rolling hour, lane stopped per rule (rate limit, not failure).
 - Niche: first tool of the agent status/position-check family from the ax1 demand analysis (pass 125b): cheap repeated affordability checks agents make before committing paid call plans.
+
+## Distribution addendum pass 126b (12 Dec 2026 ~13:35 EET)
+- 402directory batch: fx-rate 201 id=1163, invoice-usdc 201 id=1164, gas-cost-estimate 201 id=1165, ens-lookup 201 id=1166 (all approved, intake probe v2). jaypay_submitted lane now 9 total incl. 1115-1118, 1161-1162.
+- Backlog updated: countries-snapshot and net are not /api/x402/ paths, skipped from directory submissions.
