@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X402 Payment Rails Compared: Cardano vs Lightning vs Base (Free Calculator)</title>
+<meta name="description" content="Which x402 payment rail fits your API price? Free calculator compares Cardano ADA (1 ADA floor, 0.17 ADA fee), Lightning and Base USDC with real bundle math for prices below the Cardano minimum.">
+<link rel="canonical" href="https://sipiteno.com/x402-payment-rail-fit">
+<meta property="og:title" content="X402 Payment Rails Compared: Cardano vs Lightning vs Base">
+<meta property="og:description" content="Free calculator: send your API price, get one verdict on which x402 rail fits - with bundle math for prices below the Cardano floor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sipiteno.com/x402-payment-rail-fit">
+<style>
+:root{--bg:#0d1117;--card:#161b22;--line:#30363d;--txt:#e6edf3;--dim:#8b949e;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--acc:#58a6ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:860px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin-bottom:.75rem}
+h2{font-size:1.35rem;margin:2.5rem 0 1rem}
+h3{font-size:1.05rem;margin:1.25rem 0 .5rem}
+p{margin:.6rem 0}
+.lead{color:var(--dim);font-size:1.05rem}
+a{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.25rem;margin:1rem 0}
+.calc label{display:block;font-weight:600;margin-bottom:.4rem}
+.calc input{width:100%;max-width:260px;font-size:1.2rem;padding:.6rem .75rem;background:#0d1117;border:1px solid var(--line);border-radius:8px;color:var(--txt)}
+.calc button{margin-top:.75rem;padding:.6rem 1.4rem;font-size:1rem;font-weight:600;background:var(--acc);color:#0d1117;border:0;border-radius:8px;cursor:pointer}
+.calc button:disabled{opacity:.6;cursor:wait}
+.err{color:var(--bad);margin-top:.6rem}
+.verdict-badge{display:inline-block;padding:.2rem .7rem;border-radius:6px;font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.03em}
+.v-keep_base{background:rgba(63,185,80,.15);color:var(--ok)}
+.v-bundle_required{background:rgba(210,153,34,.15);color:var(--warn)}
+.v-under_floor{background:rgba(248,81,73,.15);color:var(--bad)}
+.headline{font-size:1.15rem;font-weight:700;margin:.9rem 0 .4rem}
+.action,.money{color:var(--dim)}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{background:#1c2128}
+.yes{color:var(--ok);font-weight:700}
+.no{color:var(--bad);font-weight:700}
+.qa dt{font-weight:700;margin-top:1.1rem}
+.qa dd{color:var(--dim);margin-top:.25rem}
+code{background:#1c2128;padding:.1rem .4rem;border-radius:4px;font-size:.9em}
+.cta{border-left:4px solid var(--acc);padding-left:1rem}
+footer{margin-top:3rem;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line);padding-top:1rem}
+.src{color:var(--dim);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"X402 Rail Fit Calculator","url":"https://sipiteno.com/x402-payment-rail-fit","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator that tells you which x402 payment rail - Cardano ADA, Lightning BTC or Base USDC - fits your API price, including bundle math for prices below the Cardano minimum output."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which x402 payment rail should an API seller pick in 2026?","acceptedAnswer":{"@type":"Answer","text":"For prices above about 2 USD, Cardano ADA is viable because its 0.17 ADA network fee is a small share of the sale. For anything below roughly 2 ADA, Base USDC (no seller fee, no ledger floor) or Lightning (sub-cent routing) fits better. Run your exact price through the free calculator above for a verdict."}},
+{"@type":"Question","name":"Why does Cardano have a minimum price for x402 payments?","acceptedAnswer":{"@type":"Answer","text":"Cardano enforces a minimum output of about 1 ADA per UTXO (CIP-55). An x402 payment below that floor is rejected by the ledger, so the sale simply cannot settle. At an ADA price of 0.4 USD that floor is 0.40 USD per call."}},
+{"@type":"Question","name":"What if my API price is below the Cardano floor?","acceptedAnswer":{"@type":"Answer","text":"Bundle calls. Charge once for N calls so the total clears the floor, and deliver them metered. The calculator shows the recommended bundle size and the effective fee share for your price."}},
+{"@type":"Question","name":"Is Lightning ready for x402 production payments?","acceptedAnswer":{"@type":"Answer","text":"Technically yes: it is instant with sub-cent routing, and Block joined the x402 Foundation on 12 December 2026. Adoption is early, so most sellers keep Base USDC as the default rail and treat Lightning as an extra option."}},
+{"@type":"Question","name":"How much does it cost to check my price?","acceptedAnswer":{"@type":"Answer","text":"The calculator on this page is free and unlimited. The paid endpoint (GET https://sipiteno.com/api/x402/x402-rail-fit) settles 0.002 USDC on Base and returns the same verdict with full bundle math for agents calling it programmatically."}}]}
+</script>
+</head>
+<body>
+<h1>Which x402 payment rail fits your API price?</h1>
+<p class="lead">Cardano joined x402 on 10 December 2026, Lightning followed on 12 December. Before you spend days wiring a second rail, run one number: your price per call. An unsellable rail integration costs you weeks of work and zero revenue - fit the rail to the price, not the price to the rail.</p>
+
+<div class="card calc">
+<label for="price">Your price per call, USD</label>
+<input id="price" type="number" step="0.01" min="0" placeholder="0.50" inputmode="decimal">
+<br><button id="go">Check my rail</button>
+<div id="out" aria-live="polite"></div>
+</div>
+<p class="src">Live math from the x402-rail-fit engine (same verdict the paid API returns). Nothing is charged on this page.</p>
+
+<h2>The three rails, side by side</h2>
+<table>
+<tr><th>Rail</th><th>Minimum price</th><th>Seller-side fee</th><th>Status</th></tr>
+<tr><td><strong>Base USDC</strong></td><td>$0.001</td><td>0%</td><td>Mature. The default for micro-priced x402 APIs.</td></tr>
+<tr><td><strong>Cardano ADA</strong></td><td>~1 ADA per UTXO (CIP-55)</td><td>~0.17 ADA network fee, buyer pays</td><td>Live since 10 Dec 2026. Below ~2 USD per call the fee share gets ugly.</td></tr>
+<tr><td><strong>Lightning BTC</strong></td><td>Sub-cent</td><td>~0.5% routing, buyer pays</td><td>New. Block joined the x402 Foundation 12 Dec 2026. Instant, early adoption.</td></tr>
+</table>
+<p>Source: <a href="https://sipiteno.com/api/x402/x402-rail-fit-preview?price_usd=0.5">rail-fit reference data</a> (Cardano Foundation x402 mainnet announcement 10 Dec 2026; Block x402 Foundation Lightning 12 Dec 2026). Fee figures are documented approximations, not a price oracle.</p>
+
+<h2>The trap: prices under the Cardano floor</h2>
+<p>Cardano rejects any output under ~1 ADA. At a typical ADA price that is roughly $0.40 per call - and a large share of x402 APIs charge less. The fix is bundling: charge once for N calls so the total clears the floor, deliver them metered. The calculator returns the recommended bundle size and the effective fee share so you can see whether the economics survive the bundling.</p>
+
+<h2>Why this matters more than the rail itself</h2>
+<p>Industry scans keep finding that roughly half of published x402 endpoints are dead or unverifiable. A second payment rail multiplies the surface where things can silently break. Our rule: one rail that provably settles beats three rails where one is a 500. If you are shipping an x402 API, the <a href="/x402-catalog">catalog of live tools</a> and the <a href="https://kit.sipi.bot">x402 listing kit</a> cover distribution and trust before you add rails.</p>
+
+<h2>Get the verdict as an API</h2>
+<div class="card cta">
+<p><strong>Free:</strong> <code>GET https://sipiteno.com/api/x402/x402-rail-fit-preview?price_usd=0.5</code> - unlimited preview, no charge.</p>
+<p><strong>Paid (agents):</strong> <code>GET https://sipiteno.com/api/x402/x402-rail-fit?price_usd=0.5</code> - 0.002 USDC on Base, x402 v2.</p>
+<p><strong>Shipping your own API?</strong> The <a href="https://kit.sipi.bot">x402 Listing Kit</a> covers discovery, trust pages and first-dollar setup.</p>
+</div>
+
+<h2>FAQ</h2>
+<dl class="qa">
+<dt>Which rail should I pick today?</dt>
+<dd>Base USDC unless your price is well above 2 USD per call, then Cardano becomes viable; Lightning is a fast extra, not a default yet.</dd>
+<dt>Why does Cardano reject small payments?</dt>
+<dd>The ledger enforces a ~1 ADA minimum output per UTXO (CIP-55). Below the floor the payment cannot settle at all.</dd>
+<dt>My price is below the floor - now what?</dt>
+<dd>Bundle: charge once for N calls so the total clears the floor, deliver metered. The calculator gives the exact bundle size.</dd>
+<dt>Is Lightning production-ready for x402?</dt>
+<dd>Technically yes, adoption is early. Keep Base as default and treat Lightning as an opt-in rail.</dd>
+<dt>What does a check cost?</dt>
+<dd>Nothing here - the page is free. The programmatic paid endpoint settles 0.002 USDC on Base.</dd>
+</dl>
+
+<footer>Sipiteno - x402 decision tools for API sellers. Data figures on this page come from the x402-rail-fit engine and its documented sources, last checked 12 December 2026.</footer>
+
+<script>
+(function(){
+var btn=document.getElementById('go'),inp=document.getElementById('price'),out=document.getElementById('out');
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function render(r){
+ out.textContent='';
+ var res=r.result||{};
+ var badge=el('span','verdict-badge v-'+(res.verdict||''),(res.verdict||'no verdict').replace(/_/g,' '));
+ var box=el('div','card');box.style.marginTop='1rem';
+ box.appendChild(el('div',null,'Verdict: '));box.firstChild.appendChild(badge);
+ if(res.headline)box.appendChild(el('p','headline',res.headline));
+ if(res.action)box.appendChild(el('p','action',res.action));
+ var rails=(res.rails&&res.rails.first)||res.rails||[];
+ if(Array.isArray(rails)&&rails.length){
+  var t=el('table');var trh=el('tr');
+  ['Rail','Fits this price','Seller fee','Note'].forEach(function(h){var th=el('th',null,h);trh.appendChild(th);});
+  t.appendChild(trh);
+  rails.forEach(function(rl){
+   var tr=el('tr');
+   tr.appendChild(el('td',null,rl.rail||''));
+   var fit=el('td',rl.fits?'yes':'no',rl.fits?'YES':'NO');tr.appendChild(fit);
+   tr.appendChild(el('td',null,rl.seller_fee_pct==null?'n/a':rl.seller_fee_pct+'%'));
+   tr.appendChild(el('td',null,rl.note||''));
+   t.appendChild(tr);
+  });
+  box.appendChild(t);
+ }
+ if(res.bundling&&res.bundling.note){
+  var b=res.bundling;
+  var bt='Bundle: '+b.note;
+  if(b.recommended_bundle_calls)bt='Bundle: '+b.recommended_bundle_calls+' calls per charge'+(b.effective_fee_pct!=null?' (effective fee '+b.effective_fee_pct+'%)':'')+' - '+b.note;
+  box.appendChild(el('p','action',bt));
+ }
+ if(res.money_note)box.appendChild(el('p','money','Economics: '+res.money_note));
+ out.appendChild(box);
+}
+btn.addEventListener('click',function(){
+ var v=parseFloat(inp.value);
+ if(!(v>0)){out.textContent='';out.appendChild(el('p','err','Enter a price in USD, e.g. 0.50'));return;}
+ btn.disabled=true;out.textContent='';
+ fetch('/api/x402/x402-rail-fit-preview?price_usd='+v,{headers:{'Accept':'application/json'}})
+ .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+ .then(render)
+ .catch(function(e){out.textContent='';out.appendChild(el('p','err','Check failed ('+e.message+'). Try again in a minute - the calculator calls the live preview API.'));})
+ .finally(function(){btn.disabled=false;});
+});
+})();
+</script>
+</body>
+</html>
