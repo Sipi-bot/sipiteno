@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-12T09:14Z",
-  "note": "12 Dec 12:40 EET: x402dash 5/h window FULLY consumed this hour (register #253 token-latency-budget 12:23 + 4x429 attempts). fx-rate 409 = already registered (covered count now 54/300). Next window from ~13:23: queue list402, preflight, package-guard, csv-preflight (bodies ready from wk, tags LIST). Priority queue 24 items stands.",
+  "updated": "2026-12-12T13:35Z",
+  "note": "12 Dec 13:35 EET: 402directory batch approved ids 1161-1166 (#255 agent-position-check, fx-rate, invoice-usdc, gas-cost-estimate, ens-lookup). x402dash window 5/h exhausted from pass 125 (429 on #255, id=1161 used for #254 earlier); retry #255+queue in next rolling window. countries-snapshot/net not api/x402 paths - skipped. dash queue items csv-preflight/package-guard/preflight are 409-stale (already registered); list402 still 400 probe fail.",
   "dash_total": 300,
   "dash_covered": 54,
   "priority": [
