@@ -4514,6 +4514,14 @@
         "GET"
       ],
       "category": "security"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-directory-coverage",
+      "description": "x402-directory-coverage: which x402/agent directories actually carry your API right now? Queries keyless public search APIs (x402-list, agent-tools.cloud, MPPScan) for your host and grades presence per directory with evidence lines. Verdicts wide_coverage / partial_coverage / invisible / source_unavailable. Send url. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "distribution"
     }
   ]
 }
