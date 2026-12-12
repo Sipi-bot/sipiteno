@@ -29967,6 +29967,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-can-i-pay": {
+      "get": {
+        "summary": "x402-can-i-pay",
+        "description": "x402-can-i-pay: one word before your agent pays a new seller - pay, pay_with_limits, or do_not_pay. Composes probe history, payTo/price change log, a fresh live 402 conformance check and third-party catalog corroboration into a single buyer verdict with named spend conditions. Built for agents that must decide fast and pay safely. $0.003 on Base.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
+            "example": "https%3A//sipiteno.com"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
+            "example": "sipiteno-agent-pre-checks"
+          },
+          {
+            "name": "days_back",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "look-back window in days, 7-90, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

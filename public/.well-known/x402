@@ -4570,6 +4570,14 @@
         "GET"
       ],
       "category": "distribution"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-can-i-pay",
+      "description": "x402-can-i-pay: one word before your agent pays a new seller - pay, pay_with_limits, or do_not_pay. Composes probe history, payTo/price change log, a fresh live 402 conformance check and third-party catalog corroboration into a single buyer verdict with named spend conditions. Built for agents that must decide fast and pay safely. $0.003 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "distribution"
     }
   ]
 }

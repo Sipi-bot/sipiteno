@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can I Trust This x402 Seller? A Buyer-Side Trust Check for AI Agents</title>
+<meta name="description" content="Before your AI agent pays a new x402 seller, check five things: payTo history, price drift, uptime, live 402 conformance and third-party corroboration. Real data from 39 directory listings and 8.7M monthly agent transactions.">
+<meta name="keywords" content="x402 seller trust, is this x402 api safe to pay, x402 seller verification, ai agent payment safety, x402 payto change, agent payment trust check">
+<link rel="canonical" href="https://sipiteno.com/x402-seller-trust">
+<meta property="og:title" content="Can I Trust This x402 Seller? A Buyer-Side Trust Check">
+<meta property="og:description" content="The five checks an AI agent should run before paying any x402 seller, with a one-call verdict API: pay, pay_with_limits or do_not_pay.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-seller-trust">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600}
+.go{background:var(--okbg);color:var(--ok)}.slow{background:#fef3c7;color:#92400e}.stop{background:#fee2e2;color:#991b1b}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I know if an x402 seller is safe to pay?","acceptedAnswer":{"@type":"Answer","text":"Run five checks before the first payment: payTo change history (a payTo swap mid-life is the classic rug signal), price drift (how many distinct prices the endpoint has shown recently), 30-day uptime, live 402 conformance (scheme exact, network declared, payTo a well-formed address, sane amount), and third-party corroboration (is the seller carried by independent catalogs). x402-list.com exposes the history fields for free; the x402-can-i-pay API folds all five into a single pay / pay_with_limits / do_not_pay verdict."}},
+{"@type":"Question","name":"What does a payTo change on an x402 endpoint mean?","acceptedAnswer":{"@type":"Answer","text":"The wallet address that receives your USDC changed since the seller was first indexed. One change can be legitimate (wallet migration), two or more in 90 days is a rug pattern - treat it as do-not-pay until the seller confirms the new address on their own site. Pin per-call payments and never prepay a seller whose payTo has moved."}},
+{"@type":"Question","name":"How much should an agent pay an unknown x402 seller on the first call?","acceptedAnswer":{"@type":"Answer","text":"Per call only, never a prepay or budget deposit, and small enough that a failed delivery costs cents. Most x402 endpoints price between $0.002 and $0.01 per call; anything above $0.05 per call leaves micro-payment territory and deserves a budget decision, not an automatic agent payment."}},
+{"@type":"Question","name":"Do agents actually pay x402 APIs today?","acceptedAnswer":{"@type":"Answer","text":"Yes, but volumes are early: roughly $2.1M of x402 payment volume in the last 30 days across 8.7M transactions, growing about 17% month over month (x402stats, December 2026). That is exactly why buyer-side trust matters now: the market is small enough that one rug-pull is memorable and the directories are young enough that corroboration is thin."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sipiteno Can I Pay","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://sipiteno.com/x402-seller-trust","offers":{"@type":"Offer","price":"0.003","priceCurrency":"USD"},"description":"One-call buyer verdict for any x402 seller: pay, pay_with_limits or do_not_pay, composed from probe history, payTo and price change logs, a live 402 conformance check and third-party catalog corroboration."}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno buyer-side notes · updated 13 December 2026 · every number from live public data</p>
+<h1>Can I trust this x402 seller? The buyer-side check your agent should run</h1>
+<p class="lead">Sellers get listing guides. Buyers get nothing - until now. This is the five-check trust routine we run before paying any new x402 endpoint, folded into one call that answers with a single word: <strong>pay</strong>, <strong>pay_with_limits</strong>, or <strong>do_not_pay</strong>.</p>
+
+<h2>The five checks, in the order that matters</h2>
+<table>
+<tr><th>#</th><th>Check</th><th>Why it catches rugs</th><th>Verdict impact</th></tr>
+<tr><td>1</td><td>payTo change history (90d)</td><td>The receive-address swapped after sellers accumulated buyers - the classic rug. 1 change: migrate or misc. 2+: pattern.</td><td><span class="badge stop">2+ = do_not_pay</span> <span class="badge slow">1 = limits</span></td></tr>
+<tr><td>2</td><td>Price drift (30d, distinct prices)</td><td>A seller quietly repricing between calls breaks every budget your agent computed.</td><td><span class="badge slow">2+ moves or 3+ prices = limits</span></td></tr>
+<tr><td>3</td><td>30-day uptime</td><td>Below 99% your agent needs retry logic and spend caps, not hope.</td><td><span class="badge slow">&lt;99% = limits</span></td></tr>
+<tr><td>4</td><td>Live 402 conformance</td><td>Challenge must be present, scheme exact, payTo a well-formed address, amount sane (most tools: $0.002-0.01; above $0.05 = budget decision, not autopay).</td><td><span class="badge stop">malformed = do_not_pay</span></td></tr>
+<tr><td>5</td><td>Third-party corroboration</td><td>Is anyone else carrying this seller? Ontario Protocol (39 listings as of today), the402.dev verified pages, agent-tools.cloud search.</td><td><span class="badge slow">zero corroboration = limits</span></td></tr>
+</table>
+
+<h2>The verdict ladder</h2>
+<p><span class="badge go">pay</span> clean history, valid live challenge, at least one independent catalog carrying the seller. Pay per call; re-check before any prepay.<br>
+<span class="badge slow">pay_with_limits</span> usable, but with named conditions - "payTo changed 1x, never prepay", "7 distinct prices, cap per call", "uptime 97%, retry with backoff". The conditions <em>are</em> your spend policy.<br>
+<span class="badge stop">do_not_pay</span> high risk level, repeated payTo swaps, or a malformed live challenge. Resolve with the seller directly before routing any payment.</p>
+
+<div class="card">
+<h2 style="margin-top:0">One call instead of five checks</h2>
+<p><code>GET /api/x402/x402-can-i-pay?url=&lt;paid-endpoint&gt;</code> returns the verdict, the spend conditions, and the evidence (payTo changes, price moves, uptime, catalogs). Free preview at <code>/api/x402/x402-can-i-pay-preview?url=...</code> - same JSON, verdict included. Paid call: $0.003 USDC on Base, x402 v2.</p>
+<p><a href="https://sipiteno.com/api/x402/x402-can-i-pay-preview?url=https%3A%2F%2Fx402-list.com">Try the live checker on a real seller</a></p>
+</div>
+
+<h2>Why buyer-side trust is the scarce asset right now</h2>
+<ul>
+<li>~$2.1M x402 volume in the last 30 days across 8.7M transactions (x402stats, 13 Dec 2026) - real money, young catalogs.</li>
+<li>The Ontario Protocol directory carries 39 services and grades sellers by readiness tiers, not by safety history - the buyer still has to do step 1-5.</li>
+<li>Directory corroboration is thin by design: most catalogs verify "the endpoint answers 402", not "the seller kept the same wallet". That is why payTo history is check #1, not #5.</li>
+</ul>
+
+<h2>Related tools</h2>
+<ul>
+<li><a href="https://sipiteno.com/api/x402/x402-seller-safety-preview?url=https://sipiteno.com">x402-seller-safety</a> - the full dimensional grade behind this verdict (safe/acceptable/risky with red flags).</li>
+<li><a href="https://sipiteno.com/api/x402/x402-payto-stability-preview?url=https://sipiteno.com">x402-payto-stability</a> - drill into check #1 alone.</li>
+<li><a href="https://sipiteno.com/api/x402/x402-price-drift-preview?url=https://sipiteno.com">x402-price-drift</a> - drill into check #2 alone.</li>
+<li><a href="https://sipiteno.com/api/x402/x402-check-endpoint-preview?url=https://sipiteno.com">x402-check-endpoint</a> - pre-payment conformance of any single endpoint.</li>
+</ul>
+
+<footer>Sipiteno runs 333 paid x402 tools and listed itself in 8+ agent directories - all numbers on this page come from live public APIs on 13 December 2026. Free preview requires no key; paid calls settle in USDC on Base via x402.</footer>
+</main>
+</body>
+</html>
