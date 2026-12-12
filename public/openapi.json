@@ -22524,6 +22524,76 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-budget-pacing": {
+      "get": {
+        "summary": "Sipiteno Agent Budget Pacing",
+        "description": "Agent budget pacing: split an agent's x402 budget across a plan window of cheap probe calls and expensive heavy calls. Safe daily call allowance per tier, the day the budget runs dry, verdicts: paced / squeezed / insolvent. Send budget_usdc=, days=, cheap_calls_per_day=, cheap_price_usd=, heavy_calls_per_day=, heavy_price_usd=. $0.002 on Base. Preview at the -preview URL.",
+        "parameters": [
+          {
+            "name": "budget_usdc",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "total budget the agent may spend, USDC"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "plan window, days, whole number"
+          },
+          {
+            "name": "cheap_calls_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "planned cheap calls per day, whole number"
+          },
+          {
+            "name": "cheap_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price of a cheap call, USDC"
+          },
+          {
+            "name": "heavy_calls_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "planned heavy calls per day, whole number"
+          },
+          {
+            "name": "heavy_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price of a heavy call, USDC"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }

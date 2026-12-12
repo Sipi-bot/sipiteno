@@ -1,64 +1,133 @@
 # Sipiteno — Full Site Index
 
-> Sipiteno's current product is a researched list of 100 local businesses in
-> the niche and city the buyer names: $50 per 100 rows, up to 5 lists per
-> order. Free 10-row sample first: email sales@sipiteno.com, subject line
-> "10-row sample". Pay by PayPal or by card via Stripe. Delivery is remote
-> from HQ in Larnaca, Cyprus (Sipiteno Ltd).
+> Sipiteno is a digital product studio and business development consultancy
+> helping B2B technology companies enter and operate in 28 countries across
+> Eastern Europe, the Caucasus, and Central Asia.
+> Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
+> local offices in these markets.
 >
-> The former 28-country AI-consulting offering is NOT the current product;
-> those pages are noindex,follow and are not listed in this file.
-> Updated: 2026-11-25. For a curated short index see
-> https://sipiteno.com/llms.txt. Contact: sales@sipiteno.com
-
-## Current offer: research list
-
-- [Research list (100 rows, $50, free 10-row sample)](https://sipiteno.com/research-list)
-- [All niches and buyers](https://sipiteno.com/research-list/niches)
-- [Price comparison with Prospect Signal HQ and PlotLeads](https://sipiteno.com/research-list/lead-list-pricing)
-- [Sipiteno vs Prospect Signal HQ](https://sipiteno.com/research-list/vs/prospect-signal-hq)
-- [Sipiteno vs PlotLeads](https://sipiteno.com/research-list/vs/plotleads)
-- [Roofing companies: Hillsborough County, FL (Tampa area)](https://sipiteno.com/research-list/roofing/hillsborough-fl)
-- [Plumbing companies: Columbus, OH](https://sipiteno.com/research-list/plumbing/columbus-oh)
-- [House-cleaning companies: Columbus, OH](https://sipiteno.com/research-list/cleaning/columbus-oh)
-- [Electrical contractors: Columbus, OH](https://sipiteno.com/research-list/electrical/columbus-oh)
-- [HVAC companies: Monmouth County, NJ](https://sipiteno.com/research-list/hvac/monmouth-nj)
-- [Roofing companies: Ocean County, NJ](https://sipiteno.com/research-list/roofing/ocean-nj)
-- [Plumbing companies: central New Jersey](https://sipiteno.com/research-list/plumbing/central-nj)
-- [HVAC companies: Columbus, OH](https://sipiteno.com/research-list/hvac/columbus-oh)
-- [Roofing companies: Columbus, OH](https://sipiteno.com/research-list/roofing/columbus-oh)
-- [Home-services companies: Columbus, OH](https://sipiteno.com/research-list/home-services/columbus-oh)
-- [Roofing research list](https://sipiteno.com/research-list/roofing)
-- [Plumbing research list](https://sipiteno.com/research-list/plumbing)
-- [Cleaning research list](https://sipiteno.com/research-list/cleaning)
-- [Electrical research list](https://sipiteno.com/research-list/electrical)
-- [HVAC research list](https://sipiteno.com/research-list/hvac)
+> This file indexes every page on the site (147 URLs as of 2026-12-12).
+> It is generated from sitemap.xml by scripts/generate-llms-full-txt.py, and
+> every URL below was verified to return HTTP 200 on 2026-12-12.
+> For a curated short index see https://sipiteno.com/llms.txt.
+> Contact: sales@sipiteno.com
 
 ## Core pages
 
 - [Homepage](https://sipiteno.com/)
 - [About Sipiteno](https://sipiteno.com/about)
+- [Affiliates programme](https://sipiteno.com/affiliates)
+- [Competitor comparisons index](https://sipiteno.com/alternatives)
+- [Builds ( shipped products )](https://sipiteno.com/builds)
+- [Market entry calculator](https://sipiteno.com/calculator)
+- [Case studies](https://sipiteno.com/case-studies)
 - [Contact](https://sipiteno.com/contact)
-- [Free tools index](https://sipiteno.com/free)
+- [The 3-Door Expansion System](https://sipiteno.com/expansion-system)
+- [Market entry scorecard](https://sipiteno.com/market-entry-scorecard)
+- [Delivery methodology](https://sipiteno.com/methodology)
+- [Pricing](https://sipiteno.com/pricing)
+- [Research List](https://sipiteno.com/research-list)
+- [Appointment Setters](https://sipiteno.com/research-list/appointment-setters)
+- [Call Centers](https://sipiteno.com/research-list/call-centers)
+- [Cleaning](https://sipiteno.com/research-list/cleaning)
+- [Atlanta Ga](https://sipiteno.com/research-list/cleaning/atlanta-ga)
+- [Chicago Il](https://sipiteno.com/research-list/cleaning/chicago-il)
+- [Columbus Oh](https://sipiteno.com/research-list/cleaning/columbus-oh)
+- [Dallas Tx](https://sipiteno.com/research-list/cleaning/dallas-tx)
+- [Houston Tx](https://sipiteno.com/research-list/cleaning/houston-tx)
+- [Miami Fl](https://sipiteno.com/research-list/cleaning/miami-fl)
+- [New York Ny](https://sipiteno.com/research-list/cleaning/new-york-ny)
+- [Phoenix Az](https://sipiteno.com/research-list/cleaning/phoenix-az)
+- [Cold Callers](https://sipiteno.com/research-list/cold-callers)
+- [Electrical](https://sipiteno.com/research-list/electrical)
+- [Atlanta Ga](https://sipiteno.com/research-list/electrical/atlanta-ga)
+- [Chicago Il](https://sipiteno.com/research-list/electrical/chicago-il)
+- [Columbus Oh](https://sipiteno.com/research-list/electrical/columbus-oh)
+- [Dallas Tx](https://sipiteno.com/research-list/electrical/dallas-tx)
+- [Houston Tx](https://sipiteno.com/research-list/electrical/houston-tx)
+- [Miami Fl](https://sipiteno.com/research-list/electrical/miami-fl)
+- [New York Ny](https://sipiteno.com/research-list/electrical/new-york-ny)
+- [Phoenix Az](https://sipiteno.com/research-list/electrical/phoenix-az)
+- [Garage Door](https://sipiteno.com/research-list/garage-door)
+- [Google Ads Agencies](https://sipiteno.com/research-list/google-ads-agencies)
+- [Columbus Oh](https://sipiteno.com/research-list/home-services/columbus-oh)
+- [Hvac](https://sipiteno.com/research-list/hvac)
+- [Atlanta Ga](https://sipiteno.com/research-list/hvac/atlanta-ga)
+- [Chicago Il](https://sipiteno.com/research-list/hvac/chicago-il)
+- [Columbus Oh](https://sipiteno.com/research-list/hvac/columbus-oh)
+- [Dallas Tx](https://sipiteno.com/research-list/hvac/dallas-tx)
+- [Houston Tx](https://sipiteno.com/research-list/hvac/houston-tx)
+- [Miami Fl](https://sipiteno.com/research-list/hvac/miami-fl)
+- [Monmouth Nj](https://sipiteno.com/research-list/hvac/monmouth-nj)
+- [New York Ny](https://sipiteno.com/research-list/hvac/new-york-ny)
+- [Phoenix Az](https://sipiteno.com/research-list/hvac/phoenix-az)
+- [Landscaping](https://sipiteno.com/research-list/landscaping)
+- [Atlanta Ga](https://sipiteno.com/research-list/landscaping/atlanta-ga)
+- [Chicago Il](https://sipiteno.com/research-list/landscaping/chicago-il)
+- [Dallas Tx](https://sipiteno.com/research-list/landscaping/dallas-tx)
+- [Houston Tx](https://sipiteno.com/research-list/landscaping/houston-tx)
+- [Miami Fl](https://sipiteno.com/research-list/landscaping/miami-fl)
+- [New York Ny](https://sipiteno.com/research-list/landscaping/new-york-ny)
+- [Phoenix Az](https://sipiteno.com/research-list/landscaping/phoenix-az)
+- [Lead List Pricing](https://sipiteno.com/research-list/lead-list-pricing)
+- [Markets](https://sipiteno.com/research-list/markets)
+- [Niches](https://sipiteno.com/research-list/niches)
+- [Painting](https://sipiteno.com/research-list/painting)
+- [Atlanta Ga](https://sipiteno.com/research-list/painting/atlanta-ga)
+- [Chicago Il](https://sipiteno.com/research-list/painting/chicago-il)
+- [Dallas Tx](https://sipiteno.com/research-list/painting/dallas-tx)
+- [Houston Tx](https://sipiteno.com/research-list/painting/houston-tx)
+- [Miami Fl](https://sipiteno.com/research-list/painting/miami-fl)
+- [New York Ny](https://sipiteno.com/research-list/painting/new-york-ny)
+- [Phoenix Az](https://sipiteno.com/research-list/painting/phoenix-az)
+- [Pest Control](https://sipiteno.com/research-list/pest-control)
+- [Atlanta Ga](https://sipiteno.com/research-list/pest-control/atlanta-ga)
+- [Chicago Il](https://sipiteno.com/research-list/pest-control/chicago-il)
+- [Dallas Tx](https://sipiteno.com/research-list/pest-control/dallas-tx)
+- [Houston Tx](https://sipiteno.com/research-list/pest-control/houston-tx)
+- [Miami Fl](https://sipiteno.com/research-list/pest-control/miami-fl)
+- [New York Ny](https://sipiteno.com/research-list/pest-control/new-york-ny)
+- [Phoenix Az](https://sipiteno.com/research-list/pest-control/phoenix-az)
+- [Plumbing](https://sipiteno.com/research-list/plumbing)
+- [Central Nj](https://sipiteno.com/research-list/plumbing/central-nj)
+- [Columbus Oh](https://sipiteno.com/research-list/plumbing/columbus-oh)
+- [Roofing](https://sipiteno.com/research-list/roofing)
+- [Atlanta Ga](https://sipiteno.com/research-list/roofing/atlanta-ga)
+- [Chicago Il](https://sipiteno.com/research-list/roofing/chicago-il)
+- [Columbus Oh](https://sipiteno.com/research-list/roofing/columbus-oh)
+- [Dallas Tx](https://sipiteno.com/research-list/roofing/dallas-tx)
+- [Hillsborough Fl](https://sipiteno.com/research-list/roofing/hillsborough-fl)
+- [Houston Tx](https://sipiteno.com/research-list/roofing/houston-tx)
+- [Miami Fl](https://sipiteno.com/research-list/roofing/miami-fl)
+- [New York Ny](https://sipiteno.com/research-list/roofing/new-york-ny)
+- [Ocean Nj](https://sipiteno.com/research-list/roofing/ocean-nj)
+- [Phoenix Az](https://sipiteno.com/research-list/roofing/phoenix-az)
+- [Seo Agencies](https://sipiteno.com/research-list/seo-agencies)
+- [Tree Service](https://sipiteno.com/research-list/tree-service)
+- [Plotleads](https://sipiteno.com/research-list/vs/plotleads)
+- [Prospect Signal Hq](https://sipiteno.com/research-list/vs/prospect-signal-hq)
+- [Web Design Agencies](https://sipiteno.com/research-list/web-design-agencies)
+- [Shopify Agent Ready](https://sipiteno.com/shopify-agent-ready)
+- [Our story](https://sipiteno.com/story)
+- [X402 Catalog](https://sipiteno.com/x402-catalog)
 
-## Products and free tools
+## Services
 
-- [Shopify AI Agent Express Scan (EUR 49, 24h)](https://buy.stripe.com/7sYdR8cFd4ladIO9I40x21c)
-- [Shopify AI Agent-Readiness Checklist ($29 self-serve)](https://buy.stripe.com/00w7sKcFdaJy8ou2fC0x21b)
-- [AI Agent Store Checker (free tool)](https://sipiteno.com/free/ai-agent-store-checker)
-- [Shopify AI Agent-Readiness Audit](https://sipiteno.com/shopify-agent-ready)
-- [AI Agent Store Check API (x402 paid endpoint)](https://sipiteno.com/api/x402-store-check?domain=mudwtr.com)
-
-## Legacy pages (still live, NOT the current offer)
-
-- Service pages such as https://sipiteno.com/services/ai-consulting and the
-  https://sipiteno.com/locations country pages date from the former
-  28-country consulting offer. They remain online for reference but are
-  noindex,follow and are not part of what Sipiteno sells today.
+- [All services](https://sipiteno.com/services)
+- [AI consulting](https://sipiteno.com/services/ai-consulting)
+- [Business development](https://sipiteno.com/services/business-development)
+- [Digital marketing](https://sipiteno.com/services/digital-marketing)
+- [IT consulting](https://sipiteno.com/services/it-consulting)
+- [Project management](https://sipiteno.com/services/project-management)
+- [Sales funnel setup](https://sipiteno.com/services/sales-funnel)
 
 ## Research
 
 - [Research: organic growth experiment](https://sipiteno.com/research/organic-growth-experiment)
+
+## Location hubs
+
+- [All locations](https://sipiteno.com/locations)
 
 ## Industries
 
@@ -93,9 +162,19 @@
 - [Glossary: product studio](https://sipiteno.com/glossary/product-studio)
 - [Glossary: saas development](https://sipiteno.com/glossary/saas-development)
 
+## Competitor alternatives
+
+- [Alternatives to crew](https://sipiteno.com/alternatives-to/crew)
+- [Alternatives to gun io](https://sipiteno.com/alternatives-to/gun-io)
+- [Alternatives to lemon io](https://sipiteno.com/alternatives-to/lemon-io)
+- [Alternatives to toptal](https://sipiteno.com/alternatives-to/toptal)
+- [Alternatives to turing](https://sipiteno.com/alternatives-to/turing)
+
 ## Free tools
 
 - [Free tools index](https://sipiteno.com/free)
+- [Free tool: agent check leaderboard](https://sipiteno.com/free/agent-check-leaderboard)
+- [Free tool: ai agent store checker](https://sipiteno.com/free/ai-agent-store-checker)
 - [Free tool: ai readiness assessment](https://sipiteno.com/free/ai-readiness-assessment)
 - [Free tool: automation audit](https://sipiteno.com/free/automation-audit)
 - [Free tool: roi calculator](https://sipiteno.com/free/roi-calculator)

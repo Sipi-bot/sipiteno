@@ -299,6 +299,7 @@ import { modelFallbackCostTool } from "../_lib/x402tools/x402-model-fallback-cos
 import { tokenLatencyBudgetTool } from "../_lib/x402tools/x402-token-latency-budget.mjs";
 import { modelSwapTradeoffTool } from "../_lib/x402tools/x402-model-swap-tradeoff.mjs";
 import { agentPositionCheckTool } from "../_lib/x402tools/x402-agent-position-check.mjs";
+import { agentBudgetPacingTool } from "../_lib/x402tools/x402-agent-budget-pacing.mjs";
 import { waitStrategyTool } from "../_lib/x402tools/x402-wait-strategy-cost.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
@@ -604,6 +605,7 @@ export const TOOLS = {
   "x402-token-latency-budget": tokenLatencyBudgetTool,
   "x402-model-swap-tradeoff": modelSwapTradeoffTool,
   "x402-agent-position-check": agentPositionCheckTool,
+  "x402-agent-budget-pacing": agentBudgetPacingTool,
   "x402-wait-strategy-cost": waitStrategyTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
