@@ -2026,3 +2026,9 @@ Agent fleet budget: N x402 agents sharing one wallet. Fleet daily and monthly bu
 Params: fleet_budget_usd (total shared wallet budget for the window, USDC); days (plan window, days, whole number); price_usd (price per paid call, USDC, same tier across the fleet); call_counts (comma-separated calls per day per agent, e.g. 500,400,300); reserve_pct (safety reserve kept unspent, percent of budget, whole number 0-50)
 Free preview: https://sipiteno.com/api/x402/x402-agent-fleet-budget-preview
 
+### x402-auth-split-fit
+GET https://sipiteno.com/api/x402/x402-auth-split-fit
+Auth-split fit for x402 sellers: two-stage authorization-then-settlement (Coinbase x402 Checkouts style) vs direct settle. Monthly volume, money lost to settled-then-refunded calls in direct mode, extra per-call split overhead, breakeven refund rate. Verdicts: split_wins / wash / direct_wins. Send price_per_call=, calls_per_month=, refund_rate_pct=, unrecoverable_fee_pct=, split_fee_per_call=. $0.002 on Base. Preview at the -preview URL.
+Params: price_per_call (price per paid call, USDC); calls_per_month (paid calls per month, whole number); refund_rate_pct (percent of paid calls refunded after settlement); unrecoverable_fee_pct (share of a refunded call's amount permanently lost in direct mode, percent); split_fee_per_call (extra per-call cost of running the split, USDC)
+Free preview: https://sipiteno.com/api/x402/x402-auth-split-fit-preview
+

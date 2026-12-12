@@ -2135,6 +2135,61 @@
       }
     },
     {
+      "url": "https://sipiteno.com/api/x402/x402-auth-split-fit",
+      "description": "Auth-split fit for x402 sellers: two-stage authorization-then-settlement (Coinbase x402 Checkouts style) vs direct settle. Monthly volume, money lost to settled-then-refunded calls in direct mode, extra per-call split overhead, breakeven refund rate. Verdicts: split_wins / wash / direct_wins. Send price_per_call=, calls_per_month=, refund_rate_pct=, unrecoverable_fee_pct=, split_fee_per_call=. $0.002 on Base. Preview at the -preview URL.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "price_per_call": "0.5",
+          "calls_per_month": "20000",
+          "refund_rate_pct": "5",
+          "unrecoverable_fee_pct": "3",
+          "split_fee_per_call": "0.0005"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "price_per_call": {
+              "type": "string"
+            },
+            "calls_per_month": {
+              "type": "string"
+            },
+            "refund_rate_pct": {
+              "type": "string"
+            },
+            "unrecoverable_fee_pct": {
+              "type": "string"
+            },
+            "split_fee_per_call": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "price_per_call",
+            "calls_per_month",
+            "refund_rate_pct",
+            "unrecoverable_fee_pct",
+            "split_fee_per_call"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            }
+          }
+        },
+        "exampleOutput": {
+          "verdict": "split_wins"
+        }
+      }
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-agent-market-share",
       "description": "Is the ERC-8004 agent economy worth selling into? One call pulls the free Onchain Agent Intel index: total agents indexed, the trust funnel (reachable / transact-ready / payment-verified / paying customers), paying-customers share, top-10 concentration of advertised MCP tools, and fresh registrations from the daily pulse. Verdicts: demand_is_thin_but_real / demand_extremely_thin / no_proven_demand_yet. $0.005 on Base. Preview at the -preview URL.",
       "methods": [
