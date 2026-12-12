@@ -120,7 +120,7 @@ export const disputePackTool = {
     buyer_ref: "TCK-2041",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, letter_markdown: { type: "string" }, evidence_lines: { type: "array" } }, required: ["verdict", "letter_markdown"] },
-  outputExample: { verdict: "defend_ready", subject: "Re: your refund request (TCK-2041) - delivery evidence attached", evidence_lines: ["- payment reference (on-chain): 0x543e...", "- response hash (sha256): 7d1a..."] },
+  outputExample: { verdict: "defend_ready", subject: "Re: your refund request (TCK-2041) - delivery evidence attached", evidence_lines: ["- payment reference (on-chain): 0x543e...", "- response hash (sha256): 7d1a..."], letter_markdown: "Hi - here is the delivery evidence: payment reference and the sha256 of the response we returned on your call. The dispute record includes the full chain if you want to verify independently." },
   validate(q) {
     if (q?.payment_tx === undefined || String(q.payment_tx).trim() === "") return { ok: false, error: "payment_tx_required" };
     const response_sha256 = q.response_sha256 ? String(q.response_sha256).trim().toLowerCase() : null;
