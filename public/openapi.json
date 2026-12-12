@@ -22118,6 +22118,103 @@
      "days_per_month": "sending days per month, whole number"
     }
    }
+  },
+  "/api/x402/x402-model-fallback-cost": {
+   "get": {
+    "summary": "Sipiteno Model Fallback Cost",
+    "description": "Model fallback premium: what spilling rate-limited calls to a pricier fallback model really costs. Prices the monthly bill as keep-on-primary plus spill-to-fallback, the premium per call, its share of the bill, verdicts: fallback is the deal / noise / cheap insurance / cap the spill. Send calls_per_day=, input_tokens=, output_tokens=, primary_input_usd_per_mtok=, primary_output_usd_per_mtok=, fallback_input_usd_per_mtok=, fallback_output_usd_per_mtok=, spill_rate=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "parameters": [
+     {
+      "name": "calls_per_day",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "total calls per day, whole number"
+     },
+     {
+      "name": "input_tokens",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "input tokens per call, whole number"
+     },
+     {
+      "name": "output_tokens",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "output tokens per call, whole number"
+     },
+     {
+      "name": "primary_input_usd_per_mtok",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "primary model input price per 1M tokens, USD"
+     },
+     {
+      "name": "primary_output_usd_per_mtok",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "primary model output price per 1M tokens, USD"
+     },
+     {
+      "name": "fallback_input_usd_per_mtok",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "fallback model input price per 1M tokens, USD"
+     },
+     {
+      "name": "fallback_output_usd_per_mtok",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "fallback model output price per 1M tokens, USD"
+     },
+     {
+      "name": "spill_rate",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "fraction of calls that spill to the fallback model, 0-0.9"
+     },
+     {
+      "name": "days_per_month",
+      "in": "query",
+      "required": true,
+      "schema": {
+       "type": "string"
+      },
+      "description": "sending days per month, whole number"
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Result JSON"
+     },
+     "402": {
+      "description": "Payment required (x402)"
+     }
+    }
+   }
   }
  }
 }

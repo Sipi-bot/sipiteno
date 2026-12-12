@@ -295,6 +295,7 @@ import { secureRandomTool } from "../_lib/x402tools/x402-secure-random.mjs";
 import { coldStartTool } from "../_lib/x402tools/x402-cold-start-cost.mjs";
 import { visionTokenCostTool } from "../_lib/x402tools/x402-vision-token-cost.mjs";
 import { structuredOutputTaxTool } from "../_lib/x402tools/x402-structured-output-tax.mjs";
+import { modelFallbackCostTool } from "../_lib/x402tools/x402-model-fallback-cost.mjs";
 import { waitStrategyTool } from "../_lib/x402tools/x402-wait-strategy-cost.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
@@ -596,6 +597,7 @@ export const TOOLS = {
   "x402-cold-start-cost": coldStartTool,
   "x402-vision-token-cost": visionTokenCostTool,
   "x402-structured-output-tax": structuredOutputTaxTool,
+  "x402-model-fallback-cost": modelFallbackCostTool,
   "x402-wait-strategy-cost": waitStrategyTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
