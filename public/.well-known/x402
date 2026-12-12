@@ -2344,7 +2344,7 @@
       "category": "Apis",
       "metadata": {
         "exampleQuery": {
-          "payment_tx": "0x543e5356f1c388975edc81e045cffdcf656461593feab",
+          "payment_tx": "0xTUTORIAL_EXAMPLE_TX_NOT_A_REAL_HASH",
           "response_sha256": "7d1a9f0c2e6b4a8d9c3f1e7b5a2d8c4f6e9b1a3d7c5f2e8b4a6d9c1f3e5b7a9d",
           "endpoint": "https://api.mantosupply.com/v1/fulfil/ord-8841",
           "endpoint_version": "v2.1",
@@ -2411,7 +2411,7 @@
       "category": "Apis",
       "metadata": {
         "exampleQuery": {
-          "payment_tx": "0x543e5356f1c388975edc81e045cffdcf656461593feab",
+          "payment_tx": "0xTUTORIAL_EXAMPLE_TX_NOT_A_REAL_HASH",
           "response_sha256": "7d1a9f0c2e6b4a8d9c3f1e7b5a2d8c4f6e9b1a3d7c5f2e8b4a6d9c1f3e5b7a9d",
           "endpoint": "https://api.mantosupply.com/v1/fulfil/ord-8841",
           "endpoint_version": "v2.1",
@@ -4328,6 +4328,14 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-description-quality",
       "description": "Description quality for x402 listings: Tanod's Bazaar review found 82.2% of descriptions lack the use-when sentence buyers scan for, and long descriptions get truncated at the 500-character catalog limit. Grades your listing text on the five conversion checks (use-when line, length, example params, stated price, sentence economy), scores 0-100, and returns the exact fixes plus a use-when template. Send description=. $0.002 on Base. Preview at /api/x402/x402-description-quality-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "apis"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-rail-fit",
+      "description": "Payment-rail fit for x402 sellers: Cardano x402 mainnet went live 10 Dec 2026 with a ~1 ADA minimum output, and Block brought Lightning into the x402 Foundation on 12 Dec, so multi-rail is suddenly an option - but a rail is not a business model. Checks your per-call price against Base USDC, Cardano ADA (fee share, 1 ADA ledger floor) and Lightning, returns a fit table plus one of four verdicts and the bundling math. Send price_usd=. $0.002 on Base. Preview at /api/x402/x402-rail-fit-preview.",
       "methods": [
         "GET"
       ],

@@ -314,6 +314,7 @@ import { waitStrategyTool } from "../_lib/x402tools/x402-wait-strategy-cost.mjs"
 import { quoteTimeoutTool } from "../_lib/x402tools/x402-quote-timeout-check.mjs";
 import { priceBandFitTool } from "../_lib/x402tools/x402-price-band-fit.mjs";
 import { descriptionQualityTool } from "../_lib/x402tools/x402-description-quality.mjs";
+import { railFitTool } from "../_lib/x402tools/x402-rail-fit.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -633,6 +634,7 @@ export const TOOLS = {
   "x402-quote-timeout-check": quoteTimeoutTool,
   "x402-price-band-fit": priceBandFitTool,
   "x402-description-quality": descriptionQualityTool,
+  "x402-rail-fit": railFitTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
