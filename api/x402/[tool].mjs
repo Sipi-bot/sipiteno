@@ -300,6 +300,7 @@ import { tokenLatencyBudgetTool } from "../_lib/x402tools/x402-token-latency-bud
 import { modelSwapTradeoffTool } from "../_lib/x402tools/x402-model-swap-tradeoff.mjs";
 import { agentPositionCheckTool } from "../_lib/x402tools/x402-agent-position-check.mjs";
 import { agentBudgetPacingTool } from "../_lib/x402tools/x402-agent-budget-pacing.mjs";
+import { agentFleetBudgetTool } from "../_lib/x402tools/x402-agent-fleet-budget.mjs";
 import { agentTrustLadderTool } from "../_lib/x402tools/x402-agent-trust-ladder.mjs";
 import { agentMarketShareTool } from "../_lib/x402tools/x402-agent-market-share.mjs";
 import { accountantLoopTool } from "../_lib/x402tools/x402-agent-accountant-loop.mjs";
@@ -627,6 +628,7 @@ export const TOOLS = {
   "x402-model-swap-tradeoff": modelSwapTradeoffTool,
   "x402-agent-position-check": agentPositionCheckTool,
   "x402-agent-budget-pacing": agentBudgetPacingTool,
+  "x402-agent-fleet-budget": agentFleetBudgetTool,
   "x402-agent-trust-ladder": agentTrustLadderTool,
   "x402-agent-market-share": agentMarketShareTool,
   "x402-agent-accountant-loop": accountantLoopTool,

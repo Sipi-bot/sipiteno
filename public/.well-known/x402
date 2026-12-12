@@ -1232,7 +1232,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-extract-measurements",
-      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
       "methods": [
         "GET"
       ],
@@ -2675,6 +2675,61 @@
         },
         "exampleOutput": {
           "net_monthly_usd": 450
+        }
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-fleet-budget",
+      "description": "Agent fleet budget: N x402 agents sharing one wallet. Fleet daily and monthly burn from per-agent call counts, reserve-aware spendable budget, per-agent daily allowance, the day the wallet runs dry, savings from capping the heaviest agent at the fleet median. Verdicts: fleet_healthy / fleet_tight / fleet_overburn. Send fleet_budget_usd=, days=, price_usd=, call_counts= (comma list), reserve_pct=. $0.002 on Base. Preview at the -preview URL.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "fleet_budget_usd": "300",
+          "days": "30",
+          "price_usd": "0.002",
+          "call_counts": "500,400,300,200,100",
+          "reserve_pct": "10"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "fleet_budget_usd": {
+              "type": "string"
+            },
+            "days": {
+              "type": "string"
+            },
+            "price_usd": {
+              "type": "string"
+            },
+            "call_counts": {
+              "type": "string"
+            },
+            "reserve_pct": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "fleet_budget_usd",
+            "days",
+            "price_usd",
+            "call_counts",
+            "reserve_pct"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            }
+          }
+        },
+        "exampleOutput": {
+          "verdict": "fleet_healthy"
         }
       }
     },

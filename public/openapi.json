@@ -389,7 +389,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Token contract address on Base (0x…40 hex)"
+            "description": "Token contract address on Base (0x\u202640 hex)"
           }
         ],
         "x-sipiteno-example-query": {
@@ -1367,7 +1367,7 @@
             "description": "Invalid input; no payment was taken."
           },
           "402": {
-            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f…4b85, amount 5000 atomic USDC on Base."
+            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 5000 atomic USDC on Base."
           },
           "404": {
             "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
@@ -11361,7 +11361,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "café Zoë naïve"
+          "text": "caf\u00e9 Zo\u00eb na\u00efve"
         },
         "x-sipiteno-params": {
           "text": {
@@ -12829,7 +12829,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Pull quantity+unit pairs from text, offline",
-        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
         "tags": [
           "x402"
         ],
@@ -13104,7 +13104,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "great launch 🎉🎉 thanks 👍🏽"
+          "text": "great launch \ud83c\udf89\ud83c\udf89 thanks \ud83d\udc4d\ud83c\udffd"
         },
         "x-sipiteno-params": {
           "text": {
@@ -16029,7 +16029,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "Café Gründe: Best Coffee!"
+          "text": "Caf\u00e9 Gr\u00fcnde: Best Coffee!"
         },
         "x-sipiteno-params": {
           "text": {
@@ -29504,6 +29504,67 @@
           },
           "402": {
             "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-fleet-budget": {
+      "get": {
+        "summary": "Sipiteno Agent Fleet Budget",
+        "description": "Agent fleet budget: N x402 agents sharing one wallet. Fleet daily and monthly burn from per-agent call counts, reserve-aware spendable budget, per-agent daily allowance, the day the wallet runs dry, savings from capping the heaviest agent at the fleet median. Verdicts: fleet_healthy / fleet_tight / fleet_overburn. Send fleet_budget_usd=, days=, price_usd=, call_counts= (comma list), reserve_pct=. $0.002 on Base. Preview at the -preview URL.",
+        "parameters": [
+          {
+            "name": "fleet_budget_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "total shared wallet budget for the window, USDC"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "plan window, days, whole number"
+          },
+          {
+            "name": "price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per paid call, USDC, same tier across the fleet"
+          },
+          {
+            "name": "call_counts",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "comma-separated calls per day per agent, e.g. 500,400,300"
+          },
+          {
+            "name": "reserve_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "safety reserve kept unspent, percent of budget, whole number 0-50"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "payment required"
           }
         }
       }
