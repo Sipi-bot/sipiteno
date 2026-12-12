@@ -62,3 +62,10 @@
 - Deploy: prod live. Verified: preview 200 {net 450, breakeven 7.1111, headline migrate}; paid 402 v2 payTo 0xe30f...; wk 301 resources; openapi.json 200; llms.txt 200. Temporarily moved api/aws-fulfillment.mjs out during build (missing @aws-sdk dep from another session's WIP), restored after deploy.
 - Distribution: x402dash register 201 verified endpoint_id=sipiteno.com/api/x402/x402-model-swap-tradeoff; agent402 toolCount 301 health 1 routable true; IndexNow ping done. Backlog queue stale: csv-preflight/package-guard/preflight 409 already registered; list402 400 probe fail (challenge not parseable by dash) - retry next pass after checking its 402 shape.
 - Registry: wk+openapi+llms(root,public)+catalog.html synced (desc 496 chars, under 500 cap).
+
+## Distribution addendum pass 125b (12 Dec 2026 ~13:20 EET)
+- 402directory: #254 submitted POST 201 id=1161 status=approved, intake probe x402-challenge v2 (same open API as id=1116).
+- x402register leaderboard pulled: v1/leaderboard.json, 3709 services, window 153d. Raw sum $742.9M is wallet-inflow pollution (top entry api.cleave.fi $741M at 21k tx, $0.8 price - upper bound per their own docs, not per-call revenue).
+- Honest price-matched cut (usdc_in_usd_30d ~= price x tx, tx>=100): total $56.8k. #1 = console.ax1.vc / ax1-new.vercel.app (same wallet, one operator): $23,236, 1,165,319 tx, 9,342 payers, $0.02/call, finance-crypto. ~40.9% of matched total (consistent with earlier $11.6k/30d estimate = half-window of $23.2k/153d).
+- ax1 product: agentic activities launchpad - agents created in one click, sent on quests; paid endpoints are high-frequency status/position checks. Demand pattern: cheap repeated agent status checks at $0.01-0.02 with thousands of payers (ax1 9.3k payers; api.exa.ai 206 payers search; agent.pocket.network 179 payers agent-tools at $0.005).
+- Niche seed for 14 Dec pass: high-frequency agent status/position-check tool family (wallet/position/quest-status checks at $0.002-0.01), modeled on ax1 pattern but in our economics/security lane (twit.sh security-infra also earning at $0.006).
