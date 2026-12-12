@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/guard-positioning.mjs && vite build && node scripts/prerender.mjs && bash scripts/copy-pseo.sh && node scripts/consolidate-location-service-family.mjs && node scripts/inject-fleet-conversion.mjs && node scripts/check-fleet-console.mjs && node scripts/generate-sitemap.mjs && node scripts/inject-disambiguation.mjs && node scripts/answer-engine.mjs && node scripts/inject-vercel-analytics.mjs dist && node scripts/ux-inject.mjs dist && node scripts/lcp-inject.mjs dist && bash scripts/predeploy-check.sh && bash scripts/sync-vercel-prebuilt.sh",
+    "build": "node scripts/guard-positioning.mjs && vite build && node scripts/prerender.mjs && node scripts/gen-erc8004-passports.mjs && bash scripts/copy-pseo.sh && node scripts/consolidate-location-service-family.mjs && node scripts/inject-fleet-conversion.mjs && node scripts/check-fleet-console.mjs && node scripts/generate-sitemap.mjs && node scripts/inject-disambiguation.mjs && node scripts/answer-engine.mjs && node scripts/inject-vercel-analytics.mjs dist && node scripts/ux-inject.mjs dist && node scripts/lcp-inject.mjs dist && bash scripts/predeploy-check.sh && bash scripts/sync-vercel-prebuilt.sh",
     "guard:positioning": "node scripts/guard-positioning.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@aws-sdk/client-marketplace-metering": "^3.1189.0",
     "@hookform/resolvers": "^3.10.0",
     "@microsoft/clarity": "^1.0.2",
     "@radix-ui/react-accordion": "^1.2.11",
@@ -52,6 +53,7 @@
     "i18next": "^26.3.4",
     "input-otp": "^1.4.2",
     "lucide-react": "^0.462.0",
+    "mppx": "^0.22.13",
     "next-themes": "^0.3.0",
     "posthog-js": "^1.362.0",
     "qrcode": "^1.5.4",
