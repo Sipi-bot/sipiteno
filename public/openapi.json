@@ -29829,6 +29829,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-search-rank": {
+      "get": {
+        "summary": "x402-search-rank",
+        "description": "x402-search-rank: when an agent searches the catalogs for what you sell, do you appear? Sends your buyer query to x402-list /best (the ranked-verdict engine) and agent-tools.cloud search, reports your position in each, and grades findable_top / findable / buried / invisible. Send url or slug plus q. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
+            "example": "https%3A//sipiteno.com"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
+            "example": "sipiteno-agent-pre-checks"
+          },
+          {
+            "name": "days_back",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "look-back window in days, 7-90, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

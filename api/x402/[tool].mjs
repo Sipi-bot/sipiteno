@@ -306,6 +306,7 @@ import { directoryCoverageTool } from "../_lib/x402tools/x402-directory-coverage
 import { delistRiskTool } from "../_lib/x402tools/x402-delist-risk.mjs";
 import { priceDriftTool } from "../_lib/x402tools/x402-price-drift.mjs";
 import { sellerSafetyTool } from "../_lib/x402tools/x402-seller-safety.mjs";
+import { searchRankTool } from "../_lib/x402tools/x402-search-rank.mjs";
 import { agentFleetBudgetTool } from "../_lib/x402tools/x402-agent-fleet-budget.mjs";
 import { agentTrustLadderTool } from "../_lib/x402tools/x402-agent-trust-ladder.mjs";
 import { agentMarketShareTool } from "../_lib/x402tools/x402-agent-market-share.mjs";
@@ -641,6 +642,7 @@ export const TOOLS = {
   "x402-delist-risk": delistRiskTool,
   "x402-price-drift": priceDriftTool,
   "x402-seller-safety": sellerSafetyTool,
+  "x402-search-rank": searchRankTool,
   "x402-agent-trust-ladder": agentTrustLadderTool,
   "x402-agent-market-share": agentMarketShareTool,
   "x402-agent-accountant-loop": accountantLoopTool,

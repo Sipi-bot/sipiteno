@@ -4546,6 +4546,14 @@
         "GET"
       ],
       "category": "distribution"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-search-rank",
+      "description": "x402-search-rank: when an agent searches the catalogs for what you sell, do you appear? Sends your buyer query to x402-list /best (the ranked-verdict engine) and agent-tools.cloud search, reports your position in each, and grades findable_top / findable / buried / invisible. Send url or slug plus q. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "distribution"
     }
   ]
 }
