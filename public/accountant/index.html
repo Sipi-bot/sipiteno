@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sipi Accountant Loop — give an agent a budget, it refuses to pay blindly</title>
+<meta name="description" content="The closed spending loop for x402 agents: budget in, live trust check on the counterparty, budget pacing, itemized onchain receipt, and a buy or do-not-buy decision before every purchase.">
+<meta property="og:title" content="Sipi Accountant Loop">
+<meta property="og:description" content="One $0.01 settlement shows the loop your agent should run before every purchase: check the seller, pace the budget, then buy.">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/static-page.css">
+<style>
+  :root { --bg:#0b0e14; --card:#131824; --line:#232b3d; --txt:#e8edf7; --dim:#93a0b8; --acc:#4f8cff; --ok:#3ecf8e; --warn:#ffb020; }
+  body { background:var(--bg); color:var(--txt); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; margin:0; }
+  main { max-width:760px; margin:0 auto; padding:48px 20px 80px; }
+  h1 { font-size:2rem; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:1.25rem; margin:40px 0 10px; }
+  .sub { color:var(--dim); font-size:1.05rem; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin:16px 0; }
+  pre { background:#0e1320; border:1px solid var(--line); border-radius:8px; padding:14px; overflow-x:auto; font-size:.85rem; line-height:1.5; }
+  code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+  button { background:var(--acc); color:#fff; border:0; border-radius:8px; padding:12px 22px; font-size:1rem; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:default; }
+  .out { white-space:pre-wrap; font-size:.85rem; margin-top:14px; }
+  .tag { display:inline-block; border:1px solid var(--line); border-radius:99px; padding:2px 12px; color:var(--dim); font-size:.85rem; margin-right:8px; }
+  a { color:var(--acc); }
+  .flow { color:var(--dim); font-size:.9rem; }
+  .step b { color:var(--txt); }
+  .buy { color:var(--ok); } .nobuy { color:var(--warn); }
+</style>
+</head>
+<body>
+<main>
+  <p class="tag">Sipiteno · x402 on Base</p>
+  <h1>Sipi Accountant Loop</h1>
+  <p class="sub">Give an agent a budget. It checks the counterparty, paces what's left, and refuses to pay blindly. Every run settles $0.01 on-chain and returns an itemized receipt.</p>
+
+  <div class="card flow">
+    <span class="step"><b>budget in</b> → <b>trust check</b> on the ERC-8004 seller (proven payer or not) → <b>budget pacing</b> against your planned calls → <b>receipt</b> → <b>buy / do_not_buy / insufficient_budget</b></span>
+  </div>
+
+  <h2>Try it (free preview)</h2>
+  <p class="sub">The preview runs the full loop without settling money. Paid agents settle $0.01 per run at <code>GET /api/x402/x402-agent-accountant-loop?agent_id=…&amp;budget_usdc=5</code>.</p>
+  <div class="card">
+    <label>Counterparty ERC-8004 agent id<br><input id="agent" value="19353" style="width:100%;margin:6px 0 12px;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0e1320;color:var(--txt)"></label>
+    <label>Session budget (USDC)<br><input id="budget" value="5" style="width:100%;margin:6px 0 12px;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0e1320;color:var(--txt)"></label>
+    <button id="spawn">Run the loop</button>
+    <div class="out" id="out"></div>
+  </div>
+
+  <h2>Point your agent here</h2>
+<pre><code>GET https://sipiteno.com/api/x402/x402-agent-accountant-loop
+  ?agent_id=19353
+  &amp;chain=base
+  &amp;budget_usdc=5
+  &amp;planned_calls=10
+  &amp;planned_price_usd=0.002
+# x402 v2, $0.01 USDC on Base</code></pre>
+
+  <h2>Why this exists</h2>
+  <p class="sub">Of 1,840 reachable ERC-8004 agents, only 191 show settled paying customers. An agent that pays without checking who it pays becomes the funding source for the other 1,649. The loop makes the check the cheapest call in the sequence: $0.002 to know, versus your budget to find out the hard way. The accountant's own receipts are public on-chain, so the pattern is auditable, not promised.</p>
+
+  <p class="sub"><a href="/api/x402/list402">Full catalog (306 tools)</a> · <a href="https://github.com/Sipi-bot/sipiteno">Source</a></p>
+</main>
+<script>
+document.getElementById('spawn').addEventListener('click', async () => {
+  const out = document.getElementById('out');
+  const btn = document.getElementById('spawn');
+  btn.disabled = true; btn.textContent = 'Running…'; out.textContent = '';
+  const a = encodeURIComponent(document.getElementById('agent').value.trim() || '19353');
+  const b = encodeURIComponent(document.getElementById('budget').value.trim() || '5');
+  try {
+    const r = await fetch(`/api/x402/x402-agent-accountant-loop-preview?agent_id=${a}&budget_usdc=${b}`);
+    const j = await r.json();
+    const res = j.result || {};
+    const cls = res.decision === 'buy' ? 'buy' : 'nobuy';
+    out.innerHTML = `<span class="${cls}">${res.decision || 'error'}</span>\n\n${res.receipt_note || (j.error || 'no data')}`;
+  } catch (e) { out.textContent = 'loop failed: ' + e.message; }
+  btn.disabled = false; btn.textContent = 'Run the loop';
+});
+</script>
+</body>
+</html>

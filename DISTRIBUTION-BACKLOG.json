@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-12T13:35Z",
-  "note": "12 Dec 13:35 EET: 402directory batch approved ids 1161-1166 (#255 agent-position-check, fx-rate, invoice-usdc, gas-cost-estimate, ens-lookup). x402dash window 5/h exhausted from pass 125 (429 on #255, id=1161 used for #254 earlier); retry #255+queue in next rolling window. countries-snapshot/net not api/x402 paths - skipped. dash queue items csv-preflight/package-guard/preflight are 409-stale (already registered); list402 still 400 probe fail.",
+  "updated": "2026-12-12T15:18Z",
+  "note": "12 Dec 15:18 EET: list402 probe FIXED (GET on POST tools now returns 402 challenge; 402dir id 1174 approved). NEW channels: payapi.market 4 listings pending_review + 2 already live; 402index.io 6 listings live domain-verified. Lesson: both venues require challenge-returning paid URLs, previews rejected.",
   "dash_total": 300,
-  "dash_covered": 54,
+  "dash_covered": 55,
   "priority": [
     "fx-rate",
     "list402",
@@ -33,6 +33,11 @@
     "x402-thinking-token-tax (1115)",
     "x402-wait-strategy-cost (1116)",
     "x402-cold-start-cost (1117)",
-    "x402-secure-random (1118)"
+    "x402-secure-random (1118)",
+    "x402-agent-market-share (1169)",
+    "x402-agent-accountant-loop (1170)",
+    "x402-agent-age-check (1172)",
+    "x402-registry-noise-index (1173)",
+    "x402-list402 (1174 resubmit, probe fixed)"
   ]
 }
