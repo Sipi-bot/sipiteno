@@ -4364,6 +4364,14 @@
         "GET"
       ],
       "category": "apis"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-escrow-session-fit",
+      "description": "Escrow session lifecycle fit for x402 batch-settlement sellers: how big the per-session escrow commit should be (price x signed usage ceiling), one tier or several, and when a long-lived session with top-up beats fresh short sessions - with monthly volume and max-locked-funds math. Send price_per_call_usd and calls_per_session, get one verdict (single_session_wins / tiered_sessions_wins / live_topup_wins) plus refund exposure. $0.002 on Base. Preview at /api/x402/x402-escrow-session-fit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "apis"
     }
   ]
 }

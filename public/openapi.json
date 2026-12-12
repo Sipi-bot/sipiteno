@@ -23226,6 +23226,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-escrow-session-fit": {
+      "get": {
+        "summary": "x402-escrow-session-fit",
+        "description": "Escrow session lifecycle fit for x402 batch-settlement sellers: how big the per-session escrow commit should be (price x signed usage ceiling), one tier or several, and when a long-lived session with top-up beats fresh short sessions - with monthly volume and max-locked-funds math. Send price_per_call_usd and calls_per_session, get one verdict (single_session_wins / tiered_sessions_wins / live_topup_wins) plus refund exposure. $0.002 on Base. Preview at /api/x402/x402-escrow-session-fit-preview.",
+        "parameters": [
+          {
+            "name": "avg_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your average price per call in USD, e.g. 0.004",
+            "example": "0.004"
+          },
+          {
+            "name": "calls_per_session",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "calls a typical buyer session consumes, e.g. 100",
+            "example": "800"
+          },
+          {
+            "name": "batch_settlements_per_day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "escrow sessions a typical buyer opens per day, default 4",
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   }
 }
