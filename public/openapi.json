@@ -23134,6 +23134,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-clearing-fit": {
+      "get": {
+        "summary": "x402-clearing-fit",
+        "description": "Clearing scheme fit for x402 APIs: the clearing spec and @x402/base client (PR 4619/4620, merged 12 Dec 2026) settle through an offchain operator with pre-funded balances and netted closes - built for high-frequency low-value calls; tradeoffs: operator holds deposits, reconciliation by offchain digest not a tx hash. Send avg_price_usd and calls_per_day, get one verdict (clearing_wins / upto_instead / batch_instead / keep_direct). $0.002 on Base. Preview at /api/x402/x402-clearing-fit-preview.",
+        "parameters": [
+          {
+            "name": "avg_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your average price per call in USD, e.g. 0.004",
+            "example": "0.004"
+          },
+          {
+            "name": "calls_per_day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected paid calls per day, default 200",
+            "example": "800"
+          },
+          {
+            "name": "settle_latency_s",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current onchain settlement latency in seconds, default 20",
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   }
 }

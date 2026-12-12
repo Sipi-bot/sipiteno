@@ -4348,6 +4348,14 @@
         "GET"
       ],
       "category": "apis"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-clearing-fit",
+      "description": "Clearing scheme fit for x402 APIs: the clearing spec and @x402/base client (PR 4619/4620, merged 12 Dec 2026) settle through an offchain operator with pre-funded balances and netted closes - built for high-frequency low-value calls; tradeoffs: operator holds deposits, reconciliation by offchain digest not a tx hash. Send avg_price_usd and calls_per_day, get one verdict (clearing_wins / upto_instead / batch_instead / keep_direct). $0.002 on Base. Preview at /api/x402/x402-clearing-fit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "apis"
     }
   ]
 }
