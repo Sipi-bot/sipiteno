@@ -320,6 +320,7 @@ import { clearingFitTool } from "../_lib/x402tools/x402-clearing-fit.mjs";
 import { batchSettleFitTool } from "../_lib/x402tools/x402-batch-settle-fit.mjs";
 import { escrowSessionFitTool } from "../_lib/x402tools/x402-escrow-session-fit.mjs";
 import { settleScheduleFitTool } from "../_lib/x402tools/x402-settle-schedule-fit.mjs";
+import { refundBufferFitTool } from "../_lib/x402tools/x402-refund-buffer-fit.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -645,6 +646,7 @@ export const TOOLS = {
   "x402-batch-settle-fit": batchSettleFitTool,
   "x402-escrow-session-fit": escrowSessionFitTool,
   "x402-settle-schedule-fit": settleScheduleFitTool,
+  "x402-refund-buffer-fit": refundBufferFitTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
 };
