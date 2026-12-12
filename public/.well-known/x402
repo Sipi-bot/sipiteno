@@ -2135,6 +2135,484 @@
       }
     },
     {
+      "url": "https://sipiteno.com/api/x402/x402-agent-market-share",
+      "description": "Is the ERC-8004 agent economy worth selling into? One call pulls the free Onchain Agent Intel index: total agents indexed, the trust funnel (reachable / transact-ready / payment-verified / paying customers), paying-customers share, top-10 concentration of advertised MCP tools, and fresh registrations from the daily pulse. Verdicts: demand_is_thin_but_real / demand_extremely_thin / no_proven_demand_yet. $0.005 on Base. Preview at the -preview URL.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {},
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "agents_indexed": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "verdict",
+            "agents_indexed"
+          ]
+        },
+        "exampleOutput": {
+          "verdict": "demand_extremely_thin",
+          "agents_indexed": 27529
+        }
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-accountant-loop",
+      "description": "The Sipi Accountant Loop: give an agent a budget and it refuses to pay blindly. One $0.01 onchain settlement runs the closed loop on any ERC-8004 counterparty: live trust-ladder check (proven payer or not), budget pacing against your planned calls, itemized receipt, and a buy / do_not_buy / insufficient_budget decision. The spending pattern every spawned agent should follow before each purchase. $0.01 on Base. Preview at the -preview URL.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "agent_id": "19353",
+          "chain": "base",
+          "budget_usdc": "5",
+          "planned_calls": 10,
+          "planned_price_usd": "0.002"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "agent_id": {
+              "type": "string"
+            },
+            "chain": {
+              "type": "string"
+            },
+            "budget_usdc": {
+              "type": "string"
+            },
+            "planned_calls": {
+              "type": "number"
+            },
+            "planned_price_usd": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "agent_id"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "decision": {
+              "type": "string"
+            },
+            "receipt_note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "decision",
+            "receipt_note"
+          ]
+        },
+        "exampleOutput": {
+          "decision": "buy",
+          "counterparty": {
+            "agent_id": "19353",
+            "chain": "base",
+            "ladder_verdict": "monetized"
+          },
+          "budget": {
+            "starting": 5,
+            "spent_so_far": 0.002,
+            "remaining": 4.998
+          },
+          "receipt_note": "accountant loop: settled $0.01 onchain; ran the ladder check on counterparty ($0.002); verdict monetized; 10 planned calls at $0.002 need $0.020 of the remaining $4.998; decision buy"
+        }
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-age-check",
+      "description": "How old is this ERC-8004 agent, really? Reads the mint event straight from the IdentityRegistry on-chain: first registration block, block timestamp, age in days. Verdicts: new_agent / young_agent / established_agent / scan_unavailable. The cheapest buyer-side trust signal there is: brand-new agents are the ones that vanish after your first payment. $0.002 on Base. Preview at the -preview URL.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "agent_id": "1235480",
+          "chain": "base"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "agent_id": {
+              "type": "string",
+              "description": "ERC-8004 agent id (uint256), e.g. 1235480"
+            },
+            "chain": {
+              "type": "string",
+              "enum": [
+                "base",
+                "ethereum"
+              ],
+              "description": "default base"
+            }
+          },
+          "required": [
+            "agent_id"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "age_days": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "verdict",
+            "age_days"
+          ]
+        },
+        "exampleOutput": {
+          "verdict": "established_agent",
+          "age_days": 214,
+          "first_mint_block": 29834112,
+          "registered_at": "2026-05-11T00:00:00.000Z",
+          "chain": "base"
+        }
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-registry-noise-index",
+      "description": "How much of the ERC-8004 agent registry is dead weight? Live read: raw registrations vs distinct agents vs actually-live endpoints, overall and per chain, with a buyer-side verdict: discovery_danger_zone / thin_market / healthy_market. Every catalog counts listings; almost nobody counts the junk. Know the noise before you trust a discovery listing. $0.002 on Base. Preview at the -preview URL.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {},
+        "inputSchema": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "noise_pct": {
+              "type": "number"
+            },
+            "live_ratio_pct": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "verdict"
+          ]
+        },
+        "exampleOutput": {
+          "verdict": "thin_market",
+          "noise_pct": 97.9,
+          "live_ratio_pct": 10.2,
+          "raw_registrations": 1291878,
+          "distinct_agents": 27528,
+          "live_endpoints": 2798
+        }
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-delivery-proof",
+      "description": "Settlement is not delivery: an on-chain x402 tx proves payment but not what the endpoint returned. Grade your evidence into one canonical dispute-ready receipt: payment reference, response hash, endpoint version, expiry. Verdicts settlement_only / delivery_linked / full_evidence with the exact missing fields. $0.005 on Base. Params: payment_tx= (required), response_sha256=, endpoint=, endpoint_version=, ttl_hours=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "payment_tx": "0x543e5356f1c388975edc81e045cffdcf656461593feab",
+          "response_sha256": "7d1a9f0c2e6b4a8d9c3f1e7b5a2d8c4f6e9b1a3d7c5f2e8b4a6d9c1f3e5b7a9d",
+          "endpoint": "https://api.mantosupply.com/v1/fulfil/ord-8841",
+          "endpoint_version": "v2.1",
+          "ttl_hours": "720"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "payment_tx": {
+              "type": "string"
+            },
+            "response_sha256": {
+              "type": "string"
+            },
+            "endpoint": {
+              "type": "string"
+            },
+            "endpoint_version": {
+              "type": "string"
+            },
+            "ttl_hours": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "payment_tx"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "evidence_score": {
+              "type": "number"
+            },
+            "missing_gaps": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "verdict"
+          ]
+        },
+        "exampleOutput": {
+          "verdict": "full_evidence",
+          "evidence_score": 100,
+          "missing_gaps": [],
+          "receipt": {
+            "payment_ref": "0x543e...",
+            "response_sha256": "aaaa...",
+            "expires_at": "2027-01-11T00:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-dispute-pack",
+      "description": "A buyer demands a refund on a paid x402 job. This turns your delivery evidence into a same-day dispute-response letter with a receipt block: defend it, partially defend it, or refund with goodwill instead of a lost argument. Verdicts defend_ready / partial_defense / settle_or_refund. $0.005 on Base. Params: payment_tx= (required), response_sha256=, endpoint=, endpoint_version=, ttl_hours=, buyer_ref=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "payment_tx": "0x543e5356f1c388975edc81e045cffdcf656461593feab",
+          "response_sha256": "7d1a9f0c2e6b4a8d9c3f1e7b5a2d8c4f6e9b1a3d7c5f2e8b4a6d9c1f3e5b7a9d",
+          "endpoint": "https://api.mantosupply.com/v1/fulfil/ord-8841",
+          "endpoint_version": "v2.1",
+          "ttl_hours": "720",
+          "buyer_ref": "TCK-2041"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "payment_tx": {
+              "type": "string"
+            },
+            "response_sha256": {
+              "type": "string"
+            },
+            "endpoint": {
+              "type": "string"
+            },
+            "endpoint_version": {
+              "type": "string"
+            },
+            "ttl_hours": {
+              "type": "number"
+            },
+            "buyer_ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "payment_tx"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "letter_markdown": {
+              "type": "string"
+            },
+            "evidence_lines": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "verdict",
+            "letter_markdown"
+          ]
+        },
+        "exampleOutput": {
+          "verdict": "defend_ready",
+          "subject": "Re: your refund request (TCK-2041) - delivery evidence attached",
+          "evidence_lines": [
+            "- payment reference (on-chain): 0x543e...",
+            "- response hash (sha256): 7d1a..."
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-split-net",
+      "description": "Multi-payee x402 splits landed (Solana, EIP-3009 upto, USDC on 8+ EVM chains). Before you wire one: what does each payee actually net after facilitator fee and gas, and is the split worth running? Verdicts split_ok / thin_margin / fees_eat_split. $0.005 on Base. Params: price_usdc= (required), payees= (required, comma list like fee:10,alice:35), protocol_fee_bps=, gas_fee_usdc=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "price_usdc": "1.00",
+          "payees": "fee:10,alice:35,bob:20,carol:35",
+          "protocol_fee_bps": "250",
+          "gas_fee_usdc": "0.004"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "price_usdc": {
+              "type": "number"
+            },
+            "payees": {
+              "type": "string"
+            },
+            "protocol_fee_bps": {
+              "type": "number"
+            },
+            "gas_fee_usdc": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "price_usdc",
+            "payees"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "distributable_usdc": {
+              "type": "number"
+            },
+            "payee_lines": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "verdict",
+            "payee_lines"
+          ]
+        },
+        "exampleOutput": {
+          "verdict": "split_ok",
+          "distributable_usdc": 0.971,
+          "payee_lines": [
+            {
+              "name": "alice",
+              "share_pct": 35,
+              "net_usdc": 0.33985
+            }
+          ]
+        }
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-discovery-files",
+      "description": "Agent catalogs probe /.well-known/agent-card.json, agent.json and ai-plugin.json before they ever find your paid API. This generates all three files from your site name, description and machine surfaces, and grades how discoverable you are. Verdicts discovery_ready / partial / minimal. $0.005 on Base. Params: site_url=, name=, description= (required); catalog_url=, openapi_url=, contact_email= (optional).",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "site_url": "https://mantosupply.com",
+          "name": "Manto Supply",
+          "description": "Fulfilment API for AI storefront agents: order status, proof-of-shipment and dispute evidence. Paid per call via x402.",
+          "catalog_url": "https://mantosupply.com/.well-known/x402",
+          "openapi_url": "https://mantosupply.com/openapi.json",
+          "contact_email": "api@mantosupply.com"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "site_url": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "catalog_url": {
+              "type": "string"
+            },
+            "openapi_url": {
+              "type": "string"
+            },
+            "contact_email": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "site_url",
+            "name",
+            "description"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "files": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "verdict",
+            "files"
+          ]
+        },
+        "exampleOutput": {
+          "verdict": "discovery_ready",
+          "files": [
+            {
+              "path": "agent.json",
+              "serve_at": "/agent.json"
+            },
+            {
+              "path": ".well-known/agent-card.json",
+              "serve_at": "/.well-known/agent-card.json"
+            }
+          ]
+        }
+      }
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-agent-budget-pacing",
       "description": "Agent budget pacing: split an agent's x402 budget across a plan window of cheap probe calls and expensive heavy calls. Safe daily call allowance per tier, the day the budget runs dry, verdicts: paced / squeezed / insolvent. Send budget_usdc=, days=, cheap_calls_per_day=, cheap_price_usd=, heavy_calls_per_day=, heavy_price_usd=. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
@@ -3704,6 +4182,63 @@
           }
         },
         "description": "Wait strategy cost: polling a 2 hour job every 5 minutes burns 24 full-context polls; 8000 tokens per poll means $9.60/mo over 200 waits, one sleep or webhook resume bills $0.40. Prices both months, savings, verdicts: over 10 min so switch to webhook or sleep, 2 to 10 so double the interval, under 2 keep polling. Send duration_min=, poll_interval_min=, poll_tokens_per_poll=, resume_tokens=, price_in_per_M=, waits_per_month=. $0.002 on Base. Preview at /api/x402/x402-wait-strategy-cost-preview."
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-quote-timeout-check",
+      "description": "Quote timeout check: the 402 quote's maxTimeoutSeconds is how long the seller can settle your signature. December 2026 sample of 90,879 listings: 97.1% live <=5 minutes, 1.8% over a day, longest 37 days. Grades the window short_lived (<=15 min), extended_window (<=24 h), open_authorization (>1 day), sizes worst-case floating commitment and a signing policy. Send max_timeout_seconds=, quoted_amount_usd=, signings_per_day=. $0.002 on Base. Preview at /api/x402/x402-quote-timeout-check-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "max_timeout_seconds": "3196859",
+          "quoted_amount_usd": "0.05",
+          "signings_per_day": "20"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "max_timeout_seconds": {
+              "type": "string"
+            },
+            "quoted_amount_usd": {
+              "type": "string"
+            },
+            "signings_per_day": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "max_timeout_seconds",
+            "quoted_amount_usd",
+            "signings_per_day"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "window_days": {
+              "type": "number"
+            },
+            "committed_month_usd": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "verdict",
+            "window_days"
+          ]
+        },
+        "exampleOutput": {
+          "verdict": "open_authorization",
+          "window_days": 37.0007,
+          "committed_month_usd": 30
+        }
       }
     },
     {
