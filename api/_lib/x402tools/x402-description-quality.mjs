@@ -115,6 +115,7 @@ export const descriptionQualityTool = {
     };
 
     return {
+      ok: true,
       result: {
         verdict,
         score: r1(score),
