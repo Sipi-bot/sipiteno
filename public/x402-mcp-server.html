@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paid MCP Server with x402: 336 Tools Your AI Agent Can Call, USDC on Base</title>
+<meta name="description" content="Connect one MCP server and your AI agent gets 336 paid tools: seller trust checks, preflights, delivery proofs, FX, VAT, IBAN. Free tier included. Pay per call with x402 USDC on Base - no accounts, no API keys.">
+<meta name="keywords" content="paid mcp server, x402 mcp tools, mcp server usdc, monetize mcp tools, ai agent paid tools, seller trust check mcp">
+<link rel="canonical" href="https://sipiteno.com/x402-mcp-server">
+<meta property="og:title" content="Sipiteno MCP Server: 336 paid tools over x402">
+<meta property="og:description" content="One connector URL, 336 tools, per-call USDC pricing on Base. Free tier for the checks agents run most.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-mcp-server">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}th{background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em}
+pre{background:#0b1220;color:#d1e3ff;padding:1rem;border-radius:.5rem;overflow:auto;font-size:.85rem}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does an AI agent pay for MCP tools?","acceptedAnswer":{"@type":"Answer","text":"Over the x402 v2 MCP transport: an unpaid call returns PaymentRequired with the price and pay-to details in the response metadata. The agent retries with a signed USDC payment on Base in _meta[x402/payment] and gets the result in the same round trip. No account, no API key, no subscription - settlement is per call and verifiable on-chain."}},
+{"@type":"Question","name":"Is there a free tier on the Sipiteno MCP server?","acceptedAnswer":{"@type":"Answer","text":"Yes. list_tools_pricing is always free, and two of the checks agents run most - sign_or_stop (transaction and signature safety) and source_search (citable search over Wikipedia, Crossref and OpenAlex) - give 20 free useful calls per wallet per UTC day. Beyond that they are $0.01 per call."}},
+{"@type":"Question","name":"What can the trust tools check before my agent pays a seller?","acceptedAnswer":{"@type":"Answer","text":"x402_can_i_pay returns a one-word verdict - pay, pay_with_limits or do_not_pay - composed from the seller's payTo change history, price drift, a live 402 conformance probe and third-party catalog corroboration. x402_seller_safety gives the full dimensional grade, x402_delivery_proof confirms an endpoint actually delivered a paid result, and sign_or_stop guards every transaction or signature the agent is about to make."}},
+{"@type":"Question","name":"How big is the paid tool market for AI agents?","acceptedAnswer":{"@type":"Answer","text":"Early but real: roughly $2.1M of x402 payment volume in the last 30 days across 8.7M transactions (x402stats, December 2026), with month-over-month growth near 17%. Treat headline volume with caution - a large share comes from multi-seller agent wallets making hundreds of calls per week."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sipiteno MCP Server (agent-prechecks)","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://sipiteno.com/x402-mcp-server","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free connector; tools priced per call from $0.002 USDC on Base via x402."}}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno MCP lane · updated 13 December 2026 · connector: <code>https://sipiteno.com/mcp</code></p>
+<h1>336 paid tools for your AI agent over one MCP connection</h1>
+<p class="lead">Point your agent's MCP connector at <code>https://sipiteno.com/mcp</code>. It gets a free catalog call (<code>list_tools_pricing</code>), then pays per tool call with x402 USDC on Base - no sign-up, no API keys, no monthly bill. Prices start at $0.002.</p>
+
+<div class="card">
+<h2 style="margin-top:0">Connect in one line</h2>
+<pre>{
+  "mcpServers": {
+    "sipiteno": { "url": "https://sipiteno.com/mcp" }
+  }
+}</pre>
+<p>Streamable HTTP, stateless JSON-RPC. Unpaid call → <code>PaymentRequired</code> with price metadata → retry with <code>_meta["x402/payment"]</code> → result. Start with <code>list_tools_pricing</code> (free) to see every tool with its price.</p>
+</div>
+
+<h2>What buyers actually use it for</h2>
+<table>
+<tr><th>Job</th><th>Tool</th><th>Price</th></tr>
+<tr><td>"Can I pay this x402 seller?" - one-word verdict with spend conditions</td><td><code>x402_can_i_pay</code></td><td>$0.003</td></tr>
+<tr><td>Full safety grade before trusting a seller</td><td><code>x402_seller_safety</code></td><td>$0.002</td></tr>
+<tr><td>Guard a transaction or signature before the agent signs</td><td><code>sign_or_stop</code></td><td>$0.01 (20 free/day)</td></tr>
+<tr><td>Citable search (Wikipedia, Crossref, OpenAlex)</td><td><code>source_search</code></td><td>$0.005 (20 free/day)</td></tr>
+<tr><td>Proof that a paid API call actually delivered</td><td><code>x402_delivery_proof</code></td><td>$0.002</td></tr>
+<tr><td>EU VAT rate, IBAN check, ECB FX, UK company officers</td><td><code>vat_check</code>, <code>iban_check</code>, <code>fx_rate</code>, <code>uk_officers_psc</code></td><td>$0.002</td></tr>
+</table>
+
+<h2>Why per-call beats a subscription for agents</h2>
+<ul>
+<li>Agents scale to zero between tasks - a monthly plan bills idle time.</li>
+<li>Every payment is an on-chain USDC settlement on Base, attributable and auditable.</li>
+<li>Free tier exists where it matters: 20 free sign_or_stop and source_search calls per wallet per day, so an agent can evaluate the quality before spending.</li>
+</ul>
+
+<h2>Proof this is a working market</h2>
+<ul>
+<li>Our own wallet: 273 settled payments from 10 unique payer wallets in one week (Ontario Protocol payer ledger, 12 Dec 2026) - 3 wallets came back to pay again.</li>
+<li>The same endpoints are live as plain HTTP x402 APIs at <a href="https://sipiteno.com/x402-catalog">sipiteno.com/x402-catalog</a> (333 tools) and listed in the Ontario Protocol directory with a Bazaar Launch Passport.</li>
+</ul>
+
+<footer>Sipiteno runs the MCP server and the HTTP catalog on the same pay-per-call rail. Prices in USDC on Base, x402 v2. Signals, not guarantees.</footer>
+</main>
+</body>
+</html>
