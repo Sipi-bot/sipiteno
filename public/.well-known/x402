@@ -4562,6 +4562,14 @@
         "GET"
       ],
       "category": "distribution"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-protocol-coverage",
+      "description": "x402-protocol-coverage: how many machine-pay dialects does your paid endpoint speak? One endpoint can return x402 v1, x402 v2 and MPP challenges in a single 402. This audit makes a real GET of your endpoint, classifies every challenge it offers, and probes your origin for /.well-known/agent.json (A2A) and an MCP surface - the layers mass assistants actually use. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "distribution"
     }
   ]
 }
