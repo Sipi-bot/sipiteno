@@ -389,7 +389,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Token contract address on Base (0x\u202640 hex)"
+            "description": "Token contract address on Base (0x…40 hex)"
           }
         ],
         "x-sipiteno-example-query": {
@@ -1367,7 +1367,7 @@
             "description": "Invalid input; no payment was taken."
           },
           "402": {
-            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 5000 atomic USDC on Base."
+            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f…4b85, amount 5000 atomic USDC on Base."
           },
           "404": {
             "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
@@ -11361,7 +11361,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "caf\u00e9 Zo\u00eb na\u00efve"
+          "text": "café Zoë naïve"
         },
         "x-sipiteno-params": {
           "text": {
@@ -12829,7 +12829,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Pull quantity+unit pairs from text, offline",
-        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
         "tags": [
           "x402"
         ],
@@ -13104,7 +13104,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "great launch \ud83c\udf89\ud83c\udf89 thanks \ud83d\udc4d\ud83c\udffd"
+          "text": "great launch 🎉🎉 thanks 👍🏽"
         },
         "x-sipiteno-params": {
           "text": {
@@ -16029,7 +16029,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "Caf\u00e9 Gr\u00fcnde: Best Coffee!"
+          "text": "Café Gründe: Best Coffee!"
         },
         "x-sipiteno-params": {
           "text": {
@@ -29626,6 +29626,42 @@
           },
           "402": {
             "description": "payment required"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-payto-stability": {
+      "get": {
+        "summary": "x402-payto-stability",
+        "description": "x402-payto-stability: is an x402 seller's payTo address and pricing stable before your agent pays them? Pulls the seller's live x402-list.com record (uptime 30d, conformance grade, price stability, distinct prices, risk level) plus their 90-day payTo-change history; one verdict (stable / watch / drift_risk / not_listed) with the exact signals. Send url or slug. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
+            "example": "https%3A//sipiteno.com"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
+            "example": "sipiteno-agent-pre-checks"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
           }
         }
       }
