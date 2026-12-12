@@ -4372,6 +4372,14 @@
         "GET"
       ],
       "category": "apis"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-settle-schedule-fit",
+      "description": "x402-settle-schedule-fit: how often should a batch-settlement seller close batches onchain? Fixed gas per close vs capital cost of revenue held in escrow, minimized with a closed-form interval. Send avg_price_per_call_usd and calls_per_day, get one verdict (settle_daily_wins / settle_every_n_days_wins / settle_weekly_wins) with the interval and cost delta. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "apis"
     }
   ]
 }
