@@ -307,6 +307,7 @@ import { delistRiskTool } from "../_lib/x402tools/x402-delist-risk.mjs";
 import { priceDriftTool } from "../_lib/x402tools/x402-price-drift.mjs";
 import { sellerSafetyTool } from "../_lib/x402tools/x402-seller-safety.mjs";
 import { searchRankTool } from "../_lib/x402tools/x402-search-rank.mjs";
+import { ontarioVisibilityTool } from "../_lib/x402tools/x402-ontario-visibility.mjs";
 import { agentFleetBudgetTool } from "../_lib/x402tools/x402-agent-fleet-budget.mjs";
 import { agentTrustLadderTool } from "../_lib/x402tools/x402-agent-trust-ladder.mjs";
 import { agentMarketShareTool } from "../_lib/x402tools/x402-agent-market-share.mjs";
@@ -643,6 +644,7 @@ export const TOOLS = {
   "x402-price-drift": priceDriftTool,
   "x402-seller-safety": sellerSafetyTool,
   "x402-search-rank": searchRankTool,
+  "x402-ontario-visibility": ontarioVisibilityTool,
   "x402-agent-trust-ladder": agentTrustLadderTool,
   "x402-agent-market-share": agentMarketShareTool,
   "x402-agent-accountant-loop": accountantLoopTool,
