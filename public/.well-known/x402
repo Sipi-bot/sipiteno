@@ -1232,7 +1232,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-extract-measurements",
-      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
       "methods": [
         "GET"
       ],
@@ -2081,6 +2081,96 @@
               "type": "number"
             }
           }
+        }
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-model-swap-tradeoff",
+      "description": "Model swap tradeoff: what moving a workload between models nets. Prices both monthly bills, prices the quality drop or gain per month, adds the one-time migration cost, then net monthly saving, breakeven payback months, verdicts: migrate now / migrate / wash / stay. Send requests_per_day=, input_tokens=, output_tokens=, both models' USD per Mtok prices, quality_delta_pct=, quality_usd_per_pct_month=, migration_hours=, hourly_usd=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "requests_per_day": "10000",
+          "input_tokens": "2000",
+          "output_tokens": "600",
+          "current_input_usd_per_mtok": "1.2",
+          "current_output_usd_per_mtok": "6",
+          "new_input_usd_per_mtok": "0.5",
+          "new_output_usd_per_mtok": "2.5",
+          "quality_delta_pct": "-3",
+          "quality_usd_per_pct_month": "200",
+          "migration_hours": "40",
+          "hourly_usd": "80",
+          "days_per_month": "30"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "requests_per_day": {
+              "type": "string"
+            },
+            "input_tokens": {
+              "type": "string"
+            },
+            "output_tokens": {
+              "type": "string"
+            },
+            "current_input_usd_per_mtok": {
+              "type": "string"
+            },
+            "current_output_usd_per_mtok": {
+              "type": "string"
+            },
+            "new_input_usd_per_mtok": {
+              "type": "string"
+            },
+            "new_output_usd_per_mtok": {
+              "type": "string"
+            },
+            "quality_delta_pct": {
+              "type": "string"
+            },
+            "quality_usd_per_pct_month": {
+              "type": "string"
+            },
+            "migration_hours": {
+              "type": "string"
+            },
+            "hourly_usd": {
+              "type": "string"
+            },
+            "days_per_month": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "requests_per_day",
+            "input_tokens",
+            "output_tokens",
+            "current_input_usd_per_mtok",
+            "current_output_usd_per_mtok",
+            "new_input_usd_per_mtok",
+            "new_output_usd_per_mtok",
+            "quality_delta_pct",
+            "quality_usd_per_pct_month",
+            "migration_hours",
+            "hourly_usd",
+            "days_per_month"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "net_monthly_usd": {
+              "type": "number"
+            }
+          }
+        },
+        "exampleOutput": {
+          "net_monthly_usd": 450
         }
       }
     },

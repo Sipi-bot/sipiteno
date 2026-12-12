@@ -309,7 +309,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Token contract address on Base (0x…40 hex)"
+            "description": "Token contract address on Base (0x\u202640 hex)"
           }
         ],
         "x-sipiteno-example-query": {
@@ -1118,7 +1118,7 @@
             "description": "Invalid input; no payment was taken."
           },
           "402": {
-            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f…4b85, amount 5000 atomic USDC on Base."
+            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 5000 atomic USDC on Base."
           },
           "404": {
             "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
@@ -9309,7 +9309,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "café Zoë naïve"
+          "text": "caf\u00e9 Zo\u00eb na\u00efve"
         },
         "x-sipiteno-params": {
           "text": {
@@ -10505,7 +10505,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Pull quantity+unit pairs from text, offline",
-        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
         "tags": [
           "x402"
         ],
@@ -10716,7 +10716,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "great launch 🎉🎉 thanks 👍🏽"
+          "text": "great launch \ud83c\udf89\ud83c\udf89 thanks \ud83d\udc4d\ud83c\udffd"
         },
         "x-sipiteno-params": {
           "text": {
@@ -13017,7 +13017,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "Café Gründe: Best Coffee!"
+          "text": "Caf\u00e9 Gr\u00fcnde: Best Coffee!"
         },
         "x-sipiteno-params": {
           "text": {
@@ -22327,6 +22327,130 @@
           },
           "402": {
             "description": "Payment required (x402, Base USDC)"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-model-swap-tradeoff": {
+      "get": {
+        "summary": "Sipiteno Model Swap Tradeoff",
+        "description": "Model swap tradeoff: what moving a workload between models nets. Prices both monthly bills, prices the quality drop or gain per month, adds the one-time migration cost, then net monthly saving, breakeven payback months, verdicts: migrate now / migrate / wash / stay. Send requests_per_day=, input_tokens=, output_tokens=, both models' USD per Mtok prices, quality_delta_pct=, quality_usd_per_pct_month=, migration_hours=, hourly_usd=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+        "parameters": [
+          {
+            "name": "requests_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "calls per day, whole number"
+          },
+          {
+            "name": "input_tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "input tokens per call, whole number"
+          },
+          {
+            "name": "output_tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "output tokens per call, whole number"
+          },
+          {
+            "name": "current_input_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current model input price per 1M tokens, USD"
+          },
+          {
+            "name": "current_output_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current model output price per 1M tokens, USD"
+          },
+          {
+            "name": "new_input_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "new model input price per 1M tokens, USD"
+          },
+          {
+            "name": "new_output_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "new model output price per 1M tokens, USD"
+          },
+          {
+            "name": "quality_delta_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "quality change of the new model vs current, percentage points (negative = worse)"
+          },
+          {
+            "name": "quality_usd_per_pct_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "what one percentage point of quality costs or earns per month, USD"
+          },
+          {
+            "name": "migration_hours",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-time migration work: prompt rewrites, eval reruns, regression checks, hours"
+          },
+          {
+            "name": "hourly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost of one hour of migration work, USD"
+          },
+          {
+            "name": "days_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "sending days per month, whole number"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "payment required"
           }
         }
       }
