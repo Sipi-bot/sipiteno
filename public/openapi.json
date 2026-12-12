@@ -23064,6 +23064,41 @@
           }
         }
       }
+    },
+    "/api/x402/x402-rail-fit": {
+      "get": {
+        "summary": "x402-rail-fit",
+        "description": "Payment-rail fit for x402 sellers: Cardano x402 mainnet went live 10 Dec 2026 with a ~1 ADA minimum output, and Block brought Lightning into the x402 Foundation on 12 Dec, so multi-rail is suddenly an option - but a rail is not a business model. Checks your per-call price against Base USDC, Cardano ADA (fee share, 1 ADA ledger floor) and Lightning, returns a fit table plus one of four verdicts and the bundling math. Send price_usd=. $0.002 on Base. Preview at /api/x402/x402-rail-fit-preview.",
+        "parameters": [
+          {
+            "name": "price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your per-call price in USD, e.g. 0.5",
+            "example": "0.5"
+          },
+          {
+            "name": "ada_price_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "optional ADA/USD rate for exact math, default 0.40"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   }
 }
