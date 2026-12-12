@@ -32,6 +32,23 @@
        "currency": "usdc",
        "description": "Sipiteno Sign-or-Stop: pre-sign verdict for Base transactions"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -80,6 +97,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Sipiteno x402 Pay Preflight"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -146,6 +180,23 @@
        "currency": "usdc",
        "description": "Sipiteno x402 Trust Check"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -210,6 +261,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Call before a coding agent installs an npm or PyPI package"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -279,6 +347,23 @@
        "currency": "usdc",
        "description": "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and E..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.02"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -333,6 +418,23 @@
        "amount": "10000",
        "currency": "usdc",
        "description": "Check a domain before an agent emails it, pays it or trusts its content"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -389,6 +491,23 @@
        "currency": "usdc",
        "description": "Check an e-mail before an agent sends to it or stores it"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -444,6 +563,23 @@
        "currency": "usdc",
        "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -498,6 +634,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Convert an amount between any two of 30 currencies using the European Centr..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -592,6 +745,23 @@
        "currency": "usdc",
        "description": "Fetch a public web page for an agent and return clean markdown-style text (..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -647,6 +817,23 @@
        "currency": "usdc",
        "description": "Sipiteno Store Policy Card"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.02"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -693,6 +880,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Sipiteno Prompt-Injection Screen"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -787,6 +991,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Screen a person, company, vessel or aircraft name against the U.S"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -892,6 +1113,23 @@
        "currency": "usdc",
        "description": "Sipiteno Tx Guard (pre-sign check, Base)"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -937,6 +1175,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Validate an IBAN before an agent pays or saves bank details: country length..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -1006,6 +1261,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Citable search over open sources: Wikipedia, Crossref and OpenAlex (250M+ w..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -1252,6 +1524,23 @@
        "currency": "usdc",
        "description": "Free preview of Source Search (never settles)"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -1350,6 +1639,23 @@
        "currency": "usdc",
        "description": "CSV structural preflight (quality score, issues, column profiles)"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -1370,6 +1676,23 @@
        "amount": "20000",
        "currency": "usdc",
        "description": "Enrich a company from its domain for B2B prospecting agents"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.02"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -1425,6 +1748,23 @@
        "amount": "10000",
        "currency": "usdc",
        "description": "Search the open web and get clean JSON results: title, real URL and snippet..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -1492,6 +1832,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Current weather plus an up to 7 day forecast for any city or lat/lon pair,..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -1585,6 +1942,23 @@
        "currency": "usdc",
        "description": "Repair visually-ordered or bidi-mangled mixed Hebrew/Arabic and English tex..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -1653,6 +2027,23 @@
        "currency": "usdc",
        "description": "Directors, secretaries and persons with significant control (PSC) for any U..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.02"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -1719,6 +2110,23 @@
        "amount": "10000",
        "currency": "usdc",
        "description": "Use when your agent must send one transactional email from a verified domain"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -1813,6 +2221,23 @@
        "currency": "usdc",
        "description": "Search US federal grants and cooperative-agreement awards by keyword: who r..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -1904,6 +2329,23 @@
        "currency": "usdc",
        "description": "Pay-per-call crypto price with no API key and no signup on the caller side:..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -1970,6 +2412,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "7-day weather forecast for any city worldwide: daily highs and lows, precip..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -2038,6 +2497,23 @@
        "currency": "usdc",
        "description": "Per-call perpetual futures funding rates across venues: Binance USD-M and B..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -2092,6 +2568,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Per-call prediction-market odds from Polymarket for one search term: matchi..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -2148,6 +2641,23 @@
        "currency": "usdc",
        "description": "Per-call US stock quote for one ticker: last price, previous close, change..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -2203,6 +2713,23 @@
        "currency": "usdc",
        "description": "Per-call current gas prices on Ethereum and Base from public nodes: gas pri..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -2242,6 +2769,23 @@
        "currency": "usdc",
        "description": "Per-call hottest crypto coins trending right now on CoinGecko: ranked list..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -2280,6 +2824,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Per-call latest crypto news pulled from Cointelegraph, Decrypt and The Bloc..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -2335,6 +2896,23 @@
        "amount": "4000",
        "currency": "usdc",
        "description": "Per-call Uniswap V3 swap quote on Base: best output amount for one swap acr..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.004"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -2441,6 +3019,23 @@
        "currency": "usdc",
        "description": "Per-call ENS resolution straight from the Ethereum name registry: .eth name..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -2495,6 +3090,23 @@
        "amount": "4000",
        "currency": "usdc",
        "description": "Per-call DeFi yield-pool rates across 14k+ pools from the DeFiLlama aggrega..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.004"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -2600,6 +3212,23 @@
        "currency": "usdc",
        "description": "Per-call on-chain token balances for any wallet on Base, read straight from..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -2667,6 +3296,23 @@
        "currency": "usdc",
        "description": "Use when you need to confirm that a Base transaction (for example an x402 s..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -2721,6 +3367,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Per-call ERC20 approval check on Base: exactly how much of a token a spende..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -2802,6 +3465,23 @@
        "currency": "usdc",
        "description": "Per-call stablecoin peg health check: live market price vs $1 with the depe..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -2856,6 +3536,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Per-call payment request QR code: an address plus amount and token becomes..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -2948,6 +3645,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Use when an agent or wallet claims an identity and you need proof that it s..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -3053,6 +3767,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Per-call cross-chain bridge quote from the LI.FI aggregator (keyless): the..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -3173,6 +3904,23 @@
        "currency": "usdc",
        "description": "Per-call Base wallet snapshot in ONE call: ETH balance plus token balances..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.004"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -3239,6 +3987,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Per-call price trend for any token DeFiLlama knows: current price plus chan..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -3307,6 +4072,23 @@
        "amount": "4000",
        "currency": "usdc",
        "description": "Per-call USDC invoice generator: give the payer, the seller wallet and an a..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.004"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -3451,6 +4233,23 @@
        "currency": "usdc",
        "description": "Per-call cross-chain balance sheet for any wallet: native token plus USDC a..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.006"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -3505,6 +4304,23 @@
        "amount": "4000",
        "currency": "usdc",
        "description": "Use when a counterparty says 'I paid' and you need a yes/no from Base befor..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.004"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -3586,6 +4402,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Per-call cost check for YOUR action on Base: pass the target address, optio..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -3680,6 +4513,23 @@
        "currency": "usdc",
        "description": "Am I overpaying for this tool? Send a USDC price (plus an optional descript..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -3747,6 +4597,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "How should I price my x402 tool? Send your variable cost per call in USDC p..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -3829,6 +4696,23 @@
        "currency": "usdc",
        "description": "Use when your agent is about to pay an x402 endpoint and you want the real..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -3897,6 +4781,23 @@
        "currency": "usdc",
        "description": "Can I trust this API seller? Send any domain and get its x402 market footpr..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -3952,6 +4853,23 @@
        "currency": "usdc",
        "description": "Is my x402 seller setup actually working? Send any domain and I read its /...."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -4006,6 +4924,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "What is the cheapest tool that does this? Send keywords and I search the li..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -4074,6 +5009,23 @@
        "currency": "usdc",
        "description": "What x402 tools are missing from the market? Send optional keywords and I s..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -4126,6 +5078,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Which paid x402 tool should my agent actually buy? Send task keywords and I..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -4181,6 +5150,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Use when two x402 sellers offer the same thing and your agent must pick one"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -4250,6 +5236,23 @@
        "currency": "usdc",
        "description": "How big is the x402 tool market right now? One call returns the live nohuma..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -4288,6 +5291,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "How much will my agent spend on this paid tool? Send the price per call in..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -4382,6 +5402,23 @@
        "currency": "usdc",
        "description": "Is this paid API fast enough for my agent before I commit budget? Send any..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -4437,6 +5474,23 @@
        "currency": "usdc",
        "description": "Compare up to 10 paid x402 endpoints in ONE call instead of paying each sel..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -4491,6 +5545,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Selling a paid API and stuck on the /.well-known/x402 manifest? Send your t..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -4598,6 +5669,23 @@
        "currency": "usdc",
        "description": "Is your x402 facilitator actually working before your buyers hit it? Send a..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -4652,6 +5740,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "One slow call tells you little"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -4721,6 +5826,23 @@
        "currency": "usdc",
        "description": "Did your x402 catalog drift? Send two domains (or staging vs prod) and I fe..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -4789,6 +5911,23 @@
        "currency": "usdc",
        "description": "Will x402 clients and directories actually accept your challenge? Send an e..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -4843,6 +5982,23 @@
        "amount": "10000",
        "currency": "usdc",
        "description": "Where did your agent money go? Send up to 10 Base transaction hashes (comma..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -4899,6 +6055,23 @@
        "currency": "usdc",
        "description": "Does your advertised price match what buyers actually pay? Send an endpoint..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -4953,6 +6126,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "What is your agent burn rate? Send a wallet address and I scan Base USDC tr..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -5022,6 +6212,23 @@
        "currency": "usdc",
        "description": "Use when you need to know what an x402 seller wallet actually earned in the..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -5089,6 +6296,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Use when you are pricing an x402 tool and want the category median and p90"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -5170,6 +6394,23 @@
        "currency": "usdc",
        "description": "How big is the paid x402 market right now? One call samples the live nohuma..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -5208,6 +6449,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Did that x402 payment settle exactly as promised? Send a Base tx hash plus..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -5290,6 +6548,23 @@
        "currency": "usdc",
        "description": "One call, the whole picture of an x402 seller: send a domain and I read its..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -5344,6 +6619,23 @@
        "amount": "10000",
        "currency": "usdc",
        "description": "Check up to 20 x402 endpoints in ONE paid call: I live-probe each URL (free..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -5400,6 +6692,23 @@
        "currency": "usdc",
        "description": "Check a whole watchlist in ONE paid call: send up to 10 token ids (coingeck..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -5455,6 +6764,23 @@
        "currency": "usdc",
        "description": "Use when an agent must choose between two tokens on recent performance"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -5509,6 +6835,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Use when you need to know whether a token trades near its 30-day high or low"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -5578,6 +6921,23 @@
        "currency": "usdc",
        "description": "Use when an agent must rank a watchlist by risk before allocating"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -5633,6 +6993,23 @@
        "currency": "usdc",
        "description": "Should you build this paid agent endpoint, and at what price? Send a niche..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.01"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -5687,6 +7064,23 @@
        "amount": "5000",
        "currency": "usdc",
        "description": "Score your x402 listing draft BEFORE you pay and submit"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.005"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -5795,6 +7189,23 @@
        "currency": "usdc",
        "description": "Will this text be readable on this background? Send fg and bg hex colors an..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.003"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -5862,6 +7273,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Build a clean UTM-tagged campaign URL: send a base URL plus source, medium..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -5981,6 +7409,23 @@
        "currency": "usdc",
        "description": "What is this 402 response actually asking you to pay? Send the X-PAYMENT-RE..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -6035,6 +7480,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Turn raw CSV or TSV text into a clean markdown table"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -6103,6 +7565,23 @@
        "currency": "usdc",
        "description": "Make text safe to embed or strip HTML down to plain text"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -6170,6 +7649,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Format durations consistently"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -6250,6 +7746,23 @@
        "currency": "usdc",
        "description": "Parse and explain a MAC address, fully offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -6304,6 +7817,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Decode a JWT and tell an agent what matters: header, payload, iat/nbf/exp a..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -6371,6 +7901,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Make any filename safe on Windows, macOS and Linux"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -6450,6 +7997,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Percentage math in one call, four directions: op=of: a=percent, b=value ->..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -6532,6 +8096,23 @@
        "currency": "usdc",
        "description": "Use when you need coordinate parsing or great-circle distance offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -6598,6 +8179,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Never ship \"1 apples\" or \"5 message(s)\" again"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -6678,6 +8276,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Calendar arithmetic in one call: add=+30d | +3m | +1y shifts a date (month-..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -6772,6 +8387,23 @@
        "currency": "usdc",
        "description": "Validate a card number offline: Luhn checksum, brand detection (Visa, Maste..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -6826,6 +8458,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "TOML to JSON and JSON to TOML, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -6894,6 +8543,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Turn an array into the string agents should have sent"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -6985,6 +8651,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Hard-wrap, reflow and truncate text at a column width"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -7078,6 +8761,23 @@
        "currency": "usdc",
        "description": "Raw text counts and word frequency, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -7144,6 +8844,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "rot13, rot-N and atbash, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -7212,6 +8929,23 @@
        "currency": "usdc",
        "description": "Strip HTML or Markdown to clean plain text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -7278,6 +9012,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Humanize or parse byte sizes, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -7369,6 +9120,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Break a URL into components and rebuild with changes"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -7497,6 +9265,23 @@
        "currency": "usdc",
        "description": "Split text into sentences, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -7563,6 +9348,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Top-N words with counts, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -7680,6 +9482,23 @@
        "currency": "usdc",
        "description": "Convert text case in eight styles, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -7747,6 +9566,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Swap rows and columns of a CSV, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -7827,6 +9663,23 @@
        "currency": "usdc",
        "description": "HTML to plain text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -7893,6 +9746,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Timestamps to human relative time, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -7973,6 +9843,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Numbers to compact form, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -8067,6 +9954,23 @@
        "currency": "usdc",
        "description": "Sort the lines of a text block, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -8159,6 +10063,23 @@
        "currency": "usdc",
        "description": "Add line numbers to a text block, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -8250,6 +10171,23 @@
        "currency": "usdc",
        "description": "URL percent-encode and decode, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -8329,6 +10267,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "INI config to JSON and back, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -8410,6 +10365,23 @@
        "currency": "usdc",
        "description": "Apple property list (XML plist) to JSON and back, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -8489,6 +10461,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": ".env file text to JSON and back, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -8582,6 +10571,23 @@
        "currency": "usdc",
        "description": "Unix timestamps to ISO 8601 and back, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -8660,6 +10666,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "American Soundex phonetic codes, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -8740,6 +10763,23 @@
        "currency": "usdc",
        "description": "Word count and reading time, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -8807,6 +10847,23 @@
        "currency": "usdc",
        "description": "Pull email addresses out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -8861,6 +10918,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Hex, rgb and hsl color conversions, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -8941,6 +11015,23 @@
        "currency": "usdc",
        "description": "Estimate password strength, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -8995,6 +11086,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull phone numbers out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -9063,6 +11171,23 @@
        "currency": "usdc",
        "description": "Pull domain names out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -9117,6 +11242,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Split a full person name into parts, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -9173,6 +11315,23 @@
        "currency": "usdc",
        "description": "Remove diacritics from text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -9227,6 +11386,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Clean messy spacing in text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -9294,6 +11470,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Letter positions both ways, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -9387,6 +11580,23 @@
        "currency": "usdc",
        "description": "Pull IP addresses out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -9454,6 +11664,23 @@
        "currency": "usdc",
        "description": "Country names, ISO codes and currencies, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -9520,6 +11747,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull numbers out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -9600,6 +11844,23 @@
        "currency": "usdc",
        "description": "Turn Markdown into plain text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -9654,6 +11915,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Make URLs absolute, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -9735,6 +12013,23 @@
        "currency": "usdc",
        "description": "Pull clock times out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -9802,6 +12097,23 @@
        "currency": "usdc",
        "description": "Pull money amounts out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -9856,6 +12168,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "ISO-8601 week numbers, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -9936,6 +12265,23 @@
        "currency": "usdc",
        "description": "Pull MAC addresses out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -10002,6 +12348,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Map dates to fiscal quarters, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -10095,6 +12458,23 @@
        "currency": "usdc",
        "description": "Pull $TICKER cashtags out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -10161,6 +12541,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull hex color codes out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -10229,6 +12626,23 @@
        "currency": "usdc",
        "description": "Pull rgb()/rgba() colors from text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -10283,6 +12697,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull IANA timezone names out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -10339,6 +12770,23 @@
        "currency": "usdc",
        "description": "Pull port numbers out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -10393,6 +12841,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull quantity+unit pairs from text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -10449,6 +12914,23 @@
        "currency": "usdc",
        "description": "Pull markdown links and images out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -10503,6 +12985,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull @usernames out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -10559,6 +13058,23 @@
        "currency": "usdc",
        "description": "Pull emoji graphemes out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -10613,6 +13129,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull fenced code blocks out of markdown text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -10669,6 +13202,23 @@
        "currency": "usdc",
        "description": "Pull UUID identifiers out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -10723,6 +13273,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull Roman numerals out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -10779,6 +13346,23 @@
        "currency": "usdc",
        "description": "Turn spelled-out English numbers into digits, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -10833,6 +13417,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull quoted strings out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -10889,6 +13490,23 @@
        "currency": "usdc",
        "description": "Pull file paths out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -10943,6 +13561,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull temperature readings out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -10999,6 +13634,23 @@
        "currency": "usdc",
        "description": "Pull version strings out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -11053,6 +13705,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Find words that read the same both ways, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -11121,6 +13790,23 @@
        "currency": "usdc",
        "description": "Pull hashtags out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -11175,6 +13861,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull acronym words out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -11231,6 +13934,23 @@
        "currency": "usdc",
        "description": "Pull GPS coordinates out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -11285,6 +14005,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull distance values out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -11341,6 +14078,23 @@
        "currency": "usdc",
        "description": "Pull volume values out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -11395,6 +14149,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull speed values out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -11451,6 +14222,23 @@
        "currency": "usdc",
        "description": "Pull fractions out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -11505,6 +14293,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull elevation and altitude values out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -11561,6 +14366,23 @@
        "currency": "usdc",
        "description": "Pull bearings and compass directions out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -11615,6 +14437,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull width x height dimensions out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -11671,6 +14510,23 @@
        "currency": "usdc",
        "description": "Pull ages out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -11725,6 +14581,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull angle values out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -11781,6 +14654,23 @@
        "currency": "usdc",
        "description": "Pull geohash codes out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -11835,6 +14725,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull ISBN-10 and ISBN-13 codes out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -11891,6 +14798,23 @@
        "currency": "usdc",
        "description": "Pull vehicle identification numbers out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -11945,6 +14869,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull IMEI numbers out of text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -12001,6 +14942,23 @@
        "currency": "usdc",
        "description": "Pull ratio expressions out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -12055,6 +15013,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pull Open Location Code strings from text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -12111,6 +15086,23 @@
        "currency": "usdc",
        "description": "Pull blood type mentions out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -12166,6 +15158,23 @@
        "currency": "usdc",
        "description": "Pull shoe size mentions out of text, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -12220,6 +15229,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Given a cron expression and a start time, compute the next run times, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -12300,6 +15326,23 @@
        "currency": "usdc",
        "description": "Normalize a list of URLs so duplicates collapse, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -12354,6 +15397,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Rotate letters in text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -12434,6 +15494,23 @@
        "currency": "usdc",
        "description": "Convert between Roman numerals and integers, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -12501,6 +15578,23 @@
        "currency": "usdc",
        "description": "Find calendar dates in text and return them normalized to ISO 8601, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -12555,6 +15649,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Encode text to Morse code and decode Morse back to text, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -12623,6 +15734,23 @@
        "currency": "usdc",
        "description": "Validate SWIFT/BIC bank codes and decode their parts, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -12677,6 +15805,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Encode text to the NATO phonetic alphabet and decode spelled words back, of..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -12745,6 +15890,23 @@
        "currency": "usdc",
        "description": "Convert text to old-phone T9 keypad digits and expand digit sequences to th..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -12811,6 +15973,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Turn any title or heading into a clean URL slug, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -12879,6 +16058,23 @@
        "currency": "usdc",
        "description": "Shift SRT subtitle timestamps forward or backward to fix desynced subs, off..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -12946,6 +16142,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Draft a complete customer support reply email from a few facts, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -13052,6 +16265,23 @@
        "currency": "usdc",
        "description": "Check a phone number against E.164 rules and identify the country from its..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -13118,6 +16348,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Quick picks and exact jackpot odds for the big lotteries, all offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -13199,6 +16446,23 @@
        "currency": "usdc",
        "description": "EAN-13 and UPC-A barcode validation with clean SVG output, all offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -13265,6 +16529,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "sha-256, sha-384, sha-512 and md5 digests plus HMAC signatures, all offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -13358,6 +16639,23 @@
        "currency": "usdc",
        "description": "Fresh UUID v4 identifiers, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -13412,6 +16710,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Verify HMAC webhook signatures offline, timing-safe, for Stripe, GitHub, Sh..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -13519,6 +16834,23 @@
        "currency": "usdc",
        "description": "Crypto-random tokens and ids, offline"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -13611,6 +16943,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "One call that makes your x402 endpoint listable: we preflight your host (40..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -13743,6 +17092,23 @@
        "currency": "usdc",
        "description": "Live DNS records for a host: A, AAAA, MX, TXT, NS and CNAME in one call, op..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -13822,6 +17188,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Web Mercator math for agent maps, offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -13940,6 +17323,23 @@
        "currency": "usdc",
        "description": "Pre-payment safety check for any x402 endpoint"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -13995,6 +17395,23 @@
        "currency": "usdc",
        "description": "Domain whois via RDAP: registrar, creation, expiry, status flags and namese..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -14049,6 +17466,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Extract links from markdown, offline: inline [text](url), images and refere..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -14129,6 +17563,23 @@
        "currency": "usdc",
        "description": "Translate text between ~100 language pairs via the MyMemory API, keyless: s..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -14197,6 +17648,23 @@
        "currency": "usdc",
        "description": "IP geolocation, keyless: country, region, city, lat/lon, timezone, currency..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -14252,6 +17720,23 @@
        "currency": "usdc",
        "description": "Dictionary definitions from English Wiktionary, keyless: part of speech, pl..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -14306,6 +17791,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Forward and reverse geocoding via OpenStreetMap Nominatim, keyless: place n..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -14386,6 +17888,23 @@
        "currency": "usdc",
        "description": "Family-safe dad jokes, keyless: one random joke, or search by term with up..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -14439,6 +17958,23 @@
        "currency": "usdc",
        "description": "Inspirational quotes, keyless: one random quote with author via ZenQuotes"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -14477,6 +18013,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "COVID-19 statistics, keyless via disease.sh: global totals (cases, deaths,..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -14530,6 +18083,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Currency conversion, keyless via Frankfurter (ECB reference rates): convert..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -14624,6 +18194,23 @@
        "currency": "usdc",
        "description": "Public holidays by country and year, keyless via Nager.Date: full calendar..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -14704,6 +18291,23 @@
        "currency": "usdc",
        "description": "HTTP response header inspection with a security grade, keyless: fetches any..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -14758,6 +18362,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Unit conversion, offline: length, mass, volume, speed, area and temperature"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -14865,6 +18486,23 @@
        "currency": "usdc",
        "description": "Link unfurl data for any URL, keyless: fetches the page and returns Open Gr..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -14919,6 +18557,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Plain-text extraction from any PDF URL, keyless and dependency-free: inflat..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -14987,6 +18642,23 @@
        "currency": "usdc",
        "description": "Detects the language of any text snippet, fully offline: trigram cosine sim..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -15041,6 +18713,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Parse any 5-field cron expression: human-readable description plus the next..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -15123,6 +18812,23 @@
        "currency": "usdc",
        "description": "Parse any User-Agent header, fully offline: browser + version, OS + version..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -15177,6 +18883,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Compare two texts line by line: classic LCS diff, fully offline"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -15257,6 +18980,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Convert a JSON array of objects to CSV or TSV, fully offline: proper quotin..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -15349,6 +19089,23 @@
        "currency": "usdc",
        "description": "Readability scoring, fully offline: Flesch Reading Ease, Flesch-Kincaid Gra..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -15403,6 +19160,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Extract clean plain text from HTML, fully offline: strips tags, scripts and..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -15459,6 +19233,23 @@
        "currency": "usdc",
        "description": "Convert text between naming notations in one call, fully offline: camelCase..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -15513,6 +19304,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Normalize phone numbers to E.164 offline: digits extraction, country detect..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -15581,6 +19389,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Parse CSV into JSON rows, fully offline: quoted fields, embedded commas/new..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -15661,6 +19486,23 @@
        "currency": "usdc",
        "description": "Validate and format IBANs, fully offline: MOD-97 checksum (ISO 13616), leng..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -15715,6 +19557,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Parse, convert and humanize ISO 8601 durations offline: PT1H30M to seconds,..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -15794,6 +19653,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Amortized loan payment calculator, offline: monthly P&I payment, total paid..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -15888,6 +19764,23 @@
        "currency": "usdc",
        "description": "Extract labeled amounts (subtotal, tax/VAT, total) from raw invoice or rece..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -15954,6 +19847,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Verify receipt line items against the receipt total, offline: parses item a..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -16022,6 +19932,23 @@
        "currency": "usdc",
        "description": "Extract tax lines (VAT/GST/sales tax) with amounts and labeled rates from r..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -16076,6 +20003,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Know what a prompt will cost BEFORE you spend on inference: estimates token..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -16184,6 +20128,23 @@
        "currency": "usdc",
        "description": "429-proof pacing plan for agent call loops: turn a call budget + rate limit..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -16277,6 +20238,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Circuit-breaker decision for agent call loops: read a sliding window of cal..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -16385,6 +20363,23 @@
        "currency": "usdc",
        "description": "Queue-depth forecast for agent pipelines: read arrival rate vs service rate..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -16479,6 +20474,23 @@
        "currency": "usdc",
        "description": "Deadline feasibility check for agent tasks: given a deadline, work remainin..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -16572,6 +20584,23 @@
        "currency": "usdc",
        "description": "Batch planner for agent workloads: split a total item count into batches un..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -16652,6 +20681,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Cooldown with jitter for agent retry loops: base wait + jitter strategy (fu..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -16760,6 +20806,23 @@
        "currency": "usdc",
        "description": "Optimal polling cadence for agent jobs waiting on long tasks: expected job..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -16854,6 +20917,23 @@
        "currency": "usdc",
        "description": "Timeout advisor for agent API calls: given typical and slow-call durations,..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -16946,6 +21026,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Retry budget for agent jobs: given call cost, success rate and total budget..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -17040,6 +21137,23 @@
        "currency": "usdc",
        "description": "Idempotency-key advisor for paid agent calls: builds the key format that st..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -17132,6 +21246,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Token and cost estimator for paid LLM calls: converts your prompt length in..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -17226,6 +21357,23 @@
        "currency": "usdc",
        "description": "Context-window fit check for paid LLM calls: tells you if your prompt plus..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -17305,6 +21453,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Pricing-plan compare for agent spend: pay-per-call vs batch vs monthly plan..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -17423,6 +21588,23 @@
        "currency": "usdc",
        "description": "Price a dead webhook before it happens: expected lost events per day, reven..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     },
     "responses": {
@@ -17516,6 +21698,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Price an SLA before you sign it: allowed downtime per month, credits owed a..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -17660,6 +21859,23 @@
        "currency": "usdc",
        "description": "Check an agent API budget before the wallet runs dry mid-task: calls it aff..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -17729,6 +21945,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Price an API latency SLA miss before it happens: how far p99 overshoots the..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -17813,6 +22046,23 @@
        "currency": "usdc",
        "description": "Price the hire before you make it: what a repetitive task costs in human mi..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -17896,6 +22146,23 @@
        "currency": "usdc",
        "description": "Price the free tier before you launch it: free credits times price per call..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -17978,6 +22245,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Score an offer with the Hormozi value equation: dream outcome times perceiv..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -18101,6 +22385,23 @@
        "currency": "usdc",
        "description": "Run your leads through the Brunson value ladder: free magnet, tripwire, cor..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -18184,6 +22485,23 @@
        "currency": "usdc",
        "description": "Payback months on customer acquisition cost, average customer lifetime, LTV..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -18253,6 +22571,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Should your annual plan exist, and at what discount? One annual customer ve..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -18350,6 +22685,23 @@
        "currency": "usdc",
        "description": "Should you offer a money-back guarantee? Profit with and without the guaran..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -18445,6 +22797,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "What a high-priced anchor option is worth next to your main offer: expected..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -18542,6 +22911,23 @@
        "currency": "usdc",
        "description": "What a referral program is really worth: k-factor from invites and accept r..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -18638,6 +23024,23 @@
        "currency": "usdc",
        "description": "What your free trial actually earns and costs: trial signups to paid custom..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -18720,6 +23123,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "The most you can pay for traffic without losing money: max CPA per customer..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -18804,6 +23224,23 @@
        "currency": "usdc",
        "description": "The one number that decides whether your business model works: customer lif..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -18887,6 +23324,23 @@
        "currency": "usdc",
        "description": "Does your customer base grow itself? Net revenue retention is churn minus upgrad"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -18956,6 +23410,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "What your MRR business is actually worth to a buyer: monthly profit, the mu..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -19040,6 +23511,23 @@
        "currency": "usdc",
        "description": "How many months your company lives: net burn from cash, MRR and expenses, m..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -19123,6 +23611,23 @@
        "currency": "usdc",
        "description": "How many sales you must make just to keep the lights on: contribution margi..."
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -19192,6 +23697,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Cash efficiency of growth: burn multiple = net cash burned divided by net n..."
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -19276,6 +23798,23 @@
        "currency": "usdc",
        "description": "Price elasticity of demand from a real A/B or price change: arc elasticity = uni"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -19345,6 +23884,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Net promoter score from raw survey counts: promoters minus detractors as a perce"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -19428,6 +23984,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Gross vs net revenue churn from real MRR numbers: gross churn rate, net revenue "
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -19564,6 +24137,23 @@
        "currency": "usdc",
        "description": "Unit economics of one AI agent task: token cost at per-million prices, API call "
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -19646,6 +24236,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Margin economics of a paid API endpoint: gross profit per call, margin percent, "
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -19742,6 +24349,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "What settlement fees take from your x402 revenue: fee share of each settlement, "
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -19891,6 +24515,23 @@
        "currency": "usdc",
        "description": "LLM routing economics: price your all-premium agent setup against a routed setup"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -20026,6 +24667,23 @@
        "currency": "usdc",
        "description": "Prompt cache economics: price your agent calls without caching against the cache"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -20135,6 +24793,23 @@
        "currency": "usdc",
        "description": "True cost of a tool call inside an agent loop: the sticker price plus the contex"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -20230,6 +24905,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Static registry tax on agent calls: every tool schema in the registry rides in t"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -20353,6 +25045,23 @@
        "currency": "usdc",
        "description": "Retry waste in agent loops: every failed tool call that gets retried burns a ful"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -20448,6 +25157,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Parallel agent fanout tax: when an agent spawns N subagents, each carries the sa"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -20556,6 +25282,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Session history tax: in a long agent session every turn re-reads all prior turns"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -20679,6 +25422,23 @@
        "currency": "usdc",
        "description": "Coordination tax: when several agents work without shared memory, some do the sa"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -20774,6 +25534,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Replanning tax: an agent that rewrites its full plan again and again pays a full"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -20884,6 +25661,23 @@
        "currency": "usdc",
        "description": "Runaway loop tax: an agent without a per-task call cap keeps issuing calls after"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -20992,6 +25786,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Empty-run tax: a scheduled agent pays its full context load on every run even wh"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -21102,6 +25913,23 @@
        "currency": "usdc",
        "description": "Handoff tax: passing a task to another agent re-reads the brief and all work don"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -21211,6 +26039,23 @@
        "currency": "usdc",
        "description": "Crash tax: a session without checkpoints that dies at 60 percent done pays for 6"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -21306,6 +26151,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Memory bloat tax: an agent whose persistent memory grows every session re-reads "
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -21403,6 +26265,23 @@
        "currency": "usdc",
        "description": "Tool list tax: an agent that loads 50 tool definitions into every request pays f"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -21486,6 +26365,23 @@
        "currency": "usdc",
        "description": "Eval battery tax: running the full eval suite on every commit bills 30k tokens x"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -21568,6 +26464,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Verbosity tax: output tokens bill 3 to 4 times the input price, and an agent who"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -21665,6 +26578,23 @@
        "currency": "usdc",
        "description": "Agent overlap tax: three agents on one task each re-read the same 5k-token brief"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -21747,6 +26677,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "History re-read tax: re-reading 8k tokens of chat history on every one of 3000 t"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -21844,6 +26791,23 @@
        "currency": "usdc",
        "description": "Model escalation tax: routing all 5000 calls to the flagship at $15/1M when a mi"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -21939,6 +26903,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Thinking token tax: reasoning tokens bill at output rate, so an agent on auto ef"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -22037,6 +27018,23 @@
        "currency": "usdc",
        "description": "Wait strategy cost: polling a 2 hour job every 5 minutes burns 24 full-context p"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -22125,6 +27123,23 @@
        "currency": "usdc",
        "description": "Sipiteno Cold Start Cost"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -22145,6 +27160,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Sipiteno x402 Secure Random"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     },
@@ -22331,6 +27363,23 @@
        "currency": "usdc",
        "description": "Sipiteno Vision Token Cost"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -22436,6 +27485,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Sipiteno Structured Output Tax"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -22544,6 +27610,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Sipiteno Model Fallback Cost"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -22670,6 +27753,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Sipiteno Token Latency Budget"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -22806,6 +27906,23 @@
        "currency": "usdc",
        "description": "Sipiteno Model Swap Tradeoff"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -22886,6 +28003,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Sipiteno Agent Position Check"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -22968,6 +28102,23 @@
        "currency": "usdc",
        "description": "Sipiteno Agent Budget Pacing"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23013,6 +28164,23 @@
        "currency": "usdc",
        "description": "Sipiteno Agent Trust Ladder"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23038,6 +28206,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Sipiteno Agent Market Share"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -23111,6 +28296,23 @@
        "currency": "usdc",
        "description": "Sipiteno Accountant Loop"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23137,6 +28339,23 @@
        "currency": "usdc",
        "description": "Sipiteno Agent Age Check"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23162,6 +28381,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Sipiteno Registry Noise Index"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -23229,6 +28465,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Sipiteno Delivery Proof"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -23305,6 +28558,23 @@
        "currency": "usdc",
        "description": "Sipiteno Dispute Pack"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23363,6 +28633,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "Sipiteno Split Net"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -23439,6 +28726,23 @@
        "currency": "usdc",
        "description": "Sipiteno Discovery Files"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23490,6 +28794,23 @@
        "currency": "usdc",
        "description": "Sipiteno Quote Timeout Check"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23533,6 +28854,23 @@
        "currency": "usdc",
        "description": "Sipiteno Price Band Fit"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23569,6 +28907,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "x402-description-quality"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -23616,6 +28971,23 @@
        "currency": "usdc",
        "description": "x402-rail-fit"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23661,6 +29033,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "x402-upto-fit"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -23719,6 +29108,23 @@
        "currency": "usdc",
        "description": "x402-clearing-fit"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23775,6 +29181,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "x402-batch-settle-fit"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
@@ -23833,6 +29256,23 @@
        "currency": "usdc",
        "description": "x402-escrow-session-fit"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23890,6 +29330,23 @@
        "currency": "usdc",
        "description": "x402-settle-schedule-fit"
       }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
+      }
      ]
     }
    }
@@ -23946,6 +29403,23 @@
        "amount": "2000",
        "currency": "usdc",
        "description": "x402-refund-buffer-fit"
+      }
+     ],
+     "price": {
+      "mode": "fixed",
+      "currency": "USD",
+      "amount": "0.002"
+     },
+     "protocols": [
+      {
+       "x402": {}
+      },
+      {
+       "mpp": {
+        "method": "x402",
+        "intent": "charge",
+        "currency": "USDC"
+       }
       }
      ]
     }
