@@ -23180,6 +23180,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-batch-settle-fit": {
+      "get": {
+        "summary": "x402-batch-settle-fit",
+        "description": "Batch-settlement scheme fit for x402 API sellers: buyer commits an escrow session, every call carries a signed cumulative voucher (signature math only, no chain lookups on the hot path), and you settle onchain in bulk - no operator holds funds, unlike clearing. Send price_per_call_usd and calls_per_day, get one verdict (batch_wins / upto_instead / direct_instead) with volume and settlement math. $0.002 on Base. Preview at /api/x402/x402-batch-settle-fit-preview.",
+        "parameters": [
+          {
+            "name": "avg_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your average price per call in USD, e.g. 0.004",
+            "example": "0.004"
+          },
+          {
+            "name": "calls_per_day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected paid calls per day, default 200",
+            "example": "800"
+          },
+          {
+            "name": "batch_settlements_per_day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "how often you plan to settle onchain per day, default 1",
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   }
 }
