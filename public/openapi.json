@@ -23006,6 +23006,38 @@
           }
         }
       }
+    },
+    "/api/x402/x402-price-band-fit": {
+      "get": {
+        "summary": "Sipiteno Price Band Fit",
+        "description": "Price band fit: which price band actually earns on the x402 Bazaar? 12 Dec 2026 snapshot of 66,843 listings: the micro band (<= $0.005) averaged $0.25 per listing over 30 days while the cheap band ($0.005-$0.05) averaged $3.91, and every band still got paid, so higher prices did not cost traffic. Compares revenue with the band average, verdicts raise_band / hold / premium_watch. Send current_price_usd=, calls_per_day=. $0.002 on Base. Preview at /api/x402/x402-price-band-fit-preview.",
+        "parameters": [
+          {
+            "name": "current_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "calls_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }

@@ -4242,6 +4242,58 @@
       }
     },
     {
+      "url": "https://sipiteno.com/api/x402/x402-price-band-fit",
+      "description": "Price band fit: which price band actually earns on the x402 Bazaar? 12 Dec 2026 snapshot of 66,843 listings: the micro band (<= $0.005) averaged $0.25 per listing over 30 days while the cheap band ($0.005-$0.05) averaged $3.91, and every band still got paid, so higher prices did not cost traffic. Compares revenue with the band average, verdicts raise_band / hold / premium_watch. Send current_price_usd=, calls_per_day=. $0.002 on Base. Preview at /api/x402/x402-price-band-fit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis",
+      "metadata": {
+        "exampleQuery": {
+          "current_price_usd": "0.002",
+          "calls_per_day": "50"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "current_price_usd": {
+              "type": "string"
+            },
+            "calls_per_day": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "current_price_usd",
+            "calls_per_day"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "verdict": {
+              "type": "string"
+            },
+            "band": {
+              "type": "string"
+            },
+            "revenue_month_usd": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "verdict",
+            "band"
+          ]
+        },
+        "exampleOutput": {
+          "verdict": "raise_band",
+          "band": "micro",
+          "revenue_month_usd": 3
+        }
+      }
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-webhook-health-check",
       "description": "Price a dead webhook before it happens: expected lost events per day, revenue at risk per month, and whether your retry budget covers it. Offline arithmetic. Send events_per_day=, value_per_event=, missed_pct=, retries=. $0.002 USDC on Base. Preview at /api/x402/x402-webhook-health-check-preview.",
       "methods": [
