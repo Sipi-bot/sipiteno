@@ -1956,3 +1956,9 @@ Agent budget pacing: split an agent's x402 budget across a plan window of cheap 
 Params: budget_usdc (total budget the agent may spend, USDC); days (plan window, days, whole number); cheap_calls_per_day (planned cheap calls per day, whole number); cheap_price_usd (price of a cheap call, USDC); heavy_calls_per_day (planned heavy calls per day, whole number); heavy_price_usd (price of a heavy call, USDC)
 Free preview: https://sipiteno.com/api/x402/x402-agent-budget-pacing-preview
 
+### x402-agent-trust-ladder
+GET https://sipiteno.com/api/x402/x402-agent-trust-ladder
+Agent trust ladder: where does an ERC-8004 agent sit before you pay it. Live check against the public Onchain Agent Intel index: reachable, x402 support, settled payments, MCP/OpenAPI tool counts. Verdicts: indexed_only / reachable_not_monetized / monetized. Send agent_id= and chain=base|ethereum. $0.002 on Base. Preview at the -preview URL.
+Params: agent_id (ERC-8004 agentId, whole number); chain (chain the agent is registered on: base or ethereum)
+Free preview: https://sipiteno.com/api/x402/x402-agent-trust-ladder-preview
+

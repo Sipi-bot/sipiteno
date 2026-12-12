@@ -22594,6 +22594,40 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-trust-ladder": {
+      "get": {
+        "summary": "Sipiteno Agent Trust Ladder",
+        "description": "Agent trust ladder: where does an ERC-8004 agent sit before you pay it. Live check against the public Onchain Agent Intel index: reachable, x402 support, settled payments, MCP/OpenAPI tool counts. Verdicts: indexed_only / reachable_not_monetized / monetized. Send agent_id= and chain=base|ethereum. $0.002 on Base. Preview at the -preview URL.",
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ERC-8004 agentId, whole number"
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "chain the agent is registered on: base or ethereum"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   }
 }
