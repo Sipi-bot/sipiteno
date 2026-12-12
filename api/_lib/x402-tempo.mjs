@@ -33,8 +33,10 @@ function railFor(env) {
       envKey: key + recipient,
       mppx: Mppx.create({
         secretKey: key,
+        // The store must ALSO be set on the method config: with NODE_ENV=production
+        // tempo.charge() fails closed when its own store is missing.
         store: Store.memory(), // per-isolate replay state; single-writer challenge flow
-        methods: [tempo.charge({})],
+        methods: [tempo.charge({ store: Store.memory() })],
       }),
       recipient,
     };
@@ -53,9 +55,12 @@ function amountDecimal(tool) {
 // Returns MPP WWW-Authenticate header value for this tool+request, or null when
 // the rail is off. Called on every 402 (probe + payment-required).
 export async function tempoChallengeFor(tool, req, env) {
-  const rail = railFor(env);
-  if (!rail) return null;
   try {
+    const rail = railFor(env);
+    if (!rail) {
+      if (String(env.TEMPO_DEBUG || "") === "on") return { value: null, debug: `rail-off TEMPO_RAIL=${JSON.stringify(String(env.TEMPO_RAIL || ""))} PAY_TO_len=${String(env.SIPI_X402_PAY_TO_WALLET || "").trim().length}` };
+      return null;
+    }
     const charge = rail.mppx.charge({
       amount: amountDecimal(tool),
       currency: String(env.TEMPO_CURRENCY || TEMPO_USDC_DEFAULT),
@@ -64,10 +69,20 @@ export async function tempoChallengeFor(tool, req, env) {
     const url = new URL(req.url && req.url.startsWith("http") ? req.url : "https://sipiteno.com" + String(req.url || tool.path));
     const probeReq = new Request(url, { method: req.method === "POST" ? "POST" : "GET", headers: {} });
     const result = await charge(probeReq);
-    if (result.status !== 402 || !result.challenge) return null;
+    if (String(env.TEMPO_DEBUG || "") === "on") console.error("tempoChallengeFor: rail=on status=", result.status, "challenge=", !!result.challenge, "wa=", result.challenge ? String(result.challenge.headers.get("www-authenticate") || "").slice(0, 80) : "none");
+    if (result.status !== 402 || !result.challenge) {
+      if (String(env.TEMPO_DEBUG || "") === "on") return { value: null, debug: `status=${result.status} challenge=${!!result.challenge}` };
+      return null;
+    }
     const wa = result.challenge.headers.get("www-authenticate");
-    return wa ? { value: wa, problem: await result.challenge.text() } : null;
-  } catch {
+    if (!wa) {
+      if (String(env.TEMPO_DEBUG || "") === "on") return { value: null, debug: "challenge-no-wa-header" };
+      return null;
+    }
+    return { value: wa, problem: await result.challenge.text() };
+  } catch (e) {
+    const msg = String((e && (e.stack || e.message)) || e).slice(0, 300);
+    if (String(env.TEMPO_DEBUG || "") === "on") { console.error("tempoChallengeFor:", msg); return { value: null, debug: `throw: ${msg}` }; }
     return null; // rail issues must never break the x402 path
   }
 }
@@ -76,13 +91,14 @@ export async function tempoChallengeFor(tool, req, env) {
 // Returns { ok:true, payer, receipt, log } on settled payment, { ok:false, error }
 // on an invalid credential, or null when no MPP credential is present.
 export async function verifyTempoPayment(tool, req, env) {
-  const rail = railFor(env);
-  if (!rail) return null;
-  const cred =
-    req.headers["payment-authorization"] ||
-    (/^Payment\s/i.test(String(req.headers["authorization"] || "")) ? req.headers.authorization : "");
-  if (!cred) return null;
+  let rail = null;
   try {
+    rail = railFor(env);
+    if (!rail) return null;
+    const cred =
+      req.headers["payment-authorization"] ||
+      (/^Payment\s/i.test(String(req.headers["authorization"] || "")) ? req.headers.authorization : "");
+    if (!cred) return null;
     const charge = rail.mppx.charge({
       amount: amountDecimal(tool),
       currency: String(env.TEMPO_CURRENCY || TEMPO_USDC_DEFAULT),
@@ -107,6 +123,7 @@ export async function verifyTempoPayment(tool, req, env) {
       log: { billed: "tempo-charge", network: `tempo:${TEMPO_CHAIN_ID}`, amount: amountDecimal(tool) },
     };
   } catch (e) {
+    if (String(env.TEMPO_DEBUG || "") === "on") console.error("verifyTempoPayment:", String((e && (e.stack || e.message)) || e).slice(0, 400));
     return { ok: false, error: "tempo_verify_error", detail: String(e && e.message || e).slice(0, 200) };
   }
 }
