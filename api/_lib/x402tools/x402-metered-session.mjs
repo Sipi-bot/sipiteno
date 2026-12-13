@@ -89,7 +89,7 @@ export const meteredSessionTool = {
     ms: { description: "mode=check: the ms.v1 (or any) session block JSON to grade" },
   },
   required: [],
-  exampleQuery: { mode: "make", service: "https://seller.example/api/agent-job", unit_name: "request", unit_price_usdc: 0.002, meter_granularity: "per_request", settle_threshold_usdc: 100, max_session_usdc: 10, expiry_hours: 24, close_terms: "settle_on_close", contact: "billing@seller.example" },
+  exampleQuery: { mode: "make", service: "https://sipiteno.com/api/x402/x402-manifest-diff", unit_name: "request", unit_price_usdc: 0.002, meter_granularity: "per_request", settle_threshold_usdc: 100, max_session_usdc: 10, expiry_hours: 24, close_terms: "settle_on_close", contact: "sales@sipiteno.com" },
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, ms: { type: "object" } },
