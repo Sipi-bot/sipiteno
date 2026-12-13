@@ -31209,6 +31209,62 @@
           }
         }
       }
+    },
+    "/api/x402/x402-asc-policy-bundle": {
+      "get": {
+        "summary": "x402-asc-policy-bundle",
+        "description": "x402-asc-policy-bundle: compose the four Agent Spend Control v0 objects (pp.v1, ds.v1, va.v1, da.v1) into ONE signed bundle an agent carries everywhere, or verify one: bundle sha256 recomputation, self_check, per-layer conformance grades and one overall verdict with a fix list. mode=make composes, mode=check verifies. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "make (default) or check",
+            "example": "make"
+          },
+          {
+            "name": "bundle",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=check: the asc.bundle.v1 bundle JSON",
+            "example": "%7B%22version%22%3A%22asc.bundle.v1%22%7D"
+          },
+          {
+            "name": "pp",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=make: pp.v1 payment policy object (JSON)",
+            "example": "%7B%22version%22%3A%22pp.v1%22%7D"
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "URL of a JSON file holding the ASC v0 object (fetched server-side)",
+            "example": "https%3A//sipiteno.com/.well-known/agent-spend-control.json"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

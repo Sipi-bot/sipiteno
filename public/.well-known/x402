@@ -11446,6 +11446,14 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-asc-policy-bundle",
+      "description": "x402-asc-policy-bundle: compose the four Agent Spend Control v0 objects (pp.v1, ds.v1, va.v1, da.v1) into ONE signed bundle an agent carries everywhere, or verify one: bundle sha256 recomputation, self_check, per-layer conformance grades and one overall verdict with a fix list. mode=make composes, mode=check verifies. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
