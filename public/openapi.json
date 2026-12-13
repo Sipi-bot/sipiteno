@@ -31311,6 +31311,32 @@
           }
         }
       }
+    },
+    "/api/x402/x402-cf-gateway-audit": {
+      "get": {
+        "summary": "x402-cf-gateway-audit",
+        "description": "x402-cf-gateway-audit: audit a x402 v2 payment-requirements payload against the open x402 v2 protocol and the conventions Cloudflare's Monetization Gateway documents. Checks x402Version=2, https resource URL, accepts entries (scheme exact/upto, CAIP-2 network, atomic-units amount, EVM payTo, maxTimeoutSeconds), and raises the variable-pricing settlement duty: origin must validate PAYMENT-CONTEXT and report PAYMENT-SETTLEMENT. Pass base64 PAYMENT-REQUIRED or raw JSON. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "payload",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "the base64 PAYMENT-REQUIRED header value or the decoded x402 v2 JSON object",
+            "example": "%7B%22x402Version%22%3A2%7D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

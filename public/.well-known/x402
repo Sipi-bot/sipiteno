@@ -11462,6 +11462,14 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cf-gateway-audit",
+      "description": "x402-cf-gateway-audit: audit a x402 v2 payment-requirements payload against the open x402 v2 protocol and the conventions Cloudflare's Monetization Gateway documents. Checks x402Version=2, https resource URL, accepts entries (scheme exact/upto, CAIP-2 network, atomic-units amount, EVM payTo, maxTimeoutSeconds), and raises the variable-pricing settlement duty: origin must validate PAYMENT-CONTEXT and report PAYMENT-SETTLEMENT. Pass base64 PAYMENT-REQUIRED or raw JSON. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
