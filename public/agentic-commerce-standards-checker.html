@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic commerce standards checker: AP2, UCP and Agent Spend Control validators (free previews)</title>
+<meta name="description" content="Free checkers for the three standards agents pay with: validate an AP2 Checkout Mandate (Google's Agent Payments Protocol), grade UCP readiness for Google AI Mode checkout, audit Agent Spend Control policies, decode x402 v2 payment challenges, and audit Cloudflare Monetization Gateway payloads. Free previews, paid validation from $0.002.">
+<meta name="keywords" content="AP2 mandate validation, agent payments protocol checker, UCP readiness checker, universal commerce protocol validation, agent spend control validator, x402 payment required decode, cloudflare monetization gateway audit, agentic commerce compliance">
+<link rel="canonical" href="https://sipiteno.com/agentic-commerce-standards-checker">
+<meta property="og:title" content="Agentic commerce standards checker: AP2, UCP, ASC validators">
+<meta property="og:description" content="Check whether an agent can actually buy from you under AP2, UCP, x402 v2 and Agent Spend Control - free previews, deterministic verdicts, named fix lists.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/agentic-commerce-standards-checker">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.6rem 0 .5rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+code{background:var(--card);padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1.5rem 0}
+.small{font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>Agentic commerce standards checker</h1>
+<p class="lead">Agents now buy through three open standards: <strong>AP2</strong> (Agent Payments Protocol, Google), <strong>UCP</strong> (Universal Commerce Protocol, Google&nbsp;+&nbsp;Shopify) and <strong>x402 v2</strong> (the HTTP payment protocol Cloudflare's Monetization Gateway settles with). Each one hands you a small JSON object to get right - a mandate, a checkout response, a payment-requirements payload, a spend policy. We validate all of them, deterministically, with a named fix list.</p>
+<p>Every checker below has a <strong>free preview</strong> you can open right now, no payment. The paid endpoints run the identical logic and cost $0.002 per call, settled in USDC on Base over x402.</p>
+
+<h2>1. AP2 Checkout Mandate validator</h2>
+<p>A shopping agent proves you authorized this purchase by handing you an AP2 Checkout Mandate - a verifiable credential with a <code>vct</code> type, a merchant-signed <code>checkout_jwt</code>, and a <code>checkout_hash</code> binding the mandate to exactly one checkout. Our validator recomputes that sha-256 binding and catches tampered or mismatched mandates, checks the base64url JWT shape, flags Ed25519 signatures (the spec requires a non-deterministic scheme such as ECDSA), validates expiry, and grades open-mandate constraints (<code>checkout.allowed_merchants</code>, <code>checkout.line_items</code>) and Checkout Receipts.</p>
+<p><a href="https://sipiteno.com/api/x402/x402-ap2-mandate-audit-preview?mode=mandate&amp;mandate=%7B%22vct%22%3A%22mandate.checkout%22%2C%22checkout_jwt%22%3A%22eyJhbGciOiJFUzI1NiJ9.eyJpc3MiOiJzaXBpdGVuby5jb20iLCJsaW5lX2l0ZW1zIjpbeyJpZCI6InNrdV8xIn1dfQ.c2ln%22%2C%22checkout_hash%22%3A%22wronghash%22%7D">Try the tampered-mandate example free</a> &middot; <a href="https://sipiteno.com/x402-ap2-mandate-audit">how it works</a> &middot; paid: <a href="https://sipiteno.com/api/x402/x402-ap2-mandate-audit">$0.002</a></p>
+
+<h2>2. UCP readiness grader</h2>
+<p>Google AI Mode and Gemini agents buy through the Universal Commerce Protocol. Before they can pay you, your <strong>discovery profile</strong> must declare protocol version, capabilities (reverse-domain names, date versions, spec URIs, a checkout capability) and services - and your <strong>checkout responses</strong> must carry every required field: line items, a valid status from the six-state enum, ISO 4217 currency, totals, the legally mandatory privacy/TOS links, payment handlers with spec and schema URIs, and <code>continue_url</code> whenever a checkout escalates to the buyer.</p>
+<p><a href="https://sipiteno.com/api/x402/x402-ucp-readiness-preview?mode=checkout&amp;checkout=%7B%22id%22%3A%22chk%22%2C%22status%22%3A%22bogus%22%7D">Try a broken checkout response free</a> &middot; paid: <a href="https://sipiteno.com/api/x402/x402-ucp-readiness">$0.002</a></p>
+
+<h2>3. Agent Spend Control validator and bundle builder</h2>
+<p>Agent Spend Control v0 is an open policy layer for how much an agent may spend, where, and at what autonomy: four versioned JSON objects - payment policy, delegation scope, vendor allowlist, delegation arc. The validator re-computes sha-256 checksums so tampered allowlists are caught and expired policies never pass. The bundle builder composes all four into one signed <code>asc.bundle.v1</code> a buyer or auditor can verify with a single call.</p>
+<p><a href="https://sipiteno.com/agent-spend-control">What ASC is</a> &middot; validator paid: <a href="https://sipiteno.com/api/x402/x402-asc-conformance">$0.002</a> &middot; bundle builder paid: <a href="https://sipiteno.com/api/x402/x402-asc-policy-bundle">$0.002</a></p>
+
+<h2>4. x402 v2 challenge decoder and Cloudflare Monetization Gateway audit</h2>
+<p>When an agent hits a paid resource it gets a <code>402 Payment Required</code> with a base64 <code>PAYMENT-REQUIRED</code> header. The decoder turns it into plain English: scheme, chain, token, payTo, amount. The Cloudflare Monetization Gateway audit checks the same payloads against what Cloudflare documents: <code>x402Version: 2</code>, https resource, CAIP-2 networks, atomic-unit amounts, EVM <code>payTo</code>, and the variable-pricing duty - your origin must validate the <code>PAYMENT-CONTEXT</code> JWT and report the actual charge in <code>PAYMENT-SETTLEMENT</code>.</p>
+<p>Decoder paid: <a href="https://sipiteno.com/api/x402/x402-pay-decode">$0.002</a> &middot; gateway audit paid: <a href="https://sipiteno.com/api/x402/x402-cf-gateway-audit">$0.002</a></p>
+
+<div class="cta">
+<h3 style="margin-top:0">Want the whole deployment checked?</h3>
+<p>The checkers grade one object at a time. If your mandate flow, checkout responses and spend policies need to be reviewed as a system - architecture, hash bindings, escalation paths, EU AI Act exposure - that is what the paid audit does.</p>
+<p><a href="https://sipi.bot/audit/"><strong>Agentic commerce readiness audit (fixed scope)</strong></a> - includes a free conformance grader for your own ASC objects.</p>
+</div>
+
+<h2>Why a checker instead of a library</h2>
+<p>Three reasons buyers give: (1) the standards move - UCP dated 2026-01-11, AP2 is at v0.2, Cloudflare's gateway is in closed beta; a hosted validator is re-checked against the spec on every change, a copy-pasted regex from a blog post is not. (2) The verdict is a contract: deterministic, checksummed, with a named fix list your engineers can action. (3) Agents themselves consume these endpoints - a buying agent can validate a mandate mid-transaction for $0.002 instead of shipping a broken checkout.</p>
+
+<h2>FAQ</h2>
+<h3>Is AP2 the same as UCP?</h3>
+<p>No. UCP is the commerce protocol (discovery, checkout, order); AP2 is Google's Agent Payments Protocol that secures payments with verifiable credentials (mandates). AP2 integrates with UCP as an extension, and our checkers handle both sides.</p>
+<h3>What does a validation cost?</h3>
+<p>Previews are free. Full validation is $0.002 per call, paid in USDC on Base over the x402 protocol - the same protocol the payloads describe.</p>
+<h3>Do you store the mandates we send?</h3>
+<p>Validation is deterministic logic over the object you send. Nothing is required from you beyond the JSON; no wallets, no credentials, no keys.</p>
+<h3>Which spec versions do you check?</h3>
+<p>AP2 v0.2 (ap2-protocol.org), UCP dated 2026-01-11 (ucp.dev), and the x402 v2 flow documented for Cloudflare Monetization Gateway. When a spec changes, the checkers change with it.</p>
+
+<p class="small">Related: <a href="https://sipiteno.com/agent-spend-control">Agent Spend Control v0</a> &middot; <a href="https://sipiteno.com/x402-catalog">full x402 catalog (363 tools)</a> &middot; <a href="https://sipi.bot/audit/">readiness audit</a></p>
+</main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Agentic commerce standards checker (Sipiteno)",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Web",
+      "offers": {"@type": "Offer", "price": "0.002", "priceCurrency": "USD", "description": "Per validation via x402 (USDC on Base); free previews available"},
+      "url": "https://sipiteno.com/agentic-commerce-standards-checker"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Is AP2 the same as UCP?", "acceptedAnswer": {"@type": "Answer", "text": "No. UCP is the commerce protocol (discovery, checkout, order); AP2 is Google's Agent Payments Protocol that secures payments with verifiable credentials called mandates. AP2 integrates with UCP as an extension."}},
+        {"@type": "Question", "name": "What does a validation cost?", "acceptedAnswer": {"@type": "Answer", "text": "Previews are free. Full validation is $0.002 per call, paid in USDC on Base over the x402 protocol."}},
+        {"@type": "Question", "name": "Which spec versions are checked?", "acceptedAnswer": {"@type": "Answer", "text": "AP2 v0.2 (ap2-protocol.org), UCP dated 2026-01-11 (ucp.dev), and the x402 v2 flow documented for Cloudflare Monetization Gateway."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
