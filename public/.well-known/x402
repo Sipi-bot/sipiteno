@@ -11246,6 +11246,14 @@
         "GET"
       ],
       "category": "distribution"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-bazaar-metadata",
+      "description": "x402-bazaar-metadata: decode your x402 v2 402 challenge and grade its Coinbase Bazaar discovery extension against the x402.org spec - info.input (how agents call you), info.output (what they get), schema, resource description, accepts completeness. Bazaar cards and catalog scanners depend on this metadata and give no detail when it is wrong. One call returns all signals, the verdict (bazaar_ready / bazaar_partial / bazaar_missing) and an exact fix list. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "discovery"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
