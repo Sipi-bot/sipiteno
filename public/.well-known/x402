@@ -11438,6 +11438,14 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-asc-conformance",
+      "description": "x402-asc-conformance: grade one Agent Spend Control v0 object (pp.v1, ds.v1, va.v1 or da.v1) against the published open spec at sipiteno.com/agent-spend-control. Known-version check, per-layer required fields, va.v1 sha256 checksum recomputation, self_check presence, named flags and a conforms/partial/non_conformant verdict with a fix list. mode=spec returns the full rubric. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
