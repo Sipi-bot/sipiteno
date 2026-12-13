@@ -72,6 +72,11 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <tr><td><a href="https://sipiteno.com/api/x402/x402-loyalty-points-liability"><span class="badge">loyalty-points-liability</span></a></td><td>Smile.io / loyalty point ledgers</td><td>How big is the points liability, and how much breakage funds it?</td><td>points_creep / healthy_breakage / dead_program</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-shipping-sla-cost"><span class="badge">shipping-sla-cost</span></a></td><td>AfterShip / ShipStation SLAs</td><td>What do late deliveries cost in credits and churned lifetime value?</td><td>fix_carrier / renegotiate_sla / within_tolerance</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-webinar-roi"><span class="badge">webinar-roi</span></a></td><td>Zoom / ON24 webinars</td><td>Does this webinar funnel return its budget, cost per lead included?</td><td>scale_webinar / tune_webinar / kill_webinar</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-chargeback-fight-roi"><span class="badge">chargeback-fight-roi</span></a></td><td>Chargeflow / Chargebacks911</td><td>Is fighting this chargeback batch worth the fees and hours?</td><td>fight_chargebacks / auto_refund / prevent_instead</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-dso-reduction-roi"><span class="badge">dso-reduction-roi</span></a></td><td>Upflow / credit teams</td><td>What is cutting DSO from 45 to 30 days actually worth in cash?</td><td>use_factoring / tune_dunning / cashflow_healthy</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-uptime-sla-credit"><span class="badge">uptime-sla-credit</span></a></td><td>Statuspage / SLA credits</td><td>What do we owe for the downtime, and what does churn risk cost on top?</td><td>sla_fine / pay_credits / sla_breach</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-reorder-point-cost"><span class="badge">reorder-point-cost</span></a></td><td>inFlow / Zoho Inventory</td><td>Where is the reorder point where carrying cost beats stockouts?</td><td>safety_too_thin / balanced / carrying_bloat</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-affiliate-payout-audit"><span class="badge">affiliate-payout-audit</span></a></td><td>PartnerStack / Refersion</td><td>How much commission are we overpaying on refunds and cookie overlap?</td><td>audit_now / sample_audit / clean_books</td></tr>
 </table>
 
 <h2>Family two: market integrity, per the Visa x Artemis methodology</h2>
@@ -148,8 +153,23 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 
 <h3 id="uc-webinar">20. Webinars: the funnel measured all the way to commission</h3>
 <p>Marketing wanted Zoom-webinar budget "for pipeline." The funnel math said: 500 registrants, 40% attend, 8% of attendees buy at $250 - <strong>16 customers, $4,000 revenue against $1,200 all-in cost, 233% ROI, verdict scale_webinar</strong>, with $2.40 per lead and $75 per customer quoted so the next host is judged against the bar, not the vibes. Registration counts are vanity; this verdict only fires on the full chain. Say to your agent: <em>"Run sipiteno webinar-roi on 500 registrants, 40% attendance, 8% conversion, $250 deal, $1,200 cost - do we book the next one?"</em></p>
+
+<h3 id="uc-chargeback">21. Chargebacks: fight the batch or eat the loss, with the win rate on the table</h3>
+<p>Eight chargebacks land at $220 each - $1,760 of "lost" money that a Chargeflow-style service promises to win back. The Auditor makes both sides pay: fighting expects <strong>$792 back at a 45% historical win rate, costs $200 in fees and $420 in staff hours, net $172 - verdict fight_chargebacks</strong>. The kicker is the alternative line: auto-refunding everything nets -$1,760, so the fight wins even at a thin margin - but if the win rate was 25%, the verdict flips to prevent_instead, because the root cause is eating the margin. Say to your agent: <em>"Run sipiteno chargeback-fight-roi on 8 chargebacks at $220, 45% win rate, $25 fee, 1.5 hours per case at $35 - do we fight or eat it?"</em></p>
+
+<h3 id="uc-dso">22. Cash gap: what 15 days of DSO are actually worth</h3>
+<p>Dana's invoices sit 45 days; the target is 30. On $120k of monthly invoiced revenue that is <strong>$60,000 released now, $58,200 annualized benefit against $140 of dunning labor - net $4,710 a month, verdict tune_dunning</strong>. The factor's pitch quoted a 1.5% monthly haircut ($1,800) - the math says fix dunning first, because at this margin the haircut is ten times the labor cost. The financing conversation only reopens if the DSO gap stays past 15 days after two dunning cycles. Say: <em>"Price sipiteno dso-reduction-roi on $120k monthly invoices, 45 to 30 days DSO, 1.5% factoring fee - do we need a factor or just dunning?"</em></p>
+
+<h3 id="uc-uptime">23. Downtime: the SLA bill and the churn bill it drags in</h3>
+<p>99.72% actual uptime against a 99.9% promise sounds like a rounding error - until the math runs: 120.96 minutes down, 77.76 over commitment, <strong>$280 in owed credits plus $10,000 of churn risk = $10,280 total exposure, verdict sla_breach</strong>. The credit line is the smallest number on the page; the action says pay it immediately and fund reliability before publishing a 99.95 promise on an uptime pattern that just missed 99.9. Say to your agent: <em>"Run the sipiteno uptime-sla-credit math on $50k monthly revenue, 99.9 commitment, 99.72 actual, 2x credits - what does this outage really cost us?"</em></p>
+
+<h3 id="uc-reorder">24. Stockouts: the safety stock your gut ordered is the wrong size</h3>
+<p>600 units a month, 21-day lead time - Dana's ops team argued over "about two weeks of buffer." The tool prices the argument instead: reorder point 560 units, safety 140, carrying cost $42 against <strong>$180 of expected stockout cost - verdict safety_too_thin, total $222 a month</strong>. The verdict carries its own stop rule: fatten safety days until carrying meets stockout cost, then re-run to confirm balance - not vibes, an equation with a crossing point. Say: <em>"Check sipiteno reorder-point-cost on 600 units a month, 21-day lead, 7-day safety, $12 margin per unit - is our buffer the right size?"</em></p>
+
+<h3 id="uc-affiliate">25. Affiliate payouts: audit the ledger before the money leaves</h3>
+<p>$27,000 of affiliate revenue at 20% commission pays $5,400 gross - and the platform is happy to send every dollar. The audit line says <strong>$378 is reclaimable on refunds ($270) and cookie overlap ($108), costs $70 to pull, net $308 - verdict audit_now</strong>, with one instruction that makes the tool money: hold the payout run. The Hormozi frame holds - the refund rate was already on the dashboard; nobody had multiplied it by the commission line. Say to your agent: <em>"Run sipiteno affiliate-payout-audit on $27k sales at 20% commission, 5% refunds, 2% cookie overlap - do we pause payouts and reclaim?"</em></p>
 <div class="card">
-<strong>The offer behind all twenty:</strong> free preview first (same math, zero charge), $0.002 per paid call, no keys, no account, all three payment rails (x402 on Base, MPP on Tempo, XRPL) in one 402 challenge. The math is deterministic and regression-tested - the same inputs return the same verdict forever, so your agent can build on it like a library, not a vendor.
+<strong>The offer behind all twenty-five:</strong> free preview first (same math, zero charge), $0.002 per paid call, no keys, no account, all three payment rails (x402 on Base, MPP on Tempo, XRPL) in one 402 challenge. The math is deterministic and regression-tested - the same inputs return the same verdict forever, so your agent can build on it like a library, not a vendor.
 </div>
 
 <h2>Why math-only, and why the agent pays per call</h2>
@@ -162,7 +182,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <strong>Try any of them free:</strong> every route has a <code>-preview</code> twin that runs the same math uncharged. Paid routes speak x402 v2 on Base ($0.002 per call, settled from the client wallet signature), MPP on Tempo, and the XRPL rail in the same 402 challenge - pay in USDC, Tempo or XRP drops, no account anywhere.
 </div>
 
-<footer>Sipiteno · 414 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
+<footer>Sipiteno · 419 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
 </main>
 </body>
 </html>
