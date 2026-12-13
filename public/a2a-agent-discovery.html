@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2A agent discovery: publish your Agent Card so clients can find your agent (2026 guide)</title>
+<meta name="description" content="How Agent2Agent (A2A) clients discover your agent: the /.well-known/agent-card.json contract, the required fields (name, description, version, supportedInterfaces, capabilities, skills), how signed cards work (JWS, RFC 8785 canonicalization), and a free validator that grades your live card.">
+<meta name="keywords" content="a2a agent discovery, publish agent card, agent card json, well-known agent-card.json, agent2agent protocol, a2a agent card validation, how clients find my ai agent">
+<link rel="canonical" href="https://sipiteno.com/a2a-agent-discovery">
+<meta property="og:title" content="A2A agent discovery: get your Agent Card published and valid">
+<meta property="og:description" content="The Agent2Agent discovery contract, field by field - and a free validator that fetches your live /.well-known/agent-card.json and grades it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/a2a-agent-discovery">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.6rem 0 .5rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+code{background:var(--card);padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1.5rem 0}
+.small{font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>A2A agent discovery: publish your Agent Card</h1>
+<p class="lead">The Agent2Agent protocol (A2A, now under the Linux Foundation, started by Google) has one rule that decides whether anyone can use your agent: A2A servers <strong>MUST</strong> publish an Agent Card. Clients fetch it from <code>https://yourdomain/.well-known/agent-card.json</code> and use it to decide if your agent fits their task, which protocol you speak, and how to talk to you. No card, no discovery. This page walks through the contract and gives you a validator that checks the card your server actually serves.</p>
+
+<h2>The three discovery mechanisms</h2>
+<table>
+<tr><th>Mechanism</th><th>How it works</th></tr>
+<tr><td>Well-known URI</td><td>clients GET <code>https://{domain}/.well-known/agent-card.json</code> - the default path every client tries first</td></tr>
+<tr><td>Registries / catalogs</td><td>curated directories query your card and list it for their users</td></tr>
+<tr><td>Direct configuration</td><td>the client was handed your card URL out of band</td></tr>
+</table>
+
+<h2>Required fields in the card</h2>
+<table>
+<tr><th>Field</th><th>What the spec demands</th></tr>
+<tr><td><code>name</code>, <code>description</code>, <code>version</code></td><td>identity strings, all required</td></tr>
+<tr><td><code>supportedInterfaces</code></td><td>array of {url (https), protocolBinding, protocolVersion}; the first entry is your preferred interface; standard bindings: JSONRPC, GRPC, HTTP+JSON (custom bindings allowed but standard clients may skip them)</td></tr>
+<tr><td><code>capabilities</code></td><td>streaming, pushNotifications, extensions</td></tr>
+<tr><td><code>defaultInputModes</code>, <code>defaultOutputModes</code></td><td>non-empty arrays of media types (e.g. <code>text/plain</code>)</td></tr>
+<tr><td><code>skills</code></td><td>each: id, name, description, tags - this is what clients match tasks against</td></tr>
+<tr><td><code>securitySchemes</code></td><td>optional: API key, HTTP auth, OAuth2, OpenID Connect, mutual TLS declarations</td></tr>
+<tr><td><code>signatures</code></td><td>optional JWS signatures so clients can verify the card is authentic: <code>protected</code> header (alg, typ JOSE, kid), <code>signature</code>; the signed content is the RFC 8785 canonical JSON with the signatures field removed</td></tr>
+</table>
+<p>Two mistakes we see most: an <code>http://</code> (not https) interface URL, and skills with empty <code>tags</code> - clients use tags to match tasks, so an untagged skill is invisible to matching.</p>
+
+<h2>Get your live card graded free</h2>
+<p>The validator fetches <code>/.well-known/agent-card.json</code> from your domain the way a real client does, grades every field above, and returns a named fix list. You can also paste a card JSON directly.</p>
+<p><a href="https://sipiteno.com/api/x402/x402-a2a-agent-card-audit-preview?mode=discover&amp;domain=example.com"><strong>Check a domain free</strong></a> (example domain) &middot; paid: <a href="https://sipiteno.com/api/x402/x402-a2a-agent-card-audit">$0.002</a> &middot; grades cards only: <a href="https://sipiteno.com/api/x402/x402-a2a-agent-card-audit-preview">free preview</a></p>
+
+<div class="cta">
+<h3 style="margin-top:0">Discovery is step one. Getting paid is step two.</h3>
+<p>Once clients can find your agent, they need to pay it: x402 v2 for HTTP, AP2 mandates for delegated payments, ACP checkout if a ChatGPT-style surface sells on your behalf. The <a href="https://sipiteno.com/agentic-commerce-standards-checker">agentic commerce standards checker</a> grades all of them, and the <a href="https://sipi.bot/audit/"><strong>readiness audit</strong></a> reviews the whole flow as a system.</p>
+</div>
+
+<h2>FAQ</h2>
+<h3>Where exactly must the card live?</h3>
+<p><code>https://{domain}/.well-known/agent-card.json</code>, served as JSON (the spec registers the <code>application/a2a+json</code> media type). Clients also honor caching guidance, so a broken or stale card keeps costing you until you fix it.</p>
+<h3>Do I have to sign the card?</h3>
+<p>No, signatures are optional - but an unsigned card cannot prove it was not tampered with. If you sign, canonicalize with RFC 8785, exclude the signatures field from the signed content, and put alg, kid (and typ JOSE) in the protected header.</p>
+<h3>Which protocol binding should I list first?</h3>
+<p>Whichever you support best: the first <code>supportedInterfaces</code> entry is the preferred interface and clients MUST prefer it. JSONRPC is the most common starting point; add GRPC or HTTP+JSON entries if you serve them.</p>
+
+<p class="small">Related: <a href="https://sipiteno.com/agentic-commerce-standards-checker">all standards, one checker page</a> &middot; <a href="https://sipiteno.com/instant-checkout-seller-requirements">Instant Checkout seller requirements</a> &middot; <a href="https://sipiteno.com/agent-spend-control">Agent Spend Control v0</a> &middot; <a href="https://sipi.bot/audit/">readiness audit</a></p>
+</main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "A2A agent discovery: publish your Agent Card so clients can find your agent",
+      "about": "Agent2Agent (A2A) protocol Agent Card discovery contract and validation",
+      "url": "https://sipiteno.com/a2a-agent-discovery"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Where exactly must the Agent Card live?", "acceptedAnswer": {"@type": "Answer", "text": "https://{domain}/.well-known/agent-card.json, served as JSON (the spec registers application/a2a+json). Clients honor the spec's caching guidance."}},
+        {"@type": "Question", "name": "Do I have to sign the card?", "acceptedAnswer": {"@type": "Answer", "text": "No, signatures are optional. If you sign: canonicalize with RFC 8785, exclude the signatures field from signed content, and put alg, kid and typ JOSE in the protected header."}},
+        {"@type": "Question", "name": "Which protocol binding should I list first?", "acceptedAnswer": {"@type": "Answer", "text": "The first supportedInterfaces entry is the preferred interface and clients MUST prefer it. JSONRPC is the most common starting point."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
