@@ -33633,6 +33633,356 @@
           }
         }
       }
+    },
+    "/api/x402/x402-reconciliation-cost": {
+      "get": {
+        "summary": "Reconciliation-Cost",
+        "description": "Before selling reconciliation automation, x402-reconciliation-cost prices the manual bank-rec grind - transactions x minutes per match x accountant rate - against the residual after an auto-matching agent, setup amortized 12 months. QuickBooks/Xero analog. Returns manual_cost, net_saving, reconcile_by_agent / partial_automation / stay_manual. Pure math. $0.002 on Base. Params: transactions_per_month=, minutes_per_match_manual=, accountant_hourly_usd=, match_rate_pct=, agent_setup_hours=.",
+        "parameters": [
+          {
+            "name": "transactions_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "transactions reconciled per month, required, integer >= 1",
+            "example": "1200"
+          },
+          {
+            "name": "minutes_per_match_manual",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes a human spends per manual match, required, number > 0",
+            "example": "2"
+          },
+          {
+            "name": "accountant_hourly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "accountant hourly rate in USD, required, > 0",
+            "example": "45"
+          },
+          {
+            "name": "match_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of transactions the agent auto-matches, 0-100, default 80",
+            "example": "85"
+          },
+          {
+            "name": "agent_setup_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-off agent setup hours, amortized over 12 months, default 4",
+            "example": "4"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-contractor-vs-hire": {
+      "get": {
+        "summary": "Contractor-vs-Hire-Math",
+        "description": "Deel/Rippling math in one call: x402-contractor-vs-hire prices contractor hours against a fully-loaded salary (benefits overhead, paid idle hours at a util share of 160h) and returns the breakeven hour count. Use before scaling a bench or a first hire. Returns contractor_cost, employee_cost, breakeven_hours, verdict stay_contractor / revisit_quarterly / hire_employee. Pure math, no network. $0.002 on Base. Params: monthly_hours=, contractor_hourly_usd=, employee_monthly_salary_usd= required.",
+        "parameters": [
+          {
+            "name": "monthly_hours",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "contractor hours billed per month, required, number > 0",
+            "example": "100"
+          },
+          {
+            "name": "contractor_hourly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "contractor rate in USD per hour, required, number > 0",
+            "example": "55"
+          },
+          {
+            "name": "employee_monthly_salary_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "employee base salary per month in USD, required, number > 0",
+            "example": "6000"
+          },
+          {
+            "name": "benefits_overhead_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "benefits + payroll overhead on salary in percent, default 30",
+            "example": "30"
+          },
+          {
+            "name": "util_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "productive share of the employee's paid 160h/month, default 80",
+            "example": "80"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-email-blast-roi": {
+      "get": {
+        "summary": "Email-Blast-ROI",
+        "description": "Before an agent pays for a campaign blast, x402-email-blast-roi prices the Mailchimp/Klaviyo-style economics: opens, clicks, revenue per click and send cost in one call. Use when deciding if a segment is worth mailing. Returns profit_usd, roi_pct, cpc_effective_usd, scale_sends / tune_list / kill_segment. Pure math, no network. $0.002 on Base. Params: list_size= (required), open_rate_pct= (required), click_rate_pct_of_opens= (required), revenue_per_click_usd= (required), send_cost_usd=.",
+        "parameters": [
+          {
+            "name": "list_size",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "emails in the blast list, required, integer >= 1",
+            "example": "5000"
+          },
+          {
+            "name": "open_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected open rate in percent, required, 0-100",
+            "example": "22"
+          },
+          {
+            "name": "click_rate_pct_of_opens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "click rate as percent of opens, required, 0-100",
+            "example": "8"
+          },
+          {
+            "name": "revenue_per_click_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "revenue per click in USD, required, >= 0",
+            "example": "12"
+          },
+          {
+            "name": "send_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost of the send in USD, default 15",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-spend-guard-roi": {
+      "get": {
+        "summary": "Spend-Guard-ROI",
+        "description": "Ramp/Brex analog: x402-spend-guard-roi prices what spend-policy automation saves - policy-breach review labor, freed finance hours and the ~1.5% of card spend leakage eats - against monthly card volume. Use before buying spend controls. Returns breaches, total_monthly_saving_usd, roi_pct, deploy_guard / pilot_guard / not_worth_it. Pure math, no network. $0.002 on Base. Params: monthly_card_spend_usd=, tx_count= required.",
+        "parameters": [
+          {
+            "name": "monthly_card_spend_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly corporate card spend in USD, required, number > 0",
+            "example": "60000"
+          },
+          {
+            "name": "tx_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "card transactions per month, required, integer >= 1",
+            "example": "450"
+          },
+          {
+            "name": "overspend_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of spend that breaks policy, percent, default 6",
+            "example": "6"
+          },
+          {
+            "name": "policy_breach_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "review labor cost per policy breach in USD, default 40",
+            "example": "40"
+          },
+          {
+            "name": "finance_hours_saved_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of finance time policy automation frees, percent, default 35",
+            "example": "35"
+          },
+          {
+            "name": "finance_hours_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "finance hours spent on spend oversight per month, default 40",
+            "example": "40"
+          },
+          {
+            "name": "finance_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fully-loaded finance hourly cost in USD, default 45",
+            "example": "45"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-auth-cost-per-user": {
+      "get": {
+        "summary": "Auth-Cost-Per-User",
+        "description": "Before an agent team ships its own auth stack, x402-auth-cost-per-user prices the rented one Auth0/Okta style: per-MAU provider bill plus in-house build/maintain hours, compared per login. Returns provider_cost, cost_per_login, at_10k_mau, rent_auth / build_in_house / keep_renting. Pure math, no network. $0.002 on Base. Params: monthly_active_users= (required), auth_provider_price_per_mau_usd= (required), logins_per_mau_month=, build_maintain_hours_month=, engineer_hourly_usd=.",
+        "parameters": [
+          {
+            "name": "monthly_active_users",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly active users on the auth provider, required, integer >= 1",
+            "example": "8000"
+          },
+          {
+            "name": "auth_provider_price_per_mau_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "provider price per MAU in USD, required, >= 0",
+            "example": "0.035"
+          },
+          {
+            "name": "logins_per_mau_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "logins per MAU per month, default 12, integer >= 0",
+            "example": "12"
+          },
+          {
+            "name": "build_maintain_hours_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "engineer hours/month to build and maintain auth in house, default 8, number >= 0",
+            "example": "8"
+          },
+          {
+            "name": "engineer_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "engineer hourly cost in USD, default 70, number >= 0",
+            "example": "70"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

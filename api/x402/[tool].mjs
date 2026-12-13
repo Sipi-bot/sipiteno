@@ -342,6 +342,11 @@ import {cartRecoveryTool} from "../_lib/x402tools/x402-cart-abandonment-recovery
 import {docsDecayTool} from "../_lib/x402tools/x402-docs-decay-cost.mjs";
 import {oncallCostTool} from "../_lib/x402tools/x402-incident-oncall-cost.mjs";
 import {abtestCostTool} from "../_lib/x402tools/x402-abtest-runtime-cost.mjs";
+import {reconciliationCostTool} from "../_lib/x402tools/x402-reconciliation-cost.mjs";
+import {contractorVsHireTool} from "../_lib/x402tools/x402-contractor-vs-hire.mjs";
+import {emailBlastRoiTool} from "../_lib/x402tools/x402-email-blast-roi.mjs";
+import {spendGuardRoiTool} from "../_lib/x402tools/x402-spend-guard-roi.mjs";
+import {authCostTool} from "../_lib/x402tools/x402-auth-cost-per-user.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -746,6 +751,11 @@ export const TOOLS = {
   "x402-docs-decay-cost": docsDecayTool,
   "x402-incident-oncall-cost": oncallCostTool,
   "x402-abtest-runtime-cost": abtestCostTool,
+  "x402-reconciliation-cost": reconciliationCostTool,
+  "x402-contractor-vs-hire": contractorVsHireTool,
+  "x402-email-blast-roi": emailBlastRoiTool,
+  "x402-spend-guard-roi": spendGuardRoiTool,
+  "x402-auth-cost-per-user": authCostTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,

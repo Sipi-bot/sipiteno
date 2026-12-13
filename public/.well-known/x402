@@ -11758,6 +11758,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-reconciliation-cost",
+      "description": "Before selling reconciliation automation, x402-reconciliation-cost prices the manual bank-rec grind - transactions x minutes per match x accountant rate - against the residual after an auto-matching agent, setup amortized 12 months. QuickBooks/Xero analog. Returns manual_cost, net_saving, reconcile_by_agent / partial_automation / stay_manual. Pure math. $0.002 on Base. Params: transactions_per_month=, minutes_per_match_manual=, accountant_hourly_usd=, match_rate_pct=, agent_setup_hours=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-contractor-vs-hire",
+      "description": "Deel/Rippling math in one call: x402-contractor-vs-hire prices contractor hours against a fully-loaded salary (benefits overhead, paid idle hours at a util share of 160h) and returns the breakeven hour count. Use before scaling a bench or a first hire. Returns contractor_cost, employee_cost, breakeven_hours, verdict stay_contractor / revisit_quarterly / hire_employee. Pure math, no network. $0.002 on Base. Params: monthly_hours=, contractor_hourly_usd=, employee_monthly_salary_usd= required.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-email-blast-roi",
+      "description": "Before an agent pays for a campaign blast, x402-email-blast-roi prices the Mailchimp/Klaviyo-style economics: opens, clicks, revenue per click and send cost in one call. Use when deciding if a segment is worth mailing. Returns profit_usd, roi_pct, cpc_effective_usd, scale_sends / tune_list / kill_segment. Pure math, no network. $0.002 on Base. Params: list_size= (required), open_rate_pct= (required), click_rate_pct_of_opens= (required), revenue_per_click_usd= (required), send_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-spend-guard-roi",
+      "description": "Ramp/Brex analog: x402-spend-guard-roi prices what spend-policy automation saves - policy-breach review labor, freed finance hours and the ~1.5% of card spend leakage eats - against monthly card volume. Use before buying spend controls. Returns breaches, total_monthly_saving_usd, roi_pct, deploy_guard / pilot_guard / not_worth_it. Pure math, no network. $0.002 on Base. Params: monthly_card_spend_usd=, tx_count= required.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-auth-cost-per-user",
+      "description": "Before an agent team ships its own auth stack, x402-auth-cost-per-user prices the rented one Auth0/Okta style: per-MAU provider bill plus in-house build/maintain hours, compared per login. Returns provider_cost, cost_per_login, at_10k_mau, rent_auth / build_in_house / keep_renting. Pure math, no network. $0.002 on Base. Params: monthly_active_users= (required), auth_provider_price_per_mau_usd= (required), logins_per_mau_month=, build_maintain_hours_month=, engineer_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
