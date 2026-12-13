@@ -11870,6 +11870,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-email-deliverability-cost",
+      "description": "x402-email-deliverability-cost prices what landing in spam costs per month: spam emails times open rate times revenue per email, then net economics of list cleaning vs dedicated IP plus warmup service. Verdict fix_deliverability / cheap_fixes_first / accept_current. Pure math, no network. $0.002 on Base. Params: emails_per_month=, open_rate_pct=, spam_rate_pct= (all required), revenue_per_email_usd=, dedicated_ip_cost_usd=, warmup_service_cost_usd=, open_rate_lift_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-channel-payback-fit",
+      "description": "x402-channel-payback-fit stress-tests an acquisition channel before scaling it: CAC from monthly spend and customers won, margin-adjusted contribution from ARPU x gross margin, payback months including ramp, vs the churn window. Verdict scale_channel (payback <= 6) / tune_cac (<= 12) / kill_channel (> 12 or no margin). Pure math, no network. $0.002 on Base. Params: monthly_spend_usd= (required), customers_per_month= (required), arpu_usd=, gross_margin_pct=, churn_months_avg=, ramp_months=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-price-increase-fit",
+      "description": "x402-price-increase-fit stress-tests a price increase before shipping: pre vs post MRR after churn uplift, downgrade share and signup elasticity drag, net monthly delta, payback in months, grandfathering window as the safer path. Verdict raise_now / segment_raise / hold_price. Pure math, no network. $0.002 on Base. Params: customers= (required), current_price_usd= (required), increase_pct= (required), churn_uplift_pct=, downgrade_pct=, new_signup_elasticity_pct=, grandfathering_months=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-trial-length-fit",
+      "description": "x402-trial-length-fit audits free-trial length like a CFO: baseline 14-day trial net vs a 7-day shorten (hosting halves, conversion drops when activation_day_median exceeds the trial) vs a documented diminishing-returns extension curve. Verdict shorten_trial / keep_length / extend_trial. Pure math, no network. $0.002 on Base. Params: trial_signups_monthly= (required), hosting_cost_per_trial_usd= (required), trial_to_paid_pct_at_14d=, activation_day_median=, price_usd=, extend_days=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-onboarding-ttv-cost",
+      "description": "x402-onboarding-ttv-cost prices what slow time-to-value costs in pre-activation churn: signups churning before activation, monthly and annual revenue lost, revenue recovered by a TTV cut, payback months on the rebuild cost. Verdict fund_rebuild / fix_concierge / leave_flow. Pure math, no network. $0.002 on Base. Params: new_signups_monthly= (required), price_usd= (required), current_ttv_days=, churn_before_activation_pct=, engineer_days_usd=, ttv_reduction_days=, churn_after_reduction_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -18462,6 +18502,46 @@
       "name": "x402-review-response-roi",
       "description": "x402-review-response-roi prices a review-response program before staffing it: response minutes at your wage vs the conversion lift answered reviews add to site traffic, full coverage vs negative-only. Verdict respond_all / negative_only / not_worth_i",
       "endpoint": "https://sipiteno.com/api/x402/x402-review-response-roi",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-email-deliverability-cost",
+      "name": "x402-email-deliverability-cost",
+      "description": "x402-email-deliverability-cost prices what landing in spam costs per month: spam emails times open rate times revenue per email, then net economics of list cleaning vs dedicated IP plus warmup service. Verdict fix_deliverability / cheap_fixes_first /",
+      "endpoint": "https://sipiteno.com/api/x402/x402-email-deliverability-cost",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-channel-payback-fit",
+      "name": "x402-channel-payback-fit",
+      "description": "x402-channel-payback-fit stress-tests an acquisition channel before scaling it: CAC from monthly spend and customers won, margin-adjusted contribution from ARPU x gross margin, payback months including ramp, vs the churn window. Verdict scale_channel",
+      "endpoint": "https://sipiteno.com/api/x402/x402-channel-payback-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-price-increase-fit",
+      "name": "x402-price-increase-fit",
+      "description": "x402-price-increase-fit stress-tests a price increase before shipping: pre vs post MRR after churn uplift, downgrade share and signup elasticity drag, net monthly delta, payback in months, grandfathering window as the safer path. Verdict raise_now / ",
+      "endpoint": "https://sipiteno.com/api/x402/x402-price-increase-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-trial-length-fit",
+      "name": "x402-trial-length-fit",
+      "description": "x402-trial-length-fit audits free-trial length like a CFO: baseline 14-day trial net vs a 7-day shorten (hosting halves, conversion drops when activation_day_median exceeds the trial) vs a documented diminishing-returns extension curve. Verdict short",
+      "endpoint": "https://sipiteno.com/api/x402/x402-trial-length-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-onboarding-ttv-cost",
+      "name": "x402-onboarding-ttv-cost",
+      "description": "x402-onboarding-ttv-cost prices what slow time-to-value costs in pre-activation churn: signups churning before activation, monthly and annual revenue lost, revenue recovered by a TTV cut, payback months on the rebuild cost. Verdict fund_rebuild / fix",
+      "endpoint": "https://sipiteno.com/api/x402/x402-onboarding-ttv-cost",
       "method": "GET",
       "price_atomic": 2000
     }
