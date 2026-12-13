@@ -1,3 +1,4 @@
+import { guardedFetch, wrapFetch } from "../ssrf-guard.mjs";
 // x402-price-check: does the advertised price match the live challenge?
 // Reads a domain's /.well-known/x402 manifest, finds the entry for the target
 // endpoint, then fetches that endpoint's live 402 challenge (free) and
@@ -44,7 +45,7 @@ export const priceCheckTool = {
     return { ok: true, value: { endpoint: p.url.href } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
-    const _f = fetchImpl;
+    const _f = wrapFetch(fetchImpl);
     const url = new URL(v.endpoint);
     const manifestUrl = url.origin + "/.well-known/x402";
     let manifestPrice = null;

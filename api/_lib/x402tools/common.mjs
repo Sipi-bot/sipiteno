@@ -1,8 +1,19 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // Shared helpers for sipiteno x402 tools: JSON fetch with timeout, DNS-over-HTTPS resolver, domain validation.
 export const UA = "SipitenoBot/1.0 (+https://sipiteno.com)";
 
 export async function fetchJson(fetchImpl, url, { timeout = 10000, headers = {}, method = "GET", body } = {}) {
-  const r = await fetchImpl(url, { method, headers: { "User-Agent": UA, Accept: "application/json", ...headers }, body, signal: AbortSignal.timeout(timeout), redirect: "follow" });
+  let current = await assertPublicHttpUrl(url);
+  let r;
+  for (let hop = 0; ; hop++) {
+    r = await fetchImpl(current, { method, headers: { "User-Agent": UA, Accept: "application/json", ...headers }, body, signal: AbortSignal.timeout(timeout), redirect: "manual" });
+    if (r.status >= 300 && r.status < 400 && r.headers.get("location") && hop < 4) {
+      current = await assertPublicHttpUrl(new URL(r.headers.get("location"), current).toString());
+      try { r.body?.cancel(); } catch {}
+      continue;
+    }
+    break;
+  }
   const text = await r.text();
   let json = null;
   try { json = JSON.parse(text); } catch { /* not json */ }

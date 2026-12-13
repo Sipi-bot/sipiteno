@@ -1,3 +1,4 @@
+import { guardedFetch, wrapFetch } from "../ssrf-guard.mjs";
 // x402-sla-probe: latency-probe's bigger sibling. One paid call fires up to 5
 // free 402-challenge probes at the same endpoint and returns p50/p95 latency,
 // jitter, success rate, and an SLA verdict: stable / acceptable / flaky / down.
@@ -40,7 +41,7 @@ export const slaProbeTool = {
     return { ok: true, value: { endpoint: p.url.href, probes: Math.round(n) } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
-    const _f = fetchImpl;
+    const _f = wrapFetch(fetchImpl);
     const latencies = [];
     let challengePrice = null;
     let okProbes = 0;

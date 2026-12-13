@@ -15,6 +15,8 @@ const SECURITY_HEADERS = [
   ["permissions-policy", "permissions policy"],
 ];
 
+import { guardedFetch } from "../ssrf-guard.mjs";
+
 export const headerCheckTool = {
   slug: "x402-header-check",
   path: "/api/x402/x402-header-check",
@@ -40,7 +42,7 @@ export const headerCheckTool = {
   },
   async run(v) {
     try {
-      const res = await fetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow", signal: AbortSignal.timeout(20000) });
+      const res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
       const headers = {};
       res.headers.forEach((val, key) => { headers[key] = val; });
       const present = SECURITY_HEADERS.filter(([k]) => headers[k]).map(([, label]) => label);

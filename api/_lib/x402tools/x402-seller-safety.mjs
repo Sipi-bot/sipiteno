@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-seller-safety: one-call buyer-side verdict before an agent pays a new
 // x402 seller. The three individual checks (payTo swaps, delist risk, price
 // drift) each answer one slice of "is this seller safe"; agents integrating
@@ -53,7 +54,7 @@ export function gradeSafety(s) {
 }
 
 async function getJson(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
   if (!r.ok) throw new Error(`x402_list_http_${r.status}`);
   return r.json();
 }

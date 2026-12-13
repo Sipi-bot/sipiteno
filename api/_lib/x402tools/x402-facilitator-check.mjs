@@ -1,3 +1,4 @@
+import { guardedFetch, wrapFetch } from "../ssrf-guard.mjs";
 // x402-facilitator-check: health probe for x402 facilitators. Sellers route
 // verify/settle through a facilitator; if it is slow or down, paid calls fail
 // even when the API is fine. Given a facilitator base URL (or a known name),
@@ -46,7 +47,7 @@ export const facilitatorCheckTool = {
     return { ok: true, value: { facilitator: url } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
-    const _f = fetchImpl;
+    const _f = wrapFetch(fetchImpl);
     const out = { facilitator: v.facilitator, reachable: false, verify_status: null, latency_ms: null, structured_json: false, verdict: "" };
     const t0 = Date.now();
     try {

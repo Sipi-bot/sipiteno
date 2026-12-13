@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-payto-stability: buyer-side check before an agent pays a new x402
 // seller - is this seller's payTo address and pricing stable, or does the
 // on-chain record show drift? Data source: x402-list.com public API (CC BY
@@ -48,7 +49,7 @@ export function gradeStability(s) {
 }
 
 async function getJson(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
   if (!r.ok) throw new Error(`x402_list_http_${r.status}`);
   return r.json();
 }

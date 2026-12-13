@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-price-drift: did the seller you budgeted quietly change their price?
 // Buyers pin an assumed price per seller, then agents keep calling for weeks
 // while the seller edits prices - x402-list's public change log holds 3,662+
@@ -64,7 +65,7 @@ function pctOf(ev) {
 }
 
 async function getJson(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
   if (!r.ok) throw new Error(`x402_list_http_${r.status}`);
   return r.json();
 }

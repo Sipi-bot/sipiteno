@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-directory-coverage: seller-side audit - which keyless x402/agent
 // directories actually carry your API right now? Directories are the main
 // way agents discover paid APIs (every seller guide says so), but sellers
@@ -36,7 +37,7 @@ export function gradeCoverage(flags) {
 }
 
 async function getJson(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
   if (!r.ok) throw new Error(`http_${r.status}`);
   return r.json();
 }

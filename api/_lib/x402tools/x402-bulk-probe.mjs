@@ -1,3 +1,4 @@
+import { guardedFetch, wrapFetch } from "../ssrf-guard.mjs";
 // x402-bulk-probe: one paid call, N endpoint health checks. An agent or
 // marketplace evaluating multiple x402 tools today must send a separate
 // unpaid request to each and hand-parse every 402 challenge. Send up to 20
@@ -50,7 +51,7 @@ export const bulkProbeTool = {
     return { ok: true, value: { urls } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
-    const _f = fetchImpl;
+    const _f = wrapFetch(fetchImpl);
     const out = [];
     for (const url of v.urls) {
       const row = { url, status: "unreachable" };

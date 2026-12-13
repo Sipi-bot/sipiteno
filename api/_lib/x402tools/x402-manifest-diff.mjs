@@ -15,6 +15,8 @@ function priceOf(r) {
   return n != null && Number.isFinite(n) && n > 0 ? n / 1e6 : null;
 }
 
+import { guardedFetch, wrapFetch } from "../ssrf-guard.mjs";
+
 export const manifestDiffTool = {
   slug: "x402-manifest-diff",
   path: "/api/x402/x402-manifest-diff",
@@ -57,7 +59,7 @@ export const manifestDiffTool = {
     return { ok: true, value: out };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
-    const _f = fetchImpl;
+    const _f = wrapFetch(fetchImpl);
     const fetchManifest = async (t) => {
       const res = await _f(t.url, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
       if (!res.ok) throw new Error("HTTP " + res.status + " for " + t.domain);
