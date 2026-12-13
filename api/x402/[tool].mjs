@@ -314,6 +314,20 @@ import { priceBenchmarkTool } from "../_lib/x402tools/x402-price-benchmark.mjs";
 import { paymentPolicyTool } from "../_lib/x402tools/x402-payment-policy.mjs";
 import { delegationScopeTool } from "../_lib/x402tools/x402-agent-delegation-scope.mjs";
 import { refundSlaTool } from "../_lib/x402tools/x402-refund-sla.mjs";
+import {liabilityTermsTool} from "../_lib/x402tools/x402-liability-terms.mjs";
+import {disputeLogSpecTool} from "../_lib/x402tools/x402-dispute-log-spec.mjs";
+import {chargebackRiskTool} from "../_lib/x402tools/x402-chargeback-risk.mjs";
+import {sellerPayerStatsTool} from "../_lib/x402tools/x402-seller-payer-stats.mjs";
+import {jurisdictionCheckTool} from "../_lib/x402tools/x402-jurisdiction-check.mjs";
+import {insuranceFitTool} from "../_lib/x402tools/x402-insurance-fit.mjs";
+import {auditLogSpecTool} from "../_lib/x402tools/x402-audit-log-spec.mjs";
+import {reviewFeedTool} from "../_lib/x402tools/x402-review-feed.mjs";
+import {firstTxFlagTool} from "../_lib/x402tools/x402-first-tx-flag.mjs";
+import {paymentHoldTool} from "../_lib/x402tools/x402-payment-hold.mjs";
+import {conditionalSettlementTool} from "../_lib/x402tools/x402-conditional-settlement.mjs";
+import {sellerIdentityTool} from "../_lib/x402tools/x402-seller-identity.mjs";
+import {payerAttestationTool} from "../_lib/x402tools/x402-payer-attestation.mjs";
+import {proofOfAgencyTool} from "../_lib/x402tools/x402-proof-of-agency.mjs";
 import { protocolCoverageTool } from "../_lib/x402tools/x402-protocol-coverage.mjs";
 import { canIPayTool } from "../_lib/x402tools/x402-can-i-pay.mjs";
 import { agentFleetBudgetTool } from "../_lib/x402tools/x402-agent-fleet-budget.mjs";
@@ -659,6 +673,20 @@ export const TOOLS = {
   "x402-payment-policy": paymentPolicyTool,
   "x402-agent-delegation-scope": delegationScopeTool,
   "x402-refund-sla": refundSlaTool,
+  "x402-liability-terms": liabilityTermsTool,
+  "x402-dispute-log-spec": disputeLogSpecTool,
+  "x402-chargeback-risk": chargebackRiskTool,
+  "x402-seller-payer-stats": sellerPayerStatsTool,
+  "x402-jurisdiction-check": jurisdictionCheckTool,
+  "x402-insurance-fit": insuranceFitTool,
+  "x402-audit-log-spec": auditLogSpecTool,
+  "x402-review-feed": reviewFeedTool,
+  "x402-first-tx-flag": firstTxFlagTool,
+  "x402-payment-hold": paymentHoldTool,
+  "x402-conditional-settlement": conditionalSettlementTool,
+  "x402-seller-identity": sellerIdentityTool,
+  "x402-payer-attestation": payerAttestationTool,
+  "x402-proof-of-agency": proofOfAgencyTool,
   "x402-protocol-coverage": protocolCoverageTool,
   "x402-can-i-pay": canIPayTool,
   "x402-agent-trust-ladder": agentTrustLadderTool,
