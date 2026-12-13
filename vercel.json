@@ -3,6 +3,22 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/api/x402/list402/status/:id",
+      "destination": "/api/x402/list402/status/[id]?id=:id"
+    },
+    {
+      "source": "/api/erc8004/agent/:id",
+      "destination": "/api/erc8004/agent/[id]?id=:id"
+    },
+    {
+      "source": "/x402/list402/status/:id",
+      "destination": "/api/x402/list402/status/[id]?id=:id"
+    },
+    {
+      "source": "/erc8004/agent/:id",
+      "destination": "/api/erc8004/agent/[id]?id=:id"
+    },
+    {
       "source": "/.well-known/openapi.json",
       "destination": "/openapi.json"
     },
@@ -1194,6 +1210,12 @@
       "regions": [
         "fra1"
       ]
+    },
+    "api/erc8004/agent/[id].mjs": {
+      "maxDuration": 30
+    },
+    "api/x402/list402/status/[id].mjs": {
+      "maxDuration": 30
     }
   },
   "crons": [
