@@ -51,7 +51,7 @@ export const accountantLoopTool = {
   serviceName: "Sipiteno Accountant Loop",
   tags: ["agent-tools", "economics", "trust"],
   description:
-    "The Sipi Accountant Loop: give an agent a budget and it refuses to pay blindly. One $0.01 onchain settlement runs the closed loop on any ERC-8004 counterparty: live trust-ladder check (proven payer or not), budget pacing against your planned calls, itemized receipt, and a buy / do_not_buy / insufficient_budget decision. The spending pattern every spawned agent should follow before each purchase. $0.01 on Base. Preview at the -preview URL.",
+    "x402-agent-accountant-loop The Sipi Accountant Loop: give an agent a budget and it refuses to pay blindly. One $0.01 onchain settlement runs the closed loop on any ERC-8004 counterparty: live trust-ladder check (proven payer or not), budget pacing against your planned calls, itemized receipt, and a buy / do_not_buy / insufficient_budget decision. The spending pattern every spawned agent should follow before each purchase. $0.01 on Base. Preview at the -preview URL.",
   params: {
     agent_id: { type: "string", description: "ERC-8004 agent id of the counterparty" },
     chain: { type: "string", description: "chain, default base" },

@@ -131,7 +131,7 @@ export const cfGatewayAuditTool = {
     payload: { description: "the base64 PAYMENT-REQUIRED header value or the decoded JSON object" },
   },
   required: [],
-  exampleQuery: {},
+  exampleQuery: {"payload": "eyJ4NDAyVmVyc2lvbiI6MiwicmVzb3VyY2UiOnsidXJsIjoiaHR0cHM6Ly9hcGkuZXhhbXBsZS5jb20vcHJlbWl1bS1kYXRhIiwiZGVzY3JpcHRpb24iOiJQcmVtaXVtIGRhdGEiLCJtaW1lVHlwZSI6ImFwcGxpY2F0aW9uL2pzb24ifSwiYWNjZXB0cyI6W3sic2NoZW1lIjoiZXhhY3QiLCJuZXR3b3JrIjoiZWlwMTU1Ojg0NTMiLCJhc3NldCI6IjB4ODMzNTg5ZkNENmVEYjZFMDhmNGM3QzMyRDRmNzFiNTRiZEEwMjkxMyIsImFtb3VudCI6IjI1MDAwIiwicGF5VG8iOiIweGUzMGY5Y2Y4OGQ4QWE4OWI3MjY1Njg1MzE4YTdhYjA4NUQ4ZTRiODUiLCJtYXhUaW1lb3V0U2Vjb25kcyI6MzYwMCwiZXh0cmEiOnt9fV19"},
   outputSchema: {
     type: "object",
     properties: { verdict: { type: "string" }, score: { type: "object" } },

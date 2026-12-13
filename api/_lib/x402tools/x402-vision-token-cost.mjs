@@ -31,7 +31,7 @@ export const visionTokenCostTool = {
   serviceName: "Sipiteno Vision Token Cost",
   tags: ["apis", "economics", "ai-agents"],
   description:
-    "Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat-floor fine / downscale / switch to low / noise. Send images_per_day=, image_width=, image_height=, detail=, input_usd_per_mtok=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "x402-vision-token-cost Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat-floor fine / downscale / switch to low / noise. Send images_per_day=, image_width=, image_height=, detail=, input_usd_per_mtok=, days_per_month=. $0.002 on Base.",
   params: {
     images_per_day: { description: "images sent per day, whole number" },
     image_width: { description: "native image width in pixels" },

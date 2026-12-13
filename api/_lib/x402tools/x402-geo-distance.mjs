@@ -46,7 +46,7 @@ export const geoDistanceTool = {
     mode: { description: "distance (default) or dms (convert a and b to DMS)", example: "distance" },
   },
   required: ["points"],
-  exampleQuery: { points: "40.7128%2C-74.0060%7C34.0522%2C-118.2437" },
+  exampleQuery: {"points": "40.7128,-74.0060|34.0522,-118.2437"},
   outputSchema: {
     type: "object",
     properties: { distance_km: { type: "number" }, distance_mi: { type: "number" } },

@@ -98,7 +98,7 @@ export const deliveryProofTool = {
   serviceName: "Sipiteno Delivery Proof",
   tags: ["agent-tools", "trust", "receipts"],
   description:
-    "Settlement is not delivery: an on-chain x402 tx proves payment but not what the endpoint returned. Grade your evidence into one canonical dispute-ready receipt: payment reference, response hash, endpoint version, expiry. Verdicts settlement_only / delivery_linked / full_evidence with the exact missing fields. $0.005 on Base. Params: payment_tx= (required), response_sha256=, endpoint=, endpoint_version=, ttl_hours=.",
+    "x402-delivery-proof Settlement is not delivery: an on-chain x402 tx proves payment but not what the endpoint returned. Grade your evidence into one canonical dispute-ready receipt: payment reference, response hash, endpoint version, expiry. Verdicts settlement_only / delivery_linked / full_evidence with the exact missing fields. $0.005 on Base. Params: payment_tx= (required), response_sha256=, endpoint=, endpoint_version=, ttl_hours=.",
   params: {
     payment_tx: { description: "on-chain payment reference (tx hash), required" },
     response_sha256: { description: "sha256 hex of the response body, 64 hex chars" },

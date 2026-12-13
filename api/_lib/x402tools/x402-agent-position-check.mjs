@@ -17,7 +17,7 @@ export const agentPositionCheckTool = {
   serviceName: "Sipiteno Agent Position Check",
   tags: ["agent-tools", "economics", "ai-agents"],
   description:
-    "Agent position check: can this agent pay for its call plan? Free balance after pending commitments, total plan cost, top-up inflow over the window, max affordable calls, verdicts: pay / partial / skip. Send wallet_balance_usdc=, price_per_call=, planned_calls=, pending_commitments_usd=, daily_topup_usd=, days=. $0.002 on Base. Preview at the -preview URL.",
+    "x402-agent-position-check Agent position check: can this agent pay for its call plan? Free balance after pending commitments, total plan cost, top-up inflow over the window, max affordable calls, verdicts: pay / partial / skip. Send wallet_balance_usdc=, price_per_call=, planned_calls=, pending_commitments_usd=, daily_topup_usd=, days=. $0.002 on Base. Preview at the -preview URL.",
   params: {
     wallet_balance_usdc: { description: "agent wallet balance, USDC" },
     price_per_call: { description: "price per paid call, USDC" },

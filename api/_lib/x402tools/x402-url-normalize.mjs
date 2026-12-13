@@ -20,7 +20,7 @@ export const urlNormalizeTool = {
   serviceName: "Sipiteno x402 URL Normalize",
   tags: ["seo", "data"],
   description:
-    "Normalize a list of URLs so duplicates collapse, offline. Crawlers, sitemaps and analytics exports carry the same page as example.com/page, https://Example.com/page/ and example.com/page?utm_source=x. Send urls= (newline or comma separated, up to 5000) to get each URL normalized: lowercase scheme and host, default ports dropped, trailing slashes dropped, tracking params utm_*, gclid, fbclid, msclkid, ref stripped, empty queries and fragments removed, plus a canonical key and the deduplicated",
+    "x402-url-normalize Normalize a list of URLs so duplicates collapse, offline. Crawlers, sitemaps and analytics exports carry the same page as example.com/page, https://Example.com/page/ and example.com/page?utm_source=x.",
   params: {
     urls: { description: "URLs, newline or comma separated", example: "https://Example.com/Page/?utm_source=x, example.com/page" },
   },

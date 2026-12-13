@@ -103,7 +103,7 @@ export const splitNetTool = {
   serviceName: "Sipiteno Split Net",
   tags: ["agent-tools", "payments", "economics"],
   description:
-    "Multi-payee x402 splits landed (Solana, EIP-3009 upto, USDC on 8+ EVM chains). Before you wire one: what does each payee actually net after facilitator fee and gas, and is the split worth running? Verdicts split_ok / thin_margin / fees_eat_split. $0.005 on Base. Params: price_usdc= (required), payees= (required, comma list like fee:10,alice:35), protocol_fee_bps=, gas_fee_usdc=.",
+    "x402-split-net Multi-payee x402 splits landed (Solana, EIP-3009 upto, USDC on 8+ EVM chains). Before you wire one: what does each payee actually net after facilitator fee and gas, and is the split worth running? Verdicts split_ok / thin_margin / fees_eat_split. $0.005 on Base. Params: price_usdc= (required), payees= (required, comma list like fee:10,alice:35), protocol_fee_bps=, gas_fee_usdc=.",
   params: {
     price_usdc: { description: "gross price of the paid call in USDC" },
     payees: { description: "comma list of shares, e.g. fee:10,alice:35,bob:55 (max 8, must sum ~100)" },

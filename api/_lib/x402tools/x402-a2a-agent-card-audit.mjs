@@ -134,7 +134,7 @@ export const a2aAgentCardAuditTool = {
     domain: { description: "mode=discover: domain to fetch /.well-known/agent-card.json from" },
   },
   required: [],
-  exampleQuery: {},
+  exampleQuery: {"mode": "card", "card": "{\"name\":\"Example Agent\",\"description\":\"An example agent that echoes messages.\",\"supportedInterfaces\":[{\"url\":\"https://example.com/a2a/v1\",\"protocolBinding\":\"JSONRPC\",\"protocolVersion\":\"1.0\"}],\"version\":\"1.0.0\",\"capabilities\":{\"streaming\":false,\"pushNotifications\":false,\"extensions\":[]},\"defaultInputModes\":[\"text/plain\"],\"defaultOutputModes\":[\"text/plain\"],\"skills\":[{\"id\":\"echo\",\"name\":\"Echo\",\"description\":\"Echoes the input.\",\"tags\":[\"echo\"]}]}"},
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" } },

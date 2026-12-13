@@ -59,7 +59,7 @@ export const agentTrustLadderTool = {
   serviceName: "Sipiteno Agent Trust Ladder",
   tags: ["agent-tools", "economics", "ai-agents"],
   description:
-    "Agent trust ladder: where does an ERC-8004 agent sit before you pay it. Live check against the public Onchain Agent Intel index: reachable, x402 support, settled payments, MCP/OpenAPI tool counts. Verdicts: indexed_only / reachable_not_monetized / monetized. Send agent_id= and chain=base|ethereum. $0.002 on Base. Preview at the -preview URL.",
+    "x402-agent-trust-ladder Agent trust ladder: where does an ERC-8004 agent sit before you pay it. Live check against the public Onchain Agent Intel index: reachable, x402 support, settled payments, MCP/OpenAPI tool counts. Verdicts: indexed_only / reachable_not_monetized / monetized. Send agent_id= and chain=base|ethereum. $0.002 on Base. Preview at the -preview URL.",
   params: {
     agent_id: { description: "ERC-8004 agentId, whole number" },
     chain: { description: "chain the agent is registered on: base or ethereum" },

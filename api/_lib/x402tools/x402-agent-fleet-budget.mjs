@@ -19,7 +19,7 @@ export const agentFleetBudgetTool = {
   serviceName: "Sipiteno Agent Fleet Budget",
   tags: ["agent-tools", "economics", "ai-agents"],
   description:
-    "Agent fleet budget: N x402 agents sharing one wallet. Fleet daily and monthly burn from per-agent call counts, reserve-aware spendable budget, per-agent daily allowance, the day the wallet runs dry, savings from capping the heaviest agent at the fleet median. Verdicts: fleet_healthy / fleet_tight / fleet_overburn. Send fleet_budget_usd=, days=, price_usd=, call_counts= (comma list), reserve_pct=. $0.002 on Base. Preview at the -preview URL.",
+    "x402-agent-fleet-budget Agent fleet budget: N x402 agents sharing one wallet. Fleet daily and monthly burn from per-agent call counts, reserve-aware spendable budget, per-agent daily allowance, the day the wallet runs dry, savings from capping the heaviest agent at the fleet median. Verdicts: fleet_healthy / fleet_tight / fleet_overburn. Send fleet_budget_usd=, days=, price_usd=, call_counts= (comma list), reserve_pct=. $0.002 on Base. Preview at the -preview URL.",
   params: {
     fleet_budget_usd: { description: "total shared wallet budget for the window, USDC" },
     days: { description: "plan window, days, whole number" },

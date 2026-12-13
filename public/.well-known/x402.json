@@ -2164,7 +2164,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-cold-start-cost",
-      "description": "Cold start cost: an on-demand runner pays an init bill per cold invocation while a warm runner bills idle hours 24/7. 50 runs a day at $0.02 a run with $0.03 init is $75/mo cold versus $40.95 warm. Prices both months, savings, verdicts: init past half the bill so keep a warm runner, 20 to 50 so trim init, under 20 so serverless is fine. Send runs_per_day=, run_cost_usd=, init_cost_usd=, warm_idle_usd_per_hour=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-cold-start-cost Cold start cost: an on-demand runner pays an init bill per cold invocation while a warm runner bills idle hours 24/7. 50 runs a day at $0.02 a run with $0.03 init is $75/mo cold versus $40.95 warm. Prices both months, savings, verdicts: init past half the bill so keep a warm runner, 20 to 50 so trim init, under 20 so serverless is fine. Send runs_per_day=, run_cost_usd=, init_cost_usd=, warm_idle_usd_per_hour=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -2508,7 +2508,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-cron-next-run",
-      "description": "Given a cron expression and a start time, compute the next run times, offline. Scheduling agents, queue builders and ops scripts pass cron strings like */15 9-17 * * 1-5. Send cron= plus optional from= (ISO datetime, default now) and count= (default 5, max 50) to get each occurrence as ISO UTC with matched fields echoed. Standard 5-field syntax: minute, hour, day-of-month, month, day-of-week (0 or 7 is Sunday), with *, ranges, lists and steps. No network, deterministic. $0.002 USDC on Base. Free preview at /api/x402/x402-cron-next-run-preview.",
+      "description": "x402-cron-next-run Given a cron expression and a start time, compute the next run times, offline. Scheduling agents, queue builders and ops scripts pass cron strings like */15 9-17 * * 1-5. Send cron= plus optional from= (ISO datetime, default now) and count= (default 5, max 50) to get each occurrence as ISO UTC with matched fields echoed. Standard 5-field syntax: minute, hour, day-of-month, month, day-of-week (0 or 7 is Sunday), with *, ranges, lists and steps. No network, deterministic.",
       "methods": [
         "GET"
       ],
@@ -5704,7 +5704,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-model-fallback-cost",
-      "description": "Model fallback premium: what spilling rate-limited calls to a pricier fallback model really costs. Prices the monthly bill as keep-on-primary plus spill-to-fallback, the premium per call and its share of the bill; verdicts: fallback is the deal / noise / cheap insurance / cap the spill. Params: calls_per_day, input_tokens, output_tokens, primary and fallback USD per Mtok prices, spill_rate, days_per_month. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-model-fallback-cost Model fallback premium: what spilling rate-limited calls to a pricier fallback model really costs. Prices the monthly bill as keep-on-primary plus spill-to-fallback, the premium per call and its share of the bill; verdicts: fallback is the deal / noise / cheap insurance / cap the spill. Params: calls_per_day, input_tokens, output_tokens, primary and fallback USD per Mtok prices, spill_rate, days_per_month. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -5786,7 +5786,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-agent-trust-ladder",
-      "description": "Agent trust ladder: where does an ERC-8004 agent sit before you pay it. Live check against the public Onchain Agent Intel index: reachable, x402 support, settled payments, MCP/OpenAPI tool counts. Verdicts: indexed_only / reachable_not_monetized / monetized. Send agent_id= and chain=base|ethereum. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-agent-trust-ladder Agent trust ladder: where does an ERC-8004 agent sit before you pay it. Live check against the public Onchain Agent Intel index: reachable, x402 support, settled payments, MCP/OpenAPI tool counts. Verdicts: indexed_only / reachable_not_monetized / monetized. Send agent_id= and chain=base|ethereum. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -5931,7 +5931,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-agent-market-share",
-      "description": "Is the ERC-8004 agent economy worth selling into? One call pulls the free Onchain Agent Intel index: total agents indexed, the trust funnel (reachable / transact-ready / payment-verified / paying customers), paying-customers share, top-10 concentration of advertised MCP tools, and fresh registrations from the daily pulse. Verdicts: demand_is_thin_but_real / demand_extremely_thin / no_proven_demand_yet. $0.005 on Base. Preview at the -preview URL.",
+      "description": "x402-agent-market-share Is the ERC-8004 agent economy worth selling into? One call pulls the free Onchain Agent Intel index: total agents indexed, the trust funnel (reachable / transact-ready / payment-verified / paying customers), paying-customers share, top-10 concentration of advertised MCP tools, and fresh registrations from the daily pulse. Verdicts: demand_is_thin_but_real / demand_extremely_thin / no_proven_demand_yet. $0.005 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -5986,7 +5986,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-agent-accountant-loop",
-      "description": "The Sipi Accountant Loop: give an agent a budget and it refuses to pay blindly. One $0.01 onchain settlement runs the closed loop on any ERC-8004 counterparty: live trust-ladder check (proven payer or not), budget pacing against your planned calls, itemized receipt, and a buy / do_not_buy / insufficient_budget decision. The spending pattern every spawned agent should follow before each purchase. $0.01 on Base. Preview at the -preview URL.",
+      "description": "x402-agent-accountant-loop The Sipi Accountant Loop: give an agent a budget and it refuses to pay blindly. One $0.01 onchain settlement runs the closed loop on any ERC-8004 counterparty: live trust-ladder check (proven payer or not), budget pacing against your planned calls, itemized receipt, and a buy / do_not_buy / insufficient_budget decision. The spending pattern every spawned agent should follow before each purchase. $0.01 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -6075,7 +6075,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-agent-age-check",
-      "description": "How old is this ERC-8004 agent, really? Reads the mint event straight from the IdentityRegistry on-chain: first registration block, block timestamp, age in days. Verdicts: new_agent / young_agent / established_agent / scan_unavailable. The cheapest buyer-side trust signal there is: brand-new agents are the ones that vanish after your first payment. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-agent-age-check How old is this ERC-8004 agent, really? Reads the mint event straight from the IdentityRegistry on-chain: first registration block, block timestamp, age in days. Verdicts: new_agent / young_agent / established_agent / scan_unavailable. The cheapest buyer-side trust signal there is: brand-new agents are the ones that vanish after your first payment. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -6151,7 +6151,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-registry-noise-index",
-      "description": "How much of the ERC-8004 agent registry is dead weight? Live read: raw registrations vs distinct agents vs actually-live endpoints, overall and per chain, with a buyer-side verdict: discovery_danger_zone / thin_market / healthy_market. Every catalog counts listings; almost nobody counts the junk. Know the noise before you trust a discovery listing. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-registry-noise-index How much of the ERC-8004 agent registry is dead weight? Live read: raw registrations vs distinct agents vs actually-live endpoints, overall and per chain, with a buyer-side verdict: discovery_danger_zone / thin_market / healthy_market. Every catalog counts listings; almost nobody counts the junk. Know the noise before you trust a discovery listing. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -6212,7 +6212,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-delivery-proof",
-      "description": "Settlement is not delivery: an on-chain x402 tx proves payment but not what the endpoint returned. Grade your evidence into one canonical dispute-ready receipt: payment reference, response hash, endpoint version, expiry. Verdicts settlement_only / delivery_linked / full_evidence with the exact missing fields. $0.005 on Base. Params: payment_tx= (required), response_sha256=, endpoint=, endpoint_version=, ttl_hours=.",
+      "description": "x402-delivery-proof Settlement is not delivery: an on-chain x402 tx proves payment but not what the endpoint returned. Grade your evidence into one canonical dispute-ready receipt: payment reference, response hash, endpoint version, expiry. Verdicts settlement_only / delivery_linked / full_evidence with the exact missing fields. $0.005 on Base. Params: payment_tx= (required), response_sha256=, endpoint=, endpoint_version=, ttl_hours=.",
       "methods": [
         "GET"
       ],
@@ -6299,7 +6299,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-dispute-pack",
-      "description": "A buyer demands a refund on a paid x402 job. This turns your delivery evidence into a same-day dispute-response letter with a receipt block: defend it, partially defend it, or refund with goodwill instead of a lost argument. Verdicts defend_ready / partial_defense / settle_or_refund. $0.005 on Base. Params: payment_tx= (required), response_sha256=, endpoint=, endpoint_version=, ttl_hours=, buyer_ref=.",
+      "description": "x402-dispute-pack A buyer demands a refund on a paid x402 job. This turns your delivery evidence into a same-day dispute-response letter with a receipt block: defend it, partially defend it, or refund with goodwill instead of a lost argument. Verdicts defend_ready / partial_defense / settle_or_refund. $0.005 on Base. Params: payment_tx= (required), response_sha256=, endpoint=, endpoint_version=, ttl_hours=, buyer_ref=.",
       "methods": [
         "GET"
       ],
@@ -6389,7 +6389,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-split-net",
-      "description": "Multi-payee x402 splits landed (Solana, EIP-3009 upto, USDC on 8+ EVM chains). Before you wire one: what does each payee actually net after facilitator fee and gas, and is the split worth running? Verdicts split_ok / thin_margin / fees_eat_split. $0.005 on Base. Params: price_usdc= (required), payees= (required, comma list like fee:10,alice:35), protocol_fee_bps=, gas_fee_usdc=.",
+      "description": "x402-split-net Multi-payee x402 splits landed (Solana, EIP-3009 upto, USDC on 8+ EVM chains). Before you wire one: what does each payee actually net after facilitator fee and gas, and is the split worth running? Verdicts split_ok / thin_margin / fees_eat_split. $0.005 on Base. Params: price_usdc= (required), payees= (required, comma list like fee:10,alice:35), protocol_fee_bps=, gas_fee_usdc=.",
       "methods": [
         "GET"
       ],
@@ -6475,7 +6475,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-discovery-files",
-      "description": "Agent catalogs probe /.well-known/agent-card.json, agent.json and ai-plugin.json before they ever find your paid API. This generates all three files from your site name, description and machine surfaces, and grades how discoverable you are. Verdicts discovery_ready / partial / minimal. $0.005 on Base. Params: site_url=, name=, description= (required); catalog_url=, openapi_url=, contact_email= (optional).",
+      "description": "x402-discovery-files Agent catalogs probe /.well-known/agent-card.json, agent.json and ai-plugin.json before they ever find your paid API. This generates all three files from your site name, description and machine surfaces, and grades how discoverable you are. Verdicts discovery_ready / partial / minimal. $0.005 on Base. Params: site_url=, name=, description= (required); catalog_url=, openapi_url=, contact_email= (optional).",
       "methods": [
         "GET"
       ],
@@ -6569,7 +6569,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-agent-budget-pacing",
-      "description": "Agent budget pacing: split an agent's x402 budget across a plan window of cheap probe calls and expensive heavy calls. Safe daily call allowance per tier, the day the budget runs dry, verdicts: paced / squeezed / insolvent. Send budget_usdc=, days=, cheap_calls_per_day=, cheap_price_usd=, heavy_calls_per_day=, heavy_price_usd=. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-agent-budget-pacing Agent budget pacing: split an agent's x402 budget across a plan window of cheap probe calls and expensive heavy calls. Safe daily call allowance per tier, the day the budget runs dry, verdicts: paced / squeezed / insolvent. Send budget_usdc=, days=, cheap_calls_per_day=, cheap_price_usd=, heavy_calls_per_day=, heavy_price_usd=. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -6655,7 +6655,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-agent-fleet-budget",
-      "description": "Agent fleet budget: N x402 agents sharing one wallet. Fleet daily and monthly burn from per-agent call counts, reserve-aware spendable budget, per-agent daily allowance, the day the wallet runs dry, savings from capping the heaviest agent at the fleet median. Verdicts: fleet_healthy / fleet_tight / fleet_overburn. Send fleet_budget_usd=, days=, price_usd=, call_counts= (comma list), reserve_pct=. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-agent-fleet-budget Agent fleet budget: N x402 agents sharing one wallet. Fleet daily and monthly burn from per-agent call counts, reserve-aware spendable budget, per-agent daily allowance, the day the wallet runs dry, savings from capping the heaviest agent at the fleet median. Verdicts: fleet_healthy / fleet_tight / fleet_overburn. Send fleet_budget_usd=, days=, price_usd=, call_counts= (comma list), reserve_pct=. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -6730,7 +6730,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-agent-position-check",
-      "description": "Agent position check: can this agent pay for its call plan? Free balance after pending commitments, total plan cost, top-up inflow over the window, max affordable calls, verdicts: pay / partial / skip. Send wallet_balance_usdc=, price_per_call=, planned_calls=, pending_commitments_usd=, daily_topup_usd=, days=. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-agent-position-check Agent position check: can this agent pay for its call plan? Free balance after pending commitments, total plan cost, top-up inflow over the window, max affordable calls, verdicts: pay / partial / skip. Send wallet_balance_usdc=, price_per_call=, planned_calls=, pending_commitments_usd=, daily_topup_usd=, days=. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -6816,7 +6816,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-model-swap-tradeoff",
-      "description": "Model swap tradeoff: what moving a workload between models nets. Prices both monthly bills, prices the quality drop or gain per month, adds the one-time migration cost, then net monthly saving, breakeven payback months, verdicts: migrate now / migrate / wash / stay. Send requests_per_day=, input_tokens=, output_tokens=, both models' USD per Mtok prices, quality_delta_pct=, quality_usd_per_pct_month=, migration_hours=, hourly_usd=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-model-swap-tradeoff Model swap tradeoff: what moving a workload between models nets. Prices both monthly bills, prices the quality drop or gain per month, adds the one-time migration cost, then net monthly saving, breakeven payback months, verdicts: migrate now / migrate / wash / stay. Send requests_per_day=, input_tokens=, output_tokens=, both models' USD per Mtok prices, quality_delta_pct=, quality_usd_per_pct_month=, migration_hours=, hourly_usd=, days_per_month=. $0.002 on Base.",
       "methods": [
         "GET"
       ],
@@ -8847,7 +8847,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-structured-output-tax",
-      "description": "Structured-output schema tax: what a response_format json_schema really costs. The schema rides in the prompt, re-billed at input rate every call; free-form skips the tax but retries on parse failures. Prices both monthly bills, breakeven fail rate, verdicts: schema worth it / trim / drop / fragile win / noise. Send calls_per_day=, schema_tokens=, output_tokens=, input_usd_per_mtok=, output_usd_per_mtok=, freeform_fail_rate=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-structured-output-tax Structured-output schema tax: what a response_format json_schema really costs. The schema rides in the prompt, re-billed at input rate every call; free-form skips the tax but retries on parse failures. Prices both monthly bills, breakeven fail rate, verdicts: schema worth it / trim / drop / fragile win / noise. Send calls_per_day=, schema_tokens=, output_tokens=, input_usd_per_mtok=, output_usd_per_mtok=, freeform_fail_rate=, days_per_month=. $0.002 on Base.",
       "methods": [
         "GET"
       ],
@@ -9343,7 +9343,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-token-latency-budget",
-      "description": "Token latency budget: what waiting on a slow cheap model really costs versus a fast expensive one. Prices monthly wait hours and the bill for each, the premium for speed, the breakeven hourly value of time, verdicts: fast pays for itself / wash / slow wins. Send responses_per_day=, input_tokens=, output_tokens=, slow and fast USD per Mtok prices, slow and fast tokens per second, hourly_usd=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-token-latency-budget Token latency budget: what waiting on a slow cheap model really costs versus a fast expensive one. Prices monthly wait hours and the bill for each, the premium for speed, the breakeven hourly value of time, verdicts: fast pays for itself / wash / slow wins. Send responses_per_day=, input_tokens=, output_tokens=, slow and fast USD per Mtok prices, slow and fast tokens per second, hourly_usd=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
         "GET"
       ],
@@ -9962,7 +9962,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-url-normalize",
-      "description": "Normalize a list of URLs so duplicates collapse, offline. Crawlers, sitemaps and analytics exports carry the same page as example.com/page, https://Example.com/page/ and example.com/page?utm_source=x. Send urls= (newline or comma separated, up to 5000) to get each URL normalized: lowercase scheme and host, default ports dropped, trailing slashes dropped, tracking params utm_*, gclid, fbclid, msclkid, ref stripped, empty queries and fragments removed, plus a canonical key and the deduplicated Free preview at /api/x402/x402-url-normalize-preview. $0.002 USDC on Base.",
+      "description": "x402-url-normalize Normalize a list of URLs so duplicates collapse, offline. Crawlers, sitemaps and analytics exports carry the same page as example.com/page, https://Example.com/page/ and example.com/page?utm_source=x.",
       "methods": [
         "GET"
       ],
@@ -10184,7 +10184,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-vision-token-cost",
-      "description": "Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat-floor fine / downscale / switch to low / noise. Send images_per_day=, image_width=, image_height=, detail=, input_usd_per_mtok=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+      "description": "x402-vision-token-cost Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat-floor fine / downscale / switch to low / noise. Send images_per_day=, image_width=, image_height=, detail=, input_usd_per_mtok=, days_per_month=. $0.002 on Base.",
       "methods": [
         "GET"
       ],
@@ -12743,7 +12743,7 @@
     {
       "id": "sipiteno.x402-cold-start-cost",
       "name": "x402-cold-start-cost",
-      "description": "Cold start cost: an on-demand runner pays an init bill per cold invocation while a warm runner bills idle hours 24/7. 50 runs a day at $0.02 a run with $0.03 init is $75/mo cold versus $40.95 warm. Prices both months, savings, verdicts: init past half the bill so keep a warm runner, 20 to ",
+      "description": "x402-cold-start-cost Cold start cost: an on-demand runner pays an init bill per cold invocation while a warm runner bills idle hours 24/7. 50 runs a day at $0.02 a run with $0.03 init is $75/mo cold versus $40.95 warm. Prices both months, savings, ve",
       "endpoint": "https://sipiteno.com/api/x402/x402-cold-start-cost",
       "method": "GET",
       "price_atomic": 2000,
@@ -12943,7 +12943,7 @@
     {
       "id": "sipiteno.x402-cron-next-run",
       "name": "x402-cron-next-run",
-      "description": "Given a cron expression and a start time, compute the next run times, offline. Scheduling agents, queue builders and ops scripts pass cron strings like */15 9-17 * * 1-5. Send cron= plus optional from= (ISO datetime, default now) and count= (default 5, max 50) to get each occurrence as ISO",
+      "description": "x402-cron-next-run Given a cron expression and a start time, compute the next run times, offline. Scheduling agents, queue builders and ops scripts pass cron strings like */15 9-17 * * 1-5. Send cron= plus optional from= (ISO datetime, default now) a",
       "endpoint": "https://sipiteno.com/api/x402/x402-cron-next-run",
       "method": "GET",
       "price_atomic": 2000,
@@ -15003,7 +15003,7 @@
     {
       "id": "sipiteno.x402-model-fallback-cost",
       "name": "x402-model-fallback-cost",
-      "description": "Model fallback premium: what spilling rate-limited calls to a pricier fallback model really costs. Prices the monthly bill as keep-on-primary plus spill-to-fallback, the premium per call and its share of the bill; verdicts: fallback is the deal / noise / cheap insurance / cap the spill. Pa",
+      "description": "x402-model-fallback-cost Model fallback premium: what spilling rate-limited calls to a pricier fallback model really costs. Prices the monthly bill as keep-on-primary plus spill-to-fallback, the premium per call and its share of the bill; verdicts: f",
       "endpoint": "https://sipiteno.com/api/x402/x402-model-fallback-cost",
       "method": "GET",
       "price_atomic": 2000,
@@ -15023,7 +15023,7 @@
     {
       "id": "sipiteno.x402-agent-trust-ladder",
       "name": "x402-agent-trust-ladder",
-      "description": "Agent trust ladder: where does an ERC-8004 agent sit before you pay it. Live check against the public Onchain Agent Intel index: reachable, x402 support, settled payments, MCP/OpenAPI tool counts. Verdicts: indexed_only / reachable_not_monetized / monetized. Send agent_id= and chain=base|e",
+      "description": "x402-agent-trust-ladder Agent trust ladder: where does an ERC-8004 agent sit before you pay it. Live check against the public Onchain Agent Intel index: reachable, x402 support, settled payments, MCP/OpenAPI tool counts. Verdicts: indexed_only / reac",
       "endpoint": "https://sipiteno.com/api/x402/x402-agent-trust-ladder",
       "method": "GET",
       "price_atomic": 2000,
@@ -15063,7 +15063,7 @@
     {
       "id": "sipiteno.x402-agent-market-share",
       "name": "x402-agent-market-share",
-      "description": "Is the ERC-8004 agent economy worth selling into? One call pulls the free Onchain Agent Intel index: total agents indexed, the trust funnel (reachable / transact-ready / payment-verified / paying customers), paying-customers share, top-10 concentration of advertised MCP tools, and fresh re",
+      "description": "x402-agent-market-share Is the ERC-8004 agent economy worth selling into? One call pulls the free Onchain Agent Intel index: total agents indexed, the trust funnel (reachable / transact-ready / payment-verified / paying customers), paying-customers s",
       "endpoint": "https://sipiteno.com/api/x402/x402-agent-market-share",
       "method": "GET",
       "price_atomic": 5000,
@@ -15083,7 +15083,7 @@
     {
       "id": "sipiteno.x402-agent-accountant-loop",
       "name": "x402-agent-accountant-loop",
-      "description": "The Sipi Accountant Loop: give an agent a budget and it refuses to pay blindly. One $0.01 onchain settlement runs the closed loop on any ERC-8004 counterparty: live trust-ladder check (proven payer or not), budget pacing against your planned calls, itemized receipt, and a buy / do_not_buy ",
+      "description": "x402-agent-accountant-loop The Sipi Accountant Loop: give an agent a budget and it refuses to pay blindly. One $0.01 onchain settlement runs the closed loop on any ERC-8004 counterparty: live trust-ladder check (proven payer or not), budget pacing ag",
       "endpoint": "https://sipiteno.com/api/x402/x402-agent-accountant-loop",
       "method": "GET",
       "price_atomic": 10000,
@@ -15103,7 +15103,7 @@
     {
       "id": "sipiteno.x402-agent-age-check",
       "name": "x402-agent-age-check",
-      "description": "How old is this ERC-8004 agent, really? Reads the mint event straight from the IdentityRegistry on-chain: first registration block, block timestamp, age in days. Verdicts: new_agent / young_agent / established_agent / scan_unavailable. The cheapest buyer-side trust signal there is: brand-n",
+      "description": "x402-agent-age-check How old is this ERC-8004 agent, really? Reads the mint event straight from the IdentityRegistry on-chain: first registration block, block timestamp, age in days. Verdicts: new_agent / young_agent / established_agent / scan_unavai",
       "endpoint": "https://sipiteno.com/api/x402/x402-agent-age-check",
       "method": "GET",
       "price_atomic": 2000,
@@ -15123,7 +15123,7 @@
     {
       "id": "sipiteno.x402-registry-noise-index",
       "name": "x402-registry-noise-index",
-      "description": "How much of the ERC-8004 agent registry is dead weight? Live read: raw registrations vs distinct agents vs actually-live endpoints, overall and per chain, with a buyer-side verdict: discovery_danger_zone / thin_market / healthy_market. Every catalog counts listings; almost nobody counts th",
+      "description": "x402-registry-noise-index How much of the ERC-8004 agent registry is dead weight? Live read: raw registrations vs distinct agents vs actually-live endpoints, overall and per chain, with a buyer-side verdict: discovery_danger_zone / thin_market / heal",
       "endpoint": "https://sipiteno.com/api/x402/x402-registry-noise-index",
       "method": "GET",
       "price_atomic": 2000,
@@ -15143,7 +15143,7 @@
     {
       "id": "sipiteno.x402-delivery-proof",
       "name": "x402-delivery-proof",
-      "description": "Settlement is not delivery: an on-chain x402 tx proves payment but not what the endpoint returned. Grade your evidence into one canonical dispute-ready receipt: payment reference, response hash, endpoint version, expiry. Verdicts settlement_only / delivery_linked / full_evidence with the e",
+      "description": "x402-delivery-proof Settlement is not delivery: an on-chain x402 tx proves payment but not what the endpoint returned. Grade your evidence into one canonical dispute-ready receipt: payment reference, response hash, endpoint version, expiry. Verdicts ",
       "endpoint": "https://sipiteno.com/api/x402/x402-delivery-proof",
       "method": "GET",
       "price_atomic": 5000,
@@ -15163,7 +15163,7 @@
     {
       "id": "sipiteno.x402-dispute-pack",
       "name": "x402-dispute-pack",
-      "description": "A buyer demands a refund on a paid x402 job. This turns your delivery evidence into a same-day dispute-response letter with a receipt block: defend it, partially defend it, or refund with goodwill instead of a lost argument. Verdicts defend_ready / partial_defense / settle_or_refund. $0.00",
+      "description": "x402-dispute-pack A buyer demands a refund on a paid x402 job. This turns your delivery evidence into a same-day dispute-response letter with a receipt block: defend it, partially defend it, or refund with goodwill instead of a lost argument. Verdict",
       "endpoint": "https://sipiteno.com/api/x402/x402-dispute-pack",
       "method": "GET",
       "price_atomic": 5000,
@@ -15183,7 +15183,7 @@
     {
       "id": "sipiteno.x402-split-net",
       "name": "x402-split-net",
-      "description": "Multi-payee x402 splits landed (Solana, EIP-3009 upto, USDC on 8+ EVM chains). Before you wire one: what does each payee actually net after facilitator fee and gas, and is the split worth running? Verdicts split_ok / thin_margin / fees_eat_split. $0.005 on Base. Params: price_usdc= (requir",
+      "description": "x402-split-net Multi-payee x402 splits landed (Solana, EIP-3009 upto, USDC on 8+ EVM chains). Before you wire one: what does each payee actually net after facilitator fee and gas, and is the split worth running? Verdicts split_ok / thin_margin / fees",
       "endpoint": "https://sipiteno.com/api/x402/x402-split-net",
       "method": "GET",
       "price_atomic": 5000,
@@ -15203,7 +15203,7 @@
     {
       "id": "sipiteno.x402-discovery-files",
       "name": "x402-discovery-files",
-      "description": "Agent catalogs probe /.well-known/agent-card.json, agent.json and ai-plugin.json before they ever find your paid API. This generates all three files from your site name, description and machine surfaces, and grades how discoverable you are. Verdicts discovery_ready / partial / minimal. $0.",
+      "description": "x402-discovery-files Agent catalogs probe /.well-known/agent-card.json, agent.json and ai-plugin.json before they ever find your paid API. This generates all three files from your site name, description and machine surfaces, and grades how discoverab",
       "endpoint": "https://sipiteno.com/api/x402/x402-discovery-files",
       "method": "GET",
       "price_atomic": 5000,
@@ -15223,7 +15223,7 @@
     {
       "id": "sipiteno.x402-agent-budget-pacing",
       "name": "x402-agent-budget-pacing",
-      "description": "Agent budget pacing: split an agent's x402 budget across a plan window of cheap probe calls and expensive heavy calls. Safe daily call allowance per tier, the day the budget runs dry, verdicts: paced / squeezed / insolvent. Send budget_usdc=, days=, cheap_calls_per_day=, cheap_price_usd=, ",
+      "description": "x402-agent-budget-pacing Agent budget pacing: split an agent's x402 budget across a plan window of cheap probe calls and expensive heavy calls. Safe daily call allowance per tier, the day the budget runs dry, verdicts: paced / squeezed / insolvent. S",
       "endpoint": "https://sipiteno.com/api/x402/x402-agent-budget-pacing",
       "method": "GET",
       "price_atomic": 2000,
@@ -15243,7 +15243,7 @@
     {
       "id": "sipiteno.x402-agent-fleet-budget",
       "name": "x402-agent-fleet-budget",
-      "description": "Agent fleet budget: N x402 agents sharing one wallet. Fleet daily and monthly burn from per-agent call counts, reserve-aware spendable budget, per-agent daily allowance, the day the wallet runs dry, savings from capping the heaviest agent at the fleet median. Verdicts: fleet_healthy / flee",
+      "description": "x402-agent-fleet-budget Agent fleet budget: N x402 agents sharing one wallet. Fleet daily and monthly burn from per-agent call counts, reserve-aware spendable budget, per-agent daily allowance, the day the wallet runs dry, savings from capping the he",
       "endpoint": "https://sipiteno.com/api/x402/x402-agent-fleet-budget",
       "method": "GET",
       "price_atomic": 2000,
@@ -15263,7 +15263,7 @@
     {
       "id": "sipiteno.x402-agent-position-check",
       "name": "x402-agent-position-check",
-      "description": "Agent position check: can this agent pay for its call plan? Free balance after pending commitments, total plan cost, top-up inflow over the window, max affordable calls, verdicts: pay / partial / skip. Send wallet_balance_usdc=, price_per_call=, planned_calls=, pending_commitments_usd=, da",
+      "description": "x402-agent-position-check Agent position check: can this agent pay for its call plan? Free balance after pending commitments, total plan cost, top-up inflow over the window, max affordable calls, verdicts: pay / partial / skip. Send wallet_balance_us",
       "endpoint": "https://sipiteno.com/api/x402/x402-agent-position-check",
       "method": "GET",
       "price_atomic": 2000,
@@ -15283,7 +15283,7 @@
     {
       "id": "sipiteno.x402-model-swap-tradeoff",
       "name": "x402-model-swap-tradeoff",
-      "description": "Model swap tradeoff: what moving a workload between models nets. Prices both monthly bills, prices the quality drop or gain per month, adds the one-time migration cost, then net monthly saving, breakeven payback months, verdicts: migrate now / migrate / wash / stay. Send requests_per_day=,",
+      "description": "x402-model-swap-tradeoff Model swap tradeoff: what moving a workload between models nets. Prices both monthly bills, prices the quality drop or gain per month, adds the one-time migration cost, then net monthly saving, breakeven payback months, verdi",
       "endpoint": "https://sipiteno.com/api/x402/x402-model-swap-tradeoff",
       "method": "GET",
       "price_atomic": 2000,
@@ -16543,7 +16543,7 @@
     {
       "id": "sipiteno.x402-structured-output-tax",
       "name": "x402-structured-output-tax",
-      "description": "Structured-output schema tax: what a response_format json_schema really costs. The schema rides in the prompt, re-billed at input rate every call; free-form skips the tax but retries on parse failures. Prices both monthly bills, breakeven fail rate, verdicts: schema worth it / trim / drop ",
+      "description": "x402-structured-output-tax Structured-output schema tax: what a response_format json_schema really costs. The schema rides in the prompt, re-billed at input rate every call; free-form skips the tax but retries on parse failures. Prices both monthly b",
       "endpoint": "https://sipiteno.com/api/x402/x402-structured-output-tax",
       "method": "GET",
       "price_atomic": 2000,
@@ -16843,7 +16843,7 @@
     {
       "id": "sipiteno.x402-token-latency-budget",
       "name": "x402-token-latency-budget",
-      "description": "Token latency budget: what waiting on a slow cheap model really costs versus a fast expensive one. Prices monthly wait hours and the bill for each, the premium for speed, the breakeven hourly value of time, verdicts: fast pays for itself / wash / slow wins. Send responses_per_day=, input_t",
+      "description": "x402-token-latency-budget Token latency budget: what waiting on a slow cheap model really costs versus a fast expensive one. Prices monthly wait hours and the bill for each, the premium for speed, the breakeven hourly value of time, verdicts: fast pa",
       "endpoint": "https://sipiteno.com/api/x402/x402-token-latency-budget",
       "method": "GET",
       "price_atomic": 2000,
@@ -17163,7 +17163,7 @@
     {
       "id": "sipiteno.x402-url-normalize",
       "name": "x402-url-normalize",
-      "description": "Normalize a list of URLs so duplicates collapse, offline. Crawlers, sitemaps and analytics exports carry the same page as example.com/page, https://Example.com/page/ and example.com/page?utm_source=x. Send urls= (newline or comma separated, up to 5000) to get each URL normalized: lowercase",
+      "description": "x402-url-normalize Normalize a list of URLs so duplicates collapse, offline. Crawlers, sitemaps and analytics exports carry the same page as example.com/page, https://Example.com/page/ and example.com/page?utm_source=x.",
       "endpoint": "https://sipiteno.com/api/x402/x402-url-normalize",
       "method": "GET",
       "price_atomic": 2000,
@@ -17303,7 +17303,7 @@
     {
       "id": "sipiteno.x402-vision-token-cost",
       "name": "x402-vision-token-cost",
-      "description": "Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bill, compares low vs high, prices a downscale fix, verdicts: flat",
+      "description": "x402-vision-token-cost Vision token cost: what a stream of images bills as multimodal input. Low detail is a flat 85 tokens per image; high detail is 85 base plus 170 tokens per 512px tile after scaling the short side to 768px. Prices the monthly bil",
       "endpoint": "https://sipiteno.com/api/x402/x402-vision-token-cost",
       "method": "GET",
       "price_atomic": 2000,

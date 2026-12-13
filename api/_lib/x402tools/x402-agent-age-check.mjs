@@ -107,7 +107,7 @@ export const agentAgeCheckTool = {
   serviceName: "Sipiteno Agent Age Check",
   tags: ["agent-tools", "trust", "erc-8004"],
   description:
-    "How old is this ERC-8004 agent, really? Reads the mint event straight from the IdentityRegistry on-chain: first registration block, block timestamp, age in days. Verdicts: new_agent / young_agent / established_agent / scan_unavailable. The cheapest buyer-side trust signal there is: brand-new agents are the ones that vanish after your first payment. $0.002 on Base. Preview at the -preview URL.",
+    "x402-agent-age-check How old is this ERC-8004 agent, really? Reads the mint event straight from the IdentityRegistry on-chain: first registration block, block timestamp, age in days. Verdicts: new_agent / young_agent / established_agent / scan_unavailable. The cheapest buyer-side trust signal there is: brand-new agents are the ones that vanish after your first payment. $0.002 on Base. Preview at the -preview URL.",
   params: {
     agent_id: { type: "string", description: "ERC-8004 agent id (uint256), e.g. 1235480" },
     chain: { type: "string", enum: ["base", "ethereum"], description: "default base" },
