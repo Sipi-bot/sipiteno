@@ -122,7 +122,8 @@ export function challengeFor(tool, payTo) {
   };
   const bazaar = bazaarFor(tool);
   const extra = typeof tool.extraExtensions === "function" ? tool.extraExtensions() : {};
-  return { requirements, resource, bazaar, challenge: { x402Version: 2, error: "Payment required", resource, accepts: [requirements], extensions: { bazaar, ...extra } } };
+  const facilitators = { default: "https://api.cdp.coinbase.com/platform/v2/x402", cdp: "https://api.cdp.coinbase.com/platform/v2/x402" };
+  return { requirements, resource, bazaar, facilitators, challenge: { x402Version: 2, error: "Payment required", resource, accepts: [requirements], extensions: { bazaar, facilitators, ...extra }, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", howto: "GET this URL unpaid -> 402 challenge. Pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Free preview: <slug>-preview." } };
 }
 
 function setCommonHeaders(res) {
