@@ -103,11 +103,11 @@ export const marginalValueTool = {
   },
   required: ["task_value_usd", "price_usd", "budget_remaining_usd"],
   exampleQuery: {
-    task_value_usd: "50",
-    price_usd: "0.002",
-    budget_remaining_usd: "5",
-    expected_success_pct: "95",
-    calls_planned: "1",
+    task_value_usd: "120",
+    price_usd: "0.005",
+    budget_remaining_usd: "2.50",
+    expected_success_pct: "85",
+    calls_planned: "3",
   },
   outputSchema: {
     type: "object",
@@ -124,11 +124,11 @@ export const marginalValueTool = {
   },
   outputExample: {
     verdict: "call",
-    expected_value_usd: 47.5,
-    total_cost_usd: 0.002,
-    margin_ratio: 23750,
+    expected_value_usd: 102,
+    total_cost_usd: 0.015,
+    margin_ratio: 6800,
     money_note: "marginal value: expected value clears 10x the marginal cost and fits the remaining budget - this call is a bargain, not a gamble",
-    headline: "call: expected value $47.5 against a cost of $0.002 (23750x) - buy the call",
+    headline: "call: expected value $102 against a cost of $0.015 (6800x) - buy the call",
     action: "make the call now; log the verdict and the cost so the budget ledger stays honest for the next buy decision",
   },
   validate(q) {

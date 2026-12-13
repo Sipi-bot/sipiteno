@@ -19,6 +19,7 @@ ok("description length", marginalValueTool.description.length <= 450);
 ok("description has slug", marginalValueTool.description.includes("x402-marginal-value"));
 ok("required present", Array.isArray(marginalValueTool.required) && marginalValueTool.required.length >= 3);
 ok("exampleQuery all strings", Object.values(marginalValueTool.exampleQuery).every((x) => typeof x === "string"));
+ok("exampleQuery covers required", marginalValueTool.required.every((k) => marginalValueTool.exampleQuery[k] !== undefined && String(marginalValueTool.exampleQuery[k]).trim() !== ""));
 ok("exampleQuery lands call", marginalValueTool.validate(marginalValueTool.exampleQuery).ok && marginalCall(marginalValueTool.validate(marginalValueTool.exampleQuery).value).verdict === "call");
 
 // validate errors (SCREAMING_SNAKE)
@@ -70,7 +71,13 @@ ok("outputExample matches schema", (() => {
     && schema.required.every((k) => typeof ex[k] === schema.properties[k].type)
     && Object.keys(schema.properties).every((k) => ex[k] === undefined || typeof ex[k] === schema.properties[k].type);
 })());
-ok("outputExample is richest call", marginalValueTool.outputExample.verdict === "call" && marginalValueTool.outputExample.expected_value_usd === 47.5 && marginalValueTool.outputExample.margin_ratio === 23750);
+ok("outputExample equals compute(exampleQuery)", (() => {
+  const v = marginalValueTool.validate(marginalValueTool.exampleQuery).value;
+  const r = buildMarginalValue(v);
+  const ex = marginalValueTool.outputExample;
+  return r.verdict === ex.verdict && r.expected_value_usd === ex.expected_value_usd && r.total_cost_usd === ex.total_cost_usd && r.margin_ratio === ex.margin_ratio && r.headline === ex.headline && r.money_note === ex.money_note && r.action === ex.action;
+})());
+ok("outputExample is richest call", marginalValueTool.outputExample.verdict === "call" && marginalValueTool.outputExample.expected_value_usd === 102 && marginalValueTool.outputExample.margin_ratio === 6800);
 
 console.log(`${pass}/${pass + fail} pass, ${fail} failed`);
 process.exit(fail ? 1 : 0);

@@ -130,16 +130,16 @@ export const toolReputationTool = {
   },
   required: ["calls_made", "calls_verified", "disputes_opened", "disputes_lost", "refunds_voluntary", "price_usd"],
   exampleQuery: {
-    calls_made: "320",
-    calls_verified: "310",
+    calls_made: "200",
+    calls_verified: "170",
     disputes_opened: "2",
     disputes_lost: "0",
-    refunds_voluntary: "1",
-    price_usd: "0.002",
-    category_median_usd: "0.002",
+    refunds_voluntary: "2",
+    price_usd: "0.0025",
+    category_median_usd: "0.003",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, score: { type: "number" }, flags: { type: "array" } }, required: ["verdict", "score"] },
-  outputExample: { verdict: "reputable", score: 100, flags: ["verified_90", "no_lost_disputes", "dispute_rate_low", "refund_rate_low", "price_fair"], headline: "reputable (100/100): call this tool - verified results dominate, no disputes were lost and the price is fair" },
+  outputExample: { verdict: "unproven", score: 90, flags: ["no_lost_disputes", "dispute_rate_low", "refund_rate_low", "price_fair"], money_note: "tool reputation: workable but unproven - cap exposure per call instead of walking away", headline: "unproven (90/100): use with caps - some calls did not verify cleanly or the record is thin", action: "limit per-call value, verify every result, and re-score after 30 more calls", record_lines: ["- calls made: 200", "- calls verified: 170 (85%)", "- disputes opened: 2 (1%)", "- disputes lost: 0", "- voluntary refunds: 2", "- price: $0.0025 vs category median $0.003 | score: 90/100 (4/5 flags)"] },
   validate(q) {
     for (const k of ["calls_made", "calls_verified", "disputes_opened", "disputes_lost", "refunds_voluntary"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

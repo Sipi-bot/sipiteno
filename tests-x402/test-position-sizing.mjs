@@ -150,5 +150,15 @@ check("run blocked result fields", async () => {
   assert.equal(out.result.blocked_reason, "NO_EDGE");
 });
 
+// outputExample must equal a real compute on exampleQuery (PayAPI repair wave)
+check("exampleQuery/outputExample match compute", () => {
+  const val = positionSizingTool.validate(positionSizingTool.exampleQuery).value;
+  const r = sizePosition(val);
+  assert.equal(positionSizingTool.outputExample.verdict, r.verdict);
+  assert.equal(positionSizingTool.outputExample.numbers.position_usd, r.numbers.position_usd);
+  assert.equal(positionSizingTool.outputExample.numbers.leverage_used, r.numbers.leverage_used);
+  assert.equal(positionSizingTool.outputExample.numbers.leverage_cap, r.numbers.leverage_cap);
+});
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

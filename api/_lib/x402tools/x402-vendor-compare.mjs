@@ -111,15 +111,15 @@ export function buildCompare(v) {
 // --- tool object ---
 
 const exampleValue = {
-  price_a: 0.002,
-  price_b: 0.005,
-  verified_a: 95,
-  verified_b: 60,
-  disputes_a: 1,
-  disputes_b: 9,
-  uptime_a: 99.9,
-  uptime_b: 97,
-  price_weight: 0.4,
+  price_a: 0.004,
+  price_b: 0.007,
+  verified_a: 88,
+  verified_b: 72,
+  disputes_a: 3,
+  disputes_b: 14,
+  uptime_a: 99.5,
+  uptime_b: 96.8,
+  price_weight: 0.35,
 };
 
 export const vendorCompareTool = {
@@ -145,14 +145,15 @@ export const vendorCompareTool = {
   },
   required: ["price_a", "price_b", "verified_a", "verified_b", "disputes_a", "disputes_b", "uptime_a", "uptime_b"],
   exampleQuery: {
-    price_a: "0.002",
-    price_b: "0.005",
-    verified_a: "95",
-    verified_b: "60",
-    disputes_a: "1",
-    disputes_b: "9",
-    uptime_a: "99.9",
-    uptime_b: "97",
+    price_a: "0.004",
+    price_b: "0.007",
+    verified_a: "88",
+    verified_b: "72",
+    disputes_a: "3",
+    disputes_b: "14",
+    uptime_a: "99.5",
+    uptime_b: "96.8",
+    price_weight: "0.35",
   },
   outputSchema: {
     type: "object",

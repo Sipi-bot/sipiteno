@@ -49,5 +49,15 @@ ok("partial carries delta", buildInvoiceDispute({ ...base, disputed_reason: "amo
 ok("valid headline", buildInvoiceDispute({ ...base, delivered_calls: 0 }).headline.startsWith("dispute_valid"));
 ok("proof lines", Array.isArray(r.proof_lines) && r.proof_lines.length === 6);
 
+// outputExample must equal a real compute on exampleQuery (PayAPI repair wave)
+ok("exampleQuery validates", invoiceDisputeTool.validate(invoiceDisputeTool.exampleQuery).ok === true);
+{
+  const ev = invoiceDisputeTool.validate(invoiceDisputeTool.exampleQuery).value;
+  const er = buildInvoiceDispute(ev, "2026-12-13T16:00:00.000Z");
+  ok("outputExample verdict matches compute", invoiceDisputeTool.outputExample.verdict === er.verdict);
+  ok("outputExample delta matches compute", invoiceDisputeTool.outputExample.delta === er.delta);
+  ok("outputExample headline matches compute", invoiceDisputeTool.outputExample.headline === er.headline);
+}
+
 console.log(`${pass}/${pass + fail} pass, ${fail} failed`);
 process.exit(fail ? 1 : 0);
