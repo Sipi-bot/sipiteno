@@ -30013,6 +30013,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-ontario-readiness": {
+      "get": {
+        "summary": "x402-ontario-readiness",
+        "description": "x402-ontario-readiness: grade your x402 paid endpoint against the Ontario Protocol's published verify spec before their scanner does. Returns all 15 public signals (real 402 challenge, /.well-known/x402.json services array, /.well-known/openapi.json, Bazaar extension, facilitator context, freshness, network and price consistency), the verdict (ontario_spec_ready / ontario_close / ontario_needs_work), a 0-100 score, and an exact fix list. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
+            "example": "https%3A//sipiteno.com"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
+            "example": "sipiteno-agent-pre-checks"
+          },
+          {
+            "name": "days_back",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "look-back window in days, 7-90, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
