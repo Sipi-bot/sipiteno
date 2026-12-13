@@ -11254,6 +11254,14 @@
         "GET"
       ],
       "category": "discovery"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-price-benchmark",
+      "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (330+ shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "pricing"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
