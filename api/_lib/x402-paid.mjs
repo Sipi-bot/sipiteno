@@ -113,6 +113,11 @@ export function challengeFor(tool, payTo) {
     maxTimeoutSeconds: 60,
     extra: { name: "USD Coin", version: "2" },
   };
+  // XRPL rail: deterministic drops price from the x402 USDC price at a fixed
+  // reference XRP rate (overpay accepted, underpay rejected). MemoData must
+  // contain the slug so a tx hash cannot be replayed across endpoints.
+  const xrplEntry = xrplAcceptFor(tool, process.env);
+  const accepts = [requirements, xrplEntry];
   const resource = {
     url: PUBLIC_URL + tool.path,
     description: tool.description,
@@ -123,16 +128,78 @@ export function challengeFor(tool, payTo) {
   const bazaar = bazaarFor(tool);
   const extra = typeof tool.extraExtensions === "function" ? tool.extraExtensions() : {};
   const facilitators = { default: "https://api.cdp.coinbase.com/platform/v2/x402", cdp: "https://api.cdp.coinbase.com/platform/v2/x402" };
-  return { requirements, resource, bazaar, facilitators, challenge: { x402Version: 2, error: "Payment required", resource, accepts: [requirements], extensions: { bazaar, facilitators, ...extra }, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", howto: "GET this URL unpaid -> 402 challenge. Pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Free preview: <slug>-preview." } };
+  return { requirements, resource, bazaar, facilitators, challenge: { x402Version: 2, error: "Payment required", resource, accepts, extensions: { bazaar, facilitators, ...extra }, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", howto: "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: MPP Tempo (tempo:4217). Rail 3: XRPL payment of accepts[1].amount drops to accepts[1].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash. Free preview: <slug>-preview." } };
+}
+
+// ---- XRPL rail helpers ----
+export const XRPL_PAY_TO = process.env.XRPL_PAY_TO || "rD4t4buhHhJmVk6kyrerAwqTQbArH7SFJ6";
+const XRPL_MAINNET = "xrpl:0";
+function utf8Hex(s) { return Buffer.from(String(s), "utf-8").toString("hex").toUpperCase(); }
+export function xrplRefXrpUsd(env) { const v = Number(env && env.XRPL_REF_XRP_USD); return v > 0 ? v : 2.5; }
+export function xrplDropsFor(tool, env) {
+  const ref = xrplRefXrpUsd(env);
+  return Math.ceil((Number(tool.priceAtomic) / 1e6) / ref * 1e6);
+}
+export function xrplAcceptFor(tool, env) {
+  const drops = xrplDropsFor(tool, env);
+  return {
+    scheme: "xrpl-payment",
+    network: XRPL_MAINNET,
+    amount: String(drops),
+    asset: "XRP",
+    payTo: XRPL_PAY_TO,
+    maxTimeoutSeconds: 600,
+    extra: {
+      currency: "XRP",
+      unit: "drops",
+      memoType: utf8Hex("sipiteno"),
+      memoData: utf8Hex(tool.slug),
+      reference_xrp_usd: String(xrplRefXrpUsd(env)),
+      note: "XRPL Payment of at least amount drops to payTo; include a memo with MemoData utf-8 containing the slug; then retry with X-RPPL-TX: <tx hash>",
+    },
+  };
+}
+export async function verifyXrplPayment(tool, txHash, fetchImpl = fetch, env = process.env) {
+  const clean = String(txHash || "").trim();
+  if (!/^[A-Fa-f0-9]{64}$/.test(clean)) return { ok: false, error: "xrpl_tx_hash_invalid" };
+  let rpc;
+  try {
+    const res = await fetchImpl(String((env && env.XRPL_RPC_URL) || "https://xrplcluster.com"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: "sipiteno-settle", method: "tx", params: [{ transaction: clean, binary: false }] }),
+      signal: AbortSignal.timeout(8000),
+    });
+    const j = await res.json();
+    rpc = j && j.result;
+  } catch (e) {
+    return { ok: false, error: "xrpl_rpc_unavailable", detail: String((e && e.message) || e).slice(0, 120) };
+  }
+  if (!rpc || rpc.error) return { ok: false, error: "xrpl_tx_not_found" };
+  if (rpc.validated !== true) return { ok: false, error: "xrpl_tx_not_validated" };
+  if (rpc.TransactionType !== "Payment") return { ok: false, error: "xrpl_tx_not_payment" };
+  if (String(rpc.Destination || "").toUpperCase() !== XRPL_PAY_TO.toUpperCase()) return { ok: false, error: "xrpl_tx_wrong_destination" };
+  const required = BigInt(xrplDropsFor(tool, env));
+  if (typeof rpc.Amount !== "string" || BigInt(rpc.Amount) < required) {
+    return { ok: false, error: "xrpl_tx_underpaid", required_drops: String(required), delivered_drops: String(rpc.Amount || "0") };
+  }
+  const want = utf8Hex(tool.slug);
+  const memos = Array.isArray(rpc.Memos) ? rpc.Memos : [];
+  const memoHit = memos.some((m) => {
+    const d = String((m && m.Memo && m.Memo.MemoData) || "").toUpperCase();
+    return d.includes(want);
+  });
+  if (!memoHit) return { ok: false, error: "xrpl_tx_memo_missing", hint: "MemoData must contain " + tool.slug + " (utf-8)" };
+  return { ok: true, payer: String(rpc.Account || ""), hash: clean, delivered_drops: String(rpc.Amount) };
 }
 
 function setCommonHeaders(res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("CDN-Cache-Control", "no-store");
   res.setHeader("Vercel-CDN-Cache-Control", "no-store");
-  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, Origin");
+  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Origin");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,SIGN-IN-WITH-X");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,SIGN-IN-WITH-X");
   res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 }
@@ -217,9 +284,24 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   const tempoPaid = tempoResult && tempoResult.ok ? tempoResult : null;
 
+  // XRPL rail: agent sends an XRPL Payment (see accepts[1]) and retries with
+  // X-RPPL-TX = tx hash. We verify against public XRPL RPC: validated ledger,
+  // correct destination, at least the drops price from the challenge, and a
+  // memo containing the slug so the hash cannot be replayed across endpoints.
+  const rpplTx = String(req.headers["x-rppl-tx"] || "").trim();
+  let xrplPaid = null;
+  if (rpplTx) {
+    const r = await verifyXrplPayment(tool, rpplTx, fetchImpl, env);
+    if (!r.ok) {
+      await record(402, { billed: "xrpl-invalid", payer: null });
+      return paymentRequired(r.error, r.required_drops ? { required_drops: r.required_drops, delivered_drops: r.delivered_drops } : {});
+    }
+    xrplPaid = r;
+  }
+
   const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
   const siwxHeader = tool.freeTier ? req.headers["sign-in-with-x"] || "" : "";
-  if (!paymentHeader && !siwxHeader && !tempoPaid) return paymentRequired("Payment required");
+  if (!paymentHeader && !siwxHeader && !tempoPaid && !xrplPaid) return paymentRequired("Payment required");
   const t0 = Date.now();
   const emit = async (ev) => { if (typeof tool.onEvent === "function") { try { await tool.onEvent({ ...ev, latency_ms: Date.now() - t0 }, { env, fetch: fetchImpl }); } catch { /* metrics are best-effort */ } } };
 
@@ -259,6 +341,27 @@ export async function servePaid(tool, req, res, deps = {}) {
     await record(200, { billed: "free", payer: claim.wallet });
     x402Track("x402_free_call", { tool: tool.slug, payer: claim.wallet || null, latency_ms: Date.now() - t0 });
     return res.status(200).json({ ...fout.result, x402: { paid: false, free: true, free_calls_left_today: claim.remaining, service: "sipiteno " + tool.slug } });
+  }
+
+  // XRPL rail paid path: tx verified against public XRPL RPC above; run the
+  // tool directly, same shape as the Tempo branch.
+  if (xrplPaid) {
+    let out;
+    try {
+      out = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env });
+    } catch (e) {
+      await record(502, { billed: "xrpl-paid", payer: xrplPaid.payer });
+      return res.status(502).json({ error: "tool_execution_failed", detail: String((e && e.message) || e).slice(0, 200) });
+    }
+    if (out && out.ok) {
+      res.setHeader("X-RPPL-SETTLED", "xrpl:0");
+      await emit({ mode: "paid", payer: xrplPaid.payer, verdict: out.result && out.result.verdict, settled: true, error: null, rail: "xrpl" });
+      await record(200, { billed: "xrpl-paid", payer: xrplPaid.payer, amount: xrplPaid.delivered_drops, network: "xrpl:0", tx_hash: xrplPaid.hash });
+      return res.status(200).json({ ...out.result, x402: { paid: true, rail: "xrpl:0", tx: xrplPaid.hash, service: "sipiteno " + tool.slug } });
+    }
+    await emit({ mode: "paid", payer: xrplPaid.payer, verdict: null, settled: true, error: (out && out.error) || "xrpl_tool_error", rail: "xrpl" });
+    await record((out && out.status) || 502, { billed: "xrpl-paid", payer: xrplPaid.payer });
+    return res.status((out && out.status) || 502).json((out && out.body) || { error: (out && out.error) || "tool_execution_failed" });
   }
 
   // Tempo rail paid path: MPP credential verified above; run the tool directly.
