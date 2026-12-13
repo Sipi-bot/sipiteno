@@ -11958,6 +11958,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cold-email-warmup",
+      "description": "x402-cold-email-warmup prices the warmup ramp before cold volume: safe daily send now, weeks to target at 20/week, warmup emails, expected replies, domains at 150/day each. Use before Instantly/Smartlead warmup or scaling outbound. Returns safe_daily_volume_now, weeks_to_target, need_warmup / ramp_ready / split_volume. Pure math, no network. $0.002 on Base. Params: daily_volume_target= (required), current_daily_volume=, warmup_weeks=, reply_rate_pct=, bounce_risk_pct=, domain_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cancel-flow-save-rate",
+      "description": "x402-cancel-flow-save-rate prices a cancel-flow save offer pre-build: baseline saves vs offer saves, offer cost on new saves only, net lift and payback on the build. Returns saved_now_mrr, saved_with_offer_mrr, net_lift_mrr, payback_months, build_flow / test_offer / skip_flow. Pure math, no network. $0.002 on Base. Params: monthly_cancel_attempts= (required), avg_mrr_usd= (required), current_save_rate_pct=, offer_discount_pct=, offer_save_lift_pct=, offer_margin_cost_pct=, flow_build_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-podcast-sponsor-roi",
+      "description": "x402-podcast-sponsor-roi prices a podcast sponsorship before signing: monthly CPM cost, attributed signups, promo-code leak adjustment, true CAC vs listener LTV. Verdict sponsor_fits / negotiate_rate / pass_sponsor. Pure math, no network. $0.002 on Base. Params: listens_per_episode= (required), cpm_usd= (required), episodes_per_month=, conversion_rate_pct=, ltv_usd=, promo_code_leak_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-app-store-tax-fit",
+      "description": "x402-app-store-tax-fit prices the Apple/Google 30% store cut vs migrating a subscription app's checkout to the web: store_take_monthly, web_take_monthly, monthly_saving, payback_months, churn_spike_risk_mrr, verdict migrate_web / hybrid_checkout / stay_on_store. Pure math, no network. $0.002 on Base. Params: app_subscribers= (required), monthly_price_usd=, store_cut_pct=, migration_cost_usd=, web_checkout_fee_pct=, subscription_churn_monthly_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-influencer-seeding-roi",
+      "description": "x402-influencer-seeding-roi prices product seeding vs paid influencer posts: gift unit_cost_usd to influencers_seeded creators, ugc_rate_pct post organically at ugc_impressions_avg impressions each, converting at conversion_per_1k_impressions per 1k. Returns seeding_cost, expected_ugc_posts, impressions, expected_conversions, cac_seed, cac_paid_post, seed_first / seed_strategic / pay_direct. Pure math, no network. $0.002 on Base. Params: influencers_seeded= (required).",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
