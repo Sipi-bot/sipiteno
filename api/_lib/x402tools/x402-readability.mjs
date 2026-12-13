@@ -27,8 +27,8 @@ export const readabilityTool = {
   params: { text: { description: "text to score (URL-encoded)" } },
   required: ["text"],
   exampleQuery: { text: "The quick brown fox jumps over the lazy dog. It runs far." },
-  outputSchema: { type: "object", properties: { flesch_ease: { type: "number" }, grade: { type: "number" } }, required: ["flesch_ease", "grade"] },
-  outputExample: { flesch_ease: 104.0, grade: 0.2, words: 14, sentences: 2 },
+  outputSchema: { type: "object", properties: { flesch_ease: { type: "number" }, fk_grade: { type: "number" } }, required: ["flesch_ease", "fk_grade"] },
+  outputExample: {"flesch_ease": 102, "reading_level": "very easy", "fk_grade": 0.5, "words": 12, "sentences": 2, "avg_sentence_length": 6, "unique_words": 11},
   validate(q) {
     const text = String(q?.text ?? "").trim();
     if (!text) return { ok: false, error: "text_required" };

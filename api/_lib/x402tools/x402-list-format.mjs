@@ -37,7 +37,7 @@ export const listFormatTool = {
     properties: { formatted: { type: "string" }, count: { type: "number" } },
     required: ["formatted", "count"],
   },
-  outputExample: { items: ["apple", "pear", "plum"], count: 3, formatted: "apple, pear, and plum", bullets: "- apple\\n- pear\\n- plum" },
+  outputExample: {"items":{"0":"apple","1":"pear","2":"plum"},"count":3,"formatted":"apple, pear, and plum"},
   validate(q) {
     const raw = String(q?.items || "").trim();
     const mode = String(q?.mode || "comma").toLowerCase();

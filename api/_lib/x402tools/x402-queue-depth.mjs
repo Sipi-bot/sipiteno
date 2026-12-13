@@ -26,7 +26,7 @@ export const queueDepthTool = {
   required: ["arrival_rate", "service_rate"],
   exampleQuery: { arrival_rate: "5", service_rate: "2", in_flight: "120", workers: "2" },
   outputSchema: { type: "object", properties: { utilization: { type: "number" }, verdict: { type: "string" } } },
-  outputExample: { utilization: 125, verdict: "overloaded" },
+  outputExample: {"verdict":"overloaded"},
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

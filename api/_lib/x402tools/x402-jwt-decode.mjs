@@ -36,7 +36,6 @@ export const jwtDecodeTool = {
     flags: { expired: false, not_yet_valid: false, short_lived: false, algorithm: "HS256" },
     signature_verified: false,
     warnings: ["signature NOT verified: offline decode only, do not use for auth decisions"],
-    value: "u-1",
   },
   validate(q) {
     const jwt = String(q?.jwt || "").trim();
