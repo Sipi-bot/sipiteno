@@ -11422,6 +11422,22 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-vendor-allowlist",
+      "description": "x402-vendor-allowlist: checksummed vendor allowlist for x402 agent spending. mode=make builds a canonical va.v1 spec (registrable domains, per-day atomic cap, human-approval threshold, expiry, sha256 checksum, self-check proving off-list vendors are denied); mode=check evaluates one vendor call - allowed / human_approval_required / denied_not_listed / denied_expired. Agents spend only with pre-approved sellers. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-delegation-arc",
+      "description": "Grade how much money-handling autonomy an AI agent has earned on the delegation arc: advisor, researcher, rule-bound, verified-autonomous, full-autonomy. mode=grade scores real actions (purchase/execute with had_rule, within_budget, vendor_listed, receipt_kept) into level 0-4 with risk flags; mode=plan builds promotion steps from current_level to target_level with promote/rollback criteria and daily spend caps. x402-delegation-arc is offline and deterministic. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
