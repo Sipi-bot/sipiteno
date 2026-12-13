@@ -11112,6 +11112,41 @@
       "methods": [
         "GET"
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-landing-page-abandonment-cost",
+      "description": "x402-landing-page-abandonment-cost prices what lead-gen landing page abandonment costs per month - visitors, conversion rate, drop-off share, ACV per lost lead - then splits the recoverable revenue between the free fix (cutting form fields) and a full redesign with payback months. Verdict cut_fields / full_redesign / leave_page. Pure math, no network. $0.002 on Base. Params: monthly_lp_visitors= (required), conversion_rate_pct= (required), acv_usd= (required), drop_off_pct=, form_fields_now=, form_fields_target=, redesign_cost_usd=.",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-review-incentive-fit",
+      "description": "x402-review-incentive-fit prices paying customers for reviews: per-review payout cost, extra reviews bought from the lift, conversion lift on monthly visitors, revenue gain and net monthly gain. Verdict pay_for_reviews / cheaper_nudges / skip_incentives. Pure math, no network. $0.002 on Base. Params: orders_per_month=, incentive_cost_usd=, monthly_visitors=, avg_order_value_usd=, review_rate_pct_pct_optional_use_pct=, review_lift_pct=, conversion_lift_per_review_pct=.",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-pricing-page-teardown-cost",
+      "description": "x402-pricing-page-teardown-cost prices a GoodUI-style pricing page layout/anchor test: current monthly upgrade revenue, revenue after the claimed teardown uplift, net gain vs test cost and roi multiple. Verdict run_teardown / queue_behind_bigger_tests / skip_test. Pure math, no network. $0.002 on Base. Params: monthly_pricing_visitors=, visitor_to_trial_pct=, trial_to_paid_pct=, price_usd=, test_cost_usd= (all required), current_upgrade_pct=, teardown_uplift_pct=.",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-support-sla-fit",
+      "description": "x402-support-sla-fit prices a priority-support SLA tier before it ships: staffing delta to hit the SLA target, premium revenue from priority takers, churn saved at enterprise accounts, net margin. Verdict sell_sla_tier / offer_free_fast_lane / dont_promise. Pure math, no network. $0.002 on Base. Params: tickets_monthly, avg_first_response_minutes, sla_target_minutes, staffing_cost_per_ticket_usd, sla_price_premium_usd, take_rate_pct (required); churn_penalty_pct_optional.",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-community-mrr-cost",
+      "description": "x402-community-mrr-cost prices a paid community before you staff it: steady-state MRR from members and price, monthly content hours at wage plus platform fee, refill math from join rate vs churn. Verdict launch_community / free_funnel / skip_community. Pure math, no network. $0.002 on Base. Params: members_target= (required), price_usd_monthly= (required), join_rate_pct_monthly= (required), churn_pct_monthly= (required), content_hours_monthly=, hourly_wage_usd=, platform_cost_monthly_usd=.",
+      "methods": [
+        "GET"
+      ]
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -17724,6 +17759,46 @@
       "name": "x402-onboarding-ttv-cost",
       "description": "x402-onboarding-ttv-cost prices what slow time-to-value costs in pre-activation churn: signups churning before activation, monthly and annual revenue lost, revenue recovered by a TTV cut, payback months on the rebuild cost. Verdict fund_rebuild / fix",
       "endpoint": "https://sipiteno.com/api/x402/x402-onboarding-ttv-cost",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-landing-page-abandonment-cost",
+      "name": "x402-landing-page-abandonment-cost",
+      "description": "x402-landing-page-abandonment-cost prices what lead-gen landing page abandonment costs per month - visitors, conversion rate, drop-off share, ACV per lost lead - then splits the recoverable revenue between the free fix (cutting form fields) and a ful",
+      "endpoint": "https://sipiteno.com/api/x402/x402-landing-page-abandonment-cost",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-review-incentive-fit",
+      "name": "x402-review-incentive-fit",
+      "description": "x402-review-incentive-fit prices paying customers for reviews: per-review payout cost, extra reviews bought from the lift, conversion lift on monthly visitors, revenue gain and net monthly gain. Verdict pay_for_reviews / cheaper_nudges / skip_incenti",
+      "endpoint": "https://sipiteno.com/api/x402/x402-review-incentive-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-pricing-page-teardown-cost",
+      "name": "x402-pricing-page-teardown-cost",
+      "description": "x402-pricing-page-teardown-cost prices a GoodUI-style pricing page layout/anchor test: current monthly upgrade revenue, revenue after the claimed teardown uplift, net gain vs test cost and roi multiple. Verdict run_teardown / queue_behind_bigger_test",
+      "endpoint": "https://sipiteno.com/api/x402/x402-pricing-page-teardown-cost",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-support-sla-fit",
+      "name": "x402-support-sla-fit",
+      "description": "x402-support-sla-fit prices a priority-support SLA tier before it ships: staffing delta to hit the SLA target, premium revenue from priority takers, churn saved at enterprise accounts, net margin. Verdict sell_sla_tier / offer_free_fast_lane / dont_p",
+      "endpoint": "https://sipiteno.com/api/x402/x402-support-sla-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-community-mrr-cost",
+      "name": "x402-community-mrr-cost",
+      "description": "x402-community-mrr-cost prices a paid community before you staff it: steady-state MRR from members and price, monthly content hours at wage plus platform fee, refill math from join rate vs churn. Verdict launch_community / free_funnel / skip_communit",
+      "endpoint": "https://sipiteno.com/api/x402/x402-community-mrr-cost",
       "method": "GET",
       "price_atomic": 2000
     }
