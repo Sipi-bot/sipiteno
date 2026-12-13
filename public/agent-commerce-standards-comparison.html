@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCP vs ACP vs AP2 vs A2A vs x402: the agentic commerce standards, compared (2026)</title>
+<meta name="description" content="Which agentic commerce standard does what: UCP (Google + Shopify), ACP (OpenAI + Stripe), AP2 (Google payments), A2A (Linux Foundation discovery) and x402 (HTTP payments) compared on one table - who runs each, what object your business must get right, and a free validator for every one.">
+<meta name="keywords" content="ucp vs acp, ap2 vs ucp, agentic commerce standards comparison, a2a vs ucp, x402 vs ap2, agent commerce protocol comparison 2026, which agent payment standard">
+<link rel="canonical" href="https://sipiteno.com/agent-commerce-standards-comparison">
+<meta property="og:title" content="The agentic commerce standards, compared on one table">
+<meta property="og:description" content="UCP, ACP, AP2, A2A, x402: who runs each, what object you must get right, and a free validator for every one.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/agent-commerce-standards-comparison">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.6rem 0 .5rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+code{background:var(--card);padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1.5rem 0}
+.small{font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>The agentic commerce standards, compared</h1>
+<p class="lead">Five open standards now decide whether AI agents can find your business, buy from it, and pay for it. They are not competitors: each standardizes a different slice of the agent purchase path. Here is the whole map on one table, with a free validator for every object you have to get right.</p>
+
+<h2>One table, five standards</h2>
+<table>
+<tr><th></th><th>A2A</th><th>UCP</th><th>ACP</th><th>AP2</th><th>x402 v2</th></tr>
+<tr><th>Who runs it</th><td>Linux Foundation (started by Google)</td><td>Google + Shopify</td><td>OpenAI + Stripe</td><td>Google + payment industry</td><td>Coinbase ecosystem; settled by Cloudflare's gateway</td></tr>
+<tr><th>What it standardizes</th><td>Agent discovery and task setup</td><td>Merchant commerce for agent surfaces (Google AI Mode)</td><td>Checkout and order flow for agent surfaces (ChatGPT Instant Checkout)</td><td>Delegated payments with user intent proof (mandates)</td><td>HTTP-native payment for APIs and machine data</td></tr>
+<tr><th>The object you publish / return</th><td>Agent Card at <code>/.well-known/agent-card.json</code></td><td>UCP merchant profiles, products, checkout responses</td><td>Checkout session per request</td><td>Checkout mandate + receipt (signed)</td><td>402 response with payment requirements</td></tr>
+<tr><th>First deployment</th><td>Agent registries and A2A clients</td><td>Google AI Mode shopping</td><td>Instant Checkout in ChatGPT</td><td>Delegated payments across A2A and UCP</td><td>Pay-per-call APIs; Cloudflare Monetization Gateway</td></tr>
+<tr><th>Signature / integrity</th><td>Optional JWS over canonical JSON (RFC 8785)</td><td>Spec-versioned payloads</td><td>Spec-schema (2026-04-17)</td><td>sha-256 checkout binding, ECDSA (Ed25519 flagged)</td><td>On-chain settlement (Base, USDC)</td></tr>
+<tr><th>You need it when</th><td>you want agents to find your agent</td><td>you want to sell through Google AI Mode</td><td>you want to sell through ChatGPT</td><td>an agent pays on the user's behalf</td><td>you sell API calls or data to machines</td></tr>
+<tr><th>Free validator</th><td><a href="https://sipiteno.com/api/x402/x402-a2a-agent-card-audit-preview?mode=discover&amp;domain=example.com">A2A card</a></td><td><a href="https://sipiteno.com/api/x402/x402-ucp-readiness-preview?mode=checkout&amp;checkout=%7B%22id%22%3A%22chk%22%2C%22status%22%3A%22bogus%22%7D">UCP readiness</a></td><td><a href="https://sipiteno.com/api/x402/x402-acp-checkout-audit-preview?session=%7B%22id%22%3A%22csn_1%22%2C%22status%22%3A%22ready_for_payment%22%2C%22currency%22%3A%22US%22%7D">ACP session</a></td><td><a href="https://sipiteno.com/api/x402/x402-ap2-mandate-audit-preview?mode=mandate&amp;mandate=%7B%22vct%22%3A%22mandate.checkout%22%2C%22checkout_jwt%22%3A%22eyJhbG...c2ln%22%2C%22checkout_hash%22%3A%22wronghash%22%7D">AP2 mandate</a></td><td><a href="https://sipiteno.com/api/x402/x402-cf-gateway-audit-preview?payload=%7B%22x402Version%22%3A1%2C%22accepts%22%3A%5B%5D%7D">CF gateway</a></td></tr>
+</table>
+<p class="small">Paid endpoints validate the same objects for $0.002 each: <a href="https://sipiteno.com/api/x402/x402-a2a-agent-card-audit">A2A</a> &middot; <a href="https://sipiteno.com/api/x402/x402-ucp-readiness">UCP</a> &middot; <a href="https://sipiteno.com/api/x402/x402-acp-checkout-audit">ACP</a> &middot; <a href="https://sipiteno.com/api/x402/x402-ap2-mandate-audit">AP2</a> &middot; <a href="https://sipiteno.com/api/x402/x402-cf-gateway-audit">CF</a> - plus <a href="https://sipiteno.com/api/x402/x402-asc-conformance">Agent Spend Control v0</a>, our own open spec for agent spend limits.</p>
+
+<h2>How they stack in one purchase</h2>
+<p>A buyer asking an assistant to "order this" can traverse all five in seconds: A2A or UCP discovery finds the merchant, ACP (or UCP checkout) structures the cart, AP2 proves the user actually authorized the spend, and x402 settles an API-side component on-chain. Each hop hands over a small JSON object - and every hop breaks silently if one required field is wrong.</p>
+
+<div class="cta">
+<h3 style="margin-top:0">Get the whole deployment checked as a system</h3>
+<p>Validators grade one object at a time. The <a href="https://sipi.bot/audit/"><strong>agentic commerce readiness audit</strong></a> (fixed scope, EUR 990) reviews your discovery, checkout, mandate and payment flow together - architecture, integrity bindings, escalation paths, and EU AI Act exposure.</p>
+</div>
+
+<h2>FAQ</h2>
+<h3>Do these standards compete?</h3>
+<p>Mostly no. ACP checkout could carry an AP2 mandate; UCP and ACP target different agent surfaces; x402 is the payment layer rather than a commerce flow. Treating them as one stack is the pragmatic read.</p>
+<h3>Which one first?</h3>
+<p>The one your buyers use: sell through ChatGPT means ACP, through Google AI Mode means UCP, machine-to-machine API sales means x402, agent-to-agent means A2A. AP2 matters once an agent spends on someone's behalf.</p>
+<h3>What does validation cost?</h3>
+<p>Free previews grade a sample or fetch a live well-known object; paid validation of your own object is $0.002 per call in USDC on Base.</p>
+
+<p class="small">Related: <a href="https://sipiteno.com/a2a-agent-discovery">A2A agent discovery</a> &middot; <a href="https://sipiteno.com/instant-checkout-seller-requirements">Instant Checkout seller requirements</a> &middot; <a href="https://sipiteno.com/agentic-commerce-standards-checker">standards checker hub</a> &middot; <a href="https://sipi.bot/audit/">readiness audit</a></p>
+</main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "UCP vs ACP vs AP2 vs A2A vs x402: the agentic commerce standards, compared",
+      "about": "Comparison of the five open agent commerce standards and their validator tools",
+      "url": "https://sipiteno.com/agent-commerce-standards-comparison"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Do these standards compete?", "acceptedAnswer": {"@type": "Answer", "text": "Mostly no. ACP checkout could carry an AP2 mandate; UCP and ACP target different agent surfaces; x402 is the payment layer. Treating them as one stack is the pragmatic read."}},
+        {"@type": "Question", "name": "Which one should I implement first?", "acceptedAnswer": {"@type": "Answer", "text": "The one your buyers use: ChatGPT means ACP, Google AI Mode means UCP, machine-to-machine API sales means x402, agent-to-agent means A2A. AP2 matters once an agent spends on someone's behalf."}},
+        {"@type": "Question", "name": "What does validation cost?", "acceptedAnswer": {"@type": "Answer", "text": "Free previews grade a sample or fetch a live well-known object; paid validation is $0.002 per call in USDC on Base."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
