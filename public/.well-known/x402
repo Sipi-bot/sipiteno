@@ -11262,6 +11262,14 @@
         "GET"
       ],
       "category": "pricing"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payment-policy",
+      "description": "x402-payment-policy: rule-based protective fencing for an agent wallet. mode=policy generates a canonical pp.v1 payment policy (per-call/hourly/daily caps, domain allowlist and blocklist) from a few params; mode=evaluate checks one payment request against a pp.v1 policy and returns allow or deny with exact reasons. The condition layer panelists say agents need before they can be trusted with money. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

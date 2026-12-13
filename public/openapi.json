@@ -30151,6 +30151,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-payment-policy": {
+      "get": {
+        "summary": "x402-payment-policy",
+        "description": "x402-payment-policy: rule-based protective fencing for an agent wallet. mode=policy generates a canonical pp.v1 payment policy (per-call/hourly/daily caps, domain allowlist and blocklist) from a few params; mode=evaluate checks one payment request against a pp.v1 policy and returns allow or deny with exact reasons. The condition layer panelists say agents need before they can be trusted with money. Offline, deterministic. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
+            "example": "https%3A//sipiteno.com"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
+            "example": "sipiteno-agent-pre-checks"
+          },
+          {
+            "name": "days_back",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "look-back window in days, 7-90, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
