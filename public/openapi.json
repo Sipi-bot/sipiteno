@@ -31265,6 +31265,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-ucp-readiness": {
+      "get": {
+        "summary": "x402-ucp-readiness",
+        "description": "x402-ucp-readiness: grade a merchant's readiness for the Universal Commerce Protocol, the open agentic-commerce standard by Google and Shopify. mode=discovery grades a UCP discovery profile (version, capabilities, services, checkout capability); mode=checkout grades a checkout response against the spec's required fields (line_items, status enum, currency, totals, legal links, payment handlers). Verdict plus a named fix list. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "discovery (default) or checkout",
+            "example": "discovery"
+          },
+          {
+            "name": "profile",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=discovery: the UCP discovery profile / metadata object (JSON)",
+            "example": "%7B%22version%22%3A%222026-01-11%22%7D"
+          },
+          {
+            "name": "checkout",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=checkout: the UCP checkout response object (JSON)",
+            "example": "%7B%22id%22%3A%22chk_1%22%2C%22status%22%3A%22incomplete%22%7D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
