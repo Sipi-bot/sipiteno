@@ -11478,6 +11478,14 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-acp-checkout-audit",
+      "description": "x402-acp-checkout-audit: grade an ACP checkout session, the object a business returns so an AI agent can render checkout and pay (Agentic Commerce Protocol by OpenAI and Stripe, behind Instant Checkout in ChatGPT). Checks the 2026-04-17 schema requirements: id, 11-value status enum, ISO 4217 currency, protocol version, line_items, minor-unit totals, fulfillment options, messages, links, payment handlers, RFC 3339 expiry (expired never conforms). Verdict plus a named fix list. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

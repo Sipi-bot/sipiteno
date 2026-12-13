@@ -28,7 +28,7 @@ code{background:var(--card);padding:.1rem .3rem;border-radius:3px;font-size:.9em
 <body>
 <main>
 <h1>Agentic commerce standards checker</h1>
-<p class="lead">Agents now buy through three open standards: <strong>AP2</strong> (Agent Payments Protocol, Google), <strong>UCP</strong> (Universal Commerce Protocol, Google&nbsp;+&nbsp;Shopify) and <strong>x402 v2</strong> (the HTTP payment protocol Cloudflare's Monetization Gateway settles with). Each one hands you a small JSON object to get right - a mandate, a checkout response, a payment-requirements payload, a spend policy. We validate all of them, deterministically, with a named fix list.</p>
+<p class="lead">Agents now buy through four open standards: <strong>AP2</strong> (Agent Payments Protocol, Google), <strong>UCP</strong> (Universal Commerce Protocol, Google&nbsp;+&nbsp;Shopify), <strong>ACP</strong> (Agentic Commerce Protocol, OpenAI&nbsp;+&nbsp;Stripe) and <strong>x402 v2</strong> (the HTTP payment protocol Cloudflare's Monetization Gateway settles with). Each one hands you a small JSON object to get right - a mandate, a checkout response, a payment-requirements payload, a spend policy. We validate all of them, deterministically, with a named fix list.</p>
 <p>Every checker below has a <strong>free preview</strong> you can open right now, no payment. The paid endpoints run the identical logic and cost $0.002 per call, settled in USDC on Base over x402.</p>
 
 <h2>1. AP2 Checkout Mandate validator</h2>
@@ -46,6 +46,10 @@ code{background:var(--card);padding:.1rem .3rem;border-radius:3px;font-size:.9em
 <h2>4. x402 v2 challenge decoder and Cloudflare Monetization Gateway audit</h2>
 <p>When an agent hits a paid resource it gets a <code>402 Payment Required</code> with a base64 <code>PAYMENT-REQUIRED</code> header. The decoder turns it into plain English: scheme, chain, token, payTo, amount. The Cloudflare Monetization Gateway audit checks the same payloads against what Cloudflare documents: <code>x402Version: 2</code>, https resource, CAIP-2 networks, atomic-unit amounts, EVM <code>payTo</code>, and the variable-pricing duty - your origin must validate the <code>PAYMENT-CONTEXT</code> JWT and report the actual charge in <code>PAYMENT-SETTLEMENT</code>.</p>
 <p>Decoder paid: <a href="https://sipiteno.com/api/x402/x402-pay-decode">$0.002</a> &middot; gateway audit paid: <a href="https://sipiteno.com/api/x402/x402-cf-gateway-audit">$0.002</a></p>
+
+<h2>5. ACP checkout session validator (OpenAI x Stripe)</h2>
+<p>The Agentic Commerce Protocol powers Instant Checkout in ChatGPT: your business returns a checkout session and the agent renders and pays it, while you stay the merchant of record. The validator checks the required fields from the 2026-04-17 schema: session id, the 11-value status enum, ISO 4217 currency, the protocol version declaration, authoritative line items, integer minor-unit totals, fulfillment options, messages, links, and <code>capabilities.payment.handlers</code> with the full handler field set (including the delegate-payment spec requirement), plus RFC 3339 expiry - an expired session never passes.</p>
+<p><a href="https://sipiteno.com/api/x402/x402-acp-checkout-audit-preview?session=%7B%22id%22%3A%22csn_1%22%2C%22status%22%3A%22ready_for_payment%22%2C%22currency%22%3A%22US%22%7D">Try a broken session free</a> &middot; paid: <a href="https://sipiteno.com/api/x402/x402-acp-checkout-audit">$0.002</a></p>
 
 <div class="cta">
 <h3 style="margin-top:0">Want the whole deployment checked?</h3>
