@@ -30059,6 +30059,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-bazaar-metadata": {
+      "get": {
+        "summary": "x402-bazaar-metadata",
+        "description": "x402-bazaar-metadata: decode your x402 v2 402 challenge and grade its Coinbase Bazaar discovery extension against the x402.org spec - info.input (how agents call you), info.output (what they get), schema, resource description, accepts completeness. Bazaar cards and catalog scanners depend on this metadata and give no detail when it is wrong. One call returns all signals, the verdict (bazaar_ready / bazaar_partial / bazaar_missing) and an exact fix list. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
+            "example": "https%3A//sipiteno.com"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
+            "example": "sipiteno-agent-pre-checks"
+          },
+          {
+            "name": "days_back",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "look-back window in days, 7-90, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
