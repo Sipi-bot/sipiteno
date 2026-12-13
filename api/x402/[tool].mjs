@@ -1,3 +1,4 @@
+import { previewRateLimit } from "../_lib/preview-rate-limit.mjs";
 // One Vercel function serving several paid x402 tools: /api/x402/<tool>
 // Each tool follows the Store Check flow (verify -> run -> settle only on a real answer). See api/_lib/x402-paid.mjs.
 import { servePaid } from "../_lib/x402-paid.mjs";
@@ -919,6 +920,7 @@ export default async function handler(req, res, deps = {}) {
   const slug = String((req.query && req.query.tool) || "").toLowerCase();
   if (slug === "_health") return handleHealth(req, res, deps);
   if (slug === "_stats") return handleStats(req, res, deps);
+  if (slug.endsWith("-preview") && !previewRateLimit(req, res)) return;
   if (slug === "source-search-preview") return sourceSearchPreview(req, res, deps);
   if (slug === "csv-preflight-preview") return csvPreflightPreview(req, res, deps);
   if (slug.endsWith("-preview")) {
