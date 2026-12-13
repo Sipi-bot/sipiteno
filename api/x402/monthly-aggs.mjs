@@ -57,7 +57,7 @@ export default async function handler(req, res) {
         count(*)::int AS calls,
         count(*) FILTER (WHERE billed = 'paid' AND tx_hash IS NOT NULL)::int AS paid_settled,
         coalesce(sum(CASE WHEN billed = 'paid' AND tx_hash IS NOT NULL
-                          AND amount ~ '^[0-9]+(\\.[0-9]+)?$'
+                          AND amount IS NOT NULL
                      THEN amount::float8 ELSE 0 END), 0)::float8 AS revenue
       FROM public.call_log
       WHERE at > now() - (${DAYS} * interval '1 day')
