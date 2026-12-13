@@ -325,6 +325,8 @@ import {ap2MandateAuditTool} from "../_lib/x402tools/x402-ap2-mandate-audit.mjs"
 import {acpCheckoutAuditTool} from "../_lib/x402tools/x402-acp-checkout-audit.mjs";
 import {a2aAgentCardAuditTool} from "../_lib/x402tools/x402-a2a-agent-card-audit.mjs";
 import {positionSizingTool} from "../_lib/x402tools/x402-position-sizing.mjs";
+import {invoiceDisputeTool} from "../_lib/x402tools/x402-invoice-dispute.mjs";
+import {sellerStandingTool} from "../_lib/x402tools/x402-seller-standing.mjs";
 import {paymentMethodsManifestTool} from "../_lib/x402tools/x402-payment-methods-manifest.mjs";
 import {meteredSessionTool} from "../_lib/x402tools/x402-metered-session.mjs";
 import {liabilityTermsTool} from "../_lib/x402tools/x402-liability-terms.mjs";
@@ -697,6 +699,8 @@ export const TOOLS = {
   "x402-acp-checkout-audit": acpCheckoutAuditTool,
   "x402-a2a-agent-card-audit": a2aAgentCardAuditTool,
   "x402-position-sizing": positionSizingTool,
+  "x402-invoice-dispute": invoiceDisputeTool,
+  "x402-seller-standing": sellerStandingTool,
   "x402-payment-methods-manifest": paymentMethodsManifestTool,
   "x402-metered-session": meteredSessionTool,
   "x402-liability-terms": liabilityTermsTool,
