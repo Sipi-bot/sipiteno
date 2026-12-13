@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instant Checkout in ChatGPT: seller requirements and how to validate your ACP checkout (2026)</title>
+<meta name="description" content="What a business needs before an AI agent can complete a purchase through Instant Checkout in ChatGPT: the ACP checkout session contract (spec 2026-04-17), the required fields ChatGPT expects in every response, the delegate payment spec, and a free validator that grades your checkout session with a named fix list.">
+<meta name="keywords" content="instant checkout chatgpt, chatgpt seller requirements, ACP checkout validation, agentic commerce protocol 2026-04-17, openai stripe agentic checkout, how to sell through chatgpt, agent ready checkout">
+<link rel="canonical" href="https://sipiteno.com/instant-checkout-seller-requirements">
+<meta property="og:title" content="Instant Checkout in ChatGPT: seller requirements, checked">
+<meta property="og:description" content="The ACP checkout session contract your store must satisfy before a ChatGPT agent can pay you - and a free validator with a named fix list.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/instant-checkout-seller-requirements">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.6rem 0 .5rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+code{background:var(--card);padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1.5rem 0}
+.small{font-size:.85rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>Instant Checkout in ChatGPT: seller requirements</h1>
+<p class="lead">When a buyer says "buy this" inside ChatGPT, the agent calls your checkout endpoints and expects a very specific object back: the <strong>ACP checkout session</strong>, defined by the Agentic Commerce Protocol (OpenAI&nbsp;+&nbsp;Stripe, spec version 2026-04-17). If any required field is missing or malformed, the agent cannot render the cart or complete the payment - and you never see the sale. This page lists what the contract expects, and gives you a validator that grades your session for free.</p>
+
+<h2>The flow ChatGPT expects (REST)</h2>
+<table>
+<tr><th>Endpoint</th><th>Purpose</th></tr>
+<tr><td><code>POST /checkout_sessions</code></td><td>agent sends the cart; you create a session and return authoritative state</td></tr>
+<tr><td><code>POST /checkout_sessions/{id}</code></td><td>apply updates (address, fulfillment, discounts)</td></tr>
+<tr><td><code>GET /checkout_sessions/{id}</code></td><td>retrieve current state</td></tr>
+<tr><td><code>POST /checkout_sessions/{id}/complete</code></td><td>finalize with the payment token in <code>payment_data</code>; you create the order and echo it</td></tr>
+<tr><td><code>POST /checkout_sessions/{id}/cancel</code></td><td>buyer or agent abandons</td></tr>
+</table>
+<p>Every response must carry the <strong>authoritative cart state</strong> - line items, totals, fulfillment options, messages, links - so the agent never has to guess what your store means.</p>
+
+<h2>The required fields in every session response</h2>
+<table>
+<tr><th>Field</th><th>What the spec demands</th></tr>
+<tr><td><code>id</code></td><td>your session id, present on every response</td></tr>
+<tr><td><code>status</code></td><td>one of 11 values: <code>incomplete</code>, <code>not_ready_for_payment</code>, <code>requires_escalation</code>, <code>authentication_required</code>, <code>ready_for_payment</code>, <code>pending_approval</code>, <code>complete_in_progress</code>, <code>completed</code>, <code>canceled</code>, <code>in_progress</code>, <code>expired</code></td></tr>
+<tr><td><code>currency</code></td><td>ISO 4217 code (three uppercase letters)</td></tr>
+<tr><td><code>protocol</code></td><td><code>{version: "2026-04-17"}</code> - the ACP version you implement</td></tr>
+<tr><td><code>line_items</code></td><td>each item: <code>id</code>, <code>item.id</code>, positive integer <code>quantity</code>, <code>totals</code></td></tr>
+<tr><td><code>totals</code></td><td>each: <code>type</code>, <code>display_text</code>, integer <code>amount</code> in minor units (100 = $1.00)</td></tr>
+<tr><td><code>fulfillment_options</code></td><td>each: <code>type</code>, <code>id</code>, <code>title</code>, <code>totals</code></td></tr>
+<tr><td><code>messages</code>, <code>links</code></td><td>arrays, may be empty but must be present</td></tr>
+<tr><td><code>capabilities.payment.handlers</code></td><td>each handler declares id, name, version, spec URI, <code>requires_delegate_payment</code>, <code>requires_pci_compliance</code>, psp, config schema, instrument schemas, config</td></tr>
+<tr><td><code>expires_at</code></td><td>RFC 3339 timestamp; an expired session never counts as payable</td></tr>
+</table>
+<p>Two details bite teams most often: totals as decimal strings instead of integer minor units, and a <code>requires_delegate_payment: true</code> handler without the delegate-payment spec URI.</p>
+
+<h2>You are the merchant of record</h2>
+<p>ACP deliberately keeps you in control: the agent never becomes the seller. Your store creates the order, processes the tokenized payment with your PSP (Stripe supports it today via the Shared Payment Token), and owns fulfillment, refunds and support. Listing in ChatGPT is a separate application - implement the protocol first, then apply at chatgpt.com/merchants.</p>
+
+<h2>Validate your session before you apply</h2>
+<p>Our checker grades one of your real session responses against the 2026-04-17 schema and returns a verdict plus a named fix list - free to preview, $0.002 per validation on the paid endpoint.</p>
+<p><a href="https://sipiteno.com/api/x402/x402-acp-checkout-audit-preview?session=%7B%22id%22%3A%22csn_1%22%2C%22status%22%3A%22ready_for_payment%22%2C%22currency%22%3A%22US%22%7D"><strong>Try the validator free</strong></a> (broken example) &middot; paid: <a href="https://sipiteno.com/api/x402/x402-acp-checkout-audit">$0.002</a></p>
+
+<div class="cta">
+<h3 style="margin-top:0">Going live on more than one agent surface?</h3>
+<p>ChatGPT is one surface. Google AI Mode shops through UCP, payments carry AP2 mandates, Cloudflare's gateway settles x402. If your checkout needs to work across all of them, that is what the <a href="https://sipi.bot/audit/"><strong>agentic commerce readiness audit</strong></a> covers - architecture, required fields, and EU AI Act exposure, fixed scope.</p>
+</div>
+
+<h2>FAQ</h2>
+<h3>Do my products automatically appear in ChatGPT once I implement ACP?</h3>
+<p>No. Protocol implementation and platform listing are separate: OpenAI onboards merchants for Instant Checkout individually. The spec is the technical prerequisite, not the listing.</p>
+<h3>Which spec version is current?</h3>
+<p>2026-04-17 is the latest stable in the public repository; the protocol has moved through dated versions since 2025-09-29. Checkers should pin the version they grade.</p>
+<h3>Can I keep my payment processor?</h3>
+<p>Yes. ACP works with any compatible PSP. The handler declarations in <code>capabilities.payment</code> are where you describe your PSP integration.</p>
+
+<p class="small">Related: <a href="https://sipiteno.com/agentic-commerce-standards-checker">all four standards, one checker page</a> &middot; <a href="https://sipiteno.com/agent-spend-control">Agent Spend Control v0</a> &middot; <a href="https://sipi.bot/audit/">readiness audit</a></p>
+</main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Instant Checkout in ChatGPT: seller requirements and how to validate your ACP checkout",
+      "about": "Agentic Commerce Protocol 2026-04-17 checkout session requirements for businesses selling through ChatGPT",
+      "url": "https://sipiteno.com/instant-checkout-seller-requirements"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type": "Question", "name": "Do my products automatically appear in ChatGPT once I implement ACP?", "acceptedAnswer": {"@type": "Answer", "text": "No. Protocol implementation and platform listing are separate: OpenAI onboards merchants for Instant Checkout individually. The spec is the technical prerequisite, not the listing."}},
+        {"@type": "Question", "name": "Which spec version is current?", "acceptedAnswer": {"@type": "Answer", "text": "2026-04-17 is the latest stable in the public repository; the protocol has moved through dated versions since 2025-09-29."}},
+        {"@type": "Question", "name": "Can I keep my payment processor?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. ACP works with any compatible PSP; the handler declarations in capabilities.payment describe your PSP integration."}}
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
