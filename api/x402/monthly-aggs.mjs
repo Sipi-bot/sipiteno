@@ -2,6 +2,8 @@
 // only). Auth: Bearer MONTHLY_AGGS_TOKEN (self-generated, stored in the vault).
 // Returns aggregate counts only: no payer hashes, no tx hashes, no raw rows.
 
+import { getSql, ensureSchema } from "../_lib/pg.mjs";
+
 const SERVICE_URL = "https://sipiteno.com";
 const DAYS = 30;
 
@@ -41,50 +43,48 @@ export default async function handler(req, res) {
     return res.end(JSON.stringify({ rpc_status: r.status, body_head: body, host_info: hostInfo }));
   }
 
-  // Paginated read of the last 30 days via PostgREST (service key bypasses RLS).
-  const since = new Date(Date.now() - DAYS * 86400_000).toISOString();
-  const byRoute = new Map();
-  let page = 0;
-  for (; page < 20; page++) {
-    const qs = new URLSearchParams({
-      at: `gte.${since}`,
-      select: "route,billed,amount,tx_hash,payer_hash",
-      order: "at.asc",
-      limit: "1000",
-    });
-    if (page > 0) qs.set("offset", String(page * 1000));
-    const url = `${String(process.env.SOS_SUPABASE_URL || "").replace(/\/$/, "")}/rest/v1/sos.calls?${qs}`;
-    const r = await fetch(url, {
-      headers: {
-        apikey: process.env.SOS_SUPABASE_KEY,
-        Authorization: "Bearer " + process.env.SOS_SUPABASE_KEY,
-      },
-    });
-    if (!r.ok) {
-      const bodyHead = (await r.text().catch(() => "")).slice(0, 120);
-      res.writeHead(502, { ...cors, "Content-Type": "application/json" });
-      return res.end(JSON.stringify({ error: "upstream_error", status: r.status, body_head: bodyHead }));
+  // SQL aggregate over the Neon call_log (server-side env credentials only).
+  const sql = getSql();
+  if (!sql) {
+    res.writeHead(503, { ...cors, "Content-Type": "application/json" });
+    return res.end(JSON.stringify({ error: "db_not_configured" }));
+  }
+  try {
+    await ensureSchema(sql);
+    const byRoute = new Map();
+    const rows = await sql`
+      SELECT route,
+        count(*)::int AS calls,
+        count(*) FILTER (WHERE billed = 'paid' AND tx_hash IS NOT NULL)::int AS paid_settled,
+        coalesce(sum(CASE WHEN billed = 'paid' AND tx_hash IS NOT NULL
+                          AND amount ~ '^[0-9]+(\\.[0-9]+)?$'
+                     THEN amount::float8 ELSE 0 END), 0)::float8 AS revenue
+      FROM public.call_log
+      WHERE at > now() - (${DAYS} * interval '1 day')
+      GROUP BY route`;
+    const payerRows = await sql`
+      SELECT DISTINCT route, payer_hash FROM public.call_log
+      WHERE at > now() - (${DAYS} * interval '1 day')
+        AND billed = 'paid' AND tx_hash IS NOT NULL AND payer_hash IS NOT NULL`;
+    const routePayers = new Map();
+    for (const r of payerRows) {
+      if (!routePayers.has(r.route)) routePayers.set(r.route, new Set());
+      routePayers.get(r.route).add(r.payer_hash);
     }
-    const rows = await r.json();
     for (const row of rows) {
       const route = String(row.route || "").slice(0, 120);
-      if (!route || route === "supabase") continue;
-      let a = byRoute.get(route);
-      if (!a) { a = { calls: 0, paid_settled: 0, unique_payers: new Set(), revenue: 0 }; byRoute.set(route, a); }
-      a.calls++;
-      const settled = row.billed === "paid" && row.tx_hash;
-      if (settled) {
-        a.paid_settled++;
-        if (row.payer_hash) a.unique_payers.add(row.payer_hash);
-        if (row.amount && /^[0-9]+(\.[0-9]+)?$/.test(row.amount)) a.revenue += parseFloat(row.amount);
-      }
+      if (!route || route === "supabase" || route === "db") continue;
+      byRoute.set(route, {
+        calls: row.calls,
+        paid_settled: row.paid_settled,
+        revenue: row.revenue,
+        payers: routePayers.get(route) || new Set(),
+      });
     }
-    if (rows.length < 1000) break;
-  }
 
   const routes = {};
   for (const [route, a] of byRoute) {
-    const payers = a.unique_payers.size;
+    const payers = a.payers.size;
     routes[route] = {
       calls_30d: a.calls,
       paid_settled_30d: a.paid_settled,
@@ -100,12 +100,11 @@ export default async function handler(req, res) {
   for (const [route, a] of byRoute) {
     total.paid_settled_30d += a.paid_settled;
     total.revenue_usdc_30d += a.revenue;
-    for (const h of a.unique_payers) {
+    for (const h of a.payers) {
       if (!payerRoutes.has(h)) payerRoutes.set(h, new Set());
       payerRoutes.get(h).add(route);
     }
   }
-  for (const [h, set] of payerRoutes) for (const r of set) total.unique_payers_30d.add(h + "@" + r);
   const uniqPayers = new Set([...payerRoutes.keys()]);
 
   res.writeHead(200, { ...cors, "Content-Type": "application/json" });
@@ -121,4 +120,8 @@ export default async function handler(req, res) {
     },
     routes,
   }));
+  } catch (e) {
+    res.writeHead(500, { ...cors, "Content-Type": "application/json" });
+    return res.end(JSON.stringify({ error: "db_error", detail: String((e && e.message) || e).slice(0, 120) }));
+  }
 }

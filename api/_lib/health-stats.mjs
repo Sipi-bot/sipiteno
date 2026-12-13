@@ -1,5 +1,6 @@
 // Daily health cron + read-only weekly stats. Both are private (Vercel CRON_SECRET or SOS_DB_KEY).
 import { logCall, rpc, cronAuthorized, HEALTH_HEADER } from "./call-log.mjs";
+import { getSql, pgPing, pgPrune } from "./pg.mjs";
 
 export const PAY_TO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
 export const ORIGIN = "https://sipiteno.com";
@@ -30,11 +31,12 @@ export async function handleHealth(req, res, deps = {}) {
   if (!cronAuthorized(req, env)) return deny(res);
 
   const checks = [];
-  const ping = await rpc(env, fetchImpl, "sos_ping", {}, 4000);
+  const sql = getSql(env);
+  const ping = sql ? await pgPing(sql, 4000) : await rpc(env, fetchImpl, "sos_ping", {}, 4000);
   const dbUp = Boolean(ping.data && ping.data.ok);
-  checks.push({ route: "supabase", up: dbUp, http_status: dbUp ? 200 : 0 });
+  checks.push({ route: sql ? "db" : "supabase", up: dbUp, http_status: dbUp ? 200 : 0 });
   if (!dbUp) {
-    await logCall({ route: "supabase", http_status: 0, billed: "health" }, { env, fetch: fetchImpl }).catch(() => {});
+    await logCall({ route: sql ? "db" : "supabase", http_status: 0, billed: "health" }, { env, fetch: fetchImpl }).catch(() => {});
   }
 
   for (const t of HEALTH_TARGETS) {
@@ -64,7 +66,9 @@ export async function handleHealth(req, res, deps = {}) {
     await logCall({ route: t.route, http_status: status || 0, billed: "health" }, { env, fetch: fetchImpl });
   }
 
-  const prune = await rpc(env, fetchImpl, "sos_prune_calls", { p_days: RETENTION_DAYS }, 8000);
+  const prune = sql
+    ? await pgPrune(sql, RETENTION_DAYS, 8000)
+    : await rpc(env, fetchImpl, "sos_prune_calls", { p_days: RETENTION_DAYS }, 8000);
   const ok = checks.every((c) => c.up);
   return res.status(ok ? 200 : 503).json({
     ok,

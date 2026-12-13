@@ -3,6 +3,7 @@
 // (never the raw address) so we can compute free→paid conversion and attribute refunds.
 // No IP, no user-agent, no request/response bodies.
 import crypto from "node:crypto";
+import { getSql, ensureSchema, raceTimeout } from "./pg.mjs";
 
 export const HEALTH_HEADER = "x-sipiteno-health";
 
@@ -34,8 +35,21 @@ export async function rpc(env, fetchImpl, fn, args, timeoutMs = 1500) {
 }
 
 export async function logCall(ev, { env = process.env, fetch: fetchImpl = fetch } = {}) {
-  if (!env || !env.SOS_SUPABASE_URL) return;
   const payerHash = ev.payer_hash || (ev.payer ? hmac(env.SOS_DB_KEY, ev.payer) : null);
+  const sql = getSql(env);
+  if (sql) {
+    const insert = (async () => {
+      await ensureSchema(sql);
+      await sql`INSERT INTO public.call_log (route, http_status, billed, amount, network, tx_hash, payer_hash)
+        VALUES (${ev.route || ""}, ${Number(ev.http_status) || 0}, ${ev.billed || "error"},
+                ${ev.amount == null ? null : String(ev.amount)}, ${ev.network || null},
+                ${ev.tx_hash || null}, ${payerHash})`;
+      return { data: { ok: true } };
+    })();
+    await Promise.race([insert.catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
+    return;
+  }
+  if (!env || !env.SOS_SUPABASE_URL) return;
   const args = {
     p_route: ev.route || "",
     p_http_status: Number(ev.http_status) || 0,

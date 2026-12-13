@@ -32,7 +32,7 @@ const req = { method: "GET", url: "/api/x402/x402-refund-sla", headers: {} };
   ok(!!params.id, "challenge has id");
   ok(params.method === "tempo", "challenge method=tempo");
   ok(params.intent === "charge", "challenge intent=charge");
-  ok(!!params.realm && params.realm.includes("sipiteno"), "challenge realm present");
+  ok(params.realm === "sipiteno.com", "challenge realm pinned to canonical origin");
   ok(!!params.request, "challenge has request blob");
   let reqObj = null;
   try { reqObj = JSON.parse(Buffer.from(params.request, "base64url").toString("utf-8")); } catch {}
