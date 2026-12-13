@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Position Sizing API for Trading Agents: Kelly, Fixed-Fraction, Vol-Target with a Funding Cap</title>
+<meta name="description" content="Autonomous crypto trading agents lose money sizing positions by eyeball. One API call returns the exact position size from Kelly, fixed-fraction or vol-target sizing, capped by your leverage ceiling and a funding-rate budget. Deterministic math, $0.002 per call, free preview.">
+<meta name="keywords" content="position sizing api, kelly criterion calculator api, trading bot position sizing, crypto agent risk management, funding rate position size, hyperliquid trading agent, vol targeting api">
+<link rel="canonical" href="https://sipiteno.com/position-sizing-api">
+<meta property="og:title" content="Position Sizing API for Trading Agents (Kelly + funding cap)">
+<meta property="og:description" content="Size or block a trade in one call: Kelly, fixed-fraction or vol-target sizing with stop distance, a leverage ceiling and a funding-rate cap. Deterministic math, no keys, $0.002 per call.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/position-sizing-api">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em;white-space:pre-wrap;word-break:break-all}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How should an autonomous trading agent size its positions?","acceptedAnswer":{"@type":"Answer","text":"With a formula, not a vibe. The Kelly criterion sizes a position from win rate and payoff ratio; fixed-fraction sizing risks a fixed percent of equity per trade; volatility targeting scales position size by target volatility divided by realized volatility. A sizing API applies the formula deterministically and also enforces hard caps: half-Kelly ceiling, a leverage limit and a funding-cost budget."}},
+{"@type":"Question","name":"What is a funding cap in position sizing?","acceptedAnswer":{"@type":"Answer","text":"Perpetual futures charge a funding rate on the full notional every 8 hours or so. A leveraged position therefore pays funding rate x leverage per year on its equity. The funding cap divides your acceptable annual funding budget by the funding rate: a 12% APR funding rate with a 5% budget caps leverage at 0.42x, and above a 5% rate on a 5% budget the trade is not fundable at all. The sizing API applies this cap on top of your maximum leverage and returns sized, capped or blocked."}},
+{"@type":"Question","name":"Why is Kelly capped at 25% in this API?","acceptedAnswer":{"@type":"Answer","text":"Full Kelly maximizes long-run growth but produces drawdowns most operators cannot sit through. The API hard-caps the risk fraction at 25% of equity per trade (half-Kelly discipline or tighter) and reports when the cap fired, so an agent can never talk itself into a 40% equity risk from an overfit backtest win rate."}},
+{"@type":"Question","name":"Is there a position sizing API for Hyperliquid or other perps agents?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Sipiteno position-sizing endpoint is rail-neutral pure math: it takes your equity, stop distance, win rate and payoff ratio (or fixed risk percent, or target vs realized volatility), plus funding APR and a funding budget, and returns position_usd, leverage_used, the binding cap and annual funding cost. Deterministic, no keys, no account, $0.002 per call on Base via x402, with a free preview route for testing."}},
+{"@type":"Question","name":"What does the API return when the trade should not be opened?","acceptedAnswer":{"@type":"Answer","text":"A blocked verdict with a reason. NO_EDGE means the Kelly fraction is zero or negative at the given win rate and payoff ratio, so there is no positive expectancy to size into. FUNDING_BUDGET_EXCEEDED means the funding rate alone breaks your annual funding budget even at 1x leverage. Both come with a fix list, and the call still costs $0.002 because stopping a bad trade is the product."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sipiteno Position Sizing","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://sipiteno.com/position-sizing-api","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"},"description":"Funding-aware position sizing API for autonomous trading agents: Kelly, fixed-fraction and vol-target modes with a half-Kelly ceiling, leverage cap and funding-rate cap. Returns sized, capped or blocked with full numbers."}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno field notes · updated 13 December 2026 · tools shipped and live-checked</p>
+<h1>Position sizing API for trading agents: Kelly, fixed-fraction, vol-target with a funding cap</h1>
+<p class="lead">Autonomous crypto trading agents die in two ways: they size positions by eyeball, or they ignore that perpetual funding eats leveraged equity every 8 hours. One deterministic API call fixes both - it returns the exact position size, the binding cap, and a sized / capped / blocked verdict with reasons. No keys, no account, $0.002 per call.</p>
+
+<h2>Three sizing modes, one contract</h2>
+<table>
+<tr><th>Mode</th><th>Inputs</th><th>Answers</th></tr>
+<tr><td><span class="badge">kelly</span></td><td>win rate, payoff ratio, stop distance</td><td>How much equity can this edge justify? Kelly fraction, hard-capped at 25% (half-Kelly discipline), converted to position size through your stop.</td></tr>
+<tr><td><span class="badge">fixed_fraction</span></td><td>risk percent, stop distance</td><td>"Risk 2% per trade" as an exact position size, with an oversized risk request capped and flagged.</td></tr>
+<tr><td><span class="badge">vol_target</span></td><td>target vol, realized vol, stop distance</td><td>Position scaled by target/realized volatility, so a calm market gets size and a violent one shrinks it.</td></tr>
+</table>
+
+<h2>The funding cap is the part everyone else is missing</h2>
+<p>A perpetual position pays <code>funding APR x leverage</code> on equity per year. Most sizing calculators stop at the formula and let a 12% funding rate quietly tax a 10x position at 120% a year. This API divides your funding budget by the funding rate and applies it as a leverage ceiling:</p>
+<code>leverage_cap = min(max_leverage, fundingBudgetApr / fundingApr)</code>
+<p>Live example, run against the free preview route - a 55% win rate, 1.8 payoff, 2% stop, $10k equity, 12% funding with a 15% budget:</p>
+<code>GET /api/x402/x402-position-sizing-preview?mode=kelly&amp;equity=10000&amp;winRate=55&amp;payoffRatio=1.8&amp;stopPct=2&amp;fundingApr=12&amp;fundingBudgetApr=15&amp;maxLeverage=5
+  -> verdict: capped
+  -> position_usd: 12500 (1.25x), leverage_cap: 1.25 (funding cap binds, not maxLeverage)
+  -> annual_funding_cost_usd: 1500</code>
+<p>And when the math says do not trade, it blocks with a reason: <code>NO_EDGE</code> (win rate 40%, payoff 1.2 - Kelly is negative) or <code>FUNDING_BUDGET_EXCEEDED</code> (a 12% funding rate against a 5% budget is not fundable at any leverage). Each blocked response ships a fix list, because a blocked trade is the product working.</p>
+
+<h2>The wider trader-agent kit</h2>
+<ul>
+<li><a href="https://sipiteno.com/api/x402/funding-rates-preview?symbol=ETH">funding-rates</a> - current and predicted funding across venues, the input the cap consumes.</li>
+<li><a href="https://sipiteno.com/api/x402/x402-token-volatility-preview?symbol=BTC&amp;window_days=30">token-volatility</a> - realized vol for vol_target mode.</li>
+<li><a href="https://sipiteno.com/api/x402/crypto-history-preview?token=coingecko:ethereum&amp;period=7d">crypto-history</a> - price series for backtesting the win rate you feed Kelly.</li>
+<li><a href="https://sipiteno.com/x402-agent-spending-limits">spending limits (pp.v1 + ds.v1)</a> - cap what the agent can spend on trades at all, the layer above sizing.</li>
+</ul>
+
+<div class="card">
+<p><strong>Start here (5 minutes):</strong> wire the preview route into your agent's pre-trade step with your real equity, stop and funding budget; when the verdict reads <em>sized</em> or <em>capped</em>, send the order with the returned position size; treat <em>blocked</em> as a hard no-trade. Previews are free; signed results are $0.002 per call on Base via x402 - smaller than one tick of the liquidation it prevents.</p>
+</div>
+
+<footer>Sipiteno runs the x402 tool catalog at sipiteno.com - 366 shipped tools, every endpoint live-checked weekly. Full catalog: <a href="https://sipiteno.com/x402-catalog">x402-catalog</a>. This page targets the operator of a live trading agent; the paid endpoint is <a href="https://sipiteno.com/api/x402/x402-position-sizing">x402-position-sizing</a>.</footer>
+</main>
+</body>
+</html>
