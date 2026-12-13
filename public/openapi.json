@@ -31723,6 +31723,426 @@
           }
         }
       }
+    },
+    "/api/x402/x402-keyless-roi": {
+      "get": {
+        "summary": "x402-keyless-roi",
+        "description": "You run a paid API: a human provisions a key per customer and answers key tickets. x402-keyless-roi prices dropping keys for x402: ops-hours saved/month at 50 USD/h, churn recovered from easier onboarding, minus one-time setup. Verdict: switch_now / breakeven / keep_keys. $0.002 on Base. Params: current_paid_customers=, onboarding_minutes_per_customer=, support_tickets_per_month=, arpu_usd= (required), minutes_per_ticket=.",
+        "parameters": [
+          {
+            "name": "current_paid_customers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paying customers on API keys today",
+            "example": "120"
+          },
+          {
+            "name": "onboarding_minutes_per_customer",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human minutes to provision one customer key",
+            "example": "15"
+          },
+          {
+            "name": "support_tickets_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "key/support tickets per month",
+            "example": "40"
+          },
+          {
+            "name": "minutes_per_ticket",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes per ticket",
+            "example": "20"
+          },
+          {
+            "name": "arpu_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly revenue per customer in USD",
+            "example": "29"
+          },
+          {
+            "name": "churn_pct_from_onboarding",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "extra churn from onboarding friction, %",
+            "example": "2"
+          },
+          {
+            "name": "x402_setup_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-time hours to wire x402",
+            "example": "4"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-earn-readiness": {
+      "get": {
+        "summary": "x402-earn-readiness",
+        "description": "Can your API earn from agents unattended? x402-earn-readiness grades weekly human approvals, key provisioning minutes and three machine flags (manifest, auto receipt, webhook/poll). Verdicts: earn_ready, earn_partial, manual_loop, plus friction hours and gaps. $0.002 on Base. Params: human_approvals_per_week=, key_provisioning_minutes_per_week=, supports_machine_manifest=, supports_auto_receipt=, supports_webhook_or_poll=, refund_sla_hours=.",
+        "parameters": [
+          {
+            "name": "human_approvals_per_week",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human approvals per week",
+            "example": "1"
+          },
+          {
+            "name": "key_provisioning_minutes_per_week",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human minutes per week provisioning keys",
+            "example": "0"
+          },
+          {
+            "name": "supports_machine_manifest",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "machine-readable manifest live (0/1)",
+            "example": "1"
+          },
+          {
+            "name": "supports_auto_receipt",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "auto receipt per paid call (0/1)",
+            "example": "1"
+          },
+          {
+            "name": "supports_webhook_or_poll",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "webhook or pollable status (0/1)",
+            "example": "1"
+          },
+          {
+            "name": "refund_sla_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "refund SLA in hours",
+            "example": "48"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-tool-reputation": {
+      "get": {
+        "summary": "x402-tool-reputation",
+        "description": "Per x402 Foundation, tool reputation is NOT solved at the protocol layer. x402-tool-reputation grades ONE paid tool from the buyer's history: calls made, verified results, disputes opened/lost, refunds, price vs median. Score 0-100, flags, verdict reputable / unproven / avoid. Deterministic, no account. $0.002 on Base. Params: calls_made=, calls_verified=, disputes_opened=, disputes_lost=, refunds_voluntary=, price_usd=, category_median_usd=.",
+        "parameters": [
+          {
+            "name": "calls_made",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "times you called this tool",
+            "example": "320"
+          },
+          {
+            "name": "calls_verified",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "calls with checkable receipts",
+            "example": "310"
+          },
+          {
+            "name": "disputes_opened",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "disputes you opened on results",
+            "example": "2"
+          },
+          {
+            "name": "disputes_lost",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "disputes you lost",
+            "example": "0"
+          },
+          {
+            "name": "refunds_voluntary",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "voluntary refunds received",
+            "example": "1"
+          },
+          {
+            "name": "price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tool price per call in USD",
+            "example": "0.002"
+          },
+          {
+            "name": "category_median_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "median price in its category",
+            "example": "0.002"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-marginal-value": {
+      "get": {
+        "summary": "x402-marginal-value",
+        "description": "With an API key an agent spams retries because it never sees a price; with 402 the price is in context and it must reason about marginal cost. x402-marginal-value grades ONE buy decision from task value, price, remaining budget and success odds. Verdicts: call, thin, skip_price, over_budget. Pure math, no account. $0.002 on Base. Params: task_value_usd= (required), price_usd=, budget_remaining_usd=, expected_success_pct=, calls_planned=.",
+        "parameters": [
+          {
+            "name": "task_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "value of completing the task in USD",
+            "example": "50"
+          },
+          {
+            "name": "price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per tool call in USD",
+            "example": "0.002"
+          },
+          {
+            "name": "budget_remaining_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent budget left in USD",
+            "example": "5"
+          },
+          {
+            "name": "expected_success_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected success probability 1-100",
+            "example": "95"
+          },
+          {
+            "name": "calls_planned",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "calls you plan to make",
+            "example": "1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-vendor-compare": {
+      "get": {
+        "summary": "x402-vendor-compare",
+        "description": "Agentic buyer-side discovery: x402-vendor-compare picks between two candidate paid tools for one job. Per-vendor price, receipts pct, disputes and uptime in; each vendor gets price_score, reliability, total, a pick_a / pick_b / tie verdict, margin and reasons. Deterministic math, no network. $0.002 on Base. Params: price_a=, price_b=, verified_a=, verified_b=, disputes_a=, disputes_b=, uptime_a=, uptime_b=, price_weight= (default 0.4).",
+        "parameters": [
+          {
+            "name": "price_a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "vendor A price USD",
+            "example": "0.002"
+          },
+          {
+            "name": "price_b",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "vendor B price USD",
+            "example": "0.005"
+          },
+          {
+            "name": "verified_a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "vendor A verified-call pct 0-100",
+            "example": "95"
+          },
+          {
+            "name": "verified_b",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "vendor B verified-call pct 0-100",
+            "example": "60"
+          },
+          {
+            "name": "disputes_a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "vendor A disputes",
+            "example": "1"
+          },
+          {
+            "name": "disputes_b",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "vendor B disputes",
+            "example": "9"
+          },
+          {
+            "name": "uptime_a",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "vendor A uptime pct 50-100",
+            "example": "99.9"
+          },
+          {
+            "name": "uptime_b",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "vendor B uptime pct 50-100",
+            "example": "97"
+          },
+          {
+            "name": "price_weight",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "weight on price 0-1",
+            "example": "0.4"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

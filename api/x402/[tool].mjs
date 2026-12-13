@@ -327,6 +327,11 @@ import {a2aAgentCardAuditTool} from "../_lib/x402tools/x402-a2a-agent-card-audit
 import {positionSizingTool} from "../_lib/x402tools/x402-position-sizing.mjs";
 import {invoiceDisputeTool} from "../_lib/x402tools/x402-invoice-dispute.mjs";
 import {sellerStandingTool} from "../_lib/x402tools/x402-seller-standing.mjs";
+import {keylessRoiTool} from "../_lib/x402tools/x402-keyless-roi.mjs";
+import {earnReadinessTool} from "../_lib/x402tools/x402-earn-readiness.mjs";
+import {toolReputationTool} from "../_lib/x402tools/x402-tool-reputation.mjs";
+import {marginalValueTool} from "../_lib/x402tools/x402-marginal-value.mjs";
+import {vendorCompareTool} from "../_lib/x402tools/x402-vendor-compare.mjs";
 import {paymentMethodsManifestTool} from "../_lib/x402tools/x402-payment-methods-manifest.mjs";
 import {meteredSessionTool} from "../_lib/x402tools/x402-metered-session.mjs";
 import {liabilityTermsTool} from "../_lib/x402tools/x402-liability-terms.mjs";
@@ -701,6 +706,11 @@ export const TOOLS = {
   "x402-position-sizing": positionSizingTool,
   "x402-invoice-dispute": invoiceDisputeTool,
   "x402-seller-standing": sellerStandingTool,
+  "x402-keyless-roi": keylessRoiTool,
+  "x402-earn-readiness": earnReadinessTool,
+  "x402-tool-reputation": toolReputationTool,
+  "x402-marginal-value": marginalValueTool,
+  "x402-vendor-compare": vendorCompareTool,
   "x402-payment-methods-manifest": paymentMethodsManifestTool,
   "x402-metered-session": meteredSessionTool,
   "x402-liability-terms": liabilityTermsTool,

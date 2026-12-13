@@ -11518,6 +11518,46 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-keyless-roi",
+      "description": "You run a paid API: a human provisions a key per customer and answers key tickets. x402-keyless-roi prices dropping keys for x402: ops-hours saved/month at 50 USD/h, churn recovered from easier onboarding, minus one-time setup. Verdict: switch_now / breakeven / keep_keys. $0.002 on Base. Params: current_paid_customers=, onboarding_minutes_per_customer=, support_tickets_per_month=, arpu_usd= (required), minutes_per_ticket=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-earn-readiness",
+      "description": "Can your API earn from agents unattended? x402-earn-readiness grades weekly human approvals, key provisioning minutes and three machine flags (manifest, auto receipt, webhook/poll). Verdicts: earn_ready, earn_partial, manual_loop, plus friction hours and gaps. $0.002 on Base. Params: human_approvals_per_week=, key_provisioning_minutes_per_week=, supports_machine_manifest=, supports_auto_receipt=, supports_webhook_or_poll=, refund_sla_hours=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-tool-reputation",
+      "description": "Per x402 Foundation, tool reputation is NOT solved at the protocol layer. x402-tool-reputation grades ONE paid tool from the buyer's history: calls made, verified results, disputes opened/lost, refunds, price vs median. Score 0-100, flags, verdict reputable / unproven / avoid. Deterministic, no account. $0.002 on Base. Params: calls_made=, calls_verified=, disputes_opened=, disputes_lost=, refunds_voluntary=, price_usd=, category_median_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-marginal-value",
+      "description": "With an API key an agent spams retries because it never sees a price; with 402 the price is in context and it must reason about marginal cost. x402-marginal-value grades ONE buy decision from task value, price, remaining budget and success odds. Verdicts: call, thin, skip_price, over_budget. Pure math, no account. $0.002 on Base. Params: task_value_usd= (required), price_usd=, budget_remaining_usd=, expected_success_pct=, calls_planned=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-vendor-compare",
+      "description": "Agentic buyer-side discovery: x402-vendor-compare picks between two candidate paid tools for one job. Per-vendor price, receipts pct, disputes and uptime in; each vendor gets price_score, reliability, total, a pick_a / pick_b / tie verdict, margin and reasons. Deterministic math, no network. $0.002 on Base. Params: price_a=, price_b=, verified_a=, verified_b=, disputes_a=, disputes_b=, uptime_a=, uptime_b=, price_weight= (default 0.4).",
+      "methods": [
+        "GET"
+      ],
+      "category": "discovery"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

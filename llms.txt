@@ -2075,3 +2075,8 @@ Free preview: https://sipiteno.com/api/x402/x402-auth-split-fit-preview
 - [x402-position-sizing](https://sipiteno.com/api/x402/x402-position-sizing): x402-position-sizing: funding-aware position sizing for trading agents, pure math no keys. $0.002/call.
 - [x402-invoice-dispute](https://sipiteno.com/api/x402/x402-invoice-dispute): A buyer disputes your USDC invoice: wrong amount, duplicate charge, services not received, unauthorized. $0.005/call.
 - [x402-seller-standing](https://sipiteno.com/api/x402/x402-seller-standing): Before a buyer wires an agent seller, x402-seller-standing scores the seller's job history: delivered jobs, disputes, lost disputes, voluntary refunds and evidence-complete receipts in one call. $0.005/call.
+- [x402-keyless-roi](https://sipiteno.com/api/x402/x402-keyless-roi): You run a paid API: a human provisions a key per customer and answers key tickets. $0.002/call.
+- [x402-earn-readiness](https://sipiteno.com/api/x402/x402-earn-readiness): Can your API earn from agents unattended? x402-earn-readiness grades weekly human approvals, key provisioning minutes and three machine flags (manifest, auto receipt, webhook/poll). $0.002/call.
+- [x402-tool-reputation](https://sipiteno.com/api/x402/x402-tool-reputation): Per x402 Foundation, tool reputation is NOT solved at the protocol layer. $0.002/call.
+- [x402-marginal-value](https://sipiteno.com/api/x402/x402-marginal-value): With an API key an agent spams retries because it never sees a price; with 402 the price is in context and it must reason about marginal cost. $0.002/call.
+- [x402-vendor-compare](https://sipiteno.com/api/x402/x402-vendor-compare): Agentic buyer-side discovery: x402-vendor-compare picks between two candidate paid tools for one job. $0.002/call.
