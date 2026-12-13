@@ -42,6 +42,8 @@ function extractText(content) {
   return fixed.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
 }
 
+import { guardedFetch } from "../ssrf-guard.mjs";
+
 export const pdfTextTool = {
   slug: "x402-pdf-text",
   path: "/api/x402/x402-pdf-text",
@@ -68,7 +70,7 @@ export const pdfTextTool = {
   },
   async run(v) {
     try {
-      const res = await fetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "follow", signal: AbortSignal.timeout(25000) });
+      const res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(25000) });
       const ab = await res.arrayBuffer();
       const head = Buffer.from(ab.slice(0, 5)).toString("latin1");
       if (!head.startsWith("%PDF")) return { ok: true, result: { error: "not_pdf", url: v.url, status: res.status } };

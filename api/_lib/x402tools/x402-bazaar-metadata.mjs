@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-bazaar-metadata: decode an endpoint's x402 v2 402 challenge and grade
 // its Coinbase Bazaar discovery extension against the x402.org v2 spec.
 // The Bazaar extension (extensions.bazaar) is what lets agent UIs render a rich
@@ -119,7 +120,7 @@ export function gradeBazaar(challenge, hadChallengeHeader) {
 }
 
 async function getText(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000), redirect: "follow" });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000), redirect: "follow" });
   if (!r.ok) throw new Error(`http_${r.status}`);
   return r.text();
 }

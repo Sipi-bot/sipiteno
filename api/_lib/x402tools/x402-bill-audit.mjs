@@ -1,3 +1,4 @@
+import { guardedFetch, wrapFetch } from "../ssrf-guard.mjs";
 // x402-bill-audit: does this x402 endpoint charge what the catalog says?
 // Probes the endpoint live (free 402 challenge), parses maxAmountRequired and
 // compares it with the optional expected price and/or the price listed for that
@@ -50,7 +51,7 @@ export const billAuditTool = {
     return { ok: true, value: { endpoint: raw, expected } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
-    const _f = fetchImpl;
+    const _f = wrapFetch(fetchImpl);
     const now = Date.now();
     let byUrl = cache.byUrl;
     if (!(byUrl && now - cache.at < 15 * 60 * 1000)) {

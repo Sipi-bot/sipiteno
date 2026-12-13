@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-ontario-visibility: seller-side audit of the Ontario Protocol directory
 // (ontarioprotocol.com/listings, keyless public JSON). Ontario is an early-stage
 // agent-pay catalog with a readiness ladder most catalogs do not have:
@@ -80,13 +81,13 @@ export function gradeOntario(listed, manifest) {
 }
 
 async function getJson(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
   if (!r.ok) throw new Error(`http_${r.status}`);
   return r.json();
 }
 
 async function getText(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
   if (!r.ok) throw new Error(`http_${r.status}`);
   return r.text();
 }

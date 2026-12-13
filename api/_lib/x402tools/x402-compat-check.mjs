@@ -1,3 +1,4 @@
+import { guardedFetch, wrapFetch } from "../ssrf-guard.mjs";
 // x402-compat-check: protocol interop audit for a seller's 402 challenge.
 // Fetches the endpoint's free challenge and verifies the fields clients and
 // directories rely on: x402Version 2, exact scheme, eip155:8453 network, real
@@ -39,7 +40,7 @@ export const compatCheckTool = {
     return { ok: true, value: { endpoint: p.url.href } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
-    const _f = fetchImpl;
+    const _f = wrapFetch(fetchImpl);
     let body = null;
     try {
       const res = await _f(v.endpoint, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });

@@ -1,3 +1,4 @@
+import { guardedFetch, wrapFetch } from "../ssrf-guard.mjs";
 // x402-bulk-quote: one paid call, up to 10 paid endpoints. For each target we
 // fetch the free 402 challenge (no payment sent) and return: challenge price,
 // challenge validity, one-shot latency. Use it to shortlist sellers before
@@ -65,7 +66,7 @@ export const bulkQuoteTool = {
     return { ok: true, value: { endpoints: urls } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
-    const _f = fetchImpl;
+    const _f = wrapFetch(fetchImpl);
     const quotes = [];
     for (const ep of v.endpoints) {
       const t0 = Date.now();

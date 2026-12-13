@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-asc-conformance: grade one Agent Spend Control v0 object (pp.v1, ds.v1,
 // va.v1, or da.v1) against the published open spec
 // (https://sipiteno.com/agent-spend-control). The spec is public; the grader
@@ -213,7 +214,7 @@ export const ascConformanceTool = {
     }
     let fetched;
     if (v.url && !v.object) {
-      const r = await fetch(v.url, {
+      const r = await fetch(await assertPublicHttpUrl(v.url), {
         headers: { "User-Agent": "sipiteno-x402-conformance/1.0 (portfolio tool; contact sales@sipiteno.com)" },
         signal: AbortSignal.timeout(8000),
       });

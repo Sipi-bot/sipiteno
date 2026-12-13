@@ -1,3 +1,4 @@
+import { guardedFetch, wrapFetch } from "../ssrf-guard.mjs";
 // x402-latency-probe: performance benchmark for paid x402 endpoints. Probes a
 // URL's 402 challenge 3 times, reports median/first TTFB, payload size, status
 // stability, and a plain verdict: fast / slow / flaky. No payment is spent on
@@ -47,7 +48,7 @@ export const latencyProbeTool = {
     return { ok: true, value: { endpoint: p.url.href } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
-    const _f = fetchImpl;
+    const _f = wrapFetch(fetchImpl);
     const ttfb = [];
     const statuses = [];
     let payloadBytes = 0;

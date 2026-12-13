@@ -16,6 +16,8 @@ const require2 = createRequire(import.meta.url);
 const NETWORKS = { "base": "eip155:8453", "base-sepolia": "eip155:84532", "ethereum": "eip155:1", "polygon": "eip155:137", "solana": "solana" };
 const CHAINS = new Set(Object.values(NETWORKS));
 
+import { guardedFetch } from "../ssrf-guard.mjs";
+
 export const checkEndpointTool = {
   slug: "x402-check-endpoint",
   path: "/api/x402/x402-check-endpoint",
@@ -42,7 +44,7 @@ export const checkEndpointTool = {
   async run(v) {
     let res, proto = { get: (n) => res.headers.get(n) };
     try {
-      res = await fetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, redirect: "manual", signal: AbortSignal.timeout(15000) });
+      res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
     } catch (e) {
       return { ok: true, result: { url: v.url, verdict: "unreachable", flags: ["network_error:" + String(e.message).slice(0, 40)] } };
     }

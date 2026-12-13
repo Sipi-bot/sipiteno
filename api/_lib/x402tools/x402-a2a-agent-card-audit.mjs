@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-a2a-agent-card-audit: grade an A2A (Agent2Agent, Linux Foundation,
 // originally Google) Agent Card - the discovery object an A2A server MUST
 // publish so clients can find and configure the agent.
@@ -33,7 +34,7 @@ function hostOf(rawUrl) {
 }
 
 export async function getJson(url) {
-  const r = await fetch(url, {
+  const r = await fetch(await assertPublicHttpUrl(url), {
     headers: { "user-agent": "sipiteno-x402-audit/1.0 (https://sipiteno.com; audit tool)", accept: "application/json" },
     signal: AbortSignal.timeout(8000),
   });

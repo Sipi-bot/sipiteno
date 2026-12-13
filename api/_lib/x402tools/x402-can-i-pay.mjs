@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-can-i-pay: the buyer's single decision endpoint. Before an agent pays a
 // NEW x402 seller it needs one answer: pay / pay with limits / do not pay.
 // This tool composes what normally takes four calls: the seller's probe history
@@ -121,7 +122,7 @@ function validChallenge(ch) {
 
 async function probeEndpoint(url) {
   try {
-    const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+    const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
     if (r.status !== 402) return { is402: false, challenge: null, mpp: false };
     let challenge = null;
     try {

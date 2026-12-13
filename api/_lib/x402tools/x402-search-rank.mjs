@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-search-rank: seller-side findability audit - when an agent searches
 // the catalogs for what you sell, do you appear? Discovery is the whole game:
 // x402-list's /best endpoint is the ranked-verdict engine agents use to pick
@@ -43,7 +44,7 @@ export function gradeRank(positions, cutoff) {
 }
 
 async function getJson(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
   if (!r.ok) throw new Error(`catalog_http_${r.status}`);
   return r.json();
 }

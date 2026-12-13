@@ -1,3 +1,4 @@
+import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // x402-ontario-readiness: seller-side grader against the Ontario Protocol's
 // PUBLISHED spec (/.well-known/x402-trust.json + /trust/what-ontario-checks).
 // Ontario verifies x402 sellers before agents pay them; grade=ready services
@@ -149,7 +150,7 @@ export function gradeOntarioReadiness(input) {
 }
 
 async function getText(url, timeoutMs = 9000) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs), redirect: "follow" });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs), redirect: "follow" });
   if (!r.ok) throw new Error(`http_${r.status}`);
   return r.text();
 }
