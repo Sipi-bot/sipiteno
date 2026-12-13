@@ -11678,6 +11678,86 @@
         "GET"
       ],
       "category": "xrpl"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-upto-plan",
+      "description": "Before an agent burns an upto-style prepaid authorization, x402-upto-plan checks the cap against expected spend and its variance: expected spend, sigma, utilization, P(exceed) via a normal CDF. Use when sizing agent budgets under the Visa/Artemis Upto payment model. Returns p_exceed, cap_min_safe, authorize_ok / risky / raise_cap. Pure math, no network. $0.002 on Base. Params: upto_cap_usd= (required), expected_units= (required), unit_price_usd= (required), variance_pct= (default 20, 0-100).",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-buyer-concentration",
+      "description": "Before an agent leans on one big x402 customer, x402-buyer-concentration grades whale risk from a CSV of buyer revenues: per-buyer shares, top1_share_pct, top3_share_pct and HHI. Use when pricing concentration risk or planning diversification. Returns whale_dependent / concentrated / healthy plus market_context: top 0.02% of x402 buyers move ~48% of adjusted volume (Visa/Artemis). Pure math, no network. $0.002 on Base. Param: buyer_revenues_csv= (required, >=2 positive USD values).",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-category-fit",
+      "description": "Position a paid x402 endpoint in the Artemis taxonomy before you ship it. x402-category-fit checks the category against Visa x Artemis demand data - agent_to_agent_services leads named categories, the uncategorized 'other' tail carries ~70% of recent volume - and returns a verdict: head_category, long_tail_opportunity or thin_category. Pure math, no network. $0.002 on Base. Params: category= (required, taxonomy value), monthly_calls= (required, integer >= 0).",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-qualification",
+      "description": "x402-seller-qualification is the Artemis adjusted-seller TEST: a wallet qualifies as an x402 SELLER only with >= 3 ADJUSTED transactions from >= 2 UNIQUE buyers (adjusted = received minus self-paid and developer-test payments). Verdicts: qualified_seller, unqualified_self_dealing, unqualified_low_demand. Binary qualification from counts, not reputation. Pure math, no network. $0.002 on Base. Params: unique_buyers= (required), total_received_tx= (required), self_paid_tx=, test_tx=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-volume-hygiene",
+      "description": "Before quoting x402 volume, x402-volume-hygiene separates raw from adjusted per the Artemis methodology that filters wash/test activity - market precedent: $135.7M raw vs $15.0M adjusted on x402 as of Apr 2026 (~89% wash/test). Returns adjusted_volume, inflation_ratio, clean / inflated / wash_heavy. Pure math, no network. $0.002 on Base. Params: raw_volume_usd= (required), raw_tx_count= (required), wash_test_share_pct= (required).",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-support-deflection-roi",
+      "description": "Prices AI support deflection: x402-support-deflection-roi takes tickets off the human queue, human cost avoided, minus AI cost per deflection and a CSAT-drop penalty. Use when sizing a Zendesk/Intercom-style deflection funnel. Returns net_monthly_usd, roi_pct, scale_deflection / tune_deflection / hold_human. Pure math, no network. $0.002 on Base. Params: tickets_per_month=, human_cost_per_ticket_usd=, deflection_pct= (all required), ai_cost_per_deflection_usd=, csat_drop_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cart-abandonment-recovery",
+      "description": "Before a store launches a cart-abandonment recovery flow, x402-cart-abandonment-recovery prices the ROI: recovered carts (floored) times avg cart, minus incentive cost and per-cart flow cost. Use when sizing Shopify-style email/SMS recovery incentives. Returns recovered, net_usd, per_cart_net, run_recovery / margin_tight / kill_incentive. Pure math, no network. $0.002 on Base. Params: abandoned_carts_per_month=, avg_cart_usd=, recovery_rate_pct= (required).",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-docs-decay-cost",
+      "description": "Stale docs feed AI agents wrong answers, and every wrong answer costs a human fix. x402-docs-decay-cost prices that leak: stale share of the knowledge base times agent query volume times wrong-answer rate times fix cost. Use when budgeting a Notion/Guru refresh. Returns stale_pages, wrong_answers, monthly_waste, refresh_now / refresh_top_20 / monitor. Pure math, no network. $0.002 on Base. Params: pages=, stale_pct=, agent_queries_per_month= required.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-incident-oncall-cost",
+      "description": "Before an agent keeps humans on the pager, x402-incident-oncall-cost prices monthly on-call burn PagerDuty-style: incidents x mean minutes x responders x hourly, after-hours share billed at 1.5x. Returns total_cost, cost_per_incident, automation_win_usd, healthy / watch_burn / automate_now. Pure math, no network. $0.002 on Base. Params: incidents_per_month=, mean_minutes_to_resolve=, responder_hourly_usd= (required), responders_per_incident=, after_hours_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-abtest-runtime-cost",
+      "description": "Before an agent burns traffic on an A/B test, x402-abtest-runtime-cost prices the runtime: n per variant, days to significance, opportunity cost of visitors landing on losing variants vs baseline revenue. Optimizely/VWO economics in one call. Returns n_per_variant, days, opportunity_cost_usd, test_worth_it / skip_test / shorten_test. Pure math, no network. $0.002 on Base. Params: monthly_visitors=, baseline_conversion_pct=, mde_pct_relative= (required), variants=, revenue_per_conversion_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

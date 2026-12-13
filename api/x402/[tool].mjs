@@ -332,6 +332,16 @@ import {xrplRailChoiceTool} from "../_lib/x402tools/x402-xrpl-rail-choice.mjs";
 import {xrplDisputePackTool} from "../_lib/x402tools/x402-xrpl-dispute-pack.mjs";
 import {micropayFitTool as xrplMicropayFitTool} from "../_lib/x402tools/x402-xrpl-micropay-fit.mjs";
 import {trustlineCostTool as xrplTrustlineCostTool} from "../_lib/x402tools/x402-xrpl-trustline-cost.mjs";
+import {uptoPlanTool} from "../_lib/x402tools/x402-upto-plan.mjs";
+import {buyerConcentrationTool} from "../_lib/x402tools/x402-buyer-concentration.mjs";
+import {categoryFitTool} from "../_lib/x402tools/x402-category-fit.mjs";
+import {sellerQualificationTool} from "../_lib/x402tools/x402-seller-qualification.mjs";
+import {volumeHygieneTool} from "../_lib/x402tools/x402-volume-hygiene.mjs";
+import {supportDeflectionRoiTool} from "../_lib/x402tools/x402-support-deflection-roi.mjs";
+import {cartRecoveryTool} from "../_lib/x402tools/x402-cart-abandonment-recovery.mjs";
+import {docsDecayTool} from "../_lib/x402tools/x402-docs-decay-cost.mjs";
+import {oncallCostTool} from "../_lib/x402tools/x402-incident-oncall-cost.mjs";
+import {abtestCostTool} from "../_lib/x402tools/x402-abtest-runtime-cost.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -726,6 +736,16 @@ export const TOOLS = {
   "x402-xrpl-dispute-pack": xrplDisputePackTool,
   "x402-xrpl-micropay-fit": xrplMicropayFitTool,
   "x402-xrpl-trustline-cost": xrplTrustlineCostTool,
+  "x402-upto-plan": uptoPlanTool,
+  "x402-buyer-concentration": buyerConcentrationTool,
+  "x402-category-fit": categoryFitTool,
+  "x402-seller-qualification": sellerQualificationTool,
+  "x402-volume-hygiene": volumeHygieneTool,
+  "x402-support-deflection-roi": supportDeflectionRoiTool,
+  "x402-cart-abandonment-recovery": cartRecoveryTool,
+  "x402-docs-decay-cost": docsDecayTool,
+  "x402-incident-oncall-cost": oncallCostTool,
+  "x402-abtest-runtime-cost": abtestCostTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,

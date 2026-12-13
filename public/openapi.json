@@ -33083,6 +33083,556 @@
           }
         }
       }
+    },
+    "/api/x402/x402-upto-plan": {
+      "get": {
+        "summary": "Upto Authorization Planner",
+        "description": "Before an agent burns an upto-style prepaid authorization, x402-upto-plan checks the cap against expected spend and its variance: expected spend, sigma, utilization, P(exceed) via a normal CDF. Use when sizing agent budgets under the Visa/Artemis Upto payment model. Returns p_exceed, cap_min_safe, authorize_ok / risky / raise_cap. Pure math, no network. $0.002 on Base. Params: upto_cap_usd= (required), expected_units= (required), unit_price_usd= (required), variance_pct= (default 20, 0-100).",
+        "parameters": [
+          {
+            "name": "upto_cap_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "the upto authorization cap in USD, required, > 0",
+            "example": "500"
+          },
+          {
+            "name": "expected_units",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected units of spend this period, required, > 0",
+            "example": "100"
+          },
+          {
+            "name": "unit_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per unit in USD, required, > 0",
+            "example": "2"
+          },
+          {
+            "name": "variance_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "spend volatility as % of expected spend (1 sigma), default 20, range 0-100",
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-buyer-concentration": {
+      "get": {
+        "summary": "Buyer Concentration Risk",
+        "description": "Before an agent leans on one big x402 customer, x402-buyer-concentration grades whale risk from a CSV of buyer revenues: per-buyer shares, top1_share_pct, top3_share_pct and HHI. Use when pricing concentration risk or planning diversification. Returns whale_dependent / concentrated / healthy plus market_context: top 0.02% of x402 buyers move ~48% of adjusted volume (Visa/Artemis). Pure math, no network. $0.002 on Base. Param: buyer_revenues_csv= (required, >=2 positive USD values).",
+        "parameters": [
+          {
+            "name": "buyer_revenues_csv",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "comma-separated positive USD revenues per buyer, required, at least 2 values, e.g. 5000,3000,1200",
+            "example": "5000%2C3000%2C1200%2C400%2C250"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-category-fit": {
+      "get": {
+        "summary": "x402 Category Fit",
+        "description": "Position a paid x402 endpoint in the Artemis taxonomy before you ship it. x402-category-fit checks the category against Visa x Artemis demand data - agent_to_agent_services leads named categories, the uncategorized 'other' tail carries ~70% of recent volume - and returns a verdict: head_category, long_tail_opportunity or thin_category. Pure math, no network. $0.002 on Base. Params: category= (required, taxonomy value), monthly_calls= (required, integer >= 0).",
+        "parameters": [
+          {
+            "name": "category",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Artemis x402 category, required, one of: agent_to_agent_services, data_as_a_service, infrastructure_utilities, ai_generated_content, premium_content_paywalls, token_launches_fair_mints, other",
+            "example": "other"
+          },
+          {
+            "name": "monthly_calls",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected calls per month, required, integer >= 0",
+            "example": "5000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-seller-qualification": {
+      "get": {
+        "summary": "Adjusted Seller Qualification",
+        "description": "x402-seller-qualification is the Artemis adjusted-seller TEST: a wallet qualifies as an x402 SELLER only with >= 3 ADJUSTED transactions from >= 2 UNIQUE buyers (adjusted = received minus self-paid and developer-test payments). Verdicts: qualified_seller, unqualified_self_dealing, unqualified_low_demand. Binary qualification from counts, not reputation. Pure math, no network. $0.002 on Base. Params: unique_buyers= (required), total_received_tx= (required), self_paid_tx=, test_tx=.",
+        "parameters": [
+          {
+            "name": "unique_buyers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "count of unique buyer addresses that paid this wallet, required, integer >= 0",
+            "example": "7"
+          },
+          {
+            "name": "total_received_tx",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "total received transactions on the wallet, required, integer >= 0",
+            "example": "40"
+          },
+          {
+            "name": "self_paid_tx",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "self-paid transactions to subtract, integer >= 0, default 0",
+            "example": "5"
+          },
+          {
+            "name": "test_tx",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "developer-test transactions to subtract, integer >= 0, default 0",
+            "example": "3"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-volume-hygiene": {
+      "get": {
+        "summary": "Volume Hygiene Check",
+        "description": "Before quoting x402 volume, x402-volume-hygiene separates raw from adjusted per the Artemis methodology that filters wash/test activity - market precedent: $135.7M raw vs $15.0M adjusted on x402 as of Apr 2026 (~89% wash/test). Returns adjusted_volume, inflation_ratio, clean / inflated / wash_heavy. Pure math, no network. $0.002 on Base. Params: raw_volume_usd= (required), raw_tx_count= (required), wash_test_share_pct= (required).",
+        "parameters": [
+          {
+            "name": "raw_volume_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "raw quoted volume in USD, required, number > 0",
+            "example": "135700000"
+          },
+          {
+            "name": "raw_tx_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "raw transaction count, required, integer >= 1",
+            "example": "178300000"
+          },
+          {
+            "name": "wash_test_share_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "wash/test share of the raw total in percent, required, 0-100",
+            "example": "89"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-support-deflection-roi": {
+      "get": {
+        "summary": "Support Deflection ROI",
+        "description": "Prices AI support deflection: x402-support-deflection-roi takes tickets off the human queue, human cost avoided, minus AI cost per deflection and a CSAT-drop penalty. Use when sizing a Zendesk/Intercom-style deflection funnel. Returns net_monthly_usd, roi_pct, scale_deflection / tune_deflection / hold_human. Pure math, no network. $0.002 on Base. Params: tickets_per_month=, human_cost_per_ticket_usd=, deflection_pct= (all required), ai_cost_per_deflection_usd=, csat_drop_pct=.",
+        "parameters": [
+          {
+            "name": "tickets_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly support ticket volume, required, integer >= 1",
+            "example": "800"
+          },
+          {
+            "name": "human_cost_per_ticket_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fully loaded human cost per ticket in USD, required, > 0",
+            "example": "6"
+          },
+          {
+            "name": "deflection_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of tickets deflected to AI, required, 0-100",
+            "example": "40"
+          },
+          {
+            "name": "ai_cost_per_deflection_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "AI cost per deflected ticket in USD, default 0.01",
+            "example": "0.02"
+          },
+          {
+            "name": "csat_drop_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "CSAT drop on deflected tickets in pct points, default 0",
+            "example": "5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-cart-abandonment-recovery": {
+      "get": {
+        "summary": "Cart Abandonment Recovery Math",
+        "description": "Before a store launches a cart-abandonment recovery flow, x402-cart-abandonment-recovery prices the ROI: recovered carts (floored) times avg cart, minus incentive cost and per-cart flow cost. Use when sizing Shopify-style email/SMS recovery incentives. Returns recovered, net_usd, per_cart_net, run_recovery / margin_tight / kill_incentive. Pure math, no network. $0.002 on Base. Params: abandoned_carts_per_month=, avg_cart_usd=, recovery_rate_pct= (required).",
+        "parameters": [
+          {
+            "name": "abandoned_carts_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "abandoned carts per month, required, integer >= 1",
+            "example": "300"
+          },
+          {
+            "name": "avg_cart_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average abandoned cart value in USD, required, > 0",
+            "example": "85"
+          },
+          {
+            "name": "recovery_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected share of abandoned carts the flow recovers, required, 0-100",
+            "example": "12"
+          },
+          {
+            "name": "incentive_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "discount offered to recover a cart, % of gross, default 10",
+            "example": "10"
+          },
+          {
+            "name": "flow_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fixed monthly flow cost (tool + sends) in USD, default 15",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-docs-decay-cost": {
+      "get": {
+        "summary": "Docs Decay Cost",
+        "description": "Stale docs feed AI agents wrong answers, and every wrong answer costs a human fix. x402-docs-decay-cost prices that leak: stale share of the knowledge base times agent query volume times wrong-answer rate times fix cost. Use when budgeting a Notion/Guru refresh. Returns stale_pages, wrong_answers, monthly_waste, refresh_now / refresh_top_20 / monitor. Pure math, no network. $0.002 on Base. Params: pages=, stale_pct=, agent_queries_per_month= required.",
+        "parameters": [
+          {
+            "name": "pages",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "total documentation pages, required, integer >= 1",
+            "example": "400"
+          },
+          {
+            "name": "stale_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of pages believed stale or unverified, required, 0-100",
+            "example": "30"
+          },
+          {
+            "name": "agent_queries_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent queries hitting the knowledge base per month, required, integer >= 1",
+            "example": "5000"
+          },
+          {
+            "name": "wrong_answer_rate_pct_on_stale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of stale-page queries that produce a wrong answer, default 15, 0-100",
+            "example": "15"
+          },
+          {
+            "name": "fix_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human cost to catch and fix one wrong agent answer in USD, default 25, >= 0",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-incident-oncall-cost": {
+      "get": {
+        "summary": "Incident On-Call Cost",
+        "description": "Before an agent keeps humans on the pager, x402-incident-oncall-cost prices monthly on-call burn PagerDuty-style: incidents x mean minutes x responders x hourly, after-hours share billed at 1.5x. Returns total_cost, cost_per_incident, automation_win_usd, healthy / watch_burn / automate_now. Pure math, no network. $0.002 on Base. Params: incidents_per_month=, mean_minutes_to_resolve=, responder_hourly_usd= (required), responders_per_incident=, after_hours_pct=.",
+        "parameters": [
+          {
+            "name": "incidents_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "incidents paged per month, required, integer >= 1",
+            "example": "12"
+          },
+          {
+            "name": "mean_minutes_to_resolve",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mean resolution time in minutes, required, number > 0",
+            "example": "45"
+          },
+          {
+            "name": "responder_hourly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "responder hourly rate in USD, required, > 0",
+            "example": "70"
+          },
+          {
+            "name": "responders_per_incident",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "people pulled into each incident, default 2, integer >= 1",
+            "example": "2"
+          },
+          {
+            "name": "after_hours_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of hours falling after hours, 0-100, default 50; billed at 1.5x",
+            "example": "50"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-abtest-runtime-cost": {
+      "get": {
+        "summary": "A/B Test Runtime Cost",
+        "description": "Before an agent burns traffic on an A/B test, x402-abtest-runtime-cost prices the runtime: n per variant, days to significance, opportunity cost of visitors landing on losing variants vs baseline revenue. Optimizely/VWO economics in one call. Returns n_per_variant, days, opportunity_cost_usd, test_worth_it / skip_test / shorten_test. Pure math, no network. $0.002 on Base. Params: monthly_visitors=, baseline_conversion_pct=, mde_pct_relative= (required), variants=, revenue_per_conversion_usd=.",
+        "parameters": [
+          {
+            "name": "monthly_visitors",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly visitors to the surface under test, required, integer >= 1",
+            "example": "30000"
+          },
+          {
+            "name": "baseline_conversion_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "baseline conversion rate in %, required, number > 0 and <= 100",
+            "example": "2.5"
+          },
+          {
+            "name": "mde_pct_relative",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minimum detectable effect in relative %, required, number > 0",
+            "example": "10"
+          },
+          {
+            "name": "variants",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "total variants incl control, default 2, integer >= 2",
+            "example": "2"
+          },
+          {
+            "name": "revenue_per_conversion_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD value per conversion, default 50",
+            "example": "50"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
