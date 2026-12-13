@@ -82,6 +82,11 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <tr><td><a href="https://sipiteno.com/api/x402/x402-fba-storage-fee"><span class="badge">fba-storage-fee</span></a></td><td>Amazon Seller Central</td><td>What is aged FBA inventory really costing, and should I liquidate?</td><td>liquidate_aged / keep_selling / volume_fix</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-annual-discount-fit"><span class="badge">annual-discount-fit</span></a></td><td>SaaS pricing pages</td><td>Will a 20% annual discount add cash or cannibalize MRR?</td><td>discount_works / tighten_discount / skip_annual</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-freemium-margin"><span class="badge">freemium-margin</span></a></td><td>Freemium microSaaS</td><td>What does my free tier cost against the MRR it converts?</td><td>freemium_pays / cap_features / cut_free_tier</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-cold-email-warmup"><span class="badge">cold-email-warmup</span></a></td><td>Instantly / Smartlead</td><td>How long does the warmup ramp really take before cold volume is safe?</td><td>need_warmup / ramp_ready / split_volume</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-cancel-flow-save-rate"><span class="badge">cancel-flow-save-rate</span></a></td><td>ProfitWell / Churnkey</td><td>Does a cancel-flow save offer earn its build cost at our churn volume?</td><td>build_flow / test_offer / skip_flow</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-podcast-sponsor-roi"><span class="badge">podcast-sponsor-roi</span></a></td><td>Podcast ad sales</td><td>Is this CPM a fit after promo-code leak, or should we pass?</td><td>sponsor_fits / negotiate_rate / pass_sponsor</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-app-store-tax-fit"><span class="badge">app-store-tax-fit</span></a></td><td>Apple App Store / Google Play</td><td>What is the 30% store cut costing, and does web checkout pay back?</td><td>migrate_web / hybrid_checkout / stay_on_store</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-influencer-seeding-roi"><span class="badge">influencer-seeding-roi</span></a></td><td>Influencer gifting</td><td>Do we seed the list with product or pay for posts?</td><td>seed_first / seed_strategic / pay_direct</td></tr>
 </table>
 
 <h2>Family two: market integrity, per the Visa x Artemis methodology</h2>
@@ -188,8 +193,23 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 
 <h3 id="uc-freemium">30. The free tier: fence it or feed it, priced either way</h3>
 <p>8,000 free users at $0.10 infra each plus 8 support hours cost <strong>$1,080 a month against $4,800 MRR from 320 paid - ratio 25x, cost share 22.5%, verdict cap_features</strong>: the tier is survivable but drifting toward the 25% cost line. The verdict ladder does what most freemium debates skip: under 2x ratio the tier pays, past 20x or past 25% cost share it gets cut - and the action is a re-run after every cap, so the fence is watched, not guessed. Say to your agent: <em>"Run sipiteno freemium-margin on 8000 free users, 320 paid at $15, $0.10 infra each - should we cap or cut the free tier?"</em></p>
+
+<h3 id="uc-warmup">31. Cold email warmup: 17 weeks of ramp, not a switch you flip</h3>
+<p>A 400/day target on a domain sending 60/day is not an afternoon of setup. The tool prices the honest path: <strong>20/week ramp means 17 weeks to target, 3 warmed domains, 28,560 warmup emails, $24 of domain cost - verdict need_warmup</strong>. The pitfall it prices is the one most teams pay the hard way: jumping to target volume at 8% bounce risk torches sender reputation before the first replies compound. Say to your agent: <em>"Run sipiteno cold-email-warmup on a 400/day target from 60/day, 8% bounce risk - how many warmed domains does the ramp need?"</em></p>
+
+<h3 id="uc-cancelflow">32. The cancel flow that fails its own ROI at small volume</h3>
+<p>25 cancel attempts at $58 MRR with an 8% baseline save rate looks like a churn problem worth fixing. The tool nets it: <strong>the offer lifts saves to $290/mo but costs $121.80 in discounts, a $52.20 net lift against a $2,000 build is a 38-month payback - verdict skip_flow</strong>. The action line carries the real fix: raise the lift or cut the build with a no-code flow, then re-run - the math does not lie about volume. Say: <em>"Check sipiteno cancel-flow-save-rate on 25 monthly cancels, $58 MRR, 8% save rate - does the save offer pay for its build?"</em></p>
+
+<h3 id="uc-podcast">33. Podcast CPM: the leak that decides the deal</h3>
+<p>12,000 listens at $22 CPM across 4 episodes costs $1,056/month. Raw conversions say yes; the tool subtracts the 15% promo-code leak first: <strong>204 true signups, CAC $5.18 against $180 LTV - verdict sponsor_fits</strong> at a third of LTV. The action names the number hosts overstate: re-run with your measured redemption rate, because leak is the whole spread between a yes and a pass. Say to your agent: <em>"Price sipiteno podcast-sponsor-roi on 12000 listens, $22 CPM, $180 LTV - does the sponsorship clear after the promo leak?"</em></p>
+
+<h3 id="uc-apptax">34. The store tax: 1.64 months to stop paying 30%</h3>
+<p>900 subscribers at $15 are $13,500 MRR; the store takes $4,050 of it. Web checkout at 2.9% takes $391.50 - <strong>$3,658.50/month of savings against a $6,000 migration is a 1.64-month payback, and the one-time churn spike ($675 MRR) eats under 3 months of it - verdict migrate_web</strong>. The guardrail stays in the action: re-run with the real churn cohort after launch, because the verdict flips if the spike outgrows the savings. Say: <em>"Fit sipiteno app-store-tax-fit on 900 subscribers at $15 - when does web checkout pay back?"</em></p>
+
+<h3 id="uc-seeding">35. Seeding beats paid posts by half a CAC</h3>
+<p>60 influencers at $45 a unit costs $2,700. At a 20% posting rate and 1.2 conversions per 1k impressions that is <strong>57.6 expected customers at a $46.88 CAC versus $166.67 for a paid-post customer at $120 LTV - verdict seed_first</strong>. The action carries the discipline most gifting programs skip: track posts per parcel, then re-run with the measured UGC rate instead of the assumed one. Say to your agent: <em>"Run sipiteno influencer-seeding-roi on 60 seeded units at $45 - does seeding beat paying for posts?"</em></p>
 <div class="card">
-<strong>The offer behind all thirty:</strong> free preview first (same math, zero charge), $0.002 per paid call, no keys, no account, all three payment rails (x402 on Base, MPP on Tempo, XRPL) in one 402 challenge. The math is deterministic and regression-tested - the same inputs return the same verdict forever, so your agent can build on it like a library, not a vendor.
+<strong>The offer behind all thirty-five:</strong> free preview first (same math, zero charge), $0.002 per paid call, no keys, no account, all three payment rails (x402 on Base, MPP on Tempo, XRPL) in one 402 challenge. The math is deterministic and regression-tested - the same inputs return the same verdict forever, so your agent can build on it like a library, not a vendor.
 </div>
 
 <h2>Why math-only, and why the agent pays per call</h2>
@@ -202,7 +222,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <strong>Try any of them free:</strong> every route has a <code>-preview</code> twin that runs the same math uncharged. Paid routes speak x402 v2 on Base ($0.002 per call, settled from the client wallet signature), MPP on Tempo, and the XRPL rail in the same 402 challenge - pay in USDC, Tempo or XRP drops, no account anywhere.
 </div>
 
-<footer>Sipiteno · 424 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
+<footer>Sipiteno · 429 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
 </main>
 </body>
 </html>
