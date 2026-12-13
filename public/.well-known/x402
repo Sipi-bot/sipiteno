@@ -11950,6 +11950,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-lead-response-time-cost",
+      "description": "x402-lead-response-time-cost prices slow speed-to-lead: contacts recovered by answering leads in 5 minutes instead of your current hours, deals and revenue delta, payback on the routing automation. Verdict buy_speed / cheap_routing / slow_ok. Pure math, no network. $0.002 on Base. Params: leads_per_month=, acv_usd=, current_response_hours=, contact_rate_now_pct=, contact_rate_at_5min_pct=, automation_cost_usd= (all required), close_rate_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-usage-based-pricing-fit",
+      "description": "x402-usage-based-pricing-fit prices the flat-to-usage switch like a CFO: flat margin vs usage margin when the heavy tail (top % of users at Nx usage) eats flat pricing, parity usage rates capture the tail, minus metering cost and 10% bill-shock churn of light users. Verdict go_usage_based / hybrid_tiers / stay_flat. $0.002 on Base. Params: customers=, flat_price_usd=, avg_usage_units=, usage_cost_per_unit_usd= required; heavy_tail_pct=, heavy_tail_usage_multiple=, metering_cost_usd_monthly=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-invoice-late-fee-fit",
+      "description": "x402-invoice-late-fee-fit prices what late invoices cost: cash locked in overdue AR, float cost at 1.5%/month, revenue dunning recovers, late-fee income vs relationship risk. Verdict automate_dunning / reminders_only / net_terms_ok. Pure math, no network. $0.002 on Base. Params: invoices_monthly= (required), avg_invoice_usd= (required), late_rate_pct=, avg_days_late=, dunning_emails_sent=, payment_success_uplift_pct=, fee_pct=, relationship_risk_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-csat-roi-fit",
+      "description": "x402-csat-roi-fit prices a CSAT survey program before the CFO signs: churn points shed per 10pt CSAT gain, churn revenue at current vs target CSAT, monthly revenue saved, net after survey program plus fix budgets. Verdict invest_csat / fix_top_tickets / csat_healthy. Pure math, no network. $0.002 on Base. Params: customers=, arpu_usd=, csat_now_pct=, csat_target_pct=, survey_program_cost_usd=, fix_budget_usd_monthly=, churn_sensitivity_pct=, churn_now_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-exit-intent-popup-fit",
+      "description": "x402-exit-intent-popup-fit prices an exit-intent popup tool before buying it: bouncers from monthly visitors, emails captured, their value, minus tool cost and the annoyance tax on returning visitors. Verdict add_popup / test_offer_first / skip_popup. Pure math, no network. $0.002 on Base. Params: monthly_visitors= (required), bounce_rate_pct= (required), popup_capture_pct_of_bouncers= (required), email_value_usd= (required), popup_tool_cost_usd= (required), annoyance_churn_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -18622,6 +18662,46 @@
       "name": "x402-community-mrr-cost",
       "description": "x402-community-mrr-cost prices a paid community before you staff it: steady-state MRR from members and price, monthly content hours at wage plus platform fee, refill math from join rate vs churn. Verdict launch_community / free_funnel / skip_communit",
       "endpoint": "https://sipiteno.com/api/x402/x402-community-mrr-cost",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-lead-response-time-cost",
+      "name": "x402-lead-response-time-cost",
+      "description": "x402-lead-response-time-cost prices slow speed-to-lead: contacts recovered by answering leads in 5 minutes instead of your current hours, deals and revenue delta, payback on the routing automation. Verdict buy_speed / cheap_routing / slow_ok. Pure ma",
+      "endpoint": "https://sipiteno.com/api/x402/x402-lead-response-time-cost",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-usage-based-pricing-fit",
+      "name": "x402-usage-based-pricing-fit",
+      "description": "x402-usage-based-pricing-fit prices the flat-to-usage switch like a CFO: flat margin vs usage margin when the heavy tail (top % of users at Nx usage) eats flat pricing, parity usage rates capture the tail, minus metering cost and 10% bill-shock churn",
+      "endpoint": "https://sipiteno.com/api/x402/x402-usage-based-pricing-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-invoice-late-fee-fit",
+      "name": "x402-invoice-late-fee-fit",
+      "description": "x402-invoice-late-fee-fit prices what late invoices cost: cash locked in overdue AR, float cost at 1.5%/month, revenue dunning recovers, late-fee income vs relationship risk. Verdict automate_dunning / reminders_only / net_terms_ok. Pure math, no net",
+      "endpoint": "https://sipiteno.com/api/x402/x402-invoice-late-fee-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-csat-roi-fit",
+      "name": "x402-csat-roi-fit",
+      "description": "x402-csat-roi-fit prices a CSAT survey program before the CFO signs: churn points shed per 10pt CSAT gain, churn revenue at current vs target CSAT, monthly revenue saved, net after survey program plus fix budgets. Verdict invest_csat / fix_top_ticket",
+      "endpoint": "https://sipiteno.com/api/x402/x402-csat-roi-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-exit-intent-popup-fit",
+      "name": "x402-exit-intent-popup-fit",
+      "description": "x402-exit-intent-popup-fit prices an exit-intent popup tool before buying it: bouncers from monthly visitors, emails captured, their value, minus tool cost and the annoyance tax on returning visitors. Verdict add_popup / test_offer_first / skip_popup",
+      "endpoint": "https://sipiteno.com/api/x402/x402-exit-intent-popup-fit",
       "method": "GET",
       "price_atomic": 2000
     }
