@@ -31455,6 +31455,132 @@
           }
         }
       }
+    },
+    "/api/x402/x402-position-sizing": {
+      "get": {
+        "summary": "x402-position-sizing",
+        "description": "x402-position-sizing: funding-aware position sizing for trading agents, pure math no keys. mode=kelly sizes from win rate and payoff (25% half-Kelly cap), mode=fixed_fraction risks a fixed % of equity, mode=vol_target scales by target/realized vol. All modes apply your stop distance, a leverage ceiling and a funding cap: leverage is capped at funding budget / funding APR, so high funding shrinks the trade or blocks it. Verdict sized, capped or blocked with full numbers. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "kelly (default), fixed_fraction or vol_target",
+            "example": "kelly"
+          },
+          {
+            "name": "equity",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "account equity in USD",
+            "example": "10000"
+          },
+          {
+            "name": "stopPct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "entry-to-stop distance in % of entry price",
+            "example": "2"
+          },
+          {
+            "name": "winRate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=kelly: win rate as 0-1 or 0-100",
+            "example": "55"
+          },
+          {
+            "name": "payoffRatio",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=kelly: average win / average loss, > 0",
+            "example": "1.8"
+          },
+          {
+            "name": "riskPct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=fixed_fraction: % of equity to risk per trade",
+            "example": "2"
+          },
+          {
+            "name": "targetVol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=vol_target: target annualized vol in %",
+            "example": "20"
+          },
+          {
+            "name": "realizedVol",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=vol_target: realized annualized vol in %",
+            "example": "40"
+          },
+          {
+            "name": "fundingApr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "annualized funding cost on notional in % (0 = ignore)",
+            "example": "12"
+          },
+          {
+            "name": "fundingBudgetApr",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "max funding cost as % of equity per year (default 5)",
+            "example": "15"
+          },
+          {
+            "name": "maxLeverage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "leverage ceiling, 1-100 (default 10)",
+            "example": "5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
