@@ -11270,6 +11270,14 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-delegation-scope",
+      "description": "x402-agent-delegation-scope: spending-authority scopes for sub-agents. mode=make builds a canonical ds.v1 delegation spec (per-sub per-call and daily caps, domain allowlists, principal reserve, revocation) from an orchestrator budget plus a sub-agent list; mode=check tests one sub-agent's payment request against it and returns allow or deny with exact reasons. The fencing layer for orchestrators that spawn many transacting sub-agents. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
