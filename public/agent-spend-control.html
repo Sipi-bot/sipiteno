@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Spend Control v0 - an open policy layer for how AI agents move money</title>
+<meta name="description" content="Agent Spend Control v0: an open, versioned, checksummed policy layer on top of payment rails. Four JSON objects (payment policy, delegation scope, vendor allowlist, delegation arc) that declare and verify how much an AI agent may spend, where, and at what autonomy level.">
+<meta name="keywords" content="agent spend control, AI agent spending limits, agent payment policy, vendor allowlist agents, delegation arc, agentic commerce guardrails, control how AI agents spend money">
+<link rel="canonical" href="https://sipiteno.com/agent-spend-control">
+<meta property="og:title" content="Agent Spend Control v0">
+<meta property="og:description" content="An open policy layer for how AI agents move money: four versioned JSON objects any agent can carry and any seller can verify.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/agent-spend-control">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.6rem 0 .5rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em}
+pre{background:#0f172a;color:#e2e8f0;padding:1rem 1.25rem;border-radius:.6rem;overflow-x:auto;font-size:.82rem;line-height:1.5}
+.mermaid{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1rem;font-family:ui-monospace,monospace;font-size:.8rem;white-space:pre;overflow-x:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Agent Spend Control v0","description":"An open, versioned, checksummed policy layer on top of payment rails: four JSON objects that declare and verify how much an AI agent may spend, where, and at what autonomy level.","author":{"@type":"Organization","name":"Sipiteno","url":"https://sipiteno.com"},"license":"https://creativecommons.org/licenses/by/4.0/","datePublished":"2026-12-13","codeRepository":"https://sipiteno.com/.well-known/agent-spend-control.json"}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Spec status: v0 draft · 13 December 2026 · License CC BY 4.0 · Machine manifest: <a href="https://sipiteno.com/.well-known/agent-spend-control.json"><code>/.well-known/agent-spend-control.json</code></a> · Publisher: Sipiteno</p>
+<h1>Agent Spend Control v0</h1>
+<p class="lead">Payment rails (x402 over USDC, MPP/Tempo, ACP, card-style agentic rails, AWS billing) move the money. None of them answers the buyer-side question: <strong>how much may this agent spend, where, and at what autonomy level?</strong> Agent Spend Control is an open policy layer that answers it: four versioned, checksummed JSON objects a buyer agent carries with every payment attempt, and any seller or orchestrator verifies without trusting the agent. This document defines the four objects, the verification flow, and the evolution rules. Implementations exist and are live - links below.</p>
+
+<h2>The four layers</h2>
+<table>
+<tr><th>Object</th><th>Answers</th><th>Key fields</th><th>Live generator</th></tr>
+<tr><td><code>pp.v1</code><br>Payment Policy</td><td>How much, how often, to whom?</td><td><code>limits</code> (per-call, hourly, daily), <code>domains</code> (allow/block/strict), <code>rules</code> (named deny rules)</td><td><a href="https://sipiteno.com/api/x402/x402-payment-policy">x402-payment-policy</a></td></tr>
+<tr><td><code>ds.v1</code><br>Delegation Scope</td><td>What may each sub-agent spend?</td><td><code>daily_budget_usdc</code>, <code>reserved_for_principal</code>, <code>sub_agents[]</code> with named scopes</td><td><a href="https://sipiteno.com/api/x402/x402-agent-delegation-scope">x402-agent-delegation-scope</a></td></tr>
+<tr><td><code>va.v1</code><br>Vendor Allowlist</td><td>Which sellers are approved?</td><td><code>allow_domains[]</code>, <code>max_total_spend_atomic_per_day</code>, <code>human_approval_above_atomic</code>, <code>expires_at</code>, <code>checksum</code></td><td><a href="https://sipiteno.com/api/x402/x402-vendor-allowlist">x402-vendor-allowlist</a></td></tr>
+<tr><td><code>da.v1</code><br>Delegation Arc</td><td>How much autonomy has the agent earned?</td><td>levels 0-4 (advisor, researcher, rule-bound, verified-autonomous, full-autonomy), per-level <code>promote_when</code> / <code>rollback_when</code></td><td><a href="https://sipiteno.com/api/x402/x402-delegation-arc">x402-delegation-arc</a></td></tr>
+</table>
+
+<h2>Verification flow</h2>
+<div class="mermaid">owner generates policy objects
+        |
+        v
+buyer agent carries pp.v1 + ds.v1 + va.v1 + da.v1
+        |
+        v
+purchase attempt (any rail: x402 / MPP / ACP / AWS billing)
+        |
+        v
+seller or orchestrator verifies
+  |- version known?          no -> deny <code>unknown_version</code>
+  |- checksum matches?       no -> deny <code>checksum_mismatch</code> (va.v1)
+  |- request within caps?    no -> deny <code>amount_over_cap</code> (pp.v1)
+  |- vendor listed?          no -> deny <code>denied_not_listed</code> (va.v1)
+  |- above human threshold?  yes -> <code>human_approval_required</code>
+  |- expired?                yes -> deny <code>denied_expired</code>
+        |
+        v
+verdict: allowed / human_approval_required / denied_*
+denials carry named flags, never silent failures</div>
+<p>Every generated object embeds a <strong>self-check</strong>: the generator runs its own evaluator against a probe expected to fail (off-list vendor, over-cap amount) and records the result inside the object. A spec that cannot prove its own evaluator is not shipped.</p>
+
+<h2>Design rules</h2>
+<div class="card"><ol>
+<li><strong>Plain JSON.</strong> No schemas to install, no chain to query. Every field is verifiable with <code>JSON.parse</code> and a sha256.</li>
+<li><strong>Versioned and additive.</strong> Fields keep names and semantics within a version; evolution adds fields. Breaking changes bump the version (<code>va.v2</code>), never the meaning of <code>va.v1</code>.</li>
+<li><strong>Checksummed where mutable.</strong> A vendor allowlist that can be edited in flight is worthless; <code>va.v1</code> objects carry a canonical-JSON sha256 <code>checksum</code> the verifier recomputes.</li>
+<li><strong>No rail lock-in.</strong> Objects reference limits in atomic units or USDC and ride any settlement rail. The rail is the cash register; this layer is the receipt policy.</li>
+<li><strong>Denials are named.</strong> Every rejection returns a machine-readable flag (<code>denied_not_listed</code>, <code>denied_expired</code>, <code>amount_over_cap</code>) so the agent - and its owner's audit trail - know exactly which rule fired.</li>
+<li><strong>Autonomy is earned.</strong> The delegation arc advances only on a clean track record and rolls back on any budget breach. Trust is a ladder, not a switch.</li>
+</ol></div>
+
+<h2>Example: a va.v1 object</h2>
+<pre>{
+  "version": "va.v1",
+  "owner": "agent-owner.example",
+  "allow_domains": ["shop.billing.example.com", "api.dataco.example"],
+  "vendor_count": 2,
+  "max_total_spend_atomic_per_day": 100000,
+  "human_approval_above_atomic": 50000,
+  "expires_at": "2027-01-01T00:00:00Z",
+  "generated_at": "2026-12-13T12:40:00Z",
+  "self_check": { "passed": true, "probe": "off-list denied" },
+  "checksum": "&lt;sha256 of canonical JSON of all other fields&gt;"
+}
+</pre>
+<p>The verifier recomputes the checksum, rejects edits, and denies any domain outside <code>allow_domains</code> - or routes it to a human if the amount exceeds <code>human_approval_above_atomic</code>. Full live examples for all four objects sit in the <a href="https://sipiteno.com/.well-known/agent-spend-control.json">machine manifest</a>.</p>
+
+<h2>Implementing</h2>
+<p>You do not need our endpoints to conform. An implementation is conformant when it: (1) emits objects with the version tag and required fields above, (2) verifies checksums on <code>va.v1</code>, (3) returns named deny flags, (4) embeds a self-check in every generated object. Serve your objects anywhere; list your implementation by opening an issue or writing to <code>sales@sipiteno.com</code> and we will add it to the manifest.</p>
+<p>Reference implementations, live as paid endpoints (0.002 USDC per call, settled in seconds on Base): <a href="https://sipiteno.com/api/x402/x402-payment-policy">pp.v1</a>, <a href="https://sipiteno.com/api/x402/x402-agent-delegation-scope">ds.v1</a>, <a href="https://sipiteno.com/api/x402/x402-vendor-allowlist">va.v1</a>, <a href="https://sipiteno.com/api/x402/x402-delegation-arc">da.v1</a>. Each generator embeds its evaluator's self-check in the object it returns.</p>
+
+<div class="card"><strong>Why open?</strong> A spend-control layer only matters when agents other than ours carry it. The generators and graders are products; the spec is the distribution. Adoption is the long pole, so the license is CC BY 4.0 and the manifest is a plain JSON file any agent can fetch.</div>
+
+<footer>Agent Spend Control v0 is published by Sipiteno, which operates 350+ paid endpoints for AI agents and buys on the same rails as a machine buyer. Spec versioning: additive within v0; breaking changes move to v1 with a migration note here.</footer>
+</main>
+</body>
+</html>
