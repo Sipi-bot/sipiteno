@@ -3075,34 +3075,6 @@
       "x402Version": 2
     },
     {
-      "url": "https://sipiteno.com/api/x402/x402-extract-bloodtypes",
-      "description": "Pull blood type mentions out of text, offline. Medical forms, donor cards and character sheets carry blood types like A+, O-, AB+ or B Rh negative. text= returns each blood type found, deduplicated, with first-seen position, the raw form, the normalized ABO group and the Rh sign. A blood context word must sit nearby, so chemistry ions stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-bloodtypes-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "Text",
-      "path": "/api/x402/x402-extract-bloodtypes",
-      "method": "GET",
-      "priceUsdc": 0.002,
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "amount": "2000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "output": "application/json",
-      "network": "eip155:8453",
-      "x402Version": 2
-    },
-    {
       "url": "https://sipiteno.com/api/x402/x402-extract-cashtags",
       "description": "Pull $TICKER cashtags out of text, offline. Financial posts flag tickers as $AAPL, $BTC or $TSLA. text= returns each cashtag found, deduplicated, with first-seen position and the ticker without the dollar sign. Only strict shapes count: $ followed by 1-5 uppercase letters, so $10 and lowercase forms are ignored. valid=AAPL,BTC keeps only tickers on your own comma-separated list. No price lookups, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-cashtags-preview.",
       "methods": [
@@ -3551,34 +3523,6 @@
       "x402Version": 2
     },
     {
-      "url": "https://sipiteno.com/api/x402/x402-extract-imeis",
-      "description": "Pull IMEI numbers out of text, offline. Repair tickets, carrier logs and asset sheets carry IMEIs like 356938035643809. text= returns each valid IMEI found, deduplicated, with first-seen position, normalized digits and the TAC (first 8). Every candidate must pass the real Luhn check, so phone numbers and serials stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-imeis-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "Text",
-      "path": "/api/x402/x402-extract-imeis",
-      "method": "GET",
-      "priceUsdc": 0.002,
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "amount": "2000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "output": "application/json",
-      "network": "eip155:8453",
-      "x402Version": 2
-    },
-    {
       "url": "https://sipiteno.com/api/x402/x402-extract-ips",
       "description": "Pull IP addresses out of text, offline. text= returns every IPv4 found in logs or reports, validated octet by octet: 999.1.1.1 comes back flagged invalid, not silently kept. Hits are deduplicated with a first-seen position, and ipv6=1 adds IPv6 addresses to the scan. No ownership lookup, just clean extraction with a valid flag per address. Useful for log filtering, abuse reports and inventory. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-extract-ips-preview.",
       "methods": [
@@ -3831,34 +3775,6 @@
       "x402Version": 2
     },
     {
-      "url": "https://sipiteno.com/api/x402/x402-extract-pluscodes",
-      "description": "Pull Open Location Code strings from text, offline. Addresses, delivery notes and mapping datasets carry plus codes like 8FVC9G8F+6W or 8FVC9G8F+6WX2M9. text= returns each valid full plus code found, deduplicated, with first-seen position, normalized form, decoded latitude and longitude center and cell size. The 8+2..6 shape must decode in bounds and a plus code context word must sit nearby, so hex strings stay out. $0.002 USDC on Base. Preview at /api/x402/x402-extract-pluscodes-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "Text",
-      "path": "/api/x402/x402-extract-pluscodes",
-      "method": "GET",
-      "priceUsdc": 0.002,
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "amount": "2000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "output": "application/json",
-      "network": "eip155:8453",
-      "x402Version": 2
-    },
-    {
       "url": "https://sipiteno.com/api/x402/x402-extract-ports",
       "description": "Pull port numbers out of text, offline. Server configs and connection strings write endpoints as db.prod.internal:5432 or 10.0.0.7:8080. text= returns each port found, deduplicated, with first-seen position, its host and raw match. Valid ports only (1-65535); well-known ones get a service name guess (443 -> https, 5432 -> postgres). Times like 09:41 and invalid ports are ignored. No network scans, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-ports-preview.",
       "methods": [
@@ -3978,34 +3894,6 @@
       ],
       "category": "Text",
       "path": "/api/x402/x402-extract-roman-numerals",
-      "method": "GET",
-      "priceUsdc": 0.002,
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "amount": "2000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "output": "application/json",
-      "network": "eip155:8453",
-      "x402Version": 2
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-extract-shoesizes",
-      "description": "Pull shoe size mentions out of text, offline. Marketplace listings, returns sheets and fit guides carry shoe sizes like EU 42, US 10.5, UK 8 or size 43. text= returns each shoe size found, deduplicated, with first-seen position, the raw form, the detected sizing system and an approximate men's EU equivalent. A size context word must sit nearby, so plain numbers stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-shoesizes-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "Text",
-      "path": "/api/x402/x402-extract-shoesizes",
       "method": "GET",
       "priceUsdc": 0.002,
       "accepts": [
@@ -4174,34 +4062,6 @@
       ],
       "category": "Text",
       "path": "/api/x402/x402-extract-versions",
-      "method": "GET",
-      "priceUsdc": 0.002,
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "amount": "2000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "output": "application/json",
-      "network": "eip155:8453",
-      "x402Version": 2
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-extract-vins",
-      "description": "Pull vehicle identification numbers out of text, offline. Fleet sheets, insurance claims and auction listings carry VINs like 1HGCM82633A004352. text= returns each VIN that passes the 17-character format (no I, O or Q) and the North American check digit at position 9, deduplicated, with first-seen position, upper case form, model year digit and WMI. Invalid check digits are excluded, so serials and typos stay out. $0.002 USDC on Base. Preview at /api/x402/x402-extract-vins-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "Text",
-      "path": "/api/x402/x402-extract-vins",
       "method": "GET",
       "priceUsdc": 0.002,
       "accepts": [
@@ -7118,34 +6978,6 @@
         "description": "LLM routing economics: price your all-premium agent setup against a routed setup that sends the routeable share of tasks to a cheap model, capped by a quality risk allowance, and get savings per month and year with a verdict. Verdicts: mix too premium-heavy to route, savings under 15 percent not worth the routing complexity, route now at this cap. Offline arithmetic, JSON, no API key, free preview endpoint. $0.002 USDC on Base. Preview at /api/x402/x402-model-mix-preview."
       },
       "path": "/api/x402/x402-model-mix",
-      "method": "GET",
-      "priceUsdc": 0.002,
-      "accepts": [
-        {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "amount": "2000",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
-          "maxTimeoutSeconds": 60,
-          "extra": {
-            "name": "USD Coin",
-            "version": "2"
-          }
-        }
-      ],
-      "output": "application/json",
-      "network": "eip155:8453",
-      "x402Version": 2
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-morse-code",
-      "description": "Encode text to Morse code and decode Morse back to text, offline. Radio hobbyists, game puzzles, escape rooms and ham radio notes use Morse. Send text= to encode (letters A-Z, digits 0-9, and common punctuation), or morse=... to decode, where letters are separated by a space and words by / or |. Unknown characters are rejected with bad_input. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-morse-code-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "Text",
-      "path": "/api/x402/x402-morse-code",
       "method": "GET",
       "priceUsdc": 0.002,
       "accepts": [

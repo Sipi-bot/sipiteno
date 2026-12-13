@@ -171,18 +171,12 @@ import { extractAgesTool } from "../_lib/x402tools/x402-extract-ages.mjs";
 import { extractAnglesTool } from "../_lib/x402tools/x402-extract-angles.mjs";
 import { extractGeohashesTool } from "../_lib/x402tools/x402-extract-geohashes.mjs";
 import { extractIsbnsTool } from "../_lib/x402tools/x402-extract-isbns.mjs";
-import { extractVinsTool } from "../_lib/x402tools/x402-extract-vins.mjs";
-import { extractImeisTool } from "../_lib/x402tools/x402-extract-imeis.mjs";
 import { extractRatiosTool } from "../_lib/x402tools/x402-extract-ratios.mjs";
-import { extractPluscodesTool } from "../_lib/x402tools/x402-extract-pluscodes.mjs";
-import { extractBloodtypesTool } from "../_lib/x402tools/x402-extract-bloodtypes.mjs";
-import { extractShoesizesTool } from "../_lib/x402tools/x402-extract-shoesizes.mjs";
 import { cronNextRunTool } from "../_lib/x402tools/x402-cron-next-run.mjs";
 import { urlNormalizeTool } from "../_lib/x402tools/x402-url-normalize.mjs";
 import { rotCipherTool } from "../_lib/x402tools/x402-rot-cipher.mjs";
 import { romanConvertTool } from "../_lib/x402tools/x402-roman-convert.mjs";
 import { extractDatesTool } from "../_lib/x402tools/x402-extract-dates.mjs";
-import { morseCodeTool } from "../_lib/x402tools/x402-morse-code.mjs";
 import { swiftBicTool } from "../_lib/x402tools/x402-swift-bic.mjs";
 import { natoAlphabetTool } from "../_lib/x402tools/x402-nato-alphabet.mjs";
 import { t9Tool } from "../_lib/x402tools/x402-t9.mjs";
@@ -604,18 +598,12 @@ export const TOOLS = {
   "x402-extract-angles": extractAnglesTool,
   "x402-extract-geohashes": extractGeohashesTool,
   "x402-extract-isbns": extractIsbnsTool,
-  "x402-extract-vins": extractVinsTool,
-  "x402-extract-imeis": extractImeisTool,
   "x402-extract-ratios": extractRatiosTool,
-  "x402-extract-pluscodes": extractPluscodesTool,
-  "x402-extract-bloodtypes": extractBloodtypesTool,
-  "x402-extract-shoesizes": extractShoesizesTool,
   "x402-cron-next-run": cronNextRunTool,
   "x402-url-normalize": urlNormalizeTool,
   "x402-rot-cipher": rotCipherTool,
   "x402-roman-convert": romanConvertTool,
   "x402-extract-dates": extractDatesTool,
-  "x402-morse-code": morseCodeTool,
   "x402-swift-bic": swiftBicTool,
   "x402-nato-alphabet": natoAlphabetTool,
   "x402-t9": t9Tool,

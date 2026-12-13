@@ -2140,27 +2140,6 @@ if (LIVE) {
   ok(r.res.body.isbns.find((x) => x.normalized === "0306406152" && x.kind === "ISBN-10"), "ibx: ISBN-10 normalized");
 }
 
-// ---------- x402-extract-vins ----------
-{
-  let r = await call("x402-extract-vins", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
-  ok(r.res.code === 400 && r.calls.length === 0, "vnx missing input -> 400 before verify");
-  const mk = () => new Response("{}", { status: 200 });
-  const txt = "vin 1HGCM82633A004352, fake 1HGCM82633A004353, lowercase 1hgcm82633a004352 dup";
-  r = await call("x402-extract-vins", { text: txt }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 1, "vnx paid: 1 valid, bad check digit + dup excluded");
-  ok(r.res.body.vins.find((x) => x.vin === "1HGCM82633A004352" && x.wmi === "1HG"), "vnx: wmi + uppercase normalization");
-}
-
-// ---------- x402-extract-imeis ----------
-{
-  let r = await call("x402-extract-imeis", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
-  ok(r.res.code === 400 && r.calls.length === 0, "imx missing input -> 400 before verify");
-  const mk = () => new Response("{}", { status: 200 });
-  r = await call("x402-extract-imeis", { text: "imei 356938035643809, bad 356938035643808, phone 555123456789012" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 1, "imx paid: Luhn filters bad IMEI + phone");
-  ok(r.res.body.imeis.find((x) => x.tac === "35693803"), "imx: tac first 8");
-}
-
 // ---------- x402-extract-ratios ----------
 {
   let r = await call("x402-extract-ratios", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
@@ -2170,37 +2149,6 @@ if (LIVE) {
   ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 4, "rtx paid: 4 ratios, clock 16:45 excluded");
   ok(r.res.body.ratios.find((x) => x.simplified === "3:2" && x.raw === "6:4"), "rtx: gcd simplification");
   ok(r.res.body.ratios.find((x) => x.raw === "1.85:1" && x.decimal === 1.85), "rtx: decimal ratio kept");
-}
-
-// ---------- x402-extract-pluscodes ----------
-{
-  let r = await call("x402-extract-pluscodes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
-  ok(r.res.code === 400 && r.calls.length === 0, "pcx missing input -> 400 before verify");
-  const mk = () => new Response("{}", { status: 200 });
-  r = await call("x402-extract-pluscodes", { text: "deliver to plus code 8FVC9G8F+6W, also OLC 8FVC9G8F+6WX2M9; hex DEADBEEF+CAFE stays out" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 2, "pcx paid: 2 codes, hex without context excluded");
-  ok(r.res.body.pluscodes.find((x) => x.code === "8FVC9G8F+6W" && Math.abs(x.latitude - 47.365562) < 0.000001 && Math.abs(x.longitude - 8.524813) < 0.000001), "pcx: decode matches plus.codes API ground truth");
-  ok(r.res.body.pluscodes.find((x) => x.code === "8FVC9G8F+6WX2M9" && Math.abs(x.latitude - 47.365603) < 0.000001), "pcx: grid refinement level");
-}
-
-// ---------- x402-extract-bloodtypes ----------
-{
-  let r = await call("x402-extract-bloodtypes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
-  ok(r.res.code === 400 && r.calls.length === 0, "btx missing input -> 400 before verify");
-  const mk = () => new Response("{}", { status: 200 });
-  r = await call("x402-extract-bloodtypes", { text: "blood type: A+, donor O-, patient AB Rh positive; water H2O stays out" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3, "btx paid: 3 types, H2O excluded");
-  ok(r.res.body.bloodtypes.find((x) => x.group === "AB" && x.rh === "+"), "btx: word form Rh positive");
-}
-
-// ---------- x402-extract-shoesizes ----------
-{
-  let r = await call("x402-extract-shoesizes", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
-  ok(r.res.code === 400 && r.calls.length === 0, "ssx missing input -> 400 before verify");
-  const mk = () => new Response("{}", { status: 200 });
-  r = await call("x402-extract-shoesizes", { text: "sneakers size 42 EU, US 10.5, UK 8; room 42 stays out" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.count === 3, "ssx paid: 3 sizes, room 42 excluded");
-  ok(r.res.body.shoesizes.find((x) => x.system === "UK" && x.value === 8 && x.eu_equivalent === 42), "ssx: UK single digit converted");
 }
 
 // ---------- x402-cron-next-run ----------
@@ -2268,21 +2216,6 @@ if (LIVE) {
   ok(r.res.code === 200 && r.res.body.dates.all[0].iso === "2025-03-15", "edt: month-name form");
   r = await call("x402-extract-dates", { text: "junk 99/99/9999" }, { headers: { "payment-signature": sig }, upstream: mk });
   ok(r.res.code === 200 && r.res.body.dates.all.length === 0, "edt: invalid dates skipped");
-}
-
-// ---------- x402-morse-code ----------
-{
-  let r = await call("x402-morse-code", {}, { headers: { "payment-signature": sig }, upstream: () => { throw new Error("no"); } });
-  ok(r.res.code === 400 && r.calls.length === 0, "mrs missing input -> 400 before verify");
-  const mk = () => new Response("{}", { status: 200 });
-  r = await call("x402-morse-code", { text: "SOS" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.calls.includes("settle") && r.res.body.result === "... --- ...", "mrs paid: encode SOS");
-  r = await call("x402-morse-code", { morse: ".... .. / -.. ---" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.res.body.result === "HI DO", "mrs: decode words");
-  r = await call("x402-morse-code", { text: "he\u0301llo" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 200 && r.res.body.error === "bad_input", "mrs: unknown char rejected");
-  r = await call("x402-morse-code", { morse: "###" }, { headers: { "payment-signature": sig }, upstream: mk });
-  ok(r.res.code === 400, "mrs: invalid morse chars -> 400");
 }
 
 // ---------- x402-swift-bic ----------
