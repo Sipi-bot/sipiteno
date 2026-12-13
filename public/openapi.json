@@ -32793,6 +32793,296 @@
           }
         }
       }
+    },
+    "/api/x402/x402-xrpl-address-verify": {
+      "get": {
+        "summary": "x402-xrpl-address-verify",
+        "description": "An agent cannot see a typo: one flipped character and the XRP lands at a stranger's address forever. x402-xrpl-address-verify checks an XRPL classic address fully offline BEFORE paying: base58 decode, classic-mainnet version byte, 4-byte double-SHA256 checksum, burn-address flag. Verdicts: valid, checksum_fail, malformed. No network, no account, deterministic. $0.002 on Base. Params: address= (required), label=.",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "XRPL classic address to verify",
+            "example": "r9cZA1mLK5R5Am25AfFZY3MZer5ss8ykuD"
+          },
+          {
+            "name": "label",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "label for the payee record",
+            "example": "coffee-vendor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-xrpl-rail-choice": {
+      "get": {
+        "summary": "x402-xrpl-rail-choice",
+        "description": "An agent pays you on XRPL and can settle in volatile XRP or stable RLUSD: which rail for THIS payment? x402-xrpl-rail-choice prices worst-case drift during the ~4s settlement window against your tolerance and deadline, then picks rail_xrp, rail_either, or rail_rlusd. Deterministic math, no account. $0.002 on Base. Params: amount_usd=, max_settlement_seconds=, volatility_tolerance_pct=, receipt_required=, xrp_price_usd=.",
+        "parameters": [
+          {
+            "name": "amount_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "payment amount USD",
+            "example": "4.50"
+          },
+          {
+            "name": "max_settlement_seconds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "how fast the rail must settle",
+            "example": "10"
+          },
+          {
+            "name": "volatility_tolerance_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "acceptable drift percent during settlement",
+            "example": "1"
+          },
+          {
+            "name": "receipt_required",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if a verifiable receipt is needed",
+            "example": "0"
+          },
+          {
+            "name": "xrp_price_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current XRP price USD",
+            "example": "2.5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-xrpl-dispute-pack": {
+      "get": {
+        "summary": "x402-xrpl-dispute-pack",
+        "description": "XRPL payments are final - no chargeback, so the memo fields at payment time are the whole dispute. x402-xrpl-dispute-pack grades if a memo carries enough evidence to dispute later: core completeness %, missing fields, refund window open or closed, verdict disputable / evidence_partial / blind. Pure math, no network. $0.002 on Base. Params: memo_fields_present=, paid_items=, delivered_items=, payment_final_hours=, refund_window_hours_declared=.",
+        "parameters": [
+          {
+            "name": "memo_fields_present",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "memo fields carried by the payment",
+            "example": "merchant_id%2Corder_id%2Citem_list%2Cprice_breakdown%2Cagent_id"
+          },
+          {
+            "name": "paid_items",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "items paid for",
+            "example": "2"
+          },
+          {
+            "name": "delivered_items",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "items actually delivered",
+            "example": "1"
+          },
+          {
+            "name": "payment_final_hours",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "hours since the payment finalized",
+            "example": "1"
+          },
+          {
+            "name": "refund_window_hours_declared",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "declared refund window hours",
+            "example": "72"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-xrpl-micropay-fit": {
+      "get": {
+        "summary": "x402-xrpl-micropay-fit",
+        "description": "Grades per-request data micropayments settled on XRPL: enter call volume and per-request price, get the fee share of revenue and settlement-overhead hours per day. x402-xrpl-micropay-fit returns micropay_viable, batch_first, or skip. Deterministic math, no account. $0.002 on Base. Params: requests_per_day= (required), per_request_value_usd= (required), xrp_price_usd=, settlement_overhead_seconds=.",
+        "parameters": [
+          {
+            "name": "requests_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid data requests per day",
+            "example": "5000"
+          },
+          {
+            "name": "per_request_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD value of one request",
+            "example": "0.05"
+          },
+          {
+            "name": "xrp_price_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current XRP price USD",
+            "example": "2.5"
+          },
+          {
+            "name": "settlement_overhead_seconds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "overhead seconds per settlement",
+            "example": "0.5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-xrpl-trustline-cost": {
+      "get": {
+        "summary": "x402-xrpl-trustline-cost",
+        "description": "Before an agent accepts RLUSD or any IOU on XRPL, x402-xrpl-trustline-cost prices the locked reserve: account reserve plus per-trustline owner reserve vs monthly volume. Use when onboarding merchants to a stablecoin rail. Returns locked_usd, carry_pct, cheap_lock / watch_lock / heavy_lock. Pure math, no network. $0.002 on Base. Params: trustlines_planned= (required), xrp_price_usd=, monthly_inbound_usd=, account_reserve_xrp=, owner_reserve_xrp=.",
+        "parameters": [
+          {
+            "name": "trustlines_planned",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "trustlines the agent account will hold",
+            "example": "3"
+          },
+          {
+            "name": "xrp_price_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current XRP price USD",
+            "example": "2.5"
+          },
+          {
+            "name": "monthly_inbound_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly inbound stablecoin volume USD",
+            "example": "500"
+          },
+          {
+            "name": "account_reserve_xrp",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "base account reserve XRP",
+            "example": "1"
+          },
+          {
+            "name": "owner_reserve_xrp",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-trustline owner reserve XRP",
+            "example": "0.2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
