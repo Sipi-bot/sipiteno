@@ -327,6 +327,11 @@ import {a2aAgentCardAuditTool} from "../_lib/x402tools/x402-a2a-agent-card-audit
 import {positionSizingTool} from "../_lib/x402tools/x402-position-sizing.mjs";
 import {invoiceDisputeTool} from "../_lib/x402tools/x402-invoice-dispute.mjs";
 import {sellerStandingTool} from "../_lib/x402tools/x402-seller-standing.mjs";
+import {xrplAddressVerifyTool} from "../_lib/x402tools/x402-xrpl-address-verify.mjs";
+import {xrplRailChoiceTool} from "../_lib/x402tools/x402-xrpl-rail-choice.mjs";
+import {xrplDisputePackTool} from "../_lib/x402tools/x402-xrpl-dispute-pack.mjs";
+import {micropayFitTool as xrplMicropayFitTool} from "../_lib/x402tools/x402-xrpl-micropay-fit.mjs";
+import {trustlineCostTool as xrplTrustlineCostTool} from "../_lib/x402tools/x402-xrpl-trustline-cost.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -716,6 +721,11 @@ export const TOOLS = {
   "x402-position-sizing": positionSizingTool,
   "x402-invoice-dispute": invoiceDisputeTool,
   "x402-seller-standing": sellerStandingTool,
+  "x402-xrpl-address-verify": xrplAddressVerifyTool,
+  "x402-xrpl-rail-choice": xrplRailChoiceTool,
+  "x402-xrpl-dispute-pack": xrplDisputePackTool,
+  "x402-xrpl-micropay-fit": xrplMicropayFitTool,
+  "x402-xrpl-trustline-cost": xrplTrustlineCostTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,

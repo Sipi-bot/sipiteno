@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Payments on the XRP Ledger: Verify Addresses, Pick XRP vs RLUSD, and Build Disputable Payments</title>
+<meta name="description" content="AI agents paying on the XRP Ledger face the Seoul fireside's named gaps: wrong destination, no chargeback, XRP volatility, reserve locks. Five deterministic APIs close them: offline address checksum verify, XRP vs RLUSD rail choice, memo dispute evidence, micropay fit and trustline cost. $0.002 per call, free preview.">
+<meta name="keywords" content="xrpl agent payments, xrp ledger ai agent, verify xrpl address before payment, xrp vs rlusd for agent payments, xrpl dispute chargeback, xrpl micropayments api, xrpl trustline reserve cost, x402 xrpl">
+<link rel="canonical" href="https://sipiteno.com/xrpl-agent-payments">
+<meta property="og:title" content="Agent Payments on the XRP Ledger: Five APIs That Close the Named Gaps">
+<meta property="og:description" content="The wrong-destination fear, the no-chargeback gap, the XRP-vs-RLUSD call, the micropay math and the trustline lock. Five deterministic APIs, $0.002 per call.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/xrpl-agent-payments">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em;white-space:pre-wrap;word-break:break-all}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I stop an AI agent from sending XRP to the wrong address?","acceptedAnswer":{"@type":"Answer","text":"Verify the XRPL classic address offline before any funds move: base58 decode, version byte 0x00 for mainnet classic, and the 4-byte sha256d checksum that catches every typo an agent cannot see. The x402-xrpl-address-verify API returns valid, checksum_fail or malformed with a verdict in one call."}},
+{"@type":"Question","name":"Can you charge back an XRP payment?","acceptedAnswer":{"@type":"Answer","text":"No. XRP Ledger payments are final, so the dispute must be built at payment time from the memo fields. The x402-xrpl-dispute-pack API grades whether a payment's memo (merchant_id, order_id, item_list, price_breakdown) carries enough evidence to argue later, and lists exactly which core fields are missing."}},
+{"@type":"Question","name":"Should an AI agent pay on XRPL with XRP or RLUSD?","acceptedAnswer":{"@type":"Answer","text":"It depends on amount, latency tolerance and volatility tolerance. The x402-xrpl-rail-choice API prices the worst-case drift during settlement and returns rail_xrp, rail_rlusd or rail_either with the dollar cost of each option."}},
+{"@type":"Question","name":"Are per-request XRPL micropayments worth it for paid data?","acceptedAnswer":{"@type":"Answer","text":"Usually yes: the Seoul panel cites roughly $0.014 per 1,000 transactions on XRPL. The x402-xrpl-micropay-fit API computes the fee share of revenue and the settlement overhead per day, and returns micropay_viable, batch_first or skip."}}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"XRPL Agent Payments API Suite","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD","description":"Five deterministic agent-payment safety APIs for the XRP Ledger, $0.002 per paid call, free preview without keys."}}
+</script>
+</head>
+<body>
+<main>
+<h1>Agent Payments on the XRP Ledger</h1>
+<p class="lead">The XRP Seoul fireside on the agentic economy named four gaps for AI agents paying with XRP and RLUSD: money going to the wrong location, no chargeback when the order is wrong, the XRP-vs-RLUSD volatility call, and reserve locks before accepting stablecoins. Each gap maps to one deterministic API below. Every call is pure math on the inputs, no keys for the free preview, $0.002 per paid call.</p>
+
+<h2>The five APIs</h2>
+<table>
+<tr><th>Gap from the fireside</th><th>API</th><th>What it returns</th></tr>
+<tr><td>Agents send money to the wrong location</td><td><a href="https://sipiteno.com/api/x402/x402-xrpl-address-verify-preview?address=rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh">x402-xrpl-address-verify</a></td><td>valid / checksum_fail / malformed, offline base58 checksum verify</td></tr>
+<tr><td>No chargeback: the payment is final</td><td><a href="https://sipiteno.com/api/x402/x402-xrpl-dispute-pack-preview?memo_fields_present=merchant_id,order_id,item_list,price_breakdown&amp;paid_items=2&amp;delivered_items=1&amp;payment_final_hours=1&amp;refund_window_hours_declared=72">x402-xrpl-dispute-pack</a></td><td>disputable / evidence_partial / blind + missing core memo fields</td></tr>
+<tr><td>XRP volatility vs RLUSD stability</td><td><a href="https://sipiteno.com/api/x402/x402-xrpl-rail-choice-preview?amount_usd=4.50&amp;max_settlement_seconds=10&amp;volatility_tolerance_pct=1&amp;receipt_required=0">x402-xrpl-rail-choice</a></td><td>rail_xrp / rail_rlusd / rail_either with the drift cost in dollars</td></tr>
+<tr><td>Micropayments for data and AI services</td><td><a href="https://sipiteno.com/api/x402/x402-xrpl-micropay-fit-preview?requests_per_day=5000&amp;per_request_value_usd=0.05&amp;settlement_overhead_seconds=0.5">x402-xrpl-micropay-fit</a></td><td>micropay_viable / batch_first / skip with fee share of revenue</td></tr>
+<tr><td>Reserve locks before accepting RLUSD or IOUs</td><td><a href="https://sipiteno.com/api/x402/x402-xrpl-trustline-cost-preview?trustlines_planned=3&amp;monthly_inbound_usd=500">x402-xrpl-trustline-cost</a></td><td>cheap_lock / watch_lock / heavy_lock with locked XRP in dollars</td></tr>
+</table>
+
+<div class="card">
+<h2 style="margin-top:0">Why the checksum is the typo detector</h2>
+<p>An AI agent cannot see that <code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh</code> became <code>rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTX</code>. A human squints; an agent just wires. Every XRPL classic address carries a 4-byte sha256d checksum, so one wrong character breaks validation. Verify offline, before funds move, every time. There is no recall on a ledger with final payments.</p>
+</div>
+
+<h2>How to call</h2>
+<p>Free preview, no keys, add <code>-preview</code> to any endpoint. Paid calls settle over <a href="https://www.x402.org">x402</a> v2 on Base. Example:</p>
+<code>GET https://sipiteno.com/api/x402/x402-xrpl-address-verify-preview?address=rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh&amp;label=coffee-vendor</code>
+
+<h2>Who this is for</h2>
+<ul>
+<li>Teams building on the XRPL AI Starter Kit whose agents transact and pay.</li>
+<li>Merchants about to accept agent-paid XRP or RLUSD and asking what happens when the order is wrong.</li>
+<li>Data sellers pricing per-request XRPL micropayments instead of monthly subscriptions.</li>
+</ul>
+
+<footer>Deterministic agent-commerce APIs by Sipiteno. The full catalog: <a href="https://sipiteno.com/x402-catalog.html">388 tools</a>. Agent spend control spec: <a href="https://sipiteno.com/agent-spend-control">ASC v0</a>.</footer>
+</main>
+</body>
+</html>

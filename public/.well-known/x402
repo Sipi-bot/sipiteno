@@ -11638,6 +11638,46 @@
         "GET"
       ],
       "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xrpl-address-verify",
+      "description": "An agent cannot see a typo: one flipped character and the XRP lands at a stranger's address forever. x402-xrpl-address-verify checks an XRPL classic address fully offline BEFORE paying: base58 decode, classic-mainnet version byte, 4-byte double-SHA256 checksum, burn-address flag. Verdicts: valid, checksum_fail, malformed. No network, no account, deterministic. $0.002 on Base. Params: address= (required), label=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "xrpl"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xrpl-rail-choice",
+      "description": "An agent pays you on XRPL and can settle in volatile XRP or stable RLUSD: which rail for THIS payment? x402-xrpl-rail-choice prices worst-case drift during the ~4s settlement window against your tolerance and deadline, then picks rail_xrp, rail_either, or rail_rlusd. Deterministic math, no account. $0.002 on Base. Params: amount_usd=, max_settlement_seconds=, volatility_tolerance_pct=, receipt_required=, xrp_price_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "xrpl"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xrpl-dispute-pack",
+      "description": "XRPL payments are final - no chargeback, so the memo fields at payment time are the whole dispute. x402-xrpl-dispute-pack grades if a memo carries enough evidence to dispute later: core completeness %, missing fields, refund window open or closed, verdict disputable / evidence_partial / blind. Pure math, no network. $0.002 on Base. Params: memo_fields_present=, paid_items=, delivered_items=, payment_final_hours=, refund_window_hours_declared=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "xrpl"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xrpl-micropay-fit",
+      "description": "Grades per-request data micropayments settled on XRPL: enter call volume and per-request price, get the fee share of revenue and settlement-overhead hours per day. x402-xrpl-micropay-fit returns micropay_viable, batch_first, or skip. Deterministic math, no account. $0.002 on Base. Params: requests_per_day= (required), per_request_value_usd= (required), xrp_price_usd=, settlement_overhead_seconds=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "xrpl"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xrpl-trustline-cost",
+      "description": "Before an agent accepts RLUSD or any IOU on XRPL, x402-xrpl-trustline-cost prices the locked reserve: account reserve plus per-trustline owner reserve vs monthly volume. Use when onboarding merchants to a stablecoin rail. Returns locked_usd, carry_pct, cheap_lock / watch_lock / heavy_lock. Pure math, no network. $0.002 on Base. Params: trustlines_planned= (required), xrp_price_usd=, monthly_inbound_usd=, account_reserve_xrp=, owner_reserve_xrp=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "xrpl"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
