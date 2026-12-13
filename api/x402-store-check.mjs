@@ -7,6 +7,7 @@
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
+import { tempoChallengeFor, verifyTempoPayment } from "./_lib/x402-tempo.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -218,17 +219,60 @@ export default async function handler(req, res, deps = {}) {
   async function paymentRequired(error, extra = {}, ev = {}) {
     const body = { ...challenge, error, ...extra };
     res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(body)).toString("base64"));
+    const waValues = [`Payment ${Buffer.from(JSON.stringify(body)).toString("base64")}`];
+    const tempoChallenge = await tempoChallengeFor({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
+    if (tempoChallenge && tempoChallenge.value) {
+      waValues.push(tempoChallenge.value);
+      body.mpp = { scheme: "Payment", www_authenticate: tempoChallenge.value, network: "tempo:4217" };
+    }
+    res.setHeader("WWW-Authenticate", waValues);
     await record(402, { billed: ev.billed || "unpaid", payer: ev.payer });
     return res.status(402).json(body);
   }
 
+  // Tempo (MPP) rail: a Payment credential settles via mppx before the x402
+  // facilitator path. Failures fall through to the standard 402.
+  const tempoResult = await verifyTempoPayment({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
+  if (tempoResult && !tempoResult.ok) {
+    await record(402, { billed: "tempo-invalid", payer: null });
+    return paymentRequired(tempoResult.error);
+  }
+  const tempoPaid = tempoResult && tempoResult.ok ? tempoResult : null;
+
   const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
-  if (!paymentHeader) return paymentRequired("Payment required");
+  if (!paymentHeader && !tempoPaid) return paymentRequired("Payment required");
 
   // Reject a bad domain before touching the payment, so nobody is charged for it.
   if (!domainValid) {
     await record(400, { billed: "error" });
     return res.status(400).json({ error: "invalid_domain", example: "/api/x402-store-check?domain=mudwtr.com", note: "no payment was taken" });
+  }
+
+  // Tempo (MPP) paid path: settlement already happened in verifyTempoPayment
+  // (mppx broadcast + receipt), so the x402 facilitator is skipped entirely.
+  // Charge only on a real answer: if the backend fails, the payment is already
+  // settled, so the buyer gets an error with the receipt reference for a refund.
+  if (tempoPaid) {
+    let result = null;
+    let backendStatus = 0;
+    try {
+      const backend = await fetchImpl(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(30000) });
+      backendStatus = backend.status;
+      if (backend.ok) result = await backend.json().catch(() => null);
+    } catch { result = null; }
+    if (!result || typeof result !== "object" || !Array.isArray(result.questions)) {
+      await record(502, { billed: "tempo-paid", payer: tempoPaid.payer });
+      return res.status(502).json({ error: "store_check_unavailable", charged: true, rail: "tempo:4217", payer: tempoPaid.payer || null, note: "the Tempo charge settled but the backend failed; contact sales@sipiteno.com for a refund", backend_status: backendStatus || null });
+    }
+    const receiptB64 = tempoPaid.receipt ? Buffer.from(JSON.stringify(tempoPaid.receipt)).toString("base64") : null;
+    if (receiptB64) res.setHeader("RECEIPT-PROOF", receiptB64);
+    res.setHeader("X-TEMPO-SETTLED", "tempo:4217");
+    await record(200, { billed: "tempo-paid", payer: tempoPaid.payer, amount: "0.05", network: "tempo:4217", tx_hash: null });
+    return res.status(200).json({
+      ...result,
+      ...(domainDefaulted ? { domain_defaulted: true, note: "no ?domain= given, checked the example store mudwtr.com" } : {}),
+      x402: { paid: true, amount: "0.05", currency: "USDC", rail: "tempo:4217", service: "sipiteno store-check" },
+    });
   }
 
   // Decode the payment payload (base64 JSON, or raw JSON for legacy clients).
