@@ -65,7 +65,7 @@ export const agentMarketShareTool = {
   serviceName: "Sipiteno Agent Market Share",
   tags: ["agent-tools", "economics", "market-intel"],
   description:
-    "Is the ERC-8004 agent economy worth selling into? One call pulls the free Onchain Agent Intel index: total agents indexed, the trust funnel (reachable / transact-ready / payment-verified / paying customers), paying-customers share, top-10 concentration of advertised MCP tools, and fresh registrations from the daily pulse. Verdicts: demand_is_thin_but_real / demand_extremely_thin / no_proven_demand_yet. $0.005 on Base. Preview at the -preview URL.",
+    "x402-agent-market-share Is the ERC-8004 agent economy worth selling into? One call pulls the free Onchain Agent Intel index: total agents indexed, the trust funnel (reachable / transact-ready / payment-verified / paying customers), paying-customers share, top-10 concentration of advertised MCP tools, and fresh registrations from the daily pulse. Verdicts: demand_is_thin_but_real / demand_extremely_thin / no_proven_demand_yet. $0.005 on Base. Preview at the -preview URL.",
   params: {},
   required: [],
   exampleQuery: {},

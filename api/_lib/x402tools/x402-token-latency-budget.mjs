@@ -19,7 +19,7 @@ export const tokenLatencyBudgetTool = {
   serviceName: "Sipiteno Token Latency Budget",
   tags: ["apis", "economics", "ai-agents"],
   description:
-    "Token latency budget: what waiting on a slow cheap model really costs versus a fast expensive one. Prices monthly wait hours and the bill for each, the premium for speed, the breakeven hourly value of time, verdicts: fast pays for itself / wash / slow wins. Send responses_per_day=, input_tokens=, output_tokens=, slow and fast USD per Mtok prices, slow and fast tokens per second, hourly_usd=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "x402-token-latency-budget Token latency budget: what waiting on a slow cheap model really costs versus a fast expensive one. Prices monthly wait hours and the bill for each, the premium for speed, the breakeven hourly value of time, verdicts: fast pays for itself / wash / slow wins. Send responses_per_day=, input_tokens=, output_tokens=, slow and fast USD per Mtok prices, slow and fast tokens per second, hourly_usd=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
   params: {
     responses_per_day: { description: "streamed responses per day, whole number" },
     input_tokens: { description: "input tokens per response, whole number" },

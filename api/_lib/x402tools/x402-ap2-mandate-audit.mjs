@@ -197,7 +197,7 @@ export const ap2MandateAuditTool = {
     receipt: { description: "mode=receipt: the Checkout Receipt object (JSON string or object)" },
   },
   required: [],
-  exampleQuery: {},
+  exampleQuery: {"mandate": "{\"vct\":\"mandate.checkout\",\"checkout_jwt\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6ImV4YW1wbGUrc2Qtand0Iiwia2lkIjoibWVyY2hhbnQta2V5LTEifQ.eyJpc3MiOiJtZXJjaGFudC5leGFtcGxlIiwibGluZV9pdGVtcyI6W3siaWQiOiJza3VfMSIsInF1YW50aXR5IjoxfV19.MEUCIQsig\",\"checkout_hash\":\"S4Go-I-ld90fp6tPFZ2Xospz5wnzg6geAyjvNI629Bw\",\"iat\":1797199995,\"exp\":1797203595}"},
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" } },

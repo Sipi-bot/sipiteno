@@ -73,7 +73,7 @@ export const registryNoiseIndexTool = {
   serviceName: "Sipiteno Registry Noise Index",
   tags: ["agent-tools", "trust", "erc-8004"],
   description:
-    "How much of the ERC-8004 agent registry is dead weight? Live read: raw registrations vs distinct agents vs actually-live endpoints, overall and per chain, with a buyer-side verdict: discovery_danger_zone / thin_market / healthy_market. Every catalog counts listings; almost nobody counts the junk. Know the noise before you trust a discovery listing. $0.002 on Base. Preview at the -preview URL.",
+    "x402-registry-noise-index How much of the ERC-8004 agent registry is dead weight? Live read: raw registrations vs distinct agents vs actually-live endpoints, overall and per chain, with a buyer-side verdict: discovery_danger_zone / thin_market / healthy_market. Every catalog counts listings; almost nobody counts the junk. Know the noise before you trust a discovery listing. $0.002 on Base. Preview at the -preview URL.",
   params: {},
   required: [],
   exampleQuery: {},

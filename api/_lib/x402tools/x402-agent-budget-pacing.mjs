@@ -19,7 +19,7 @@ export const agentBudgetPacingTool = {
   serviceName: "Sipiteno Agent Budget Pacing",
   tags: ["agent-tools", "economics", "ai-agents"],
   description:
-    "Agent budget pacing: split an agent's x402 budget across a plan window of cheap probe calls and expensive heavy calls. Safe daily call allowance per tier, the day the budget runs dry, verdicts: paced / squeezed / insolvent. Send budget_usdc=, days=, cheap_calls_per_day=, cheap_price_usd=, heavy_calls_per_day=, heavy_price_usd=. $0.002 on Base. Preview at the -preview URL.",
+    "x402-agent-budget-pacing Agent budget pacing: split an agent's x402 budget across a plan window of cheap probe calls and expensive heavy calls. Safe daily call allowance per tier, the day the budget runs dry, verdicts: paced / squeezed / insolvent. Send budget_usdc=, days=, cheap_calls_per_day=, cheap_price_usd=, heavy_calls_per_day=, heavy_price_usd=. $0.002 on Base. Preview at the -preview URL.",
   params: {
     budget_usdc: { description: "total budget the agent may spend, USDC" },
     days: { description: "plan window, days, whole number" },

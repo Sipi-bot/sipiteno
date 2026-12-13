@@ -20,7 +20,7 @@ export const modelSwapTradeoffTool = {
   serviceName: "Sipiteno Model Swap Tradeoff",
   tags: ["apis", "economics", "ai-agents"],
   description:
-    "Model swap tradeoff: what moving a workload between models nets. Prices both monthly bills, prices the quality drop or gain per month, adds the one-time migration cost, then net monthly saving, breakeven payback months, verdicts: migrate now / migrate / wash / stay. Send requests_per_day=, input_tokens=, output_tokens=, both models' USD per Mtok prices, quality_delta_pct=, quality_usd_per_pct_month=, migration_hours=, hourly_usd=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "x402-model-swap-tradeoff Model swap tradeoff: what moving a workload between models nets. Prices both monthly bills, prices the quality drop or gain per month, adds the one-time migration cost, then net monthly saving, breakeven payback months, verdicts: migrate now / migrate / wash / stay. Send requests_per_day=, input_tokens=, output_tokens=, both models' USD per Mtok prices, quality_delta_pct=, quality_usd_per_pct_month=, migration_hours=, hourly_usd=, days_per_month=. $0.002 on Base.",
   params: {
     requests_per_day: { description: "calls per day, whole number" },
     input_tokens: { description: "input tokens per call, whole number" },

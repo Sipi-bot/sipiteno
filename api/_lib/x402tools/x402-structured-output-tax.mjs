@@ -21,7 +21,7 @@ export const structuredOutputTaxTool = {
   serviceName: "Sipiteno Structured Output Tax",
   tags: ["apis", "economics", "ai-agents"],
   description:
-    "Structured-output schema tax: what a response_format json_schema really costs. The schema rides in the prompt, re-billed at input rate every call; free-form skips the tax but retries on parse failures. Prices both monthly bills, breakeven fail rate, verdicts: schema worth it / trim / drop / fragile win / noise. Send calls_per_day=, schema_tokens=, output_tokens=, input_usd_per_mtok=, output_usd_per_mtok=, freeform_fail_rate=, days_per_month=. $0.002 on Base. Preview at the -preview URL.",
+    "x402-structured-output-tax Structured-output schema tax: what a response_format json_schema really costs. The schema rides in the prompt, re-billed at input rate every call; free-form skips the tax but retries on parse failures. Prices both monthly bills, breakeven fail rate, verdicts: schema worth it / trim / drop / fragile win / noise. Send calls_per_day=, schema_tokens=, output_tokens=, input_usd_per_mtok=, output_usd_per_mtok=, freeform_fail_rate=, days_per_month=. $0.002 on Base.",
   params: {
     calls_per_day: { description: "structured-output calls per day, whole number" },
     schema_tokens: { description: "token count of the JSON schema sent per call" },

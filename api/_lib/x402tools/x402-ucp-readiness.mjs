@@ -149,7 +149,7 @@ export const ucpReadinessTool = {
     checkout: { description: "mode=checkout: the UCP checkout response object (JSON string or object)" },
   },
   required: [],
-  exampleQuery: {},
+  exampleQuery: {"mode": "checkout", "checkout": "{\"ucp\":{\"version\":\"2026-01-11\"},\"id\":\"chk_123\",\"line_items\":[{\"id\":\"li_1\",\"item\":{\"id\":\"sku_1\",\"title\":\"Widget\"}}],\"status\":\"incomplete\",\"currency\":\"USD\",\"totals\":[{\"type\":\"total\",\"amount\":\"19.99\"}],\"links\":[{\"url\":\"https://merchant.example/privacy\"},{\"url\":\"https://merchant.example/tos\"}],\"payment\":{\"handlers\":[{\"id\":\"h_1\",\"name\":\"dev.ucp.delegate_payment\",\"version\":\"2026-01-11\",\"spec\":\"https://ucp.dev/spec/handler\",\"config_schema\":\"https://ucp.dev/schema/handler\",\"instrument_schemas\":[],\"config\":{\"merchant_id\":\"m_1\"}}]},\"expires_at\":\"2030-01-01T00:00:00Z\"}"},
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" } },

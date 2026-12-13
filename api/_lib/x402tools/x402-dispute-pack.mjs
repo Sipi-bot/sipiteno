@@ -101,7 +101,7 @@ export const disputePackTool = {
   serviceName: "Sipiteno Dispute Pack",
   tags: ["agent-tools", "trust", "disputes"],
   description:
-    "A buyer demands a refund on a paid x402 job. This turns your delivery evidence into a same-day dispute-response letter with a receipt block: defend it, partially defend it, or refund with goodwill instead of a lost argument. Verdicts defend_ready / partial_defense / settle_or_refund. $0.005 on Base. Params: payment_tx= (required), response_sha256=, endpoint=, endpoint_version=, ttl_hours=, buyer_ref=.",
+    "x402-dispute-pack A buyer demands a refund on a paid x402 job. This turns your delivery evidence into a same-day dispute-response letter with a receipt block: defend it, partially defend it, or refund with goodwill instead of a lost argument. Verdicts defend_ready / partial_defense / settle_or_refund. $0.005 on Base. Params: payment_tx= (required), response_sha256=, endpoint=, endpoint_version=, ttl_hours=, buyer_ref=.",
   params: {
     payment_tx: { description: "on-chain payment reference (tx hash), required" },
     response_sha256: { description: "sha256 hex of the response body, 64 hex chars" },

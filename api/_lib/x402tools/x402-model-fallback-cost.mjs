@@ -20,7 +20,7 @@ export const modelFallbackCostTool = {
   serviceName: "Sipiteno Model Fallback Cost",
   tags: ["apis", "economics", "ai-agents"],
   description:
-    "Model fallback premium: what spilling rate-limited calls to a pricier fallback model really costs. Prices the monthly bill as keep-on-primary plus spill-to-fallback, the premium per call and its share of the bill; verdicts: fallback is the deal / noise / cheap insurance / cap the spill. Params: calls_per_day, input_tokens, output_tokens, primary and fallback USD per Mtok prices, spill_rate, days_per_month. $0.002 on Base. Preview at the -preview URL.",
+    "x402-model-fallback-cost Model fallback premium: what spilling rate-limited calls to a pricier fallback model really costs. Prices the monthly bill as keep-on-primary plus spill-to-fallback, the premium per call and its share of the bill; verdicts: fallback is the deal / noise / cheap insurance / cap the spill. Params: calls_per_day, input_tokens, output_tokens, primary and fallback USD per Mtok prices, spill_rate, days_per_month. $0.002 on Base. Preview at the -preview URL.",
   params: {
     calls_per_day: { description: "total calls per day, whole number" },
     input_tokens: { description: "input tokens per call, whole number" },

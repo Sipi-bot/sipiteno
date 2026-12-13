@@ -119,7 +119,7 @@ export const discoveryFilesTool = {
   serviceName: "Sipiteno Discovery Files",
   tags: ["agent-tools", "seo", "discovery"],
   description:
-    "Agent catalogs probe /.well-known/agent-card.json, agent.json and ai-plugin.json before they ever find your paid API. This generates all three files from your site name, description and machine surfaces, and grades how discoverable you are. Verdicts discovery_ready / partial / minimal. $0.005 on Base. Params: site_url=, name=, description= (required); catalog_url=, openapi_url=, contact_email= (optional).",
+    "x402-discovery-files Agent catalogs probe /.well-known/agent-card.json, agent.json and ai-plugin.json before they ever find your paid API. This generates all three files from your site name, description and machine surfaces, and grades how discoverable you are. Verdicts discovery_ready / partial / minimal. $0.005 on Base. Params: site_url=, name=, description= (required); catalog_url=, openapi_url=, contact_email= (optional).",
   params: {
     site_url: { description: "your site root, https URL" },
     name: { description: "product or company name" },
