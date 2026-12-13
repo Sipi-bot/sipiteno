@@ -12,6 +12,17 @@ export const TEMPO_USDC_DEFAULT = "0x20c000000000000000000000b9537d11c60e8b50";
 
 let cached = null; // { envKey, mppx } per-isolate singleton
 
+// Canonical origin: Vercel can surface the deployment host inside req.url,
+// which would make the challenge realm drift per deploy. Bind challenges to
+// the public origin instead (verify uses the same normalizer, so the
+// challenge <-> credential binding stays consistent).
+function canonicalUrl(req, fallbackPath) {
+  const raw = String(req && req.url || "");
+  const u = new URL(raw.startsWith("http") ? raw : "https://sipiteno.com" + raw);
+  const origin = String(process.env.MPP_CANONICAL_ORIGIN || "https://sipiteno.com").replace(/\/$/, "");
+  return new URL(u.pathname + (u.search || ""), origin).toString();
+}
+
 function secretKeyFor(env) {
   // Deterministic challenge-binding secret derived from our wallet id; challenge
   // IDs are server-issued binding tokens, not auth credentials. Override with
@@ -33,6 +44,9 @@ function railFor(env) {
       envKey: key + recipient,
       mppx: Mppx.create({
         secretKey: key,
+        // Realm must be stable across deploys: mppx otherwise derives it from
+        // the captured incoming request, which on Vercel is the deployment host.
+        realm: String(env.MPP_REALM || "sipiteno.com"),
         // The store must ALSO be set on the method config: with NODE_ENV=production
         // tempo.charge() fails closed when its own store is missing.
         store: Store.memory(), // per-isolate replay state; single-writer challenge flow
@@ -66,7 +80,7 @@ export async function tempoChallengeFor(tool, req, env) {
       currency: String(env.TEMPO_CURRENCY || TEMPO_USDC_DEFAULT),
       recipient: rail.recipient,
     });
-    const url = new URL(req.url && req.url.startsWith("http") ? req.url : "https://sipiteno.com" + String(req.url || tool.path));
+    const url = canonicalUrl(req, tool.path);
     const probeReq = new Request(url, { method: req.method === "POST" ? "POST" : "GET", headers: {} });
     const result = await charge(probeReq);
     if (String(env.TEMPO_DEBUG || "") === "on") console.error("tempoChallengeFor: rail=on status=", result.status, "challenge=", !!result.challenge, "wa=", result.challenge ? String(result.challenge.headers.get("www-authenticate") || "").slice(0, 80) : "none");
@@ -104,7 +118,7 @@ export async function verifyTempoPayment(tool, req, env) {
       currency: String(env.TEMPO_CURRENCY || TEMPO_USDC_DEFAULT),
       recipient: rail.recipient,
     });
-    const url = new URL(req.url && req.url.startsWith("http") ? req.url : "https://sipiteno.com" + String(req.url || tool.path));
+    const url = canonicalUrl(req, tool.path);
     const headers = {};
     if (req.headers["payment-authorization"]) headers["payment-authorization"] = req.headers["payment-authorization"];
     else headers["authorization"] = String(req.headers.authorization);
