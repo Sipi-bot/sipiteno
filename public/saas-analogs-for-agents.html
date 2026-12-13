@@ -67,6 +67,11 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <tr><td><a href="https://sipiteno.com/api/x402/x402-canva-design-cost"><span class="badge">canva-design-cost</span></a></td><td>Canva / designer rates</td><td>Do templates beat a designer at our asset volume?</td><td>use_templates / hybrid_flow / hire_designer</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-notify-channel-cost"><span class="badge">notify-channel-cost</span></a></td><td>Twilio / OneSignal mix</td><td>How much does shifting SMS share to push actually save?</td><td>shift_to_push / shift_urgent_only / channel_fine</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-build-minute-cost"><span class="badge">build-minute-cost</span></a></td><td>Vercel / Netlify CI</td><td>What does CI really cost once you price engineer idle wait?</td><td>add_cache / upgrade_plan / within_included</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-dunning-recovery-roi"><span class="badge">dunning-recovery-roi</span></a></td><td>Baremetrics Recover / Stripe dunning</td><td>What do failed payments actually net after fees and chase labor?</td><td>run_dunning / tune_sequence / skip_dunning</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-referral-program-roi"><span class="badge">referral-program-roi</span></a></td><td>ReferralCandy / Smile referrals</td><td>Is a referral program profitable at an honest effective CPA?</td><td>launch_program / sweeten_reward / organic_fine</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-loyalty-points-liability"><span class="badge">loyalty-points-liability</span></a></td><td>Smile.io / loyalty point ledgers</td><td>How big is the points liability, and how much breakage funds it?</td><td>points_creep / healthy_breakage / dead_program</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-shipping-sla-cost"><span class="badge">shipping-sla-cost</span></a></td><td>AfterShip / ShipStation SLAs</td><td>What do late deliveries cost in credits and churned lifetime value?</td><td>fix_carrier / renegotiate_sla / within_tolerance</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-webinar-roi"><span class="badge">webinar-roi</span></a></td><td>Zoom / ON24 webinars</td><td>Does this webinar funnel return its budget, cost per lead included?</td><td>scale_webinar / tune_webinar / kill_webinar</td></tr>
 </table>
 
 <h2>Family two: market integrity, per the Visa x Artemis methodology</h2>
@@ -128,8 +133,23 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <h3 id="uc-build">15. CI build minutes: the invoice plus the idle wait</h3>
 <p>Fifteen builds a day at 8 minutes fits inside 6,000 included minutes - $0 overage. But every queued build parks an engineer at $70 an hour for about a fifth of the wait: <strong>$431.20 a month of invisible cost, verdict within_included with a caveat - wire the build cache</strong>, because the cache cuts idle wait even when it cannot cut minutes you are not billed for. This is the Hormozi move: price the cost nobody else prices, and you own the conversation. Say: <em>"Build minute cost: 15 builds a day, 8 minutes each, 6,000 included minutes, $0.008 overage, 30% cache savings - what is CI really costing us?"</em></p>
 
+
+<h3 id="uc-dunning">16. Failed payments: the recovery tool judged net of its own fees</h3>
+<p>Baremetrics-style recovery sells one dream: "we bring failed revenue back." Dana's billing showed 60 failed payments at $85 average - $5,100 recoverable, which is exactly the number the pitch leads with. Her agent charged the tool its own costs before believing it: 35% recovery brings back <strong>$1,785, dunning fees and chase labor take $79, net $1,706 a month - verdict run_dunning</strong>, with a re-check trigger if the recovery rate slips under 25%. Recoverable is not recovered; the gap is where the verdict lives. Say to your agent: <em>"Run sipiteno dunning-recovery-roi on 60 failed payments at $85, 35% recovery, $0.05 per attempt, 2 hours of manual chase at $35 - do we run dunning?"</em></p>
+
+<h3 id="uc-referral">17. Referral programs: the CPA the landing page never shows</h3>
+<p>The growth person wanted a ReferralCandy-style program: "$20 for the advocate, $15 for the friend - it pays for itself." At 400 monthly customers, 10% advocate participation and 0.6 referrals each, the math gave 24 referred orders worth $2,040. Then the Auditor's flaw kicked in: rewards cost $840 and margin gives back $816, so <strong>net is $384 at an effective CPA of $35 - verdict sweeten_reward</strong>, not launch. Positive but not yet dominant: sweeten the invitee reward until effective CPA drops under $25, then fund it properly. Say: <em>"Check sipiteno referral-program-roi on 400 customers at $85 AOV, 10% participation, 0.6 referrals, $20+$15 rewards, 60% margin - do we fund it?"</em></p>
+
+<h3 id="uc-loyalty">18. Loyalty points: the debt your finance team cannot see</h3>
+<p>Every points program is a loan your customers hold. Dana's program: 5,000 active members x 850 points x $0.01 = a <strong>$42,500 liability</strong> that appears on no invoice. At a 45% redemption rate, $19,125 is expected to redeem and $23,755 stays as breakage - 55% of the float, verdict healthy_breakage. The danger is the trend, not the number: creep past 70% redemption and the program turns into a cash-flow event; drop under 10% and it is decorative. Say to your agent: <em>"Run the sipiteno loyalty-points-liability math on 5,000 members, 850 points each at $0.01, 45% redemption - is our breakage healthy?"</em></p>
+
+<h3 id="uc-shipping">19. Late deliveries: pricing the carrier switch you almost started</h3>
+<p>A customer thread blew up about late orders, and the instinct was to fire the carrier. Dana's agent priced the anger first: 3,000 orders, 1.2% late, 10% SLA credits, 4% churn on affected orders with $120 lifetime value - <strong>$478.80 a month total, 0.19% of revenue, verdict within_tolerance</strong>. The carrier stayed, the thread got answered, and the switch project died for $0 of consultant time. The cheapest vendor decision is the one the math talks you out of. Say: <em>"Price sipiteno shipping-sla-cost on 3,000 orders at $85, 1.2% late, 10% credits, 4% churn, $120 CLV - do we switch carriers?"</em></p>
+
+<h3 id="uc-webinar">20. Webinars: the funnel measured all the way to commission</h3>
+<p>Marketing wanted Zoom-webinar budget "for pipeline." The funnel math said: 500 registrants, 40% attend, 8% of attendees buy at $250 - <strong>16 customers, $4,000 revenue against $1,200 all-in cost, 233% ROI, verdict scale_webinar</strong>, with $2.40 per lead and $75 per customer quoted so the next host is judged against the bar, not the vibes. Registration counts are vanity; this verdict only fires on the full chain. Say to your agent: <em>"Run sipiteno webinar-roi on 500 registrants, 40% attendance, 8% conversion, $250 deal, $1,200 cost - do we book the next one?"</em></p>
 <div class="card">
-<strong>The offer behind all fifteen:</strong> free preview first (same math, zero charge), $0.002 per paid call, no keys, no account, all three payment rails (x402 on Base, MPP on Tempo, XRPL) in one 402 challenge. The math is deterministic and regression-tested - the same inputs return the same verdict forever, so your agent can build on it like a library, not a vendor.
+<strong>The offer behind all twenty:</strong> free preview first (same math, zero charge), $0.002 per paid call, no keys, no account, all three payment rails (x402 on Base, MPP on Tempo, XRPL) in one 402 challenge. The math is deterministic and regression-tested - the same inputs return the same verdict forever, so your agent can build on it like a library, not a vendor.
 </div>
 
 <h2>Why math-only, and why the agent pays per call</h2>
@@ -142,7 +162,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <strong>Try any of them free:</strong> every route has a <code>-preview</code> twin that runs the same math uncharged. Paid routes speak x402 v2 on Base ($0.002 per call, settled from the client wallet signature), MPP on Tempo, and the XRPL rail in the same 402 challenge - pay in USDC, Tempo or XRP drops, no account anywhere.
 </div>
 
-<footer>Sipiteno · 404 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
+<footer>Sipiteno · 414 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
 </main>
 </body>
 </html>
