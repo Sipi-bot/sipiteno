@@ -376,6 +376,11 @@ import {channelPaybackFitTool} from "../_lib/x402tools/x402-channel-payback-fit.
 import {priceIncreaseFitTool} from "../_lib/x402tools/x402-price-increase-fit.mjs";
 import {trialLengthFitTool} from "../_lib/x402tools/x402-trial-length-fit.mjs";
 import {onboardingTtvCostTool} from "../_lib/x402tools/x402-onboarding-ttv-cost.mjs";
+import {landingPageAbandonmentCostTool} from "../_lib/x402tools/x402-landing-page-abandonment-cost.mjs";
+import {reviewIncentiveFitTool} from "../_lib/x402tools/x402-review-incentive-fit.mjs";
+import {pricingPageTeardownCostTool} from "../_lib/x402tools/x402-pricing-page-teardown-cost.mjs";
+import {supportSlaFitTool} from "../_lib/x402tools/x402-support-sla-fit.mjs";
+import {communityMrrCostTool} from "../_lib/x402tools/x402-community-mrr-cost.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -814,6 +819,11 @@ export const TOOLS = {
   "x402-price-increase-fit": priceIncreaseFitTool,
   "x402-trial-length-fit": trialLengthFitTool,
   "x402-onboarding-ttv-cost": onboardingTtvCostTool,
+  "x402-landing-page-abandonment-cost": landingPageAbandonmentCostTool,
+  "x402-review-incentive-fit": reviewIncentiveFitTool,
+  "x402-pricing-page-teardown-cost": pricingPageTeardownCostTool,
+  "x402-support-sla-fit": supportSlaFitTool,
+  "x402-community-mrr-cost": communityMrrCostTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,
