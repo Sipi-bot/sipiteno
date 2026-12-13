@@ -11494,6 +11494,14 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-position-sizing",
+      "description": "x402-position-sizing: funding-aware position sizing for trading agents, pure math no keys. mode=kelly sizes from win rate and payoff (25% half-Kelly cap), mode=fixed_fraction risks a fixed % of equity, mode=vol_target scales by target/realized vol. All modes apply your stop distance, a leverage ceiling and a funding cap: leverage is capped at funding budget / funding APR, so high funding shrinks the trade or blocks it. Verdict sized, capped or blocked with full numbers. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trading"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
