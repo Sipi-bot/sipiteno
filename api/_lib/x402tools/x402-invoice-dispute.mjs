@@ -135,7 +135,7 @@ export const invoiceDisputeTool = {
     evidence_tx: "0x9c2f4b7a1e8d6c3b5a09f7e2d4c6b8a0f3e5d7c9b1a3f5e7d9c2b4a6f8e0d3c5b",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, letter_markdown: { type: "string" }, delta: { type: "number" } }, required: ["verdict", "letter_markdown"] },
-  outputExample: { verdict: "dispute_invalid", delta: null, headline: "dispute_invalid: the records answer the claim - send the letter with the log line and keep the invoice", letter_markdown: "Re: invoice INV-2041-88 - response to dispute (services_not_received)..." },
+  outputExample: { verdict: "dispute_partial", delta: 128.5, headline: "dispute_partial: concede the 128.5 delta, keep the rest - the letter closes the gap without a refund argument", letter_markdown: "Re: invoice INV-2041-88 - response to dispute (services_not_received)..." },
   validate(q) {
     if (q?.invoice_id === undefined || String(q.invoice_id).trim() === "") return { ok: false, error: "invoice_id_required" };
     const invoice_total = Number(q.invoice_total);
