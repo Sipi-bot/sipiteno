@@ -366,6 +366,11 @@ import {cancelFlowSaveRateTool} from "../_lib/x402tools/x402-cancel-flow-save-ra
 import {podcastSponsorRoiTool} from "../_lib/x402tools/x402-podcast-sponsor-roi.mjs";
 import {appStoreTaxFitTool} from "../_lib/x402tools/x402-app-store-tax-fit.mjs";
 import {influencerSeedingRoiTool} from "../_lib/x402tools/x402-influencer-seeding-roi.mjs";
+import {salesCallNoShowCostTool} from "../_lib/x402tools/x402-sales-call-no-show-cost.mjs";
+import {seoContentDecayCostTool} from "../_lib/x402tools/x402-seo-content-decay-cost.mjs";
+import {subscriptionPauseFitTool} from "../_lib/x402tools/x402-subscription-pause-fit.mjs";
+import {churnPredictionPaybackTool} from "../_lib/x402tools/x402-churn-prediction-payback.mjs";
+import {reviewResponseRoiTool} from "../_lib/x402tools/x402-review-response-roi.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -794,6 +799,11 @@ export const TOOLS = {
   "x402-podcast-sponsor-roi": podcastSponsorRoiTool,
   "x402-app-store-tax-fit": appStoreTaxFitTool,
   "x402-influencer-seeding-roi": influencerSeedingRoiTool,
+  "x402-sales-call-no-show-cost": salesCallNoShowCostTool,
+  "x402-seo-content-decay-cost": seoContentDecayCostTool,
+  "x402-subscription-pause-fit": subscriptionPauseFitTool,
+  "x402-churn-prediction-payback": churnPredictionPaybackTool,
+  "x402-review-response-roi": reviewResponseRoiTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,
