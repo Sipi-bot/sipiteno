@@ -11454,6 +11454,14 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ucp-readiness",
+      "description": "x402-ucp-readiness: grade a merchant's readiness for the Universal Commerce Protocol, the open agentic-commerce standard by Google and Shopify. mode=discovery grades a UCP discovery profile (version, capabilities, services, checkout capability); mode=checkout grades a checkout response against the spec's required fields (line_items, status enum, currency, totals, legal links, payment handlers). Verdict plus a named fix list. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

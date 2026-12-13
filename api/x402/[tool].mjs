@@ -319,6 +319,7 @@ import {vendorAllowlistTool} from "../_lib/x402tools/x402-vendor-allowlist.mjs";
 import {delegationArcTool} from "../_lib/x402tools/x402-delegation-arc.mjs";
 import {ascConformanceTool} from "../_lib/x402tools/x402-asc-conformance.mjs";
 import {ascPolicyBundleTool} from "../_lib/x402tools/x402-asc-policy-bundle.mjs";
+import {ucpReadinessTool} from "../_lib/x402tools/x402-ucp-readiness.mjs";
 import {paymentMethodsManifestTool} from "../_lib/x402tools/x402-payment-methods-manifest.mjs";
 import {meteredSessionTool} from "../_lib/x402tools/x402-metered-session.mjs";
 import {liabilityTermsTool} from "../_lib/x402tools/x402-liability-terms.mjs";
@@ -685,6 +686,7 @@ export const TOOLS = {
   "x402-delegation-arc": delegationArcTool,
   "x402-asc-conformance": ascConformanceTool,
   "x402-asc-policy-bundle": ascPolicyBundleTool,
+  "x402-ucp-readiness": ucpReadinessTool,
   "x402-payment-methods-manifest": paymentMethodsManifestTool,
   "x402-metered-session": meteredSessionTool,
   "x402-liability-terms": liabilityTermsTool,
