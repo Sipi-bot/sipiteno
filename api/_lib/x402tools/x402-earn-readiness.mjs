@@ -95,15 +95,15 @@ export const earnReadinessTool = {
   },
   required: ["human_approvals_per_week", "key_provisioning_minutes_per_week", "supports_machine_manifest", "supports_auto_receipt", "supports_webhook_or_poll"],
   exampleQuery: {
-    human_approvals_per_week: "1",
-    key_provisioning_minutes_per_week: "0",
+    human_approvals_per_week: "2",
+    key_provisioning_minutes_per_week: "20",
     supports_machine_manifest: "1",
     supports_auto_receipt: "1",
     supports_webhook_or_poll: "1",
-    refund_sla_hours: "48",
+    refund_sla_hours: "24",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, friction_hours_per_month: { type: "number" }, machine_share_pct: { type: "number" }, money_note: { type: "string" }, headline: { type: "string" }, action: { type: "string" }, gaps: { type: "array", items: { type: "string" } } }, required: ["verdict", "friction_hours_per_month", "machine_share_pct", "money_note", "headline", "action", "gaps"] },
-  outputExample: { verdict: "earn_ready", friction_hours_per_month: 0.3, machine_share_pct: 100, money_note: "earn readiness: an agent can discover, pay and reconcile without you - the 0.3h/month of residual friction is the ceiling, not the floor", headline: "earn_ready: your setup earns from agents with no human in the loop - 0.3 friction hours/month left to shave", action: "publish a machine manifest listing this endpoint, wire auto receipts, and keep approvals at zero so the loop stays closed", gaps: [] },
+  outputExample: { verdict: "earn_ready", friction_hours_per_month: 2.1, machine_share_pct: 100, money_note: "earn readiness: an agent can discover, pay and reconcile without you - the 2.1h/month of residual friction is the ceiling, not the floor", headline: "earn_ready: your setup earns from agents with no human in the loop - 2.1 friction hours/month left to shave", action: "publish a machine manifest listing this endpoint, wire auto receipts, and keep approvals at zero so the loop stays closed", gaps: [] },
   validate(q) {
     const approvals = Number(q?.human_approvals_per_week);
     if (q?.human_approvals_per_week === undefined || q.human_approvals_per_week === "" || !Number.isFinite(approvals) || !Number.isInteger(approvals) || approvals < 0) return { ok: false, error: "HUMAN_APPROVALS_PER_WEEK_INVALID (non-negative integer)" };

@@ -2,11 +2,11 @@
 import { notifyGrade, buildNotificationPriority, notificationPriorityTool } from "../api/_lib/x402tools/x402-notification-priority.mjs";
 
 const base = {
-  hourly_human_usd: 95,
-  interruption_minutes: 6,
-  urgency_score: 8,
-  events_backlog_count: 14,
-  money_involved_usd: 620,
+  hourly_human_usd: 85,
+  interruption_minutes: 9,
+  urgency_score: 7,
+  events_backlog_count: 22,
+  money_involved_usd: 450,
 };
 let pass = 0, fail = 0;
 const ok = (name, cond) => { if (cond) pass++; else { fail++; console.log("FAIL:", name); } };
@@ -33,12 +33,12 @@ ok("bad backlog non-integer", notificationPriorityTool.validate({ ...base, event
 ok("bad money", notificationPriorityTool.validate({ ...base, money_involved_usd: -5 }).error === "MONEY_INVOLVED_USD_INVALID (non-negative number)");
 ok("valid passes", notificationPriorityTool.validate(base).ok === true);
 ok("money defaults to 0", notificationPriorityTool.validate({ ...base, money_involved_usd: undefined }).value.money_involved_usd === 0);
-ok("strings coerced", notificationPriorityTool.validate({ hourly_human_usd: "95", interruption_minutes: "6", urgency_score: "8", events_backlog_count: "14", money_involved_usd: "620" }).value.urgency_score === 8);
+ok("strings coerced", notificationPriorityTool.validate({ hourly_human_usd: "85", interruption_minutes: "9", urgency_score: "7", events_backlog_count: "22", money_involved_usd: "450" }).value.urgency_score === 7);
 
 // grade math — hand-computed
 const g = notifyGrade(base);
-ok("interruption cost 95*6/60", g.interruption_cost_usd === 9.5);
-ok("score 80+14+40=134", g.priority_score === 134);
+ok("interruption cost 85*9/60", g.interruption_cost_usd === 12.75);
+ok("score 70+22+40=132", g.priority_score === 132);
 ok("money forces interrupt_now", g.verdict === "interrupt_now");
 ok("batch branch", notifyGrade({ hourly_human_usd: 50, interruption_minutes: 5, urgency_score: 5, events_backlog_count: 0, money_involved_usd: 0 }).verdict === "batch_hourly");
 ok("drop branch", notifyGrade({ hourly_human_usd: 50, interruption_minutes: 5, urgency_score: 2, events_backlog_count: 0, money_involved_usd: 0 }).verdict === "drop_or_digest");
@@ -58,7 +58,7 @@ ok("outputExample matches build", notificationPriorityTool.outputExample.verdict
 ok("schema types match output", typeof r.verdict === "string" && typeof r.interruption_cost_usd === "number" && typeof r.priority_score === "number" && ["money_note", "headline", "action"].every((k) => typeof r[k] === "string"));
 ok("no null in output", Object.values(r).every((x) => x !== null));
 ok("exampleQuery validates", notificationPriorityTool.validate(notificationPriorityTool.exampleQuery).ok === true);
-ok("money_note mentions money", r.money_note.includes("620"));
+ok("money_note names the urgency driver (450 < 500, does not clear the bar alone)", r.money_note.includes("urgency plus backlog"));
 ok("headline starts with verdict", r.headline.startsWith(r.verdict));
 ok("action non-empty", r.action.length > 10);
 ok("drop action is quiet", buildNotificationPriority({ ...base, urgency_score: 1, events_backlog_count: 0, money_involved_usd: 0 }).action.startsWith("write it"));

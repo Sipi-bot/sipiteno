@@ -87,14 +87,14 @@ export const notificationPriorityTool = {
   },
   required: ["hourly_human_usd", "interruption_minutes", "urgency_score", "events_backlog_count"],
   exampleQuery: {
-    hourly_human_usd: "95",
-    interruption_minutes: "6",
-    urgency_score: "8",
-    events_backlog_count: "14",
-    money_involved_usd: "620",
+    hourly_human_usd: "85",
+    interruption_minutes: "9",
+    urgency_score: "7",
+    events_backlog_count: "22",
+    money_involved_usd: "450",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, interruption_cost_usd: { type: "number" }, priority_score: { type: "number" }, money_note: { type: "string" }, headline: { type: "string" }, action: { type: "string" } }, required: ["verdict", "interruption_cost_usd", "priority_score", "money_note", "headline", "action"] },
-  outputExample: { verdict: "interrupt_now", interruption_cost_usd: 9.5, priority_score: 134, money_note: "notification priority: $620 is on the line, which alone clears the bar - paying for this interruption is cheaper than missing the move", headline: "interrupt_now: ping the human - the numbers say the interruption pays for itself", action: "deliver immediately with the money figure or the urgency driver in the first line so the human can act in one read" },
+  outputExample: { verdict: "interrupt_now", interruption_cost_usd: 12.75, priority_score: 132, money_note: "notification priority: urgency plus backlog stack past the interrupt threshold - a focused minute now beats a collapsed context later", headline: "interrupt_now: ping the human - the numbers say the interruption pays for itself", action: "deliver immediately with the money figure or the urgency driver in the first line so the human can act in one read" },
   validate(q) {
     if (q?.hourly_human_usd === undefined || String(q.hourly_human_usd).trim() === "") return { ok: false, error: "HOURLY_HUMAN_USD_REQUIRED" };
     const hourly = Number(q.hourly_human_usd);
