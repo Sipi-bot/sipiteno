@@ -77,6 +77,11 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <tr><td><a href="https://sipiteno.com/api/x402/x402-uptime-sla-credit"><span class="badge">uptime-sla-credit</span></a></td><td>Statuspage / SLA credits</td><td>What do we owe for the downtime, and what does churn risk cost on top?</td><td>sla_fine / pay_credits / sla_breach</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-reorder-point-cost"><span class="badge">reorder-point-cost</span></a></td><td>inFlow / Zoho Inventory</td><td>Where is the reorder point where carrying cost beats stockouts?</td><td>safety_too_thin / balanced / carrying_bloat</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-affiliate-payout-audit"><span class="badge">affiliate-payout-audit</span></a></td><td>PartnerStack / Refersion</td><td>How much commission are we overpaying on refunds and cookie overlap?</td><td>audit_now / sample_audit / clean_books</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-email-sequence-decay"><span class="badge">email-sequence-decay</span></a></td><td>Mailchimp / ActiveCampaign</td><td>Is my aging email sequence bleeding opens faster than a rewrite costs?</td><td>rotate_now / plan_rotation / healthy_sequence</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-ad-fatigue-rotate"><span class="badge">ad-fatigue-rotate</span></a></td><td>Meta / Google Ads creative</td><td>When does rotating ad creative pay for itself?</td><td>rotate_now / refresh_soon / still_fresh</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-fba-storage-fee"><span class="badge">fba-storage-fee</span></a></td><td>Amazon Seller Central</td><td>What is aged FBA inventory really costing, and should I liquidate?</td><td>liquidate_aged / keep_selling / volume_fix</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-annual-discount-fit"><span class="badge">annual-discount-fit</span></a></td><td>SaaS pricing pages</td><td>Will a 20% annual discount add cash or cannibalize MRR?</td><td>discount_works / tighten_discount / skip_annual</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-freemium-margin"><span class="badge">freemium-margin</span></a></td><td>Freemium microSaaS</td><td>What does my free tier cost against the MRR it converts?</td><td>freemium_pays / cap_features / cut_free_tier</td></tr>
 </table>
 
 <h2>Family two: market integrity, per the Visa x Artemis methodology</h2>
@@ -168,8 +173,23 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 
 <h3 id="uc-affiliate">25. Affiliate payouts: audit the ledger before the money leaves</h3>
 <p>$27,000 of affiliate revenue at 20% commission pays $5,400 gross - and the platform is happy to send every dollar. The audit line says <strong>$378 is reclaimable on refunds ($270) and cookie overlap ($108), costs $70 to pull, net $308 - verdict audit_now</strong>, with one instruction that makes the tool money: hold the payout run. The Hormozi frame holds - the refund rate was already on the dashboard; nobody had multiplied it by the commission line. Say to your agent: <em>"Run sipiteno affiliate-payout-audit on $27k sales at 20% commission, 5% refunds, 2% cookie overlap - do we pause payouts and reclaim?"</em></p>
+
+<h3 id="uc-emaildecay">26. Email decay: the sequence that quietly bills you every week</h3>
+<p>A 12,000-person list slid from 34% to 22% open rate in 90 days. The Auditor prices the slide, not the vibes: <strong>4 points of decay a month, $456.96 lost monthly, a $1,500 redesign pays back in 3.28 months - verdict rotate_now</strong>. The flaw baked into the tool is honesty about the floor: if decay still tops 2 points a quarter after rotation, the cycle itself is too long - keep shortening it until decay loses its race against the rewrite. Say to your agent: <em>"Run sipiteno email-sequence-decay on a 12000 list, 22% opens now vs 34% 90 days ago, 8 sends a month, $0.35 per open - do we rotate the sequence?"</em></p>
+
+<h3 id="uc-adfatigue">27. Creative fatigue: $15,000 of next-month waste against an $800 fix</h3>
+<p>CTR fell 1.8% to 0.9% over 60 days on a $500/day account. That is <strong>50% fatigue, an estimated $15,000 of inflated-CPA waste in the next 30 days versus $800 for a fresh batch - verdict rotate_now</strong>. The math also carries the stop rule in the action line: re-run with the new set's first-week CTR as the new start, so the decay curve is watched, not assumed. Say: <em>"Check sipiteno ad-fatigue-rotate on $500 daily spend, CTR 1.8 to 0.9 over 60 days, $40 baseline CPA - do we rotate creative?"</em></p>
+
+<h3 id="uc-fba">28. Aged FBA stock: the $4,851 a month your warehouse charges to wait</h3>
+<p>3,000 units, 0.15 cubic feet each, 8 months stored: <strong>$351 in storage plus a $4,500 aged surcharge, $4,851 total against a 75-month sell-through at 40 units a month - verdict liquidate_aged</strong>, and removal today costs $1,500, less than three months of the surcharge. The tool names the third exit too: when the total tops $500 but throughput is merely slow, the verdict is volume_fix, not liquidation - price before you decide. Say to your agent: <em>"Price sipiteno fba-storage-fee on 3000 units, 8 months stored, 40 units monthly sell-through - do we pull the stock or keep paying?"</em></p>
+
+<h3 id="uc-annual">29. The annual plan: churn saved beats the discount you give up</h3>
+<p>Dana's board argued 20% off annual "gives away" revenue. The tool nets it: <strong>$28,803 of churn saved by the 12-month lock against $1,960 monthly cannibalized, net $5,130 a year, breakeven discount 23.44% - verdict discount_works</strong> with room to spare. The guardrail is the breakeven line: above 23.44% the plan starts burning cash, so re-run the math whenever churn or the take rate moves before raising the discount to chase adoption. Say: <em>"Fit sipiteno annual-discount-fit on a $49 plan, 800 subscribers, 3% monthly churn, 20% annual discount - does the annual plan pay?"</em></p>
+
+<h3 id="uc-freemium">30. The free tier: fence it or feed it, priced either way</h3>
+<p>8,000 free users at $0.10 infra each plus 8 support hours cost <strong>$1,080 a month against $4,800 MRR from 320 paid - ratio 25x, cost share 22.5%, verdict cap_features</strong>: the tier is survivable but drifting toward the 25% cost line. The verdict ladder does what most freemium debates skip: under 2x ratio the tier pays, past 20x or past 25% cost share it gets cut - and the action is a re-run after every cap, so the fence is watched, not guessed. Say to your agent: <em>"Run sipiteno freemium-margin on 8000 free users, 320 paid at $15, $0.10 infra each - should we cap or cut the free tier?"</em></p>
 <div class="card">
-<strong>The offer behind all twenty-five:</strong> free preview first (same math, zero charge), $0.002 per paid call, no keys, no account, all three payment rails (x402 on Base, MPP on Tempo, XRPL) in one 402 challenge. The math is deterministic and regression-tested - the same inputs return the same verdict forever, so your agent can build on it like a library, not a vendor.
+<strong>The offer behind all thirty:</strong> free preview first (same math, zero charge), $0.002 per paid call, no keys, no account, all three payment rails (x402 on Base, MPP on Tempo, XRPL) in one 402 challenge. The math is deterministic and regression-tested - the same inputs return the same verdict forever, so your agent can build on it like a library, not a vendor.
 </div>
 
 <h2>Why math-only, and why the agent pays per call</h2>
@@ -182,7 +202,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <strong>Try any of them free:</strong> every route has a <code>-preview</code> twin that runs the same math uncharged. Paid routes speak x402 v2 on Base ($0.002 per call, settled from the client wallet signature), MPP on Tempo, and the XRPL rail in the same 402 challenge - pay in USDC, Tempo or XRP drops, no account anywhere.
 </div>
 
-<footer>Sipiteno · 419 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
+<footer>Sipiteno · 424 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
 </main>
 </body>
 </html>
