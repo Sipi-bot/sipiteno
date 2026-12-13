@@ -11502,6 +11502,22 @@
         "GET"
       ],
       "category": "trading"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-invoice-dispute",
+      "description": "A buyer disputes your USDC invoice: wrong amount, duplicate charge, services not received, unauthorized. x402-invoice-dispute grades the claim against your records and writes the same-day response letter: dispute_invalid, dispute_partial with the exact refund delta, or dispute_valid. Deterministic math, no account. $0.005 on Base. Params: invoice_id= (required), invoice_total=, amount_paid=, delivered_calls=, disputed_reason=, evidence_tx=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-standing",
+      "description": "Before a buyer wires an agent seller, x402-seller-standing scores the seller's job history: delivered jobs, disputes, lost disputes, voluntary refunds and evidence-complete receipts in one call. Score 0-100 with flags (no_lost_disputes, evidence_complete_90) and a verdict trusted / watch / risky. Deterministic math, no account. $0.005 on Base. Params: delivered_jobs= (required), disputed_jobs=, disputes_lost=, voluntary_refunds=, evidence_complete_jobs=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
