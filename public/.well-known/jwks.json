@@ -1,0 +1,13 @@
+{
+  "keys": [
+    {
+      "kty": "EC",
+      "crv": "P-384",
+      "kid": "quote-signing-key-1",
+      "use": "sig",
+      "alg": "ES384",
+      "x": "9-rKXnr0V6CD_v1qTvPONfyOoOYbDjSZQTX2B3kAv5ljhHwUPnJSzSpV1P4hcDiu",
+      "y": "0Itsbrr7eLpe7hfrxGAiE0_9211S02YdVGj573py5aYCLhe85gBTg4jd3ZgOK4ye"
+    }
+  ]
+}
