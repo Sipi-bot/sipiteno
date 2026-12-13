@@ -31409,6 +31409,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-a2a-agent-card-audit": {
+      "get": {
+        "summary": "x402-a2a-agent-card-audit",
+        "description": "x402-a2a-agent-card-audit: grade an A2A Agent Card, the discovery object every Agent2Agent server must publish so clients can find and configure it (Linux Foundation standard). mode=card grades your JSON: required fields, supportedInterfaces (https url, protocolBinding, protocolVersion), skills with tags, capabilities, JWS signatures. mode=discover fetches {domain}/.well-known/agent-card.json live and grades what clients actually see. Verdict plus a named fix list. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "card (default) or discover",
+            "example": "card"
+          },
+          {
+            "name": "card",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=card: the A2A Agent Card object (JSON)",
+            "example": "%7B%22name%22%3A%22Example%20Agent%22%7D"
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=discover: domain to fetch /.well-known/agent-card.json from",
+            "example": "agent.example.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

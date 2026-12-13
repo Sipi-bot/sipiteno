@@ -11486,6 +11486,14 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-a2a-agent-card-audit",
+      "description": "x402-a2a-agent-card-audit: grade an A2A Agent Card, the discovery object every Agent2Agent server must publish so clients can find and configure it (Linux Foundation standard). mode=card grades your JSON: required fields, supportedInterfaces (https url, protocolBinding, protocolVersion), skills with tags, capabilities, JWS signatures. mode=discover fetches {domain}/.well-known/agent-card.json live and grades what clients actually see. Verdict plus a named fix list. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
