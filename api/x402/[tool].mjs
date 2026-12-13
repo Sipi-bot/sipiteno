@@ -381,6 +381,11 @@ import {reviewIncentiveFitTool} from "../_lib/x402tools/x402-review-incentive-fi
 import {pricingPageTeardownCostTool} from "../_lib/x402tools/x402-pricing-page-teardown-cost.mjs";
 import {supportSlaFitTool} from "../_lib/x402tools/x402-support-sla-fit.mjs";
 import {communityMrrCostTool} from "../_lib/x402tools/x402-community-mrr-cost.mjs";
+import {leadResponseTimeCostTool} from "../_lib/x402tools/x402-lead-response-time-cost.mjs";
+import {usageBasedPricingFitTool} from "../_lib/x402tools/x402-usage-based-pricing-fit.mjs";
+import {invoiceLateFeeFitTool} from "../_lib/x402tools/x402-invoice-late-fee-fit.mjs";
+import {csatRoiFitTool} from "../_lib/x402tools/x402-csat-roi-fit.mjs";
+import {exitIntentPopupFitTool} from "../_lib/x402tools/x402-exit-intent-popup-fit.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -824,6 +829,11 @@ export const TOOLS = {
   "x402-pricing-page-teardown-cost": pricingPageTeardownCostTool,
   "x402-support-sla-fit": supportSlaFitTool,
   "x402-community-mrr-cost": communityMrrCostTool,
+  "x402-lead-response-time-cost": leadResponseTimeCostTool,
+  "x402-usage-based-pricing-fit": usageBasedPricingFitTool,
+  "x402-invoice-late-fee-fit": invoiceLateFeeFitTool,
+  "x402-csat-roi-fit": csatRoiFitTool,
+  "x402-exit-intent-popup-fit": exitIntentPopupFitTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,
