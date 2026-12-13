@@ -32143,6 +32143,656 @@
           }
         }
       }
+    },
+    "/api/x402/x402-meeting-cost": {
+      "get": {
+        "summary": "x402-meeting-cost",
+        "description": "Before an agent books or accepts a meeting, price it. x402-meeting-cost totals attendee hours at loaded hourly rates with an overhead multiplier, adds recurrence, and returns cost per session, monthly burn and a kill_it / trim_it / worth_it verdict. Deterministic math, no account, $0.002 on Base. Params: attendees= (required, >=2), avg_hourly_usd=, minutes=, meeting_hourly_overhead_multiplier=, recurring_per_month=.",
+        "parameters": [
+          {
+            "name": "attendees",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "meeting attendees",
+            "example": "4"
+          },
+          {
+            "name": "avg_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average attendee hourly rate USD",
+            "example": "85"
+          },
+          {
+            "name": "minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "meeting length in minutes",
+            "example": "30"
+          },
+          {
+            "name": "meeting_hourly_overhead_multiplier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "overhead multiplier on hourly rate",
+            "example": "1.4"
+          },
+          {
+            "name": "recurring_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "extra sessions with the same group per month",
+            "example": "2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-notification-priority": {
+      "get": {
+        "summary": "x402-notification-priority",
+        "description": "Agents ping humans constantly; most of it can wait. x402-notification-priority is the Slack-inbox analog for agent traffic: send hourly_human_usd, interruption_minutes, urgency_score (1-10), events_backlog_count and optional money_involved_usd, and it prices the interruption in USD, scores priority and rules: interrupt_now, batch_hourly, or drop_or_digest. Deterministic math, no account. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "hourly_human_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human hourly rate USD",
+            "example": "95"
+          },
+          {
+            "name": "interruption_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes the interruption costs",
+            "example": "6"
+          },
+          {
+            "name": "urgency_score",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "urgency 1-10",
+            "example": "8"
+          },
+          {
+            "name": "events_backlog_count",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "events already waiting in the queue",
+            "example": "14"
+          },
+          {
+            "name": "money_involved_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD the event touches",
+            "example": "620"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-workflow-pricing": {
+      "get": {
+        "summary": "x402-workflow-pricing",
+        "description": "Before an agent sells an automation, price the run. x402-workflow-pricing converts minutes saved per run into a floor price at your target margin, nets out the platform fee, multiplies by monthly volume and returns price_it / under_priced / skip. Deterministic math, no account, $0.002 on Base. Params: steps_count=, manual_minutes_saved_per_run= (required), runs_per_month=, human_hourly_usd=, platform_fee_pct=, target_margin_pct=.",
+        "parameters": [
+          {
+            "name": "steps_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "workflow steps",
+            "example": "7"
+          },
+          {
+            "name": "manual_minutes_saved_per_run",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "manual minutes one run saves",
+            "example": "12"
+          },
+          {
+            "name": "runs_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "runs per month",
+            "example": "900"
+          },
+          {
+            "name": "human_hourly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human hourly rate for the manual work",
+            "example": "45"
+          },
+          {
+            "name": "platform_fee_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "platform fee percent",
+            "example": "5"
+          },
+          {
+            "name": "target_margin_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "target operator margin percent",
+            "example": "60"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-task-queue-cost": {
+      "get": {
+        "summary": "x402-task-queue-cost",
+        "description": "What does an open backlog cost? x402-task-queue-cost values the queue at builder rates, applies a 3%-per-month illiquidity carry on the stale share, computes months to clear at the current completion rate, and returns freeze_intake / burn_stale_first / healthy. Deterministic math, no account, $0.002 on Base. Params: open_tasks= (required), stale_tasks= (required, <= open_tasks), avg_task_hours=, dev_hourly_usd=, completion_rate_per_month=.",
+        "parameters": [
+          {
+            "name": "open_tasks",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "open tasks in the queue",
+            "example": "120"
+          },
+          {
+            "name": "stale_tasks",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "stale tasks inside the queue",
+            "example": "40"
+          },
+          {
+            "name": "avg_task_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average hours per task",
+            "example": "6"
+          },
+          {
+            "name": "dev_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "builder hourly rate",
+            "example": "70"
+          },
+          {
+            "name": "completion_rate_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tasks completed per month",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-crm-followup-roi": {
+      "get": {
+        "summary": "x402-crm-followup-roi",
+        "description": "x402-crm-followup-roi answers the HubSpot follow-up question with math: how many more touches does this deal deserve? Given deal_value_usd, touches_done and uplift per touch vs touch cost, it returns optimal_touches, additional_touches, expected_extra_value_usd and a verdict: keep_going, one_more_then_stop or stop_touching. Deterministic, no CRM login. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "deal_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "deal value USD",
+            "example": "12000"
+          },
+          {
+            "name": "touches_done",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "follow-up touches already done",
+            "example": "1"
+          },
+          {
+            "name": "uplift_pct_per_touch",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "close-rate uplift percent per touch",
+            "example": "0.8"
+          },
+          {
+            "name": "touch_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost of one touch",
+            "example": "4"
+          },
+          {
+            "name": "touches_max",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "maximum sensible touches",
+            "example": "8"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-subscription-health": {
+      "get": {
+        "summary": "x402-subscription-health",
+        "description": "Is the subscription base healthy? x402-subscription-health computes MRR, net monthly change, months to half the base at current churn, and the ceiling on sane retention spend (3x monthly churned revenue), returning healthy / watch / bleeding. Deterministic math, no account, $0.002 on Base. Params: active_subscribers= (required), monthly_churn_pct= (required, 0-50), arpu_usd=, new_per_month=.",
+        "parameters": [
+          {
+            "name": "active_subscribers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active subscribers",
+            "example": "800"
+          },
+          {
+            "name": "monthly_churn_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly churn percent",
+            "example": "2.5"
+          },
+          {
+            "name": "arpu_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly revenue per subscriber",
+            "example": "29"
+          },
+          {
+            "name": "new_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "new subscribers per month",
+            "example": "12"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-unit-economics": {
+      "get": {
+        "summary": "x402-agent-unit-economics",
+        "description": "x402-agent-unit-economics answers who captures the value: per successful task it adds model spend, tool spend and the human fix bill on failures against revenue - cost_per_task_usd, margin_usd, margin_pct, verdict profitable / thin / underwater. Pure math, no account, $0.002 on Base. Params: revenue_per_task_usd= (required), model_cost_usd=, tool_costs_usd=, failure_rate_pct= (0-95), human_fix_minutes_per_failure=, human_hourly_usd=.",
+        "parameters": [
+          {
+            "name": "revenue_per_task_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "revenue per successful task",
+            "example": "0.50"
+          },
+          {
+            "name": "model_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "model cost per task",
+            "example": "0.04"
+          },
+          {
+            "name": "tool_costs_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tool costs per task",
+            "example": "0.01"
+          },
+          {
+            "name": "failure_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "failure rate percent 0-95",
+            "example": "5"
+          },
+          {
+            "name": "human_fix_minutes_per_failure",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human minutes to fix one failure",
+            "example": "10"
+          },
+          {
+            "name": "human_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human hourly rate",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-delegation-cap": {
+      "get": {
+        "summary": "x402-delegation-cap",
+        "description": "A parent agent with a wallet hires sub-agents; one runaway sub can drain it. x402-delegation-cap computes worst-case exposure (paid x budget), capped exposure, % the cap removes and whether human checkpoints guard the loop. Verdict contained / watch / runaway. Pure math, no account. $0.002 on Base. Params: parent_budget_usd= subagents_count= subagents_paid_access= (all required), max_per_subagent_usd=, human_checkpoint_every_n=.",
+        "parameters": [
+          {
+            "name": "parent_budget_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "parent agent budget USD",
+            "example": "200"
+          },
+          {
+            "name": "subagents_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "sub-agents in the fleet",
+            "example": "100"
+          },
+          {
+            "name": "subagents_paid_access",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "sub-agents with paid-API access",
+            "example": "30"
+          },
+          {
+            "name": "max_per_subagent_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "spend cap per sub-agent",
+            "example": "2"
+          },
+          {
+            "name": "human_checkpoint_every_n",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human checkpoint every N events",
+            "example": "10"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-action-log-chain": {
+      "get": {
+        "summary": "x402-action-log-chain",
+        "description": "Agents cover their tracks in editable logs. x402-action-log-chain seals an agent's action list into a sha256 hash chain: anchor once, extend by passing prev_chain_head, and any retroactive edit to a past action changes the head provably. Deterministic, no network, $0.002 on Base. Params: actions= (required, comma-separated, max 50), agent_id= (required), prev_chain_head= (optional, 64 hex).",
+        "parameters": [
+          {
+            "name": "actions",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "comma-separated agent actions",
+            "example": "read_inbox%2Cdraft_reply%2Cpay_invoice_0x9c2f%2Csend_reply"
+          },
+          {
+            "name": "agent_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent identifier",
+            "example": "butler-01"
+          },
+          {
+            "name": "prev_chain_head",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "previous chain head (64 hex)",
+            "example": "a3f1b2c4d5e6f7089a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6071"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-signature-sla": {
+      "get": {
+        "summary": "x402-signature-sla",
+        "description": "DocuSign analog for agents: what is waiting for a signature costing you? x402-signature-sla compounds your deal's expected value against daily decay while unsigned, adds chase cost, and returns decayed_value_usd, value_loss_usd, total_delay_cost_usd plus verdict: escalate_today, nudge_day_3, still_in_window. $0.002 on Base. Params: deal_value_usd=, days_waiting= (required); close_probability_pct=, daily_decay_pct=, chase_cost_usd= (optional).",
+        "parameters": [
+          {
+            "name": "deal_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "deal value USD",
+            "example": "8000"
+          },
+          {
+            "name": "days_waiting",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "days waiting for signature",
+            "example": "4"
+          },
+          {
+            "name": "close_probability_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "close probability percent",
+            "example": "35"
+          },
+          {
+            "name": "daily_decay_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "daily decay of close probability percent",
+            "example": "2"
+          },
+          {
+            "name": "chase_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost of one chase touch",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

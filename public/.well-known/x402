@@ -11558,6 +11558,86 @@
         "GET"
       ],
       "category": "discovery"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-meeting-cost",
+      "description": "Before an agent books or accepts a meeting, price it. x402-meeting-cost totals attendee hours at loaded hourly rates with an overhead multiplier, adds recurrence, and returns cost per session, monthly burn and a kill_it / trim_it / worth_it verdict. Deterministic math, no account, $0.002 on Base. Params: attendees= (required, >=2), avg_hourly_usd=, minutes=, meeting_hourly_overhead_multiplier=, recurring_per_month=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-notification-priority",
+      "description": "Agents ping humans constantly; most of it can wait. x402-notification-priority is the Slack-inbox analog for agent traffic: send hourly_human_usd, interruption_minutes, urgency_score (1-10), events_backlog_count and optional money_involved_usd, and it prices the interruption in USD, scores priority and rules: interrupt_now, batch_hourly, or drop_or_digest. Deterministic math, no account. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-workflow-pricing",
+      "description": "Before an agent sells an automation, price the run. x402-workflow-pricing converts minutes saved per run into a floor price at your target margin, nets out the platform fee, multiplies by monthly volume and returns price_it / under_priced / skip. Deterministic math, no account, $0.002 on Base. Params: steps_count=, manual_minutes_saved_per_run= (required), runs_per_month=, human_hourly_usd=, platform_fee_pct=, target_margin_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-task-queue-cost",
+      "description": "What does an open backlog cost? x402-task-queue-cost values the queue at builder rates, applies a 3%-per-month illiquidity carry on the stale share, computes months to clear at the current completion rate, and returns freeze_intake / burn_stale_first / healthy. Deterministic math, no account, $0.002 on Base. Params: open_tasks= (required), stale_tasks= (required, <= open_tasks), avg_task_hours=, dev_hourly_usd=, completion_rate_per_month=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-crm-followup-roi",
+      "description": "x402-crm-followup-roi answers the HubSpot follow-up question with math: how many more touches does this deal deserve? Given deal_value_usd, touches_done and uplift per touch vs touch cost, it returns optimal_touches, additional_touches, expected_extra_value_usd and a verdict: keep_going, one_more_then_stop or stop_touching. Deterministic, no CRM login. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-subscription-health",
+      "description": "Is the subscription base healthy? x402-subscription-health computes MRR, net monthly change, months to half the base at current churn, and the ceiling on sane retention spend (3x monthly churned revenue), returning healthy / watch / bleeding. Deterministic math, no account, $0.002 on Base. Params: active_subscribers= (required), monthly_churn_pct= (required, 0-50), arpu_usd=, new_per_month=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-unit-economics",
+      "description": "x402-agent-unit-economics answers who captures the value: per successful task it adds model spend, tool spend and the human fix bill on failures against revenue - cost_per_task_usd, margin_usd, margin_pct, verdict profitable / thin / underwater. Pure math, no account, $0.002 on Base. Params: revenue_per_task_usd= (required), model_cost_usd=, tool_costs_usd=, failure_rate_pct= (0-95), human_fix_minutes_per_failure=, human_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-delegation-cap",
+      "description": "A parent agent with a wallet hires sub-agents; one runaway sub can drain it. x402-delegation-cap computes worst-case exposure (paid x budget), capped exposure, % the cap removes and whether human checkpoints guard the loop. Verdict contained / watch / runaway. Pure math, no account. $0.002 on Base. Params: parent_budget_usd= subagents_count= subagents_paid_access= (all required), max_per_subagent_usd=, human_checkpoint_every_n=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-action-log-chain",
+      "description": "Agents cover their tracks in editable logs. x402-action-log-chain seals an agent's action list into a sha256 hash chain: anchor once, extend by passing prev_chain_head, and any retroactive edit to a past action changes the head provably. Deterministic, no network, $0.002 on Base. Params: actions= (required, comma-separated, max 50), agent_id= (required), prev_chain_head= (optional, 64 hex).",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-signature-sla",
+      "description": "DocuSign analog for agents: what is waiting for a signature costing you? x402-signature-sla compounds your deal's expected value against daily decay while unsigned, adds chase cost, and returns decayed_value_usd, value_loss_usd, total_delay_cost_usd plus verdict: escalate_today, nudge_day_3, still_in_window. $0.002 on Base. Params: deal_value_usd=, days_waiting= (required); close_probability_pct=, daily_decay_pct=, chase_cost_usd= (optional).",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

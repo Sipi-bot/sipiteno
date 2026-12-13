@@ -327,6 +327,16 @@ import {a2aAgentCardAuditTool} from "../_lib/x402tools/x402-a2a-agent-card-audit
 import {positionSizingTool} from "../_lib/x402tools/x402-position-sizing.mjs";
 import {invoiceDisputeTool} from "../_lib/x402tools/x402-invoice-dispute.mjs";
 import {sellerStandingTool} from "../_lib/x402tools/x402-seller-standing.mjs";
+import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
+import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
+import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
+import {sigSlaTool as signatureSlaTool} from "../_lib/x402tools/x402-signature-sla.mjs";
+import {taskQueueCostTool} from "../_lib/x402tools/x402-task-queue-cost.mjs";
+import {crmFollowupRoiTool} from "../_lib/x402tools/x402-crm-followup-roi.mjs";
+import {subscriptionHealthTool} from "../_lib/x402tools/x402-subscription-health.mjs";
+import {agentUnitEconomicsTool} from "../_lib/x402tools/x402-agent-unit-economics.mjs";
+import {delegationCapTool} from "../_lib/x402tools/x402-delegation-cap.mjs";
+import {actionLogChainTool} from "../_lib/x402tools/x402-action-log-chain.mjs";
 import {keylessRoiTool} from "../_lib/x402tools/x402-keyless-roi.mjs";
 import {earnReadinessTool} from "../_lib/x402tools/x402-earn-readiness.mjs";
 import {toolReputationTool} from "../_lib/x402tools/x402-tool-reputation.mjs";
@@ -706,6 +716,16 @@ export const TOOLS = {
   "x402-position-sizing": positionSizingTool,
   "x402-invoice-dispute": invoiceDisputeTool,
   "x402-seller-standing": sellerStandingTool,
+  "x402-meeting-cost": meetingCostTool,
+  "x402-notification-priority": notificationPriorityTool,
+  "x402-workflow-pricing": workflowPricingTool,
+  "x402-signature-sla": signatureSlaTool,
+  "x402-task-queue-cost": taskQueueCostTool,
+  "x402-crm-followup-roi": crmFollowupRoiTool,
+  "x402-subscription-health": subscriptionHealthTool,
+  "x402-agent-unit-economics": agentUnitEconomicsTool,
+  "x402-delegation-cap": delegationCapTool,
+  "x402-action-log-chain": actionLogChainTool,
   "x402-keyless-roi": keylessRoiTool,
   "x402-earn-readiness": earnReadinessTool,
   "x402-tool-reputation": toolReputationTool,

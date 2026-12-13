@@ -1,0 +1,95 @@
+// x402-subscription-health: churn SaaS analog - is the subscription base
+// healthy: MRR, net monthly change, months to half the base, the ceiling on
+// sane retention spend, and a healthy / watch / bleeding verdict.
+
+const round2 = (n) => Math.round(n * 100) / 100;
+
+export function subsHealth(v = {}) {
+  const mrr = round2(v.active_subscribers * v.arpu_usd);
+  const churned_per_month = Math.round(v.active_subscribers * (v.monthly_churn_pct / 100));
+  const net_change = v.new_per_month - churned_per_month;
+  let months_to_half;
+  if (net_change >= 0) months_to_half = 999;
+  else {
+    const next = v.active_subscribers + net_change;
+    months_to_half = next <= 0 ? 0 : Math.ceil(Math.log(0.5) / Math.log(next / v.active_subscribers));
+    if (!Number.isFinite(months_to_half)) months_to_half = 999;
+    months_to_half = Math.min(999, Math.max(0, months_to_half));
+  }
+  const recovery_ceiling = round2(mrr * (v.monthly_churn_pct / 100) * 3);
+  let verdict;
+  if (months_to_half >= 24) verdict = "healthy";
+  else if (months_to_half >= 12) verdict = "watch";
+  else verdict = "bleeding";
+  const copy = {
+    healthy: {
+      money_note: "subscription health: the base grows or decays slower than 2 years to half - spend on acquisition, not rescue",
+      headline: `healthy: ${Math.round(mrr)} USD MRR, half-life ${months_to_half}+ months - the base holds`,
+      action: "keep acquisition spend as the lever; re-score after any price change",
+    },
+    watch: {
+      money_note: "subscription health: the base halves in 12-24 months at this churn - a year is enough to fix it, but not enough to ignore it",
+      headline: `watch: half the base in ${months_to_half} months - churn is winning slowly`,
+      action: "fix onboarding and cancel-flow first; spend up to the retention ceiling on saves, not discounts",
+    },
+    bleeding: {
+      money_note: "subscription health: the base halves in under a year - churn outpaces acquisition and discounts will only slow the bleed",
+      headline: `bleeding: half the base in ${months_to_half} months - acquisition is losing to churn`,
+      action: "stop paid acquisition until churn is fixed; call every cancel in the next 30 days personally",
+    },
+  };
+  return {
+    verdict,
+    mrr_usd: mrr,
+    churned_per_month,
+    net_change,
+    months_to_half,
+    recovery_ceiling_usd: recovery_ceiling,
+    money_note: copy[verdict].money_note,
+    headline: copy[verdict].headline,
+    action: copy[verdict].action,
+  };
+}
+
+export const subscriptionHealthTool = {
+  slug: "x402-subscription-health",
+  path: "/api/x402/x402-subscription-health",
+  method: "GET",
+  priceAtomic: 2000,
+  priceLabel: "0.002",
+  serviceName: "Sipiteno Subscription Health",
+  tags: ["agent-tools", "saas-ops", "churn"],
+  description:
+    "Is the subscription base healthy? x402-subscription-health computes MRR, net monthly change, months to half the base at current churn, and the ceiling on sane retention spend (3x monthly churned revenue), returning healthy / watch / bleeding. Deterministic math, no account, $0.002 on Base. Params: active_subscribers= (required), monthly_churn_pct= (required, 0-50), arpu_usd=, new_per_month=.",
+  params: {
+    active_subscribers: { description: "active subscribers, required" },
+    monthly_churn_pct: { description: "monthly churn percent 0-50, required" },
+    arpu_usd: { description: "monthly revenue per subscriber, required" },
+    new_per_month: { description: "new subscribers per month, default 0" },
+  },
+  required: ["active_subscribers", "monthly_churn_pct", "arpu_usd"],
+  exampleQuery: {
+    active_subscribers: "800",
+    monthly_churn_pct: "2.5",
+    arpu_usd: "29",
+    new_per_month: "12",
+  },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, mrr_usd: { type: "number" }, months_to_half: { type: "number" }, recovery_ceiling_usd: { type: "number" } }, required: ["verdict", "mrr_usd", "months_to_half", "recovery_ceiling_usd"] },
+  outputExample: { verdict: "healthy", mrr_usd: 23200, churned_per_month: 20, net_change: -8, months_to_half: 69, recovery_ceiling_usd: 1740 },
+  validate(q) {
+    const active_subscribers = Number(q?.active_subscribers);
+    if (!Number.isInteger(active_subscribers) || active_subscribers < 1) return { ok: false, error: "ACTIVE_SUBSCRIBERS_INVALID (integer >= 1)" };
+    const monthly_churn_pct = Number(q.monthly_churn_pct);
+    if (!Number.isFinite(monthly_churn_pct) || monthly_churn_pct < 0 || monthly_churn_pct > 50) return { ok: false, error: "MONTHLY_CHURN_PCT_INVALID (number 0-50)" };
+    const arpu_usd = Number(q.arpu_usd);
+    if (!Number.isFinite(arpu_usd) || arpu_usd <= 0) return { ok: false, error: "ARPU_INVALID (positive number)" };
+    const new_per_month = q.new_per_month !== undefined && q.new_per_month !== "" ? Number(q.new_per_month) : 0;
+    if (!Number.isInteger(new_per_month) || new_per_month < 0) return { ok: false, error: "NEW_PER_MONTH_INVALID (integer >= 0)" };
+    return { ok: true, value: { active_subscribers, monthly_churn_pct, arpu_usd, new_per_month } };
+  },
+  async run(v) {
+    return subsHealth(v);
+  },
+};
+
+export default subscriptionHealthTool;
