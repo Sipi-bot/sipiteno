@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-marketplace-metering": "^3.1189.0",
+    "@aws/fiat-extension-for-x402": "^1.0.3",
     "@hookform/resolvers": "^3.10.0",
     "@microsoft/clarity": "^1.0.2",
     "@radix-ui/react-accordion": "^1.2.11",
