@@ -24,7 +24,7 @@ export const geocodeTool = {
   required: [],
   exampleQuery: { q: "Kyiv" },
   outputSchema: { type: "object", properties: { display_name: { type: "string" } }, required: ["display_name"] },
-  outputExample: { display_name: "Kyiv, Ukraine", lat: "50.45", lon: "30.52" },
+  outputExample: {"display_name":"Kyiv, Ukraine","lat":50.45,"lon":30.52},
   validate(q) {
     if (q?.q) {
       const s = String(q.q).trim();

@@ -32,7 +32,7 @@ export const checkEndpointTool = {
   required: ["url"],
   exampleQuery: { url: "https://sipiteno.com/api/x402/x402-hash" },
   outputSchema: { type: "object", properties: { verdict: { type: "string" } }, required: ["verdict"] },
-  outputExample: { verdict: "looks-sound", checks: [] },
+  outputExample: {"verdict":"looks-sound","checks":{}},
   validate(q) {
     let url = String(q?.url || "").trim();
     if (!/^https?:\/\//i.test(url)) return { ok: false, error: "bad_url", hint: "must be http(s)" };

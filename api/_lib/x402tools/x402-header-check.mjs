@@ -31,7 +31,7 @@ export const headerCheckTool = {
   required: ["url"],
   exampleQuery: { url: "https://sipiteno.com" },
   outputSchema: { type: "object", properties: { status: { type: "integer" } }, required: ["status"] },
-  outputExample: { status: 200, score: "3/6", missing: ["content-security-policy"] },
+  outputExample: {"status":200},
   validate(q) {
     let u = String(q?.url ?? "").trim();
     if (!/^https?:\/\//.test(u)) u = "https://" + u;

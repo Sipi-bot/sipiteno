@@ -37,14 +37,14 @@ export const settleVerifyTool = {
     min_amount: { description: "Minimum expected amount in USDC (e.g. 0.003)" },
   },
   required: ["tx", "payto", "min_amount"],
-  exampleQuery: { tx: "0xabc...", payto: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.003" },
+  exampleQuery: { tx: "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a", payto: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.003" },
   outputSchema: {
     type: "object",
     properties: { verdict: { type: "string" }, amount: { type: "number" }, to: { type: "string" } },
     required: ["verdict", "amount", "to"],
   },
   outputExample: {
-    tx: "0xabc...", expected_payto: "0xe30f...", expected_min: 0.003,
+    tx: "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a", expected_payto: "0xe30f...", expected_min: 0.003,
     amount: 0.003, to: "0xe30f...", block_time: "2026-12-10T05:00:00Z",
     verdict: "settled-exactly: 0.003 USDC went to 0xe30f... as expected at 2026-12-10T05:00:00Z",
   },
