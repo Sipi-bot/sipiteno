@@ -1,0 +1,140 @@
+{
+  "spec": "agent-spend-control",
+  "version": "v0",
+  "updated": "2026-12-13",
+  "publisher": {
+    "name": "Sipiteno",
+    "url": "https://sipiteno.com",
+    "contact": "sales@sipiteno.com"
+  },
+  "spec_page": "https://sipiteno.com/agent-spend-control",
+  "summary": "An open policy layer on top of payment rails (x402, MPP/Tempo, ACP, AWS billing): versioned, checksummed JSON objects that declare and verify how much an AI agent may spend, where, and at what autonomy level. Payment rails move the money; Agent Spend Control objects constrain it.",
+  "license": "CC BY 4.0",
+  "design_rules": [
+    "policy objects are plain JSON, version-tagged, and checksummed where mutable",
+    "buyer agents carry the objects; sellers and orchestrators verify them without trusting the agent",
+    "generators must embed a self-check: the evaluator denies an off-list / over-cap probe inside every generated object",
+    "additive evolution only: new fields may appear; existing fields keep names and semantics within a version",
+    "no chain, wallet, or rail lock-in: objects reference limits in atomic units or USDC and work over any settlement rail"
+  ],
+  "layers": [
+    {
+      "id": "pp.v1",
+      "name": "Payment Policy",
+      "purpose": "spend caps, domain allow/block, rule list; the policy the agent must satisfy on every payment",
+      "generator": "https://sipiteno.com/api/x402/x402-payment-policy",
+      "evaluator_note": "evaluatePayment enforces caps and domain rules per request",
+      "example": {
+        "version": "pp.v1",
+        "owner": "agent-owner",
+        "currency": "USDC",
+        "network": "base",
+        "limits": {
+          "max_per_call_usdc": 0.01,
+          "max_hourly_usdc": 0.25,
+          "max_daily_usdc": 2
+        },
+        "domains": {
+          "allowed": [],
+          "blocked": [],
+          "strict_allowlist": false
+        },
+        "rules": [
+          "deny_unpaid_probe_required",
+          "deny_non_https",
+          "deny_amount_over_per_call_cap",
+          "deny_blocked_domain",
+          "deny_domain_not_in_allowlist_when_strict"
+        ],
+        "runtime_note": "hourly and daily caps need a runtime spend meter (see x402-agent-accountant-loop); this policy declares them, the orchestrator enforces them"
+      }
+    },
+    {
+      "id": "ds.v1",
+      "name": "Delegation Scope",
+      "purpose": "per-request scopes from orchestrator to sub-agents with a daily budget split",
+      "generator": "https://sipiteno.com/api/x402/x402-agent-delegation-scope",
+      "example": {
+        "version": "ds.v1",
+        "principal": "orchestrator",
+        "daily_budget_usdc": 2,
+        "reserved_for_principal": 0.4,
+        "sub_agents": [],
+        "rules": [
+          "deny_unknown_sub_agent",
+          "deny_revoked",
+          "deny_over_sub_per_call_cap",
+          "deny_over_sub_daily_cap",
+          "deny_domain_not_allowed_when_listed",
+          "sub_never_exceeds_parent_remaining"
+        ]
+      }
+    },
+    {
+      "id": "va.v1",
+      "name": "Vendor Allowlist",
+      "purpose": "checksummed approved-vendor list with per-call caps, human-approval threshold, expiry; verdicts allowed / human_approval_required / denied_not_listed / denied_expired",
+      "generator": "https://sipiteno.com/api/x402/x402-vendor-allowlist",
+      "example": {
+        "version": "va.v1",
+        "owner": "agent-owner.example",
+        "allow_domains": [
+          "example.com"
+        ],
+        "vendor_count": 1,
+        "max_total_spend_atomic_per_day": 10000,
+        "human_approval_above_atomic": 500,
+        "expires_at": "2027-01-01T00:00:00Z",
+        "generated_at": "2026-12-13T10:39:33.672Z",
+        "self_check": {
+          "passed": true,
+          "probe": "off-list denied"
+        },
+        "checksum": "274be923ccca8cd799908ee5031506e0d4aa9a4e4c3a5ff65964385c9fcd06c4"
+      }
+    },
+    {
+      "id": "da.v1",
+      "name": "Delegation Arc",
+      "purpose": "progressive autonomy ladder 0-4 (advisor, researcher, rule-bound, verified-autonomous, full-autonomy) with promotion and rollback criteria per level",
+      "generator": "https://sipiteno.com/api/x402/x402-delegation-arc",
+      "example": {
+        "version": "da.v1",
+        "current_level": 1,
+        "target_level": 3,
+        "steps": [
+          {
+            "from_level": 1,
+            "to_level": 2,
+            "to_level_name": "rule-bound",
+            "promote_when": "10 purchases, 0 budget breaches, had_rule on 100% of purchases",
+            "rollback_when": "any purchase without a budget check demotes back to researcher immediately",
+            "suggested_cap": "cap spend at 25% of daily budget per day"
+          },
+          {
+            "from_level": 2,
+            "to_level": 3,
+            "to_level_name": "verified-autonomous",
+            "promote_when": "30 days rule-bound with receipts kept on 100% of purchases and every vendor on the allow-list",
+            "rollback_when": "one unlisted vendor or one missing receipt demotes back to rule-bound",
+            "suggested_cap": "cap spend at 60% of daily budget per day"
+          }
+        ],
+        "headline": "arc plan: 2 promotion step(s) from researcher to verified-autonomous",
+        "action": "promote one level at a time and only on the recorded evidence; roll back on the first rollback trigger",
+        "source_note": "progressive delegation arc: an agent earns spending autonomy through demonstrated rule-following, never by request"
+      }
+    }
+  ],
+  "verification_flow": [
+    "1. owner generates policy objects (pp.v1, ds.v1, va.v1, da.v1) via the open generators or their own implementation",
+    "2. buyer agent presents objects with any payment attempt",
+    "3. seller or orchestrator verifies: version known, checksum matches (va.v1), request within caps, vendor listed, amount below human-approval threshold, not expired",
+    "4. verdict allowed / human_approval_required / denied_*; denied reasons are named flags, never silent",
+    "5. arc level advances only on a clean track record and rolls back on any budget breach"
+  ],
+  "implementers": [
+    "Sipiteno generators and graders (live endpoints above)",
+    "implementations welcome: serve your objects at any URL; this manifest and the spec page define conformance"
+  ]
+}
