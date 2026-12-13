@@ -347,6 +347,11 @@ import {contractorVsHireTool} from "../_lib/x402tools/x402-contractor-vs-hire.mj
 import {emailBlastRoiTool} from "../_lib/x402tools/x402-email-blast-roi.mjs";
 import {spendGuardRoiTool} from "../_lib/x402tools/x402-spend-guard-roi.mjs";
 import {authCostTool} from "../_lib/x402tools/x402-auth-cost-per-user.mjs";
+import {payrollRunCostTool} from "../_lib/x402tools/x402-payroll-run-cost.mjs";
+import {copilotDevRoiTool} from "../_lib/x402tools/x402-copilot-dev-roi.mjs";
+import {canvaDesignCostTool} from "../_lib/x402tools/x402-canva-design-cost.mjs";
+import {notifyChannelCostTool} from "../_lib/x402tools/x402-notify-channel-cost.mjs";
+import {buildMinuteCostTool} from "../_lib/x402tools/x402-build-minute-cost.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -756,6 +761,11 @@ export const TOOLS = {
   "x402-email-blast-roi": emailBlastRoiTool,
   "x402-spend-guard-roi": spendGuardRoiTool,
   "x402-auth-cost-per-user": authCostTool,
+  "x402-payroll-run-cost": payrollRunCostTool,
+  "x402-copilot-dev-roi": copilotDevRoiTool,
+  "x402-canva-design-cost": canvaDesignCostTool,
+  "x402-notify-channel-cost": notifyChannelCostTool,
+  "x402-build-minute-cost": buildMinuteCostTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,

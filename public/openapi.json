@@ -33983,6 +33983,366 @@
           }
         }
       }
+    },
+    "/api/x402/x402-payroll-run-cost": {
+      "get": {
+        "summary": "Payroll-Run-Cost",
+        "description": "Before an agent takes over payroll, x402-payroll-run-cost prices the monthly run three ways: manual admin minutes at full rate, a Gusto-style SaaS fee plus half the manual touch, and an agent fee plus a tenth of it. Returns manual_cost, saas_total, agent_total, saving, per_run_best, run_payroll_by_agent / keep_saas / stay_manual. Pure math. $0.002 on Base. Params: employees=, payroll_runs_per_month=, manual_minutes_per_run=, admin_hourly_usd=, saas_cost_per_run_usd=, agent_run_cost_usd=.",
+        "parameters": [
+          {
+            "name": "employees",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "employees on payroll, required, integer >= 1",
+            "example": "12"
+          },
+          {
+            "name": "payroll_runs_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "payroll runs per month, required, integer >= 1",
+            "example": "2"
+          },
+          {
+            "name": "manual_minutes_per_run",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "admin minutes per manual run, required, number > 0",
+            "example": "90"
+          },
+          {
+            "name": "admin_hourly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "admin hourly rate in USD, required, number > 0",
+            "example": "38"
+          },
+          {
+            "name": "saas_cost_per_run_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "payroll SaaS fee per run in USD, default 20",
+            "example": "20"
+          },
+          {
+            "name": "agent_run_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent cost per run in USD, default 2",
+            "example": "2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-copilot-dev-roi": {
+      "get": {
+        "summary": "Copilot-Dev-ROI",
+        "description": "Before a team buys GitHub Copilot or Cursor seats, x402-copilot-dev-roi prices the seat license stack against the hours it gives back: seat cost times headcount vs hours saved per dev times hourly rate, haircut by the AI rework share. Returns license_cost, saved_usd, net, roi_pct, buy_seats / pilot_one_team / skip_licenses. Pure math, no network. $0.002 on Base. Params: developers=, seat_cost_per_month_usd=, hours_saved_per_dev_month=, engineer_hourly_usd= required; rework_pct default 10.",
+        "parameters": [
+          {
+            "name": "developers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "developers who would hold seats, required, integer >= 1",
+            "example": "6"
+          },
+          {
+            "name": "seat_cost_per_month_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly license cost in USD, required, >= 0",
+            "example": "19"
+          },
+          {
+            "name": "hours_saved_per_dev_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "hours saved per developer per month, required, number >= 0",
+            "example": "12"
+          },
+          {
+            "name": "engineer_hourly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "loaded hourly cost of an engineer in USD, required, > 0",
+            "example": "75"
+          },
+          {
+            "name": "rework_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of AI code needing human rework, percent, default 10",
+            "example": "10"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-canva-design-cost": {
+      "get": {
+        "summary": "Canva-Design-Cost",
+        "description": "x402-canva-design-cost prices a month of creative assets both ways: freelance designer per asset vs Canva templates (operator minutes plus subscription). Use when budgeting marketing or content asset production. Returns designer_total, template_total, saving, per_asset, use_templates / hybrid_flow / hire_designer. Pure math, no network. $0.002 on Base. Params: assets_per_month= (required), designer_cost_per_asset_usd= (required), template_minutes_per_asset=, hourly_usd=, canva_subscription_usd=.",
+        "parameters": [
+          {
+            "name": "assets_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "assets produced per month, required, integer >= 1",
+            "example": "40"
+          },
+          {
+            "name": "designer_cost_per_asset_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "freelance designer quote per asset in USD, required, > 0",
+            "example": "45"
+          },
+          {
+            "name": "template_minutes_per_asset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "operator minutes per templated asset, default 15",
+            "example": "15"
+          },
+          {
+            "name": "hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "in-house operator hourly rate in USD, default 35",
+            "example": "35"
+          },
+          {
+            "name": "canva_subscription_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly Canva subscription in USD, default 13",
+            "example": "13"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-notify-channel-cost": {
+      "get": {
+        "summary": "Notify-Channel-Cost",
+        "description": "Before an agent commits to a Twilio-style notify stack, x402-notify-channel-cost prices the channel mix: SMS at per-send rates vs email and free push, then prices shifting SMS share to push. Returns current_cost, new_cost, saving_pct, channel_fine / shift_urgent_only / shift_to_push. Pure math, no network. $0.002 on Base. Params: notifications_per_month=, sms_share_pct=, shift_to_push_pct= (required), sms_cost_usd=, email_cost_usd=, push_cost_usd.",
+        "parameters": [
+          {
+            "name": "notifications_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly notification volume, required, integer >= 1",
+            "example": "50000"
+          },
+          {
+            "name": "sms_share_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of notifications sent as SMS, required, 0-100",
+            "example": "30"
+          },
+          {
+            "name": "shift_to_push_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of SMS that could become push, required, 0-100",
+            "example": "80"
+          },
+          {
+            "name": "sms_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-send SMS cost in USD, default 0.0079",
+            "example": "0.0079"
+          },
+          {
+            "name": "email_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-send email cost in USD, default 0.0008",
+            "example": "0.0008"
+          },
+          {
+            "name": "push_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-send push cost in USD, default 0",
+            "example": "0"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-build-minute-cost": {
+      "get": {
+        "summary": "Build-Minute-Cost",
+        "description": "Signing a Vercel/Netlify-style CI plan? x402-build-minute-cost prices the build-minute meter: monthly minutes vs the included pool, overage USD, cache savings and engineer idle wait. Use when sizing CI plans. Returns overage, overage_after, wait_cost, total_monthly, add_cache / upgrade_plan / within_included. Pure math, no network. $0.002 on Base. Params: builds_per_day, avg_build_minutes, included_minutes, overage_per_minute_usd (all required); cache_savings_pct, engineer_wait_hourly_usd.",
+        "parameters": [
+          {
+            "name": "builds_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "CI builds triggered per day, required, integer >= 1",
+            "example": "15"
+          },
+          {
+            "name": "avg_build_minutes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average minutes per build, required, number > 0",
+            "example": "8"
+          },
+          {
+            "name": "included_minutes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "build minutes included in the plan per month, required, integer >= 0",
+            "example": "6000"
+          },
+          {
+            "name": "overage_per_minute_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD charged per billed minute past the included pool, required, >= 0",
+            "example": "0.008"
+          },
+          {
+            "name": "cache_savings_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of build minutes a warm cache would cut, default 30 (0-100)",
+            "example": "30"
+          },
+          {
+            "name": "engineer_wait_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "hourly cost of the engineer waiting on pipelines, default 70",
+            "example": "70"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

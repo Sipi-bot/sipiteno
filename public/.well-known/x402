@@ -11798,6 +11798,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payroll-run-cost",
+      "description": "Before an agent takes over payroll, x402-payroll-run-cost prices the monthly run three ways: manual admin minutes at full rate, a Gusto-style SaaS fee plus half the manual touch, and an agent fee plus a tenth of it. Returns manual_cost, saas_total, agent_total, saving, per_run_best, run_payroll_by_agent / keep_saas / stay_manual. Pure math. $0.002 on Base. Params: employees=, payroll_runs_per_month=, manual_minutes_per_run=, admin_hourly_usd=, saas_cost_per_run_usd=, agent_run_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-copilot-dev-roi",
+      "description": "Before a team buys GitHub Copilot or Cursor seats, x402-copilot-dev-roi prices the seat license stack against the hours it gives back: seat cost times headcount vs hours saved per dev times hourly rate, haircut by the AI rework share. Returns license_cost, saved_usd, net, roi_pct, buy_seats / pilot_one_team / skip_licenses. Pure math, no network. $0.002 on Base. Params: developers=, seat_cost_per_month_usd=, hours_saved_per_dev_month=, engineer_hourly_usd= required; rework_pct default 10.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-canva-design-cost",
+      "description": "x402-canva-design-cost prices a month of creative assets both ways: freelance designer per asset vs Canva templates (operator minutes plus subscription). Use when budgeting marketing or content asset production. Returns designer_total, template_total, saving, per_asset, use_templates / hybrid_flow / hire_designer. Pure math, no network. $0.002 on Base. Params: assets_per_month= (required), designer_cost_per_asset_usd= (required), template_minutes_per_asset=, hourly_usd=, canva_subscription_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-notify-channel-cost",
+      "description": "Before an agent commits to a Twilio-style notify stack, x402-notify-channel-cost prices the channel mix: SMS at per-send rates vs email and free push, then prices shifting SMS share to push. Returns current_cost, new_cost, saving_pct, channel_fine / shift_urgent_only / shift_to_push. Pure math, no network. $0.002 on Base. Params: notifications_per_month=, sms_share_pct=, shift_to_push_pct= (required), sms_cost_usd=, email_cost_usd=, push_cost_usd.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-build-minute-cost",
+      "description": "Signing a Vercel/Netlify-style CI plan? x402-build-minute-cost prices the build-minute meter: monthly minutes vs the included pool, overage USD, cache savings and engineer idle wait. Use when sizing CI plans. Returns overage, overage_after, wait_cost, total_monthly, add_cache / upgrade_plan / within_included. Pure math, no network. $0.002 on Base. Params: builds_per_day, avg_build_minutes, included_minutes, overage_per_minute_usd (all required); cache_savings_pct, engineer_wait_hourly_usd.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
