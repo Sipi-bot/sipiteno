@@ -219,7 +219,7 @@ export async function servePaid(tool, req, res, deps = {}) {
 
   const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
   const siwxHeader = tool.freeTier ? req.headers["sign-in-with-x"] || "" : "";
-  if (!paymentHeader && !siwxHeader) return paymentRequired("Payment required");
+  if (!paymentHeader && !siwxHeader && !tempoPaid) return paymentRequired("Payment required");
   const t0 = Date.now();
   const emit = async (ev) => { if (typeof tool.onEvent === "function") { try { await tool.onEvent({ ...ev, latency_ms: Date.now() - t0 }, { env, fetch: fetchImpl }); } catch { /* metrics are best-effort */ } } };
 
