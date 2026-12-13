@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 Refund Policy: Publish rs.v1 Before the Buyer Asks (Template Included)</title>
+<meta name="description" content="Agent buyers ask one question first: what happens if I paid and got nothing back? Generate a machine-readable x402 refund SLA (rs.v1) with refunds window, conditions and contact in one API call, and grade any refund block you find. Free preview, $0.002 signed.">
+<meta name="keywords" content="x402 refund policy, agent refund SLA, machine readable refund policy, paid api refund terms, x402 seller trust">
+<link rel="canonical" href="https://sipiteno.com/x402-refund-policy">
+<meta property="og:title" content="x402 Refund Policy: rs.v1 Generator and Grader">
+<meta property="og:description" content="The refund block agent owners look for first, as a machine-readable spec. Generate rs.v1 in one call; grade any refund block against 7 signals.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-refund-policy">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em;white-space:pre-wrap;word-break:break-all}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do AI agents check refund policies before buying?","acceptedAnswer":{"@type":"Answer","text":"The humans operating them do, before they let an agent spend at an endpoint. Agent payment frameworks now carry owner-set rules and audit trails, and an endpoint without a machine-readable refund path is the one sellers get asked about first. Publishing rs.v1 answers the question before the buyer asks it."}},
+{"@type":"Question","name":"What is rs.v1?","acceptedAnswer":{"@type":"Answer","text":"A machine-readable refund SLA block for a paid endpoint: version, refunds offered, refund window, conditions, claim process, contact and a binding declaration. Sipiteno's x402-refund-sla tool generates it in one call and grades any block against 7 signals (rs_ready, rs_partial, rs_missing) with a fix list."}},
+{"@type":"Question","name":"How do I publish it?","acceptedAnswer":{"@type":"Answer","text":"Generate the block with mode=make, paste it into your endpoint docs or a /refund page linked from your x402 manifest, then re-run mode=check against the published page's text to confirm rs_ready. Preview is free; the paid route is $0.002 per call on Base."}},
+{"@type":"Question","name":"What do the 7 grading signals check?","acceptedAnswer":{"@type":"Answer","text":"block_present, version declared, refund window present and sane, conditions listed, claim process present, contact present, binding declared. Full marks (100) means every signal passes; missing signals come back with concrete fixes."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sipiteno Refund SLA (rs.v1)","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://sipiteno.com/x402-refund-policy","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"},"description":"Generates and grades machine-readable refund SLA blocks for paid x402 endpoints: 7-signal rs_ready/rs_partial/rs_missing verdicts with concrete fixes."}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno field notes · updated 13 December 2026 · tool shipped, live-checked</p>
+<h1>x402 refund policy: publish it before the buyer asks</h1>
+<p class="lead">Agent wallets now carry owner-set spending rules and audit trails. The buyer-side question that stops a first purchase at a new endpoint is not the price - it is "what happens if I paid and got nothing back?". Sellers that answer it in machine-readable form get evaluated faster. rs.v1 is that answer, generated in one API call.</p>
+
+<h2>Generate</h2>
+<code>GET /api/x402/x402-refund-sla-preview?mode=make&service_name=My%20API&refund_window_hours=72&conditions=wrong_result,timeout&process=email_support&contact=https://mysite.com/support</code>
+<p>The response is a complete rs.v1 block: version, refunds declaration, window, conditions, claim process, contact, binding. Paste it into your endpoint docs or a /refund page.</p>
+
+<h2>Grade any block</h2>
+<table>
+<tr><th>Signal</th><th>Checks</th></tr>
+<tr><td><span class="badge">block_present</span></td><td>a refund block exists at all</td></tr>
+<tr><td><span class="badge">version</span></td><td>rs.v1 declared</td></tr>
+<tr><td><span class="badge">window_sane</span></td><td>refund window present and plausible</td></tr>
+<tr><td><span class="badge">conditions_listed</span></td><td>claim conditions enumerated, not "case by case"</td></tr>
+<tr><td><span class="badge">process</span></td><td>a claim path exists</td></tr>
+<tr><td><span class="badge">contact</span></td><td>a reachable contact</td></tr>
+<tr><td><span class="badge">binding</span></td><td>binding declaration present</td></tr>
+</table>
+<p>Verdicts: <code>rs_ready</code> (100), <code>rs_partial</code>, <code>rs_missing</code> - each missing signal returns with a concrete fix. <code>mode=check</code> takes the block as input, so you can also grade a competitor's published policy or your own published page text.</p>
+
+<div class="card">
+<p><strong>Five-minute start:</strong> <a href="https://sipiteno.com/api/x402/x402-refund-sla-preview?mode=make&service_name=Your%20API&refund_window_hours=72">run the generator</a>, publish the block, re-grade, done. Free preview; signed result $0.002 on Base. No account, no key, no subscription.</p>
+</div>
+
+<footer>Part of the Sipiteno trust layer: <a href="https://sipiteno.com/x402-agent-trust-checklist">the trust checklist</a>, <a href="https://sipiteno.com/x402-agent-spending-limits">spending limits</a>, and the <a href="https://sipiteno.com/x402-catalog">353-tool catalog</a>.</footer>
+</main>
+</body>
+</html>
