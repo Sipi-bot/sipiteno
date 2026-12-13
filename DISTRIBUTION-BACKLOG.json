@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-13T13:42Z",
-  "note": "13 Dec 12:05 EET pass: 12 registrations (dash 3, jaypay 1249-1251, payapi 3 pending_review w/ sample_input fix, 402index 3 live). pbb diff 190/357 covered, 167 missing -> paidbybots-missing-2026-12-13.json + sync claim line. agent402 re-registered (verifying), indexnow 159 urls.",
+  "updated": "2026-12-13T22:20Z",
+  "note": "13 Dec 22:20 EET: full-catalog backfill running - jaypay full pass (~412, approvals live), x402dash drip 5/h, the402 drip 5/h (state in ~/.hermes/cache/backfill_state/). PayAPI final pass chained behind dist_wave6. PayAPI: 2 listings live+verified badge (paid checks settled), 20 pending retest after our redeploy-window 502s, reply sent to chet@payapi.market. Bazaar frozen by owner decision; Ontario paid lane deferred (0.10/listing vs ~21 USDC fund).",
   "dash_total": 300,
   "dash_covered": 59,
   "priority": [
@@ -76,5 +76,7 @@
     "x402-ontario-readiness (cfc79df3 live)"
   ],
   "pbb_covered": 190,
-  "pbb_missing": 167
+  "pbb_missing": 167,
+  "catalog_total": 423,
+  "jaypay_covered": 26
 }
