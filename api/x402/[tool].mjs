@@ -357,6 +357,11 @@ import {referralProgramRoiTool} from "../_lib/x402tools/x402-referral-program-ro
 import {loyaltyPointsLiabilityTool} from "../_lib/x402tools/x402-loyalty-points-liability.mjs";
 import {shippingSlaCostTool} from "../_lib/x402tools/x402-shipping-sla-cost.mjs";
 import {webinarRoiTool} from "../_lib/x402tools/x402-webinar-roi.mjs";
+import {ChargebackFightRoiTool} from "../_lib/x402tools/x402-chargeback-fight-roi.mjs";
+import {DsoReductionRoiTool} from "../_lib/x402tools/x402-dso-reduction-roi.mjs";
+import {UptimeSlaCreditTool} from "../_lib/x402tools/x402-uptime-sla-credit.mjs";
+import {ReorderPointCostTool} from "../_lib/x402tools/x402-reorder-point-cost.mjs";
+import {AffiliatePayoutAuditTool} from "../_lib/x402tools/x402-affiliate-payout-audit.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -776,6 +781,11 @@ export const TOOLS = {
   "x402-loyalty-points-liability": loyaltyPointsLiabilityTool,
   "x402-shipping-sla-cost": shippingSlaCostTool,
   "x402-webinar-roi": webinarRoiTool,
+  "x402-chargeback-fight-roi": ChargebackFightRoiTool,
+  "x402-dso-reduction-roi": DsoReductionRoiTool,
+  "x402-uptime-sla-credit": UptimeSlaCreditTool,
+  "x402-reorder-point-cost": ReorderPointCostTool,
+  "x402-affiliate-payout-audit": AffiliatePayoutAuditTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,

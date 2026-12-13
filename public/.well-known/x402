@@ -11878,6 +11878,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-chargeback-fight-roi",
+      "description": "x402-chargeback-fight-roi prices a chargeback batch both ways: representment (win rate x disputed value minus per-case fees and ops labor) vs auto-refund (full write-off). Returns disputed_value, expected_recovered, net_from_fighting, fight_chargebacks / auto_refund / prevent_instead. Pure math, no network. $0.002 on Base. Params: chargebacks_per_month= (required), avg_disputed_usd= (required), historical_win_rate_pct=, representment_fee_usd=, hours_per_case=, ops_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-dso-reduction-roi",
+      "description": "x402-dso-reduction-roi prices cash acceleration from cutting DSO: released cash, annualized opportunity and late-fee recovery, dunning labor, factoring fee, net monthly. Use when an invoicing team weighs dunning vs factoring. Returns cash_released_usd, annualized_benefit_usd, net_monthly_usd, use_factoring / tune_dunning / cashflow_healthy. Pure math. $0.002 on Base. Params: revenue, current_dso_days, target_dso_days (required), factoring_fee_pct=, dunning_labor_hours=, ops_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-uptime-sla-credit",
+      "description": "x402-uptime-sla-credit prices a month of downtime: credits owed on the downtime fraction vs the SLA commitment plus a churn proxy for down-month churn. Use when budgeting reliability. Returns downtime_minutes, credit_owed_usd, churn_revenue_risk, total_exposure, sla_fine / pay_credits / sla_breach. Pure math, no network. $0.002 on Base. Params: monthly_revenue_usd= (required), actual_uptime_pct= (required), sla_uptime_commitment_pct=, credit_multiplier=, churn_from_downtime_pct=, clv_share_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-reorder-point-cost",
+      "description": "x402-reorder-point-cost prices a SKU reorder buffer: safety-stock carrying cost vs expected stockout bill (frequency x lost margin x 1.5-day demand proxy). The inFlow/Zoho reorder-point check. Returns reorder point, safety units, carrying cost, stockout cost, verdict safety_too_thin / balanced / carrying_bloat. Pure math, $0.002 on Base. Params: sku_demand_units_month=, lead_time_days= required; safety_stock_days=, holding_cost_pct_monthly=, stockout_frequency_per_month=, lost_margin_per_unit=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-affiliate-payout-audit",
+      "description": "x402-affiliate-payout-audit audits a month of affiliate commissions for overpayment: refund clawbacks owed back, cookie-overlap double attribution, reclaim vs audit labor. PartnerStack / Refersion analog. Returns reclaimable_estimate, audit_labor, net_reclaim, audit_now / sample_audit / clean_books. Pure math, $0.002 on Base. Params: affiliate_sales_month=, commission_pct= (both required), refund_rate_pct=, cookie_overlap_pct=, payout_threshold_usd=, audit_cost_hours=, ops_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
