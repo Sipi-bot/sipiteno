@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Agent Spending Limits: How to Scope an Agent Wallet (pp.v1 + ds.v1)</title>
+<meta name="description" content="Cloudflare Virtual Wallets gave agents API-controlled spending rules. Here is the open-spec way to do the same for any agent: a whole-agent payment policy (pp.v1) and per-sub-agent scopes (ds.v1), generated and verified in one API call each. Free previews.">
+<meta name="keywords" content="ai agent spending limits, agent wallet spending rules, cloudflare virtual wallets, agent payment policy, sub-agent budget scope, x402 spending limits">
+<link rel="canonical" href="https://sipiteno.com/x402-agent-spending-limits">
+<meta property="og:title" content="AI Agent Spending Limits: pp.v1 + ds.v1 Open Specs">
+<meta property="og:description" content="Generate a whole-agent payment policy and per-sub-agent spending scopes for your agent wallet in one API call each. Works with any rail, not just one vendor.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-agent-spending-limits">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em;white-space:pre-wrap;word-break:break-all}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I set spending limits for an AI agent?","acceptedAnswer":{"@type":"Answer","text":"Define the rules in a machine-readable policy, not in prompts. A payment policy (pp.v1) states the per-call cap, daily cap, approved domains and blocked domains for the whole agent. A delegation scope (ds.v1) does the same per sub-agent, with a reserved share the principal keeps for itself. Sipiteno generates and verifies both via one API call each, offline and deterministic."}},
+{"@type":"Question","name":"What are Cloudflare Virtual Wallets for AI agents?","acceptedAnswer":{"@type":"Answer","text":"Announced August 2026 and expanding through early 2027, Cloudflare Wallets include Virtual Wallets that AI agents operate through API keys, within owner-set rules: spending limits and approved-merchant lists. Payments settle through the x402 protocol in stablecoins, alongside Cloudflare's Monetization Gateway."}},
+{"@type":"Question","name":"Why give sub-agents separate scopes instead of one shared budget?","acceptedAnswer":{"@type":"Answer","text":"Because an orchestrator spawns many sub-agents and one shared budget hides which one is burning it. Per-sub scopes cap each sub-agent's per-call and daily spend, restrict its domains, and can be revoked individually. A default deny for unknown sub-agent ids means a spawned agent that is not in the spec simply cannot pay."}},
+{"@type":"Question","name":"Do these specs work outside x402?","acceptedAnswer":{"@type":"Answer","text":"Yes. The policy and delegation specs are vendor-neutral JSON: they describe caps, domains, expiry and revocation. They evaluate any payment request you pass in. Use them as the rule source your wallet implementation enforces, on x402, card rails or fiat."}},
+{"@type":"Question","name":"How much do they cost?","acceptedAnswer":{"@type":"Answer","text":"Preview routes are free; the paid endpoints are $0.002 per call on Base via the x402 protocol, with signed results. There is no account, key or subscription."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sipiteno Agent Spending Limits","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://sipiteno.com/x402-agent-spending-limits","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"},"description":"Generates and evaluates vendor-neutral spending-rule specs for AI agent wallets: whole-agent payment policy (pp.v1) and per-sub-agent delegation scopes (ds.v1), with fleet budget pacing tools."}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno field notes · updated 13 December 2026 · tools shipped and live-checked</p>
+<h1>AI agent spending limits: the open-spec way to scope an agent wallet</h1>
+<p class="lead">Cloudflare's Virtual Wallets made agent spending rules mainstream: agents hold wallets, owners set caps and approved merchants, payments settle through x402. The rules layer itself does not need a vendor. Two open specs - a whole-agent payment policy and per-sub-agent scopes - give you the same control on any rail, and each takes one API call to generate.</p>
+
+<h2>Two layers, two specs</h2>
+<table>
+<tr><th>Layer</th><th>Spec</th><th>Answers</th><th>Generate</th></tr>
+<tr><td><span class="badge">Whole agent</span> Payment policy</td><td>pp.v1</td><td>"May this agent make this payment at all?" - per-call cap, daily cap, approved and blocked domains, expiry, revocation</td><td><a href="https://sipiteno.com/api/x402/x402-payment-policy-preview?mode=policy&budget_usdc=0.005&daily_cap_usdc=0.50">payment-policy · make</a></td></tr>
+<tr><td><span class="badge">Per sub-agent</span> Delegation scope</td><td>ds.v1</td><td>"May this sub-agent make it?" - per-sub per-call and daily caps, domain allowlists, principal reserve, individual revocation, default-deny for unknown ids</td><td><a href="https://sipiteno.com/api/x402/x402-agent-delegation-scope-preview?mode=make&daily_budget_usdc=2">delegation-scope · make</a></td></tr>
+</table>
+
+<h2>The evaluator answers with reasons, not just yes/no</h2>
+<p>Both specs ship with an evaluator. Pass a payment request and you get <code>allow</code> or <code>deny</code> with the exact rules that fired: <em>"amount 0.01 exceeds sub-agent per-call cap 0.002"</em>, <em>"domain other.com not in the sub-agent allowlist"</em>, <em>"sub-agent ghost is not in the delegation spec - deny by default"</em>. Deny reasons are what you show an owner after an agent tries to overspend.</p>
+<p>Live example - an in-policy call and three out-of-policy ones, run against the preview route:</p>
+<code>GET /api/x402/x402-agent-delegation-scope-preview?mode=check&amp;sub_id=scraper&amp;endpoint_url=https://sipiteno.com/api/x402/...&amp;amount_usdc=0.002
+  -> allow (in-policy)
+GET ...sub_id=scraper...endpoint_url=https://other.com... -> deny (domain not in allowlist)
+GET ...sub_id=ghost...   -> deny (unknown sub-agent, default-deny)
+GET ...sub_id=buyer...amount_usdc=0.5 -> deny (over per-call cap)</code>
+
+<h2>The wider kit</h2>
+<ul>
+<li><a href="https://sipiteno.com/api/x402/x402-agent-budget-pacing-preview?daily_budget_usdc=1&hours=8">x402-agent-budget-pacing</a> - spreads a daily budget across the hours left.</li>
+<li><a href="https://sipiteno.com/api/x402/x402-agent-fleet-budget-preview?budget_usdc=5&amp;agents=12">x402-agent-fleet-budget</a> - splits a fleet budget across agents by role.</li>
+<li><a href="https://sipiteno.com/api/x402/x402-agent-accountant-loop-preview?budget_usdc=2&spend_usdc=1.4&hours_left=3">x402-agent-accountant-loop</a> - the meter check an agent runs before each spend.</li>
+<li><a href="https://sipiteno.com/api/x402/x402-payment-hold-preview?mode=make&hold_window_hours=48&release_condition=delivery_confirmed">x402-payment-hold</a> - hold-until-delivered settlement terms (ph.v1).</li>
+<li><a href="https://sipiteno.com/api/x402/x402-conditional-settlement-preview?mode=make&trigger_condition=verdict_pass">x402-conditional-settlement</a> - "pay only when Y" conditions (cs.v1).</li>
+</ul>
+
+<div class="card">
+<p><strong>Start here (5 minutes):</strong> generate a policy for your agent's real daily budget, wire the evaluator into your wallet layer as the rule source, and route every sub-agent spawn through a ds.v1 scope. Vendor-neutral JSON in, verdict with reasons out. Previews are free; signed results are $0.002 per call on Base.</p>
+</div>
+
+<footer>Sipiteno runs the x402 tool catalog at sipiteno.com - 353 shipped tools, every endpoint live-checked weekly. Full catalog: <a href="https://sipiteno.com/x402-catalog">x402-catalog</a>.</footer>
+</main>
+</body>
+</html>
