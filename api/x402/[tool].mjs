@@ -352,6 +352,11 @@ import {copilotDevRoiTool} from "../_lib/x402tools/x402-copilot-dev-roi.mjs";
 import {canvaDesignCostTool} from "../_lib/x402tools/x402-canva-design-cost.mjs";
 import {notifyChannelCostTool} from "../_lib/x402tools/x402-notify-channel-cost.mjs";
 import {buildMinuteCostTool} from "../_lib/x402tools/x402-build-minute-cost.mjs";
+import {dunningRecoveryRoiTool} from "../_lib/x402tools/x402-dunning-recovery-roi.mjs";
+import {referralProgramRoiTool} from "../_lib/x402tools/x402-referral-program-roi.mjs";
+import {loyaltyPointsLiabilityTool} from "../_lib/x402tools/x402-loyalty-points-liability.mjs";
+import {shippingSlaCostTool} from "../_lib/x402tools/x402-shipping-sla-cost.mjs";
+import {webinarRoiTool} from "../_lib/x402tools/x402-webinar-roi.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -766,6 +771,11 @@ export const TOOLS = {
   "x402-canva-design-cost": canvaDesignCostTool,
   "x402-notify-channel-cost": notifyChannelCostTool,
   "x402-build-minute-cost": buildMinuteCostTool,
+  "x402-dunning-recovery-roi": dunningRecoveryRoiTool,
+  "x402-referral-program-roi": referralProgramRoiTool,
+  "x402-loyalty-points-liability": loyaltyPointsLiabilityTool,
+  "x402-shipping-sla-cost": shippingSlaCostTool,
+  "x402-webinar-roi": webinarRoiTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,

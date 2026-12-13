@@ -11838,6 +11838,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-dunning-recovery-roi",
+      "description": "x402-dunning-recovery-roi prices failed-payment recovery: gross recoverable, dunning fees per attempt, chase labor, net monthly, net per failed dollar, run_dunning / tune_sequence / skip_dunning. Pure math, no network. $0.002 on Base. Params: failed_payments_count= (required), avg_failed_payment_usd= (required), dunning_recovery_rate_pct= (default 30), dunning_fee_per_attempt_usd= (default 0.05), attempts_per_failed_payment=, manual_chase_hours_monthly=, ops_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-referral-program-roi",
+      "description": "x402-referral-program-roi sizes a referral program before you fund it: advocates from customers, rewards paid per referral vs margin. Returns referred_customers, referred_revenue, reward_cost, margin_cost, net_monthly, effective_cpa, launch_program / sweeten_reward / organic_fine. Pure math. $0.002 on Base. Params: customers_per_month= (required), avg_order_value_usd= (required), advocate_participation_pct=, referrals_per_advocate=, reward_giver_usd=, reward_invitee_usd=, product_margin_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-loyalty-points-liability",
+      "description": "x402-loyalty-points-liability prices a loyalty points program's liability: members x avg points x point value, split by redemption rate into expected redemption vs breakage. Smile.io-style valuation; flags points creep. Returns total_liability_usd, expected_redemption_usd, breakage_usd, breakage_pct, liability_pct_of_revenue, verdict points_creep / healthy_breakage / dead_program. Pure math, $0.002 on Base. Params: active_members=, avg_points_per_member=, point_value_usd=, redemption_rate_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-shipping-sla-cost",
+      "description": "x402-shipping-sla-cost prices late deliveries per month: SLA credits owed plus revenue lost to churned late-delivery customers. Use before a carrier contract renewal. Returns late_orders, credit_cost, churn_revenue_loss, total_monthly_cost, cost_pct_of_revenue, fix_carrier / renegotiate_sla / within_tolerance. Pure math, no network. $0.002 on Base. Params: orders_per_month=, avg_order_value_usd=, late_delivery_pct= (all required), sla_credit_pct=, churn_from_late_pct=, clv_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-webinar-roi",
+      "description": "x402-webinar-roi scores a Zoom webinar funnel: registrants x attendance_rate_pct = attendees, x conversion_pct = customers, x avg_deal_usd = revenue vs cost_total_usd. Use before booking or budgeting the next webinar. Returns roi_pct, cost_per_lead, cost_per_customer, scale_webinar / tune_webinar / kill_webinar. Pure math, no network. $0.002 on Base. Params: registrants= (required), attendance_rate_pct=, conversion_pct=, avg_deal_usd= (required), cost_total_usd= (required).",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
