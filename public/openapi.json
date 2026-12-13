@@ -31071,6 +31071,98 @@
           }
         }
       }
+    },
+    "/api/x402/x402-vendor-allowlist": {
+      "get": {
+        "summary": "x402-vendor-allowlist",
+        "description": "x402-vendor-allowlist: checksummed vendor allowlist for x402 agent spending. mode=make builds a canonical va.v1 spec (registrable domains, per-day atomic cap, human-approval threshold, expiry, sha256 checksum, self-check proving off-list vendors are denied); mode=check evaluates one vendor call - allowed / human_approval_required / denied_not_listed / denied_expired. Agents spend only with pre-approved sellers. Offline, deterministic. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
+            "example": "https%3A//sipiteno.com"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
+            "example": "sipiteno-agent-pre-checks"
+          },
+          {
+            "name": "days_back",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "look-back window in days, 7-90, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-delegation-arc": {
+      "get": {
+        "summary": "x402-delegation-arc",
+        "description": "Grade how much money-handling autonomy an AI agent has earned on the delegation arc: advisor, researcher, rule-bound, verified-autonomous, full-autonomy. mode=grade scores real actions (purchase/execute with had_rule, within_budget, vendor_listed, receipt_kept) into level 0-4 with risk flags; mode=plan builds promotion steps from current_level to target_level with promote/rollback criteria and daily spend caps. x402-delegation-arc is offline and deterministic. $0.002 USDC on Base.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
+            "example": "https%3A//sipiteno.com"
+          },
+          {
+            "name": "slug",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
+            "example": "sipiteno-agent-pre-checks"
+          },
+          {
+            "name": "days_back",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "look-back window in days, 7-90, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

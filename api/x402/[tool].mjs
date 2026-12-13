@@ -315,6 +315,8 @@ import { paymentPolicyTool } from "../_lib/x402tools/x402-payment-policy.mjs";
 import { delegationScopeTool } from "../_lib/x402tools/x402-agent-delegation-scope.mjs";
 import { refundSlaTool } from "../_lib/x402tools/x402-refund-sla.mjs";
 import {frictionLogTool} from "../_lib/x402tools/x402-friction-log.mjs";
+import {vendorAllowlistTool} from "../_lib/x402tools/x402-vendor-allowlist.mjs";
+import {delegationArcTool} from "../_lib/x402tools/x402-delegation-arc.mjs";
 import {paymentMethodsManifestTool} from "../_lib/x402tools/x402-payment-methods-manifest.mjs";
 import {meteredSessionTool} from "../_lib/x402tools/x402-metered-session.mjs";
 import {liabilityTermsTool} from "../_lib/x402tools/x402-liability-terms.mjs";
@@ -677,6 +679,8 @@ export const TOOLS = {
   "x402-agent-delegation-scope": delegationScopeTool,
   "x402-refund-sla": refundSlaTool,
   "x402-friction-log": frictionLogTool,
+  "x402-vendor-allowlist": vendorAllowlistTool,
+  "x402-delegation-arc": delegationArcTool,
   "x402-payment-methods-manifest": paymentMethodsManifestTool,
   "x402-metered-session": meteredSessionTool,
   "x402-liability-terms": liabilityTermsTool,

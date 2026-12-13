@@ -2063,3 +2063,5 @@ Free preview: https://sipiteno.com/api/x402/x402-auth-split-fit-preview
 - [x402-metered-session](https://sipiteno.com/api/x402/x402-metered-session): x402-metered-session: metered-session config for x402 sellers on the Tempo MPP sessions model - open once, meter continuously, settle at close. $0.002/call.
 - [x402-payment-methods-manifest](https://sipiteno.com/api/x402/x402-payment-methods-manifest): x402-payment-methods-manifest: machine-readable payment-methods manifest for x402 sellers. $0.002/call.
 - [x402-friction-log](https://sipiteno.com/api/x402/x402-friction-log): x402-friction-log: machine-readable friction log for x402 agent purchases. $0.002/call.
+- [x402-vendor-allowlist](https://sipiteno.com/api/x402/x402-vendor-allowlist): x402-vendor-allowlist: checksummed vendor allowlist for x402 agent spending. $0.002/call.
+- [x402-delegation-arc](https://sipiteno.com/api/x402/x402-delegation-arc): Grade how much money-handling autonomy an AI agent has earned on the delegation arc: advisor, researcher, rule-bound, verified-autonomous, full-autonomy. $0.002/call.
