@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Tool Reputation and Vendor Selection APIs: Score a Tool Before Your Agent Pays</title>
+<meta name="description" content="Agentic buyers have no way to tell a reliable paid API from an unproven one. Five APIs grade the decision: seller standing, tool reputation, keyless-roi, marginal value and vendor comparison. Deterministic math, $0.002 per call, free preview.">
+<meta name="keywords" content="agent tool reputation, api vendor comparison for ai agents, should my ai agent pay for this api, x402 seller reputation, agentic vendor selection, ai agent api trust score, tool reputation score">
+<link rel="canonical" href="https://sipiteno.com/agent-tool-reputation">
+<meta property="og:title" content="Agent Tool Reputation and Vendor Selection APIs">
+<meta property="og:description" content="Score a paid API before your agent wires a cent: seller standing, tool reputation 0-100, marginal value and head-to-head vendor comparison. Deterministic math, no keys, $0.002 per call.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/agent-tool-reputation">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em;white-space:pre-wrap;word-break:break-all}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does an AI agent decide which paid API to trust?","acceptedAnswer":{"@type":"Answer","text":"The same way a procurement team does: receipts, disputes and price fairness, scored. The seller-standing API grades a vendor from delivered jobs, disputes opened, disputes lost, voluntary refunds and how many deliveries carry a complete evidence record, returning a 0-100 score with flags and a trusted / watch / risky verdict. A trusted verdict requires a score of 85 or more, zero lost disputes and at least 50 delivered jobs, so a thin history cannot buy a trusted badge."}},
+{"@type":"Question","name":"What is a tool reputation score for AI agents?","acceptedAnswer":{"@type":"Answer","text":"A 0-100 grade of one paid tool from the buyer's observable history: verified calls with checkable receipts, disputes opened and lost, voluntary refunds, and whether the price is at or below the category median. The tool-reputation API returns the score, flags like verified_90 and no_lost_disputes, and a reputable / unproven / avoid verdict. The x402 Foundation itself names tool reputation and agentic discovery as deliberately unsolved at the protocol layer - the same way HTTP does not solve search - so scoring layers like this are the missing market infrastructure."}},
+{"@type":"Question","name":"How does an agent decide whether an API call is worth its price?","acceptedAnswer":{"@type":"Answer","text":"By marginal value. Without prices, an API-keyed agent spams retries because nothing tells it what a call costs. With a 402 response the price is in context, and the marginal-value API turns it into a buy decision: expected value (task value x success probability) versus total cost (price x planned calls) versus remaining budget, returning call when expected value is at least 10x cost, thin when the margin is narrower, skip_price when the price exceeds the task value, and over_budget when the spend does not fit."}},
+{"@type":"Question","name":"How do you compare two paid APIs for the same job?","acceptedAnswer":{"@type":"Answer","text":"Head to head, with weighted arithmetic instead of vibes. The vendor-compare API takes each vendor's price, receipt-verification rate, dispute count and uptime, scores price and reliability separately, weights them (40% price by default), and returns pick_a, pick_b or tie with the margin and the reasons the winner won: cheaper, more checkable receipts, fewer disputes."}},
+{"@type":"Question","name":"What does it cost to switch an API business from API keys to x402?","acceptedAnswer":{"@type":"Answer","text":"Usually negative - a saving. The keyless-roi API adds up the human hours a key-based business burns every month (customer onboarding minutes plus support tickets), values them, adds the churn recovered by removing the onboarding wall, subtracts the one-time x402 wiring cost, and returns a switch_now / breakeven / keep_keys verdict with the first-month net in dollars."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sipiteno Agent Trust Suite","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://sipiteno.com/agent-tool-reputation","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"},"description":"Five deterministic APIs for agentic commerce decisions: seller standing, tool reputation, marginal value, vendor comparison and keyless ROI. Each returns a verdict with full numbers, no keys, no account, $0.002 per call on Base via x402."}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno field notes · updated 13 December 2026 · tools shipped and live-checked</p>
+<h1>Agent tool reputation and vendor selection: five APIs that grade the buy decision</h1>
+<p class="lead">Agentic commerce has a trust problem, and the protocol is honest about it: x402 moves to a foundation, partners like Cloudflare, Google and Stripe join, but the Foundation itself says tool reputation and agentic discovery are deliberately unsolved at the protocol layer - the same way HTTP does not solve search. The market layer has to grow them. These five APIs are that layer, one deterministic call each: score the seller, score the tool, weigh the price, compare two vendors, and price the switch off API keys. No keys, no account, $0.002 per call on Base via x402.</p>
+
+<h2>The five calls</h2>
+<table>
+<tr><th>API</th><th>Dream Customer question</th><th>Verdicts</th></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-seller-standing"><span class="badge">seller-standing</span></a></td><td>Can I rely on this seller?</td><td>trusted / watch / risky, score 0-100 with flags</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-tool-reputation"><span class="badge">tool-reputation</span></a></td><td>Is this specific tool reputable?</td><td>reputable / unproven / avoid, score 0-100</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-marginal-value"><span class="badge">marginal-value</span></a></td><td>Is this call worth its price?</td><td>call / thin / skip_price / over_budget</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-vendor-compare"><span class="badge">vendor-compare</span></a></td><td>Which of these two tools wins?</td><td>pick_a / pick_b / tie, with reasons</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-keyless-roi"><span class="badge">keyless-roi</span></a></td><td>What do I save dropping API keys?</td><td>switch_now / breakeven / keep_keys, $ first-month net</td></tr>
+</table>
+
+<h2>What a trusted verdict actually requires</h2>
+<p>A seller cannot buy its way to trusted with a thin history. The gate is a score of 85 or more <em>and</em> zero lost disputes <em>and</em> at least 50 delivered jobs - so a fresh vendor with perfect numbers lands on watch, not trusted, until the volume exists. Watch means usable with caps: limit per-job value, require delivery evidence, re-score after 30 days.</p>
+<p>Live example from the free preview route - 240 delivered jobs, 3 disputes, none lost, 1 voluntary refund, 230 jobs with complete evidence:</p>
+<code>GET /api/x402/x402-seller-standing-preview?delivered_jobs=240&amp;disputed_jobs=3&amp;disputes_lost=0&amp;voluntary_refunds=1&amp;evidence_complete_jobs=230</code>
+<p>Returns <code>verdict: "trusted", score: 100</code> with the flags <code>dispute_rate_low, no_lost_disputes, refund_rate_low, evidence_complete_90, volume_100_plus</code>.</p>
+
+<h2>The buy decision, quantified</h2>
+<p>The 402 status code puts the price into the agent's context. The marginal-value API turns it into a decision with a money note attached: a $50 task, a $0.002 tool call at 95% expected success and $5 of budget left is a <code>call</code> with a 23,750x margin ratio; the same call at a $0.03 price with a $0.20 task value is <code>skip_price</code> before the agent spends a cent. When the margin is real but under 10x, the verdict is <code>thin</code> - defensible, but the agent should know it is not a layup.</p>
+
+<h2>For sellers: the ROI of killing the API key</h2>
+<p>Every key-provisioned customer is a human loop: onboarding minutes per customer, plus the support tickets the keys generate, plus the customers who churned rather than finish onboarding. The keyless-roi API totals the hours, values them, subtracts the one-time x402 wiring, and returns the first-month net. A 120-customer API at 15 onboarding minutes and 40 tickets a month nets about $2,036 in the first month after a 4-hour integration - verdict <code>switch_now</code>.</p>
+
+<div class="card">
+<strong>Try any of them free:</strong> every route has a <code>-preview</code> twin that runs the same math uncharged, e.g. <code>/api/x402/x402-tool-reputation-preview?calls_made=320&amp;calls_verified=310&amp;disputes_opened=2&amp;disputes_lost=0&amp;refunds_voluntary=1&amp;price_usd=0.002&amp;category_median_usd=0.002</code>. Paid routes speak x402 v2 on Base: $0.002 per call, settled from the client wallet signature, no account.
+</div>
+
+<footer>Sipiteno · 373 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
+</main>
+</body>
+</html>
