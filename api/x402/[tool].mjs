@@ -386,6 +386,11 @@ import {usageBasedPricingFitTool} from "../_lib/x402tools/x402-usage-based-prici
 import {invoiceLateFeeFitTool} from "../_lib/x402tools/x402-invoice-late-fee-fit.mjs";
 import {csatRoiFitTool} from "../_lib/x402tools/x402-csat-roi-fit.mjs";
 import {exitIntentPopupFitTool} from "../_lib/x402tools/x402-exit-intent-popup-fit.mjs";
+import {emailSegmentRoiFitTool} from "../_lib/x402tools/x402-email-segment-roi-fit.mjs";
+import {referralProgramFitTool} from "../_lib/x402tools/x402-referral-program-fit.mjs";
+import {affiliateCommissionFitTool} from "../_lib/x402tools/x402-affiliate-commission-fit.mjs";
+import {loyaltyPointsFitTool} from "../_lib/x402tools/x402-loyalty-points-fit.mjs";
+import {freeShippingThresholdFitTool} from "../_lib/x402tools/x402-free-shipping-threshold-fit.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -834,6 +839,11 @@ export const TOOLS = {
   "x402-invoice-late-fee-fit": invoiceLateFeeFitTool,
   "x402-csat-roi-fit": csatRoiFitTool,
   "x402-exit-intent-popup-fit": exitIntentPopupFitTool,
+  "x402-email-segment-roi-fit": emailSegmentRoiFitTool,
+  "x402-referral-program-fit": referralProgramFitTool,
+  "x402-affiliate-commission-fit": affiliateCommissionFitTool,
+  "x402-loyalty-points-fit": loyaltyPointsFitTool,
+  "x402-free-shipping-threshold-fit": freeShippingThresholdFitTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,
