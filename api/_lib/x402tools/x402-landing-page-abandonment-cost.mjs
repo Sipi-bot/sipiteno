@@ -90,7 +90,7 @@ export const landingPageAbandonmentCostTool = {
   serviceName: "Sipiteno Landing Page Abandonment Cost",
   tags: ["agent-tools", "microsaas-analog"],
   description:
-    "x402-landing-page-abandonment-cost prices what lead-gen landing page abandonment costs per month - visitors, conversion rate, drop-off share, ACV per lost lead - then splits the recoverable revenue between the free fix (cutting form fields) and a full redesign with payback months. Verdict cut_fields / full_redesign / leave_page. Pure math, no network. $0.002 on Base. Params: monthly_lp_visitors= (required), conversion_rate_pct= (required), acv_usd= (required), drop_off_pct=, form_fields_now=, form_fields_target=, redesign_cost_usd=.",
+    "x402-landing-page-abandonment-cost prices the monthly cost of lead-gen landing page abandonment (ACV-weighted lost leads) and splits the recoverable revenue between the free fix (cutting form fields) and a full redesign with payback months. Verdict cut_fields / full_redesign / leave_page. Pure math, no network. $0.002 on Base. Params: monthly_lp_visitors=, conversion_rate_pct=, acv_usd= (all three required), drop_off_pct=, form_fields_now=, form_fields_target=, redesign_cost_usd=.",
   params: {
     monthly_lp_visitors: { description: "landing page visitors per month, required, integer >= 1" },
     conversion_rate_pct: { description: "visitor-to-lead conversion rate in %, required, >= 0" },

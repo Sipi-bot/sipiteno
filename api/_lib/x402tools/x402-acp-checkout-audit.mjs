@@ -155,7 +155,7 @@ export const acpCheckoutAuditTool = {
     session: { description: "the ACP CheckoutSession object (JSON string or object)" },
   },
   required: ["session"],
-  exampleQuery: {},
+  exampleQuery: { session: "{\"id\":\"csn_1\",\"protocol\":{\"version\":\"2026-04-17\"},\"status\":\"ready_for_payment\",\"currency\":\"USD\",\"line_items\":[{\"id\":\"li_1\",\"item\":{\"id\":\"sku_1\"},\"quantity\":1,\"totals\":[{\"type\":\"subtotal\",\"display_text\":\"Subtotal\",\"amount\":1000}]}],\"totals\":[{\"type\":\"total\",\"display_text\":\"Total\",\"amount\":1000}],\"fulfillment_options\":[{\"type\":\"shipping\",\"id\":\"ship_1\",\"title\":\"Standard\",\"totals\":[{\"type\":\"total\",\"display_text\":\"Total\",\"amount\":0}]}],\"messages\":[],\"links\":[{\"type\":\"terms_of_use\",\"url\":\"https://example.com/terms\"}],\"capabilities\":{\"payment\":{\"handlers\":[{\"id\":\"stripe_card\",\"name\":\"Stripe Card\",\"version\":\"1.0\",\"spec\":\"https://example.com/spec\",\"requires_delegate_payment\":false,\"requires_pci_compliance\":true,\"psp\":\"stripe\",\"config_schema\":\"https://example.com/schema\",\"instrument_schemas\":[],\"config\":{}}]}},\"expires_at\":\"2027-01-01T00:00:00Z\"}" },
   outputSchema: {
     type: "object",
     properties: { verdict: { type: "string" }, score: { type: "object" } },

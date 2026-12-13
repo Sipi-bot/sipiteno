@@ -58,13 +58,17 @@ export async function serveGenericPreview(tool, req, res) {
   } catch (e) {
     out = { ok: false, error: String((e && e.message) || e).slice(0, 160) };
   }
-  const ok = Boolean(out && out.ok);
+  // Contract: run() returns { ok, result } (newer tools) or a flat result object
+  // (legacy waves). A flat output with no error key is a successful run: the paid
+  // route settles for both shapes, so the preview decision must say so.
+  const ok = Boolean(out && (out.ok !== undefined ? out.ok : !(out && out.error)));
+  const resultSource = ok ? (out && out.result !== undefined ? out.result : out) : (out && (out.body || out.error)) || out;
   const body = {
     preview: true,
     charged: false,
     would_charge: ok,
     decision: ok ? `paid call would settle $${tool.priceLabel}` : `paid call would NOT be charged: ${(out && out.error) || "error"}`,
-    result: truncate(ok ? out.result : (out && (out.body || out.error)) || out),
+    result: truncate(resultSource),
     paid_endpoint: tool.path,
     full_call: tool.method === "POST" ? `POST ${tool.path} JSON ${JSON.stringify(tool.exampleQuery || {})}` : `GET ${tool.path}?${new URLSearchParams(tool.exampleQuery || {}).toString()}`,
   };

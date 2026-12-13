@@ -69,7 +69,11 @@ export function cdpJwt(keyId, keySecret, method, host, path) {
 export function bazaarFor(tool) {
   const props = {};
   for (const [name, p] of Object.entries(tool.params)) {
-    const s = { type: p.type || "string", description: p.description };
+    // Schema type must match the published example: params without an explicit
+    // type inherit the type of their exampleQuery value, not a blanket "string".
+    const exv = tool.exampleQuery ? tool.exampleQuery[name] : undefined;
+    const t = p.type || (typeof exv === "number" ? "number" : typeof exv === "boolean" ? "boolean" : Array.isArray(exv) ? "array" : "string");
+    const s = { type: t, description: p.description };
     if (p.pattern) s.pattern = p.pattern;
     if (p.enum) s.enum = p.enum;
     props[name] = s;
