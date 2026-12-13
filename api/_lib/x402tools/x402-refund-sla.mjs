@@ -78,7 +78,7 @@ export const refundSlaTool = {
     sla: { description: "mode=check: the rs.v1 (or any) SLA block JSON to grade" },
   },
   required: [],
-  exampleQuery: { mode: "make", endpoint: "https://seller.example/api/paid", window_hours: 72, contact: "refunds@seller.example", conditions: "endpoint_failed,wrong_output" },
+  exampleQuery: { mode: "make", endpoint: "https://sipiteno.com/api/x402/x402-manifest-diff", window_hours: 72, contact: "sales@sipiteno.com", conditions: "endpoint_failed,wrong_output" },
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, sla: { type: "object" } },
