@@ -313,6 +313,7 @@ import { bazaarMetadataTool } from "../_lib/x402tools/x402-bazaar-metadata.mjs";
 import { priceBenchmarkTool } from "../_lib/x402tools/x402-price-benchmark.mjs";
 import { paymentPolicyTool } from "../_lib/x402tools/x402-payment-policy.mjs";
 import { delegationScopeTool } from "../_lib/x402tools/x402-agent-delegation-scope.mjs";
+import { refundSlaTool } from "../_lib/x402tools/x402-refund-sla.mjs";
 import { protocolCoverageTool } from "../_lib/x402tools/x402-protocol-coverage.mjs";
 import { canIPayTool } from "../_lib/x402tools/x402-can-i-pay.mjs";
 import { agentFleetBudgetTool } from "../_lib/x402tools/x402-agent-fleet-budget.mjs";
@@ -657,6 +658,7 @@ export const TOOLS = {
   "x402-price-benchmark": priceBenchmarkTool,
   "x402-payment-policy": paymentPolicyTool,
   "x402-agent-delegation-scope": delegationScopeTool,
+  "x402-refund-sla": refundSlaTool,
   "x402-protocol-coverage": protocolCoverageTool,
   "x402-can-i-pay": canIPayTool,
   "x402-agent-trust-ladder": agentTrustLadderTool,

@@ -2045,3 +2045,4 @@ Free preview: https://sipiteno.com/api/x402/x402-auth-split-fit-preview
 - [x402-price-benchmark](https://sipiteno.com/api/x402/x402-price-benchmark): x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (330+ shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. $0.002/call.
 - [x402-payment-policy](https://sipiteno.com/api/x402/x402-payment-policy): x402-payment-policy: rule-based protective fencing for an agent wallet. $0.002/call.
 - [x402-agent-delegation-scope](https://sipiteno.com/api/x402/x402-agent-delegation-scope): x402-agent-delegation-scope: spending-authority scopes for sub-agents. $0.002/call.
+- [x402-refund-sla](https://sipiteno.com/api/x402/x402-refund-sla): x402-refund-sla: machine-readable refund SLA for x402 sellers. $0.002/call.

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why No Agent Pays Your x402 API: The Trust Checklist That Fixes It</title>
+<meta name="description" content="Your x402 endpoint is live but nobody pays. The blocker is trust, not discovery: a real 402 challenge, Bazaar metadata, a refund path, and a readiness grade. Free checks for each, first-hand from 339 shipped tools.">
+<meta name="keywords" content="why no one pays x402 api, x402 api no sales, x402 trust signals, x402 refund policy agents, x402 ontario readiness, x402 bazaar metadata, agent payment trust">
+<link rel="canonical" href="https://sipiteno.com/x402-agent-trust-checklist">
+<meta property="og:title" content="Why No Agent Pays Your x402 API: The Trust Checklist">
+<meta property="og:description" content="Four trust layers decide whether an agent's owner lets the payment through. Check each one free: readiness grade, Bazaar card, refund SLA, price band.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-agent-trust-checklist">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does nobody pay my x402 API?","acceptedAnswer":{"@type":"Answer","text":"Usually trust, not discovery. An agent's owner sees the payment request before it goes through, and four signals decide it: a spec-correct 402 challenge, a complete Coinbase Bazaar card, a published refund path, and a third-party readiness grade. Missing any one of them turns the payment into a hard no at the owner's policy layer."}},
+{"@type":"Question","name":"What is the Ontario readiness grade for x402 endpoints?","acceptedAnswer":{"@type":"Answer","text":"The Ontario Protocol grades endpoints against a published verification spec of about 15 public signals, including a real 402 challenge, manifest shape, openapi.json, Bazaar extension and price consistency. A ready grade feeds their discovery catalog. As of December 2026 almost no seller passes their scanner blind - you check your endpoint's grade before their scanner does."}},
+{"@type":"Question","name":"What is Coinbase Bazaar metadata in an x402 challenge?","acceptedAnswer":{"@type":"Answer","text":"The extensions.bazaar block inside your 402 response: info.input (how agents call you), info.output (what they get back), an optional schema, and a human description. Catalog UIs render a purchase card from it. If the block is missing or malformed, agents see a bare unnamed charge and most owners refuse it."}},
+{"@type":"Question","name":"Do x402 sellers need a refund policy?","acceptedAnswer":{"@type":"Answer","text":"Yes. A machine-readable refund SLA - window in hours, explicit conditions, process, contact - removes the first objection an agent owner raises. Without one the owner prices your endpoint as full risk. Publish it as a refund_sla block in your manifest and keep it in catalogs."}},
+{"@type":"Question","name":"How much should I charge per x402 call?","acceptedAnswer":{"@type":"Answer","text":"Benchmark against the live catalog instead of guessing: the Sipiteno catalog of 300+ shipped tools publishes a price distribution. Mid-band pricing wins on trust signals rather than price cuts; underpricing burns margin without lifting conversion; premium only holds with a differentiated result."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sipiteno Agent Trust Checklist","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://sipiteno.com/x402-agent-trust-checklist","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"},"description":"Free and paid checks that grade an x402 endpoint's trust layers: Ontario readiness, Bazaar metadata, refund SLA, price band, payment policy."}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno field notes · updated 13 December 2026 · from 339 shipped paid tools, first-hand</p>
+<h1>Why no agent pays your x402 API: the trust checklist that fixes it</h1>
+<p class="lead">Your endpoint is live, the 402 works, the listing exists - and the payment count stays at zero. At TechCrunch Disrupt 2026, the money-movement panel said it plainly: sellers do not trust agents yet, and until the trust questions are answered, agent payments stay small. Those questions get answered per-endpoint. Here is the checklist, with a free or $0.002 check for each layer.</p>
+
+<h2>The four layers an agent's owner checks before the payment goes through</h2>
+<table>
+<tr><th>Layer</th><th>What the owner sees</th><th>Your fix</th><th>Check</th></tr>
+<tr><td><span class="badge">1 · Gate</span> Spec-correct challenge</td><td>A 402 with a valid x402 v2 requirement</td><td>Wire the challenge correctly; test it blind</td><td><a href="https://sipiteno.com/api/x402/x402-ontario-readiness-preview?url=https://YOUR-ENDPOINT">ontario-readiness</a> - 15 signals + verdict</td></tr>
+<tr><td><span class="badge">2 · Card</span> Bazaar metadata</td><td>A named purchase card, or a bare unnamed charge</td><td>Complete extensions.bazaar: input, output, schema</td><td><a href="https://sipiteno.com/api/x402/x402-bazaar-metadata-preview?url=https://YOUR-ENDPOINT">bazaar-metadata</a> - 7 signals + fix list</td></tr>
+<tr><td><span class="badge">3 · Path back</span> Refund SLA</td><td>"What if the agent buys wrong?" - answered or silent</td><td>Publish a machine-readable refund_sla block</td><td><a href="https://sipiteno.com/api/x402/x402-refund-sla-preview?mode=make">refund-sla</a> - generate rs.v1 in one call</td></tr>
+<tr><td><span class="badge">4 · Price</span> Where your price sits</td><td>Percentile vs the catalog the agent shops in</td><td>Price into the band, win on trust signals</td><td><a href="https://sipiteno.com/api/x402/x402-price-benchmark-preview?url=https://YOUR-ENDPOINT">price-benchmark</a> - percentile + band verdict</td></tr>
+</table>
+
+<h2>The pattern we see in the wild</h2>
+<ul>
+<li>Discovery is rarely the blocker. Catalogs cascade from one clean manifest; within days your endpoint is listed somewhere.</li>
+<li>The owner's policy layer is the blocker. Agentic payments route through rules: caps, allowlists, refund paths. An endpoint that answers none of those rules is filtered before the price is even compared.</li>
+<li>Publication beats persuasion. Every layer above is a block you publish in your manifest or challenge - not a promise in a README.</li>
+</ul>
+
+<div class="card">
+<p><strong>Do this now (15 minutes):</strong> run the readiness check on your endpoint, fix the listed items in order, then generate and embed the refund SLA block, then re-run both. Sellers who publish all four layers convert agent owners who currently bounce. Every check above is free on the preview routes; the paid call is $0.002 on Base when you want the signed result.</p>
+</div>
+
+<h2>Tools in the checklist</h2>
+<table>
+<tr><th>Tool</td><th>What it returns</th><th>Price</th></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-ontario-readiness-preview?url=https://ontarioprotocol.com/api/x402/list-agent">x402-ontario-readiness</a></td><td>Verdict, 0-100 score, exact fix list against Ontario's verify spec</td><td>$0.002</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-bazaar-metadata-preview?url=https://ontarioprotocol.com/api/x402/list-agent">x402-bazaar-metadata</a></td><td>Decoded 402, Bazaar extension grade, fix list</td><td>$0.002</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-refund-sla-preview?mode=make&window_hours=72&contact=refunds@seller.example">x402-refund-sla</a></td><td>rs.v1 block to embed, or a grade of your existing one</td><td>$0.002</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-price-benchmark-preview?url=https://sipiteno.com/api/x402/x402-seller-safety">x402-price-benchmark</a></td><td>Price percentile, quartiles, band verdict, revenue note</td><td>$0.002</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-payment-policy-preview?mode=policy&budget_usdc=0.005">x402-payment-policy</a></td><td>pp.v1 spend policy + allow/deny evaluator (for your own agents)</td><td>$0.002</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-agent-delegation-scope-preview?mode=make&daily_budget_usdc=2">x402-agent-delegation-scope</a></td><td>ds.v1 per-sub-agent spending scopes (for orchestrators)</td><td>$0.002</td></tr>
+</table>
+
+<footer>Sipiteno runs the x402 tool catalog at sipiteno.com - 339 shipped tools, every endpoint live-checked weekly. Full catalog: <a href="https://sipiteno.com/x402-catalog">x402-catalog</a>.</footer>
+</main>
+</body>
+</html>

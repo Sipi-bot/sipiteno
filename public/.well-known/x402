@@ -11278,6 +11278,14 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-refund-sla",
+      "description": "x402-refund-sla: machine-readable refund SLA for x402 sellers. mode=make builds a canonical rs.v1 block (window, conditions, process, contact, binding) ready to embed in your manifest; mode=check grades an existing block and returns the verdict (rs_ready / rs_partial / rs_missing), all signals and the exact fix list. The refund path is the trust objection agent owners raise first - publish it or lose the sale. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
