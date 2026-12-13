@@ -84,6 +84,11 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <tr><td><a href="https://sipiteno.com/api/x402/x402-freemium-margin"><span class="badge">freemium-margin</span></a></td><td>Freemium microSaaS</td><td>What does my free tier cost against the MRR it converts?</td><td>freemium_pays / cap_features / cut_free_tier</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-cold-email-warmup"><span class="badge">cold-email-warmup</span></a></td><td>Instantly / Smartlead</td><td>How long does the warmup ramp really take before cold volume is safe?</td><td>need_warmup / ramp_ready / split_volume</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-sales-call-no-show-cost"><span class="badge">sales-call-no-show-cost</span></a></td><td>Chili Piper / Calendly</td><td>What are demo no-shows really costing, and does a reminder stack pay for itself?</td><td>buy_stack / cheap_fixes_first / eat_the_loss</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-email-deliverability-cost"><span class="badge">email-deliverability-cost</span></a></td><td>Postmark / GlockApps</td><td>What is the spam folder costing us, and does a dedicated IP pay for itself?</td><td>fix_deliverability / cheap_fixes_first / accept_current</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-channel-payback-fit"><span class="badge">channel-payback-fit</span></a></td><td>CAC payback math</td><td>Does this acquisition channel pay back inside the margin window, or are we renting customers?</td><td>scale_channel / tune_cac / kill_channel</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-price-increase-fit"><span class="badge">price-increase-fit</span></a></td><td>Price Intelligently</td><td>Will a price increase survive its own churn, downgrades and signup drag?</td><td>raise_now / segment_raise / hold_price</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-trial-length-fit"><span class="badge">trial-length-fit</span></a></td><td>Paddle</td><td>Is the free trial converting, or are we hosting tourists for free?</td><td>extend_trial / keep_length / shorten_trial</td></tr>
+<tr><td><a href="https://sipiteno.com/api/x402/x402-onboarding-ttv-cost"><span class="badge">onboarding-ttv-cost</span></a></td><td>Appcues</td><td>What does slow time-to-value cost in pre-activation churn?</td><td>fund_rebuild / fix_concierge / leave_flow</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-seo-content-decay-cost"><span class="badge">seo-content-decay-cost</span></a></td><td>Surfer / Ahrefs</td><td>Is the traffic bleeding from old ranked pages worth a refresh budget?</td><td>refresh_now / monitor_decay / leave_it</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-subscription-pause-fit"><span class="badge">subscription-pause-fit</span></a></td><td>Recharge / Stripe Billing</td><td>Does a pause button save cancels, or does idle hosting eat the save?</td><td>ship_pause / offer_downgrade / refuse_pause</td></tr>
 <tr><td><a href="https://sipiteno.com/api/x402/x402-churn-prediction-payback"><span class="badge">churn-prediction-payback</span></a></td><td>ChurnZero / Gainsight</td><td>Does paid churn prediction beat reactive retention at our churn volume?</td><td>buy_prediction / manual_watchlist / too_small_to_bother</td></tr>
@@ -228,8 +233,23 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 
 <h3 id="uc-reviews">40. Review responses: the cheapest conversion lift nobody prices</h3>
 <p>40 reviews a month, a fifth negative, 15 minutes per answer at $24/hour: <strong>responding to everything costs $240 of labor and lifts conversion on 12,000 visitors - $12,960 of incremental revenue, $54 back per labor dollar - verdict respond_all</strong>. The interesting edge the tool prices: negative-only responses cost $24 and still return $2,136, so even the lazy plan clears. Say to your agent: <em>"Run sipiteno review-response-roi on 40 reviews, 20% negative - does answering reviews convert?"</em></p>
+
+<h3 id="uc-deliverability">41. The spam folder is a payroll expense</h3>
+<p>50,000 emails at a 12% spam rate: <strong>6,000 sends rot where nobody reads them, costing $270 of unopened revenue a month. The dedicated IP plus warmup service at $80 nets +$1,272 - beating list cleaning's +$1,076 because flat cost wins as volume grows - verdict fix_deliverability</strong>. The action carries the poison warning: clean the list before switching IPs, or the dirty list kills the new IP on arrival. Say to your agent: <em>"Price sipiteno email-deliverability-cost on 50k emails, 12% spam - does a dedicated IP pay for itself?"</em></p>
+
+<h3 id="uc-channelpayback">42. Channels that rent customers vs channels that compound</h3>
+<p>$5,000 a month buys 250 customers at a $20 CAC. At 70% gross margin each contributes $42 monthly: <strong>margin-adjusted payback is 1.48 months against a 24-month churn window - verdict scale_channel</strong>. The discipline is the trigger in the action, not the victory lap: payback drifting past 6 months means renegotiate creative or targeting, because the CAC that made the channel a yes does not stay bought. Say: <em>"Run sipiteno channel-payback-fit on $5000 spend, 250 customers, 70% margin - scale or kill?"</em></p>
+
+<h3 id="uc-priceinc">43. The price raise that out-earns its own damage</h3>
+<p>500 customers at $29 raised 20% to $34.80: <strong>post MRR $16,536.96 against churn-uplift and downgrade losses of $747.04 and signup drag of $218.47 - net +$2,088.39 monthly, payback 0.36 months - verdict raise_now</strong>. The honesty lives in the sensitivity note: churn_uplift_pct is the assumption the whole verdict leans on, so it gets a beta cohort before the full rollout, not a spreadsheet hope. Say to your agent: <em>"Fit sipiteno price-increase-fit on 500 customers at $29, +20% - does the raise survive its churn?"</em></p>
+
+<h3 id="uc-triallength">44. Feeding tourists: the trial that hosts free riders</h3>
+<p>1,000 trials on a 14-day window convert 8% and cost $400 in hosting: <strong>extending 7 days lifts conversion to 11.36% and nets $2,694.40 - +$774.40 over baseline - verdict extend_trial</strong> because the curve says the extra days unlock more paid users than they host. The guardrail is the median activation day: if it already sits near the extended limit, the curve flattens and the extension becomes pure cost - re-run before renewing. Say: <em>"Check sipiteno trial-length-fit on 1000 trials, 8% conversion, median activation day 5 - shorten or extend?"</em></p>
+
+<h3 id="uc-ttv">45. Slow onboarding is a churn factory with a receipt</h3>
+<p>800 signups, 14-day time-to-value, 30% churning before activation: <strong>$14,160 a month ($169,920 a year) walks out the door before anyone sees value. Cutting TTV to 7 days drops that churn to 12% and recovers $8,496 monthly - a $25,000 rebuild pays back in 2.94 months - verdict fund_rebuild</strong>. The action holds the team to the modeled churn-after number next quarter, because onboarding projects are famous for shipping the days but not the drop. Say to your agent: <em>"Price sipiteno onboarding-ttv-cost on 800 signups, 14-day TTV, 30% pre-activation churn - does the rebuild fund itself?"</em></p>
 <div class="card">
-<strong>The offer behind all forty:</strong> free preview first (same math, zero charge), $0.002 per paid call, no keys, no account, all three payment rails (x402 on Base, MPP on Tempo, XRPL) in one 402 challenge. The math is deterministic and regression-tested - the same inputs return the same verdict forever, so your agent can build on it like a library, not a vendor.
+<strong>The offer behind all forty-five:</strong> free preview first (same math, zero charge), $0.002 per paid call, no keys, no account, all three payment rails (x402 on Base, MPP on Tempo, XRPL) in one 402 challenge. The math is deterministic and regression-tested - the same inputs return the same verdict forever, so your agent can build on it like a library, not a vendor.
 </div>
 
 <h2>Why math-only, and why the agent pays per call</h2>
@@ -242,7 +262,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <strong>Try any of them free:</strong> every route has a <code>-preview</code> twin that runs the same math uncharged. Paid routes speak x402 v2 on Base ($0.002 per call, settled from the client wallet signature), MPP on Tempo, and the XRPL rail in the same 402 challenge - pay in USDC, Tempo or XRP drops, no account anywhere.
 </div>
 
-<footer>Sipiteno · 428 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
+<footer>Sipiteno · 433 deterministic tools for agent economies · <a href="https://sipiteno.com/x402-catalog">catalog</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
 </main>
 </body>
 </html>
