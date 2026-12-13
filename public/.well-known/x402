@@ -11286,6 +11286,118 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-proof-of-agency",
+      "description": "x402-proof-of-agency: a portable 'this agent represents me' declaration. mode=make builds a canonical poa.v1 block (agent_id, principal_ref, scopes of action, expiry, signature placeholder) an agent presents to sellers; mode=check grades any poa block on 7 signals (present, version, agent_id, principal_ref, scopes, expiry, binding) with verdict poa_ready / poa_partial / poa_missing and the exact fix list. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payer-attestation",
+      "description": "x402-payer-attestation: a buyer agent's self-attestation for sellers. mode=make builds a canonical pa.v1 block (identity wallet, principal, spend envelope, contact); mode=check grades any pa block on 7 signals (present, version, wallet, principal, envelope, contact, self-attested) with verdict pa_ready / pa_partial / pa_missing and the exact fix list. Sellers see who is paying before the first 402. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-identity",
+      "description": "x402-seller-identity: a human-verifiable identity card for a paid endpoint. mode=make builds a canonical si.v1 block (operator name, endpoint, contact, jurisdiction, since date); mode=check grades any si block on 7 signals (present, version, operator, endpoint, contact, jurisdiction, since) with verdict si_ready / si_partial / si_missing and the exact fix list. Show who stands behind the endpoint. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-conditional-settlement",
+      "description": "x402-conditional-settlement: build or grade a cs.v1 'pay only when Y' spec for x402 endpoints. mode=make builds the block (trigger condition, max_amount cap, verify_method, on_fail action, expiry); mode=check grades an existing spec and returns the verdict (cs_ready / cs_partial / cs_missing), all 7 signals and the exact fix list. Conditional settlement removes the blind-trust objection that keeps agent purchases small. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payment-hold",
+      "description": "x402-payment-hold: build or grade a ph.v1 delayed-settlement block for x402 sellers. mode=make builds the block (hold_window_hours, release_condition, refund_if_not_released, settlement rail); mode=check grades an existing block and returns the verdict (ph_ready / ph_partial / ph_missing), all 7 signals and the exact fix list. A hold with a stated release condition and refund-on-expiry is the escrow-shaped trust signal agent buyers look for. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-first-tx-flag",
+      "description": "x402-first-tx-flag: pure offline buyer-trust flag for an x402 transaction. Give {registry_joined_at, payments_made, distinct_sellers, wallet_age_days} and get a verdict (veteran / established / rookie / unknown) with named signals, a one-line reason each and risk flags like ROOKIE_WITH_WALLET - the panel's KYA/AML pattern of aged wallets with zero payment history. No network, fully deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-review-feed",
+      "description": "x402-review-feed: machine-readable seller review-feed spec for x402 sellers. mode=make builds a canonical rf.v1 block (source, coverage_days, update_cadence_hours, contact, binding) ready to embed in your manifest; mode=check grades an existing spec and returns the verdict (rf_ready / rf_partial / rf_missing), all signals and the exact fix list. Verifiable review history kills the fake-review objection. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-audit-log-spec",
+      "description": "x402-audit-log-spec: canonical agent-activity audit log schema for x402 sellers. mode=make builds an al.v1 schema (event fields ts, agent_id, endpoint, amount, decision; retention_days, storage_hint); mode=check grades a schema and returns the verdict (al_ready / al_partial / al_missing), signals and fix list. Replayable activity history is what turns agent pilots into contracts. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-insurance-fit",
+      "description": "x402-insurance-fit: should an x402 seller insure refund exposure or self-insure? Pure offline model: give price_usdc, calls_per_day and refund_rate_pct; get annual refund exposure, expected claim count, a worst-month tail proxy and a verdict (insure_worthwhile / self_insure / negligible) with every number rounded to 4 decimals and thresholds shown. No network, no market data, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-jurisdiction-check",
+      "description": "x402-jurisdiction-check: static compliance notes for cross-border x402 sales. Give seller_country and buyer_country; get sanctions-screening, VAT/GST and AML notes for each side plus a verdict (standard_review / enhanced_review / restricted_pair) from a small hardcoded public-knowledge table. Explicitly a static heuristic, NOT legal advice. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-payer-stats",
+      "description": "x402-seller-payer-stats: machine-readable payer-stats feed declaration for x402 sellers. mode=make builds a canonical sps.v1 declaration (metrics_published like repeat_buyer_share and median_order_value, data_window_days, update_cadence, contact); mode=check grades the DECLARATION - completeness and freshness of what you commit to publish, not the data itself. Verdicts: sps_ready / sps_partial / sps_missing. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-chargeback-risk",
+      "description": "x402-chargeback-risk: what does refund/chargeback exposure cost an x402 seller per year? Pure offline model: give price_usdc, refund_rate_pct and calls_per_day; get expected refund claims, annual dollar exposure, a worst-month tail proxy and a verdict (cb_negligible / cb_manageable / cb_serious / cb_critical) with every number rounded to 4 decimals and thresholds shown. No network, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-dispute-log-spec",
+      "description": "x402-dispute-log-spec: machine-readable dispute event log spec for x402 sellers. mode=make builds a canonical dl.v1 dispute event schema (parties, tx_hash, evidence_links, decision enum, open/decide window, contact) ready to embed in your manifest; mode=check grades an existing spec and returns the verdict (dl_ready / dl_partial / dl_missing), all signals and the exact fix list. Disputes become machine-processable, not he-said-she-said. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-liability-terms",
+      "description": "x402-liability-terms: machine-readable liability terms for a paid x402 endpoint. mode=make builds a canonical lt.v1 block (responsible party, agent-vs-owner liability split summing to 100, per-incident cap_usdc, governing note, contact); mode=check grades an existing block and returns the verdict (lt_ready / lt_partial / lt_missing), all signals and the exact fix list. Cap the tail before the owner asks. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
