@@ -371,6 +371,11 @@ import {seoContentDecayCostTool} from "../_lib/x402tools/x402-seo-content-decay-
 import {subscriptionPauseFitTool} from "../_lib/x402tools/x402-subscription-pause-fit.mjs";
 import {churnPredictionPaybackTool} from "../_lib/x402tools/x402-churn-prediction-payback.mjs";
 import {reviewResponseRoiTool} from "../_lib/x402tools/x402-review-response-roi.mjs";
+import {emailDeliverabilityCostTool} from "../_lib/x402tools/x402-email-deliverability-cost.mjs";
+import {channelPaybackFitTool} from "../_lib/x402tools/x402-channel-payback-fit.mjs";
+import {priceIncreaseFitTool} from "../_lib/x402tools/x402-price-increase-fit.mjs";
+import {trialLengthFitTool} from "../_lib/x402tools/x402-trial-length-fit.mjs";
+import {onboardingTtvCostTool} from "../_lib/x402tools/x402-onboarding-ttv-cost.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -804,6 +809,11 @@ export const TOOLS = {
   "x402-subscription-pause-fit": subscriptionPauseFitTool,
   "x402-churn-prediction-payback": churnPredictionPaybackTool,
   "x402-review-response-roi": reviewResponseRoiTool,
+  "x402-email-deliverability-cost": emailDeliverabilityCostTool,
+  "x402-channel-payback-fit": channelPaybackFitTool,
+  "x402-price-increase-fit": priceIncreaseFitTool,
+  "x402-trial-length-fit": trialLengthFitTool,
+  "x402-onboarding-ttv-cost": onboardingTtvCostTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,
