@@ -31337,6 +31337,52 @@
           }
         }
       }
+    },
+    "/api/x402/x402-ap2-mandate-audit": {
+      "get": {
+        "summary": "x402-ap2-mandate-audit",
+        "description": "x402-ap2-mandate-audit: grade an AP2 Checkout Mandate or receipt, the verifiable credential a shopping agent hands a merchant in the Agent Payments Protocol (Google). mode=mandate checks vct (mandate.checkout / mandate.checkout.open), the base64url checkout_jwt, and RECOMPUTES the sha-256 hash binding of a closed mandate to catch tampering; mode=receipt checks status, iss, iat, reference, and the error/order_id rules. Verdict plus a named fix list. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mandate (default) or receipt",
+            "example": "mandate"
+          },
+          {
+            "name": "mandate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=mandate: the AP2 Checkout Mandate object (JSON)",
+            "example": "%7B%22vct%22%3A%22mandate.checkout%22%7D"
+          },
+          {
+            "name": "receipt",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "mode=receipt: the Checkout Receipt object (JSON)",
+            "example": "%7B%22status%22%3A%22Success%22%7D"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

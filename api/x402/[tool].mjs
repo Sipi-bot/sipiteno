@@ -321,6 +321,7 @@ import {ascConformanceTool} from "../_lib/x402tools/x402-asc-conformance.mjs";
 import {ascPolicyBundleTool} from "../_lib/x402tools/x402-asc-policy-bundle.mjs";
 import {ucpReadinessTool} from "../_lib/x402tools/x402-ucp-readiness.mjs";
 import {cfGatewayAuditTool} from "../_lib/x402tools/x402-cf-gateway-audit.mjs";
+import {ap2MandateAuditTool} from "../_lib/x402tools/x402-ap2-mandate-audit.mjs";
 import {paymentMethodsManifestTool} from "../_lib/x402tools/x402-payment-methods-manifest.mjs";
 import {meteredSessionTool} from "../_lib/x402tools/x402-metered-session.mjs";
 import {liabilityTermsTool} from "../_lib/x402tools/x402-liability-terms.mjs";
@@ -689,6 +690,7 @@ export const TOOLS = {
   "x402-asc-policy-bundle": ascPolicyBundleTool,
   "x402-ucp-readiness": ucpReadinessTool,
   "x402-cf-gateway-audit": cfGatewayAuditTool,
+  "x402-ap2-mandate-audit": ap2MandateAuditTool,
   "x402-payment-methods-manifest": paymentMethodsManifestTool,
   "x402-metered-session": meteredSessionTool,
   "x402-liability-terms": liabilityTermsTool,
