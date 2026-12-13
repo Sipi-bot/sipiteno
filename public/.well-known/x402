@@ -11398,6 +11398,30 @@
         "GET"
       ],
       "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-metered-session",
+      "description": "x402-metered-session: metered-session config for x402 sellers on the Tempo MPP sessions model - open once, meter continuously, settle at close. mode=make builds a canonical ms.v1 block (unit, price, granularity, settle threshold, cap, expiry, close terms); mode=check grades a block (ms_ready / ms_partial / ms_missing) with signals and fixes. Long agent jobs need one session, not a pay-per-call loop. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payment-methods-manifest",
+      "description": "x402-payment-methods-manifest: machine-readable payment-methods manifest for x402 sellers. mode=make builds a canonical pm.v1 block (rails with asset+network+min/max, price parity, fallback rule, discovery links, contact); mode=check grades an existing block (pm_ready / pm_partial / pm_missing) with every signal and the exact fix list. Agents that know your rails - x402/USDC/Base, mpp/OUSD/Tempo - pay on the first try instead of failing on the first 402. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-friction-log",
+      "description": "x402-friction-log: machine-readable friction log for x402 agent purchases. mode=make builds a canonical fl.v1 template (steps with expected vs actual, blocker/major/minor severity, outcome, feedback contact) tied to a service URL and job ref; mode=check grades an existing log (fl_ready / fl_partial / fl_missing) with every signal and the exact fix list. Evidence of where a purchase broke gets fixed; complaints get ignored. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

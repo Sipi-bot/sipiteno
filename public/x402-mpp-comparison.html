@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPP vs x402 for API Sellers: What to Ship for Both (2026 Field Guide)</title>
+<meta name="description" content="MPP (Tempo+Stripe) and x402 (Coinbase) both use HTTP 402 inline payments. What an API seller actually ships for each, what Mercator and the mpp.dev directory change, and the machine-readable artifacts agents check before they pay: refund SLA, spending scopes, metered sessions, payment-method manifests. Free previews on every tool.">
+<meta name="keywords" content="mpp vs x402, machine payments protocol, x402 api seller, mpp.dev directory, mercator listing, agent payments 2026, 402 payment protocol comparison">
+<link rel="canonical" href="https://sipiteno.com/x402-mpp-comparison">
+<meta property="og:title" content="MPP vs x402 for API Sellers">
+<meta property="og:description" content="Both protocols run on HTTP 402. Here is what to ship for each, what auto-indexing means for your catalog, and the trust artifacts agents grade before paying.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-mpp-comparison">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.6rem 0 .6rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em;white-space:pre-wrap;word-break:break-all}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the difference between MPP and x402?","acceptedAnswer":{"@type":"Answer","text":"Both use the HTTP 402 Payment Required flow for inline payments. x402 (originated at Coinbase, now an open foundation) is settled mainly in stablecoins like USDC on chains such as Base. MPP, the Machine Payments Protocol co-authored by Tempo and Stripe and published as an IETF draft, is rail-neutral by design: stablecoins on Tempo from day one plus card rails (Visa integrated its cards within days of the spec) and other networks such as Solana."}},
+{"@type":"Question","name":"Do I have to choose between MPP and x402 as an API seller?","acceptedAnswer":{"@type":"Answer","text":"No. Both protocols price and charge per request over HTTP 402. The practical move is to publish a payment-methods manifest that lists every rail you accept (x402/USDC/Base, MPP/OUSD/Tempo, cards) with per-rail limits and a price-parity declaration, then keep your 402 challenge the single source of truth. Agents on either protocol can then decide, and you maintain one catalog."}},
+{"@type":"Question","name":"How do agents discover paid APIs now?","acceptedAnswer":{"@type":"Answer","text":"Through intent-based routers. Tempo's Mercator connects agents to paid tools over one interface and indexes services on open protocols including x402; the mpp.dev site keeps a curated directory of live MPP services; and independent catalogs such as 402directory, x402dash and the402 list x402 endpoints. Discovery and quotes are free on these layers; paid execution follows your endpoint's listed price."}},
+{"@type":"Question","name":"What artifacts do agents check before paying an endpoint?","acceptedAnswer":{"@type":"Answer","text":"Before the challenge even fires, agents and their owners grade the seller: a machine-readable refund SLA (rs.v1), spending-rule scopes (pp.v1/ds.v1) matching their wallet limits, metered-session terms if the API streams or meters (ms.v1), and a payment-methods manifest (pm.v1) so the agent can pick a rail. Sipiteno ships a generator and grader for each, with free preview routes."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sipiteno x402/MPP Seller Kit","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://sipiteno.com/x402-mpp-comparison","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"},"description":"Generators and graders for the machine-readable artifacts API sellers publish so agents on x402 and MPP rails can pay them: refund SLA, spending scopes, metered sessions, payment-method manifests, friction logs."}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno field notes · updated 13 December 2026 · facts checked against mpp.dev, tempo.xyz and mercator.sh sources</p>
+<h1>MPP vs x402 for API sellers: what to ship for both</h1>
+<p class="lead">Two open protocols now run inline agent payments over the same HTTP 402 status code. An API seller does not pick a winner; the winning move is to be well-formed for both, visible to the routers that index open protocols, and to publish the trust artifacts agents grade before the first paid call.</p>
+
+<h2>The two protocols, side by side</h2>
+<table>
+<tr><th></th><th>x402</th><th>MPP (Machine Payments Protocol)</th></tr>
+<tr><td><strong>Origins</strong></td><td>Coinbase, now an open foundation</td><td>Co-authored by Tempo and Stripe; IETF draft</td></tr>
+<tr><td><strong>Flow</strong></td><td>HTTP 402 challenge with payment requirements</td><td>HTTP 402 challenge with cryptographically bound request hints</td></tr>
+<tr><td><strong>Settlement</strong></td><td>USDC and other stablecoins (Base among live chains)</td><td>Rail-neutral: stablecoins on Tempo day one, Visa cards integrated within days of the spec, Solana in two</td></tr>
+<tr><td><strong>Discovery</strong></td><td>Independent catalogs + protocol routers</td><td>mpp.dev curated directory; indexed by Mercator</td></tr>
+<tr><td><strong>Metering</strong></td><td>Per-call charges</td><td>Charges and sessions: open once, meter continuously, settle at close</td></tr>
+</table>
+
+<h2>What Mercator changes for sellers</h2>
+<p>Tempo's Mercator gives agents one interface for intent-based discovery of paid tools on open protocols - including providers on x402 - with free search and quotes and paid execution at your listed price. Because it indexes open-protocol services, a well-formed x402 endpoint with clean machine-readable metadata is discoverable without a separate integration. The practical checklist:</p>
+<ul>
+<li><span class="badge">Manifest</span> a payment-methods manifest listing every rail you accept, with per-rail min/max and price parity declared: <a href="https://sipiteno.com/api/x402/x402-payment-methods-manifest-preview?mode=make&amp;service=Your%20API">generator preview</a>.</li>
+<li><span class="badge">Metering</span> if your API streams or meters, publish session terms - unit price, meter granularity, settle threshold, session cap: <a href="https://sipiteno.com/api/x402/x402-metered-session-preview?mode=make&amp;service=Your%20API&amp;unit_name=per_1k_tokens&amp;unit_price_usdc=0.002">generator preview</a>.</li>
+<li><span class="badge">Refunds</span> a machine-readable refund SLA, the artifact buyers check first: <a href="https://sipiteno.com/x402-refund-policy">rs.v1 guide</a>.</li>
+<li><span class="badge">Feedback</span> a friction-log template so agents report integration issues in a structured, gradable form: <a href="https://sipiteno.com/api/x402/x402-friction-log-preview?mode=make&amp;service_url=https://yourapi.com">generator preview</a>.</li>
+</ul>
+
+<h3>Why grading beats description</h3>
+<p>Marketing copy does not survive an agent's audit; machine-readable blocks do. Every artifact above ships with a grader that returns a verdict (<code>ms_ready</code>, <code>pm_ready</code>, <code>rs_ready</code>...) with a fix list for each missing signal. Agents can evaluate, owners can verify, and routers can rank on something better than self-description.</p>
+
+<div class="card">
+<p><strong>Start here (10 minutes):</strong> generate your payment-methods manifest and metered-session terms, publish them next to your 402 challenge, re-grade to full marks, then submit your endpoint to the independent catalogs. Free previews on every tool; signed results $0.002 per call on Base. Full catalog: <a href="https://sipiteno.com/x402-catalog">353 tools</a>.</p>
+</div>
+
+<footer>Related field notes: <a href="https://sipiteno.com/x402-agent-trust-checklist">the trust checklist</a>, <a href="https://sipiteno.com/x402-agent-spending-limits">spending limits</a>, <a href="https://sipiteno.com/x402-refund-policy">refund policy</a>.</footer>
+</main>
+</body>
+</html>
