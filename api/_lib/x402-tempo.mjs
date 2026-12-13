@@ -125,11 +125,20 @@ export async function verifyTempoPayment(tool, req, env) {
     if (req.headers["receipt-proof"]) headers["receipt-proof"] = req.headers["receipt-proof"];
     if (req.headers["payment-nonce"]) headers["payment-nonce"] = req.headers["payment-nonce"];
     const result = await charge(new Request(url, { method: allowedMethodOf(tool), headers }));
-    if (result.status === 402 || !result.verified) {
-      const detail = result.challenge ? await result.challenge.text() : "";
+    // mppx manual-mode result has NO `verified` field: success is status 200,
+    // failure is status 402 with a rebuilt challenge for retry.
+    if (result.status === 402) {
+      let detail = "";
+      try {
+        detail = typeof result.challenge?.text === "function"
+          ? await result.challenge.text()
+          : JSON.stringify(result.challenge ?? null)?.slice(0, 400) ?? "";
+      } catch { detail = "challenge read failed"; }
+      if (String(env.TEMPO_DEBUG || "") === "on") console.error("verifyTempoPayment: not verified status=", result.status, "detail=", detail, "keys=", Object.keys(result).join(","));
       return { ok: false, error: "tempo_payment_invalid", detail: detail.slice(0, 300) };
     }
-    const payer = result.payer || result.source || null;
+    const identity = result.identity || null;
+    const payer = (identity && (identity.address || identity.subject || identity.account)) || result.payer || result.source || null;
     return {
       ok: true,
       payer: payer ? String(payer) : "tempo-payer",
