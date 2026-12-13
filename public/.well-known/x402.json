@@ -11182,6 +11182,41 @@
       "methods": [
         "GET"
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-email-segment-roi-fit",
+      "description": "x402-email-segment-roi-fit prices email segmentation before you commit the labor: blast revenue vs segmented revenue from open-rate uplift and per-send revenue lift, minus monthly segmentation hours at your wage. Verdict segment_blasts / segment_top_list_only / blast_fine. Pure math, no network. $0.002 on Base. Params: subscribers= (required), emails_per_month= (required), blast_revenue_per_email_usd= (required), open_rate_pct=, segment_lift_pct=, segmentation_hours_monthly=, hourly_wage_usd=.",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-referral-program-fit",
+      "description": "x402-referral-program-fit prices referral rewards before funding: invites from the base, referred customers after conversion, revenue net of rewards, admin and churn gap, referral CAC vs paid-ads CAC, blended CAC. Verdict fund_referrals / cheaper_ads / drop_program. Pure math. $0.002 on Base. Params: customers=, reward_cost_usd=, referred_arpu_usd= required; referral_rate_pct=, referred_conversion_pct=, referred_churn_delta_pct=, program_admin_cost_usd=, ads_cac_usd= optional.",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-affiliate-commission-fit",
+      "description": "x402-affiliate-commission-fit stress-tests an affiliate program (ShareASale/Impact analog): commission payout, fraud/refund losses, platform fee, cannibalization haircut for sales that would have happened anyway, then true incremental profit. Verdicts scale_affiliates / renegotiate_commission / kill_program. Pure math, no network. $0.002 on Base. Params: affiliate_sales_monthly=, aov_usd=, commission_pct= required; four optional pct/cost inputs.",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-loyalty-points-fit",
+      "description": "x402-loyalty-points-fit stress-tests a Smile.io/Yotpo-style loyalty program before the CFO signs: repeat orders, lift orders, points liability, redeemed cost, program cost vs lift revenue. Verdict fund_loyalty / cashback_instead / skip_program. Pure math, no network. $0.002 on Base. Params: customers= (required), repeat_rate_pct= (required), points_back_pct= (required), avg_order_value_usd= (required), redemption_rate_pct=, program_cost_usd=, lift_on_repeat_pct=.",
+      "methods": [
+        "GET"
+      ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-free-shipping-threshold-fit",
+      "description": "x402-free-shipping-threshold-fit prices a free-shipping threshold before a store turns it on: orders clearing the threshold, shipping subsidy cost, AOV lift revenue, incremental margin, net. Verdict set_threshold / free_shipping_over_x_test / keep_flat_ship. Pure math, no network. $0.002 on Base. Params: orders_monthly= (required), aov_usd= (required), current_ship_cost_usd= (required), threshold_usd=, aov_lift_pct=, take_rate_pct=, margin_pct=.",
+      "methods": [
+        "GET"
+      ]
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -17874,6 +17909,46 @@
       "name": "x402-exit-intent-popup-fit",
       "description": "x402-exit-intent-popup-fit prices an exit-intent popup tool before buying it: bouncers from monthly visitors, emails captured, their value, minus tool cost and the annoyance tax on returning visitors. Verdict add_popup / test_offer_first / skip_popup",
       "endpoint": "https://sipiteno.com/api/x402/x402-exit-intent-popup-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-email-segment-roi-fit",
+      "name": "x402-email-segment-roi-fit",
+      "description": "x402-email-segment-roi-fit prices email segmentation before you commit the labor: blast revenue vs segmented revenue from open-rate uplift and per-send revenue lift, minus monthly segmentation hours at your wage. Verdict segment_blasts / segment_top_",
+      "endpoint": "https://sipiteno.com/api/x402/x402-email-segment-roi-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-referral-program-fit",
+      "name": "x402-referral-program-fit",
+      "description": "x402-referral-program-fit prices referral rewards before funding: invites from the base, referred customers after conversion, revenue net of rewards, admin and churn gap, referral CAC vs paid-ads CAC, blended CAC. Verdict fund_referrals / cheaper_ads",
+      "endpoint": "https://sipiteno.com/api/x402/x402-referral-program-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-affiliate-commission-fit",
+      "name": "x402-affiliate-commission-fit",
+      "description": "x402-affiliate-commission-fit stress-tests an affiliate program (ShareASale/Impact analog): commission payout, fraud/refund losses, platform fee, cannibalization haircut for sales that would have happened anyway, then true incremental profit. Verdict",
+      "endpoint": "https://sipiteno.com/api/x402/x402-affiliate-commission-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-loyalty-points-fit",
+      "name": "x402-loyalty-points-fit",
+      "description": "x402-loyalty-points-fit stress-tests a Smile.io/Yotpo-style loyalty program before the CFO signs: repeat orders, lift orders, points liability, redeemed cost, program cost vs lift revenue. Verdict fund_loyalty / cashback_instead / skip_program. Pure ",
+      "endpoint": "https://sipiteno.com/api/x402/x402-loyalty-points-fit",
+      "method": "GET",
+      "price_atomic": 2000
+    },
+    {
+      "id": "sipiteno.x402-free-shipping-threshold-fit",
+      "name": "x402-free-shipping-threshold-fit",
+      "description": "x402-free-shipping-threshold-fit prices a free-shipping threshold before a store turns it on: orders clearing the threshold, shipping subsidy cost, AOV lift revenue, incremental margin, net. Verdict set_threshold / free_shipping_over_x_test / keep_fl",
+      "endpoint": "https://sipiteno.com/api/x402/x402-free-shipping-threshold-fit",
       "method": "GET",
       "price_atomic": 2000
     }
