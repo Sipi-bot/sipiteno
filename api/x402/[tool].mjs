@@ -314,6 +314,9 @@ import { priceBenchmarkTool } from "../_lib/x402tools/x402-price-benchmark.mjs";
 import { paymentPolicyTool } from "../_lib/x402tools/x402-payment-policy.mjs";
 import { delegationScopeTool } from "../_lib/x402tools/x402-agent-delegation-scope.mjs";
 import { refundSlaTool } from "../_lib/x402tools/x402-refund-sla.mjs";
+import {frictionLogTool} from "../_lib/x402tools/x402-friction-log.mjs";
+import {paymentMethodsManifestTool} from "../_lib/x402tools/x402-payment-methods-manifest.mjs";
+import {meteredSessionTool} from "../_lib/x402tools/x402-metered-session.mjs";
 import {liabilityTermsTool} from "../_lib/x402tools/x402-liability-terms.mjs";
 import {disputeLogSpecTool} from "../_lib/x402tools/x402-dispute-log-spec.mjs";
 import {chargebackRiskTool} from "../_lib/x402tools/x402-chargeback-risk.mjs";
@@ -673,6 +676,9 @@ export const TOOLS = {
   "x402-payment-policy": paymentPolicyTool,
   "x402-agent-delegation-scope": delegationScopeTool,
   "x402-refund-sla": refundSlaTool,
+  "x402-friction-log": frictionLogTool,
+  "x402-payment-methods-manifest": paymentMethodsManifestTool,
+  "x402-metered-session": meteredSessionTool,
   "x402-liability-terms": liabilityTermsTool,
   "x402-dispute-log-spec": disputeLogSpecTool,
   "x402-chargeback-risk": chargebackRiskTool,
