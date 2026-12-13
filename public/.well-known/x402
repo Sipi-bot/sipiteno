@@ -11918,6 +11918,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-email-sequence-decay",
+      "description": "x402-email-sequence-decay prices the decay of an aging email sequence and returns rotate_now / plan_rotation / healthy_sequence. Open rate now vs 90d ago sets the bleed pace; pace times revenue per open sizes the monthly loss; redesign cost over it gives payback months. Pure math, no network. $0.002 on Base. Params: list_size= (req), open_rate_now_pct= (req), open_rate_90d_ago_pct= (req), sends_per_month=, revenue_per_open_usd=, redesign_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ad-fatigue-rotate",
+      "description": "x402-ad-fatigue-rotate decides when rotating ad creative pays: CTR decay vs the cost of a new batch. Use before scaling a Facebook/Google ad set that has run for weeks. Returns fatigue_pct, cpa_inflation_usd, wasted_30d_usd, rotate_now / refresh_soon / still_fresh. Pure math, no network. $0.002 on Base. Params: daily_spend_usd= (required), ctr_start_pct= (required), ctr_now_pct= (required), days_running= (required), target_ctr_pct=, cpa_baseline_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-fba-storage-fee",
+      "description": "x402-fba-storage-fee prices FBA inventory monthly: cubic-foot storage plus the aged (>180d) surcharge, versus removal fees to exit now. Returns storage_monthly_usd, aged_units, aged_surcharge_monthly, total_monthly, sell_through_months, removal_now_cost, liquidate_aged / keep_selling / volume_fix. Pure math, $0.002 on Base. Params: units_stored= (required), avg_unit_volume_cuft=, months_stored=, monthly_rate_per_cuft_usd=, aged_surcharge_per_unit_usd=, sell_through_units_month=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-annual-discount-fit",
+      "description": "x402-annual-discount-fit fits an annual-plan discount without burning MRR: weighs discount cannibalization on takers against churn the 12-month lock saves. Returns annual_revenue_per_sub, churn_saved_value, mrr_cannibalized, net_annual, breakeven_discount_pct, discount_works / tighten_discount / skip_annual. $0.002 on Base. Params: monthly_price_usd=, active_subscribers= (required), target_annual_take_rate_pct=, churn_monthly_pct=, discount_offered_pct=, payment_fee_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-freemium-margin",
+      "description": "x402-freemium-margin prices a micro-SaaS free tier against its conversion: infra + support set the burn, paid users x price set MRR. Use when deciding if freemium survives or gets cut. Returns free_tier_cost, paid_mrr, cac_proxy, free_ratio, freemium_pays / cap_features / cut_free_tier. Pure math, no network. $0.002 on Base. Params: free_users= (required), paid_users= (required), infra_cost_per_free_user_usd=, support_hours_per_1000_free=, ops_hourly_usd=, conversion_rate_pct=, paid_price_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

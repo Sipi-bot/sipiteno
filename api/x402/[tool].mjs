@@ -362,6 +362,11 @@ import {dsoReductionRoiTool} from "../_lib/x402tools/x402-dso-reduction-roi.mjs"
 import {uptimeSlaCreditTool} from "../_lib/x402tools/x402-uptime-sla-credit.mjs";
 import {reorderPointCostTool} from "../_lib/x402tools/x402-reorder-point-cost.mjs";
 import {affiliatePayoutAuditTool} from "../_lib/x402tools/x402-affiliate-payout-audit.mjs";
+import {emailSequenceDecayTool} from "../_lib/x402tools/x402-email-sequence-decay.mjs";
+import {adFatigueRotateTool} from "../_lib/x402tools/x402-ad-fatigue-rotate.mjs";
+import {fbaStorageFeeTool} from "../_lib/x402tools/x402-fba-storage-fee.mjs";
+import {annualDiscountFitTool} from "../_lib/x402tools/x402-annual-discount-fit.mjs";
+import {freemiumMarginTool} from "../_lib/x402tools/x402-freemium-margin.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -786,6 +791,11 @@ export const TOOLS = {
   "x402-uptime-sla-credit": uptimeSlaCreditTool,
   "x402-reorder-point-cost": reorderPointCostTool,
   "x402-affiliate-payout-audit": affiliatePayoutAuditTool,
+  "x402-email-sequence-decay": emailSequenceDecayTool,
+  "x402-ad-fatigue-rotate": adFatigueRotateTool,
+  "x402-fba-storage-fee": fbaStorageFeeTool,
+  "x402-annual-discount-fit": annualDiscountFitTool,
+  "x402-freemium-margin": freemiumMarginTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,
