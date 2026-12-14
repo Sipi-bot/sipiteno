@@ -72,7 +72,7 @@ export const trustlineCostTool = {
   serviceName: "Sipiteno XRPL Trustline Cost",
   tags: ["agent-tools", "xrpl", "stablecoins"],
   description:
-    "Before an agent accepts RLUSD or any IOU on XRPL, x402-xrpl-trustline-cost prices the locked reserve: account reserve plus per-trustline owner reserve vs monthly volume. Use when onboarding merchants to a stablecoin rail. Returns locked_usd, carry_pct, cheap_lock / watch_lock / heavy_lock. Pure math, no network. $0.002 on Base. Params: trustlines_planned= (required), xrp_price_usd=, monthly_inbound_usd=, account_reserve_xrp=, owner_reserve_xrp=.",
+    "x402 xrpl trustline cost calculator: Before an agent accepts RLUSD or any IOU on XRPL, x402-xrpl-trustline-cost prices the locked reserve: account reserve plus per-trustline owner reserve vs monthly volume. Use when onboarding merchants to a stablecoin rail. Returns locked_usd, carry_pct, cheap_lock / watch_lock / heavy_lock. Pure math, no network. $0.002 on Base. Params: trustlines_planned= (required), xrp_price_usd=, monthly_inbound_usd=, account_reserve_xrp=, owner_reserve_xrp=.",
   params: {
     trustlines_planned: { description: "trustlines the account will hold, required, integer >= 1" },
     xrp_price_usd: { description: "XRP price in USD used for the USD lock, default 2.5" },

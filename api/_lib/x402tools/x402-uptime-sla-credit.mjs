@@ -88,7 +88,7 @@ export const uptimeSlaCreditTool = {
   serviceName: "Sipiteno Uptime SLA Credit",
   tags: ["agent-tools", "microsaas-analog"],
   description:
-    "x402-uptime-sla-credit prices a month of downtime: credits owed on the downtime fraction vs the SLA commitment plus a churn proxy for down-month churn. Use when budgeting reliability. Returns downtime_minutes, credit_owed_usd, churn_revenue_risk, total_exposure, sla_fine / pay_credits / sla_breach. Pure math, no network. $0.002 on Base. Params: monthly_revenue_usd= (required), actual_uptime_pct= (required), sla_uptime_commitment_pct=, credit_multiplier=, churn_from_downtime_pct=, clv_share_pct=.",
+    "x402 uptime sla credit calculator: prices a month of downtime: credits owed on the downtime fraction vs the SLA commitment plus a churn proxy for down-month churn. Use when budgeting reliability. Returns downtime_minutes, credit_owed_usd, churn_revenue_risk, total_exposure, sla_fine / pay_credits / sla_breach. Pure math, no network. $0.002 on Base. Params: monthly_revenue_usd= (required), actual_uptime_pct= (required), sla_uptime_commitment_pct=, credit_multiplier=, churn_from_downtime_pct=, clv_share_pct=.",
   params: {
     monthly_revenue_usd: { description: "monthly revenue at stake in USD, required, > 0" },
     actual_uptime_pct: { description: "actual uptime achieved this month in pct, required, 0-100" },

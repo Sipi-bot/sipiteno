@@ -83,7 +83,7 @@ export const crmFollowupRoiTool = {
   serviceName: "Sipiteno CRM Follow-up ROI Desk",
   tags: ["agent-tools", "crm", "sales", "pipeline"],
   description:
-    "x402-crm-followup-roi answers the HubSpot follow-up question with math: how many more touches does this deal deserve? Given deal_value_usd, touches_done and uplift per touch vs touch cost, it returns optimal_touches, additional_touches, expected_extra_value_usd and a verdict: keep_going, one_more_then_stop or stop_touching. Deterministic, no CRM login. $0.002 on Base.",
+    "x402 crm followup roi calculator: x402-crm-followup-roi answers the HubSpot follow-up question with math: how many more touches does this deal deserve? Given deal_value_usd, touches_done and uplift per touch vs touch cost, it returns optimal_touches, additional_touches, expected_extra_value_usd and a verdict: keep_going, one_more_then_stop or stop_touching. Deterministic, no CRM login. $0.002 on Base.",
   params: {
     deal_value_usd: { description: "deal value in USD, required, > 0" },
     touches_done: { description: "follow-up touches already done, required, integer >= 0" },

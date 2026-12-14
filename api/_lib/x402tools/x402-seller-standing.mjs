@@ -109,7 +109,7 @@ export const sellerStandingTool = {
   serviceName: "Sipiteno Seller Standing",
   tags: ["agent-tools", "trust", "reputation"],
   description:
-    "Before a buyer wires an agent seller, x402-seller-standing scores the seller's job history: delivered jobs, disputes, lost disputes, voluntary refunds and evidence-complete receipts in one call. Score 0-100 with flags (no_lost_disputes, evidence_complete_90) and a verdict trusted / watch / risky. Deterministic math, no account. $0.005 on Base. Params: delivered_jobs= (required), disputed_jobs=, disputes_lost=, voluntary_refunds=, evidence_complete_jobs=.",
+    "x402 seller standing score: Before a buyer wires an agent seller, x402-seller-standing scores the seller's job history: delivered jobs, disputes, lost disputes, voluntary refunds and evidence-complete receipts in one call. Score 0-100 with flags (no_lost_disputes, evidence_complete_90) and a verdict trusted / watch / risky. Deterministic math, no account. $0.005 on Base. Params: delivered_jobs= (required), disputed_jobs=, disputes_lost=, voluntary_refunds=, evidence_complete_jobs=.",
   params: {
     delivered_jobs: { description: "jobs delivered in the scoring window, required" },
     disputed_jobs: { description: "jobs the buyer disputed" },

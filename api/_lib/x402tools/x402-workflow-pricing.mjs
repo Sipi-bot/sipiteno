@@ -54,7 +54,7 @@ export const workflowPricingTool = {
   serviceName: "Sipiteno Workflow Pricing",
   tags: ["agent-tools", "saas-ops", "pricing"],
   description:
-    "Before an agent sells an automation, price the run. x402-workflow-pricing converts minutes saved per run into a floor price at your target margin, nets out the platform fee, multiplies by monthly volume and returns price_it / under_priced / skip. Deterministic math, no account, $0.002 on Base. Params: steps_count=, manual_minutes_saved_per_run= (required), runs_per_month=, human_hourly_usd=, platform_fee_pct=, target_margin_pct=.",
+    "x402 workflow pricing calculator: Before an agent sells an automation, price the run. x402-workflow-pricing converts minutes saved per run into a floor price at your target margin, nets out the platform fee, multiplies by monthly volume and returns price_it / under_priced / skip. Deterministic math, no account, $0.002 on Base. Params: steps_count=, manual_minutes_saved_per_run= (required), runs_per_month=, human_hourly_usd=, platform_fee_pct=, target_margin_pct=.",
   params: {
     steps_count: { description: "workflow steps" },
     manual_minutes_saved_per_run: { description: "manual minutes one run saves, required" },

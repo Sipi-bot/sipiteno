@@ -68,7 +68,7 @@ export const txAuditTool = {
   serviceName: "Sipiteno x402 Tx Audit",
   tags: ["x402", "audit", "transactions", "usdc", "base"],
   description:
-    "Where did your agent money go? Send up to 10 Base transaction hashes (comma-separated) and I decode each settlement's USDC Transfer in ONE paid call: amount in USDC, sender, receiver, block time, reverted/not-found status - plus your total across the batch. Charged when the audit resolves. $0.01 USDC on Base. Preview at /api/x402/x402-tx-audit-preview.",
+    "x402 tx audit: Where did your agent money go? Send up to 10 Base transaction hashes (comma-separated) and I decode each settlement's USDC Transfer in ONE paid call: amount in USDC, sender, receiver, block time, reverted/not-found status - plus your total across the batch. Charged when the audit resolves. $0.01 USDC on Base. Preview at /api/x402/x402-tx-audit-preview.",
   params: {
     txs: { description: "Comma-separated Base tx hashes, max 10" },
   },

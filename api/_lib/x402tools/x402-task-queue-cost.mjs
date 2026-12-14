@@ -53,7 +53,7 @@ export const taskQueueCostTool = {
   serviceName: "Sipiteno Task Queue Cost",
   tags: ["agent-tools", "saas-ops"],
   description:
-    "What does an open backlog cost? x402-task-queue-cost values the queue at builder rates, applies a 3%-per-month illiquidity carry on the stale share, computes months to clear at the current completion rate, and returns freeze_intake / burn_stale_first / healthy. Deterministic math, no account, $0.002 on Base. Params: open_tasks= (required), stale_tasks= (required, <= open_tasks), avg_task_hours=, dev_hourly_usd=, completion_rate_per_month=.",
+    "x402 task queue cost calculator: What does an open backlog cost? x402-task-queue-cost values the queue at builder rates, applies a 3%-per-month illiquidity carry on the stale share, computes months to clear at the current completion rate, and returns freeze_intake / burn_stale_first / healthy. Deterministic math, no account, $0.002 on Base. Params: open_tasks= (required), stale_tasks= (required, <= open_tasks), avg_task_hours=, dev_hourly_usd=, completion_rate_per_month=.",
   params: {
     open_tasks: { description: "open tasks in the queue, required" },
     stale_tasks: { description: "stale tasks inside the queue" },

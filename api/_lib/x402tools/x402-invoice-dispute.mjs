@@ -116,7 +116,7 @@ export const invoiceDisputeTool = {
   serviceName: "Sipiteno Invoice Dispute Desk",
   tags: ["agent-tools", "trust", "disputes", "invoicing"],
   description:
-    "A buyer disputes your USDC invoice: wrong amount, duplicate charge, services not received, unauthorized. x402-invoice-dispute grades the claim against your records and writes the same-day response letter: dispute_invalid, dispute_partial with the exact refund delta, or dispute_valid. Deterministic math, no account. $0.005 on Base. Params: invoice_id= (required), invoice_total=, amount_paid=, delivered_calls=, disputed_reason=, evidence_tx=.",
+    "x402 invoice dispute checker: A buyer disputes your USDC invoice: wrong amount, duplicate charge, services not received, unauthorized. x402-invoice-dispute grades the claim against your records and writes the same-day response letter: dispute_invalid, dispute_partial with the exact refund delta, or dispute_valid. Deterministic math, no account. $0.005 on Base. Params: invoice_id= (required), invoice_total=, amount_paid=, delivered_calls=, disputed_reason=, evidence_tx=.",
   params: {
     invoice_id: { description: "your invoice reference, required" },
     invoice_total: { description: "invoice total in USDC" },

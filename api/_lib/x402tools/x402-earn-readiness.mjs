@@ -84,7 +84,7 @@ export const earnReadinessTool = {
   serviceName: "Sipiteno Earn Readiness Desk",
   tags: ["agent-tools", "x402", "automation", "earn"],
   description:
-    "Can your API earn from agents unattended? x402-earn-readiness grades weekly human approvals, key provisioning minutes and three machine flags (manifest, auto receipt, webhook/poll). Verdicts: earn_ready, earn_partial, manual_loop, plus friction hours and gaps. $0.002 on Base. Params: human_approvals_per_week=, key_provisioning_minutes_per_week=, supports_machine_manifest=, supports_auto_receipt=, supports_webhook_or_poll=, refund_sla_hours=.",
+    "x402 earn readiness score: Can your API earn from agents unattended? x402-earn-readiness grades weekly human approvals, key provisioning minutes and three machine flags (manifest, auto receipt, webhook/poll). Verdicts: earn_ready, earn_partial, manual_loop, plus friction hours and gaps. $0.002 on Base. Params: human_approvals_per_week=, key_provisioning_minutes_per_week=, supports_machine_manifest=, supports_auto_receipt=, supports_webhook_or_poll=, refund_sla_hours=.",
   params: {
     human_approvals_per_week: { description: "human approvals you perform per week, required int >= 0" },
     key_provisioning_minutes_per_week: { description: "minutes per week spent provisioning/rotating API keys, required number >= 0" },
