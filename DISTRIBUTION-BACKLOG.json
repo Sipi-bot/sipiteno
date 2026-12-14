@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-13T22:20Z",
-  "note": "13 Dec 22:20 EET: full-catalog backfill running - jaypay full pass (~412, approvals live), x402dash drip 5/h, the402 drip 5/h (state in ~/.hermes/cache/backfill_state/). PayAPI final pass chained behind dist_wave6. PayAPI: 2 listings live+verified badge (paid checks settled), 20 pending retest after our redeploy-window 502s, reply sent to chet@payapi.market. Bazaar frozen by owner decision; Ontario paid lane deferred (0.10/listing vs ~21 USDC fund).",
+  "updated": "2026-12-14T08:20Z",
+  "note": "14 Dec 08:20 EET: wave-6 dist done - jaypay 5/5 approved (1737-1741), x402dash 5/5 (one 5/h limit retry), PayAPI 0/5 IP-rate-limited, retry queued. 13 Dec note: full-catalog backfill - jaypay full pass (~412), x402dash/the402 drip 5/h (state in ~/.hermes/cache/backfill_state/). PayAPI: 3 pending_review, 20 pending retest after 502s, reply sent to chet@payapi.market. Bazaar frozen by owner decision; Ontario paid lane deferred.",
   "dash_total": 300,
   "dash_covered": 59,
   "priority": [
@@ -54,7 +54,12 @@
     "sanctions-screen (1198+i)",
     "x402-tool-finder (1249)",
     "x402-token-volatility (1250)",
-    "x402-webhook-verify (1251)"
+    "x402-webhook-verify (1251)",
+    "x402-email-sequence-decay (14 Dec wave6)",
+    "x402-ad-fatigue-rotate (14 Dec wave6)",
+    "x402-fba-storage-fee (14 Dec wave6)",
+    "x402-annual-discount-fit (14 Dec wave6)",
+    "x402-freemium-margin (14 Dec wave6)"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -63,7 +68,12 @@
     "list402",
     "fx-rate",
     "preflight",
-    "package-guard"
+    "package-guard",
+    "x402-email-sequence-decay (14 Dec wave6)",
+    "x402-ad-fatigue-rotate (14 Dec wave6)",
+    "x402-fba-storage-fee (14 Dec wave6)",
+    "x402-annual-discount-fit (14 Dec wave6)",
+    "x402-freemium-margin (14 Dec wave6)"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -78,5 +88,12 @@
   "pbb_covered": 190,
   "pbb_missing": 167,
   "catalog_total": 423,
-  "jaypay_covered": 26
+  "jaypay_covered": 26,
+  "payapi_wave6_pending": [
+    "x402-email-sequence-decay",
+    "x402-ad-fatigue-rotate",
+    "x402-fba-storage-fee",
+    "x402-annual-discount-fit",
+    "x402-freemium-margin"
+  ]
 }
