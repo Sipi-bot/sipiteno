@@ -40191,6 +40191,306 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-adspend-cost": {
+      "get": {
+        "summary": "Agent Adspend Cost",
+        "description": "x402-agent-adspend-cost: how much of the agent's ad budget never converts? Monthly spend x zero-converting share against target CPA, returning effective CPA and pause_zero_converters / cut_wasted_keywords / ads_healthy. Params: spend_monthly_usd=, conversions_per_month= (required), target_cpa_usd=, waste_pct=. Deterministic math, no ad account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "spend_monthly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly ad spend, required",
+            "example": "4000"
+          },
+          {
+            "name": "conversions_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tracked conversions per month, required",
+            "example": "40"
+          },
+          {
+            "name": "target_cpa_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "target cost per acquisition, default 50",
+            "example": "50"
+          },
+          {
+            "name": "waste_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of spend on zero-converting ads 0-100, default 15",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-crm-cost": {
+      "get": {
+        "summary": "Agent CRM Cost",
+        "description": "x402-agent-crm-cost: what does the CRM cost per actually-active seller? Seats x price plus database cleanup labor, with inactive-seat waste and per-active-seller cost, returning consolidate_seats / clean_db / crm_healthy. Params: seats=, active_sellers= (required), seat_cost_usd=, stale_contacts_pct=, cleanup_hours=, hourly_rate_usd=. Deterministic math, no CRM account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid CRM seats, required",
+            "example": "12"
+          },
+          {
+            "name": "active_sellers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "sellers active weekly, required",
+            "example": "5"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 100",
+            "example": "100"
+          },
+          {
+            "name": "stale_contacts_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent stale contacts 0-100, default 40",
+            "example": "40"
+          },
+          {
+            "name": "cleanup_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "database cleanup hours per month, default 10",
+            "example": "10"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ops hourly rate, default 40",
+            "example": "40"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-time-tracking-cost": {
+      "get": {
+        "summary": "Agent Time Tracking Cost",
+        "description": "x402-agent-time-tracking-cost: how much billable agency time never reaches an invoice? Tracked hours x billable share x unbilled share at hourly rate, returning leaked USD and bill_weekly / prune_nonbillable / time_healthy. Params: tracked_hours=, hourly_rate_usd= (required), billable_pct=, unbilled_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "tracked_hours",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tracked hours per month, required",
+            "example": "600"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "blended hourly rate, required",
+            "example": "75"
+          },
+          {
+            "name": "billable_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of tracked hours billable 0-100, default 65",
+            "example": "65"
+          },
+          {
+            "name": "unbilled_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of billable hours never invoiced 0-100, default 15",
+            "example": "22"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-seo-tools-cost": {
+      "get": {
+        "summary": "Agent SEO Tools Cost",
+        "description": "x402-agent-seo-tools-cost: what does the SEO stack cost per tracked keyword, and how much of the bill pays for reports nobody opens? Subscriptions vs report utilization, returning wasted USD and trim_subscriptions / consolidate_projects / seo_healthy. Params: subscriptions_monthly_usd=, tracked_keywords= (required), reports_used_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "subscriptions_monthly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "SEO tool subscriptions per month, required",
+            "example": "400"
+          },
+          {
+            "name": "tracked_keywords",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "keywords tracked across projects, required",
+            "example": "2000"
+          },
+          {
+            "name": "reports_used_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of reports actually used 0-100, default 30",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-support-resolution-cost": {
+      "get": {
+        "summary": "Agent Support Resolution Cost",
+        "description": "x402-agent-support-resolution-cost: what does one resolved support ticket cost now that AI answers part of them? AI resolutions x per-resolution price plus human agent minutes and rate, with savings vs human-only support, returning keep_human / raise_automation / chat_healthy. Params: tickets_per_month= (required), ai_resolution_pct=, ai_cost_per_resolution_usd=, human_minutes_per_ticket=, human_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "tickets_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "support tickets per month, required",
+            "example": "800"
+          },
+          {
+            "name": "ai_resolution_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent resolved by AI 0-100, default 40",
+            "example": "40"
+          },
+          {
+            "name": "ai_cost_per_resolution_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "AI price per resolution, default 0.99",
+            "example": "0.99"
+          },
+          {
+            "name": "human_minutes_per_ticket",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human handling minutes per ticket, default 12",
+            "example": "12"
+          },
+          {
+            "name": "human_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "support agent hourly rate, default 25",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
