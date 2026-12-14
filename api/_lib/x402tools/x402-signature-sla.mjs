@@ -76,7 +76,7 @@ export const sigSlaTool = {
   serviceName: "Sipiteno Signature SLA Desk",
   tags: ["agent-tools", "sales", "deals", "urgency"],
   description:
-    "x402 signature sla calculator: DocuSign analog for agents: what is waiting for a signature costing you? x402-signature-sla compounds your deal's expected value against daily decay while unsigned, adds chase cost, and returns decayed_value_usd, value_loss_usd, total_delay_cost_usd plus verdict: escalate_today, nudge_day_3, still_in_window. $0.002 on Base. Params: deal_value_usd=, days_waiting= (required); close_probability_pct=, daily_decay_pct=, chase_cost_usd= (optional).",
+    "x402 signature sla calculator: DocuSign analog for agents: what is waiting for a signature costing you? x402-signature-sla compounds your deal's expected value against daily decay while unsigned, adds chase cost, and returns decayed_value_usd, value_loss_usd, total_delay_cost_usd plus verdict: escalate_today, nudge_day_3, still_in_window. $0.002 on Base",
   params: {
     deal_value_usd: { description: "total deal value in USD, required, > 0" },
     days_waiting: { description: "whole days the signature has been pending, required, >= 0" },

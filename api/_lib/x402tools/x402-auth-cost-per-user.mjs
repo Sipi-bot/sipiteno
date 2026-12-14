@@ -72,7 +72,7 @@ export const authCostTool = {
   serviceName: "Sipiteno Auth Cost Per User",
   tags: ["agent-tools", "microsaas-analog"],
   description:
-    "x402 auth cost per user calculator: Before an agent team ships its own auth stack, x402-auth-cost-per-user prices the rented one Auth0/Okta style: per-MAU provider bill plus in-house build/maintain hours, compared per login. Returns provider_cost, cost_per_login, at_10k_mau, rent_auth / build_in_house / keep_renting. Pure math, no network. $0.002 on Base. Params: monthly_active_users= (required), auth_provider_price_per_mau_usd= (required), logins_per_mau_month=, build_maintain_hours_month=, engineer_hourly_usd=.",
+    "x402 auth cost per user calculator: Before an agent team ships its own auth stack, x402-auth-cost-per-user prices the rented one Auth0/Okta style: per-MAU provider bill plus in-house build/maintain hours, compared per login. Returns provider_cost, cost_per_login, at_10k_mau, rent_auth / build_in_house / keep_renting. Pure math, no network. $0.002 on Base",
   params: {
     monthly_active_users: { description: "monthly active users on the auth provider, required, integer >= 1" },
     auth_provider_price_per_mau_usd: { description: "provider price per MAU in USD, required, >= 0" },

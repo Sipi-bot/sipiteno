@@ -395,12 +395,6 @@ import {referralProgramFitTool} from "../_lib/x402tools/x402-referral-program-fi
 import {affiliateCommissionFitTool} from "../_lib/x402tools/x402-affiliate-commission-fit.mjs";
 import {loyaltyPointsFitTool} from "../_lib/x402tools/x402-loyalty-points-fit.mjs";
 import {freeShippingThresholdFitTool} from "../_lib/x402tools/x402-free-shipping-threshold-fit.mjs";
-import {morseCodeTool} from "../_lib/x402tools/x402-morse-code.mjs";
-import {extractBloodtypesTool} from "../_lib/x402tools/x402-extract-bloodtypes.mjs";
-import {extractImeisTool} from "../_lib/x402tools/x402-extract-imeis.mjs";
-import {extractPluscodesTool} from "../_lib/x402tools/x402-extract-pluscodes.mjs";
-import {extractShoesizesTool} from "../_lib/x402tools/x402-extract-shoesizes.mjs";
-import {extractVinsTool} from "../_lib/x402tools/x402-extract-vins.mjs";
 import {meetingCostTool} from "../_lib/x402tools/x402-meeting-cost.mjs";
 import {notificationPriorityTool} from "../_lib/x402tools/x402-notification-priority.mjs";
 import {workflowPricingTool} from "../_lib/x402tools/x402-workflow-pricing.mjs";
@@ -858,12 +852,6 @@ export const TOOLS = {
   "x402-affiliate-commission-fit": affiliateCommissionFitTool,
   "x402-loyalty-points-fit": loyaltyPointsFitTool,
   "x402-free-shipping-threshold-fit": freeShippingThresholdFitTool,
-  "x402-morse-code": morseCodeTool,
-  "x402-extract-bloodtypes": extractBloodtypesTool,
-  "x402-extract-imeis": extractImeisTool,
-  "x402-extract-pluscodes": extractPluscodesTool,
-  "x402-extract-shoesizes": extractShoesizesTool,
-  "x402-extract-vins": extractVinsTool,
   "x402-meeting-cost": meetingCostTool,
   "x402-notification-priority": notificationPriorityTool,
   "x402-workflow-pricing": workflowPricingTool,

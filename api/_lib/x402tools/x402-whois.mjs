@@ -21,7 +21,7 @@ export const whoisTool = {
   },
   required: ["domain"],
   exampleQuery: { domain: "example.com" },
-  outputSchema: { type: "object", properties: { domain: { type: "string" }, "registered": { "type": "boolean" }, "registrar": { "type": "string" }, "registrar_url": { "type": "string" }, "created": { "type": "string" }, "updated": { "type": "string" }, "expires": { "type": "string" }, "statuses": { "type": "array" }, "nameservers": { "type": "array" } }, required: ["domain"] },
+  outputSchema: { type: "object", properties: { domain: { type: "string" }, "registered": { "type": "boolean" }, "registrar": { "type": "string" }, "registrar_url": { "type": ["string", "null"] }, "created": { "type": "string" }, "updated": { "type": "string" }, "expires": { "type": "string" }, "statuses": { "type": "array" }, "nameservers": { "type": "array" } }, required: ["domain"] },
   outputExample: {
       "domain": "EXAMPLE.COM",
       "registered": true,

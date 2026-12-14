@@ -118,7 +118,7 @@ export const toolReputationTool = {
   serviceName: "Sipiteno Tool Reputation",
   tags: ["agent-tools", "trust", "reputation"],
   description:
-    "x402 tool reputation score: Per x402 Foundation, tool reputation is NOT solved at the protocol layer. x402-tool-reputation grades ONE paid tool from the buyer's history: calls made, verified results, disputes opened/lost, refunds, price vs median. Score 0-100, flags, verdict reputable / unproven / avoid. Deterministic, no account. $0.002 on Base. Params: calls_made=, calls_verified=, disputes_opened=, disputes_lost=, refunds_voluntary=, price_usd=, category_median_usd=.",
+    "x402 tool reputation score: Per x402 Foundation, tool reputation is NOT solved at the protocol layer. x402-tool-reputation grades ONE paid tool from the buyer's history: calls made, verified results, disputes opened/lost, refunds, price vs median. Score 0-100, flags, verdict reputable / unproven / avoid. Deterministic, no account. $0.002 on Base",
   params: {
     calls_made: { description: "paid calls the buyer made to this tool in the scoring window, required" },
     calls_verified: { description: "calls whose result the buyer verified" },

@@ -117,7 +117,7 @@ export const keylessRoiTool = {
   serviceName: "Sipiteno Keyless ROI Desk",
   tags: ["agent-tools", "x402", "roi", "api-keys"],
   description:
-    "x402 keyless roi calculator: You run a paid API: a human provisions a key per customer and answers key tickets. x402-keyless-roi prices dropping keys for x402: ops-hours saved/month at 50 USD/h, churn recovered from easier onboarding, minus one-time setup. Verdict: switch_now / breakeven / keep_keys. $0.002 on Base. Params: current_paid_customers=, onboarding_minutes_per_customer=, support_tickets_per_month=, arpu_usd= (required), minutes_per_ticket=.",
+    "x402 keyless roi calculator: You run a paid API: a human provisions a key per customer and answers key tickets. x402-keyless-roi prices dropping keys for x402: ops-hours saved/month at 50 USD/h, churn recovered from easier onboarding, minus one-time setup. Verdict: switch_now / breakeven / keep_keys. $0.002 on Base",
   params: {
     current_paid_customers: { description: "paid customers on API keys today, required, integer >= 1" },
     onboarding_minutes_per_customer: { description: "human minutes to provision and hand off one API key, required, > 0" },

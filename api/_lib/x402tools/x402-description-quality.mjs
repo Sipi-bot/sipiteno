@@ -40,7 +40,7 @@ export const descriptionQualityTool = {
   },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, score: { type: "number" }, "checks": { "type": "object" }, "fixes": { "type": "array" }, "use_when_template": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "news_context": { "type": "object" } },
+    properties: { verdict: { type: "string" }, score: { type: "number" }, "checks": { "type": "object" }, "fixes": { "type": "array" }, "use_when_template": { "type": ["string", "null"] }, "headline": { "type": "string" }, "action": { "type": "string" }, "news_context": { "type": "object" } },
   },
   outputExample: {
       "verdict": "rewrite",

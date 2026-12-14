@@ -79,7 +79,7 @@ export const delistRiskTool = {
   exampleQuery: { url: "https://sipiteno.com" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, days_left: { type: "number" }, "slug": { "type": "string" }, "name": { "type": "string" }, "status": { "type": "string" }, "uptime_30d": { "type": "number" }, "uptime_24h": { "type": "number" }, "last_checked_at": { "type": "string" }, "payment_ready": { "type": "boolean" }, "verified": { "type": "boolean" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
+    properties: { verdict: { type: "string" }, days_left: { type: ["number", "null"] }, "slug": { "type": "string" }, "name": { "type": "string" }, "status": { "type": "string" }, "uptime_30d": { "type": "number" }, "uptime_24h": { "type": "number" }, "last_checked_at": { "type": "string" }, "payment_ready": { "type": "boolean" }, "verified": { "type": "boolean" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: {
       "verdict": "healthy",

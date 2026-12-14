@@ -76,7 +76,7 @@ export const emailBlastRoiTool = {
   serviceName: "Sipiteno Email Blast ROI",
   tags: ["agent-tools", "microsaas-analog"],
   description:
-    "x402 email blast roi calculator: Before an agent pays for a campaign blast, x402-email-blast-roi prices the Mailchimp/Klaviyo-style economics: opens, clicks, revenue per click and send cost in one call. Use when deciding if a segment is worth mailing. Returns profit_usd, roi_pct, cpc_effective_usd, scale_sends / tune_list / kill_segment. Pure math, no network. $0.002 on Base. Params: list_size= (required), open_rate_pct= (required), click_rate_pct_of_opens= (required), revenue_per_click_usd= (required), send_cost_usd=.",
+    "x402 email blast roi calculator: Before an agent pays for a campaign blast, x402-email-blast-roi prices the Mailchimp/Klaviyo-style economics: opens, clicks, revenue per click and send cost in one call. Use when deciding if a segment is worth mailing. Returns profit_usd, roi_pct, cpc_effective_usd, scale_sends / tune_list / kill_segment. Pure math, no network. $0.002 on Base",
   params: {
     list_size: { description: "emails in the blast list, required, integer >= 1" },
     open_rate_pct: { description: "expected open rate in percent, required, 0-100" },

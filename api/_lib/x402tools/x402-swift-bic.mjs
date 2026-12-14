@@ -22,7 +22,7 @@ export const swiftBicTool = {
   params: { bic: { description: "SWIFT/BIC code", example: "DEUTDEFF" } },
   required: ["bic"],
   exampleQuery: { bic: "DEUTDEFF" },
-  outputSchema: { type: "object", properties: { valid: { type: "boolean" }, bic: { type: "string" }, "bank_code": { "type": "string" }, "country": { "type": "string" }, "location_code": { "type": "string" }, "branch_code": { "type": "string" }, "test_flag": { "type": "boolean" }, "passive_participant": { "type": "boolean" } }, required: ["valid"] },
+  outputSchema: { type: "object", properties: { valid: { type: "boolean" }, bic: { type: "string" }, "bank_code": { "type": "string" }, "country": { "type": "string" }, "location_code": { "type": "string" }, "branch_code": { "type": ["string", "null"] }, "test_flag": { "type": "boolean" }, "passive_participant": { "type": "boolean" } }, required: ["valid"] },
   outputExample: {
       "valid": true,
       "bic": "DEUTDEFF",

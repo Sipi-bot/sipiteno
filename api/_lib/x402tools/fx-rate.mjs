@@ -60,7 +60,7 @@ export const fxRateTool = {
   exampleQuery: { from: "USD", to: "EUR", amount: "100" },
   outputSchema: {
     type: "object",
-    properties: { from: { type: "string" }, to: { type: "string" }, amount: { type: "number" }, rate: { type: "number" }, converted: { type: "number" }, rate_date: { type: "string" }, "inverse_rate": { "type": "number" }, "requested_date": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
+    properties: { from: { type: "string" }, to: { type: "string" }, amount: { type: "number" }, rate: { type: "number" }, converted: { type: "number" }, rate_date: { type: "string" }, "inverse_rate": { "type": "number" }, "requested_date": { "type": ["string", "null"] }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["from", "to", "rate", "converted", "rate_date"],
   },
   outputExample: {

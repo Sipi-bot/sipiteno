@@ -40,7 +40,7 @@ export const priceRankTool = {
   exampleQuery: { category: "data.defi", price: "0.01" },
   outputSchema: {
     type: "object",
-    properties: { percentile: { type: "number" }, median: { type: "number" }, verdict: { type: "string" }, "category": { "type": "string" }, "endpoint": { "type": "string" }, "price": { "type": "number" }, "sample": { "type": "number" }, "p90": { "type": "number" } },
+    properties: { percentile: { type: "number" }, median: { type: "number" }, verdict: { type: "string" }, "category": { "type": "string" }, "endpoint": { "type": ["string", "null"] }, "price": { "type": "number" }, "sample": { "type": "number" }, "p90": { "type": "number" } },
     required: ["percentile", "median", "verdict"],
   },
   outputExample: {

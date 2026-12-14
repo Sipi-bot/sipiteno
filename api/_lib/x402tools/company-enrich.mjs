@@ -112,7 +112,7 @@ export const companyEnrichTool = {
   exampleQuery: { domain: "linear.app" },
   outputSchema: {
     type: "object",
-    properties: { domain: { type: "string" }, name: { type: ["string", "null"] }, description: { type: ["string", "null"] }, emails: { type: "array", items: { type: "string" } }, socials: { type: "array", items: { type: "string" } }, tech_stack: { type: "array", items: { type: "string" } }, identity_score: { type: "number" }, "lang": { "type": "string" }, "phones": { "type": "array" }, "address": { "type": "string" }, "key_pages": { "type": "object" }, "pages_checked": { "type": "array" }, "fetched_url": { "type": "string" }, "checked_at": { "type": "string" }, "note": { "type": "string" } },
+    properties: { domain: { type: "string" }, name: { type: ["string", "null"] }, description: { type: ["string", "null"] }, emails: { type: "array", items: { type: "string" } }, socials: { type: "array", items: { type: "string" } }, tech_stack: { type: "array", items: { type: "string" } }, identity_score: { type: "number" }, "lang": { "type": "string" }, "phones": { "type": "array" }, "address": { "type": ["string", "null"] }, "key_pages": { "type": "object" }, "pages_checked": { "type": "array" }, "fetched_url": { "type": "string" }, "checked_at": { "type": "string" }, "note": { "type": "string" } },
     required: ["domain", "identity_score"],
   },
   outputExample: {

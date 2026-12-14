@@ -134,7 +134,7 @@ export const invoiceDisputeTool = {
     disputed_reason: "services_not_received",
     evidence_tx: "0x9c2f4b7a1e8d6c3b5a09f7e2d4c6b8a0f3e5d7c9b1a3f5e7d9c2b4a6f8e0d3c5b",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, letter_markdown: { type: "string" }, delta: { type: "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "proof_lines": { "type": "array" } }, required: ["verdict", "letter_markdown"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, letter_markdown: { type: "string" }, delta: { type: ["number", "null"] }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "proof_lines": { "type": "array" } }, required: ["verdict", "letter_markdown"] },
   outputExample: {
       "verdict": "dispute_invalid",
       "delta": null,

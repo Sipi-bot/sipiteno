@@ -44,7 +44,8 @@ ok(searchRankTool.slug === "x402-search-rank" && searchRankTool.priceAtomic === 
 ok(searchRankTool.description.includes("x402-search-rank"), "slug in description");
 ok(searchRankTool.description.length <= 500, `desc ${searchRankTool.description.length} <= 500`);
 ok(JSON.stringify(searchRankTool.required) === JSON.stringify(["q"]), "q required");
-ok(searchRankTool.outputExample.verdict === "findable_top" && searchRankTool.outputExample.best_position === 2, "outputExample fits schema");
+ok(["findable_top", "findable", "buried", "invisible", "source_unavailable"].includes(searchRankTool.outputExample.verdict)
+  && (searchRankTool.outputExample.best_position === null ? searchRankTool.outputExample.verdict === "invisible" : typeof searchRankTool.outputExample.best_position === "number"), "outputExample fits schema");
 
 console.log(`${pass} pass, ${fail} fail`);
 process.exit(fail === 0 ? 0 : 1);

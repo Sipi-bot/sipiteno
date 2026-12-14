@@ -98,7 +98,7 @@ export const sellerSafetyTool = {
   exampleQuery: { url: "https://sipiteno.com" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, flag_count: { type: "number" }, "slug": { "type": "string" }, "name": { "type": "string" }, "days_back": { "type": "number" }, "red_flags": { "type": "array" }, "signals": { "type": "array" }, "payto_changes_90d": { "type": "number" }, "price_moves_in_window": { "type": "number" }, "last_move_pct": { "type": "string" }, "days_since_last_probe": { "type": "number" }, "uptime_30d": { "type": "number" }, "compliance_grade": { "type": "string" }, "risk_level": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "deep_dive": { "type": "string" }, "source_note": { "type": "string" } },
+    properties: { verdict: { type: "string" }, flag_count: { type: "number" }, "slug": { "type": "string" }, "name": { "type": "string" }, "days_back": { "type": "number" }, "red_flags": { "type": "array" }, "signals": { "type": "array" }, "payto_changes_90d": { "type": "number" }, "price_moves_in_window": { "type": "number" }, "last_move_pct": { "type": ["string", "null"] }, "days_since_last_probe": { "type": "number" }, "uptime_30d": { "type": "number" }, "compliance_grade": { "type": "string" }, "risk_level": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "deep_dive": { "type": "string" }, "source_note": { "type": "string" } },
   },
   outputExample: {
       "verdict": "acceptable",

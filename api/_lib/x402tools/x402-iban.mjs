@@ -31,7 +31,7 @@ export const ibanTool = {
   params: { iban: { description: "IBAN in any format (spaces ok)" } },
   required: ["iban"],
   exampleQuery: { iban: "DE89 3704 0044 0532 0130 00" },
-  outputSchema: { type: "object", properties: { valid: { type: "boolean" }, country: { type: "string" }, "country_supported": { "type": "boolean" }, "expected_length": { "type": "number" }, "actual_length": { "type": "number" }, "checksum_ok": { "type": "boolean" }, "compact": { "type": "string" }, "formatted": { "type": "string" }, "note": { "type": "string" } }, required: ["valid", "country"] },
+  outputSchema: { type: "object", properties: { valid: { type: "boolean" }, country: { type: "string" }, "country_supported": { "type": "boolean" }, "expected_length": { "type": "number" }, "actual_length": { "type": "number" }, "checksum_ok": { "type": "boolean" }, "compact": { "type": "string" }, "formatted": { "type": "string" }, "note": { "type": ["string", "null"] } }, required: ["valid", "country"] },
   outputExample: {
       "valid": true,
       "country": "DE",

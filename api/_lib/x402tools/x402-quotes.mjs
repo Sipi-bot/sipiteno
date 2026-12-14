@@ -20,7 +20,9 @@ export const quotesTool = {
   exampleQuery: {},
   outputSchema: { type: "object", properties: { quote: { type: "string" }, "author": { "type": "string" }, "source": { "type": "string" }, "error": { "type": "string" } }, required: ["quote"] },
   outputExample: {
-      "error": "zenquotes_unreachable"
+      "quote": "Whether you think you can, or you think you can't, you're right.",
+      "author": "Henry Ford",
+      "source": "zenquotes"
     },
   validate() { return { ok: true, value: {} }; },
   async run() {
