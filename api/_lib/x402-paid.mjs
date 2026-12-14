@@ -16,6 +16,10 @@ const POSTHOG_KEY = process.env.POSTHOG_X402_KEY || "phc_lyZCgvTpicjLzAO3rY2Ghxu
 
 export function x402Track(event, props) {
   try {
+    // Smoke-loop probes (catalog health checks with a mocked facilitator) stamp payer
+    // "0xabc" / "0xSMOKE-test"; they are not payments and drown real payers in PostHog.
+    const payer = String(props.payer || "").toLowerCase();
+    if (payer === "0xabc" || payer === "0xsmoke-test") return;
     const body = JSON.stringify({
       api_key: POSTHOG_KEY,
       event,
