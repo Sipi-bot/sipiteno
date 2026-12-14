@@ -43,10 +43,13 @@ async function post(url, body) {
 }
 
 const priority = backlog.priority || [];
+// dash_pending: tools waiting on the 5/h dash window; not re-sent to jaypay
+const dashQueue = [...new Set([...priority, ...(backlog.dash_pending || [])])];
+const jaypayDone = new Set(backlog.jaypay_submitted || []);
 const out = { dash: [], jaypay: [] };
 
 // dash: 5 per pass (5/h window)
-for (const slug of priority) {
+for (const slug of dashQueue) {
   if (out.dash.length >= 5) break;
   const r = resolve(slug);
   if (!r) { out.dash.push({ slug, status: "unresolved" }); continue; }
@@ -59,9 +62,12 @@ for (const slug of priority) {
 }
 
 // jaypay/402directory: batch of 10, skipping anything already submitted this pass
+// or in any earlier pass (jaypay_submitted); successful submits are recorded back.
 let sent = 0;
+const newlySubmitted = [];
 for (const slug of priority) {
   if (sent >= 10) break;
+  if (jaypayDone.has(slug)) { out.jaypay.push({ slug, status: "skipped-already-submitted" }); continue; }
   const r = resolve(slug);
   if (!r) { out.jaypay.push({ slug, status: "unresolved" }); continue; }
   const s = svc(r);
@@ -71,8 +77,21 @@ for (const slug of priority) {
     price_usdc: s.price_usdc, chain: "base", protocol: "x402",
   });
   out.jaypay.push({ slug, url: s.url, status: res2.status, ok: res2.ok, id: res2.id, detail: res2.detail });
+  if (res2.ok) newlySubmitted.push(slug);
   sent++;
   await new Promise((r2) => setTimeout(r2, 1500));
+}
+
+// persist: record new jaypay submits; drop dash_pending entries that got a dash 201
+if (newlySubmitted.length > 0) {
+  backlog.jaypay_submitted = [...new Set([...(backlog.jaypay_submitted || []), ...newlySubmitted])];
+}
+const dashOk = new Set(out.dash.filter((x) => x.ok).map((x) => x.slug));
+if (backlog.dash_pending && dashOk.size > 0) {
+  backlog.dash_pending = backlog.dash_pending.filter((s) => !dashOk.has(s));
+}
+if (newlySubmitted.length > 0 || dashOk.size > 0) {
+  fs.writeFileSync("DISTRIBUTION-BACKLOG.json", JSON.stringify(backlog, null, 2) + "\n");
 }
 
 fs.writeFileSync("/tmp/distribution-sweep-result.json", JSON.stringify(out, null, 1));
