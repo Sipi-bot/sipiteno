@@ -12187,6 +12187,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-ci-minutes-cost",
+      "description": "x402-agent-ci-minutes-cost: what does agent CI cost per month and per build? Minutes x runner multiplier x per-minute rate with a cache-savings discount and platform fee, returning per-build USD and self_host_runners / trim_matrix / ci_healthy. Params: minutes_per_month=, per_minute_usd= (required), runner_multiplier=, platform_monthly_usd=, builds_per_month=, cache_savings_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-scheduling-cost",
+      "description": "x402-agent-scheduling-cost: what does agent-assisted meeting booking cost? Human scheduling minutes x rate + platform fee, scored against meeting value after no-shows, returning scale_bookings / tune_flow / add_reminders with ROI multiple. Params: meetings_per_month=, value_per_meeting_usd= (required), platform_monthly_usd=, no_show_pct=, human_minutes=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-copyqa-cost",
+      "description": "x402-agent-copyqa-cost: does a copy-QA tool beat human proofreading? Human QA minutes per 1k words x volume at your rate vs tool-reduced hours plus seat cost, returning net saving and roll_out_tool / pilot_first / keep_human. Params: words_per_month=, seats= (required), seat_cost_usd=, minutes_per_1k_words=, hourly_rate_usd=, qa_reduction_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-egress-cost",
+      "description": "x402-agent-egress-cost: what does serving agent traffic cost in egress? GB x per-GB pricing after free allowance and CDN offload, returning effective per-GB cost and offload_static / add_cdn / egress_healthy. Params: gb_per_month=, price_per_gb_usd= (required), free_allowance_gb=, cdn_offload_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-secrets-cost",
+      "description": "x402-agent-secrets-cost: what does secrets management cost an agent team? Seats x price plus manual rotation hours x rate, returning total monthly USD and automate_rotation / consolidate_seats / secrets_healthy. Params: secrets_count=, team_members= (required), seat_cost_usd=, rotation_hours=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

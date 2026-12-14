@@ -39141,6 +39141,356 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-ci-minutes-cost": {
+      "get": {
+        "summary": "Agent CI Minutes Cost",
+        "description": "x402-agent-ci-minutes-cost: what does agent CI cost per month and per build? Minutes x runner multiplier x per-minute rate with a cache-savings discount and platform fee, returning per-build USD and self_host_runners / trim_matrix / ci_healthy. Params: minutes_per_month=, per_minute_usd= (required), runner_multiplier=, platform_monthly_usd=, builds_per_month=, cache_savings_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "minutes_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "raw CI minutes per month, required",
+            "example": "30000"
+          },
+          {
+            "name": "per_minute_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per hosted runner minute, required",
+            "example": "0.008"
+          },
+          {
+            "name": "runner_multiplier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average runner size multiplier, default 1",
+            "example": "2"
+          },
+          {
+            "name": "platform_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "CI platform monthly fee, default 0",
+            "example": "0"
+          },
+          {
+            "name": "builds_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "pipeline runs per month, default 0",
+            "example": "400"
+          },
+          {
+            "name": "cache_savings_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent minutes saved by caching 0-100, default 0",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-scheduling-cost": {
+      "get": {
+        "summary": "Agent Scheduling Cost",
+        "description": "x402-agent-scheduling-cost: what does agent-assisted meeting booking cost? Human scheduling minutes x rate + platform fee, scored against meeting value after no-shows, returning scale_bookings / tune_flow / add_reminders with ROI multiple. Params: meetings_per_month=, value_per_meeting_usd= (required), platform_monthly_usd=, no_show_pct=, human_minutes=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "meetings_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "meetings booked per month, required",
+            "example": "60"
+          },
+          {
+            "name": "value_per_meeting_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "revenue value of one held meeting, required",
+            "example": "250"
+          },
+          {
+            "name": "platform_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "scheduling tool monthly fee, default 12",
+            "example": "12"
+          },
+          {
+            "name": "no_show_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "no-show percent 0-100, default 15",
+            "example": "15"
+          },
+          {
+            "name": "human_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human minutes per booking, default 10",
+            "example": "10"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "scheduler hourly rate, default 40",
+            "example": "40"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-copyqa-cost": {
+      "get": {
+        "summary": "Agent Copy QA Cost",
+        "description": "x402-agent-copyqa-cost: does a copy-QA tool beat human proofreading? Human QA minutes per 1k words x volume at your rate vs tool-reduced hours plus seat cost, returning net saving and roll_out_tool / pilot_first / keep_human. Params: words_per_month=, seats= (required), seat_cost_usd=, minutes_per_1k_words=, hourly_rate_usd=, qa_reduction_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "words_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "customer-facing words shipped per month, required",
+            "example": "80000"
+          },
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tool seats needed, required",
+            "example": "6"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 15",
+            "example": "15"
+          },
+          {
+            "name": "minutes_per_1k_words",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human QA minutes per 1000 words, default 5",
+            "example": "5"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "reviewer hourly rate, default 45",
+            "example": "45"
+          },
+          {
+            "name": "qa_reduction_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of QA hours the tool removes 0-100, default 60",
+            "example": "60"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-egress-cost": {
+      "get": {
+        "summary": "Agent Egress Cost",
+        "description": "x402-agent-egress-cost: what does serving agent traffic cost in egress? GB x per-GB pricing after free allowance and CDN offload, returning effective per-GB cost and offload_static / add_cdn / egress_healthy. Params: gb_per_month=, price_per_gb_usd= (required), free_allowance_gb=, cdn_offload_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "gb_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "egress GB per month, required",
+            "example": "20000"
+          },
+          {
+            "name": "price_per_gb_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "egress price per GB, required",
+            "example": "0.05"
+          },
+          {
+            "name": "free_allowance_gb",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "free egress allowance per month, default 100",
+            "example": "100"
+          },
+          {
+            "name": "cdn_offload_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent served from CDN 0-100, default 0",
+            "example": "0"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-secrets-cost": {
+      "get": {
+        "summary": "Agent Secrets Cost",
+        "description": "x402-agent-secrets-cost: what does secrets management cost an agent team? Seats x price plus manual rotation hours x rate, returning total monthly USD and automate_rotation / consolidate_seats / secrets_healthy. Params: secrets_count=, team_members= (required), seat_cost_usd=, rotation_hours=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "secrets_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "secrets under management, required",
+            "example": "250"
+          },
+          {
+            "name": "team_members",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "people or agents with vault access, required",
+            "example": "8"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 8",
+            "example": "8"
+          },
+          {
+            "name": "rotation_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "manual rotation hours per month, default 3",
+            "example": "3"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "engineer hourly rate, default 85",
+            "example": "85"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
