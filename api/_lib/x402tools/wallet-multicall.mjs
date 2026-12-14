@@ -14,11 +14,21 @@ const DEFAULT_TOKENS = [
   { symbol: "WETH", address: "0x4200000000000000000000000000000000000006", decimals: 18 },
   { symbol: "DAI", address: "0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb", decimals: 18 },
 ];
-async function rpc(method, params) {
-  const r = await fetch(RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
-  const d = await r.json();
-  if (d.error) throw new Error(d.error.message || "rpc_error");
-  return d.result;
+async function rpc(method, params, tries = 2) {
+  let lastErr;
+  for (let t = 0; t < tries; t++) {
+    try {
+      const r = await fetch(RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const d = await r.json();
+      if (d.error) throw new Error(d.error.message || "rpc_error");
+      if (d.result === undefined || d.result === null) throw new Error("rpc_bad_response");
+      return d.result;
+    } catch (e) {
+      lastErr = e;
+      if (t + 1 < tries) await new Promise((rr) => setTimeout(rr, 300 * (t + 1)));
+    }
+  }
+  throw lastErr;
 }
 
 export const walletMulticallTool = {
@@ -59,17 +69,17 @@ export const walletMulticallTool = {
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
     const _f = fetchImpl;
-    let ethWei, m3res;
+    let ethWei, m3res, decoded;
     try {
       const calldata = encodeFunctionData({ abi: AGG3, functionName: "aggregate3", args: [v.tokens.map((t) => ({ target: t.address, allowFailure: true, callData: encodeFunctionData({ abi: ERC20, functionName: "balanceOf", args: [v.address] }) }))] });
       [ethWei, m3res] = await Promise.all([
         rpc("eth_getBalance", [v.address, "latest"]),
         rpc("eth_call", [{ to: M3, data: calldata }, "latest"]),
       ]);
+      decoded = decodeFunctionResult({ abi: AGG3, functionName: "aggregate3", data: m3res });
     } catch (e) {
       return { ok: false, status: 502, error: "rpc_unreachable", note: "no payment was taken", detail: String(e).slice(0, 60) };
     }
-    const decoded = decodeFunctionResult({ abi: AGG3, functionName: "aggregate3", data: m3res });
     // decodeFunctionResult unwraps a single tuple[] output: decoded IS the results array
     // (if viem ever wraps it, decoded[0] would itself be an array)
     const ret = Array.isArray(decoded[0]) ? decoded[0] : decoded;
