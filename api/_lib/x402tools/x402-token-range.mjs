@@ -27,7 +27,7 @@ export const tokenRangeTool = {
   exampleQuery: { token: "coingecko:ethereum", days: "30" },
   outputSchema: {
     type: "object",
-    properties: { percentile: { type: "number" }, verdict: { type: "string" } },
+    properties: { percentile: { type: "number" }, verdict: { type: "string" }, "token": { "type": "string" }, "days": { "type": "number" }, "price": { "type": "number" }, "high": { "type": "number" }, "low": { "type": "number" }, "from_high_pct": { "type": "number" }, "from_low_pct": { "type": "number" } },
     required: ["percentile", "verdict"],
   },
   outputExample: {

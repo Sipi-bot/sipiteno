@@ -43,7 +43,7 @@ export const quoteTimeoutTool = {
   },
   required: ["max_timeout_seconds", "quoted_amount_usd", "signings_per_day"],
   exampleQuery: { max_timeout_seconds: "3196859", quoted_amount_usd: "0.05", signings_per_day: "20" },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, window_days: { type: "number" } } },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, window_days: { type: "number" }, "window_seconds": { "type": "number" }, "window_hours": { "type": "number" }, "verdict_limits": { "type": "object" }, "quoted_amount_usd": { "type": "number" }, "signings_per_day": { "type": "number" }, "committed_per_day_usd": { "type": "number" }, "committed_month_usd": { "type": "number" }, "market": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
   outputExample: { verdict: "open_authorization", window_days: 37 },
   validate(q) {
     const out = {};

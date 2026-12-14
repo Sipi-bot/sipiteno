@@ -137,7 +137,7 @@ export const discoveryFilesTool = {
     openapi_url: "https://mantosupply.com/openapi.json",
     contact_email: "api@mantosupply.com",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, files: { type: "array" } }, required: ["verdict", "files"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, files: { type: "array" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "files"] },
   outputExample: { verdict: "discovery_ready", files: [{ path: "agent.json", serve_at: "/agent.json" }, { path: ".well-known/agent-card.json", serve_at: "/.well-known/agent-card.json" }] },
   validate(q) {
     if (!q?.site_url || !URLRE.test(String(q.site_url).trim().replace(/\/+$/, ""))) return { ok: false, error: "site_url_invalid (https URL)" };

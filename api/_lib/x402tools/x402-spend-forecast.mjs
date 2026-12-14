@@ -33,7 +33,7 @@ export const spendForecastTool = {
   exampleQuery: { price_per_call: "0.003", calls_per_day: "200", budget: "30" },
   outputSchema: {
     type: "object",
-    properties: { daily: { type: "number" }, monthly: { type: "number" }, verdict: { type: "string" } },
+    properties: { daily: { type: "number" }, monthly: { type: "number" }, verdict: { type: "string" }, "price_per_call": { "type": "number" }, "calls_per_day": { "type": "number" }, "burst": { "type": "number" }, "budget": { "type": "number" }, "monthly_p90": { "type": "number" } },
     required: ["daily", "monthly", "verdict"],
   },
   outputExample: {

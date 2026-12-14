@@ -97,8 +97,7 @@ export const grantsSearchTool = {
       keyword: { type: "string" },
       total_found: { type: "number" },
       awards: { type: "array" },
-      source: { type: "string" },
-    },
+      source: { type: "string" }, "note": { "type": "string" }, "checked_at": { "type": "string" } },
     required: ["awards"],
   },
   outputExample: {

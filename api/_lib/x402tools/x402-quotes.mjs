@@ -18,7 +18,7 @@ export const quotesTool = {
   params: {},
   required: [],
   exampleQuery: {},
-  outputSchema: { type: "object", properties: { quote: { type: "string" } }, required: ["quote"] },
+  outputSchema: { type: "object", properties: { quote: { type: "string" }, "author": { "type": "string" }, "source": { "type": "string" }, "error": { "type": "string" } }, required: ["quote"] },
   outputExample: { quote: "Do or do not, there is no try.", author: "Yoda" },
   validate() { return { ok: true, value: {} }; },
   async run() {

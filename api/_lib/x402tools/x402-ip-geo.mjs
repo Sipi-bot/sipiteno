@@ -20,7 +20,7 @@ export const ipGeoTool = {
   },
   required: ["ip"],
   exampleQuery: { ip: "8.8.8.8" },
-  outputSchema: { type: "object", properties: { ip: { type: "string" } }, required: ["ip"] },
+  outputSchema: { type: "object", properties: { ip: { type: "string" }, "type": { "type": "string" }, "country": { "type": "string" }, "country_code": { "type": "string" }, "region": { "type": "string" }, "city": { "type": "string" }, "lat": { "type": "number" }, "lon": { "type": "number" }, "postal": { "type": "string" }, "timezone": { "type": "string" }, "utc_offset": { "type": "string" }, "currency": { "type": "string" }, "asn": { "type": "number" }, "org": { "type": "string" }, "isp": { "type": "string" } }, required: ["ip"] },
   outputExample: { ip: "8.8.8.8", country: "United States" },
   validate(q) {
     let ip = String(q?.ip ?? "").trim();

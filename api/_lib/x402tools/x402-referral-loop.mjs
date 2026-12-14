@@ -29,7 +29,7 @@ export const referralLoopTool = {
   },
   required: ["customers_count", "invites_per_customer_monthly", "accept_pct", "reward_usd", "margin_per_customer_usd"],
   exampleQuery: { customers_count: "100", invites_per_customer_monthly: "0.5", accept_pct: "20", reward_usd: "25", margin_per_customer_usd: "75" },
-  outputSchema: { type: "object", properties: { k_factor: { type: "number" } } },
+  outputSchema: { type: "object", properties: { k_factor: { type: "number" }, "new_customers_6mo": { "type": "number" }, "reward_cost_usd": { "type": "number" }, "margin_delivered_usd": { "type": "number" }, "net_usd": { "type": "number" }, "reward_to_margin_roi": { "type": "number" }, "max_reward_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { k_factor: 0.1 },
   validate(q) {
     for (const k of ["customers_count", "invites_per_customer_monthly", "accept_pct", "reward_usd", "margin_per_customer_usd"]) {

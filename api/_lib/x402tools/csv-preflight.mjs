@@ -204,8 +204,7 @@ export const csvPreflightTool = {
       header_detected: { type: "boolean" },
       issues: { type: "array", items: { type: "string" } },
       warnings: { type: "array", items: { type: "string" } },
-      column_profiles: { type: "array" },
-    },
+      column_profiles: { type: "array" }, "method": { "type": "string" }, "note": { "type": "string" }, "checked_at": { "type": "string" } },
     required: ["verdict", "quality_score", "rows", "columns", "issues", "column_profiles"],
   },
   validate(q) {

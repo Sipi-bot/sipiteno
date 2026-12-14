@@ -33,7 +33,7 @@ export const retryCostTool = {
   },
   required: ["calls_per_month", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M", "failure_rate_pct", "retries_per_failure"],
   exampleQuery: { calls_per_month: "200000", tokens_in: "4000", tokens_out: "500", price_in_per_M: "3", price_out_per_M: "15", failure_rate_pct: "8", retries_per_failure: "3" },
-  outputSchema: { type: "object", properties: { wasted_monthly_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { wasted_monthly_usd: { type: "number" }, "attempt_cost_usd": { "type": "number" }, "clean_monthly_usd": { "type": "number" }, "waste_share_pct": { "type": "number" }, "cost_per_successful_call_usd": { "type": "number" }, "one_retry_wasted_monthly_usd": { "type": "number" }, "savings_one_retry_monthly_usd": { "type": "number" }, "savings_one_retry_annual_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { wasted_monthly_usd: 936 },
   validate(q) {
     const out = {};

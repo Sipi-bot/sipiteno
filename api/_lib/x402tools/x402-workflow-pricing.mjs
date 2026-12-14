@@ -72,7 +72,7 @@ export const workflowPricingTool = {
     platform_fee_pct: "5",
     target_margin_pct: "60",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, price_floor_usd: { type: "number" }, monthly_net_usd: { type: "number" } }, required: ["verdict", "price_floor_usd", "monthly_net_usd"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, price_floor_usd: { type: "number" }, monthly_net_usd: { type: "number" }, "net_per_run_usd": { "type": "number" }, "saved_value_per_run_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "price_floor_usd", "monthly_net_usd"] },
   outputExample: { verdict: "price_it", price_floor_usd: 3.6, net_per_run_usd: 3.42, monthly_net_usd: 3078 },
   validate(q) {
     const steps_count = Number(q?.steps_count);

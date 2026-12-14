@@ -192,8 +192,7 @@ export const sanctionsScreenTool = {
     type: "object",
     properties: {
       query: { type: "object" }, verdict: { type: "string", enum: ["potential_match", "no_match"] }, top_score: { type: "number" },
-      hits: { type: "array", items: { type: "object" } }, lists: { type: "object" }, checked_at: { type: "string" },
-    },
+      hits: { type: "array", items: { type: "object" } }, lists: { type: "object" }, checked_at: { type: "string" }, "hits_total": { "type": "number" }, "note": { "type": "string" } },
     required: ["query", "verdict", "top_score", "hits", "lists", "checked_at"],
   },
   outputExample: {

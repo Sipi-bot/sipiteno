@@ -24,7 +24,7 @@ export const deadlineCheckTool = {
   },
   required: ["deadline", "remaining_s"],
   exampleQuery: { deadline: "2027-01-15T09:00:00Z", remaining_s: "36000", pace_s: "0.25" },
-  outputSchema: { type: "object", properties: { feasible: { type: "boolean" } } },
+  outputSchema: { type: "object", properties: { feasible: { type: "boolean" }, "verdict": { "type": "string" }, "deadline": { "type": "string" }, "seconds_left": { "type": "number" }, "time_left_human": { "type": "string" }, "work_remaining_s": { "type": "number" }, "pace_s": { "type": "number" }, "real_seconds_needed": { "type": "number" }, "real_needed_human": { "type": "string" }, "slack_s": { "type": "number" }, "slack_human": { "type": "string" }, "pace_needed_s": { "type": "number" }, "latest_safe_start": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
   outputExample: { feasible: false },
   validate(q) {
     const num = (v, d, lo, hi) => {

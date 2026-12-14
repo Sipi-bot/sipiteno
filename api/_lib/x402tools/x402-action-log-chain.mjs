@@ -66,7 +66,7 @@ export const actionLogChainTool = {
     agent_id: "butler-01",
     prev_chain_head: "a3f1b2c4d5e6f7089a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6071",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, chain_head: { type: "string" }, link_count: { type: "number" }, links: { type: "array" } }, required: ["verdict", "chain_head", "link_count"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, chain_head: { type: "string" }, link_count: { type: "number" }, links: { type: "array" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "chain_head", "link_count"] },
   outputExample: { verdict: "chain_continued", chain_head: "0".repeat(64), link_count: 4, links: [{ index: 0, action: "read_inbox", hash: "0".repeat(64) }, { index: 1, action: "draft_reply", hash: "0".repeat(64) }] },
   validate(q) {
     const actions_raw = q?.actions;

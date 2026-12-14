@@ -29,7 +29,7 @@ export const filenameCleanTool = {
   exampleQuery: { name: "report%3A%20final%20v2%3F.pdf" },
   outputSchema: {
     type: "object",
-    properties: { clean: { type: "string" }, changed: { type: "boolean" } },
+    properties: { clean: { type: "string" }, changed: { type: "boolean" }, "input": { "type": "string" }, "fixes": { "type": "array" }, "warnings": { "type": "array" } },
     required: ["clean", "changed"],
   },
   outputExample: { input: "report: final v2?.pdf", clean: "report-final-v2.pdf", changed: true, fixes: ["illegal_chars", "spaces_to_dashes"], warnings: [] },

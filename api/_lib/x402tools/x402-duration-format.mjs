@@ -27,7 +27,7 @@ export const durationTool = {
   exampleQuery: { value: "8130" },
   outputSchema: {
     type: "object",
-    properties: { human: { type: "string" }, iso: { type: "string" } },
+    properties: { human: { type: "string" }, iso: { type: "string" }, "spoken": { "type": "string" }, "components": { "type": "object" }, "total_seconds": { "type": "number" }, "warnings": { "type": "array" } },
     required: ["human", "iso"],
   },
   outputExample: { human: "2h 15m 30s", iso: "PT2H15M30S", spoken: "2 hours, 15 minutes, 30 seconds", components: { days: 0, hours: 2, minutes: 15, seconds: 30 }, total_seconds: 8130, warnings: [] },

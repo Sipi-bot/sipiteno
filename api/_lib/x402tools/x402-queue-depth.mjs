@@ -25,7 +25,7 @@ export const queueDepthTool = {
   },
   required: ["arrival_rate", "service_rate"],
   exampleQuery: { arrival_rate: "5", service_rate: "2", in_flight: "120", workers: "2" },
-  outputSchema: { type: "object", properties: { utilization: { type: "number" }, verdict: { type: "string" } } },
+  outputSchema: { type: "object", properties: { utilization: { type: "number" }, verdict: { type: "string" }, "arrival_rate_per_s": { "type": "number" }, "service_rate_per_s": { "type": "number" }, "workers": { "type": "number" }, "capacity_per_s": { "type": "number" }, "utilization_pct": { "type": "number" }, "expected_gap_s": { "type": "number" }, "backlog_growth_per_s": { "type": "number" }, "in_flight": { "type": "number" }, "drain_seconds": { "type": "number" }, "drain_human": { "type": "string" }, "workers_needed": { "type": "number" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
   outputExample: {"verdict":"overloaded"},
   validate(q) {
     const num = (v, d, lo, hi) => {

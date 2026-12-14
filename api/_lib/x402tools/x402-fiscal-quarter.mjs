@@ -28,7 +28,7 @@ export const fiscalQuarterTool = {
   },
   required: [],
   exampleQuery: { date: "2026-12-11", fy_start: "4" },
-  outputSchema: { type: "object", properties: { label: { type: "string" }, quarter: { type: "number" } }, required: ["label", "quarter"] },
+  outputSchema: { type: "object", properties: { label: { type: "string" }, quarter: { type: "number" }, "fiscal_year": { "type": "number" }, "start": { "type": "string" }, "end": { "type": "string" } }, required: ["label", "quarter"] },
   outputExample: { fiscal_year: 2027, quarter: 3, label: "FY2027-Q3", start: "2026-12-01", end: "2027-02-28" },
   validate(q) {
     const date = String(q?.date ?? "").trim();

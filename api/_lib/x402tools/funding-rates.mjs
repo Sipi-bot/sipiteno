@@ -165,7 +165,7 @@ export const fundingRatesTool = {
   exampleQuery: { symbol: "ETH" },
   outputSchema: {
     type: "object",
-    properties: { symbol: { type: "string" }, venues: { type: "array" }, cross_venue_spread_pct: { type: "number" } },
+    properties: { symbol: { type: "string" }, venues: { type: "array" }, cross_venue_spread_pct: { type: "number" }, "next_funding_iso": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["venues"],
   },
   outputExample: {

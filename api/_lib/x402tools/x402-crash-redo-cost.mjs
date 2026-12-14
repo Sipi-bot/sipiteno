@@ -31,7 +31,7 @@ export const crashRedoTool = {
   },
   required: ["crashed_sessions", "work_tokens", "crash_pct", "checkpoint_tokens", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { crashed_sessions: "3", work_tokens: "40000", crash_pct: "60", checkpoint_tokens: "400", price_in_per_M: "3", price_out_per_M: "15" },
-  outputSchema: { type: "object", properties: { redo_spend_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { redo_spend_usd: { type: "number" }, "checkpoint_cost_usd": { "type": "number" }, "savings_checkpoint_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "cost_per_crash_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { redo_spend_usd: 0.216 },
   validate(q) {
     const out = {};

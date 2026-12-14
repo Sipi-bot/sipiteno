@@ -49,7 +49,7 @@ export const webSearchTool = {
   exampleQuery: { q: "x402 protocol spec" },
   outputSchema: {
     type: "object",
-    properties: { q: { type: "string" }, total: { type: "number" }, results: { type: "array", items: { type: "object", properties: { title: { type: "string" }, url: { type: "string" }, snippet: { type: "string" } } } } },
+    properties: { q: { type: "string" }, total: { type: "number" }, results: { type: "array", items: { type: "object", properties: { title: { type: "string" }, url: { type: "string" }, snippet: { type: "string" } } } }, "searched_at": { "type": "string" }, "backend": { "type": "string" } },
     required: ["q", "results"],
   },
   outputExample: { q: "x402 protocol spec", total: 2, results: [{ title: "x402: HTTP payments for AI agents", url: "https://www.x402.org/", snippet: "The x402 standard lets agents pay for APIs over HTTP 402 with USDC." }], searched_at: "2026-12-08T20:00:00.000Z", backend: "brave" },

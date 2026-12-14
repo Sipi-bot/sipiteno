@@ -29,7 +29,7 @@ export const agentFleetBudgetTool = {
   },
   required: ["fleet_budget_usd", "days", "price_usd", "call_counts", "reserve_pct"],
   exampleQuery: { fleet_budget_usd: "300", days: "30", price_usd: "0.002", call_counts: "500,400,300,200,100", reserve_pct: "10" },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" } } },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, "agents": { "type": "number" }, "fleet_calls_per_day": { "type": "number" }, "fleet_daily_spend_usd": { "type": "number" }, "fleet_monthly_spend_usd": { "type": "number" }, "budget_usd": { "type": "number" }, "reserve_usd": { "type": "number" }, "spendable_usd": { "type": "number" }, "burn_ratio": { "type": "number" }, "dry_day": { "type": "number" }, "per_agent_daily_allowance_usd": { "type": "number" }, "heaviest_agent_index": { "type": "number" }, "cap_top_at_median_saving_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { verdict: "fleet_healthy" },
   validate(q) {
     const out = {};

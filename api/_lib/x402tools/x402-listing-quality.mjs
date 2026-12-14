@@ -29,7 +29,7 @@ export const listingQualityTool = {
   exampleQuery: { name: "My cool tool", description: "does stuff", price: "0.005", example: "none", tags: "none" },
   outputSchema: {
     type: "object",
-    properties: { score: { type: "number" }, issues: { type: "array", items: { type: "string" } } },
+    properties: { score: { type: "number" }, issues: { type: "array", items: { type: "string" } }, "verdict": { "type": "string" }, "checked": { "type": "array" } },
     required: ["score", "issues"],
   },
   outputExample: {

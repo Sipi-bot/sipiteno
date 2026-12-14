@@ -46,7 +46,7 @@ export const dateMathTool = {
   exampleQuery: { date: "2026-01-31", add: "+1m", meta: "true" },
   outputSchema: {
     type: "object",
-    properties: { result: { type: "string" }, days_between: { type: "number" } },
+    properties: { result: { type: "string" }, days_between: { type: "number" }, "input": { "type": "string" }, "clamped": { "type": "boolean" }, "add": { "type": "array" }, "meta": { "type": "object" } },
     required: [],
   },
   outputExample: {"input":"2026-01-31","add":["+1m"],"result":"2026-02-28","clamped":true},

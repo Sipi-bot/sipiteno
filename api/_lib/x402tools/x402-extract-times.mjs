@@ -25,7 +25,7 @@ export const extractTimesTool = {
   },
   required: [],
   exampleQuery: { text: "standup 14:05, sync 2:30pm, deploy 9 AM" },
-  outputSchema: { type: "object", properties: { times: { type: "array" }, count: { type: "number" } }, required: ["times", "count"] },
+  outputSchema: { type: "object", properties: { times: { type: "array" }, count: { type: "number" }, "span": { "type": "object" } }, required: ["times", "count"] },
   outputExample: { times: [{ hhmm: "14:05", raw: "14:05", first_at: 8 }], count: 3 },
   validate(q) {
     const text = String(q?.text ?? "");

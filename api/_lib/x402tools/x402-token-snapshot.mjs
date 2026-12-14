@@ -24,7 +24,7 @@ export const tokenSnapshotTool = {
   exampleQuery: { tokens: "coingecko:bitcoin,coingecko:ethereum,coingecko:solana" },
   outputSchema: {
     type: "object",
-    properties: { count: { type: "number" }, up: { type: "number" }, verdict: { type: "string" } },
+    properties: { count: { type: "number" }, up: { type: "number" }, verdict: { type: "string" }, "down": { "type": "number" }, "flat": { "type": "number" }, "tokens": { "type": "array" } },
     required: ["count", "up", "verdict"],
   },
   outputExample: {

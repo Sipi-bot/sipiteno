@@ -37,7 +37,7 @@ export const sellerCompareTool = {
   exampleQuery: { domain_a: "sipiteno.com", domain_b: "weather.cyberwarex.com" },
   outputSchema: {
     type: "object",
-    properties: { winner: { type: "string" }, reasons: { type: "array" }, verdict: { type: "string" } },
+    properties: { winner: { type: "string" }, reasons: { type: "array" }, verdict: { type: "string" }, "domain_a": { "type": "string" }, "domain_b": { "type": "string" }, "scores": { "type": "object" } },
     required: ["winner", "reasons", "verdict"],
   },
   outputExample: {

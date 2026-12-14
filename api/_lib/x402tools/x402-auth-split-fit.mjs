@@ -29,7 +29,7 @@ export const authSplitFitTool = {
   },
   required: ["price_per_call", "calls_per_month", "refund_rate_pct", "unrecoverable_fee_pct", "split_fee_per_call"],
   exampleQuery: { price_per_call: "0.05", calls_per_month: "10000", refund_rate_pct: "5", unrecoverable_fee_pct: "3", split_fee_per_call: "0.001" },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" } } },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, "monthly_volume_usd": { "type": "number" }, "refunded_calls_per_month": { "type": "number" }, "direct_refund_loss_usd": { "type": "number" }, "split_overhead_usd": { "type": "number" }, "delta_usd": { "type": "number" }, "breakeven_refund_rate_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { verdict: "split_wins" },
   validate(q) {
     const out = {};

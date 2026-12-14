@@ -63,7 +63,7 @@ export const ensLookupTool = {
   exampleQuery: { name: "vitalik.eth" },
   outputSchema: {
     type: "object",
-    properties: { result: { type: "object" } },
+    properties: { result: { type: "object" }, "query": { "type": "string" }, "kind": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["result"],
   },
   outputExample: {

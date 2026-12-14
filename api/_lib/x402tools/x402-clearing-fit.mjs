@@ -39,7 +39,7 @@ export const clearingFitTool = {
   exampleQuery: { avg_price_usd: "0.004", calls_per_day: "800" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, avg_price_usd: { type: "number" } },
+    properties: { verdict: { type: "string" }, avg_price_usd: { type: "number" }, "calls_per_day": { "type": "number" }, "settle_latency_s": { "type": "number" }, "monthly_volume_usd": { "type": "number" }, "worst_case_serial_settle_minutes_per_day": { "type": "number" }, "latency_share_of_call_second": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "counterparty_note": { "type": "string" }, "money_note": { "type": "string" }, "news_context": { "type": "object" } },
   },
   outputExample: { verdict: "clearing_wins", avg_price_usd: 0.004 },
   validate(q) {

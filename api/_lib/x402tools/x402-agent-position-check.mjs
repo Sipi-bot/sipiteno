@@ -28,7 +28,7 @@ export const agentPositionCheckTool = {
   },
   required: ["wallet_balance_usdc", "price_per_call", "planned_calls", "pending_commitments_usd", "daily_topup_usd", "days"],
   exampleQuery: { wallet_balance_usdc: "10", price_per_call: "0.002", planned_calls: "500", pending_commitments_usd: "2", daily_topup_usd: "0", days: "30" },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" } } },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, "available_usd": { "type": "number" }, "plan_cost_usd": { "type": "number" }, "topup_window_usd": { "type": "number" }, "net_position_usd": { "type": "number" }, "max_affordable_calls": { "type": "number" }, "shortfall_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { verdict: "pay" },
   validate(q) {
     const out = {};

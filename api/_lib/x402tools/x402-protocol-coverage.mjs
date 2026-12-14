@@ -139,7 +139,7 @@ export const protocolCoverageTool = {
   exampleQuery: { url: "https://sipiteno.com/api/x402/x402-seller-safety?q=test" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, dialects: { type: "array" } },
+    properties: { verdict: { type: "string" }, dialects: { type: "array" }, "challenges": { "type": "array" }, "wellknown": { "type": "object" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "multi_protocol", dialects: ["x402_v2", "mpp"] },
   validate(q) {

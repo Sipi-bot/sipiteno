@@ -44,7 +44,7 @@ export const timestampConvertTool = {
   },
   required: [],
   exampleQuery: { ts: "1765410600" },
-  outputSchema: { type: "object", properties: { iso: { type: "string" }, human: { type: "string" }, weekday: { type: "string" } }, required: ["iso", "human"] },
+  outputSchema: { type: "object", properties: { iso: { type: "string" }, human: { type: "string" }, weekday: { type: "string" }, "ms_detected": { "type": "boolean" } }, required: ["iso", "human"] },
   outputExample: { iso: "2026-12-11T07:30:00.000Z", human: "Thu, 11 Dec 2026, 09:30:00 GMT+2", weekday: "Thursday" },
   validate(q) {
     const tz = String(q?.tz || "UTC");

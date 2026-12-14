@@ -29,7 +29,7 @@ export const paymentQrTool = {
   exampleQuery: { address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", amount: "0.5" },
   outputSchema: {
     type: "object",
-    properties: { uri: { type: "string" }, svg: { type: "string" } },
+    properties: { uri: { type: "string" }, svg: { type: "string" }, "png": { "type": "string" }, "pay_to": { "type": "string" }, "amount": { "type": "string" }, "token": { "type": "string" }, "chain": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["uri", "svg", "png"],
   },
   outputExample: {

@@ -46,7 +46,7 @@ export const sellerDashboardTool = {
   exampleQuery: { domain: "sipiteno.com" },
   outputSchema: {
     type: "object",
-    properties: { tools: { type: "number" }, revenue_24h: { type: "number" }, verdict: { type: "string" } },
+    properties: { tools: { type: "number" }, revenue_24h: { type: "number" }, verdict: { type: "string" }, "domain": { "type": "string" }, "payto": { "type": "string" }, "price_range": { "type": "array" }, "revenue_payments": { "type": "number" }, "top_payers": { "type": "array" }, "median_price": { "type": "number" }, "catalog_median": { "type": "number" }, "catalog_percentile": { "type": "number" } },
     required: ["tools", "revenue_24h", "verdict"],
   },
   outputExample: {

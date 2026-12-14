@@ -20,7 +20,7 @@ export const uuidGenTool = {
   params: { count: { description: "UUIDs to mint, 1-50", example: "5" } },
   required: [],
   exampleQuery: { count: "3" },
-  outputSchema: { type: "object", properties: { uuids: { type: "array" } }, required: ["uuids"] },
+  outputSchema: { type: "object", properties: { uuids: { type: "array" }, "count": { "type": "number" } }, required: ["uuids"] },
   outputExample: { count: 3, uuids: ["f47ac10b-58cc-4372-a567-0e02b2c3d479"] },
   validate(q) {
     let count = 1;

@@ -37,7 +37,7 @@ export const spendScanTool = {
   exampleQuery: { wallet: "0xF0c793636277356DC2c12F215e770E415957edbf", hours: "24" },
   outputSchema: {
     type: "object",
-    properties: { total_usdc: { type: "number" }, payments: { type: "number" }, top_recipients: { type: "array" } },
+    properties: { total_usdc: { type: "number" }, payments: { type: "number" }, top_recipients: { type: "array" }, "wallet": { "type": "string" }, "hours": { "type": "number" }, "verdict": { "type": "string" } },
     required: ["total_usdc", "payments", "top_recipients"],
   },
   outputExample: {

@@ -106,7 +106,7 @@ export const jurisdictionCheckTool = {
   exampleQuery: { seller_country: "UA", buyer_country: "US" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, seller_notes: { type: "object" }, buyer_notes: { type: "object" } },
+    properties: { verdict: { type: "string" }, seller_notes: { type: "object" }, buyer_notes: { type: "object" }, "mode": { "type": "string" }, "ok": { "type": "boolean" }, "seller_country": { "type": "string" }, "buyer_country": { "type": "string" }, "restricted_list": { "type": "array" }, "disclaimer": { "type": "string" }, "version": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { verdict: "standard_review", seller_notes: { sanctions: "..." }, buyer_notes: { sanctions: "..." } },
   validate(q) {

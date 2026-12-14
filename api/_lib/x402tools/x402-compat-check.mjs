@@ -26,7 +26,7 @@ export const compatCheckTool = {
   exampleQuery: { endpoint: "https://sipiteno.com/api/x402/x402-catalog-stats" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, fixes: { type: "array" } },
+    properties: { verdict: { type: "string" }, fixes: { type: "array" }, "endpoint": { "type": "string" }, "challenge_ok": { "type": "boolean" }, "fields": { "type": "object" } },
     required: ["verdict", "fixes"],
   },
   outputExample: {

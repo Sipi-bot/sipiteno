@@ -32,7 +32,7 @@ export const coldStartTool = {
   },
   required: ["runs_per_day", "run_cost_usd", "init_cost_usd", "warm_idle_usd_per_hour", "days_per_month"],
   exampleQuery: { runs_per_day: "50", run_cost_usd: "0.02", init_cost_usd: "0.03", warm_idle_usd_per_hour: "0.015", days_per_month: "30" },
-  outputSchema: { type: "object", properties: { cold_month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { cold_month_usd: { type: "number" }, "runs_month": { "type": "number" }, "warm_month_usd": { "type": "number" }, "savings_warm_usd": { "type": "number" }, "init_share_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { cold_month_usd: 75 },
   validate(q) {
     const out = {};

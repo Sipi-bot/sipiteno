@@ -37,7 +37,7 @@ export const promptCacheTool = {
   },
   required: ["calls_per_month", "avg_tokens_in", "avg_tokens_out", "price_in_per_M", "price_out_per_M", "cache_read_pct", "cache_hit_share_pct"],
   exampleQuery: { calls_per_month: "100000", avg_tokens_in: "12000", avg_tokens_out: "800", price_in_per_M: "3", price_out_per_M: "15", cache_read_pct: "10", cache_hit_share_pct: "70", cache_write_markup_pct: "25" },
-  outputSchema: { type: "object", properties: { savings_pct: { type: "number" } } },
+  outputSchema: { type: "object", properties: { savings_pct: { type: "number" }, "cost_no_cache_monthly_usd": { "type": "number" }, "cost_cached_monthly_usd": { "type": "number" }, "savings_monthly_usd": { "type": "number" }, "savings_annual_usd": { "type": "number" }, "cacheable_tokens_per_call": { "type": "number" }, "cache_read_pct": { "type": "number" }, "cache_hit_share_pct": { "type": "number" }, "min_hit_share_to_halve_input_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { savings_pct: 20.3 },
   validate(q) {
     const out = {};

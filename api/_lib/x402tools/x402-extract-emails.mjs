@@ -25,7 +25,7 @@ export const extractEmailsTool = {
   },
   required: [],
   exampleQuery: { text: "Contact sales@sipiteno.com or Sales@Sipiteno.com, ops@acme.io." },
-  outputSchema: { type: "object", properties: { emails: { type: "array" }, unique: { type: "number" } }, required: ["emails", "unique"] },
+  outputSchema: { type: "object", properties: { emails: { type: "array" }, unique: { type: "number" }, "total": { "type": "number" } }, required: ["emails", "unique"] },
   outputExample: { emails: ["sales@sipiteno.com", "ops@acme.io"], total: 3, unique: 2 },
   validate(q) {
     const text = String(q?.text ?? "");

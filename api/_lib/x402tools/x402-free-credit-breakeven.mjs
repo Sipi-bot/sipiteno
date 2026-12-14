@@ -28,7 +28,7 @@ export const freeCreditBreakevenTool = {
   },
   required: ["free_credits_per_user", "price_per_call_usd", "paid_calls_per_user", "conversion_pct"],
   exampleQuery: { free_credits_per_user: "10", price_per_call_usd: "0.01", paid_calls_per_user: "100", conversion_pct: "8" },
-  outputSchema: { type: "object", properties: { breakeven_conversion_pct: { type: "number" } } },
+  outputSchema: { type: "object", properties: { breakeven_conversion_pct: { type: "number" }, "cost_per_signup_usd": { "type": "number" }, "revenue_per_paying_user_usd": { "type": "number" }, "actual_conversion_pct": { "type": "number" }, "funnel_status": { "type": "string" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { breakeven_conversion_pct: 10 },
   validate(q) {
     for (const k of ["free_credits_per_user", "price_per_call_usd", "paid_calls_per_user", "conversion_pct"]) {

@@ -106,7 +106,7 @@ export const sellerIdentityTool = {
   exampleQuery: { mode: "make", operator_name: "Sipiteno Ltd", endpoint: "https://seller.example/api/paid", contact: "support@seller.example", jurisdiction: "CY", since: "2024-03-01" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, si: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, si: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", si: { version: "si.v1" } },
   validate(q) {

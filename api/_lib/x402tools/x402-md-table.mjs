@@ -31,7 +31,7 @@ export const mdTableTool = {
   exampleQuery: { csv: "name,qty%0Awidget,2%0Agadget,7" },
   outputSchema: {
     type: "object",
-    properties: { table: { type: "string" }, rows: { type: "number" } },
+    properties: { table: { type: "string" }, rows: { type: "number" }, "delimiter": { "type": "string" }, "warnings": { "type": "array" } },
     required: ["table", "rows"],
   },
   outputExample: {

@@ -32,7 +32,7 @@ export const htmlTextTool = {
   params: { html: { description: "HTML string (URL-encoded)" } },
   required: ["html"],
   exampleQuery: { html: '<h1>Hi</h1><p>Hello <b>world</b>.</p>' },
-  outputSchema: { type: "object", properties: { text: { type: "string" }, words: { type: "number" } }, required: ["text", "words"] },
+  outputSchema: { type: "object", properties: { text: { type: "string" }, words: { type: "number" }, "title": { "type": "string" }, "chars": { "type": "number" } }, required: ["text", "words"] },
   outputExample: { title: "Hi", text: "Hi\nHello world.", words: 3 },
   validate(q) {
     const html = String(q?.html ?? "");

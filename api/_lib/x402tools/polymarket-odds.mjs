@@ -35,7 +35,7 @@ export const polymarketOddsTool = {
   exampleQuery: { q: "bitcoin" },
   outputSchema: {
     type: "object",
-    properties: { query: { type: "string" }, markets: { type: "array" } },
+    properties: { query: { type: "string" }, markets: { type: "array" }, "count": { "type": "number" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["markets"],
   },
   outputExample: {

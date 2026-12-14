@@ -40,7 +40,7 @@ export const priceBenchTool = {
   exampleQuery: { price: "0.01", description: "crypto price data" },
   outputSchema: {
     type: "object",
-    properties: { percentile: { type: "number" }, category_median: { type: "number" }, verdict: { type: "string" } },
+    properties: { percentile: { type: "number" }, category_median: { type: "number" }, verdict: { type: "string" }, "price": { "type": "number" }, "category": { "type": "string" }, "listings_analyzed": { "type": "number" }, "category_p25": { "type": "number" }, "category_p75": { "type": "number" }, "cheaper_count": { "type": "number" }, "source": { "type": "string" } },
     required: ["percentile", "category_median", "verdict"],
   },
   outputExample: {

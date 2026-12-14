@@ -42,7 +42,7 @@ export const priceForgeTool = {
   exampleQuery: { cost: "0.001", margin: "0.7", category: "crypto data" },
   outputSchema: {
     type: "object",
-    properties: { suggested_price: { type: "number" }, market_median: { type: "number" }, verdict: { type: "string" } },
+    properties: { suggested_price: { type: "number" }, market_median: { type: "number" }, verdict: { type: "string" }, "cost": { "type": "number" }, "margin": { "type": "number" }, "break_even_calls": { "type": "number" }, "category": { "type": "string" }, "market_percentile": { "type": "number" }, "source": { "type": "string" } },
     required: ["suggested_price", "market_median", "verdict"],
   },
   outputExample: {

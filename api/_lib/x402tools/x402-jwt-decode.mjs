@@ -26,7 +26,7 @@ export const jwtDecodeTool = {
   exampleQuery: { jwt: "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1LTEiLCJleHAiOjk5OTk5OTk5OTl9.x" },
   outputSchema: {
     type: "object",
-    properties: { header: { type: "object" }, payload: { type: "object" } },
+    properties: { header: { type: "object" }, payload: { type: "object" }, "times": { "type": "object" }, "flags": { "type": "object" }, "signature_verified": { "type": "boolean" }, "warnings": { "type": "array" } },
     required: ["header", "payload"],
   },
   outputExample: {

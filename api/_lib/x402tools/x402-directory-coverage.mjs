@@ -92,7 +92,7 @@ export const directoryCoverageTool = {
   exampleQuery: { url: "https://sipiteno.com" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, directories: { type: "array" } },
+    properties: { verdict: { type: "string" }, directories: { type: "array" }, "host": { "type": "string" }, "found_count": { "type": "number" }, "checked": { "type": "number" }, "unreachable_count": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "partial_coverage", found_count: 2 },
   validate(q) {

@@ -63,7 +63,7 @@ export const buyAdvisorTool = {
   exampleQuery: { q: "weather" },
   outputSchema: {
     type: "object",
-    properties: { matched: { type: "number" }, pick: { type: "object" }, verdict: { type: "string" } },
+    properties: { matched: { type: "number" }, pick: { type: "object" }, verdict: { type: "string" }, "q": { "type": "string" }, "runner_ups": { "type": "array" } },
     required: ["matched", "pick", "verdict"],
   },
   outputExample: {

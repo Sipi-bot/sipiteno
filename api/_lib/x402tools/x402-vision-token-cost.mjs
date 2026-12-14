@@ -42,7 +42,7 @@ export const visionTokenCostTool = {
   },
   required: ["images_per_day", "image_width", "image_height", "detail", "input_usd_per_mtok", "days_per_month"],
   exampleQuery: { images_per_day: "500", image_width: "1024", image_height: "1024", detail: "high", input_usd_per_mtok: "2.5", days_per_month: "30" },
-  outputSchema: { type: "object", properties: { month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { month_usd: { type: "number" }, "images_month": { "type": "number" }, "scaled_dimensions": { "type": "string" }, "tiles_per_image": { "type": "number" }, "tokens_per_image": { "type": "number" }, "month_tokens": { "type": "number" }, "low_detail_month_usd": { "type": "number" }, "high_detail_month_usd": { "type": "number" }, "downscale": { "type": "object" }, "per_image_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { month_usd: 28.6875 },
   validate(q) {
     const out = {};

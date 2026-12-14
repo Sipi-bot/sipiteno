@@ -72,7 +72,7 @@ export const paytoStabilityTool = {
   exampleQuery: { url: "https://sipiteno.com" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, signals: { type: "array" } },
+    properties: { verdict: { type: "string" }, signals: { type: "array" }, "slug": { "type": "string" }, "name": { "type": "string" }, "base_url": { "type": "string" }, "verified": { "type": "boolean" }, "payment_ready": { "type": "boolean" }, "uptime_24h": { "type": "number" }, "uptime_30d": { "type": "number" }, "compliance_grade": { "type": "string" }, "risk_level": { "type": "string" }, "price_stability": { "type": "number" }, "distinct_price_count": { "type": "number" }, "payto_changes_90d": { "type": "number" }, "payto_events": { "type": "array" }, "traction_30d": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "stable", signals: [] },
   validate(q) {

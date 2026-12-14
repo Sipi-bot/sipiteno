@@ -31,7 +31,7 @@ export const modelEscalationTool = {
   },
   required: ["calls_per_month", "tokens_per_call", "flagship_price_per_M", "cheap_price_per_M", "cheap_pct"],
   exampleQuery: { calls_per_month: "5000", tokens_per_call: "4000", flagship_price_per_M: "15", cheap_price_per_M: "0.6", cheap_pct: "70" },
-  outputSchema: { type: "object", properties: { flagship_month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { flagship_month_usd: { type: "number" }, "routed_month_usd": { "type": "number" }, "savings_routing_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "flagship_per_call_usd": { "type": "number" }, "cheap_per_call_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { flagship_month_usd: 300 },
   validate(q) {
     const out = {};

@@ -37,7 +37,7 @@ export const modelMixTool = {
   },
   required: ["tasks_per_month", "share_easy_pct", "premium_in_per_M", "premium_out_per_M", "cheap_in_per_M", "cheap_out_per_M", "avg_tokens_in", "avg_tokens_out"],
   exampleQuery: { tasks_per_month: "500000", share_easy_pct: "70", premium_in_per_M: "3", premium_out_per_M: "15", cheap_in_per_M: "0.25", cheap_out_per_M: "1", avg_tokens_in: "4000", avg_tokens_out: "500", quality_risk_pct: "5" },
-  outputSchema: { type: "object", properties: { savings_pct: { type: "number" } } },
+  outputSchema: { type: "object", properties: { savings_pct: { type: "number" }, "routeable_pct": { "type": "number" }, "cost_all_premium_monthly_usd": { "type": "number" }, "cost_routed_monthly_usd": { "type": "number" }, "savings_monthly_usd": { "type": "number" }, "savings_annual_usd": { "type": "number" }, "premium_tasks_kept": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { savings_pct: 61 },
   validate(q) {
     const out = {};

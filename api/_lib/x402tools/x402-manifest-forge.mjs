@@ -28,7 +28,7 @@ export const manifestForgeTool = {
   exampleQuery: { name: "My Weather Tool", endpoint: "https://mysite.com/api/weather", price: "0.002", description: "Instant weather by city for AI agents. Charged per call." },
   outputSchema: {
     type: "object",
-    properties: { manifest: { type: "object" }, warnings: { type: "array" } },
+    properties: { manifest: { type: "object" }, warnings: { type: "array" }, "bazaar_hints": { "type": "object" } },
     required: ["manifest", "warnings"],
   },
   outputExample: {

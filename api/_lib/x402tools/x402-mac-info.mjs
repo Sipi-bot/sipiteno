@@ -59,7 +59,7 @@ export const macInfoTool = {
   exampleQuery: { mac: "b8-27-eb-12-34-56" },
   outputSchema: {
     type: "object",
-    properties: { normalized: { type: "object" }, valid: { type: "boolean" } },
+    properties: { normalized: { type: "object" }, valid: { type: "boolean" }, "input": { "type": "string" }, "vendor": { "type": "string" }, "flags": { "type": "object" }, "warnings": { "type": "array" } },
     required: ["normalized", "valid"],
   },
   outputExample: {

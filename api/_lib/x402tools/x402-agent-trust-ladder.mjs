@@ -66,7 +66,7 @@ export const agentTrustLadderTool = {
   },
   required: ["agent_id", "chain"],
   exampleQuery: { agent_id: "19353", chain: "base" },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" } } },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, "agent_name": { "type": "string" }, "status_label": { "type": "string" }, "reachable": { "type": "boolean" }, "x402_supported": { "type": "boolean" }, "payments_received": { "type": "boolean" }, "mcp_tool_count": { "type": "number" }, "openapi_method_count": { "type": "number" }, "last_indexed_at": { "type": "string" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "agent_id": { "type": "number" }, "chain": { "type": "string" } } },
   outputExample: { verdict: "monetized" },
   validate(q) {
     const id = Number(q?.agent_id);

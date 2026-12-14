@@ -138,7 +138,7 @@ export const a2aAgentCardAuditTool = {
   exampleQuery: {"mode": "card", "card": "{\"name\":\"Example Agent\",\"description\":\"An example agent that echoes messages.\",\"supportedInterfaces\":[{\"url\":\"https://example.com/a2a/v1\",\"protocolBinding\":\"JSONRPC\",\"protocolVersion\":\"1.0\"}],\"version\":\"1.0.0\",\"capabilities\":{\"streaming\":false,\"pushNotifications\":false,\"extensions\":[]},\"defaultInputModes\":[\"text/plain\"],\"defaultOutputModes\":[\"text/plain\"],\"skills\":[{\"id\":\"echo\",\"name\":\"Echo\",\"description\":\"Echoes the input.\",\"tags\":[\"echo\"]}]}"},
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" }, "flags": { "type": "object" }, "missing": { "type": "array" }, "notes": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "card", verdict: "conforms", score: { passed: 10, total: 10, ratio: 1 } },
   validate(q) {

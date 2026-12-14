@@ -24,7 +24,7 @@ export const srtShiftTool = {
   },
   required: ["srt", "offset"],
   exampleQuery: { srt: "1\n00:00:01,000 --> 00:00:03,000\nHi", offset: "1.5" },
-  outputSchema: { type: "object", properties: { srt: { type: "string" } }, required: ["srt"] },
+  outputSchema: { type: "object", properties: { srt: { type: "string" }, "shifted_ms": { "type": "number" } }, required: ["srt"] },
   outputExample: { srt: "1\n00:00:02,500 --> 00:00:04,500\nHi" },
   validate(q) {
     const srt = String(q?.srt ?? "");

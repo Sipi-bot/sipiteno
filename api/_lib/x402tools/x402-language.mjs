@@ -46,7 +46,7 @@ export const languageTool = {
   params: { text: { description: "text to classify (URL-encoded)" } },
   required: ["text"],
   exampleQuery: { text: "Gdzie jest najblizsza apteka" },
-  outputSchema: { type: "object", properties: { code: { type: "string" }, name: { type: "string" }, confidence: { type: "number" } }, required: ["code", "name", "confidence"] },
+  outputSchema: { type: "object", properties: { code: { type: "string" }, name: { type: "string" }, confidence: { type: "number" }, "score": { "type": "number" }, "chars": { "type": "number" }, "candidates": { "type": "array" } }, required: ["code", "name", "confidence"] },
   outputExample: { code: "pol", name: "Polish", confidence: 0.99 },
   validate(q) {
     const text = String(q?.text ?? "").trim();

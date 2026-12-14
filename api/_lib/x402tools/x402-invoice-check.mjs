@@ -60,7 +60,7 @@ export const invoiceCheckTool = {
   params: { text: { description: "raw invoice or receipt text" }, tolerance: { description: "max allowed mismatch, default 0.02" } },
   required: ["text"],
   exampleQuery: { text: "Subtotal: 100.00\nVAT (20%): 20.00\nTotal: 120.00" },
-  outputSchema: { type: "object", properties: { math_ok: { type: "boolean" } }, required: ["math_ok"] },
+  outputSchema: { type: "object", properties: { math_ok: { type: "boolean" }, "subtotal": { "type": "number" }, "tax": { "type": "number" }, "total": { "type": "number" }, "computed_total": { "type": "number" }, "discrepancy": { "type": "string" }, "tolerance": { "type": "number" }, "found": { "type": "object" }, "note": { "type": "string" }, "char_count": { "type": "number" } }, required: ["math_ok"] },
   outputExample: { math_ok: true, subtotal: 100, tax: 20, total: 120 },
   validate(q) {
     const text = String(q?.text ?? "");

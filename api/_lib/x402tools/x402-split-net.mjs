@@ -117,7 +117,7 @@ export const splitNetTool = {
     protocol_fee_bps: "250",
     gas_fee_usdc: "0.004",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, distributable_usdc: { type: "number" }, payee_lines: { type: "array" } }, required: ["verdict", "payee_lines"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, distributable_usdc: { type: "number" }, payee_lines: { type: "array" }, "ok": { "type": "boolean" }, "gross_usdc": { "type": "number" }, "fees_total_usdc": { "type": "number" }, "share_total_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "payee_lines"] },
   outputExample: { verdict: "split_ok", distributable_usdc: 0.9209, payee_lines: [{ name: "alice", share_pct: 35, net_usdc: 0.322315 }] },
   validate(q) {
     if (q?.price_usdc === undefined || q.price_usdc === "") return { ok: false, error: "price_usdc_required" };

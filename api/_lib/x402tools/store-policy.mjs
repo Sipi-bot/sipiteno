@@ -163,7 +163,7 @@ export function label(score, total) {
 }
 
 export const storePolicyTool = {
-  slug: "store-policy-card",
+  slug: "store-policy",
   path: "/api/x402/store-policy",
   priceAtomic: 20000,
   priceLabel: "0.02",
@@ -181,8 +181,7 @@ export const storePolicyTool = {
       checked_at: { type: "string" },
       answers: { type: "array", items: { type: "object", properties: { key: { type: "string" }, question: { type: "string" }, answer: { type: "string" }, verdict: { type: "string", enum: ["present", "generic", "missing", "error"] }, source_url: { type: ["string", "null"] } }, required: ["key", "answer", "verdict"] } },
       score: { type: "integer", minimum: 0, maximum: 6 },
-      verdict_label: { type: "string" },
-    },
+      verdict_label: { type: "string" }, "max_score": { "type": "number" }, "source": { "type": "string" } },
     required: ["domain", "answers", "score", "verdict_label"],
   },
   outputExample: null, // set below from a real run

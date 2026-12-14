@@ -31,7 +31,7 @@ export const valueLadderTool = {
   },
   required: ["leads", "tripwire_conv_pct", "tripwire_price_usd", "core_conv_pct", "core_price_usd", "continuity_conv_pct", "continuity_price_usd"],
   exampleQuery: { leads: "1000", tripwire_conv_pct: "20", tripwire_price_usd: "7", core_conv_pct: "10", core_price_usd: "97", continuity_conv_pct: "25", continuity_price_usd: "29" },
-  outputSchema: { type: "object", properties: { revenue_per_lead_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { revenue_per_lead_usd: { type: "number" }, "rungs": { "type": "array" }, "total_revenue_usd": { "type": "number" }, "leakiest_rung": { "type": "string" }, "leakiest_conv_pct": { "type": "number" }, "one_point_lift_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { revenue_per_lead_usd: 3.8 },
   validate(q) {
     for (const k of ["leads", "tripwire_conv_pct", "tripwire_price_usd", "core_conv_pct", "core_price_usd", "continuity_conv_pct", "continuity_price_usd"]) {

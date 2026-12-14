@@ -40,7 +40,7 @@ export const settleVerifyTool = {
   exampleQuery: { tx: "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a", payto: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.003" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, amount: { type: "number" }, to: { type: "string" } },
+    properties: { verdict: { type: "string" }, amount: { type: "number" }, to: { type: "string" }, "tx": { "type": "string" }, "expected_payto": { "type": "string" }, "expected_min": { "type": "number" }, "from": { "type": "string" }, "block_time": { "type": "string" } },
     required: ["verdict", "amount", "to"],
   },
   outputExample: {

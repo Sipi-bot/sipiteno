@@ -94,7 +94,7 @@ export const firstTxFlagTool = {
   exampleQuery: { input: '{"registry_joined_at":"2026-01-15T00:00:00Z","payments_made":24,"distinct_sellers":6,"wallet_age_days":210,"now":"2026-12-13T00:00:00Z"}' },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, score: { type: "number" }, signals: { type: "object" } },
+    properties: { verdict: { type: "string" }, score: { type: "number" }, signals: { type: "object" }, "max_score": { "type": "number" }, "reasons": { "type": "array" }, "flags": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { verdict: "established", score: 8, flags: ["NO_REGISTRY_IDENTITY"] },
   validate(q) {

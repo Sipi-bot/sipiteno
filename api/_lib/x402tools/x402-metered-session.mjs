@@ -92,7 +92,7 @@ export const meteredSessionTool = {
   exampleQuery: { mode: "make", service: "https://sipiteno.com/api/x402/x402-manifest-diff", unit_name: "request", unit_price_usdc: 0.002, meter_granularity: "per_request", settle_threshold_usdc: 100, max_session_usdc: 10, expiry_hours: 24, close_terms: "settle_on_close", contact: "sales@sipiteno.com" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, ms: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, ms: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", ms: { version: "ms.v1" } },
   validate(q) {

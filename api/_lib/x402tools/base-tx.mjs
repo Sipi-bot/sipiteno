@@ -29,7 +29,7 @@ export const baseTxTool = {
   exampleQuery: { tx: "0xdc1ccfff15cee77cb33498d2cb04647029e3c50462d6d5cd592de866d0ebb730" },
   outputSchema: {
     type: "object",
-    properties: { status: { type: "string" } },
+    properties: { status: { type: "string" }, "block": { "type": "number" }, "timestamp": { "type": "number" }, "gas_used": { "type": "number" }, "gas_cost_eth": { "type": "number" }, "from": { "type": "string" }, "to": { "type": "string" }, "value_eth": { "type": "number" }, "logs": { "type": "number" }, "usdc_like_transfers": { "type": "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["status"],
   },
   outputExample: {

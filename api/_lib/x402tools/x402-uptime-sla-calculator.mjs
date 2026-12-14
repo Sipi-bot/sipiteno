@@ -31,7 +31,7 @@ export const uptimeSlaCalculatorTool = {
   },
   required: ["sla_pct"],
   exampleQuery: { sla_pct: "99.9", monthly_revenue: "5000", actual_downtime_min: "90" },
-  outputSchema: { type: "object", properties: { allowed_downtime_min: { type: "number" } } },
+  outputSchema: { type: "object", properties: { allowed_downtime_min: { type: "number" }, "sla_pct": { "type": "number" }, "actual_downtime_min": { "type": "number" }, "actual_uptime_pct": { "type": "number" }, "breached": { "type": "boolean" }, "credit_owed_pct": { "type": "number" }, "credit_owed_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { allowed_downtime_min: 43.2 },
   validate(q) {
     if (q?.sla_pct === undefined) return { ok: false, error: "sla_pct_required" };

@@ -142,7 +142,7 @@ export const bazaarMetadataTool = {
   exampleQuery: { url: "https://sipiteno.com/api/x402/x402-seller-safety" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, score: { type: "number" }, fixes: { type: "array" } },
+    properties: { verdict: { type: "string" }, score: { type: "number" }, fixes: { type: "array" }, "signals": { "type": "object" }, "passed": { "type": "number" }, "total": { "type": "number" }, "bazaar_info": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { verdict: "bazaar_ready", score: 100 },
   validate(q) {

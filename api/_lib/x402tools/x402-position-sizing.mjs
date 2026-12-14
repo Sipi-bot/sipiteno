@@ -163,7 +163,7 @@ export const positionSizingTool = {
   },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, numbers: { type: "object" }, flags: { type: "object" } },
+    properties: { verdict: { type: "string" }, numbers: { type: "object" }, flags: { type: "object" }, "notes": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: {
     verdict: "capped",

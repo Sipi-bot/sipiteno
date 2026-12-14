@@ -37,7 +37,7 @@ export const refundBufferFitTool = {
   exampleQuery: { escrow_commit_usd: "0.40", sessions_per_day: "4" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, pending_refund_exposure_usd: { type: "number" } },
+    properties: { verdict: { type: "string" }, pending_refund_exposure_usd: { type: "number" }, "escrow_commit_usd": { "type": "number" }, "sessions_per_day": { "type": "number" }, "settle_interval_days": { "type": "number" }, "daily_refund_rate_usd": { "type": "number" }, "suggested_float_usd": { "type": "number" }, "refund_window_days": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "spec_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "buffer_tiered_wins", pending_refund_exposure_usd: 11.2 },
   validate(q) {

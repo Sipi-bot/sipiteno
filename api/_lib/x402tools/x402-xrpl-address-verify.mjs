@@ -179,8 +179,7 @@ export const xrplAddressVerifyTool = {
       account_id_hex: { type: "string" },
       money_note: { type: "string" },
       headline: { type: "string" },
-      action: { type: "string" },
-    },
+      action: { type: "string" }, "label": { "type": "string" }, "proof_lines": { "type": "array" } },
     required: ["verdict", "checksum_ok", "is_classic_mainnet", "flags", "money_note", "headline", "action"],
   },
   outputExample: {

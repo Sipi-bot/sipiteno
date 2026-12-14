@@ -25,7 +25,7 @@ export const slaProbeTool = {
   exampleQuery: { endpoint: "https://sipiteno.com/api/x402/x402-catalog-stats", probes: "5" },
   outputSchema: {
     type: "object",
-    properties: { p50_ms: { type: "number" }, p95_ms: { type: "number" }, verdict: { type: "string" } },
+    properties: { p50_ms: { type: "number" }, p95_ms: { type: "number" }, verdict: { type: "string" }, "endpoint": { "type": "string" }, "probes_requested": { "type": "number" }, "probes_ok": { "type": "number" }, "latencies_ms": { "type": "array" }, "jitter_ms": { "type": "number" }, "success_rate": { "type": "number" }, "challenge_price": { "type": "number" } },
     required: ["p50_ms", "p95_ms", "verdict"],
   },
   outputExample: {

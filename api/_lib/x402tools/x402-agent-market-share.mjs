@@ -69,7 +69,7 @@ export const agentMarketShareTool = {
   params: {},
   required: [],
   exampleQuery: {},
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, agents_indexed: { type: "number" } }, required: ["verdict", "agents_indexed"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, agents_indexed: { type: "number" }, "chain_split": { "type": "object" }, "ladder_counts": { "type": "object" }, "paying_customers_share_of_reachable": { "type": "number" }, "top10_mcp_tool_share_of_top50": { "type": "number" }, "distinct_agents_registered_latest_pulse": { "type": "string" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "generated_at": { "type": "string" } }, required: ["verdict", "agents_indexed"] },
   outputExample: { verdict: "demand_extremely_thin", agents_indexed: 27529, paying_customers_share_of_reachable: 0.08, top10_mcp_tool_share_of_top50: 0.62 },
   validate() { return { ok: true, value: {} }; },
   async run(v, { fetch: fetchImpl = fetch } = {}) {

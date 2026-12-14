@@ -77,7 +77,7 @@ export const registryNoiseIndexTool = {
   params: {},
   required: [],
   exampleQuery: {},
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, noise_pct: { type: "number" }, live_ratio_pct: { type: "number" } }, required: ["verdict"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, noise_pct: { type: "number" }, live_ratio_pct: { type: "number" }, "raw_registrations": { "type": "number" }, "distinct_agents": { "type": "number" }, "live_endpoints": { "type": "number" }, "chains": { "type": "object" }, "source_updated_at": { "type": "string" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict"] },
   outputExample: { verdict: "thin_market", noise_pct: 97.9, live_ratio_pct: 10.2, raw_registrations: 1291878, distinct_agents: 27528, live_endpoints: 2798 },
   validate() {
     return { ok: true, value: {} };

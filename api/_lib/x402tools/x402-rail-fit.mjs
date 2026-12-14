@@ -41,7 +41,7 @@ export const railFitTool = {
   exampleQuery: { price_usd: "0.5" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, price_usd: { type: "number" } },
+    properties: { verdict: { type: "string" }, price_usd: { type: "number" }, "ada_price_usd": { "type": "number" }, "rails": { "type": "array" }, "bundling": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" }, "news_context": { "type": "object" } },
   },
   outputExample: { verdict: "bundle_recommended", price_usd: 0.5 },
   validate(q) {

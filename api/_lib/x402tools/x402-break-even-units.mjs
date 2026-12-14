@@ -27,7 +27,7 @@ export const breakEvenUnitsTool = {
   },
   required: ["fixed_costs_usd_monthly", "price_per_unit", "variable_cost_per_unit", "target_profit_usd_monthly"],
   exampleQuery: { fixed_costs_usd_monthly: "4000", price_per_unit: "49", variable_cost_per_unit: "11", target_profit_usd_monthly: "3000" },
-  outputSchema: { type: "object", properties: { break_even_units: { type: "integer" } } },
+  outputSchema: { type: "object", properties: { break_even_units: { type: "integer" }, "contribution_margin_usd": { "type": "number" }, "break_even_revenue_usd": { "type": "number" }, "target_profit_units": { "type": "number" }, "margin_pct_of_price": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { break_even_units: 106 },
   validate(q) {
     for (const k of ["fixed_costs_usd_monthly", "price_per_unit", "variable_cost_per_unit", "target_profit_usd_monthly"]) {

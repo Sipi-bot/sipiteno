@@ -67,7 +67,7 @@ export const grammarCountTool = {
   exampleQuery: { noun: "apple", count: "3" },
   outputSchema: {
     type: "object",
-    properties: { singular: { type: "string" }, plural: { type: "string" } },
+    properties: { singular: { type: "string" }, plural: { type: "string" }, "input": { "type": "string" }, "article": { "type": "string" }, "count_string": { "type": "string" }, "warnings": { "type": "array" }, "value": { "type": "string" } },
     required: ["singular", "plural"],
   },
   outputExample: {"input":"apple","singular":"apple","plural":"apples","article":"an apple","count_string":"3 apples","value":"apples"},

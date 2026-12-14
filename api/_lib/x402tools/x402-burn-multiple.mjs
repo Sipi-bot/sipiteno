@@ -25,7 +25,7 @@ export const burnMultipleTool = {
   },
   required: ["net_cash_burn_usd", "net_new_arr_usd", "period_months"],
   exampleQuery: { net_cash_burn_usd: "60000", net_new_arr_usd: "40000", period_months: "3" },
-  outputSchema: { type: "object", properties: { burn_multiple: { type: "number" } } },
+  outputSchema: { type: "object", properties: { burn_multiple: { type: "number" }, "band": { "type": "string" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { burn_multiple: 1.5 },
   validate(q) {
     for (const k of ["net_cash_burn_usd", "net_new_arr_usd", "period_months"]) {

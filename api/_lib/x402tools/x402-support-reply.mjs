@@ -28,7 +28,7 @@ export const supportReplyTool = {
   },
   required: ["issue"],
   exampleQuery: { issue: "refund", customer: "Dana", order: "1042-A" },
-  outputSchema: { type: "object", properties: { subject: { type: "string" }, body: { type: "string" } }, required: ["subject", "body"] },
+  outputSchema: { type: "object", properties: { subject: { type: "string" }, body: { type: "string" }, "tone": { "type": "string" }, "issue": { "type": "string" } }, required: ["subject", "body"] },
   outputExample: { subject: "Update on your refund (ref 1042-A)", body: "Hi Dana, ..." },
   validate(q) {
     const ISSUES = ["refund", "delay", "bug", "billing", "shipping", "account"];

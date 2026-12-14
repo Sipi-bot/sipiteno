@@ -121,7 +121,7 @@ export const paymentMethodsManifestTool = {
   exampleQuery: { mode: "make", service: "https://seller.example", rails: '[{"rail":"x402","asset":"USDC","network":"Base"},{"rail":"mpp","asset":"OUSD","network":"Tempo"}]', price_parity: "true", fallback_rule: "retry next listed rail in order", discovery_links: '{"llms_txt":"https://seller.example/llms.txt","well_known":"https://seller.example/.well-known/x402"}', contact: "pay@seller.example" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, pm: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, pm: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", pm: { version: "pm.v1" } },
   validate(q) {

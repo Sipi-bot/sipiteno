@@ -99,7 +99,7 @@ export const xrplDisputePackTool = {
     payment_final_hours: "1",
     refund_window_hours_declared: "72",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, completeness_pct: { type: "number" }, missing_core: { type: "array" } }, required: ["verdict", "completeness_pct"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, completeness_pct: { type: "number" }, missing_core: { type: "array" }, "present_core_count": { "type": "number" }, "window_open": { "type": "boolean" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "completeness_pct"] },
   outputExample: {
     verdict: "disputable",
     completeness_pct: 100,

@@ -57,7 +57,7 @@ export const erc20AllowanceTool = {
   exampleQuery: { wallet: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", spender: "0x54e163e9a58b8b7e7581f4e564f2c58a10a53a90" },
   outputSchema: {
     type: "object",
-    properties: { allowance: { type: "number" } },
+    properties: { allowance: { type: "number" }, "wallet": { "type": "string" }, "spender": { "type": "string" }, "token": { "type": "string" }, "token_address": { "type": "string" }, "raw": { "type": "string" }, "decimals": { "type": "number" }, "unlimited": { "type": "boolean" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["allowance"],
   },
   outputExample: {

@@ -76,7 +76,7 @@ export const txAuditTool = {
   exampleQuery: { txs: "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a,0xe496a3db05268a5b97e7b6e9f6bc4c7e15f2182ca9160a4071cd3050385ebc39" },
   outputSchema: {
     type: "object",
-    properties: { transactions: { type: "array" }, total_usdc: { type: "number" } },
+    properties: { transactions: { type: "array" }, total_usdc: { type: "number" }, "decoded": { "type": "number" }, "verdict": { "type": "string" } },
     required: ["transactions", "total_usdc"],
   },
   outputExample: {

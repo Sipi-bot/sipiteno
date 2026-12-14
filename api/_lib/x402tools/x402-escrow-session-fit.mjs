@@ -39,7 +39,7 @@ export const escrowSessionFitTool = {
   exampleQuery: { price_per_call_usd: "0.004", calls_per_session: "100" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, escrow_commit_usd: { type: "number" } },
+    properties: { verdict: { type: "string" }, escrow_commit_usd: { type: "number" }, "price_per_call_usd": { "type": "number" }, "calls_per_session": { "type": "number" }, "sessions_per_day": { "type": "number" }, "max_locked_funds_usd": { "type": "number" }, "monthly_volume_usd": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "refund_note": { "type": "string" }, "spec_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "tiered_sessions_wins", escrow_commit_usd: 0.4 },
   validate(q) {

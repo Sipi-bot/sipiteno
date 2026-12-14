@@ -23,7 +23,7 @@ export const fxTool = {
   },
   required: ["from", "to"],
   exampleQuery: { from: "USD", to: "EUR", amount: "100" },
-  outputSchema: { type: "object", properties: { converted: { type: "number" } }, required: ["converted"] },
+  outputSchema: { type: "object", properties: { converted: { type: "number" }, "from": { "type": "string" }, "to": { "type": "string" }, "amount": { "type": "number" }, "rate": { "type": "number" }, "date": { "type": "string" }, "source": { "type": "string" } }, required: ["converted"] },
   outputExample: { from: "USD", to: "EUR", amount: 100, converted: 92.12, rate: 0.9212 },
   validate(q) {
     if (q?.list) return { ok: true, value: { mode: "list" } };

@@ -69,7 +69,7 @@ export const searchRankTool = {
   exampleQuery: { slug: "sipiteno-agent-pre-checks", q: "pre-payment check x402" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, best_position: { type: ["number", "null"] } },
+    properties: { verdict: { type: "string" }, best_position: { type: ["number", "null"] }, "q": { "type": "string" }, "cutoff": { "type": "number" }, "positions": { "type": "array" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "findable_top", best_position: 2 },
   validate(q) {

@@ -196,8 +196,7 @@ export const rtlFixTool = {
       detected: { type: "string" },
       confidence: { type: "number" },
       lines: { type: "array" },
-      alternatives: { type: "array" },
-    },
+      alternatives: { type: "array" }, "strategies": { "type": "object" }, "input_chars": { "type": "number" }, "changed": { "type": "boolean" }, "note": { "type": "string" } },
     required: ["fixed_text", "detected"],
   },
   outputExample: {

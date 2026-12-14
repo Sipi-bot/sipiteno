@@ -31,7 +31,7 @@ export const bulkProbeTool = {
   exampleQuery: { urls: "https://sipiteno.com/api/x402/x402-tool-finder,https://other.dev/api/x" },
   outputSchema: {
     type: "object",
-    properties: { probed: { type: "number" }, healthy: { type: "number" }, verdict: { type: "string" } },
+    properties: { probed: { type: "number" }, healthy: { type: "number" }, verdict: { type: "string" }, "broken": { "type": "number" }, "unreachable": { "type": "number" }, "not_paid": { "type": "number" }, "endpoints": { "type": "array" } },
     required: ["probed", "healthy", "verdict"],
   },
   outputExample: {

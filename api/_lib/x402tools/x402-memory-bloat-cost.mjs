@@ -31,7 +31,7 @@ export const memoryBloatTool = {
   },
   required: ["sessions_per_month", "base_memory_tokens", "growth_tokens_per_session", "cap_tokens", "price_in_per_M"],
   exampleQuery: { sessions_per_month: "30", base_memory_tokens: "2000", growth_tokens_per_session: "500", cap_tokens: "8000", price_in_per_M: "3" },
-  outputSchema: { type: "object", properties: { bloat_month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { bloat_month_usd: { type: "number" }, "capped_month_usd": { "type": "number" }, "savings_cap_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "end_memory_tokens": { "type": "number" }, "avg_read_tokens": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { bloat_month_usd: 0.8775 },
   validate(q) {
     const out = {};

@@ -30,7 +30,7 @@ export const handoffTool = {
   },
   required: ["handoffs", "brief_tokens", "work_tokens", "summary_tokens", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { handoffs: "4", brief_tokens: "2000", work_tokens: "12000", summary_tokens: "800", price_in_per_M: "3", price_out_per_M: "15" },
-  outputSchema: { type: "object", properties: { full_handoff_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { full_handoff_usd: { type: "number" }, "checkpoint_handoff_usd": { "type": "number" }, "savings_checkpoint_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { full_handoff_usd: 0.168 },
   validate(q) {
     const out = {};

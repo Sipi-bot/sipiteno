@@ -37,7 +37,7 @@ export const revenueScanTool = {
   exampleQuery: { wallet: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", hours: "24" },
   outputSchema: {
     type: "object",
-    properties: { total_usdc: { type: "number" }, payments: { type: "number" }, top_payers: { type: "array" } },
+    properties: { total_usdc: { type: "number" }, payments: { type: "number" }, top_payers: { type: "array" }, "wallet": { "type": "string" }, "hours": { "type": "number" }, "verdict": { "type": "string" } },
     required: ["total_usdc", "payments", "top_payers"],
   },
   outputExample: {

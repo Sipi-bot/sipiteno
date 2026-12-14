@@ -30,7 +30,7 @@ export const agentBudgetPacingTool = {
   },
   required: ["budget_usdc", "days", "cheap_calls_per_day", "cheap_price_usd", "heavy_calls_per_day", "heavy_price_usd"],
   exampleQuery: { budget_usdc: "50", days: "30", cheap_calls_per_day: "200", cheap_price_usd: "0.002", heavy_calls_per_day: "5", heavy_price_usd: "0.5" },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" } } },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, "daily_burn_usd": { "type": "number" }, "plan_cost_usd": { "type": "number" }, "budget_usd": { "type": "number" }, "burn_ratio": { "type": "number" }, "dry_day": { "type": "number" }, "safe_cheap_calls_per_day": { "type": "number" }, "safe_heavy_calls_per_day": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { verdict: "paced" },
   validate(q) {
     const out = {};

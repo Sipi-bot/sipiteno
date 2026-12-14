@@ -47,7 +47,7 @@ export const portfolioValueTool = {
   exampleQuery: { address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
   outputSchema: {
     type: "object",
-    properties: { chains: { type: "array" }, total_usd: { type: "number" } },
+    properties: { chains: { type: "array" }, total_usd: { type: "number" }, "address": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["chains", "total_usd"],
   },
   outputExample: {

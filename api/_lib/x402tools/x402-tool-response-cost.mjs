@@ -35,7 +35,7 @@ export const toolResponseCostTool = {
   },
   required: ["calls_per_month", "tool_price", "response_tokens", "turns_after", "price_in_per_M", "response_reduction_pct"],
   exampleQuery: { calls_per_month: "10000", tool_price: "0.002", response_tokens: "2000", turns_after: "20", price_in_per_M: "3", response_reduction_pct: "80" },
-  outputSchema: { type: "object", properties: { tax_ratio: { type: "number" } } },
+  outputSchema: { type: "object", properties: { tax_ratio: { type: "number" }, "sticker_monthly_usd": { "type": "number" }, "true_monthly_usd": { "type": "number" }, "context_tax_per_call_usd": { "type": "number" }, "true_cost_per_call_usd": { "type": "number" }, "trimmed_cost_per_call_usd": { "type": "number" }, "trimmed_monthly_usd": { "type": "number" }, "savings_monthly_usd": { "type": "number" }, "savings_annual_usd": { "type": "number" }, "savings_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { tax_ratio: 60 },
   validate(q) {
     const out = {};

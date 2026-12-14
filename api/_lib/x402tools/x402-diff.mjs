@@ -48,7 +48,7 @@ export const diffTool = {
   },
   required: ["a", "b"],
   exampleQuery: { a: "price: 10\ncolor: red", b: "price: 12\ncolor: red\nnote: sale" },
-  outputSchema: { type: "object", properties: { summary: { type: "object" }, changes: { type: "array" } }, required: ["summary"] },
+  outputSchema: { type: "object", properties: { summary: { type: "object" }, changes: { type: "array" }, "identical": { "type": "boolean" } }, required: ["summary"] },
   outputExample: { summary: { added: 2, removed: 1, unchanged: 4 } },
   validate(q) {
     const a = String(q?.a ?? ""), b = String(q?.b ?? "");

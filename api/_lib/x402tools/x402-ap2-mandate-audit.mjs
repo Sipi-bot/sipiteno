@@ -200,7 +200,7 @@ export const ap2MandateAuditTool = {
   exampleQuery: {"mandate": "{\"vct\":\"mandate.checkout\",\"checkout_jwt\":\"eyJhbGciOiJFUzI1NiIsInR5cCI6ImV4YW1wbGUrc2Qtand0Iiwia2lkIjoibWVyY2hhbnQta2V5LTEifQ.eyJpc3MiOiJtZXJjaGFudC5leGFtcGxlIiwibGluZV9pdGVtcyI6W3siaWQiOiJza3VfMSIsInF1YW50aXR5IjoxfV19.MEUCIQsig\",\"checkout_hash\":\"S4Go-I-ld90fp6tPFZ2Xospz5wnzg6geAyjvNI629Bw\",\"iat\":1797199995,\"exp\":1797203595}"},
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" }, "flags": { "type": "object" }, "missing": { "type": "array" }, "notes": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "mandate", verdict: "conforms", score: { passed: 10, total: 10, ratio: 1 } },
   validate(q) {

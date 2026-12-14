@@ -25,7 +25,7 @@ export const timeoutAdvisorTool = {
   },
   required: ["typical_s", "slow_s"],
   exampleQuery: { typical_s: "2", slow_s: "25", call_cost: "0.002" },
-  outputSchema: { type: "object", properties: { recommended_s: { type: "number" } } },
+  outputSchema: { type: "object", properties: { recommended_s: { type: "number" }, "typical_s": { "type": "number" }, "slow_s": { "type": "number" }, "rule": { "type": "string" }, "existing_timeout_s": { "type": "string" }, "verdict": { "type": "string" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { recommended_s: 30 },
   validate(q) {
     const num = (v, d, lo, hi) => {

@@ -32,7 +32,7 @@ export const agentTaskCostTool = {
   },
   required: ["input_tokens", "output_tokens", "input_price_per_m", "output_price_per_m", "api_calls", "api_price_per_call", "success_rate_pct"],
   exampleQuery: { input_tokens: "45000", output_tokens: "3000", input_price_per_m: "0.5", output_price_per_m: "2", api_calls: "12", api_price_per_call: "0.002", success_rate_pct: "85", target_margin_pct: "70" },
-  outputSchema: { type: "object", properties: { cost_per_attempt_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { cost_per_attempt_usd: { type: "number" }, "token_cost_usd": { "type": "number" }, "api_cost_usd": { "type": "number" }, "expected_attempts_per_task": { "type": "number" }, "cost_per_delivered_task_usd": { "type": "number" }, "price_for_target_margin_usd": { "type": "number" }, "target_margin_pct": { "type": "number" }, "margin_per_delivered_task_usd": { "type": "number" }, "monthly_cost_1000_tasks": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { cost_per_attempt_usd: 0.051 },
   validate(q) {
     const out = {};

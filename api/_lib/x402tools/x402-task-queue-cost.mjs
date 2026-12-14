@@ -69,7 +69,7 @@ export const taskQueueCostTool = {
     dev_hourly_usd: "70",
     completion_rate_per_month: "35",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, backlog_value_usd: { type: "number" }, monthly_carry_usd: { type: "number" }, months_to_clear: { type: "number" } }, required: ["verdict", "backlog_value_usd", "monthly_carry_usd", "months_to_clear"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, backlog_value_usd: { type: "number" }, monthly_carry_usd: { type: "number" }, months_to_clear: { type: "number" }, "stale_share_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "backlog_value_usd", "monthly_carry_usd", "months_to_clear"] },
   outputExample: { verdict: "burn_stale_first", backlog_value_usd: 50400, monthly_carry_usd: 504, stale_share_pct: 33.3, months_to_clear: 3.43 },
   validate(q) {
     const open_tasks = Number(q?.open_tasks);

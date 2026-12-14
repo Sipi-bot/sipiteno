@@ -46,7 +46,7 @@ export const gasFeesTool = {
   exampleQuery: {},
   outputSchema: {
     type: "object",
-    properties: { chains: { type: "array" } },
+    properties: { chains: { type: "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["chains"],
   },
   outputExample: {

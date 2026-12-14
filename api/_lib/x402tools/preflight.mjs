@@ -113,7 +113,7 @@ async function bazaarLookup(url, payTo, fetchImpl) {
 }
 
 export const preflightTool = {
-  slug: "x402-preflight",
+  slug: "preflight",
   path: "/api/x402/preflight",
   priceAtomic: 5000,
   priceLabel: "0.005",
@@ -138,8 +138,7 @@ export const preflightTool = {
       cheapest_usdc_option: { type: ["object", "null"] },
       accepts: { type: "array" },
       bazaar: { type: "object" },
-      checked_at: { type: "string" },
-    },
+      checked_at: { type: "string" }, "final_url": { "type": "string" }, "method_used": { "type": "string" }, "latency_ms": { "type": "number" }, "x402_version": { "type": "number" }, "challenge_in_header": { "type": "boolean" }, "service_name": { "type": "string" }, "description": { "type": "string" }, "has_bazaar_metadata": { "type": "boolean" }, "note": { "type": "string" } },
     required: ["url", "verdict", "flags", "http_status"],
   },
   outputExample: {

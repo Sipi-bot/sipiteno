@@ -24,7 +24,7 @@ export const percentTool = {
   exampleQuery: { op: "of", a: "15", b: "240" },
   outputSchema: {
     type: "object",
-    properties: { result: { type: "number" }, formula: { type: "string" } },
+    properties: { result: { type: "number" }, formula: { type: "string" }, "op": { "type": "string" }, "a": { "type": "number" }, "b": { "type": "number" }, "rounded": { "type": "number" } },
     required: ["result", "formula"],
   },
   outputExample: { op: "of", a: 15, b: 240, result: 36, formula: "15% of 240 = (15 / 100) * 240", rounded: 4 },

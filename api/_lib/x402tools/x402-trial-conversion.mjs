@@ -27,7 +27,7 @@ export const trialConversionTool = {
   },
   required: ["trial_signups", "trial_to_paid_pct", "price_usd_monthly", "margin_pct", "trial_cost_usd"],
   exampleQuery: { trial_signups: "200", trial_to_paid_pct: "12", price_usd_monthly: "29", margin_pct: "80", trial_cost_usd: "4" },
-  outputSchema: { type: "object", properties: { value_per_conversion_point_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { value_per_conversion_point_usd: { type: "number" }, "paid_customers": { "type": "number" }, "first_month_revenue_usd": { "type": "number" }, "first_month_margin_usd": { "type": "number" }, "trial_cost_total_usd": { "type": "number" }, "net_usd": { "type": "number" }, "breakeven_conversion_pct": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { value_per_conversion_point_usd: 46.4 },
   validate(q) {
     for (const k of ["trial_signups", "trial_to_paid_pct", "price_usd_monthly", "margin_pct", "trial_cost_usd"]) {

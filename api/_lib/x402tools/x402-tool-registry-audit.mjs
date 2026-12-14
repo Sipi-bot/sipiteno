@@ -32,7 +32,7 @@ export const registryAuditTool = {
   },
   required: ["calls_per_month", "num_tools", "avg_schema_tokens", "price_in_per_M", "prune_pct"],
   exampleQuery: { calls_per_month: "50000", num_tools: "100", avg_schema_tokens: "800", price_in_per_M: "3", prune_pct: "40" },
-  outputSchema: { type: "object", properties: { registry_tokens: { type: "number" } } },
+  outputSchema: { type: "object", properties: { registry_tokens: { type: "number" }, "context_share_pct": { "type": "number" }, "overhead_per_call_usd": { "type": "number" }, "overhead_monthly_usd": { "type": "number" }, "equivalent_free_tool_calls_monthly": { "type": "number" }, "pruned_registry_tokens": { "type": "number" }, "pruned_overhead_monthly_usd": { "type": "number" }, "savings_monthly_usd": { "type": "number" }, "savings_annual_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { registry_tokens: 80000 },
   validate(q) {
     const out = {};

@@ -32,7 +32,7 @@ export const latencyProbeTool = {
   exampleQuery: { endpoint: "https://sipiteno.com/api/x402/x402-catalog-stats" },
   outputSchema: {
     type: "object",
-    properties: { median_ms: { type: "number" }, verdict: { type: "string" } },
+    properties: { median_ms: { type: "number" }, verdict: { type: "string" }, "endpoint": { "type": "string" }, "probes": { "type": "number" }, "statuses": { "type": "array" }, "ttfb_ms": { "type": "array" }, "payload_bytes": { "type": "number" }, "challenge_price": { "type": "number" } },
     required: ["median_ms", "verdict"],
   },
   outputExample: {

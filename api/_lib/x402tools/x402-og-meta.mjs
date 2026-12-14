@@ -29,7 +29,7 @@ export const ogMetaTool = {
   },
   required: ["url"],
   exampleQuery: { url: "https://github.com" },
-  outputSchema: { type: "object", properties: { title: { type: "string" } }, required: ["title"] },
+  outputSchema: { type: "object", properties: { title: { type: "string" }, "url": { "type": "string" }, "final_url": { "type": "string" }, "status": { "type": "number" }, "description": { "type": "string" }, "image": { "type": "string" }, "site_name": { "type": "string" }, "type": { "type": "string" }, "twitter_card": { "type": "string" }, "favicon": { "type": "string" } }, required: ["title"] },
   outputExample: { title: "GitHub", description: "Where the world builds software" },
   validate(q) {
     let u = String(q?.url ?? "").trim();

@@ -32,7 +32,7 @@ export const duplicateWorkTool = {
   },
   required: ["agent_count", "calls_per_agent", "overlap_pct", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { agent_count: "3", calls_per_agent: "5000", overlap_pct: "25", tokens_in: "4000", tokens_out: "500", price_in_per_M: "3", price_out_per_M: "15" },
-  outputSchema: { type: "object", properties: { wasted_monthly_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { wasted_monthly_usd: { type: "number" }, "clean_monthly_usd": { "type": "number" }, "waste_share_pct": { "type": "number" }, "savings_per_agent_monthly_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { wasted_monthly_usd: 73.13 },
   validate(q) {
     const out = {};

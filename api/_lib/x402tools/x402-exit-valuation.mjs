@@ -26,7 +26,7 @@ export const exitValuationTool = {
   },
   required: ["mrr_usd", "profit_margin_pct", "monthly_churn_pct"],
   exampleQuery: { mrr_usd: "8000", profit_margin_pct: "50", monthly_churn_pct: "2" },
-  outputSchema: { type: "object", properties: { multiple_x: { type: "number" } } },
+  outputSchema: { type: "object", properties: { multiple_x: { type: "number" }, "monthly_profit_usd": { "type": "number" }, "churn_band": { "type": "string" }, "fair_ask_usd": { "type": "number" }, "ask_range_low_usd": { "type": "number" }, "ask_range_high_usd": { "type": "number" }, "next_band_churn_threshold_pct": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { multiple_x: 3 },
   validate(q) {
     for (const k of ["mrr_usd", "profit_margin_pct", "monthly_churn_pct"]) {

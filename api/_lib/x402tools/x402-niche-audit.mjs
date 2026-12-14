@@ -27,7 +27,7 @@ export const nicheAuditTool = {
   exampleQuery: { q: "iban" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, suggested_price: { type: "number" } },
+    properties: { verdict: { type: "string" }, suggested_price: { type: "number" }, "keyword": { "type": "string" }, "searched": { "type": "array" }, "paid_competitors": { "type": "number" }, "cheapest": { "type": "number" }, "median_price": { "type": "number" }, "adjacent": { "type": "array" }, "note": { "type": "string" } },
     required: ["verdict", "suggested_price"],
   },
   outputExample: {

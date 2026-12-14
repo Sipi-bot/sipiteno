@@ -29,7 +29,7 @@ export const evalSuiteTool = {
   },
   required: ["eval_runs_per_month", "suite_tokens", "smoke_pct", "price_in_per_M"],
   exampleQuery: { eval_runs_per_month: "200", suite_tokens: "30000", smoke_pct: "8", price_in_per_M: "3" },
-  outputSchema: { type: "object", properties: { full_battery_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { full_battery_usd: { type: "number" }, "smoke_month_usd": { "type": "number" }, "savings_smoke_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "cost_per_run_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { full_battery_usd: 18 },
   validate(q) {
     const out = {};

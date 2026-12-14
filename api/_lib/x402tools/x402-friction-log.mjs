@@ -108,7 +108,7 @@ export const frictionLogTool = {
   exampleQuery: { mode: "make", service_url: "https://seller.example/api/paid", job_ref: "sess_abc123", steps: '[{"step":"open metered session","expected":"402 with session terms","actual":"402 looped with no session field","severity":"blocker","repro_hint":"curl -H accept:application/json"}]', outcome: "failed", feedback_contact: "buyer@agent.example" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, fl: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, fl: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", fl: { version: "fl.v1" } },
   validate(q) {

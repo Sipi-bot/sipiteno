@@ -30,7 +30,7 @@ export const secureRandomTool = {
   },
   required: [],
   exampleQuery: { mode: "hex", bits: "64", count: "3" },
-  outputSchema: { type: "object", properties: { values: { type: "array" } }, required: ["values"] },
+  outputSchema: { type: "object", properties: { values: { type: "array" }, "mode": { "type": "string" }, "count": { "type": "number" } }, required: ["values"] },
   outputExample: { mode: "hex", count: 3, values: ["9f2c1d0a", "5a3b7e11", "c4d2f809"] },
   validate(q) {
     const mode = q?.mode && ["int", "float", "hex", "base64", "dice"].includes(q.mode) ? q.mode : "int";

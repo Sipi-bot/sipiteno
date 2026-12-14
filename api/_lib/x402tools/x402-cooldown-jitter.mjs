@@ -26,7 +26,7 @@ export const cooldownJitterTool = {
   },
   required: ["base_s"],
   exampleQuery: { base_s: "30", attempt: "3", jitter: "full", agents: "10", agent_index: "4" },
-  outputSchema: { type: "object", properties: { wait_min_s: { type: "number" } } },
+  outputSchema: { type: "object", properties: { wait_min_s: { type: "number" }, "base_s": { "type": "number" }, "attempt": { "type": "number" }, "jitter": { "type": "string" }, "backoff_s": { "type": "number" }, "wait_max_s": { "type": "number" }, "agent_slot_s": { "type": "number" }, "action": { "type": "string" }, "money_note": { "type": "string" }, "fleet_note": { "type": "string" }, "money_fleet_note": { "type": "string" } } },
   outputExample: { wait_min_s: 30 },
   validate(q) {
     const num = (v, d, lo, hi) => {

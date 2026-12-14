@@ -35,7 +35,7 @@ export const manifestDiffTool = {
   exampleQuery: { a: "sipiteno.com", b: "https://sipiteno.com/.well-known/x402" },
   outputSchema: {
     type: "object",
-    properties: { added_in_b: { type: "array" }, removed_in_b: { type: "array" }, verdict: { type: "string" } },
+    properties: { added_in_b: { type: "array" }, removed_in_b: { type: "array" }, verdict: { type: "string" }, "a": { "type": "object" }, "b": { "type": "object" }, "price_changes": { "type": "array" } },
     required: ["added_in_b", "removed_in_b", "verdict"],
   },
   outputExample: {

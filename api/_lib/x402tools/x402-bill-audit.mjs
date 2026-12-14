@@ -36,7 +36,7 @@ export const billAuditTool = {
   exampleQuery: { endpoint: "https://sipiteno.com/api/x402/x402-catalog-stats" },
   outputSchema: {
     type: "object",
-    properties: { live_price: { type: "number" }, markup_ratio: { type: "number" }, verdict: { type: "string" } },
+    properties: { live_price: { type: "number" }, markup_ratio: { type: "number" }, verdict: { type: "string" }, "endpoint": { "type": "string" }, "catalog_price": { "type": "string" }, "expected_price": { "type": "string" } },
     required: ["live_price", "verdict"],
   },
   outputExample: {

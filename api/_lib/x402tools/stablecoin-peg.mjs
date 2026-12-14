@@ -30,7 +30,7 @@ export const stablecoinPegTool = {
   exampleQuery: { symbol: "usdc" },
   outputSchema: {
     type: "object",
-    properties: { peg_price: { type: "number" }, deviation_pct: { type: "number" } },
+    properties: { peg_price: { type: "number" }, deviation_pct: { type: "number" }, "symbol": { "type": "string" }, "name": { "type": "string" }, "depeg_alert": { "type": "boolean" }, "circulating_usd": { "type": "number" }, "change_24h_usd": { "type": "number" }, "peg_mechanism": { "type": "string" }, "peg_type": { "type": "string" }, "chains_total": { "type": "number" }, "top_chains": { "type": "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["peg_price"],
   },
   outputExample: {

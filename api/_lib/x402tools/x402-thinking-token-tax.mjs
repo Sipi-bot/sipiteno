@@ -33,7 +33,7 @@ export const thinkingTokenTool = {
   },
   required: ["calls_per_month", "output_tokens_per_call", "reasoning_share_pct", "trim_reduction_pct", "price_out_per_M"],
   exampleQuery: { calls_per_month: "2000", output_tokens_per_call: "1200", reasoning_share_pct: "60", trim_reduction_pct: "80", price_out_per_M: "3" },
-  outputSchema: { type: "object", properties: { auto_month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { auto_month_usd: { type: "number" }, "thinking_month_usd": { "type": "number" }, "trimmed_month_usd": { "type": "number" }, "savings_trim_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "thinking_per_call_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { auto_month_usd: 7.2 },
   validate(q) {
     const out = {};
