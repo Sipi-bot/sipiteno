@@ -1411,6 +1411,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-captcha-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-ci-minutes-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1531,7 +1537,19 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-proxy-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-recruiting-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-render-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1580,6 +1598,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-status-page-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-stock-photos-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1634,6 +1658,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-unit-economics</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-voip-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

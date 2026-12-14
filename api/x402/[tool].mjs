@@ -500,6 +500,11 @@ import { renderCostTool } from "../_lib/x402tools/x402-agent-render-cost.mjs";
 import { proxyCostTool } from "../_lib/x402tools/x402-agent-proxy-cost.mjs";
 import { captchaCostTool } from "../_lib/x402tools/x402-agent-captcha-cost.mjs";
 import { voipCostTool } from "../_lib/x402tools/x402-agent-voip-cost.mjs";
+import { bugBountyCostTool } from "../_lib/x402tools/x402-agent-bug-bounty-cost.mjs";
+import { jobBoardCostTool } from "../_lib/x402tools/x402-agent-job-board-cost.mjs";
+import { conferenceCostTool } from "../_lib/x402tools/x402-agent-conference-cost.mjs";
+import { ecommerceCostTool } from "../_lib/x402tools/x402-agent-ecommerce-cost.mjs";
+import { legalCostTool } from "../_lib/x402tools/x402-agent-legal-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -1006,6 +1011,11 @@ export const TOOLS = {
   "x402-agent-proxy-cost": proxyCostTool,
   "x402-agent-captcha-cost": captchaCostTool,
   "x402-agent-voip-cost": voipCostTool,
+  "x402-agent-bug-bounty-cost": bugBountyCostTool,
+  "x402-agent-job-board-cost": jobBoardCostTool,
+  "x402-agent-conference-cost": conferenceCostTool,
+  "x402-agent-ecommerce-cost": ecommerceCostTool,
+  "x402-agent-legal-cost": legalCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,
