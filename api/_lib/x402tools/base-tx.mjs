@@ -26,7 +26,7 @@ export const baseTxTool = {
     tx: { description: "Transaction hash (0x...)" },
   },
   required: ["tx"],
-  exampleQuery: { tx: "0x0000000000000000000000000000000000000000000000000000000000000000" },
+  exampleQuery: { tx: "0xdc1ccfff15cee77cb33498d2cb04647029e3c50462d6d5cd592de866d0ebb730" },
   outputSchema: {
     type: "object",
     properties: { status: { type: "string" } },
@@ -50,7 +50,8 @@ export const baseTxTool = {
       return { ok: false, status: 502, error: "node_unreachable", note: "no payment was taken", detail: String(e).slice(0, 60) };
     }
     if (!r) {
-      return { ok: false, status: 404, error: "tx_not_found_or_pending", note: "no payment was taken", hint: "wrong chain (this checks Base) or the tx is not mined yet; retry after confirmation" };
+      // A missing/pending tx is a valid audit answer, not a route failure.
+      return { ok: true, result: { tx: v.tx, status: "not_found_or_pending", on_chain: false, note: "wrong chain (this checks Base) or the tx is not mined yet; retry after confirmation" } };
     }
     const status = r.status === "0x1" ? "success" : "reverted";
     const blk = Number(BigInt(r.blockNumber));

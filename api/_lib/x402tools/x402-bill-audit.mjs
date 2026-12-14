@@ -33,7 +33,7 @@ export const billAuditTool = {
     expected_price: { description: "Optional price in USDC you expected from a catalog listing" },
   },
   required: ["endpoint"],
-  exampleQuery: { endpoint: "https://some-seller.com/api/x402/tool", expected_price: "0.005" },
+  exampleQuery: { endpoint: "https://sipiteno.com/api/x402/x402-catalog-stats" },
   outputSchema: {
     type: "object",
     properties: { live_price: { type: "number" }, markup_ratio: { type: "number" }, verdict: { type: "string" } },

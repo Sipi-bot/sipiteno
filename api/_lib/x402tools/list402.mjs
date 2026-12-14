@@ -31,7 +31,7 @@ export const list402Tool = {
     dry_run: { description: "true = plan only, no submissions", example: "false" },
   },
   required: ["url", "name", "description", "contact"],
-  exampleQuery: { url: "https://you.example/api/tool", name: "My x402 Tool", description: "Converts weather data to agent-friendly JSON.", contact: "you@host.example", price_usdc: "0.002" },
+  exampleQuery: { url: "https://sipiteno.com/api/x402/x402-catalog-stats", name: "Sipi Catalog Stats", description: "Live x402 catalog market snapshot for agent research.", contact: "sales@sipiteno.com", price_usdc: "0.003", dry_run: "true" },
   outputSchema: { type: "object", properties: { run_id: { type: "string" } }, required: ["run_id"] },
   outputExample: { run_id: "run_abc123", submitted: 2 },
   validate(q) {
