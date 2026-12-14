@@ -314,3 +314,18 @@
 - pSEO family shipped: 408 per-tool pages /x402-tools/<slug> (titles<=60, metas<=155, canonical, BreadcrumbList+SoftwareApplication JSON-LD, 8 cross-links each, registry data only). Sitemap has all; IndexNow ping answered 200 (key file verified 200 before ping per standing rule). agent402 reindex listed:true toolCount 465.
 - x402scan origin re-run: SIWX signature rejected twice (wallet mismatch server-side; local verify passes). Script scripts/x402scan-register-origin.mjs saved with message-in-payload variant; wizard lane remains. NOT counted as registered.
 - dash/402dir/PayAPI windows: dash GET 429 (routine owns the lane), PayAPI ip window held by earlier passes - 3 new slugs queued in DISTRIBUTION-BACKLOG.json for the routine sweep.
+
+## 14 Dec 2026 - Chet re: x402 endpoint preflight (sanctionsai.dev) triaged
+- New letter: his 8 Dec paid test of sanctionsai.dev/v1/preflight saw "placeholder or error". Investigated: local run of the deployed preflight module against the exact example URL returns a full real verdict (verdict pass, payTo/network/price, 6 checks pass). Live prod 402 envelope byte-matches the current repo code (amount 10000, tags, bazaar input). preflight.py last modified Dec 8 04:54 UTC; Fly serves a Dec 10 build - Chet tested the old build.
+- No code change needed. Reply drafted for owner approval asking his free retest.
+- Self-pay reproduction blocked: test wallet 0xF0c7 = 0 USDC (skill rule: report shortfall, stop). NOT revenue-relevant.
+- Neon "org ready" mail (id 296442) = signup auto-ack, logged, no reply. Google security alert for katerynabochenko@gmail.com (296441, dkim pass): new sign-in on a Linux device - REPORTED to owner, no autonomous action (plus 2 earlier alerts for sales@sipiteno.com same morning).
+- Reply to Chet re preflight SENT 14 Dec 11:17 UTC from gmail, BCC sales@sipiteno.com, In-Reply-To threaded. Root cause explained (8 Dec test hit pre-Dec-10 build), retest requested. Awaiting his free retest (covers both the preflight listing and the 13 flagged sipiteno listings).
+
+## 14 Dec 2026 - API quality pass: schemas + XRPL memo bugs (owner: "кожен API має бути ідеальний")
+- Full sweep v2 over 464 modules: import + validate(exampleQuery) + run + schema-vs-result diff + registry drift. Sweep artifacts /tmp/quality-sweep-v2.jsonl, /tmp/schema-fix.jsonl.
+- Fixed 308 outputSchemas additively (157 + 151 in two passes): schemas are served to agents in bazaar metadata and understated real outputs. 0 rollbacks; every edit re-imported and re-run before acceptance. types inferred from example result values.
+- Fixed 3 XRPL memo bugs: endpoint-trust/preflight/store-policy served tool.slug (x402-trust-check / x402-preflight / store-policy-card) in the memo check while payers derive the slug from resource.url (trust-check/preflight/store-policy) - real payments would be rejected. Slugs aligned to route keys; live verified (2 rails, url segment matches).
+- Sweep classification notes: 7 NO_EXPORT files are shared libs; email-send/uk-officers-psc/page-read are prod-env tools (verified in prod earlier); raw-return run convention is normalized in x402-paid.mjs (out.ok===undefined -> ok:true).
+- Naming: sweep's MARKETING_LEAD flag was a case-sensitive over-match; the 274 sentence-case leads are descriptive (Chet-compliant), the marketing-led clickbait were already retitled in waves 1-2. No retitle needed.
+- Commit 6dbc0a1b, deployed READY/Aliased, live verified: 3 memo tools + fx-rate preview returns the exact keys the schema now declares.
