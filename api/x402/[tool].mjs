@@ -490,6 +490,11 @@ import { storageCostTool } from "../_lib/x402tools/x402-agent-storage-cost.mjs";
 import { surveyCostTool } from "../_lib/x402tools/x402-agent-survey-cost.mjs";
 import { webinarCostTool } from "../_lib/x402tools/x402-agent-webinar-cost.mjs";
 import { recruitingCostTool } from "../_lib/x402tools/x402-agent-recruiting-cost.mjs";
+import { workspaceCostTool } from "../_lib/x402tools/x402-agent-workspace-cost.mjs";
+import { translationCostTool } from "../_lib/x402tools/x402-agent-translation-cost.mjs";
+import { standupCostTool } from "../_lib/x402tools/x402-agent-standup-cost.mjs";
+import { kycCostTool } from "../_lib/x402tools/x402-agent-kyc-cost.mjs";
+import { backgroundCheckCostTool } from "../_lib/x402tools/x402-agent-background-check-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -986,6 +991,11 @@ export const TOOLS = {
   "x402-agent-survey-cost": surveyCostTool,
   "x402-agent-webinar-cost": webinarCostTool,
   "x402-agent-recruiting-cost": recruitingCostTool,
+  "x402-agent-workspace-cost": workspaceCostTool,
+  "x402-agent-translation-cost": translationCostTool,
+  "x402-agent-standup-cost": standupCostTool,
+  "x402-agent-kyc-cost": kycCostTool,
+  "x402-agent-background-check-cost": backgroundCheckCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,

@@ -40821,6 +40821,306 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-workspace-cost": {
+      "get": {
+        "summary": "Agent Workspace Cost",
+        "description": "x402-agent-workspace-cost: what does the productivity suite cost per active user? Seats x price with inactive-license reclaim and per-active-user cost, returning reclaim_licenses / trim_pairs / workspace_healthy. Params: seats=, active_users= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid workspace seats, required",
+            "example": "30"
+          },
+          {
+            "name": "active_users",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "users active weekly, required",
+            "example": "12"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 12",
+            "example": "12"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-translation-cost": {
+      "get": {
+        "summary": "Agent Translation Cost",
+        "description": "x402-agent-translation-cost: what does machine translation cost per character and how much goes to re-translating repeats? Chars x price with translation-memory savings, returning cache_repeated / split_providers / translation_healthy. Params: chars_per_month= (required), price_per_million_chars_usd=, repeat_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "chars_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "characters translated per month, required",
+            "example": "2000000"
+          },
+          {
+            "name": "price_per_million_chars_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per million characters, default 25",
+            "example": "25"
+          },
+          {
+            "name": "repeat_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent repeated strings 0-100, default 45",
+            "example": "45"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-standup-cost": {
+      "get": {
+        "summary": "Agent Standup Cost",
+        "description": "x402-agent-standup-cost: what does the daily live standup cost in developer hours vs async written check-ins? Devs x minutes x rate x days against an async subscription, returning monthly waste and switch_async / keep_live / standup_healthy. Params: devs= (required), standup_minutes=, hourly_rate_usd=, days=, async_minutes=, tool_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "devs",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "developers attending standups, required",
+            "example": "15"
+          },
+          {
+            "name": "standup_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes per live standup, default 15",
+            "example": "15"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "developer hourly rate, default 50",
+            "example": "50"
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "standup days per month, default 20",
+            "example": "20"
+          },
+          {
+            "name": "async_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes per async check-in, default 3",
+            "example": "3"
+          },
+          {
+            "name": "tool_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "async standup tool price, default 49",
+            "example": "49"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-kyc-cost": {
+      "get": {
+        "summary": "Agent KYC Cost",
+        "description": "x402-agent-kyc-cost: what does one verified user really cost? Verifications x price plus manual-review hours with failed-check waste, returning cost per verified user and fix_funnel / automate_reviews / kyc_healthy. Params: verifications_per_month= (required), price_per_verification_usd=, pass_rate_pct=, manual_review_pct=, review_minutes=, reviewer_hourly_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "verifications_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid verification checks per month, required",
+            "example": "400"
+          },
+          {
+            "name": "price_per_verification_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per check, default 1.25",
+            "example": "1.25"
+          },
+          {
+            "name": "pass_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of users passing 0-100, default 78",
+            "example": "78"
+          },
+          {
+            "name": "manual_review_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent sent to manual review 0-100, default 12",
+            "example": "30"
+          },
+          {
+            "name": "review_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes per manual review, default 15",
+            "example": "15"
+          },
+          {
+            "name": "reviewer_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "compliance reviewer hourly rate, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-background-check-cost": {
+      "get": {
+        "summary": "Agent Background Check Cost",
+        "description": "x402-agent-background-check-cost: what does one completed background check really cost? Screens x price with rerun waste and ghosted candidates, returning cost per completed screen and run_screen_late / fix_data_entry / screening_healthy. Params: screens_per_month= (required), price_per_screen_usd=, rerun_pct=, candidate_drop_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "screens_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid background screens per month, required",
+            "example": "60"
+          },
+          {
+            "name": "price_per_screen_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per screen, default 55",
+            "example": "55"
+          },
+          {
+            "name": "rerun_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of screens needing rerun 0-100, default 8",
+            "example": "18"
+          },
+          {
+            "name": "candidate_drop_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of candidates dropping after screen 0-100, default 15",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

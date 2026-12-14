@@ -12419,6 +12419,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-workspace-cost",
+      "description": "x402-agent-workspace-cost: what does the productivity suite cost per active user? Seats x price with inactive-license reclaim and per-active-user cost, returning reclaim_licenses / trim_pairs / workspace_healthy. Params: seats=, active_users= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-translation-cost",
+      "description": "x402-agent-translation-cost: what does machine translation cost per character and how much goes to re-translating repeats? Chars x price with translation-memory savings, returning cache_repeated / split_providers / translation_healthy. Params: chars_per_month= (required), price_per_million_chars_usd=, repeat_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-standup-cost",
+      "description": "x402-agent-standup-cost: what does the daily live standup cost in developer hours vs async written check-ins? Devs x minutes x rate x days against an async subscription, returning monthly waste and switch_async / keep_live / standup_healthy. Params: devs= (required), standup_minutes=, hourly_rate_usd=, days=, async_minutes=, tool_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-kyc-cost",
+      "description": "x402-agent-kyc-cost: what does one verified user really cost? Verifications x price plus manual-review hours with failed-check waste, returning cost per verified user and fix_funnel / automate_reviews / kyc_healthy. Params: verifications_per_month= (required), price_per_verification_usd=, pass_rate_pct=, manual_review_pct=, review_minutes=, reviewer_hourly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-background-check-cost",
+      "description": "x402-agent-background-check-cost: what does one completed background check really cost? Screens x price with rerun waste and ghosted candidates, returning cost per completed screen and run_screen_late / fix_data_entry / screening_healthy. Params: screens_per_month= (required), price_per_screen_usd=, rerun_pct=, candidate_drop_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
