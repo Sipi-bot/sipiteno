@@ -38801,6 +38801,346 @@
           }
         }
       }
+    },
+    "/api/x402/x402-feature-flag-cost": {
+      "get": {
+        "summary": "Feature Flag Cost",
+        "description": "x402-feature-flag-cost: is your feature-flag vendor cheaper than DIY? Sums seats x seat price + MAU pricing against amortized build hours plus monthly maintenance, returning vendor_wins / diy_wins / wash with the USD diff. Params: seats=, flags_active= (required), seat_cost_usd=, mau=, per_mau_cost_usd=, setup_hours=, hourly_rate_usd=, maintenance_hours=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "team seats on the flag vendor, required",
+            "example": "10"
+          },
+          {
+            "name": "flags_active",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active flags in the account, required",
+            "example": "34"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 30",
+            "example": "30"
+          },
+          {
+            "name": "mau",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly active users served, default 0",
+            "example": "50000"
+          },
+          {
+            "name": "per_mau_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-MAU price, default 0.005",
+            "example": "0.005"
+          },
+          {
+            "name": "setup_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "hours to build DIY once, default 40",
+            "example": "40"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "engineer hourly rate, default 85",
+            "example": "85"
+          },
+          {
+            "name": "maintenance_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "DIY maintenance hours per month, default 6",
+            "example": "6"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-vector-search-cost": {
+      "get": {
+        "summary": "Vector Search Cost",
+        "description": "x402-vector-search-cost: what does agent RAG retrieval cost? Query volume x per-million pricing plus embedding storage x per-GB with reindex multiplier, returning total monthly USD and per-query cost with batch_queries / cache_embeddings / search_healthy. Params: queries_per_month=, price_per_million_queries_usd= (required), storage_gb=, price_per_gb_month_usd=, reindexes_per_month=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "queries_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "vector queries per month, required",
+            "example": "2000000"
+          },
+          {
+            "name": "price_per_million_queries_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per 1M queries, required",
+            "example": "8.00"
+          },
+          {
+            "name": "storage_gb",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "index storage in GB, default 0",
+            "example": "12"
+          },
+          {
+            "name": "price_per_gb_month_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "storage price per GB-month, default 0.25",
+            "example": "0.25"
+          },
+          {
+            "name": "reindexes_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "full reindex events per month (multiplies storage), default 0",
+            "example": "2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-contract-cost": {
+      "get": {
+        "summary": "Agent Contract Cost",
+        "description": "x402-agent-contract-cost: what does contract paperwork on agent deal flow cost? Envelope fees x volume plus human review minutes x rate, with automation discount, returning per-contract USD and automate_review / template_library / contract_healthy. Params: contracts_per_month=, envelope_cost_usd=, hourly_rate_usd= (required), review_minutes=, automation_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "contracts_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "contracts signed per month, required",
+            "example": "60"
+          },
+          {
+            "name": "envelope_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "e-signature envelope cost, required",
+            "example": "15"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "reviewer hourly rate, required",
+            "example": "85"
+          },
+          {
+            "name": "review_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human review minutes per contract, default 30",
+            "example": "30"
+          },
+          {
+            "name": "automation_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of review automatable 0-100, default 0",
+            "example": "0"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-data-labeling-cost": {
+      "get": {
+        "summary": "Agent Data Labeling Cost",
+        "description": "x402-agent-data-labeling-cost: what does agent training or eval labeling cost? Examples x per-label rate with a QA rework share, returning per-1k USD and active_learning / sample_first / labeling_healthy verdicts for full-set vs sampled labeling. Params: examples_count=, per_label_usd= (required), qa_rework_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "examples_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "examples to label, required",
+            "example": "20000"
+          },
+          {
+            "name": "per_label_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per labeled example, required",
+            "example": "0.12"
+          },
+          {
+            "name": "qa_rework_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of labels needing QA rework 0-100, default 10",
+            "example": "10"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-call-minutes-cost": {
+      "get": {
+        "summary": "Agent Call Minutes Cost",
+        "description": "x402-agent-call-minutes-cost: what do call agents cost per minute and per resolved call? Minutes x per-minute rate + platform fee, scored against resolved-call value, returning negotiate_minutes / optimize_prompts / minutes_healthy with ROI multiple. Params: minutes_per_month=, per_minute_usd= (required), platform_monthly_usd=, calls_resolved=, value_per_resolved_call_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "minutes_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Call Minutes per month, required",
+            "example": "5000"
+          },
+          {
+            "name": "per_minute_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per call minute, required",
+            "example": "0.15"
+          },
+          {
+            "name": "platform_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "call platform monthly fee, default 0",
+            "example": "99"
+          },
+          {
+            "name": "calls_resolved",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "calls successfully resolved per month, default 0",
+            "example": "800"
+          },
+          {
+            "name": "value_per_resolved_call_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "revenue value of one resolved call, default 0",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

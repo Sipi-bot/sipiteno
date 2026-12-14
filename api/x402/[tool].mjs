@@ -460,6 +460,11 @@ import { agentComplianceCostTool } from "../_lib/x402tools/x402-agent-compliance
 import { emailCampaignCostTool } from "../_lib/x402tools/x402-agent-email-campaign-cost.mjs";
 import { warehouseScanCostTool } from "../_lib/x402tools/x402-warehouse-scan-cost.mjs";
 import { localizationCostTool } from "../_lib/x402tools/x402-agent-localization-cost.mjs";
+import { featureFlagCostTool } from "../_lib/x402tools/x402-feature-flag-cost.mjs";
+import { vectorSearchCostTool } from "../_lib/x402tools/x402-vector-search-cost.mjs";
+import { agentContractCostTool } from "../_lib/x402tools/x402-agent-contract-cost.mjs";
+import { callMinutesCostTool } from "../_lib/x402tools/x402-agent-call-minutes-cost.mjs";
+import { dataLabelingCostTool } from "../_lib/x402tools/x402-agent-data-labeling-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -926,6 +931,11 @@ export const TOOLS = {
   "x402-agent-email-campaign-cost": emailCampaignCostTool,
   "x402-warehouse-scan-cost": warehouseScanCostTool,
   "x402-agent-localization-cost": localizationCostTool,
+  "x402-feature-flag-cost": featureFlagCostTool,
+  "x402-vector-search-cost": vectorSearchCostTool,
+  "x402-agent-contract-cost": agentContractCostTool,
+  "x402-agent-call-minutes-cost": callMinutesCostTool,
+  "x402-agent-data-labeling-cost": dataLabelingCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,

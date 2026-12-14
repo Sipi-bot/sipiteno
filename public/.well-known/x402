@@ -12147,6 +12147,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-feature-flag-cost",
+      "description": "x402-feature-flag-cost: is your feature-flag vendor cheaper than DIY? Sums seats x seat price + MAU pricing against amortized build hours plus monthly maintenance, returning vendor_wins / diy_wins / wash with the USD diff. Params: seats=, flags_active= (required), seat_cost_usd=, mau=, per_mau_cost_usd=, setup_hours=, hourly_rate_usd=, maintenance_hours=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-vector-search-cost",
+      "description": "x402-vector-search-cost: what does agent RAG retrieval cost? Query volume x per-million pricing plus embedding storage x per-GB with reindex multiplier, returning total monthly USD and per-query cost with batch_queries / cache_embeddings / search_healthy. Params: queries_per_month=, price_per_million_queries_usd= (required), storage_gb=, price_per_gb_month_usd=, reindexes_per_month=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-contract-cost",
+      "description": "x402-agent-contract-cost: what does contract paperwork on agent deal flow cost? Envelope fees x volume plus human review minutes x rate, with automation discount, returning per-contract USD and automate_review / template_library / contract_healthy. Params: contracts_per_month=, envelope_cost_usd=, hourly_rate_usd= (required), review_minutes=, automation_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-data-labeling-cost",
+      "description": "x402-agent-data-labeling-cost: what does agent training or eval labeling cost? Examples x per-label rate with a QA rework share, returning per-1k USD and active_learning / sample_first / labeling_healthy verdicts for full-set vs sampled labeling. Params: examples_count=, per_label_usd= (required), qa_rework_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-call-minutes-cost",
+      "description": "x402-agent-call-minutes-cost: what do call agents cost per minute and per resolved call? Minutes x per-minute rate + platform fee, scored against resolved-call value, returning negotiate_minutes / optimize_prompts / minutes_healthy with ROI multiple. Params: minutes_per_month=, per_minute_usd= (required), platform_monthly_usd=, calls_resolved=, value_per_resolved_call_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
