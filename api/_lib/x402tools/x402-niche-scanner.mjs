@@ -32,7 +32,7 @@ export const nicheScannerTool = {
   serviceName: "Sipiteno x402 Niche Scanner",
   tags: ["x402", "market", "gaps", "research", "seller", "agents"],
   description:
-    "What x402 tools are missing from the market? Send optional keywords and I scan the live nohumans catalog for each one and rank scarcity: zero paid matches = market gap (build first), 1-2 = thin market, more = crowded. Default scan covers 25 agent niches: sms, calendar, whois, pdf, ocr and more. For sellers picking what to build next. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-niche-scanner-preview.",
+    "x402 niche scanner: What x402 tools are missing from the market? Send optional keywords and I scan the live nohumans catalog for each one and rank scarcity: zero paid matches = market gap (build first), 1-2 = thin market, more = crowded. Default scan covers 25 agent niches: sms, calendar, whois, pdf, ocr and more. For sellers picking what to build next. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-niche-scanner-preview.",
   params: {
     keywords: { description: "Optional comma-separated keywords; default 25 standard agent niches" },
   },

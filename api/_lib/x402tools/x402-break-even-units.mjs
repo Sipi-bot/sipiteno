@@ -18,7 +18,7 @@ export const breakEvenUnitsTool = {
   serviceName: "Sipiteno Break-Even Units",
   tags: ["business", "pricing", "unit-economics"],
   description:
-    "How many sales you must make just to keep the lights on: contribution margin per unit (price minus unit cost), break-even units and revenue per month, units for a target profit, margin share of price, and a verdict including a warning when every sale loses money. Offline arithmetic. Send fixed_costs_usd_monthly=, price_per_unit=, variable_cost_per_unit=, target_profit_usd_monthly=. $0.002 USDC on Base. Preview at /api/x402/x402-break-even-units-preview.",
+    "x402 break even units calculator: How many sales you must make just to keep the lights on: contribution margin per unit (price minus unit cost), break-even units and revenue per month, units for a target profit, margin share of price, and a verdict including a warning when every sale loses money. Offline arithmetic. Send fixed_costs_usd_monthly=, price_per_unit=, variable_cost_per_unit=, target_profit_usd_monthly=. $0.002 USDC on Base. Preview at /api/x402/x402-break-even-units-preview.",
   params: {
     fixed_costs_usd_monthly: { description: "rent, salaries, software: costs that exist even at zero sales, USD/month" },
     price_per_unit: { description: "selling price of one unit, USD" },

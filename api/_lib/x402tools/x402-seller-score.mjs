@@ -24,7 +24,7 @@ export const sellerScoreTool = {
   serviceName: "Sipiteno x402 Seller Score",
   tags: ["x402", "trust", "seller", "vendor", "discovery", "agents"],
   description:
-    "Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established (5+ listings with verified probes), active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
+    "x402 seller score: Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established (5+ listings with verified probes), active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
   params: {
     domain: { description: "Seller domain to score, e.g. seller.com" },
   },

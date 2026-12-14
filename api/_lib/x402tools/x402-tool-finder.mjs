@@ -25,7 +25,7 @@ export const toolFinderTool = {
   serviceName: "Sipiteno x402 Tool Finder",
   tags: ["x402", "search", "cheapest", "discovery", "shopping", "agents"],
   description:
-    "What is the cheapest tool that does this? Send keywords and I search the live nohumans x402 catalog, keep the paid listings, sort by price, and return up to 5 matches: price, endpoint, category, probe-verified status, plus a market verdict: cheapest match / median / pricier, and how many listings matched. Use it before buying any x402 tool, or to scout what already exists. Charged when the search resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-tool-finder-preview.",
+    "x402 tool finder: What is the cheapest tool that does this? Send keywords and I search the live nohumans x402 catalog, keep the paid listings, sort by price, and return up to 5 matches: price, endpoint, category, probe-verified status, plus a market verdict: cheapest match / median / pricier, and how many listings matched. Use it before buying any x402 tool, or to scout what already exists. Charged when the search resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-tool-finder-preview.",
   params: {
     q: { description: "Keywords, e.g. weather, price, wallet balance" },
     max_price: { description: "Optional max price in USDC" },

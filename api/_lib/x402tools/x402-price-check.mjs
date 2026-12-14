@@ -24,7 +24,7 @@ export const priceCheckTool = {
   serviceName: "Sipiteno x402 Price Check",
   tags: ["x402", "price", "consistency", "seller", "audit"],
   description:
-    "Does your advertised price match what buyers actually pay? Send an endpoint URL and I compare two sources in one call: the price in the domain's /.well-known/x402 manifest (what directories advertise) and the live 402 challenge (what wallets get charged). Returns both values and a verdict: match, mismatch (with the delta), manifest-missing, or challenge-broken. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-check-preview.",
+    "x402 price check: Does your advertised price match what buyers actually pay? Send an endpoint URL and I compare two sources in one call: the price in the domain's /.well-known/x402 manifest (what directories advertise) and the live 402 challenge (what wallets get charged). Returns both values and a verdict: match, mismatch (with the delta), manifest-missing, or challenge-broken. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-check-preview.",
   params: {
     endpoint: { description: "Paid endpoint URL to audit" },
   },

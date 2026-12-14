@@ -20,7 +20,7 @@ export const facilitatorCheckTool = {
   serviceName: "Sipiteno x402 Facilitator Check",
   tags: ["x402", "facilitator", "health", "seller", "base"],
   description:
-    "Is your x402 facilitator actually working before your buyers hit it? Send a facilitator base URL (or cdp / payai) and I probe its verify endpoint free (no real payment payloads): reachability, response latency, whether it answers with structured JSON, and a plain verdict: healthy / degraded / down. Charged when the check resolves. $0.005 USDC on Base. Preview at /api/x402/x402-facilitator-check-preview.",
+    "x402 facilitator check: Is your x402 facilitator actually working before your buyers hit it? Send a facilitator base URL (or cdp / payai) and I probe its verify endpoint free (no real payment payloads): reachability, response latency, whether it answers with structured JSON, and a plain verdict: healthy / degraded / down. Charged when the check resolves. $0.005 USDC on Base. Preview at /api/x402/x402-facilitator-check-preview.",
   params: {
     facilitator: { description: "Base URL or known name: cdp, payai" },
   },

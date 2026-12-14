@@ -29,7 +29,7 @@ export const catalogStatsTool = {
   serviceName: "Sipiteno x402 Catalog Stats",
   tags: ["x402", "market", "stats", "catalog", "agents"],
   description:
-    "How big is the x402 tool market right now? One call returns the live nohumans catalog snapshot: total listings (from the index count), verified vs unverified split, paid-share and median price, top categories, and the biggest sellers. Use it for market sizing, seller research, or a health check before launching a tool. Charged when the snapshot resolves. $0.005 USDC on Base. Preview at /api/x402/x402-catalog-stats-preview.",
+    "x402 catalog stats: How big is the x402 tool market right now? One call returns the live nohumans catalog snapshot: total listings (from the index count), verified vs unverified split, paid-share and median price, top categories, and the biggest sellers. Use it for market sizing, seller research, or a health check before launching a tool. Charged when the snapshot resolves. $0.005 USDC on Base. Preview at /api/x402/x402-catalog-stats-preview.",
   params: {},
   required: [],
   exampleQuery: {},

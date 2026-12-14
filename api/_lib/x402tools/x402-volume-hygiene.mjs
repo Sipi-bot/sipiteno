@@ -72,7 +72,7 @@ export const volumeHygieneTool = {
   serviceName: "Sipiteno Volume Hygiene Check",
   tags: ["agent-tools", "x402"],
   description:
-    "Before quoting x402 volume, x402-volume-hygiene separates raw from adjusted per the Artemis methodology that filters wash/test activity - market precedent: $135.7M raw vs $15.0M adjusted on x402 as of Apr 2026 (~89% wash/test). Returns adjusted_volume, inflation_ratio, clean / inflated / wash_heavy. Pure math, no network. $0.002 on Base. Params: raw_volume_usd= (required), raw_tx_count= (required), wash_test_share_pct= (required).",
+    "x402 volume hygiene check: Before quoting x402 volume, x402-volume-hygiene separates raw from adjusted per the Artemis methodology that filters wash/test activity - market precedent: $135.7M raw vs $15.0M adjusted on x402 as of Apr 2026 (~89% wash/test). Returns adjusted_volume, inflation_ratio, clean / inflated / wash_heavy. Pure math, no network. $0.002 on Base. Params: raw_volume_usd= (required), raw_tx_count= (required), wash_test_share_pct= (required).",
   params: {
     raw_volume_usd: { description: "raw quoted volume in USD, required, number > 0" },
     raw_tx_count: { description: "raw transaction count, required, integer >= 1" },
