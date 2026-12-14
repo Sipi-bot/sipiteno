@@ -495,6 +495,11 @@ import { translationCostTool } from "../_lib/x402tools/x402-agent-translation-co
 import { standupCostTool } from "../_lib/x402tools/x402-agent-standup-cost.mjs";
 import { kycCostTool } from "../_lib/x402tools/x402-agent-kyc-cost.mjs";
 import { backgroundCheckCostTool } from "../_lib/x402tools/x402-agent-background-check-cost.mjs";
+import { stockPhotosCostTool } from "../_lib/x402tools/x402-agent-stock-photos-cost.mjs";
+import { renderCostTool } from "../_lib/x402tools/x402-agent-render-cost.mjs";
+import { proxyCostTool } from "../_lib/x402tools/x402-agent-proxy-cost.mjs";
+import { captchaCostTool } from "../_lib/x402tools/x402-agent-captcha-cost.mjs";
+import { voipCostTool } from "../_lib/x402tools/x402-agent-voip-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -996,6 +1001,11 @@ export const TOOLS = {
   "x402-agent-standup-cost": standupCostTool,
   "x402-agent-kyc-cost": kycCostTool,
   "x402-agent-background-check-cost": backgroundCheckCostTool,
+  "x402-agent-stock-photos-cost": stockPhotosCostTool,
+  "x402-agent-render-cost": renderCostTool,
+  "x402-agent-proxy-cost": proxyCostTool,
+  "x402-agent-captcha-cost": captchaCostTool,
+  "x402-agent-voip-cost": voipCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,
