@@ -1183,6 +1183,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-async-video-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-audit-log-spec</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1340,6 +1346,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-category-fit</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-cdp-event-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1728,7 +1740,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-extract-cashtags</loc>
     <lastmod>2026-12-11</lastmod>
@@ -1825,7 +1836,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-extract-ips</loc>
     <lastmod>2026-12-11</lastmod>
@@ -1880,7 +1890,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-extract-ports</loc>
     <lastmod>2026-12-11</lastmod>
@@ -1911,7 +1920,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-extract-speeds</loc>
     <lastmod>2026-12-11</lastmod>
@@ -1948,7 +1956,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-extract-volumes</loc>
     <lastmod>2026-12-11</lastmod>
@@ -2381,7 +2388,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
-  
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-mpp-fit</loc>
     <lastmod>2026-12-11</lastmod>
@@ -2444,6 +2450,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-number-words</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-observability-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -2695,6 +2707,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-rank-tracking-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-rate-limit-budget</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -2930,6 +2948,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-session-growth-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-session-replay-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
