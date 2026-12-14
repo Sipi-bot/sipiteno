@@ -26,7 +26,7 @@ export const sigVerifyTool = {
     nonce: { description: "For SIWE messages: expected nonce (optional)" },
   },
   required: ["address", "message", "signature"],
-  exampleQuery: { address: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", message: "hello", signature: "0x..." },
+  exampleQuery: { address: "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266", message: "hello", signature: "0xf16ea9a3478698f695fd1401bfe27e9e4a7e8e3da94aa72b021125e31fa899cc573c48ea3fe1d4ab61a9db10c19032026e3ed2dbccba5a178235ac27f94504311c" },
   outputSchema: {
     type: "object",
     properties: { valid: { type: "boolean" } },
