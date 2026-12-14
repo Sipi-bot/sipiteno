@@ -480,6 +480,11 @@ import { transcriptionCostTool } from "../_lib/x402tools/x402-agent-transcriptio
 import { mapsCostTool } from "../_lib/x402tools/x402-agent-maps-cost.mjs";
 import { scraperCostTool } from "../_lib/x402tools/x402-agent-scraper-cost.mjs";
 import { accountingCostTool } from "../_lib/x402tools/x402-agent-accounting-cost.mjs";
+import { adspendCostTool } from "../_lib/x402tools/x402-agent-adspend-cost.mjs";
+import { crmCostTool } from "../_lib/x402tools/x402-agent-crm-cost.mjs";
+import { supportResolutionCostTool } from "../_lib/x402tools/x402-agent-support-resolution-cost.mjs";
+import { timeTrackingCostTool } from "../_lib/x402tools/x402-agent-time-tracking-cost.mjs";
+import { seoToolsCostTool } from "../_lib/x402tools/x402-agent-seo-tools-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -966,6 +971,11 @@ export const TOOLS = {
   "x402-agent-maps-cost": mapsCostTool,
   "x402-agent-scraper-cost": scraperCostTool,
   "x402-agent-accounting-cost": accountingCostTool,
+  "x402-agent-adspend-cost": adspendCostTool,
+  "x402-agent-crm-cost": crmCostTool,
+  "x402-agent-support-resolution-cost": supportResolutionCostTool,
+  "x402-agent-time-tracking-cost": timeTrackingCostTool,
+  "x402-agent-seo-tools-cost": seoToolsCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,
