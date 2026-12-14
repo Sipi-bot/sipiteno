@@ -485,6 +485,11 @@ import { crmCostTool } from "../_lib/x402tools/x402-agent-crm-cost.mjs";
 import { supportResolutionCostTool } from "../_lib/x402tools/x402-agent-support-resolution-cost.mjs";
 import { timeTrackingCostTool } from "../_lib/x402tools/x402-agent-time-tracking-cost.mjs";
 import { seoToolsCostTool } from "../_lib/x402tools/x402-agent-seo-tools-cost.mjs";
+import { olapCostTool } from "../_lib/x402tools/x402-agent-olap-cost.mjs";
+import { storageCostTool } from "../_lib/x402tools/x402-agent-storage-cost.mjs";
+import { surveyCostTool } from "../_lib/x402tools/x402-agent-survey-cost.mjs";
+import { webinarCostTool } from "../_lib/x402tools/x402-agent-webinar-cost.mjs";
+import { recruitingCostTool } from "../_lib/x402tools/x402-agent-recruiting-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -976,6 +981,11 @@ export const TOOLS = {
   "x402-agent-support-resolution-cost": supportResolutionCostTool,
   "x402-agent-time-tracking-cost": timeTrackingCostTool,
   "x402-agent-seo-tools-cost": seoToolsCostTool,
+  "x402-agent-olap-cost": olapCostTool,
+  "x402-agent-storage-cost": storageCostTool,
+  "x402-agent-survey-cost": surveyCostTool,
+  "x402-agent-webinar-cost": webinarCostTool,
+  "x402-agent-recruiting-cost": recruitingCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,

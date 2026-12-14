@@ -40491,6 +40491,336 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-olap-cost": {
+      "get": {
+        "summary": "Agent OLAP Cost",
+        "description": "x402-agent-olap-cost: what does the analytics warehouse cost per query? Queries x credits x credit price plus idle-warehouse burn, returning cost per query and kill_idle_warehouse / cluster_downsize / warehouse_healthy. Params: queries_per_month= (required), credits_per_query=, credit_price_usd=, idle_pct=. Deterministic math, no warehouse account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "queries_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "queries per month, required",
+            "example": "100000"
+          },
+          {
+            "name": "credits_per_query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "warehouse credits per query, default 0.5",
+            "example": "0.5"
+          },
+          {
+            "name": "credit_price_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per credit, default 2.3",
+            "example": "2.3"
+          },
+          {
+            "name": "idle_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of compute burned while idle 0-100, default 20",
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-storage-cost": {
+      "get": {
+        "summary": "Agent Storage Cost",
+        "description": "x402-agent-storage-cost: what does team file storage cost per active user? Seats x price plus stored-GB fees with stale-data share and inactive-seat waste, returning downgrade_plan / dedupe_files / storage_healthy. Params: seats=, active_users= (required), seat_cost_usd=, stale_files_pct=, storage_gb=, per_gb_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid storage seats, required",
+            "example": "25"
+          },
+          {
+            "name": "active_users",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "users active weekly, required",
+            "example": "9"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 15",
+            "example": "15"
+          },
+          {
+            "name": "stale_files_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent stale data 0-100, default 45",
+            "example": "45"
+          },
+          {
+            "name": "storage_gb",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "stored gigabytes, default 500",
+            "example": "500"
+          },
+          {
+            "name": "per_gb_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per GB, default 0.01",
+            "example": "0.01"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-survey-cost": {
+      "get": {
+        "summary": "Agent Survey Cost",
+        "description": "x402-agent-survey-cost: what does one completed survey response cost? Responses x per-response price plus seats with partial-response waste, returning cost per completed response and shorten_survey / drop_premium_tier / survey_healthy. Params: responses_per_month= (required), price_per_response_usd=, seats=, seat_cost_usd=, partial_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "responses_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "responses collected per month, required",
+            "example": "8000"
+          },
+          {
+            "name": "price_per_response_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per response, default 0.5",
+            "example": "0.5"
+          },
+          {
+            "name": "seats",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "survey platform seats, default 3",
+            "example": "3"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 30",
+            "example": "30"
+          },
+          {
+            "name": "partial_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent partial responses 0-100, default 25",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-webinar-cost": {
+      "get": {
+        "summary": "Agent Webinar Cost",
+        "description": "x402-agent-webinar-cost: what does one webinar attendee really cost? Registrants x price plus platform fee with no-show waste, returning cost per attendee and fix_reminders / cap_registration / webinar_healthy. Params: registrants= (required), price_per_registrant_usd=, show_rate_pct=, platform_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "registrants",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "registrants per webinar or month, required",
+            "example": "5000"
+          },
+          {
+            "name": "price_per_registrant_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per registrant, default 0.35",
+            "example": "0.35"
+          },
+          {
+            "name": "show_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of registrants who attend 0-100, default 40",
+            "example": "40"
+          },
+          {
+            "name": "platform_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "webinar platform monthly fee, default 99",
+            "example": "99"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-recruiting-cost": {
+      "get": {
+        "summary": "Agent Recruiting Cost",
+        "description": "x402-agent-recruiting-cost: what does one hire cost through the recruiting stack? Recruiter seats x price plus sourcing hours with ignored-outreach waste, returning cost per hire and rewrite_outreach / drop_recruiter_seats / hiring_healthy. Params: seats=, hires_per_month= (required), seat_cost_usd=, ignored_pct=, recruiter_hours_per_hire=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "recruiter seats, required",
+            "example": "4"
+          },
+          {
+            "name": "hires_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "hires closed per month, required",
+            "example": "6"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 170",
+            "example": "170"
+          },
+          {
+            "name": "ignored_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of outreach that gets no reply 0-100, default 70",
+            "example": "70"
+          },
+          {
+            "name": "recruiter_hours_per_hire",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "sourcing hours per hire, default 20",
+            "example": "20"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "recruiter hourly rate, default 35",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
