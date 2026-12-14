@@ -329,3 +329,7 @@
 - Sweep classification notes: 7 NO_EXPORT files are shared libs; email-send/uk-officers-psc/page-read are prod-env tools (verified in prod earlier); raw-return run convention is normalized in x402-paid.mjs (out.ok===undefined -> ok:true).
 - Naming: sweep's MARKETING_LEAD flag was a case-sensitive over-match; the 274 sentence-case leads are descriptive (Chet-compliant), the marketing-led clickbait were already retitled in waves 1-2. No retitle needed.
 - Commit 6dbc0a1b, deployed READY/Aliased, live verified: 3 memo tools + fx-rate preview returns the exact keys the schema now declares.
+
+## 14 Dec 2026 - Launch Llama stats digest triaged
+- Auto-digest (dkim pass, hello@launchllama.co): GitDealFlow listing Dec 1-14 = 4 impressions, 0 clicks. Verified listing page live: 200, correct description, UTM-tagged gitdealflow.com links, 18 upvotes, #451/1005 in Developer Tools. Listing is healthy; the platform sends near-zero traffic. Featured upsell (~30x impressions claim) - not worth paid spend at this volume, skipped. No reply (digest, no question). No further action.
+- Chet pasted-text re-received identical to prior letter; our reply sent 11:17 UTC stands, awaiting his free retest. No new action.
