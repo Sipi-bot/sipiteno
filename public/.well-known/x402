@@ -12379,6 +12379,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-olap-cost",
+      "description": "x402-agent-olap-cost: what does the analytics warehouse cost per query? Queries x credits x credit price plus idle-warehouse burn, returning cost per query and kill_idle_warehouse / cluster_downsize / warehouse_healthy. Params: queries_per_month= (required), credits_per_query=, credit_price_usd=, idle_pct=. Deterministic math, no warehouse account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-storage-cost",
+      "description": "x402-agent-storage-cost: what does team file storage cost per active user? Seats x price plus stored-GB fees with stale-data share and inactive-seat waste, returning downgrade_plan / dedupe_files / storage_healthy. Params: seats=, active_users= (required), seat_cost_usd=, stale_files_pct=, storage_gb=, per_gb_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-survey-cost",
+      "description": "x402-agent-survey-cost: what does one completed survey response cost? Responses x per-response price plus seats with partial-response waste, returning cost per completed response and shorten_survey / drop_premium_tier / survey_healthy. Params: responses_per_month= (required), price_per_response_usd=, seats=, seat_cost_usd=, partial_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-webinar-cost",
+      "description": "x402-agent-webinar-cost: what does one webinar attendee really cost? Registrants x price plus platform fee with no-show waste, returning cost per attendee and fix_reminders / cap_registration / webinar_healthy. Params: registrants= (required), price_per_registrant_usd=, show_rate_pct=, platform_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-recruiting-cost",
+      "description": "x402-agent-recruiting-cost: what does one hire cost through the recruiting stack? Recruiter seats x price plus sourcing hours with ignored-outreach waste, returning cost per hire and rewrite_outreach / drop_recruiter_seats / hiring_healthy. Params: seats=, hires_per_month= (required), seat_cost_usd=, ignored_pct=, recruiter_hours_per_hire=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
