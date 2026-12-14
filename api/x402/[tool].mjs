@@ -470,6 +470,11 @@ import { schedulingCostTool } from "../_lib/x402tools/x402-agent-scheduling-cost
 import { copyQaCostTool } from "../_lib/x402tools/x402-agent-copyqa-cost.mjs";
 import { egressCostTool } from "../_lib/x402tools/x402-agent-egress-cost.mjs";
 import { secretsCostTool } from "../_lib/x402tools/x402-agent-secrets-cost.mjs";
+import { formBuilderCostTool } from "../_lib/x402tools/x402-agent-form-builder-cost.mjs";
+import { knowledgeBaseCostTool } from "../_lib/x402tools/x402-agent-kb-cost.mjs";
+import { helpdeskCostTool } from "../_lib/x402tools/x402-agent-helpdesk-cost.mjs";
+import { backupCostTool } from "../_lib/x402tools/x402-agent-backup-cost.mjs";
+import { statusPageCostTool } from "../_lib/x402tools/x402-agent-status-page-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -946,6 +951,11 @@ export const TOOLS = {
   "x402-agent-copyqa-cost": copyQaCostTool,
   "x402-agent-egress-cost": egressCostTool,
   "x402-agent-secrets-cost": secretsCostTool,
+  "x402-agent-form-builder-cost": formBuilderCostTool,
+  "x402-agent-kb-cost": knowledgeBaseCostTool,
+  "x402-agent-helpdesk-cost": helpdeskCostTool,
+  "x402-agent-backup-cost": backupCostTool,
+  "x402-agent-status-page-cost": statusPageCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,
