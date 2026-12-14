@@ -389,7 +389,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Token contract address on Base (0x\u202640 hex)"
+            "description": "Token contract address on Base (0x…40 hex)"
           }
         ],
         "x-sipiteno-example-query": {
@@ -1367,7 +1367,7 @@
             "description": "Invalid input; no payment was taken."
           },
           "402": {
-            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 5000 atomic USDC on Base."
+            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f…4b85, amount 5000 atomic USDC on Base."
           },
           "404": {
             "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
@@ -11360,7 +11360,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "caf\u00e9 Zo\u00eb na\u00efve"
+          "text": "café Zoë naïve"
         },
         "x-sipiteno-params": {
           "text": {
@@ -12828,7 +12828,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Pull quantity+unit pairs from text, offline",
-        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
         "tags": [
           "x402"
         ],
@@ -13103,7 +13103,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "great launch \ud83c\udf89\ud83c\udf89 thanks \ud83d\udc4d\ud83c\udffd"
+          "text": "great launch 🎉🎉 thanks 👍🏽"
         },
         "x-sipiteno-params": {
           "text": {
@@ -15584,7 +15584,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "Caf\u00e9 Gr\u00fcnde: Best Coffee!"
+          "text": "Café Gründe: Best Coffee!"
         },
         "x-sipiteno-params": {
           "text": {
@@ -38445,6 +38445,356 @@
         "responses": {
           "200": {
             "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-error-budget-cost": {
+      "get": {
+        "summary": "Error Budget Cost",
+        "description": "x402-error-budget-cost: what does your error budget burn in dollars? Sums failed-call refund cost (calls x errors_per_1000 x cost_per_call) plus downtime cost against the monthly budget, returning burn_budget / burn_warning / budget_healthy with burn percent. Params: calls_per_month=, cost_per_call_usd=, errors_per_1000= (required), downtime_minutes=, cost_per_downtime_minute_usd=, budget_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "calls_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent API calls per month, required",
+            "example": "200000"
+          },
+          {
+            "name": "cost_per_call_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost per call you pay or charge, required",
+            "example": "0.004"
+          },
+          {
+            "name": "errors_per_1000",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "failed calls per 1000, required",
+            "example": "3.5"
+          },
+          {
+            "name": "downtime_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "downtime minutes per month, default 0",
+            "example": "15"
+          },
+          {
+            "name": "cost_per_downtime_minute_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost per downtime minute, default 50",
+            "example": ""
+          },
+          {
+            "name": "budget_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly error/reliability budget, default 500",
+            "example": "900"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-compliance-cost": {
+      "get": {
+        "summary": "Agent Compliance Cost",
+        "description": "x402-agent-compliance-cost: what does SOC 2 evidence really cost an agent company? Compares manual hours x rate vs automated platform math across controls, auditor fee included, returning automate_now / modest_savings / keep_manual with saved USD per cycle. Params: controls_count=, auditor_fee_usd=, hourly_rate_usd= (required), hours_per_control=, automation_pct=, platform_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "controls_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "number of compliance controls in scope, required",
+            "example": "57"
+          },
+          {
+            "name": "auditor_fee_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "auditor fee per cycle, required",
+            "example": "8000"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "blended hourly rate of the person gathering evidence, required",
+            "example": "85"
+          },
+          {
+            "name": "hours_per_control",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "manual hours per control per cycle, default 2",
+            "example": "2"
+          },
+          {
+            "name": "automation_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of evidence automatable 0-100, default 0",
+            "example": "60"
+          },
+          {
+            "name": "platform_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "automation platform cost per cycle, default 1200",
+            "example": "1200"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-email-campaign-cost": {
+      "get": {
+        "summary": "Agent Email Campaign Cost",
+        "description": "x402-agent-email-campaign-cost: what does an agent outreach campaign cost per reply? Sums platform fee + per-send cost, divides by replies from reply rate, and scores value per reply against cost, returning scale_campaign / tune_targeting / stop_sending with ROI multiple. Params: sends_per_month=, per_send_cost_usd=, value_per_reply_usd= (required), platform_monthly_usd=, reply_rate_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "sends_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "emails sent per month, required",
+            "example": "25000"
+          },
+          {
+            "name": "per_send_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost per send, required",
+            "example": "0.001"
+          },
+          {
+            "name": "value_per_reply_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "revenue value of one reply, required",
+            "example": "120"
+          },
+          {
+            "name": "platform_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "email platform monthly fee, default 0",
+            "example": "45"
+          },
+          {
+            "name": "reply_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "reply rate percent 0-100, default 2",
+            "example": "1.6"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-warehouse-scan-cost": {
+      "get": {
+        "summary": "Warehouse Scan Cost",
+        "description": "x402-warehouse-scan-cost: what do agent queries cost to scan? Multiplies queries x avg GB scanned x days against per-TB pricing, applies cache-hit discount, and returns monthly USD plus per-query cost with restructure_queries / tune_cache / scan_healthy. Params: queries_per_day=, avg_gb_per_query=, price_per_tb_usd= (required), days_per_month=, cache_hit_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "queries_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent queries per day, required",
+            "example": "1500"
+          },
+          {
+            "name": "avg_gb_per_query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average GB scanned per query, required",
+            "example": "2.4"
+          },
+          {
+            "name": "price_per_tb_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per TB scanned, required",
+            "example": "6.25"
+          },
+          {
+            "name": "days_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "billing days per month, default 30",
+            "example": "30"
+          },
+          {
+            "name": "cache_hit_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent served from cache 0-100, default 0",
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-localization-cost": {
+      "get": {
+        "summary": "Agent Localization Cost",
+        "description": "x402-agent-localization-cost: what does localizing an agent product into N languages cost? Words x languages x per-word MT rate plus a human-review share, returning per-language USD and negotiate_tier / phase_rollout / localization_healthy. Params: word_count=, languages= (required), per_word_cost_usd=, review_pct=, review_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "word_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "source words to localize, required",
+            "example": "8200"
+          },
+          {
+            "name": "languages",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "target language count, required",
+            "example": "12"
+          },
+          {
+            "name": "per_word_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-word machine translation cost, default 0.06",
+            "example": "0.055"
+          },
+          {
+            "name": "review_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of words sent to human review 0-100, default 0",
+            "example": "25"
+          },
+          {
+            "name": "review_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-word human review rate, default 0.03",
+            "example": "0.03"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
           },
           "402": {
             "description": "x402 v2 payment challenge"
