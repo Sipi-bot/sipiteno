@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Agent Readiness: Can AI Shopping Agents Actually Buy From Your Store?</title>
+<meta name="description" content="AI shopping agents now read stores before humans do. One $0.05 API call checks whether a Shopify store answers agent questions through /api/mcp: pre-Christmas delivery dates and return windows. Get a pass/fail verdict with the exact fix list.">
+<meta name="keywords" content="shopify agent readiness, shopify mcp endpoint, agentic commerce shopify, ai shopping agent store check, shopify api mcp, agent-ready storefront, agentic checkout readiness">
+<link rel="canonical" href="https://sipiteno.com/shopify-agent-readiness">
+<meta property="og:title" content="Shopify Agent Readiness: can AI shopping agents buy from your store?">
+<meta property="og:description" content="One API call checks whether your Shopify store answers the two questions every AI shopping agent asks: delivery-by date and return window. $0.05 per store, free preview.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/shopify-agent-readiness">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em;white-space:pre-wrap;word-break:break-all}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can AI shopping agents buy from my Shopify store?","acceptedAnswer":{"@type":"Answer","text":"Only if your store answers structured questions the way agents read them. Shopify exposes an /api/mcp endpoint that agents query for facts like delivery-by dates and return windows. If those two answers fail or come back unusable, an agent either skips your product or guesses wrong, and you never see the visitor. A one-call readiness check tests exactly those answers and returns pass or fail with a fix list."}},
+{"@type":"Question","name":"What is the Shopify /api/mcp endpoint?","acceptedAnswer":{"@type":"Answer","text":"It is the machine-facing surface Shopify gives stores for agentic commerce. AI shopping agents ask it natural questions such as 'can this arrive before December 24' or 'what is the return window in days'. The endpoint either answers with usable values or it does not. The store-check API probes it the way a real agent would, from the outside, with no store access needed."}},
+{"@type":"Question","name":"How do I check if my store is agent-ready?","acceptedAnswer":{"@type":"Answer","text":"Call https://sipiteno.com/api/x402/x402-store-check-preview?store=your-store.myshopify.com for free to see the two agent answers. The paid call ($0.05, USDC on Base via x402) returns a verdict, both answers with evidence, and the exact fixes when something fails. No install, no app, no store login - it reads your storefront the way an outside agent does."}},
+{"@type":"Question","name":"What breaks agent readiness most often?","acceptedAnswer":{"@type":"Answer","text":"The two recurring failures are missing or vague delivery promises (agents need a concrete date, not '3-5 business days' without a cutoff calendar) and return windows stated in prose instead of a day count. Both are fixable in your shipping settings and policy pages, and the check tells you which one failed and how."}},
+{"@type":"Question","name":"Why does this matter for revenue?","acceptedAnswer":{"@type":"Answer","text":"Agentic traffic does not show up in your analytics the way human visits do. Agents compare stores head-to-head on structured facts and present the buyer one option. If your store is the one that cannot answer, you are invisible in a channel that is growing every month, and you will never know you lost the sale. The $0.05 check is the cheapest way to find out before a competitor's store answers better."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sipiteno Store Check","applicationCategory":"BusinessApplication","operatingSystem":"Any","url":"https://sipiteno.com/shopify-agent-readiness","offers":{"@type":"Offer","price":"0.05","priceCurrency":"USD"},"description":"Agent-readiness check for Shopify stores: probes the /api/mcp endpoint the way AI shopping agents do, verifies delivery-by and return-window answers, returns a verdict with a fix list."}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno field notes · updated 14 December 2026 · tools shipped and live-checked</p>
+<h1>Shopify agent readiness: can AI shopping agents actually buy from your store?</h1>
+<p class="lead">Your next customer may never open your storefront. AI shopping agents read stores through structured endpoints, compare them head-to-head on hard facts, and present the buyer one recommendation. If your store cannot answer the two questions every agent asks - <em>will it arrive by Christmas</em> and <em>how many days do I have to return it</em> - you are invisible in that channel. One $0.05 API call tells you which one you are.</p>
+
+<h2>The two questions agents always ask</h2>
+<table>
+<tr><th>Question</th><th>What the agent needs</th><th>What usually breaks</th></tr>
+<tr><td>"Can this arrive before December 24?"</td><td>A concrete last-order date for holiday delivery</td><td>Only relative windows ("3-5 business days") with no cutoff calendar</td></tr>
+<tr><td>"How long do I have to return it?"</td><td>A return window in days</td><td>Return policy written in prose, no machine-readable day count</td></tr>
+</table>
+
+<h2>Check your store in one call</h2>
+<code>GET https://sipiteno.com/api/x402/x402-store-check-preview?store=your-store.myshopify.com   (free)
+GET https://sipiteno.com/api/x402/x402-store-check?store=your-store.myshopify.com           ($0.05, signed verdict)</code>
+<p>The check probes your store's <code>/api/mcp</code> endpoint exactly the way an outside AI shopping agent would - no app install, no store login, no code on your side. You get both agent answers with evidence, a pass/fail verdict, and when something fails, the specific fix: which setting or policy page to change.</p>
+
+<div class="card">
+<p><strong>The 10-minute fix loop:</strong> run the free preview on your store; if either answer fails, fix that one setting (shipping cutoff or policy day-count); re-run the paid check for the signed pass; keep the verdict on file - agents re-read stores, and a store that answers today can silently break after your next theme or policy change. Re-check after every storefront update.</p>
+</div>
+
+<h2>Beyond the check: make the answers unmissable</h2>
+<ul>
+<li><a href="https://sipiteno.com/api/x402/store-policy">store-policy</a> - generates or grades a machine-readable store policy block (sp.v1) so agents read your terms without guessing.</li>
+<li><a href="https://sipiteno.com/agent-readiness-checklist">agent-readiness checklist</a> - the full storefront walkthrough: what agents look for beyond the two facts, page by page.</li>
+<li><a href="https://sipiteno.com/x402-catalog">full x402 tool catalog</a> - 450+ paid per-call APIs your own agents can use, from payment policy to dispute packs.</li>
+</ul>
+
+<footer>Sipiteno runs the x402 tool catalog at sipiteno.com - 450+ shipped tools, every endpoint live-checked weekly. This page targets Shopify store owners preparing for agentic commerce; the paid endpoint is <a href="https://sipiteno.com/api/x402/x402-store-check">x402-store-check</a>. Real agents already pay for this check.</footer>
+</main>
+</body>
+</html>
