@@ -306,3 +306,11 @@
 - Sitemap regenerated with all 405 URLs; IndexNow key file serves 200; ping submitted to Bing/search indexes.
 - agent402.tools reindex after deploy: listed:true. x402dash GET coverage check hit 429 window (routine sweep owns that lane; 50 routes confirmed listed on page 1).
 - New gap product proposal pending owner avatar approval (Brunson gate): Agent Uptime SLA Auditor.
+
+## 14 Dec 2026 - 3 new infra tools shipped + pSEO family + sweep
+- Gap products (generic agent-infra lane, proven top-volume pattern): x402-regex (pattern tester with replace preview, ReDoS guards), x402-base64 (encode/decode with strict padding check), x402-email-validate (structural verdict + typo flags, no DNS). wk 406-408.
+- Wired into route registry (api/x402/[tool].mjs TOOLS map - sync-generic does NOT wire routes, caught via prod unknown_tool and fixed same pass). Commit 052eeb54 + registry commit; deployed, READY/Aliased verified.
+- Prod verified: 3 previews would_charge:true with correct outputs; x402-regex paid route serves exact/eip155:8453/2000 challenge.
+- pSEO family shipped: 408 per-tool pages /x402-tools/<slug> (titles<=60, metas<=155, canonical, BreadcrumbList+SoftwareApplication JSON-LD, 8 cross-links each, registry data only). Sitemap has all; IndexNow ping answered 200 (key file verified 200 before ping per standing rule). agent402 reindex listed:true toolCount 465.
+- x402scan origin re-run: SIWX signature rejected twice (wallet mismatch server-side; local verify passes). Script scripts/x402scan-register-origin.mjs saved with message-in-payload variant; wizard lane remains. NOT counted as registered.
+- dash/402dir/PayAPI windows: dash GET 429 (routine owns the lane), PayAPI ip window held by earlier passes - 3 new slugs queued in DISTRIBUTION-BACKLOG.json for the routine sweep.
