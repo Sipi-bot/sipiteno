@@ -455,6 +455,11 @@ import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calcu
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
 import { embedBillTool } from "../_lib/x402tools/x402-embed-bill.mjs";
 import { observabilityCostTool } from "../_lib/x402tools/x402-observability-cost.mjs";
+import { errorBudgetCostTool } from "../_lib/x402tools/x402-error-budget-cost.mjs";
+import { agentComplianceCostTool } from "../_lib/x402tools/x402-agent-compliance-cost.mjs";
+import { emailCampaignCostTool } from "../_lib/x402tools/x402-agent-email-campaign-cost.mjs";
+import { warehouseScanCostTool } from "../_lib/x402tools/x402-warehouse-scan-cost.mjs";
+import { localizationCostTool } from "../_lib/x402tools/x402-agent-localization-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -916,6 +921,11 @@ export const TOOLS = {
   "x402-md-links": mdLinksTool,
   "x402-embed-bill": embedBillTool,
   "x402-observability-cost": observabilityCostTool,
+  "x402-error-budget-cost": errorBudgetCostTool,
+  "x402-agent-compliance-cost": agentComplianceCostTool,
+  "x402-agent-email-campaign-cost": emailCampaignCostTool,
+  "x402-warehouse-scan-cost": warehouseScanCostTool,
+  "x402-agent-localization-cost": localizationCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,

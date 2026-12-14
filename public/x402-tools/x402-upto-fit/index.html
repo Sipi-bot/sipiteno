@@ -38,11 +38,11 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p>the EVM upto path (EIP-3009, PR 3867) merged 3 Dec 2026 lets a buyer sign once for a maximum and get the metered amount charged, the rest refunded. Decide before you ship it: send price_max_usd, expected_usd and calls_per_month, get one verdict (keep_per_call / margin_thin / upto_wins) with buyer exposure, monthly spend per scheme and signatures saved. $0.002 on Base. Preview at /api/x402/x402-upto-fit-preview.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-upto-fit-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-upto-fit">Endpoint docs (402 challenge)</a></p>
-<h2>Parameters</h2><ul><li><code>price_usd</code> (required) - your per-call price in USD, e</li><li><code>ada_price_usd</code> - optional ADA/USD rate for exact math, default 0</li></ul>
+<h2>Parameters</h2><ul><li><code>price_usd</code> (required) - your per-call price in USD, e</li><li><code>ada_price_usd</code> - optional ADA/USD rate for exact math, default 0</li><li><code>price_max_usd</code> (required) - your quoted maximum per call in USD, e</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 <h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-description-quality">Description quality for x402 listings: Tanod's</a></li><li><a href="/x402-tools/x402-rail-fit">Payment-rail fit for x402 sellers: Cardano x402</a></li><li><a href="/x402-tools/x402-clearing-fit">Clearing scheme fit for x402 APIs: the clearing</a></li><li><a href="/x402-tools/x402-batch-settle-fit">Batch-settlement scheme fit for x402 API sellers:</a></li><li><a href="/x402-tools/x402-escrow-session-fit">Escrow session lifecycle fit for x402</a></li><li><a href="/x402-tools/x402-settle-schedule-fit">x402-settle-schedule-fit</a></li><li><a href="/x402-tools/x402-refund-buffer-fit">x402-refund-buffer-fit</a></li><li><a href="/x402-tools/x402-mpp-fit">x402-mpp-fit</a></li></ul>
-<footer>Sipiteno runs 456 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<footer>Sipiteno runs 463 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>
