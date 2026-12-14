@@ -505,6 +505,11 @@ import { jobBoardCostTool } from "../_lib/x402tools/x402-agent-job-board-cost.mj
 import { conferenceCostTool } from "../_lib/x402tools/x402-agent-conference-cost.mjs";
 import { ecommerceCostTool } from "../_lib/x402tools/x402-agent-ecommerce-cost.mjs";
 import { legalCostTool } from "../_lib/x402tools/x402-agent-legal-cost.mjs";
+import { lmsCostTool } from "../_lib/x402tools/x402-agent-lms-cost.mjs";
+import { plagiarismCostTool } from "../_lib/x402tools/x402-agent-plagiarism-cost.mjs";
+import { whiteboardCostTool } from "../_lib/x402tools/x402-agent-whiteboard-cost.mjs";
+import { passwordManagerCostTool } from "../_lib/x402tools/x402-agent-password-manager-cost.mjs";
+import { webhostingCostTool } from "../_lib/x402tools/x402-agent-webhosting-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -1016,6 +1021,11 @@ export const TOOLS = {
   "x402-agent-conference-cost": conferenceCostTool,
   "x402-agent-ecommerce-cost": ecommerceCostTool,
   "x402-agent-legal-cost": legalCostTool,
+  "x402-agent-lms-cost": lmsCostTool,
+  "x402-agent-plagiarism-cost": plagiarismCostTool,
+  "x402-agent-whiteboard-cost": whiteboardCostTool,
+  "x402-agent-password-manager-cost": passwordManagerCostTool,
+  "x402-agent-webhosting-cost": webhostingCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,

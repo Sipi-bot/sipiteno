@@ -41701,6 +41701,236 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-lms-cost": {
+      "get": {
+        "summary": "Agent LMS Cost",
+        "description": "x402-agent-lms-cost: what does the course platform cost per student who actually logs in? Flat plan split by enrollment activity, returning cost per active learner and rotate_catalog / upsell_tiers / lms_healthy. Params: enrolled_students= (required), active_learners= (required), plan_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "enrolled_students",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "students enrolled on the platform, required",
+            "example": "500"
+          },
+          {
+            "name": "active_learners",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "students active in the last 30 days, required",
+            "example": "80"
+          },
+          {
+            "name": "plan_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "flat monthly plan price, default 99",
+            "example": "99"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-plagiarism-cost": {
+      "get": {
+        "summary": "Agent Plagiarism Cost",
+        "description": "x402-agent-plagiarism-cost: what does one unique plagiarism check cost? Docs x price with repeat-submission waste, returning cost per unique document and dedupe_corpus / batch_licensing / plagiarism_healthy. Params: docs_checked_per_month= (required), price_per_doc_usd=, repeat_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "docs_checked_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid plagiarism scans per month, required",
+            "example": "200"
+          },
+          {
+            "name": "price_per_doc_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per scan, default 2",
+            "example": "2"
+          },
+          {
+            "name": "repeat_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of scans on already-checked docs 0-100, default 40",
+            "example": "40"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-whiteboard-cost": {
+      "get": {
+        "summary": "Agent Whiteboard Cost",
+        "description": "x402-agent-whiteboard-cost: what does one actually-editing whiteboard seat cost? Paid editor seats x price with idle seats that belong on the free viewer tier, returning move_viewers_free / consolidate_boards / whiteboard_healthy. Params: seats=, active_editors= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid editor seats, required",
+            "example": "30"
+          },
+          {
+            "name": "active_editors",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "people who edited boards this month, required",
+            "example": "10"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-editor monthly price, default 10",
+            "example": "10"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-password-manager-cost": {
+      "get": {
+        "summary": "Agent Password Manager Cost",
+        "description": "x402-agent-password-manager-cost: what does one person who actually opens the vault cost? Seats x price with idle vaults and family-plan arbitrage for small teams, returning revoke_seats / family_arbitrage / vault_healthy. Params: seats=, active_users= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid password-manager seats, required",
+            "example": "50"
+          },
+          {
+            "name": "active_users",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "people who unlocked the vault this month, required",
+            "example": "22"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 5",
+            "example": "5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-webhosting-cost": {
+      "get": {
+        "summary": "Agent Webhosting Cost",
+        "description": "x402-agent-webhosting-cost: how much headroom does the hosting plan really use? Monthly bill split by sites with CPU utilization, returning cost per site and downgrade_tier / upgrade_tier / hosting_healthy. Params: sites= (required), plan_monthly_usd=, cpu_used_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "sites",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "sites hosted on the plan, required",
+            "example": "5"
+          },
+          {
+            "name": "plan_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly hosting bill, default 30",
+            "example": "30"
+          },
+          {
+            "name": "cpu_used_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average CPU utilization 0-100, default 15",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
