@@ -39,7 +39,7 @@ export const paymentProofTool = {
     min_amount: { description: "Optional minimum USDC amount to assert, e.g. 25" },
   },
   required: ["tx_hash", "payee"],
-  exampleQuery: { tx_hash: "0xabc...", payee: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.004" },
+  exampleQuery: { tx_hash: "0x4d1660a82c2b24820b95c5f5b75d33fcad6ee268a80cd50f9a3db0116b532461", payee: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.002" },
   outputSchema: {
     type: "object",
     properties: { verified: { type: "boolean" }, amount: { type: "number" } },

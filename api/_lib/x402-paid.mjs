@@ -217,6 +217,13 @@ function setCommonHeaders(res) {
 //          run(value, {fetch}) -> {ok:true, result} | {ok:false, status, error, note, details} }
 import { tempoChallengeFor, verifyTempoPayment } from "./x402-tempo.mjs";
 
+// Some tools return their result object directly (no {ok:true, result} wrapper).
+// Normalize once here so the paid/xrpl/tempo/free branches can rely on out.ok.
+function normalizeToolOut(out) {
+  if (out && typeof out === "object" && out.ok === undefined) return { ok: true, result: out };
+  return out;
+}
+
 export async function servePaid(tool, req, res, deps = {}) {
   const fetchImpl = deps.fetch || fetch;
   const env = deps.env || process.env;
@@ -331,7 +338,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     if (!claim.ok) { await emit({ mode: "free_denied", error: claim.reason }); return paymentRequired(claim.reason, {}, { billed: "free" }); }
     let fout;
     try {
-      fout = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env });
+      fout = normalizeToolOut(await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env }));
     } catch (e) {
       fout = { ok: false, status: 502, error: tool.slug + "_unavailable", details: String((e && e.message) || e).slice(0, 200) };
     }
@@ -356,7 +363,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (xrplPaid) {
     let out;
     try {
-      out = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env });
+      out = normalizeToolOut(await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env }));
     } catch (e) {
       await record(502, { billed: "xrpl-paid", payer: xrplPaid.payer });
       return res.status(502).json({ error: "tool_execution_failed", detail: String((e && e.message) || e).slice(0, 200) });
@@ -378,7 +385,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (tempoPaid) {
     let out;
     try {
-      out = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env });
+      out = normalizeToolOut(await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env }));
     } catch (e) {
       await record(502, { billed: "tempo-paid", payer: tempoPaid.payer });
       return res.status(502).json({ error: "tool_execution_failed", detail: String((e && e.message) || e).slice(0, 200) });
@@ -449,7 +456,7 @@ export async function servePaid(tool, req, res, deps = {}) {
 
   let out;
   try {
-    out = await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env });
+    out = normalizeToolOut(await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env }));
   } catch (e) {
     out = { ok: false, status: 502, error: tool.slug + "_unavailable", details: String((e && e.message) || e).slice(0, 200) };
   }
