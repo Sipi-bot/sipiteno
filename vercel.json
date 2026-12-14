@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/api/mcp-x402/.well-known/glama.json",
+      "destination": "/glama-claim.json"
+    },
+    {
       "source": "/api/x402/list402/status/:id",
       "destination": "/api/x402/list402/status/[id]?id=:id"
     },
