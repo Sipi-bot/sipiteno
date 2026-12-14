@@ -85,7 +85,9 @@ export const uptoFitTool = {
     return { ok: true, value: out };
   },
   async run(v) {
-    const { price_max_usd: max, expected_usd: expected, calls_per_month: calls } = v;
+    const max = Number(v.price_max_usd);
+    const expected = v.expected_usd !== undefined && v.expected_usd !== "" ? Number(v.expected_usd) : 0.3 * max;
+    const calls = v.calls_per_month !== undefined && v.calls_per_month !== "" ? Math.floor(Number(v.calls_per_month)) : 1000;
 
     const ratio = expected / max;
     const worstPerCallMonth = max * calls;

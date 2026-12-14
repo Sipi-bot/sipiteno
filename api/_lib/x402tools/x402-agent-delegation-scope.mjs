@@ -119,7 +119,7 @@ export const delegationScopeTool = {
     amount_usdc: { description: "mode=check: the amount" },
   },
   required: [],
-  exampleQuery: { mode: "make", daily_budget_usdc: 2, sub_agents: "[{\"id\":\"scraper\",\"role\":\"research\",\"max_per_call_usdc\":0.002,\"allowed_domains\":[\"sipiteno.com\"]},{\"id\":\"buyer\",\"role\":\"procure\",\"max_per_call_usdc\":0.05}]" },
+  exampleQuery: { mode: "make", daily_budget_usdc: "2", sub_agents: "[{\"id\":\"scraper\",\"role\":\"research\",\"max_per_call_usdc\":0.002,\"allowed_domains\":[\"sipiteno.com\"]},{\"id\":\"buyer\",\"role\":\"procure\",\"max_per_call_usdc\":0.05}]" },
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, decision: { type: "string" }, spec: { type: "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "self_check": { "type": "object" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },

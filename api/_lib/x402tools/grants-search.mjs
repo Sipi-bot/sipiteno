@@ -147,7 +147,13 @@ export const grantsSearchTool = {
     const to = /^\d{4}-\d{2}-\d{2}$/.test(String(q.to || "")) ? String(q.to) : new Date().toISOString().slice(0, 10);
     return { ok: true, value: { keyword, limit, from, to } };
   },
-  async run({ keyword, limit, from, to }, { fetch: fetchImpl }) {
+  async run(v, { fetch: fetchImpl } = {}) {
+    if (!v || typeof v !== "object" || typeof v.keyword !== "string") {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
+    const { keyword, limit, from, to } = v;
     const out = { keyword };
     const us = await usaspendingFetch(keyword, limit, from, to, fetchImpl);
     out.total_found = us.total_found;

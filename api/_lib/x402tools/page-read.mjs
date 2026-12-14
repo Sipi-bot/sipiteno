@@ -102,7 +102,7 @@ export const pageReadTool = {
   exampleQuery: { url: "https://example.com/" },
   outputSchema: {
     type: "object",
-    properties: { url: { type: "string" }, final_url: { type: "string" }, http_status: { type: "integer" }, title: { type: ["string", "null"] }, text: { type: "string" }, truncated: { type: "boolean" }, flags: { type: "object" } },
+    properties: { url: { type: "string" }, final_url: { type: "string" }, http_status: { type: "integer" }, title: { type: ["string", "null"] }, text: { type: "string" }, truncated: { type: "boolean" }, flags: { type: "object" }, "ok": { "type": "boolean" }, "status": { "type": ["integer", "null"] }, "error": { "type": ["string", "null"] }, "note": { "type": ["string", "null"] } },
     required: ["url", "http_status", "text", "flags"],
   },
   outputExample: { url: "https://example.com/", final_url: "https://example.com/", http_status: 200, redirects: 0, content_type: "text/html", title: "Example Domain", description: null, canonical: null, lang: "en", text: "# Example Domain\n\nThis domain is for use in illustrative examples in documents.", chars: 74, truncated: false, links: [{ text: "More information...", url: "https://www.iana.org/domains/example" }], flags: { bot_wall: [], paywall: false, js_required_suspected: false, robots_txt: "allowed" }, fetched_at: "2026-12-04T08:00:00.000Z", note: "Static HTML only; pages that need JavaScript may come back thin." },

@@ -57,23 +57,27 @@ export const spendForecastTool = {
     return { ok: true, value: { price, calls, burst, budget } };
   },
   async run(v) {
-    const daily = Math.round(v.price * v.calls * 1e6) / 1e6;
+    const price = num(v.price ?? v.price_per_call);
+    const calls = num(v.calls ?? v.calls_per_day);
+    const burst = num(v.burst) == null ? 1.5 : num(v.burst);
+    const budget = num(v.budget);
+    const daily = Math.round(price * calls * 1e6) / 1e6;
     const monthly = Math.round(daily * 30 * 1e6) / 1e6;
-    const p90 = Math.round(monthly * v.burst * 1e6) / 1e6;
+    const p90 = Math.round(monthly * burst * 1e6) / 1e6;
     let verdict;
-    if (v.budget != null) {
-      if (p90 <= v.budget) {
-        const headroom = Math.round((v.budget - p90) * 1e6) / 1e6;
-        verdict = "within budget: " + monthly + " USDC/month typical, " + p90 + " at p90 bursts, cap " + v.budget + " leaves " + headroom + " headroom";
-      } else if (monthly <= v.budget) {
-        verdict = "tight: " + monthly + " USDC/month typical fits the " + v.budget + " cap, but p90 bursts reach " + p90 + " - trim calls or raise the cap";
+    if (budget != null) {
+      if (p90 <= budget) {
+        const headroom = Math.round((budget - p90) * 1e6) / 1e6;
+        verdict = "within budget: " + monthly + " USDC/month typical, " + p90 + " at p90 bursts, cap " + budget + " leaves " + headroom + " headroom";
+      } else if (monthly <= budget) {
+        verdict = "tight: " + monthly + " USDC/month typical fits the " + budget + " cap, but p90 bursts reach " + p90 + " - trim calls or raise the cap";
       } else {
-        const daysToCap = v.budget > 0 ? Math.floor(v.budget / daily) : 0;
-        verdict = "over budget: " + monthly + " USDC/month exceeds the " + v.budget + " cap; the cap lasts " + daysToCap + " days at " + daily + "/day";
+        const daysToCap = budget > 0 ? Math.floor(budget / daily) : 0;
+        verdict = "over budget: " + monthly + " USDC/month exceeds the " + budget + " cap; the cap lasts " + daysToCap + " days at " + daily + "/day";
       }
     } else {
-      verdict = monthly + " USDC/month typical, " + p90 + " at p90 bursts (" + v.calls + " calls/day at " + v.price + " per call)";
+      verdict = monthly + " USDC/month typical, " + p90 + " at p90 bursts (" + calls + " calls/day at " + price + " per call)";
     }
-    return { ok: true, result: { price_per_call: v.price, calls_per_day: v.calls, burst: v.burst, budget: v.budget, daily, monthly, monthly_p90: p90, verdict } };
+    return { ok: true, result: { price_per_call: price, calls_per_day: calls, burst, budget, daily, monthly, monthly_p90: p90, verdict } };
   },
 };

@@ -61,7 +61,7 @@ export const gasFeesTool = {
   exampleQuery: {},
   outputSchema: {
     type: "object",
-    properties: { chains: { type: "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
+    properties: { chains: { type: "array" }, "source": { "type": "string" }, "note": { "type": "string" }, "eth_usd_spot": { "type": ["number", "null"] }, "spot_source": { "type": "string" }, "fetched_at": { "type": "string" } },
     required: ["chains"],
   },
   outputExample: {

@@ -48,6 +48,11 @@ export const urlNormalizeTool = {
     return { ok: true, value: { list } };
   },
   async run(v) {
+    if (!v || typeof v !== "object" || !Array.isArray(v.list)) {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     const TRACK = /^(utm_|gclid|fbclid|msclkid|dclid|twclid|mc_cid|mc_eid|igshid|ref|referrer|ref_src)$/;
     const normalize = (raw) => {
       let s = raw.trim();

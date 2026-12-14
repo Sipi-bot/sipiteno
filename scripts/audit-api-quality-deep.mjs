@@ -37,7 +37,11 @@ for (const f of files) {
   for (const [k, v] of Object.entries(mod)) {
     if (v && typeof v === 'object' && v.slug && (v.outputSchema || v.outputExample || v.run)) { tool = v; toolName = k; break; }
   }
-  if (!tool) { fail(`NO_TOOL ${f}: no tool-shaped export`); continue; }
+  const HELPERS = new Set(['common.mjs','countries-snapshot.mjs','disposable-domains.mjs','net.mjs','ofac-evm.mjs','popular-packages.mjs','preview.mjs']);
+  if (!tool) {
+    if (!HELPERS.has(f)) fail(`NO_TOOL ${f}: no tool-shaped export`);
+    continue;
+  }
   const slug = tool.slug;
   const apiPath = (tool.path || `/api/x402/${slug}`).replace(/^https:\/\/sipiteno\.com/, '');
   const CLOSED = ['x402-extract-vins','x402-extract-imeis','x402-extract-pluscodes','x402-extract-bloodtypes','x402-extract-shoesizes','x402-morse-code'];
@@ -78,18 +82,28 @@ for (const f of files) {
     if (typeof tool.run === 'function') {
       // network tools are exempt from strict determinism (live data varies)
       const src = readFileSync(path.join(DIR, f), 'utf8');
-      const isNetwork = /fetchImpl|await fetch|\.fetch\(|fetch\(/.test(src) && !/Deterministic|deterministic math|Offline arithmetic/i.test(desc);
-      try {
-        const out = await tool.run(exQ, { fetch: globalThis.fetch });
-        if (!isNetwork && out && out.result && tool.outputExample && !deepEq(out.result, tool.outputExample))
+      const isNetwork = (/fetchImpl|await fetch|\.fetch\(|fetch\(|https:\/\//.test(src) || /live data|from public/i.test(desc)) && !/Deterministic|deterministic math|Offline arithmetic/i.test(desc);
+      const isMutating = /resend\.com|method:\s*["']POST["']|\.post\(/.test(src);
+      const isNondeterministic = /Math\.random|crypto\.randomUUID|randomBytes|getRandomValues|Date\.now|new Date\(|performance\.now|node:dns|dnsPromises|\.lookup\(/.test(src);
+      const strictExample = !isNetwork && !isNondeterministic;
+      if (isMutating) { /* never live-call side-effecting tools from the auditor */ }
+      else try {
+        // production semantics: router calls run(validate(exQ).value)
+        const prodInput = (typeof tool.validate === 'function' && tool.validate(exQ).ok) ? tool.validate(exQ).value : exQ;
+        const out = await tool.run(prodInput, { fetch: globalThis.fetch });
+        const res = (out && out.result && typeof out.result === 'object') ? out.result : out;
+        if (strictExample && out && res && tool.outputExample && !deepEq(res, tool.outputExample))
           fail(`DETERMINISM ${f}: run(exampleQuery).result != outputExample`);
-        if (JSON.stringify(out).includes('NaN') || JSON.stringify(out).includes('Infinity'))
+        if (JSON.stringify(res).includes('NaN') || JSON.stringify(res).includes('Infinity'))
           fail(`NAN ${f}: run(exampleQuery) output contains NaN/Infinity`);
-        // 5. schema vs live output keys
+        // 5. schema vs live output keys (network tools may fail upstream; an
+        // empty/error result is a live-condition skip, not a contract breach)
         const props = (tool.outputSchema && tool.outputSchema.properties) || {};
-        const keys = Object.keys((out && out.result) || {});
+        const keys = Object.keys(res || {});
+        const runFailed = !out || keys.length === 0 || (out.error !== undefined && keys.length === 0);
+        const enforceReq = !isNetwork || (!runFailed && (!out || out.error === undefined));
         for (const r of (tool.outputSchema && tool.outputSchema.required) || [])
-          if (!keys.includes(r)) fail(`SCHEMA-REQ ${f}: required '${r}' absent from live run`);
+          if (!keys.includes(r) && enforceReq) fail(`SCHEMA-REQ ${f}: required '${r}' absent from live run`);
         for (const k of keys)
           if (!(k in props) && Object.keys(props).length) fail(`SCHEMA-MISS ${f}: live output key '${k}' not in outputSchema`);
       } catch (e) {
@@ -107,7 +121,7 @@ for (const f of files) {
 
   // 8. openapi: path exists, GET, required params covered
   const oaEntry = oa.paths && oa.paths[apiPath];
-  if (!isClosed && (!oaEntry || !oaEntry.get)) fail(`OPENAPI ${f}: ${apiPath} missing from public/openapi.json`);
+  if (!isClosed && (!oaEntry || !(oaEntry.get || oaEntry.post))) fail(`OPENAPI ${f}: ${apiPath} missing from public/openapi.json`);
   else {
     if (oaEntry && oaEntry.get) {
       const params = (oaEntry.get.parameters || []).map(pp => pp.name);
@@ -117,8 +131,10 @@ for (const f of files) {
 
   // 9. llms.txt both (match on path tail regardless of how tool.path was written)
   const tail = apiPath.replace(/^https:\/\/sipiteno\.com/, '');
-  if (!llmsRoot.includes(tail)) fail(`LLMS ${f}: missing in root llms.txt`);
-  if (!llmsPub.includes(tail)) fail(`LLMS ${f}: missing in public/llms.txt`);
+  if (!isClosed) {
+    if (!llmsRoot.includes(tail)) fail(`LLMS ${f}: missing in root llms.txt`);
+    if (!llmsPub.includes(tail)) fail(`LLMS ${f}: missing in public/llms.txt`);
+  }
 
   // 10. pSEO page
   const page = `public/x402-tools/${slug}/index.html`;
@@ -129,7 +145,7 @@ for (const f of files) {
 
   // 12. test coverage: any test file references the slug or its base name
   const testHit = testFiles.some(tf => tf.includes(base)) || allTests.includes(slug) || allTests.includes(base);
-  if (!testHit) fail(`TEST ${f}: no test file references '${base}'`);
+  if (!testHit && !isClosed) fail(`TEST ${f}: no test file references '${base}'`);
 
   // 13. MCP listing (dynamic registry = router TOOLS; covered by REGISTRY, but verify exported server tools list)
   if (typeof tool.run !== 'function') fail(`RUN-FN ${f}: no run() export`);

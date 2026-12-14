@@ -137,6 +137,11 @@ export const agentAgeCheckTool = {
     return { ok: true, value: { id, chain } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
+    if (!v || typeof v !== "object" || v.id === undefined) {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     const { id, chain } = v;
     const cfg = REGISTRIES[chain];
     // Chunked reverse scan of the recent window (public RPCs cap getLogs ranges).

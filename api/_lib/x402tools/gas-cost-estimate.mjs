@@ -84,6 +84,11 @@ export const gasCostEstimateTool = {
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
     const _f = fetchImpl;
+    if (!v || typeof v !== "object" || typeof v.value !== "number") {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     const valueWei = BigInt(Math.round(v.value * 1e18));
     const tx = { to: v.to, value: "0x" + valueWei.toString(16) };
     if (v.from) tx.from = v.from;

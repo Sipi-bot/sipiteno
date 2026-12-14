@@ -79,22 +79,26 @@ export const valueLadderTool = {
     return { ok: true, value: { leads, t1, p1, t2, p2, t3, p3 } };
   },
   async run(v) {
-    const tripwire = Math.floor(v.leads * v.t1 / 100);
-    const core = Math.floor(tripwire * v.t2 / 100);
-    const continuity = Math.floor(core * v.t3 / 100);
+    const leads = Number(v.leads);
+    const t1 = Number(v.t1 ?? v.tripwire_conv_pct), p1 = Number(v.p1 ?? v.tripwire_price_usd);
+    const t2 = Number(v.t2 ?? v.core_conv_pct), p2 = Number(v.p2 ?? v.core_price_usd);
+    const t3 = Number(v.t3 ?? v.continuity_conv_pct), p3 = Number(v.p3 ?? v.continuity_price_usd);
+    const tripwire = Math.floor(leads * t1 / 100);
+    const core = Math.floor(tripwire * t2 / 100);
+    const continuity = Math.floor(core * t3 / 100);
     const rungs = [
-      { rung: "tripwire", buyers: tripwire, revenue: r2(tripwire * v.p1), conv_pct: v.t1 },
-      { rung: "core", buyers: core, revenue: r2(core * v.p2), conv_pct: v.t2 },
-      { rung: "continuity", buyers: continuity, revenue: r2(continuity * v.p3), conv_pct: v.t3 },
+      { rung: "tripwire", buyers: tripwire, revenue: r2(tripwire * p1), conv_pct: t1 },
+      { rung: "core", buyers: core, revenue: r2(core * p2), conv_pct: t2 },
+      { rung: "continuity", buyers: continuity, revenue: r2(continuity * p3), conv_pct: t3 },
     ];
     const total = r2(rungs.reduce((s, r) => s + r.revenue, 0));
-    const perLead = r2(total / v.leads);
+    const perLead = r2(total / leads);
     const leak = rungs.reduce((w, r) => (r.conv_pct < w.conv_pct ? r : w), rungs[0]);
     const leakFix = leak.rung === "tripwire"
-      ? Math.floor(v.leads * (leak.conv_pct + 1) / 100) * v.p1 - tripwire * v.p1
+      ? Math.floor(leads * (leak.conv_pct + 1) / 100) * p1 - tripwire * p1
       : leak.rung === "core"
-        ? Math.floor(tripwire * (leak.conv_pct + 1) / 100) * v.p2 - core * v.p2
-        : Math.floor(core * (leak.conv_pct + 1) / 100) * v.p3 - continuity * v.p3;
+        ? Math.floor(tripwire * (leak.conv_pct + 1) / 100) * p2 - core * p2
+        : Math.floor(core * (leak.conv_pct + 1) / 100) * p3 - continuity * p3;
     return { ok: true, result: {
       rungs,
       total_revenue_usd: total,
@@ -102,7 +106,7 @@ export const valueLadderTool = {
       leakiest_rung: leak.rung,
       leakiest_conv_pct: leak.conv_pct,
       one_point_lift_usd: r2(Math.max(0, leakFix)),
-      money_note: `${v.leads} leads -> ${tripwire} tripwire, ${core} core, ${continuity} continuity = $${total} ($${perLead} per lead); weakest rung is ${leak.rung} at ${leak.conv_pct}%`,
+      money_note: `${leads} leads -> ${tripwire} tripwire, ${core} core, ${continuity} continuity = $${total} ($${perLead} per lead); weakest rung is ${leak.rung} at ${leak.conv_pct}%`,
       action: `fix ${leak.rung} first: at ${leak.conv_pct}% it leaks the most, a one-point lift there is worth $${r2(Math.max(0, leakFix))} on the same traffic`,
     } };
   },

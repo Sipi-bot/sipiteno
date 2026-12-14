@@ -61,6 +61,11 @@ export const paymentQrTool = {
     return { ok: true, value: { address: a.toLowerCase(), token, amount: amt, label } };
   },
   async run(v, _deps) {
+    if (!v || typeof v !== "object" || typeof v.token !== "object" || v.token === null) {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     const { address, token } = v;
     let uri;
     const parts = [];

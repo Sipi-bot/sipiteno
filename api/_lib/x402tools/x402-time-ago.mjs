@@ -58,11 +58,14 @@ export const timeAgoTool = {
     return { ok: true, value: { t, now, direction } };
   },
   async run(v) {
-    let diff = Math.round((v.now - v.t) / 1000);
+    const t = typeof v.t === "number" && Number.isFinite(v.t) ? v.t : parseTime(v.time ?? v.t);
+    const now = typeof v.now === "number" && Number.isFinite(v.now) ? v.now : (v.now !== undefined && String(v.now).trim() !== "" ? parseTime(v.now) : Date.now());
+    const direction = String(v.direction || "auto").toLowerCase();
+    let diff = Math.round((now - t) / 1000);
     const future = diff < 0;
     const abs = Math.abs(diff);
-    if (v.direction === "past" && future) return { ok: false, error: "not_past" };
-    if (v.direction === "future" && !future) return { ok: false, error: "not_future" };
+    if (direction === "past" && future) return { ok: false, error: "not_past" };
+    if (direction === "future" && !future) return { ok: false, error: "not_future" };
     let unit = "second";
     let value = abs;
     for (const [name, secs] of UNITS) {

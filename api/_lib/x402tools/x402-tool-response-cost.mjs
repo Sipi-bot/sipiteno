@@ -66,32 +66,37 @@ export const toolResponseCostTool = {
     return { ok: true, value: out };
   },
   async run(v) {
-    const stickerPerCall = v.tool_price;
+    const calls_per_month = Math.floor(Number(v.calls_per_month));
+    const stickerPerCall = Number(v.tool_price);
+    const response_tokens = Number(v.response_tokens);
+    const turns_after = Math.floor(Number(v.turns_after));
+    const price_in_per_M = Number(v.price_in_per_M);
+    const response_reduction_pct = Number(v.response_reduction_pct);
     // context tax: response tokens re-billed on each later turn
-    const taxPerCall = (v.response_tokens * v.turns_after * v.price_in_per_M) / 1e6;
+    const taxPerCall = (response_tokens * turns_after * price_in_per_M) / 1e6;
     const truePerCall = stickerPerCall + taxPerCall;
-    const stickerMonthly = r2(v.calls_per_month * stickerPerCall);
-    const trueMonthly = r2(v.calls_per_month * truePerCall);
+    const stickerMonthly = r2(calls_per_month * stickerPerCall);
+    const trueMonthly = r2(calls_per_month * truePerCall);
     const taxRatio = taxPerCall / stickerPerCall;
     // trimmed response scenario
-    const trim = v.response_reduction_pct / 100;
-    const trimmedTokens = v.response_tokens * (1 - trim);
-    const trimmedPerCall = stickerPerCall + (trimmedTokens * v.turns_after * v.price_in_per_M) / 1e6;
-    const trimmedMonthly = r2(v.calls_per_month * trimmedPerCall);
+    const trim = response_reduction_pct / 100;
+    const trimmedTokens = response_tokens * (1 - trim);
+    const trimmedPerCall = stickerPerCall + (trimmedTokens * turns_after * price_in_per_M) / 1e6;
+    const trimmedMonthly = r2(calls_per_month * trimmedPerCall);
     const savings = r2(trueMonthly - trimmedMonthly);
     const savingsPct = trueMonthly > 0 ? Math.round((savings / trueMonthly) * 1000) / 10 : 0;
     let headline, action;
-    if (v.turns_after === 0) {
-      headline = `sticker is the whole cost: the session ends with the call, so ${v.calls_per_month} calls cost exactly the sticker $${stickerMonthly}/mo and the ${v.response_tokens}-token response never gets re-billed`;
+    if (turns_after === 0) {
+      headline = `sticker is the whole cost: the session ends with the call, so ${calls_per_month} calls cost exactly the sticker $${stickerMonthly}/mo and the ${response_tokens}-token response never gets re-billed`;
       action = "no trim needed, keep the response as is; the context tax only exists while later turns re-bill it";
     } else if (taxRatio >= 10) {
-      headline = `the context tax is ${Math.round(taxRatio)}x the sticker: a $${stickerPerCall} call really costs $${r4(truePerCall)}, $${trueMonthly}/mo across ${v.calls_per_month} calls, and the response (not the tool) is ${Math.round((taxPerCall / truePerCall) * 100)}% of it`;
-      action = `trim the response or drop the tool: cutting ${v.response_reduction_pct}% of the response drops true cost to $${r4(trimmedPerCall)}/call, saving $${savings}/mo (${savingsPct}%) or $${r2(savings * 12)}/yr; keep the fields the agent actually reads and summarize the rest`;
+      headline = `the context tax is ${Math.round(taxRatio)}x the sticker: a $${stickerPerCall} call really costs $${r4(truePerCall)}, $${trueMonthly}/mo across ${calls_per_month} calls, and the response (not the tool) is ${Math.round((taxPerCall / truePerCall) * 100)}% of it`;
+      action = `trim the response or drop the tool: cutting ${response_reduction_pct}% of the response drops true cost to $${r4(trimmedPerCall)}/call, saving $${savings}/mo (${savingsPct}%) or $${r2(savings * 12)}/yr; keep the fields the agent actually reads and summarize the rest`;
     } else if (savingsPct >= 10) {
-      headline = `trim is worth it: true cost is $${r4(truePerCall)}/call ($${trueMonthly}/mo) and cutting ${v.response_reduction_pct}% of the response saves $${savings}/mo (${savingsPct}%) or $${r2(savings * 12)}/yr`;
+      headline = `trim is worth it: true cost is $${r4(truePerCall)}/call ($${trueMonthly}/mo) and cutting ${response_reduction_pct}% of the response saves $${savings}/mo (${savingsPct}%) or $${r2(savings * 12)}/yr`;
       action = `trim to the fields the agent reads, target ${Math.round(trimmedTokens)} tokens per response, and keep the sticker price unchanged`;
     } else {
-      headline = `keep as is: the context tax adds only $${r4(taxPerCall)} per call (${Math.round(taxRatio * 10) / 10}x sticker), true cost $${r4(truePerCall)}, and a ${v.response_reduction_pct}% trim would save just ${savingsPct}%`;
+      headline = `keep as is: the context tax adds only $${r4(taxPerCall)} per call (${Math.round(taxRatio * 10) / 10}x sticker), true cost $${r4(truePerCall)}, and a ${response_reduction_pct}% trim would save just ${savingsPct}%`;
       action = "the response is already lean relative to the sticker, spend the effort elsewhere";
     }
     return { ok: true, result: {
@@ -105,7 +110,7 @@ export const toolResponseCostTool = {
       savings_monthly_usd: savings,
       savings_annual_usd: r2(savings * 12),
       savings_pct: savingsPct,
-      money_note: `sticker $${stickerPerCall} vs true $${r4(truePerCall)} per call (tax ${Math.round(taxRatio)}x), trimming ${v.response_reduction_pct}% saves $${savings}/mo (${savingsPct}%)`,
+      money_note: `sticker $${stickerPerCall} vs true $${r4(truePerCall)} per call (tax ${Math.round(taxRatio)}x), trimming ${response_reduction_pct}% saves $${savings}/mo (${savingsPct}%)`,
       headline,
       action,
     } };

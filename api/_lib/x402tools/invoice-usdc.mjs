@@ -116,6 +116,11 @@ export const invoiceUsdcTool = {
     };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
+    if (!v || typeof v !== "object" || typeof v.total !== "number") {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     const raw = BigInt(Math.round(v.total * 1e6));
     const calldata = encodeFunctionData({ abi: TRANSFER_ABI, functionName: "transfer", args: [v.seller, raw] });
     const paymentUri = `ethereum:${USDC_BASE}@8453/transfer?address=${v.seller}&uint256=${raw.toString()}&data=${calldata.slice(2)}`;

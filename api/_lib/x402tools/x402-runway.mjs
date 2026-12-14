@@ -53,6 +53,11 @@ export const runwayTool = {
     return { ok: true, value: { cash, mrr, expenses, target } };
   },
   async run(v) {
+    if (!v || typeof v !== "object" || typeof v.cash !== "number") {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     const burn = r2(v.expenses - v.mrr);
     const profitable = burn <= 0;
     const runway = profitable ? Infinity : r2(v.cash / burn);

@@ -164,6 +164,11 @@ export const splitNetTool = {
     return { ok: true, value: { price_usdc: price, protocol_fee_bps: feeBps ?? 0, gas_fee_usdc: gas ?? 0, payees: String(q.payees).trim() } };
   },
   async run(v) {
+    if (!v || typeof v !== "object" || typeof v.price_usdc !== "number") {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     return buildSplit(v);
   },
 };

@@ -87,6 +87,11 @@ export const ensLookupTool = {
     return { ok: false, error: "invalid_name", hint: "a .eth name like vitalik.eth, or a 0x address" };
   },
   async run(v, _deps) {
+    if (!v || typeof v !== "object" || v.kind === undefined) {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     let result;
     if (v.kind === "forward") {
       const node = _namehash(v.name);

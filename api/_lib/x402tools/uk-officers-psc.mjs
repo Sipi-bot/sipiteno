@@ -53,10 +53,14 @@ export const ukOfficersPscTool = {
   exampleQuery: { company_number: "00006400" },
   outputSchema: {
     type: "object",
-    properties: {
+    properties: { 
       company: { type: "object" },
       officers: { type: "array" },
       psc: { type: "array" },
+      "ok": { "type": "boolean" },
+      "status": { "type": ["integer", "null"] },
+      "error": { "type": ["string", "null"] },
+      "note": { "type": ["string", "null"] },
     },
     required: ["company", "officers", "psc"],
   },

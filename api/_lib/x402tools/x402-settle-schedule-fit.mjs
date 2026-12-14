@@ -90,12 +90,10 @@ export const settleScheduleFitTool = {
     return { ok: true, value: out };
   },
   async run(v) {
-    const {
-      avg_price_per_call_usd: price,
-      calls_per_day: calls,
-      gas_cost_per_settle_usd: gas,
-      capital_cost_pct_annual: pct,
-    } = v;
+    const price = Number(v.avg_price_per_call_usd);
+    const calls = Math.floor(Number(v.calls_per_day));
+    const gas = v.gas_cost_per_settle_usd === undefined || v.gas_cost_per_settle_usd === "" ? 0.1 : Number(v.gas_cost_per_settle_usd);
+    const pct = v.capital_cost_pct_annual === undefined || v.capital_cost_pct_annual === "" ? 8 : Number(v.capital_cost_pct_annual);
 
     const volume = price * calls;
     const rate = pct / 100;

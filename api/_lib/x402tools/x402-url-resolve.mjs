@@ -47,6 +47,11 @@ export const urlResolveTool = {
     }
   },
   async run(v) {
+    if (!v || typeof v !== "object" || !(v.resolved instanceof URL)) {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     if (v.origin) return { ok: true, result: { resolved: v.resolved.origin } };
     return { ok: true, result: { resolved: v.resolved.href } };
   },

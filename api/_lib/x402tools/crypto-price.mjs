@@ -91,7 +91,13 @@ export const cryptoPriceTool = {
     if (!VS.has(vs)) return { ok: false, error: "invalid_vs", hint: "one of usd, eur, gbp, btc, eth" };
     return { ok: true, value: { symbol, vs } };
   },
-  async run({ symbol, vs }, { fetch: fetchImpl }) {
+  async run(v, { fetch: fetchImpl } = {}) {
+    if (!v || typeof v !== "object" || typeof v.vs !== "string") {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
+    const { symbol, vs } = v;
     if (EVM_RE.test(symbol)) {
       const p = await geckoTerminalPrice(symbol, vs, fetchImpl);
       return { ok: true, result: { symbol, ...p, note: "On-chain token price from GeckoTerminal, base network. Charged on resolution." } };

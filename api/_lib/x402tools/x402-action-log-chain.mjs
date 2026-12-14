@@ -113,6 +113,11 @@ export const actionLogChainTool = {
     return { ok: true, value: { actions, agent_id: String(q.agent_id).trim(), prev_chain_head: prev } };
   },
   async run(v) {
+    if (!v || typeof v !== "object" || !Array.isArray(v.actions)) {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     return buildChain(v);
   },
 };

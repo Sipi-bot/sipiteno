@@ -70,7 +70,9 @@ export function makeAllowlist(input) {
   const maxTotal = Number(input?.max_total_spend_atomic_per_day || 0);
   const humanApproval = Number(input?.human_approval_above_atomic || 0);
   const expiresAt = String(input?.expires_at || "").trim();
-  const nowIso = new Date().toISOString();
+  const nowIso = input?.now !== undefined && String(input.now).trim() !== ""
+    ? new Date(Date.parse(input.now)).toISOString()
+    : new Date().toISOString();
 
   const entries = vendors
     .filter((v) => v && typeof v === "object" && String(v.domain || "").trim())
@@ -173,6 +175,7 @@ export const vendorAllowlistTool = {
     max_total_spend_atomic_per_day: { description: "mode=make: hard per-day spend cap in atomic units" },
     human_approval_above_atomic: { description: "mode=make: calls above this need a human sign-off" },
     expires_at: { description: "mode=make: ISO time after which the whole spec is void" },
+    now: { description: "optional ISO time used for generated_at (deterministic examples/tests); defaults to now" },
     spec: { description: "mode=check: the va.v1 allowlist spec JSON" },
     domain: { description: "mode=check: vendor domain to evaluate" },
     amount_atomic: { description: "mode=check: intended spend in atomic units" },
@@ -185,6 +188,7 @@ export const vendorAllowlistTool = {
     max_total_spend_atomic_per_day: "10000",
     human_approval_above_atomic: "500",
     expires_at: "2027-01-01T00:00:00Z",
+    now: "2026-12-14T12:00:00.000Z",
   },
   outputSchema: {
     type: "object",
@@ -202,12 +206,12 @@ export const vendorAllowlistTool = {
         "max_total_spend_atomic_per_day": 10000,
         "human_approval_above_atomic": 500,
         "expires_at": "2027-01-01T00:00:00Z",
-        "generated_at": "2026-12-14T12:51:27.805Z",
+        "generated_at": "2026-12-14T12:00:00.000Z",
         "self_check": {
           "passed": true,
           "probe": "off-list denied"
         },
-        "checksum": "e05b1eeb5834ebb696f04b0b0c13b0f258709787a1fbb30f8a5fe4f448df4564"
+        "checksum": "9467adafe19c704de7077d1b8c26a17dba67cf5896fd5d6e555ce1b1a1dcfdf2"
       },
       "self_check": {
         "passed": true,
@@ -254,6 +258,9 @@ export const vendorAllowlistTool = {
           max_total_spend_atomic_per_day: Number(q.max_total_spend_atomic_per_day),
           human_approval_above_atomic: Number(q.human_approval_above_atomic),
           expires_at: String(q.expires_at).trim(),
+          now: q.now !== undefined && String(q.now).trim() !== "" && !Number.isNaN(Date.parse(q.now))
+            ? new Date(Date.parse(q.now)).toISOString()
+            : undefined,
         },
       };
     }

@@ -54,22 +54,24 @@ export const uptimeSlaCalculatorTool = {
     } };
   },
   async run(v) {
-    const allowed = r6(MIN_PER_MONTH * (1 - v.sla / 100));
-    const actual = v.actual_downtime_min;
+    const sla = Number(v.sla ?? v.sla_pct);
+    const monthly_revenue = Math.max(0, Number(v.monthly_revenue) || 0);
+    const actual = Math.max(0, Number(v.actual_downtime_min) || 0);
+    const allowed = r6(MIN_PER_MONTH * (1 - sla / 100));
     const actual_sla = r6(100 * (1 - actual / MIN_PER_MONTH));
     const breached = actual > allowed;
     const credit_pct = breached ? creditPct(actual_sla) : 0;
-    const credit_usd = r2(v.monthly_revenue * credit_pct / 100);
+    const credit_usd = r2(monthly_revenue * credit_pct / 100);
     const downtime_pct_str = allowed >= 60 ? `${r6(allowed / 60)} hours` : `${allowed} minutes`;
     return { ok: true, result: {
-      sla_pct: v.sla,
+      sla_pct: sla,
       allowed_downtime_min: allowed,
       actual_downtime_min: actual,
       actual_uptime_pct: actual_sla,
       breached,
       credit_owed_pct: credit_pct,
       credit_owed_usd: credit_usd,
-      money_note: `${v.sla}% SLA allows ${downtime_pct_str} down per month; ${breached ? `actual ${actual} min breaches it, ${credit_pct}% credit = $${credit_usd}` : `actual ${actual} min is inside the budget`}`,
+      money_note: `${sla}% SLA allows ${downtime_pct_str} down per month; ${breached ? `actual ${actual} min breaches it, ${credit_pct}% credit = $${credit_usd}` : `actual ${actual} min is inside the budget`}`,
       action: breached
         ? `owe the customer ${credit_pct}%: schedule credits proactively, silence turns one outage into a churned account`
         : "budget is healthy, but price credits into the contract now: one bad deploy can eat the whole allowance",

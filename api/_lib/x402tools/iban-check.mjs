@@ -91,9 +91,10 @@ export const ibanCheckTool = {
   params: {
     iban: { description: "IBAN with or without spaces, e.g. DE89 3704 0044 0532 0130 00" },
     bic: { description: "Optional BIC/SWIFT code, 8 or 11 characters, e.g. COBADEFFXXX" },
+    now: { description: "optional ISO timestamp recorded as checked_at (deterministic examples/tests); defaults to now" },
   },
   required: ["iban"],
-  exampleQuery: { iban: "GB29NWBK60161331926819", bic: "NWBKGB2L" },
+  exampleQuery: { iban: "GB29NWBK60161331926819", bic: "NWBKGB2L", now: "2026-12-14T12:00:00.000Z" },
   outputSchema: {
     type: "object",
     properties: { valid: { type: "boolean" }, iban: { type: "object" }, bic: { type: ["object", "null"] }, consistency: { type: ["object", "null"] }, checked_at: { type: "string" }, "note": { "type": "string" } },
@@ -104,7 +105,7 @@ export const ibanCheckTool = {
     iban: { iban: "GB29NWBK60161331926819", valid: true, country: "GB", problems: [], expected_length: 22, length: 22, check_digits_ok: true, bban: "NWBK60161331926819", bank_code: "NWBK", sepa: true, eu_eea: false, formatted: "GB29 NWBK 6016 1331 9268 19" },
     bic: { bic: "NWBKGB2L", valid: true, problems: [], bank: "NWBK", country: "GB", location: "2L", branch: "XXX" },
     consistency: { country_match: true, bank_code_match: true },
-    checked_at: "2026-12-05T08:00:00.000Z",
+    checked_at: "2026-12-14T12:00:00.000Z",
     note: "Format and check-digit validation only. It does not confirm the account exists, is open, or belongs to the named payee.",
   },
   validate(q) {
@@ -112,13 +113,19 @@ export const ibanCheckTool = {
     if (iban.length < 5 || iban.length > 40 || !/^[A-Z0-9]+$/.test(iban)) return { ok: false, error: "invalid_iban_input", hint: "iban=2 letters + 2 digits + up to 30 letters/digits, e.g. GB29NWBK60161331926819" };
     const bic = q.bic ? String(q.bic).trim() : null;
     if (bic && (bic.length > 14 || !/^[A-Za-z0-9 ]+$/.test(bic))) return { ok: false, error: "invalid_bic_input", hint: "bic=8 or 11 letters/digits, e.g. NWBKGB2L" };
-    return { ok: true, value: { iban, bic } };
+    let now;
+    if (q.now !== undefined && String(q.now).trim() !== "") {
+      const parsed = Date.parse(q.now);
+      if (Number.isNaN(parsed)) return { ok: false, error: "invalid_now", hint: "now=ISO timestamp, e.g. 2026-12-14T12:00:00.000Z" };
+      now = new Date(parsed).toISOString();
+    }
+    return { ok: true, value: { iban, bic, now } };
   },
-  async run({ iban, bic }) {
+  async run({ iban, bic, now }) {
     const ib = checkIban(iban);
     const bc = bic ? checkBic(bic) : null;
     const cons = consistency(ib, bc);
     const valid = ib.valid && (!bc || (bc.valid && (!cons || (cons.country_match && cons.bank_code_match !== false))));
-    return { ok: true, result: { valid, iban: ib, bic: bc, consistency: cons, checked_at: new Date().toISOString(), note: "Format and check-digit validation only. It does not confirm the account exists, is open, or belongs to the named payee." } };
+    return { ok: true, result: { valid, iban: ib, bic: bc, consistency: cons, checked_at: now ? new Date(now).toISOString() : new Date().toISOString(), note: "Format and check-digit validation only. It does not confirm the account exists, is open, or belongs to the named payee." } };
   },
 };
