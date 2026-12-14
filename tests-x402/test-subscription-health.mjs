@@ -29,6 +29,11 @@ ok("net -8", r.net_change === -8);
 ok("months computed finite", Number.isFinite(r.months_to_half) && r.months_to_half > 0);
 ok("ceiling fixture", r.recovery_ceiling_usd === Math.round(23200 * 0.025 * 3 * 100) / 100);
 ok("ceiling value", r.recovery_ceiling_usd === 1740);
+ok("revenue at risk fixture", r.revenue_at_risk_usd === 580);
+ok("projection fixture", r.projected_12mo_mrr_usd === 20564.13);
+const bleedingProj = subsHealth({ active_subscribers: 100, monthly_churn_pct: 15, arpu_usd: 20, new_per_month: 0 });
+ok("projection floors at 0 direction", bleedingProj.projected_12mo_mrr_usd >= 0 && bleedingProj.projected_12mo_mrr_usd < 2000);
+ok("outputExample has new fields", "revenue_at_risk_usd" in subscriptionHealthTool.outputExample && "projected_12mo_mrr_usd" in subscriptionHealthTool.outputExample);
 
 // healthy: net_change >= 0 -> 999
 const growing = subsHealth({ ...base, new_per_month: 25 });
