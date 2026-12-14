@@ -172,8 +172,7 @@ export const ascConformanceTool = {
       mode: { type: "string" },
       verdict: { type: "string" },
       score: { type: "object" },
-      missing: { type: "array" },
-    },
+      missing: { type: "array" }, "layer": { "type": "string" }, "flags": { "type": "object" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "check", verdict: "conforms", score: { passed: 8, total: 8, ratio: 1 } },
   validate(q) {

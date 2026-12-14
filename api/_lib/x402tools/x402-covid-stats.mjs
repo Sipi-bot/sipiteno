@@ -20,7 +20,7 @@ export const covidStatsTool = {
   },
   required: [],
   exampleQuery: {},
-  outputSchema: { type: "object", properties: { cases: { type: "integer" } }, required: ["cases"] },
+  outputSchema: { type: "object", properties: { cases: { type: "integer" }, "scope": { "type": "string" }, "country": { "type": "string" }, "today_cases": { "type": "number" }, "deaths": { "type": "number" }, "today_deaths": { "type": "number" }, "recovered": { "type": "number" }, "active": { "type": "number" }, "critical": { "type": "number" }, "cases_per_million": { "type": "number" }, "deaths_per_million": { "type": "number" }, "population": { "type": "number" }, "updated": { "type": "number" } }, required: ["cases"] },
   outputExample: { cases: 704753890, deaths: 7106891 },
   validate(q) {
     const c = q?.country ? String(q.country).trim() : null;

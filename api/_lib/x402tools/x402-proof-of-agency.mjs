@@ -117,7 +117,7 @@ export const proofOfAgencyTool = {
   exampleQuery: { mode: "make", agent_id: "buyer-agent-7", principal_ref: "0xABC...def", scopes: "purchase_up_to_0.05_usdc,browse_catalog", expiry: "2027-06-30", binding: "principal_declared" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, poa: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, poa: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", poa: { version: "poa.v1" } },
   validate(q) {

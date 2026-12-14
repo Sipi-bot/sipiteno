@@ -35,7 +35,7 @@ export const catalogStatsTool = {
   exampleQuery: {},
   outputSchema: {
     type: "object",
-    properties: { total: { type: "number" }, median_price: { type: "number" }, verdict: { type: "string" } },
+    properties: { total: { type: "number" }, median_price: { type: "number" }, verdict: { type: "string" }, "page_sample": { "type": "number" }, "verified": { "type": "number" }, "paid_share_pct": { "type": "number" }, "top_categories": { "type": "object" }, "biggest_sellers": { "type": "array" } },
     required: ["total", "median_price", "verdict"],
   },
   outputExample: {

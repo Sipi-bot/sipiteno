@@ -44,7 +44,7 @@ export const csv2jsonTool = {
   params: { csv: { description: "CSV text (URL-encoded)" }, delimiter: { description: "optional: , ; tab or |" }, noheader: { description: "true = first row is data" } },
   required: ["csv"],
   exampleQuery: { csv: "id,name\n1,alpha\n2,beta" },
-  outputSchema: { type: "object", properties: { rows: { type: "array" }, count: { type: "number" } }, required: ["rows", "count"] },
+  outputSchema: { type: "object", properties: { rows: { type: "array" }, count: { type: "number" }, "truncated": { "type": "boolean" }, "delimiter": { "type": "string" }, "inferred_types": { "type": "boolean" } }, required: ["rows", "count"] },
   outputExample: { rows: [{ id: 1, name: "alpha" }], count: 1 },
   validate(q) {
     const csv = String(q?.csv ?? "");

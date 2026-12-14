@@ -22,7 +22,7 @@ export const translateTool = {
   },
   required: ["text", "langpair"],
   exampleQuery: { text: "hello world", langpair: "en|uk" },
-  outputSchema: { type: "object", properties: { translated: { type: "string" } }, required: ["translated"] },
+  outputSchema: { type: "object", properties: { translated: { type: "string" }, "quality": { "type": "number" }, "match_source": { "type": "string" }, "langpair": { "type": "string" } }, required: ["translated"] },
   outputExample: { translated: "привіт світе" },
   validate(q) {
     const text = String(q?.text ?? "").trim();

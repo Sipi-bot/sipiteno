@@ -27,7 +27,7 @@ export const tokenEstimatorTool = {
   },
   required: ["chars"],
   exampleQuery: { chars: "12000", model: "gpt-4o", input_cost_m: "2.5" },
-  outputSchema: { type: "object", properties: { est_input_tokens: { type: "number" } } },
+  outputSchema: { type: "object", properties: { est_input_tokens: { type: "number" }, "model": { "type": "string" }, "chars_per_token": { "type": "number" }, "est_output_tokens": { "type": "number" }, "est_cost_usd": { "type": "number" }, "est_cost_per_1k_calls": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { est_input_tokens: 3000 },
   validate(q) {
     if (q?.chars === undefined) return { ok: false, error: "chars_required" };

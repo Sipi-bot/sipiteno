@@ -33,7 +33,7 @@ export const checkEndpointTool = {
   },
   required: ["url"],
   exampleQuery: { url: "https://sipiteno.com/api/x402/x402-hash" },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" } }, required: ["verdict"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, "url": { "type": "string" }, "status": { "type": "number" }, "checks": { "type": "object" }, "flags": { "type": "array" } }, required: ["verdict"] },
   outputExample: {"verdict":"looks-sound","checks":{}},
   validate(q) {
     let url = String(q?.url || "").trim();

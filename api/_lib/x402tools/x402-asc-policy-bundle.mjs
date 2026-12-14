@@ -163,7 +163,7 @@ export const ascPolicyBundleTool = {
   },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" }, "flags": { "type": "object" }, "layer_results": { "type": "array" }, "missing": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "check", verdict: "conforms", score: { passed: 10, total: 10, ratio: 1 } },
   validate(q) {

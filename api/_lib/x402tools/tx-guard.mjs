@@ -232,8 +232,7 @@ export const txGuardTool = {
     type: "object",
     properties: {
       kind: { type: "string", enum: ["transaction", "signature"] }, verdict: { type: "string", enum: ["allow", "warn", "block"] }, risk_score: { type: "integer" },
-      summary: { type: "string" }, action: { type: "object" }, flags: { type: "array", items: { type: "object" } }, simulation: { type: "object" }, checked_at: { type: "string" },
-    },
+      summary: { type: "string" }, action: { type: "object" }, flags: { type: "array", items: { type: "object" } }, simulation: { type: "object" }, checked_at: { type: "string" }, "chain": { "type": "string" }, "current_allowance": { "type": "string" }, "sources": { "type": "array" }, "note": { "type": "string" } },
     required: ["kind", "verdict", "risk_score", "summary", "action", "flags", "checked_at"],
   },
   outputExample: {

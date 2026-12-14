@@ -33,7 +33,7 @@ export const apiLatencyCreditTool = {
   },
   required: ["promised_ms", "actual_p99_ms", "monthly_revenue"],
   exampleQuery: { promised_ms: "500", actual_p99_ms: "1400", monthly_revenue: "8000" },
-  outputSchema: { type: "object", properties: { credit_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { credit_usd: { type: "number" }, "severity_ratio": { "type": "number" }, "excess_ms": { "type": "number" }, "credit_pct": { "type": "number" }, "revenue_at_risk": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { credit_usd: 2000 },
   validate(q) {
     for (const k of ["promised_ms", "actual_p99_ms", "monthly_revenue"]) {

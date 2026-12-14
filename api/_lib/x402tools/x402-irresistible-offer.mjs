@@ -27,7 +27,7 @@ export const irresistibleOfferTool = {
   },
   required: ["dream_outcome_score", "likelihood_score", "time_delay_days", "effort_score"],
   exampleQuery: { dream_outcome_score: "8", likelihood_score: "7", time_delay_days: "3", effort_score: "2" },
-  outputSchema: { type: "object", properties: { strength_score: { type: "number" } } },
+  outputSchema: { type: "object", properties: { strength_score: { type: "number" }, "delay_weight": { "type": "number" }, "effort_weight": { "type": "number" }, "biggest_leak": { "type": "string" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { strength_score: 73 },
   validate(q) {
     for (const k of ["dream_outcome_score", "likelihood_score", "time_delay_days", "effort_score"]) {

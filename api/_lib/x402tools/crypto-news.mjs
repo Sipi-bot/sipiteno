@@ -51,7 +51,7 @@ export const cryptoNewsTool = {
   exampleQuery: { q: "ethereum" },
   outputSchema: {
     type: "object",
-    properties: { items: { type: "array" } },
+    properties: { items: { type: "array" }, "query": { "type": "string" }, "count": { "type": "number" }, "sources": { "type": "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["items"],
   },
   outputExample: {

@@ -28,7 +28,7 @@ export const guaranteeEconomicsTool = {
   },
   required: ["aov_usd", "margin_pct", "current_conversion_pct", "conversion_lift_pct", "refund_rate_pct"],
   exampleQuery: { aov_usd: "50", margin_pct: "60", current_conversion_pct: "2", conversion_lift_pct: "25", refund_rate_pct: "8" },
-  outputSchema: { type: "object", properties: { profit_delta_per_100_visitors_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { profit_delta_per_100_visitors_usd: { type: "number" }, "orders_per_100_visitors_now": { "type": "number" }, "orders_with_guarantee": { "type": "number" }, "profit_now_usd": { "type": "number" }, "profit_with_guarantee_usd": { "type": "number" }, "breakeven_refund_rate_pct": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { profit_delta_per_100_visitors_usd: 6.9 },
   validate(q) {
     for (const k of ["aov_usd", "margin_pct", "current_conversion_pct", "conversion_lift_pct", "refund_rate_pct"]) {

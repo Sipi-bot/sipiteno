@@ -62,8 +62,7 @@ export const weatherTool = {
     properties: {
       location: { type: "object" },
       current: { type: "object" },
-      daily: { type: "array" },
-    },
+      daily: { type: "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["location", "current"],
   },
   outputExample: {

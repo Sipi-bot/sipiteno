@@ -28,7 +28,7 @@ export const humanVsAgentCostTool = {
   },
   required: ["human_minutes", "human_hourly_usd", "runs_per_month", "agent_cost_per_run"],
   exampleQuery: { human_minutes: "45", human_hourly_usd: "30", runs_per_month: "200", agent_cost_per_run: "0.05" },
-  outputSchema: { type: "object", properties: { savings_monthly_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { savings_monthly_usd: { type: "number" }, "human_per_run_usd": { "type": "number" }, "human_monthly_usd": { "type": "number" }, "agent_monthly_usd": { "type": "number" }, "savings_pct": { "type": "number" }, "hours_freed_monthly": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { savings_monthly_usd: 4490 },
   validate(q) {
     for (const k of ["human_minutes", "human_hourly_usd", "runs_per_month", "agent_cost_per_run"]) {

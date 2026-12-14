@@ -161,7 +161,7 @@ export function score({ url, a, pre, bazaar, payapi, domain, sanctions, best }) 
 }
 
 export const endpointTrustTool = {
-  slug: "x402-trust-check",
+  slug: "trust-check",
   path: "/api/x402/trust-check",
   priceAtomic: 5000,
   priceLabel: "0.005",
@@ -188,8 +188,7 @@ export const endpointTrustTool = {
       payapi: { type: "object" },
       domain: { type: "object" },
       sanctions: { type: "object" },
-      checked_at: { type: "string" },
-    },
+      checked_at: { type: "string" }, "final_url": { "type": "string" }, "http_status": { "type": "number" }, "method_used": { "type": "string" }, "latency_ms": { "type": "number" }, "price_benchmark": { "type": "object" }, "note": { "type": "string" } },
     required: ["url", "score", "verdict", "signals", "checked_at"],
   },
   outputExample: {

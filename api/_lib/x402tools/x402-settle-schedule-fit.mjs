@@ -39,7 +39,7 @@ export const settleScheduleFitTool = {
   exampleQuery: { avg_price_per_call_usd: "0.004", calls_per_day: "800" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, optimal_interval_days: { type: "number" } },
+    properties: { verdict: { type: "string" }, optimal_interval_days: { type: "number" }, "avg_price_per_call_usd": { "type": "number" }, "calls_per_day": { "type": "number" }, "daily_volume_usd": { "type": "number" }, "gas_cost_per_settle_usd": { "type": "number" }, "capital_cost_pct_annual": { "type": "number" }, "carry_cost_daily_at_optimal_usd": { "type": "number" }, "carry_cost_daily_at_daily_usd": { "type": "number" }, "daily_saving_vs_daily_closes_usd": { "type": "number" }, "monthly_volume_usd": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "spec_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "settle_weekly_wins", optimal_interval_days: 7 },
   validate(q) {

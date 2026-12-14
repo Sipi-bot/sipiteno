@@ -29,7 +29,7 @@ export const htmlEscapeTool = {
   exampleQuery: { text: "%3Cscript%3Ex%3C%2Fscript%3Ehello", mode: "escape" },
   outputSchema: {
     type: "object",
-    properties: { result: { type: "string" }, mode: { type: "string" } },
+    properties: { result: { type: "string" }, mode: { type: "string" }, "chars": { "type": "number" } },
     required: ["result", "mode"],
   },
   outputExample: { result: "&lt;script&gt;x&lt;/script&gt;hello", mode: "escape" },

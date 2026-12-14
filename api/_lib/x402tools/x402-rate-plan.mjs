@@ -28,7 +28,7 @@ export const ratePlanTool = {
   },
   required: [],
   exampleQuery: { budget: "500", qps: "5", window_s: "60", backoff_ms: "500" },
-  outputSchema: { type: "object", properties: { interval_ms: { type: "number" }, eta_seconds: { type: "number" } } },
+  outputSchema: { type: "object", properties: { interval_ms: { type: "number" }, eta_seconds: { type: "number" }, "budget": { "type": "number" }, "qps": { "type": "number" }, "calls_per_window": { "type": "number" }, "windows_needed": { "type": "number" }, "window_s": { "type": "number" }, "eta_human": { "type": "string" }, "retry_ladder": { "type": "array" }, "note": { "type": "string" }, "budget_note": { "type": "string" } } },
   outputExample: { interval_ms: 200, eta_seconds: 100 },
   validate(q) {
     const num = (v, d, lo, hi) => {

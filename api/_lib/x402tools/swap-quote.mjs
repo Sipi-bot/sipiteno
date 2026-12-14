@@ -49,7 +49,7 @@ export const swapQuoteTool = {
   exampleQuery: { from: "eth", to: "usdc", amount: "0.01" },
   outputSchema: {
     type: "object",
-    properties: { best: { type: "object" }, quotes: { type: "array" } },
+    properties: { best: { type: "object" }, quotes: { type: "array" }, "from": { "type": "string" }, "to": { "type": "string" }, "amount_in": { "type": "number" }, "quotes_checked": { "type": "number" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["best"],
   },
   outputExample: {

@@ -25,7 +25,7 @@ export const annualPlanPricerTool = {
   },
   required: ["price_usd_monthly", "discount_pct", "churn_pct_monthly"],
   exampleQuery: { price_usd_monthly: "29", discount_pct: "17", churn_pct_monthly: "25" },
-  outputSchema: { type: "object", properties: { max_safe_discount_pct: { type: "number" } } },
+  outputSchema: { type: "object", properties: { max_safe_discount_pct: { type: "number" }, "expected_months_monthly": { "type": "number" }, "monthly_payer_12m_revenue_usd": { "type": "number" }, "annual_price_usd": { "type": "number" }, "annual_minus_monthly_usd": { "type": "number" }, "avg_lifetime_months": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { max_safe_discount_pct: 66.67 },
   validate(q) {
     for (const k of ["price_usd_monthly", "discount_pct", "churn_pct_monthly"]) {

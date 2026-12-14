@@ -29,7 +29,7 @@ export const cryptoHistoryTool = {
   exampleQuery: { token: "coingecko:ethereum", period: "7d" },
   outputSchema: {
     type: "object",
-    properties: { price: { type: "number" }, change_pct: { type: "number" } },
+    properties: { price: { type: "number" }, change_pct: { type: "number" }, "token": { "type": "string" }, "change_24h_pct": { "type": "number" }, "change_7d_pct": { "type": "number" }, "change_30d_pct": { "type": "number" }, "period": { "type": "string" }, "points": { "type": "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["price", "change_pct"],
   },
   outputExample: {

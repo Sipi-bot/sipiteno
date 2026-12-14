@@ -34,7 +34,7 @@ export const waitStrategyTool = {
   },
   required: ["duration_min", "poll_interval_min", "poll_tokens_per_poll", "resume_tokens", "price_in_per_M", "waits_per_month"],
   exampleQuery: { duration_min: "120", poll_interval_min: "5", poll_tokens_per_poll: "8000", resume_tokens: "8000", price_in_per_M: "0.25", waits_per_month: "200" },
-  outputSchema: { type: "object", properties: { poll_month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { poll_month_usd: { type: "number" }, "polls": { "type": "number" }, "poll_per_turn_usd": { "type": "number" }, "resume_month_usd": { "type": "number" }, "savings_sleep_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "backoff_month_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { poll_month_usd: 9.6 },
   validate(q) {
     const out = {};

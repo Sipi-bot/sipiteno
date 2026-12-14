@@ -87,7 +87,7 @@ export const liabilityTermsTool = {
   exampleQuery: { mode: "make", endpoint: "https://seller.example/api/paid", responsible_party: "Seller Ltd", cap_usdc: 10, contact: "legal@seller.example" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, terms: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, terms: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", terms: { version: "lt.v1" } },
   validate(q) {

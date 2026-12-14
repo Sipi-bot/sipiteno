@@ -60,7 +60,7 @@ export const fxRateTool = {
   exampleQuery: { from: "USD", to: "EUR", amount: "100" },
   outputSchema: {
     type: "object",
-    properties: { from: { type: "string" }, to: { type: "string" }, amount: { type: "number" }, rate: { type: "number" }, converted: { type: "number" }, rate_date: { type: "string" } },
+    properties: { from: { type: "string" }, to: { type: "string" }, amount: { type: "number" }, rate: { type: "number" }, converted: { type: "number" }, rate_date: { type: "string" }, "inverse_rate": { "type": "number" }, "requested_date": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["from", "to", "rate", "converted", "rate_date"],
   },
   outputExample: { from: "USD", to: "EUR", amount: 100, rate: 0.923637, inverse_rate: 1.0827, converted: 92.3637, rate_date: "2026-12-03", source: "European Central Bank euro foreign exchange reference rates", note: "Reference rates published about 16:00 CET on working days; not tradable quotes." },

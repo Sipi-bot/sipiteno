@@ -70,7 +70,7 @@ export const cryptoPriceTool = {
   exampleQuery: { symbol: "BTC" },
   outputSchema: {
     type: "object",
-    properties: { price: { type: "number" }, currency: { type: "string" }, source: { type: "string" } },
+    properties: { price: { type: "number" }, currency: { type: "string" }, source: { type: "string" }, "symbol": { "type": "string" }, "change_24h_pct": { "type": "number" }, "volume_24h": { "type": "number" }, "updated_at": { "type": "string" }, "note": { "type": "string" } },
     required: ["price"],
   },
   outputExample: {

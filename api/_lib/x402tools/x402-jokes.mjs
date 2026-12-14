@@ -20,7 +20,7 @@ export const jokesTool = {
   },
   required: [],
   exampleQuery: {},
-  outputSchema: { type: "object", properties: { joke: { type: "string" } }, required: ["joke"] },
+  outputSchema: { type: "object", properties: { joke: { type: "string" }, "id": { "type": "string" }, "source": { "type": "string" } }, required: ["joke"] },
   outputExample: { joke: "I used to be a banker but I lost interest." },
   validate(q) {
     const term = q?.term ? String(q.term).trim() : null;

@@ -114,7 +114,7 @@ export const agentAgeCheckTool = {
   },
   required: ["agent_id"],
   exampleQuery: { agent_id: "1235480", chain: "base" },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, age_days: { type: "number" } }, required: ["verdict", "age_days"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, age_days: { type: "number" }, "agent_id": { "type": "string" }, "chain": { "type": "string" }, "registry": { "type": "string" }, "first_mint_block": { "type": "number" }, "registered_at": { "type": "string" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "age_days"] },
   outputExample: { verdict: "established_agent", age_days: 214, first_mint_block: 29834112, registered_at: "2026-05-11T00:00:00.000Z", chain: "base" },
   validate(v) {
     const id = Number(String(v.agent_id || "").trim());

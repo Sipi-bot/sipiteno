@@ -24,7 +24,7 @@ export const npsTool = {
   },
   required: ["promoters", "passives", "detractors"],
   exampleQuery: { promoters: "60", passives: "80", detractors: "40" },
-  outputSchema: { type: "object", properties: { nps: { type: "number" } } },
+  outputSchema: { type: "object", properties: { nps: { type: "number" }, "band": { "type": "string" }, "mix_pct": { "type": "object" }, "ratio_promoters_to_detractors": { "type": "number" }, "detractors_to_move_for_next_band": { "type": "number" }, "next_band_threshold": { "type": "number" }, "sample_size": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { nps: 6.67 },
   validate(q) {
     const out = {};

@@ -23,7 +23,7 @@ export const batchPlannerTool = {
   },
   required: ["total", "batch_size"],
   exampleQuery: { total: "1000", batch_size: "50", delay_s: "2" },
-  outputSchema: { type: "object", properties: { batches: { type: "number" } } },
+  outputSchema: { type: "object", properties: { batches: { type: "number" }, "total": { "type": "number" }, "batch_size": { "type": "number" }, "delay_s": { "type": "number" }, "first_batch": { "type": "object" }, "last_batch": { "type": "object" }, "run_seconds": { "type": "number" }, "run_human": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
   outputExample: { batches: 20 },
   validate(q) {
     const num = (v, d, lo, hi) => {

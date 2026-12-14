@@ -30,7 +30,7 @@ export const sellerHealthTool = {
   exampleQuery: { domain: "sipiteno.com" },
   outputSchema: {
     type: "object",
-    properties: { declared: { type: "number" }, healthy: { type: "number" }, broken: { type: "number" }, verdict: { type: "string" } },
+    properties: { declared: { type: "number" }, healthy: { type: "number" }, broken: { type: "number" }, verdict: { type: "string" }, "domain": { "type": "string" }, "unparsable": { "type": "array" }, "not_paid": { "type": "array" }, "unreachable": { "type": "array" } },
     required: ["declared", "healthy", "broken", "verdict"],
   },
   outputExample: {

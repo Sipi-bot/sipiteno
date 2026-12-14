@@ -37,7 +37,7 @@ export const batchSettleFitTool = {
   exampleQuery: { price_per_call_usd: "0.004", calls_per_day: "800" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, price_per_call_usd: { type: "number" } },
+    properties: { verdict: { type: "string" }, price_per_call_usd: { type: "number" }, "calls_per_day": { "type": "number" }, "batch_settlements_per_day": { "type": "number" }, "monthly_volume_usd": { "type": "number" }, "onchain_tx_per_month_with_batch": { "type": "number" }, "onchain_tx_saved_per_month": { "type": "number" }, "compression_ratio_x": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "counterparty_note": { "type": "string" }, "scheme_map_note": { "type": "string" }, "news_context": { "type": "object" } },
   },
   outputExample: { verdict: "batch_wins", price_per_call_usd: 0.004 },
   validate(q) {

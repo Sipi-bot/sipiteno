@@ -30,7 +30,7 @@ export const planChurnTool = {
   },
   required: ["turns", "plan_tokens", "replans", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { turns: "20", plan_tokens: "1500", replans: "8", price_in_per_M: "3", price_out_per_M: "15" },
-  outputSchema: { type: "object", properties: { replan_spend_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { replan_spend_usd: { type: "number" }, "plan_once_spend_usd": { "type": "number" }, "savings_plan_once_usd": { "type": "number" }, "replan_ratio_pct": { "type": "number" }, "cost_per_rewrite_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { replan_spend_usd: 0.216 },
   validate(q) {
     const out = {};

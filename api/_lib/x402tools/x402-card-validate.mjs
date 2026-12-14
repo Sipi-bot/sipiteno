@@ -61,7 +61,7 @@ export const cardValidateTool = {
   exampleQuery: { number: "4111111111111111" },
   outputSchema: {
     type: "object",
-    properties: { luhn: { type: "boolean" }, brand: { type: "string" } },
+    properties: { luhn: { type: "boolean" }, brand: { type: "string" }, "masked": { "type": "string" }, "digits": { "type": "number" }, "length_ok": { "type": "boolean" }, "warnings": { "type": "array" }, "cvv_digits": { "type": "number" } },
     required: ["luhn", "brand"],
   },
   outputExample: { masked: "4***********1111", luhn: true, brand: "visa", digits: 16, length_ok: true, cvv_digits: 3, warnings: ["structure check only, not a payment authorization"] },

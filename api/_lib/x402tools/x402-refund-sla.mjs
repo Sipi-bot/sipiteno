@@ -81,7 +81,7 @@ export const refundSlaTool = {
   exampleQuery: { mode: "make", endpoint: "https://sipiteno.com/api/x402/x402-manifest-diff", window_hours: 72, contact: "sales@sipiteno.com", conditions: "endpoint_failed,wrong_output" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, sla: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, sla: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", sla: { version: "rs.v1" } },
   validate(q) {

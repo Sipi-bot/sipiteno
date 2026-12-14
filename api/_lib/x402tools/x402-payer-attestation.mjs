@@ -105,7 +105,7 @@ export const payerAttestationTool = {
   exampleQuery: { mode: "make", identity_wallet: "0x1111111111111111111111111111111111111111", principal: "acme-procurement", max_per_call_usdc: 0.05, max_daily_usdc: 0.5, contact: "agents@acme.example" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, pa: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, pa: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", pa: { version: "pa.v1" } },
   validate(q) {

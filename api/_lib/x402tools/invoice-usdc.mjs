@@ -41,7 +41,7 @@ export const invoiceUsdcTool = {
   exampleQuery: { seller_address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", seller_name: "Sipi Agent Services", payer_name: "ClientCo", amount: "25", memo: "November API usage" },
   outputSchema: {
     type: "object",
-    properties: { invoice_id: { type: "string" }, total_usdc: { type: "number" } },
+    properties: { invoice_id: { type: "string" }, total_usdc: { type: "number" }, "seller": { "type": "object" }, "payer": { "type": "object" }, "issued": { "type": "string" }, "due_date": { "type": "string" }, "currency": { "type": "string" }, "items": { "type": "array" }, "memo": { "type": "string" }, "payment_uri": { "type": "string" }, "qr_png_data_url": { "type": "string" }, "qr_png_len": { "type": "number" }, "markdown": { "type": "string" }, "note": { "type": "string" } },
     required: ["invoice_id", "total_usdc"],
   },
   outputExample: {

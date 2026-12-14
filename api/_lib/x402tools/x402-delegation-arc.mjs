@@ -177,7 +177,7 @@ export const delegationArcTool = {
   },
   required: ["mode"],
   exampleQuery: { mode: "grade", actions: '[{"type":"purchase","had_rule":true,"within_budget":true}]' },
-  outputSchema: { type: "object", properties: { level: { type: "integer" }, level_name: { type: "string" } }, required: ["level", "level_name"] },
+  outputSchema: { type: "object", properties: { level: { type: "integer" }, level_name: { type: "string" }, "mode": { "type": "string" }, "version": { "type": "string" }, "counts": { "type": "object" }, "signals": { "type": "object" }, "risk_flags": { "type": "array" }, "next_step": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" } }, required: ["level", "level_name"] },
   outputExample: { level: 2, level_name: "rule-bound", risk_flags: [], next_step: "add receipts" },
   validate(q) {
     const mode = String(q?.mode ?? "").trim().toLowerCase();

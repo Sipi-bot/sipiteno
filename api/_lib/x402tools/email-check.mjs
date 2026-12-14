@@ -42,7 +42,7 @@ export const emailCheckTool = {
   exampleQuery: { email: "jane.doe@gmial.com" },
   outputSchema: {
     type: "object",
-    properties: { email: { type: "string" }, signal: { type: "string", enum: ["likely_deliverable", "risky", "undeliverable"] }, reasons: { type: "array", items: { type: "string" } }, syntax_valid: { type: "boolean" }, domain: { type: "string" } },
+    properties: { email: { type: "string" }, signal: { type: "string", enum: ["likely_deliverable", "risky", "undeliverable"] }, reasons: { type: "array", items: { type: "string" } }, syntax_valid: { type: "boolean" }, domain: { type: "string" }, "did_you_mean": { "type": "string" }, "mx": { "type": "object" }, "authentication": { "type": "object" }, "disposable": { "type": "boolean" }, "free_provider": { "type": "boolean" }, "role_account": { "type": "boolean" }, "mailbox_probed": { "type": "boolean" }, "checked_at": { "type": "string" }, "sources": { "type": "array" }, "note": { "type": "string" } },
     required: ["email", "signal", "reasons", "syntax_valid"],
   },
   outputExample: { email: "jane.doe@gmial.com", domain: "gmial.com", syntax_valid: true, signal: "risky", reasons: ["possible_typo_domain:gmail.com"], did_you_mean: "jane.doe@gmail.com", mx: { has_mx: false, null_mx: false, records: [] }, disposable: false, free_provider: false, role_account: false, mailbox_probed: false, checked_at: "2026-12-04T08:00:00.000Z", note: "Domain-level checks only. The mailbox itself is never contacted, so a likely_deliverable result is not a guarantee." },

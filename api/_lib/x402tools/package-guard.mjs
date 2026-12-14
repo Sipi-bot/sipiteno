@@ -197,8 +197,7 @@ export const packageGuardTool = {
       summary: { type: "string" },
       facts: { type: "object" },
       advisories: { type: "object" },
-      lookalike: { type: "object" },
-    },
+      lookalike: { type: "object" }, "checked_at": { "type": "string" }, "age_days": { "type": "number" }, "sources": { "type": "array" }, "note": { "type": "string" } },
     required: ["ecosystem", "name", "verdict", "reasons", "summary"],
   },
   outputExample: {

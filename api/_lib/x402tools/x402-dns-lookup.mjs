@@ -37,7 +37,7 @@ export const dnsLookupTool = {
   },
   required: ["host"],
   exampleQuery: { host: "gmail.com", types: "A,MX" },
-  outputSchema: { type: "object", properties: { host: { type: "string" } }, required: ["host"] },
+  outputSchema: { type: "object", properties: { host: { type: "string" }, "nxdomain": { "type": "boolean" }, "records": { "type": "object" } }, required: ["host"] },
   outputExample: { host: "gmail.com", records: {} },
   validate(q) {
     const host = String(q?.host || "").trim().toLowerCase();

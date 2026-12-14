@@ -49,7 +49,7 @@ export const priceBandFitTool = {
   },
   required: ["current_price_usd", "calls_per_day"],
   exampleQuery: { current_price_usd: "0.002", calls_per_day: "50" },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, band: { type: "string" } } },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, band: { type: "string" }, "band_range_usd": { "type": "array" }, "current_price_usd": { "type": "number" }, "calls_per_day": { "type": "number" }, "revenue_month_usd": { "type": "number" }, "band_avg_per_listing_30d_usd": { "type": "number" }, "multiple_of_band_avg": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" }, "market": { "type": "object" } } },
   outputExample: { verdict: "raise_band", band: "micro" },
   validate(q) {
     const out = {};

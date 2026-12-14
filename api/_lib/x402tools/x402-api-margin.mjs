@@ -27,7 +27,7 @@ export const apiMarginTool = {
   },
   required: ["price_per_call_usd", "cost_per_call_usd", "calls_per_month"],
   exampleQuery: { price_per_call_usd: "0.005", cost_per_call_usd: "0.0008", calls_per_month: "138000", fixed_monthly_usd: "40" },
-  outputSchema: { type: "object", properties: { margin_per_call_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { margin_per_call_usd: { type: "number" }, "margin_pct": { "type": "number" }, "monthly_gross_profit_usd": { "type": "number" }, "monthly_net_profit_usd": { "type": "number" }, "annual_net_profit_usd": { "type": "number" }, "break_even_calls_per_month": { "type": "number" }, "calls_per_dollar_margin": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { margin_per_call_usd: 0.0042 },
   validate(q) {
     const out = {};

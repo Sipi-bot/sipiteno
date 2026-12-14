@@ -130,7 +130,7 @@ export const priceBenchmarkTool = {
   exampleQuery: { url: "https://sipiteno.com/api/x402/x402-seller-safety" },
   outputSchema: {
     type: "object",
-    properties: { band: { type: "string" }, percentile: { type: "number" } },
+    properties: { band: { type: "string" }, percentile: { type: "number" }, "price_usdc": { "type": "number" }, "price_source": { "type": "string" }, "catalog_median_usdc": { "type": "number" }, "catalog_p25_usdc": { "type": "number" }, "catalog_p75_usdc": { "type": "number" }, "catalog_n": { "type": "number" }, "note": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { band: "in_range", percentile: 52 },
   validate(q) {

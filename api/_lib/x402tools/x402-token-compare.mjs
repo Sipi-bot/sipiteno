@@ -50,7 +50,7 @@ export const tokenCompareTool = {
   exampleQuery: { tokens: "coingecko:bitcoin,coingecko:ethereum" },
   outputSchema: {
     type: "object",
-    properties: { winner: { type: "string" }, verdict: { type: "string" } },
+    properties: { winner: { type: "string" }, verdict: { type: "string" }, "a": { "type": "object" }, "b": { "type": "object" }, "margin_pp_7d": { "type": "number" }, "lead_30d": { "type": "object" } },
     required: ["winner", "verdict"],
   },
   outputExample: {

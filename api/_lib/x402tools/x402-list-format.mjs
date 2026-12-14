@@ -34,7 +34,7 @@ export const listFormatTool = {
   exampleQuery: { items: "apple,pear,plum" },
   outputSchema: {
     type: "object",
-    properties: { formatted: { type: "string" }, count: { type: "number" } },
+    properties: { formatted: { type: "string" }, count: { type: "number" }, "items": { "type": "array" } },
     required: ["formatted", "count"],
   },
   outputExample: {"items":{"0":"apple","1":"pear","2":"plum"},"count":3,"formatted":"apple, pear, and plum"},

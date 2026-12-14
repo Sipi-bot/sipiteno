@@ -138,7 +138,7 @@ export const toolReputationTool = {
     price_usd: "0.0025",
     category_median_usd: "0.003",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, score: { type: "number" }, flags: { type: "array" } }, required: ["verdict", "score"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, score: { type: "number" }, flags: { type: "array" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "record_lines": { "type": "array" } }, required: ["verdict", "score"] },
   outputExample: { verdict: "unproven", score: 90, flags: ["no_lost_disputes", "dispute_rate_low", "refund_rate_low", "price_fair"], money_note: "tool reputation: workable but unproven - cap exposure per call instead of walking away", headline: "unproven (90/100): use with caps - some calls did not verify cleanly or the record is thin", action: "limit per-call value, verify every result, and re-score after 30 more calls", record_lines: ["- calls made: 200", "- calls verified: 170 (85%)", "- disputes opened: 2 (1%)", "- disputes lost: 0", "- voluntary refunds: 2", "- price: $0.0025 vs category median $0.003 | score: 90/100 (4/5 flags)"] },
   validate(q) {
     for (const k of ["calls_made", "calls_verified", "disputes_opened", "disputes_lost", "refunds_voluntary"]) {

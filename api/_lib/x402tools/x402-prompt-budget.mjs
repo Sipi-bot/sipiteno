@@ -34,7 +34,7 @@ export const promptBudgetTool = {
   },
   required: ["text"],
   exampleQuery: { text: "Summarize this document for a busy founder", window: "128000", price_in: "3", price_out: "15", expected_out: "1000" },
-  outputSchema: { type: "object", properties: { fits: { type: "boolean" }, est_cost_usd: { type: "number" } }, required: ["fits"] },
+  outputSchema: { type: "object", properties: { fits: { type: "boolean" }, est_cost_usd: { type: "number" }, "tokens_est": { "type": "number" }, "tokens_range": { "type": "array" }, "window": { "type": "number" }, "output_planned": { "type": "number" }, "margin_tokens": { "type": "number" }, "cost_breakdown": { "type": "object" }, "cost_per_1000_calls_usd": { "type": "number" }, "fits_note": { "type": "string" }, "price_note": { "type": "string" }, "char_count": { "type": "number" } }, required: ["fits"] },
   outputExample: { fits: true, tokens_est: 11, est_cost_usd: 0.015045 },
   validate(q) {
     const text = String(q?.text ?? "");

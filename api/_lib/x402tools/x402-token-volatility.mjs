@@ -24,7 +24,7 @@ export const tokenVolatilityTool = {
   exampleQuery: { tokens: "coingecko:bitcoin,coingecko:ethereum,coingecko:solana" },
   outputSchema: {
     type: "object",
-    properties: { ranked: { type: "array", items: { type: "object", properties: { token: { type: "string" }, volatility_30d: { type: "number" }, verdict: { type: "string" } } } } },
+    properties: { ranked: { type: "array", items: { type: "object", properties: { token: { type: "string" }, volatility_30d: { type: "number" }, verdict: { type: "string" } } } }, "errors": { "type": "array" }, "verdict": { "type": "string" } },
     required: ["ranked"],
   },
   outputExample: {

@@ -17,7 +17,7 @@ export const trendingCoinsTool = {
   exampleQuery: {},
   outputSchema: {
     type: "object",
-    properties: { coins: { type: "array" } },
+    properties: { coins: { type: "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["coins"],
   },
   outputExample: {

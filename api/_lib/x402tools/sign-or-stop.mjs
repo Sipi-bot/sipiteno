@@ -49,8 +49,7 @@ export const signOrStopTool = {
     properties: {
       verdict: { type: "string", enum: ["allow", "warn", "block"] }, advice: { type: "string" }, risk_score: { type: "integer" }, summary: { type: "string" },
       reasons: { type: "array", items: { type: "string" } }, kind: { type: "string", enum: ["transaction", "signature"] }, flags: { type: "array", items: { type: "object" } },
-      action: { type: "object" }, simulation: { type: "object" }, rules_version: { type: "string" }, checked_at: { type: "string" },
-    },
+      action: { type: "object" }, simulation: { type: "object" }, rules_version: { type: "string" }, checked_at: { type: "string" }, "chain": { "type": "string" }, "current_allowance": { "type": "string" }, "sources": { "type": "array" }, "note": { "type": "string" } },
     required: ["verdict", "advice", "risk_score", "summary", "reasons", "kind", "flags", "rules_version", "checked_at"],
   },
   outputExample: {

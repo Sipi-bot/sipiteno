@@ -19,7 +19,7 @@ export const loanTool = {
   params: { principal: { description: "loan amount, positive number" }, annual_rate: { description: "annual interest rate in percent, e.g. 6.5" }, months: { description: "term in months" }, years: { description: "term in years (alternative to months)" } },
   required: ["principal", "annual_rate"],
   exampleQuery: { principal: "10000", annual_rate: "6.5", months: "36" },
-  outputSchema: { type: "object", properties: { monthly_payment: { type: "number" }, total_interest: { type: "number" } }, required: ["monthly_payment", "total_interest"] },
+  outputSchema: { type: "object", properties: { monthly_payment: { type: "number" }, total_interest: { type: "number" }, "principal": { "type": "number" }, "annual_rate_percent": { "type": "number" }, "months": { "type": "number" }, "total_paid": { "type": "number" }, "interest_share_percent": { "type": "number" } }, required: ["monthly_payment", "total_interest"] },
   outputExample: { monthly_payment: 306.87, total_interest: 1047.35, total_paid: 11047.35, months: 36 },
   validate(q) {
     const principal = Number(q?.principal);

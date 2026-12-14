@@ -32,7 +32,7 @@ export const feeErosionTool = {
   },
   required: ["sale_price_usd", "calls_per_month", "gas_usd_per_settlement"],
   exampleQuery: { sale_price_usd: "0.002", calls_per_month: "50000", gas_usd_per_settlement: "0.0005", facilitator_fee_pct: "1", calls_per_settlement: "1" },
-  outputSchema: { type: "object", properties: { fee_share_pct: { type: "number" } } },
+  outputSchema: { type: "object", properties: { fee_share_pct: { type: "number" }, "fee_per_settlement_usd": { "type": "number" }, "gross_per_settlement_usd": { "type": "number" }, "net_per_settlement_usd": { "type": "number" }, "net_per_call_usd": { "type": "number" }, "settlements_per_month": { "type": "number" }, "monthly_gross_usd": { "type": "number" }, "monthly_net_usd": { "type": "number" }, "annual_net_usd": { "type": "number" }, "min_price_under_10pct_usd": { "type": "number" }, "batch_calls_for_10pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { fee_share_pct: 26 },
   validate(q) {
     const out = {};

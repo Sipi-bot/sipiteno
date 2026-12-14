@@ -61,7 +61,7 @@ export const accountantLoopTool = {
   },
   required: ["agent_id"],
   exampleQuery: { agent_id: "19353", chain: "base", budget_usdc: "5", planned_calls: "10", planned_price_usd: "0.002" },
-  outputSchema: { type: "object", properties: { decision: { type: "string" }, receipt_note: { type: "string" } }, required: ["decision", "receipt_note"] },
+  outputSchema: { type: "object", properties: { decision: { type: "string" }, receipt_note: { type: "string" }, "counterparty": { "type": "object" }, "ledger": { "type": "array" }, "budget": { "type": "object" }, "planned_purchase": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["decision", "receipt_note"] },
   outputExample: { decision: "buy", counterparty: { agent_id: "19353", chain: "base", ladder_verdict: "monetized" }, budget: { starting: 5, spent_so_far: 0.002, remaining: 4.998 }, receipt_note: "accountant loop: settled $0.01 onchain; ran the ladder check on counterparty ($0.002); verdict monetized; 10 planned calls at $0.002 need $0.020 of the remaining $4.998; decision buy" },
   validate(v = {}) {
     if (!v || !v.agent_id || !String(v.agent_id).trim()) return { ok: false, error: "agent_id is required" };

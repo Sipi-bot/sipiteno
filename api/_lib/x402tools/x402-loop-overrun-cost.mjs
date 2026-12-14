@@ -31,7 +31,7 @@ export const loopOverrunTool = {
   },
   required: ["calls_needed", "overrun_factor", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { calls_needed: "200", overrun_factor: "3", tokens_in: "4000", tokens_out: "500", price_in_per_M: "3", price_out_per_M: "15" },
-  outputSchema: { type: "object", properties: { overrun_bill_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { overrun_bill_usd: { type: "number" }, "budget_usd": { "type": "number" }, "actual_spend_usd": { "type": "number" }, "overrun_pct": { "type": "number" }, "cost_per_call_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { overrun_bill_usd: 46.8 },
   validate(q) {
     const out = {};

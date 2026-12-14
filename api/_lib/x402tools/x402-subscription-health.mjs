@@ -74,7 +74,7 @@ export const subscriptionHealthTool = {
     arpu_usd: "29",
     new_per_month: "12",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, mrr_usd: { type: "number" }, months_to_half: { type: "number" }, recovery_ceiling_usd: { type: "number" } }, required: ["verdict", "mrr_usd", "months_to_half", "recovery_ceiling_usd"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, mrr_usd: { type: "number" }, months_to_half: { type: "number" }, recovery_ceiling_usd: { type: "number" }, "churned_per_month": { "type": "number" }, "net_change": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "mrr_usd", "months_to_half", "recovery_ceiling_usd"] },
   outputExample: { verdict: "healthy", mrr_usd: 23200, churned_per_month: 20, net_change: -8, months_to_half: 69, recovery_ceiling_usd: 1740 },
   validate(q) {
     const active_subscribers = Number(q?.active_subscribers);

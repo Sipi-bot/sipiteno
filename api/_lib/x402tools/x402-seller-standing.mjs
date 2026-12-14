@@ -125,7 +125,7 @@ export const sellerStandingTool = {
     voluntary_refunds: "1",
     evidence_complete_jobs: "230",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, score: { type: "number" }, flags: { type: "array" } }, required: ["verdict", "score"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, score: { type: "number" }, flags: { type: "array" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "record_lines": { "type": "array" } }, required: ["verdict", "score"] },
   outputExample: { verdict: "trusted", score: 100, flags: ["dispute_rate_low", "no_lost_disputes", "refund_rate_low", "evidence_complete_90", "volume_100_plus"], headline: "trusted (100/100): rely on this seller - disputes exist but none were lost and the records hold up" },
   validate(q) {
     for (const k of ["delivered_jobs", "disputed_jobs", "disputes_lost", "voluntary_refunds", "evidence_complete_jobs"]) {

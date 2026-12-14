@@ -35,7 +35,7 @@ export const colorContrastTool = {
   exampleQuery: { fg: "#767676", bg: "#ffffff" },
   outputSchema: {
     type: "object",
-    properties: { ratio: { type: "number" }, aa_normal: { type: "boolean" } },
+    properties: { ratio: { type: "number" }, aa_normal: { type: "boolean" }, "fg": { "type": "string" }, "bg": { "type": "string" }, "aa_large": { "type": "boolean" }, "aaa_normal": { "type": "boolean" }, "aaa_large": { "type": "boolean" }, "verdict": { "type": "string" } },
     required: ["ratio", "aa_normal"],
   },
   outputExample: {

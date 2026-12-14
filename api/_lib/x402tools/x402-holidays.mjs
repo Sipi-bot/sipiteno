@@ -23,7 +23,7 @@ export const holidaysTool = {
   },
   required: ["country"],
   exampleQuery: { country: "PL", year: "2026" },
-  outputSchema: { type: "object", properties: { holidays: { type: "array" } }, required: ["holidays"] },
+  outputSchema: { type: "object", properties: { holidays: { type: "array" }, "country": { "type": "string" }, "year": { "type": "number" }, "count": { "type": "number" } }, required: ["holidays"] },
   outputExample: { country: "PL", year: 2026, count: 14, holidays: [{ date: "2026-01-01", name: "New Year's Day" }] },
   validate(q) {
     const c = String(q?.country ?? "").trim().toUpperCase();

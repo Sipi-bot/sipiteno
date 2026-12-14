@@ -25,7 +25,7 @@ export const cacPaybackTool = {
   },
   required: ["cac_usd", "price_usd", "gross_margin_pct", "churn_pct_monthly"],
   exampleQuery: { cac_usd: "120", price_usd: "29", gross_margin_pct: "80", churn_pct_monthly: "7" },
-  outputSchema: { type: "object", properties: { payback_months: { type: "number" } } },
+  outputSchema: { type: "object", properties: { payback_months: { type: "number" }, "monthly_margin_usd": { "type": "number" }, "lifetime_months": { "type": "number" }, "ltv_usd": { "type": "number" }, "ltv_to_cac": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { payback_months: 5.17 },
   validate(q) {
     for (const k of ["cac_usd", "price_usd", "gross_margin_pct", "churn_pct_monthly"]) {

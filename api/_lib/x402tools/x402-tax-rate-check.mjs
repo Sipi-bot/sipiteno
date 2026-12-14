@@ -47,7 +47,7 @@ export const taxRateCheckTool = {
   params: { text: { description: "raw invoice or receipt text" } },
   required: ["text"],
   exampleQuery: { text: "Subtotal: 100.00\nVAT (20%): 20.00\nVAT (5%): 3.00\nTotal: 123.00" },
-  outputSchema: { type: "object", properties: { consistent: { type: "boolean" } }, required: ["consistent"] },
+  outputSchema: { type: "object", properties: { consistent: { type: "boolean" }, "tax_lines": { "type": "array" }, "dominant_rate": { "type": "number" }, "base": { "type": "number" }, "tax_sum": { "type": "number" }, "total": { "type": "number" }, "rate_sum_check": { "type": "string" }, "mislabeled": { "type": "array" }, "note": { "type": "string" }, "char_count": { "type": "number" } }, required: ["consistent"] },
   outputExample: { consistent: true, dominant_rate: 20, tax: 20 },
   validate(q) {
     const text = String(q?.text ?? "");

@@ -21,7 +21,7 @@ export const marketPulseTool = {
   exampleQuery: {},
   outputSchema: {
     type: "object",
-    properties: { total_sampled: { type: "number" }, new_7d: { type: "number" }, median_price: { type: "number" } },
+    properties: { total_sampled: { type: "number" }, new_7d: { type: "number" }, median_price: { type: "number" }, "total_catalog": { "type": "number" }, "sampled": { "type": "number" }, "p90_price": { "type": "number" }, "top_categories": { "type": "array" }, "verdict": { "type": "string" } },
     required: ["total_sampled", "new_7d", "median_price"],
   },
   outputExample: {

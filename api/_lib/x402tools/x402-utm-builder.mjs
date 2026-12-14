@@ -29,7 +29,7 @@ export const utmBuilderTool = {
   exampleQuery: { url: "https://sipiteno.com/x402", source: "reddit", medium: "post", campaign: "launch-dec" },
   outputSchema: {
     type: "object",
-    properties: { url: { type: "string" }, warnings: { type: "array", items: { type: "string" } } },
+    properties: { url: { type: "string" }, warnings: { type: "array", items: { type: "string" } }, "tags": { "type": "object" } },
     required: ["url", "warnings"],
   },
   outputExample: {

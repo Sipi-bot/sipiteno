@@ -30,7 +30,7 @@ export const agentOverlapTool = {
   },
   required: ["tasks_per_month", "agents_per_task", "context_tokens", "read_share_pct", "price_in_per_M"],
   exampleQuery: { tasks_per_month: "100", agents_per_task: "3", context_tokens: "5000", read_share_pct: "20", price_in_per_M: "3" },
-  outputSchema: { type: "object", properties: { fleet_month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { fleet_month_usd: { type: "number" }, "coordinator_month_usd": { "type": "number" }, "savings_coordinator_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "brief_read_per_agent_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { fleet_month_usd: 4.5 },
   validate(q) {
     const out = {};

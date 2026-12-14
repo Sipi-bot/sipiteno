@@ -118,8 +118,7 @@ export const marginalValueTool = {
       margin_ratio: { type: "number" },
       money_note: { type: "string" },
       headline: { type: "string" },
-      action: { type: "string" },
-    },
+      action: { type: "string" }, "proof_lines": { "type": "array" } },
     required: ["verdict", "expected_value_usd", "total_cost_usd", "margin_ratio", "money_note", "headline", "action"],
   },
   outputExample: {

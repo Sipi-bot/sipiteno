@@ -27,7 +27,7 @@ export const ltvCacTool = {
   },
   required: ["price_usd_monthly", "gross_margin_pct", "monthly_churn_pct", "cac_usd"],
   exampleQuery: { price_usd_monthly: "29", gross_margin_pct: "85", monthly_churn_pct: "4", cac_usd: "120" },
-  outputSchema: { type: "object", properties: { ltv_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { ltv_usd: { type: "number" }, "customer_lifetime_months": { "type": "number" }, "monthly_margin_usd": { "type": "number" }, "cac_payback_months": { "type": "number" }, "ltv_to_cac_ratio": { "type": "number" }, "max_cac_at_3_to_1_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { ltv_usd: 616.88 },
   validate(q) {
     for (const k of ["price_usd_monthly", "gross_margin_pct", "monthly_churn_pct", "cac_usd"]) {

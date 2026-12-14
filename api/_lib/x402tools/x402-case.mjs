@@ -29,7 +29,7 @@ export const caseTool = {
   params: { text: { description: "text to convert (URL-encoded)" } },
   required: ["text"],
   exampleQuery: { text: "user_account_total" },
-  outputSchema: { type: "object", properties: { camel: { type: "string" }, snake: { type: "string" } }, required: ["camel", "snake"] },
+  outputSchema: { type: "object", properties: { camel: { type: "string" }, snake: { type: "string" }, "pascal": { "type": "string" }, "kebab": { "type": "string" }, "title": { "type": "string" }, "upper": { "type": "string" }, "lower": { "type": "string" }, "slug": { "type": "string" }, "words": { "type": "number" } }, required: ["camel", "snake"] },
   outputExample: { camel: "userAccountTotal", snake: "user_account_total", kebab: "user-account-total" },
   validate(q) {
     const text = String(q?.text ?? "").trim();

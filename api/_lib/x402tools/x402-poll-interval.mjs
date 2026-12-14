@@ -27,7 +27,7 @@ export const pollIntervalTool = {
   },
   required: ["job_s"],
   exampleQuery: { job_s: "1800", check_cost: "0.002", max_late_s: "60", naive_s: "5" },
-  outputSchema: { type: "object", properties: { poll_interval_s: { type: "number" } } },
+  outputSchema: { type: "object", properties: { poll_interval_s: { type: "number" }, "job_s": { "type": "number" }, "max_late_s": { "type": "number" }, "expected_checks": { "type": "number" }, "expected_wait_cost": { "type": "number" }, "naive_interval_s": { "type": "number" }, "naive_checks": { "type": "number" }, "naive_wait_cost": { "type": "number" }, "saved_cost": { "type": "number" }, "saved_pct": { "type": "number" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
   outputExample: { poll_interval_s: 30 },
   validate(q) {
     const num = (v, d, lo, hi) => {

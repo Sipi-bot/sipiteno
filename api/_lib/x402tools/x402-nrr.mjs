@@ -28,7 +28,7 @@ export const nrrTool = {
   },
   required: ["customers_count", "price_usd_monthly", "monthly_churn_pct", "monthly_expansion_pct"],
   exampleQuery: { customers_count: "150", price_usd_monthly: "39", monthly_churn_pct: "3", monthly_expansion_pct: "4.5" },
-  outputSchema: { type: "object", properties: { nrr_pct: { type: "number" } } },
+  outputSchema: { type: "object", properties: { nrr_pct: { type: "number" }, "mrr_usd": { "type": "number" }, "mrr_after_12_months_no_new_sales_usd": { "type": "number" }, "mrr_change_12_months_usd": { "type": "number" }, "churned_mrr_usd_monthly": { "type": "number" }, "new_customers_to_stand_still_monthly": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { nrr_pct: 101.5 },
   validate(q) {
     for (const k of ["customers_count", "price_usd_monthly", "monthly_churn_pct", "monthly_expansion_pct"]) {

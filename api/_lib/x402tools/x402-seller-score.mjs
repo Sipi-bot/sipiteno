@@ -32,7 +32,7 @@ export const sellerScoreTool = {
   exampleQuery: { domain: "sipiteno.com" },
   outputSchema: {
     type: "object",
-    properties: { listings: { type: "number" }, verified: { type: "number" }, verdict: { type: "string" } },
+    properties: { listings: { type: "number" }, verified: { type: "number" }, verdict: { type: "string" }, "domain": { "type": "string" }, "categories": { "type": "array" }, "min_price": { "type": "number" }, "avg_price": { "type": "number" }, "source": { "type": "string" } },
     required: ["listings", "verified", "verdict"],
   },
   outputExample: {

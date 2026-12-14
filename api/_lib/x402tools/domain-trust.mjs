@@ -59,7 +59,7 @@ export const domainTrustTool = {
   exampleQuery: { domain: "example.com" },
   outputSchema: {
     type: "object",
-    properties: { domain: { type: "string" }, verdict: { type: "string", enum: ["allow", "review", "block"] }, flags: { type: "object" }, age_days: { type: ["integer", "null"] }, dns: { type: "object" }, rdap: { type: ["object", "null"] } },
+    properties: { domain: { type: "string" }, verdict: { type: "string", enum: ["allow", "review", "block"] }, flags: { type: "object" }, age_days: { type: ["integer", "null"] }, dns: { type: "object" }, rdap: { type: ["object", "null"] }, "checked_at": { "type": "string" }, "sources": { "type": "array" }, "note": { "type": "string" } },
     required: ["domain", "verdict", "flags"],
   },
   outputExample: { domain: "example.com", checked_at: "2026-12-04T08:00:00.000Z", verdict: "review", flags: { block: [], review: ["no_spf_record"], info: ["dnssec_not_validated"] }, age_days: 11100, rdap: { registered: "1995-08-14T04:00:00Z", expires: "2026-08-13T04:00:00Z", registrar: "RESERVED-Internet Assigned Numbers Authority", status: ["client delete prohibited"], nameservers: ["a.iana-servers.net"] }, dns: { has_address: true, nameservers: ["a.iana-servers.net"], mx: { has_mx: false, records: [] }, spf: { present: false }, dmarc: { present: false }, caa: [], dnssec_validated: false }, sources: ["RDAP via rdap.org", "DNS-over-HTTPS"], note: "Signals, not a guarantee of safety." },

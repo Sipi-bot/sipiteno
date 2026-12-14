@@ -25,7 +25,7 @@ export const idempotencyKeyTool = {
   },
   required: ["ops_per_day", "failure_rate"],
   exampleQuery: { ops_per_day: "500", failure_rate: "0.05", call_cost: "0.002" },
-  outputSchema: { type: "object", properties: { key_format: { type: "string" } } },
+  outputSchema: { type: "object", properties: { key_format: { type: "string" }, "ops_per_day": { "type": "number" }, "failure_rate": { "type": "number" }, "key_rule": { "type": "string" }, "double_charges_per_day": { "type": "number" }, "wasted_per_day": { "type": "number" }, "wasted_per_month": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { key_format: "job-<id>-attempt-<n>" },
   validate(q) {
     const num = (v, d, lo, hi) => {

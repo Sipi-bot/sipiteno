@@ -30,7 +30,7 @@ export const defineTool = {
   },
   required: ["word"],
   exampleQuery: { word: "serendipity" },
-  outputSchema: { type: "object", properties: { word: { type: "string" } }, required: ["word"] },
+  outputSchema: { type: "object", properties: { word: { type: "string" }, "found": { "type": "boolean" }, "pronunciation": { "type": "string" }, "sense_count": { "type": "number" }, "senses": { "type": "array" } }, required: ["word"] },
   outputExample: { word: "serendipity", senses: [] },
   validate(q) {
     const w = String(q?.word ?? "").trim().toLowerCase();

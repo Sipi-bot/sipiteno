@@ -32,7 +32,7 @@ export const idleRunTool = {
   },
   required: ["runs_per_month", "empty_pct", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { runs_per_month: "2000", empty_pct: "30", tokens_in: "8000", tokens_out: "200", price_in_per_M: "3", price_out_per_M: "15" },
-  outputSchema: { type: "object", properties: { empty_waste_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { empty_waste_usd: { type: "number" }, "monthly_spend_usd": { "type": "number" }, "empty_run_count": { "type": "number" }, "event_trigger_savings_usd": { "type": "number" }, "doubled_interval_savings_usd": { "type": "number" }, "cost_per_run_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { empty_waste_usd: 16.2 },
   validate(q) {
     const out = {};

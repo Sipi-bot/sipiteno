@@ -26,7 +26,7 @@ export const urlEncodeTool = {
   },
   required: ["text"],
   exampleQuery: { text: "hello world&more", mode: "encode" },
-  outputSchema: { type: "object", properties: { text: { type: "string" }, mode: { type: "string" } }, required: ["text", "mode"] },
+  outputSchema: { type: "object", properties: { text: { type: "string" }, mode: { type: "string" }, "length": { "type": "number" } }, required: ["text", "mode"] },
   outputExample: { text: "hello%20world%26more", mode: "encode" },
   validate(q) {
     const text = String(q?.text ?? "");

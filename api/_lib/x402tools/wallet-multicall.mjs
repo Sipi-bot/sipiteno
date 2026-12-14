@@ -48,7 +48,7 @@ export const walletMulticallTool = {
   exampleQuery: { address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
   outputSchema: {
     type: "object",
-    properties: { eth_balance: { type: "number" }, tokens: { type: "array" } },
+    properties: { eth_balance: { type: "number" }, tokens: { type: "array" }, "address": { "type": "string" }, "eth_price_usd": { "type": "number" }, "eth_usd": { "type": "number" }, "total_usd": { "type": "number" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["eth_balance", "tokens"],
   },
   outputExample: {

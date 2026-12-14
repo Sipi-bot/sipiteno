@@ -27,7 +27,7 @@ export const runwayTool = {
   },
   required: ["cash_usd", "mrr_usd", "monthly_expenses_usd", "target_runway_months"],
   exampleQuery: { cash_usd: "45000", mrr_usd: "6000", monthly_expenses_usd: "11000", target_runway_months: "18" },
-  outputSchema: { type: "object", properties: { runway_months: { type: "number" } } },
+  outputSchema: { type: "object", properties: { runway_months: { type: "number" }, "net_burn_usd_monthly": { "type": "number" }, "cash_out_month": { "type": "string" }, "profitable": { "type": "boolean" }, "target_mrr_usd": { "type": "number" }, "mrr_gap_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { runway_months: 11.25 },
   validate(q) {
     for (const k of ["cash_usd", "mrr_usd", "monthly_expenses_usd", "target_runway_months"]) {

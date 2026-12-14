@@ -40,7 +40,7 @@ export const bulkQuoteTool = {
   exampleQuery: { endpoints: "https://sipiteno.com/api/x402/x402-catalog-stats, https://sipiteno.com/api/x402/x402-tool-finder" },
   outputSchema: {
     type: "object",
-    properties: { quotes: { type: "array" }, cheapest: { type: "string" } },
+    properties: { quotes: { type: "array" }, cheapest: { type: "string" }, "verdict": { "type": "string" } },
     required: ["quotes", "cheapest"],
   },
   outputExample: {

@@ -28,7 +28,7 @@ export const priceElasticityTool = {
   },
   required: ["baseline_price_usd", "baseline_units_sold", "new_price_usd", "new_units_sold"],
   exampleQuery: { baseline_price_usd: "19", baseline_units_sold: "1000", new_price_usd: "24", new_units_sold: "880" },
-  outputSchema: { type: "object", properties: { elasticity: { type: "number" } } },
+  outputSchema: { type: "object", properties: { elasticity: { type: "number" }, "band": { "type": "string" }, "revenue_change": { "type": "object" }, "units_needed_at_new_price_for_same_revenue": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { elasticity: -0.45 },
   validate(q) {
     for (const k of ["baseline_price_usd", "baseline_units_sold", "new_price_usd", "new_units_sold"]) {

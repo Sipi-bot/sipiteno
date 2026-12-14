@@ -70,7 +70,7 @@ export const textWrapTool = {
   exampleQuery: { text: "one very long line of text", width: "20" },
   outputSchema: {
     type: "object",
-    properties: { result: { type: "string" }, original_length: { type: "number" }, result_length: { type: "number" } },
+    properties: { result: { type: "string" }, original_length: { type: "number" }, result_length: { type: "number" }, "max_line": { "type": "number" } },
     required: ["result", "original_length", "result_length"],
   },
   outputExample: { result: "one very long line\\nof text", original_length: 24, result_length: 25 },

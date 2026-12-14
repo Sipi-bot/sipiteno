@@ -27,7 +27,7 @@ export const revenueChurnTool = {
   },
   required: ["starting_mrr_usd", "lost_mrr_usd", "expansion_mrr_usd", "period_months"],
   exampleQuery: { starting_mrr_usd: "20000", lost_mrr_usd: "1800", expansion_mrr_usd: "1200", period_months: "3" },
-  outputSchema: { type: "object", properties: { gross_churn_pct: { type: "number" } } },
+  outputSchema: { type: "object", properties: { gross_churn_pct: { type: "number" }, "net_churn_pct": { "type": "number" }, "net_revenue_retention_pct": { "type": "number" }, "quick_ratio": { "type": "number" }, "quick_ratio_band": { "type": "string" }, "projected_mrr_12mo": { "type": "number" }, "projected_growth_pct": { "type": "number" }, "end_of_period_mrr": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { gross_churn_pct: 9 },
   validate(q) {
     const out = {};

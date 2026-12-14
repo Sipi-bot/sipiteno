@@ -89,7 +89,7 @@ export const priceDriftTool = {
   exampleQuery: { url: "https://sipiteno.com" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, moves_in_window: { type: "number" } },
+    properties: { verdict: { type: "string" }, moves_in_window: { type: "number" }, "slug": { "type": "string" }, "name": { "type": "string" }, "days_back": { "type": "number" }, "last_move_pct": { "type": "string" }, "events": { "type": "array" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "price_moved", moves_in_window: 1 },
   validate(q) {

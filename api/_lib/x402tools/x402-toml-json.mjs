@@ -192,7 +192,7 @@ export const tomlJsonTool = {
   exampleQuery: { mode: "toml", input: "[tool]%0Aname = %22demo%22" },
   outputSchema: {
     type: "object",
-    properties: { json: { type: "object" }, toml: { type: "string" } },
+    properties: { json: { type: "object" }, toml: { type: "string" }, "mode": { "type": "string" }, "warnings": { "type": "array" } },
     required: [],
   },
   outputExample: { mode: "toml", json: { tool: { name: "demo" } }, warnings: [] },

@@ -96,7 +96,7 @@ export const ibanCheckTool = {
   exampleQuery: { iban: "GB29NWBK60161331926819", bic: "NWBKGB2L" },
   outputSchema: {
     type: "object",
-    properties: { valid: { type: "boolean" }, iban: { type: "object" }, bic: { type: ["object", "null"] }, consistency: { type: ["object", "null"] }, checked_at: { type: "string" } },
+    properties: { valid: { type: "boolean" }, iban: { type: "object" }, bic: { type: ["object", "null"] }, consistency: { type: ["object", "null"] }, checked_at: { type: "string" }, "note": { "type": "string" } },
     required: ["valid", "iban", "checked_at"],
   },
   outputExample: {

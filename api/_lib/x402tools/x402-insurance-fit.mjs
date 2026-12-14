@@ -66,7 +66,7 @@ export const insuranceFitTool = {
   exampleQuery: { price_usdc: 0.002, calls_per_day: 500, refund_rate_pct: 3 },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, annual_refund_exposure: { type: "number" }, expected_claims: { type: "number" } },
+    properties: { verdict: { type: "string" }, annual_refund_exposure: { type: "number" }, expected_claims: { type: "number" }, "mode": { "type": "string" }, "ok": { "type": "boolean" }, "inputs": { "type": "object" }, "annual_calls": { "type": "number" }, "worst_month_exposure": { "type": "number" }, "thresholds": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { verdict: "self_insure", annual_refund_exposure: 10.95, expected_claims: 5475 },
   validate(q) {

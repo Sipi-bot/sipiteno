@@ -23,7 +23,7 @@ export const readingTimeTool = {
   },
   required: [],
   exampleQuery: { text: "One two three four five. Six seven." },
-  outputSchema: { type: "object", properties: { words: { type: "number" }, minutes: { type: "number" } }, required: ["words", "minutes"] },
+  outputSchema: { type: "object", properties: { words: { type: "number" }, minutes: { type: "number" }, "seconds": { "type": "number" }, "chars": { "type": "number" }, "sentences": { "type": "number" }, "wpm": { "type": "number" } }, required: ["words", "minutes"] },
   outputExample: { words: 7, minutes: 0.03, seconds: 1.9, chars: 33, sentences: 2, wpm: 225 },
   validate(q) {
     const text = String(q?.text ?? "");

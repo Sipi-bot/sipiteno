@@ -28,7 +28,7 @@ export const payDecodeTool = {
   exampleQuery: { b64: "eyJ4NDAyVmVyc2lvbiI6MSwibmV0d29yayI6eyJpZCI6Ijg0NTMiLCJuYW1lIjoiYmFzZSJ9LCJhY2NlcHRzUmVxdWlyZW1lbnRzIjpbXX0" },
   outputSchema: {
     type: "object",
-    properties: { scheme: { type: "string" }, pay_to: { type: "string" } },
+    properties: { scheme: { type: "string" }, pay_to: { type: "string" }, "parsed": { "type": "boolean" }, "network": { "type": "string" }, "asset": { "type": "string" }, "amount": { "type": "string" }, "resource": { "type": "string" }, "x402_version": { "type": "number" }, "summary": { "type": "string" }, "warnings": { "type": "array" } },
     required: ["scheme", "pay_to"],
   },
   outputExample: {

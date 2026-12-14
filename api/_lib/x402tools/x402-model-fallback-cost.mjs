@@ -34,7 +34,7 @@ export const modelFallbackCostTool = {
   },
   required: ["calls_per_day", "input_tokens", "output_tokens", "primary_input_usd_per_mtok", "primary_output_usd_per_mtok", "fallback_input_usd_per_mtok", "fallback_output_usd_per_mtok", "spill_rate", "days_per_month"],
   exampleQuery: { calls_per_day: "5000", input_tokens: "3000", output_tokens: "500", primary_input_usd_per_mtok: "2.5", primary_output_usd_per_mtok: "10", fallback_input_usd_per_mtok: "6", fallback_output_usd_per_mtok: "30", spill_rate: "0.08", days_per_month: "30" },
-  outputSchema: { type: "object", properties: { total_month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { total_month_usd: { type: "number" }, "calls_month": { "type": "number" }, "spill_calls": { "type": "number" }, "keep_calls": { "type": "number" }, "primary_per_call_usd": { "type": "number" }, "fallback_per_call_usd": { "type": "number" }, "premium_per_call_usd": { "type": "number" }, "premium_pct": { "type": "number" }, "primary_bill_usd": { "type": "number" }, "fallback_bill_usd": { "type": "number" }, "all_primary_month_usd": { "type": "number" }, "premium_month_usd": { "type": "number" }, "premium_share_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { total_month_usd: 2121 },
   validate(q) {
     const out = {};

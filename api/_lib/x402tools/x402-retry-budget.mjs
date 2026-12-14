@@ -25,7 +25,7 @@ export const retryBudgetTool = {
   },
   required: ["success_rate"],
   exampleQuery: { call_cost: "0.002", success_rate: "0.8", budget: "0.05" },
-  outputSchema: { type: "object", properties: { recommended_retries: { type: "integer" } } },
+  outputSchema: { type: "object", properties: { recommended_retries: { type: "integer" }, "call_cost": { "type": "number" }, "success_rate": { "type": "number" }, "budget": { "type": "number" }, "attempts_by_budget": { "type": "number" }, "attempts_for_98pct": { "type": "number" }, "odds_at_recommended": { "type": "number" }, "expected_attempts": { "type": "number" }, "expected_spend": { "type": "number" }, "budget_headroom": { "type": "number" }, "cap_verdict": { "type": "string" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { recommended_retries: 4 },
   validate(q) {
     const num = (v, d, lo, hi) => {

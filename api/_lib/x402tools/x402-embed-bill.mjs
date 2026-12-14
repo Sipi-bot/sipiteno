@@ -30,7 +30,7 @@ export const embedBillTool = {
   },
   required: ["docs_tokens", "reembed_pct", "queries_per_day", "query_tokens", "usd_per_mtok", "days_per_month"],
   exampleQuery: { docs_tokens: "50000000", reembed_pct: "10", queries_per_day: "5000", query_tokens: "40", usd_per_mtok: "0.02", days_per_month: "30" },
-  outputSchema: { type: "object", properties: { total_month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { total_month_usd: { type: "number" }, "docs_tokens": { "type": "number" }, "reembed_pct": { "type": "number" }, "corpus_tokens_month": { "type": "number" }, "corpus_month_usd": { "type": "number" }, "query_tokens_month": { "type": "number" }, "query_month_usd": { "type": "number" }, "corpus_share_pct": { "type": "number" }, "query_share_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { total_month_usd: 0.22 },
   validate(q) {
     const out = {};

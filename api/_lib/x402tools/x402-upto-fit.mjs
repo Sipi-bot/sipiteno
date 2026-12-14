@@ -35,7 +35,7 @@ export const uptoFitTool = {
   exampleQuery: { price_max_usd: "0.10", expected_usd: "0.03" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, price_max_usd: { type: "number" } },
+    properties: { verdict: { type: "string" }, price_max_usd: { type: "number" }, "expected_usd": { "type": "number" }, "calls_per_month": { "type": "number" }, "metered_ratio": { "type": "number" }, "worst_case_buyer_exposure_usd": { "type": "number" }, "monthly_worst_per_call_usd": { "type": "number" }, "monthly_expected_upto_usd": { "type": "number" }, "signatures_saved_per_month": { "type": "number" }, "refund_tail_pct": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" }, "news_context": { "type": "object" } },
   },
   outputExample: { verdict: "upto_wins", price_max_usd: 0.1 },
   validate(q) {

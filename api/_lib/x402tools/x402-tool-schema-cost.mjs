@@ -29,7 +29,7 @@ export const toolSchemaTool = {
   },
   required: ["calls_per_month", "tools_loaded", "tokens_per_schema", "tools_used_avg", "price_in_per_M"],
   exampleQuery: { calls_per_month: "1000", tools_loaded: "50", tokens_per_schema: "800", tools_used_avg: "8", price_in_per_M: "3" },
-  outputSchema: { type: "object", properties: { fat_list_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { fat_list_usd: { type: "number" }, "lean_list_usd": { "type": "number" }, "savings_lazy_load_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "schema_cost_per_call_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { fat_list_usd: 120 },
   validate(q) {
     const out = {};

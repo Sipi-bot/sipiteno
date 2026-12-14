@@ -56,7 +56,7 @@ export const walletBalanceTool = {
   exampleQuery: { wallet: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
   outputSchema: {
     type: "object",
-    properties: { balances: { type: "array" } },
+    properties: { balances: { type: "array" }, "wallet": { "type": "string" }, "network": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["balances"],
   },
   outputExample: {

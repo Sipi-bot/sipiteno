@@ -118,8 +118,7 @@ export const delegationCapTool = {
       cap_gap_pct: { type: "number" },
       money_note: { type: "string" },
       headline: { type: "string" },
-      action: { type: "string" },
-    },
+      action: { type: "string" }, "record_lines": { "type": "array" } },
     required: ["verdict", "exposure_uncapped_usd", "exposure_capped_usd", "cap_gap_pct", "money_note", "headline", "action"],
   },
   outputExample: {

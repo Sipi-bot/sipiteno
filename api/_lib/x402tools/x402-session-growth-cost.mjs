@@ -32,7 +32,7 @@ export const sessionGrowthTool = {
   },
   required: ["turns", "new_tokens_per_turn", "output_tokens_per_turn", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { turns: "40", new_tokens_per_turn: "3000", output_tokens_per_turn: "400", price_in_per_M: "3", price_out_per_M: "15" },
-  outputSchema: { type: "object", properties: { total_session_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { total_session_usd: { type: "number" }, "avg_cost_per_turn_usd": { "type": "number" }, "history_cost_usd": { "type": "number" }, "history_share_pct": { "type": "number" }, "compacted_total_usd": { "type": "number" }, "savings_compact_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { total_session_usd: 7.26 },
   validate(q) {
     const out = {};

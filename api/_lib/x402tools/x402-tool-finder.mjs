@@ -34,7 +34,7 @@ export const toolFinderTool = {
   exampleQuery: { q: "weather" },
   outputSchema: {
     type: "object",
-    properties: { matched: { type: "number" }, cheapest: { type: "number" }, verdict: { type: "string" } },
+    properties: { matched: { type: "number" }, cheapest: { type: "number" }, verdict: { type: "string" }, "q": { "type": "string" }, "median": { "type": "number" }, "results": { "type": "array" } },
     required: ["matched", "cheapest", "verdict"],
   },
   outputExample: {

@@ -110,7 +110,7 @@ export const ontarioVisibilityTool = {
   exampleQuery: { url: "https://sipiteno.com" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, manifest_endpoints: { type: ["number", "null"] } },
+    properties: { verdict: { type: "string" }, manifest_endpoints: { type: ["number", "null"] }, "listed": { "type": "boolean" }, "entry": { "type": "object" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "ontario_ready", manifest_endpoints: 5 },
   validate(q) {

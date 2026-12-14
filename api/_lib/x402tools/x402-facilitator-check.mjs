@@ -28,7 +28,7 @@ export const facilitatorCheckTool = {
   exampleQuery: { facilitator: "payai" },
   outputSchema: {
     type: "object",
-    properties: { reachable: { type: "boolean" }, verdict: { type: "string" } },
+    properties: { reachable: { type: "boolean" }, verdict: { type: "string" }, "facilitator": { "type": "string" }, "verify_status": { "type": "number" }, "latency_ms": { "type": "number" }, "structured_json": { "type": "boolean" } },
     required: ["reachable", "verdict"],
   },
   outputExample: {

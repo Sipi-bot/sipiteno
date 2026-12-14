@@ -40,7 +40,7 @@ export const nicheScannerTool = {
   exampleQuery: {},
   outputSchema: {
     type: "object",
-    properties: { scanned: { type: "number" }, gaps: { type: "number" }, verdict: { type: "string" } },
+    properties: { scanned: { type: "number" }, gaps: { type: "number" }, verdict: { type: "string" }, "gap_keywords": { "type": "array" }, "thin_keywords": { "type": "array" } },
     required: ["scanned", "gaps", "verdict"],
   },
   outputExample: {"scanned": 27, "gaps": 27, "gap_keywords": ["sms", "calendar", "whois", "ssl", "dns", "pdf", "ocr", "scrape", "sentiment", "translate", "image", "nft", "map", "ip", "barcode", "qr", "voice", "screenshot", "mlb", "nasa", "jokes", "quotes", "dictionary", "covid", "lottery", "spotify", "youtube"], "thin_keywords": [], "verdict": "27 of 27 niches have zero paid tools - market gaps: sms, calendar, whois, ssl, dns, pdf, ocr, scrape, sentiment, translate, image, nft, map, ip, barcode, qr, voice, screenshot, mlb, nasa, jokes, quotes, dictionary, covid, lottery, spotify, youtube"},

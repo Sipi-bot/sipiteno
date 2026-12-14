@@ -114,7 +114,7 @@ export const deliveryProofTool = {
     endpoint_version: "v2.1",
     ttl_hours: "720",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, evidence_score: { type: "number" }, missing_gaps: { type: "array" } }, required: ["verdict"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, evidence_score: { type: "number" }, missing_gaps: { type: "array" }, "receipt": { "type": "object" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict"] },
   outputExample: { verdict: "full_evidence", evidence_score: 100, missing_gaps: [], receipt: { payment_ref: "0x543e...", response_sha256: "aaaa...", expires_at: "2027-01-11T00:00:00.000Z" } },
   validate(q) {
     if (q?.payment_tx === undefined || String(q.payment_tx).trim() === "") return { ok: false, error: "payment_tx_required" };

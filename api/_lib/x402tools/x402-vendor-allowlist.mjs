@@ -188,7 +188,7 @@ export const vendorAllowlistTool = {
   },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, spec: { type: "object" }, verdict: { type: "string" } },
+    properties: { mode: { type: "string" }, spec: { type: "object" }, verdict: { type: "string" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", spec: { version: "va.v1" } },
   validate(q) {

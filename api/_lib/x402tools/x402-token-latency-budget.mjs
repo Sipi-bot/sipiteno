@@ -35,7 +35,7 @@ export const tokenLatencyBudgetTool = {
   },
   required: ["responses_per_day", "input_tokens", "output_tokens", "slow_input_usd_per_mtok", "slow_output_usd_per_mtok", "fast_input_usd_per_mtok", "fast_output_usd_per_mtok", "slow_tokens_per_sec", "fast_tokens_per_sec", "hourly_usd", "days_per_month"],
   exampleQuery: { responses_per_day: "5000", input_tokens: "3000", output_tokens: "800", slow_input_usd_per_mtok: "0.6", slow_output_usd_per_mtok: "2.2", fast_input_usd_per_mtok: "2.5", fast_output_usd_per_mtok: "10", slow_tokens_per_sec: "25", fast_tokens_per_sec: "150", hourly_usd: "25", days_per_month: "30" },
-  outputSchema: { type: "object", properties: { total_slow_month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { total_slow_month_usd: { type: "number" }, "responses_month": { "type": "number" }, "slow_seconds_per_response": { "type": "number" }, "fast_seconds_per_response": { "type": "number" }, "wait_hours_slow_month": { "type": "number" }, "wait_hours_fast_month": { "type": "number" }, "hours_saved_month": { "type": "number" }, "bill_slow_month_usd": { "type": "number" }, "bill_fast_month_usd": { "type": "number" }, "speed_premium_month_usd": { "type": "number" }, "wait_cost_slow_month_usd": { "type": "number" }, "wait_cost_fast_month_usd": { "type": "number" }, "total_fast_month_usd": { "type": "number" }, "delta_month_usd": { "type": "number" }, "wait_saved_month_usd": { "type": "number" }, "breakeven_hourly_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { total_slow_month_usd: 33867.3325 },
   validate(q) {
     const out = {};

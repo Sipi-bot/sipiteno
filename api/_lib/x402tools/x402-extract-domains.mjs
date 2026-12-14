@@ -27,7 +27,7 @@ export const extractDomainsTool = {
   },
   required: [],
   exampleQuery: { text: "See https://www.sipiteno.com/docs or email ops@acme.io. Report at sipiteno.com" },
-  outputSchema: { type: "object", properties: { domains: { type: "array" }, unique: { type: "number" } }, required: ["domains", "unique"] },
+  outputSchema: { type: "object", properties: { domains: { type: "array" }, unique: { type: "number" }, "total": { "type": "number" } }, required: ["domains", "unique"] },
   outputExample: { domains: ["sipiteno.com", "acme.io"], total: 2, unique: 2 },
   validate(q) {
     const text = String(q?.text ?? "");

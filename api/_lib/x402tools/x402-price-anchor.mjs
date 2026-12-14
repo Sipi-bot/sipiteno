@@ -27,7 +27,7 @@ export const priceAnchorTool = {
   },
   required: ["traffic_count", "mid_price_usd", "high_price_usd", "mid_conversion_pct", "anchor_lift_pct"],
   exampleQuery: { traffic_count: "1000", mid_price_usd: "97", high_price_usd: "297", mid_conversion_pct: "3", anchor_lift_pct: "15" },
-  outputSchema: { type: "object", properties: { extra_revenue_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { extra_revenue_usd: { type: "number" }, "orders_now": { "type": "number" }, "orders_with_anchor": { "type": "number" }, "revenue_now_usd": { "type": "number" }, "revenue_with_anchor_usd": { "type": "number" }, "anchor_to_mid_ratio": { "type": "number" }, "suggested_anchor_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { extra_revenue_usd: 436.5 },
   validate(q) {
     for (const k of ["traffic_count", "mid_price_usd", "high_price_usd", "mid_conversion_pct", "anchor_lift_pct"]) {

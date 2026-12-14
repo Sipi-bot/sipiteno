@@ -23,7 +23,7 @@ export const defiYieldsTool = {
   exampleQuery: { chain: "Base", min_tvl: "1000000" },
   outputSchema: {
     type: "object",
-    properties: { pools: { type: "array" }, count: { type: "number" } },
+    properties: { pools: { type: "array" }, count: { type: "number" }, "filters": { "type": "object" }, "pools_matched": { "type": "number" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["pools"],
   },
   outputExample: {

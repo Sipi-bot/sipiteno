@@ -84,7 +84,7 @@ export const cronTool = {
   },
   required: ["cron"],
   exampleQuery: { cron: "*/15 9-17 * * 1-5", count: "3", tz: "Europe/Kyiv" },
-  outputSchema: { type: "object", properties: { description: { type: "string" }, next_runs: { type: "array" } }, required: ["description", "next_runs"] },
+  outputSchema: { type: "object", properties: { description: { type: "string" }, next_runs: { type: "array" }, "cron": { "type": "string" }, "timezone": { "type": "string" } }, required: ["description", "next_runs"] },
   outputExample: { description: "every hour at minute 0", next_runs: ["2026-12-11 13:00"] },
   validate(q) {
     const expr = String(q?.cron ?? "").trim();

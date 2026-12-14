@@ -32,7 +32,7 @@ export const headerCheckTool = {
   },
   required: ["url"],
   exampleQuery: { url: "https://sipiteno.com" },
-  outputSchema: { type: "object", properties: { status: { type: "integer" } }, required: ["status"] },
+  outputSchema: { type: "object", properties: { status: { type: "integer" }, "url": { "type": "string" }, "final_url": { "type": "string" }, "server": { "type": "string" }, "headers": { "type": "object" }, "security": { "type": "object" } }, required: ["status"] },
   outputExample: {"status":200},
   validate(q) {
     let u = String(q?.url ?? "").trim();

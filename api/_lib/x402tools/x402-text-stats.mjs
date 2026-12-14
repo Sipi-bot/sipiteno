@@ -28,8 +28,7 @@ export const textStatsTool = {
     type: "object",
     properties: {
       characters: { type: "number" }, words: { type: "number" },
-      top_words: { type: "object" },
-    },
+      top_words: { type: "object" }, "characters_no_spaces": { "type": "number" }, "sentences": { "type": "number" }, "lines": { "type": "number" }, "paragraphs": { "type": "number" }, "avg_word_length": { "type": "number" }, "longest_word": { "type": "string" }, "top_letters": { "type": "object" } },
     required: ["characters", "characters_no_spaces", "words", "sentences", "lines", "paragraphs"],
   },
   outputExample: { characters: 19, characters_no_spaces: 16, words: 6, sentences: 1, lines: 1, paragraphs: 1, avg_word_length: 2.5, longest_word: "not", top_words: { to: 2, be: 2, or: 1, not: 1 }, top_letters: { t: 3, o: 3, b: 2 } },

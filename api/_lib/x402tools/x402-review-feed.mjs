@@ -74,7 +74,7 @@ export const reviewFeedTool = {
   exampleQuery: { mode: "make", source: "https://seller.example/reviews.json", coverage_days: 365, update_cadence_hours: 24, contact: "reviews@seller.example" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, feed: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, feed: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", feed: { version: "rf.v1" } },
   validate(q) {

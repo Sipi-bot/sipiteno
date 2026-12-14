@@ -185,7 +185,7 @@ export const sourceSearchTool = {
   exampleQuery: { q: "solid state battery electrolyte", limit: "5", min_useful: "2" },
   outputSchema: {
     type: "object",
-    properties: { useful_count: { type: "integer" }, results: { type: "array" }, results_per_source: { type: "object" }, sources_failed: { type: "array" } },
+    properties: { useful_count: { type: "integer" }, results: { type: "array" }, results_per_source: { type: "object" }, sources_failed: { type: "array" }, "query": { "type": "string" }, "terms": { "type": "array" }, "sources_queried": { "type": "array" }, "candidates": { "type": "number" }, "rejected_not_useful": { "type": "number" }, "min_useful": { "type": "number" }, "latency_ms": { "type": "number" }, "charge_rule": { "type": "string" }, "licences": { "type": "string" } },
     required: ["useful_count", "results"],
   },
   outputExample: { useful_count: 2, results: [{ rank: 1, source: "crossref", title: "Solid-state electrolytes for lithium batteries", url: "https://doi.org/10.0000/example", doi: "10.0000/example", year: 2020, venue: "Example Journal", cited_by: 120, license: "metadata: facts / CC0 (Crossref); abstract not included", match: { terms_matched: 4, terms_total: 4 } }], min_useful: 2 },

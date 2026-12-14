@@ -36,7 +36,7 @@ export const mppFitTool = {
   exampleQuery: { price_amount_usd: "0.004", rail: "x402", offers_shape: "yes" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, fixes: { type: "array" } },
+    properties: { verdict: { type: "string" }, fixes: { type: "array" }, "price_amount_usd": { "type": "number" }, "rail": { "type": "string" }, "offers_shape": { "type": "boolean" }, "www_auth": { "type": "boolean" }, "fix_count": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "spec_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "add_www_auth", fixes: ["serve WWW-Authenticate on every 402"] },
   validate(q) {

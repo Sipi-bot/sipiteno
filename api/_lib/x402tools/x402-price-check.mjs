@@ -32,7 +32,7 @@ export const priceCheckTool = {
   exampleQuery: { endpoint: "https://sipiteno.com/api/x402/x402-catalog-stats" },
   outputSchema: {
     type: "object",
-    properties: { manifest_price: { type: "number" }, challenge_price: { type: "number" }, verdict: { type: "string" } },
+    properties: { manifest_price: { type: "number" }, challenge_price: { type: "number" }, verdict: { type: "string" }, "endpoint": { "type": "string" }, "in_manifest": { "type": "boolean" }, "challenge_ok": { "type": "boolean" } },
     required: ["manifest_price", "challenge_price", "verdict"],
   },
   outputExample: {

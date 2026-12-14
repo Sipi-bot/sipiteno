@@ -79,7 +79,7 @@ export const paymentHoldTool = {
   exampleQuery: { mode: "make", endpoint: "https://seller.example/api/paid", hold_window_hours: 48, release_condition: "buyer confirms output matches spec within 48h", settlement_rail: "base_usdc" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, ph: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, ph: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", ph: { version: "ph.v1" } },
   validate(q) {

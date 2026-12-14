@@ -31,7 +31,7 @@ export const historyRereadTool = {
   },
   required: ["turns_per_month", "history_tokens", "summary_pct", "price_in_per_M"],
   exampleQuery: { turns_per_month: "3000", history_tokens: "8000", summary_pct: "10", price_in_per_M: "3" },
-  outputSchema: { type: "object", properties: { reread_month_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { reread_month_usd: { type: "number" }, "summary_month_usd": { "type": "number" }, "savings_summary_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "history_per_turn_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { reread_month_usd: 72 },
   validate(q) {
     const out = {};

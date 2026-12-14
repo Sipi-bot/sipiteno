@@ -22,7 +22,7 @@ export const mdLinksTool = {
   },
   required: ["markdown"],
   exampleQuery: { markdown: "See [Docs](https://example.com/docs) and ![logo](https://example.com/logo.png)." },
-  outputSchema: { type: "object", properties: { links: { type: "array" } }, required: ["links"] },
+  outputSchema: { type: "object", properties: { links: { type: "array" }, "count": { "type": "number" }, "unique_hosts": { "type": "number" }, "external": { "type": "number" }, "internal": { "type": "number" } }, required: ["links"] },
   outputExample: { count: 2, links: [] },
   validate(q) {
     const md = String(q?.markdown ?? q?.text ?? q?.body ?? "");

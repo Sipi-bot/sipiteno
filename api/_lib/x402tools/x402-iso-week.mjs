@@ -26,7 +26,7 @@ export const isoWeekTool = {
   },
   required: [],
   exampleQuery: { date: "2026-12-11" },
-  outputSchema: { type: "object", properties: { iso_week: { type: "number" }, week_year: { type: "number" } }, required: ["iso_week", "week_year"] },
+  outputSchema: { type: "object", properties: { iso_week: { type: "number" }, week_year: { type: "number" }, "monday": { "type": "string" }, "sunday": { "type": "string" } }, required: ["iso_week", "week_year"] },
   outputExample: { iso_week: 50, week_year: 2026, monday: "2026-12-07", sunday: "2026-12-13" },
   validate(q) {
     const date = String(q?.date ?? "").trim();

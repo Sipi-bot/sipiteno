@@ -154,7 +154,7 @@ export const canIPayTool = {
   exampleQuery: { url: "https://x402-list.com" },
   outputSchema: {
     type: "object",
-    properties: { verdict: { type: "string" }, conditions: { type: "array" } },
+    properties: { verdict: { type: "string" }, conditions: { type: "array" }, "evidence": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
   outputExample: { verdict: "pay_with_limits", conditions: ["payTo changed 1x in 90d - pay per call, never prepay"] },
   validate(q) {

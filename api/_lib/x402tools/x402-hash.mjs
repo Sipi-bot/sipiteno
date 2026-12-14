@@ -27,7 +27,7 @@ export const hashTool = {
   },
   required: ["text"],
   exampleQuery: { text: "hello", algo: "sha256" },
-  outputSchema: { type: "object", properties: { digest: { type: "string" } }, required: ["digest"] },
+  outputSchema: { type: "object", properties: { digest: { type: "string" }, "algo": { "type": "string" }, "hmac": { "type": "boolean" }, "encoding": { "type": "string" } }, required: ["digest"] },
   outputExample: { algo: "sha256", digest: "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824" },
   validate(q) {
     const text = String(q?.text ?? "");

@@ -75,7 +75,7 @@ export const auditLogSpecTool = {
   exampleQuery: { mode: "make", retention_days: 365, storage_hint: "append-only JSONL, immutable", log_url: "https://seller.example/audit" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, spec: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, spec: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", spec: { version: "al.v1" } },
   validate(q) {

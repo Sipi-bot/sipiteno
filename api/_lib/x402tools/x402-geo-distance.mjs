@@ -49,7 +49,7 @@ export const geoDistanceTool = {
   exampleQuery: {"points": "40.7128,-74.0060|34.0522,-118.2437"},
   outputSchema: {
     type: "object",
-    properties: { distance_km: { type: "number" }, distance_mi: { type: "number" } },
+    properties: { distance_km: { type: "number" }, distance_mi: { type: "number" }, "points": { "type": "array" }, "distance_nm": { "type": "number" }, "warnings": { "type": "array" } },
     required: ["distance_km", "distance_mi"],
   },
   outputExample: {

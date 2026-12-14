@@ -30,7 +30,7 @@ export const fanoutCostTool = {
   },
   required: ["subagents", "context_tokens", "output_tokens_per_sub", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { subagents: "5", context_tokens: "8000", output_tokens_per_sub: "500", price_in_per_M: "3", price_out_per_M: "15" },
-  outputSchema: { type: "object", properties: { fanout_cost_usd: { type: "number" } } },
+  outputSchema: { type: "object", properties: { fanout_cost_usd: { type: "number" }, "sequential_cost_usd": { "type": "number" }, "dup_input_cost_usd": { "type": "number" }, "premium_pct": { "type": "number" }, "fanout_premium_usd": { "type": "number" }, "fanout_premium_100_steps_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { fanout_cost_usd: 0.16 },
   validate(q) {
     const out = {};

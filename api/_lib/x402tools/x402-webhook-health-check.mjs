@@ -27,7 +27,7 @@ export const webhookHealthCheckTool = {
   },
   required: ["events_per_day"],
   exampleQuery: { events_per_day: "500", value_per_event: "5", missed_pct: "1", retries: "3" },
-  outputSchema: { type: "object", properties: { lost_per_month: { type: "number" } } },
+  outputSchema: { type: "object", properties: { lost_per_month: { type: "number" }, "events_per_day": { "type": "number" }, "missed_pct": { "type": "number" }, "retries": { "type": "number" }, "final_missed_pct": { "type": "number" }, "lost_per_day": { "type": "number" }, "risk_per_month_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
   outputExample: { lost_per_month: 0 },
   validate(q) {
     if (q?.events_per_day === undefined) return { ok: false, error: "events_per_day_required" };

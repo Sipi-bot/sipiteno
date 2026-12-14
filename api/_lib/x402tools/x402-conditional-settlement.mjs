@@ -79,7 +79,7 @@ export const conditionalSettlementTool = {
   exampleQuery: { mode: "make", endpoint: "https://seller.example/api/paid", trigger_condition: "HTTP 200 and result.items.length >= 3", max_amount: 5000, verify_method: "response_hash_match", on_fail: "auto_refund" },
   outputSchema: {
     type: "object",
-    properties: { mode: { type: "string" }, verdict: { type: "string" }, cs: { type: "object" } },
+    properties: { mode: { type: "string" }, verdict: { type: "string" }, cs: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: { mode: "make", cs: { version: "cs.v1" } },
   validate(q) {
