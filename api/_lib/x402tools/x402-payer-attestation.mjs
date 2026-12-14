@@ -102,7 +102,7 @@ export const payerAttestationTool = {
     pa: { description: "mode=check: the pa.v1 (or any) attestation block JSON to grade" },
   },
   required: [],
-  exampleQuery: { mode: "make", identity_wallet: "0x1111111111111111111111111111111111111111", principal: "acme-procurement", max_per_call_usdc: 0.05, max_daily_usdc: 0.5, contact: "agents@acme.example" },
+  exampleQuery: { mode: "make", identity_wallet: "0x1111111111111111111111111111111111111111", principal: "acme-procurement", max_per_call_usdc: "0.05", max_daily_usdc: "0.5", contact: "agents@acme.example" },
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, pa: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },

@@ -21,7 +21,7 @@ export const authSplitFitTool = {
   description:
     "auth-split-fit for x402 sellers: two-stage authorization-then-settlement (Coinbase x402 Checkouts style) vs direct settle. Monthly volume, money lost to settled-then-refunded calls in direct mode, extra per-call split overhead, breakeven refund rate. Verdicts: split_wins / wash / direct_wins. Send price_per_call=, calls_per_month=, refund_rate_pct=, unrecoverable_fee_pct=, split_fee_per_call=. $0.002 on Base. Preview at the -preview URL.",
   params: {
-    price_per_call: { description: "price per paid call, USDC" },
+    price_per_call: { description: "x402-auth-split-fit: price per paid call, USDC" },
     calls_per_month: { description: "paid calls per month, whole number" },
     refund_rate_pct: { description: "percent of paid calls refunded after settlement" },
     unrecoverable_fee_pct: { description: "share of a refunded call's amount permanently lost in direct mode, percent" },

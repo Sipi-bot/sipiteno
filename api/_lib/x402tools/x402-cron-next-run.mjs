@@ -19,7 +19,7 @@ export const cronNextRunTool = {
   serviceName: "Sipiteno x402 Cron Next Run",
   tags: ["automation", "data"],
   description:
-    "x402-cron-next-run Given a cron expression and a start time, compute the next run times, offline. Scheduling agents, queue builders and ops scripts pass cron strings like */15 9-17 * * 1-5. Send cron= plus optional from= (ISO datetime, default now) and count= (default 5, max 50) to get each occurrence as ISO UTC with matched fields echoed. Standard 5-field syntax: minute, hour, day-of-month, month, day-of-week (0 or 7 is Sunday), with *, ranges, lists and steps. No network, deterministic.",
+    "x402-cron-next-run Given a cron expression and a start time, compute the next run times, offline. Scheduling agents, queue builders and ops scripts pass cron strings like */15 9-17 * * 1-5. Send cron= plus optional from= (ISO datetime, default now) and count= (default 5, max 50) to get each occurrence as ISO UTC with matched fields echoed. Standard 5-field syntax: minute, hour, day-of-month, month, day-of-week (0 or 7 is Sunday), with *, ranges, lists and steps. No network, determ $0.002/call.",
   params: {
     cron: { description: "5-field cron expression", example: "*/15 9-17 * * 1-5" },
     from: { description: "ISO datetime to search from (optional)", example: "2026-12-11T09:00:00Z" },

@@ -61,7 +61,11 @@ export const soundexTool = {
   },
   required: [],
   exampleQuery: { soundex: "Robert" },
-  outputSchema: { type: "object", properties: { code: { type: "string" }, "input": { "type": "string" } }, required: ["code"] },
+  outputSchema: { type: "object", properties: {
+    "a": {"type":"string","nullable":true},
+    "b": {"type":"string","nullable":true},
+    "code_distance": {"type":"number"},
+    "verdict": {"type":"string","nullable":true}, code: { type: "string" }, "input": { "type": "string" } }, required: ["code"] },
   outputExample: {
       "code": "R163",
       "input": "Robert"

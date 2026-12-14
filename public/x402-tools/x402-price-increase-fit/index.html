@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x402-price-increase-fit stress-tests a price incre API -…</title>
-<meta name="description" content="x402-price-increase-fit stress-tests a price incre: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay…">
+<title>X402-price-increase-fit stress-tests a price API - $0.002…</title>
+<meta name="description" content="X402-price-increase-fit stress-tests a price: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay…">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/x402-price-increase-fit">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"x402-price-increase-fit stress-tests a price incre","item":"https://sipiteno.com/x402-tools/x402-price-increase-fit"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"x402-price-increase-fit stress-tests a price incre","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-price-increase-fit","description":"pre vs post MRR after churn uplift, downgrade share and signup elasticity drag, net monthly delta, payback in months, grandfathering window as the safer path. Verdict raise_now / segment_raise / hold_price. Pure math, no network. $0.002 on Base. Params: customers= (required), current_price_usd=…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"X402-price-increase-fit stress-tests a price","item":"https://sipiteno.com/x402-tools/x402-price-increase-fit"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"X402-price-increase-fit stress-tests a price","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-price-increase-fit","description":"pre vs post MRR after churn uplift, downgrade share and signup elasticity drag, net monthly delta, payback in months, grandfathering window as the safer path. Verdict raise_now / segment_raise / hold_price. Pure math, no network. $0.002 on Base. Params: customers= (required), current_price_usd=…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -29,8 +29,8 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 </head>
 <body>
 <main>
-<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; x402-price-increase-fit stress-tests a price incre</p>
-<h1>x402-price-increase-fit stress-tests a price incre</h1>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; X402-price-increase-fit stress-tests a price</p>
+<h1>X402-price-increase-fit stress-tests a price</h1>
 <p class="badge"><span class="price">$0.002 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
@@ -38,11 +38,11 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p>pre vs post MRR after churn uplift, downgrade share and signup elasticity drag, net monthly delta, payback in months, grandfathering window as the safer path. Verdict raise_now / segment_raise / hold_price. Pure math, no network. $0.002 on Base. Params: customers= (required), current_price_usd= (required), increase_pct= (required), churn_uplift_pct=, downgrade_pct=, new_signup_elasticity_pct=, grandfathering_months=.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-price-increase-fit-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-price-increase-fit">Endpoint docs (402 challenge)</a></p>
-
+<h2>Parameters</h2><ul><li><code>customers</code> (required) - active paying customers, required, integer &gt;= 1</li><li><code>current_price_usd</code> (required) - current monthly price per customer in USD, required, &gt; 0</li><li><code>increase_pct</code> (required) - planned price increase in %, required, 0</li><li><code>churn_uplift_pct</code> - extra churn the increase itself triggers in % of customers, default 2</li><li><code>downgrade_pct</code> - share of retained customers who downgrade back to the old price in %, default 3</li><li><code>new_signup_elasticity_pct</code> - new-signup volume drop per 1% of increase (elasticity) in %, default 5</li><li><code>grandfathering_months</code> - months existing customers keep the old price, integer &gt;= 0, default 3</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
-<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-support-deflection-roi">Prices AI support deflection: x402-support-deflect</a></li><li><a href="/x402-tools/x402-cart-abandonment-recovery">x402 cart abandonment recovery calculator</a></li><li><a href="/x402-tools/x402-docs-decay-cost">Stale docs feed AI agents wrong answers, and every</a></li><li><a href="/x402-tools/x402-incident-oncall-cost">x402 incident oncall cost calculator</a></li><li><a href="/x402-tools/x402-abtest-runtime-cost">x402 abtest runtime cost calculator</a></li><li><a href="/x402-tools/x402-reconciliation-cost">x402 reconciliation cost calculator</a></li><li><a href="/x402-tools/x402-contractor-vs-hire">Deel/Rippling math in one call: x402-contractor-vs</a></li><li><a href="/x402-tools/x402-email-blast-roi">x402 email blast roi calculator</a></li></ul>
-<footer>Sipiteno runs 405 machine-payable APIs on Base, $0.002 per call via x402. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-support-deflection-roi">Prices AI support deflection:</a></li><li><a href="/x402-tools/x402-cart-abandonment-recovery">x402 cart abandonment recovery calculator</a></li><li><a href="/x402-tools/x402-docs-decay-cost">Stale docs feed AI agents wrong answers, and</a></li><li><a href="/x402-tools/x402-incident-oncall-cost">x402 incident oncall cost calculator</a></li><li><a href="/x402-tools/x402-abtest-runtime-cost">x402 abtest runtime cost calculator</a></li><li><a href="/x402-tools/x402-reconciliation-cost">x402 reconciliation cost calculator</a></li><li><a href="/x402-tools/x402-contractor-vs-hire">Deel/Rippling math in one call:</a></li><li><a href="/x402-tools/x402-email-blast-roi">x402 email blast roi calculator</a></li></ul>
+<footer>Sipiteno runs 456 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>

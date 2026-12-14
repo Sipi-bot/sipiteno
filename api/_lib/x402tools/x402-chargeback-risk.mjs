@@ -73,7 +73,7 @@ export const chargebackRiskTool = {
     calls_per_day: { description: "expected paid calls per day, e.g. 500" },
   },
   required: [],
-  exampleQuery: { price_usdc: 0.002, refund_rate_pct: 3, calls_per_day: 500 },
+  exampleQuery: { price_usdc: "0.002", refund_rate_pct: "3", calls_per_day: 500 },
   outputSchema: {
     type: "object",
     properties: { verdict: { type: "string" }, annual_refund_exposure: { type: "number" }, expected_claims: { type: "number" }, "mode": { "type": "string" }, "ok": { "type": "boolean" }, "model_version": { "type": "string" }, "inputs": { "type": "object" }, "annual_calls": { "type": "number" }, "worst_month_exposure": { "type": "number" }, "thresholds": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },

@@ -29,7 +29,8 @@ export const vatCheckTool = {
   exampleQuery: { vat: "IE6388047V" },
   outputSchema: {
     type: "object",
-    properties: { vat: { type: "string" }, country: { type: "string" }, valid: { type: "boolean" }, name: { type: ["string", "null"] }, address: { type: ["string", "null"] }, checked_at: { type: "string" }, "name_disclosed": { "type": "boolean" }, "vies_status": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
+    properties: {
+    "reason": {"type":"string","nullable":true}, vat: { type: "string" }, country: { type: "string" }, valid: { type: "boolean" }, name: { type: ["string", "null"] }, address: { type: ["string", "null"] }, checked_at: { type: "string" }, "name_disclosed": { "type": "boolean" }, "vies_status": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["vat", "country", "valid", "checked_at"],
   },
   outputExample: {

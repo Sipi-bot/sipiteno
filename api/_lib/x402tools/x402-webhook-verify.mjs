@@ -75,13 +75,15 @@ export const webhookVerifyTool = {
     tolerance: { description: "Max age seconds (stripe/slack)", example: "300" },
   },
   required: ["provider", "secret", "payload", "sig"],
-  exampleQuery: { provider: "stripe", secret: "whsec_k", payload: "hello", sig: "t=1,v1=x" },
-  outputSchema: { type: "object", properties: { valid: { type: "boolean" }, "provider": { "type": "string" }, "reason": { "type": "string" }, "age_seconds": { "type": "number" } }, required: ["valid"] },
+  exampleQuery: { provider: "github", secret: "whsec_k", payload: "hello", sig: "sha256=ed062bccdd01c342966e8dfc464c30860272e6180000bfb40df1ab8865fa2ed0" },
+  outputSchema: { type: "object", properties: {
+    "expected_digest": {"type":"string","nullable":true},
+    "received": {"type":"string","nullable":true}, valid: { type: "boolean" }, "provider": { "type": "string" }, "reason": { "type": "string" }, "age_seconds": { "type": "number" } }, required: ["valid"] },
   outputExample: {
-      "provider": "stripe",
-      "valid": false,
-      "reason": "timestamp_out_of_tolerance",
-      "age_seconds": 1797250856
+      "provider": "github",
+      "valid": true,
+      "expected_digest": "sha256=ed062bccdd01c342966e8dfc464c30860272e6180000bfb40df1ab8865fa2ed0",
+      "received": "sha256=ed062bccdd01c342966e8dfc464c30860272e6180000bfb40df1ab8865fa2ed0"
     },
   validate(q) {
     const provider = String(q?.provider ?? "").trim().toLowerCase();

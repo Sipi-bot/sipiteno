@@ -92,7 +92,7 @@ export const disputeLogSpecTool = {
     spec: { description: "mode=check: the dl.v1 (or any) dispute log spec JSON to grade" },
   },
   required: [],
-  exampleQuery: { mode: "make", endpoint: "https://seller.example/api/paid", window_days: 30, contact: "disputes@seller.example", decision_options: "refund_issued,refund_denied,escalated" },
+  exampleQuery: { mode: "make", endpoint: "https://seller.example/api/paid", window_days: "30", contact: "disputes@seller.example", decision_options: "refund_issued,refund_denied,escalated" },
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, spec: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
