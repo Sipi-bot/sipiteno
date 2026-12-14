@@ -333,3 +333,11 @@
 ## 14 Dec 2026 - Launch Llama stats digest triaged
 - Auto-digest (dkim pass, hello@launchllama.co): GitDealFlow listing Dec 1-14 = 4 impressions, 0 clicks. Verified listing page live: 200, correct description, UTM-tagged gitdealflow.com links, 18 upvotes, #451/1005 in Developer Tools. Listing is healthy; the platform sends near-zero traffic. Featured upsell (~30x impressions claim) - not worth paid spend at this volume, skipped. No reply (digest, no question). No further action.
 - Chet pasted-text re-received identical to prior letter; our reply sent 11:17 UTC stands, awaiting his free retest. No new action.
+
+## 14 Dec 2026 - API truth pass: outputExamples + bogus requireds (owner: "кожен API має бути ідеальний")
+- Sweep v3: outputExample vs real example-run result, outputSchema.required vs real keys, across all 464 modules.
+- 442 outputExamples regenerated from real outputs (415 deterministic accepted byte-identical, 27 nondeterministic accepted on stable key-set across two runs, x402-quotes skipped by design - shape itself varies).
+- 4 bogus outputSchema.required fixed (crypto-history change_pct, list402 run_id, x402-agent-market-share agents_indexed, x402-market-pulse total_sampled) - agent-side validators would have rejected every valid 200. Stale change_pct property removed from crypto-history schema.
+- Incident, caught and reverted same session: fixer's first pass matched the input schema's required array in 227 files and gutted it. Detected via diff review (required:tx / required:name drops), surgically restored from HEAD, 227/227 re-verified, 0 failures.
+- Final sweep: 0 validate fails, 0 run fails, 0 bogus required, 3 live-URL tools (endpoint-trust, preflight, x402-quotes) keep illustrative examples - output shape varies by design. INCOMPLETE_REQUIRED (required not covering every key) intentionally left: freezing all keys would punish harmless enrichment.
+- Commit 3a550e25, deployed READY, live verified: crypto-history 200 without change_pct + market-pulse 200 + regex regression check 200, alias 200.
