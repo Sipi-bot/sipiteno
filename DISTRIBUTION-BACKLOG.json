@@ -1,9 +1,15 @@
 {
   "updated": "2026-12-14 12:16 Athens - wave-8: dash 0 (429 5/h limit), jaypay 3, payapi 0 new (1 updated, 2 already live), 402index 3, pbb 190/455",
-  "note": "wave 14 (5 tools) distributed 14 Dec: dash 5x201, jaypay ids 1784-1788; queue empty - next: wave 15 candidates",
+  "note": "wave 15: jaypay DONE ids 1789-1793; dash 429 (window reset ~21:00 EET) - keep priority for next sweep pass",
   "dash_total": 305,
   "dash_covered": 64,
-  "priority": [],
+  "priority": [
+    "x402-feature-flag-cost",
+    "x402-vector-search-cost",
+    "x402-agent-contract-cost",
+    "x402-agent-call-minutes-cost",
+    "x402-agent-data-labeling-cost"
+  ],
   "jaypay_submitted": [
     "x402-thinking-token-tax (1115)",
     "x402-wait-strategy-cost (1116)",
@@ -59,7 +65,12 @@
     "x402-agent-compliance-cost",
     "x402-agent-email-campaign-cost",
     "x402-warehouse-scan-cost",
-    "x402-agent-localization-cost"
+    "x402-agent-localization-cost",
+    "x402-feature-flag-cost",
+    "x402-vector-search-cost",
+    "x402-agent-contract-cost",
+    "x402-agent-call-minutes-cost",
+    "x402-agent-data-labeling-cost"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
