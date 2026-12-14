@@ -41121,6 +41121,286 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-stock-photos-cost": {
+      "get": {
+        "summary": "Agent Stock Photos Cost",
+        "description": "x402-agent-stock-photos-cost: what does an actually-downloaded stock image cost? Seats x price with expiring-credit waste and effective per-image cost, returning drop_downgrade / share_pool / photos_healthy. Params: seats= (required), monthly_download_credits=, price_per_seat_usd=, unused_credits_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid stock-photo seats, required",
+            "example": "8"
+          },
+          {
+            "name": "monthly_download_credits",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "download credits per seat per month, default 10",
+            "example": "10"
+          },
+          {
+            "name": "price_per_seat_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 29",
+            "example": "29"
+          },
+          {
+            "name": "unused_credits_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of credits expiring unused 0-100, default 40",
+            "example": "40"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-render-cost": {
+      "get": {
+        "summary": "Agent Render Cost",
+        "description": "x402-agent-render-cost: what does the GPU render pipeline cost per hour? Render hours x GPU price with idle-node burn and spot savings, returning kill_idle_nodes / switch_spot / render_healthy. Params: render_hours_per_month= (required), gpu_price_per_hour_usd=, idle_gpu_pct=, spot_discount_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "render_hours_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid GPU render hours per month, required",
+            "example": "500"
+          },
+          {
+            "name": "gpu_price_per_hour_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "on-demand GPU price per hour, default 0.8",
+            "example": "0.8"
+          },
+          {
+            "name": "idle_gpu_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of GPU hours idle 0-100, default 25",
+            "example": "25"
+          },
+          {
+            "name": "spot_discount_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent discount on spot pricing 0-100, default 60",
+            "example": "60"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-proxy-cost": {
+      "get": {
+        "summary": "Agent Proxy Cost",
+        "description": "x402-agent-proxy-cost: what does one effective GB of residential proxy bandwidth cost? GB x price with cache savings and banned-exit waste, returning rotate_targets / enable_cache / proxy_healthy. Params: gb_per_month= (required), price_per_gb_usd=, cache_hit_pct=, banned_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "gb_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "proxy gigabytes per month, required",
+            "example": "200"
+          },
+          {
+            "name": "price_per_gb_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per GB, default 4.5",
+            "example": "4.5"
+          },
+          {
+            "name": "cache_hit_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent served from cache 0-100, default 30",
+            "example": "30"
+          },
+          {
+            "name": "banned_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent burned on blocks and bans 0-100, default 15",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-captcha-cost": {
+      "get": {
+        "summary": "Agent Captcha Cost",
+        "description": "x402-agent-captcha-cost: what does one actually-solved captcha cost? Solves x per-1000 price with retry waste, returning cost per 1000 effective solves and fix_payload / switch_solver / captcha_healthy. Params: solves_per_month= (required), price_per_1000_usd=, retry_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "solves_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "captcha solves per month, required",
+            "example": "200000"
+          },
+          {
+            "name": "price_per_1000_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per 1000 solves, default 2.99",
+            "example": "2.99"
+          },
+          {
+            "name": "retry_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of solves that are retries 0-100, default 25",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-voip-cost": {
+      "get": {
+        "summary": "Agent VoIP Cost",
+        "description": "x402-agent-voip-cost: what does one phone seat that actually dials cost? Seats x price plus idle seats and unused numbers, returning cost per active caller and drop_idle_seats / purge_numbers / voip_healthy. Params: seats=, active_callers= (required), seat_cost_usd=, unused_numbers=, number_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid phone seats, required",
+            "example": "20"
+          },
+          {
+            "name": "active_callers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "people who placed calls this month, required",
+            "example": "6"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 25",
+            "example": "25"
+          },
+          {
+            "name": "unused_numbers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "unused phone numbers still billing, default 4",
+            "example": "4"
+          },
+          {
+            "name": "number_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per number per month, default 5",
+            "example": "5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
