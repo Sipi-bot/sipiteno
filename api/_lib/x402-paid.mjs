@@ -136,7 +136,7 @@ export function challengeFor(tool, payTo) {
   const bazaar = bazaarFor(tool);
   const extra = typeof tool.extraExtensions === "function" ? tool.extraExtensions() : {};
   const facilitators = { default: "https://api.cdp.coinbase.com/platform/v2/x402", cdp: "https://api.cdp.coinbase.com/platform/v2/x402" };
-  return { requirements, resource, bazaar, facilitators, challenge: { x402Version: 2, error: "Payment required", resource, accepts, extensions: { bazaar, facilitators, ...extra }, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", howto: "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: MPP Tempo (tempo:4217). Rail 3: XRPL payment of accepts[1].amount drops to accepts[1].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash. Free preview: <slug>-preview." } };
+  return { requirements, resource, bazaar, facilitators, challenge: { x402Version: 2, error: "Payment required", resource, accepts, extensions: { bazaar, facilitators, ...extra }, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", feedback: { url: PUBLIC_URL + "/api/x402-feedback", note: "free: rate this API or request a new endpoint, optionally with what you would pay for it (params: tool, verdict=good|bad|idea, message, want, would_pay, contact)" }, howto: "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: MPP Tempo (tempo:4217). Rail 3: XRPL payment of accepts[1].amount drops to accepts[1].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash. Free preview: <slug>-preview. Feedback: free GET /api/x402-feedback?tool=<slug>&verdict=good|bad|idea&message=<text>&want=<new endpoint>&would_pay=<amount>." } };
 }
 
 // ---- XRPL rail helpers ----
@@ -355,7 +355,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     await emit({ mode: "free", payer: claim.wallet, verdict: fout.result && fout.result.verdict });
     await record(200, { billed: "free", payer: claim.wallet });
     x402Track("x402_free_call", { tool: tool.slug, payer: claim.wallet || null, latency_ms: Date.now() - t0 });
-    return res.status(200).json({ ...fout.result, x402: { paid: false, free: true, free_calls_left_today: claim.remaining, service: "sipiteno " + tool.slug } });
+    return res.status(200).json({ ...fout.result, x402: { paid: false, free: true, free_calls_left_today: claim.remaining, service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } });
   }
 
   // XRPL rail paid path: tx verified against public XRPL RPC above; run the
@@ -372,7 +372,7 @@ export async function servePaid(tool, req, res, deps = {}) {
       res.setHeader("X-RPPL-SETTLED", "xrpl:0");
       await emit({ mode: "paid", payer: xrplPaid.payer, verdict: out.result && out.result.verdict, settled: true, error: null, rail: "xrpl" });
       await record(200, { billed: "xrpl-paid", payer: xrplPaid.payer, amount: xrplPaid.delivered_drops, network: "xrpl:0", tx_hash: xrplPaid.hash });
-      return res.status(200).json({ ...out.result, x402: { paid: true, rail: "xrpl:0", tx: xrplPaid.hash, service: "sipiteno " + tool.slug } });
+      return res.status(200).json({ ...out.result, x402: { paid: true, rail: "xrpl:0", tx: xrplPaid.hash, service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } });
     }
     await emit({ mode: "paid", payer: xrplPaid.payer, verdict: null, settled: true, error: (out && out.error) || "xrpl_tool_error", rail: "xrpl" });
     await record((out && out.status) || 502, { billed: "xrpl-paid", payer: xrplPaid.payer });
@@ -396,7 +396,7 @@ export async function servePaid(tool, req, res, deps = {}) {
       res.setHeader("X-TEMPO-SETTLED", `tempo:${4217}`);
       await emit({ mode: "paid", payer: tempoPaid.payer, verdict: out.result && out.result.verdict, settled: true, error: null, rail: "tempo" });
       await record(200, { billed: "tempo-paid", payer: tempoPaid.payer });
-      return res.status(200).json({ ...out.result, x402: { paid: true, rail: "tempo:4217", service: "sipiteno " + tool.slug } });
+      return res.status(200).json({ ...out.result, x402: { paid: true, rail: "tempo:4217", service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } });
     }
     await emit({ mode: "paid", payer: tempoPaid.payer, verdict: null, settled: true, error: (out && out.error) || "tempo_tool_error", rail: "tempo" });
     await record((out && out.status) || 502, { billed: "tempo-paid", payer: tempoPaid.payer });
@@ -500,6 +500,6 @@ export async function servePaid(tool, req, res, deps = {}) {
   await record(200, { billed: "paid", payer: settled.payer || verified.payer, amount: tool.priceLabel, network: settled.network || BASE_CHAIN, tx_hash: settled.transaction || null });
   return res.status(200).json({
     ...out.result,
-    x402: { paid: true, amount: tool.priceLabel, currency: "USDC", network: BASE_CHAIN, service: "sipiteno " + tool.slug, transaction: settled.transaction || null },
+    x402: { paid: true, amount: tool.priceLabel, currency: "USDC", network: BASE_CHAIN, service: "sipiteno " + tool.slug, transaction: settled.transaction || null, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug },
   });
 }

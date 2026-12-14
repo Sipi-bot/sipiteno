@@ -341,3 +341,17 @@
 - Incident, caught and reverted same session: fixer's first pass matched the input schema's required array in 227 files and gutted it. Detected via diff review (required:tx / required:name drops), surgically restored from HEAD, 227/227 re-verified, 0 failures.
 - Final sweep: 0 validate fails, 0 run fails, 0 bogus required, 3 live-URL tools (endpoint-trust, preflight, x402-quotes) keep illustrative examples - output shape varies by design. INCOMPLETE_REQUIRED (required not covering every key) intentionally left: freezing all keys would punish harmless enrichment.
 - Commit 3a550e25, deployed READY, live verified: crypto-history 200 without change_pct + market-pulse 200 + regex regression check 200, alias 200.
+
+## 14 Dec 2026 - payments audit + feedback endpoint + payments-audit route
+- Payments audit (call-log 64 settled txs + Basescan payer scrape): external = 0xB86760Cc (store-check 0.05) + 0x11dbc954 (gas-fees 0.002 x2, repeat payer) = 0.054 USDC real; 57 txs = PayAPI canary 0x171d (verification, not revenue); 4 = own 0xF0c7. Total 0.245 USDC moved, real revenue 0.054.
+- Shipped global agent-feedback endpoint /api/x402-feedback (free, GET/POST, Resend to sales@, rate-limited, honeypot); wired into every 402 challenge, paid response, preview body + X-API-Feedback header; manifest 459 resources + llms.txt. Commit + deploy READY, live verified.
+- Shipped token-gated /api/x402-payments-audit (aggregates per route/rail + settlements with tx). Token in Vercel env + vault sipiteno:PAYMENTS_AUDIT_TOKEN. 401 wrong token verified.
+- Lesson: CDP vault key is x402-facilitator-scoped, Node RPC 401; on-chain audits go via call-log + Basescan scrape.
+
+## 14 Dec 2026 - fleet inbox deep triage (5 subjects)
+- PeerPush Pulse #72: weekly platform digest, no question, no action.
+- CurlShip noticed gitdealflow.com (Gwen Fay, SaaSCity, dkim pass): free-directory upsell pitch (DR 72 dofollow, 15 free weekly spots). Logged as backlog candidate, not submitted (new directory = owner confirm).
+- PayAPI "We have your submission: Citable search over open sources Wikipedia/Crossref/OpenAlex": NOT one of our tools, and Chet writes "that is not live". Possible mis-attributed submission or seller-identity squat on payapi.market. Flagged to owner; draft reply to Chet pending approval.
+- BIQ Analyst free month (partnerships@blockchainiq.co, founder-signed): prize = signup at blockchainiq.co with sales@sipiteno.com. Needs email verification + password entry = owner gate, reported, not executed.
+- DEH "XРЕΩΣΤΙΚА/ΠІΣΤΩТΙΚА (ЛОГАРІАСМОΙ)" 12:46: Greek utility billing mail to sales@, personal/financial, reported to owner, untouched.
+- Mercator check (owner question): YES - indexed 188 Sipiteno x402 endpoints (x402-sipiteno-com-e33ed176), search-verified 14 Dec 11:00; MPP rail pending PR #1384 merge + MPPScan SIWX.
