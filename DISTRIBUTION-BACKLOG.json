@@ -32,6 +32,7 @@
     "x402-ad-fatigue-rotate (14 Dec wave6)",
     "x402-affiliate-commission-fit",
     "x402-agent-accountant-loop (1170)",
+    "x402-agent-accounting-cost",
     "x402-agent-age-check (1172)",
     "x402-agent-call-minutes-cost",
     "x402-agent-ci-minutes-cost",
@@ -42,9 +43,13 @@
     "x402-agent-egress-cost",
     "x402-agent-email-campaign-cost",
     "x402-agent-localization-cost",
+    "x402-agent-maps-cost",
     "x402-agent-market-share (1169)",
     "x402-agent-scheduling-cost",
+    "x402-agent-scraper-cost",
     "x402-agent-secrets-cost",
+    "x402-agent-sms-cost",
+    "x402-agent-transcription-cost",
     "x402-annual-discount-fit (14 Dec wave6)",
     "x402-base64",
     "x402-cold-start-cost (1117)",
@@ -121,15 +126,20 @@
     "x402-freemium-margin"
   ],
   "dash_pending": [
+    "x402-agent-accounting-cost",
+    "x402-agent-backup-cost",
     "x402-agent-ci-minutes-cost",
-    "x402-agent-scheduling-cost",
     "x402-agent-copyqa-cost",
     "x402-agent-egress-cost",
-    "x402-agent-secrets-cost",
     "x402-agent-form-builder-cost",
-    "x402-agent-kb-cost",
     "x402-agent-helpdesk-cost",
-    "x402-agent-backup-cost",
-    "x402-agent-status-page-cost"
+    "x402-agent-kb-cost",
+    "x402-agent-maps-cost",
+    "x402-agent-scheduling-cost",
+    "x402-agent-scraper-cost",
+    "x402-agent-secrets-cost",
+    "x402-agent-sms-cost",
+    "x402-agent-status-page-cost",
+    "x402-agent-transcription-cost"
   ]
 }
