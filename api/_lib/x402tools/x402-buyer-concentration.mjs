@@ -84,7 +84,7 @@ export const buyerConcentrationTool = {
   serviceName: "Sipiteno Buyer Concentration Risk",
   tags: ["agent-tools", "x402"],
   description:
-    "x402 buyer concentration score: Before an agent leans on one big x402 customer, x402-buyer-concentration grades whale risk from a CSV of buyer revenues: per-buyer shares, top1_share_pct, top3_share_pct and HHI. Use when pricing concentration risk or planning diversification. Returns whale_dependent / concentrated / healthy plus market_context: top 0.02% of x402 buyers move ~48% of adjusted volume (Visa/Artemis). Pure math, no network. $0.002 on Base. Param: buyer_revenues_csv= (required, >=2 positive USD values).",
+    "x402 buyer concentration score: Before an agent leans on one big x402 customer, x402-buyer-concentration grades whale risk from a CSV of buyer revenues: per-buyer shares, top1_share_pct, top3_share_pct and HHI. Use when pricing concentration risk or planning diversification. Returns whale_dependent / concentrated / healthy plus market_context: top 0.02% of x402 buyers move ~48% of adjusted volume (Visa/Artemis). Pure math, no network. $0.002 on Base",
   params: {
     buyer_revenues_csv: {
       description: "comma-separated positive USD revenues per buyer, required, at least 2 values, e.g. 5000,3000,1200",

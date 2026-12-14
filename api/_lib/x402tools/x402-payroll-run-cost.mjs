@@ -79,7 +79,7 @@ export const payrollRunCostTool = {
   serviceName: "Sipiteno Payroll Run Cost",
   tags: ["agent-tools", "microsaas-analog"],
   description:
-    "x402 payroll run cost calculator: Before an agent takes over payroll, x402-payroll-run-cost prices the monthly run three ways: manual admin minutes at full rate, a Gusto-style SaaS fee plus half the manual touch, and an agent fee plus a tenth of it. Returns manual_cost, saas_total, agent_total, saving, per_run_best, run_payroll_by_agent / keep_saas / stay_manual. Pure math. $0.002 on Base. Params: employees=, payroll_runs_per_month=, manual_minutes_per_run=, admin_hourly_usd=, saas_cost_per_run_usd=, agent_run_cost_usd=.",
+    "x402 payroll run cost calculator: Before an agent takes over payroll, x402-payroll-run-cost prices the monthly run three ways: manual admin minutes at full rate, a Gusto-style SaaS fee plus half the manual touch, and an agent fee plus a tenth of it. Returns manual_cost, saas_total, agent_total, saving, per_run_best, run_payroll_by_agent / keep_saas / stay_manual. Pure math. $0.002 on Base",
   params: {
     employees: { description: "employees on payroll, required, integer >= 1" },
     payroll_runs_per_month: { description: "payroll runs per month, required, integer >= 1" },

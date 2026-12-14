@@ -46,7 +46,7 @@ export const receiptCheckTool = {
   params: { text: { description: "raw receipt text" }, tolerance: { description: "max allowed mismatch, default 0.01" } },
   required: ["text"],
   exampleQuery: { text: "Coffee x2  9.00\nBagel  4.50\nTax  1.21\nTotal  14.71" },
-  outputSchema: { type: "object", properties: { math_ok: { type: "boolean" }, "items_found": { "type": "number" }, "items_sum": { "type": "number" }, "subtotal": { "type": "string" }, "tax": { "type": "number" }, "total": { "type": "number" }, "computed_total": { "type": "number" }, "discrepancy": { "type": "string" }, "tolerance": { "type": "number" }, "note": { "type": "string" }, "char_count": { "type": "number" } }, required: ["math_ok"] },
+  outputSchema: { type: "object", properties: { math_ok: { type: "boolean" }, "items_found": { "type": "number" }, "items_sum": { "type": "number" }, "subtotal": { "type": ["string", "null"] }, "tax": { "type": "number" }, "total": { "type": "number" }, "computed_total": { "type": "number" }, "discrepancy": { "type": ["string", "null"] }, "tolerance": { "type": "number" }, "note": { "type": "string" }, "char_count": { "type": "number" } }, required: ["math_ok"] },
   outputExample: {
       "math_ok": true,
       "items_found": 2,

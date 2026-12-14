@@ -19,7 +19,7 @@ export const stockQuoteTool = {
   exampleQuery: { symbol: "AAPL" },
   outputSchema: {
     type: "object",
-    properties: { symbol: { type: "string" }, price: { type: "number" }, previous_close: { type: "number" }, "name": { "type": "string" }, "change": { "type": "number" }, "change_pct": { "type": "number" }, "currency": { "type": "string" }, "market_state": { "type": "string" }, "day_range": { "type": "array" }, "fifty_two_week_range": { "type": "array" }, "bars_5d": { "type": "number" }, "last_close_series": { "type": "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
+    properties: { symbol: { type: "string" }, price: { type: "number" }, previous_close: { type: "number" }, "name": { "type": "string" }, "change": { "type": "number" }, "change_pct": { "type": "number" }, "currency": { "type": "string" }, "market_state": { "type": ["string", "null"] }, "day_range": { "type": "array" }, "fifty_two_week_range": { "type": "array" }, "bars_5d": { "type": "number" }, "last_close_series": { "type": "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["price"],
   },
   outputExample: {

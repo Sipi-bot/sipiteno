@@ -77,7 +77,7 @@ export const reconciliationCostTool = {
   serviceName: "Sipiteno Reconciliation Cost",
   tags: ["agent-tools", "microsaas-analog"],
   description:
-    "x402 reconciliation cost calculator: Before selling reconciliation automation, x402-reconciliation-cost prices the manual bank-rec grind - transactions x minutes per match x accountant rate - against the residual after an auto-matching agent, setup amortized 12 months. QuickBooks/Xero analog. Returns manual_cost, net_saving, reconcile_by_agent / partial_automation / stay_manual. Pure math. $0.002 on Base. Params: transactions_per_month=, minutes_per_match_manual=, accountant_hourly_usd=, match_rate_pct=, agent_setup_hours=.",
+    "x402 reconciliation cost calculator: Before selling reconciliation automation, x402-reconciliation-cost prices the manual bank-rec grind - transactions x minutes per match x accountant rate - against the residual after an auto-matching agent, setup amortized 12 months. QuickBooks/Xero analog. Returns manual_cost, net_saving, reconcile_by_agent / partial_automation / stay_manual. Pure math. $0.002 on Base",
   params: {
     transactions_per_month: { description: "transactions reconciled per month, required, integer >= 1" },
     minutes_per_match_manual: { description: "minutes a human spends per manual match, required, number > 0" },

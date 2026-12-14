@@ -20,7 +20,7 @@ export const covidStatsTool = {
   },
   required: [],
   exampleQuery: {},
-  outputSchema: { type: "object", properties: { cases: { type: "integer" }, "scope": { "type": "string" }, "country": { "type": "string" }, "today_cases": { "type": "number" }, "deaths": { "type": "number" }, "today_deaths": { "type": "number" }, "recovered": { "type": "number" }, "active": { "type": "number" }, "critical": { "type": "number" }, "cases_per_million": { "type": "number" }, "deaths_per_million": { "type": "number" }, "population": { "type": "number" }, "updated": { "type": "number" } }, required: ["cases"] },
+  outputSchema: { type: "object", properties: { cases: { type: "integer" }, "scope": { "type": "string" }, "country": { "type": ["string", "null"] }, "today_cases": { "type": "number" }, "deaths": { "type": "number" }, "today_deaths": { "type": "number" }, "recovered": { "type": "number" }, "active": { "type": "number" }, "critical": { "type": "number" }, "cases_per_million": { "type": "number" }, "deaths_per_million": { "type": "number" }, "population": { "type": "number" }, "updated": { "type": "number" } }, required: ["cases"] },
   outputExample: {
       "scope": "global",
       "country": null,

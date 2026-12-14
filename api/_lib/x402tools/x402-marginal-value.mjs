@@ -93,7 +93,7 @@ export const marginalValueTool = {
   serviceName: "Sipiteno Marginal Value Desk",
   tags: ["agent-tools", "reasoning", "budgeting", "x402"],
   description:
-    "x402 marginal value calculator: With an API key an agent spams retries because it never sees a price; with 402 the price is in context and it must reason about marginal cost. x402-marginal-value grades ONE buy decision from task value, price, remaining budget and success odds. Verdicts: call, thin, skip_price, over_budget. Pure math, no account. $0.002 on Base. Params: task_value_usd= (required), price_usd=, budget_remaining_usd=, expected_success_pct=, calls_planned=.",
+    "x402 marginal value calculator: With an API key an agent spams retries because it never sees a price; with 402 the price is in context and it must reason about marginal cost. x402-marginal-value grades ONE buy decision from task value, price, remaining budget and success odds. Verdicts: call, thin, skip_price, over_budget. Pure math, no account. $0.002 on Base",
   params: {
     task_value_usd: { description: "value of completing the task in USD, required, > 0" },
     price_usd: { description: "price of one call in USD, required, > 0" },

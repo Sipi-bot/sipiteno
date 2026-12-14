@@ -72,7 +72,7 @@ export const oncallCostTool = {
   serviceName: "Sipiteno Incident On-Call Cost",
   tags: ["agent-tools", "microsaas-analog"],
   description:
-    "x402 incident oncall cost calculator: Before an agent keeps humans on the pager, x402-incident-oncall-cost prices monthly on-call burn PagerDuty-style: incidents x mean minutes x responders x hourly, after-hours share billed at 1.5x. Returns total_cost, cost_per_incident, automation_win_usd, healthy / watch_burn / automate_now. Pure math, no network. $0.002 on Base. Params: incidents_per_month=, mean_minutes_to_resolve=, responder_hourly_usd= (required), responders_per_incident=, after_hours_pct=.",
+    "x402 incident oncall cost calculator: Before an agent keeps humans on the pager, x402-incident-oncall-cost prices monthly on-call burn PagerDuty-style: incidents x mean minutes x responders x hourly, after-hours share billed at 1.5x. Returns total_cost, cost_per_incident, automation_win_usd, healthy / watch_burn / automate_now. Pure math, no network. $0.002 on Base",
   params: {
     incidents_per_month: { description: "incidents paged per month, required, integer >= 1" },
     mean_minutes_to_resolve: { description: "mean resolution time in minutes, required, number > 0" },

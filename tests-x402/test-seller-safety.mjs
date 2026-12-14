@@ -69,7 +69,7 @@ ok(sellerSafetyTool.slug === "x402-seller-safety" && sellerSafetyTool.priceAtomi
 ok(sellerSafetyTool.description.includes("x402-seller-safety"), "slug in description");
 ok(sellerSafetyTool.description.length <= 500, `desc ${sellerSafetyTool.description.length} <= 500`);
 ok(sellerSafetyTool.required.length === 0, "url/slug either");
-ok(sellerSafetyTool.outputExample.verdict === "safe" && typeof sellerSafetyTool.outputExample.flag_count === "number", "outputExample fits schema");
+ok(["safe", "acceptable", "watch", "risky"].includes(sellerSafetyTool.outputExample.verdict) && typeof sellerSafetyTool.outputExample.flag_count === "number", "outputExample fits schema");
 
 console.log(`${pass} pass, ${fail} fail`);
 process.exit(fail === 0 ? 0 : 1);

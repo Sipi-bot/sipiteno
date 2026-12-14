@@ -23,7 +23,7 @@ export const durationTool = {
   params: { duration: { description: "ISO 8601 duration, e.g. PT1H30M" }, seconds: { description: "for direction=build" }, direction: { description: "parse (default), build, human" } },
   required: [],
   exampleQuery: { duration: "PT1H30M" },
-  outputSchema: { type: "object", properties: { total_seconds: { type: "number" }, "input": { "type": "string" }, "direction": { "type": "string" }, "iso": { "type": "string" }, "human": { "type": "string" } }, required: ["total_seconds"] },
+  outputSchema: { type: "object", properties: { total_seconds: { type: "number" }, "input": { "type": "string" }, "direction": { "type": "string" }, "iso": { "type": ["string", "null"] }, "human": { "type": "string" } }, required: ["total_seconds"] },
   outputExample: {
       "input": "PT1H30M",
       "direction": "parse",

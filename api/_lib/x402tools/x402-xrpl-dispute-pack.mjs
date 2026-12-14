@@ -83,7 +83,7 @@ export const xrplDisputePackTool = {
   serviceName: "Sipiteno XRPL Dispute Pack",
   tags: ["agent-tools", "xrpl", "disputes"],
   description:
-    "x402 xrpl dispute pack: XRPL payments are final - no chargeback, so the memo fields at payment time are the whole dispute. x402-xrpl-dispute-pack grades if a memo carries enough evidence to dispute later: core completeness %, missing fields, refund window open or closed, verdict disputable / evidence_partial / blind. Pure math, no network. $0.002 on Base. Params: memo_fields_present=, paid_items=, delivered_items=, payment_final_hours=, refund_window_hours_declared=.",
+    "x402 xrpl dispute pack: XRPL payments are final - no chargeback, so the memo fields at payment time are the whole dispute. x402-xrpl-dispute-pack grades if a memo carries enough evidence to dispute later: core completeness %, missing fields, refund window open or closed, verdict disputable / evidence_partial / blind. Pure math, no network. $0.002 on Base",
   params: {
     memo_fields_present: { description: "comma-separated memo fields carried at payment time, from the fixed vocabulary (case-sensitive): merchant_id,order_id,item_list,price_breakdown,delivery_deadline,refund_window_hours,agent_id,session_ref - required" },
     paid_items: { description: "items paid for, integer >= 1, required" },

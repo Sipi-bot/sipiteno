@@ -68,8 +68,8 @@ const schema = marginalValueTool.outputSchema;
 ok("outputExample matches schema", (() => {
   const ex = marginalValueTool.outputExample;
   return schema.required.every((k) => ex[k] !== undefined)
-    && schema.required.every((k) => typeof ex[k] === schema.properties[k].type)
-    && Object.keys(schema.properties).every((k) => ex[k] === undefined || typeof ex[k] === schema.properties[k].type);
+    && schema.required.every((k) => (schema.properties[k].type === "integer" ? Number.isInteger(ex[k]) : schema.properties[k].type === "array" ? Array.isArray(ex[k]) : typeof ex[k] === schema.properties[k].type))
+    && Object.keys(schema.properties).every((k) => ex[k] === undefined || (schema.properties[k].type === "integer" ? Number.isInteger(ex[k]) : schema.properties[k].type === "array" ? Array.isArray(ex[k]) : typeof ex[k] === schema.properties[k].type));
 })());
 ok("outputExample equals compute(exampleQuery)", (() => {
   const v = marginalValueTool.validate(marginalValueTool.exampleQuery).value;

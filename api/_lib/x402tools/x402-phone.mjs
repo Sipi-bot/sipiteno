@@ -27,7 +27,7 @@ export const phoneTool = {
   params: { phone: { description: "phone in any format" }, country: { description: "default ISO country when no +code, e.g. UA" } },
   required: ["phone"],
   exampleQuery: { phone: "050 123 4567", country: "UA" },
-  outputSchema: { type: "object", properties: { e164: { type: "string" }, valid: { type: "boolean" }, "country": { "type": "string" }, "country_code": { "type": "string" }, "national": { "type": "string" }, "digits": { "type": "number" }, "note": { "type": "string" } }, required: ["e164", "valid"] },
+  outputSchema: { type: "object", properties: { e164: { type: "string" }, valid: { type: "boolean" }, "country": { "type": "string" }, "country_code": { "type": "string" }, "national": { "type": "string" }, "digits": { "type": "number" }, "note": { "type": ["string", "null"] } }, required: ["e164", "valid"] },
   outputExample: {
       "valid": true,
       "e164": "+380501234567",

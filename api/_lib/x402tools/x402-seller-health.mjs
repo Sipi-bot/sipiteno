@@ -22,7 +22,7 @@ export const sellerHealthTool = {
   serviceName: "Sipiteno x402 Seller Health",
   tags: ["x402", "health", "audit", "seller", "ops", "agents"],
   description:
-    "x402 seller health score: Is my x402 seller setup actually working? Send any domain and I read its /.well-known/x402 manifest, live-probe every unique paid endpoint it declares (free 402 challenges only), and report: total declared, healthy challenges, unparsable 402s, not-paid endpoints, unreachable ones, and a fix list. Seller ops check after every deploy; buyers verify the vendor ships what it promises. Charged when the audit completes. $0.01 USDC on Base. Free preview at /api/x402/x402-seller-health-preview.",
+    "x402 seller health score: Is my x402 seller setup actually working? Send any domain and I read its /.well-known/x402 manifest, live-probe every unique paid endpoint it declares (free 402 challenges only), and report: total declared, healthy challenges, unparsable 402s, not-paid endpoints, unreachable ones, and a fix list. Charged when the audit completes. $0.01 USDC on Base. Free preview at /api/x402/x402-seller-health-preview.",
   params: {
     domain: { description: "Seller domain to audit, e.g. seller.com" },
   },

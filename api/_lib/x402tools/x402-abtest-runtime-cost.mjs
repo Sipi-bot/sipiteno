@@ -86,7 +86,7 @@ export const abtestCostTool = {
   serviceName: "Sipiteno A/B Test Runtime Cost",
   tags: ["agent-tools", "microsaas-analog"],
   description:
-    "x402 abtest runtime cost calculator: Before an agent burns traffic on an A/B test, x402-abtest-runtime-cost prices the runtime: n per variant, days to significance, opportunity cost of visitors landing on losing variants vs baseline revenue. Optimizely/VWO economics in one call. Returns n_per_variant, days, opportunity_cost_usd, test_worth_it / skip_test / shorten_test. Pure math, no network. $0.002 on Base. Params: monthly_visitors=, baseline_conversion_pct=, mde_pct_relative= (required), variants=, revenue_per_conversion_usd=.",
+    "x402 abtest runtime cost calculator: Before an agent burns traffic on an A/B test, x402-abtest-runtime-cost prices the runtime: n per variant, days to significance, opportunity cost of visitors landing on losing variants vs baseline revenue. Optimizely/VWO economics in one call. Returns n_per_variant, days, opportunity_cost_usd, test_worth_it / skip_test / shorten_test. Pure math, no network. $0.002 on Base",
   params: {
     monthly_visitors: { description: "monthly visitors to the surface under test, required, integer >= 1" },
     baseline_conversion_pct: { description: "baseline conversion rate in %, required, number > 0 and <= 100" },

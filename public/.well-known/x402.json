@@ -3636,7 +3636,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-extract-measurements",
-      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
       "methods": [
         "GET"
       ],
@@ -11217,54 +11217,6 @@
       "methods": [
         "GET"
       ]
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-morse-code",
-      "description": "Encode text to Morse code and decode Morse back to text, offline. Radio hobbyists, game puzzles, escape rooms and ham radio notes use Morse. Send text= to encode (letters A-Z, digits 0-9, and common punctuation), or morse=... to decode, where letters are separated by a space and words by / or |. Unknown characters are rejected with bad_input. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-morse-code-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "microsaas-analog"
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-extract-bloodtypes",
-      "description": "Pull blood type mentions out of text, offline. Medical forms, donor cards and character sheets carry blood types like A+, O-, AB+ or B Rh negative. text= returns each blood type found, deduplicated, with first-seen position, the raw form, the normalized ABO group and the Rh sign. A blood context word must sit nearby, so chemistry ions stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-bloodtypes-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "microsaas-analog"
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-extract-imeis",
-      "description": "Pull IMEI numbers out of text, offline. Repair tickets, carrier logs and asset sheets carry IMEIs like 356938035643809. text= returns each valid IMEI found, deduplicated, with first-seen position, normalized digits and the TAC (first 8). Every candidate must pass the real Luhn check, so phone numbers and serials stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-imeis-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "microsaas-analog"
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-extract-pluscodes",
-      "description": "Pull Open Location Code strings from text, offline. Addresses, delivery notes and mapping datasets carry plus codes like 8FVC9G8F+6W or 8FVC9G8F+6WX2M9. text= returns each valid full plus code found, deduplicated, with first-seen position, normalized form, decoded latitude and longitude center and cell size. The 8+2..6 shape must decode in bounds and a plus code context word must sit nearby, so hex strings stay out. $0.002 USDC on Base. Preview at /api/x402/x402-extract-pluscodes-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "microsaas-analog"
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-extract-shoesizes",
-      "description": "Pull shoe size mentions out of text, offline. Marketplace listings, returns sheets and fit guides carry shoe sizes like EU 42, US 10.5, UK 8 or size 43. text= returns each shoe size found, deduplicated, with first-seen position, the raw form, the detected sizing system and an approximate men's EU equivalent. A size context word must sit nearby, so plain numbers stay out. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-shoesizes-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "microsaas-analog"
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-extract-vins",
-      "description": "Pull vehicle identification numbers out of text, offline. Fleet sheets, insurance claims and auction listings carry VINs like 1HGCM82633A004352. text= returns each VIN that passes the 17-character format (no I, O or Q) and the North American check digit at position 9, deduplicated, with first-seen position, upper case form, model year digit and WMI. Invalid check digits are excluded, so serials and typos stay out. $0.002 USDC on Base. Preview at /api/x402/x402-extract-vins-preview.",
-      "methods": [
-        "GET"
-      ],
-      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -13703,7 +13655,7 @@
     {
       "id": "sipiteno.x402-extract-measurements",
       "name": "x402-extract-measurements",
-      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weigh",
+      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weigh",
       "endpoint": "https://sipiteno.com/api/x402/x402-extract-measurements",
       "method": "GET",
       "price_atomic": 2000,
