@@ -17,7 +17,7 @@ export const priceAnchorTool = {
   serviceName: "Sipiteno Price Anchor",
   tags: ["pricing", "offers", "growth"],
   description:
-    "What a high-priced anchor option is worth next to your main offer: expected extra orders and revenue from a given anchor lift, whether your anchor is priced high enough to pull perception (2.5x rule), and a verdict. Offline arithmetic. Send traffic_count=, mid_price_usd=, high_price_usd=, mid_conversion_pct=, anchor_lift_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-price-anchor-preview.",
+    "x402 price anchor calculator: What a high-priced anchor option is worth next to your main offer: expected extra orders and revenue from a given anchor lift, whether your anchor is priced high enough to pull perception (2.5x rule), and a verdict. Offline arithmetic. Send traffic_count=, mid_price_usd=, high_price_usd=, mid_conversion_pct=, anchor_lift_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-price-anchor-preview.",
   params: {
     traffic_count: { description: "visitors over the period" },
     mid_price_usd: { description: "price of your main offer, USD" },

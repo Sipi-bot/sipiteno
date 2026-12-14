@@ -18,7 +18,7 @@ export const ltvCacTool = {
   serviceName: "Sipiteno LTV CAC",
   tags: ["saas", "unit-economics", "growth"],
   description:
-    "The one number that decides whether your business model works: customer lifetime value from price, margin and churn, CAC payback months, the LTV:CAC ratio, and a verdict on whether to scale acquisition or fix the model first. Offline arithmetic. Send price_usd_monthly=, gross_margin_pct=, monthly_churn_pct=, cac_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-ltv-cac-preview.",
+    "x402 ltv cac calculator: The one number that decides whether your business model works: customer lifetime value from price, margin and churn, CAC payback months, the LTV:CAC ratio, and a verdict on whether to scale acquisition or fix the model first. Offline arithmetic. Send price_usd_monthly=, gross_margin_pct=, monthly_churn_pct=, cac_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-ltv-cac-preview.",
   params: {
     price_usd_monthly: { description: "monthly subscription price, USD" },
     gross_margin_pct: { description: "gross margin per customer, percent" },

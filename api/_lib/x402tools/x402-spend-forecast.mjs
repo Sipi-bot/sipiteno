@@ -22,7 +22,7 @@ export const spendForecastTool = {
   serviceName: "Sipiteno x402 Spend Forecast",
   tags: ["x402", "budget", "forecast", "spend", "agents"],
   description:
-    "How much will my agent spend on this paid tool? Send the price per call in USDC, expected calls per day, an optional busy-day multiplier, and an optional monthly budget cap, and get the forecast: daily and monthly spend, p90 month with bursts, calls before the cap is hit, and a plain verdict: within budget / tight / over. Charged when the forecast resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-forecast-preview.",
+    "x402 spend forecast calculator: How much will my agent spend on this paid tool? Send the price per call in USDC, expected calls per day, an optional busy-day multiplier, and an optional monthly budget cap, and get the forecast: daily and monthly spend, p90 month with bursts, calls before the cap is hit, and a plain verdict: within budget / tight / over. Charged when the forecast resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-forecast-preview.",
   params: {
     price_per_call: { description: "Price per call in USDC, e.g. 0.003" },
     calls_per_day: { description: "Expected calls per day, e.g. 200" },

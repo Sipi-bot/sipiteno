@@ -28,7 +28,7 @@ export const spendScanTool = {
   serviceName: "Sipiteno x402 Spend Scan",
   tags: ["x402", "spend", "monitoring", "usdc", "base"],
   description:
-    "What is your agent burn rate? Send a wallet address and I scan Base USDC transfers SENT FROM it over the last 1-24 hours: total spent, number of payments, top 5 recipients with amounts. Monitoring complement to tx audits: no hashes needed, just the wallet. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-scan-preview.",
+    "x402 spend scan: What is your agent burn rate? Send a wallet address and I scan Base USDC transfers SENT FROM it over the last 1-24 hours: total spent, number of payments, top 5 recipients with amounts. Monitoring complement to tx audits: no hashes needed, just the wallet. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-scan-preview.",
   params: {
     wallet: { description: "Wallet address to scan" },
     hours: { description: "Optional lookback 1-24 hours, default 24" },

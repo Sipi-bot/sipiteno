@@ -20,7 +20,7 @@ export const payDecodeTool = {
   serviceName: "Sipiteno x402 Pay Decode",
   tags: ["x402", "debug", "payments", "dev"],
   description:
-    "What is this 402 response actually asking you to pay? Send the X-PAYMENT-REQUIRED value (base64 JSON per the x402 spec) or the raw accepts JSON, and I return a plain-English breakdown: scheme, network (chain id to name), asset (contract to token name), payTo address, amount in USDC, and the protected resource, plus sanity checks. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-pay-decode-preview.",
+    "x402 pay decode: What is this 402 response actually asking you to pay? Send the X-PAYMENT-REQUIRED value (base64 JSON per the x402 spec) or the raw accepts JSON, and I return a plain-English breakdown: scheme, network (chain id to name), asset (contract to token name), payTo address, amount in USDC, and the protected resource, plus sanity checks. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-pay-decode-preview.",
   params: {
     b64: { description: "X-PAYMENT-REQUIRED header value (base64 JSON) OR raw accepts JSON string", example: "eyJ4NDAyVmVyc2lvbiI6MS4uLg" },
   },

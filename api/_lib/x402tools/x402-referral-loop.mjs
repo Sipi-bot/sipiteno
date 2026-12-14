@@ -19,7 +19,7 @@ export const referralLoopTool = {
   serviceName: "Sipiteno Referral Loop",
   tags: ["growth", "referrals", "saas"],
   description:
-    "What a referral program is really worth: k-factor from invites and accept rate, new customers compounded over 6 months, reward cost versus the margin each referred customer brings, and a verdict with the max reward you can afford. Offline arithmetic. Send customers_count=, invites_per_customer_monthly=, accept_pct=, reward_usd=, margin_per_customer_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-referral-loop-preview.",
+    "x402 referral loop calculator: What a referral program is really worth: k-factor from invites and accept rate, new customers compounded over 6 months, reward cost versus the margin each referred customer brings, and a verdict with the max reward you can afford. Offline arithmetic. Send customers_count=, invites_per_customer_monthly=, accept_pct=, reward_usd=, margin_per_customer_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-referral-loop-preview.",
   params: {
     customers_count: { description: "customers who can refer today" },
     invites_per_customer_monthly: { description: "referral invites each customer sends per month" },

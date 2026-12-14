@@ -32,7 +32,7 @@ export const priceForgeTool = {
   serviceName: "Sipiteno x402 Price Forge",
   tags: ["x402", "pricing", "margin", "monetization", "agents", "economics"],
   description:
-    "How should I price my x402 tool? Send your variable cost per call in USDC plus an optional target margin and category hint, and get a suggested pay-per-call price: margin math, break-even calls, and how that price sits against the live nohumans catalog market - median, percentile, and a plain verdict. Charged when the recommendation resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-price-forge-preview.",
+    "x402 price forge: How should I price my x402 tool? Send your variable cost per call in USDC plus an optional target margin and category hint, and get a suggested pay-per-call price: margin math, break-even calls, and how that price sits against the live nohumans catalog market - median, percentile, and a plain verdict. Charged when the recommendation resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-price-forge-preview.",
   params: {
     cost: { description: "Variable cost per call in USDC, e.g. 0.001" },
     margin: { description: "Target margin 0..0.9, default 0.7" },

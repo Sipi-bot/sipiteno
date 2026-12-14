@@ -18,7 +18,7 @@ export const exitValuationTool = {
   serviceName: "Sipiteno Exit Valuation",
   tags: ["saas", "exit", "valuation"],
   description:
-    "What your MRR business is actually worth to a buyer: monthly profit, the multiple your churn earns (low churn pays 4x, high churn barely 1x), the asking price range, and what to fix before selling. Offline arithmetic. Send mrr_usd=, profit_margin_pct=, monthly_churn_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-exit-valuation-preview.",
+    "x402 exit valuation calculator: What your MRR business is actually worth to a buyer: monthly profit, the multiple your churn earns (low churn pays 4x, high churn barely 1x), the asking price range, and what to fix before selling. Offline arithmetic. Send mrr_usd=, profit_margin_pct=, monthly_churn_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-exit-valuation-preview.",
   params: {
     mrr_usd: { description: "monthly recurring revenue now, USD" },
     profit_margin_pct: { description: "profit margin of the business, percent" },

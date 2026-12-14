@@ -18,7 +18,7 @@ export const runwayTool = {
   serviceName: "Sipiteno Runway",
   tags: ["startup", "finance", "runway"],
   description:
-    "How many months your company lives: net burn from cash, MRR and expenses, months of runway, the month you run out, extra MRR needed to reach a target horizon, and a verdict on earning your way out versus raising. Offline arithmetic. Send cash_usd=, mrr_usd=, monthly_expenses_usd=, target_runway_months=. $0.002 USDC on Base. Preview at /api/x402/x402-runway-preview.",
+    "x402 runway calculator: How many months your company lives: net burn from cash, MRR and expenses, months of runway, the month you run out, extra MRR needed to reach a target horizon, and a verdict on earning your way out versus raising. Offline arithmetic. Send cash_usd=, mrr_usd=, monthly_expenses_usd=, target_runway_months=. $0.002 USDC on Base. Preview at /api/x402/x402-runway-preview.",
   params: {
     cash_usd: { description: "cash in the bank now, USD" },
     mrr_usd: { description: "monthly recurring revenue, USD" },

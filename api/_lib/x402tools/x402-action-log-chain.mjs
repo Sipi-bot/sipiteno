@@ -54,7 +54,7 @@ export const actionLogChainTool = {
   serviceName: "Sipiteno Action Log Chain",
   tags: ["agent-tools", "trust", "audit"],
   description:
-    "Agents cover their tracks in editable logs. x402-action-log-chain seals an agent's action list into a sha256 hash chain: anchor once, extend by passing prev_chain_head, and any retroactive edit to a past action changes the head provably. Deterministic, no network, $0.002 on Base. Params: actions= (required, comma-separated, max 50), agent_id= (required), prev_chain_head= (optional, 64 hex).",
+    "x402 action log chain: Agents cover their tracks in editable logs. x402-action-log-chain seals an agent's action list into a sha256 hash chain: anchor once, extend by passing prev_chain_head, and any retroactive edit to a past action changes the head provably. Deterministic, no network, $0.002 on Base. Params: actions= (required, comma-separated, max 50), agent_id= (required), prev_chain_head= (optional, 64 hex).",
   params: {
     actions: { description: "comma-separated action strings, max 50, required" },
     agent_id: { description: "agent identifier, required" },

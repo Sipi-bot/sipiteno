@@ -80,7 +80,7 @@ export const notifyChannelCostTool = {
   serviceName: "Sipiteno Notify Channel Cost",
   tags: ["agent-tools", "microsaas-analog"],
   description:
-    "Before an agent commits to a Twilio-style notify stack, x402-notify-channel-cost prices the channel mix: SMS at per-send rates vs email and free push, then prices shifting SMS share to push. Returns current_cost, new_cost, saving_pct, channel_fine / shift_urgent_only / shift_to_push. Pure math, no network. $0.002 on Base. Params: notifications_per_month=, sms_share_pct=, shift_to_push_pct= (required), sms_cost_usd=, email_cost_usd=, push_cost_usd.",
+    "x402 notify channel cost calculator: Before an agent commits to a Twilio-style notify stack, x402-notify-channel-cost prices the channel mix: SMS at per-send rates vs email and free push, then prices shifting SMS share to push. Returns current_cost, new_cost, saving_pct, channel_fine / shift_urgent_only / shift_to_push. Pure math, no network. $0.002 on Base. Params: notifications_per_month=, sms_share_pct=, shift_to_push_pct= (required), sms_cost_usd=, email_cost_usd=, push_cost_usd.",
   params: {
     notifications_per_month: { description: "monthly notification volume, required, integer >= 1" },
     sms_share_pct: { description: "share of notifications sent as SMS, required, 0-100" },

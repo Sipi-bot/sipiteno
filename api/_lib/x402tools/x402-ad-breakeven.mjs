@@ -17,7 +17,7 @@ export const adBreakevenTool = {
   serviceName: "Sipiteno Ad Breakeven",
   tags: ["ads", "unit-economics", "growth"],
   description:
-    "The most you can pay for traffic without losing money: max CPA per customer, max CPL per lead, max CPC per click, the ROAS floor, and a safe target at a 50% profit buffer, so you can set ad bids before you spend. Offline arithmetic. Send price_usd=, margin_pct=, click_to_lead_pct=, lead_to_customer_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-ad-breakeven-preview.",
+    "x402 ad breakeven calculator: The most you can pay for traffic without losing money: max CPA per customer, max CPL per lead, max CPC per click, the ROAS floor, and a safe target at a 50% profit buffer, so you can set ad bids before you spend. Offline arithmetic. Send price_usd=, margin_pct=, click_to_lead_pct=, lead_to_customer_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-ad-breakeven-preview.",
   params: {
     price_usd: { description: "price of what you sell per customer, USD" },
     margin_pct: { description: "gross margin per sale, percent" },

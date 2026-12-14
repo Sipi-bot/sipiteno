@@ -91,7 +91,7 @@ export const uptoPlanTool = {
   serviceName: "Sipiteno Upto Authorization Planner",
   tags: ["agent-tools", "x402", "payments"],
   description:
-    "Before an agent burns an upto-style prepaid authorization, x402-upto-plan checks the cap against expected spend and its variance: expected spend, sigma, utilization, P(exceed) via a normal CDF. Use when sizing agent budgets under the Visa/Artemis Upto payment model. Returns p_exceed, cap_min_safe, authorize_ok / risky / raise_cap. Pure math, no network. $0.002 on Base. Params: upto_cap_usd= (required), expected_units= (required), unit_price_usd= (required), variance_pct= (default 20, 0-100).",
+    "x402 upto plan: Before an agent burns an upto-style prepaid authorization, x402-upto-plan checks the cap against expected spend and its variance: expected spend, sigma, utilization, P(exceed) via a normal CDF. Use when sizing agent budgets under the Visa/Artemis Upto payment model. Returns p_exceed, cap_min_safe, authorize_ok / risky / raise_cap. Pure math, no network. $0.002 on Base. Params: upto_cap_usd= (required), expected_units= (required), unit_price_usd= (required), variance_pct= (default 20, 0-100).",
   params: {
     upto_cap_usd: { description: "the upto authorization cap in USD, required, > 0" },
     expected_units: { description: "expected units of spend this period, required, > 0" },

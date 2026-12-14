@@ -15,7 +15,7 @@ export const marketPulseTool = {
   serviceName: "Sipiteno x402 Market Pulse",
   tags: ["x402", "market", "stats", "growth"],
   description:
-    "How big is the paid x402 market right now? One call samples the live nohumans catalog: total paid listings, how many appeared in the last 7 days (growth), the top 10 categories by count, and the median + p90 price. For builders deciding whether the market is real and where the gaps are. Charged when the pulse resolves. $0.005 USDC on Base. Preview at /api/x402/x402-market-pulse-preview.",
+    "x402 market pulse: How big is the paid x402 market right now? One call samples the live nohumans catalog: total paid listings, how many appeared in the last 7 days (growth), the top 10 categories by count, and the median + p90 price. For builders deciding whether the market is real and where the gaps are. Charged when the pulse resolves. $0.005 USDC on Base. Preview at /api/x402/x402-market-pulse-preview.",
   params: {},
   required: [],
   exampleQuery: {},

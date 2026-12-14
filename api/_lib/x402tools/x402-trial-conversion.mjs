@@ -17,7 +17,7 @@ export const trialConversionTool = {
   serviceName: "Sipiteno Trial Conversion",
   tags: ["growth", "saas", "onboarding"],
   description:
-    "What your free trial actually earns and costs: trial signups to paid customers, first-month revenue, the cost of serving trials, what one conversion point is worth, and the break-even conversion rate the trial must hit. Offline arithmetic. Send trial_signups=, trial_to_paid_pct=, price_usd_monthly=, margin_pct=, trial_cost_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-trial-conversion-preview.",
+    "x402 trial conversion calculator: What your free trial actually earns and costs: trial signups to paid customers, first-month revenue, the cost of serving trials, what one conversion point is worth, and the break-even conversion rate the trial must hit. Offline arithmetic. Send trial_signups=, trial_to_paid_pct=, price_usd_monthly=, margin_pct=, trial_cost_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-trial-conversion-preview.",
   params: {
     trial_signups: { description: "people who started the trial in the period" },
     trial_to_paid_pct: { description: "trials that became paying customers, percent" },

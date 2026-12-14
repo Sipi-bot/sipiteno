@@ -72,7 +72,7 @@ export const copilotDevRoiTool = {
   serviceName: "Sipiteno Copilot Dev ROI",
   tags: ["agent-tools", "microsaas-analog"],
   description:
-    "Before a team buys GitHub Copilot or Cursor seats, x402-copilot-dev-roi prices the seat license stack against the hours it gives back: seat cost times headcount vs hours saved per dev times hourly rate, haircut by the AI rework share. Returns license_cost, saved_usd, net, roi_pct, buy_seats / pilot_one_team / skip_licenses. Pure math, no network. $0.002 on Base. Params: developers=, seat_cost_per_month_usd=, hours_saved_per_dev_month=, engineer_hourly_usd= required; rework_pct default 10.",
+    "x402 copilot dev roi calculator: Before a team buys GitHub Copilot or Cursor seats, x402-copilot-dev-roi prices the seat license stack against the hours it gives back: seat cost times headcount vs hours saved per dev times hourly rate, haircut by the AI rework share. Returns license_cost, saved_usd, net, roi_pct, buy_seats / pilot_one_team / skip_licenses. Pure math, no network. $0.002 on Base. Params: developers=, seat_cost_per_month_usd=, hours_saved_per_dev_month=, engineer_hourly_usd= required; rework_pct default 10.",
   params: {
     developers: { description: "developers who would hold seats, required, integer >= 1" },
     seat_cost_per_month_usd: { description: "per-seat monthly license cost in USD, required, >= 0" },
