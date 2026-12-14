@@ -79,7 +79,7 @@ export const xrplRailChoiceTool = {
   serviceName: "Sipiteno XRPL Rail Choice Desk",
   tags: ["agent-tools", "xrpl", "payments", "rails"],
   description:
-    "An agent pays you on XRPL and can settle in volatile XRP or stable RLUSD: which rail for THIS payment? x402-xrpl-rail-choice prices worst-case drift during the ~4s settlement window against your tolerance and deadline, then picks rail_xrp, rail_either, or rail_rlusd. Deterministic math, no account. $0.002 on Base. Params: amount_usd=, max_settlement_seconds=, volatility_tolerance_pct=, receipt_required=, xrp_price_usd=.",
+    "x402 xrpl rail choice: An agent pays you on XRPL and can settle in volatile XRP or stable RLUSD: which rail for THIS payment? x402-xrpl-rail-choice prices worst-case drift during the ~4s settlement window against your tolerance and deadline, then picks rail_xrp, rail_either, or rail_rlusd. Deterministic math, no account. $0.002 on Base. Params: amount_usd=, max_settlement_seconds=, volatility_tolerance_pct=, receipt_required=, xrp_price_usd=.",
   params: {
     amount_usd: { description: "payment amount in USD, required, > 0" },
     max_settlement_seconds: { description: "your settlement deadline in seconds, required, > 0" },

@@ -60,7 +60,7 @@ export const subscriptionHealthTool = {
   serviceName: "Sipiteno Subscription Health",
   tags: ["agent-tools", "saas-ops", "churn"],
   description:
-    "Is the subscription base healthy? x402-subscription-health computes MRR, net monthly change, months to half the base at current churn, and the ceiling on sane retention spend (3x monthly churned revenue), returning healthy / watch / bleeding. Deterministic math, no account, $0.002 on Base. Params: active_subscribers= (required), monthly_churn_pct= (required, 0-50), arpu_usd=, new_per_month=.",
+    "x402 subscription health score: Is the subscription base healthy? x402-subscription-health computes MRR, net monthly change, months to half the base at current churn, and the ceiling on sane retention spend (3x monthly churned revenue), returning healthy / watch / bleeding. Deterministic math, no account, $0.002 on Base. Params: active_subscribers= (required), monthly_churn_pct= (required, 0-50), arpu_usd=, new_per_month=.",
   params: {
     active_subscribers: { description: "active subscribers, required" },
     monthly_churn_pct: { description: "monthly churn percent 0-50, required" },

@@ -50,7 +50,7 @@ export const meetingCostTool = {
   serviceName: "Sipiteno Meeting Cost",
   tags: ["agent-tools", "saas-ops"],
   description:
-    "Before an agent books or accepts a meeting, price it. x402-meeting-cost totals attendee hours at loaded hourly rates with an overhead multiplier, adds recurrence, and returns cost per session, monthly burn and a kill_it / trim_it / worth_it verdict. Deterministic math, no account, $0.002 on Base. Params: attendees= (required, >=2), avg_hourly_usd=, minutes=, meeting_hourly_overhead_multiplier=, recurring_per_month=.",
+    "x402 meeting cost calculator: Before an agent books or accepts a meeting, price it. x402-meeting-cost totals attendee hours at loaded hourly rates with an overhead multiplier, adds recurrence, and returns cost per session, monthly burn and a kill_it / trim_it / worth_it verdict. Deterministic math, no account, $0.002 on Base. Params: attendees= (required, >=2), avg_hourly_usd=, minutes=, meeting_hourly_overhead_multiplier=, recurring_per_month=.",
   params: {
     attendees: { description: "meeting attendees, required, >=2" },
     avg_hourly_usd: { description: "average attendee hourly rate USD" },

@@ -131,7 +131,7 @@ export const vendorCompareTool = {
   serviceName: "Sipiteno Vendor Compare",
   tags: ["agent-tools", "discovery", "buyer-side"],
   description:
-    "Agentic buyer-side discovery: x402-vendor-compare picks between two candidate paid tools for one job. Per-vendor price, receipts pct, disputes and uptime in; each vendor gets price_score, reliability, total, a pick_a / pick_b / tie verdict, margin and reasons. Deterministic math, no network. $0.002 on Base. Params: price_a=, price_b=, verified_a=, verified_b=, disputes_a=, disputes_b=, uptime_a=, uptime_b=, price_weight= (default 0.4).",
+    "x402 vendor compare: Agentic buyer-side discovery: x402-vendor-compare picks between two candidate paid tools for one job. Per-vendor price, receipts pct, disputes and uptime in; each vendor gets price_score, reliability, total, a pick_a / pick_b / tie verdict, margin and reasons. Deterministic math, no network. $0.002 on Base. Params: price_a=, price_b=, verified_a=, verified_b=, disputes_a=, disputes_b=, uptime_a=, uptime_b=, price_weight= (default 0.4).",
   params: {
     price_a: { description: "vendor A price per call in USDC, required, > 0" },
     price_b: { description: "vendor B price per call in USDC, required, > 0" },

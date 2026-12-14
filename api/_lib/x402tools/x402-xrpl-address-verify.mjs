@@ -158,7 +158,7 @@ export const xrplAddressVerifyTool = {
   serviceName: "Sipiteno XRPL Address Verify Desk",
   tags: ["agent-tools", "trust", "xrpl", "payments"],
   description:
-    "An agent cannot see a typo: one flipped character and the XRP lands at a stranger's address forever. x402-xrpl-address-verify checks an XRPL classic address fully offline BEFORE paying: base58 decode, classic-mainnet version byte, 4-byte double-SHA256 checksum, burn-address flag. Verdicts: valid, checksum_fail, malformed. No network, no account, deterministic. $0.002 on Base. Params: address= (required), label=.",
+    "x402 xrpl address verify: An agent cannot see a typo: one flipped character and the XRP lands at a stranger's address forever. x402-xrpl-address-verify checks an XRPL classic address fully offline BEFORE paying: base58 decode, classic-mainnet version byte, 4-byte double-SHA256 checksum, burn-address flag. Verdicts: valid, checksum_fail, malformed. No network, no account, deterministic. $0.002 on Base. Params: address= (required), label=.",
   params: {
     address: { description: "XRPL classic address to verify, required" },
     label: { description: "optional counterparty label for your logs, e.g. coffee-vendor, max 80 chars" },

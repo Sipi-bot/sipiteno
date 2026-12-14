@@ -77,7 +77,7 @@ export const notificationPriorityTool = {
   serviceName: "Sipiteno Notification Priority Desk",
   tags: ["agent-tools", "attention", "notifications", "triage"],
   description:
-    "Agents ping humans constantly; most of it can wait. x402-notification-priority is the Slack-inbox analog for agent traffic: send hourly_human_usd, interruption_minutes, urgency_score (1-10), events_backlog_count and optional money_involved_usd, and it prices the interruption in USD, scores priority and rules: interrupt_now, batch_hourly, or drop_or_digest. Deterministic math, no account. $0.002 on Base.",
+    "x402 notification priority ranker: Agents ping humans constantly; most of it can wait. x402-notification-priority is the Slack-inbox analog for agent traffic: send hourly_human_usd, interruption_minutes, urgency_score (1-10), events_backlog_count and optional money_involved_usd, and it prices the interruption in USD, scores priority and rules: interrupt_now, batch_hourly, or drop_or_digest. Deterministic math, no account. $0.002 on Base.",
   params: {
     hourly_human_usd: { description: "the human's hourly rate in USD, required, > 0" },
     interruption_minutes: { description: "minutes of focus an interruption costs, required, > 0" },

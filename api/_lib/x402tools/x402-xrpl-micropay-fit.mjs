@@ -76,7 +76,7 @@ export const micropayFitTool = {
   serviceName: "Sipiteno XRPL Micropay Fit Desk",
   tags: ["agent-tools", "xrpl", "micropayments", "unit-economics"],
   description:
-    "Grades per-request data micropayments settled on XRPL: enter call volume and per-request price, get the fee share of revenue and settlement-overhead hours per day. x402-xrpl-micropay-fit returns micropay_viable, batch_first, or skip. Deterministic math, no account. $0.002 on Base. Params: requests_per_day= (required), per_request_value_usd= (required), xrp_price_usd=, settlement_overhead_seconds=.",
+    "x402 xrpl micropay fit calculator: Grades per-request data micropayments settled on XRPL: enter call volume and per-request price, get the fee share of revenue and settlement-overhead hours per day. x402-xrpl-micropay-fit returns micropay_viable, batch_first, or skip. Deterministic math, no account. $0.002 on Base. Params: requests_per_day= (required), per_request_value_usd= (required), xrp_price_usd=, settlement_overhead_seconds=.",
   params: {
     requests_per_day: { description: "API requests per day, required, integer >= 1" },
     per_request_value_usd: { description: "price per request in USD, required, > 0" },
