@@ -273,3 +273,24 @@
 - x402dash: csv-preflight, invoice-usdc, gas-cost-estimate, ens-lookup already covered (409 conflict = present). grants-search 429 (5/h limit), queued.
 - Backlog cleaned: countries-snapshot, ofac-evm, endpoint-trust slugs no longer in manifest (stale).
 - PayAPI: listing creation is Chet-side pipeline (POST /api/listings = 405). The reply email to Chet unlocks retest + new listings.
+
+## 14 Dec 2026 - New product: Listing-Fix Audit (avatar A approved)
+- Dream Customer: x402 seller whose listing failed a catalog paid check. Offer: $29 flat audit, graded report in 24h, exact fixes, stay-on-until-live, no-root-cause = refund.
+- Live funnel: landing https://listingfix.sipi.bot (project listing-fix-audit, repo ~/listing-fix-audit), buy https://buy.stripe.com/3cIfZggVt8Bq34adYk0x21B (plink_1UmVx6CwGoUDklReOZHXYuYN, USD 29.00 livemode, allow_promotion_codes, redirect -> /thanks.html), DNS CNAME listingfix.sipi.bot on Cloudflare zone sipi.bot.
+- Verified live: landing 200, thanks 200, buy link 200, redirect set, product name "Sipi Listing-Fix Audit (x402 paid-check repair)".
+- Chet reply email delivered 14 Dec 09:53 UTC (Resend id 01a273f8-53f6-733c-b6f7-6278c00dd3db, last_event delivered) - unlocks free retest of 20 listings + titles rename promise.
+- Next: distribute the audit page (directories, X lane), fulfill first order with the paid-check harness.
+
+## 14 Dec 2026 - Full local quality sweep: 453 tools, one crash class fixed
+- Local harness sweep of every tool example (validate + run + response shape): 449 OK, 3 prod-verified env-dependent (email-send, uk-officers-psc: backend in prod only; page-read: local fetch flake), wallet-multicall threw under concurrency.
+- wallet-multicall root cause: rpc() returned undefined result when Base RPC rate-limits (JSON without result), decodeFunctionResult read .length of undefined OUTSIDE try/catch. Fixed: rpc() guards result + retries once with backoff; decode moved inside try -> honest rpc_unreachable 502 charged:false. Commit 8b6836ec, deployed.
+- 7 files flagged NO_EXPORT are shared libs (common, preview, net, disposable-domains, countries-snapshot, ofac-evm, popular-packages) - not dead code.
+- Standing rule: mass sweeps run locally (prod preview limit is 30/h per IP, buyers' budget).
+- 14 Dec 2026 12:16 - wave-8: dash 0 (429 rate limit, retry next run), 402dir 3 approved ids 1758-1760 (base-tx, domain-trust, email-check), payapi 0 new (base-tx pending updated; bridge-quote + company-enrich 409 already live), 402index 3 live (base-tx, bridge-quote, company-enrich), pbb 190/455 covered, 265 missing claimed to Grok Bot.
+
+## 14 Dec 2026 - Chet second-check triage + plain-name retitle shipped
+- Chet 13 Dec 18:35-18:50 second paid check: 2 listings LIVE with verified badge (x402-position-sizing, x402-webhook-verify), payments settled. On-chain decoded (EIP-3009): payer = 0x171d8021... = PayAPI test wallet EXCLUDED per revenue rule -> $0.004 logged as verification payments, NOT revenue. x402-uptime-sla-credit submission pending their check.
+- All 13 flagged routes verified in prod today: 13/13 previews would_charge=true (paid call would settle).
+- Plain-name retitle shipped (Chet's naming advice + our retest promise): 21 tools now lead descriptions with searchable names ("x402 meeting cost calculator: ...") on manifest + openapi + llms.txt. Commit e1aaa39d, deployed, verified live (455 resources).
+- Awaiting: Chet free retest of the 13 -> expect ~15 live verified listings.
+- Retitle follow-through: build regenerates the tools llms.txt from repo-root llms.txt; modules are the registry source. All three surfaces + 21 module descriptions now carry plain names end to end (commits e1aaa39d, f933f4b0). Verified live on llms.txt and .well-known/x402 after deploy.
