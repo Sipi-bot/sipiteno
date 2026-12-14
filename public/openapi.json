@@ -27878,7 +27878,18 @@
       "get": {
         "summary": "Sipiteno Agent Age Check",
         "description": "How old is this ERC-8004 agent, really? Reads the mint event straight from the IdentityRegistry on-chain: first registration block, block timestamp, age in days. Verdicts: new_agent / young_agent / established_agent / scan_unavailable. The cheapest buyer-side trust signal there is: brand-new agents are the ones that vanish after your first payment. $0.002 on Base. Preview at the -preview URL.",
-        "parameters": [],
+        "parameters": [
+          {
+            "name": "agent_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ERC-8004 agent id (uint256), e.g. 1235480",
+            "example": "1235480"
+          }
+        ],
         "responses": {
           "200": {
             "description": "result"
@@ -28572,6 +28583,16 @@
               "type": "string"
             },
             "description": "optional ADA/USD rate for exact math, default 0.40"
+          },
+          {
+            "name": "price_max_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your quoted maximum per call in USD, e.g. 0.10",
+            "example": "0.10"
           }
         ],
         "responses": {
@@ -28720,6 +28741,16 @@
             },
             "description": "how often you plan to settle onchain per day, default 1",
             "example": "20"
+          },
+          {
+            "name": "price_per_call_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your average price per call in USD, e.g. 0.004",
+            "example": "0.004"
           }
         ],
         "responses": {
@@ -28794,6 +28825,16 @@
             },
             "description": "escrow sessions a typical buyer opens per day, default 4",
             "example": "20"
+          },
+          {
+            "name": "price_per_call_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your average price per call in USD, e.g. 0.004",
+            "example": "0.004"
           }
         ],
         "responses": {
@@ -28942,6 +28983,16 @@
             },
             "description": "batch close interval in days 1..30, default 7",
             "example": "20"
+          },
+          {
+            "name": "escrow_commit_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "escrow commit per session in USD, e.g. 0.40",
+            "example": "0.40"
           }
         ],
         "responses": {
@@ -29421,6 +29472,16 @@
             },
             "description": "look-back window in days, 7-90, default 30",
             "example": "30"
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "the buyer query an agent would search, e.g. 'weather api' or 'sanctions screening'",
+            "example": "pre-payment check x402"
           }
         ],
         "responses": {
@@ -30111,6 +30172,16 @@
             },
             "description": "look-back window in days, 7-90, default 30",
             "example": "30"
+          },
+          {
+            "name": "input",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON: {registry_joined_at (ISO or null), payments_made, distinct_sellers, wallet_age_days, now? (ISO, pins tenure checks)}",
+            "example": "{\"registry_joined_at\":\"2026-01-15T00:00:00Z\",\"payments_made\":24,\"distinct_sellers\":6,\"wallet_age_days\":210,\"now\":\"2026-12-13T00:00:00Z\"}"
           }
         ],
         "responses": {
@@ -30249,6 +30320,36 @@
             },
             "description": "look-back window in days, 7-90, default 30",
             "example": "30"
+          },
+          {
+            "name": "price_usdc",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per call in USDC, e.g. 0.002",
+            "example": "0.002"
+          },
+          {
+            "name": "calls_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected paid calls per day, e.g. 500",
+            "example": "500"
+          },
+          {
+            "name": "refund_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected refund rate in percent, e.g. 3",
+            "example": "3"
           }
         ],
         "responses": {
@@ -30295,6 +30396,26 @@
             },
             "description": "look-back window in days, 7-90, default 30",
             "example": "30"
+          },
+          {
+            "name": "seller_country",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seller country/region code, e.g. US, EU, UK, CA, UA, SG",
+            "example": "UA"
+          },
+          {
+            "name": "buyer_country",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "buyer country/region code",
+            "example": "US"
           }
         ],
         "responses": {
@@ -30709,6 +30830,16 @@
             },
             "description": "look-back window in days, 7-90, default 30",
             "example": "30"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "grade | plan",
+            "example": "grade"
           }
         ],
         "responses": {
@@ -34468,6 +34599,3842 @@
         "responses": {
           "200": {
             "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-ad-fatigue-rotate": {
+      "get": {
+        "summary": "Ad Fatigue Rotate",
+        "description": "x402-ad-fatigue-rotate decides when rotating ad creative pays: CTR decay vs the cost of a new batch. Use before scaling a Facebook/Google ad set that has run for weeks. Returns fatigue_pct, cpa_inflation_usd, wasted_30d_usd, rotate_now / refresh_soon / still_fresh. Pure math, no network. $0.002 on Base. Params: daily_spend_usd= (required), ctr_start_pct= (required), ctr_now_pct= (required), days_running= (required), target_ctr_pct=, cpa_baseline_usd=.",
+        "parameters": [
+          {
+            "name": "daily_spend_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current daily ad spend in USD, required, > 0",
+            "example": "500"
+          },
+          {
+            "name": "ctr_start_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "CTR in percent when the creative launched, required, > 0",
+            "example": "1.8"
+          },
+          {
+            "name": "ctr_now_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current CTR in percent, required, > 0 and below ctr_start_pct",
+            "example": "0.9"
+          },
+          {
+            "name": "days_running",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "days the creative has been live, required, integer >= 1",
+            "example": "60"
+          },
+          {
+            "name": "target_ctr_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "CTR target in percent used in the rotation brief, default 1.0",
+            "example": "1.0"
+          },
+          {
+            "name": "cpa_baseline_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "baseline CPA in USD at launch CTR, default 40",
+            "example": "40"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-affiliate-commission-fit": {
+      "get": {
+        "summary": "Affiliate Commission Fit",
+        "description": "x402-affiliate-commission-fit stress-tests an affiliate program (ShareASale/Impact analog): commission payout, fraud/refund losses, platform fee, cannibalization haircut for sales that would have happened anyway, then true incremental profit. Verdicts scale_affiliates / renegotiate_commission / kill_program. Pure math, no network. $0.002 on Base. Params: affiliate_sales_monthly=, aov_usd=, commission_pct= required; four optional pct/cost inputs.",
+        "parameters": [
+          {
+            "name": "affiliate_sales_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "affiliate-attributed sales revenue per month in USD, required, > 0",
+            "example": "40000"
+          },
+          {
+            "name": "aov_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average order value in USD, required, > 0",
+            "example": "80"
+          },
+          {
+            "name": "commission_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "affiliate commission rate in %, required, 0..100",
+            "example": "6"
+          },
+          {
+            "name": "affiliate_platform_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly network/platform fee (ShareASale, Impact) in USD, default 0",
+            "example": "95"
+          },
+          {
+            "name": "fraudulent_refund_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of attributed sales that are fraudulent or refunded in %, default 5",
+            "example": "6"
+          },
+          {
+            "name": "margin_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "gross margin on affiliate sales in %, default 35",
+            "example": "35"
+          },
+          {
+            "name": "cannibalization_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of attributed sales that would have happened anyway (organic) in %, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-affiliate-payout-audit": {
+      "get": {
+        "summary": "Affiliate Payout Audit",
+        "description": "x402-affiliate-payout-audit audits a month of affiliate commissions for overpayment: refund clawbacks owed back, cookie-overlap double attribution, reclaim vs audit labor. PartnerStack / Refersion analog. Returns reclaimable_estimate, audit_labor, net_reclaim, audit_now / sample_audit / clean_books. Pure math, $0.002 on Base. Params: affiliate_sales_month=, commission_pct= (both required), refund_rate_pct=, cookie_overlap_pct=, payout_threshold_usd=, audit_cost_hours=, ops_hourly_usd=.",
+        "parameters": [
+          {
+            "name": "affiliate_sales_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "affiliate-attributed sales revenue for the month in USD, required, > 0",
+            "example": "27000"
+          },
+          {
+            "name": "commission_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "affiliate commission rate in percent, required, 0-100",
+            "example": "20"
+          },
+          {
+            "name": "refund_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of affiliate sales later refunded, percent, default 5",
+            "example": "5"
+          },
+          {
+            "name": "cookie_overlap_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of conversions with suspicious cookie overlap, percent, default 2",
+            "example": "2"
+          },
+          {
+            "name": "payout_threshold_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minimum payout worth holding for an audit, USD, default 50",
+            "example": "50"
+          },
+          {
+            "name": "audit_cost_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "operator hours to audit the month's ledger, default 2",
+            "example": "2"
+          },
+          {
+            "name": "ops_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "operator hourly rate in USD, default 35",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/agent-task-cost": {
+      "get": {
+        "summary": "Agent Task Cost",
+        "description": "Unit economics of one AI agent task: token cost at per-million prices, API call cost, a retry multiplier, and true cost per delivered task after the success rate, then the price per task to hold a target margin. Verdicts: cost per delivered task above your sell price means every task loses money, retry rate over 30 percent means failure not tokens costs most, thin margins mean sell multi-task bundles. $0.002 USDC on Base. Preview at /api/x402/x402-agent-task-cost-preview.",
+        "parameters": [
+          {
+            "name": "input_tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "input tokens per task attempt, whole number",
+            "example": "45000"
+          },
+          {
+            "name": "output_tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "output tokens per task attempt, whole number",
+            "example": "3000"
+          },
+          {
+            "name": "input_price_per_m",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "model input price per million tokens, USD",
+            "example": "0.5"
+          },
+          {
+            "name": "output_price_per_m",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "model output price per million tokens, USD",
+            "example": "2"
+          },
+          {
+            "name": "api_calls",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "API or tool calls per task attempt, 0 or more",
+            "example": "12"
+          },
+          {
+            "name": "api_price_per_call",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per API call, USD, 0 or more",
+            "example": "0.002"
+          },
+          {
+            "name": "success_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of task attempts that succeed, 1 to 100",
+            "example": "85"
+          },
+          {
+            "name": "target_margin_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "optional target gross margin percent, default 70",
+            "example": "70"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-annual-discount-fit": {
+      "get": {
+        "summary": "Annual Discount Fit",
+        "description": "x402-annual-discount-fit fits an annual-plan discount without burning MRR: weighs discount cannibalization on takers against churn the 12-month lock saves. Returns annual_revenue_per_sub, churn_saved_value, mrr_cannibalized, net_annual, breakeven_discount_pct, discount_works / tighten_discount / skip_annual. $0.002 on Base. Params: monthly_price_usd=, active_subscribers= (required), target_annual_take_rate_pct=, churn_monthly_pct=, discount_offered_pct=, payment_fee_pct=.",
+        "parameters": [
+          {
+            "name": "monthly_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current monthly plan price in USD, required, > 0",
+            "example": "49"
+          },
+          {
+            "name": "active_subscribers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active monthly subscribers, required, integer >= 1",
+            "example": "800"
+          },
+          {
+            "name": "target_annual_take_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of subs expected to take the annual plan, default 25",
+            "example": "25"
+          },
+          {
+            "name": "churn_monthly_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly churn percentage, default 3",
+            "example": "3"
+          },
+          {
+            "name": "discount_offered_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "annual discount offered vs monthly, default 20",
+            "example": "20"
+          },
+          {
+            "name": "payment_fee_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "payment processing fee percentage, default 2.9",
+            "example": "2.9"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-app-store-tax-fit": {
+      "get": {
+        "summary": "App Store Tax Fit",
+        "description": "x402-app-store-tax-fit prices the Apple/Google 30% store cut vs migrating a subscription app's checkout to the web: store_take_monthly, web_take_monthly, monthly_saving, payback_months, churn_spike_risk_mrr, verdict migrate_web / hybrid_checkout / stay_on_store. Pure math, no network. $0.002 on Base. Params: app_subscribers= (required), monthly_price_usd=, store_cut_pct=, migration_cost_usd=, web_checkout_fee_pct=, subscription_churn_monthly_pct=.",
+        "parameters": [
+          {
+            "name": "app_subscribers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active paying subscribers, required, integer >= 1",
+            "example": "900"
+          },
+          {
+            "name": "monthly_price_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "subscription price per month in USD, default 15",
+            "example": "15"
+          },
+          {
+            "name": "store_cut_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "app store commission percent, default 30",
+            "example": "30"
+          },
+          {
+            "name": "migration_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-time cost of building/migrating web checkout in USD, default 6000",
+            "example": "6000"
+          },
+          {
+            "name": "web_checkout_fee_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "web payments processing fee percent, default 2.9",
+            "example": "2.9"
+          },
+          {
+            "name": "subscription_churn_monthly_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected one-time churn spike percent from checkout migration, default 5",
+            "example": "5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-cancel-flow-save-rate": {
+      "get": {
+        "summary": "Cancel Flow Save Rate",
+        "description": "x402-cancel-flow-save-rate prices a cancel-flow save offer pre-build: baseline saves vs offer saves, offer cost on new saves only, net lift and payback on the build. Returns saved_now_mrr, saved_with_offer_mrr, net_lift_mrr, payback_months, build_flow / test_offer / skip_flow. Pure math, no network. $0.002 on Base. Params: monthly_cancel_attempts= (required), avg_mrr_usd= (required), current_save_rate_pct=, offer_discount_pct=, offer_save_lift_pct=, offer_margin_cost_pct=, flow_build_cost_usd=.",
+        "parameters": [
+          {
+            "name": "monthly_cancel_attempts",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cancel attempts per month, required, integer >= 1",
+            "example": "25"
+          },
+          {
+            "name": "avg_mrr_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average monthly recurring revenue per cancelling subscriber in USD, required, > 0",
+            "example": "58"
+          },
+          {
+            "name": "current_save_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current percentage of cancels saved without an offer, default 8",
+            "example": "8"
+          },
+          {
+            "name": "offer_discount_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "discount offered to cancelling subscribers in percent, default 30",
+            "example": "30"
+          },
+          {
+            "name": "offer_save_lift_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percentage-point lift in save rate from the offer, default 12",
+            "example": "12"
+          },
+          {
+            "name": "offer_margin_cost_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fulfillment margin cost on offer saves in percent, default 40",
+            "example": "40"
+          },
+          {
+            "name": "flow_build_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-off cost to build the cancel flow in USD, default 2000",
+            "example": "2000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-channel-payback-fit": {
+      "get": {
+        "summary": "Channel Payback Fit",
+        "description": "x402-channel-payback-fit stress-tests an acquisition channel before scaling it: CAC from monthly spend and customers won, margin-adjusted contribution from ARPU x gross margin, payback months including ramp, vs the churn window. Verdict scale_channel (payback <= 6) / tune_cac (<= 12) / kill_channel (> 12 or no margin). Pure math, no network. $0.002 on Base. Params: monthly_spend_usd= (required), customers_per_month= (required), arpu_usd=, gross_margin_pct=, churn_months_avg=, ramp_months=.",
+        "parameters": [
+          {
+            "name": "monthly_spend_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly spend on the acquisition channel in USD, required, > 0",
+            "example": "5000"
+          },
+          {
+            "name": "customers_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "customers won from that spend per month, required, > 0",
+            "example": "250"
+          },
+          {
+            "name": "arpu_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average revenue per user per month in USD, default 100",
+            "example": "60"
+          },
+          {
+            "name": "gross_margin_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "gross margin in %, default 70",
+            "example": "70"
+          },
+          {
+            "name": "churn_months_avg",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average customer lifetime in months before churn, default 24",
+            "example": "24"
+          },
+          {
+            "name": "ramp_months",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "months a new customer spends below full ARPU before paying full price, default 0",
+            "example": "1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-chargeback-fight-roi": {
+      "get": {
+        "summary": "Chargeback Fight ROI",
+        "description": "x402-chargeback-fight-roi prices a chargeback batch both ways: representment (win rate x disputed value minus per-case fees and ops labor) vs auto-refund (full write-off). Returns disputed_value, expected_recovered, net_from_fighting, fight_chargebacks / auto_refund / prevent_instead. Pure math, no network. $0.002 on Base. Params: chargebacks_per_month= (required), avg_disputed_usd= (required), historical_win_rate_pct=, representment_fee_usd=, hours_per_case=, ops_hourly_usd=.",
+        "parameters": [
+          {
+            "name": "chargebacks_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "chargebacks received per month, required, integer >= 1",
+            "example": "8"
+          },
+          {
+            "name": "avg_disputed_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average disputed amount per chargeback in USD, required, > 0",
+            "example": "220"
+          },
+          {
+            "name": "historical_win_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "historical representment win rate in percent, default 40",
+            "example": "45"
+          },
+          {
+            "name": "representment_fee_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "processor or vendor fee per represented case in USD, default 25",
+            "example": "25"
+          },
+          {
+            "name": "hours_per_case",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ops hours per representment case, default 1.5",
+            "example": "1.5"
+          },
+          {
+            "name": "ops_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ops team hourly rate in USD, default 35",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-churn-prediction-payback": {
+      "get": {
+        "summary": "Churn Prediction Payback",
+        "description": "x402-churn-prediction-payback prices churn-prediction tooling before you buy it: churners/month, reactive saves at the 10% baseline, extra saves from early-warning lift, net USD/month after interventions and tool fee. Verdict buy_prediction / manual_watchlist / too_small_to_bother. Pure math, no network. $0.002 on Base. Params: customers= (required), arpu_usd= (required), monthly_churn_pct= (required), tool_cost_monthly_usd= (required), save_rate_uplift_pct=, intervention_cost_usd_per_save=.",
+        "parameters": [
+          {
+            "name": "customers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active paying customers, required, integer >= 1",
+            "example": "800"
+          },
+          {
+            "name": "arpu_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average revenue per user per month in USD, required, > 0",
+            "example": "49"
+          },
+          {
+            "name": "monthly_churn_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly customer churn rate in %, required, > 0 and <= 100",
+            "example": "3.5"
+          },
+          {
+            "name": "tool_cost_monthly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "churn prediction tool cost per month in USD, required, >= 0",
+            "example": "150"
+          },
+          {
+            "name": "save_rate_uplift_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percentage-point save-rate lift from early warning over the 10% reactive baseline, default 25",
+            "example": "25"
+          },
+          {
+            "name": "intervention_cost_usd_per_save",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost in USD of one proactive save intervention (discount, outreach, credit), default 20",
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-cold-email-warmup": {
+      "get": {
+        "summary": "Cold Email Warmup",
+        "description": "x402-cold-email-warmup prices the warmup ramp before cold volume: safe daily send now, weeks to target at 20/week, warmup emails, expected replies, domains at 150/day each. Use before Instantly/Smartlead warmup or scaling outbound. Returns safe_daily_volume_now, weeks_to_target, need_warmup / ramp_ready / split_volume. Pure math, no network. $0.002 on Base. Params: daily_volume_target= (required), current_daily_volume=, warmup_weeks=, reply_rate_pct=, bounce_risk_pct=, domain_cost_usd=.",
+        "parameters": [
+          {
+            "name": "daily_volume_target",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cold emails/day you want to send, required, number >= 1",
+            "example": "400"
+          },
+          {
+            "name": "current_daily_volume",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cold emails/day you send today, default 0",
+            "example": "60"
+          },
+          {
+            "name": "warmup_weeks",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "weeks of warmup already banked or planned, default 3",
+            "example": "3"
+          },
+          {
+            "name": "reply_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected reply rate percent during warmup, default 2",
+            "example": "2"
+          },
+          {
+            "name": "bounce_risk_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected bounce rate percent, >= 5 counts as high risk, default 8",
+            "example": "8"
+          },
+          {
+            "name": "domain_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost per extra warmed domain in USD, default 12",
+            "example": "12"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-community-mrr-cost": {
+      "get": {
+        "summary": "Community MRR Cost",
+        "description": "x402-community-mrr-cost prices a paid community before you staff it: steady-state MRR from members and price, monthly content hours at wage plus platform fee, refill math from join rate vs churn. Verdict launch_community / free_funnel / skip_community. Pure math, no network. $0.002 on Base. Params: members_target= (required), price_usd_monthly= (required), join_rate_pct_monthly= (required), churn_pct_monthly= (required), content_hours_monthly=, hourly_wage_usd=, platform_cost_monthly_usd=.",
+        "parameters": [
+          {
+            "name": "members_target",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "target paying community members at steady state, required, integer >= 1",
+            "example": "300"
+          },
+          {
+            "name": "price_usd_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "membership price per month in USD, required, > 0",
+            "example": "15"
+          },
+          {
+            "name": "join_rate_pct_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of the free audience converting to paid per month in %, required, > 0 and <= 100",
+            "example": "5"
+          },
+          {
+            "name": "churn_pct_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of paying members leaving per month in %, required, 0..100",
+            "example": "4"
+          },
+          {
+            "name": "content_hours_monthly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "hours of community content/ops per month, default 40",
+            "example": "40"
+          },
+          {
+            "name": "hourly_wage_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fully-loaded hourly cost of the person producing content in USD, default 50",
+            "example": "50"
+          },
+          {
+            "name": "platform_cost_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Circle/Patreon-style platform fee per month in USD, default 99",
+            "example": "99"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-csat-roi-fit": {
+      "get": {
+        "summary": "CSAT ROI Fit",
+        "description": "x402-csat-roi-fit prices a CSAT survey program before the CFO signs: churn points shed per 10pt CSAT gain, churn revenue at current vs target CSAT, monthly revenue saved, net after survey program plus fix budgets. Verdict invest_csat / fix_top_tickets / csat_healthy. Pure math, no network. $0.002 on Base. Params: customers=, arpu_usd=, csat_now_pct=, csat_target_pct=, survey_program_cost_usd=, fix_budget_usd_monthly=, churn_sensitivity_pct=, churn_now_pct=.",
+        "parameters": [
+          {
+            "name": "customers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active paying customers, required, integer >= 1",
+            "example": "800"
+          },
+          {
+            "name": "arpu_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average revenue per user per month in USD, required, > 0",
+            "example": "59"
+          },
+          {
+            "name": "csat_now_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current CSAT score in %, required, 0..100",
+            "example": "62"
+          },
+          {
+            "name": "csat_target_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "target CSAT score in %, required, 0..100",
+            "example": "80"
+          },
+          {
+            "name": "survey_program_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly survey program cost in USD (Delighted/Qualtrics-tier analog), default 0",
+            "example": "120"
+          },
+          {
+            "name": "fix_budget_usd_monthly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly budget for fixes driven by feedback in USD, default 0",
+            "example": "350"
+          },
+          {
+            "name": "churn_sensitivity_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percentage-point drop in monthly churn per 10pt CSAT gain, default 2",
+            "example": "2.5"
+          },
+          {
+            "name": "churn_now_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current monthly churn rate in %, default 5",
+            "example": "6"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-dso-reduction-roi": {
+      "get": {
+        "summary": "DSO Reduction ROI",
+        "description": "x402-dso-reduction-roi prices cash acceleration from cutting DSO: released cash, annualized opportunity and late-fee recovery, dunning labor, factoring fee, net monthly. Use when an invoicing team weighs dunning vs factoring. Returns cash_released_usd, annualized_benefit_usd, net_monthly_usd, use_factoring / tune_dunning / cashflow_healthy. Pure math. $0.002 on Base. Params: revenue, current_dso_days, target_dso_days (required), factoring_fee_pct=, dunning_labor_hours=, ops_hourly_usd=.",
+        "parameters": [
+          {
+            "name": "monthly_invoiced_revenue_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "invoiced revenue per month in USD, required, > 0",
+            "example": "120000"
+          },
+          {
+            "name": "current_dso_days",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current days sales outstanding, required, > 0",
+            "example": "45"
+          },
+          {
+            "name": "target_dso_days",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "target days sales outstanding, required, > current_dso_days",
+            "example": "30"
+          },
+          {
+            "name": "factoring_fee_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "factoring fee as percent of revenue per month, default 1.5",
+            "example": "1.5"
+          },
+          {
+            "name": "dunning_labor_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly hours spent on collections labor, default 4",
+            "example": "4"
+          },
+          {
+            "name": "ops_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ops team hourly rate in USD, default 35",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-dunning-recovery-roi": {
+      "get": {
+        "summary": "Dunning Recovery ROI",
+        "description": "x402-dunning-recovery-roi prices failed-payment recovery: gross recoverable, dunning fees per attempt, chase labor, net monthly, net per failed dollar, run_dunning / tune_sequence / skip_dunning. Pure math, no network. $0.002 on Base. Params: failed_payments_count= (required), avg_failed_payment_usd= (required), dunning_recovery_rate_pct= (default 30), dunning_fee_per_attempt_usd= (default 0.05), attempts_per_failed_payment=, manual_chase_hours_monthly=, ops_hourly_usd=.",
+        "parameters": [
+          {
+            "name": "failed_payments_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "failed payments per month, required, integer >= 1",
+            "example": "60"
+          },
+          {
+            "name": "avg_failed_payment_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average failed payment value in USD, required, > 0",
+            "example": "85"
+          },
+          {
+            "name": "dunning_recovery_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of failed revenue the dunning sequence recovers, pct, default 30",
+            "example": "35"
+          },
+          {
+            "name": "dunning_fee_per_attempt_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "provider fee per dunning attempt in USD, default 0.05",
+            "example": "0.05"
+          },
+          {
+            "name": "attempts_per_failed_payment",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "dunning attempts per failed payment, integer >= 1, default 3",
+            "example": "3"
+          },
+          {
+            "name": "manual_chase_hours_monthly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "operator hours per month spent chasing failed payments by hand, default 2",
+            "example": "2"
+          },
+          {
+            "name": "ops_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "operator hourly rate in USD, default 35",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-email-deliverability-cost": {
+      "get": {
+        "summary": "Email Deliverability Cost",
+        "description": "x402-email-deliverability-cost prices what landing in spam costs per month: spam emails times open rate times revenue per email, then net economics of list cleaning vs dedicated IP plus warmup service. Verdict fix_deliverability / cheap_fixes_first / accept_current. Pure math, no network. $0.002 on Base. Params: emails_per_month=, open_rate_pct=, spam_rate_pct= (all required), revenue_per_email_usd=, dedicated_ip_cost_usd=, warmup_service_cost_usd=, open_rate_lift_pct=.",
+        "parameters": [
+          {
+            "name": "emails_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "emails sent per month, required, integer >= 1",
+            "example": "50000"
+          },
+          {
+            "name": "open_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current open rate in %, required, 0..100",
+            "example": "18"
+          },
+          {
+            "name": "spam_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of mail landing in spam/junk in %, required, 0..100",
+            "example": "12"
+          },
+          {
+            "name": "revenue_per_email_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "revenue per opened email in USD, default 0.25",
+            "example": "0.25"
+          },
+          {
+            "name": "dedicated_ip_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "dedicated IP monthly cost in USD, default 50",
+            "example": "50"
+          },
+          {
+            "name": "warmup_service_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "warmup service monthly cost in USD, default 30",
+            "example": "30"
+          },
+          {
+            "name": "open_rate_lift_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "open-rate lift achievable from better inbox placement in %, default 10",
+            "example": "10"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-email-segment-roi-fit": {
+      "get": {
+        "summary": "Email Segment ROI Fit",
+        "description": "x402-email-segment-roi-fit prices email segmentation before you commit the labor: blast revenue vs segmented revenue from open-rate uplift and per-send revenue lift, minus monthly segmentation hours at your wage. Verdict segment_blasts / segment_top_list_only / blast_fine. Pure math, no network. $0.002 on Base. Params: subscribers= (required), emails_per_month= (required), blast_revenue_per_email_usd= (required), open_rate_pct=, segment_lift_pct=, segmentation_hours_monthly=, hourly_wage_usd=.",
+        "parameters": [
+          {
+            "name": "subscribers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "list size, required, integer >= 1",
+            "example": "20000"
+          },
+          {
+            "name": "emails_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "campaigns sent per month, required, integer >= 1",
+            "example": "4"
+          },
+          {
+            "name": "blast_revenue_per_email_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "revenue per email sent when blasting everyone in USD, required, > 0",
+            "example": "0.05"
+          },
+          {
+            "name": "open_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current blast open rate in %, default 25",
+            "example": "25"
+          },
+          {
+            "name": "segment_lift_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "relative lift segmentation adds to open rate and per-send revenue in %, default 30",
+            "example": "30"
+          },
+          {
+            "name": "segmentation_hours_monthly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "hours per month spent building and maintaining segments, default 8",
+            "example": "10"
+          },
+          {
+            "name": "hourly_wage_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fully loaded hourly cost of the person segmenting in USD, default 25",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-email-sequence-decay": {
+      "get": {
+        "summary": "Email Sequence Decay",
+        "description": "x402-email-sequence-decay prices the decay of an aging email sequence and returns rotate_now / plan_rotation / healthy_sequence. Open rate now vs 90d ago sets the bleed pace; pace times revenue per open sizes the monthly loss; redesign cost over it gives payback months. Pure math, no network. $0.002 on Base. Params: list_size= (req), open_rate_now_pct= (req), open_rate_90d_ago_pct= (req), sends_per_month=, revenue_per_open_usd=, redesign_cost_usd=.",
+        "parameters": [
+          {
+            "name": "list_size",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "subscribers on the sequence's list, required, integer >= 1",
+            "example": "12000"
+          },
+          {
+            "name": "open_rate_now_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current open rate in percent, required, 0-100",
+            "example": "22"
+          },
+          {
+            "name": "open_rate_90d_ago_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "open rate 90 days ago in percent, required, 0-100",
+            "example": "34"
+          },
+          {
+            "name": "sends_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "sends the sequence makes per month, default 8",
+            "example": "8"
+          },
+          {
+            "name": "revenue_per_open_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "revenue attributed per open in USD, default 0.35",
+            "example": "0.35"
+          },
+          {
+            "name": "redesign_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-off cost to redesign or rewrite the sequence in USD, default 1500",
+            "example": "1500"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-exit-intent-popup-fit": {
+      "get": {
+        "summary": "Exit-Intent Popup Fit",
+        "description": "x402-exit-intent-popup-fit prices an exit-intent popup tool before buying it: bouncers from monthly visitors, emails captured, their value, minus tool cost and the annoyance tax on returning visitors. Verdict add_popup / test_offer_first / skip_popup. Pure math, no network. $0.002 on Base. Params: monthly_visitors= (required), bounce_rate_pct= (required), popup_capture_pct_of_bouncers= (required), email_value_usd= (required), popup_tool_cost_usd= (required), annoyance_churn_pct=.",
+        "parameters": [
+          {
+            "name": "monthly_visitors",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly site visitors, required, integer >= 1",
+            "example": "40000"
+          },
+          {
+            "name": "bounce_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of visitors who bounce in %, required, 0..100",
+            "example": "55"
+          },
+          {
+            "name": "popup_capture_pct_of_bouncers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of bouncers who give an email on exit-intent in %, required, 0..100",
+            "example": "3"
+          },
+          {
+            "name": "email_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "value of one captured email in USD, required, > 0",
+            "example": "12"
+          },
+          {
+            "name": "popup_tool_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly popup tool cost in USD, required, >= 0",
+            "example": "99"
+          },
+          {
+            "name": "annoyance_churn_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "returning-visitor drop from popup annoyance in %, optional, 0..100, default 1",
+            "example": "1.5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-fba-storage-fee": {
+      "get": {
+        "summary": "FBA Storage Fee",
+        "description": "x402-fba-storage-fee prices FBA inventory monthly: cubic-foot storage plus the aged (>180d) surcharge, versus removal fees to exit now. Returns storage_monthly_usd, aged_units, aged_surcharge_monthly, total_monthly, sell_through_months, removal_now_cost, liquidate_aged / keep_selling / volume_fix. Pure math, $0.002 on Base. Params: units_stored= (required), avg_unit_volume_cuft=, months_stored=, monthly_rate_per_cuft_usd=, aged_surcharge_per_unit_usd=, sell_through_units_month=.",
+        "parameters": [
+          {
+            "name": "units_stored",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "units currently sitting in FBA, required, integer >= 1",
+            "example": "3000"
+          },
+          {
+            "name": "avg_unit_volume_cuft",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average cubic feet per unit, default 0.15",
+            "example": "0.15"
+          },
+          {
+            "name": "months_stored",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "months the lot has been stored, default 6",
+            "example": "8"
+          },
+          {
+            "name": "monthly_rate_per_cuft_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "storage rate per cubic foot per month in USD, default 0.78",
+            "example": ""
+          },
+          {
+            "name": "aged_surcharge_per_unit_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly long-term surcharge per unit past 180 days in USD, default 1.5",
+            "example": ""
+          },
+          {
+            "name": "sell_through_units_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "units sold per month at current flow, default 40",
+            "example": "40"
+          },
+          {
+            "name": "removal_fee_per_unit_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-time removal/disposal fee per unit in USD, default 0.5",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-free-shipping-threshold-fit": {
+      "get": {
+        "summary": "Free Shipping Threshold Fit",
+        "description": "x402-free-shipping-threshold-fit prices a free-shipping threshold before a store turns it on: orders clearing the threshold, shipping subsidy cost, AOV lift revenue, incremental margin, net. Verdict set_threshold / free_shipping_over_x_test / keep_flat_ship. Pure math, no network. $0.002 on Base. Params: orders_monthly= (required), aov_usd= (required), current_ship_cost_usd= (required), threshold_usd=, aov_lift_pct=, take_rate_pct=, margin_pct=.",
+        "parameters": [
+          {
+            "name": "orders_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "orders per month, required, integer >= 1",
+            "example": "4000"
+          },
+          {
+            "name": "aov_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current average order value in USD, required, > 0",
+            "example": "60"
+          },
+          {
+            "name": "current_ship_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "shipping cost per order the store would subsidize in USD, required, > 0",
+            "example": "2.5"
+          },
+          {
+            "name": "threshold_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "free-shipping threshold in USD, default 75",
+            "example": "75"
+          },
+          {
+            "name": "aov_lift_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "AOV lift on orders that clear the threshold in %, default 15",
+            "example": "15"
+          },
+          {
+            "name": "take_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of orders that clear the threshold in %, default 30",
+            "example": "30"
+          },
+          {
+            "name": "margin_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "gross product margin in %, default 40",
+            "example": "60"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-freemium-margin": {
+      "get": {
+        "summary": "Freemium Margin",
+        "description": "x402-freemium-margin prices a micro-SaaS free tier against its conversion: infra + support set the burn, paid users x price set MRR. Use when deciding if freemium survives or gets cut. Returns free_tier_cost, paid_mrr, cac_proxy, free_ratio, freemium_pays / cap_features / cut_free_tier. Pure math, no network. $0.002 on Base. Params: free_users= (required), paid_users= (required), infra_cost_per_free_user_usd=, support_hours_per_1000_free=, ops_hourly_usd=, conversion_rate_pct=, paid_price_usd=.",
+        "parameters": [
+          {
+            "name": "free_users",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "free-tier users this month, required, integer >= 1",
+            "example": "8000"
+          },
+          {
+            "name": "paid_users",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "converting paid users this month, required, integer >= 0",
+            "example": "320"
+          },
+          {
+            "name": "infra_cost_per_free_user_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly infra cost per free user in USD, default 0.4",
+            "example": "0.1"
+          },
+          {
+            "name": "support_hours_per_1000_free",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "support hours per 1000 free users per month, default 6",
+            "example": "1"
+          },
+          {
+            "name": "ops_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "support/operator hourly rate in USD, default 35",
+            "example": "35"
+          },
+          {
+            "name": "conversion_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "free-to-paid conversion rate in percent, default 4",
+            "example": "4"
+          },
+          {
+            "name": "paid_price_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly price per paid user in USD, default 15",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-influencer-seeding-roi": {
+      "get": {
+        "summary": "Influencer Seeding ROI",
+        "description": "x402-influencer-seeding-roi prices product seeding vs paid influencer posts: gift unit_cost_usd to influencers_seeded creators, ugc_rate_pct post organically at ugc_impressions_avg impressions each, converting at conversion_per_1k_impressions per 1k. Returns seeding_cost, expected_ugc_posts, impressions, expected_conversions, cac_seed, cac_paid_post, seed_first / seed_strategic / pay_direct. Pure math, no network. $0.002 on Base. Params: influencers_seeded= (required).",
+        "parameters": [
+          {
+            "name": "influencers_seeded",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "influencers gifted product, required, integer >= 1",
+            "example": "60"
+          },
+          {
+            "name": "unit_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost per gifted unit incl shipping in USD, default 45",
+            "example": "45"
+          },
+          {
+            "name": "ugc_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of seeded influencers expected to post, percent, default 20",
+            "example": "20"
+          },
+          {
+            "name": "ugc_impressions_avg",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average impressions per organic post, default 4000",
+            "example": "4000"
+          },
+          {
+            "name": "conversion_per_1k_impressions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "conversions per 1000 impressions, default 1.2",
+            "example": "1.2"
+          },
+          {
+            "name": "paid_post_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fee per paid influencer post in USD, default 800",
+            "example": "800"
+          },
+          {
+            "name": "ltv_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "customer lifetime value in USD, default 120",
+            "example": "120"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-invoice-late-fee-fit": {
+      "get": {
+        "summary": "Invoice Late Fee Fit",
+        "description": "x402-invoice-late-fee-fit prices what late invoices cost: cash locked in overdue AR, float cost at 1.5%/month, revenue dunning recovers, late-fee income vs relationship risk. Verdict automate_dunning / reminders_only / net_terms_ok. Pure math, no network. $0.002 on Base. Params: invoices_monthly= (required), avg_invoice_usd= (required), late_rate_pct=, avg_days_late=, dunning_emails_sent=, payment_success_uplift_pct=, fee_pct=, relationship_risk_pct=.",
+        "parameters": [
+          {
+            "name": "invoices_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "invoices issued per month, required, integer >= 1",
+            "example": "200"
+          },
+          {
+            "name": "avg_invoice_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average invoice size in USD, required, > 0",
+            "example": "450"
+          },
+          {
+            "name": "late_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of invoices that run late in %, default 25",
+            "example": "30"
+          },
+          {
+            "name": "avg_days_late",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average days past due, default 12",
+            "example": "14"
+          },
+          {
+            "name": "dunning_emails_sent",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "dunning emails already sent manually per month, default 0",
+            "example": "2"
+          },
+          {
+            "name": "payment_success_uplift_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of late invoices the automation recovers in %, default 30",
+            "example": "35"
+          },
+          {
+            "name": "fee_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "late fee as % of invoice value, default 1.5",
+            "example": "2"
+          },
+          {
+            "name": "relationship_risk_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of fee'd invoices put at relationship risk in %, default 10",
+            "example": "1.5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-landing-page-abandonment-cost": {
+      "get": {
+        "summary": "Landing Page Abandonment Cost",
+        "description": "x402-landing-page-abandonment-cost prices the monthly cost of lead-gen landing page abandonment (ACV-weighted lost leads) and splits the recoverable revenue between the free fix (cutting form fields) and a full redesign with payback months. Verdict cut_fields / full_redesign / leave_page. Pure math, no network. $0.002 on Base. Params: monthly_lp_visitors=, conversion_rate_pct=, acv_usd= (all three required), drop_off_pct=, form_fields_now=, form_fields_target=, redesign_cost_usd=.",
+        "parameters": [
+          {
+            "name": "monthly_lp_visitors",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "landing page visitors per month, required, integer >= 1",
+            "example": "20000"
+          },
+          {
+            "name": "conversion_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "visitor-to-lead conversion rate in %, required, >= 0",
+            "example": "2"
+          },
+          {
+            "name": "acv_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average contract value per lead in USD, required, > 0",
+            "example": "6000"
+          },
+          {
+            "name": "drop_off_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of would-be leads that abandon the page in %, default 40",
+            "example": "40"
+          },
+          {
+            "name": "form_fields_now",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "form fields on the page today, default 9",
+            "example": "9"
+          },
+          {
+            "name": "form_fields_target",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "form fields after the cut, default 4",
+            "example": "4"
+          },
+          {
+            "name": "redesign_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-off full redesign cost in USD, default 15000",
+            "example": "15000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-lead-response-time-cost": {
+      "get": {
+        "summary": "Lead Response Time Cost",
+        "description": "x402-lead-response-time-cost prices slow speed-to-lead: contacts recovered by answering leads in 5 minutes instead of your current hours, deals and revenue delta, payback on the routing automation. Verdict buy_speed / cheap_routing / slow_ok. Pure math, no network. $0.002 on Base. Params: leads_per_month=, acv_usd=, current_response_hours=, contact_rate_now_pct=, contact_rate_at_5min_pct=, automation_cost_usd= (all required), close_rate_pct=.",
+        "parameters": [
+          {
+            "name": "leads_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "inbound leads per month, required, integer >= 1",
+            "example": "300"
+          },
+          {
+            "name": "acv_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average contract value per closed deal in USD, required, > 0",
+            "example": "6000"
+          },
+          {
+            "name": "current_response_hours",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current average first-response time in hours, required, > 0",
+            "example": "18"
+          },
+          {
+            "name": "contact_rate_now_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of leads actually contacted at the current response time in %, required, 0..100",
+            "example": "25"
+          },
+          {
+            "name": "contact_rate_at_5min_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected contact rate if every lead is answered within 5 minutes in %, required, 0..100",
+            "example": "78"
+          },
+          {
+            "name": "automation_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly cost of the routing/automation tool in USD, required, > 0",
+            "example": "350"
+          },
+          {
+            "name": "close_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "contact-to-close rate in %, default 10",
+            "example": "10"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-loyalty-points-fit": {
+      "get": {
+        "summary": "Loyalty Points Fit",
+        "description": "x402-loyalty-points-fit stress-tests a Smile.io/Yotpo-style loyalty program before the CFO signs: repeat orders, lift orders, points liability, redeemed cost, program cost vs lift revenue. Verdict fund_loyalty / cashback_instead / skip_program. Pure math, no network. $0.002 on Base. Params: customers= (required), repeat_rate_pct= (required), points_back_pct= (required), avg_order_value_usd= (required), redemption_rate_pct=, program_cost_usd=, lift_on_repeat_pct=.",
+        "parameters": [
+          {
+            "name": "customers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active customers eligible for the program, required, integer >= 1",
+            "example": "2000"
+          },
+          {
+            "name": "repeat_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of customers placing a repeat order per period in %, required, 0 < x <= 100",
+            "example": "30"
+          },
+          {
+            "name": "points_back_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "points issued as % of order value in USD-equivalent, required, 0..100",
+            "example": "5"
+          },
+          {
+            "name": "avg_order_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average repeat order value in USD, required, > 0",
+            "example": "60"
+          },
+          {
+            "name": "redemption_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of issued points ever redeemed in %, default 60",
+            "example": "60"
+          },
+          {
+            "name": "program_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "flat platform/subscription cost per period in USD, default 0",
+            "example": "150"
+          },
+          {
+            "name": "lift_on_repeat_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "claimed incremental repeat orders from the program in %, default 10",
+            "example": "10"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-loyalty-points-liability": {
+      "get": {
+        "summary": "Loyalty Points Liability",
+        "description": "x402-loyalty-points-liability prices a loyalty points program's liability: members x avg points x point value, split by redemption rate into expected redemption vs breakage. Smile.io-style valuation; flags points creep. Returns total_liability_usd, expected_redemption_usd, breakage_usd, breakage_pct, liability_pct_of_revenue, verdict points_creep / healthy_breakage / dead_program. Pure math, $0.002 on Base. Params: active_members=, avg_points_per_member=, point_value_usd=, redemption_rate_pct=.",
+        "parameters": [
+          {
+            "name": "active_members",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active loyalty program members, required, integer >= 1",
+            "example": "5000"
+          },
+          {
+            "name": "avg_points_per_member",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average outstanding points per member, required, > 0",
+            "example": "850"
+          },
+          {
+            "name": "point_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cash value of one point in USD, required, > 0",
+            "example": "0.01"
+          },
+          {
+            "name": "redemption_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected share of points ever redeemed, default 45",
+            "example": "45"
+          },
+          {
+            "name": "program_cost_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly program operating cost in USD, default 0",
+            "example": "0"
+          },
+          {
+            "name": "revenue_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly revenue in USD, default 0",
+            "example": "0"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-onboarding-ttv-cost": {
+      "get": {
+        "summary": "Onboarding TTV Cost",
+        "description": "x402-onboarding-ttv-cost prices what slow time-to-value costs in pre-activation churn: signups churning before activation, monthly and annual revenue lost, revenue recovered by a TTV cut, payback months on the rebuild cost. Verdict fund_rebuild / fix_concierge / leave_flow. Pure math, no network. $0.002 on Base. Params: new_signups_monthly= (required), price_usd= (required), current_ttv_days=, churn_before_activation_pct=, engineer_days_usd=, ttv_reduction_days=, churn_after_reduction_pct=.",
+        "parameters": [
+          {
+            "name": "new_signups_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "new signups per month, required, integer >= 1",
+            "example": "800"
+          },
+          {
+            "name": "price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "subscription price per signup per month in USD, required, > 0",
+            "example": "59"
+          },
+          {
+            "name": "current_ttv_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current time-to-value in days from signup to activation, default 7",
+            "example": "14"
+          },
+          {
+            "name": "churn_before_activation_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of signups that churn before activating at the current TTV, in %, default 20",
+            "example": "30"
+          },
+          {
+            "name": "engineer_days_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fully loaded cost of the onboarding rebuild project in USD, default 20000",
+            "example": "25000"
+          },
+          {
+            "name": "ttv_reduction_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "days the rebuild is projected to cut off TTV, >= 0, default 3",
+            "example": "7"
+          },
+          {
+            "name": "churn_after_reduction_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "projected share still churning before activation after the cut, in %, default 10",
+            "example": "12"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-podcast-sponsor-roi": {
+      "get": {
+        "summary": "Podcast Sponsor ROI",
+        "description": "x402-podcast-sponsor-roi prices a podcast sponsorship before signing: monthly CPM cost, attributed signups, promo-code leak adjustment, true CAC vs listener LTV. Verdict sponsor_fits / negotiate_rate / pass_sponsor. Pure math, no network. $0.002 on Base. Params: listens_per_episode= (required), cpm_usd= (required), episodes_per_month=, conversion_rate_pct=, ltv_usd=, promo_code_leak_pct=.",
+        "parameters": [
+          {
+            "name": "listens_per_episode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average listens per episode, required, integer >= 1",
+            "example": "12000"
+          },
+          {
+            "name": "cpm_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "host's quoted cost per 1000 listens in USD, required, > 0",
+            "example": "22"
+          },
+          {
+            "name": "episodes_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "sponsored episodes per month, default 4",
+            "example": "4"
+          },
+          {
+            "name": "conversion_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "listen-to-signup conversion rate in %, default 0.5",
+            "example": "0.5"
+          },
+          {
+            "name": "ltv_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average listener/customer lifetime value in USD, default 180",
+            "example": "180"
+          },
+          {
+            "name": "promo_code_leak_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of signups that never use the promo code (unattributed) in %, default 15",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-price-increase-fit": {
+      "get": {
+        "summary": "Price Increase Fit",
+        "description": "x402-price-increase-fit stress-tests a price increase before shipping: pre vs post MRR after churn uplift, downgrade share and signup elasticity drag, net monthly delta, payback in months, grandfathering window as the safer path. Verdict raise_now / segment_raise / hold_price. Pure math, no network. $0.002 on Base. Params: customers= (required), current_price_usd= (required), increase_pct= (required), churn_uplift_pct=, downgrade_pct=, new_signup_elasticity_pct=, grandfathering_months=.",
+        "parameters": [
+          {
+            "name": "customers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active paying customers, required, integer >= 1",
+            "example": "500"
+          },
+          {
+            "name": "current_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current monthly price per customer in USD, required, > 0",
+            "example": "29"
+          },
+          {
+            "name": "increase_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "planned price increase in %, required, 0..1000",
+            "example": "20"
+          },
+          {
+            "name": "churn_uplift_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "extra churn the increase itself triggers in % of customers, default 2",
+            "example": "4"
+          },
+          {
+            "name": "downgrade_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of retained customers who downgrade back to the old price in %, default 3",
+            "example": "6"
+          },
+          {
+            "name": "new_signup_elasticity_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "new-signup volume drop per 1% of increase (elasticity) in %, default 5",
+            "example": "8"
+          },
+          {
+            "name": "grandfathering_months",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "months existing customers keep the old price, integer >= 0, default 3",
+            "example": "3"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-pricing-page-teardown-cost": {
+      "get": {
+        "summary": "Pricing Page Teardown Cost",
+        "description": "x402-pricing-page-teardown-cost prices a GoodUI-style pricing page layout/anchor test: current monthly upgrade revenue, revenue after the claimed teardown uplift, net gain vs test cost and roi multiple. Verdict run_teardown / queue_behind_bigger_tests / skip_test. Pure math, no network. $0.002 on Base. Params: monthly_pricing_visitors=, visitor_to_trial_pct=, trial_to_paid_pct=, price_usd=, test_cost_usd= (all required), current_upgrade_pct=, teardown_uplift_pct=.",
+        "parameters": [
+          {
+            "name": "monthly_pricing_visitors",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "unique visitors hitting the pricing page per month, required, integer >= 1",
+            "example": "20000"
+          },
+          {
+            "name": "visitor_to_trial_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of pricing-page visitors who start a trial, in %, required, 0..100",
+            "example": "12"
+          },
+          {
+            "name": "trial_to_paid_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of trials who become paying customers, in %, required, 0..100",
+            "example": "25"
+          },
+          {
+            "name": "price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly USD price of the upgraded plan the anchor sells, required, > 0",
+            "example": "29"
+          },
+          {
+            "name": "test_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "all-in cost of the layout/anchor test (copy, design, tooling) in USD, required, > 0",
+            "example": "200"
+          },
+          {
+            "name": "current_upgrade_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of paid customers currently on the upgraded plan, in %, default 10",
+            "example": "10"
+          },
+          {
+            "name": "teardown_uplift_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "relative upgrade-rate lift the teardown claims, in %, default 35",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-referral-program-fit": {
+      "get": {
+        "summary": "Referral Program Fit",
+        "description": "x402-referral-program-fit prices referral rewards before funding: invites from the base, referred customers after conversion, revenue net of rewards, admin and churn gap, referral CAC vs paid-ads CAC, blended CAC. Verdict fund_referrals / cheaper_ads / drop_program. Pure math. $0.002 on Base. Params: customers=, reward_cost_usd=, referred_arpu_usd= required; referral_rate_pct=, referred_conversion_pct=, referred_churn_delta_pct=, program_admin_cost_usd=, ads_cac_usd= optional.",
+        "parameters": [
+          {
+            "name": "customers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "existing customer base that can refer, required, integer >= 1",
+            "example": "2000"
+          },
+          {
+            "name": "reward_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "reward paid per converted referred customer in USD, required, > 0",
+            "example": "25"
+          },
+          {
+            "name": "referred_arpu_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "revenue per referred customer per period in USD, required, >= 0",
+            "example": "45"
+          },
+          {
+            "name": "referral_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of customers who make a successful referral in %, default 5",
+            "example": "5"
+          },
+          {
+            "name": "referred_conversion_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "referral-invite-to-paying-customer conversion in %, default 25",
+            "example": "25"
+          },
+          {
+            "name": "referred_churn_delta_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "referred churn vs organic in % points; negative = referred retain better, default -10",
+            "example": "-10"
+          },
+          {
+            "name": "program_admin_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fixed cost to run the program (software, payout ops) in USD per period, default 0",
+            "example": "150"
+          },
+          {
+            "name": "ads_cac_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid-ads CAC for the same customer in USD, default 120",
+            "example": "120"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-referral-program-roi": {
+      "get": {
+        "summary": "Referral Program ROI",
+        "description": "x402-referral-program-roi sizes a referral program before you fund it: advocates from customers, rewards paid per referral vs margin. Returns referred_customers, referred_revenue, reward_cost, margin_cost, net_monthly, effective_cpa, launch_program / sweeten_reward / organic_fine. Pure math. $0.002 on Base. Params: customers_per_month= (required), avg_order_value_usd= (required), advocate_participation_pct=, referrals_per_advocate=, reward_giver_usd=, reward_invitee_usd=, product_margin_pct=.",
+        "parameters": [
+          {
+            "name": "customers_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "orders/customers per month, required, integer >= 1",
+            "example": "400"
+          },
+          {
+            "name": "avg_order_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average order value in USD, required, > 0",
+            "example": "85"
+          },
+          {
+            "name": "advocate_participation_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of customers who advocate, 0-100, default 10",
+            "example": "10"
+          },
+          {
+            "name": "referrals_per_advocate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "referred orders per advocate per month, >= 0, default 0.6",
+            "example": "0.6"
+          },
+          {
+            "name": "reward_giver_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "reward to the advocate per referred order in USD, >= 0, default 20",
+            "example": "20"
+          },
+          {
+            "name": "reward_invitee_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "reward to the referred customer in USD, >= 0, default 15",
+            "example": "15"
+          },
+          {
+            "name": "product_margin_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "product margin percent, 0-100, default 60",
+            "example": "60"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-reorder-point-cost": {
+      "get": {
+        "summary": "Reorder Point Cost",
+        "description": "x402-reorder-point-cost prices a SKU reorder buffer: safety-stock carrying cost vs expected stockout bill (frequency x lost margin x 1.5-day demand proxy). The inFlow/Zoho reorder-point check. Returns reorder point, safety units, carrying cost, stockout cost, verdict safety_too_thin / balanced / carrying_bloat. Pure math, $0.002 on Base. Params: sku_demand_units_month=, lead_time_days= required; safety_stock_days=, holding_cost_pct_monthly=, stockout_frequency_per_month=, lost_margin_per_unit=.",
+        "parameters": [
+          {
+            "name": "sku_demand_units_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "units of this SKU sold per month, required, number > 0",
+            "example": "600"
+          },
+          {
+            "name": "lead_time_days",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "supplier lead time in days, required, number >= 1",
+            "example": "21"
+          },
+          {
+            "name": "safety_stock_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "extra demand-days of buffer above lead-time demand, default 7",
+            "example": "7"
+          },
+          {
+            "name": "holding_cost_pct_monthly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly holding cost as percent of unit value, default 2.5",
+            "example": "2.5"
+          },
+          {
+            "name": "stockout_frequency_per_month",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected stockout events per month, default 0.5",
+            "example": "0.5"
+          },
+          {
+            "name": "lost_margin_per_unit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "margin lost per unit you fail to sell, USD, default 12",
+            "example": "12"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-review-incentive-fit": {
+      "get": {
+        "summary": "Review Incentive Fit",
+        "description": "x402-review-incentive-fit prices paying customers for reviews: per-review payout cost, extra reviews bought from the lift, conversion lift on monthly visitors, revenue gain and net monthly gain. Verdict pay_for_reviews / cheaper_nudges / skip_incentives. Pure math, no network. $0.002 on Base. Params: orders_per_month=, incentive_cost_usd=, monthly_visitors=, avg_order_value_usd=, review_rate_pct_pct_optional_use_pct=, review_lift_pct=, conversion_lift_per_review_pct=.",
+        "parameters": [
+          {
+            "name": "orders_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "completed orders per month, required, integer >= 1",
+            "example": "400"
+          },
+          {
+            "name": "review_rate_pct_pct_optional_use_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of orders that already leave a review, in %, optional, default 10 (use pct, 0..100)",
+            "example": "10"
+          },
+          {
+            "name": "incentive_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cash paid per extra review in USD, required, > 0",
+            "example": "5"
+          },
+          {
+            "name": "review_lift_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "relative lift in review rate from the incentive, in %, optional, default 30 (0..100)",
+            "example": "30"
+          },
+          {
+            "name": "conversion_lift_per_review_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "visitor-conversion lift per extra review, in percentage points, optional, default 0.02 (0..100)",
+            "example": "0.02"
+          },
+          {
+            "name": "monthly_visitors",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly site visitors the conversion lift applies to, required, integer >= 1",
+            "example": "8000"
+          },
+          {
+            "name": "avg_order_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average order value in USD, required, > 0",
+            "example": "60"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-review-response-roi": {
+      "get": {
+        "summary": "Review Response ROI",
+        "description": "x402-review-response-roi prices a review-response program before staffing it: response minutes at your wage vs the conversion lift answered reviews add to site traffic, full coverage vs negative-only. Verdict respond_all / negative_only / not_worth_it. Pure math, no network. $0.002 on Base. Params: reviews_per_month=, hourly_wage_usd=, monthly_visitors=, avg_order_value_usd= (all required), pct_negative=, unanswered_negative_pct=, avg_response_minutes=, conversion_lift_from_responses_pct=.",
+        "parameters": [
+          {
+            "name": "reviews_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "reviews arriving per month (all platforms), required, integer >= 1",
+            "example": "40"
+          },
+          {
+            "name": "pct_negative",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of reviews that are negative in %, default 20",
+            "example": "20"
+          },
+          {
+            "name": "unanswered_negative_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of negative reviews currently unanswered in %, default 50",
+            "example": ""
+          },
+          {
+            "name": "avg_response_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes of labor per written response, default 12",
+            "example": "15"
+          },
+          {
+            "name": "hourly_wage_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fully-loaded hourly cost of the person responding in USD, required, > 0",
+            "example": "24"
+          },
+          {
+            "name": "conversion_lift_from_responses_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "absolute lift in visitor-to-order conversion from answered reviews in percentage points, default 2",
+            "example": ""
+          },
+          {
+            "name": "monthly_visitors",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "site visitors per month the review widgets sit on, required, integer >= 1",
+            "example": "12000"
+          },
+          {
+            "name": "avg_order_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average order value in USD, required, > 0",
+            "example": "45"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-sales-call-no-show-cost": {
+      "get": {
+        "summary": "Sales Call No-Show Cost",
+        "description": "x402-sales-call-no-show-cost prices what demo-call no-shows cost per month: booked demos x no-show rate, minus self-reschedules, x ACV x close rate; then checks if a reminder/reschedule stack recovers more revenue than it charges. Verdict buy_stack / cheap_fixes_first / eat_the_loss. Pure math, no network. $0.002 on Base. Params: booked_demos_per_month=, close_rate_pct=, acv_usd= (required); no_show_rate_pct=, reminder_stack_cost_usd=, reminder_recovery_pct=, reschedule_rate_pct= optional.",
+        "parameters": [
+          {
+            "name": "booked_demos_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "demos booked per month, required, integer >= 1",
+            "example": "80"
+          },
+          {
+            "name": "close_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "demo-to-deal close rate in %, required, 0 < x <= 100",
+            "example": "25"
+          },
+          {
+            "name": "acv_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average contract value in USD, required, > 0",
+            "example": "4800"
+          },
+          {
+            "name": "no_show_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of booked demos that no-show in %, default 12",
+            "example": "15"
+          },
+          {
+            "name": "reminder_stack_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly cost of the reminder/reschedule stack in USD, default 99",
+            "example": "99"
+          },
+          {
+            "name": "reminder_recovery_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of residual no-shows the stack recovers in %, default 40",
+            "example": "50"
+          },
+          {
+            "name": "reschedule_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of no-shows who rebook on their own (no stack) in %, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-seo-content-decay-cost": {
+      "get": {
+        "summary": "SEO Content Decay Cost",
+        "description": "x402-seo-content-decay-cost prices revenue decaying ranked content loses monthly and whether refresh pays back: visits lost at the decline rate, revenue lost via ACV x conversion, recovered revenue at the recovery rate, payback months vs writer cost. Verdict refresh_now / monitor_decay / leave_it. $0.002 on Base. Params: ranked_keywords=, monthly_organic_visits=, traffic_decline_pct=, acv_usd= (required); conversion_rate_pct=, avg_position=, writer_cost_per_refresh_usd=, refresh_recovery_pct=.",
+        "parameters": [
+          {
+            "name": "ranked_keywords",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "keywords the site currently ranks for, required, integer >= 1",
+            "example": "420"
+          },
+          {
+            "name": "monthly_organic_visits",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current monthly organic visits, required, integer >= 1",
+            "example": "95000"
+          },
+          {
+            "name": "traffic_decline_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly decline in organic traffic in %, required, 0..100",
+            "example": "7"
+          },
+          {
+            "name": "acv_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average contract value per converted customer in USD, required, > 0",
+            "example": "3600"
+          },
+          {
+            "name": "conversion_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "visit-to-customer conversion rate in %, default 1.5",
+            "example": "1.2"
+          },
+          {
+            "name": "avg_position",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average SERP position of ranked keywords, default 8.5",
+            "example": "9.5"
+          },
+          {
+            "name": "writer_cost_per_refresh_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost to refresh one page in USD, default 150",
+            "example": "180"
+          },
+          {
+            "name": "refresh_recovery_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of lost traffic a refresh wins back in %, default 60",
+            "example": "60"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-shipping-sla-cost": {
+      "get": {
+        "summary": "Shipping SLA Cost",
+        "description": "x402-shipping-sla-cost prices late deliveries per month: SLA credits owed plus revenue lost to churned late-delivery customers. Use before a carrier contract renewal. Returns late_orders, credit_cost, churn_revenue_loss, total_monthly_cost, cost_pct_of_revenue, fix_carrier / renegotiate_sla / within_tolerance. Pure math, no network. $0.002 on Base. Params: orders_per_month=, avg_order_value_usd=, late_delivery_pct= (all required), sla_credit_pct=, churn_from_late_pct=, clv_usd=.",
+        "parameters": [
+          {
+            "name": "orders_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "orders shipped per month, required, integer >= 1",
+            "example": "3000"
+          },
+          {
+            "name": "avg_order_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average order value in USD, required, > 0",
+            "example": "85"
+          },
+          {
+            "name": "late_delivery_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of orders delivered late, required, 0-100",
+            "example": "1.2"
+          },
+          {
+            "name": "sla_credit_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "SLA credit as percent of late-order value, default 10",
+            "example": "10"
+          },
+          {
+            "name": "churn_from_late_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of late-delivery customers who churn, default 4",
+            "example": "4"
+          },
+          {
+            "name": "clv_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "customer lifetime value in USD, default 120",
+            "example": "120"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-subscription-pause-fit": {
+      "get": {
+        "summary": "Subscription Pause Fit",
+        "description": "x402-subscription-pause-fit prices a pause-instead-of-cancel flow before you build it: saved accounts from cancel traffic, returned revenue over 12 months, minus paused-seat hosting and one-time build, with payback months. Verdict ship_pause / offer_downgrade / refuse_pause. Pure math, no network. $0.002 on Base. Params: pause_requests_monthly= (required), arpu_usd= (required), would_have_cancelled_pct=, avg_pause_months=, hosting_cost_during_pause_usd=, return_rate_pct=, pause_button_build_usd.",
+        "parameters": [
+          {
+            "name": "pause_requests_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "customers hitting the cancel button per month, required, integer >= 1",
+            "example": "200"
+          },
+          {
+            "name": "arpu_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly average revenue per paying account in USD, required, > 0",
+            "example": "15"
+          },
+          {
+            "name": "would_have_cancelled_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of pause takers who would truly have cancelled without the option, in %, default 70",
+            "example": "70"
+          },
+          {
+            "name": "avg_pause_months",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average months an account stays paused, default 3",
+            "example": "2"
+          },
+          {
+            "name": "hosting_cost_during_pause_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly infra cost kept alive per paused account in USD, default 0.5",
+            "example": "0.40"
+          },
+          {
+            "name": "return_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of paused accounts that resume paying, in %, default 55",
+            "example": "55"
+          },
+          {
+            "name": "pause_button_build_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-time engineering cost of the pause flow in USD, default 2000",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-support-sla-fit": {
+      "get": {
+        "summary": "Support SLA Fit",
+        "description": "x402-support-sla-fit prices a priority-support SLA tier before it ships: staffing delta to hit the SLA target, premium revenue from priority takers, churn saved at enterprise accounts, net margin. Verdict sell_sla_tier / offer_free_fast_lane / dont_promise. Pure math, no network. $0.002 on Base. Params: tickets_monthly, avg_first_response_minutes, sla_target_minutes, staffing_cost_per_ticket_usd, sla_price_premium_usd, take_rate_pct (required); churn_penalty_pct_optional.",
+        "parameters": [
+          {
+            "name": "tickets_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "support tickets handled per month, required, integer >= 1",
+            "example": "5000"
+          },
+          {
+            "name": "avg_first_response_minutes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current average first response time in minutes, required, > 0",
+            "example": "6"
+          },
+          {
+            "name": "sla_target_minutes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "SLA first-response target in minutes, required, > 0",
+            "example": "4"
+          },
+          {
+            "name": "staffing_cost_per_ticket_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "support cost per ticket in USD, required, > 0",
+            "example": "3.2"
+          },
+          {
+            "name": "sla_price_premium_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-ticket premium paid for the priority tier in USD, required, >= 0",
+            "example": "4"
+          },
+          {
+            "name": "take_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of tickets from customers who pay the priority premium, in %, required, 0-100",
+            "example": "50"
+          },
+          {
+            "name": "churn_penalty_pct_optional",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of premium revenue lost to churn when the SLA is missed, in %, default 0",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-trial-length-fit": {
+      "get": {
+        "summary": "Trial Length Fit",
+        "description": "x402-trial-length-fit audits free-trial length like a CFO: baseline 14-day trial net vs a 7-day shorten (hosting halves, conversion drops when activation_day_median exceeds the trial) vs a documented diminishing-returns extension curve. Verdict shorten_trial / keep_length / extend_trial. Pure math, no network. $0.002 on Base. Params: trial_signups_monthly= (required), hosting_cost_per_trial_usd= (required), trial_to_paid_pct_at_14d=, activation_day_median=, price_usd=, extend_days=.",
+        "parameters": [
+          {
+            "name": "trial_signups_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly free-trial signups, required, integer >= 1",
+            "example": "1000"
+          },
+          {
+            "name": "hosting_cost_per_trial_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "hosting/compute cost per trial over the full 14 days in USD, required, >= 0",
+            "example": "0.4"
+          },
+          {
+            "name": "trial_to_paid_pct_at_14d",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "observed trial-to-paid conversion at the 14-day trial in %, default 8",
+            "example": "8"
+          },
+          {
+            "name": "activation_day_median",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "median day on which trials reach activation, default 5",
+            "example": "5"
+          },
+          {
+            "name": "price_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "subscription price per month in USD, default 29",
+            "example": "29"
+          },
+          {
+            "name": "extend_days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "candidate trial extension in days (1-30), default 7",
+            "example": "7"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-uptime-sla-credit": {
+      "get": {
+        "summary": "Uptime SLA Credit",
+        "description": "x402-uptime-sla-credit: prices a month of downtime: credits owed on the downtime fraction vs the SLA commitment plus a churn proxy for down-month churn. Use when budgeting reliability. Returns downtime_minutes, credit_owed_usd, churn_revenue_risk, total_exposure, sla_fine / pay_credits / sla_breach. Pure math, no network. $0.002 on Base",
+        "parameters": [
+          {
+            "name": "monthly_revenue_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly revenue at stake in USD, required, > 0",
+            "example": "50000"
+          },
+          {
+            "name": "actual_uptime_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "actual uptime achieved this month in pct, required, 0-100",
+            "example": "99.72"
+          },
+          {
+            "name": "sla_uptime_commitment_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "uptime you promised in pct, default 99.9",
+            "example": "99.9"
+          },
+          {
+            "name": "credit_multiplier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "credit multiplier on the downtime fraction, default 2",
+            "example": "2"
+          },
+          {
+            "name": "churn_from_downtime_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "pct of customers who churn after a down month, default 2",
+            "example": "2"
+          },
+          {
+            "name": "clv_share_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "customer lifetime as months of revenue (pct points), default 10",
+            "example": "10"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-usage-based-pricing-fit": {
+      "get": {
+        "summary": "Usage-Based Pricing Fit",
+        "description": "x402-usage-based-pricing-fit prices the flat-to-usage switch like a CFO: flat margin vs usage margin when the heavy tail (top % of users at Nx usage) eats flat pricing, parity usage rates capture the tail, minus metering cost and 10% bill-shock churn of light users. Verdict go_usage_based / hybrid_tiers / stay_flat. $0.002 on Base. Params: customers=, flat_price_usd=, avg_usage_units=, usage_cost_per_unit_usd= required; heavy_tail_pct=, heavy_tail_usage_multiple=, metering_cost_usd_monthly=.",
+        "parameters": [
+          {
+            "name": "customers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paying customers on the current flat plan, required, integer >= 1",
+            "example": "500"
+          },
+          {
+            "name": "flat_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current flat monthly price per customer in USD, required, > 0",
+            "example": "100"
+          },
+          {
+            "name": "avg_usage_units",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average monthly usage units per customer (API calls, GB, compute minutes), required, > 0",
+            "example": "1000"
+          },
+          {
+            "name": "usage_cost_per_unit_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your serving cost per usage unit in USD, required, > 0",
+            "example": "0.03"
+          },
+          {
+            "name": "heavy_tail_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of customers in the heavy tail (top users) in %, default 5",
+            "example": "5"
+          },
+          {
+            "name": "heavy_tail_usage_multiple",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "heavy-tail users' usage as a multiple of average usage, default 10",
+            "example": "10"
+          },
+          {
+            "name": "metering_cost_usd_monthly",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "total monthly metering/billing infrastructure cost in USD under usage pricing, default 0",
+            "example": "400"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-webinar-roi": {
+      "get": {
+        "summary": "Webinar ROI",
+        "description": "x402-webinar-roi scores a Zoom webinar funnel: registrants x attendance_rate_pct = attendees, x conversion_pct = customers, x avg_deal_usd = revenue vs cost_total_usd. Use before booking or budgeting the next webinar. Returns roi_pct, cost_per_lead, cost_per_customer, scale_webinar / tune_webinar / kill_webinar. Pure math, no network. $0.002 on Base. Params: registrants= (required), attendance_rate_pct=, conversion_pct=, avg_deal_usd= (required), cost_total_usd= (required).",
+        "parameters": [
+          {
+            "name": "registrants",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "webinar registrations, required, integer >= 1",
+            "example": "500"
+          },
+          {
+            "name": "attendance_rate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of registrants who attended, percent 0-100, default 40",
+            "example": "40"
+          },
+          {
+            "name": "conversion_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of attendees who became customers, percent 0-100, default 8",
+            "example": "8"
+          },
+          {
+            "name": "avg_deal_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average deal size per converted customer in USD, required, > 0",
+            "example": "250"
+          },
+          {
+            "name": "cost_total_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "total webinar cost (ads, tooling, speaker time priced in) in USD, required, > 0",
+            "example": "1200"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
           },
           "402": {
             "description": "x402 v2 payment challenge"

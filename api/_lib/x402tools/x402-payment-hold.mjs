@@ -76,7 +76,7 @@ export const paymentHoldTool = {
     ph: { description: "mode=check: the ph.v1 (or any) block JSON to grade" },
   },
   required: [],
-  exampleQuery: { mode: "make", endpoint: "https://seller.example/api/paid", hold_window_hours: 48, release_condition: "buyer confirms output matches spec within 48h", settlement_rail: "base_usdc" },
+  exampleQuery: { mode: "make", endpoint: "https://seller.example/api/paid", hold_window_hours: "48", release_condition: "buyer confirms output matches spec within 48h", settlement_rail: "base_usdc" },
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, ph: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },

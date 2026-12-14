@@ -20,7 +20,7 @@ export const urlNormalizeTool = {
   serviceName: "Sipiteno x402 URL Normalize",
   tags: ["seo", "data"],
   description:
-    "x402-url-normalize Normalize a list of URLs so duplicates collapse, offline. Crawlers, sitemaps and analytics exports carry the same page as example.com/page, https://Example.com/page/ and example.com/page?utm_source=x.",
+    "x402-url-normalize Normalize a list of URLs so duplicates collapse, offline. Crawlers, sitemaps and analytics exports carry the same page as example.com/page, https://Example.com/page/ and example.com/page?utm_source=x. $0.002/call.",
   params: {
     urls: { description: "URLs, newline or comma separated", example: "https://Example.com/Page/?utm_source=x, example.com/page" },
   },

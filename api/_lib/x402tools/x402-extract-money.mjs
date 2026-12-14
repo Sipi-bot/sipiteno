@@ -19,7 +19,7 @@ export const extractMoneyTool = {
   serviceName: "Sipiteno x402 Extract Money",
   tags: ["text", "dev"],
   description:
-    "Pull money amounts out of text, offline. Invoices and pages mention money as $1,250.50, EUR 100 or 50 USD. text= returns each amount normalized: numeric value, ISO currency code and the raw form, deduplicated with first-seen position. The summary groups totals per currency so one call answers how much. Covers USD, EUR, GBP, JPY, CNY, CHF, CAD, AUD, INR, UAH, PLN, SEK, NOK, DKK, BRL, MXN, ZAR, TRY, SGD, HKD. No conversion. Deterministic. Preview at /api/x402/x402-extract-money-preview.",
+    "Pull money amounts out of text, offline. Invoices and pages mention money as $1,250.50, EUR 100 or 50 USD. text= returns each amount normalized: numeric value, ISO currency code and the raw form, deduplicated with first-seen position. The summary groups totals per currency so one call answers how much. Covers USD, EUR, GBP, JPY, CNY, CHF, CAD, AUD, INR, UAH, PLN, SEK, NOK, DKK, BRL, MXN, ZAR, TRY, SGD, HKD. No conversion. Deterministic. Preview at /api/x402/x402-extract-money-prev $0.002/call.",
   params: {
     text: { description: "Text to scan", example: "invoice $1,250.50, deposit EUR 100, fee 50 USD" },
   },

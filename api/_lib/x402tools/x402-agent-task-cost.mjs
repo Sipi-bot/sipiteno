@@ -13,7 +13,7 @@ const r4 = (x) => Math.round(x * 10000) / 10000;
 
 export const agentTaskCostTool = {
   slug: "x402-agent-task-cost",
-  path: "/api/x402/agent-task-cost",
+  path: "/api/x402/x402-agent-task-cost",
   method: "GET",
   priceAtomic: 2000,
   priceLabel: "0.002",

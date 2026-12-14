@@ -117,7 +117,7 @@ export const paymentPolicyTool = {
     amount_usdc: { description: "mode=evaluate: the challenge amount in USDC" },
   },
   required: [],
-  exampleQuery: { mode: "policy", budget_usdc: 0.005, allowed_domains: "sipiteno.com" },
+  exampleQuery: { mode: "policy", budget_usdc: "0.005", allowed_domains: "sipiteno.com" },
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, policy: { type: "object" }, decision: { type: "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "self_check": { "type": "object" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },

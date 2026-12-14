@@ -15,7 +15,7 @@ const oa = JSON.parse(readFileSync(join(H, 'public/openapi.json'), 'utf8'));
 
 const resources = mani.resources.filter(r => {
   const slug = r.url.replace('https://sipiteno.com/api/x402/', '');
-  return slug.startsWith('x402-') && !slug.endsWith('-preview');
+  return !slug.endsWith('-preview') && slug.length > 0;
 });
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -23,7 +23,12 @@ const trunc = (s, cap) => s.length <= cap ? s : s.slice(0, cap - 1).replace(/\s+
 
 function plainName(desc) {
   const m = desc.match(/^([a-z0-9 ][^:]{3,60}):/);
-  return m ? m[1] : desc.split(/[.!?]/)[0].slice(0, 50);
+  if (m) return m[1];
+  let s = desc.split(/[.!?]/)[0];
+  s = s.replace(/^Use when you need to /i, '').replace(/^Use when /i, '');
+  s = s.charAt(0).toUpperCase() + s.slice(1);
+  if (s.length > 50) s = s.slice(0, 50).replace(/\s+\S*$/, '');
+  return s;
 }
 function bodyText(desc) {
   const m = desc.match(/^[^:]+:\s*(.+)$/s);
@@ -31,8 +36,9 @@ function bodyText(desc) {
 }
 function priceOf(desc) {
   const m = desc.match(/\$([0-9.]+)(?:\s*USDC)?(?:\s*(?:\/call|per call))?/);
-  return m ? m[1] : '0.002';
+  return m ? m[1] : '0';
 }
+const isFree = (price) => price === '0';
 function paramsOf(url) {
   const path = '/' + url.replace('https://sipiteno.com/', '');
   const op = oa.paths[path] && Object.values(oa.paths[path])[0];
@@ -53,9 +59,10 @@ for (const r of resources) {
   const nm = plainName(r.description);
   const body = bodyText(r.description).trim();
   const price = priceOf(r.description);
+  const free = isFree(price);
   const url = `https://sipiteno.com/x402-tools/${slug}`;
-  const title = trunc(`${nm} API - $${price} per call on Base`, 60);
-  const meta = trunc(`${nm}: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $${price} USDC per call.`, 155);
+  const title = trunc(`${nm} API - ${free ? 'free' : '$' + price + ' per call'} on Base`, 60);
+  const meta = trunc(`${nm}: ${free ? 'free agent API' : 'pay-per-call x402 API'} on Base. No API key, no account.${free ? '' : ' Free preview endpoint, charged:false, then pay $' + price + ' USDC per call.'}`, 155);
   const params = paramsOf(r.url);
   const rel = related(r.category, slug);
   const breadcrumb = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -106,18 +113,18 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <main>
 <p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; ${esc(nm)}</p>
 <h1>${esc(nm)}</h1>
-<p class="badge"><span class="price">$${price} per call</span></p>
-<p class="badge">USDC on Base</p>
+<p class="badge"><span class="price">${free ? 'Free' : '$' + price + ' per call'}</span></p>
+<p class="badge">${free ? 'No charge' : 'USDC on Base'}</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
 <p>${esc(body)}</p>
-<p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
+<p>${free ? 'Agents call this API free: no account, no API key, no monthly plan. Send a GET request, get the full JSON answer.' : 'Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.'}</p>
 <p><a class="cta" href="${esc(r.url)}-preview">Try the free preview</a><a class="cta ghost" href="${esc(r.url)}">Endpoint docs (402 challenge)</a></p>
 ${paramRows}
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 ${relLinks}
-<footer>Sipiteno runs 405 machine-payable APIs on Base, $0.002 per call via x402. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<footer>Sipiteno runs 456 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>

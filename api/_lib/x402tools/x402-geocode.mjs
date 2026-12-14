@@ -23,7 +23,8 @@ export const geocodeTool = {
   },
   required: [],
   exampleQuery: { q: "Kyiv" },
-  outputSchema: { type: "object", properties: { display_name: { type: "string" }, "found": { "type": "boolean" }, "mode": { "type": "string" }, "query": { "type": "string" }, "lat": { "type": "number" }, "lon": { "type": "number" }, "type": { "type": "string" }, "address": { "type": "object" }, "importance": { "type": "number" } }, required: ["display_name"] },
+  outputSchema: { type: "object", properties: {
+    "error": {"type":"string","nullable":true}, display_name: { type: "string" }, "found": { "type": "boolean" }, "mode": { "type": "string" }, "query": { "type": "string" }, "lat": { "type": "number" }, "lon": { "type": "number" }, "type": { "type": "string" }, "address": { "type": "object" }, "importance": { "type": "number" } }, required: ["display_name"] },
   outputExample: {
       "found": true,
       "mode": "forward",

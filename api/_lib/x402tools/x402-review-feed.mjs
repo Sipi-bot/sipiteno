@@ -71,7 +71,7 @@ export const reviewFeedTool = {
     feed: { description: "mode=check: the rf.v1 (or any) review-feed block JSON to grade" },
   },
   required: [],
-  exampleQuery: { mode: "make", source: "https://seller.example/reviews.json", coverage_days: 365, update_cadence_hours: 24, contact: "reviews@seller.example" },
+  exampleQuery: { mode: "make", source: "https://seller.example/reviews.json", coverage_days: "365", update_cadence_hours: "24", contact: "reviews@seller.example" },
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, feed: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
