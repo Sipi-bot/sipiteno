@@ -72,7 +72,7 @@ export const auditLogSpecTool = {
     spec: { description: "mode=check: the al.v1 (or any) audit-log schema JSON to grade" },
   },
   required: [],
-  exampleQuery: { mode: "make", retention_days: 365, storage_hint: "append-only JSONL, immutable", log_url: "https://seller.example/audit" },
+  exampleQuery: { mode: "make", retention_days: "365", storage_hint: "append-only JSONL, immutable", log_url: "https://seller.example/audit" },
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, spec: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },

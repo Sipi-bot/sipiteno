@@ -62,38 +62,42 @@ export const sessionGrowthTool = {
     return { ok: true, value: out };
   },
   async run(v) {
-    const pin = v.price_in_per_M / 1e6, pout = v.price_out_per_M / 1e6;
+    const turns = Math.floor(Number(v.turns));
+    const newTok = Number(v.new_tokens_per_turn);
+    const outTok = Number(v.output_tokens_per_turn);
+    const cap = v.compact_cap_tokens !== undefined && v.compact_cap_tokens !== "" ? Number(v.compact_cap_tokens) : 6000;
+    const pin = Number(v.price_in_per_M) / 1e6, pout = Number(v.price_out_per_M) / 1e6;
     let histTokens = 0, cappedTokens = 0, lastHist = 0;
-    for (let t = 1; t <= v.turns; t++) {
+    for (let t = 1; t <= turns; t++) {
       histTokens += lastHist;
-      cappedTokens += Math.min(lastHist, v.compact_cap_tokens);
-      lastHist += v.new_tokens_per_turn;
+      cappedTokens += Math.min(lastHist, cap);
+      lastHist += newTok;
     }
     const histUsd = histTokens * pin;
-    const outUsd = v.turns * v.output_tokens_per_turn * pout;
+    const outUsd = turns * outTok * pout;
     const total = histUsd + outUsd;
     const cappedTotal = cappedTokens * pin + outUsd;
     const share = total > 0 ? Math.round((histUsd / total) * 1000) / 10 : 0;
     const savings = r2(total - cappedTotal);
     let headline, action;
     if (share > 80) {
-      headline = `compact the session: ${v.turns} turns cost $${r4(total)}, and $${r4(histUsd)} of that (${share}%) is re-reading history that the model has already seen, growing with the square of session length`;
-      action = `cap history at ${v.compact_cap_tokens} tokens with a running summary and pay $${r2(cappedTotal)} for the same session, saving $${savings} (${Math.round((savings / Math.max(total, 1e-9)) * 1000) / 10}%)`;
+      headline = `compact the session: ${turns} turns cost $${r4(total)}, and $${r4(histUsd)} of that (${share}%) is re-reading history that the model has already seen, growing with the square of session length`;
+      action = `cap history at ${cap} tokens with a running summary and pay $${r2(cappedTotal)} for the same session, saving $${savings} (${Math.round((savings / Math.max(total, 1e-9)) * 1000) / 10}%)`;
     } else if (share >= 40) {
-      headline = `watch the session length: ${v.turns} turns cost $${r4(total)}, history re-read is ${share}% of the bill, past the tipping point where long sessions quietly multiply input costs`;
-      action = `split the work at around ${Math.max(1, Math.floor(v.compact_cap_tokens / Math.max(v.new_tokens_per_turn, 1)) + Math.floor((v.compact_cap_tokens / Math.max(v.new_tokens_per_turn, 1)) * 0.5))} turns per session or start compacting now to stay ahead`;
+      headline = `watch the session length: ${turns} turns cost $${r4(total)}, history re-read is ${share}% of the bill, past the tipping point where long sessions quietly multiply input costs`;
+      action = `split the work at around ${Math.max(1, Math.floor(cap / Math.max(newTok, 1)) + Math.floor((cap / Math.max(newTok, 1)) * 0.5))} turns per session or start compacting now to stay ahead`;
     } else {
-      headline = `session is lean: ${v.turns} turns cost $${r4(total)} and history re-read is only ${share}% of it, output is doing the spending`;
+      headline = `session is lean: ${turns} turns cost $${r4(total)} and history re-read is only ${share}% of it, output is doing the spending`;
       action = `no change needed; re-check if the session or new_tokens_per_turn doubles`;
     }
     return { ok: true, result: {
       total_session_usd: r4(total),
-      avg_cost_per_turn_usd: r4(total / v.turns),
+      avg_cost_per_turn_usd: r4(total / turns),
       history_cost_usd: r4(histUsd),
       history_share_pct: share,
       compacted_total_usd: r4(cappedTotal),
       savings_compact_usd: savings,
-      money_note: `${v.turns} turns re-read ${Math.round(histTokens / 1000)}k history tokens (${share}% of bill); capping at ${v.compact_cap_tokens} saves $${savings}`,
+      money_note: `${turns} turns re-read ${Math.round(histTokens / 1000)}k history tokens (${share}% of bill); capping at ${cap} saves $${savings}`,
       headline,
       action,
     } };

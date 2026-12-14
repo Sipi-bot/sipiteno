@@ -176,9 +176,9 @@ export const csvPreflightTool = {
   tags: ["csv", "data-quality", "preflight", "agent-safety", "ingestion", "no-llm"],
   description:
     "Structural preflight for a CSV an agent is about to ingest: delimiter and header detection, ragged rows, duplicate rows, empty rows, missing rates per column, column types, mixed-type and constant columns, untrimmed cells, BOM and encoding red flags. Deterministic parsing, no AI model, nothing stored. Returns a 0-100 quality score, pass/warn/fail verdict, issues list and column profiles. POST JSON {csv} (max 100,000 chars). $0.005 USDC on Base; charged only if the CSV parses to at least one row.",
-  params: { csv: { description: "Raw CSV text to preflight, up to 100,000 characters" } },
+  params: { csv: { description: "Raw CSV text to preflight, up to 100,000 characters" }, now: { description: "optional ISO timestamp recorded as checked_at (deterministic examples/tests); defaults to now" } },
   required: ["csv"],
-  exampleQuery: { csv: "name,amount\nAlice,10\nBob,\nAlice,12\n,not-a-number\n" },
+  exampleQuery: { csv: "name,amount\nAlice,10\nBob,\nAlice,12\n,not-a-number\n", now: "2026-12-14T12:00:00.000Z" },
   outputExample: {
       "delimiter": ",",
       "header_detected": true,
@@ -208,7 +208,7 @@ export const csvPreflightTool = {
       ],
       "method": "deterministic parsing (no model, nothing stored)",
       "note": "Structural preflight only: it validates shape and hygiene, not business semantics. Charge rule: charged only because the CSV parsed to at least one row.",
-      "checked_at": "2026-12-14T12:48:36.223Z"
+      "checked_at": "2026-12-14T12:00:00.000Z"
     },
   outputSchema: {
     type: "object",
@@ -228,12 +228,18 @@ export const csvPreflightTool = {
     const t = q.csv;
     if (typeof t !== "string" || !t.trim()) return { ok: false, error: "missing_csv", hint: 'POST JSON {"csv":"a,b\\n1,2"}' };
     if (t.length > MAX) return { ok: false, error: "csv_too_long", hint: "max " + MAX + " characters" };
-    return { ok: true, value: { csv: t } };
+    let now;
+    if (q.now !== undefined && String(q.now).trim() !== "") {
+      const parsed = Date.parse(q.now);
+      if (Number.isNaN(parsed)) return { ok: false, error: "invalid_now", hint: "now=ISO timestamp, e.g. 2026-12-14T12:00:00.000Z" };
+      now = new Date(parsed).toISOString();
+    }
+    return { ok: true, value: { csv: t, now } };
   },
-  async run({ csv }) {
+  async run({ csv, now }) {
     const r = csvPreflight(csv);
     if (!r.ok) return r;
-    return { ok: true, result: { ...r.result, checked_at: new Date().toISOString() } };
+    return { ok: true, result: { ...r.result, checked_at: now ? new Date(now).toISOString() : new Date().toISOString() } };
   },
 };
 

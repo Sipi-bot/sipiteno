@@ -214,7 +214,13 @@ export const sanctionsScreenTool = {
     const country = q.country ? String(q.country).trim().slice(0, 60) : null;
     return { ok: true, value: { name, type, country, birthYear, minScore } };
   },
-  async run({ name, type, country, birthYear, minScore }, { fetch: fetchImpl }) {
+  async run(v, { fetch: fetchImpl } = {}) {
+    if (!v || typeof v !== "object" || typeof v.minScore !== "number") {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
+    const { name, type, country, birthYear, minScore } = v;
     let L;
     try { L = await loadLists(fetchImpl); } catch (e) {
       return { ok: false, status: 502, error: "ofac_unreachable", note: "The OFAC list service did not answer, so no payment was taken. Retry later.", details: String(e.message || e).slice(0, 100) };

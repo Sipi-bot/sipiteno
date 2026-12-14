@@ -52,16 +52,20 @@ export const adBreakevenTool = {
     return { ok: true, value: { price, margin, c2l, l2c } };
   },
   async run(v) {
-    const maxCpa = r2(v.price * v.margin / 100);
-    const maxCpl = r2(maxCpa * v.l2c / 100);
-    const maxCpc = r2(maxCpl * v.c2l / 100);
+    const price = Number(v.price ?? v.price_usd);
+    const margin = Number(v.margin ?? v.margin_pct);
+    const c2l = Number(v.c2l ?? v.click_to_lead_pct);
+    const l2c = Number(v.l2c ?? v.lead_to_customer_pct);
+    const maxCpa = r2(price * margin / 100);
+    const maxCpl = r2(maxCpa * l2c / 100);
+    const maxCpc = r2(maxCpl * c2l / 100);
     const safeCpa = r2(maxCpa * 0.5);
     const safeCpc = r2(maxCpc * 0.5);
-    const roasFloor = r2(100 / v.margin);
+    const roasFloor = r2(100 / margin);
     let action;
-    if (v.margin >= 60) {
+    if (margin >= 60) {
       action = `fat margins buy traffic: break-even is $${maxCpa} per customer, so bid to $${safeCpa} ($${safeCpc} per click) and you still keep half the margin even on losing ad sets; the ROAS floor is ${roasFloor}x, anything above it is profit`;
-    } else if (v.margin >= 30) {
+    } else if (margin >= 30) {
       action = `workable but thin: you can pay $${maxCpa} per customer at break-even, so bid only to $${safeCpa} ($${safeCpc} per click); the ROAS floor of ${roasFloor}x means weak ad sets go negative fast, watch them daily`;
     } else {
       action = `margins this thin cannot fund ads: break-even is $${maxCpa} per customer and a safe bid is just $${safeCpa}, one bad week erases it; fix the price or the cost before buying traffic, and lean on referrals and organic in the meantime`;

@@ -56,20 +56,25 @@ export const trialConversionTool = {
     return { ok: true, value: { signups, conv, price, margin, cost } };
   },
   async run(v) {
-    const paid = Math.floor(v.signups * v.conv / 100);
-    const monthRev = r2(paid * v.price);
-    const monthMargin = r2(paid * v.price * v.margin / 100);
-    const trialCost = r2(v.signups * v.cost);
+    const signups = Number(v.signups ?? v.trial_signups);
+    const conv = Number(v.conv ?? v.trial_to_paid_pct);
+    const price = Number(v.price ?? v.price_usd_monthly);
+    const margin = Number(v.margin ?? v.margin_pct);
+    const cost = Number(v.cost ?? v.trial_cost_usd);
+    const paid = Math.floor(signups * conv / 100);
+    const monthRev = r2(paid * price);
+    const monthMargin = r2(paid * price * margin / 100);
+    const trialCost = r2(signups * cost);
     const net = r2(monthMargin - trialCost);
-    const perPoint = r2(v.signups * 0.01 * v.price * v.margin / 100);
-    const be = v.signups > 0 ? r2(trialCost / (v.signups * v.price * v.margin / 100) * 100) : 100;
+    const perPoint = r2(signups * 0.01 * price * margin / 100);
+    const be = signups > 0 ? r2(trialCost / (signups * price * margin / 100) * 100) : 100;
     let action;
     if (net <= 0) {
       action = `the trial bleeds: ${paid} conversions bring $${monthMargin} in margin against $${trialCost} to serve the trials, netting $${r2(net)}; break-even is ${be}% conversion, so either cut trial cost (self-serve onboarding, shorter trial) or gate the trial behind intent (card up front, qualification form)`;
-    } else if (v.conv < be * 2) {
-      action = `the trial survives but is fragile: it nets $${net} over the cost of trials, yet at ${v.conv}% you sit close to the ${be}% break-even; every conversion point from here is worth $${perPoint}, so spend your effort on the first-run experience, not more traffic`;
+    } else if (conv < be * 2) {
+      action = `the trial survives but is fragile: it nets $${net} over the cost of trials, yet at ${conv}% you sit close to the ${be}% break-even; every conversion point from here is worth $${perPoint}, so spend your effort on the first-run experience, not more traffic`;
     } else {
-      action = `the trial pays: ${paid} conversions from ${v.signups} trials, $${monthMargin} margin against $${trialCost} served, netting $${net}; each conversion point is worth $${perPoint}, and break-even sits at ${be}%, far below you, so scaling traffic is safe`;
+      action = `the trial pays: ${paid} conversions from ${signups} trials, $${monthMargin} margin against $${trialCost} served, netting $${net}; each conversion point is worth $${perPoint}, and break-even sits at ${be}%, far below you, so scaling traffic is safe`;
     }
     return { ok: true, result: {
       paid_customers: paid,
@@ -79,7 +84,7 @@ export const trialConversionTool = {
       net_usd: net,
       value_per_conversion_point_usd: perPoint,
       breakeven_conversion_pct: be,
-      money_note: `${paid} paid from ${v.signups} trials: $${monthMargin} margin vs $${trialCost} served, net $${net}; each conversion point worth $${perPoint}, break-even at ${be}%`,
+      money_note: `${paid} paid from ${signups} trials: $${monthMargin} margin vs $${trialCost} served, net $${net}; each conversion point worth $${perPoint}, break-even at ${be}%`,
       action,
     } };
   },

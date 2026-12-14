@@ -21,7 +21,7 @@ export const uuidGenTool = {
   required: [],
   exampleQuery: { count: "3" },
   outputSchema: { type: "object", properties: { uuids: { type: "array" }, "count": { "type": "number" } }, required: ["uuids"] },
-  outputExample: { count: 3, uuids: ["f47ac10b-58cc-4372-a567-0e02b2c3d479"] },
+  outputExample: { count: 3, uuids: ["1b671a64-40d5-491e-99b0-da01ff1f3341", "6ec0bd7f-11c0-43da-975e-2a8ad9ebae0b", "72667383-4b67-4561-881b-1c6e9b6d1f61"] },
   validate(q) {
     let count = 1;
     if (q?.count !== undefined && q?.count !== "") {

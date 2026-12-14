@@ -49,23 +49,26 @@ export const annualPlanPricerTool = {
     return { ok: true, value: { price, disc, churn } };
   },
   async run(v) {
-    const expectedMonths = Math.min(12, r2(100 / v.churn));
-    const monthlyRevenue = r2(v.price * expectedMonths);
-    const annualPrice = r2(v.price * 12 * (1 - v.disc / 100));
-    const maxSafe = Math.max(0, r2((1 - monthlyRevenue / (v.price * 12)) * 100));
+    const price = Number(v.price ?? v.price_usd_monthly);
+    const disc = Number(v.disc ?? v.discount_pct);
+    const churn = Number(v.churn ?? v.churn_pct_monthly);
+    const expectedMonths = Math.min(12, r2(100 / churn));
+    const monthlyRevenue = r2(price * expectedMonths);
+    const annualPrice = r2(price * 12 * (1 - disc / 100));
+    const maxSafe = Math.max(0, r2((1 - monthlyRevenue / (price * 12)) * 100));
     const delta = r2(annualPrice - monthlyRevenue);
-    const safe = v.disc <= maxSafe;
-    const floor = 100 / v.churn;
+    const safe = disc <= maxSafe;
+    const floor = 100 / churn;
     const capped = floor >= 12;
     let action;
     if (capped) {
       action = safe
         ? `low churn means most monthly payers already stay 12 months, so a discount only gives money away; cap the annual discount at ${maxSafe}% or lower, and sell the annual plan as a convenience, not a deal`
-        : `your ${v.disc}% discount burns cash: with churn this low the average monthly payer stays the full year, so the max safe discount is ${maxSafe}%; offer a smaller one (${Math.max(0, Math.min(10, Math.round(maxSafe)))}%) or skip the annual plan`;
+        : `your ${disc}% discount burns cash: with churn this low the average monthly payer stays the full year, so the max safe discount is ${maxSafe}%; offer a smaller one (${Math.max(0, Math.min(10, Math.round(maxSafe)))}%) or skip the annual plan`;
     } else if (safe) {
-      action = `annual pays: an average monthly payer only lasts ${expectedMonths} months before churning, so $${annualPrice} upfront beats $${monthlyRevenue} collected, by $${delta} per customer; push the annual plan hard at ${v.disc}% off, max safe is ${maxSafe}%`;
+      action = `annual pays: an average monthly payer only lasts ${expectedMonths} months before churning, so $${annualPrice} upfront beats $${monthlyRevenue} collected, by $${delta} per customer; push the annual plan hard at ${disc}% off, max safe is ${maxSafe}%`;
     } else {
-      action = `the discount eats the lock-in: even with churn at ${v.churn}%/month, your ${v.disc}% off gives up more than churn costs; the max safe discount is ${maxSafe}%`;
+      action = `the discount eats the lock-in: even with churn at ${churn}%/month, your ${disc}% off gives up more than churn costs; the max safe discount is ${maxSafe}%`;
     }
     return { ok: true, result: {
       expected_months_monthly: expectedMonths,
@@ -74,7 +77,7 @@ export const annualPlanPricerTool = {
       annual_minus_monthly_usd: delta,
       max_safe_discount_pct: maxSafe,
       avg_lifetime_months: r2(floor),
-      money_note: `$${annualPrice} annual vs $${monthlyRevenue} from an average monthly payer over 12 months (stays ${expectedMonths} months at ${v.churn}% churn); max safe discount ${maxSafe}%`,
+      money_note: `$${annualPrice} annual vs $${monthlyRevenue} from an average monthly payer over 12 months (stays ${expectedMonths} months at ${churn}% churn); max safe discount ${maxSafe}%`,
       action,
     } };
   },

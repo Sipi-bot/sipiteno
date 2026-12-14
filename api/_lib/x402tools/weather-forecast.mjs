@@ -96,7 +96,13 @@ export const weatherForecastTool = {
     const days = Math.min(Math.max(parseInt(q.days, 10) || 7, 1), DAYS_MAX);
     return { ok: true, value: { city, days } };
   },
-  async run({ city, days }, { fetch: fetchImpl }) {
+  async run(v, { fetch: fetchImpl } = {}) {
+    if (!v || typeof v !== "object" || typeof v.days !== "number") {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
+    const { city, days } = v;
     const gres = await fetchImpl(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`, { signal: AbortSignal.timeout(15000) });
     if (!gres.ok) throw new Error(`geocoding_${gres.status}`);
     const gd = await gres.json();

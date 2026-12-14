@@ -86,7 +86,7 @@ export const sellerPayerStatsTool = {
     declaration: { description: "mode=check: the sps.v1 (or any) declaration JSON to grade" },
   },
   required: [],
-  exampleQuery: { mode: "make", metrics_published: "repeat_buyer_share,median_order_value,total_payers", data_window_days: 90, contact: "stats@seller.example" },
+  exampleQuery: { mode: "make", metrics_published: "repeat_buyer_share,median_order_value,total_payers", data_window_days: "90", contact: "stats@seller.example" },
   outputSchema: {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, declaration: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },

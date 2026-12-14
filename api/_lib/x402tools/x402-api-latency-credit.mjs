@@ -56,6 +56,11 @@ export const apiLatencyCreditTool = {
     return { ok: true, value: { promised, actual, revenue } };
   },
   async run(v) {
+    if (!v || typeof v !== "object" || typeof v.promised !== "number") {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     const ratio = r6(v.actual / v.promised);
     if (ratio <= 1) {
       return { ok: true, result: {

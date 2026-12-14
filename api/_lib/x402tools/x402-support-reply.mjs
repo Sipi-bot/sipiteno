@@ -48,6 +48,11 @@ export const supportReplyTool = {
     return { ok: true, value: { issue, tone, customer, order, details } };
   },
   async run(v) {
+    if (!v || typeof v !== "object" || v.tone === undefined) {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     const name = v.customer || "there";
     const ref = v.order ? ` (ref ${v.order})` : "";
     const detailLine = v.details ? ` You mentioned: ${v.details}.` : "";

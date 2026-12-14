@@ -53,17 +53,22 @@ export const tokenEstimatorTool = {
     } };
   },
   async run(v) {
-    const in_tok = Math.ceil(v.chars / v.cpt);
-    const out_tok = Math.ceil(v.output_chars / v.cpt);
-    const cost = Math.round(((in_tok * v.input_cost_m + out_tok * v.input_cost_m * 3) / 1e6) * 100000) / 100000;
+    const chars = Number(v.chars);
+    const model = String(v.model || "gpt-4o").toLowerCase();
+    const cpt = v.cpt !== undefined && Number.isFinite(Number(v.cpt)) ? Number(v.cpt) : (CHARS_PER_TOKEN[model] ?? 4);
+    const input_cost_m = v.input_cost_m !== undefined && v.input_cost_m !== "" ? Math.max(0, Number(v.input_cost_m)) : 2.5;
+    const output_chars = v.output_chars !== undefined && v.output_chars !== "" ? Math.max(0, Number(v.output_chars)) : chars;
+    const in_tok = Math.ceil(chars / cpt);
+    const out_tok = Math.ceil(output_chars / cpt);
+    const cost = Math.round(((in_tok * input_cost_m + out_tok * input_cost_m * 3) / 1e6) * 100000) / 100000;
     return { ok: true, result: {
-      model: v.model,
-      chars_per_token: v.cpt,
+      model,
+      chars_per_token: cpt,
       est_input_tokens: in_tok,
       est_output_tokens: out_tok,
       est_cost_usd: cost,
       est_cost_per_1k_calls: Math.round(cost * 1000 * 100) / 100,
-      money_note: `about ${in_tok} in + ${out_tok} out tokens at ${v.cpt} chars/token, roughly $${cost} per call, $${Math.round(cost * 1000)} per 1000 calls`,
+      money_note: `about ${in_tok} in + ${out_tok} out tokens at ${cpt} chars/token, roughly $${cost} per call, $${Math.round(cost * 1000)} per 1000 calls`,
       action: "cut the prompt below the cap or batch calls: every 4000 tokens of dead context is a full cent burned at $2.5/M",
     } };
   },

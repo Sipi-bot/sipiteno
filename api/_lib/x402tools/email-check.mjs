@@ -83,7 +83,13 @@ export const emailCheckTool = {
     if (!p) return { ok: false, error: "invalid_email_syntax", hint: "email=name@domain.tld" };
     return { ok: true, value: p };
   },
-  async run({ local, domain, address }, { fetch: fetchImpl }) {
+  async run(v, { fetch: fetchImpl } = {}) {
+    if (!v || typeof v !== "object" || !v.domain || !v.local) {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
+    const { local, domain, address } = v;
     let mx, a, spf, dmarc;
     try {
       mx = await doh(fetchImpl, domain, "MX");

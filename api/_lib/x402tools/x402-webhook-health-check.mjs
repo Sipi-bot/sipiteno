@@ -53,20 +53,24 @@ export const webhookHealthCheckTool = {
     } };
   },
   async run(v) {
-    const r = Math.pow(v.missed_pct / 100, v.retries + 1);
-    const lost_per_day = v.events * r;
+    const events = Number(v.events ?? v.events_per_day);
+    const value_per_event = v.value_per_event !== undefined && v.value_per_event !== "" ? Math.max(0, Number(v.value_per_event)) : 1;
+    const missed_pct = v.missed_pct !== undefined && v.missed_pct !== "" ? Number(v.missed_pct) : 1;
+    const retries = Math.min(10, Math.max(0, Math.round(v.retries !== undefined && v.retries !== "" ? Number(v.retries) : 3)));
+    const r = Math.pow(missed_pct / 100, retries + 1);
+    const lost_per_day = events * r;
     const lost_per_month = Math.round(lost_per_day * 30 * 1000000) / 1000000;
-    const risk_per_month = Math.round(lost_per_month * v.value_per_event * 100) / 100;
+    const risk_per_month = Math.round(lost_per_month * value_per_event * 100) / 100;
     const uncovered = risk_per_month > 0 && lost_per_month > 0;
     return { ok: true, result: {
-      events_per_day: v.events,
-      missed_pct: v.missed_pct,
-      retries: v.retries,
+      events_per_day: events,
+      missed_pct,
+      retries,
       final_missed_pct: Math.round(r * 1000000) / 1000000,
       lost_per_day: Math.round(lost_per_day * 1000000) / 1000000,
       lost_per_month,
       risk_per_month_usd: risk_per_month,
-      money_note: `${v.events}/day at ${v.missed_pct}% failure with ${v.retries} retries: ${lost_per_month} events lost per month, $${risk_per_month} at risk`,
+      money_note: `${events}/day at ${missed_pct}% failure with ${retries} retries: ${lost_per_month} events lost per month, $${risk_per_month} at risk`,
       action: uncovered
         ? `add a dead-man switch: poll the endpoint or check last-delivery every hour, each silent month costs $${risk_per_month}`
         : "retry budget covers this failure rate, but log every final miss: 100% silent loss is how incidents stay invisible",

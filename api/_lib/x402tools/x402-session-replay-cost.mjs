@@ -15,22 +15,29 @@ function costAt(sessions_per_month, recorded_pct, cost_per_1k_sessions_usd, rete
 }
 
 export function sessionReplayCost(v = {}) {
-  const cur = costAt(v.sessions_per_month, v.recorded_pct, v.cost_per_1k_sessions_usd, v.retention_months, v.storage_per_session_mb, v.storage_price_per_gb_usd);
-  const full = costAt(v.sessions_per_month, 100, v.cost_per_1k_sessions_usd, v.retention_months, v.storage_per_session_mb, v.storage_price_per_gb_usd);
+  const numOr = (x, d) => { const n = x === undefined || x === "" ? NaN : Number(x); return Number.isFinite(n) ? n : d; };
+  const sessions_per_month = numOr(v.sessions_per_month, 0);
+  const recorded_pct = numOr(v.recorded_pct, 0);
+  const cost_per_1k_sessions_usd = numOr(v.cost_per_1k_sessions_usd, 0);
+  const retention_months = numOr(v.retention_months, 0);
+  const storage_per_session_mb = numOr(v.storage_per_session_mb, 2);
+  const storage_price_per_gb_usd = numOr(v.storage_price_per_gb_usd, 0.023);
+  const cur = costAt(sessions_per_month, recorded_pct, cost_per_1k_sessions_usd, retention_months, storage_per_session_mb, storage_price_per_gb_usd);
+  const full = costAt(sessions_per_month, 100, cost_per_1k_sessions_usd, retention_months, storage_per_session_mb, storage_price_per_gb_usd);
   const sampled_saving_pct = full.total_monthly_usd > 0 ? round2(100 - (cur.total_monthly_usd / full.total_monthly_usd) * 100) : 0;
   let verdict;
-  if (v.recorded_pct >= 90 && cur.total_monthly_usd > 100) verdict = "sample_replays";
-  else if (v.retention_months > 6 && cur.storage_carry_usd > 50) verdict = "shorten_retention";
+  if (recorded_pct >= 90 && cur.total_monthly_usd > 100) verdict = "sample_replays";
+  else if (retention_months > 6 && cur.storage_carry_usd > 50) verdict = "shorten_retention";
   else verdict = "record_ok";
   const copy = {
     sample_replays: {
-      money_note: `session replay: recording ${v.recorded_pct}% of traffic is the expensive default - sample the replays that matter and the capture bill drops overnight`,
-      headline: `sample_replays: ${v.recorded_pct}% recorded costs ${cur.total_monthly_usd.toFixed(2)} USD/mo - full capture would be ${full.total_monthly_usd.toFixed(2)}`,
+      money_note: `session replay: recording ${recorded_pct}% of traffic is the expensive default - sample the replays that matter and the capture bill drops overnight`,
+      headline: `sample_replays: ${recorded_pct}% recorded costs ${cur.total_monthly_usd.toFixed(2)} USD/mo - full capture would be ${full.total_monthly_usd.toFixed(2)}`,
       action: "cap recording at 25-50% of sessions or trigger on rage-clicks and funnel steps; most sessions teach you nothing",
     },
     shorten_retention: {
-      money_note: `session replay: capture is fine but ${v.retention_months} months of storage carry is dead weight - ${cur.storage_carry_usd.toFixed(2)} USD/mo to keep footage nobody watches`,
-      headline: `shorten_retention: ${cur.storage_carry_usd.toFixed(2)} USD/mo just to keep replays ${v.retention_months} months - old footage is the bill`,
+      money_note: `session replay: capture is fine but ${retention_months} months of storage carry is dead weight - ${cur.storage_carry_usd.toFixed(2)} USD/mo to keep footage nobody watches`,
+      headline: `shorten_retention: ${cur.storage_carry_usd.toFixed(2)} USD/mo just to keep replays ${retention_months} months - old footage is the bill`,
       action: "drop retention to 90 days or less; nobody closes a deal rewatching a 6-month-old replay",
     },
     record_ok: {

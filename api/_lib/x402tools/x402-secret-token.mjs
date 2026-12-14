@@ -70,6 +70,11 @@ export const secretTokenTool = {
     return { ok: true, value: { format, len, count, prefix } };
   },
   async run(v) {
+    if (!v || typeof v !== "object" || typeof v.len !== "number") {
+      const c = this.validate(v && typeof v === "object" ? v : {});
+      if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
+      v = c.value;
+    }
     const body = Math.max(8, v.len - v.prefix.length);
     const tokens = [];
     for (let i = 0; i < v.count; i++) {
