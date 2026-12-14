@@ -9,7 +9,21 @@ const UA = { "User-Agent": "sipiteno-x402/2.2", Accept: "application/json" };
 
 const GWEI = (wei) => Math.round((Number(wei) / 1e9) * 1000) / 1000;
 
-async function chainGas(chain, urls, fetchImpl) {
+// Live native-coin spot from Coinbase (keyless, public); fallback keeps the tool usable.
+async function ethSpot(fetchImpl) {
+  try {
+    const res = await fetchImpl("https://api.coinbase.com/v2/prices/ETH-USD/spot", { headers: UA, signal: AbortSignal.timeout(8000) });
+    if (!res.ok) throw new Error(`http_${res.status}`);
+    const d = await res.json();
+    const p = Number(d?.data?.amount);
+    if (!Number.isFinite(p) || p <= 0) throw new Error("bad_spot");
+    return { eth_usd: Math.round(p * 100) / 100, source: "Coinbase spot, live" };
+  } catch {
+    return { eth_usd: null, source: "fallback fixed spot" };
+  }
+}
+
+async function chainGas(chain, urls, fetchImpl, ethUsd) {
   let lastErr = "no_rpc";
   for (const rpc of urls) {
     try {
@@ -19,7 +33,8 @@ async function chainGas(chain, urls, fetchImpl) {
       const wei = d?.result;
       if (!wei) { lastErr = d?.error?.message?.slice(0, 60) || "bad_result"; continue; }
       const gwei = Number(wei) / 1e9;
-      const usd = chain === "ethereum" ? 3200 : 0.42; // rough native-coin spot; noted as estimate
+      // Live ETH-USD spot for both chains (Base gas is paid in ETH). Fallback keeps estimates honest.
+      const usd = ethUsd ?? (chain === "ethereum" ? 3200 : 0.42);
       return {
         chain,
         gas_price_gwei: Math.round(gwei * 1000) / 1000,
@@ -73,18 +88,25 @@ export const gasFeesTool = {
     return { ok: true, value: {} };
   },
   async run(_q, { fetch: fetchImpl }) {
-    const settled = await Promise.allSettled([chainGas("ethereum", RPCS.ethereum, fetchImpl), chainGas("base", RPCS.base, fetchImpl)]);
+    const spot = await ethSpot(fetchImpl);
+    const settled = await Promise.allSettled([chainGas("ethereum", RPCS.ethereum, fetchImpl, spot.eth_usd), chainGas("base", RPCS.base, fetchImpl, spot.eth_usd)]);
     const chains = [];
     for (const s of settled) if (s.status === "fulfilled") chains.push(s.value);
     if (chains.length === 0) {
       return { ok: false, status: 502, error: "no_chain_resolved", note: "no payment was taken" };
     }
+    const spotLine = spot.eth_usd
+      ? `native-coin cost uses live ETH-USD spot $${spot.eth_usd} (Coinbase) fetched at this call`
+      : "live spot unavailable; native-coin cost uses a fixed fallback spot";
     return {
       ok: true,
       result: {
         chains,
-        source: "Public Ethereum and Base JSON-RPC nodes",
-        note: "simple_transfer_native_cost_usd is an estimate using a fixed native-coin spot (ETH 3200, ETH on Base 0.42); gas units are the standard 21k transfer. Charged only when at least one chain resolved.",
+        eth_usd_spot: spot.eth_usd,
+        spot_source: spot.source,
+        fetched_at: new Date().toISOString(),
+        source: "Public Ethereum and Base JSON-RPC nodes + Coinbase ETH-USD spot",
+        note: `simple_transfer_native_cost_usd is an estimate; ${spotLine}. Gas units are the standard 21k transfer. Charged only when at least one chain resolved.`,
       },
     };
   },
