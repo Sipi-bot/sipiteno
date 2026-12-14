@@ -1,15 +1,9 @@
 {
   "updated": "2026-12-14 12:16 Athens - wave-8: dash 0 (429 5/h limit), jaypay 3, payapi 0 new (1 updated, 2 already live), 402index 3, pbb 190/455",
-  "note": "wave 16: jaypay DONE ids 1800-1804; dash 429 this window - keep priority, next sweep pass covers",
+  "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
-  "priority": [
-    "x402-agent-ci-minutes-cost",
-    "x402-agent-scheduling-cost",
-    "x402-agent-copyqa-cost",
-    "x402-agent-egress-cost",
-    "x402-agent-secrets-cost"
-  ],
+  "priority": [],
   "jaypay_submitted": [
     "x402-thinking-token-tax (1115)",
     "x402-wait-strategy-cost (1116)",
@@ -121,5 +115,17 @@
     "x402-fba-storage-fee",
     "x402-annual-discount-fit",
     "x402-freemium-margin"
+  ],
+  "dash_pending": [
+    "x402-agent-ci-minutes-cost",
+    "x402-agent-scheduling-cost",
+    "x402-agent-copyqa-cost",
+    "x402-agent-egress-cost",
+    "x402-agent-secrets-cost",
+    "x402-agent-form-builder-cost",
+    "x402-agent-kb-cost",
+    "x402-agent-helpdesk-cost",
+    "x402-agent-backup-cost",
+    "x402-agent-status-page-cost"
   ]
 }
