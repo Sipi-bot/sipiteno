@@ -183,16 +183,28 @@ export const xrplAddressVerifyTool = {
     required: ["verdict", "checksum_ok", "is_classic_mainnet", "flags", "money_note", "headline", "action"],
   },
   outputExample: {
-    verdict: "valid",
-    address_prefix: "r",
-    checksum_ok: true,
-    is_classic_mainnet: true,
-    flags: ["classic_mainnet"],
-    account_id_hex: "88a5a57c829f40f25ea83385bbde6c3d8b4ca082",
-    money_note: "address verify: an agent cannot see a typo - the checksum IS the typo detector, and here it passes, so the destination is a well-formed classic mainnet account",
-    headline: "valid: rDTXLQ7ZKZVKz33zJbHjgVShjsBnqMBhmN decodes clean offline - version byte, account id and 4-byte double-SHA256 checksum all check out",
-    action: "safe to set rDTXLQ7ZKZVKz33zJbHjgVShjsBnqMBhmN as Destination for coffee-vendor; log this verdict next to the payment so the check is on the record",
-  },
+      "verdict": "valid",
+      "address_prefix": "r",
+      "checksum_ok": true,
+      "is_classic_mainnet": true,
+      "flags": [
+        "classic_mainnet"
+      ],
+      "account_id_hex": "88a5a57c829f40f25ea83385bbde6c3d8b4ca082",
+      "label": "coffee-vendor",
+      "money_note": "address verify: an agent cannot see a typo - the checksum IS the typo detector, and here it passes, so the destination is a well-formed classic mainnet account",
+      "headline": "valid: rDTXLQ7ZKZVKz33zJbHjgVShjsBnqMBhmN decodes clean offline - version byte, account id and 4-byte double-SHA256 checksum all check out",
+      "action": "safe to set rDTXLQ7ZKZVKz33zJbHjgVShjsBnqMBhmN as Destination for coffee-vendor; log this verdict next to the payment so the check is on the record",
+      "proof_lines": [
+        "- address: rDTXLQ7ZKZVKz33zJbHjgVShjsBnqMBhmN",
+        "- label: coffee-vendor",
+        "- address prefix: r",
+        "- checksum: match (4-byte double-SHA256)",
+        "- classic mainnet version byte 0x00: yes",
+        "- account id: 88a5a57c829f40f25ea83385bbde6c3d8b4ca082",
+        "- flags: classic_mainnet"
+      ]
+    },
   validate(q) {
     if (q?.address === undefined || String(q.address).trim() === "") return { ok: false, error: "ADDRESS_REQUIRED" };
     const address = String(q.address).trim();

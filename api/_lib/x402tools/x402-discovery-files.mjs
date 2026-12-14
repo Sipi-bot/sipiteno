@@ -138,7 +138,87 @@ export const discoveryFilesTool = {
     contact_email: "api@mantosupply.com",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, files: { type: "array" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "files"] },
-  outputExample: { verdict: "discovery_ready", files: [{ path: "agent.json", serve_at: "/agent.json" }, { path: ".well-known/agent-card.json", serve_at: "/.well-known/agent-card.json" }] },
+  outputExample: {
+      "verdict": "discovery_ready",
+      "files": [
+        {
+          "path": "agent.json",
+          "serve_at": "/agent.json",
+          "content": {
+            "name": "Manto Supply",
+            "url": "https://mantosupply.com",
+            "description": "Fulfilment API for AI storefront agents: order status, proof-of-shipment and dispute evidence. Paid per call via x402.",
+            "capabilities": [
+              "x402-paid-api",
+              "free-previews",
+              "per-call-usdc"
+            ],
+            "catalog": {
+              "machine": "https://mantosupply.com/.well-known/x402",
+              "openapi": "https://mantosupply.com/openapi.json"
+            },
+            "contact_email": "api@mantosupply.com"
+          }
+        },
+        {
+          "path": "ai-plugin.json",
+          "serve_at": "/ai-plugin.json",
+          "content": {
+            "schema_version": "v1",
+            "name_for_model": "manto_supply",
+            "name_for_human": "Manto Supply",
+            "description_for_model": "Fulfilment API for AI storefront agents: order status, proof-of-shipment and dispute evidence. Paid per call via x402.",
+            "description_for_human": "Fulfilment API for AI storefront agents: order status, proof-of-shipment and dispute evidence. Paid per call via x402.",
+            "auth": {
+              "type": "none"
+            },
+            "api": {
+              "type": "openapi",
+              "url": "https://mantosupply.com/openapi.json",
+              "has_user_authentication": false
+            },
+            "contact_email": "api@mantosupply.com"
+          }
+        },
+        {
+          "path": ".well-known/agent-card.json",
+          "serve_at": "/.well-known/agent-card.json",
+          "content": {
+            "protocolVersion": "0.3.0",
+            "name": "Manto Supply",
+            "description": "Fulfilment API for AI storefront agents: order status, proof-of-shipment and dispute evidence. Paid per call via x402.",
+            "url": "https://mantosupply.com",
+            "preferredTransport": "JSONRPC",
+            "version": "1.0.0",
+            "capabilities": {
+              "streaming": false,
+              "pushNotifications": false
+            },
+            "defaultInputModes": [
+              "application/json"
+            ],
+            "defaultOutputModes": [
+              "application/json"
+            ],
+            "skills": [
+              {
+                "id": "x402_paid_api",
+                "name": "Manto Supply paid API",
+                "description": "Fulfilment API for AI storefront agents: order status, proof-of-shipment and dispute evidence. Paid per call via x402. Machine registry: https://mantosupply.com/.well-known/x402. OpenAPI spec: https://mantosupply.com/openapi.json.",
+                "tags": [
+                  "x402",
+                  "paid-api",
+                  "agent-tools"
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "money_note": "discovery files: catalog registry, openapi and contact all wired - agents can find, read and price your paid API without asking anyone",
+      "headline": "discovery_ready: serve all three files as-is - catalogs, indexers and agent browsers have everything to list you",
+      "action": "save agent.json to your web root, ai-plugin.json next to it, and the agent-card JSON to /.well-known/agent-card.json; re-generate when you add a catalog surface"
+    },
   validate(q) {
     if (!q?.site_url || !URLRE.test(String(q.site_url).trim().replace(/\/+$/, ""))) return { ok: false, error: "site_url_invalid (https URL)" };
     if (!q?.name || !String(q.name).trim()) return { ok: false, error: "name_required" };

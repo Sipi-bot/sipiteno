@@ -26,7 +26,22 @@ export const queueDepthTool = {
   required: ["arrival_rate", "service_rate"],
   exampleQuery: { arrival_rate: "5", service_rate: "2", in_flight: "120", workers: "2" },
   outputSchema: { type: "object", properties: { utilization: { type: "number" }, verdict: { type: "string" }, "arrival_rate_per_s": { "type": "number" }, "service_rate_per_s": { "type": "number" }, "workers": { "type": "number" }, "capacity_per_s": { "type": "number" }, "utilization_pct": { "type": "number" }, "expected_gap_s": { "type": "number" }, "backlog_growth_per_s": { "type": "number" }, "in_flight": { "type": "number" }, "drain_seconds": { "type": "number" }, "drain_human": { "type": "string" }, "workers_needed": { "type": "number" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
-  outputExample: {"verdict":"overloaded"},
+  outputExample: {
+      "arrival_rate_per_s": 5,
+      "service_rate_per_s": 2,
+      "workers": 2,
+      "capacity_per_s": 4,
+      "utilization_pct": 125,
+      "verdict": "overloaded",
+      "expected_gap_s": 0.2,
+      "backlog_growth_per_s": 1,
+      "in_flight": 120,
+      "drain_seconds": 30,
+      "drain_human": "30s",
+      "workers_needed": 3,
+      "action": "queue grows by 1.0 items/s forever; add 1 worker(s) to reach 3, or slow arrivals",
+      "money_note": "an ever-growing queue means paid work sitting unpaid-done; each extra item is a customer waiting, not a cost saved"
+    },
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

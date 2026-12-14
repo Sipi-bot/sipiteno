@@ -28,7 +28,16 @@ export const tokenEstimatorTool = {
   required: ["chars"],
   exampleQuery: { chars: "12000", model: "gpt-4o", input_cost_m: "2.5" },
   outputSchema: { type: "object", properties: { est_input_tokens: { type: "number" }, "model": { "type": "string" }, "chars_per_token": { "type": "number" }, "est_output_tokens": { "type": "number" }, "est_cost_usd": { "type": "number" }, "est_cost_per_1k_calls": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { est_input_tokens: 3000 },
+  outputExample: {
+      "model": "gpt-4o",
+      "chars_per_token": 4,
+      "est_input_tokens": 3000,
+      "est_output_tokens": 3000,
+      "est_cost_usd": 0.03,
+      "est_cost_per_1k_calls": 30,
+      "money_note": "about 3000 in + 3000 out tokens at 4 chars/token, roughly $0.03 per call, $30 per 1000 calls",
+      "action": "cut the prompt below the cap or batch calls: every 4000 tokens of dead context is a full cent burned at $2.5/M"
+    },
   validate(q) {
     if (q?.chars === undefined) return { ok: false, error: "chars_required" };
     const chars = Number(q.chars);

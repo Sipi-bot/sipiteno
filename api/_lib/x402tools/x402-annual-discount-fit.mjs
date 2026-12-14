@@ -122,17 +122,17 @@ export const annualDiscountFitTool = {
     required: ["annual_revenue_per_sub", "expected_uplift_subs", "churn_saved_value", "mrr_cannibalized", "net_annual", "breakeven_discount_pct", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    annual_revenue_per_sub: 470.4,
-    expected_uplift_subs: 61.2315,
-    churn_saved_value: 28803.3,
-    mrr_cannibalized: 1960,
-    net_annual: 5130.08,
-    breakeven_discount_pct: 23.44,
-    verdict: "discount_works",
-    money_note: "annual discount fit: the churn the 12-month lock prevents is worth more than the MRR the discount gives up - the offer sits under the breakeven discount, so the plan adds cash instead of burning it",
-    headline: "discount_works: 20% annual discount on 200 taker subs nets 5130.08 USD this year (churn saved 28803.30 USD, MRR cannibalized 1960.00 USD/mo, breakeven 23.44%)",
-    action: "ship the annual plan at the offered discount; re-run if churn or the target take rate shifts enough to close the breakeven gap",
-  },
+      "annual_revenue_per_sub": 470.4,
+      "expected_uplift_subs": 61.2315,
+      "churn_saved_value": 28803.3,
+      "mrr_cannibalized": 1960,
+      "net_annual": 5130.08,
+      "breakeven_discount_pct": 23.44,
+      "verdict": "discount_works",
+      "money_note": "annual discount fit: the churn the 12-month lock prevents is worth more than the MRR the discount gives up - the offer sits under the breakeven discount, so the plan adds cash instead of burning it",
+      "headline": "discount_works: 20% annual discount on 200 taker subs nets 5130.08 USD this year (churn saved 28803.30 USD, MRR cannibalized 1960.00 USD/mo, breakeven 23.44%)",
+      "action": "ship the annual plan at the offered discount; re-run if churn or the target take rate shifts enough to close the breakeven gap"
+    },
   validate(q) {
     if (q?.monthly_price_usd === undefined || String(q.monthly_price_usd).trim() === "") return { ok: false, error: "MONTHLY_PRICE_USD_REQUIRED" };
     const monthly = Number(q.monthly_price_usd);

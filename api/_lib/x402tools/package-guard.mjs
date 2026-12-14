@@ -201,16 +201,54 @@ export const packageGuardTool = {
     required: ["ecosystem", "name", "verdict", "reasons", "summary"],
   },
   outputExample: {
-    ecosystem: "npm",
-    name: "unused-imports",
-    checked_at: "2026-12-04T08:00:00.000Z",
-    verdict: "block",
-    reasons: ["malware_advisory", "under_100_downloads_last_week", "name_close_to_popular_package:..."],
-    summary: "Do not install \"unused-imports\": an OSV malware advisory exists.",
-    facts: { exists: true, latest_version: "0.0.1-security", security_holding: true },
-    advisories: { checked: true, total_advisories: 1, malware_advisories: [{ id: "MAL-2025-48781", summary: "Malicious code in unused-imports (npm)" }] },
-    lookalike: { is_popular: false },
-  },
+      "ecosystem": "npm",
+      "name": "unused-imports",
+      "checked_at": "2026-12-14T12:48:50.902Z",
+      "verdict": "block",
+      "reasons": [
+        "npm_security_holding_package",
+        "malware_advisory"
+      ],
+      "summary": "Do not install \"unused-imports\": an OSV malware advisory exists.",
+      "age_days": 413,
+      "facts": {
+        "exists": true,
+        "latest_version": "0.0.1-security",
+        "description": "security holding package",
+        "license": null,
+        "repository": "npm/security-holder",
+        "deprecated": false,
+        "security_holding": true,
+        "install_scripts": [],
+        "maintainers": 0,
+        "first_published": "2025-10-27T06:10:25Z",
+        "latest_published": "2025-10-27T06:10:25Z",
+        "version_count": 1,
+        "weekly_downloads": 407
+      },
+      "advisories": {
+        "checked": true,
+        "total_advisories": 1,
+        "malware_advisories": [
+          {
+            "id": "MAL-2025-48781",
+            "summary": "Malicious code in unused-imports (npm)"
+          }
+        ],
+        "advisories_listing_latest_version": [],
+        "more_than_page": false
+      },
+      "lookalike": {
+        "is_popular": false
+      },
+      "sources": [
+        "registry",
+        "downloads API",
+        "api.osv.dev",
+        "api.deps.dev"
+      ],
+      "note": "Signals, not a guarantee. A clean result does not prove a package is safe."
+    },
   validate(q) {
     const eco = String(q.ecosystem || "").toLowerCase().trim();
     const name = String(q.name || "").trim();

@@ -33,7 +33,11 @@ export const byteSizeTool = {
     properties: { readable: { type: "string" }, bytes: { type: "number" }, base: { type: "number" } },
     required: ["readable", "bytes"],
   },
-  outputExample: { readable: "1.5 MB", bytes: 1536000, base: 1000 },
+  outputExample: {
+      "readable": "1.5 MB",
+      "bytes": 1536000,
+      "base": 1000
+    },
   validate(q) {
     const base = parseInt(q?.base, 10) || 1000;
     if (![1000, 1024].includes(base)) return { ok: false, error: "invalid_base", hint: "1000 or 1024" };

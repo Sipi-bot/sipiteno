@@ -29,7 +29,11 @@ export const stripHtmlTool = {
   required: ["html"],
   exampleQuery: { html: "<h1>Title</h1><p>Hello &amp; welcome.</p><script>bad()</script>" },
   outputSchema: { type: "object", properties: { text: { type: "string" }, tags_removed: { type: "number" }, words: { type: "number" } }, required: ["text", "tags_removed", "words"] },
-  outputExample: { text: "Title\nHello & welcome.", tags_removed: 3, words: 5 },
+  outputExample: {
+      "text": "Title\n\nHello & welcome.",
+      "tags_removed": 5,
+      "words": 4
+    },
   validate(q) {
     const html = String(q?.html ?? "");
     if (!html.trim()) return { ok: false, error: "missing_html" };

@@ -32,7 +32,11 @@ export const htmlEscapeTool = {
     properties: { result: { type: "string" }, mode: { type: "string" }, "chars": { "type": "number" } },
     required: ["result", "mode"],
   },
-  outputExample: { result: "&lt;script&gt;x&lt;/script&gt;hello", mode: "escape" },
+  outputExample: {
+      "result": "%3Cscript%3Ex%3C%2Fscript%3Ehello",
+      "mode": "escape",
+      "chars": 33
+    },
   validate(q) {
     const text = String(q?.text || "").trim();
     const mode = String(q?.mode || "escape").toLowerCase();

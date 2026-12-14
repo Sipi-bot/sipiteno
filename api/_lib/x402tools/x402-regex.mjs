@@ -27,7 +27,21 @@ export const regexTool = {
   required: ["pattern", "text"],
   exampleQuery: { pattern: "\\d{3}-\\d{4}", text: "Call 555-1234 or 555-9876", replace: "[$&]" },
   outputSchema: { type: "object", properties: { matchCount: { type: "number" }, matches: { type: "array" }, replaced: { type: "string" }, flags: { type: "string" } }, required: ["matchCount", "matches", "flags"] },
-  outputExample: { matchCount: 2, matches: [{ match: "555-1234", index: 5 }, { match: "555-9876", index: 17 }], replaced: "Call [555-1234] or [555-9876]", flags: "g" },
+  outputExample: {
+      "matchCount": 2,
+      "matches": [
+        {
+          "match": "555-1234",
+          "index": 5
+        },
+        {
+          "match": "555-9876",
+          "index": 17
+        }
+      ],
+      "flags": "g",
+      "replaced": "Call [555-1234] or [555-9876]"
+    },
   validate(q) {
     const pattern = String(q?.pattern ?? "");
     const text = String(q?.text ?? "");

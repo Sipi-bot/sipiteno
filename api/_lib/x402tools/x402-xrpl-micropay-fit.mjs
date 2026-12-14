@@ -105,15 +105,15 @@ export const micropayFitTool = {
     required: ["verdict", "fee_per_tx_usd", "daily_fee_usd", "fee_share_pct", "overhead_hours", "money_note", "headline", "action"],
   },
   outputExample: {
-    verdict: "micropay_viable",
-    fee_per_tx_usd: 0.000025,
-    daily_fee_usd: 0.125,
-    fee_share_pct: 0.05,
-    overhead_hours: 0.69,
-    money_note: "micropay fit: XRPL fees take 0.05% of revenue at 5000 req/day and settlement adds 0.69 overhead-hours - the panel's ~$0.014 per 1000 XRPL tx (~0.00001 XRP each) is why per-request fees only die at extreme volumes",
-    headline: "micropay_viable: settle per request on XRPL - fees cost 0.125 USD/day (0.05% of revenue) and overhead stays at 0.69 h/day",
-    action: "settle per request on XRPL and monitor the fee share monthly; if volume grows ~10x, rerun this check before the share crosses 1%",
-  },
+      "verdict": "micropay_viable",
+      "fee_per_tx_usd": 0.000025,
+      "daily_fee_usd": 0.125,
+      "fee_share_pct": 0.05,
+      "overhead_hours": 0.69,
+      "money_note": "micropay fit: XRPL fees take 0.05% of revenue at 5000 req/day and settlement adds 0.69 overhead-hours - the panel's ~$0.014 per 1000 XRPL tx (~0.00001 XRP each) is why per-request fees only die at extreme volumes",
+      "headline": "micropay_viable: settle per request on XRPL - fees cost 0.125 USD/day (0.05% of revenue) and overhead stays at 0.69 h/day",
+      "action": "settle per request on XRPL and monitor the fee share monthly; if volume grows ~10x, rerun this check before the share crosses 1%"
+    },
   validate(q) {
     if (q?.requests_per_day === undefined || String(q.requests_per_day).trim() === "")
       return { ok: false, error: "REQUESTS_PER_DAY_REQUIRED" };

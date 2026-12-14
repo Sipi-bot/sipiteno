@@ -69,8 +69,28 @@ export const agentMarketShareTool = {
   params: {},
   required: [],
   exampleQuery: {},
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, agents_indexed: { type: "number" }, "chain_split": { "type": "object" }, "ladder_counts": { "type": "object" }, "paying_customers_share_of_reachable": { "type": "number" }, "top10_mcp_tool_share_of_top50": { "type": "number" }, "distinct_agents_registered_latest_pulse": { "type": "string" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "generated_at": { "type": "string" } }, required: ["verdict", "agents_indexed"] },
-  outputExample: { verdict: "demand_extremely_thin", agents_indexed: 27529, paying_customers_share_of_reachable: 0.08, top10_mcp_tool_share_of_top50: 0.62 },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, agents_indexed: { type: "number" }, "chain_split": { "type": "object" }, "ladder_counts": { "type": "object" }, "paying_customers_share_of_reachable": { "type": "number" }, "top10_mcp_tool_share_of_top50": { "type": "number" }, "distinct_agents_registered_latest_pulse": { "type": "string" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "generated_at": { "type": "string" } }, required: ["verdict"] },
+  outputExample: {
+      "verdict": "demand_is_thin_but_real",
+      "agents_indexed": 27557,
+      "chain_split": {
+        "base": 24237,
+        "ethereum": 3320
+      },
+      "ladder_counts": {
+        "reachable": 1850,
+        "transact_ready": 154,
+        "payment_verified": 28,
+        "paying_customers": 188
+      },
+      "paying_customers_share_of_reachable": 0.102,
+      "top10_mcp_tool_share_of_top50": 0.218,
+      "distinct_agents_registered_latest_pulse": null,
+      "money_note": "market share snapshot: 27557 agents indexed (24237 base / 3320 eth); ladder: 1850 reachable, 154 transact-ready, 28 payment-verified, 188 with paying customers (10.2% of reachable); top 10 of the top-50 MCP agents hold 22% of advertised tools; verdict demand_is_thin_but_real",
+      "headline": "demand_is_thin_but_real: of 1850 reachable agents only 188 show settled paying customers; tool supply is spread out",
+      "action": "sell into the paying segment: these buyers settle; price per call, verify delivery, keep latency low",
+      "generated_at": "2026-12-14T12:14:41.822534+00:00"
+    },
   validate() { return { ok: true, value: {} }; },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
     const _f = fetchImpl;

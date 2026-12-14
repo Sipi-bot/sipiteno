@@ -124,7 +124,51 @@ export const delegationScopeTool = {
     type: "object",
     properties: { mode: { type: "string" }, decision: { type: "string" }, spec: { type: "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "self_check": { "type": "object" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", spec: { version: "ds.v1" } },
+  outputExample: {
+      "mode": "make",
+      "spec": {
+        "version": "ds.v1",
+        "principal": "orchestrator",
+        "daily_budget_usdc": 2,
+        "reserved_for_principal": 0.4,
+        "sub_agents": [
+          {
+            "id": "scraper",
+            "role": "research",
+            "max_per_call_usdc": 0.002,
+            "max_daily_usdc": 0.25,
+            "allowed_domains": [
+              "sipiteno.com"
+            ],
+            "revoked": false
+          },
+          {
+            "id": "buyer",
+            "role": "procure",
+            "max_per_call_usdc": 0.05,
+            "max_daily_usdc": 0.25,
+            "allowed_domains": [],
+            "revoked": false
+          }
+        ],
+        "rules": [
+          "deny_unknown_sub_agent",
+          "deny_revoked",
+          "deny_over_sub_per_call_cap",
+          "deny_over_sub_daily_cap",
+          "deny_domain_not_allowed_when_listed",
+          "sub_never_exceeds_parent_remaining"
+        ]
+      },
+      "headline": "ds.v1 spec ready: 2 sub-agent(s) under a 2 USDC daily budget, 0.4 reserved for the principal",
+      "action": "hand the spec to your orchestrator and route every sub-agent payment through mode=check",
+      "self_check": {
+        "unknown_sub_denied": true
+      },
+      "source_note": "agentic-economy consensus (TechCrunch Disrupt 2026 money-movement panel): orchestrators spawn many transacting sub-agents and need per-sub spend fencing",
+      "context_note": "fencing family: x402-payment-policy (whole-agent rules), x402-agent-delegation-scope (per-sub-agent scopes), x402-agent-fleet-budget (fleet burn)",
+      "money_note": "a spawned agent inherits your wallet; a scope decides whether it inherits your judgment"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

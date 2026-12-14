@@ -128,18 +128,18 @@ export const supportSlaFitTool = {
     required: ["staffing_delta_usd", "current_overage_pct", "priority_tickets", "premium_revenue_usd", "churn_saved_usd", "net_sla_profit_usd", "premium_coverage", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    staffing_delta_usd: 8000,
-    current_overage_pct: 50,
-    priority_tickets: 2500,
-    premium_revenue_usd: 10000,
-    churn_saved_usd: 2500,
-    net_sla_profit_usd: 4500,
-    premium_coverage: 1.25,
-    verdict: "sell_sla_tier",
-    money_note: "support sla fit: the priority premium plus the churn it prevents at enterprise accounts more than pays the extra staffing the SLA target demands - the tier is margin-positive, so sell it",
-    headline: "sell_sla_tier: 5000 tickets/month need 8000.00 USD/month extra staffing to cut first response from 6 to 4 minutes - 2500 priority tickets pay 10000.00 USD premium plus 2500.00 USD churn saved, net 4500.00 USD/month",
-    action: "sell the SLA tier at the quoted premium; re-run with the real take rate after one quarter on sale, since the margin only clears if the paying share holds",
-  },
+      "staffing_delta_usd": 8000,
+      "current_overage_pct": 50,
+      "priority_tickets": 2500,
+      "premium_revenue_usd": 10000,
+      "churn_saved_usd": 2500,
+      "net_sla_profit_usd": 4500,
+      "premium_coverage": 1.25,
+      "verdict": "sell_sla_tier",
+      "money_note": "support sla fit: the priority premium plus the churn it prevents at enterprise accounts more than pays the extra staffing the SLA target demands - the tier is margin-positive, so sell it",
+      "headline": "sell_sla_tier: 5000 tickets/month need 8000.00 USD/month extra staffing to cut first response from 6 to 4 minutes - 2500 priority tickets pay 10000.00 USD premium plus 2500.00 USD churn saved, net 4500.00 USD/month",
+      "action": "sell the SLA tier at the quoted premium; re-run with the real take rate after one quarter on sale, since the margin only clears if the paying share holds"
+    },
   validate(q) {
     if (q?.tickets_monthly === undefined || String(q.tickets_monthly).trim() === "") return { ok: false, error: "TICKETS_MONTHLY_REQUIRED" };
     const tickets = Number(q.tickets_monthly);

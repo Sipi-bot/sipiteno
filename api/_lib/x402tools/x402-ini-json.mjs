@@ -38,7 +38,15 @@ export const iniJsonTool = {
   required: [],
   exampleQuery: { ini: "[server]\nport=8080", mode: "json" },
   outputSchema: { type: "object", properties: { text: { type: "object" }, sections: { type: "number" }, keys: { type: "number" } }, required: ["text", "sections", "keys"] },
-  outputExample: { text: { server: { port: "8080" } }, sections: 1, keys: 1 },
+  outputExample: {
+      "text": {
+        "server": {
+          "port": "8080"
+        }
+      },
+      "sections": 1,
+      "keys": 1
+    },
   validate(q) {
     const mode = String(q?.mode || "json").toLowerCase();
     if (!["json", "ini"].includes(mode)) return { ok: false, error: "invalid_mode", hint: "json or ini" };

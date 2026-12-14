@@ -23,7 +23,12 @@ export const translateTool = {
   required: ["text", "langpair"],
   exampleQuery: { text: "hello world", langpair: "en|uk" },
   outputSchema: { type: "object", properties: { translated: { type: "string" }, "quality": { "type": "number" }, "match_source": { "type": "string" }, "langpair": { "type": "string" } }, required: ["translated"] },
-  outputExample: { translated: "привіт світе" },
+  outputExample: {
+      "translated": "Привіт, світе",
+      "quality": 99,
+      "match_source": "en-GB",
+      "langpair": "en|uk"
+    },
   validate(q) {
     const text = String(q?.text ?? "").trim();
     const lp = String(q?.langpair ?? "").trim().toLowerCase();

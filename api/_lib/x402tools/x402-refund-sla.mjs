@@ -83,7 +83,30 @@ export const refundSlaTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, sla: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", sla: { version: "rs.v1" } },
+  outputExample: {
+      "mode": "make",
+      "sla": {
+        "version": "rs.v1",
+        "endpoint": "https://sipiteno.com/api/x402/x402-manifest-diff",
+        "refund_window_hours": 72,
+        "conditions": [
+          "endpoint_failed",
+          "wrong_output"
+        ],
+        "process": "email contact with tx hash; decision within 24h; USDC refund to payer address",
+        "contact": "sales@sipiteno.com",
+        "binding": "seller_declared"
+      },
+      "self_check": {
+        "verdict": "rs_ready",
+        "score": 100
+      },
+      "headline": "rs.v1 block ready: 72h window, 2 condition(s), contact sales@sipiteno.com",
+      "action": "embed this block as refund_sla in your x402 manifest, then re-register in catalogs",
+      "source_note": "agentic-economy consensus (TechCrunch Disrupt 2026 money-movement panel): agent payments stay small until a refund path for agent purchases exists",
+      "context_note": "trust family: x402-ontario-readiness (discovery), x402-bazaar-metadata (card), x402-refund-sla (refund path)",
+      "money_note": "publishing a refund path converts hesitant agent owners; hiding one converts nobody"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

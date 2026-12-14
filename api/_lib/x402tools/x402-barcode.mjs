@@ -24,7 +24,12 @@ export const barcodeTool = {
   required: ["ean"],
   exampleQuery: { ean: "590123412345" },
   outputSchema: { type: "object", properties: { valid: { type: "boolean" }, "format": { "type": "string" }, "ean13": { "type": "string" }, "repaired": { "type": "boolean" } }, required: ["valid"] },
-  outputExample: { valid: true, format: "EAN-13", ean13: "5901234123457" },
+  outputExample: {
+      "valid": true,
+      "format": "EAN-13",
+      "ean13": "5901234123457",
+      "repaired": true
+    },
   validate(q) {
     const ean = String(q?.ean ?? "").replace(/[\s-]/g, "").trim();
     if (!ean) return { ok: false, error: "missing_ean" };

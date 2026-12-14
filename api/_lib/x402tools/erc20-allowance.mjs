@@ -61,9 +61,17 @@ export const erc20AllowanceTool = {
     required: ["allowance"],
   },
   outputExample: {
-    wallet: "0xe30f...", token: "USDC", spender: "0x54e1...",
-    allowance: 0, unlimited: false,
-  },
+      "wallet": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "spender": "0x54E163E9a58B8B7e7581F4e564F2C58A10A53A90",
+      "token": "USDC",
+      "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "allowance": 0,
+      "raw": "0",
+      "decimals": 6,
+      "unlimited": false,
+      "source": "ERC20 allowance() on Base (on-chain read)",
+      "note": "allowance is what the spender can still pull without a new approval. unlimited marks near-max approvals. Charged only when the token contract answered."
+    },
   validate(q) {
     const w = String(q?.wallet ?? "").trim();
     const s = String(q?.spender ?? "").trim();

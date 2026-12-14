@@ -119,19 +119,19 @@ export const dsoReductionRoiTool = {
     required: ["cash_released_usd", "late_fee_recovery_usd", "annualized_benefit_usd", "gross_monthly_benefit_usd", "dunning_cost_usd", "factoring_cost_if_used_usd", "net_monthly_usd", "dso_delta_days", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    cash_released_usd: 60000,
-    late_fee_recovery_usd: 600,
-    annualized_benefit_usd: 58200,
-    gross_monthly_benefit_usd: 4850,
-    dunning_cost_usd: 140,
-    factoring_cost_if_used_usd: 1800,
-    net_monthly_usd: 4710,
-    dso_delta_days: 15,
-    verdict: "tune_dunning",
-    money_note: "dso reduction roi: a 5-15 day dso gap is a dunning problem, not a financing problem - automated reminders, card-on-file checkout and deposit terms beat a factor's monthly haircut at this margin",
-    headline: "tune_dunning: cutting dso 45->30 days releases 60000.00 USD now - annualized benefit 58200.00 USD against 140.00 USD/mo of dunning labor, net 4710.00 USD/mo",
-    action: "automate reminder cadence and move new customers to card or checkout-style payment terms; re-run with the projected dso after two dunning cycles before considering a factor",
-  },
+      "cash_released_usd": 60000,
+      "late_fee_recovery_usd": 600,
+      "annualized_benefit_usd": 58200,
+      "gross_monthly_benefit_usd": 4850,
+      "dunning_cost_usd": 140,
+      "factoring_cost_if_used_usd": 1800,
+      "net_monthly_usd": 4710,
+      "dso_delta_days": 15,
+      "verdict": "tune_dunning",
+      "money_note": "dso reduction roi: a 5-15 day dso gap is a dunning problem, not a financing problem - automated reminders, card-on-file checkout and deposit terms beat a factor's monthly haircut at this margin",
+      "headline": "tune_dunning: cutting dso 45->30 days releases 60000.00 USD now - annualized benefit 58200.00 USD against 140.00 USD/mo of dunning labor, net 4710.00 USD/mo",
+      "action": "automate reminder cadence and move new customers to card or checkout-style payment terms; re-run with the projected dso after two dunning cycles before considering a factor"
+    },
   validate(q) {
     if (q?.monthly_invoiced_revenue_usd === undefined || String(q.monthly_invoiced_revenue_usd).trim() === "") return { ok: false, error: "MONTHLY_INVOICED_REVENUE_USD_REQUIRED" };
     const revenue = Number(q.monthly_invoiced_revenue_usd);

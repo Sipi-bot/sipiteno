@@ -26,7 +26,22 @@ export const extractIpsTool = {
   required: [],
   exampleQuery: { text: "failed from 10.0.0.5, retry 999.1.1.1" },
   outputSchema: { type: "object", properties: { ips: { type: "array" }, total: { type: "number" }, unique: { type: "number" } }, required: ["ips", "total", "unique"] },
-  outputExample: { ips: [{ ip: "10.0.0.5", valid: true, first_at: 12 }, { ip: "999.1.1.1", valid: false, first_at: 26 }], total: 2, unique: 2 },
+  outputExample: {
+      "ips": [
+        {
+          "ip": "10.0.0.5",
+          "valid": true,
+          "first_at": 12
+        },
+        {
+          "ip": "999.1.1.1",
+          "valid": false,
+          "first_at": 28
+        }
+      ],
+      "total": 2,
+      "unique": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

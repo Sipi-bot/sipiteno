@@ -61,7 +61,22 @@ export const invoiceCheckTool = {
   required: ["text"],
   exampleQuery: { text: "Subtotal: 100.00\nVAT (20%): 20.00\nTotal: 120.00" },
   outputSchema: { type: "object", properties: { math_ok: { type: "boolean" }, "subtotal": { "type": "number" }, "tax": { "type": "number" }, "total": { "type": "number" }, "computed_total": { "type": "number" }, "discrepancy": { "type": "string" }, "tolerance": { "type": "number" }, "found": { "type": "object" }, "note": { "type": "string" }, "char_count": { "type": "number" } }, required: ["math_ok"] },
-  outputExample: { math_ok: true, subtotal: 100, tax: 20, total: 120 },
+  outputExample: {
+      "math_ok": true,
+      "subtotal": 100,
+      "tax": 20,
+      "total": 120,
+      "computed_total": 120,
+      "discrepancy": null,
+      "tolerance": 0.02,
+      "found": {
+        "subtotal_candidates": 1,
+        "tax_candidates": 2,
+        "total_candidates": 1
+      },
+      "note": "invoice math checks out",
+      "char_count": 47
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "text_required_invoice_or_receipt_text" };

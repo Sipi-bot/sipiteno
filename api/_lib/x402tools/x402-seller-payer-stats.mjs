@@ -91,7 +91,30 @@ export const sellerPayerStatsTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, declaration: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", declaration: { version: "sps.v1" } },
+  outputExample: {
+      "mode": "make",
+      "declaration": {
+        "version": "sps.v1",
+        "metrics_published": [
+          "repeat_buyer_share",
+          "median_order_value",
+          "total_payers"
+        ],
+        "data_window_days": 90,
+        "update_cadence_hours": 24,
+        "contact": "stats@seller.example",
+        "binding": "seller_declared"
+      },
+      "self_check": {
+        "verdict": "sps_ready",
+        "score": 100
+      },
+      "headline": "sps.v1 declaration ready: 3 metric(s) over 90d, refresh every 24h, contact stats@seller.example",
+      "action": "embed this block as payer_stats in your x402 manifest, then re-register in catalogs",
+      "source_note": "agent-owner buying guides (2026): repeat-buyer share and median order value are the two declared metrics buyers weight before a first x402 spend",
+      "context_note": "trust family: x402-review-feed (review history), x402-audit-log-spec (activity proof), x402-seller-payer-stats (declared payer metrics)",
+      "money_note": "declaring what you publish converts unproven sellers into legible ones; silence reads as no buyers"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

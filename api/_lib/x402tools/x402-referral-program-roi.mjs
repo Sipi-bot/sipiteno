@@ -124,19 +124,19 @@ export const referralProgramRoiTool = {
     required: ["advocates", "referred_customers", "referred_revenue", "reward_cost", "margin_cost", "net_monthly", "net_per_referral", "effective_cpa", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    advocates: 40,
-    referred_customers: 24,
-    referred_revenue: 2040,
-    reward_cost: 840,
-    margin_cost: 816,
-    net_monthly: 384,
-    net_per_referral: 16,
-    effective_cpa: 35,
-    verdict: "sweeten_reward",
-    money_note: "referral program roi: the program is net positive but each referred customer costs half the paid-CPA proxy or more - sweeten the invitee reward to lift participation while contribution still covers the spend",
-    headline: "sweeten_reward: 400/mo customers yield 24 referred orders worth 2040.00 USD revenue - reward spend 840.00 USD against contribution leaves 384.00 USD net monthly at an effective CPA of 35.00 USD",
-    action: "raise the invitee reward or advocate visibility and re-run with the higher participation estimate; keep effective CPA under 25 USD before scaling spend",
-  },
+      "advocates": 40,
+      "referred_customers": 24,
+      "referred_revenue": 2040,
+      "reward_cost": 840,
+      "margin_cost": 816,
+      "net_monthly": 384,
+      "net_per_referral": 16,
+      "effective_cpa": 35,
+      "verdict": "sweeten_reward",
+      "money_note": "referral program roi: the program is net positive but each referred customer costs half the paid-CPA proxy or more - sweeten the invitee reward to lift participation while contribution still covers the spend",
+      "headline": "sweeten_reward: 400/mo customers yield 24 referred orders worth 2040.00 USD revenue - reward spend 840.00 USD against contribution leaves 384.00 USD net monthly at an effective CPA of 35.00 USD",
+      "action": "raise the invitee reward or advocate visibility and re-run with the higher participation estimate; keep effective CPA under 25 USD before scaling spend"
+    },
   validate(q) {
     if (q?.customers_per_month === undefined || String(q.customers_per_month).trim() === "") return { ok: false, error: "CUSTOMERS_PER_MONTH_REQUIRED" };
     const customers = Number(q.customers_per_month);

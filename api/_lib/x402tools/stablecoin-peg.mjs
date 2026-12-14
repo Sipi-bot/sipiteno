@@ -34,10 +34,41 @@ export const stablecoinPegTool = {
     required: ["peg_price"],
   },
   outputExample: {
-    symbol: "USDC", peg_price: 0.9998, deviation_pct: -0.02,
-    circulating_usd: 69726351616, change_24h_usd: 408000000, peg_mechanism: "fiat-backed",
-    top_chains: [{ chain: "Ethereum", circulating_usd: 43350213240 }],
-  },
+      "symbol": "USDC",
+      "name": "USD Coin",
+      "peg_price": 0.9998,
+      "deviation_pct": -0.02,
+      "depeg_alert": false,
+      "circulating_usd": 69557596297,
+      "change_24h_usd": -174236282,
+      "peg_mechanism": "fiat-backed",
+      "peg_type": "peggedUSD",
+      "chains_total": 165,
+      "top_chains": [
+        {
+          "chain": "Ethereum",
+          "circulating_usd": 43718479297
+        },
+        {
+          "chain": "Solana",
+          "circulating_usd": 6389148244
+        },
+        {
+          "chain": "Hyperliquid L1",
+          "circulating_usd": 5595947716
+        },
+        {
+          "chain": "Base",
+          "circulating_usd": 4079393468
+        },
+        {
+          "chain": "Arbitrum",
+          "circulating_usd": 2070019751
+        }
+      ],
+      "source": "DeFiLlama stablecoins + prices (keyless aggregator)",
+      "note": "depeg_alert fires at +/-0.5% from $1. Charged only when a live price was found."
+    },
   validate(q) {
     const s = String(q?.symbol ?? "usdc").trim().toLowerCase();
     const gecko = KNOWN[s] || ALIASES[s];

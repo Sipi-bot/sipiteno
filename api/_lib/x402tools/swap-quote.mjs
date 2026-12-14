@@ -53,10 +53,43 @@ export const swapQuoteTool = {
     required: ["best"],
   },
   outputExample: {
-    from: "ETH", to: "USDC", amount_in: 0.01,
-    best: { fee_tier: 500, amount_out: 14.346, price_per_in_unit: 1434.6, gas_estimate: 73022 },
-    quotes_checked: 3,
-  },
+      "from": "Ether (WETH on Base)",
+      "to": "USD Coin",
+      "amount_in": 0.01,
+      "best": {
+        "fee_tier": 500,
+        "amount_out_raw": "14494157",
+        "gas_estimate": "73014",
+        "amount_out": 14.494157,
+        "price_per_in_unit": 1449.4157
+      },
+      "quotes_checked": 3,
+      "quotes": [
+        {
+          "fee_tier": 500,
+          "amount_out_raw": "14494157",
+          "gas_estimate": "73014",
+          "amount_out": 14.494157,
+          "price_per_in_unit": 1449.4157
+        },
+        {
+          "fee_tier": 3000,
+          "amount_out_raw": "14468066",
+          "gas_estimate": "72940",
+          "amount_out": 14.468066,
+          "price_per_in_unit": 1446.8066
+        },
+        {
+          "fee_tier": 10000,
+          "amount_out_raw": "14467087",
+          "gas_estimate": "72955",
+          "amount_out": 14.467087,
+          "price_per_in_unit": 1446.7087
+        }
+      ],
+      "source": "Uniswap V3 QuoterV2 on Base (on-chain read)",
+      "note": "price_per_in_unit = amount_out / amount_in. Charged only when a pool quoted."
+    },
   validate(q) {
     const from = resolveToken(q?.from);
     const to = resolveToken(q?.to);

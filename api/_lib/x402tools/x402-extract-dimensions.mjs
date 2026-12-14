@@ -26,7 +26,27 @@ export const extractDimensionsTool = {
   required: [],
   exampleQuery: { text: "screen 1920x1080, canvas 2m x 3m" },
   outputSchema: { type: "object", properties: { dimensions: { type: "array" }, count: { type: "number" } }, required: ["dimensions", "count"] },
-  outputExample: { dimensions: [{ raw: "1920x1080", width: 1920, height: 1080, unit: null, ratio: 1.78, first_at: 7 }], count: 1 },
+  outputExample: {
+      "dimensions": [
+        {
+          "raw": "1920x1080",
+          "width": 1920,
+          "height": 1080,
+          "unit": null,
+          "ratio": 1.78,
+          "first_at": 7
+        },
+        {
+          "raw": "2m x 3m",
+          "width": 2,
+          "height": 3,
+          "unit": "m",
+          "ratio": 0.67,
+          "first_at": 25
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

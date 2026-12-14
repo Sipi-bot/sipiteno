@@ -118,16 +118,16 @@ export const abtestCostTool = {
     required: ["n_per_variant", "days", "opportunity_cost_usd", "baseline_monthly_revenue_usd", "cost_pct", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    n_per_variant: 62400,
-    days: 125,
-    opportunity_cost_usd: 39062.5,
-    baseline_monthly_revenue_usd: 37500,
-    cost_pct: 104.17,
-    verdict: "skip_test",
-    money_note: "abtest cost: the losing variants would burn more than half a month of baseline revenue to reach significance - the experiment costs more than the information is worth at this traffic level",
-    headline: "skip_test: 39062.5 USD opportunity cost is 104.17% of baseline monthly revenue - the test outruns the prize",
-    action: "skip the test - ship the baseline, accumulate traffic or revenue first, and re-run when the opportunity cost drops under half a month of revenue",
-  },
+      "n_per_variant": 62400,
+      "days": 125,
+      "opportunity_cost_usd": 39062.5,
+      "baseline_monthly_revenue_usd": 37500,
+      "cost_pct": 104.17,
+      "verdict": "skip_test",
+      "money_note": "abtest cost: the losing variants would burn more than half a month of baseline revenue to reach significance - the experiment costs more than the information is worth at this traffic level",
+      "headline": "skip_test: 39062.5 USD opportunity cost is 104.17% of baseline monthly revenue - the test outruns the prize",
+      "action": "skip the test - ship the baseline, accumulate traffic or revenue first, and re-run when the opportunity cost drops under half a month of revenue"
+    },
   validate(q) {
     if (q?.monthly_visitors === undefined || String(q.monthly_visitors).trim() === "") return { ok: false, error: "MONTHLY_VISITORS_REQUIRED" };
     const visitors = Number(q.monthly_visitors);

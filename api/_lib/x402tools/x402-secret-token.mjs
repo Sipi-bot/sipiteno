@@ -37,7 +37,13 @@ export const secretTokenTool = {
   required: [],
   exampleQuery: { format: "hex", len: "32", count: "2" },
   outputSchema: { type: "object", properties: { tokens: { type: "array" }, "format": { "type": "string" } }, required: ["tokens"] },
-  outputExample: { tokens: ["a1b2c3d4"] },
+  outputExample: {
+      "format": "hex",
+      "tokens": [
+        "72be53caebdea8c4ded652bb52e2a26b",
+        "4cf8bd2418a0e069710316e27a9f6e8f"
+      ]
+    },
   validate(q) {
     let format = "hex";
     if (q?.format !== undefined && q?.format !== "") {

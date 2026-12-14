@@ -27,7 +27,16 @@ export const extractMacsTool = {
   required: [],
   exampleQuery: { text: "dhcp: AA-BB-CC-DD-EE-FF leased, alt aabb.ccdd.eeff" },
   outputSchema: { type: "object", properties: { macs: { type: "array" }, count: { type: "number" } }, required: ["macs", "count"] },
-  outputExample: { macs: [{ mac: "aa:bb:cc:dd:ee:ff", raw: "AA-BB-CC-DD-EE-FF", first_at: 6 }], count: 2 },
+  outputExample: {
+      "macs": [
+        {
+          "mac": "aa:bb:cc:dd:ee:ff",
+          "raw": "AA-BB-CC-DD-EE-FF",
+          "first_at": 6
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

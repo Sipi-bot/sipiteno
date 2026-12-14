@@ -52,9 +52,44 @@ export const walletMulticallTool = {
     required: ["eth_balance", "tokens"],
   },
   outputExample: {
-    eth_balance: 0.001, tokens: [{ symbol: "USDC", balance: 1.03, usd: 1.03 }],
-    total_usd: 1.03,
-  },
+      "address": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+      "eth_balance": 0,
+      "eth_price_usd": 1450.0416525,
+      "eth_usd": 0,
+      "tokens": [
+        {
+          "symbol": "USDC",
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "balance": 7.852541,
+          "price_usd": 0.999829565,
+          "usd": 7.851203
+        },
+        {
+          "symbol": "USDT",
+          "address": "0xfde4C96c8593536E31F229EA8f37b2ADa2699bb2",
+          "balance": 0,
+          "price_usd": null,
+          "usd": null
+        },
+        {
+          "symbol": "WETH",
+          "address": "0x4200000000000000000000000000000000000006",
+          "balance": 0,
+          "price_usd": null,
+          "usd": null
+        },
+        {
+          "symbol": "DAI",
+          "address": "0x50c5725949A6F0c72E6C4a641F24049A917DB0Cb",
+          "balance": 0,
+          "price_usd": null,
+          "usd": null
+        }
+      ],
+      "total_usd": 7.851203,
+      "source": "Multicall3 contract read on Base + DeFiLlama prices (keyless)",
+      "note": "One wallet, one call: ETH plus every token balance at once. total_usd sums all tokens and ETH when prices are available. Charged when the address resolves, even if balances are zero."
+    },
   validate(q) {
     const a = String(q?.address ?? "").trim();
     if (!/^0x[0-9a-fA-F]{40}$/.test(a)) return { ok: false, error: "invalid_address", hint: "0x wallet address" };

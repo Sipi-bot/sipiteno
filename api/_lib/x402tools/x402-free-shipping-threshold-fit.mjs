@@ -116,16 +116,16 @@ export const freeShippingThresholdFitTool = {
     required: ["orders_hitting", "subsidy_cost", "lift_revenue", "lift_margin", "net", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    orders_hitting: 1200,
-    subsidy_cost: 3000,
-    lift_revenue: 10800,
-    lift_margin: 6480,
-    net: 3480,
-    verdict: "set_threshold",
-    money_note: "free shipping threshold: the incremental margin on lifted baskets clears the shipping subsidy with room to spare - the threshold pays for itself, so ship it",
-    headline: "set_threshold: 1,200 of 4,000 monthly orders clear the 75.00 USD threshold - subsidy 3000.00 USD/month vs 6480.00 USD incremental margin at 60% = net 3480.00 USD/month",
-    action: "set the free-shipping threshold and re-run after 30 days with observed take rate and AOV lift; if real numbers beat the model, consider raising the threshold another step",
-  },
+      "orders_hitting": 1200,
+      "subsidy_cost": 3000,
+      "lift_revenue": 10800,
+      "lift_margin": 6480,
+      "net": 3480,
+      "verdict": "set_threshold",
+      "money_note": "free shipping threshold: the incremental margin on lifted baskets clears the shipping subsidy with room to spare - the threshold pays for itself, so ship it",
+      "headline": "set_threshold: 1,200 of 4,000 monthly orders clear the 75.00 USD threshold - subsidy 3000.00 USD/month vs 6480.00 USD incremental margin at 60% = net 3480.00 USD/month",
+      "action": "set the free-shipping threshold and re-run after 30 days with observed take rate and AOV lift; if real numbers beat the model, consider raising the threshold another step"
+    },
   validate(q) {
     if (q?.orders_monthly === undefined || String(q.orders_monthly).trim() === "") return { ok: false, error: "ORDERS_MONTHLY_REQUIRED" };
     const orders = Number(q.orders_monthly);

@@ -67,7 +67,22 @@ export const agentTrustLadderTool = {
   required: ["agent_id", "chain"],
   exampleQuery: { agent_id: "19353", chain: "base" },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, "agent_name": { "type": "string" }, "status_label": { "type": "string" }, "reachable": { "type": "boolean" }, "x402_supported": { "type": "boolean" }, "payments_received": { "type": "boolean" }, "mcp_tool_count": { "type": "number" }, "openapi_method_count": { "type": "number" }, "last_indexed_at": { "type": "string" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "agent_id": { "type": "number" }, "chain": { "type": "string" } } },
-  outputExample: { verdict: "monetized" },
+  outputExample: {
+      "verdict": "monetized",
+      "agent_name": "Agent Zero",
+      "status_label": "Has paying customers",
+      "reachable": true,
+      "x402_supported": true,
+      "payments_received": true,
+      "mcp_tool_count": 9,
+      "openapi_method_count": 29,
+      "last_indexed_at": "2026-12-14T06:09:22.689631+00:00",
+      "money_note": "trust ladder for agent Agent Zero: reachable true, x402 true, settled payments true, tools 9 MCP + 29 OpenAPI; verdict monetized",
+      "headline": "monetized: \"Agent Zero\" is live with settled payments in",
+      "action": "clear to buy: start cheap, confirm delivery quality, then scale the call plan within your pacing budget",
+      "agent_id": 19353,
+      "chain": "base"
+    },
   validate(q) {
     const id = Number(q?.agent_id);
     if (!Number.isInteger(id) || id < 1 || id > 1e8) return { ok: false, error: "agent_id_invalid" };

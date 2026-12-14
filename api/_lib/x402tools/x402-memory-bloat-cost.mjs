@@ -32,7 +32,17 @@ export const memoryBloatTool = {
   required: ["sessions_per_month", "base_memory_tokens", "growth_tokens_per_session", "cap_tokens", "price_in_per_M"],
   exampleQuery: { sessions_per_month: "30", base_memory_tokens: "2000", growth_tokens_per_session: "500", cap_tokens: "8000", price_in_per_M: "3" },
   outputSchema: { type: "object", properties: { bloat_month_usd: { type: "number" }, "capped_month_usd": { "type": "number" }, "savings_cap_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "end_memory_tokens": { "type": "number" }, "avg_read_tokens": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { bloat_month_usd: 0.8775 },
+  outputExample: {
+      "bloat_month_usd": 0.8775,
+      "capped_month_usd": 0.621,
+      "savings_cap_usd": 0.2565,
+      "savings_share_pct": 29.2,
+      "end_memory_tokens": 17000,
+      "avg_read_tokens": 9750,
+      "money_note": "30 sessions x avg 9750 tokens = $0.8775/mo; capped at 8000 tokens it is $0.621 (29.2% saved)",
+      "headline": "trim to a cap: memory grows to 17000 tokens by month end, so later sessions read about 9750 tokens on average and the month costs $0.8775",
+      "action": "cap memory at 8000 tokens and drop stale entries when it fills: the same month costs $0.621 and saves $0.2565 (29.2% of the re-read bill)"
+    },
   validate(q) {
     const out = {};
     for (const k of ["sessions_per_month", "base_memory_tokens", "growth_tokens_per_session", "cap_tokens", "price_in_per_M"]) {

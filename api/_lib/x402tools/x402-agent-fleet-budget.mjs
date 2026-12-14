@@ -30,7 +30,24 @@ export const agentFleetBudgetTool = {
   required: ["fleet_budget_usd", "days", "price_usd", "call_counts", "reserve_pct"],
   exampleQuery: { fleet_budget_usd: "300", days: "30", price_usd: "0.002", call_counts: "500,400,300,200,100", reserve_pct: "10" },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, "agents": { "type": "number" }, "fleet_calls_per_day": { "type": "number" }, "fleet_daily_spend_usd": { "type": "number" }, "fleet_monthly_spend_usd": { "type": "number" }, "budget_usd": { "type": "number" }, "reserve_usd": { "type": "number" }, "spendable_usd": { "type": "number" }, "burn_ratio": { "type": "number" }, "dry_day": { "type": "number" }, "per_agent_daily_allowance_usd": { "type": "number" }, "heaviest_agent_index": { "type": "number" }, "cap_top_at_median_saving_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { verdict: "fleet_healthy" },
+  outputExample: {
+      "verdict": "fleet_healthy",
+      "agents": 5,
+      "fleet_calls_per_day": 1500,
+      "fleet_daily_spend_usd": 3,
+      "fleet_monthly_spend_usd": 90,
+      "budget_usd": 300,
+      "reserve_usd": 30,
+      "spendable_usd": 270,
+      "burn_ratio": 0.33,
+      "dry_day": 30,
+      "per_agent_daily_allowance_usd": 1.8,
+      "heaviest_agent_index": 1,
+      "cap_top_at_median_saving_usd": 12,
+      "money_note": "fleet $300 over 30d, reserve 10% = $30; 5 agents x 500+400+300+200+100 calls/day at $0.002 = $3/day, $90/window; spendable $270; per-agent allowance $1.8/day; dry by day 30; capping heaviest at median saves $12; verdict fleet_healthy",
+      "headline": "fleet_healthy: 5 agents burn $3/day, $90 over 30 days, inside the $270 spendable budget with $180 left after the $30 reserve",
+      "action": "run all 5 agents as planned; each gets $1.8/day of spend allowance, and the $180 headroom absorbs a repricing or a burst day without touching the reserve"
+    },
   validate(q) {
     const out = {};
     for (const k of ["fleet_budget_usd", "days", "price_usd", "call_counts", "reserve_pct"]) {

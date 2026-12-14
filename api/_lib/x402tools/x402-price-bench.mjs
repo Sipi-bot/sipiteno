@@ -44,10 +44,17 @@ export const priceBenchTool = {
     required: ["percentile", "category_median", "verdict"],
   },
   outputExample: {
-    price: 0.01, category: "data.crypto", listings_analyzed: 500, category_median: 0.01,
-    category_p25: 0.01, category_p75: 0.05, cheaper_count: 115, percentile: 23,
-    verdict: "under market: you pay less than 77% of similar tools",
-  },
+      "price": 0.01,
+      "category": "data.crypto",
+      "listings_analyzed": 43,
+      "category_median": 0.01,
+      "category_p25": 0.01,
+      "category_p75": 0.05,
+      "cheaper_count": 10,
+      "percentile": 23,
+      "verdict": "under market: you pay less than 77% of similar tools",
+      "source": "nohumans.directory public catalog (keyless, cached 15 min)"
+    },
   validate(q) {
     const price = normPrice(q?.price);
     if (price == null) return { ok: false, error: "invalid_price", hint: "price in USDC as a number, e.g. 0.01" };

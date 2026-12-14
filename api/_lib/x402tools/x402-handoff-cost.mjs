@@ -31,7 +31,15 @@ export const handoffTool = {
   required: ["handoffs", "brief_tokens", "work_tokens", "summary_tokens", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { handoffs: "4", brief_tokens: "2000", work_tokens: "12000", summary_tokens: "800", price_in_per_M: "3", price_out_per_M: "15" },
   outputSchema: { type: "object", properties: { full_handoff_usd: { type: "number" }, "checkpoint_handoff_usd": { "type": "number" }, "savings_checkpoint_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { full_handoff_usd: 0.168 },
+  outputExample: {
+      "full_handoff_usd": 0.168,
+      "checkpoint_handoff_usd": 0.0336,
+      "savings_checkpoint_usd": 0.1344,
+      "savings_share_pct": 80,
+      "money_note": "4 handoffs x (2000+12000) tokens = $0.168; checkpoint summaries cut it to $0.0336 (80% saved)",
+      "headline": "cut the chain: 4 handoffs re-read the brief plus all 12000 tokens of work every hop, costing $0.168 where the raw work once cost a fraction of that",
+      "action": "keep a chain at 3 hops or fewer and hand off a checkpoint summary (800 tokens) at each hop: the same chain costs $0.0336 and saves $0.1344 (80% of the handoff bill)"
+    },
   validate(q) {
     const out = {};
     for (const k of ["handoffs", "brief_tokens", "work_tokens", "summary_tokens", "price_in_per_M", "price_out_per_M"]) {

@@ -21,7 +21,11 @@ export const jokesTool = {
   required: [],
   exampleQuery: {},
   outputSchema: { type: "object", properties: { joke: { type: "string" }, "id": { "type": "string" }, "source": { "type": "string" } }, required: ["joke"] },
-  outputExample: { joke: "I used to be a banker but I lost interest." },
+  outputExample: {
+      "joke": "Why did the clown have neck pain? - Because he slept funny",
+      "id": "LucahqjGQuc",
+      "source": "icanhazdadjoke"
+    },
   validate(q) {
     const term = q?.term ? String(q.term).trim() : null;
     if (term && term.length > 60) return { ok: false, error: "term_too_long" };

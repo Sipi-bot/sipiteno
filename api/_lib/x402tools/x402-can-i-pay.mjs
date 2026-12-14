@@ -156,7 +156,35 @@ export const canIPayTool = {
     type: "object",
     properties: { verdict: { type: "string" }, conditions: { type: "array" }, "evidence": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "pay_with_limits", conditions: ["payTo changed 1x in 90d - pay per call, never prepay"] },
+  outputExample: {
+      "verdict": "no_market",
+      "conditions": [
+        "zero third-party catalog corroboration - only the seller's own word so far"
+      ],
+      "evidence": {
+        "payto_changes_90d": null,
+        "price_moves_30d": null,
+        "distinct_prices": null,
+        "uptime_30d": null,
+        "risk_level": null,
+        "compliance_grade": null,
+        "live_challenge": {
+          "present": false,
+          "mpp": false,
+          "scheme": null
+        },
+        "catalogs": {
+          "x402_list": false,
+          "ontario": false,
+          "the402_dev": false,
+          "agent_tools_cloud": null
+        }
+      },
+      "headline": "no_market: no probe history and the endpoint answers without a 402 - nothing machine-payable here",
+      "action": "this URL has no machine-pay gate - nothing to pay here",
+      "source_note": "x402-list.com API (CC BY 4.0) + live 402 probe + Ontario/the402.dev/agent-tools.cloud corroboration",
+      "context_note": "this is the buyer-decision bundle: it folds x402-seller-safety + x402-payto-stability + x402-price-drift + x402-check-endpoint into one actionable verdict"
+    },
   validate(q) {
     const url = String(q?.url || "").trim();
     if (!url) return { ok: false, error: "url_required" };

@@ -33,7 +33,22 @@ export const urlParseTool = {
     properties: { scheme: { type: "string" }, host: { type: "string" }, query: { type: "object" }, url: { type: "string" }, "port": { "type": "string" }, "path": { "type": "string" }, "hash": { "type": "string" }, "changed": { "type": "boolean" } },
     required: ["scheme", "host", "path", "query", "url"],
   },
-  outputExample: { scheme: "https", host: "example.com", port: "8443", path: "/a/b", query: { x: ["1", "2"], y: "3" }, hash: "top", url: "https://example.com:8443/a/b?x=1&x=2&y=3#top" },
+  outputExample: {
+      "scheme": "https",
+      "host": "example.com",
+      "port": "8443",
+      "path": "/a/b",
+      "query": {
+        "x": [
+          "1",
+          "2"
+        ],
+        "y": "3"
+      },
+      "hash": "top",
+      "url": "https://example.com:8443/a/b?x=1&x=2&y=3#top",
+      "changed": false
+    },
   validate(q) {
     const url = String(q?.url ?? "").trim();
     if (!url) return { ok: false, error: "missing_url" };

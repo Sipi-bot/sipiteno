@@ -77,7 +77,32 @@ export const auditLogSpecTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, spec: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", spec: { version: "al.v1" } },
+  outputExample: {
+      "mode": "make",
+      "spec": {
+        "version": "al.v1",
+        "event_fields": [
+          "ts",
+          "agent_id",
+          "endpoint",
+          "amount",
+          "decision"
+        ],
+        "retention_days": 365,
+        "storage_hint": "append-only JSONL, immutable",
+        "log_url": "https://seller.example/audit",
+        "binding": "seller_declared"
+      },
+      "self_check": {
+        "verdict": "al_ready",
+        "score": 100
+      },
+      "headline": "al.v1 schema ready: 5 canonical event fields, 365d retention, storage \"append-only JSONL, immutable\"",
+      "action": "embed this block as audit_log in your x402 manifest, then re-register in catalogs",
+      "source_note": "agent-owner procurement checklists (2026): auditable agent activity history is a purchase gate for any x402 endpoint above pilot spend",
+      "context_note": "trust family: x402-refund-sla (refund path), x402-audit-log-spec (activity proof), x402-review-feed (review history)",
+      "money_note": "auditable activity history turns agent pilots into paid contracts; opacity keeps you in pilot forever"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

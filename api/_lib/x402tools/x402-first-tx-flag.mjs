@@ -96,7 +96,57 @@ export const firstTxFlagTool = {
     type: "object",
     properties: { verdict: { type: "string" }, score: { type: "number" }, signals: { type: "object" }, "max_score": { "type": "number" }, "reasons": { "type": "array" }, "flags": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { verdict: "established", score: 8, flags: ["NO_REGISTRY_IDENTITY"] },
+  outputExample: {
+      "verdict": "veteran",
+      "score": 10,
+      "max_score": 10,
+      "signals": {
+        "inputs_parseable": true,
+        "payments_recorded": true,
+        "history_exists": true,
+        "seller_diversity": true,
+        "wallet_tenure": true,
+        "registry_tenure": true
+      },
+      "reasons": [
+        {
+          "signal": "inputs_parseable",
+          "ok": true,
+          "reason": "at least one usable input field parsed"
+        },
+        {
+          "signal": "payments_recorded",
+          "ok": true,
+          "reason": "24 payment(s) on record - history is the signal that outranks wallet age"
+        },
+        {
+          "signal": "history_exists",
+          "ok": true,
+          "reason": "has completed 24 payment(s) - not a first transaction"
+        },
+        {
+          "signal": "seller_diversity",
+          "ok": true,
+          "reason": "6 distinct sellers - the buyer is not single-seller dependent"
+        },
+        {
+          "signal": "wallet_tenure",
+          "ok": true,
+          "reason": "wallet is 210 days old - tenure above the 90-day line"
+        },
+        {
+          "signal": "registry_tenure",
+          "ok": true,
+          "reason": "registry join is 332 days old - durable identity on record"
+        }
+      ],
+      "flags": [],
+      "headline": "veteran: score 10/10, 24 payments - extend first-transaction exposure",
+      "action": "treat as returning buyer: standard limits, no extra friction",
+      "source_note": "agentic-economy panel KYA/AML discussion: the rookie-with-wallet pattern - an aged wallet with no payment history is the highest-risk buyer class, not a veteran; identity duration without transaction duration is noise",
+      "context_note": "trust family: x402-agent-age-check (seller side), x402-refund-sla (refund path), x402-first-tx-flag (buyer side)",
+      "money_note": "sizing the first transaction to the buyer's flag turns refunds from a cost into a conversion tool"
+    },
   validate(q) {
     const raw = String(q?.input ?? "").trim();
     if (!raw) return { ok: false, error: "input_required" };

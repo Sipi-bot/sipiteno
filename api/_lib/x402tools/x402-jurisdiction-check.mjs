@@ -108,7 +108,36 @@ export const jurisdictionCheckTool = {
     type: "object",
     properties: { verdict: { type: "string" }, seller_notes: { type: "object" }, buyer_notes: { type: "object" }, "mode": { "type": "string" }, "ok": { "type": "boolean" }, "seller_country": { "type": "string" }, "buyer_country": { "type": "string" }, "restricted_list": { "type": "array" }, "disclaimer": { "type": "string" }, "version": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { verdict: "standard_review", seller_notes: { sanctions: "..." }, buyer_notes: { sanctions: "..." } },
+  outputExample: {
+      "mode": "check",
+      "ok": true,
+      "seller_country": "UA",
+      "buyer_country": "US",
+      "verdict": "standard_review",
+      "seller_notes": {
+        "sanctions": "screen against NSDC sanctions and partner-country lists; wartime banking restrictions move fast",
+        "vat_gst": "Ukraine VAT applies to e-services supplied to Ukrainian consumers by non-residents",
+        "aml": "NBU currency controls still shape inbound payment rails; confirm the rail is permitted"
+      },
+      "buyer_notes": {
+        "sanctions": "screen both parties against OFAC SDN and related US sanctions lists before the first paid call",
+        "vat_gst": "no federal VAT; US buyers generally expect seller-side US sales-tax handling where nexus exists",
+        "aml": "money-transmission rules can apply to payment flows; keep the payment rail licensed, not yourself"
+      },
+      "restricted_list": [
+        "IR",
+        "KP",
+        "SY",
+        "CU"
+      ],
+      "disclaimer": "static heuristic from general public knowledge, not legal advice; verify with a qualified adviser",
+      "version": "jc.v1",
+      "headline": "standard_review: UA->US is a known non-restricted pair - run the standard sanctions/VAT/AML checklist below",
+      "action": "apply the sanctions, VAT/GST and AML notes on both sides before serving this pair",
+      "source_note": "public-knowledge compliance baselines (UN/OFAC/EU/OFSI sanctions lists, OSS/OVR VAT regimes, MSB/PSA licensing) hardcoded as a static table",
+      "context_note": "risk family: x402-refund-sla (refund path), x402-insurance-fit (exposure sizing), x402-jurisdiction-check (compliance notes)",
+      "money_note": "a restricted pair costs the whole business; a missed VAT registration costs a fine - never skip the screening note"
+    },
   validate(q) {
     const seller = normalize(q?.seller_country);
     const buyer = normalize(q?.buyer_country);

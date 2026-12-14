@@ -33,7 +33,22 @@ export const feeErosionTool = {
   required: ["sale_price_usd", "calls_per_month", "gas_usd_per_settlement"],
   exampleQuery: { sale_price_usd: "0.002", calls_per_month: "50000", gas_usd_per_settlement: "0.0005", facilitator_fee_pct: "1", calls_per_settlement: "1" },
   outputSchema: { type: "object", properties: { fee_share_pct: { type: "number" }, "fee_per_settlement_usd": { "type": "number" }, "gross_per_settlement_usd": { "type": "number" }, "net_per_settlement_usd": { "type": "number" }, "net_per_call_usd": { "type": "number" }, "settlements_per_month": { "type": "number" }, "monthly_gross_usd": { "type": "number" }, "monthly_net_usd": { "type": "number" }, "annual_net_usd": { "type": "number" }, "min_price_under_10pct_usd": { "type": "number" }, "batch_calls_for_10pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { fee_share_pct: 26 },
+  outputExample: {
+      "fee_share_pct": 25,
+      "fee_per_settlement_usd": 0.0005,
+      "gross_per_settlement_usd": 0.002,
+      "net_per_settlement_usd": 0.0015,
+      "net_per_call_usd": 0.0015,
+      "settlements_per_month": 50000,
+      "monthly_gross_usd": 100,
+      "monthly_net_usd": 75,
+      "annual_net_usd": 900,
+      "min_price_under_10pct_usd": 0.0057,
+      "batch_calls_for_10pct": 3,
+      "money_note": "$0.002 x 1 = $0.002 per settlement, fees $0.0005 (25%), net $0.0015 per call, $75/mo",
+      "headline": "fees take 25% of each settlement: $0.0005 on $0.002 leaves $0.0015 per call, so you are working a quarter of every sale for the network; raise the price to $0.0057 per call or batch 3 calls per settlement to pull fees under 10 percent",
+      "action": "at this fee load batching to 3 calls per settlement converts $25/mo of fee loss into revenue without touching the price"
+    },
   validate(q) {
     const out = {};
     for (const k of ["sale_price_usd", "calls_per_month", "gas_usd_per_settlement"]) {

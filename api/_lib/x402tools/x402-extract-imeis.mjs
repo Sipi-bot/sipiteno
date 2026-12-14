@@ -24,7 +24,17 @@ export const extractImeisTool = {
   required: [],
   exampleQuery: { text: "imei 356938035643809" },
   outputSchema: { type: "object", properties: { imeis: { type: "array" }, count: { type: "number" } }, required: ["imeis", "count"] },
-  outputExample: { imeis: [{ raw: "356938035643809", normalized: "356938035643809", tac: "35693803", first_at: 5 }], count: 1 },
+  outputExample: {
+      "imeis": [
+        {
+          "raw": "356938035643809",
+          "normalized": "356938035643809",
+          "tac": "35693803",
+          "first_at": 5
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

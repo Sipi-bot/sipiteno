@@ -24,7 +24,13 @@ export const durationTool = {
   required: [],
   exampleQuery: { duration: "PT1H30M" },
   outputSchema: { type: "object", properties: { total_seconds: { type: "number" }, "input": { "type": "string" }, "direction": { "type": "string" }, "iso": { "type": "string" }, "human": { "type": "string" } }, required: ["total_seconds"] },
-  outputExample: { total_seconds: 5400, iso: "PT1H30M", human: "1 hour 30 minutes" },
+  outputExample: {
+      "input": "PT1H30M",
+      "direction": "parse",
+      "total_seconds": 5400,
+      "iso": null,
+      "human": "1 hour 30 minutes"
+    },
   validate(q) {
     const direction = ["parse", "build", "human"].includes(String(q?.direction ?? "parse")) ? String(q?.direction ?? "parse") : null;
     if (!direction) return { ok: false, error: "direction_invalid_parse_build_human" };

@@ -25,7 +25,18 @@ export const extractCoordinatesTool = {
   required: [],
   exampleQuery: { text: "Eiffel 48.8566, 2.3522" },
   outputSchema: { type: "object", properties: { coordinates: { type: "array" }, count: { type: "number" } }, required: ["coordinates", "count"] },
-  outputExample: { coordinates: [{ latitude: 48.8566, longitude: 2.3522, lat_hemi: null, lon_hemi: null, first_at: 7 }], count: 1 },
+  outputExample: {
+      "coordinates": [
+        {
+          "latitude": 48.8566,
+          "longitude": 2.3522,
+          "lat_hemi": null,
+          "lon_hemi": null,
+          "first_at": 7
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

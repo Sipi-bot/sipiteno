@@ -34,10 +34,32 @@ export const bridgeQuoteTool = {
     required: ["to_amount"],
   },
   outputExample: {
-    from: "USDC on Base (8453)", to: "USDC on Ethereum (1)", route: "Across",
-    to_amount: 4.962037, to_amount_min: 4.962037, execution_seconds: 8,
-    fees_usd: [{ name: "Across gas fee", amount_usd: 0.02 }],
-  },
+      "from": "USDC on chain 8453",
+      "to": "USDC on chain 1",
+      "route": "AcrossV4",
+      "to_amount": 4.965795,
+      "to_amount_min": 4.965795,
+      "execution_seconds": 7,
+      "fees_usd": [
+        {
+          "name": "LIFI Fixed Fee",
+          "amount_usd": 0.0125
+        },
+        {
+          "name": "Relayer fee",
+          "amount_usd": 0.0005
+        },
+        {
+          "name": "Relayer gas fee",
+          "amount_usd": 0.0211
+        }
+      ],
+      "gas_needed": null,
+      "transaction_ready": true,
+      "recommended_slippage": 0.005,
+      "source": "LI.FI aggregator (keyless)",
+      "note": "to_amount_min is the guaranteed minimum after slippage. transaction_ready means the quote includes a ready-to-sign transaction. Charged only when a route was found."
+    },
   validate(q) {
     const fc = String(q?.from_chain ?? "base").trim().toLowerCase();
     const tc = String(q?.to_chain ?? "").trim().toLowerCase();

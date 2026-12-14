@@ -24,7 +24,13 @@ export const emailValidateTool = {
   required: ["email"],
   exampleQuery: { email: "Jane.Doe+news@Example.COM" },
   outputSchema: { type: "object", properties: { valid: { type: "boolean" }, reason: { type: "string" }, normalized: { type: "string" }, domain: { type: "string" }, flags: { type: "array" } }, required: ["valid", "reason", "normalized", "domain"] },
-  outputExample: { valid: true, reason: "ok", normalized: "jane.doe+news@example.com", domain: "example.com", flags: [] },
+  outputExample: {
+      "valid": true,
+      "reason": "ok",
+      "normalized": "jane.doe+news@example.com",
+      "domain": "example.com",
+      "flags": []
+    },
   validate(q) {
     const email = String(q?.email ?? "").trim();
     if (!email) return { ok: false, error: "missing_email" };

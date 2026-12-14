@@ -31,7 +31,16 @@ export const planChurnTool = {
   required: ["turns", "plan_tokens", "replans", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { turns: "20", plan_tokens: "1500", replans: "8", price_in_per_M: "3", price_out_per_M: "15" },
   outputSchema: { type: "object", properties: { replan_spend_usd: { type: "number" }, "plan_once_spend_usd": { "type": "number" }, "savings_plan_once_usd": { "type": "number" }, "replan_ratio_pct": { "type": "number" }, "cost_per_rewrite_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { replan_spend_usd: 0.216 },
+  outputExample: {
+      "replan_spend_usd": 0.216,
+      "plan_once_spend_usd": 0.027,
+      "savings_plan_once_usd": 0.189,
+      "replan_ratio_pct": 40,
+      "cost_per_rewrite_usd": 0.027,
+      "money_note": "8 rewrites x $0.027 = $0.216 per session; plan-once caps it at $0.027 (40% of turns replanning)",
+      "headline": "plan once and execute: 8 rewrites in 20 turns (40% of turns are replanning) burn $0.216 where one plan costs $0.027, the session is planning, not working",
+      "action": "write the plan once, then only milestone replans (after a failure or a scope change): a plan-once policy caps this spend at $0.027 and saves $0.189 per session like this one"
+    },
   validate(q) {
     const out = {};
     for (const k of ["turns", "plan_tokens", "replans", "price_in_per_M", "price_out_per_M"]) {

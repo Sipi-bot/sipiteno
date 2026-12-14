@@ -47,7 +47,19 @@ export const receiptCheckTool = {
   required: ["text"],
   exampleQuery: { text: "Coffee x2  9.00\nBagel  4.50\nTax  1.21\nTotal  14.71" },
   outputSchema: { type: "object", properties: { math_ok: { type: "boolean" }, "items_found": { "type": "number" }, "items_sum": { "type": "number" }, "subtotal": { "type": "string" }, "tax": { "type": "number" }, "total": { "type": "number" }, "computed_total": { "type": "number" }, "discrepancy": { "type": "string" }, "tolerance": { "type": "number" }, "note": { "type": "string" }, "char_count": { "type": "number" } }, required: ["math_ok"] },
-  outputExample: { math_ok: true, items_sum: 13.5, total: 14.71 },
+  outputExample: {
+      "math_ok": true,
+      "items_found": 2,
+      "items_sum": 13.5,
+      "subtotal": null,
+      "tax": 1.21,
+      "total": 14.71,
+      "computed_total": 14.71,
+      "discrepancy": null,
+      "tolerance": 0.01,
+      "note": "receipt math checks out",
+      "char_count": 50
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "text_required_receipt_text" };

@@ -25,7 +25,29 @@ export const extractAcronymsTool = {
   required: [],
   exampleQuery: { text: "NASA and the API use OKR" },
   outputSchema: { type: "object", properties: { acronyms: { type: "array" }, count: { type: "number" } }, required: ["acronyms", "count"] },
-  outputExample: { acronyms: [{ acronym: "API", letters: 3, expansion: null, first_at: 12 }], count: 1 },
+  outputExample: {
+      "acronyms": [
+        {
+          "acronym": "NASA",
+          "letters": 4,
+          "expansion": null,
+          "first_at": 0
+        },
+        {
+          "acronym": "API",
+          "letters": 3,
+          "expansion": null,
+          "first_at": 13
+        },
+        {
+          "acronym": "OKR",
+          "letters": 3,
+          "expansion": null,
+          "first_at": 21
+        }
+      ],
+      "count": 3
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

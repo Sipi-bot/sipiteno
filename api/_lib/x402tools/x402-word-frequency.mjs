@@ -36,7 +36,24 @@ export const wordFrequencyTool = {
     properties: { top: { type: "array", items: { type: "array" } }, tokens: { type: "number" }, unique: { type: "number" } },
     required: ["top", "tokens", "unique"],
   },
-  outputExample: { top: [["cat", 2], ["mat", 1]], tokens: 9, unique: 7 },
+  outputExample: {
+      "top": [
+        [
+          "cat",
+          2
+        ],
+        [
+          "mat",
+          1
+        ],
+        [
+          "napped",
+          1
+        ]
+      ],
+      "tokens": 5,
+      "unique": 4
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

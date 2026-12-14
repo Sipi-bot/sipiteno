@@ -56,9 +56,15 @@ export const gasCostEstimateTool = {
     required: ["gas_units", "fee_usd"],
   },
   outputExample: {
-    gas_units: 36349, gas_price_gwei: 0.05, fee_eth: 0.00000182, fee_usd: 0.0054,
-    eth_price_usd: 2990,
-  },
+      "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "gas_units": 40707,
+      "gas_price_gwei": 0.006,
+      "fee_eth": 2.44242e-7,
+      "fee_usd": 0.000354,
+      "eth_price_usd": 1449.8318100000001,
+      "note": "Fee for the exact call simulated against Base state at the current gas price. Base fees are low and jitter; treat fee_usd as an estimate with small variance. Charged when the simulation resolves.",
+      "source": "PublicNode simulation + DeFiLlama ETH price (keyless)"
+    },
   validate(q) {
     const to = norm(String(q?.to ?? "").trim());
     if (!to) return { ok: false, error: "invalid_to", hint: "0x address or contract the agent would send to" };

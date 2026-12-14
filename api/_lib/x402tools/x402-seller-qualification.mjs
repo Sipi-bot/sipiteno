@@ -99,17 +99,17 @@ export const sellerQualificationTool = {
     required: ["unique_buyers", "total_received_tx", "self_paid_tx", "test_tx", "adjusted_tx", "qualified", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    unique_buyers: 7,
-    total_received_tx: 40,
-    self_paid_tx: 5,
-    test_tx: 3,
-    adjusted_tx: 32,
-    qualified: true,
-    verdict: "qualified_seller",
-    money_note: "seller qualification: this wallet clears the Artemis adjusted-seller bar - at least 3 adjusted transactions from at least 2 unique buyers, self-paid and test payments stripped out - and joins the ~5,300 adjusted sellers serving ~422,000 adjusted buyers, so the scarcity edge is yours to price",
-    headline: "qualified_seller: 7 unique buyers and 32 adjusted transactions clear the Artemis bar - count this wallet as a real x402 seller",
-    action: "treat this wallet as a qualified seller - rank it above unqualified peers, weight its listings, and re-run after each settlement wave to keep the count adjusted",
-  },
+      "unique_buyers": 7,
+      "total_received_tx": 40,
+      "self_paid_tx": 5,
+      "test_tx": 3,
+      "adjusted_tx": 32,
+      "qualified": true,
+      "verdict": "qualified_seller",
+      "money_note": "seller qualification: this wallet clears the Artemis adjusted-seller bar - at least 3 adjusted transactions from at least 2 unique buyers, self-paid and test payments stripped out - and joins the ~5,300 adjusted sellers serving ~422,000 adjusted buyers, so the scarcity edge is yours to price",
+      "headline": "qualified_seller: 7 unique buyers and 32 adjusted transactions clear the Artemis bar - count this wallet as a real x402 seller",
+      "action": "treat this wallet as a qualified seller - rank it above unqualified peers, weight its listings, and re-run after each settlement wave to keep the count adjusted"
+    },
   validate(q) {
     if (q?.unique_buyers === undefined || String(q.unique_buyers).trim() === "") return { ok: false, error: "UNIQUE_BUYERS_REQUIRED" };
     const buyers = Number(q.unique_buyers);

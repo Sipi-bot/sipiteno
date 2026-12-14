@@ -25,7 +25,35 @@ export const extractFractionsTool = {
   required: [],
   exampleQuery: { text: "use 1/2 cup, add 2 1/4 cups, three quarters done" },
   outputSchema: { type: "object", properties: { fractions: { type: "array" }, count: { type: "number" } }, required: ["fractions", "count"] },
-  outputExample: { fractions: [{ raw: "1/2", numerator: 1, denominator: 2, decimal: 0.5, simplified: "1/2", first_at: 4 }], count: 1 },
+  outputExample: {
+      "fractions": [
+        {
+          "raw": "1/2",
+          "numerator": 1,
+          "denominator": 2,
+          "decimal": 0.5,
+          "simplified": "1/2",
+          "first_at": 4
+        },
+        {
+          "raw": "2 1/4",
+          "numerator": 9,
+          "denominator": 4,
+          "decimal": 2.25,
+          "simplified": "9/4",
+          "first_at": 17
+        },
+        {
+          "raw": "three quarters",
+          "numerator": 3,
+          "denominator": 4,
+          "decimal": 0.75,
+          "simplified": "3/4",
+          "first_at": 29
+        }
+      ],
+      "count": 3
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

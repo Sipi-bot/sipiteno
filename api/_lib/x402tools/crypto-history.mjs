@@ -29,14 +29,53 @@ export const cryptoHistoryTool = {
   exampleQuery: { token: "coingecko:ethereum", period: "7d" },
   outputSchema: {
     type: "object",
-    properties: { price: { type: "number" }, change_pct: { type: "number" }, "token": { "type": "string" }, "change_24h_pct": { "type": "number" }, "change_7d_pct": { "type": "number" }, "change_30d_pct": { "type": "number" }, "period": { "type": "string" }, "points": { "type": "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
-    required: ["price", "change_pct"],
+    properties: { price: { type: "number" }, "token": { "type": "string" }, "change_24h_pct": { "type": "number" }, "change_7d_pct": { "type": "number" }, "change_30d_pct": { "type": "number" }, "period": { "type": "string" }, "points": { "type": "array" }, "source": { "type": "string" }, "note": { "type": "string" } },
+    required: ["price"],
   },
   outputExample: {
-    token: "coingecko:ethereum", price: 3039.05, change_pct: 2.3,
-    change_24h_pct: -0.4, change_7d_pct: 2.3, change_30d_pct: null,
-    points: [{ t: "2026-12-02", price: 2990.9 }],
-  },
+      "token": "coingecko:ethereum",
+      "price": 1450.0416525,
+      "change_24h_pct": -0.98,
+      "change_7d_pct": 3.09,
+      "change_30d_pct": 3.09,
+      "period": "7d",
+      "points": [
+        {
+          "t": "2026-12-06",
+          "price": 1406.612048
+        },
+        {
+          "t": "2026-12-07",
+          "price": 1474.547478
+        },
+        {
+          "t": "2026-12-08",
+          "price": 1456.159254
+        },
+        {
+          "t": "2026-12-09",
+          "price": 1445.30847
+        },
+        {
+          "t": "2026-12-10",
+          "price": 1471.497109
+        },
+        {
+          "t": "2026-12-11",
+          "price": 1455.715127
+        },
+        {
+          "t": "2026-12-12",
+          "price": 1464.380796
+        },
+        {
+          "t": "2026-12-13",
+          "price": 1469.33
+        }
+      ],
+      "source": "DeFiLlama keyless chart + current price",
+      "note": "price is current from DeFiLlama; changes compare against the closest daily point before each cutoff. Charged when the token resolves."
+    },
   validate(q) {
     const token = String(q?.token ?? "").trim();
     if (!token) return { ok: false, error: "missing_token", hint: "coingecko:ethereum, base:0x..., or a CoinGecko slug like bitcoin" };

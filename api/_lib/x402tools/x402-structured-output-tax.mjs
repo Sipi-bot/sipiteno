@@ -34,7 +34,22 @@ export const structuredOutputTaxTool = {
   required: ["calls_per_day", "schema_tokens", "output_tokens", "input_usd_per_mtok", "output_usd_per_mtok", "freeform_fail_rate", "days_per_month"],
   exampleQuery: { calls_per_day: "2000", schema_tokens: "1200", output_tokens: "400", input_usd_per_mtok: "2.5", output_usd_per_mtok: "10", freeform_fail_rate: "0.05", days_per_month: "30" },
   outputSchema: { type: "object", properties: { structured_month_usd: { type: "number" }, "calls_month": { "type": "number" }, "schema_tokens_month": { "type": "number" }, "schema_tax_usd": { "type": "number" }, "freeform_base_month_usd": { "type": "number" }, "freeform_expected_calls": { "type": "number" }, "freeform_month_usd": { "type": "number" }, "freeform_savings_usd": { "type": "number" }, "retries_saved_usd": { "type": "number" }, "breakeven_fail_rate": { "type": "number" }, "per_call_usd_structured": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { structured_month_usd: 420 },
+  outputExample: {
+      "calls_month": 60000,
+      "schema_tokens_month": 72000000,
+      "schema_tax_usd": 180,
+      "structured_month_usd": 420,
+      "freeform_base_month_usd": 240,
+      "freeform_expected_calls": 63158,
+      "freeform_month_usd": 252.6316,
+      "freeform_savings_usd": 167.3684,
+      "retries_saved_usd": 0,
+      "breakeven_fail_rate": 0.4286,
+      "per_call_usd_structured": 0.007,
+      "money_note": "2000 calls x 30 days = 60000 calls/mo; schema 1200 tok x 60000 = 72.00M tokens = $180/mo tax; structured $420/mo vs free-form $252.6316/mo (expected 63158 calls at 5% parse-fail retry loop)",
+      "headline": "trim the schema: 1200 tokens re-billed per call cost $180/mo of the $420 bill; free-form with validation would run $252.6316/mo",
+      "action": "minify the schema and cut optional properties first: every 100 tokens trimmed saves $15/mo; then drop the schema for calls whose consumer can tolerate a local validator"
+    },
   validate(q) {
     const out = {};
     for (const k of ["calls_per_day", "schema_tokens", "output_tokens", "input_usd_per_mtok", "output_usd_per_mtok", "freeform_fail_rate", "days_per_month"]) {

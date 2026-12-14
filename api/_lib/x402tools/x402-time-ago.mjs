@@ -39,7 +39,12 @@ export const timeAgoTool = {
   required: ["time"],
   exampleQuery: { time: "2026-12-08T10:00:00Z", now: "2026-12-10T10:00:00Z" },
   outputSchema: { type: "object", properties: { phrase: { type: "string" }, unit: { type: "string" }, value: { type: "number" }, diff_seconds: { type: "number" } }, required: ["phrase", "unit", "value", "diff_seconds"] },
-  outputExample: { phrase: "2 days ago", unit: "day", value: 2, diff_seconds: 172800 },
+  outputExample: {
+      "phrase": "2 days ago",
+      "unit": "day",
+      "value": 2,
+      "diff_seconds": 172800
+    },
   validate(q) {
     const t = parseTime(q?.time);
     if (t === null) return { ok: false, error: "invalid_time", hint: "ISO 8601 or epoch" };

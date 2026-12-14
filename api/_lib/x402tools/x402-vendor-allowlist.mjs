@@ -190,7 +190,35 @@ export const vendorAllowlistTool = {
     type: "object",
     properties: { mode: { type: "string" }, spec: { type: "object" }, verdict: { type: "string" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", spec: { version: "va.v1" } },
+  outputExample: {
+      "mode": "make",
+      "spec": {
+        "version": "va.v1",
+        "owner": "agent-owner.example",
+        "allow_domains": [
+          "example.com"
+        ],
+        "vendor_count": 1,
+        "max_total_spend_atomic_per_day": 10000,
+        "human_approval_above_atomic": 500,
+        "expires_at": "2027-01-01T00:00:00Z",
+        "generated_at": "2026-12-14T12:51:27.805Z",
+        "self_check": {
+          "passed": true,
+          "probe": "off-list denied"
+        },
+        "checksum": "e05b1eeb5834ebb696f04b0b0c13b0f258709787a1fbb30f8a5fe4f448df4564"
+      },
+      "self_check": {
+        "passed": true,
+        "probe": "off-list denied"
+      },
+      "headline": "va.v1 allowlist ready for agent-owner.example: 1 vendor domain(s), cap 10000 atomic/day, human approval above 500 atomic, expires 2027-01-01T00:00:00Z",
+      "action": "ship the checksummed spec with the agent; re-sign via mode=make before expires_at",
+      "source_note": "grounded in least-privilege agent spending: an agent pays only domains pre-signed into a checksummed va.v1 allowlist, over the human line it must ask, past expiry it must not pay at all",
+      "context_note": "spend-control family: x402-vendor-allowlist (who may be paid), x402-payment-policy (how disputes resolve), x402-payer-attestation (who is paying)",
+      "money_note": "a checksummed allowlist turns agent spend from open-ended trust into a signed, expiring, human-gated budget"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "BAD_MODE" };

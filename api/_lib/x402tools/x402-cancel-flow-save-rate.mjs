@@ -132,18 +132,18 @@ export const cancelFlowSaveRateTool = {
     required: ["saved_now_mrr", "offer_save_rate_pct", "saved_with_offer_mrr", "new_saves_mrr", "offer_cost_mrr", "net_lift_mrr", "payback_months", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    saved_now_mrr: 116,
-    offer_save_rate_pct: 20,
-    saved_with_offer_mrr: 290,
-    new_saves_mrr: 174,
-    offer_cost_mrr: 121.8,
-    net_lift_mrr: 52.2,
-    payback_months: 38.31,
-    verdict: "skip_flow",
-    money_note: "cancel flow save rate: net lift is too thin for the build cost - payback stretches past 9 months, so the flow cannot earn its keep at this volume",
-    headline: "skip_flow: 25 cancel attempts at 58.00 USD MRR save 116.00 USD/mo today vs 290.00 USD/mo with the offer - net lift 52.20 USD/mo on a 2000.00 USD build - payback 38.31 months",
-    action: "raise the save lift or cut the build cost with a no-code flow and re-run; otherwise skip the build",
-  },
+      "saved_now_mrr": 116,
+      "offer_save_rate_pct": 20,
+      "saved_with_offer_mrr": 290,
+      "new_saves_mrr": 174,
+      "offer_cost_mrr": 121.8,
+      "net_lift_mrr": 52.2,
+      "payback_months": 38.31,
+      "verdict": "skip_flow",
+      "money_note": "cancel flow save rate: net lift is too thin for the build cost - payback stretches past 9 months, so the flow cannot earn its keep at this volume",
+      "headline": "skip_flow: 25 cancel attempts at 58.00 USD MRR save 116.00 USD/mo today vs 290.00 USD/mo with the offer - net lift 52.20 USD/mo on a 2000.00 USD build - payback 38.31 months",
+      "action": "raise the save lift or cut the build cost with a no-code flow and re-run; otherwise skip the build"
+    },
   validate(q) {
     if (q?.monthly_cancel_attempts === undefined || String(q.monthly_cancel_attempts).trim() === "") return { ok: false, error: "MONTHLY_CANCEL_ATTEMPTS_REQUIRED" };
     const attempts = Number(q.monthly_cancel_attempts);

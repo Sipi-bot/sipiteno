@@ -33,7 +33,10 @@ export const rotShiftTool = {
     properties: { result: { type: "string" }, shift: { type: "string" } },
     required: ["result", "shift"],
   },
-  outputExample: { result: "Hello World", shift: "13" },
+  outputExample: {
+      "result": "Hello World",
+      "shift": "13"
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

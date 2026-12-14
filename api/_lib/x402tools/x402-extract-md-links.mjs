@@ -24,7 +24,22 @@ export const extractMdLinksTool = {
   required: [],
   exampleQuery: { text: "see [docs](https://x.com/a) and ![logo](/img.png)" },
   outputSchema: { type: "object", properties: { links: { type: "array" }, count: { type: "number" } }, required: ["links", "count"] },
-  outputExample: { links: [{ text: "docs", url: "https://x.com/a", first_at: 4 }], count: 2 },
+  outputExample: {
+      "links": [
+        {
+          "text": "docs",
+          "url": "https://x.com/a",
+          "first_at": 4
+        },
+        {
+          "text": "logo",
+          "url": "/img.png",
+          "first_at": 32,
+          "image": true
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

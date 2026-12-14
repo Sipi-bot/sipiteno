@@ -33,8 +33,26 @@ export const baseTxTool = {
     required: ["status"],
   },
   outputExample: {
-    status: "success", block: 68070289, gas_used: 46218, logs: 0, usdc_transfers: [],
-  },
+      "status": "success",
+      "block": 70248072,
+      "timestamp": 1797239990,
+      "gas_used": 40259,
+      "gas_cost_eth": 2.41693980543e-7,
+      "from": "0xf0c793636277356dc2c12f215e770e415957edbf",
+      "to": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+      "value_eth": 0,
+      "logs": 1,
+      "usdc_like_transfers": [
+        {
+          "from": "0xf0c793636277356dc2c12f215e770e415957edbf",
+          "to": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+          "amount_raw": "5653541",
+          "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
+        }
+      ],
+      "source": "Base node via eth_getTransactionReceipt (on-chain read)",
+      "note": "usdc_like_transfers decodes ERC20 Transfer events, contract address tells which token. Charged only when the tx had a final status."
+    },
   validate(q) {
     const tx = String(q?.tx ?? "").trim();
     if (!/^0x[0-9a-fA-F]{64}$/.test(tx)) {

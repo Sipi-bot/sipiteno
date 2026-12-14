@@ -35,7 +35,12 @@ export const countryCodesTool = {
   required: [],
   exampleQuery: { country: "Ukraine" },
   outputSchema: { type: "object", properties: { code: { type: "string" }, name: { type: "string" }, "hit": { "type": "boolean" }, "currency": { "type": "string" } }, required: ["code", "name", "currency"] },
-  outputExample: { code: "UA", name: "Ukraine", currency: "UAH" },
+  outputExample: {
+      "hit": true,
+      "code": "UA",
+      "name": "Ukraine",
+      "currency": "UAH"
+    },
   validate(q) {
     const country = q?.country !== undefined ? String(q.country).trim() : null;
     const code = q?.code !== undefined ? String(q.code).trim() : null;

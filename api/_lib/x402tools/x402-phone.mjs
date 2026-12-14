@@ -28,7 +28,15 @@ export const phoneTool = {
   required: ["phone"],
   exampleQuery: { phone: "050 123 4567", country: "UA" },
   outputSchema: { type: "object", properties: { e164: { type: "string" }, valid: { type: "boolean" }, "country": { "type": "string" }, "country_code": { "type": "string" }, "national": { "type": "string" }, "digits": { "type": "number" }, "note": { "type": "string" } }, required: ["e164", "valid"] },
-  outputExample: { e164: "+380501234567", valid: true, country: "UA" },
+  outputExample: {
+      "valid": true,
+      "e164": "+380501234567",
+      "country": "UA",
+      "country_code": "+380",
+      "national": "501234567",
+      "digits": 10,
+      "note": null
+    },
   validate(q) {
     const raw = String(q?.phone ?? "").trim();
     if (!raw) return { ok: false, error: "phone_required" };

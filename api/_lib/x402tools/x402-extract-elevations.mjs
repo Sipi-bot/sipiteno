@@ -25,7 +25,18 @@ export const extractElevationsTool = {
   required: [],
   exampleQuery: { text: "summit at 1,500 m above sea level" },
   outputSchema: { type: "object", properties: { elevations: { type: "array" }, count: { type: "number" } }, required: ["elevations", "count"] },
-  outputExample: { elevations: [{ raw: "1,500 m", value: 1500, unit: "m", meters: 1500, first_at: 10 }], count: 1 },
+  outputExample: {
+      "elevations": [
+        {
+          "raw": "1,500 m",
+          "value": 1500,
+          "unit": "m",
+          "meters": 1500,
+          "first_at": 10
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

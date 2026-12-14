@@ -25,7 +25,9 @@ export const rotCipherTool = {
   required: ["text"],
   exampleQuery: { text: "Hello World" },
   outputSchema: { type: "object", properties: { result: { type: "string" }, variants: { type: "object" } }, required: ["result"] },
-  outputExample: { result: "Uryyb Jbeyq" },
+  outputExample: {
+      "result": "Uryyb Jbeyq"
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

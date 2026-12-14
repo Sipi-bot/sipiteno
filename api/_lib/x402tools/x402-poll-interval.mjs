@@ -28,7 +28,20 @@ export const pollIntervalTool = {
   required: ["job_s"],
   exampleQuery: { job_s: "1800", check_cost: "0.002", max_late_s: "60", naive_s: "5" },
   outputSchema: { type: "object", properties: { poll_interval_s: { type: "number" }, "job_s": { "type": "number" }, "max_late_s": { "type": "number" }, "expected_checks": { "type": "number" }, "expected_wait_cost": { "type": "number" }, "naive_interval_s": { "type": "number" }, "naive_checks": { "type": "number" }, "naive_wait_cost": { "type": "number" }, "saved_cost": { "type": "number" }, "saved_pct": { "type": "number" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
-  outputExample: { poll_interval_s: 30 },
+  outputExample: {
+      "job_s": 1800,
+      "poll_interval_s": 60,
+      "max_late_s": 60,
+      "expected_checks": 30,
+      "expected_wait_cost": 0.06,
+      "naive_interval_s": 5,
+      "naive_checks": 360,
+      "naive_wait_cost": 0.72,
+      "saved_cost": 0.66,
+      "saved_pct": 92,
+      "action": "poll every 60s while the job runs: about 30 checks, roughly 0.06 in check fees, and the result is found within 60s of finishing",
+      "money_note": "at 5s polling the same wait costs 0.72 across 360 empty checks; the 60s plan saves 0.66 (92%) for the same job"
+    },
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

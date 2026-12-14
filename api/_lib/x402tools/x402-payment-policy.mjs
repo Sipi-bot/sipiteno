@@ -122,7 +122,43 @@ export const paymentPolicyTool = {
     type: "object",
     properties: { mode: { type: "string" }, policy: { type: "object" }, decision: { type: "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "self_check": { "type": "object" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "policy", policy: { version: "pp.v1" } },
+  outputExample: {
+      "mode": "policy",
+      "policy": {
+        "version": "pp.v1",
+        "owner": "agent-owner",
+        "currency": "USDC",
+        "network": "base",
+        "limits": {
+          "max_per_call_usdc": 0.005,
+          "max_hourly_usdc": 0.25,
+          "max_daily_usdc": 2
+        },
+        "domains": {
+          "allowed": [
+            "sipiteno.com"
+          ],
+          "blocked": [],
+          "strict_allowlist": true
+        },
+        "rules": [
+          "deny_unpaid_probe_required",
+          "deny_non_https",
+          "deny_amount_over_per_call_cap",
+          "deny_blocked_domain",
+          "deny_domain_not_in_allowlist_when_strict"
+        ],
+        "runtime_note": "hourly and daily caps need a runtime spend meter (see x402-agent-accountant-loop); this policy declares them, the orchestrator enforces them"
+      },
+      "headline": "pp.v1 policy ready: per-call cap 0.005 USDC, 1 allowlisted domain(s), 0 blocked",
+      "action": "hand the policy JSON to your orchestrator and route every payment through mode=evaluate before paying",
+      "self_check": {
+        "test_request_denied": true
+      },
+      "source_note": "agentic-economy consensus (TechCrunch Disrupt 2026 money-movement panel): agents need rule-based spend fencing before payment rails scale",
+      "context_note": "fencing family: x402-agent-budget-pacing, x402-agent-fleet-budget, x402-agent-accountant-loop (runtime meter), x402-payment-policy (rules)",
+      "money_note": "give your agent a wallet without giving it your wallet"
+    },
   validate(q) {
     const mode = String(q?.mode || "policy").toLowerCase();
     if (!["policy", "evaluate"].includes(mode)) return { ok: false, error: "mode_must_be_policy_or_evaluate" };

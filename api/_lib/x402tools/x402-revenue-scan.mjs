@@ -41,10 +41,19 @@ export const revenueScanTool = {
     required: ["total_usdc", "payments", "top_payers"],
   },
   outputExample: {
-    wallet: "0xe30f9cf...", hours: 24, payments: 3, total_usdc: 0.011,
-    top_payers: [{ from: "0xF0c7...", amount: 0.003 }],
-    verdict: "0.011 USDC received in 24h across 3 payments - average 0.0037 per payment",
-  },
+      "wallet": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "hours": 24,
+      "payments": 51,
+      "total_usdc": 0.159,
+      "top_payers": [
+        {
+          "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+          "amount": 0.159,
+          "payments": 51
+        }
+      ],
+      "verdict": "0.159 USDC received in 24h across 51 payments - top payer 0x171d8021... sent 0.159"
+    },
   validate(q) {
     const w = String(q?.wallet || "").trim();
     if (!/^0x[0-9a-fA-F]{40}$/.test(w)) return { ok: false, error: "invalid_wallet", hint: "40-hex 0x address" };

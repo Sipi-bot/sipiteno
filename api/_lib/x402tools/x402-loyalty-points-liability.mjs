@@ -107,16 +107,16 @@ export const loyaltyPointsLiabilityTool = {
     required: ["total_liability_usd", "expected_redemption_usd", "breakage_usd", "breakage_pct", "liability_pct_of_revenue", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    total_liability_usd: 42500,
-    expected_redemption_usd: 19125,
-    breakage_usd: 23375,
-    breakage_pct: 55,
-    liability_pct_of_revenue: null,
-    verdict: "healthy_breakage",
-    money_note: "loyalty points liability: redemption sits in the 10-70% healthy zone - breakage funds the program while points still drive behavior, so book the liability and let breakage do its job",
-    headline: "healthy_breakage: 5000 members hold 42500.00 USD in points - 19125.00 USD expected redeemed, 23375.00 USD breakage (55.00% of liability)",
-    action: "keep earn and burn rates as they are; re-run when the redemption rate moves 10 points, member count shifts 20%, or point_value_usd changes",
-  },
+      "total_liability_usd": 42500,
+      "expected_redemption_usd": 19125,
+      "breakage_usd": 23375,
+      "breakage_pct": 55,
+      "liability_pct_of_revenue": null,
+      "verdict": "healthy_breakage",
+      "money_note": "loyalty points liability: redemption sits in the 10-70% healthy zone - breakage funds the program while points still drive behavior, so book the liability and let breakage do its job",
+      "headline": "healthy_breakage: 5000 members hold 42500.00 USD in points - 19125.00 USD expected redeemed, 23375.00 USD breakage (55.00% of liability)",
+      "action": "keep earn and burn rates as they are; re-run when the redemption rate moves 10 points, member count shifts 20%, or point_value_usd changes"
+    },
   validate(q) {
     if (q?.active_members === undefined || String(q.active_members).trim() === "") return { ok: false, error: "ACTIVE_MEMBERS_REQUIRED" };
     const members = Number(q.active_members);

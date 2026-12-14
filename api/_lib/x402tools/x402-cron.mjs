@@ -85,7 +85,16 @@ export const cronTool = {
   required: ["cron"],
   exampleQuery: { cron: "*/15 9-17 * * 1-5", count: "3", tz: "Europe/Kyiv" },
   outputSchema: { type: "object", properties: { description: { type: "string" }, next_runs: { type: "array" }, "cron": { "type": "string" }, "timezone": { "type": "string" } }, required: ["description", "next_runs"] },
-  outputExample: { description: "every hour at minute 0", next_runs: ["2026-12-11 13:00"] },
+  outputExample: {
+      "cron": "*/15 9-17 * * 1-5",
+      "timezone": "Europe/Kyiv",
+      "description": "minutes 0,15,30,45 of hours 9,10,11,12,13,14,15,16,17 (days: Monday, Tuesday, Wednesday, Thursday, Friday)",
+      "next_runs": [
+        "Mon, 14/12/2026, 14:30",
+        "Mon, 14/12/2026, 14:45",
+        "Mon, 14/12/2026, 15:00"
+      ]
+    },
   validate(q) {
     const expr = String(q?.cron ?? "").trim();
     if (!expr) return { ok: false, error: "cron_required" };

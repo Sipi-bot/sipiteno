@@ -155,28 +155,25 @@ export const keylessRoiTool = {
     required: ["verdict", "first_month_net", "headline", "breakdown_lines"],
   },
   outputExample: {
-    verdict: "switch_now",
-    hours_saved_per_month: 43.33,
-    usd_value_of_hours: 2166.67,
-    churn_recovered_usd: 69.6,
-    setup_cost_usd: 200,
-    first_month_net: 2036.27,
-    ops_rate_usd: 50,
-    money_note:
-      "keyless roi: provisioning keys and working tickets costs you more every month than the one-time x402 setup - the first month alone nets positive",
-    headline:
-      "switch_now: drop the keys - x402 saves 43.33 ops-hours a month worth 2166.67 USD at 50/h, first month nets 2036.27 USD",
-    action:
-      "wire the x402 payment flow this week, point existing customers at it, and stop provisioning keys for new signups",
-    breakdown_lines: [
-      "- key provisioning saved: 120 customers x 15 min = 30 h",
-      "- support ticket time saved: 40 tickets x 20 min = 13.33 h",
-      "- hours saved per month: 43.33 h x 50 USD/h = 2166.67 USD",
-      "- churn recovered from easier onboarding: 69.6 USD",
-      "- one-time x402 setup: 4 h = -200 USD",
-      "- first month net: 2036.27 USD -> switch_now",
-    ],
-  },
+      "verdict": "switch_now",
+      "hours_saved_per_month": 43.33,
+      "usd_value_of_hours": 2166.67,
+      "churn_recovered_usd": 69.6,
+      "setup_cost_usd": 200,
+      "first_month_net": 2036.27,
+      "ops_rate_usd": 50,
+      "money_note": "keyless roi: provisioning keys and working tickets costs you more every month than the one-time x402 setup - the first month alone nets positive",
+      "headline": "switch_now: drop the keys - x402 saves 43.33 ops-hours a month worth 2166.67 USD at 50/h, first month nets 2036.27 USD",
+      "action": "wire the x402 payment flow this week, point existing customers at it, and stop provisioning keys for new signups",
+      "breakdown_lines": [
+        "- key provisioning saved: 120 customers x 15 min = 30 h",
+        "- support ticket time saved: 40 tickets x 20 min = 13.33 h",
+        "- hours saved per month: 43.33 h x 50 USD/h = 2166.67 USD",
+        "- churn recovered from easier onboarding: 69.6 USD",
+        "- one-time x402 setup: 4 h = -200 USD",
+        "- first month net: 2036.27 USD -> switch_now"
+      ]
+    },
   validate(q) {
     if (q?.current_paid_customers === undefined || String(q.current_paid_customers).trim() === "")
       return { ok: false, error: "CURRENT_PAID_CUSTOMERS_REQUIRED" };

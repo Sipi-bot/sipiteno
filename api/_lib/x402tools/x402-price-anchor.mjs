@@ -28,7 +28,17 @@ export const priceAnchorTool = {
   required: ["traffic_count", "mid_price_usd", "high_price_usd", "mid_conversion_pct", "anchor_lift_pct"],
   exampleQuery: { traffic_count: "1000", mid_price_usd: "97", high_price_usd: "297", mid_conversion_pct: "3", anchor_lift_pct: "15" },
   outputSchema: { type: "object", properties: { extra_revenue_usd: { type: "number" }, "orders_now": { "type": "number" }, "orders_with_anchor": { "type": "number" }, "revenue_now_usd": { "type": "number" }, "revenue_with_anchor_usd": { "type": "number" }, "anchor_to_mid_ratio": { "type": "number" }, "suggested_anchor_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { extra_revenue_usd: 436.5 },
+  outputExample: {
+      "orders_now": 30,
+      "orders_with_anchor": 34.5,
+      "revenue_now_usd": 2910,
+      "revenue_with_anchor_usd": 3346.5,
+      "extra_revenue_usd": 436.5,
+      "anchor_to_mid_ratio": 3.06,
+      "suggested_anchor_usd": 242.5,
+      "money_note": "34.5 orders with the anchor vs 30 without: revenue $3346.5 vs $2910, extra $436.5, anchor at 3.06x (rule: 2.5x, suggested $242.5)",
+      "action": "the anchor pays: it is free to show, and a 15% lift turns 30 orders into 34.5, worth $436.5 extra over the period; keep the anchor at 3.06x and never sell the anchor itself quietly"
+    },
   validate(q) {
     for (const k of ["traffic_count", "mid_price_usd", "high_price_usd", "mid_conversion_pct", "anchor_lift_pct"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

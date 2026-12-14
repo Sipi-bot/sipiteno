@@ -25,7 +25,17 @@ export const extractBloodtypesTool = {
   required: [],
   exampleQuery: { text: "blood type A+" },
   outputSchema: { type: "object", properties: { bloodtypes: { type: "array" }, count: { type: "number" } }, required: ["bloodtypes", "count"] },
-  outputExample: { bloodtypes: [{ raw: "A+", group: "A", rh: "+", first_at: 11 }], count: 1 },
+  outputExample: {
+      "bloodtypes": [
+        {
+          "raw": "A+",
+          "group": "A",
+          "rh": "+",
+          "first_at": 11
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

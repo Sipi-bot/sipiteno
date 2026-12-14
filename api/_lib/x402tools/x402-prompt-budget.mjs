@@ -35,7 +35,26 @@ export const promptBudgetTool = {
   required: ["text"],
   exampleQuery: { text: "Summarize this document for a busy founder", window: "128000", price_in: "3", price_out: "15", expected_out: "1000" },
   outputSchema: { type: "object", properties: { fits: { type: "boolean" }, est_cost_usd: { type: "number" }, "tokens_est": { "type": "number" }, "tokens_range": { "type": "array" }, "window": { "type": "number" }, "output_planned": { "type": "number" }, "margin_tokens": { "type": "number" }, "cost_breakdown": { "type": "object" }, "cost_per_1000_calls_usd": { "type": "number" }, "fits_note": { "type": "string" }, "price_note": { "type": "string" }, "char_count": { "type": "number" } }, required: ["fits"] },
-  outputExample: { fits: true, tokens_est: 11, est_cost_usd: 0.015045 },
+  outputExample: {
+      "fits": true,
+      "tokens_est": 11,
+      "tokens_range": [
+        10,
+        11
+      ],
+      "window": 128000,
+      "output_planned": 1000,
+      "margin_tokens": 126989,
+      "est_cost_usd": 0.015033,
+      "cost_breakdown": {
+        "input": 0.000033,
+        "output": 0.015
+      },
+      "cost_per_1000_calls_usd": 15.03,
+      "fits_note": "fits with 126989 token(s) to spare",
+      "price_note": "$3/1M in, $15/1M out; heuristics are approximate (no tokenizer), treat +-15%",
+      "char_count": 42
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "text_required_prompt_text" };

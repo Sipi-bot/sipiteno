@@ -140,7 +140,41 @@ export const a2aAgentCardAuditTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" }, "flags": { "type": "object" }, "missing": { "type": "array" }, "notes": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "card", verdict: "conforms", score: { passed: 10, total: 10, ratio: 1 } },
+  outputExample: {
+      "mode": "card",
+      "verdict": "conforms",
+      "score": {
+        "passed": 11,
+        "total": 11,
+        "ratio": 1
+      },
+      "flags": {
+        "parsed": true,
+        "name_present": true,
+        "description_present": true,
+        "version_present": true,
+        "supported_interfaces_present": true,
+        "interfaces_https": true,
+        "capabilities_present": true,
+        "defaultInputModes_present": true,
+        "defaultOutputModes_present": true,
+        "skills_present": true,
+        "signatures_ok": true
+      },
+      "missing": [],
+      "notes": [
+        "first interface (JSONRPC) is the preferred one per spec section 8.3.1",
+        "card is unsigned: signatures are optional but a signed card lets clients verify authenticity (JWS over the RFC 8785 canonical form, signatures field excluded)"
+      ],
+      "fix_list": [
+        "no fixes needed: meets the A2A checks we run"
+      ],
+      "headline": "A2A Agent Card: conforms (11/11 signals)",
+      "action": "structure verifies; publish it at /.well-known/agent-card.json and re-run with mode=discover",
+      "source_note": "graded against the public A2A specification (https://a2a-protocol.org; Agent2Agent protocol under the Linux Foundation)",
+      "context_note": "mode=discover re-checks the card as clients actually fetch it",
+      "money_note": "one 0.002 USDC audit tells you whether A2A clients can find and configure your agent"
+    },
   validate(q) {
     const mode = String(q?.mode || "card").toLowerCase();
     if (!["card", "discover"].includes(mode)) return { ok: false, error: "BAD_MODE" };

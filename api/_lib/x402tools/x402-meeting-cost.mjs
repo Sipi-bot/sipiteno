@@ -67,7 +67,15 @@ export const meetingCostTool = {
     recurring_per_month: "4",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, cost_per_session_usd: { type: "number" }, monthly_cost_usd: { type: "number" }, "hours_consumed": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "cost_per_session_usd", "monthly_cost_usd"] },
-  outputExample: { verdict: "trim_it", cost_per_session_usd: 668.25, monthly_cost_usd: 3341.25, hours_consumed: 4.5, money_note: "meeting cost: this sits above $1,000/month of loaded hours - the agenda, not the topic, is what to cut", headline: "trim_it: 3341.25 USD/month - cut attendees and minutes before cutting the meeting", action: "drop to decision-makers only, halve the default length, and make an agenda a precondition" },
+  outputExample: {
+      "verdict": "trim_it",
+      "cost_per_session_usd": 668.25,
+      "monthly_cost_usd": 3341.25,
+      "hours_consumed": 4.5,
+      "money_note": "meeting cost: this sits above $1,000/month of loaded hours - the agenda, not the topic, is what to cut",
+      "headline": "trim_it: 3341.25 USD/month - cut attendees and minutes before cutting the meeting",
+      "action": "drop to decision-makers only, halve the default length, and make an agenda a precondition"
+    },
   validate(q) {
     const attendees = Number(q?.attendees);
     if (!Number.isInteger(attendees) || attendees < 2) return { ok: false, error: "ATTENDEES_INVALID (integer >= 2)" };

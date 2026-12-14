@@ -26,7 +26,15 @@ export const cacPaybackTool = {
   required: ["cac_usd", "price_usd", "gross_margin_pct", "churn_pct_monthly"],
   exampleQuery: { cac_usd: "120", price_usd: "29", gross_margin_pct: "80", churn_pct_monthly: "7" },
   outputSchema: { type: "object", properties: { payback_months: { type: "number" }, "monthly_margin_usd": { "type": "number" }, "lifetime_months": { "type": "number" }, "ltv_usd": { "type": "number" }, "ltv_to_cac": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { payback_months: 5.17 },
+  outputExample: {
+      "monthly_margin_usd": 23.2,
+      "payback_months": 5.17,
+      "lifetime_months": 14.29,
+      "ltv_usd": 331.53,
+      "ltv_to_cac": 2.76,
+      "money_note": "$120 CAC vs $23.2/month margin: payback 5.17, lifetime 14.29 months, LTV $331.53, ratio 2.76",
+      "action": "churn eats the value: LTV:CAC is 2.76, below the 3 floor; fix retention before spend, cutting monthly churn a point is worth more than any cheaper channel"
+    },
   validate(q) {
     for (const k of ["cac_usd", "price_usd", "gross_margin_pct", "churn_pct_monthly"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

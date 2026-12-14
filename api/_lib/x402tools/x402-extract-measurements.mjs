@@ -26,7 +26,27 @@ export const extractMeasurementsTool = {
   required: [],
   exampleQuery: { text: "5kg flour, 12.5 km run" },
   outputSchema: { type: "object", properties: { measurements: { type: "array" }, count: { type: "number" } }, required: ["measurements", "count"] },
-  outputExample: { measurements: [{ value: 5, unit: "kg", family: "weight", canonical_unit: "kg", canonical_value: 5, first_at: 0 }], count: 2 },
+  outputExample: {
+      "measurements": [
+        {
+          "value": 5,
+          "unit": "kg",
+          "family": "weight",
+          "canonical_unit": "kg",
+          "first_at": 0,
+          "canonical_value": 5
+        },
+        {
+          "value": 12.5,
+          "unit": "km",
+          "family": "length",
+          "canonical_unit": "m",
+          "first_at": 11,
+          "canonical_value": 12500
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

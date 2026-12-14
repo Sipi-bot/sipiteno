@@ -50,7 +50,19 @@ export const colorConvertTool = {
   required: [],
   exampleQuery: { hex: "#f80" },
   outputSchema: { type: "object", properties: { hex: { type: "string" }, rgb: { type: "array" }, "hsl": { "type": "array" } }, required: ["hex", "rgb", "hsl"] },
-  outputExample: { hex: "#ff8800", rgb: [255, 136, 0], hsl: [32, 100, 50] },
+  outputExample: {
+      "hex": "#ff8800",
+      "rgb": [
+        255,
+        136,
+        0
+      ],
+      "hsl": [
+        32,
+        100,
+        50
+      ]
+    },
   validate(q) {
     const toRgb = () => {
       if (q?.hex !== undefined && String(q.hex).trim() !== "") {

@@ -114,18 +114,18 @@ export const buildMinuteCostTool = {
     required: ["monthly_minutes", "billed_minutes", "overage", "cache_cut", "overage_after", "wait_cost", "total_monthly", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    monthly_minutes: 2640,
-    billed_minutes: 0,
-    overage: 0,
-    cache_cut: 792,
-    overage_after: 0,
-    wait_cost: 431.2,
-    total_monthly: 431.2,
-    verdict: "within_included",
-    money_note: "build-minute cost: billed minutes stay inside the included pool - but every queued build still parks an engineer at hourly rate, and idle wait is the bill nobody invoices for",
-    headline: "within_included: 0.00 USD overage on 6000 included minutes - the real CI bill here is 431.20 USD/month of engineer idle wait, not minutes",
-    action: "keep the plan and wire the build cache - it cannot cut overage you do not have, but it shrinks the idle wait",
-  },
+      "monthly_minutes": 2640,
+      "billed_minutes": 0,
+      "overage": 0,
+      "cache_cut": 792,
+      "overage_after": 0,
+      "wait_cost": 431.2,
+      "total_monthly": 431.2,
+      "verdict": "within_included",
+      "money_note": "build-minute cost: billed minutes stay inside the included pool - but every queued build still parks an engineer at hourly rate, and idle wait is the bill nobody invoices for",
+      "headline": "within_included: 0.00 USD overage on 6000 included minutes - the real CI bill here is 431.20 USD/month of engineer idle wait, not minutes",
+      "action": "keep the plan and wire the build cache - it cannot cut overage you do not have, but it shrinks the idle wait"
+    },
   validate(q) {
     if (q?.builds_per_day === undefined || String(q.builds_per_day).trim() === "") return { ok: false, error: "BUILDS_PER_DAY_REQUIRED" };
     const builds = Number(q.builds_per_day);

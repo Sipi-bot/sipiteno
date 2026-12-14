@@ -25,7 +25,23 @@ export const deadlineCheckTool = {
   required: ["deadline", "remaining_s"],
   exampleQuery: { deadline: "2027-01-15T09:00:00Z", remaining_s: "36000", pace_s: "0.25" },
   outputSchema: { type: "object", properties: { feasible: { type: "boolean" }, "verdict": { "type": "string" }, "deadline": { "type": "string" }, "seconds_left": { "type": "number" }, "time_left_human": { "type": "string" }, "work_remaining_s": { "type": "number" }, "pace_s": { "type": "number" }, "real_seconds_needed": { "type": "number" }, "real_needed_human": { "type": "string" }, "slack_s": { "type": "number" }, "slack_human": { "type": "string" }, "pace_needed_s": { "type": "number" }, "latest_safe_start": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
-  outputExample: { feasible: false },
+  outputExample: {
+      "feasible": true,
+      "verdict": "on_track",
+      "deadline": "2027-01-15T09:00:00.000Z",
+      "seconds_left": 2752846,
+      "time_left_human": "764h 40m",
+      "work_remaining_s": 36000,
+      "pace_s": 0.25,
+      "real_seconds_needed": 144000,
+      "real_needed_human": "40h 0m",
+      "slack_s": 2608846,
+      "slack_human": "724h 40m",
+      "pace_needed_s": 0.013,
+      "latest_safe_start": "2027-01-13T17:00:00.000Z",
+      "action": "fits with 724h 40m of slack; start no later than 2027-01-13T17:00:00.000Z",
+      "money_note": "on-track tasks should not get extra budget: the slack is 724h 40m, extra parallelism here is waste"
+    },
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

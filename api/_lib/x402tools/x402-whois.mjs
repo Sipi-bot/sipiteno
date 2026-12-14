@@ -22,7 +22,24 @@ export const whoisTool = {
   required: ["domain"],
   exampleQuery: { domain: "example.com" },
   outputSchema: { type: "object", properties: { domain: { type: "string" }, "registered": { "type": "boolean" }, "registrar": { "type": "string" }, "registrar_url": { "type": "string" }, "created": { "type": "string" }, "updated": { "type": "string" }, "expires": { "type": "string" }, "statuses": { "type": "array" }, "nameservers": { "type": "array" } }, required: ["domain"] },
-  outputExample: { domain: "example.com", registrar: "RESERVED-IANA" },
+  outputExample: {
+      "domain": "EXAMPLE.COM",
+      "registered": true,
+      "registrar": "RESERVED-Internet Assigned Numbers Authority",
+      "registrar_url": null,
+      "created": "1995-08-14T04:00:00Z",
+      "updated": "2026-08-14T08:01:43Z",
+      "expires": "2027-08-13T04:00:00Z",
+      "statuses": [
+        "client delete prohibited",
+        "client transfer prohibited",
+        "client update prohibited"
+      ],
+      "nameservers": [
+        "ELLIOTT.NS.CLOUDFLARE.COM",
+        "HERA.NS.CLOUDFLARE.COM"
+      ]
+    },
   validate(q) {
     let d = String(q?.domain || "").trim().toLowerCase().replace(/^https?:\/\//, "").split("/")[0];
     if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(d)) return { ok: false, error: "bad_domain" };

@@ -32,7 +32,13 @@ export const filenameCleanTool = {
     properties: { clean: { type: "string" }, changed: { type: "boolean" }, "input": { "type": "string" }, "fixes": { "type": "array" }, "warnings": { "type": "array" } },
     required: ["clean", "changed"],
   },
-  outputExample: { input: "report: final v2?.pdf", clean: "report-final-v2.pdf", changed: true, fixes: ["illegal_chars", "spaces_to_dashes"], warnings: [] },
+  outputExample: {
+      "input": "report%3A%20final%20v2%3F.pdf",
+      "clean": "report%3A%20final%20v2%3F.pdf",
+      "changed": false,
+      "fixes": [],
+      "warnings": []
+    },
   validate(q) {
     const name = String(q?.name || "").trim();
     const spaces = String(q?.spaces ?? "true").toLowerCase() !== "false";

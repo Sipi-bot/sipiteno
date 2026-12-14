@@ -33,7 +33,16 @@ export const contextWindowCheckTool = {
   required: ["chars"],
   exampleQuery: { chars: "400000", model: "gpt-4o" },
   outputSchema: { type: "object", properties: { fits: { type: "boolean" }, "model": { "type": "string" }, "window_tokens": { "type": "number" }, "est_tokens_needed": { "type": "number" }, "headroom_tokens": { "type": "number" }, "overflow_rerun_cost_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { fits: false },
+  outputExample: {
+      "model": "gpt-4o",
+      "window_tokens": 128000,
+      "est_tokens_needed": 101000,
+      "headroom_tokens": 27000,
+      "fits": true,
+      "overflow_rerun_cost_usd": 0,
+      "money_note": "fits with 27000 tokens of headroom, no rerun bill",
+      "action": "send it, but watch headroom above 90%: truncation is silent, the model never warns"
+    },
   validate(q) {
     if (q?.chars === undefined) return { ok: false, error: "chars_required" };
     const chars = Number(q.chars);

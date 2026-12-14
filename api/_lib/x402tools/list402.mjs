@@ -32,8 +32,48 @@ export const list402Tool = {
   },
   required: ["url", "name", "description", "contact"],
   exampleQuery: { url: "https://sipiteno.com/api/x402/x402-catalog-stats", name: "Sipi Catalog Stats", description: "Live x402 catalog market snapshot for agent research.", contact: "sales@sipiteno.com", price_usdc: "0.003", dry_run: "true" },
-  outputSchema: { type: "object", properties: { run_id: { type: "string" }, "ok": { "type": "boolean" }, "dry_run": { "type": "boolean" }, "host": { "type": "string" }, "ownership": { "type": "object" }, "plan": { "type": "array" } }, required: ["run_id"] },
-  outputExample: { run_id: "run_abc123", submitted: 2 },
+  outputSchema: { type: "object", properties: { run_id: { type: "string" }, "ok": { "type": "boolean" }, "dry_run": { "type": "boolean" }, "host": { "type": "string" }, "ownership": { "type": "object" }, "plan": { "type": "array" } }, required: ["ok"] },
+  outputExample: {
+      "ok": true,
+      "dry_run": true,
+      "host": "sipiteno.com",
+      "ownership": {
+        "ok": true,
+        "detail": "token file verified"
+      },
+      "plan": [
+        {
+          "catalog": "x402dash",
+          "action": "would_submit",
+          "reason": "open registry, verified with own endpoints 11 Dec"
+        },
+        {
+          "catalog": "402directory",
+          "action": "would_submit",
+          "reason": "open submissions API, verified schema 11 Dec"
+        },
+        {
+          "catalog": "402index",
+          "action": "skipped",
+          "reason": "terms not re-verified for third-party submission; not submitted in v1"
+        },
+        {
+          "catalog": "sml-directory",
+          "action": "skipped",
+          "reason": "terms not re-verified; not submitted in v1"
+        },
+        {
+          "catalog": "hive402",
+          "action": "skipped",
+          "reason": "terms not re-verified; not submitted in v1"
+        },
+        {
+          "catalog": "x402-list",
+          "action": "skipped",
+          "reason": "human-reviewed, terms not re-verified; not submitted in v1"
+        }
+      ]
+    },
   validate(q) {
     const url = String(q?.url || "").trim();
     if (!url) return { ok: false, error: "bad_request", hint: "url, name, description, contact are required" };

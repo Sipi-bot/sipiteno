@@ -27,7 +27,19 @@ export const cooldownJitterTool = {
   required: ["base_s"],
   exampleQuery: { base_s: "30", attempt: "3", jitter: "full", agents: "10", agent_index: "4" },
   outputSchema: { type: "object", properties: { wait_min_s: { type: "number" }, "base_s": { "type": "number" }, "attempt": { "type": "number" }, "jitter": { "type": "string" }, "backoff_s": { "type": "number" }, "wait_max_s": { "type": "number" }, "agent_slot_s": { "type": "number" }, "action": { "type": "string" }, "money_note": { "type": "string" }, "fleet_note": { "type": "string" }, "money_fleet_note": { "type": "string" } } },
-  outputExample: { wait_min_s: 30 },
+  outputExample: {
+      "base_s": 30,
+      "attempt": 3,
+      "jitter": "full",
+      "backoff_s": 120,
+      "wait_min_s": 30,
+      "wait_max_s": 120,
+      "agent_slot_s": 66,
+      "action": "sleep a random time in 30s..120s before retry 3; roll once, do not loop inside the window",
+      "money_note": "retrying without jitter wastes paid calls: a herd of retries burns each call fee while most still get 429",
+      "fleet_note": "with 10 agents, slot 4 waits 66s; the fleet spreads over 90.00s instead of hammering at once",
+      "money_fleet_note": "10 agents at once = 10 paid attempts that mostly fail together; the slot plan turns that into 10 spaced attempts that mostly succeed"
+    },
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

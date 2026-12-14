@@ -40,9 +40,13 @@ export const billAuditTool = {
     required: ["live_price", "verdict"],
   },
   outputExample: {
-    endpoint: "https://some-seller.com/api/x402/tool", live_price: 0.02, catalog_price: 0.005,
-    markup_ratio: 4, verdict: "markup: endpoint charges 0.02 USDC but is listed at 0.005 - 4x the catalog price",
-  },
+      "endpoint": "https://sipiteno.com/api/x402/x402-catalog-stats",
+      "live_price": 0.005,
+      "catalog_price": null,
+      "expected_price": null,
+      "markup_ratio": null,
+      "verdict": "fair check: endpoint charges 0.005 USDC live (no catalog reference to compare)"
+    },
   validate(q) {
     const raw = String(q?.endpoint || "").trim();
     if (!/^https:\/\/[^\s]+$/i.test(raw) || raw.length > 400) return { ok: false, error: "invalid_endpoint", hint: "full https URL of the paid endpoint" };

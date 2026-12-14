@@ -27,7 +27,16 @@ export const adBreakevenTool = {
   required: ["price_usd", "margin_pct", "click_to_lead_pct", "lead_to_customer_pct"],
   exampleQuery: { price_usd: "500", margin_pct: "60", click_to_lead_pct: "10", lead_to_customer_pct: "20" },
   outputSchema: { type: "object", properties: { max_cpc_usd: { type: "number" }, "max_cpa_usd": { "type": "number" }, "max_cpl_usd": { "type": "number" }, "safe_target_cpa_usd": { "type": "number" }, "safe_target_cpc_usd": { "type": "number" }, "roas_floor_x": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { max_cpc_usd: 6 },
+  outputExample: {
+      "max_cpa_usd": 300,
+      "max_cpl_usd": 60,
+      "max_cpc_usd": 6,
+      "safe_target_cpa_usd": 150,
+      "safe_target_cpc_usd": 3,
+      "roas_floor_x": 1.67,
+      "money_note": "break-even $300/customer, $60/lead, $6/click; safe bid $150 CPA ($3 CPC); ROAS floor 1.67x",
+      "action": "fat margins buy traffic: break-even is $300 per customer, so bid to $150 ($3 per click) and you still keep half the margin even on losing ad sets; the ROAS floor is 1.67x, anything above it is profit"
+    },
   validate(q) {
     for (const k of ["price_usd", "margin_pct", "click_to_lead_pct", "lead_to_customer_pct"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

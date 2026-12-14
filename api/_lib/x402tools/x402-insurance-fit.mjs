@@ -68,7 +68,29 @@ export const insuranceFitTool = {
     type: "object",
     properties: { verdict: { type: "string" }, annual_refund_exposure: { type: "number" }, expected_claims: { type: "number" }, "mode": { "type": "string" }, "ok": { "type": "boolean" }, "inputs": { "type": "object" }, "annual_calls": { "type": "number" }, "worst_month_exposure": { "type": "number" }, "thresholds": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { verdict: "self_insure", annual_refund_exposure: 10.95, expected_claims: 5475 },
+  outputExample: {
+      "mode": "model",
+      "ok": true,
+      "inputs": {
+        "price_usdc": 0.002,
+        "calls_per_day": 500,
+        "refund_rate_pct": 3
+      },
+      "annual_calls": 182500,
+      "expected_claims": 5475,
+      "annual_refund_exposure": 10.95,
+      "worst_month_exposure": 1.825,
+      "thresholds": {
+        "negligible_below": 50,
+        "insure_above": 1000
+      },
+      "verdict": "negligible",
+      "headline": "negligible: 10.95 USDC/year - below the 50 USDC floor, do not spend thought on it",
+      "action": "skip insurance; re-run this when call volume or refund rate moves",
+      "source_note": "micro-insurance pricing convention (2026): cover is quoted against annual expected loss, so any seller can reproduce the math offline",
+      "context_note": "risk family: x402-refund-sla (refund path), x402-insurance-fit (exposure sizing), x402-jurisdiction-check (compliance notes)",
+      "money_note": "insure the tail you cannot fund, self-insure the noise you can - the numbers above are the whole argument"
+    },
   validate(q) {
     const price = Number(q?.price_usdc);
     const calls = Number(q?.calls_per_day);

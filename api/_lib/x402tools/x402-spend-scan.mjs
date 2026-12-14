@@ -41,10 +41,13 @@ export const spendScanTool = {
     required: ["total_usdc", "payments", "top_recipients"],
   },
   outputExample: {
-    wallet: "0xF0c7...", hours: 24, payments: 6, total_usdc: 0.024,
-    top_recipients: [{ to: "0xe30f9cf...", amount: 0.003 }],
-    verdict: "0.024 USDC sent in 24h across 6 payments - average 0.004 per payment",
-  },
+      "wallet": "0xF0c793636277356DC2c12F215e770E415957edbf",
+      "hours": 24,
+      "payments": 0,
+      "total_usdc": 0,
+      "top_recipients": [],
+      "verdict": "no outgoing USDC from this wallet in the last 24h - it either idles or sends on another chain"
+    },
   validate(q) {
     const w = String(q?.wallet || "").trim();
     if (!/^0x[0-9a-fA-F]{40}$/.test(w)) return { ok: false, error: "invalid_wallet", hint: "40-hex 0x address" };

@@ -26,7 +26,21 @@ export const extractCashtagsTool = {
   required: [],
   exampleQuery: { text: "watch $AAPL and $BTC, skip $10" },
   outputSchema: { type: "object", properties: { cashtags: { type: "array" }, count: { type: "number" } }, required: ["cashtags", "count"] },
-  outputExample: { cashtags: [{ ticker: "AAPL", raw: "$AAPL", first_at: 6 }], count: 2 },
+  outputExample: {
+      "cashtags": [
+        {
+          "ticker": "AAPL",
+          "raw": "$AAPL",
+          "first_at": 6
+        },
+        {
+          "ticker": "BTC",
+          "raw": "$BTC",
+          "first_at": 16
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

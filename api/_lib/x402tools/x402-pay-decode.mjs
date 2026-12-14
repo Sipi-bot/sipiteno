@@ -32,15 +32,20 @@ export const payDecodeTool = {
     required: ["scheme", "pay_to"],
   },
   outputExample: {
-    scheme: "exact",
-    network: "Base (chain 8453)",
-    asset: "USDC (0x8335...2913)",
-    pay_to: "0xabc...",
-    amount: "0.005 USDC",
-    resource: "https://example.com/api/tool",
-    summary: "pay 0.005 USDC on Base to 0xabc... to call https://example.com/api/tool",
-    warnings: [],
-  },
+      "parsed": true,
+      "scheme": "unknown",
+      "network": "base",
+      "asset": "unknown",
+      "pay_to": "unknown",
+      "amount": "unknown",
+      "resource": "unknown",
+      "x402_version": 1,
+      "summary": "pay unknown on base to unknown to call unknown",
+      "warnings": [
+        "scheme missing - a compliant x402 response always declares exact or escrow",
+        "payTo missing - you cannot pay without it"
+      ]
+    },
   validate(q) {
     const b = String(q?.b64 || "").trim();
     if (!b) return { ok: false, error: "missing_b64", hint: "the X-PAYMENT-REQUIRED header value or raw accepts JSON" };

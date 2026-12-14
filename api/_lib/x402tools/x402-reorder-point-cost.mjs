@@ -112,16 +112,16 @@ export const reorderPointCostTool = {
     required: ["reorder_point_units", "safety_units", "carrying_cost_usd", "expected_stockout_cost", "total_monthly_cost", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    reorder_point_units: 560,
-    safety_units: 140,
-    carrying_cost_usd: 42,
-    expected_stockout_cost: 180,
-    total_monthly_cost: 222,
-    verdict: "safety_too_thin",
-    money_note: "reorder point cost: the expected stockout bill is bigger than what the safety buffer costs to carry - every unit you stock out eats margin you could have rented shelf space to protect, so fatten safety_stock_days",
-    headline: "safety_too_thin: 560.00 unit reorder point carries a 42.00 USD holding bill vs 180.00 USD expected stockout cost - stockouts win that fight 222.00 USD/month",
-    action: "raise safety_stock_days until carrying_cost_usd meets or passes expected_stockout_cost, then re-run this tool to confirm the new point is balanced",
-  },
+      "reorder_point_units": 560,
+      "safety_units": 140,
+      "carrying_cost_usd": 42,
+      "expected_stockout_cost": 180,
+      "total_monthly_cost": 222,
+      "verdict": "safety_too_thin",
+      "money_note": "reorder point cost: the expected stockout bill is bigger than what the safety buffer costs to carry - every unit you stock out eats margin you could have rented shelf space to protect, so fatten safety_stock_days",
+      "headline": "safety_too_thin: 560.00 unit reorder point carries a 42.00 USD holding bill vs 180.00 USD expected stockout cost - stockouts win that fight 222.00 USD/month",
+      "action": "raise safety_stock_days until carrying_cost_usd meets or passes expected_stockout_cost, then re-run this tool to confirm the new point is balanced"
+    },
   validate(q) {
     if (q?.sku_demand_units_month === undefined || String(q.sku_demand_units_month).trim() === "") return { ok: false, error: "SKU_DEMAND_UNITS_MONTH_REQUIRED" };
     const demand = Number(q.sku_demand_units_month);

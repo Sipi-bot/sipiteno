@@ -24,7 +24,22 @@ export const geocodeTool = {
   required: [],
   exampleQuery: { q: "Kyiv" },
   outputSchema: { type: "object", properties: { display_name: { type: "string" }, "found": { "type": "boolean" }, "mode": { "type": "string" }, "query": { "type": "string" }, "lat": { "type": "number" }, "lon": { "type": "number" }, "type": { "type": "string" }, "address": { "type": "object" }, "importance": { "type": "number" } }, required: ["display_name"] },
-  outputExample: {"display_name":"Kyiv, Ukraine","lat":50.45,"lon":30.52},
+  outputExample: {
+      "found": true,
+      "mode": "forward",
+      "query": "Kyiv",
+      "display_name": "Київ, Україна",
+      "lat": 50.4500336,
+      "lon": 30.5241361,
+      "type": "administrative",
+      "address": {
+        "city": "Київ",
+        "ISO3166-2-lvl4": "UA-30",
+        "country": "Україна",
+        "country_code": "ua"
+      },
+      "importance": 0.7858116068463067
+    },
   validate(q) {
     if (q?.q) {
       const s = String(q.q).trim();

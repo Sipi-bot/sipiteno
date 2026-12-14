@@ -28,7 +28,17 @@ export const webhookHealthCheckTool = {
   required: ["events_per_day"],
   exampleQuery: { events_per_day: "500", value_per_event: "5", missed_pct: "1", retries: "3" },
   outputSchema: { type: "object", properties: { lost_per_month: { type: "number" }, "events_per_day": { "type": "number" }, "missed_pct": { "type": "number" }, "retries": { "type": "number" }, "final_missed_pct": { "type": "number" }, "lost_per_day": { "type": "number" }, "risk_per_month_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { lost_per_month: 0 },
+  outputExample: {
+      "events_per_day": 500,
+      "missed_pct": 1,
+      "retries": 3,
+      "final_missed_pct": 0,
+      "lost_per_day": 0.000005,
+      "lost_per_month": 0.00015,
+      "risk_per_month_usd": 0,
+      "money_note": "500/day at 1% failure with 3 retries: 0.00015 events lost per month, $0 at risk",
+      "action": "retry budget covers this failure rate, but log every final miss: 100% silent loss is how incidents stay invisible"
+    },
   validate(q) {
     if (q?.events_per_day === undefined) return { ok: false, error: "events_per_day_required" };
     const events = Number(q.events_per_day);

@@ -25,7 +25,11 @@ export const normalizeWhitespaceTool = {
   required: [],
   exampleQuery: { text: "hello   world \r\n next  line" },
   outputSchema: { type: "object", properties: { result: { type: "string" }, chars_before: { type: "number" }, chars_after: { type: "number" } }, required: ["result", "chars_before", "chars_after"] },
-  outputExample: { result: "hello world\nnext line", chars_before: 27, chars_after: 20 },
+  outputExample: {
+      "result": "hello world\nnext line",
+      "chars_before": 27,
+      "chars_after": 21
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

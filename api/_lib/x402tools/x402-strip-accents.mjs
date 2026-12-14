@@ -23,7 +23,10 @@ export const stripAccentsTool = {
   required: [],
   exampleQuery: { text: "café Zoë naïve" },
   outputSchema: { type: "object", properties: { result: { type: "string" }, chars: { type: "number" } }, required: ["result", "chars"] },
-  outputExample: { result: "cafe Zoe naive", chars: 14 },
+  outputExample: {
+      "result": "cafe Zoe naive",
+      "chars": 14
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

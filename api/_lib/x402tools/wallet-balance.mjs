@@ -60,9 +60,27 @@ export const walletBalanceTool = {
     required: ["balances"],
   },
   outputExample: {
-    wallet: "0xe30f...",
-    balances: [{ token: "USDC", address: "0x8335...", balance: 0.984, decimals: 6 }],
-  },
+      "wallet": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "network": "Base",
+      "balances": [
+        {
+          "token": "USDC",
+          "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "balance": 7.852541,
+          "raw": "7852541",
+          "decimals": 6
+        },
+        {
+          "token": "WETH",
+          "address": "0x4200000000000000000000000000000000000006",
+          "balance": 0,
+          "raw": "0",
+          "decimals": 18
+        }
+      ],
+      "source": "ERC20 balanceOf on Base (on-chain read)",
+      "note": "Zero balances are real zeros. Charged only when at least one balance was read."
+    },
   validate(q) {
     const w = String(q?.wallet ?? "").trim();
     if (!isAddress(w)) return { ok: false, error: "invalid_wallet", hint: "0x wallet address" };

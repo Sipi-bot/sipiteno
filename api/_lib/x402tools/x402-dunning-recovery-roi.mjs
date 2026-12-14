@@ -129,17 +129,17 @@ export const dunningRecoveryRoiTool = {
     required: ["gross_recoverable", "recovered_usd", "dunning_fee_cost", "labor_cost", "net_monthly", "net_per_failed_dollar", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    gross_recoverable: 5100,
-    recovered_usd: 1785,
-    dunning_fee_cost: 9,
-    labor_cost: 70,
-    net_monthly: 1706,
-    net_per_failed_dollar: 0.3345,
-    verdict: "run_dunning",
-    money_note: "dunning recovery cost: automated retries keep a solid share of failed revenue and the per-attempt fees plus chase labor are rounding errors next to the recovery - run the dunning sequence this month",
-    headline: "run_dunning: 60 failed payments recover 1785.00 USD, costing 79.00 USD in fees plus labor - net 1706.00 USD monthly (0.3345 USD per failed dollar)",
-    action: "route failed payments into the dunning sequence; re-run if the recovery rate slips under 25 pct or the per-attempt fee rises",
-  },
+      "gross_recoverable": 5100,
+      "recovered_usd": 1785,
+      "dunning_fee_cost": 9,
+      "labor_cost": 70,
+      "net_monthly": 1706,
+      "net_per_failed_dollar": 0.3345,
+      "verdict": "run_dunning",
+      "money_note": "dunning recovery cost: automated retries keep a solid share of failed revenue and the per-attempt fees plus chase labor are rounding errors next to the recovery - run the dunning sequence this month",
+      "headline": "run_dunning: 60 failed payments recover 1785.00 USD, costing 79.00 USD in fees plus labor - net 1706.00 USD monthly (0.3345 USD per failed dollar)",
+      "action": "route failed payments into the dunning sequence; re-run if the recovery rate slips under 25 pct or the per-attempt fee rises"
+    },
   validate(q) {
     if (q?.failed_payments_count === undefined || String(q.failed_payments_count).trim() === "") return { ok: false, error: "FAILED_PAYMENTS_COUNT_REQUIRED" };
     const count = Number(q.failed_payments_count);

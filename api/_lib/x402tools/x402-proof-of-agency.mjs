@@ -119,7 +119,31 @@ export const proofOfAgencyTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, poa: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", poa: { version: "poa.v1" } },
+  outputExample: {
+      "mode": "make",
+      "poa": {
+        "version": "poa.v1",
+        "agent_id": "buyer-agent-7",
+        "principal_ref": "0xABC...def",
+        "scopes": [
+          "purchase_up_to_0.05_usdc",
+          "browse_catalog"
+        ],
+        "expiry": "2027-06-30",
+        "expiry_mode": "dated",
+        "signature": "unsigned_placeholder",
+        "binding": "principal_declared"
+      },
+      "self_check": {
+        "verdict": "poa_ready",
+        "score": 100
+      },
+      "headline": "poa.v1 block ready: buyer-agent-7 for 0xABC...def, 2 scope(s), expiry 2027-06-30",
+      "action": "present this block with your first request to a seller; replace the signature placeholder before shipping anything binding",
+      "source_note": "agentic-economy consensus: sellers 402-challenge agents they cannot attribute - a principal declaration plus scopes answers 'who is on the other side of this payment'",
+      "context_note": "identity family: x402-proof-of-agency (agent->principal), x402-payer-attestation (buyer self-attestation), x402-seller-identity (seller card)",
+      "money_note": "an unattributed agent pays full friction; a scoped one pays the sticker price"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

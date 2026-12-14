@@ -26,7 +26,21 @@ export const extractHexColorsTool = {
   required: [],
   exampleQuery: { text: "primary #1A2b3C, accent #f08" },
   outputSchema: { type: "object", properties: { colors: { type: "array" }, count: { type: "number" } }, required: ["colors", "count"] },
-  outputExample: { colors: [{ hex: "#1a2b3c", raw: "#1A2b3C", first_at: 8 }], count: 2 },
+  outputExample: {
+      "colors": [
+        {
+          "hex": "#1a2b3c",
+          "raw": "#1A2b3C",
+          "first_at": 8
+        },
+        {
+          "hex": "#ff0088",
+          "raw": "#f08",
+          "first_at": 24
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

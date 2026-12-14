@@ -41,7 +41,20 @@ export const escrowSessionFitTool = {
     type: "object",
     properties: { verdict: { type: "string" }, escrow_commit_usd: { type: "number" }, "price_per_call_usd": { "type": "number" }, "calls_per_session": { "type": "number" }, "sessions_per_day": { "type": "number" }, "max_locked_funds_usd": { "type": "number" }, "monthly_volume_usd": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "refund_note": { "type": "string" }, "spec_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "tiered_sessions_wins", escrow_commit_usd: 0.4 },
+  outputExample: {
+      "verdict": "tiered_sessions_wins",
+      "price_per_call_usd": 0.004,
+      "calls_per_session": 100,
+      "sessions_per_day": 4,
+      "escrow_commit_usd": 0.4,
+      "max_locked_funds_usd": 1.6,
+      "monthly_volume_usd": 48,
+      "headline": "usage varies too much for one ceiling: at $0.004/call a flat $0.4 commit either locks too much for light buyers or cuts off heavy ones mid-session - two signed tiers fit both",
+      "action": "ship two tiers, e.g. light $0.1 (up to 25 calls) and heavy $0.4 (up to 100 calls), each its own signed session ceiling - the 402 header advertises the ceiling, unused escrow returns via the refund exit ramp",
+      "refund_note": "max locked per buyer is $1.6 at the heavy tier (4 concurrent x $0.4); keep refunds at the tier ceiling so partial-session math never enters your dispute flow",
+      "spec_note": "x402.org/x402-batch-settlement (Cloudflare + Coinbase authors): buyer commits into EVM escrow or channel, every interaction carries a signed cumulative voucher, 402 header advertises signed up-to ceilings, seller captures actual usage, buyers keep defined refund and withdrawal exit ramps",
+      "context_note": "use after x402-batch-settle-fit picked the batch scheme; this tool sizes its session lifecycle"
+    },
   validate(q) {
     const out = {};
     if (q?.price_per_call_usd === undefined) return { ok: false, error: "price_per_call_usd_required" };

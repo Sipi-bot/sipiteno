@@ -33,7 +33,20 @@ export const registryAuditTool = {
   required: ["calls_per_month", "num_tools", "avg_schema_tokens", "price_in_per_M", "prune_pct"],
   exampleQuery: { calls_per_month: "50000", num_tools: "100", avg_schema_tokens: "800", price_in_per_M: "3", prune_pct: "40" },
   outputSchema: { type: "object", properties: { registry_tokens: { type: "number" }, "context_share_pct": { "type": "number" }, "overhead_per_call_usd": { "type": "number" }, "overhead_monthly_usd": { "type": "number" }, "equivalent_free_tool_calls_monthly": { "type": "number" }, "pruned_registry_tokens": { "type": "number" }, "pruned_overhead_monthly_usd": { "type": "number" }, "savings_monthly_usd": { "type": "number" }, "savings_annual_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { registry_tokens: 80000 },
+  outputExample: {
+      "registry_tokens": 80000,
+      "context_share_pct": 40,
+      "overhead_per_call_usd": 0.24,
+      "overhead_monthly_usd": 12000,
+      "equivalent_free_tool_calls_monthly": 6000000,
+      "pruned_registry_tokens": 48000,
+      "pruned_overhead_monthly_usd": 7200,
+      "savings_monthly_usd": 4800,
+      "savings_annual_usd": 57600,
+      "money_note": "80000 registry tokens per call = $0.24 overhead, $12000/mo at 50000 calls; a 40% prune saves $4800/mo (57600/yr)",
+      "headline": "prune now: the registry burns 80000 tokens on every call (40% of a 200k window), costing $0.24/call and $12000/mo, the same as 6000000 free tool calls a month, and pruning 40% saves $4800/mo (40%) or $57600/yr",
+      "action": "cut to 48000 tokens of registry: merge overlapping tools, drop anything unused in the last 30 days, and shrink descriptions to one line each; then re-run this audit to check the new overhead"
+    },
   validate(q) {
     const out = {};
     for (const k of ["calls_per_month", "num_tools", "avg_schema_tokens", "price_in_per_M", "prune_pct"]) {

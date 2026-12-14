@@ -31,7 +31,13 @@ export const sentencesTool = {
     properties: { count: { type: "number" }, sentences: { type: "array", items: { type: "string" } } },
     required: ["count", "sentences"],
   },
-  outputExample: { count: 2, sentences: ["Dr. Smith paid $3.14 in the U.S.A. on Dec. 5th.", "Then he left."] },
+  outputExample: {
+      "count": 2,
+      "sentences": [
+        "Dr. Smith paid $3.14 in the U.S.A. on Dec. 5th.",
+        "Then he left."
+      ]
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

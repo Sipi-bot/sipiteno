@@ -142,19 +142,19 @@ export const freemiumMarginTool = {
     required: ["infra_monthly_usd", "support_hours", "support_monthly_usd", "free_tier_cost", "paid_mrr", "cac_proxy", "free_ratio", "cost_share_pct", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    infra_monthly_usd: 800,
-    support_hours: 8,
-    support_monthly_usd: 280,
-    free_tier_cost: 1080,
-    paid_mrr: 4800,
-    cac_proxy: 3.375,
-    free_ratio: 25,
-    cost_share_pct: 22.5,
-    verdict: "cap_features",
-    money_note: "freemium margin: the free tier is survivable but not cheap - user ratio sits in the 2x-20x band or cost share in the 10-25% band, so fence the free tier instead of killing it",
-    headline: "cap_features: 8000 free users cost 1080.00 USD/mo against 4800.00 USD MRR from 320 paid (ratio 25.00x, cost share 22.50%)",
-    action: "cap the free tier: tighten feature limits and storage so free stays cheap without killing the funnel - re-run after each cap to watch cost share against the 25% line",
-  },
+      "infra_monthly_usd": 800,
+      "support_hours": 8,
+      "support_monthly_usd": 280,
+      "free_tier_cost": 1080,
+      "paid_mrr": 4800,
+      "cac_proxy": 3.375,
+      "free_ratio": 25,
+      "cost_share_pct": 22.5,
+      "verdict": "cap_features",
+      "money_note": "freemium margin: the free tier is survivable but not cheap - user ratio sits in the 2x-20x band or cost share in the 10-25% band, so fence the free tier instead of killing it",
+      "headline": "cap_features: 8000 free users cost 1080.00 USD/mo against 4800.00 USD MRR from 320 paid (ratio 25.00x, cost share 22.50%)",
+      "action": "cap the free tier: tighten feature limits and storage so free stays cheap without killing the funnel - re-run after each cap to watch cost share against the 25% line"
+    },
   validate(q) {
     if (q?.free_users === undefined || String(q.free_users).trim() === "") return { ok: false, error: "FREE_USERS_REQUIRED" };
     const free = Number(q.free_users);

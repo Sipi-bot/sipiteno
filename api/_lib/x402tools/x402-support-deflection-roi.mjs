@@ -107,17 +107,17 @@ export const supportDeflectionRoiTool = {
     required: ["deflected_tickets", "gross_savings_usd", "ai_cost_usd", "csat_penalty_usd", "net_monthly_usd", "roi_pct", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    deflected_tickets: 320,
-    gross_savings_usd: 1920,
-    ai_cost_usd: 6.4,
-    csat_penalty_usd: 9.6,
-    net_monthly_usd: 1904,
-    roi_pct: 99.17,
-    verdict: "scale_deflection",
-    money_note: "deflection roi: every deflected ticket is human labor you never pay for - AI cost and CSAT drag barely dent the savings here, so widen the deflection funnel",
-    headline: "scale_deflection: 320 tickets deflected saves 1920.00 USD/month, net 1904.00 USD (99.17% roi) - deflect harder",
-    action: "raise the deflection ceiling and route more tiers to the AI layer; re-run monthly to confirm roi stays above 60% as ticket mix shifts",
-  },
+      "deflected_tickets": 320,
+      "gross_savings_usd": 1920,
+      "ai_cost_usd": 6.4,
+      "csat_penalty_usd": 9.6,
+      "net_monthly_usd": 1904,
+      "roi_pct": 99.17,
+      "verdict": "scale_deflection",
+      "money_note": "deflection roi: every deflected ticket is human labor you never pay for - AI cost and CSAT drag barely dent the savings here, so widen the deflection funnel",
+      "headline": "scale_deflection: 320 tickets deflected saves 1920.00 USD/month, net 1904.00 USD (99.17% roi) - deflect harder",
+      "action": "raise the deflection ceiling and route more tiers to the AI layer; re-run monthly to confirm roi stays above 60% as ticket mix shifts"
+    },
   validate(q) {
     if (q?.tickets_per_month === undefined || String(q.tickets_per_month).trim() === "") return { ok: false, error: "TICKETS_PER_MONTH_REQUIRED" };
     const tickets = Number(q.tickets_per_month);

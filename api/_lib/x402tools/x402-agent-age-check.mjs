@@ -115,7 +115,18 @@ export const agentAgeCheckTool = {
   required: ["agent_id"],
   exampleQuery: { agent_id: "1235480", chain: "base" },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, age_days: { type: "number" }, "agent_id": { "type": "string" }, "chain": { "type": "string" }, "registry": { "type": "string" }, "first_mint_block": { "type": "number" }, "registered_at": { "type": "string" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "age_days"] },
-  outputExample: { verdict: "established_agent", age_days: 214, first_mint_block: 29834112, registered_at: "2026-05-11T00:00:00.000Z", chain: "base" },
+  outputExample: {
+      "verdict": "new_agent",
+      "age_days": 2,
+      "agent_id": "1235480",
+      "chain": "base",
+      "registry": "0x8004A169FB4a3325136EB29fA0ceB6D2e539a432",
+      "first_mint_block": 69437409,
+      "registered_at": "2026-12-12T12:17:37.000Z",
+      "money_note": "age check base: agent registered 2 days ago; brand-new agents carry the highest counterparty risk",
+      "headline": "new_agent: registered under 30 days ago — probe with the smallest possible paid call first",
+      "action": "cap exposure at one preview-priced call, or demand an escrow-style split settlement before scaling up"
+    },
   validate(v) {
     const id = Number(String(v.agent_id || "").trim());
     if (!Number.isInteger(id) || id < 1 || id > 1e12) {

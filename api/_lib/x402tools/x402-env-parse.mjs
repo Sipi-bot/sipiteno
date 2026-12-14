@@ -28,7 +28,13 @@ export const envParseTool = {
   required: [],
   exampleQuery: { env: "PORT=8080\nHOST=localhost", mode: "json" },
   outputSchema: { type: "object", properties: { text: { type: "object" }, keys: { type: "number" } }, required: ["text", "keys"] },
-  outputExample: { text: { PORT: "8080", HOST: "localhost" }, keys: 2 },
+  outputExample: {
+      "text": {
+        "PORT": "8080",
+        "HOST": "localhost"
+      },
+      "keys": 2
+    },
   validate(q) {
     const mode = String(q?.mode || "json").toLowerCase();
     if (!["json", "env"].includes(mode)) return { ok: false, error: "invalid_mode", hint: "json or env" };

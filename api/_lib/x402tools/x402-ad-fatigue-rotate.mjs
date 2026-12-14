@@ -117,18 +117,18 @@ export const adFatigueRotateTool = {
     required: ["fatigue_pct", "ctr_lost_ratio", "inflation_ratio", "cpa_inflation_usd", "wasted_30d_usd", "new_creative_cost_usd", "days_running", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    fatigue_pct: 50,
-    ctr_lost_ratio: 0.5,
-    inflation_ratio: 1,
-    cpa_inflation_usd: 40,
-    wasted_30d_usd: 15000,
-    new_creative_cost_usd: 800,
-    days_running: 60,
-    verdict: "rotate_now",
-    money_note: "ad fatigue rotate: CTR decay has crossed the fatigue line and the next 30 days of inflated CPAs cost over 3x a fresh creative batch - every day of delay burns spend that a rotation would recover",
-    headline: "rotate_now: CTR fell 1.8% -> 0.9% over 60 days (50% fatigue) - an estimated 15000.00 USD of waste in the next 30 days vs 800.00 USD for new creative",
-    action: "pause or rotate the creative this week and brief a new batch against the 1% CTR target; re-run with the new set's first-week CTR as ctr_start_pct to watch the fresh decay curve",
-  },
+      "fatigue_pct": 50,
+      "ctr_lost_ratio": 0.5,
+      "inflation_ratio": 1,
+      "cpa_inflation_usd": 40,
+      "wasted_30d_usd": 15000,
+      "new_creative_cost_usd": 800,
+      "days_running": 60,
+      "verdict": "rotate_now",
+      "money_note": "ad fatigue rotate: CTR decay has crossed the fatigue line and the next 30 days of inflated CPAs cost over 3x a fresh creative batch - every day of delay burns spend that a rotation would recover",
+      "headline": "rotate_now: CTR fell 1.8% -> 0.9% over 60 days (50% fatigue) - an estimated 15000.00 USD of waste in the next 30 days vs 800.00 USD for new creative",
+      "action": "pause or rotate the creative this week and brief a new batch against the 1% CTR target; re-run with the new set's first-week CTR as ctr_start_pct to watch the fresh decay curve"
+    },
   validate(q) {
     if (q?.daily_spend_usd === undefined || String(q.daily_spend_usd).trim() === "") return { ok: false, error: "DAILY_SPEND_USD_REQUIRED" };
     const spend = Number(q.daily_spend_usd);

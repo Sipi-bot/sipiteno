@@ -114,17 +114,17 @@ export const chargebackFightRoiTool = {
     required: ["disputed_value", "expected_recovered", "fight_cost_fees", "fight_cost_labor", "net_from_fighting", "auto_refund_net", "win_rate_pct", "verdict", "money_note", "action"],
   },
   outputExample: {
-    disputed_value: 1760,
-    expected_recovered: 792,
-    fight_cost_fees: 200,
-    fight_cost_labor: 420,
-    net_from_fighting: 172,
-    auto_refund_net: -1760,
-    win_rate_pct: 45,
-    verdict: "fight_chargebacks",
-    money_note: "chargeback fight roi: representment wins 45.00% of 8 cases for 792.00 USD, beating the -1760.00 USD of writing off every dispute - after 200.00 USD in fees and 420.00 USD of labor you still net 172.00 USD, so fight the batch",
-    action: "fight all 8 chargebacks this batch; re-run when the monthly count doubles or the average disputed amount shifts by 50% so the labor line can flip the verdict",
-  },
+      "disputed_value": 1760,
+      "expected_recovered": 792,
+      "fight_cost_fees": 200,
+      "fight_cost_labor": 420,
+      "net_from_fighting": 172,
+      "auto_refund_net": -1760,
+      "win_rate_pct": 45,
+      "verdict": "fight_chargebacks",
+      "money_note": "chargeback fight roi: representment wins 45.00% of 8 cases for 792.00 USD, beating the -1760.00 USD of writing off every dispute - after 200.00 USD in fees and 420.00 USD of labor you still net 172.00 USD, so fight the batch",
+      "action": "fight all 8 chargebacks this batch; re-run when the monthly count doubles or the average disputed amount shifts by 50% so the labor line can flip the verdict"
+    },
   validate(q) {
     if (q?.chargebacks_per_month === undefined || String(q.chargebacks_per_month).trim() === "") return { ok: false, error: "CHARGEBACKS_PER_MONTH_REQUIRED" };
     const count = Number(q.chargebacks_per_month);

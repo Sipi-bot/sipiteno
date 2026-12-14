@@ -128,7 +128,12 @@ export const plistJsonTool = {
   required: [],
   exampleQuery: { plist: "<plist><dict><key>id</key><integer>7</integer></dict></plist>", mode: "json" },
   outputSchema: { type: "object", properties: { text: { type: "object" }, type: { type: "string" } }, required: ["text", "type"] },
-  outputExample: { text: { id: 7 }, type: "dict" },
+  outputExample: {
+      "text": {
+        "id": 7
+      },
+      "type": "dict"
+    },
   validate(q) {
     const mode = String(q?.mode || "json").toLowerCase();
     if (!["json", "plist"].includes(mode)) return { ok: false, error: "invalid_mode", hint: "json or plist" };

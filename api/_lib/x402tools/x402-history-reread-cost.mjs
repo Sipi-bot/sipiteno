@@ -32,7 +32,16 @@ export const historyRereadTool = {
   required: ["turns_per_month", "history_tokens", "summary_pct", "price_in_per_M"],
   exampleQuery: { turns_per_month: "3000", history_tokens: "8000", summary_pct: "10", price_in_per_M: "3" },
   outputSchema: { type: "object", properties: { reread_month_usd: { type: "number" }, "summary_month_usd": { "type": "number" }, "savings_summary_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "history_per_turn_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { reread_month_usd: 72 },
+  outputExample: {
+      "reread_month_usd": 72,
+      "summary_month_usd": 7.2,
+      "savings_summary_usd": 64.8,
+      "savings_share_pct": 90,
+      "history_per_turn_usd": 0.024,
+      "money_note": "3000 turns x 8000 tokens = $72/mo; 10% summary = $7.2 (90% saved)",
+      "headline": "compact every few turns: 8000 tokens re-read per turn cost $72/mo across 3000 turns, mid-size enough that folding history every ten turns keeps the recall",
+      "action": "fold the transcript into a summary every 10 turns: savings up to $64.8/mo with no re-summarize churn"
+    },
   validate(q) {
     const out = {};
     for (const k of ["turns_per_month", "history_tokens", "summary_pct", "price_in_per_M"]) {

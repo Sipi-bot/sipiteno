@@ -64,7 +64,11 @@ export const textExtractTool = {
     properties: { text: { type: "string" }, original_length: { type: "number" }, text_length: { type: "number" } },
     required: ["text", "original_length", "text_length"],
   },
-  outputExample: { text: "Hello world", original_length: 23, text_length: 11 },
+  outputExample: {
+      "text": "%3Cp%3EHello%20%3Cb%3Eworld%3C%2Fb%3E%3C%2Fp%3E",
+      "original_length": 47,
+      "text_length": 47
+    },
   validate(q) {
     const input = String(q?.input ?? "");
     const mode = String(q?.mode || "html").toLowerCase();

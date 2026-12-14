@@ -28,7 +28,24 @@ export const extractPhonesTool = {
   required: [],
   exampleQuery: { text: "Call +1 (555) 123-4567 or 020 7946 0958." },
   outputSchema: { type: "object", properties: { phones: { type: "array" }, unique: { type: "number" }, "total": { "type": "number" } }, required: ["phones", "unique"] },
-  outputExample: { phones: [{ raw: "+1 (555) 123-4567", digits: "15551234567", normalized: "+15551234567" }], total: 2, unique: 2 },
+  outputExample: {
+      "phones": [
+        {
+          "raw": "+1 (555) 123-4567",
+          "digits": "15551234567",
+          "normalized": "+15551234567",
+          "assumed_cc": null
+        },
+        {
+          "raw": "020 7946 0958",
+          "digits": "02079460958",
+          "normalized": "+02079460958",
+          "assumed_cc": null
+        }
+      ],
+      "total": 2,
+      "unique": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

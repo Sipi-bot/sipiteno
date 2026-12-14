@@ -106,14 +106,14 @@ export const agentUnitEconomicsTool = {
     required: ["verdict", "cost_per_task_usd", "margin_usd", "margin_pct", "money_note", "headline", "action"],
   },
   outputExample: {
-    verdict: "profitable",
-    cost_per_task_usd: 0.0792,
-    margin_usd: 0.4208,
-    margin_pct: 84.2,
-    money_note: "unit economics: after model spend, tool calls and the human fix bill on failures, the operator keeps most of each task's revenue - volume compounds into profit, not into model-vendor invoices",
-    headline: "profitable: each task clears its full stack cost and leaves real operator margin - scale volume before touching price",
-    action: "hold the failure rate where it is, route more tasks to this agent, and re-run this check only when model pricing or tool costs move",
-  },
+      "verdict": "profitable",
+      "cost_per_task_usd": 0.0792,
+      "margin_usd": 0.4208,
+      "margin_pct": 84.2,
+      "money_note": "unit economics: after model spend, tool calls and the human fix bill on failures, the operator keeps most of each task's revenue - volume compounds into profit, not into model-vendor invoices",
+      "headline": "profitable: each task clears its full stack cost and leaves real operator margin - scale volume before touching price",
+      "action": "hold the failure rate where it is, route more tasks to this agent, and re-run this check only when model pricing or tool costs move"
+    },
   validate(q) {
     if (q?.revenue_per_task_usd === undefined || String(q.revenue_per_task_usd).trim() === "") return { ok: false, error: "revenue_per_task_usd_required" };
     const revenue_per_task_usd = Number(q.revenue_per_task_usd);

@@ -33,9 +33,14 @@ export const utmBuilderTool = {
     required: ["url", "warnings"],
   },
   outputExample: {
-    url: "https://sipiteno.com/x402?utm_source=reddit&utm_medium=post&utm_campaign=launch-dec",
-    warnings: [],
-  },
+      "url": "https://sipiteno.com/x402?utm_source=reddit&utm_medium=post&utm_campaign=launch-dec",
+      "tags": {
+        "utm_source": "reddit",
+        "utm_medium": "post",
+        "utm_campaign": "launch-dec"
+      },
+      "warnings": []
+    },
   validate(q) {
     const raw = String(q?.url || "").trim();
     const need = ["source", "medium", "campaign"].map((k) => String(q?.[k] || "").trim());

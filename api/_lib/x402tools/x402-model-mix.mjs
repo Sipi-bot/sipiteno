@@ -38,7 +38,18 @@ export const modelMixTool = {
   required: ["tasks_per_month", "share_easy_pct", "premium_in_per_M", "premium_out_per_M", "cheap_in_per_M", "cheap_out_per_M", "avg_tokens_in", "avg_tokens_out"],
   exampleQuery: { tasks_per_month: "500000", share_easy_pct: "70", premium_in_per_M: "3", premium_out_per_M: "15", cheap_in_per_M: "0.25", cheap_out_per_M: "1", avg_tokens_in: "4000", avg_tokens_out: "500", quality_risk_pct: "5" },
   outputSchema: { type: "object", properties: { savings_pct: { type: "number" }, "routeable_pct": { "type": "number" }, "cost_all_premium_monthly_usd": { "type": "number" }, "cost_routed_monthly_usd": { "type": "number" }, "savings_monthly_usd": { "type": "number" }, "savings_annual_usd": { "type": "number" }, "premium_tasks_kept": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { savings_pct: 61 },
+  outputExample: {
+      "routeable_pct": 70,
+      "cost_all_premium_monthly_usd": 9750,
+      "cost_routed_monthly_usd": 3450,
+      "savings_monthly_usd": 6300,
+      "savings_annual_usd": 75600,
+      "savings_pct": 64.6,
+      "premium_tasks_kept": 150000,
+      "money_note": "$0.0195 premium per task vs $0.0015 cheap, routing 70% of 500000/mo saves $6300/mo (64.6%)",
+      "headline": "route 70% of 500000 tasks to the cheap model: $9750/mo all-premium drops to $3450/mo, saving $6300/mo (64.6%) or $75600/yr, keeping 150000 tasks on premium for quality",
+      "action": "ship the router: route exactly the easy-class tasks, cap total routing at 70% to stay inside your 5% risk allowance, and spot-check 3000 premium-route outputs per week for quality drift"
+    },
   validate(q) {
     const out = {};
     for (const k of ["tasks_per_month", "share_easy_pct", "premium_in_per_M", "premium_out_per_M", "cheap_in_per_M", "cheap_out_per_M", "avg_tokens_in", "avg_tokens_out"]) {

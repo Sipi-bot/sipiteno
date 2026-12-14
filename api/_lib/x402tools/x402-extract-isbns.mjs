@@ -25,7 +25,17 @@ export const extractIsbnsTool = {
   required: [],
   exampleQuery: { text: "isbn 978-3-16-148410-0" },
   outputSchema: { type: "object", properties: { isbns: { type: "array" }, count: { type: "number" } }, required: ["isbns", "count"] },
-  outputExample: { isbns: [{ raw: "978-3-16-148410-0", normalized: "9783161484100", kind: "ISBN-13", first_at: 5 }], count: 1 },
+  outputExample: {
+      "isbns": [
+        {
+          "raw": "978-3-16-148410-0",
+          "normalized": "9783161484100",
+          "kind": "ISBN-13",
+          "first_at": 5
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

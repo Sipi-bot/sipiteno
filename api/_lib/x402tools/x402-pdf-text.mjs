@@ -61,7 +61,12 @@ export const pdfTextTool = {
   required: ["url"],
   exampleQuery: { url: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf" },
   outputSchema: { type: "object", properties: { text: { type: "string" }, "url": { "type": "string" }, "pages_est": { "type": "number" }, "note": { "type": "string" } }, required: ["text"] },
-  outputExample: { text: "Dummy PDF file" },
+  outputExample: {
+      "url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+      "pages_est": 1,
+      "text": "",
+      "note": "no_text_layer_likely_scanned"
+    },
   validate(q) {
     let u = String(q?.url ?? "").trim();
     if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = "https://" + u;

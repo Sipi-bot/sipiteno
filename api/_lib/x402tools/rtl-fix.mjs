@@ -200,14 +200,31 @@ export const rtlFixTool = {
     required: ["fixed_text", "detected"],
   },
   outputExample: {
-    fixed_text: "2026 hello שלום",
-    detected: "visual",
-    confidence: 0.8,
-    strategies: { visual: 1, runs: 0, unchanged: 0 },
-    lines: [{ line: 1, strategy: "visual", changed: true, share_rtl: 0.5, markers: ["reversed_year:6202->2026"], segments: [] }],
-    alternatives: [],
-    note: "Deterministic repair; verify critical content manually. Preview: /api/x402/rtl-fix-preview",
-  },
+      "fixed_text": "%D7%9D%D7%95%D7%9C%D7%A9 hello 6202",
+      "detected": "none",
+      "confidence": 0,
+      "strategies": {
+        "visual": 0,
+        "runs": 0,
+        "unchanged": 1
+      },
+      "lines": [
+        {
+          "line": 1,
+          "strategy": "runs",
+          "changed": false,
+          "share_rtl": 0,
+          "markers": [
+            "reversed_year:6202->2026"
+          ],
+          "segments": []
+        }
+      ],
+      "alternatives": [],
+      "input_chars": 35,
+      "changed": false,
+      "note": "Deterministic repair; verify critical content manually. Preview: /api/x402/rtl-fix-preview"
+    },
   validate(q) {
     const text = String(q.text ?? "");
     if (text.length < 1 || text.length > 20000) return { ok: false, error: "missing_or_invalid_text", hint: "text=1..20000 chars" };

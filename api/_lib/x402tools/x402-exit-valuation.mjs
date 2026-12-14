@@ -27,7 +27,17 @@ export const exitValuationTool = {
   required: ["mrr_usd", "profit_margin_pct", "monthly_churn_pct"],
   exampleQuery: { mrr_usd: "8000", profit_margin_pct: "50", monthly_churn_pct: "2" },
   outputSchema: { type: "object", properties: { multiple_x: { type: "number" }, "monthly_profit_usd": { "type": "number" }, "churn_band": { "type": "string" }, "fair_ask_usd": { "type": "number" }, "ask_range_low_usd": { "type": "number" }, "ask_range_high_usd": { "type": "number" }, "next_band_churn_threshold_pct": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { multiple_x: 3 },
+  outputExample: {
+      "monthly_profit_usd": 4000,
+      "churn_band": "strong",
+      "multiple_x": 3,
+      "fair_ask_usd": 12000,
+      "ask_range_low_usd": 9600,
+      "ask_range_high_usd": 14400,
+      "next_band_churn_threshold_pct": 3,
+      "money_note": "$4000/mo profit at 3x (churn 2%, strong) = fair ask $12000, range $9600-14400",
+      "action": "strong base: 2% churn earns 3x, a fair ask is $12000 (range $9600 to $14400); cutting churn under 1% moves you to the 4x band and adds $4000 to the price without another customer"
+    },
   validate(q) {
     for (const k of ["mrr_usd", "profit_margin_pct", "monthly_churn_pct"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

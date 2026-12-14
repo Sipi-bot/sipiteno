@@ -37,10 +37,15 @@ export const spendForecastTool = {
     required: ["daily", "monthly", "verdict"],
   },
   outputExample: {
-    price_per_call: "0.003", calls_per_day: "200",
-    daily: 0.6, monthly: 18.0, monthly_p90: 27.0,
-    verdict: "within budget: 18 USDC/month typical, 27 USDC at p90 bursts, cap 30 leaves 3 USDC headroom",
-  },
+      "price_per_call": 0.003,
+      "calls_per_day": 200,
+      "burst": 1.5,
+      "budget": 30,
+      "daily": 0.6,
+      "monthly": 18,
+      "monthly_p90": 27,
+      "verdict": "within budget: 18 USDC/month typical, 27 at p90 bursts, cap 30 leaves 3 headroom"
+    },
   validate(q) {
     const price = num(q?.price_per_call);
     const calls = num(q?.calls_per_day);

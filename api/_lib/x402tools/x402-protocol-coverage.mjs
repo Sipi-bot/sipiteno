@@ -141,7 +141,37 @@ export const protocolCoverageTool = {
     type: "object",
     properties: { verdict: { type: "string" }, dialects: { type: "array" }, "challenges": { "type": "array" }, "wellknown": { "type": "object" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "multi_protocol", dialects: ["x402_v2", "mpp"] },
+  outputExample: {
+      "verdict": "not_gated",
+      "dialects": [
+        "mpp"
+      ],
+      "challenges": [
+        {
+          "dialect": "mpp",
+          "network": "eip155:8453"
+        },
+        {
+          "dialect": "mpp",
+          "network": "tempo"
+        }
+      ],
+      "wellknown": {
+        "agent_json": false,
+        "manifest": true,
+        "mcp_probe": "HTTP 405 (surface exists)"
+      },
+      "signals": [
+        "MPP challenge on eip155:8453 - Tempo/Machine Payments Protocol buyers can pay you",
+        "MPP challenge on tempo - Tempo/Machine Payments Protocol buyers can pay you",
+        " no /.well-known/agent.json - A2A-style assistants cannot discover you",
+        " /mcp probe: HTTP 405 (surface exists)"
+      ],
+      "headline": "not_gated",
+      "action": "gate the endpoint behind a real 402 challenge first, then widen dialects",
+      "source_note": "live GET of the endpoint + origin well-known probes",
+      "context_note": "interoperability reality Dec 2026: payment layer is thin middleware; the real protocol risk is packaging for humans (cards need >=0.30 fixed fee, so pack per-call into credits/subscription), not the wire protocol"
+    },
   validate(q) {
     const url = String(q?.url || "").trim();
     if (!url) return { ok: false, error: "url_required" };

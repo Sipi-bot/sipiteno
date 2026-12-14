@@ -30,7 +30,18 @@ export const ogMetaTool = {
   required: ["url"],
   exampleQuery: { url: "https://github.com" },
   outputSchema: { type: "object", properties: { title: { type: "string" }, "url": { "type": "string" }, "final_url": { "type": "string" }, "status": { "type": "number" }, "description": { "type": "string" }, "image": { "type": "string" }, "site_name": { "type": "string" }, "type": { "type": "string" }, "twitter_card": { "type": "string" }, "favicon": { "type": "string" } }, required: ["title"] },
-  outputExample: { title: "GitHub", description: "Where the world builds software" },
+  outputExample: {
+      "url": "https://github.com",
+      "final_url": "https://github.com/",
+      "status": 200,
+      "title": "GitHub · Change is constant. GitHub keeps you ahead. · GitHub",
+      "description": "Join the world&#39;s most widely adopted, AI-powered developer platform where millions of developers, businesses, and the largest open source community build software that advances humanity.",
+      "image": "https://images.ctfassets.net/8aevphvgewt8/76epZKB2wF998m4e4bLLXn/c505f20b00ec70b88b1be5aec42c4be4/OG_image.jpg",
+      "site_name": "GitHub",
+      "type": "object",
+      "twitter_card": "summary_large_image",
+      "favicon": "https://github.com/favicon.ico"
+    },
   validate(q) {
     let u = String(q?.url ?? "").trim();
     if (!/^[a-z][a-z0-9+.-]*:\/\//i.test(u)) u = "https://" + u;

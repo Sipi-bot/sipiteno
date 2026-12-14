@@ -26,7 +26,30 @@ export const extractTimesTool = {
   required: [],
   exampleQuery: { text: "standup 14:05, sync 2:30pm, deploy 9 AM" },
   outputSchema: { type: "object", properties: { times: { type: "array" }, count: { type: "number" }, "span": { "type": "object" } }, required: ["times", "count"] },
-  outputExample: { times: [{ hhmm: "14:05", raw: "14:05", first_at: 8 }], count: 3 },
+  outputExample: {
+      "times": [
+        {
+          "hhmm": "14:05",
+          "raw": "14:05",
+          "first_at": 8
+        },
+        {
+          "hhmm": "14:30",
+          "raw": "2:30pm",
+          "first_at": 20
+        },
+        {
+          "hhmm": "09:00",
+          "raw": "9 AM",
+          "first_at": 35
+        }
+      ],
+      "count": 3,
+      "span": {
+        "from": "09:00",
+        "to": "14:30"
+      }
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

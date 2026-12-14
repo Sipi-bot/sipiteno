@@ -29,7 +29,9 @@ export const urlResolveTool = {
   required: [],
   exampleQuery: { base: "https://example.com/blog/post", rel: "../img/logo.png" },
   outputSchema: { type: "object", properties: { resolved: { type: "string" } }, required: ["resolved"] },
-  outputExample: { resolved: "https://example.com/img/logo.png" },
+  outputExample: {
+      "resolved": "https://example.com/img/logo.png"
+    },
   validate(q) {
     const base = String(q?.base ?? "").trim();
     const rel = String(q?.rel ?? "").trim();

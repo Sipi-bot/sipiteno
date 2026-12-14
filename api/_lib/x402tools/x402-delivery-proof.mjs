@@ -115,7 +115,22 @@ export const deliveryProofTool = {
     ttl_hours: "720",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, evidence_score: { type: "number" }, missing_gaps: { type: "array" }, "receipt": { "type": "object" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict"] },
-  outputExample: { verdict: "full_evidence", evidence_score: 100, missing_gaps: [], receipt: { payment_ref: "0x543e...", response_sha256: "aaaa...", expires_at: "2027-01-11T00:00:00.000Z" } },
+  outputExample: {
+      "verdict": "full_evidence",
+      "evidence_score": 100,
+      "missing_gaps": [],
+      "receipt": {
+        "endpoint": "https://api.mantosupply.com/v1/fulfil/ord-8841",
+        "endpoint_version": "v2.1",
+        "payment_ref": "0xTUTORIAL_EXAMPLE_TX_NOT_A_REAL_HASH",
+        "response_sha256": "7d1a9f0c2e6b4a8d9c3f1e7b5a2d8c4f6e9b1a3d7c5f2e8b4a6d9c1f3e5b7a9d",
+        "issued_at": "2026-12-14T12:49:40.754Z",
+        "expires_at": "2027-01-13T12:49:40.754Z"
+      },
+      "money_note": "delivery proof: payment reference, response hash, endpoint version and expiry are all filed; this record can survive a dispute",
+      "headline": "full_evidence: receipt is dispute-ready - payment, answer, version and expiry all checkable",
+      "action": "store the record and hand its URI to the buyer; re-hash on every delivery if the endpoint is mutable"
+    },
   validate(q) {
     if (q?.payment_tx === undefined || String(q.payment_tx).trim() === "") return { ok: false, error: "payment_tx_required" };
     const payment_tx = String(q.payment_tx).trim();

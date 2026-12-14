@@ -118,7 +118,39 @@ export const splitNetTool = {
     gas_fee_usdc: "0.004",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, distributable_usdc: { type: "number" }, payee_lines: { type: "array" }, "ok": { "type": "boolean" }, "gross_usdc": { "type": "number" }, "fees_total_usdc": { "type": "number" }, "share_total_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "payee_lines"] },
-  outputExample: { verdict: "split_ok", distributable_usdc: 0.9209, payee_lines: [{ name: "alice", share_pct: 35, net_usdc: 0.322315 }] },
+  outputExample: {
+      "ok": true,
+      "verdict": "split_ok",
+      "gross_usdc": 1,
+      "fees_total_usdc": 0.029,
+      "distributable_usdc": 0.971,
+      "share_total_pct": 100,
+      "payee_lines": [
+        {
+          "name": "fee",
+          "share_pct": 10,
+          "net_usdc": 0.0971
+        },
+        {
+          "name": "alice",
+          "share_pct": 35,
+          "net_usdc": 0.33985
+        },
+        {
+          "name": "bob",
+          "share_pct": 20,
+          "net_usdc": 0.1942
+        },
+        {
+          "name": "carol",
+          "share_pct": 35,
+          "net_usdc": 0.33985
+        }
+      ],
+      "money_note": "split net: fees stay small enough that every payee keeps a meaningful share; the split is worth running",
+      "headline": "gross 1.00 USDC - protocol fee 0.025000 (250 bps) - gas 0.004000 = distributable 0.971000 4 payees @ 10/35/20/35",
+      "action": "wire the split as-is; re-run when you add a payee or the facilitator fee changes"
+    },
   validate(q) {
     if (q?.price_usdc === undefined || q.price_usdc === "") return { ok: false, error: "price_usdc_required" };
     const price = Number(q.price_usdc);

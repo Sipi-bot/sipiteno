@@ -28,7 +28,18 @@ export const extractVinsTool = {
   required: [],
   exampleQuery: { text: "vin 1HGCM82633A004352" },
   outputSchema: { type: "object", properties: { vins: { type: "array" }, count: { type: "number" } }, required: ["vins", "count"] },
-  outputExample: { vins: [{ raw: "1HGCM82633A004352", model_year_digit: "3", wmi: "1HG", first_at: 4 }], count: 1 },
+  outputExample: {
+      "vins": [
+        {
+          "raw": "1HGCM82633A004352",
+          "vin": "1HGCM82633A004352",
+          "model_year_digit": "3",
+          "wmi": "1HG",
+          "first_at": 4
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

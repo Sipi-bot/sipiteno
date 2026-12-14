@@ -38,7 +38,23 @@ export const mppFitTool = {
     type: "object",
     properties: { verdict: { type: "string" }, fixes: { type: "array" }, "price_amount_usd": { "type": "number" }, "rail": { "type": "string" }, "offers_shape": { "type": "boolean" }, "www_auth": { "type": "boolean" }, "fix_count": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "spec_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "add_www_auth", fixes: ["serve WWW-Authenticate on every 402"] },
+  outputExample: {
+      "verdict": "add_www_auth",
+      "price_amount_usd": 0.004,
+      "rail": "x402",
+      "offers_shape": true,
+      "www_auth": false,
+      "fixes": [
+        "serve WWW-Authenticate on every 402 response and keep the header through proxies and CDNs",
+        "check the raw header with curl -D on the deployed URL, not localhost (proxy layers strip headers)",
+        "add a free preview route (200, truncated output, would_charge flag): catalogs score free previews above plain example calls"
+      ],
+      "fix_count": 3,
+      "headline": "one header away: the 402 challenge exists but WWW-Authenticate is missing, and MPP-family probes treat the header as the discovery signal",
+      "action": "add the header in your payment middleware (both the challenge site and any 402 error path), deploy, curl-verify, then register",
+      "spec_note": "gates observed on mppscan.com/discovery/spec (December 2026): offers[] canonical shape in x-payment-info, WWW-Authenticate preserved through proxies, probe reaches the 402 challenge before request validation",
+      "context_note": "pair with x402-mpp-migration-audit for scripted full-registry shape checks, and with x402-refund-buffer-fit once you settle MPP payments in batches"
+    },
   validate(q) {
     const out = {};
     if (q?.price_amount_usd === undefined) return { ok: false, error: "price_amount_usd_required" };

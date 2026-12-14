@@ -107,17 +107,17 @@ export const webinarRoiTool = {
     required: ["attendees", "customers", "revenue", "roi_pct", "cost_per_lead", "cost_per_customer", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    attendees: 200,
-    customers: 16,
-    revenue: 4000,
-    roi_pct: 233.33,
-    cost_per_lead: 2.4,
-    cost_per_customer: 75,
-    verdict: "scale_webinar",
-    money_note: "webinar roi: each dollar spent on this webinar came back with a dollar or more on top - the registration source, the deck and the offer are aligned, so the next budget dollar belongs here",
-    headline: "scale_webinar: 500 registrants -> 200 attendees -> 16 customers -> 4000.00 USD revenue vs 1200.00 USD cost - roi 233.33% (2.4000 USD per lead, 75.0000 USD per customer)",
-    action: "book the next webinar with the same or higher budget; re-run after the next cohort if attendance or conversion drifts more than a few points",
-  },
+      "attendees": 200,
+      "customers": 16,
+      "revenue": 4000,
+      "roi_pct": 233.33,
+      "cost_per_lead": 2.4,
+      "cost_per_customer": 75,
+      "verdict": "scale_webinar",
+      "money_note": "webinar roi: each dollar spent on this webinar came back with a dollar or more on top - the registration source, the deck and the offer are aligned, so the next budget dollar belongs here",
+      "headline": "scale_webinar: 500 registrants -> 200 attendees -> 16 customers -> 4000.00 USD revenue vs 1200.00 USD cost - roi 233.33% (2.4000 USD per lead, 75.0000 USD per customer)",
+      "action": "book the next webinar with the same or higher budget; re-run after the next cohort if attendance or conversion drifts more than a few points"
+    },
   validate(q) {
     if (q?.registrants === undefined || String(q.registrants).trim() === "") return { ok: false, error: "REGISTRANTS_REQUIRED" };
     const regs = Number(q.registrants);

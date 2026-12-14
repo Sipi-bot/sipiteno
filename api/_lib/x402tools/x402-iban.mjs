@@ -32,7 +32,17 @@ export const ibanTool = {
   required: ["iban"],
   exampleQuery: { iban: "DE89 3704 0044 0532 0130 00" },
   outputSchema: { type: "object", properties: { valid: { type: "boolean" }, country: { type: "string" }, "country_supported": { "type": "boolean" }, "expected_length": { "type": "number" }, "actual_length": { "type": "number" }, "checksum_ok": { "type": "boolean" }, "compact": { "type": "string" }, "formatted": { "type": "string" }, "note": { "type": "string" } }, required: ["valid", "country"] },
-  outputExample: { valid: true, country: "DE", formatted: "DE89 3704 0044 0532 0130 00" },
+  outputExample: {
+      "valid": true,
+      "country": "DE",
+      "country_supported": true,
+      "expected_length": 22,
+      "actual_length": 22,
+      "checksum_ok": true,
+      "compact": "DE89370400440532013000",
+      "formatted": "DE89 3704 0044 0532 0130 00",
+      "note": null
+    },
   validate(q) {
     const raw = String(q?.iban ?? "");
     const compact = raw.replace(/[\s-]/g, "").toUpperCase();

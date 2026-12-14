@@ -142,19 +142,52 @@ export const preflightTool = {
     required: ["url", "verdict", "flags", "http_status"],
   },
   outputExample: {
-    url: "https://sipiteno.com/api/x402-store-check",
-    checked_at: "2026-12-04T08:00:00.000Z",
-    http_status: 402,
-    latency_ms: 210,
-    verdict: "allow",
-    flags: [],
-    x402_version: 2,
-    challenge_in_header: true,
-    service_name: "Sipiteno Store Check",
-    has_bazaar_metadata: true,
-    cheapest_usdc_option: { scheme: "exact", network: "eip155:8453", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", asset_is_usdc: true, amount_atomic: "50000", price_usd: 0.05, pay_to: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", testnet: false, max_timeout_seconds: 60 },
-    bazaar: { checked: true, listed: true, merchant_resources: 1, payers_30d: 3, calls_30d: 3, last_called_at: "2026-12-04T01:10:31.473Z" },
-  },
+      "url": "https://sipiteno.com/api/x402-store-check",
+      "checked_at": "2026-12-14T12:48:53.809Z",
+      "http_status": 402,
+      "method_used": "GET",
+      "latency_ms": 730,
+      "verdict": "allow",
+      "flags": [],
+      "x402_version": 2,
+      "challenge_in_header": true,
+      "service_name": "Sipiteno Store Check",
+      "description": "Checks whether an AI shopping agent can get two answers from a Shopify store's /api/mcp endpoint: the last order date for delivery before Christmas, and the return window in days. Returns each answer with a verdict (present, missing or error), the policy page it came from, and a 0-2 readiness score.",
+      "has_bazaar_metadata": true,
+      "cheapest_usdc_option": {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "asset_is_usdc": true,
+        "amount_atomic": "50000",
+        "price_usd": 0.05,
+        "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+        "testnet": false,
+        "max_timeout_seconds": 60
+      },
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "asset_is_usdc": true,
+          "amount_atomic": "50000",
+          "price_usd": 0.05,
+          "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "testnet": false,
+          "max_timeout_seconds": 60
+        }
+      ],
+      "bazaar": {
+        "checked": true,
+        "listed": true,
+        "merchant_resources": 244,
+        "payers_30d": 5,
+        "calls_30d": 5,
+        "last_called_at": "2026-12-14T00:40:42.369Z"
+      },
+      "note": "Read-only check of the unpaid 402. Usage numbers come from the Coinbase x402 Bazaar and count only payments settled through the Coinbase facilitator."
+    },
   validate(q) {
     const p = parsePublicUrl(q.url);
     if (!p.ok) return { ok: false, error: p.error, hint: "pass ?url=https://host/path of the x402 endpoint" };

@@ -70,7 +70,15 @@ export const grammarCountTool = {
     properties: { singular: { type: "string" }, plural: { type: "string" }, "input": { "type": "string" }, "article": { "type": "string" }, "count_string": { "type": "string" }, "warnings": { "type": "array" }, "value": { "type": "string" } },
     required: ["singular", "plural"],
   },
-  outputExample: {"input":"apple","singular":"apple","plural":"apples","article":"an apple","count_string":"3 apples","value":"apples"},
+  outputExample: {
+      "input": "apple",
+      "singular": "apple",
+      "plural": "apples",
+      "article": "an apple",
+      "count_string": "3 apples",
+      "warnings": [],
+      "value": "3 apples"
+    },
   validate(q) {
     const noun = String(q?.noun || "").trim();
     const count = parseInt(String(q?.count || "2"), 10);

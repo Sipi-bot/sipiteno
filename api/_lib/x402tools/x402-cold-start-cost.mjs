@@ -33,7 +33,16 @@ export const coldStartTool = {
   required: ["runs_per_day", "run_cost_usd", "init_cost_usd", "warm_idle_usd_per_hour", "days_per_month"],
   exampleQuery: { runs_per_day: "50", run_cost_usd: "0.02", init_cost_usd: "0.03", warm_idle_usd_per_hour: "0.015", days_per_month: "30" },
   outputSchema: { type: "object", properties: { cold_month_usd: { type: "number" }, "runs_month": { "type": "number" }, "warm_month_usd": { "type": "number" }, "savings_warm_usd": { "type": "number" }, "init_share_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { cold_month_usd: 75 },
+  outputExample: {
+      "runs_month": 1500,
+      "cold_month_usd": 75,
+      "warm_month_usd": 40.95,
+      "savings_warm_usd": 34.05,
+      "init_share_pct": 60,
+      "money_note": "50 runs x 30 days = 1500 runs; x $0.05 per run = $75/mo cold vs $40.95 warm ($0.015/hr idle x 730 hrs)",
+      "headline": "keep a warm runner: init is 60% of every cold bill, $75/mo cold versus $40.95 warm saves $34.05",
+      "action": "provision one warm instance at $0.015/hour idle: saves $34.05/mo and removes first-call latency as a bonus"
+    },
   validate(q) {
     const out = {};
     for (const k of ["runs_per_day", "run_cost_usd", "init_cost_usd", "warm_idle_usd_per_hour", "days_per_month"]) {

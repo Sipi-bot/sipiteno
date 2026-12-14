@@ -26,7 +26,13 @@ export const phoneValidateTool = {
   required: ["phone"],
   exampleQuery: { phone: "+380 67 123 4567" },
   outputSchema: { type: "object", properties: { valid: { type: "boolean" }, "e164": { "type": "string" }, "country": { "type": "string" }, "calling_code": { "type": "string" }, "digits": { "type": "number" } }, required: ["valid"] },
-  outputExample: { valid: true, e164: "+380671234567", country: "UA", digits: 12 },
+  outputExample: {
+      "valid": true,
+      "e164": "+380671234567",
+      "country": "UA",
+      "calling_code": "+380",
+      "digits": 12
+    },
   validate(q) {
     const phone = String(q?.phone ?? "").trim();
     if (!phone) return { ok: false, error: "missing_phone" };

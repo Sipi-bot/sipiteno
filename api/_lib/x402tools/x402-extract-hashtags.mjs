@@ -24,7 +24,23 @@ export const extractHashtagsTool = {
   required: [],
   exampleQuery: { text: "Shipping today #launch #DevLife" },
   outputSchema: { type: "object", properties: { hashtags: { type: "array" }, count: { type: "number" } }, required: ["hashtags", "count"] },
-  outputExample: { hashtags: [{ tag: "launch", casing: "#launch", occurrences: 1, first_at: 15 }], count: 1 },
+  outputExample: {
+      "hashtags": [
+        {
+          "tag": "launch",
+          "casing": "launch",
+          "occurrences": 1,
+          "first_at": 15
+        },
+        {
+          "tag": "devlife",
+          "casing": "DevLife",
+          "occurrences": 1,
+          "first_at": 23
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

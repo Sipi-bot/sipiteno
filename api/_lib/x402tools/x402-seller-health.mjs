@@ -34,9 +34,15 @@ export const sellerHealthTool = {
     required: ["declared", "healthy", "broken", "verdict"],
   },
   outputExample: {
-    domain: "seller.com", declared: 12, healthy: 10, broken: 2,
-    broken_urls: ["https://seller.com/api/x402/old-tool"], verdict: "10 of 12 declared endpoints answer a parsable 402 challenge; 1 unparsable, 1 not paid",
-  },
+      "domain": "sipiteno.com",
+      "declared": 100,
+      "healthy": 100,
+      "broken": 0,
+      "unparsable": [],
+      "not_paid": [],
+      "unreachable": [],
+      "verdict": "100 of 100 declared endpoints answer a parsable 402 challenge - fleet healthy"
+    },
   validate(q) {
     const d = String(q?.domain || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
     if (!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(d) || d.length > 200) return { ok: false, error: "invalid_domain", hint: "a domain like seller.com" };

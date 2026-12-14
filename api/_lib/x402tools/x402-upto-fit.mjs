@@ -37,7 +37,26 @@ export const uptoFitTool = {
     type: "object",
     properties: { verdict: { type: "string" }, price_max_usd: { type: "number" }, "expected_usd": { "type": "number" }, "calls_per_month": { "type": "number" }, "metered_ratio": { "type": "number" }, "worst_case_buyer_exposure_usd": { "type": "number" }, "monthly_worst_per_call_usd": { "type": "number" }, "monthly_expected_upto_usd": { "type": "number" }, "signatures_saved_per_month": { "type": "number" }, "refund_tail_pct": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" }, "news_context": { "type": "object" } },
   },
-  outputExample: { verdict: "upto_wins", price_max_usd: 0.1 },
+  outputExample: {
+      "verdict": "upto_wins",
+      "price_max_usd": 0.1,
+      "expected_usd": 0.03,
+      "calls_per_month": 1000,
+      "metered_ratio": 0.3,
+      "worst_case_buyer_exposure_usd": 0.1,
+      "monthly_worst_per_call_usd": 100,
+      "monthly_expected_upto_usd": 30,
+      "signatures_saved_per_month": 999,
+      "refund_tail_pct": 70,
+      "headline": "mean is only 30% of your cap - upto saves buyers 999 signatures a month and cuts worst-case floating exposure from $100 (per-call commits) to $0.1 (one signature)",
+      "action": "implement the upto path when SDK support ships: cap $0.1, expected $0.03, refund the 70% tail - and publish both schemes so buyers can choose",
+      "money_note": "upto shifts risk, it does not create revenue: the buyer's cap is your income ceiling, so set the cap at the true worst case, not at a marketing-friendly round number",
+      "news_context": {
+        "source": "x402 PR 3867 (EIP-3009 upto path, merged 3 Dec 2026, not yet tagged); SDK 2.33.0 Solana multi-payee splits 1 Dec 2026; HIVE402 verified-payable fell 31,753 in the week to 12 Dec 2026",
+        "upto_status": "merged, awaiting SDK release",
+        "note": "verify the shipped SDK behaviour before going live; this tool prices the design, not the release"
+      }
+    },
   validate(q) {
     const out = {};
     if (q?.price_max_usd === undefined) return { ok: false, error: "price_max_usd_required" };

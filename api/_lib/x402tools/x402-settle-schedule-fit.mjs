@@ -41,7 +41,23 @@ export const settleScheduleFitTool = {
     type: "object",
     properties: { verdict: { type: "string" }, optimal_interval_days: { type: "number" }, "avg_price_per_call_usd": { "type": "number" }, "calls_per_day": { "type": "number" }, "daily_volume_usd": { "type": "number" }, "gas_cost_per_settle_usd": { "type": "number" }, "capital_cost_pct_annual": { "type": "number" }, "carry_cost_daily_at_optimal_usd": { "type": "number" }, "carry_cost_daily_at_daily_usd": { "type": "number" }, "daily_saving_vs_daily_closes_usd": { "type": "number" }, "monthly_volume_usd": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "spec_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "settle_weekly_wins", optimal_interval_days: 7 },
+  outputExample: {
+      "verdict": "settle_weekly_wins",
+      "avg_price_per_call_usd": 0.004,
+      "calls_per_day": 800,
+      "daily_volume_usd": 3.2,
+      "gas_cost_per_settle_usd": 0.1,
+      "capital_cost_pct_annual": 8,
+      "optimal_interval_days": 16.89,
+      "carry_cost_daily_at_optimal_usd": 0.0167,
+      "carry_cost_daily_at_daily_usd": 0.1004,
+      "daily_saving_vs_daily_closes_usd": 0.0836,
+      "monthly_volume_usd": 96,
+      "headline": "800 calls/day is $3.2/day: low volume means the optimal interval computes past a week, but operationally a week is the sane ceiling - buyers should not wait longer than that to see funds move",
+      "action": "close once a week and publish it: with a weekly schedule your carry cost is $0.0167/day vs $0.1004/day at daily closes, and a small float buffer covers any payout that cannot wait",
+      "spec_note": "x402.org/x402-batch-settlement (Cloudflare + Coinbase authors): the operator nets offchain and redeems in bulk, so each onchain close carries fixed gas while escrow between closes carries capital cost",
+      "context_note": "use after x402-batch-settle-fit picked the batch scheme and x402-escrow-session-fit sized the sessions; this tool sets the close cadence"
+    },
   validate(q) {
     const out = {};
     if (q?.avg_price_per_call_usd === undefined) return { ok: false, error: "avg_price_per_call_usd_required" };

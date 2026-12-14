@@ -28,14 +28,41 @@ export const tokenSnapshotTool = {
     required: ["count", "up", "verdict"],
   },
   outputExample: {
-    count: 2,
-    up: 1,
-    tokens: [
-      { token: "coingecko:bitcoin", price: 91234.5, change_24h: 1.2, change_7d: -3.4, change_30d: 8.1, trend: "up" },
-      { token: "coingecko:ethereum", price: 3122.8, change_24h: -0.4, change_7d: -1.1, change_30d: -5.6, trend: "down" },
-    ],
-    verdict: "2 tokens checked; 1 up, 1 down over the window",
-  },
+      "count": 3,
+      "up": 0,
+      "down": 1,
+      "flat": 2,
+      "tokens": [
+        {
+          "token": "coingecko:bitcoin",
+          "price": 46825.785336,
+          "price_at": 1797250805,
+          "change_24h": -1.7,
+          "change_7d": -1.2,
+          "change_30d": -30.2,
+          "trend": "flat"
+        },
+        {
+          "token": "coingecko:ethereum",
+          "price": 1451.3861076,
+          "price_at": 1797250805,
+          "change_24h": -1.3,
+          "change_7d": -1.5,
+          "change_30d": -23.8,
+          "trend": "flat"
+        },
+        {
+          "token": "coingecko:solana",
+          "price": 57.17951052,
+          "price_at": 1797250805,
+          "change_24h": -0.3,
+          "change_7d": -7.4,
+          "change_30d": -24.4,
+          "trend": "down"
+        }
+      ],
+      "verdict": "3 of 3 tokens priced; 0 up, 1 down, 2 flat over the window"
+    },
   validate(q) {
     const raw = String(q?.tokens || "").trim();
     if (!raw) return { ok: false, error: "missing_tokens", hint: "comma-separated token ids, max 10, e.g. coingecko:bitcoin" };

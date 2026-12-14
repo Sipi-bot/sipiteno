@@ -122,14 +122,24 @@ export const marginalValueTool = {
     required: ["verdict", "expected_value_usd", "total_cost_usd", "margin_ratio", "money_note", "headline", "action"],
   },
   outputExample: {
-    verdict: "call",
-    expected_value_usd: 102,
-    total_cost_usd: 0.015,
-    margin_ratio: 6800,
-    money_note: "marginal value: expected value clears 10x the marginal cost and fits the remaining budget - this call is a bargain, not a gamble",
-    headline: "call: expected value $102 against a cost of $0.015 (6800x) - buy the call",
-    action: "make the call now; log the verdict and the cost so the budget ledger stays honest for the next buy decision",
-  },
+      "verdict": "call",
+      "expected_value_usd": 102,
+      "total_cost_usd": 0.015,
+      "margin_ratio": 6800,
+      "money_note": "marginal value: expected value clears 10x the marginal cost and fits the remaining budget - this call is a bargain, not a gamble",
+      "headline": "call: expected value $102 against a cost of $0.015 (6800x) - buy the call",
+      "action": "make the call now; log the verdict and the cost so the budget ledger stays honest for the next buy decision",
+      "proof_lines": [
+        "- task value: $120",
+        "- price per call: $0.005",
+        "- calls planned: 3",
+        "- total cost: $0.015",
+        "- expected success: 85%",
+        "- expected value: $102",
+        "- margin ratio: 6800x",
+        "- budget remaining: $2.5"
+      ]
+    },
   validate(q) {
     if (q?.task_value_usd === undefined || String(q.task_value_usd).trim() === "") return { ok: false, error: "TASK_VALUE_USD_REQUIRED" };
     const task_value_usd = Number(q.task_value_usd);

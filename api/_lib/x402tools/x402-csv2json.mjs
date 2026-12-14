@@ -45,7 +45,22 @@ export const csv2jsonTool = {
   required: ["csv"],
   exampleQuery: { csv: "id,name\n1,alpha\n2,beta" },
   outputSchema: { type: "object", properties: { rows: { type: "array" }, count: { type: "number" }, "truncated": { "type": "boolean" }, "delimiter": { "type": "string" }, "inferred_types": { "type": "boolean" } }, required: ["rows", "count"] },
-  outputExample: { rows: [{ id: 1, name: "alpha" }], count: 1 },
+  outputExample: {
+      "rows": [
+        {
+          "id": 1,
+          "name": "alpha"
+        },
+        {
+          "id": 2,
+          "name": "beta"
+        }
+      ],
+      "count": 2,
+      "truncated": false,
+      "delimiter": ",",
+      "inferred_types": true
+    },
   validate(q) {
     const csv = String(q?.csv ?? "");
     if (!csv.trim()) return { ok: false, error: "csv_required" };

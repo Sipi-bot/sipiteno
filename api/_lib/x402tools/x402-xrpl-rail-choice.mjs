@@ -110,15 +110,15 @@ export const xrplRailChoiceTool = {
     required: ["verdict", "xrp_units", "xrp_fee_usd", "volatility_cost_usd", "money_note", "headline", "action"],
   },
   outputExample: {
-    verdict: "rail_xrp",
-    xrp_units: 1.8,
-    xrp_fee_usd: 0.000025,
-    volatility_cost_usd: 0.045,
-    too_slow: false,
-    money_note: "rail choice: settling $4.50 in XRP costs $0.000025 in fees and your 1% drift tolerance prices the ~4s settlement window at $0.0450 - volatility risk is too cheap here to justify paying for a stablecoin",
-    headline: "rail_xrp: pay this in volatile XRP - 1.800000 XRP at $2.5 settles $4.50 in ~4 seconds and drift risk is $0.0450, inside tolerance",
-    action: "send the XRP payment directly; log xrp_units and the xrp_price_usd you priced against so the ledger reconciles to the USD amount",
-  },
+      "verdict": "rail_xrp",
+      "xrp_units": 1.8,
+      "xrp_fee_usd": 0.000025,
+      "volatility_cost_usd": 0.045,
+      "too_slow": false,
+      "money_note": "rail choice: settling $4.50 in XRP costs $0.000025 in fees and your 1% drift tolerance prices the ~4s settlement window at $0.0450 - volatility risk is too cheap here to justify paying for a stablecoin",
+      "headline": "rail_xrp: pay this in volatile XRP - 1.800000 XRP at $2.5 settles $4.50 in ~4 seconds and drift risk is $0.0450, inside tolerance",
+      "action": "send the XRP payment directly; log xrp_units and the xrp_price_usd you priced against so the ledger reconciles to the USD amount"
+    },
   validate(q) {
     const amount = Number(q?.amount_usd);
     if (q?.amount_usd === undefined || String(q.amount_usd).trim() === "") return { ok: false, error: "AMOUNT_USD_REQUIRED" };

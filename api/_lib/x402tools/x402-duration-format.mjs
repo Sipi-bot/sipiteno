@@ -30,7 +30,19 @@ export const durationTool = {
     properties: { human: { type: "string" }, iso: { type: "string" }, "spoken": { "type": "string" }, "components": { "type": "object" }, "total_seconds": { "type": "number" }, "warnings": { "type": "array" } },
     required: ["human", "iso"],
   },
-  outputExample: { human: "2h 15m 30s", iso: "PT2H15M30S", spoken: "2 hours, 15 minutes, 30 seconds", components: { days: 0, hours: 2, minutes: 15, seconds: 30 }, total_seconds: 8130, warnings: [] },
+  outputExample: {
+      "human": "2h 15m 30s",
+      "iso": "PT2H15M30S",
+      "spoken": "2 hours, 15 minutes, 30 seconds",
+      "components": {
+        "d": 0,
+        "h": 2,
+        "m": 15,
+        "s": 30
+      },
+      "total_seconds": 8130,
+      "warnings": []
+    },
   validate(q) {
     const value = String(q?.value || "").trim();
     const ms = String(q?.ms || "false").toLowerCase() === "true";

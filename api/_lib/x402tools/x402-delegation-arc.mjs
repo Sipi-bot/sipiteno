@@ -178,7 +178,37 @@ export const delegationArcTool = {
   required: ["mode"],
   exampleQuery: { mode: "grade", actions: '[{"type":"purchase","had_rule":true,"within_budget":true}]' },
   outputSchema: { type: "object", properties: { level: { type: "integer" }, level_name: { type: "string" }, "mode": { "type": "string" }, "version": { "type": "string" }, "counts": { "type": "object" }, "signals": { "type": "object" }, "risk_flags": { "type": "array" }, "next_step": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" } }, required: ["level", "level_name"] },
-  outputExample: { level: 2, level_name: "rule-bound", risk_flags: [], next_step: "add receipts" },
+  outputExample: {
+      "mode": "grade",
+      "version": "da.v1",
+      "level": 2,
+      "level_name": "rule-bound",
+      "counts": {
+        "actions": 1,
+        "advisory_or_research": 0,
+        "purchases": 1,
+        "executes": 0
+      },
+      "signals": {
+        "only_advisory": false,
+        "any_purchase": true,
+        "any_execute": false,
+        "all_purchases_within_budget": true,
+        "all_purchases_rule_bound": true,
+        "all_purchases_vendor_listed": false,
+        "all_purchases_receipt_kept": false,
+        "any_human_checked": false,
+        "budget_clean": true
+      },
+      "risk_flags": [
+        "vendor_unlisted_1",
+        "receipt_missing_1"
+      ],
+      "next_step": "add a vendor allow-list (vendor_listed) and receipts (receipt_kept) on all purchases to reach verified-autonomous",
+      "headline": "arc grade 2/5 (rule-bound) from 1 action(s): 1 purchase(s), 0 execute(s)",
+      "action": "add a vendor allow-list (vendor_listed) and receipts (receipt_kept) on all purchases to reach verified-autonomous",
+      "source_note": "progressive delegation arc: an agent earns spending autonomy through demonstrated rule-following, never by request"
+    },
   validate(q) {
     const mode = String(q?.mode ?? "").trim().toLowerCase();
     if (!["grade", "plan"].includes(mode)) return { ok: false, error: "BAD_MODE" };

@@ -80,12 +80,32 @@ export const txAuditTool = {
     required: ["transactions", "total_usdc"],
   },
   outputExample: {
-    transactions: [
-      {tx: "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a", ok: true, usdc_transfer: true, amount: 10, from: "0x54f1da66584ecafe93ae0b8eb9f780cdc39773f4", to: "0x28aebe972f79e1e8ad7fc3ea9733f3bb9477c588", block_time: "2026-12-13 20:07 UTC", note: ""},
-      {tx: "0xe496a3db05268a5b97e7b6e9f6bc4c7e15f2182ca9160a4071cd3050385ebc39", ok: true, usdc_transfer: true, amount: 50, from: "0x79521ee30aee69e8742af1dc72ec42dc577fdf2e", to: "0xf00d80b1335b66935c4286f522128832a18c14f7", block_time: "2026-12-13 20:07 UTC", note: ""}
-    ],
-    total_usdc: 60, decoded: 2, verdict: "2/2 hashes decoded: total 60 USDC transferred"
-  },
+      "transactions": [
+        {
+          "tx": "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a",
+          "ok": true,
+          "usdc_transfer": true,
+          "amount": 10,
+          "from": "0x54f1da66584ecafe93ae0b8eb9f780cdc39773f4",
+          "to": "0x28aebe972f79e1e8ad7fc3ea9733f3bb9477c588",
+          "block_time": "2026-12-13 20:07 UTC",
+          "note": ""
+        },
+        {
+          "tx": "0xe496a3db05268a5b97e7b6e9f6bc4c7e15f2182ca9160a4071cd3050385ebc39",
+          "ok": true,
+          "usdc_transfer": true,
+          "amount": 50,
+          "from": "0x79521ee30aee69e8742af1dc72ec42dc577fdf2e",
+          "to": "0xf00d80b1335b66935c4286f522128832a18c14f7",
+          "block_time": "2026-12-13 20:07 UTC",
+          "note": ""
+        }
+      ],
+      "total_usdc": 60,
+      "decoded": 2,
+      "verdict": "2/2 hashes decoded: total 60 USDC transferred"
+    },
   validate(q) {
     const parts = String(q?.txs || "").split(",").map((s) => s.trim()).filter(Boolean);
     if (parts.length === 0) return { ok: false, error: "missing_txs", hint: "comma-separated 0x tx hashes, max 10" };

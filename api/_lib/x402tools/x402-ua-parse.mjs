@@ -38,7 +38,12 @@ export const uaParseTool = {
   required: ["ua"],
   exampleQuery: { ua: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1" },
   outputSchema: { type: "object", properties: { browser: { type: "string" }, os: { type: "string" }, device: { type: "string" }, bot: { type: "boolean" } }, required: ["browser", "os", "device", "bot"] },
-  outputExample: { browser: "Safari 17.0", os: "iOS 17.0", device: "mobile", bot: false },
+  outputExample: {
+      "browser": "Safari 17.0",
+      "os": "iOS 17.0",
+      "device": "mobile",
+      "bot": false
+    },
   validate(q) {
     const ua = String(q?.ua ?? "").trim();
     if (!ua) return { ok: false, error: "ua_required" };

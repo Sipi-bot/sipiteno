@@ -119,17 +119,17 @@ export const podcastSponsorRoiTool = {
     required: ["monthly_cost", "impressions", "attributed_signups", "leaked_signups", "true_signups", "cac", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    monthly_cost: 1056,
-    impressions: 48000,
-    attributed_signups: 240,
-    leaked_signups: 36,
-    true_signups: 204,
-    cac: 5.18,
-    verdict: "sponsor_fits",
-    money_note: "podcast sponsor roi: even after promo-code leak the true CAC sits under a third of listener LTV - the CPM is cheap against what a converted listener is worth, so the math says sign",
-    headline: "sponsor_fits: 48,000 impressions cost 1056.00 USD/month, 204 true signups after 15% promo leak - CAC 5.18 USD vs LTV 180.00 USD (under ltv/3)",
-    action: "sign at the quoted CPM; re-run with the show's real promo-code redemption rate if you can measure it, since leak is the one number hosts usually overstate",
-  },
+      "monthly_cost": 1056,
+      "impressions": 48000,
+      "attributed_signups": 240,
+      "leaked_signups": 36,
+      "true_signups": 204,
+      "cac": 5.18,
+      "verdict": "sponsor_fits",
+      "money_note": "podcast sponsor roi: even after promo-code leak the true CAC sits under a third of listener LTV - the CPM is cheap against what a converted listener is worth, so the math says sign",
+      "headline": "sponsor_fits: 48,000 impressions cost 1056.00 USD/month, 204 true signups after 15% promo leak - CAC 5.18 USD vs LTV 180.00 USD (under ltv/3)",
+      "action": "sign at the quoted CPM; re-run with the show's real promo-code redemption rate if you can measure it, since leak is the one number hosts usually overstate"
+    },
   validate(q) {
     if (q?.listens_per_episode === undefined || String(q.listens_per_episode).trim() === "") return { ok: false, error: "LISTENS_PER_EPISODE_REQUIRED" };
     const listens = Number(q.listens_per_episode);

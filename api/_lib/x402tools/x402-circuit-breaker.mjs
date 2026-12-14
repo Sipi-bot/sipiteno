@@ -28,7 +28,19 @@ export const circuitBreakerTool = {
   required: ["failures", "successes"],
   exampleQuery: { failures: "7", successes: "3", threshold_pct: "50", min_calls: "10", cooldown_s: "30" },
   outputSchema: { type: "object", properties: { state: { type: "string" }, trip: { type: "boolean" }, "failure_rate_pct": { "type": "number" }, "calls_in_window": { "type": "number" }, "failures": { "type": "number" }, "successes": { "type": "number" }, "threshold_pct": { "type": "number" }, "min_calls": { "type": "number" }, "cooldown_s": { "type": "number" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
-  outputExample: { state: "open", trip: true },
+  outputExample: {
+      "state": "open",
+      "trip": true,
+      "failure_rate_pct": 70,
+      "calls_in_window": 10,
+      "failures": 7,
+      "successes": 3,
+      "threshold_pct": 50,
+      "min_calls": 10,
+      "cooldown_s": 30,
+      "action": "STOP calling the endpoint for 30s, then send ONE probe call; if it succeeds, close the breaker, if it fails, restart the cooldown",
+      "money_note": "every call into an open failure window is a paid call that likely fails; the 30s cooldown caps the burn"
+    },
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

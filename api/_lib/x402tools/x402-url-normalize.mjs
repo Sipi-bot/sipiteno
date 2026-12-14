@@ -27,7 +27,19 @@ export const urlNormalizeTool = {
   required: ["urls"],
   exampleQuery: { urls: "https://Example.com/Page/?utm_source=x" },
   outputSchema: { type: "object", properties: { normalized: { type: "array" }, unique: { type: "array" }, count: { type: "number" }, unique_count: { type: "number" } }, required: ["normalized", "unique", "count", "unique_count"] },
-  outputExample: { normalized: [{ raw: "https://Example.com/Page/?utm_source=x", canonical: "example.com/page" }], unique: ["example.com/page"], count: 1, unique_count: 1 },
+  outputExample: {
+      "normalized": [
+        {
+          "raw": "https://Example.com/Page/?utm_source=x",
+          "canonical": "https://example.com/Page"
+        }
+      ],
+      "unique": [
+        "https://example.com/Page"
+      ],
+      "count": 1,
+      "unique_count": 1
+    },
   validate(q) {
     const urls = String(q?.urls ?? "");
     if (!urls.trim()) return { ok: false, error: "missing_urls" };

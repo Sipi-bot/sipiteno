@@ -33,7 +33,15 @@ export const duplicateWorkTool = {
   required: ["agent_count", "calls_per_agent", "overlap_pct", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { agent_count: "3", calls_per_agent: "5000", overlap_pct: "25", tokens_in: "4000", tokens_out: "500", price_in_per_M: "3", price_out_per_M: "15" },
   outputSchema: { type: "object", properties: { wasted_monthly_usd: { type: "number" }, "clean_monthly_usd": { "type": "number" }, "waste_share_pct": { "type": "number" }, "savings_per_agent_monthly_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { wasted_monthly_usd: 73.13 },
+  outputExample: {
+      "clean_monthly_usd": 292.5,
+      "wasted_monthly_usd": 73.13,
+      "waste_share_pct": 25,
+      "savings_per_agent_monthly_usd": 24.375,
+      "money_note": "25% of 3x5000 calls are duplicates burning $73.13/mo; dedup saves ~$24.375/mo per agent",
+      "headline": "give the agents shared memory: 3 agents duplicating 25% of work waste $73.13/mo of $292.5 total spend, that is 25% of the bill burned on results that already existed",
+      "action": "one shared task board or memory with claimed tasks removes most duplicates: at 5000 calls per agent this saves about $24.375/mo per agent that stops repeating work"
+    },
   validate(q) {
     const out = {};
     for (const k of ["agent_count", "calls_per_agent", "overlap_pct", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M"]) {

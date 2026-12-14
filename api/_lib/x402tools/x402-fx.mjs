@@ -24,7 +24,15 @@ export const fxTool = {
   required: ["from", "to"],
   exampleQuery: { from: "USD", to: "EUR", amount: "100" },
   outputSchema: { type: "object", properties: { converted: { type: "number" }, "from": { "type": "string" }, "to": { "type": "string" }, "amount": { "type": "number" }, "rate": { "type": "number" }, "date": { "type": "string" }, "source": { "type": "string" } }, required: ["converted"] },
-  outputExample: { from: "USD", to: "EUR", amount: 100, converted: 92.12, rate: 0.9212 },
+  outputExample: {
+      "from": "USD",
+      "to": "EUR",
+      "amount": 100,
+      "rate": 0.92421,
+      "converted": 92.421,
+      "date": "2026-12-11",
+      "source": "frankfurter-ecb"
+    },
   validate(q) {
     if (q?.list) return { ok: true, value: { mode: "list" } };
     const from = String(q?.from ?? "").trim().toUpperCase();

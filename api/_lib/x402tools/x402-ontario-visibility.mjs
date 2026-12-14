@@ -112,7 +112,44 @@ export const ontarioVisibilityTool = {
     type: "object",
     properties: { verdict: { type: "string" }, manifest_endpoints: { type: ["number", "null"] }, "listed": { "type": "boolean" }, "entry": { "type": "object" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "ontario_ready", manifest_endpoints: 5 },
+  outputExample: {
+      "verdict": "ontario_listed",
+      "listed": true,
+      "entry": {
+        "name": "Sipiteno Seller Safety",
+        "endpoint": "https://sipiteno.com/api/x402/x402-seller-safety",
+        "agent_pay_visibility": "visible_in_listings_only",
+        "verification_status": "close",
+        "evidence_freshness": {
+          "age_hours": 38.82,
+          "fresh_until": "2026-12-19T22:00:45.961137Z",
+          "max_age_hours": 168,
+          "observed_at": "2026-12-12T22:00:45.961137+00:00",
+          "refresh_reason": "Evidence remains inside Ontario's 168-hour strict-payment freshness window; refresh only after a material endpoint change or when the evidence becomes stale.",
+          "refresh_recommended": false,
+          "schema": "ontario.listing_evidence_freshness.v1",
+          "status": "fresh"
+        },
+        "next_action": {
+          "href": "https://ontarioprotocol.com/verify/report/vrf_055fc947450bb14d",
+          "label": "Fix remaining readiness gaps",
+          "reason": "The endpoint is close, but strict /discover defaults to ready-grade services. Use the report warnings, then re-run /verify."
+        },
+        "price_usdc": "0.002"
+      },
+      "manifest_endpoints": 458,
+      "signals": [
+        "visibility tier: visible_in_listings_only",
+        "buyer_catalog_status: unknown (eligible: undefined)",
+        "verification_status: close",
+        "evidence_freshness: [object Object]",
+        "their next_action: [object Object]"
+      ],
+      "headline": "ontario_listed: in the directory but only visible_in_listings_only - you exist there, yet strict-discovery agents never see you",
+      "action": "upgrade the tier: their readiness ladder wants fresh verification evidence and a buyer-catalog-ready record; check your listing's next_action field and the 0.75 USDC launch passport for evidence processing",
+      "source_note": "ontarioprotocol.com/api/listings (keyless, live) + seller /.well-known/x402",
+      "context_note": "discovery family: x402-directory-coverage (which catalogs carry you), x402-search-rank (do agents find you), x402-ontario-visibility (Ontario readiness tier)"
+    },
   validate(q) {
     const out = {};
     const url = String(q?.url || "").trim();

@@ -43,7 +43,27 @@ export const visionTokenCostTool = {
   required: ["images_per_day", "image_width", "image_height", "detail", "input_usd_per_mtok", "days_per_month"],
   exampleQuery: { images_per_day: "500", image_width: "1024", image_height: "1024", detail: "high", input_usd_per_mtok: "2.5", days_per_month: "30" },
   outputSchema: { type: "object", properties: { month_usd: { type: "number" }, "images_month": { "type": "number" }, "scaled_dimensions": { "type": "string" }, "tiles_per_image": { "type": "number" }, "tokens_per_image": { "type": "number" }, "month_tokens": { "type": "number" }, "low_detail_month_usd": { "type": "number" }, "high_detail_month_usd": { "type": "number" }, "downscale": { "type": "object" }, "per_image_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { month_usd: 28.6875 },
+  outputExample: {
+      "images_month": 15000,
+      "scaled_dimensions": "768x768",
+      "tiles_per_image": 4,
+      "tokens_per_image": 765,
+      "month_tokens": 11475000,
+      "month_usd": 28.6875,
+      "low_detail_month_usd": 3.1875,
+      "high_detail_month_usd": 28.6875,
+      "downscale": {
+        "tiles": 1,
+        "tokens_per_image": 255,
+        "scaled": "512x512",
+        "month_usd": 9.5625,
+        "savings_usd": 19.125
+      },
+      "per_image_usd": 0.0019,
+      "money_note": "500 imgs x 30 days = 15000 images; x 765 tokens = 11.47M tokens; x $2.5/M = $28.6875/mo (low detail: $3.1875, high detail: $28.6875)",
+      "headline": "downscale: 4 tiles per image at 768x768 bills $28.6875/mo; halving resolution drops it to $9.5625/mo, saving $19.125",
+      "action": "resize client-side to 512x512 before upload: same stream bills $9.5625/mo instead of $28.6875, $229.5/yr saved with one resize call"
+    },
   validate(q) {
     const out = {};
     for (const k of ["images_per_day", "image_width", "image_height", "input_usd_per_mtok", "days_per_month"]) {

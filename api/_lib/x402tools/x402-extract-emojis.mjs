@@ -26,7 +26,22 @@ export const extractEmojisTool = {
   required: [],
   exampleQuery: { text: "great launch 🎉🎉 thanks 👍🏽" },
   outputSchema: { type: "object", properties: { emojis: { type: "array" }, count: { type: "number" }, "total": { "type": "number" } }, required: ["emojis", "count"] },
-  outputExample: { emojis: [{ emoji: "🎉", occurrences: 2, first_at: 12 }], count: 2 },
+  outputExample: {
+      "emojis": [
+        {
+          "emoji": "🎉",
+          "occurrences": 2,
+          "first_at": 13
+        },
+        {
+          "emoji": "👍🏽",
+          "occurrences": 1,
+          "first_at": 23
+        }
+      ],
+      "count": 2,
+      "total": 3
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

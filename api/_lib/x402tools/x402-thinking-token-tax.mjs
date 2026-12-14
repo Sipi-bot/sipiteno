@@ -34,7 +34,17 @@ export const thinkingTokenTool = {
   required: ["calls_per_month", "output_tokens_per_call", "reasoning_share_pct", "trim_reduction_pct", "price_out_per_M"],
   exampleQuery: { calls_per_month: "2000", output_tokens_per_call: "1200", reasoning_share_pct: "60", trim_reduction_pct: "80", price_out_per_M: "3" },
   outputSchema: { type: "object", properties: { auto_month_usd: { type: "number" }, "thinking_month_usd": { "type": "number" }, "trimmed_month_usd": { "type": "number" }, "savings_trim_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "thinking_per_call_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { auto_month_usd: 7.2 },
+  outputExample: {
+      "auto_month_usd": 7.2,
+      "thinking_month_usd": 4.32,
+      "trimmed_month_usd": 3.744,
+      "savings_trim_usd": 3.456,
+      "savings_share_pct": 48,
+      "thinking_per_call_usd": 0.0022,
+      "money_note": "2000 calls x 1200 out tokens = $7.2/mo; reasoning 60% = $4.32, trim -80% = $3.744 (48% saved)",
+      "headline": "trim effort on routine calls: reasoning is 60% of output tokens, billing $4.32/mo of thinking on tasks that do not need it",
+      "action": "set effort to brief or off for routine calls and keep full reasoning for flagged hard ones: the month drops to $3.744 and saves $3.456 (48% of the output bill)"
+    },
   validate(q) {
     const out = {};
     for (const k of ["calls_per_month", "output_tokens_per_call", "reasoning_share_pct", "trim_reduction_pct", "price_out_per_M"]) {

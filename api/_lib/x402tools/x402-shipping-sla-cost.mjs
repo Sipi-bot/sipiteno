@@ -107,15 +107,15 @@ export const shippingSlaCostTool = {
     required: ["late_orders", "credit_cost", "churn_revenue_loss", "total_monthly_cost", "cost_pct_of_revenue", "verdict", "money_note", "rerun_trigger"],
   },
   outputExample: {
-    late_orders: 36,
-    credit_cost: 306,
-    churn_revenue_loss: 172.8,
-    total_monthly_cost: 478.8,
-    cost_pct_of_revenue: 0.1878,
-    verdict: "within_tolerance",
-    money_note: "shipping sla cost: late deliveries stay under 2% of monthly revenue - credits and churn are tolerable noise, keep the carrier and keep watching",
-    rerun_trigger: "keep the current carrier; re-run when order volume shifts over 20% or a peak season pushes late_delivery_pct up",
-  },
+      "late_orders": 36,
+      "credit_cost": 306,
+      "churn_revenue_loss": 172.8,
+      "total_monthly_cost": 478.8,
+      "cost_pct_of_revenue": 0.1878,
+      "verdict": "within_tolerance",
+      "money_note": "shipping sla cost: late deliveries stay under 2% of monthly revenue - credits and churn are tolerable noise, keep the carrier and keep watching",
+      "rerun_trigger": "keep the current carrier; re-run when order volume shifts over 20% or a peak season pushes late_delivery_pct up"
+    },
   validate(q) {
     if (q?.orders_per_month === undefined || String(q.orders_per_month).trim() === "") return { ok: false, error: "ORDERS_PER_MONTH_REQUIRED" };
     const orders = Number(q.orders_per_month);

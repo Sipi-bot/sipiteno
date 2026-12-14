@@ -24,7 +24,29 @@ export const extractTemperaturesTool = {
   required: [],
   exampleQuery: { text: "23C in Kyiv, 75F in Miami" },
   outputSchema: { type: "object", properties: { readings: { type: "array" }, count: { type: "number" } }, required: ["readings", "count"] },
-  outputExample: { readings: [{ raw: "23C", value: 23, unit: "celsius", fahrenheit: 73.4, kelvin: 296.2, first_at: 0 }], count: 1 },
+  outputExample: {
+      "readings": [
+        {
+          "raw": "23C",
+          "value": 23,
+          "unit": "celsius",
+          "celsius": 23,
+          "fahrenheit": 73.4,
+          "kelvin": 296.2,
+          "first_at": 0
+        },
+        {
+          "raw": "75F",
+          "value": 75,
+          "unit": "fahrenheit",
+          "celsius": 23.9,
+          "fahrenheit": 75,
+          "kelvin": 297,
+          "first_at": 13
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

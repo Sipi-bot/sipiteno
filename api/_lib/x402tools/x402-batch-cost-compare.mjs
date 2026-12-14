@@ -31,7 +31,19 @@ export const batchCostCompareTool = {
   required: ["calls"],
   exampleQuery: { calls: "5000", call_cost: "0.002", batch_discount: "0.5" },
   outputSchema: { type: "object", properties: { winner: { type: "string" }, "calls": { "type": "number" }, "call_cost": { "type": "number" }, "costs": { "type": "object" }, "saved_vs_pay_per_call": { "type": "number" }, "saved_pct": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { winner: "batch" },
+  outputExample: {
+      "calls": 5000,
+      "call_cost": 0.002,
+      "costs": {
+        "pay-per-call": 10,
+        "batch": 5
+      },
+      "winner": "batch",
+      "saved_vs_pay_per_call": 5,
+      "saved_pct": 50,
+      "money_note": "5000 calls: pay-per-call $10, winner batch $5, saves $5",
+      "action": "switch to batch"
+    },
   validate(q) {
     if (q?.calls === undefined) return { ok: false, error: "calls_required" };
     const calls = Number(q.calls);

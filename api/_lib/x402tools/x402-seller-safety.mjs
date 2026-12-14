@@ -100,7 +100,28 @@ export const sellerSafetyTool = {
     type: "object",
     properties: { verdict: { type: "string" }, flag_count: { type: "number" }, "slug": { "type": "string" }, "name": { "type": "string" }, "days_back": { "type": "number" }, "red_flags": { "type": "array" }, "signals": { "type": "array" }, "payto_changes_90d": { "type": "number" }, "price_moves_in_window": { "type": "number" }, "last_move_pct": { "type": "string" }, "days_since_last_probe": { "type": "number" }, "uptime_30d": { "type": "number" }, "compliance_grade": { "type": "string" }, "risk_level": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "deep_dive": { "type": "string" }, "source_note": { "type": "string" } },
   },
-  outputExample: { verdict: "safe", flag_count: 0 },
+  outputExample: {
+      "verdict": "acceptable",
+      "slug": "sipiteno-agent-pre-checks",
+      "name": "Sipiteno agent pre-checks",
+      "days_back": 30,
+      "red_flags": [],
+      "signals": [
+        "7 distinct prices across endpoints"
+      ],
+      "flag_count": 1,
+      "payto_changes_90d": 0,
+      "price_moves_in_window": 0,
+      "last_move_pct": null,
+      "days_since_last_probe": 0,
+      "uptime_30d": 100,
+      "compliance_grade": "A",
+      "risk_level": "clean",
+      "headline": "acceptable: 7 distinct prices across endpoints - fine for small per-call spend, size limits before committing budget",
+      "action": "cap exposure: keep first calls small, re-run weekly, and drill into the flagged slice (x402-payto-stability, x402-delist-risk or x402-price-drift)",
+      "deep_dive": "slices: x402-payto-stability (wallet swaps), x402-delist-risk (30-day offline wall), x402-price-drift (budget integrity)",
+      "source_note": "x402-list.com public API, CC BY 4.0; probes every 5-15 minutes, change log capped at 100 most recent events per type"
+    },
   validate(q) {
     const out = {};
     const url = String(q?.url || "").trim();

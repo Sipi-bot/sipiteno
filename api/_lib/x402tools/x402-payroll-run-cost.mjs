@@ -115,18 +115,18 @@ export const payrollRunCostTool = {
     required: ["employees", "manual_cost", "saas_total", "agent_total", "best", "saving", "per_run_best", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    employees: 12,
-    manual_cost: 114,
-    saas_total: 97,
-    agent_total: 15.4,
-    best: 15.4,
-    saving: 98.6,
-    per_run_best: 7.7,
-    verdict: "run_payroll_by_agent",
-    money_note: "payroll cost: manual runs burn admin hours at full rate, SaaS halves the touch but bills per run, and an agent run costs its fee plus a tenth of the manual time - here the agent lane is cheapest, so drop the vendor and keep the process",
-    headline: "run_payroll_by_agent: agent 15.40 USD/month vs SaaS 97.00 vs manual 114.00 for 12 employees - save 98.60/month at 7.70 per run",
-    action: "hand the run to the agent - keep one manual run per quarter as a control and re-run this cost check when headcount or hourly rates change",
-  },
+      "employees": 12,
+      "manual_cost": 114,
+      "saas_total": 97,
+      "agent_total": 15.4,
+      "best": 15.4,
+      "saving": 98.6,
+      "per_run_best": 7.7,
+      "verdict": "run_payroll_by_agent",
+      "money_note": "payroll cost: manual runs burn admin hours at full rate, SaaS halves the touch but bills per run, and an agent run costs its fee plus a tenth of the manual time - here the agent lane is cheapest, so drop the vendor and keep the process",
+      "headline": "run_payroll_by_agent: agent 15.40 USD/month vs SaaS 97.00 vs manual 114.00 for 12 employees - save 98.60/month at 7.70 per run",
+      "action": "hand the run to the agent - keep one manual run per quarter as a control and re-run this cost check when headcount or hourly rates change"
+    },
   validate(q) {
     if (q?.employees === undefined || String(q.employees).trim() === "") return { ok: false, error: "EMPLOYEES_REQUIRED" };
     const employees = Number(q.employees);

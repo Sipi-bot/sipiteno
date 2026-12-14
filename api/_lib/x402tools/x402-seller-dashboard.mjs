@@ -50,10 +50,27 @@ export const sellerDashboardTool = {
     required: ["tools", "revenue_24h", "verdict"],
   },
   outputExample: {
-    domain: "sipiteno.com", tools: 74, payto: "0xe30f...", price_range: [0.003, 0.01],
-    revenue_24h: 0.031, revenue_payments: 8, median_price: 0.01, catalog_percentile: 28,
-    verdict: "74 live tools; 0.031 USDC earned in 24h across 8 payments; prices sit at the 28th percentile (cheap side of a 0.01 median market) - pricing has room to rise",
-  },
+      "domain": "sipiteno.com",
+      "tools": 458,
+      "payto": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "price_range": [
+        0.002,
+        0.5
+      ],
+      "revenue_24h": 0.159,
+      "revenue_payments": 51,
+      "top_payers": [
+        {
+          "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+          "amount": 0.159,
+          "payments": 51
+        }
+      ],
+      "median_price": 0.002,
+      "catalog_median": 0.01,
+      "catalog_percentile": 10,
+      "verdict": "458 live tools; 0.159 USDC earned in 24h across 51 payments; median price 0.002 sits at the 10th percentile of 799 catalog listings - cheap side of the market; room to raise prices"
+    },
   validate(q) {
     let d = String(q?.domain || "").trim();
     if (!d) return { ok: false, error: "missing_domain", hint: "seller domain, e.g. sipiteno.com" };

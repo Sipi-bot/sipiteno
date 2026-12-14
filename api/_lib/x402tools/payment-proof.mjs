@@ -46,9 +46,28 @@ export const paymentProofTool = {
     required: ["verified"],
   },
   outputExample: {
-    verified: true, amount: 0.004,
-    payer: "0xF0c7...", block: 68098400, timestamp: "2026-12-09T10:00:00Z", tx_status: "success",
-  },
+      "verified": true,
+      "tx_hash": "0x4d1660a82c2b24820b95c5f5b75d33fcad6ee268a80cd50f9a3db0116b532461",
+      "tx_status": "success",
+      "block": 69984269,
+      "timestamp": "2026-12-13T18:40:29.000Z",
+      "payee_expected": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+      "min_amount": 0.002,
+      "matched_transfer": {
+        "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+        "to": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+        "amount": 0.002
+      },
+      "usdc_transfers": [
+        {
+          "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
+          "to": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+          "amount": 0.002
+        }
+      ],
+      "note": "A USDC transfer to the expected payee satisfied the assertion. Charged.",
+      "source": "Base receipt decoded via PublicNode (keyless)"
+    },
   validate(q) {
     const tx = String(q?.tx_hash ?? "").trim();
     if (!/^0x[0-9a-fA-F]{64}$/.test(tx)) return { ok: false, error: "invalid_tx_hash", hint: "0x transaction hash of the Base payment" };

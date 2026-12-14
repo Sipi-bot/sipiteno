@@ -89,7 +89,31 @@ export const liabilityTermsTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, terms: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", terms: { version: "lt.v1" } },
+  outputExample: {
+      "mode": "make",
+      "terms": {
+        "version": "lt.v1",
+        "endpoint": "https://seller.example/api/paid",
+        "responsible_party": "Seller Ltd",
+        "liability_split": {
+          "agent_pct": 0,
+          "owner_pct": 100
+        },
+        "cap_usdc": 10,
+        "governing_note": "seller-declared terms; disputes filed per the published dispute log; governed by the seller's stated jurisdiction",
+        "contact": "legal@seller.example",
+        "binding": "seller_declared"
+      },
+      "self_check": {
+        "verdict": "lt_ready",
+        "score": 100
+      },
+      "headline": "lt.v1 block ready: Seller Ltd answers, 0/100 agent/owner split, 10 USDC per-incident cap",
+      "action": "embed this block as liability_terms in your x402 manifest, then re-register in catalogs",
+      "source_note": "agentic-economy consensus (TechCrunch Disrupt 2026 agentic-economy panel): an agent buying from an endpoint without liability terms buys unlimited tail risk on its owner's behalf",
+      "context_note": "trust family: x402-refund-sla (refund path), x402-dispute-log-spec (dispute format), x402-liability-terms (liability cap)",
+      "money_note": "a capped liability is a sellable promise; an uncapped one is a silent no from every owner"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

@@ -26,7 +26,31 @@ export const lotteryTool = {
   required: ["game"],
   exampleQuery: { game: "powerball", picks: "2" },
   outputSchema: { type: "object", properties: { picks: { type: "array" }, "game": { "type": "string" } }, required: ["picks"] },
-  outputExample: { picks: [[7, 14, 23, 41, 59]], special: [12] },
+  outputExample: {
+      "game": "powerball",
+      "picks": [
+        {
+          "numbers": [
+            7,
+            17,
+            37,
+            38,
+            42
+          ],
+          "special": 7
+        },
+        {
+          "numbers": [
+            1,
+            5,
+            22,
+            31,
+            32
+          ],
+          "special": 17
+        }
+      ]
+    },
   validate(q) {
     const GAMES = {
       powerball: { n: 69, k: 5, special: 26 },

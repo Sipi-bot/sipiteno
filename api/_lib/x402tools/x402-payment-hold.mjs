@@ -81,7 +81,27 @@ export const paymentHoldTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, ph: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", ph: { version: "ph.v1" } },
+  outputExample: {
+      "mode": "make",
+      "ph": {
+        "version": "ph.v1",
+        "endpoint": "https://seller.example/api/paid",
+        "hold_window_hours": 48,
+        "release_condition": "buyer confirms output matches spec within 48h",
+        "refund_if_not_released": true,
+        "settlement_rail": "base_usdc",
+        "binding": "seller_declared"
+      },
+      "self_check": {
+        "verdict": "ph_ready",
+        "score": 100
+      },
+      "headline": "ph.v1 block ready: 48h hold on base_usdc, release when \"buyer confirms output matches spec withi...\", refund on expiry",
+      "action": "embed this block as payment_hold in your x402 manifest, then re-register in catalogs",
+      "source_note": "agentic-economy panel consensus: irreversible instant settlement is the top reason agent owners cap purchase sizes; a time-boxed hold with an explicit release condition and refund-on-expiry is the mechanism they ask for instead",
+      "context_note": "trust family: x402-conditional-settlement (conditional release), x402-refund-sla (refund path), x402-payment-hold (delayed settlement)",
+      "money_note": "holds raise the average ticket size: buyers commit full price when expiry refunds them, not when settlement is instant and final"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

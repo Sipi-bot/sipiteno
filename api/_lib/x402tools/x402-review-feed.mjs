@@ -76,7 +76,26 @@ export const reviewFeedTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, feed: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", feed: { version: "rf.v1" } },
+  outputExample: {
+      "mode": "make",
+      "feed": {
+        "version": "rf.v1",
+        "source": "https://seller.example/reviews.json",
+        "coverage_days": 365,
+        "update_cadence_hours": 24,
+        "contact": "reviews@seller.example",
+        "binding": "seller_declared"
+      },
+      "self_check": {
+        "verdict": "rf_ready",
+        "score": 100
+      },
+      "headline": "rf.v1 block ready: 365d coverage, updates every 24h, contact reviews@seller.example",
+      "action": "embed this block as review_feed in your x402 manifest, then re-register in catalogs",
+      "source_note": "agentic-economy buyer surveys: unverifiable seller reviews are the second trust objection agent owners raise after refunds",
+      "context_note": "trust family: x402-refund-sla (refund path), x402-audit-log-spec (activity proof), x402-review-feed (review history)",
+      "money_note": "a verifiable review feed converts skeptical agent owners; a star PNG converts nobody"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

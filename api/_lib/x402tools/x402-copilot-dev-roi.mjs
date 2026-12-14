@@ -103,15 +103,15 @@ export const copilotDevRoiTool = {
     required: ["license_cost", "saved_usd", "net", "roi_pct", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    license_cost: 114,
-    saved_usd: 4860,
-    net: 4746,
-    roi_pct: 4163.2,
-    verdict: "buy_seats",
-    money_note: "copilot dev roi: the saved hours dwarf the seat bill even after the rework haircut - every seat pays for itself many times over",
-    headline: "buy_seats: 4860.00 USD of saved engineer hours vs 114.00 USD in licenses is 4163.2% monthly return on license spend - buy the seats",
-    action: "buy seats for the whole team; re-run with a higher rework_pct once real usage data lands to confirm the margin holds",
-  },
+      "license_cost": 114,
+      "saved_usd": 4860,
+      "net": 4746,
+      "roi_pct": 4163.2,
+      "verdict": "buy_seats",
+      "money_note": "copilot dev roi: the saved hours dwarf the seat bill even after the rework haircut - every seat pays for itself many times over",
+      "headline": "buy_seats: 4860.00 USD of saved engineer hours vs 114.00 USD in licenses is 4163.2% monthly return on license spend - buy the seats",
+      "action": "buy seats for the whole team; re-run with a higher rework_pct once real usage data lands to confirm the margin holds"
+    },
   validate(q) {
     const devsRaw = q?.developers;
     if (devsRaw === undefined || String(devsRaw).trim() === "") return { ok: false, error: "DEVELOPERS_REQUIRED" };

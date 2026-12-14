@@ -128,18 +128,18 @@ export const landingPageAbandonmentCostTool = {
     required: ["monthly_abandonment_cost", "annual_revenue_at_stake", "leads_now", "lost_leads", "cut_monthly_gain", "full_monthly_gain", "payback_months_full", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    monthly_abandonment_cost: 80000,
-    annual_revenue_at_stake: 960000,
-    leads_now: 400,
-    lost_leads: 160,
-    cut_monthly_gain: 44444.44,
-    full_monthly_gain: 80000,
-    payback_months_full: 0.19,
-    verdict: "cut_fields",
-    money_note: "landing page abandonment cost: cutting the form from 9 fields to 4 recovers 44444.44 of the 80000.00 USD/month bleeding out of this page at zero build cost - do the cheap fix first, re-measure for a month, and only then decide if the redesign is still needed",
-    headline: "cut_fields: 160 of 400 monthly leads abandon at 40% drop-off - 80000.00 USD/month at stake, cutting 5 form fields alone recovers 44444.44 USD/month for free",
-    action: "cut the form to 4 fields this week and re-run with the new conversion rate; approve the redesign only if the remaining leak still pays back inside 12 months",
-  },
+      "monthly_abandonment_cost": 80000,
+      "annual_revenue_at_stake": 960000,
+      "leads_now": 400,
+      "lost_leads": 160,
+      "cut_monthly_gain": 44444.44,
+      "full_monthly_gain": 80000,
+      "payback_months_full": 0.19,
+      "verdict": "cut_fields",
+      "money_note": "landing page abandonment cost: cutting the form from 9 fields to 4 recovers 44444.44 of the 80000.00 USD/month bleeding out of this page at zero build cost - do the cheap fix first, re-measure for a month, and only then decide if the redesign is still needed",
+      "headline": "cut_fields: 160 of 400 monthly leads abandon at 40% drop-off - 80000.00 USD/month at stake, cutting 5 form fields alone recovers 44444.44 USD/month for free",
+      "action": "cut the form to 4 fields this week and re-run with the new conversion rate; approve the redesign only if the remaining leak still pays back inside 12 months"
+    },
   validate(q) {
     if (q?.monthly_lp_visitors === undefined || String(q.monthly_lp_visitors).trim() === "") return { ok: false, error: "MONTHLY_LP_VISITORS_REQUIRED" };
     const visitors = Number(q.monthly_lp_visitors);

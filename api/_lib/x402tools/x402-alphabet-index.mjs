@@ -30,7 +30,11 @@ export const alphabetIndexTool = {
   required: [],
   exampleQuery: { index: "702", excel: "1" },
   outputSchema: { type: "object", properties: { input: { type: "string" }, output: {}, "mode": { "type": "string" } }, required: ["input", "output"] },
-  outputExample: { mode: "excel_to_name", input: "702", output: "ZZ" },
+  outputExample: {
+      "mode": "excel_to_name",
+      "input": "702",
+      "output": "ZZ"
+    },
   validate(q) {
     const excel = String(q?.excel ?? "").trim() === "1";
     const letter = q?.letter !== undefined ? String(q.letter).trim().toLowerCase() : null;

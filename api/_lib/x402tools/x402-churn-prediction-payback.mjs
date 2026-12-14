@@ -128,18 +128,18 @@ export const churnPredictionPaybackTool = {
     required: ["churners_per_month", "reactive_saves", "proactive_saves", "incremental_saves", "incremental_revenue_usd", "incremental_cost_usd", "net_monthly_usd", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    churners_per_month: 28,
-    reactive_saves: 2.8,
-    proactive_saves: 9.8,
-    incremental_saves: 7,
-    incremental_revenue_usd: 343,
-    incremental_cost_usd: 290,
-    net_monthly_usd: 53,
-    verdict: "buy_prediction",
-    money_note: "churn prediction payback: the extra saves the early-warning lift adds more than cover the tool fee plus per-save intervention cost inside one month - at this churn volume paid prediction beats reactive retention on paper, so pay for it",
-    headline: "buy_prediction: 28.00 churners/month drive 7 incremental saves - net +53.00 USD/month after 150.00 USD tool fee and per-save interventions",
-    action: "buy the prediction tool; re-run monthly with your measured save rate instead of the 10% reactive baseline, since the lift over the baseline is the only number that moves this verdict",
-  },
+      "churners_per_month": 28,
+      "reactive_saves": 2.8,
+      "proactive_saves": 9.8,
+      "incremental_saves": 7,
+      "incremental_revenue_usd": 343,
+      "incremental_cost_usd": 290,
+      "net_monthly_usd": 53,
+      "verdict": "buy_prediction",
+      "money_note": "churn prediction payback: the extra saves the early-warning lift adds more than cover the tool fee plus per-save intervention cost inside one month - at this churn volume paid prediction beats reactive retention on paper, so pay for it",
+      "headline": "buy_prediction: 28.00 churners/month drive 7 incremental saves - net +53.00 USD/month after 150.00 USD tool fee and per-save interventions",
+      "action": "buy the prediction tool; re-run monthly with your measured save rate instead of the 10% reactive baseline, since the lift over the baseline is the only number that moves this verdict"
+    },
   validate(q) {
     if (q?.customers === undefined || String(q.customers).trim() === "") return { ok: false, error: "CUSTOMERS_REQUIRED" };
     const customers = Number(q.customers);

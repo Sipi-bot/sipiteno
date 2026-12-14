@@ -169,11 +169,43 @@ export const fundingRatesTool = {
     required: ["venues"],
   },
   outputExample: {
-    symbol: "ETHUSDT",
-    cross_venue_spread_pct: 0.0042,
-    venues: [{ venue: "Bitget USDT-FUTURES", funding_rate_pct: 0.0085, mark_price: 1420.5, next_funding_ms: 1733731200000 }, { venue: "Gate.io USDT futures", funding_rate_pct: 0.0043, mark_price: 1420.7, next_funding_ms: 1733731200000 }],
-    source: "Bitget / Gate.io / MEXC / Binance / Bybit public market APIs",
-  },
+      "symbol": "ETHUSDT",
+      "venues": [
+        {
+          "venue": "Bitget USDT-FUTURES",
+          "funding_rate_pct": 0.01,
+          "funding_rate_8h_pct": 0.01,
+          "mark_price": null,
+          "next_funding_ms": null
+        },
+        {
+          "venue": "Binance USD-M (via CoinGecko)",
+          "funding_rate_pct": 0.2,
+          "funding_rate_8h_pct": 0.2,
+          "mark_price": null,
+          "next_funding_ms": null
+        },
+        {
+          "venue": "Binance USD-M",
+          "funding_rate_pct": 0,
+          "funding_rate_8h_pct": 0,
+          "mark_price": 1450.13,
+          "index_price": 1451.02325581,
+          "next_funding_ms": 1797264000000
+        },
+        {
+          "venue": "Bybit linear",
+          "funding_rate_pct": 0,
+          "funding_rate_8h_pct": 0,
+          "mark_price": 1450.13,
+          "next_funding_ms": 1797264000000
+        }
+      ],
+      "cross_venue_spread_pct": -0.19,
+      "next_funding_iso": "2026-12-14T16:00:00.000Z",
+      "source": "Bitget / Gate.io / MEXC / Binance / Bybit public market APIs",
+      "note": "funding_rate_pct is the current per-8h rate as a percent. cross_venue_spread_pct = first venue minus second venue (exchange order as resolved); positive means longs pay more on the first venue. Charged only when at least two venues resolved."
+    },
   validate(q) {
     let symbol = String(q.symbol ?? "").trim().toUpperCase();
     if (!symbol || symbol.length > 24) return { ok: false, error: "invalid_symbol", hint: "coin symbol like ETH or pair like ETHUSDT" };

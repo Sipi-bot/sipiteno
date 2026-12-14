@@ -23,7 +23,16 @@ export const swiftBicTool = {
   required: ["bic"],
   exampleQuery: { bic: "DEUTDEFF" },
   outputSchema: { type: "object", properties: { valid: { type: "boolean" }, bic: { type: "string" }, "bank_code": { "type": "string" }, "country": { "type": "string" }, "location_code": { "type": "string" }, "branch_code": { "type": "string" }, "test_flag": { "type": "boolean" }, "passive_participant": { "type": "boolean" } }, required: ["valid"] },
-  outputExample: { valid: true, bic: "DEUTDEFF", bank_code: "DEUT", country: "DE", location_code: "FF", branch_code: null, test_flag: false },
+  outputExample: {
+      "valid": true,
+      "bic": "DEUTDEFF",
+      "bank_code": "DEUT",
+      "country": "DE",
+      "location_code": "FF",
+      "branch_code": null,
+      "test_flag": false,
+      "passive_participant": false
+    },
   validate(q) {
     const bic = String(q?.bic ?? "").trim().toUpperCase().replace(/\s+/g, "");
     if (!bic) return { ok: false, error: "missing_bic" };

@@ -104,15 +104,15 @@ export const contractorVsHireTool = {
     required: ["contractor_cost", "employee_cost", "employee_effective_hourly", "breakeven_hours", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    contractor_cost: 5500,
-    employee_cost: 7800,
-    employee_effective_hourly: 60.9375,
-    breakeven_hours: 141.8,
-    verdict: "revisit_quarterly",
-    money_note: "contractor vs hire: hours are inside the gray zone - too many for pure contractor economics, too few for a clean hire case; the gap decides it",
-    headline: "revisit_quarterly: 100h/month costs 5500.00 USD as contractors vs 7800.00 USD fully-loaded salary - breakeven is 141.8h and you sit in the gray zone",
-    action: "keep contractors, re-check quarterly - if billable hours climb past 141.8 the math flips to a hire, below 85 it stays contractor",
-  },
+      "contractor_cost": 5500,
+      "employee_cost": 7800,
+      "employee_effective_hourly": 60.9375,
+      "breakeven_hours": 141.8,
+      "verdict": "revisit_quarterly",
+      "money_note": "contractor vs hire: hours are inside the gray zone - too many for pure contractor economics, too few for a clean hire case; the gap decides it",
+      "headline": "revisit_quarterly: 100h/month costs 5500.00 USD as contractors vs 7800.00 USD fully-loaded salary - breakeven is 141.8h and you sit in the gray zone",
+      "action": "keep contractors, re-check quarterly - if billable hours climb past 141.8 the math flips to a hire, below 85 it stays contractor"
+    },
   validate(q) {
     if (q?.monthly_hours === undefined || String(q.monthly_hours).trim() === "") return { ok: false, error: "MONTHLY_HOURS_REQUIRED" };
     const hours = Number(q.monthly_hours);

@@ -29,7 +29,16 @@ export const nrrTool = {
   required: ["customers_count", "price_usd_monthly", "monthly_churn_pct", "monthly_expansion_pct"],
   exampleQuery: { customers_count: "150", price_usd_monthly: "39", monthly_churn_pct: "3", monthly_expansion_pct: "4.5" },
   outputSchema: { type: "object", properties: { nrr_pct: { type: "number" }, "mrr_usd": { "type": "number" }, "mrr_after_12_months_no_new_sales_usd": { "type": "number" }, "mrr_change_12_months_usd": { "type": "number" }, "churned_mrr_usd_monthly": { "type": "number" }, "new_customers_to_stand_still_monthly": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { nrr_pct: 101.5 },
+  outputExample: {
+      "mrr_usd": 5850,
+      "nrr_pct": 101.5,
+      "mrr_after_12_months_no_new_sales_usd": 6994.37,
+      "mrr_change_12_months_usd": 1144.37,
+      "churned_mrr_usd_monthly": 175.5,
+      "new_customers_to_stand_still_monthly": 5,
+      "money_note": "NRR 101.5%: $5850 MRR becomes $6994.37 in 12 months with zero new sales; churn costs $175.5/month, 5 new customers a month to stand still",
+      "action": "mildly compounding: NRR 101.5% grows the base from $5850 to $6994.37 in a year with zero new sales; that is real, but 1.5% a month is slow, so treat upgrades as a lever to push, not a given"
+    },
   validate(q) {
     for (const k of ["customers_count", "price_usd_monthly", "monthly_churn_pct", "monthly_expansion_pct"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

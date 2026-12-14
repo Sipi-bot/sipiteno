@@ -166,9 +166,41 @@ export const positionSizingTool = {
     properties: { verdict: { type: "string" }, numbers: { type: "object" }, flags: { type: "object" }, "notes": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
   outputExample: {
-    verdict: "capped",
-    numbers: { position_usd: 12500, leverage_used: 1.25, leverage_cap: 1.25 },
-  },
+      "verdict": "capped",
+      "flags": {
+        "kelly_fraction": 0.3,
+        "half_kelly_cap_active": true,
+        "funding_cap_leverage": 1.25,
+        "funding_cap_active": true,
+        "leverage_capped": true
+      },
+      "notes": [
+        "full Kelly 0.3 was capped at 0.25 of equity per trade (half-Kelly discipline)",
+        "unconstrained size would use 12.5x leverage; capped at 1.25x"
+      ],
+      "numbers": {
+        "mode": "kelly",
+        "equity_usd": 10000,
+        "risk_fraction": 0.25,
+        "risk_usd": 250,
+        "stop_pct": 2,
+        "position_usd": 12500,
+        "leverage_used": 1.25,
+        "leverage_cap": 1.25,
+        "max_leverage": 5,
+        "funding_apr_pct": 12,
+        "funding_budget_apr_pct": 15,
+        "annual_funding_cost_usd": 1500
+      },
+      "fix_list": [
+        "size is capped: loosen maxLeverage or fundingBudgetApr only if you accept the extra drag"
+      ],
+      "headline": "Position sizing (kelly): 12500 USD at 1.25x on 10000 USD equity (capped)",
+      "action": "cap binds at 1.25x - max fundable position is 12500 USD",
+      "source_note": "pure deterministic math (Kelly criterion, fixed-fraction and volatility-target sizing); no market data is fetched",
+      "context_note": "funding cap = fundingBudgetApr / fundingApr, applied on top of maxLeverage",
+      "money_note": "one 0.002 USDC call sizes or blocks a trade before your agent sends it"
+    },
   validate(q) {
     const mode = String(q?.mode || "kelly").toLowerCase();
     if (!["kelly", "fixed_fraction", "vol_target"].includes(mode)) return { ok: false, error: "BAD_MODE" };

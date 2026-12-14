@@ -25,7 +25,21 @@ export const extractVersionsTool = {
   required: [],
   exampleQuery: { text: "upgraded to v2.1.0-beta.1" },
   outputSchema: { type: "object", properties: { versions: { type: "array" }, count: { type: "number" } }, required: ["versions", "count"] },
-  outputExample: { versions: [{ raw: "v2.1.0-beta.1", major: 2, minor: 1, patch: 0, prerelease: "beta.1", operator: null, first_at: 12 }], count: 1 },
+  outputExample: {
+      "versions": [
+        {
+          "raw": "v2.1.0-beta.1",
+          "major": 2,
+          "minor": 1,
+          "patch": 0,
+          "prerelease": "beta.1",
+          "build": null,
+          "operator": null,
+          "first_at": 11
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

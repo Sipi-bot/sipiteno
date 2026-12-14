@@ -28,7 +28,18 @@ export const apiMarginTool = {
   required: ["price_per_call_usd", "cost_per_call_usd", "calls_per_month"],
   exampleQuery: { price_per_call_usd: "0.005", cost_per_call_usd: "0.0008", calls_per_month: "138000", fixed_monthly_usd: "40" },
   outputSchema: { type: "object", properties: { margin_per_call_usd: { type: "number" }, "margin_pct": { "type": "number" }, "monthly_gross_profit_usd": { "type": "number" }, "monthly_net_profit_usd": { "type": "number" }, "annual_net_profit_usd": { "type": "number" }, "break_even_calls_per_month": { "type": "number" }, "calls_per_dollar_margin": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { margin_per_call_usd: 0.0042 },
+  outputExample: {
+      "margin_per_call_usd": 0.0042,
+      "margin_pct": 84,
+      "monthly_gross_profit_usd": 579.6,
+      "monthly_net_profit_usd": 539.6,
+      "annual_net_profit_usd": 6475.2,
+      "break_even_calls_per_month": 9524,
+      "calls_per_dollar_margin": 239,
+      "money_note": "$0.005 - $0.0008 = $0.0042 per call x 138000/mo = $579.6 gross, $539.6 net after $40 fixed",
+      "headline": "healthy margin: $0.0042 per call (84%), $579.6/mo gross, $539.6/mo net after fixed costs, about $6475.2/yr if volume holds; this endpoint funds itself and the next one, scale volume and keep cost per call flat",
+      "action": "at 84% margin the only lever left is volume: $1738.8/mo if you triple calls, so list the endpoint everywhere agents already look"
+    },
   validate(q) {
     const out = {};
     for (const k of ["price_per_call_usd", "cost_per_call_usd", "calls_per_month"]) {

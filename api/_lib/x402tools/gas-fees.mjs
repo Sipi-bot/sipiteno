@@ -50,9 +50,25 @@ export const gasFeesTool = {
     required: ["chains"],
   },
   outputExample: {
-    chains: [{ chain: "ethereum", gas_price_gwei: 9.5, simple_transfer_native_cost_usd: 0.61 }, { chain: "base", gas_price_gwei: 0.006, simple_transfer_native_cost_usd: 0.000053 }],
-    source: "Public Ethereum and Base JSON-RPC nodes",
-  },
+      "chains": [
+        {
+          "chain": "ethereum",
+          "gas_price_gwei": 0.098,
+          "simple_transfer_gas_units": 21000,
+          "simple_transfer_native_cost_usd": 0.006591,
+          "erc20_transfer_gas_units": 65000
+        },
+        {
+          "chain": "base",
+          "gas_price_gwei": 0.006,
+          "simple_transfer_gas_units": 21000,
+          "simple_transfer_native_cost_usd": 0,
+          "erc20_transfer_gas_units": 65000
+        }
+      ],
+      "source": "Public Ethereum and Base JSON-RPC nodes",
+      "note": "simple_transfer_native_cost_usd is an estimate using a fixed native-coin spot (ETH 3200, ETH on Base 0.42); gas units are the standard 21k transfer. Charged only when at least one chain resolved."
+    },
   validate() {
     return { ok: true, value: {} };
   },
