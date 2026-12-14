@@ -294,3 +294,15 @@
 - Plain-name retitle shipped (Chet's naming advice + our retest promise): 21 tools now lead descriptions with searchable names ("x402 meeting cost calculator: ...") on manifest + openapi + llms.txt. Commit e1aaa39d, deployed, verified live (455 resources).
 - Awaiting: Chet free retest of the 13 -> expect ~15 live verified listings.
 - Retitle follow-through: build regenerates the tools llms.txt from repo-root llms.txt; modules are the registry source. All three surfaces + 21 module descriptions now carry plain names end to end (commits e1aaa39d, f933f4b0). Verified live on llms.txt and .well-known/x402 after deploy.
+
+## 14 Dec 2026 - Chet retitle standard complete across the whole registry (deep triage)
+- Same Chet letter re-pasted; no newer reply after our 14 Dec 09:53 send. Deep action = finished the naming standard globally.
+- Scanned all 405 x402 tools: 36 still led with marketing sentences (ad-breakeven, ltv-cac, runway, price-forge, spend-scan, tool-finder, upto-plan, etc).
+- Patched 36 module descriptions (source of truth) + manifest + openapi.json + llms.txt root/public (list + section formats). Commits d2a153a7 + two follow-ups, deployed, verified live: 0 marketing-led titles remain.
+- Naming trap learned: tools llms.txt is copied from repo root at build; manifest/openapi are static files. Module descriptions only matter for future sync-tool regens.
+
+## 14 Dec 2026 - pSEO family live (405 per-tool pages) + distribution sweep
+- Shipped 405 static pages /x402-tools/<slug> from the registry (script scripts/gen-x402-tool-pages.mjs): plain-name titles <=60, metas <=155 (0 over cap), canonical, BreadcrumbList + SoftwareApplication JSON-LD, verbatim registry data, free-preview CTA, 8 same-category cross-links each. Commit d298de86, deployed, live pages 200 with 3 JSON-LD blocks.
+- Sitemap regenerated with all 405 URLs; IndexNow key file serves 200; ping submitted to Bing/search indexes.
+- agent402.tools reindex after deploy: listed:true. x402dash GET coverage check hit 429 window (routine sweep owns that lane; 50 routes confirmed listed on page 1).
+- New gap product proposal pending owner avatar approval (Brunson gate): Agent Uptime SLA Auditor.
