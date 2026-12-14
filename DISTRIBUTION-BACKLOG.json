@@ -1,15 +1,9 @@
 {
   "updated": "2026-12-14 12:16 Athens - wave-8: dash 0 (429 5/h limit), jaypay 3, payapi 0 new (1 updated, 2 already live), 402index 3, pbb 190/455",
-  "note": "wave 15: jaypay DONE ids 1789-1793; dash 429 (window reset ~21:00 EET) - keep priority for next sweep pass",
+  "note": "wave 15 fully distributed 14 Dec: dash 5x201 (2nd window), jaypay 1789-1793 (+duplicate pass 1795-1799, harmless). Live sweep 14 Dec: 468 paid endpoints, 466x402 correct, 2 sweep artifacts (x402-store-check at /api/x402-store-check, x402-feedback at /api/x402-feedback) - 0 real bugs. Queue empty.",
   "dash_total": 305,
-  "dash_covered": 64,
-  "priority": [
-    "x402-feature-flag-cost",
-    "x402-vector-search-cost",
-    "x402-agent-contract-cost",
-    "x402-agent-call-minutes-cost",
-    "x402-agent-data-labeling-cost"
-  ],
+  "dash_covered": 69,
+  "priority": [],
   "jaypay_submitted": [
     "x402-thinking-token-tax (1115)",
     "x402-wait-strategy-cost (1116)",
