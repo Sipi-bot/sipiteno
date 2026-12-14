@@ -12539,6 +12539,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-lms-cost",
+      "description": "x402-agent-lms-cost: what does the course platform cost per student who actually logs in? Flat plan split by enrollment activity, returning cost per active learner and rotate_catalog / upsell_tiers / lms_healthy. Params: enrolled_students= (required), active_learners= (required), plan_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-plagiarism-cost",
+      "description": "x402-agent-plagiarism-cost: what does one unique plagiarism check cost? Docs x price with repeat-submission waste, returning cost per unique document and dedupe_corpus / batch_licensing / plagiarism_healthy. Params: docs_checked_per_month= (required), price_per_doc_usd=, repeat_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-whiteboard-cost",
+      "description": "x402-agent-whiteboard-cost: what does one actually-editing whiteboard seat cost? Paid editor seats x price with idle seats that belong on the free viewer tier, returning move_viewers_free / consolidate_boards / whiteboard_healthy. Params: seats=, active_editors= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-password-manager-cost",
+      "description": "x402-agent-password-manager-cost: what does one person who actually opens the vault cost? Seats x price with idle vaults and family-plan arbitrage for small teams, returning revoke_seats / family_arbitrage / vault_healthy. Params: seats=, active_users= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-webhosting-cost",
+      "description": "x402-agent-webhosting-cost: how much headroom does the hosting plan really use? Monthly bill split by sites with CPU utilization, returning cost per site and downgrade_tier / upgrade_tier / hosting_healthy. Params: sites= (required), plan_monthly_usd=, cpu_used_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
