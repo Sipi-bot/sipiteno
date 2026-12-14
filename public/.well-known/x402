@@ -12499,6 +12499,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-bug-bounty-cost",
+      "description": "x402-agent-bug-bounty-cost: what does one valid vulnerability report really cost? Paid reports x average reward with duplicate-report waste, returning cost per valid report and fix_triage / tier_payouts / bounty_healthy. Params: reports_per_month= (required), avg_reward_usd=, dup_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-job-board-cost",
+      "description": "x402-agent-job-board-cost: what does one qualified applicant really cost? Sponsored posts x price split by applicant quality, returning cost per qualified applicant and fix_ad_copy / budget_posts / hiring_healthy. Params: sponsored_posts_per_month= (required), applicants_per_month= (required), price_per_post_usd=, qualified_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-conference-cost",
+      "description": "x402-agent-conference-cost: what does one attendee who actually shows up cost? Tickets x price plus booth amortization with no-show waste, returning cost per attendee and trim_sponsorship / sell_internals / conference_healthy. Params: tickets_per_event=, events_per_month= (required), price_per_ticket_usd=, booth_cost_usd=, no_show_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-ecommerce-cost",
+      "description": "x402-agent-ecommerce-cost: what does the storefront really take per sale? GMV x payment and platform fees plus app subscriptions, returning fee per order and drop_dead_apps / negotiate_plan / shop_healthy. Params: gmv_monthly_usd= (required), aov_usd=, payment_fee_pct=, platform_fee_pct=, apps_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-legal-cost",
+      "description": "x402-agent-legal-cost: what does one executed legal document cost? Docs x price plus retainer utilization, returning all-in cost per doc and kill_retainer / template_pack / legal_healthy. Params: docs_per_month= (required), price_per_doc_usd=, retainer_monthly_usd=, retainer_hours_used=, retainer_hourly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

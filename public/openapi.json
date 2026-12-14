@@ -41401,6 +41401,306 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-bug-bounty-cost": {
+      "get": {
+        "summary": "Agent Bug Bounty Cost",
+        "description": "x402-agent-bug-bounty-cost: what does one valid vulnerability report really cost? Paid reports x average reward with duplicate-report waste, returning cost per valid report and fix_triage / tier_payouts / bounty_healthy. Params: reports_per_month= (required), avg_reward_usd=, dup_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "reports_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid bounty reports per month, required",
+            "example": "30"
+          },
+          {
+            "name": "avg_reward_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average reward per report, default 500",
+            "example": "500"
+          },
+          {
+            "name": "dup_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of reports that are duplicates 0-100, default 20",
+            "example": "45"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-job-board-cost": {
+      "get": {
+        "summary": "Agent Job Board Cost",
+        "description": "x402-agent-job-board-cost: what does one qualified applicant really cost? Sponsored posts x price split by applicant quality, returning cost per qualified applicant and fix_ad_copy / budget_posts / hiring_healthy. Params: sponsored_posts_per_month= (required), applicants_per_month= (required), price_per_post_usd=, qualified_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "sponsored_posts_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "sponsored job posts per month, required",
+            "example": "5"
+          },
+          {
+            "name": "applicants_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "total applicants per month, required",
+            "example": "400"
+          },
+          {
+            "name": "price_per_post_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per sponsored post, default 120",
+            "example": "120"
+          },
+          {
+            "name": "qualified_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of applicants meeting requirements 0-100, default 35",
+            "example": "12"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-conference-cost": {
+      "get": {
+        "summary": "Agent Conference Cost",
+        "description": "x402-agent-conference-cost: what does one attendee who actually shows up cost? Tickets x price plus booth amortization with no-show waste, returning cost per attendee and trim_sponsorship / sell_internals / conference_healthy. Params: tickets_per_event=, events_per_month= (required), price_per_ticket_usd=, booth_cost_usd=, no_show_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "events_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "events amortized per month, required",
+            "example": "1"
+          },
+          {
+            "name": "tickets_per_event",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tickets bought per event, default 4",
+            "example": "4"
+          },
+          {
+            "name": "price_per_ticket_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per ticket, default 800",
+            "example": "800"
+          },
+          {
+            "name": "booth_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "booth or sponsorship cost per event, default 5000",
+            "example": "5000"
+          },
+          {
+            "name": "no_show_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of ticket holders not attending 0-100, default 15",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-ecommerce-cost": {
+      "get": {
+        "summary": "Agent Ecommerce Cost",
+        "description": "x402-agent-ecommerce-cost: what does the storefront really take per sale? GMV x payment and platform fees plus app subscriptions, returning fee per order and drop_dead_apps / negotiate_plan / shop_healthy. Params: gmv_monthly_usd= (required), aov_usd=, payment_fee_pct=, platform_fee_pct=, apps_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "gmv_monthly_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "gross merchandise volume per month, required",
+            "example": "12000"
+          },
+          {
+            "name": "aov_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average order value, default 60",
+            "example": "60"
+          },
+          {
+            "name": "payment_fee_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "payment processor percent 0-100, default 2.9",
+            "example": "2.9"
+          },
+          {
+            "name": "platform_fee_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "store platform percent 0-100, default 0.5",
+            "example": "0.5"
+          },
+          {
+            "name": "apps_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "app subscriptions per month, default 150",
+            "example": "350"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-legal-cost": {
+      "get": {
+        "summary": "Agent Legal Cost",
+        "description": "x402-agent-legal-cost: what does one executed legal document cost? Docs x price plus retainer utilization, returning all-in cost per doc and kill_retainer / template_pack / legal_healthy. Params: docs_per_month= (required), price_per_doc_usd=, retainer_monthly_usd=, retainer_hours_used=, retainer_hourly_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "docs_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid legal documents per month, required",
+            "example": "3"
+          },
+          {
+            "name": "price_per_doc_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per document, default 150",
+            "example": "150"
+          },
+          {
+            "name": "retainer_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly retainer fee, default 1000",
+            "example": "1000"
+          },
+          {
+            "name": "retainer_hours_used",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "retainer hours actually used, default 2",
+            "example": "2"
+          },
+          {
+            "name": "retainer_hourly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "effective hourly rate inside retainer, default 200",
+            "example": "200"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
