@@ -23,7 +23,16 @@ export const extractAgesTool = {
   required: [],
   exampleQuery: { text: "client is 32 years old" },
   outputSchema: { type: "object", properties: { ages: { type: "array" }, count: { type: "number" } }, required: ["ages", "count"] },
-  outputExample: { ages: [{ raw: "32 years old", years: 32, first_at: 10 }], count: 1 },
+  outputExample: {
+      "ages": [
+        {
+          "raw": "32 years old",
+          "years": 32,
+          "first_at": 10
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

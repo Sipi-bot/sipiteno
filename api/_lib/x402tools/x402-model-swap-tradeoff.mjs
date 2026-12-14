@@ -38,7 +38,21 @@ export const modelSwapTradeoffTool = {
   required: ["requests_per_day", "input_tokens", "output_tokens", "current_input_usd_per_mtok", "current_output_usd_per_mtok", "new_input_usd_per_mtok", "new_output_usd_per_mtok", "quality_delta_pct", "quality_usd_per_pct_month", "migration_hours", "hourly_usd", "days_per_month"],
   exampleQuery: { requests_per_day: "10000", input_tokens: "2000", output_tokens: "600", current_input_usd_per_mtok: "1.2", current_output_usd_per_mtok: "6", new_input_usd_per_mtok: "0.5", new_output_usd_per_mtok: "2.5", quality_delta_pct: "-3", quality_usd_per_pct_month: "200", migration_hours: "40", hourly_usd: "80", days_per_month: "30" },
   outputSchema: { type: "object", properties: { net_monthly_usd: { type: "number" }, "requests_month": { "type": "number" }, "per_call_current_usd": { "type": "number" }, "per_call_new_usd": { "type": "number" }, "bill_current_month_usd": { "type": "number" }, "bill_new_month_usd": { "type": "number" }, "bill_delta_month_usd": { "type": "number" }, "quality_impact_month_usd": { "type": "number" }, "one_time_migration_usd": { "type": "number" }, "breakeven_months": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { net_monthly_usd: 450 },
+  outputExample: {
+      "requests_month": 300000,
+      "per_call_current_usd": 0.006,
+      "per_call_new_usd": 0.0025,
+      "bill_current_month_usd": 1800,
+      "bill_new_month_usd": 750,
+      "bill_delta_month_usd": 1050,
+      "quality_impact_month_usd": 600,
+      "net_monthly_usd": 450,
+      "one_time_migration_usd": 3200,
+      "breakeven_months": 7.1111,
+      "money_note": "300000/mo calls; current $1800/mo vs new $750/mo saves $1050 in tokens; quality drop of 3pp costs $600/mo at $200/pp; net $450/mo; migration $3200 (40h x $80/h), pays back in 7.1111 months",
+      "headline": "migrate: saves $450/mo net, but the $3200 migration bill takes 7.1111 months to pay back",
+      "action": "schedule the swap for a quiet period; the payback window is safe unless volume or prices move by more than a factor of two, or quality drops another 2.25pp"
+    },
   validate(q) {
     const out = {};
     for (const k of ["requests_per_day", "input_tokens", "output_tokens", "current_input_usd_per_mtok", "current_output_usd_per_mtok", "new_input_usd_per_mtok", "new_output_usd_per_mtok", "quality_delta_pct", "quality_usd_per_pct_month", "migration_hours", "hourly_usd", "days_per_month"]) {

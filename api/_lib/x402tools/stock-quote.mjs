@@ -23,18 +23,33 @@ export const stockQuoteTool = {
     required: ["price"],
   },
   outputExample: {
-    symbol: "AAPL",
-    name: "Apple Inc.",
-    price: 354.05,
-    previous_close: 351.19,
-    change: 2.86,
-    change_pct: 0.81,
-    currency: "USD",
-    market_state: "REGULAR",
-    day_range: [350.5, 355.2],
-    fifty_two_week_range: [169.21, 360.0],
-    source: "Yahoo Finance",
-  },
+      "symbol": "AAPL",
+      "name": "Apple Inc.",
+      "price": 338.65,
+      "previous_close": 345.87,
+      "change": -7.22,
+      "change_pct": -2.09,
+      "currency": "USD",
+      "market_state": null,
+      "day_range": [
+        338.17,
+        342.353
+      ],
+      "fifty_two_week_range": [
+        243.42,
+        360.83
+      ],
+      "bars_5d": 5,
+      "last_close_series": [
+        349.46,
+        354.05,
+        352.27,
+        341.43,
+        338.65
+      ],
+      "source": "Yahoo Finance",
+      "note": "Charged only when the ticker resolved to a live quote."
+    },
   validate(q) {
     const symbol = String(q.symbol ?? "").trim().toUpperCase();
     if (!/^[A-Z0-9.\-^]{1,12}$/.test(symbol)) return { ok: false, error: "invalid_symbol", hint: "US ticker like AAPL or TSLA" };

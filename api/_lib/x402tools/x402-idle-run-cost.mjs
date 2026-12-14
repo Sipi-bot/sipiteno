@@ -33,7 +33,17 @@ export const idleRunTool = {
   required: ["runs_per_month", "empty_pct", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { runs_per_month: "2000", empty_pct: "30", tokens_in: "8000", tokens_out: "200", price_in_per_M: "3", price_out_per_M: "15" },
   outputSchema: { type: "object", properties: { empty_waste_usd: { type: "number" }, "monthly_spend_usd": { "type": "number" }, "empty_run_count": { "type": "number" }, "event_trigger_savings_usd": { "type": "number" }, "doubled_interval_savings_usd": { "type": "number" }, "cost_per_run_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { empty_waste_usd: 16.2 },
+  outputExample: {
+      "monthly_spend_usd": 54,
+      "empty_waste_usd": 16.2,
+      "empty_run_count": 600,
+      "event_trigger_savings_usd": 16.2,
+      "doubled_interval_savings_usd": 8.1,
+      "cost_per_run_usd": 0.027,
+      "money_note": "2000 runs x $0.027 = $54/mo; 30% empty = 600 runs burning $16.2/mo",
+      "headline": "double the interval first: 30% of runs are empty for $16.2/mo, small enough that a schedule tweak beats re-engineering",
+      "action": "stretch the cron from every run to every second run: roughly $8.1/mo back with no code change; if the empty share still climbs past 40 percent, move to event triggers for another $16.2/mo"
+    },
   validate(q) {
     const out = {};
     for (const k of ["runs_per_month", "empty_pct", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M"]) {

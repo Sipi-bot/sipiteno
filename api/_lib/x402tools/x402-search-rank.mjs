@@ -71,7 +71,32 @@ export const searchRankTool = {
     type: "object",
     properties: { verdict: { type: "string" }, best_position: { type: ["number", "null"] }, "q": { "type": "string" }, "cutoff": { "type": "number" }, "positions": { "type": "array" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "findable_top", best_position: 2 },
+  outputExample: {
+      "verdict": "invisible",
+      "q": "pre-payment check x402",
+      "cutoff": 10,
+      "best_position": null,
+      "positions": [
+        {
+          "source": "x402-list /best",
+          "cutoff": 10,
+          "position": null
+        },
+        {
+          "source": "agent-tools.cloud",
+          "cutoff": 10,
+          "position": null
+        }
+      ],
+      "signals": [
+        "x402-list /best: not in the top 10 results",
+        "agent-tools.cloud: not in the top 10 results"
+      ],
+      "headline": "invisible: not in the top 10 for \"pre-payment check x402\" - agents searching this phrase cannot find you at all",
+      "action": "get discovered: make sure you are listed at all (x402-list.com/submit), add capability tags in your manifest, and check x402-directory-coverage to confirm which catalogs carry you",
+      "source_note": "x402-list.com /best (CC BY 4.0) + agent-tools.cloud /api/v1/search; both are the discovery surfaces agents actually query at runtime",
+      "context_note": "findability trilogy: x402-search-rank (do agents find you), x402-directory-coverage (which catalogs carry you), x402-discovery-files (can crawlers read you)"
+    },
   validate(q) {
     const out = {};
     const url = String(q?.url || "").trim();

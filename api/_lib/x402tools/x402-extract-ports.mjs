@@ -26,7 +26,25 @@ export const extractPortsTool = {
   required: [],
   exampleQuery: { text: "db.prod.internal:5432 and 10.0.0.7:8080" },
   outputSchema: { type: "object", properties: { ports: { type: "array" }, count: { type: "number" } }, required: ["ports", "count"] },
-  outputExample: { ports: [{ port: 5432, service: "postgres", host: "db.prod.internal", raw: "db.prod.internal:5432", first_at: 0 }], count: 2 },
+  outputExample: {
+      "ports": [
+        {
+          "port": 5432,
+          "host": "db.prod.internal",
+          "raw": "db.prod.internal:5432",
+          "first_at": 0,
+          "service": "postgres"
+        },
+        {
+          "port": 8080,
+          "host": "10.0.0.7",
+          "raw": "10.0.0.7:8080",
+          "first_at": 26,
+          "service": "http-alt"
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

@@ -25,7 +25,19 @@ export const extractShoesizesTool = {
   required: [],
   exampleQuery: { text: "shoes size 42 EU" },
   outputSchema: { type: "object", properties: { shoesizes: { type: "array" }, count: { type: "number" } }, required: ["shoesizes", "count"] },
-  outputExample: { shoesizes: [{ raw: "size 42 EU", system: "EU", value: 42, eu_equivalent: 42, first_at: 8 }], count: 1 },
+  outputExample: {
+      "shoesizes": [
+        {
+          "raw": "size 42",
+          "system": "EU",
+          "value": 42,
+          "eu_equivalent": 42,
+          "approximate": false,
+          "first_at": 6
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

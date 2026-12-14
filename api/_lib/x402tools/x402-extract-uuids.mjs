@@ -26,7 +26,17 @@ export const extractUuidsTool = {
   required: [],
   exampleQuery: { text: "trace 550e8400-e29b-41d4-a716-446655440000" },
   outputSchema: { type: "object", properties: { uuids: { type: "array" }, count: { type: "number" } }, required: ["uuids", "count"] },
-  outputExample: { uuids: [{ uuid: "550e8400-e29b-41d4-a716-446655440000", version: 4, raw: "550e8400-e29b-41d4-a716-446655440000", first_at: 6 }], count: 1 },
+  outputExample: {
+      "uuids": [
+        {
+          "uuid": "550e8400-e29b-41d4-a716-446655440000",
+          "raw": "550e8400-e29b-41d4-a716-446655440000",
+          "first_at": 6,
+          "version": 4
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

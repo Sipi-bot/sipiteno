@@ -75,7 +75,17 @@ export const subscriptionHealthTool = {
     new_per_month: "12",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, mrr_usd: { type: "number" }, months_to_half: { type: "number" }, recovery_ceiling_usd: { type: "number" }, "churned_per_month": { "type": "number" }, "net_change": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "mrr_usd", "months_to_half", "recovery_ceiling_usd"] },
-  outputExample: { verdict: "healthy", mrr_usd: 23200, churned_per_month: 20, net_change: -8, months_to_half: 69, recovery_ceiling_usd: 1740 },
+  outputExample: {
+      "verdict": "healthy",
+      "mrr_usd": 23200,
+      "churned_per_month": 20,
+      "net_change": -8,
+      "months_to_half": 69,
+      "recovery_ceiling_usd": 1740,
+      "money_note": "subscription health: the base grows or decays slower than 2 years to half - spend on acquisition, not rescue",
+      "headline": "healthy: 23200 USD MRR, half-life 69+ months - the base holds",
+      "action": "keep acquisition spend as the lever; re-score after any price change"
+    },
   validate(q) {
     const active_subscribers = Number(q?.active_subscribers);
     if (!Number.isInteger(active_subscribers) || active_subscribers < 1) return { ok: false, error: "ACTIVE_SUBSCRIBERS_INVALID (integer >= 1)" };

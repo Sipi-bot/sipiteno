@@ -54,12 +54,28 @@ export const tokenCompareTool = {
     required: ["winner", "verdict"],
   },
   outputExample: {
-    a: { token: "coingecko:bitcoin", price: 91234.5, change_24h: 1.2, change_7d: -3.4, change_30d: 8.1 },
-    b: { token: "coingecko:ethereum", price: 3122.8, change_24h: -0.4, change_7d: -1.1, change_30d: -5.6 },
-    winner: "coingecko:ethereum",
-    margin_pp_7d: 2.3,
-    verdict: "ethereum outperformed bitcoin by 2.3pp over 7d; over 30d bitcoin leads by 13.7pp",
-  },
+      "a": {
+        "token": "coingecko:bitcoin",
+        "price": 46825.785336,
+        "change_24h": -1.7,
+        "change_7d": -1.2,
+        "change_30d": -30.2
+      },
+      "b": {
+        "token": "coingecko:ethereum",
+        "price": 1451.3861076,
+        "change_24h": -1.3,
+        "change_7d": -1.5,
+        "change_30d": -23.8
+      },
+      "winner": "coingecko:bitcoin",
+      "margin_pp_7d": 0.3,
+      "lead_30d": {
+        "token": "coingecko:ethereum",
+        "margin_pp": 6.4
+      },
+      "verdict": "coingecko:bitcoin outperformed by 0.3pp over 7d; over 30d coingecko:ethereum leads by 6.4pp"
+    },
   validate(q) {
     const raw = String(q?.tokens || "").trim();
     const ids = raw.split(",").map((s) => s.trim()).filter(Boolean);

@@ -128,18 +128,18 @@ export const onboardingTtvCostTool = {
     required: ["signups_churning_monthly", "revenue_lost_monthly", "revenue_lost_annual", "signups_recovered_monthly", "revenue_recovered_monthly", "ttv_after_days", "payback_months", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    signups_churning_monthly: 240,
-    revenue_lost_monthly: 14160,
-    revenue_lost_annual: 169920,
-    signups_recovered_monthly: 144,
-    revenue_recovered_monthly: 8496,
-    ttv_after_days: 7,
-    payback_months: 2.94,
-    verdict: "fund_rebuild",
-    money_note: "onboarding ttv cost: the TTV cut recovers enough pre-activation revenue to pay back the engineering spend in under 4 months - on CFO math this is a funded rebuild, not a nice-to-have",
-    headline: "fund_rebuild: 800 signups/month, 240 churn pre-activation at 30% - 14160.00 USD/month (169920.00 USD annual) lost - cutting TTV 14 to 7 days drops churn to 12%, recovering 8496.00 USD/month - payback 2.94 months (inside 4)",
-    action: "fund the rebuild now; hold the team to the modeled churn-after number next quarter and re-run this tool with actuals to confirm payback held",
-  },
+      "signups_churning_monthly": 240,
+      "revenue_lost_monthly": 14160,
+      "revenue_lost_annual": 169920,
+      "signups_recovered_monthly": 144,
+      "revenue_recovered_monthly": 8496,
+      "ttv_after_days": 7,
+      "payback_months": 2.94,
+      "verdict": "fund_rebuild",
+      "money_note": "onboarding ttv cost: the TTV cut recovers enough pre-activation revenue to pay back the engineering spend in under 4 months - on CFO math this is a funded rebuild, not a nice-to-have",
+      "headline": "fund_rebuild: 800 signups/month, 240 churn pre-activation at 30% - 14160.00 USD/month (169920.00 USD annual) lost - cutting TTV 14 to 7 days drops churn to 12%, recovering 8496.00 USD/month - payback 2.94 months (inside 4)",
+      "action": "fund the rebuild now; hold the team to the modeled churn-after number next quarter and re-run this tool with actuals to confirm payback held"
+    },
   validate(q) {
     if (q?.new_signups_monthly === undefined || String(q.new_signups_monthly).trim() === "") return { ok: false, error: "NEW_SIGNUPS_MONTHLY_REQUIRED" };
     const signups = Number(q.new_signups_monthly);

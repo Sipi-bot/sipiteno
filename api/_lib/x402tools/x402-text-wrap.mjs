@@ -73,7 +73,12 @@ export const textWrapTool = {
     properties: { result: { type: "string" }, original_length: { type: "number" }, result_length: { type: "number" }, "max_line": { "type": "number" } },
     required: ["result", "original_length", "result_length"],
   },
-  outputExample: { result: "one very long line\\nof text", original_length: 24, result_length: 25 },
+  outputExample: {
+      "result": "one very long line\nof text",
+      "original_length": 26,
+      "result_length": 26,
+      "max_line": 18
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     const mode = String(q?.mode || "wrap").toLowerCase();

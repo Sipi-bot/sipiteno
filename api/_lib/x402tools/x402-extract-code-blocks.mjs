@@ -27,7 +27,17 @@ export const extractCodeBlocksTool = {
   required: [],
   exampleQuery: { text: "```python\nprint('hi')\n```" },
   outputSchema: { type: "object", properties: { blocks: { type: "array" }, count: { type: "number" } }, required: ["blocks", "count"] },
-  outputExample: { blocks: [{ lang: "python", code: "print('hi')", line_count: 1, first_at: 0 }], count: 1 },
+  outputExample: {
+      "blocks": [
+        {
+          "lang": "python",
+          "code": "print('hi')",
+          "line_count": 1,
+          "first_at": 0
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

@@ -28,7 +28,14 @@ export const irresistibleOfferTool = {
   required: ["dream_outcome_score", "likelihood_score", "time_delay_days", "effort_score"],
   exampleQuery: { dream_outcome_score: "8", likelihood_score: "7", time_delay_days: "3", effort_score: "2" },
   outputSchema: { type: "object", properties: { strength_score: { type: "number" }, "delay_weight": { "type": "number" }, "effort_weight": { "type": "number" }, "biggest_leak": { "type": "string" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { strength_score: 73 },
+  outputExample: {
+      "strength_score": 73,
+      "delay_weight": 1.1,
+      "effort_weight": 1.4,
+      "biggest_leak": "buyer_effort",
+      "money_note": "dream 8 x likelihood 7 over delay x1.1 and effort x1.4 = strength 73 of 100",
+      "action": "offer strength 73: strong, this offer carries a premium price, stop discounting and sell the certainty"
+    },
   validate(q) {
     for (const k of ["dream_outcome_score", "likelihood_score", "time_delay_days", "effort_score"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

@@ -24,7 +24,25 @@ export const extractAnglesTool = {
   required: [],
   exampleQuery: { text: "turn 45 degrees, then 1.57 rad" },
   outputSchema: { type: "object", properties: { angles: { type: "array" }, count: { type: "number" } }, required: ["angles", "count"] },
-  outputExample: { angles: [{ raw: "45 degrees", unit: "deg", degrees: 45, radians: 0.79, first_at: 5 }], count: 1 },
+  outputExample: {
+      "angles": [
+        {
+          "raw": "45 degrees",
+          "unit": "deg",
+          "degrees": 45,
+          "radians": 0.7854,
+          "first_at": 5
+        },
+        {
+          "raw": "1.57 rad",
+          "unit": "rad",
+          "degrees": 89.95,
+          "radians": 1.5699,
+          "first_at": 22
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

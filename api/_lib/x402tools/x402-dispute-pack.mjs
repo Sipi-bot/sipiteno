@@ -120,7 +120,21 @@ export const disputePackTool = {
     buyer_ref: "TCK-2041",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, letter_markdown: { type: "string" }, evidence_lines: { type: "array" }, "subject": { "type": "string" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "letter_markdown"] },
-  outputExample: { verdict: "defend_ready", subject: "Re: your refund request (TCK-2041) - delivery evidence attached", evidence_lines: ["- payment reference (on-chain): 0x543e...", "- response hash (sha256): 7d1a..."], letter_markdown: "Hi - here is the delivery evidence: payment reference and the sha256 of the response we returned on your call. The dispute record includes the full chain if you want to verify independently." },
+  outputExample: {
+      "verdict": "defend_ready",
+      "letter_markdown": "Re: your refund request (TCK-2041) - delivery evidence attached\n\nHello,\n\nWe reviewed your request against our records. The job was delivered, and the evidence chain below is checkable end to end: an on-chain payment reference tied to the exact response your client received, pinned to the endpoint version that served it.\n\nReceipt:\n- endpoint: https://api.mantosupply.com/v1/fulfil/ord-8841\n- endpoint version: v2.1\n- payment reference (on-chain): 0xTUTORIAL_EXAMPLE_TX_NOT_A_REAL_HASH\n- response hash (sha256): 7d1a9f0c2e6b4a8d9c3f1e7b5a2d8c4f6e9b1a3d7c5f2e8b4a6d9c1f3e5b7a9d\n- evidence checkable until: 2027-01-13T12:49:42.973Z\n\nIf any line above does not match what you observed, reply with the exact value you saw and we will reconcile within one business day. Otherwise we consider the delivery confirmed and the request closed.\n\n- Sipiteno Delivery Desk",
+      "subject": "Re: your refund request (TCK-2041) - delivery evidence attached",
+      "evidence_lines": [
+        "- endpoint: https://api.mantosupply.com/v1/fulfil/ord-8841",
+        "- endpoint version: v2.1",
+        "- payment reference (on-chain): 0xTUTORIAL_EXAMPLE_TX_NOT_A_REAL_HASH",
+        "- response hash (sha256): 7d1a9f0c2e6b4a8d9c3f1e7b5a2d8c4f6e9b1a3d7c5f2e8b4a6d9c1f3e5b7a9d",
+        "- evidence checkable until: 2027-01-13T12:49:42.973Z"
+      ],
+      "money_note": "dispute pack: full evidence chain (payment, response hash, version, expiry); refunding here would be paying twice for a delivered job",
+      "headline": "defend_ready: send the letter as-is - your evidence survives the dispute",
+      "action": "send the letter with the receipt block; attach the on-chain tx link and the response hash"
+    },
   validate(q) {
     if (q?.payment_tx === undefined || String(q.payment_tx).trim() === "") return { ok: false, error: "payment_tx_required" };
     const response_sha256 = q.response_sha256 ? String(q.response_sha256).trim().toLowerCase() : null;

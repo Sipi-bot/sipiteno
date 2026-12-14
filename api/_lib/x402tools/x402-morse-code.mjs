@@ -25,7 +25,9 @@ export const morseCodeTool = {
   required: [],
   exampleQuery: { text: "SOS" },
   outputSchema: { type: "object", properties: { result: { type: "string" } }, required: ["result"] },
-  outputExample: { result: "... --- ..." },
+  outputExample: {
+      "result": "... --- ..."
+    },
   validate(q) {
     if (q?.text !== undefined && q?.text !== "") {
       const t = String(q.text);

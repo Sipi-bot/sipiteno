@@ -44,9 +44,15 @@ export const priceRankTool = {
     required: ["percentile", "median", "verdict"],
   },
   outputExample: {
-    category: "data.defi", price: 0.01, sample: 120, median: 0.01, p90: 0.02, percentile: 55,
-    verdict: "in-market: 0.01 sits at the 55th percentile of 120 data.defi listings (median 0.01, p90 0.02)",
-  },
+      "category": "data.defi",
+      "endpoint": null,
+      "price": 0.01,
+      "sample": 60,
+      "percentile": 40,
+      "median": 0.01,
+      "p90": 0.05,
+      "verdict": "in-market: 0.01 sits at the 40th percentile of 60 same-category listings (median 0.01, p90 0.05)"
+    },
   validate(q) {
     let category = String(q?.category || "").trim() || null;
     let price = Number(String(q?.price ?? "").trim());

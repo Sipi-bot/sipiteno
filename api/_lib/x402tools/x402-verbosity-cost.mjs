@@ -29,7 +29,17 @@ export const verbosityTool = {
   required: ["turns_per_month", "avg_tokens_out", "verbose_pct", "price_out_per_M"],
   exampleQuery: { turns_per_month: "2000", avg_tokens_out: "600", verbose_pct: "30", price_out_per_M: "15" },
   outputSchema: { type: "object", properties: { padding_usd: { type: "number" }, "tight_month_usd": { "type": "number" }, "total_month_usd": { "type": "number" }, "savings_trim_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "padding_per_turn_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { padding_usd: 5.4 },
+  outputExample: {
+      "padding_usd": 5.4,
+      "tight_month_usd": 12.6,
+      "total_month_usd": 18,
+      "savings_trim_usd": 5.4,
+      "savings_share_pct": 30,
+      "padding_per_turn_usd": 0.0027,
+      "money_note": "2000 turns x 600 tokens = $18/mo; 30% padding = $5.4 billable to nobody",
+      "headline": "trim the examples: 30% padding across 2000 turns costs $5.4/mo at 600 tokens per answer, worth a style pass instead of a full rewrite",
+      "action": "drop repeated summaries and second examples from the voice: savings $5.4/mo while the first example and the answer stay"
+    },
   validate(q) {
     const out = {};
     for (const k of ["turns_per_month", "avg_tokens_out", "verbose_pct", "price_out_per_M"]) {

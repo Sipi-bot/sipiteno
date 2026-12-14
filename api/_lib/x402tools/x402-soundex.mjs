@@ -62,7 +62,10 @@ export const soundexTool = {
   required: [],
   exampleQuery: { soundex: "Robert" },
   outputSchema: { type: "object", properties: { code: { type: "string" }, "input": { "type": "string" } }, required: ["code"] },
-  outputExample: { code: "R163" },
+  outputExample: {
+      "code": "R163",
+      "input": "Robert"
+    },
   validate(q) {
     if (q?.soundex !== undefined && String(q.soundex).trim() !== "") {
       if (String(q.soundex).length > 500) return { ok: false, error: "too_long" };

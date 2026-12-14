@@ -174,7 +174,28 @@ export const ascConformanceTool = {
       score: { type: "object" },
       missing: { type: "array" }, "layer": { "type": "string" }, "flags": { "type": "object" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "check", verdict: "conforms", score: { passed: 8, total: 8, ratio: 1 } },
+  outputExample: {
+      "mode": "check",
+      "verdict": "conforms",
+      "layer": "va.v1",
+      "flags": {
+        "version": "va.v1"
+      },
+      "score": {
+        "passed": 9,
+        "total": 9,
+        "ratio": 1
+      },
+      "missing": [],
+      "fix_list": [
+        "no fixes needed: object conforms"
+      ],
+      "headline": "va.v1: conforms (9/9 signals)",
+      "action": "object is ASC v0 conformant; carry it with agent traffic and re-grade after any edit",
+      "source_note": "graded against the published Agent Spend Control v0 spec (CC BY 4.0) at https://sipiteno.com/agent-spend-control",
+      "context_note": "generate conforming objects with x402-payment-policy, x402-agent-delegation-scope, x402-vendor-allowlist, x402-delegation-arc; rubric via mode=spec",
+      "money_note": "a non-conformant policy object is silent risk; 0.002 USDC turns it into a named fix list"
+    },
   validate(q) {
     const mode = String(q?.mode || "check").toLowerCase();
     if (!["check", "spec"].includes(mode)) return { ok: false, error: "BAD_MODE" };

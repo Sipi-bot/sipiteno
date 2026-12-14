@@ -24,7 +24,9 @@ export const slugifyTool = {
   required: ["text"],
   exampleQuery: { text: "Caf\u00e9 Gr\u00fcnde: Best Coffee!" },
   outputSchema: { type: "object", properties: { slug: { type: "string" } }, required: ["slug"] },
-  outputExample: { slug: "cafe-grunde-best-coffee" },
+  outputExample: {
+      "slug": "cafe-grunde-best-coffee"
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

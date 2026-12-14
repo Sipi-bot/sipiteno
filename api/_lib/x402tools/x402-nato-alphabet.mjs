@@ -25,7 +25,9 @@ export const natoAlphabetTool = {
   required: [],
   exampleQuery: { text: "SOS" },
   outputSchema: { type: "object", properties: { result: { type: "string" } }, required: ["result"] },
-  outputExample: { result: "Sierra Oscar Sierra" },
+  outputExample: {
+      "result": "Sierra Oscar Sierra"
+    },
   validate(q) {
     if (q?.text !== undefined && q?.text !== "") {
       const t = String(q.text);

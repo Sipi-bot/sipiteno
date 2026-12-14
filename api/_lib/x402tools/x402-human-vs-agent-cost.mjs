@@ -29,7 +29,16 @@ export const humanVsAgentCostTool = {
   required: ["human_minutes", "human_hourly_usd", "runs_per_month", "agent_cost_per_run"],
   exampleQuery: { human_minutes: "45", human_hourly_usd: "30", runs_per_month: "200", agent_cost_per_run: "0.05" },
   outputSchema: { type: "object", properties: { savings_monthly_usd: { type: "number" }, "human_per_run_usd": { "type": "number" }, "human_monthly_usd": { "type": "number" }, "agent_monthly_usd": { "type": "number" }, "savings_pct": { "type": "number" }, "hours_freed_monthly": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { savings_monthly_usd: 4490 },
+  outputExample: {
+      "human_per_run_usd": 22.5,
+      "human_monthly_usd": 4500,
+      "agent_monthly_usd": 10,
+      "savings_monthly_usd": 4490,
+      "savings_pct": 99.8,
+      "hours_freed_monthly": 150,
+      "money_note": "human: $22.5/run = $4500/month vs agent $10/month = $4490/month saved (99.8%)",
+      "action": "agent wins clearly: $4490/month saved (99.8%), 150 human hours freed"
+    },
   validate(q) {
     for (const k of ["human_minutes", "human_hourly_usd", "runs_per_month", "agent_cost_per_run"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

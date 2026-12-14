@@ -32,9 +32,43 @@ export const manifestForgeTool = {
     required: ["manifest", "warnings"],
   },
   outputExample: {
-    manifest: { resources: [{ url: "https://mysite.com/api/weather", method: "GET", description: "Instant weather...", accepts: [{ scheme: "exact", network: "eip155:8453", maxAmountRequired: "2000", asset: "0x8335...", payTo: "0xYOUR" }] }] },
-    warnings: ["replace 0xYOUR_WALLET with your Base wallet"],
-  },
+      "manifest": {
+        "resources": [
+          {
+            "url": "https://mysite.com/api/weather",
+            "method": "GET",
+            "description": "Instant weather by city for AI agents. Charged per call.",
+            "accepts": [
+              {
+                "scheme": "exact",
+                "network": "eip155:8453",
+                "maxAmountRequired": "2000",
+                "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+                "payTo": "0xYOUR_WALLET"
+              }
+            ]
+          }
+        ]
+      },
+      "bazaar_hints": {
+        "note": "paste into your /.well-known/x402 under resources; add extensions.bazaar with info.input/output JSON Schema so directories can advertise your tool",
+        "info_input_example": {
+          "queryParams": {
+            "q": {
+              "type": "string",
+              "description": "your input"
+            }
+          },
+          "required": [
+            "q"
+          ]
+        },
+        "name_used_for_bazaar": "My Weather Tool"
+      },
+      "warnings": [
+        "description under 60 chars: add what the tool returns and when it charges"
+      ]
+    },
   validate(q) {
     const name = String(q?.name || "").trim();
     const endpoint = String(q?.endpoint || "").trim();

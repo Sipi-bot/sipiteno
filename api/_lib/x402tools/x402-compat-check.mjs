@@ -30,10 +30,20 @@ export const compatCheckTool = {
     required: ["verdict", "fixes"],
   },
   outputExample: {
-    endpoint: "https://seller.com/x", challenge_ok: true,
-    fields: { x402Version: 2, scheme: "exact", network: "eip155:8453", asset_is_usdc: true, payTo_set: true, timeout_s: 60, bazaar: true },
-    fixes: [], verdict: "compatible: challenge passes every x402 v2 client check - no fixes needed",
-  },
+      "endpoint": "https://sipiteno.com/api/x402/x402-catalog-stats",
+      "challenge_ok": true,
+      "fields": {
+        "x402Version": 2,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset_is_usdc": true,
+        "payTo_set": true,
+        "timeout_s": 60,
+        "bazaar": true
+      },
+      "fixes": [],
+      "verdict": "compatible: challenge passes every x402 v2 client check - no fixes needed"
+    },
   validate(q) {
     const p = parsePublicUrl(String(q?.endpoint || ""));
     if (!p.ok) return { ok: false, error: "invalid_endpoint", hint: p.error };

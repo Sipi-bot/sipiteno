@@ -94,7 +94,40 @@ export const directoryCoverageTool = {
     type: "object",
     properties: { verdict: { type: "string" }, directories: { type: "array" }, "host": { "type": "string" }, "found_count": { "type": "number" }, "checked": { "type": "number" }, "unreachable_count": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "partial_coverage", found_count: 2 },
+  outputExample: {
+      "verdict": "wide_coverage",
+      "host": "sipiteno.com",
+      "found_count": 2,
+      "checked": 2,
+      "unreachable_count": 1,
+      "directories": [
+        {
+          "directory": "x402-list.com",
+          "found": true,
+          "status": "ok",
+          "detail": "listed as \"Sipiteno agent pre-checks\" (slug sipiteno-agent-pre-checks), uptime 24h 100%, payment_ready",
+          "note": "monitored directory with uptime + on-chain traction"
+        },
+        {
+          "directory": "agent-tools.cloud",
+          "found": true,
+          "status": "ok",
+          "detail": "4 listings in the agent-tools.cloud index (merged from 40 directories)",
+          "note": "aggregator merging 40+ directories, ~98k listings"
+        },
+        {
+          "directory": "mppscan.com",
+          "found": null,
+          "status": "unavailable",
+          "detail": "http_402",
+          "note": "MPP-family registry (Tempo rail)"
+        }
+      ],
+      "headline": "wide coverage: every reachable directory carries sipiteno.com - your distribution base is in place, now it is a freshness job (re-run weekly, delists happen at 30 days offline)",
+      "action": "keep it: re-run this check weekly and after any catalog policy change; pair with x402-payto-stability so a payTo swap cannot quietly burn the reputation you built",
+      "source_note": "live keyless queries to x402-list.com (CC BY 4.0), agent-tools.cloud, mppscan.com on call time; presence is a point-in-time answer, not a contract",
+      "context_note": "pair with x402-preflight before submitting anywhere, x402-listing-quality to score the draft, and x402-payto-stability to keep the listing you already have"
+    },
   validate(q) {
     const out = {};
     const url = String(q?.url || "").trim();

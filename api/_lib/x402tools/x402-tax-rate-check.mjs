@@ -48,7 +48,33 @@ export const taxRateCheckTool = {
   required: ["text"],
   exampleQuery: { text: "Subtotal: 100.00\nVAT (20%): 20.00\nVAT (5%): 3.00\nTotal: 123.00" },
   outputSchema: { type: "object", properties: { consistent: { type: "boolean" }, "tax_lines": { "type": "array" }, "dominant_rate": { "type": "number" }, "base": { "type": "number" }, "tax_sum": { "type": "number" }, "total": { "type": "number" }, "rate_sum_check": { "type": "string" }, "mislabeled": { "type": "array" }, "note": { "type": "string" }, "char_count": { "type": "number" } }, required: ["consistent"] },
-  outputExample: { consistent: true, dominant_rate: 20, tax: 20 },
+  outputExample: {
+      "consistent": false,
+      "tax_lines": [
+        {
+          "line": "VAT (20%): 20.00",
+          "amount": 20,
+          "labeled_rate": 20,
+          "implied_rate": 20
+        },
+        {
+          "line": "VAT (5%): 3.00",
+          "amount": 3,
+          "labeled_rate": 5,
+          "implied_rate": 3
+        }
+      ],
+      "dominant_rate": 3,
+      "base": 100,
+      "tax_sum": 23,
+      "total": 123,
+      "rate_sum_check": null,
+      "mislabeled": [
+        "VAT (5%): 3.00"
+      ],
+      "note": "mislabeled tax lines: 1",
+      "char_count": 62
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "text_required_invoice_or_receipt_text" };

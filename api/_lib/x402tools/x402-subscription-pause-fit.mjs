@@ -122,16 +122,16 @@ export const subscriptionPauseFitTool = {
     required: ["paused_customers", "revenue_saved_usd", "hosting_cost_usd", "net_save_usd", "payback_months", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    paused_customers: 140,
-    revenue_saved_usd: 11550,
-    hosting_cost_usd: 112,
-    net_save_usd: 9438,
-    payback_months: 2.1,
-    verdict: "ship_pause",
-    money_note: "subscription pause fit: the pause button saves accounts a hard cancel would have lost forever - even paying hosting for idle paused seats, returned revenue clears the one-time build cost inside a quarter, so ship it",
-    headline: "ship_pause: 200 pause requests/month, 140 would-have-cancelled accounts pause instead - 11550.00 USD revenue saved over 12 months vs 112.00 USD paused hosting + 2,000 USD build - net save 9438.00 USD (payback 2.1 months)",
-    action: "ship the pause offer at the cancel button; keep paused-hosting cost per seat visible in the run book and re-run quarterly, since return_rate_pct is the number that decays first",
-  },
+      "paused_customers": 140,
+      "revenue_saved_usd": 11550,
+      "hosting_cost_usd": 112,
+      "net_save_usd": 9438,
+      "payback_months": 2.1,
+      "verdict": "ship_pause",
+      "money_note": "subscription pause fit: the pause button saves accounts a hard cancel would have lost forever - even paying hosting for idle paused seats, returned revenue clears the one-time build cost inside a quarter, so ship it",
+      "headline": "ship_pause: 200 pause requests/month, 140 would-have-cancelled accounts pause instead - 11550.00 USD revenue saved over 12 months vs 112.00 USD paused hosting + 2,000 USD build - net save 9438.00 USD (payback 2.1 months)",
+      "action": "ship the pause offer at the cancel button; keep paused-hosting cost per seat visible in the run book and re-run quarterly, since return_rate_pct is the number that decays first"
+    },
   validate(q) {
     if (q?.pause_requests_monthly === undefined || String(q.pause_requests_monthly).trim() === "") return { ok: false, error: "PAUSE_REQUESTS_MONTHLY_REQUIRED" };
     const requests = Number(q.pause_requests_monthly);

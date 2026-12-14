@@ -24,7 +24,26 @@ export const batchPlannerTool = {
   required: ["total", "batch_size"],
   exampleQuery: { total: "1000", batch_size: "50", delay_s: "2" },
   outputSchema: { type: "object", properties: { batches: { type: "number" }, "total": { "type": "number" }, "batch_size": { "type": "number" }, "delay_s": { "type": "number" }, "first_batch": { "type": "object" }, "last_batch": { "type": "object" }, "run_seconds": { "type": "number" }, "run_human": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
-  outputExample: { batches: 20 },
+  outputExample: {
+      "total": 1000,
+      "batch_size": 50,
+      "batches": 20,
+      "delay_s": 2,
+      "first_batch": {
+        "from": 1,
+        "to": 50,
+        "count": 50
+      },
+      "last_batch": {
+        "from": 951,
+        "to": 1000,
+        "count": 50
+      },
+      "run_seconds": 38,
+      "run_human": "38s",
+      "action": "send batch 1 (items 1-50) now, then one batch every 2s until batch 20",
+      "money_note": "the 2s delay alone costs 38s of wall time across 20 batches; raise batch_size if the endpoint allows it"
+    },
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

@@ -118,17 +118,17 @@ export const channelPaybackFitTool = {
     required: ["monthly_spend", "customers", "cac", "margin_per_customer", "adjusted_ltv", "payback_months", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    monthly_spend: 5000,
-    customers: 250,
-    cac: 20,
-    margin_per_customer: 42,
-    adjusted_ltv: 1008,
-    payback_months: 1.48,
-    verdict: "scale_channel",
-    money_note: "channel payback: at 70% gross margin each customer contributes 42.00 USD/month against a CAC of 20.00 USD - the channel pays for itself in 1.48 months, inside the 6-month bar and the 24-month churn window, so every dollar deployed here compounds; scale the channel",
-    headline: "scale_channel: 5000.00 USD/month buys 250 customers at CAC 20.00 USD; margin-adjusted payback 1.48 months (ramp 1 + cac/contribution) vs 24-month churn window - contribution 42.00 USD/customer/month",
-    action: "raise budget on this channel while CAC holds; re-run monthly and treat payback drifting past 6 months as the trigger to renegotiate creative or targeting costs",
-  },
+      "monthly_spend": 5000,
+      "customers": 250,
+      "cac": 20,
+      "margin_per_customer": 42,
+      "adjusted_ltv": 1008,
+      "payback_months": 1.48,
+      "verdict": "scale_channel",
+      "money_note": "channel payback: at 70% gross margin each customer contributes 42.00 USD/month against a CAC of 20.00 USD - the channel pays for itself in 1.48 months, inside the 6-month bar and the 24-month churn window, so every dollar deployed here compounds; scale the channel",
+      "headline": "scale_channel: 5000.00 USD/month buys 250 customers at CAC 20.00 USD; margin-adjusted payback 1.48 months (ramp 1 + cac/contribution) vs 24-month churn window - contribution 42.00 USD/customer/month",
+      "action": "raise budget on this channel while CAC holds; re-run monthly and treat payback drifting past 6 months as the trigger to renegotiate creative or targeting costs"
+    },
   validate(q) {
     if (q?.monthly_spend_usd === undefined || String(q.monthly_spend_usd).trim() === "") return { ok: false, error: "MONTHLY_SPEND_USD_REQUIRED" };
     const spend = Number(q.monthly_spend_usd);

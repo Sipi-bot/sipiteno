@@ -122,7 +122,107 @@ export const tokenSafetyTool = {
     properties: { address: { type: "string" }, chain: { type: "string" }, verdict: { type: "string", enum: ["ok", "review", "avoid"] }, flags: { type: "object" }, token: { type: "object" }, liquidity: { type: "object" }, "checked_at": { "type": "string" }, "owner": { "type": "object" }, "proxy": { "type": "object" }, "privileged_functions": { "type": "object" }, "ownership_renounce_function_present": { "type": "boolean" }, "explorer": { "type": "object" }, "sources": { "type": "array" }, "note": { "type": "string" } },
     required: ["address", "chain", "verdict", "flags"],
   },
-  outputExample: { address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", chain: "base", checked_at: "2026-12-04T08:00:00.000Z", verdict: "review", flags: { avoid: [], review: ["upgradeable_proxy_logic_can_change"], info: [] }, token: { name: "USD Coin", symbol: "USDC", decimals: 6, total_supply: "3000000000.0" }, owner: { address: null, renounced: false, pct_of_supply: null }, proxy: { upgradeable: true, implementation: "0x2Ce6311ddAE708829bc0784C967b7d77D19FD779" }, privileged_functions: { mint: ["40c10f19"], pause: ["8456cb59"], blacklist: ["fe575a87"] }, liquidity: { pools: [], quote_side_usd: null, supply_in_pools_pct: null }, explorer: { available: true, is_verified: true, holders_count: 1000000, age_days: 900 }, sources: ["Base JSON-RPC", "Sourcify (optional)"], note: "On-chain signals only. Not investment advice; a clean result does not mean a token is safe." },
+  outputExample: {
+      "address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "chain": "base",
+      "checked_at": "2026-12-14T12:49:15.693Z",
+      "verdict": "review",
+      "flags": {
+        "avoid": [],
+        "review": [
+          "upgradeable_proxy_logic_can_change",
+          "owner_not_renounced_and_privileged_functions_present:mint+pause+blacklist"
+        ],
+        "info": [
+          "holder_count_and_contract_age_not_checked",
+          "under_1_percent_of_supply_in_known_pools"
+        ]
+      },
+      "token": {
+        "name": "USD Coin",
+        "symbol": "USDC",
+        "decimals": 6,
+        "total_supply": "4075619979.795015",
+        "burned_pct_of_supply": 0
+      },
+      "owner": {
+        "address": "0x3abd6f64a422225e61e435bae41db12096106df7",
+        "renounced": false,
+        "is_contract": null,
+        "pct_of_supply": 0
+      },
+      "proxy": {
+        "upgradeable": true,
+        "implementation": "0x2ce6311ddae708829bc0784c967b7d77d19fd779",
+        "admin": "0x4fc7850364958d97b4d3f5a08f79db2493f8ca44",
+        "minimal_proxy_target": null
+      },
+      "privileged_functions": {
+        "mint": [
+          "40c10f19"
+        ],
+        "pause": [
+          "8456cb59"
+        ],
+        "blacklist": [
+          "f9f92be4",
+          "fe575a87"
+        ]
+      },
+      "ownership_renounce_function_present": false,
+      "liquidity": {
+        "pools": [
+          {
+            "dex": "uniswap_v3",
+            "fee": 500,
+            "quote": "WETH",
+            "pool": "0xd0b53d9277642d899df5c87a3966a349a798f224",
+            "quote_balance": 2513.7683205180606,
+            "quote_side_usd": 3642668
+          },
+          {
+            "dex": "uniswap_v3",
+            "fee": 3000,
+            "quote": "WETH",
+            "pool": "0x6c561b446416e1a00e8e93e221854d6ea4171372",
+            "quote_balance": 38941.61948973205,
+            "quote_side_usd": 56429779
+          },
+          {
+            "dex": "uniswap_v3",
+            "fee": 10000,
+            "quote": "WETH",
+            "pool": "0x0b1c2dcbbfa744ebd3fc17ff1a96a1e1eb4b2d69",
+            "quote_balance": 111.56221970474586,
+            "quote_side_usd": 161663
+          },
+          {
+            "dex": "aerodrome_v2",
+            "stable": false,
+            "quote": "WETH",
+            "pool": "0xcdac0d6c6c59727a65f871236188350531885c43",
+            "quote_balance": 125.59716647639428,
+            "quote_side_usd": 182001
+          }
+        ],
+        "quote_side_usd": 60416111,
+        "supply_in_pools_pct": 0.4
+      },
+      "explorer": {
+        "available": true,
+        "is_verified": true,
+        "sourcify_match": "exact_match",
+        "holders_count": null,
+        "age_days": null
+      },
+      "sources": [
+        "Base JSON-RPC",
+        "Chainlink ETH/USD on Base",
+        "Uniswap v3 + Aerodrome v2 factories",
+        "Sourcify (optional)"
+      ],
+      "note": "On-chain signals only. Selector hits show a function exists in bytecode, not that it is abused. Not investment advice; a clean result does not mean a token is safe."
+    },
   validate(q) {
     const a = String(q.address || "").trim();
     if (!isAddr(a)) return { ok: false, error: "invalid_address", hint: "address=0x…(40 hex) token contract on Base" };

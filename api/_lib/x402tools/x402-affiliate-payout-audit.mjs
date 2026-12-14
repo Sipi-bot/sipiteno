@@ -112,17 +112,17 @@ export const affiliatePayoutAuditTool = {
     required: ["gross_commission_usd", "refund_clawback_usd", "overlap_suspect_usd", "reclaimable_estimate", "audit_labor", "net_reclaim", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    gross_commission_usd: 5400,
-    refund_clawback_usd: 270,
-    overlap_suspect_usd: 108,
-    reclaimable_estimate: 378,
-    audit_labor: 70,
-    net_reclaim: 308,
-    verdict: "audit_now",
-    money_note: "affiliate payout audit: refund clawbacks plus cookie-overlap suspects dwarf the labor of pulling the ledger - netting well past twice the audit hours, so pause the next payout run and reclaim before the money leaves",
-    headline: "audit_now: 27000.00 USD affiliate revenue at 20% commission pays 5400.00 USD gross - reclaimable 378.00 USD (refunds 270.00 + overlap 108.00) costs 70.00 USD to audit, net 308.00 USD",
-    action: "hold the payout run, pull the refunded and cookie-overlapping orders from the ledger and claw back the commission - re-run with the confirmed refund and overlap rates after the first reclaim wave",
-  },
+      "gross_commission_usd": 5400,
+      "refund_clawback_usd": 270,
+      "overlap_suspect_usd": 108,
+      "reclaimable_estimate": 378,
+      "audit_labor": 70,
+      "net_reclaim": 308,
+      "verdict": "audit_now",
+      "money_note": "affiliate payout audit: refund clawbacks plus cookie-overlap suspects dwarf the labor of pulling the ledger - netting well past twice the audit hours, so pause the next payout run and reclaim before the money leaves",
+      "headline": "audit_now: 27000.00 USD affiliate revenue at 20% commission pays 5400.00 USD gross - reclaimable 378.00 USD (refunds 270.00 + overlap 108.00) costs 70.00 USD to audit, net 308.00 USD",
+      "action": "hold the payout run, pull the refunded and cookie-overlapping orders from the ledger and claw back the commission - re-run with the confirmed refund and overlap rates after the first reclaim wave"
+    },
   validate(q) {
     if (q?.affiliate_sales_month === undefined || String(q.affiliate_sales_month).trim() === "") return { ok: false, error: "AFFILIATE_SALES_MONTH_REQUIRED" };
     const sales = Number(q.affiliate_sales_month);

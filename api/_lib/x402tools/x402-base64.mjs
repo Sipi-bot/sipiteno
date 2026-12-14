@@ -24,7 +24,10 @@ export const base64Tool = {
   required: ["mode", "text"],
   exampleQuery: { mode: "encode", text: "pay per call" },
   outputSchema: { type: "object", properties: { result: { type: "string" }, bytes: { type: "number" } }, required: ["result"] },
-  outputExample: { result: "cGF5IHBlciBjYWxs", bytes: 12 },
+  outputExample: {
+      "result": "cGF5IHBlciBjYWxs",
+      "bytes": 12
+    },
   validate(q) {
     const mode = String(q?.mode ?? "");
     const text = String(q?.text ?? "");

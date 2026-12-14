@@ -29,7 +29,16 @@ export const guaranteeEconomicsTool = {
   required: ["aov_usd", "margin_pct", "current_conversion_pct", "conversion_lift_pct", "refund_rate_pct"],
   exampleQuery: { aov_usd: "50", margin_pct: "60", current_conversion_pct: "2", conversion_lift_pct: "25", refund_rate_pct: "8" },
   outputSchema: { type: "object", properties: { profit_delta_per_100_visitors_usd: { type: "number" }, "orders_per_100_visitors_now": { "type": "number" }, "orders_with_guarantee": { "type": "number" }, "profit_now_usd": { "type": "number" }, "profit_with_guarantee_usd": { "type": "number" }, "breakeven_refund_rate_pct": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { profit_delta_per_100_visitors_usd: 6.9 },
+  outputExample: {
+      "orders_per_100_visitors_now": 2,
+      "orders_with_guarantee": 2.5,
+      "profit_now_usd": 60,
+      "profit_with_guarantee_usd": 69,
+      "profit_delta_per_100_visitors_usd": 9,
+      "breakeven_refund_rate_pct": 20,
+      "money_note": "2.5 orders with the guarantee vs 2 without: profit $69 vs $60 per 100 visitors, break-even refunds at 20%",
+      "action": "the guarantee pays: +25% lift turns 2 orders into 2.5, and refunds of 8% still leave $9 more profit per 100 visitors; you could absorb refunds up to 20% before it turns against you"
+    },
   validate(q) {
     for (const k of ["aov_usd", "margin_pct", "current_conversion_pct", "conversion_lift_pct", "refund_rate_pct"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

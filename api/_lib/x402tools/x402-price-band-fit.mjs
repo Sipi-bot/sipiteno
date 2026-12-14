@@ -50,7 +50,76 @@ export const priceBandFitTool = {
   required: ["current_price_usd", "calls_per_day"],
   exampleQuery: { current_price_usd: "0.002", calls_per_day: "50" },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, band: { type: "string" }, "band_range_usd": { "type": "array" }, "current_price_usd": { "type": "number" }, "calls_per_day": { "type": "number" }, "revenue_month_usd": { "type": "number" }, "band_avg_per_listing_30d_usd": { "type": "number" }, "multiple_of_band_avg": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" }, "market": { "type": "object" } } },
-  outputExample: { verdict: "raise_band", band: "micro" },
+  outputExample: {
+      "verdict": "raise_band",
+      "band": "micro",
+      "band_range_usd": [
+        0,
+        0.005
+      ],
+      "current_price_usd": 0.002,
+      "calls_per_day": 50,
+      "revenue_month_usd": 3,
+      "band_avg_per_listing_30d_usd": 0.2485,
+      "multiple_of_band_avg": 12.0724,
+      "headline": "underpriced band: micro listings average $0.2485 over 30 days vs $3.9069 in the cheap band one step up, and the snapshot shows 99-100% of listings in every band still got paid",
+      "action": "test the cheap band: a price between $0.005 and $0.05 with the same traffic would multiply revenue per call up to 25x; watch unique payers for two weeks before locking in",
+      "money_note": "at 50 paid calls/day your revenue is $3/mo; your band's market average per listing is $0.2485/30d, you are at 12.0724x of it",
+      "market": {
+        "snapshot_date": "2026-12-11",
+        "source": "vibesprings.net/state-of-x402 daily Bazaar snapshot",
+        "total_listings": 66843,
+        "paid_calls_30d": 4994070,
+        "gmv_30d_usd": 141300.48,
+        "bands": [
+          {
+            "band": "micro",
+            "price_low": 0,
+            "price_high": 0.005,
+            "listings": 30324,
+            "got_paid_share": 1,
+            "revenue_30d_usd": 7535.36,
+            "avg_per_listing_30d_usd": 0.2485
+          },
+          {
+            "band": "cheap",
+            "price_low": 0.005,
+            "price_high": 0.05,
+            "listings": 14377,
+            "got_paid_share": 0.99,
+            "revenue_30d_usd": 56163.37,
+            "avg_per_listing_30d_usd": 3.9069
+          },
+          {
+            "band": "mid",
+            "price_low": 0.05,
+            "price_high": 0.5,
+            "listings": 2085,
+            "got_paid_share": 1,
+            "revenue_30d_usd": 2459.04,
+            "avg_per_listing_30d_usd": 1.1794
+          },
+          {
+            "band": "premium",
+            "price_low": 0.5,
+            "price_high": 5,
+            "listings": 470,
+            "got_paid_share": 0.99,
+            "revenue_30d_usd": 41553.62,
+            "avg_per_listing_30d_usd": 88.4119
+          },
+          {
+            "band": "high",
+            "price_low": 5,
+            "price_high": null,
+            "listings": 51,
+            "got_paid_share": 1,
+            "revenue_30d_usd": 33589.09,
+            "avg_per_listing_30d_usd": 658.6
+          }
+        ]
+      }
+    },
   validate(q) {
     const out = {};
     if (q?.current_price_usd === undefined) return { ok: false, error: "current_price_usd_required" };

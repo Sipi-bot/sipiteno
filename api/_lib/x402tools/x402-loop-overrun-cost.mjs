@@ -32,7 +32,16 @@ export const loopOverrunTool = {
   required: ["calls_needed", "overrun_factor", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { calls_needed: "200", overrun_factor: "3", tokens_in: "4000", tokens_out: "500", price_in_per_M: "3", price_out_per_M: "15" },
   outputSchema: { type: "object", properties: { overrun_bill_usd: { type: "number" }, "budget_usd": { "type": "number" }, "actual_spend_usd": { "type": "number" }, "overrun_pct": { "type": "number" }, "cost_per_call_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { overrun_bill_usd: 46.8 },
+  outputExample: {
+      "budget_usd": 3.9,
+      "actual_spend_usd": 11.7,
+      "overrun_bill_usd": 7.8,
+      "overrun_pct": 200,
+      "cost_per_call_usd": 0.0195,
+      "money_note": "3x of 200 calls = $7.8 wasted on top of the $3.9 budget ($0.0195 per call)",
+      "headline": "add a hard call cap: the loop ran 3x over the 200 calls the task needed, burning $7.8 on top of a $3.9 budget for the same result",
+      "action": "cap the task at 200 calls in code and fail loud instead of looping: this task class then costs $3.9 flat, and every 10 tasks save $78/run"
+    },
   validate(q) {
     const out = {};
     for (const k of ["calls_needed", "overrun_factor", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M"]) {

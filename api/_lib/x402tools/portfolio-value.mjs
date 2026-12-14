@@ -51,9 +51,108 @@ export const portfolioValueTool = {
     required: ["chains", "total_usd"],
   },
   outputExample: {
-    address: "0xe30f...", chains: [{ chain: "base", native_balance: 0.002, usdc: 1.1, total_usd: 1.099 }],
-    total_usd: 1.099,
-  },
+      "address": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "chains": [
+        {
+          "chain": "ethereum",
+          "native": "ETH",
+          "native_balance": 0,
+          "native_usd": 0,
+          "tokens": [
+            {
+              "symbol": "USDC",
+              "balance": 0,
+              "usd": null
+            },
+            {
+              "symbol": "USDT",
+              "balance": 0,
+              "usd": null
+            }
+          ],
+          "total_usd": 0
+        },
+        {
+          "chain": "base",
+          "native": "ETH",
+          "native_balance": 0,
+          "native_usd": 0,
+          "tokens": [
+            {
+              "symbol": "USDC",
+              "balance": 7.852541,
+              "usd": 7.851203
+            },
+            {
+              "symbol": "USDT",
+              "balance": 0,
+              "usd": null
+            }
+          ],
+          "total_usd": 7.851203
+        },
+        {
+          "chain": "arbitrum",
+          "native": "ETH",
+          "native_balance": 0,
+          "native_usd": 0,
+          "tokens": [
+            {
+              "symbol": "USDC",
+              "balance": 0,
+              "usd": null
+            },
+            {
+              "symbol": "USDT",
+              "balance": 0,
+              "usd": null
+            }
+          ],
+          "total_usd": 0
+        },
+        {
+          "chain": "optimism",
+          "native": "ETH",
+          "native_balance": 0,
+          "native_usd": 0,
+          "tokens": [
+            {
+              "symbol": "USDC",
+              "balance": 0,
+              "usd": null
+            },
+            {
+              "symbol": "USDT",
+              "balance": 0,
+              "usd": null
+            }
+          ],
+          "total_usd": 0
+        },
+        {
+          "chain": "polygon",
+          "native": "POL",
+          "native_balance": 0,
+          "native_usd": null,
+          "tokens": [
+            {
+              "symbol": "USDC",
+              "balance": 0,
+              "usd": null
+            },
+            {
+              "symbol": "USDT",
+              "balance": 0,
+              "usd": null
+            }
+          ],
+          "total_usd": 0
+        }
+      ],
+      "total_usd": 7.851203,
+      "source": "PublicNode RPCs on 5 chains + DeFiLlama prices (keyless)",
+      "note": "One wallet, one call, five chains: native plus USDC/USDT on Ethereum, Base, Arbitrum, Optimism, Polygon, each line priced in USD and summed into total_usd. A zero balance is still a valid answer on chains that resolved."
+    },
   validate(q) {
     const a = String(q?.address ?? "").trim();
     if (!/^0x[0-9a-fA-F]{40}$/.test(a)) return { ok: false, error: "invalid_address", hint: "0x wallet address" };

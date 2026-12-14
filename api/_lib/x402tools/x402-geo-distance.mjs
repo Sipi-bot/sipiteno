@@ -53,10 +53,25 @@ export const geoDistanceTool = {
     required: ["distance_km", "distance_mi"],
   },
   outputExample: {
-    points: [{ input: "40.7128,-74.0060", lat: 40.7128, lon: -74.006, format: "decimal" }, { input: "34.0522,-118.2437", lat: 34.0522, lon: -118.2437, format: "decimal" }],
-    distance_km: 3935.7463, distance_mi: 2445.5564, distance_nm: 2125.0832,
-    warnings: [],
-  },
+      "points": [
+        {
+          "input": "40.7128,-74.0060",
+          "lat": 40.7128,
+          "lon": -74.006,
+          "format": "decimal"
+        },
+        {
+          "input": "34.0522,-118.2437",
+          "lat": 34.0522,
+          "lon": -118.2437,
+          "format": "decimal"
+        }
+      ],
+      "distance_km": 3935.7517,
+      "distance_mi": 2445.5627,
+      "distance_nm": 2125.1359,
+      "warnings": []
+    },
   validate(q) {
     const points = String(q?.points || "").trim();
     const mode = String(q?.mode || "distance").toLowerCase();

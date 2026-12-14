@@ -47,7 +47,22 @@ export const mercatorTool = {
   required: [],
   exampleQuery: { lat: "50.4501", lon: "30.5234", zoom: "10" },
   outputSchema: { type: "object", properties: { tile: { type: "object" }, "mode": { "type": "string" }, "lat": { "type": "number" }, "lon": { "type": "number" }, "zoom": { "type": "number" }, "pixel": { "type": "object" }, "world_size_px": { "type": "number" }, "tile_url": { "type": "string" } }, required: ["tile"] },
-  outputExample: { tile: { x: 611, y: 362 } },
+  outputExample: {
+      "mode": "project",
+      "lat": 50.4501,
+      "lon": 30.5234,
+      "zoom": 10,
+      "tile": {
+        "x": 598,
+        "y": 345
+      },
+      "pixel": {
+        "x": 210,
+        "y": 72
+      },
+      "world_size_px": 262144,
+      "tile_url": "https://tile.openstreetmap.org/10/598/345.png"
+    },
   validate(q) {
     const mode = String(q?.mode || "project").trim().toLowerCase();
     if (!["project", "unproject"].includes(mode)) return { ok: false, error: "bad_mode" };

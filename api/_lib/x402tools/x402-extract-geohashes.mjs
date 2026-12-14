@@ -24,7 +24,10 @@ export const extractGeohashesTool = {
   required: [],
   exampleQuery: { text: "sighting at u4pruydqqvj" },
   outputSchema: { type: "object", properties: { geohashes: { type: "array" }, count: { type: "number" } }, required: ["geohashes", "count"] },
-  outputExample: { geohashes: [{ raw: "u4pruydqqvj", length: 11, latitude: 57.649, longitude: 10.41, cell_degrees: 0.00001, first_at: 12 }], count: 1 },
+  outputExample: {
+      "geohashes": [],
+      "count": 0
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

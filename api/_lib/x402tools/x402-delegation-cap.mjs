@@ -122,14 +122,22 @@ export const delegationCapTool = {
     required: ["verdict", "exposure_uncapped_usd", "exposure_capped_usd", "cap_gap_pct", "money_note", "headline", "action"],
   },
   outputExample: {
-    verdict: "contained",
-    exposure_uncapped_usd: 6000,
-    exposure_capped_usd: 60,
-    cap_gap_pct: 99,
-    money_note: "delegation cap: capped exposure stays under half the parent budget and a human checkpoints the loop - one runaway sub-agent cannot drain the wallet",
-    headline: "contained: worst case $6000 vs $60 capped (99% of exposure removed) with human checkpoints in the loop",
-    action: "keep the per-subagent cap and checkpoint cadence; re-run this check whenever a new sub-agent gets paid access",
-  },
+      "verdict": "contained",
+      "exposure_uncapped_usd": 6000,
+      "exposure_capped_usd": 60,
+      "cap_gap_pct": 99,
+      "money_note": "delegation cap: capped exposure stays under half the parent budget and a human checkpoints the loop - one runaway sub-agent cannot drain the wallet",
+      "headline": "contained: worst case $6000 vs $60 capped (99% of exposure removed) with human checkpoints in the loop",
+      "action": "keep the per-subagent cap and checkpoint cadence; re-run this check whenever a new sub-agent gets paid access",
+      "record_lines": [
+        "- parent budget: $200",
+        "- sub-agents: 100 with paid access: 30",
+        "- per-subagent cap: $2",
+        "- human checkpoint every: 10 steps",
+        "- worst-case exposure: $6000 vs capped: $60 (99% removed)",
+        "- verdict: contained"
+      ]
+    },
   validate(q) {
     for (const k of ["parent_budget_usd", "subagents_count", "subagents_paid_access"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k.toUpperCase()}_REQUIRED` };

@@ -36,9 +36,13 @@ export const priceCheckTool = {
     required: ["manifest_price", "challenge_price", "verdict"],
   },
   outputExample: {
-    endpoint: "https://seller.com/x", manifest_price: 0.003, challenge_price: 0.005,
-    verdict: "mismatch: manifest advertises 0.003 but the live challenge charges 0.005 (0.002 more) - update your manifest before buyers notice",
-  },
+      "endpoint": "https://sipiteno.com/api/x402/x402-catalog-stats",
+      "manifest_price": 0.005,
+      "in_manifest": true,
+      "challenge_price": 0.005,
+      "challenge_ok": true,
+      "verdict": "match: manifest and live challenge both charge 0.005 - consistent"
+    },
   validate(q) {
     const p = parsePublicUrl(String(q?.endpoint || ""));
     if (!p.ok) return { ok: false, error: "invalid_endpoint", hint: p.error };

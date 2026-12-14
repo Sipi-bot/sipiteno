@@ -35,10 +35,29 @@ export const bulkProbeTool = {
     required: ["probed", "healthy", "verdict"],
   },
   outputExample: {
-    probed: 2, healthy: 2, broken: 0, unreachable: 0, not_paid: 0,
-    endpoints: [{ url: "https://...", status: "healthy", price: 0.005, scheme: "exact", network: "eip155:8453", payto: "0x..." }],
-    verdict: "2 of 2 endpoints healthy; cheapest 0.005; all challenges parsable",
-  },
+      "probed": 2,
+      "healthy": 1,
+      "broken": 0,
+      "unreachable": 1,
+      "not_paid": 0,
+      "endpoints": [
+        {
+          "url": "https://sipiteno.com/api/x402/x402-tool-finder",
+          "status": "healthy",
+          "http_status": 402,
+          "price": 0.005,
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "payto": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+        },
+        {
+          "url": "https://other.dev/api/x",
+          "status": "unreachable",
+          "reason": "dns_failure"
+        }
+      ],
+      "verdict": "1 of 2 endpoints healthy; cheapest 0.005, priciest 0.005; 1 unreachable"
+    },
   validate(q) {
     const raw = String(q?.urls || "").trim();
     if (!raw) return { ok: false, error: "missing_urls", hint: "comma-separated endpoint URLs, max 20" };

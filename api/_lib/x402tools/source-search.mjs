@@ -188,7 +188,117 @@ export const sourceSearchTool = {
     properties: { useful_count: { type: "integer" }, results: { type: "array" }, results_per_source: { type: "object" }, sources_failed: { type: "array" }, "query": { "type": "string" }, "terms": { "type": "array" }, "sources_queried": { "type": "array" }, "candidates": { "type": "number" }, "rejected_not_useful": { "type": "number" }, "min_useful": { "type": "number" }, "latency_ms": { "type": "number" }, "charge_rule": { "type": "string" }, "licences": { "type": "string" } },
     required: ["useful_count", "results"],
   },
-  outputExample: { useful_count: 2, results: [{ rank: 1, source: "crossref", title: "Solid-state electrolytes for lithium batteries", url: "https://doi.org/10.0000/example", doi: "10.0000/example", year: 2020, venue: "Example Journal", cited_by: 120, license: "metadata: facts / CC0 (Crossref); abstract not included", match: { terms_matched: 4, terms_total: 4 } }], min_useful: 2 },
+  outputExample: {
+      "useful_count": 5,
+      "results": [
+        {
+          "rank": 1,
+          "source": "wikipedia",
+          "title": "Solid-state battery",
+          "url": "https://en.wikipedia.org/wiki/Solid-state_battery",
+          "snippet": "A solid-state battery (SSB) is an electrical battery that uses a solid electrolyte to conduct ions between the electrodes, instead of the liquid or gel",
+          "year": 2026,
+          "type": "encyclopedia-article",
+          "license": "CC BY-SA 4.0",
+          "attribution": "Wikipedia contributors, \"Solid-state battery\", en.wikipedia.org (CC BY-SA 4.0)",
+          "match": {
+            "terms_matched": 4,
+            "terms_total": 4
+          }
+        },
+        {
+          "rank": 2,
+          "source": "crossref",
+          "title": "Visualizing Chemomechanical Degradation of a Solid-State Battery Electrolyte",
+          "url": "https://doi.org/10.1021/acsenergylett.9b00816.s001",
+          "doi": "10.1021/acsenergylett.9b00816.s001",
+          "year": null,
+          "venue": null,
+          "type": "component",
+          "cited_by": 0,
+          "license": "metadata: facts / CC0 (Crossref); abstract not included",
+          "attribution": "Metadata from Crossref (crossref.org)",
+          "match": {
+            "terms_matched": 4,
+            "terms_total": 4
+          }
+        },
+        {
+          "rank": 3,
+          "source": "wikipedia",
+          "title": "Semi-solid-state battery",
+          "url": "https://en.wikipedia.org/wiki/Semi-solid-state_battery",
+          "snippet": "lithium-ion batteries (LIB) with liquid electrolytes and all-solid-state batteries (ASSB) using a hybrid solid-liquid semi-solid-state electrolyte. The primary",
+          "year": 2026,
+          "type": "encyclopedia-article",
+          "license": "CC BY-SA 4.0",
+          "attribution": "Wikipedia contributors, \"Semi-solid-state battery\", en.wikipedia.org (CC BY-SA 4.0)",
+          "match": {
+            "terms_matched": 4,
+            "terms_total": 4
+          }
+        },
+        {
+          "rank": 4,
+          "source": "crossref",
+          "title": "Quasi-Solid-State NaO2 Battery with Composite Polymer Electrolyte",
+          "url": "https://doi.org/10.1021/acsami.4c04613.s001",
+          "doi": "10.1021/acsami.4c04613.s001",
+          "year": null,
+          "venue": null,
+          "type": "component",
+          "cited_by": 0,
+          "license": "metadata: facts / CC0 (Crossref); abstract not included",
+          "attribution": "Metadata from Crossref (crossref.org)",
+          "match": {
+            "terms_matched": 4,
+            "terms_total": 4
+          }
+        },
+        {
+          "rank": 5,
+          "source": "openalex",
+          "title": "Understanding solid-state battery electrolytes using atomistic modelling and machine learning",
+          "url": "https://doi.org/10.1038/s41578-025-00817-y",
+          "doi": "10.1038/s41578-025-00817-y",
+          "year": 2025,
+          "venue": "Nature Reviews Materials",
+          "type": "review",
+          "cited_by": 176,
+          "open_access_url": null,
+          "license": "CC0 (OpenAlex)",
+          "attribution": "Data from OpenAlex (openalex.org), CC0",
+          "match": {
+            "terms_matched": 4,
+            "terms_total": 4
+          }
+        }
+      ],
+      "query": "solid state battery electrolyte",
+      "terms": [
+        "solid",
+        "state",
+        "battery",
+        "electrolyte"
+      ],
+      "sources_queried": [
+        "wikipedia",
+        "crossref",
+        "openalex"
+      ],
+      "results_per_source": {
+        "wikipedia": 7,
+        "crossref": 7,
+        "openalex": 7
+      },
+      "sources_failed": [],
+      "candidates": 20,
+      "rejected_not_useful": 0,
+      "min_useful": 2,
+      "latency_ms": 3074,
+      "charge_rule": "charged only because useful_count >= min_useful",
+      "licences": "Wikipedia CC BY-SA 4.0 (keep attribution); Crossref metadata facts/CC0; OpenAlex CC0"
+    },
   validate: validateQuery,
   run: (v, ctx) => runSearch(v, ctx),
   extraExtensions: () => ({ [SIWX_KEY]: siwxDeclaration("/api/x402/source-search", Date.now(), `Free Source Search: ${20} useful searches per wallet per UTC day (global cap ${1000}/day, shared with Sign-or-Stop). No payment, no funds moved.`) }),

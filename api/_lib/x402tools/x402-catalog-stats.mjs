@@ -39,11 +39,45 @@ export const catalogStatsTool = {
     required: ["total", "median_price", "verdict"],
   },
   outputExample: {
-    total: 640, verified: 210, paid_share_pct: 62, median_price: 0.003,
-    top_categories: { finance: 120, data: 90 },
-    biggest_sellers: [{ host: "a.com", listings: 20 }],
-    verdict: "640 live listings; 62% paid; median 0.003 USDC; biggest seller runs 20 tools",
-  },
+      "total": 200,
+      "page_sample": 200,
+      "verified": 186,
+      "paid_share_pct": 100,
+      "median_price": 0.02,
+      "top_categories": {
+        "data.stocks": 47,
+        "data.crypto": 43,
+        "data.macro": 19,
+        "data.fx": 12,
+        "infra.inference": 10,
+        "data.derivatives": 8,
+        "data.intelligence": 7,
+        "data.energy": 6
+      },
+      "biggest_sellers": [
+        {
+          "host": "api.usenami.io",
+          "listings": 7
+        },
+        {
+          "host": "api.bitrefill.com",
+          "listings": 6
+        },
+        {
+          "host": "api.auor.io",
+          "listings": 5
+        },
+        {
+          "host": "api.lastlookdata.com",
+          "listings": 4
+        },
+        {
+          "host": "herramientas-cobrables.consultoressasic.chatgpt.site",
+          "listings": 3
+        }
+      ],
+      "verdict": "200 live listings (page sample 200); verified 186; paid 100%; median price 0.02 USDC; biggest seller runs 7 tools"
+    },
   validate() { return { ok: true, value: {} }; },
   async run(_v, { fetch: fetchImpl = fetch } = {}) {
     const _f = fetchImpl;

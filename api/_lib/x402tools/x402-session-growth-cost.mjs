@@ -33,7 +33,17 @@ export const sessionGrowthTool = {
   required: ["turns", "new_tokens_per_turn", "output_tokens_per_turn", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { turns: "40", new_tokens_per_turn: "3000", output_tokens_per_turn: "400", price_in_per_M: "3", price_out_per_M: "15" },
   outputSchema: { type: "object", properties: { total_session_usd: { type: "number" }, "avg_cost_per_turn_usd": { "type": "number" }, "history_cost_usd": { "type": "number" }, "history_share_pct": { "type": "number" }, "compacted_total_usd": { "type": "number" }, "savings_compact_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { total_session_usd: 7.26 },
+  outputExample: {
+      "total_session_usd": 7.26,
+      "avg_cost_per_turn_usd": 0.1815,
+      "history_cost_usd": 7.02,
+      "history_share_pct": 96.7,
+      "compacted_total_usd": 0.933,
+      "savings_compact_usd": 6.33,
+      "money_note": "40 turns re-read 2340k history tokens (96.7% of bill); capping at 6000 saves $6.33",
+      "headline": "compact the session: 40 turns cost $7.26, and $7.02 of that (96.7%) is re-reading history that the model has already seen, growing with the square of session length",
+      "action": "cap history at 6000 tokens with a running summary and pay $0.93 for the same session, saving $6.33 (87.2%)"
+    },
   validate(q) {
     const out = {};
     for (const k of ["turns", "new_tokens_per_turn", "output_tokens_per_turn", "price_in_per_M", "price_out_per_M"]) {

@@ -25,7 +25,25 @@ export const extractVolumesTool = {
   required: [],
   exampleQuery: { text: "add 500 ml water, 2 cups flour" },
   outputSchema: { type: "object", properties: { volumes: { type: "array" }, count: { type: "number" } }, required: ["volumes", "count"] },
-  outputExample: { volumes: [{ raw: "500 ml", value: 500, unit: "ml", liters: 0.5, first_at: 4 }], count: 1 },
+  outputExample: {
+      "volumes": [
+        {
+          "raw": "500 ml",
+          "value": 500,
+          "unit": "ml",
+          "liters": 0.5,
+          "first_at": 4
+        },
+        {
+          "raw": "2 cups",
+          "value": 2,
+          "unit": "cup",
+          "liters": 0.48,
+          "first_at": 18
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

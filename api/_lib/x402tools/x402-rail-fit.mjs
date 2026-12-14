@@ -43,7 +43,52 @@ export const railFitTool = {
     type: "object",
     properties: { verdict: { type: "string" }, price_usd: { type: "number" }, "ada_price_usd": { "type": "number" }, "rails": { "type": "array" }, "bundling": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" }, "news_context": { "type": "object" } },
   },
-  outputExample: { verdict: "bundle_recommended", price_usd: 0.5 },
+  outputExample: {
+      "verdict": "bundle_recommended",
+      "price_usd": 0.5,
+      "ada_price_usd": 0.4,
+      "rails": [
+        {
+          "rail": "base_usdc",
+          "status": "mature",
+          "seller_fee_pct": 0,
+          "min_viable_usd": 0.001,
+          "fits": true,
+          "note": "no seller-side fee, no ledger floor, buyer pays gas - always fits, this is the default"
+        },
+        {
+          "rail": "cardano_ada",
+          "status": "live since 10 Dec 2026",
+          "seller_fee_pct": 13.6,
+          "min_viable_usd": 0.4,
+          "fits": true,
+          "note": "price is 1.3 ADA, network fee 0.17 ADA = 13.6% of the sale, buyer pays it"
+        },
+        {
+          "rail": "lightning_btc",
+          "status": "new, Block joined x402 Foundation 12 Dec 2026",
+          "seller_fee_pct": 0.5,
+          "min_viable_usd": 0.001,
+          "fits": true,
+          "note": "instant, sub-cent routing, buyer side - technically fits any price, adoption is early"
+        }
+      ],
+      "bundling": {
+        "recommended_bundle_calls": 2,
+        "bundle_price_usd": 1,
+        "bundle_fee_share_pct": 6.8,
+        "note": "2 calls bundled into one $1 sale cut the Cardano fee share from 13.6% to 6.8%"
+      },
+      "headline": "Cardano works but fees eat 13.6% of a $0.5 call - bundle 2 calls into one $1 sale and the fee drops to 6.8%",
+      "action": "sell the bundle as a priced report, keep per-call pricing on Base only",
+      "money_note": "all-or-nothing: an unsellable rail integration costs you days of work and zero revenue, so fit the rail to the price, not the price to the rail",
+      "news_context": {
+        "source": "Cardano Foundation x402 mainnet announcement 10 Dec 2026; Block x402 Foundation Lightning 12 Dec 2026; fee figures are documented approximations",
+        "cardano_fee_ada": 0.17,
+        "cardano_min_output_ada": 1,
+        "note": "static reference rates, not a price oracle; pass ada_price_usd= for exact math"
+      }
+    },
   validate(q) {
     const out = {};
     if (q?.price_usd === undefined) return { ok: false, error: "price_usd_required" };

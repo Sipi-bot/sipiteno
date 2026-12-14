@@ -28,7 +28,17 @@ export const trialConversionTool = {
   required: ["trial_signups", "trial_to_paid_pct", "price_usd_monthly", "margin_pct", "trial_cost_usd"],
   exampleQuery: { trial_signups: "200", trial_to_paid_pct: "12", price_usd_monthly: "29", margin_pct: "80", trial_cost_usd: "4" },
   outputSchema: { type: "object", properties: { value_per_conversion_point_usd: { type: "number" }, "paid_customers": { "type": "number" }, "first_month_revenue_usd": { "type": "number" }, "first_month_margin_usd": { "type": "number" }, "trial_cost_total_usd": { "type": "number" }, "net_usd": { "type": "number" }, "breakeven_conversion_pct": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { value_per_conversion_point_usd: 46.4 },
+  outputExample: {
+      "paid_customers": 24,
+      "first_month_revenue_usd": 696,
+      "first_month_margin_usd": 556.8,
+      "trial_cost_total_usd": 800,
+      "net_usd": -243.2,
+      "value_per_conversion_point_usd": 46.4,
+      "breakeven_conversion_pct": 17.24,
+      "money_note": "24 paid from 200 trials: $556.8 margin vs $800 served, net $-243.2; each conversion point worth $46.4, break-even at 17.24%",
+      "action": "the trial bleeds: 24 conversions bring $556.8 in margin against $800 to serve the trials, netting $-243.2; break-even is 17.24% conversion, so either cut trial cost (self-serve onboarding, shorter trial) or gate the trial behind intent (card up front, qualification form)"
+    },
   validate(q) {
     for (const k of ["trial_signups", "trial_to_paid_pct", "price_usd_monthly", "margin_pct", "trial_cost_usd"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

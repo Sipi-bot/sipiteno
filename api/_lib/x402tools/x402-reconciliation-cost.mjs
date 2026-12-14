@@ -111,18 +111,18 @@ export const reconciliationCostTool = {
     required: ["manual_hours", "auto_matched", "manual_residual_hours", "manual_cost", "automated_monthly", "setup_amortized", "net_saving", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    manual_hours: 40,
-    auto_matched: 1020,
-    manual_residual_hours: 6,
-    manual_cost: 1800,
-    automated_monthly: 270,
-    setup_amortized: 15,
-    net_saving: 1515,
-    verdict: "reconcile_by_agent",
-    money_note: "reconciliation cost: the manual match grind is a payroll line the agent can swallow almost whole - with this match rate the residual human clicks are small next to the full manual bill, so the automation pays for itself inside the month",
-    headline: "reconcile_by_agent: 40h of manual matching (1800.00 USD/mo) drops to 6h residual + 15.00 USD amortized setup - net 1515.00 USD/mo saved",
-    action: "hand the monthly reconciliation to the agent - keep the accountant on exceptions only, and re-run when transaction volume or the match rate shifts",
-  },
+      "manual_hours": 40,
+      "auto_matched": 1020,
+      "manual_residual_hours": 6,
+      "manual_cost": 1800,
+      "automated_monthly": 270,
+      "setup_amortized": 15,
+      "net_saving": 1515,
+      "verdict": "reconcile_by_agent",
+      "money_note": "reconciliation cost: the manual match grind is a payroll line the agent can swallow almost whole - with this match rate the residual human clicks are small next to the full manual bill, so the automation pays for itself inside the month",
+      "headline": "reconcile_by_agent: 40h of manual matching (1800.00 USD/mo) drops to 6h residual + 15.00 USD amortized setup - net 1515.00 USD/mo saved",
+      "action": "hand the monthly reconciliation to the agent - keep the accountant on exceptions only, and re-run when transaction volume or the match rate shifts"
+    },
   validate(q) {
     if (q?.transactions_per_month === undefined || String(q.transactions_per_month).trim() === "") return { ok: false, error: "TRANSACTIONS_PER_MONTH_REQUIRED" };
     const tx = Number(q.transactions_per_month);

@@ -36,7 +36,11 @@ export const numAbbreviateTool = {
   required: ["number"],
   exampleQuery: { number: "1234567", decimals: "2", trim: "true" },
   outputSchema: { type: "object", properties: { abbreviated: { type: "string" }, original: { type: "number" }, suffix: { type: "string" } }, required: ["abbreviated", "original", "suffix"] },
-  outputExample: { abbreviated: "1.23M", original: 1234567, suffix: "M" },
+  outputExample: {
+      "abbreviated": "1.23M",
+      "original": 1234567,
+      "suffix": "M"
+    },
   validate(q) {
     const n = parseNum(q?.number);
     if (n === null) return { ok: false, error: "invalid_number", hint: "integer or decimal" };

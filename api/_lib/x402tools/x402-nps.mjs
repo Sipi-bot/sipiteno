@@ -25,7 +25,21 @@ export const npsTool = {
   required: ["promoters", "passives", "detractors"],
   exampleQuery: { promoters: "60", passives: "80", detractors: "40" },
   outputSchema: { type: "object", properties: { nps: { type: "number" }, "band": { "type": "string" }, "mix_pct": { "type": "object" }, "ratio_promoters_to_detractors": { "type": "number" }, "detractors_to_move_for_next_band": { "type": "number" }, "next_band_threshold": { "type": "number" }, "sample_size": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { nps: 6.67 },
+  outputExample: {
+      "nps": 11.11,
+      "band": "needs work",
+      "mix_pct": {
+        "promoters": 33.33,
+        "passives": 44.44,
+        "detractors": 22.22
+      },
+      "ratio_promoters_to_detractors": 1.5,
+      "detractors_to_move_for_next_band": 34,
+      "next_band_threshold": 30,
+      "sample_size": 180,
+      "money_note": "NPS 11.11: 33.33% promoters vs 22.22% detractors of 180 answers",
+      "action": "needs work: a score of 11.11 means word of mouth is roughly neutral, so growth depends on paid channels while your product quietly leaks trust; move detractors to passives by fixing the top complaint (see the exact count above), and ask your happiest users for referrals to compound the good half of the mix"
+    },
   validate(q) {
     const out = {};
     for (const k of ["promoters", "passives", "detractors"]) {

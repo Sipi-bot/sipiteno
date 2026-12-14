@@ -81,7 +81,25 @@ export const delistRiskTool = {
     type: "object",
     properties: { verdict: { type: "string" }, days_left: { type: "number" }, "slug": { "type": "string" }, "name": { "type": "string" }, "status": { "type": "string" }, "uptime_30d": { "type": "number" }, "uptime_24h": { "type": "number" }, "last_checked_at": { "type": "string" }, "payment_ready": { "type": "boolean" }, "verified": { "type": "boolean" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "delist_imminent", days_left: 9 },
+  outputExample: {
+      "verdict": "healthy",
+      "slug": "sipiteno-agent-pre-checks",
+      "name": "Sipiteno agent pre-checks",
+      "status": "online",
+      "days_left": null,
+      "uptime_30d": 100,
+      "uptime_24h": 100,
+      "last_checked_at": "2026-12-14T12:03:45.076Z",
+      "payment_ready": true,
+      "verified": false,
+      "signals": [
+        "online, uptime 30d 100%: comfortably clear of the 30-day offline wall"
+      ],
+      "headline": "healthy: Sipiteno agent pre-checks is online and uptime 30d 100%: comfortably clear of the 30-day offline wall - the listing is safe and compounding trust",
+      "action": "nothing to fix today: re-run weekly, and keep a status page so downtime is visible before the directory flags it",
+      "source_note": "x402-list.com public API, CC BY 4.0; delist rule observed in their methodology (30 days offline -> delisted bucket, currently 239 services)",
+      "context_note": "pair with x402-directory-coverage (where are you listed at all) and x402-payto-stability (is the listing you have still pointing at your wallet)"
+    },
   validate(q) {
     const out = {};
     const url = String(q?.url || "").trim();

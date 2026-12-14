@@ -125,17 +125,17 @@ export const coldEmailWarmupTool = {
     required: ["safe_daily_volume_now", "weeks_to_target", "emails_sent_during_warmup", "expected_replies_warmup_window", "warmed_domains_needed", "extra_domain_cost", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    safe_daily_volume_now: 120,
-    weeks_to_target: 17,
-    emails_sent_during_warmup: 28560,
-    expected_replies_warmup_window: 571.2,
-    warmed_domains_needed: 3,
-    extra_domain_cost: 24,
-    verdict: "need_warmup",
-    money_note: "cold email warmup: jumping to target volume on cold domains at this bounce risk torches sender reputation before replies compound - buy the warmed domains, run the 20/week ramp, and hold cold volume at the safe level until the ramp catches the target",
-    headline: "need_warmup: 60/day now vs 400/day target - 17 weeks to target at 20/week, 3 warmed domains, 24.00 USD extra, 571.20 replies during warmup",
-    action: "start the 20/week ramp on warmed domains and hold cold volume at safe_daily_volume_now; re-run weekly as current_daily_volume climbs toward daily_volume_target",
-  },
+      "safe_daily_volume_now": 120,
+      "weeks_to_target": 17,
+      "emails_sent_during_warmup": 28560,
+      "expected_replies_warmup_window": 571.2,
+      "warmed_domains_needed": 3,
+      "extra_domain_cost": 24,
+      "verdict": "need_warmup",
+      "money_note": "cold email warmup: jumping to target volume on cold domains at this bounce risk torches sender reputation before replies compound - buy the warmed domains, run the 20/week ramp, and hold cold volume at the safe level until the ramp catches the target",
+      "headline": "need_warmup: 60/day now vs 400/day target - 17 weeks to target at 20/week, 3 warmed domains, 24.00 USD extra, 571.20 replies during warmup",
+      "action": "start the 20/week ramp on warmed domains and hold cold volume at safe_daily_volume_now; re-run weekly as current_daily_volume climbs toward daily_volume_target"
+    },
   validate(q) {
     if (q?.daily_volume_target === undefined || String(q.daily_volume_target).trim() === "") return { ok: false, error: "DAILY_VOLUME_TARGET_REQUIRED" };
     const target = Number(q.daily_volume_target);

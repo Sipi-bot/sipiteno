@@ -63,7 +63,18 @@ export const fxRateTool = {
     properties: { from: { type: "string" }, to: { type: "string" }, amount: { type: "number" }, rate: { type: "number" }, converted: { type: "number" }, rate_date: { type: "string" }, "inverse_rate": { "type": "number" }, "requested_date": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["from", "to", "rate", "converted", "rate_date"],
   },
-  outputExample: { from: "USD", to: "EUR", amount: 100, rate: 0.923637, inverse_rate: 1.0827, converted: 92.3637, rate_date: "2026-12-03", source: "European Central Bank euro foreign exchange reference rates", note: "Reference rates published about 16:00 CET on working days; not tradable quotes." },
+  outputExample: {
+      "from": "USD",
+      "to": "EUR",
+      "amount": 100,
+      "rate": 0.924214,
+      "inverse_rate": 1.082,
+      "converted": 92.421442,
+      "rate_date": "2026-12-11",
+      "requested_date": null,
+      "source": "European Central Bank euro foreign exchange reference rates",
+      "note": "Reference rates published about 16:00 CET on working days; not tradable quotes."
+    },
   validate(q) {
     const from = String(q.from || "").toUpperCase(), to = String(q.to || "").toUpperCase();
     if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to)) return { ok: false, error: "invalid_currency", hint: "from=USD&to=EUR" };

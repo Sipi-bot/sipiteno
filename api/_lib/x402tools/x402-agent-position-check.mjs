@@ -29,7 +29,18 @@ export const agentPositionCheckTool = {
   required: ["wallet_balance_usdc", "price_per_call", "planned_calls", "pending_commitments_usd", "daily_topup_usd", "days"],
   exampleQuery: { wallet_balance_usdc: "10", price_per_call: "0.002", planned_calls: "500", pending_commitments_usd: "2", daily_topup_usd: "0", days: "30" },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, "available_usd": { "type": "number" }, "plan_cost_usd": { "type": "number" }, "topup_window_usd": { "type": "number" }, "net_position_usd": { "type": "number" }, "max_affordable_calls": { "type": "number" }, "shortfall_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { verdict: "pay" },
+  outputExample: {
+      "verdict": "pay",
+      "available_usd": 8,
+      "plan_cost_usd": 1,
+      "topup_window_usd": 0,
+      "net_position_usd": 8,
+      "max_affordable_calls": 4000,
+      "shortfall_usd": 0,
+      "money_note": "balance $10 minus commitments $2 = $8 available; plan 500 calls x $0.002 = $1; top-ups add $0 over 30d; net position $8; max affordable 4000 calls; verdict pay",
+      "headline": "pay: plan costs $1, agent's net position is $8, leaving $7 after the plan",
+      "action": "go ahead; keep a buffer of at least 3500 spare calls in case a provider reprices mid-plan"
+    },
   validate(q) {
     const out = {};
     for (const k of ["wallet_balance_usdc", "price_per_call", "planned_calls", "pending_commitments_usd", "daily_topup_usd", "days"]) {

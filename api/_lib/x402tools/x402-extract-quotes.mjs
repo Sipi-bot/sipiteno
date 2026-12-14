@@ -25,7 +25,16 @@ export const extractQuotesTool = {
   required: [],
   exampleQuery: { text: 'she said "fast delivery" ok' },
   outputSchema: { type: "object", properties: { quotes: { type: "array" }, count: { type: "number" } }, required: ["quotes", "count"] },
-  outputExample: { quotes: [{ text: "fast delivery", kind: "double", first_at: 9 }], count: 1 },
+  outputExample: {
+      "quotes": [
+        {
+          "text": "fast delivery",
+          "kind": "double",
+          "first_at": 9
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

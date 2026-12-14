@@ -27,7 +27,14 @@ export const percentTool = {
     properties: { result: { type: "number" }, formula: { type: "string" }, "op": { "type": "string" }, "a": { "type": "number" }, "b": { "type": "number" }, "rounded": { "type": "number" } },
     required: ["result", "formula"],
   },
-  outputExample: { op: "of", a: 15, b: 240, result: 36, formula: "15% of 240 = (15 / 100) * 240", rounded: 4 },
+  outputExample: {
+      "op": "of",
+      "a": 15,
+      "b": 240,
+      "result": 36,
+      "formula": "15% of 240 = (15 / 100) * 240",
+      "rounded": 4
+    },
   validate(q) {
     const op = String(q?.op || "").toLowerCase();
     const a = Number(q?.a), b = Number(q?.b);

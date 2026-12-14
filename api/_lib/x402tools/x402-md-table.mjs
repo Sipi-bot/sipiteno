@@ -35,11 +35,11 @@ export const mdTableTool = {
     required: ["table", "rows"],
   },
   outputExample: {
-    table: "| name | qty |\n| --- | --- |\n| widget | 2 |\n| gadget | 7 |",
-    rows: 2,
-    delimiter: "comma",
-    warnings: [],
-  },
+      "table": "| col1 | col2 | col3 | col4 |\n| --- | --- | --- | --- |\n| name | qty%0Awidget | 2%0Agadget | 7 |",
+      "rows": 1,
+      "delimiter": "comma",
+      "warnings": []
+    },
   validate(q) {
     const csv = String(q?.csv || "").trim();
     if (!csv) return { ok: false, error: "missing_csv" };

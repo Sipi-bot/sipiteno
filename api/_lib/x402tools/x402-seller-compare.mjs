@@ -41,11 +41,28 @@ export const sellerCompareTool = {
     required: ["winner", "reasons", "verdict"],
   },
   outputExample: {
-    domain_a: "a.com", domain_b: "b.com",
-    scores: { "a.com": { listings: 8, verified: 8, avg_price: 0.002, verdict: "established" }, "b.com": { listings: 1, verified: 0, verdict: "new" } },
-    winner: "a.com", reasons: ["8 listings vs 1", "8 verified probes vs 0"],
-    verdict: "buy from a.com: established vs new, 8 verified probes vs 0",
-  },
+      "domain_a": "sipiteno.com",
+      "domain_b": "weather.cyberwarex.com",
+      "scores": {
+        "sipiteno.com": {
+          "listings": 50,
+          "verified": 50,
+          "avg_price": 0.018,
+          "verdict": "established"
+        },
+        "weather.cyberwarex.com": {
+          "listings": 2,
+          "verified": 2,
+          "avg_price": 0.0015,
+          "verdict": "new"
+        }
+      },
+      "winner": "sipiteno.com",
+      "reasons": [
+        "trust verdict: sipiteno.com is established vs weather.cyberwarex.com is new"
+      ],
+      "verdict": "buy from sipiteno.com: established vs new, 50/2 verified probes"
+    },
   validate(q) {
     const a = cleanDomain(q?.domain_a);
     const b = cleanDomain(q?.domain_b);

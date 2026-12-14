@@ -74,14 +74,15 @@ export const cryptoPriceTool = {
     required: ["price"],
   },
   outputExample: {
-    symbol: "BTC",
-    price: 61234.56,
-    currency: "usd",
-    change_24h_pct: -1.24,
-    volume_24h: 28412300000,
-    source: "CoinGecko",
-    updated_at: "2026-12-09T06:20:00Z",
-  },
+      "symbol": "BTC",
+      "price": 46796,
+      "currency": "usd",
+      "change_24h_pct": -1.78,
+      "volume_24h": 18797927739,
+      "source": "CoinGecko",
+      "updated_at": "2026-12-14T12:16:53.000Z",
+      "note": "Aggregated spot price from CoinGecko. Charged on resolution."
+    },
   validate(q) {
     const symbol = String(q.symbol ?? "").trim();
     const vs = String(q.vs ?? "usd").trim().toLowerCase() || "usd";

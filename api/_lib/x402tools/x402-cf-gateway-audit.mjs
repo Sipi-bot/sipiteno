@@ -136,7 +136,38 @@ export const cfGatewayAuditTool = {
     type: "object",
     properties: { verdict: { type: "string" }, score: { type: "object" }, "flags": { "type": "object" }, "missing": { "type": "array" }, "network_notes": { "type": "array" }, "settlement_notes": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { verdict: "conforms", score: { passed: 7, total: 7, ratio: 1 } },
+  outputExample: {
+      "verdict": "conforms",
+      "score": {
+        "passed": 8,
+        "total": 8,
+        "ratio": 1
+      },
+      "flags": {
+        "parsed": true,
+        "decoded_from": "base64",
+        "version_is_2": true,
+        "resource_present": true,
+        "resource_url_https": true,
+        "resource_described": true,
+        "accepts_present": true,
+        "first_accept_clean": true
+      },
+      "missing": [],
+      "network_notes": [
+        "accepts[0]: eip155:8453 = Base mainnet",
+        "accepts[0]: asset is native USDC on Base"
+      ],
+      "settlement_notes": [],
+      "fix_list": [
+        "no fixes needed: payload meets the x402 v2 checks and Cloudflare Monetization Gateway conventions we run"
+      ],
+      "headline": "x402 v2 / CF gateway: conforms (8/8 signals)",
+      "action": "payload is clean for the gateway flow; re-audit after any pricing change",
+      "source_note": "checked against the x402 v2 flow documented for Cloudflare Monetization Gateway: https://developers.cloudflare.com/monetization-gateway/x402/ (gateway in closed beta)",
+      "context_note": "decode a 402 for a paying agent with x402-pay-decode; audit seller-side payload health here",
+      "money_note": "one 0.002 USDC audit finds why an agent cannot pay you before they churn"
+    },
   validate(q) {
     const raw = q?.payload;
     if (raw === undefined || String(raw).trim() === "") return { ok: false, error: "PAYLOAD_REQUIRED" };

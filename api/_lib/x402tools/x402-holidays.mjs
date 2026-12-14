@@ -24,7 +24,139 @@ export const holidaysTool = {
   required: ["country"],
   exampleQuery: { country: "PL", year: "2026" },
   outputSchema: { type: "object", properties: { holidays: { type: "array" }, "country": { "type": "string" }, "year": { "type": "number" }, "count": { "type": "number" } }, required: ["holidays"] },
-  outputExample: { country: "PL", year: 2026, count: 14, holidays: [{ date: "2026-01-01", name: "New Year's Day" }] },
+  outputExample: {
+      "country": "PL",
+      "year": 2026,
+      "count": 14,
+      "holidays": [
+        {
+          "date": "2026-01-01",
+          "name": "New Year's Day",
+          "local_name": "Nowy Rok",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Epiphany",
+          "local_name": "Święto Trzech Króli",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-04-05",
+          "name": "Easter Sunday",
+          "local_name": "Wielkanoc",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-04-06",
+          "name": "Easter Monday",
+          "local_name": "Drugi Dzień Wielkanocy",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-05-01",
+          "name": "May Day",
+          "local_name": "Święto Pracy",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-05-03",
+          "name": "Constitution Day",
+          "local_name": "Święto Konstytucji 3 Maja",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-05-24",
+          "name": "Pentecost",
+          "local_name": "Zielone Świątki",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-06-04",
+          "name": "Corpus Christi",
+          "local_name": "Boże Ciało",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-08-15",
+          "name": "Assumption Day",
+          "local_name": "Wniebowzięcie Najświętszej Maryi Panny",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-11-01",
+          "name": "All Saints' Day",
+          "local_name": "Wszystkich Świętych",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-11-11",
+          "name": "Independence Day",
+          "local_name": "Narodowe Święto Niepodległości",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-12-24",
+          "name": "Christmas Eve",
+          "local_name": "Wigilia Bożego Narodzenia",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-12-25",
+          "name": "Christmas Day",
+          "local_name": "Boże Narodzenie",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        },
+        {
+          "date": "2026-12-26",
+          "name": "St. Stephen's Day",
+          "local_name": "Drugi Dzień Bożego Narodzenia",
+          "global": true,
+          "types": [
+            "Public"
+          ]
+        }
+      ]
+    },
   validate(q) {
     const c = String(q?.country ?? "").trim().toUpperCase();
     if (!/^[A-Z]{2}$/.test(c)) return { ok: false, error: "bad_country", hint: "2-letter ISO code" };

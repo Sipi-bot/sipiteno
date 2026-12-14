@@ -26,7 +26,10 @@ export const sortLinesTool = {
   required: ["text"],
   exampleQuery: { text: "banana\napple\ncherry", order: "alpha" },
   outputSchema: { type: "object", properties: { text: { type: "string" }, lines: { type: "number" } }, required: ["text", "lines"] },
-  outputExample: { text: "apple\nbanana\ncherry", lines: 3 },
+  outputExample: {
+      "text": "apple\nbanana\ncherry",
+      "lines": 3
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

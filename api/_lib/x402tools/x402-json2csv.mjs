@@ -31,7 +31,12 @@ export const json2csvTool = {
   required: ["items"],
   exampleQuery: { items: '[{"name":"Ada","score":9},{"name":"Nikola","score":10}]' },
   outputSchema: { type: "object", properties: { csv: { type: "string" }, rows: { type: "number" }, "columns": { "type": "number" }, "delimiter": { "type": "string" } }, required: ["csv", "rows"] },
-  outputExample: { csv: "name,score\nAda,9", rows: 1 },
+  outputExample: {
+      "csv": "name,score\nAda,9\nNikola,10",
+      "rows": 2,
+      "columns": 2,
+      "delimiter": ","
+    },
   validate(q) {
     const raw = String(q?.items ?? "").trim();
     if (!raw) return { ok: false, error: "items_required" };

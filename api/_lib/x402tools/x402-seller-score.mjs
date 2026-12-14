@@ -36,9 +36,23 @@ export const sellerScoreTool = {
     required: ["listings", "verified", "verdict"],
   },
   outputExample: {
-    domain: "seller.com", listings: 7, verified: 5, categories: ["data", "payments"],
-    min_price: 0.002, avg_price: 0.008, verdict: "established: 7 listings, 5 probe-verified, avg price 0.008 USDC",
-  },
+      "domain": "sipiteno.com",
+      "listings": 50,
+      "verified": 50,
+      "categories": [
+        "finance",
+        "utilities",
+        "data",
+        "intelligence",
+        "payments",
+        "data quality",
+        "security"
+      ],
+      "min_price": 0.002,
+      "avg_price": 0.018,
+      "verdict": "established: 50 listings, 50 probe-verified, avg price 0.018 USDC",
+      "source": "nohumans.directory public catalog (keyless, cached 15 min)"
+    },
   validate(q) {
     const d = String(q?.domain || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
     if (!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(d) || d.length > 200) return { ok: false, error: "invalid_domain", hint: "a domain like seller.com" };

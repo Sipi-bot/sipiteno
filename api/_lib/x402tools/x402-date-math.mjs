@@ -49,7 +49,24 @@ export const dateMathTool = {
     properties: { result: { type: "string" }, days_between: { type: "number" }, "input": { "type": "string" }, "clamped": { "type": "boolean" }, "add": { "type": "array" }, "meta": { "type": "object" } },
     required: [],
   },
-  outputExample: {"input":"2026-01-31","add":["+1m"],"result":"2026-02-28","clamped":true},
+  outputExample: {
+      "input": "2026-01-31",
+      "clamped": true,
+      "add": [
+        "+1m",
+        "+",
+        "1",
+        "m"
+      ],
+      "result": "2026-02-28",
+      "meta": {
+        "iso_week": 5,
+        "quarter": 1,
+        "weekday": "Saturday",
+        "days_in_month": 31,
+        "leap_year": false
+      }
+    },
   validate(q) {
     const date = parseDate(q?.date);
     if (!date) return { ok: false, error: "invalid_date", hint: "ISO, 12/09/2026, 09.12.2026 or December 9 2026" };

@@ -29,7 +29,40 @@ export const ratePlanTool = {
   required: [],
   exampleQuery: { budget: "500", qps: "5", window_s: "60", backoff_ms: "500" },
   outputSchema: { type: "object", properties: { interval_ms: { type: "number" }, eta_seconds: { type: "number" }, "budget": { "type": "number" }, "qps": { "type": "number" }, "calls_per_window": { "type": "number" }, "windows_needed": { "type": "number" }, "window_s": { "type": "number" }, "eta_human": { "type": "string" }, "retry_ladder": { "type": "array" }, "note": { "type": "string" }, "budget_note": { "type": "string" } } },
-  outputExample: { interval_ms: 200, eta_seconds: 100 },
+  outputExample: {
+      "budget": 500,
+      "qps": 5,
+      "interval_ms": 200,
+      "calls_per_window": 300,
+      "windows_needed": 2,
+      "window_s": 60,
+      "eta_seconds": 100,
+      "eta_human": "100s",
+      "retry_ladder": [
+        {
+          "retry": 1,
+          "wait_ms": 500,
+          "wait_s": 0.5
+        },
+        {
+          "retry": 2,
+          "wait_ms": 1000,
+          "wait_s": 1
+        },
+        {
+          "retry": 3,
+          "wait_ms": 2000,
+          "wait_s": 2
+        },
+        {
+          "retry": 4,
+          "wait_ms": 4000,
+          "wait_s": 4
+        }
+      ],
+      "note": "send one call every 200ms (5/s); 300 calls fit in each 60s window; plan 2 window(s); on a 429 wait 1000ms then double each retry, give up after 4",
+      "budget_note": "at this pace a full run of 500 calls takes 1m 40s; reserve 10-15% headroom below the provider cap"
+    },
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

@@ -114,17 +114,17 @@ export const appStoreTaxFitTool = {
     required: ["mrr", "store_take_monthly", "web_take_monthly", "monthly_saving", "payback_months", "churn_spike_risk_mrr", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    mrr: 13500,
-    store_take_monthly: 4050,
-    web_take_monthly: 391.5,
-    monthly_saving: 3658.5,
-    payback_months: 1.64,
-    churn_spike_risk_mrr: 675,
-    verdict: "migrate_web",
-    money_note: "app store tax fit: web checkout takes a fraction of the store cut - payback lands under 9 months and the one-time churn spike eats under 3 months of savings, so the migration pays for itself",
-    headline: "migrate_web: 900 subscribers at 15.00 USD are 13500.00 USD MRR - store take 4050.00 USD/mo vs web take 391.50 USD/mo - saving 3658.50 USD/mo, payback 1.64 months, churn spike risk 675.00 USD MRR",
-    action: "ship the web checkout migration this quarter; re-run with your real churn cohort number after launch to confirm the spike stayed under the guard",
-  },
+      "mrr": 13500,
+      "store_take_monthly": 4050,
+      "web_take_monthly": 391.5,
+      "monthly_saving": 3658.5,
+      "payback_months": 1.64,
+      "churn_spike_risk_mrr": 675,
+      "verdict": "migrate_web",
+      "money_note": "app store tax fit: web checkout takes a fraction of the store cut - payback lands under 9 months and the one-time churn spike eats under 3 months of savings, so the migration pays for itself",
+      "headline": "migrate_web: 900 subscribers at 15.00 USD are 13500.00 USD MRR - store take 4050.00 USD/mo vs web take 391.50 USD/mo - saving 3658.50 USD/mo, payback 1.64 months, churn spike risk 675.00 USD MRR",
+      "action": "ship the web checkout migration this quarter; re-run with your real churn cohort number after launch to confirm the spike stayed under the guard"
+    },
   validate(q) {
     if (q?.app_subscribers === undefined || String(q.app_subscribers).trim() === "") return { ok: false, error: "APP_SUBSCRIBERS_REQUIRED" };
     const subs = Number(q.app_subscribers);

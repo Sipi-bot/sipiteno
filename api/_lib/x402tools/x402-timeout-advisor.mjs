@@ -26,7 +26,16 @@ export const timeoutAdvisorTool = {
   required: ["typical_s", "slow_s"],
   exampleQuery: { typical_s: "2", slow_s: "25", call_cost: "0.002" },
   outputSchema: { type: "object", properties: { recommended_s: { type: "number" }, "typical_s": { "type": "number" }, "slow_s": { "type": "number" }, "rule": { "type": "string" }, "existing_timeout_s": { "type": "string" }, "verdict": { "type": "string" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { recommended_s: 30 },
+  outputExample: {
+      "typical_s": 2,
+      "slow_s": 25,
+      "recommended_s": 37.5,
+      "rule": "timeout at 1.5x the slow call: 37.5s",
+      "existing_timeout_s": null,
+      "verdict": "set timeout to 37.5s",
+      "money_note": "a timeout too short fails paid calls you would have gotten; too long burns wall time on calls that never come back",
+      "action": "set timeout_s=37.5 and retry once on timeout, not twice"
+    },
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

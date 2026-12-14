@@ -97,7 +97,72 @@ export const disputeLogSpecTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, spec: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", spec: { version: "dl.v1" } },
+  outputExample: {
+      "mode": "make",
+      "spec": {
+        "version": "dl.v1",
+        "endpoint": "https://seller.example/api/paid",
+        "event_fields": [
+          {
+            "name": "parties",
+            "type": "object",
+            "required": true,
+            "fields": [
+              "payer_address",
+              "seller_address"
+            ]
+          },
+          {
+            "name": "tx_hash",
+            "type": "string",
+            "required": true,
+            "format": "0x transaction hash"
+          },
+          {
+            "name": "evidence_links",
+            "type": "array",
+            "required": true,
+            "min_items": 1
+          },
+          {
+            "name": "decision",
+            "type": "string",
+            "required": true,
+            "enum": [
+              "refund_issued",
+              "refund_denied",
+              "escalated"
+            ]
+          },
+          {
+            "name": "window",
+            "type": "object",
+            "required": true,
+            "fields": [
+              "opened_at",
+              "decided_by"
+            ]
+          }
+        ],
+        "dispute_window_days": 30,
+        "evidence_required": [
+          "tx_hash",
+          "endpoint_response",
+          "payment_proof"
+        ],
+        "contact": "disputes@seller.example",
+        "binding": "seller_declared"
+      },
+      "self_check": {
+        "verdict": "dl_ready",
+        "score": 100
+      },
+      "headline": "dl.v1 spec ready: 30-day window, 3 evidence item(s), 3 decision option(s)",
+      "action": "embed this block as dispute_log_spec in your x402 manifest, then file every dispute as an event against it",
+      "source_note": "agentic-economy consensus (TechCrunch Disrupt 2026 agentic-economy panel): agent disputes stall because neither side has a canonical event format to file against",
+      "context_note": "trust family: x402-dispute-pack (evidence bundle), x402-refund-sla (refund path), x402-dispute-log-spec (canonical dispute format)",
+      "money_note": "a dispute answered from a canonical log closes in days; one answered from memory costs a customer"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

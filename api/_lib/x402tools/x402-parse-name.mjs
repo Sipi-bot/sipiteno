@@ -28,7 +28,14 @@ export const parseNameTool = {
   required: [],
   exampleQuery: { name: "Dr. Jane A. Doe Jr." },
   outputSchema: { type: "object", properties: { first_name: { type: "string" }, last_name: { type: "string" }, "salutation": { "type": "string" }, "middle_name": { "type": "string" }, "suffix": { "type": "string" }, "initials": { "type": "string" } }, required: ["first_name", "last_name", "initials"] },
-  outputExample: { salutation: "Dr", first_name: "Jane", middle_name: "A", last_name: "Doe", suffix: "Jr", initials: "J.A.D." },
+  outputExample: {
+      "salutation": "Dr",
+      "first_name": "Jane",
+      "middle_name": "A.",
+      "last_name": "Doe",
+      "suffix": "Jr",
+      "initials": "J.A.D."
+    },
   validate(q) {
     const name = String(q?.name ?? "").trim();
     if (!name) return { ok: false, error: "missing_name" };

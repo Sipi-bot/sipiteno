@@ -26,7 +26,10 @@ export const lineNumbersTool = {
   required: ["text"],
   exampleQuery: { text: "def hi():\n    print('hi')" },
   outputSchema: { type: "object", properties: { text: { type: "string" }, lines: { type: "number" } }, required: ["text", "lines"] },
-  outputExample: { text: "1| def hi():\n2|     print('hi')", lines: 2 },
+  outputExample: {
+      "text": "1|def hi():\n2|    print('hi')",
+      "lines": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

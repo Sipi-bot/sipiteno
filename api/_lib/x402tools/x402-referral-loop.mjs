@@ -30,7 +30,17 @@ export const referralLoopTool = {
   required: ["customers_count", "invites_per_customer_monthly", "accept_pct", "reward_usd", "margin_per_customer_usd"],
   exampleQuery: { customers_count: "100", invites_per_customer_monthly: "0.5", accept_pct: "20", reward_usd: "25", margin_per_customer_usd: "75" },
   outputSchema: { type: "object", properties: { k_factor: { type: "number" }, "new_customers_6mo": { "type": "number" }, "reward_cost_usd": { "type": "number" }, "margin_delivered_usd": { "type": "number" }, "net_usd": { "type": "number" }, "reward_to_margin_roi": { "type": "number" }, "max_reward_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { k_factor: 0.1 },
+  outputExample: {
+      "k_factor": 0.1,
+      "new_customers_6mo": 77.16,
+      "reward_cost_usd": 1929,
+      "margin_delivered_usd": 5787,
+      "net_usd": 3858,
+      "reward_to_margin_roi": 3,
+      "max_reward_usd": 30,
+      "money_note": "k-factor 0.1: 77.16 new customers in 6 months, $1929 in rewards vs $5787 delivered, net $3858, max safe reward $30",
+      "action": "the loop pays: a k-factor of 0.1 compounds 77.16 new customers in 6 months for $1929 in rewards against $5787 in margin, netting $3858; your reward is safe, you could pay up to $30 and still keep margin"
+    },
   validate(q) {
     for (const k of ["customers_count", "invites_per_customer_monthly", "accept_pct", "reward_usd", "margin_per_customer_usd"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

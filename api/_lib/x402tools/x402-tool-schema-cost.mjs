@@ -30,7 +30,16 @@ export const toolSchemaTool = {
   required: ["calls_per_month", "tools_loaded", "tokens_per_schema", "tools_used_avg", "price_in_per_M"],
   exampleQuery: { calls_per_month: "1000", tools_loaded: "50", tokens_per_schema: "800", tools_used_avg: "8", price_in_per_M: "3" },
   outputSchema: { type: "object", properties: { fat_list_usd: { type: "number" }, "lean_list_usd": { "type": "number" }, "savings_lazy_load_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "schema_cost_per_call_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { fat_list_usd: 120 },
+  outputExample: {
+      "fat_list_usd": 120,
+      "lean_list_usd": 19.2,
+      "savings_lazy_load_usd": 100.8,
+      "savings_share_pct": 84,
+      "schema_cost_per_call_usd": 0.12,
+      "money_note": "1000 calls x 50 schemas x 800 tokens = $120/mo; 8 used per call = $19.2 (84% saved)",
+      "headline": "load on demand: 50 tool schemas ride every one of 1000 calls for $120/mo, while calls touch 8 on average",
+      "action": "inject only the schemas a call is likely to touch (8 here) and fetch the rest when needed: the month drops to $19.2 and saves $100.8 (84% of the schema bill)"
+    },
   validate(q) {
     const out = {};
     for (const k of ["calls_per_month", "tools_loaded", "tokens_per_schema", "tools_used_avg", "price_in_per_M"]) {

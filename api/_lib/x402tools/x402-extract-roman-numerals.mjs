@@ -26,7 +26,21 @@ export const extractRomanNumeralsTool = {
   required: [],
   exampleQuery: { text: "Chapter XIV, year MCMXCIV" },
   outputSchema: { type: "object", properties: { numerals: { type: "array" }, count: { type: "number" } }, required: ["numerals", "count"] },
-  outputExample: { numerals: [{ numeral: "MCMXCIV", value: 1994, first_at: 16 }], count: 1 },
+  outputExample: {
+      "numerals": [
+        {
+          "numeral": "XIV",
+          "value": 14,
+          "first_at": 8
+        },
+        {
+          "numeral": "MCMXCIV",
+          "value": 1994,
+          "first_at": 18
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

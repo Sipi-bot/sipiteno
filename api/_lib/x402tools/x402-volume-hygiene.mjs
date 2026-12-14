@@ -101,17 +101,17 @@ export const volumeHygieneTool = {
     required: ["raw_volume_usd", "raw_tx_count", "wash_test_share_pct", "adjusted_volume", "adjusted_tx", "inflation_ratio", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    raw_volume_usd: 135700000,
-    raw_tx_count: 178300000,
-    wash_test_share_pct: 89,
-    adjusted_volume: 14927000,
-    adjusted_tx: 19613000,
-    inflation_ratio: 9.09,
-    verdict: "wash_heavy",
-    money_note: "volume hygiene: the raw total is mostly wash/test activity - market precedent (Artemis methodology, Apr 2026) filtered $135.7M raw down to $15.0M adjusted, and this quote is worse - adjusted is the only honest number",
-    headline: "wash_heavy: 89% wash/test collapses 135700000.00 USD raw to 14927000.00 USD adjusted (9.09x) - the raw quote is not a real market",
-    action: "do not quote the raw number at all - report adjusted only, flag the wash/test share, and treat any raw-only claim as inflated",
-  },
+      "raw_volume_usd": 135700000,
+      "raw_tx_count": 178300000,
+      "wash_test_share_pct": 89,
+      "adjusted_volume": 14927000,
+      "adjusted_tx": 19613000,
+      "inflation_ratio": 9.09,
+      "verdict": "wash_heavy",
+      "money_note": "volume hygiene: the raw total is mostly wash/test activity - market precedent (Artemis methodology, Apr 2026) filtered $135.7M raw down to $15.0M adjusted, and this quote is worse - adjusted is the only honest number",
+      "headline": "wash_heavy: 89% wash/test collapses 135700000.00 USD raw to 14927000.00 USD adjusted (9.09x) - the raw quote is not a real market",
+      "action": "do not quote the raw number at all - report adjusted only, flag the wash/test share, and treat any raw-only claim as inflated"
+    },
   validate(q) {
     if (q?.raw_volume_usd === undefined || String(q.raw_volume_usd).trim() === "") return { ok: false, error: "RAW_VOLUME_USD_REQUIRED" };
     const volume = Number(q.raw_volume_usd);

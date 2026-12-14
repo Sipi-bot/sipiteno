@@ -27,9 +27,138 @@ export const defiYieldsTool = {
     required: ["pools"],
   },
   outputExample: {
-    chain: "Base", pools_matched: 34,
-    pools: [{ symbol: "WETH-USDC", project: "pancakeswap-amm-v3", chain: "Base", apy: 96.6, tvl_usd: 2400000 }],
-  },
+      "filters": {
+        "chain": "Base",
+        "project": "all",
+        "min_tvl": 1000000,
+        "stable_only": false
+      },
+      "pools_matched": 195,
+      "pools": [
+        {
+          "symbol": "AERO-WETH",
+          "project": "aero-slipstream",
+          "chain": "Base",
+          "apy": 242.71,
+          "apy_base": 3.97,
+          "apy_reward": 238.74,
+          "tvl_usd": 1988857,
+          "stablecoin": false,
+          "il_risk": "yes",
+          "exposure": "multi"
+        },
+        {
+          "symbol": "WETH-USDC",
+          "project": "aero-slipstream",
+          "chain": "Base",
+          "apy": 217.88,
+          "apy_base": 53.42,
+          "apy_reward": 164.46,
+          "tvl_usd": 5904103,
+          "stablecoin": false,
+          "il_risk": "yes",
+          "exposure": "multi"
+        },
+        {
+          "symbol": "WETH-VVV",
+          "project": "aero-slipstream",
+          "chain": "Base",
+          "apy": 208.67,
+          "apy_base": 33.35,
+          "apy_reward": 175.32,
+          "tvl_usd": 2552444,
+          "stablecoin": false,
+          "il_risk": "yes",
+          "exposure": "multi"
+        },
+        {
+          "symbol": "USDC-SNDKC",
+          "project": "aero-slipstream",
+          "chain": "Base",
+          "apy": 189.8,
+          "apy_base": 5.24,
+          "apy_reward": 184.56,
+          "tvl_usd": 1037875,
+          "stablecoin": false,
+          "il_risk": "yes",
+          "exposure": "multi"
+        },
+        {
+          "symbol": "USDC-CBBTC",
+          "project": "aero-slipstream",
+          "chain": "Base",
+          "apy": 106.5,
+          "apy_base": 11.94,
+          "apy_reward": 94.57,
+          "tvl_usd": 5202546,
+          "stablecoin": false,
+          "il_risk": "yes",
+          "exposure": "multi"
+        },
+        {
+          "symbol": "WETH-CBBTC",
+          "project": "aero-slipstream",
+          "chain": "Base",
+          "apy": 92.75,
+          "apy_base": 3.14,
+          "apy_reward": 89.61,
+          "tvl_usd": 6341037,
+          "stablecoin": false,
+          "il_risk": "yes",
+          "exposure": "multi"
+        },
+        {
+          "symbol": "USDC-NVDAC",
+          "project": "aero-slipstream",
+          "chain": "Base",
+          "apy": 85.3,
+          "apy_base": 1.55,
+          "apy_reward": 83.75,
+          "tvl_usd": 4217543,
+          "stablecoin": false,
+          "il_risk": "yes",
+          "exposure": "multi"
+        },
+        {
+          "symbol": "USDC-METAC",
+          "project": "aero-slipstream",
+          "chain": "Base",
+          "apy": 79.33,
+          "apy_base": 0.14,
+          "apy_reward": 79.18,
+          "tvl_usd": 1190083,
+          "stablecoin": false,
+          "il_risk": "yes",
+          "exposure": "multi"
+        },
+        {
+          "symbol": "AERO-USDC",
+          "project": "aero-slipstream",
+          "chain": "Base",
+          "apy": 77.41,
+          "apy_base": 0,
+          "apy_reward": 77.41,
+          "tvl_usd": 3925877,
+          "stablecoin": false,
+          "il_risk": "yes",
+          "exposure": "multi"
+        },
+        {
+          "symbol": "USDC-SPCXC",
+          "project": "aero-slipstream",
+          "chain": "Base",
+          "apy": 77.11,
+          "apy_base": 4.19,
+          "apy_reward": 72.93,
+          "tvl_usd": 1200371,
+          "stablecoin": false,
+          "il_risk": "yes",
+          "exposure": "multi"
+        }
+      ],
+      "source": "DeFiLlama yields (public aggregator)",
+      "note": "apy includes base + reward APY. il_risk yes means impermanent-loss-bearing LP. Charged only when pools matched."
+    },
   validate(q) {
     const chain = q?.chain ? String(q.chain).trim() : null;
     const project = q?.project ? String(q.project).trim().toLowerCase() : null;

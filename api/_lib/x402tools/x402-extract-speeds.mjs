@@ -25,7 +25,25 @@ export const extractSpeedsTool = {
   required: [],
   exampleQuery: { text: "drove 90 km/h, cruised 55 mph" },
   outputSchema: { type: "object", properties: { speeds: { type: "array" }, count: { type: "number" } }, required: ["speeds", "count"] },
-  outputExample: { speeds: [{ raw: "90 km/h", value: 90, unit: "kmh", mps: 25, first_at: 6 }], count: 1 },
+  outputExample: {
+      "speeds": [
+        {
+          "raw": "90 km/h",
+          "value": 90,
+          "unit": "kmh",
+          "mps": 25,
+          "first_at": 6
+        },
+        {
+          "raw": "55 mph",
+          "value": 55,
+          "unit": "mph",
+          "mps": 24.587,
+          "first_at": 23
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

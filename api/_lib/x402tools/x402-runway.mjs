@@ -28,7 +28,16 @@ export const runwayTool = {
   required: ["cash_usd", "mrr_usd", "monthly_expenses_usd", "target_runway_months"],
   exampleQuery: { cash_usd: "45000", mrr_usd: "6000", monthly_expenses_usd: "11000", target_runway_months: "18" },
   outputSchema: { type: "object", properties: { runway_months: { type: "number" }, "net_burn_usd_monthly": { "type": "number" }, "cash_out_month": { "type": "string" }, "profitable": { "type": "boolean" }, "target_mrr_usd": { "type": "number" }, "mrr_gap_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { runway_months: 11.25 },
+  outputExample: {
+      "net_burn_usd_monthly": 5000,
+      "runway_months": 9,
+      "cash_out_month": "2027-09",
+      "profitable": false,
+      "target_mrr_usd": 8500,
+      "mrr_gap_usd": 2500,
+      "money_note": "runway 9 months: $45000 cash over $5000/mo burn; 18-month target needs $8500 MRR ($2500/mo gap)",
+      "action": "tight but fixable: 9 months of runway from $45000 cash and $5000/mo burn; to live 18 months you need $8500 MRR, that is $2500/mo more revenue, which at your scale is roughly 50 small customers; earning it is slower than raising but keeps 100% of the company"
+    },
   validate(q) {
     for (const k of ["cash_usd", "mrr_usd", "monthly_expenses_usd", "target_runway_months"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

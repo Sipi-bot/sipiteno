@@ -25,7 +25,11 @@ export const stripMarkdownTool = {
   required: [],
   exampleQuery: { text: "# Title\n**bold** and [x](https://y.z)" },
   outputSchema: { type: "object", properties: { plain: { type: "string" }, chars_before: { type: "number" }, chars_after: { type: "number" } }, required: ["plain", "chars_before", "chars_after"] },
-  outputExample: { plain: "Title\nbold and x", chars_before: 37, chars_after: 16 },
+  outputExample: {
+      "plain": "Title\nbold and x",
+      "chars_before": 37,
+      "chars_after": 16
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

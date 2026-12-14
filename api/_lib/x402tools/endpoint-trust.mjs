@@ -192,24 +192,91 @@ export const endpointTrustTool = {
     required: ["url", "score", "verdict", "signals", "checked_at"],
   },
   outputExample: {
-    url: "https://sipiteno.com/api/x402/email-check",
-    checked_at: "2026-12-04T10:30:00.000Z",
-    http_status: 402,
-    score: 75,
-    verdict: "allow",
-    signals: [
-      { id: "x402_v2_challenge", effect: "plus", points: 10, detail: "valid x402 v2 challenge in the PAYMENT-REQUIRED header" },
-      { id: "bazaar_usage_not_published", effect: "info", points: 0, detail: "listed in the Bazaar, but no 30-day usage numbers are published for this resource" },
-      { id: "payapi_settlement_verified", effect: "plus", points: 10, detail: "PayAPI Market paid a route on this host and published the receipt" },
-      { id: "domain_older_than_one_year", effect: "plus", points: 5, detail: "sipiteno.com is 2788 days old" },
-    ],
-    payment: { price_usd: 0.003, network: "eip155:8453", pay_to: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", x402_version: 2 },
-    bazaar: { checked: true, listed: true, payers_30d: null, calls_30d: null, merchant_resources: 10 },
-    payapi: { checked: true, listed: true, listings_on_host: 2, settlement_verified_listings: 2 },
-    domain: { checked: true, domain: "sipiteno.com", age_days: 2788 },
-    sanctions: { list: "OFAC SDN (EVM addresses)", snapshot_date: "2026-12-04", checked: true, match: false },
-    price_benchmark: PRICE_BENCHMARK,
-  },
+      "url": "https://sipiteno.com/api/x402/email-check",
+      "checked_at": "2026-12-14T12:48:39.873Z",
+      "http_status": 402,
+      "method_used": "GET",
+      "latency_ms": 1301,
+      "score": 65,
+      "verdict": "warn",
+      "signals": [
+        {
+          "id": "x402_v2_challenge",
+          "effect": "plus",
+          "points": 10,
+          "detail": "valid x402 v2 challenge in the PAYMENT-REQUIRED header"
+        },
+        {
+          "id": "not_listed_in_coinbase_bazaar",
+          "effect": "warn",
+          "points": -10,
+          "detail": "no settled payment through the Coinbase facilitator in ~30 days"
+        },
+        {
+          "id": "payapi_settlement_verified",
+          "effect": "plus",
+          "points": 10,
+          "detail": "PayAPI Market paid a route on this host and published the receipt"
+        },
+        {
+          "id": "domain_older_than_one_year",
+          "effect": "plus",
+          "points": 5,
+          "detail": "sipiteno.com is 2799 days old"
+        }
+      ],
+      "payment": {
+        "price_usd": 0.005,
+        "network": "eip155:8453",
+        "asset_is_usdc": true,
+        "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+        "x402_version": 2,
+        "service_name": "Sipiteno Email Check"
+      },
+      "bazaar": {
+        "checked": true,
+        "listed": false,
+        "merchant_resources": 244,
+        "payers_30d": null,
+        "calls_30d": null,
+        "last_called_at": null,
+        "merchant_max_payers_30d": 6,
+        "merchant_calls_30d_first_100": 201
+      },
+      "payapi": {
+        "checked": true,
+        "listed": true,
+        "listings_on_host": 29,
+        "settlement_verified_listings": 29,
+        "example": {
+          "name": "Sipiteno x402 Seller Compare",
+          "url": "https://payapi.market/api/sipiteno-x402-seller-compare"
+        }
+      },
+      "domain": {
+        "checked": true,
+        "domain": "sipiteno.com",
+        "registered": "2019-04-16T11:58:33Z",
+        "age_days": 2799,
+        "registrar": "GoDaddy.com, LLC"
+      },
+      "sanctions": {
+        "list": "OFAC SDN (EVM addresses)",
+        "snapshot_date": "2026-12-04",
+        "checked": true,
+        "match": false
+      },
+      "price_benchmark": {
+        "snapshot": "2026-12-04",
+        "listings": 7395,
+        "p25": 0.002,
+        "p50": 0.005,
+        "p75": 0.01,
+        "p90": 0.048,
+        "p99": 0.49
+      },
+      "note": "Signals, not guarantees: a high score does not prove the API returns correct data. The endpoint was not paid. Bazaar counts only payments settled through the Coinbase facilitator."
+    },
   validate(q) {
     const p = parsePublicUrl(q.url);
     if (!p.ok) return { ok: false, error: p.error, hint: "pass ?url=https://host/path of the x402 endpoint" };

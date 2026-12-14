@@ -38,10 +38,49 @@ export const toolFinderTool = {
     required: ["matched", "cheapest", "verdict"],
   },
   outputExample: {
-    q: "weather", matched: 4, cheapest: 0.002,
-    results: [{ name: "Weather API", endpoint: "https://a.com/x", price: 0.002, verified: true }],
-    verdict: "4 paid matches; cheapest 0.002 USDC, median 0.003, best pick listed first",
-  },
+      "q": "weather",
+      "matched": 47,
+      "cheapest": 0.001,
+      "median": 0.003,
+      "results": [
+        {
+          "name": "Web-Production-18A32 — Current Weather",
+          "endpoint": "https://web-production-18a32.up.railway.app/current-weather",
+          "price": 0.001,
+          "category": "data.weather",
+          "verified": true
+        },
+        {
+          "name": "weather.cyberwarex.com/current",
+          "endpoint": "https://weather.cyberwarex.com/current",
+          "price": 0.001,
+          "category": "data.weather",
+          "verified": true
+        },
+        {
+          "name": "x402.tbs-digital.com/weather/now",
+          "endpoint": "https://x402.tbs-digital.com/weather/now",
+          "price": 0.001,
+          "category": "data.weather",
+          "verified": true
+        },
+        {
+          "name": "x402.tbs-digital.com/weather/current",
+          "endpoint": "https://x402.tbs-digital.com/weather/current",
+          "price": 0.001,
+          "category": "data.weather",
+          "verified": true
+        },
+        {
+          "name": "xx402.vercel.app/weather",
+          "endpoint": "https://xx402.vercel.app/weather",
+          "price": 0.001,
+          "category": "data.weather",
+          "verified": true
+        }
+      ],
+      "verdict": "47 paid matches; cheapest 0.001 USDC, median 0.003, best pick listed first"
+    },
   validate(q) {
     const query = String(q?.q || "").trim().slice(0, 120);
     if (query.length < 2) return { ok: false, error: "invalid_query", hint: "keywords like weather or wallet balance" };

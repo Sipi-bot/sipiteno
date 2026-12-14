@@ -31,7 +31,19 @@ export const agentBudgetPacingTool = {
   required: ["budget_usdc", "days", "cheap_calls_per_day", "cheap_price_usd", "heavy_calls_per_day", "heavy_price_usd"],
   exampleQuery: { budget_usdc: "50", days: "30", cheap_calls_per_day: "200", cheap_price_usd: "0.002", heavy_calls_per_day: "5", heavy_price_usd: "0.5" },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, "daily_burn_usd": { "type": "number" }, "plan_cost_usd": { "type": "number" }, "budget_usd": { "type": "number" }, "burn_ratio": { "type": "number" }, "dry_day": { "type": "number" }, "safe_cheap_calls_per_day": { "type": "number" }, "safe_heavy_calls_per_day": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { verdict: "paced" },
+  outputExample: {
+      "verdict": "insolvent",
+      "daily_burn_usd": 2.9,
+      "plan_cost_usd": 87,
+      "budget_usd": 50,
+      "burn_ratio": 1.74,
+      "dry_day": 17,
+      "safe_cheap_calls_per_day": 0,
+      "safe_heavy_calls_per_day": 2,
+      "money_note": "budget $50; window 30d; daily burn cheap 200 x $0.002 + heavy 5 x $0.5 = $2.9; plan cost $87; burn ratio 1.74; dry by day 17; safe allowance 0 cheap or 2 heavy calls per day; verdict insolvent",
+      "headline": "insolvent: plan burns $2.9/day, 1.7x the budget, dry by day 17 of 30",
+      "action": "halve the plan: keep only 0 cheap calls per day and drop heavy calls to 2, or the agent must top up $37 to run this at all"
+    },
   validate(q) {
     const out = {};
     for (const k of ["budget_usdc", "days", "cheap_calls_per_day", "cheap_price_usd", "heavy_calls_per_day", "heavy_price_usd"]) {

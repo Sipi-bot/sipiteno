@@ -114,17 +114,17 @@ export const fbaStorageFeeTool = {
     required: ["storage_monthly_usd", "aged_units", "aged_surcharge_monthly", "total_monthly", "sell_through_months", "removal_now_cost", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    storage_monthly_usd: 351,
-    aged_units: 3000,
-    aged_surcharge_monthly: 4500,
-    total_monthly: 4851,
-    sell_through_months: 75,
-    removal_now_cost: 1500,
-    verdict: "liquidate_aged",
-    money_note: "fba storage fee: stock is past 180 days and at this flow it sits for months more - the aged surcharge alone outpaces what the units can earn, so paying removal fees to exit is the cheaper contract",
-    headline: "liquidate_aged: 3000 units burn 4851.00 USD/month in storage (351.00 USD cubic feet + 4500.00 USD aged surcharge) and need 75.00 months to clear - removal now costs 1500.00 USD, under two months of holding",
-    action: "raise removal orders on the aged lot this week; re-run after restock with months_stored under 7 so the surcharge never arms",
-  },
+      "storage_monthly_usd": 351,
+      "aged_units": 3000,
+      "aged_surcharge_monthly": 4500,
+      "total_monthly": 4851,
+      "sell_through_months": 75,
+      "removal_now_cost": 1500,
+      "verdict": "liquidate_aged",
+      "money_note": "fba storage fee: stock is past 180 days and at this flow it sits for months more - the aged surcharge alone outpaces what the units can earn, so paying removal fees to exit is the cheaper contract",
+      "headline": "liquidate_aged: 3000 units burn 4851.00 USD/month in storage (351.00 USD cubic feet + 4500.00 USD aged surcharge) and need 75.00 months to clear - removal now costs 1500.00 USD, under two months of holding",
+      "action": "raise removal orders on the aged lot this week; re-run after restock with months_stored under 7 so the surcharge never arms"
+    },
   validate(q) {
     if (q?.units_stored === undefined || String(q.units_stored).trim() === "") return { ok: false, error: "UNITS_STORED_REQUIRED" };
     const units = Number(q.units_stored);

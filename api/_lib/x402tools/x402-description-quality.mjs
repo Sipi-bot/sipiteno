@@ -42,7 +42,32 @@ export const descriptionQualityTool = {
     type: "object",
     properties: { verdict: { type: "string" }, score: { type: "number" }, "checks": { "type": "object" }, "fixes": { "type": "array" }, "use_when_template": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "news_context": { "type": "object" } },
   },
-  outputExample: { verdict: "pass", score: 95 },
+  outputExample: {
+      "verdict": "rewrite",
+      "score": 80,
+      "checks": {
+        "has_use_when": true,
+        "use_when_sentence": "Use when an agent needs spot quotes before a trade",
+        "length_chars": 74,
+        "length_ok": true,
+        "has_example_params": false,
+        "has_price": false,
+        "sentence_count": 2
+      },
+      "fixes": [
+        "show the call shape: name at least one query param or example body field so the agent knows the input format before paying",
+        "state the price in the text: a $ figure or 'per call' line removes the last doubt before the 402"
+      ],
+      "use_when_template": null,
+      "headline": "usable but leaking points: score 80/100 - apply the fixes below before resubmitting to catalogs",
+      "action": "apply the fixes above, then re-grade; the x402 Listing Kit (kit.sipi.bot) ships the description template with the use-when formula",
+      "news_context": {
+        "source": "Tanod State of the Bazaar review, Dec 2026",
+        "descriptions_missing_use_when_pct": 82.2,
+        "catalog_char_limit": 500,
+        "note": "market averages from third-party research, not a promise"
+      }
+    },
   validate(q) {
     const out = {};
     if (q?.description === undefined) return { ok: false, error: "description_required" };

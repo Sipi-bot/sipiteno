@@ -81,7 +81,28 @@ export const conditionalSettlementTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, cs: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", cs: { version: "cs.v1" } },
+  outputExample: {
+      "mode": "make",
+      "cs": {
+        "version": "cs.v1",
+        "endpoint": "https://seller.example/api/paid",
+        "trigger_condition": "HTTP 200 and result.items.length >= 3",
+        "max_amount": 5000,
+        "verify_method": "response_hash_match",
+        "on_fail": "auto_refund",
+        "expires_hours": 24,
+        "binding": "seller_declared"
+      },
+      "self_check": {
+        "verdict": "cs_ready",
+        "score": 100
+      },
+      "headline": "cs.v1 spec ready: trigger \"HTTP 200 and result.items.length >= 3\", max 5000 atomic, verify response_hash_match, on fail auto_refund",
+      "action": "embed this block as conditional_settlement in your x402 manifest, then re-register in catalogs",
+      "source_note": "agentic-economy panel consensus: agents under-pay or refuse when settlement is unconditional; 'pay only when Y' with a stated verify method is the missing middle ground",
+      "context_note": "trust family: x402-payment-hold (delayed settlement), x402-refund-sla (refund path), x402-conditional-settlement (conditional release)",
+      "money_note": "a capped conditional spec converts agents that unconditional settlement loses; max_amount is the risk price the agent computes"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

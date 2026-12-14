@@ -114,17 +114,17 @@ export const spendGuardRoiTool = {
     required: ["breaches", "breach_cost_usd", "time_saved_usd", "leakage_stopped_usd", "total_monthly_saving_usd", "roi_pct", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    breaches: 27,
-    breach_cost_usd: 1080,
-    time_saved_usd: 630,
-    leakage_stopped_usd: 900,
-    total_monthly_saving_usd: 2610,
-    roi_pct: 4.4,
-    verdict: "pilot_guard",
-    money_note: "spend guard ROI: the saving is positive but thin next to card volume - worth piloting on one team before committing budget, not a company-wide mandate yet",
-    headline: "pilot_guard: 2610.00 USD saved monthly is 4.4% ROI on 60000.00 USD card spend - pilot it",
-    action: "run a one-team pilot with the tightest policy rules first; re-run this math with the pilot's real breach rate before scaling spend",
-  },
+      "breaches": 27,
+      "breach_cost_usd": 1080,
+      "time_saved_usd": 630,
+      "leakage_stopped_usd": 900,
+      "total_monthly_saving_usd": 2610,
+      "roi_pct": 4.4,
+      "verdict": "pilot_guard",
+      "money_note": "spend guard ROI: the saving is positive but thin next to card volume - worth piloting on one team before committing budget, not a company-wide mandate yet",
+      "headline": "pilot_guard: 2610.00 USD saved monthly is 4.4% ROI on 60000.00 USD card spend - pilot it",
+      "action": "run a one-team pilot with the tightest policy rules first; re-run this math with the pilot's real breach rate before scaling spend"
+    },
   validate(q) {
     if (q?.monthly_card_spend_usd === undefined || String(q.monthly_card_spend_usd).trim() === "") return { ok: false, error: "MONTHLY_CARD_SPEND_USD_REQUIRED" };
     const spend = Number(q.monthly_card_spend_usd);

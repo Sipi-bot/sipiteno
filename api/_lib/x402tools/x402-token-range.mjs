@@ -31,16 +31,16 @@ export const tokenRangeTool = {
     required: ["percentile", "verdict"],
   },
   outputExample: {
-    token: "coingecko:ethereum",
-    days: 30,
-    high: 3450.2,
-    low: 2890.4,
-    price: 3122.8,
-    percentile: 42,
-    from_high_pct: -9.5,
-    from_low_pct: 8.0,
-    verdict: "mid-range: 42% of its 30d range, 9.5% below the high",
-  },
+      "token": "coingecko:ethereum",
+      "days": 30,
+      "price": 1451.3861076,
+      "high": 1905.2601300304364,
+      "low": 1355.2274367659666,
+      "percentile": 17,
+      "from_high_pct": -23.82,
+      "from_low_pct": 7.1,
+      "verdict": "near the bottom of its 30d range: 17% of its 30d range, 23.82% below the high"
+    },
   validate(q) {
     const token = String(q?.token || "").trim();
     if (!token) return { ok: false, error: "missing_token", hint: "token id like coingecko:ethereum" };

@@ -29,7 +29,19 @@ export const priceElasticityTool = {
   required: ["baseline_price_usd", "baseline_units_sold", "new_price_usd", "new_units_sold"],
   exampleQuery: { baseline_price_usd: "19", baseline_units_sold: "1000", new_price_usd: "24", new_units_sold: "880" },
   outputSchema: { type: "object", properties: { elasticity: { type: "number" }, "band": { "type": "string" }, "revenue_change": { "type": "object" }, "units_needed_at_new_price_for_same_revenue": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { elasticity: -0.45 },
+  outputExample: {
+      "elasticity": -0.549,
+      "band": "inelastic",
+      "revenue_change": {
+        "baseline": 19000,
+        "new": 21120,
+        "delta_usd": 2120,
+        "delta_pct": 11.16
+      },
+      "units_needed_at_new_price_for_same_revenue": 792,
+      "money_note": "elasticity -0.549: price moved 23.26%, demand moved -12.77%, revenue $19000 to $21120 (11.16%)",
+      "action": "raise more: demand dropped only 12.77% while price rose 23.26%, so buyers barely flinch and revenue is up $2120 (11.16%); this is the strongest pricing signal there is, so step the price up again (10 to 20% each step) until elasticity starts moving above 1, and reinvest the margin into the product so the price feels deserved"
+    },
   validate(q) {
     for (const k of ["baseline_price_usd", "baseline_units_sold", "new_price_usd", "new_units_sold"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

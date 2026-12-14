@@ -31,7 +31,32 @@ export const defineTool = {
   required: ["word"],
   exampleQuery: { word: "serendipity" },
   outputSchema: { type: "object", properties: { word: { type: "string" }, "found": { "type": "boolean" }, "pronunciation": { "type": "string" }, "sense_count": { "type": "number" }, "senses": { "type": "array" } }, required: ["word"] },
-  outputExample: { word: "serendipity", senses: [] },
+  outputExample: {
+      "word": "serendipity",
+      "found": true,
+      "pronunciation": null,
+      "sense_count": 3,
+      "senses": [
+        {
+          "part_of_speech": "Noun",
+          "language": "English",
+          "definitions": [
+            {
+              "definition": "The phenomenon of making an unplanned, fortunate discovery through a combination of unexpected circumstances and insightful recognition.",
+              "example": null
+            },
+            {
+              "definition": "An unsought, unintended or unexpected, but fortunate, discovery or learning experience that occurs by accident.",
+              "example": null
+            },
+            {
+              "definition": "The occurrence and development of events by chance in a happy or beneficial way.",
+              "example": null
+            }
+          ]
+        }
+      ]
+    },
   validate(q) {
     const w = String(q?.word ?? "").trim().toLowerCase();
     if (!/^[a-z][a-z'-]{0,39}$/.test(w)) return { ok: false, error: "bad_word", hint: "single English word" };

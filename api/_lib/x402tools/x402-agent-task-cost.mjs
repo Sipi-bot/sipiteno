@@ -33,7 +33,20 @@ export const agentTaskCostTool = {
   required: ["input_tokens", "output_tokens", "input_price_per_m", "output_price_per_m", "api_calls", "api_price_per_call", "success_rate_pct"],
   exampleQuery: { input_tokens: "45000", output_tokens: "3000", input_price_per_m: "0.5", output_price_per_m: "2", api_calls: "12", api_price_per_call: "0.002", success_rate_pct: "85", target_margin_pct: "70" },
   outputSchema: { type: "object", properties: { cost_per_attempt_usd: { type: "number" }, "token_cost_usd": { "type": "number" }, "api_cost_usd": { "type": "number" }, "expected_attempts_per_task": { "type": "number" }, "cost_per_delivered_task_usd": { "type": "number" }, "price_for_target_margin_usd": { "type": "number" }, "target_margin_pct": { "type": "number" }, "margin_per_delivered_task_usd": { "type": "number" }, "monthly_cost_1000_tasks": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { cost_per_attempt_usd: 0.051 },
+  outputExample: {
+      "token_cost_usd": 0.0285,
+      "api_cost_usd": 0.024,
+      "cost_per_attempt_usd": 0.0525,
+      "expected_attempts_per_task": 1.18,
+      "cost_per_delivered_task_usd": 0.0618,
+      "price_for_target_margin_usd": 0.21,
+      "target_margin_pct": 70,
+      "margin_per_delivered_task_usd": 0.1482,
+      "monthly_cost_1000_tasks": 61.8,
+      "money_note": "$0.0525/attempt x 1.18 attempts = $0.0618 per delivered task; charge $0.21 for 70% margin",
+      "headline": "one delivered agent task costs $0.0618 (tokens $0.0285, APIs $0.024, 85% success): price it at $0.21 or more to hold 70% margin, under that every task quietly loses money",
+      "action": "costs are balanced; the margin lever is price packaging: at $0.21 per task and 70% margin, sell bundles of 10 or 100 tasks because per-task pricing invites churn at this cost base"
+    },
   validate(q) {
     const out = {};
     const ints = ["input_tokens", "output_tokens", "api_calls"];

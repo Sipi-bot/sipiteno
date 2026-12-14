@@ -34,7 +34,15 @@ export const apiLatencyCreditTool = {
   required: ["promised_ms", "actual_p99_ms", "monthly_revenue"],
   exampleQuery: { promised_ms: "500", actual_p99_ms: "1400", monthly_revenue: "8000" },
   outputSchema: { type: "object", properties: { credit_usd: { type: "number" }, "severity_ratio": { "type": "number" }, "excess_ms": { "type": "number" }, "credit_pct": { "type": "number" }, "revenue_at_risk": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { credit_usd: 2000 },
+  outputExample: {
+      "severity_ratio": 2.8,
+      "excess_ms": 900,
+      "credit_pct": 25,
+      "credit_usd": 2000,
+      "revenue_at_risk": 8000,
+      "money_note": "p99 1400ms vs promised 500ms = 2.8x severity; ladder pays 25% of $8000/month = $2000",
+      "action": "breach: 2.8x the promised p99, 25% credit = $2000"
+    },
   validate(q) {
     for (const k of ["promised_ms", "actual_p99_ms", "monthly_revenue"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

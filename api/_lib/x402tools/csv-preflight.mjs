@@ -180,19 +180,36 @@ export const csvPreflightTool = {
   required: ["csv"],
   exampleQuery: { csv: "name,amount\nAlice,10\nBob,\nAlice,12\n,not-a-number\n" },
   outputExample: {
-    verdict: "fail",
-    quality_score: 60,
-    rows: 4,
-    columns: 2,
-    delimiter: ",",
-    header_detected: true,
-    issues: ["ragged_rows: 1 row(s) with wrong column count, first at line 4", "duplicate_rows: 1 exact duplicate row(s)"],
-    warnings: ["sparse_column: 'amount' is missing 25% of values", "mixed_type_column: 'amount' is mostly numeric but has 1 non-numeric cell(s)"],
-    column_profiles: [
-      { index: 0, name: "name", type: "text", missing: 1, missing_rate: 0.25, distinct: 2 },
-      { index: 1, name: "amount", type: "text", missing: 1, missing_rate: 0.25, distinct: 2 },
-    ],
-  },
+      "delimiter": ",",
+      "header_detected": true,
+      "rows": 4,
+      "columns": 2,
+      "quality_score": 100,
+      "verdict": "pass",
+      "issues": [],
+      "warnings": [],
+      "column_profiles": [
+        {
+          "index": 0,
+          "name": "name",
+          "type": "text",
+          "missing": 1,
+          "missing_rate": 0.25,
+          "distinct": 3
+        },
+        {
+          "index": 1,
+          "name": "amount",
+          "type": "text",
+          "missing": 1,
+          "missing_rate": 0.25,
+          "distinct": 4
+        }
+      ],
+      "method": "deterministic parsing (no model, nothing stored)",
+      "note": "Structural preflight only: it validates shape and hygiene, not business semantics. Charge rule: charged only because the CSV parsed to at least one row.",
+      "checked_at": "2026-12-14T12:48:36.223Z"
+    },
   outputSchema: {
     type: "object",
     properties: {

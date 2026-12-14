@@ -39,11 +39,19 @@ export const manifestDiffTool = {
     required: ["added_in_b", "removed_in_b", "verdict"],
   },
   outputExample: {
-    a: { domain: "a.com", resources: 12 }, b: { domain: "b.com", resources: 14 },
-    added_in_b: ["https://b.com/api/new-tool (0.003)"], removed_in_b: [],
-    price_changes: [{ url: "https://b.com/api/x", from: 0.002, to: 0.005 }],
-    verdict: "minor drift: 2 added, 0 removed, 1 price change across 12-14 resources",
-  },
+      "a": {
+        "domain": "sipiteno.com",
+        "resources": 458
+      },
+      "b": {
+        "domain": "sipiteno.com",
+        "resources": 458
+      },
+      "added_in_b": [],
+      "removed_in_b": [],
+      "price_changes": [],
+      "verdict": "identical: 458 resources on both sides, same URLs and prices"
+    },
   validate(q) {
     const out = {};
     for (const k of ["a", "b"]) {

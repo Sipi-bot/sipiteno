@@ -57,7 +57,10 @@ export const textCaseTool = {
   required: ["text"],
   exampleQuery: { text: "the quick brown fox jumps", mode: "title" },
   outputSchema: { type: "object", properties: { result: { type: "string" }, mode: { type: "string" } }, required: ["result", "mode"] },
-  outputExample: { result: "The Quick Brown Fox Jumps", mode: "title" },
+  outputExample: {
+      "result": "The Quick Brown Fox Jumps",
+      "mode": "title"
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

@@ -25,7 +25,16 @@ export const extractFilePathsTool = {
   required: [],
   exampleQuery: { text: "error in /var/log/app.log check" },
   outputSchema: { type: "object", properties: { paths: { type: "array" }, count: { type: "number" } }, required: ["paths", "count"] },
-  outputExample: { paths: [{ path: "/var/log/app.log", style: "posix", first_at: 9 }], count: 1 },
+  outputExample: {
+      "paths": [
+        {
+          "path": "/var/log/app.log",
+          "style": "posix",
+          "first_at": 9
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

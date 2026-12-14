@@ -36,7 +36,27 @@ export const tokenLatencyBudgetTool = {
   required: ["responses_per_day", "input_tokens", "output_tokens", "slow_input_usd_per_mtok", "slow_output_usd_per_mtok", "fast_input_usd_per_mtok", "fast_output_usd_per_mtok", "slow_tokens_per_sec", "fast_tokens_per_sec", "hourly_usd", "days_per_month"],
   exampleQuery: { responses_per_day: "5000", input_tokens: "3000", output_tokens: "800", slow_input_usd_per_mtok: "0.6", slow_output_usd_per_mtok: "2.2", fast_input_usd_per_mtok: "2.5", fast_output_usd_per_mtok: "10", slow_tokens_per_sec: "25", fast_tokens_per_sec: "150", hourly_usd: "25", days_per_month: "30" },
   outputSchema: { type: "object", properties: { total_slow_month_usd: { type: "number" }, "responses_month": { "type": "number" }, "slow_seconds_per_response": { "type": "number" }, "fast_seconds_per_response": { "type": "number" }, "wait_hours_slow_month": { "type": "number" }, "wait_hours_fast_month": { "type": "number" }, "hours_saved_month": { "type": "number" }, "bill_slow_month_usd": { "type": "number" }, "bill_fast_month_usd": { "type": "number" }, "speed_premium_month_usd": { "type": "number" }, "wait_cost_slow_month_usd": { "type": "number" }, "wait_cost_fast_month_usd": { "type": "number" }, "total_fast_month_usd": { "type": "number" }, "delta_month_usd": { "type": "number" }, "wait_saved_month_usd": { "type": "number" }, "breakeven_hourly_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { total_slow_month_usd: 33867.3325 },
+  outputExample: {
+      "responses_month": 150000,
+      "slow_seconds_per_response": 32,
+      "fast_seconds_per_response": 5.3333,
+      "wait_hours_slow_month": 1333.3333,
+      "wait_hours_fast_month": 222.2222,
+      "hours_saved_month": 1111.1111,
+      "bill_slow_month_usd": 534,
+      "bill_fast_month_usd": 2325,
+      "speed_premium_month_usd": 1791,
+      "wait_cost_slow_month_usd": 33333.3325,
+      "wait_cost_fast_month_usd": 5555.555,
+      "total_slow_month_usd": 33867.3325,
+      "total_fast_month_usd": 7880.555,
+      "delta_month_usd": 25986.7775,
+      "wait_saved_month_usd": 27777.7775,
+      "breakeven_hourly_usd": 1.6119,
+      "money_note": "5000 responses x 30 days = 150000/mo; slow at 32s per response costs $534/mo plus $33333.3325/mo of waiting, fast at 5.3333s costs $2325/mo plus $5555.555/mo; switching saves 1111.1111 wait hours ($27777.7775) but adds $1791 of token premium, breakeven at $1.6119/h",
+      "headline": "fast pays for itself: switching costs $1791/mo more in tokens but saves $27777.7775/mo of waiting, a net $25986.7775/mo saving at $25/h",
+      "action": "move traffic to the fast model now; it stops being a win if your time value drops below $1.6119/h, the point where the $1791/mo premium outweighs the 1111.1111 saved wait hours"
+    },
   validate(q) {
     const out = {};
     for (const k of ["responses_per_day", "input_tokens", "output_tokens", "slow_input_usd_per_mtok", "slow_output_usd_per_mtok", "fast_input_usd_per_mtok", "fast_output_usd_per_mtok", "slow_tokens_per_sec", "fast_tokens_per_sec", "hourly_usd", "days_per_month"]) {

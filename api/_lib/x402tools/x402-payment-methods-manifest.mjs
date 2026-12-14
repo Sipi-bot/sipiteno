@@ -123,7 +123,46 @@ export const paymentMethodsManifestTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, pm: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", pm: { version: "pm.v1" } },
+  outputExample: {
+      "mode": "make",
+      "pm": {
+        "version": "pm.v1",
+        "service": "https://seller.example",
+        "rails": [
+          {
+            "rail": "x402",
+            "asset": "USDC",
+            "network": "Base",
+            "min_usdc": 0.001,
+            "max_usdc": 1000
+          },
+          {
+            "rail": "mpp",
+            "asset": "OUSD",
+            "network": "Tempo",
+            "min_usdc": 0.001,
+            "max_usdc": 1000
+          }
+        ],
+        "price_parity": true,
+        "fallback_rule": "retry next listed rail in order",
+        "discovery_links": {
+          "llms_txt": "https://seller.example/llms.txt",
+          "well_known": "https://seller.example/.well-known/x402"
+        },
+        "contact": "pay@seller.example",
+        "binding": "seller_declared"
+      },
+      "self_check": {
+        "verdict": "pm_ready",
+        "score": 100
+      },
+      "headline": "pm.v1 block ready: 2 rail(s) [x402/USDC/Base, mpp/OUSD/Tempo], parity declared",
+      "action": "embed this block as payment_methods in your x402 manifest, then re-register in catalogs",
+      "source_note": "agents pay fastest when rails, parity and fallback are declared before the first 402 - the Tempo MPP rail model (mpp/OUSD/Tempo) alongside x402/USDC/Base is the canonical two-rail setup",
+      "context_note": "payments family: x402-payment-methods-manifest (rails), x402-bazaar-metadata (card), x402-refund-sla (refund path)",
+      "money_note": "every failed first payment attempt is a sale you already lost - declared rails remove the guesswork"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

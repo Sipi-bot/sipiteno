@@ -45,7 +45,39 @@ export const emailCheckTool = {
     properties: { email: { type: "string" }, signal: { type: "string", enum: ["likely_deliverable", "risky", "undeliverable"] }, reasons: { type: "array", items: { type: "string" } }, syntax_valid: { type: "boolean" }, domain: { type: "string" }, "did_you_mean": { "type": "string" }, "mx": { "type": "object" }, "authentication": { "type": "object" }, "disposable": { "type": "boolean" }, "free_provider": { "type": "boolean" }, "role_account": { "type": "boolean" }, "mailbox_probed": { "type": "boolean" }, "checked_at": { "type": "string" }, "sources": { "type": "array" }, "note": { "type": "string" } },
     required: ["email", "signal", "reasons", "syntax_valid"],
   },
-  outputExample: { email: "jane.doe@gmial.com", domain: "gmial.com", syntax_valid: true, signal: "risky", reasons: ["possible_typo_domain:gmail.com"], did_you_mean: "jane.doe@gmail.com", mx: { has_mx: false, null_mx: false, records: [] }, disposable: false, free_provider: false, role_account: false, mailbox_probed: false, checked_at: "2026-12-04T08:00:00.000Z", note: "Domain-level checks only. The mailbox itself is never contacted, so a likely_deliverable result is not a guarantee." },
+  outputExample: {
+      "email": "jane.doe@gmial.com",
+      "domain": "gmial.com",
+      "syntax_valid": true,
+      "signal": "risky",
+      "reasons": [
+        "no_mx_record_only_implicit_a_fallback",
+        "disposable_email_domain",
+        "possible_typo_domain:gmail.com"
+      ],
+      "did_you_mean": "jane.doe@gmail.com",
+      "mx": {
+        "has_mx": false,
+        "null_mx": false,
+        "records": []
+      },
+      "authentication": {
+        "spf_record": null,
+        "dmarc_record": null,
+        "spf_present": false,
+        "dmarc_present": false
+      },
+      "disposable": true,
+      "free_provider": false,
+      "role_account": false,
+      "mailbox_probed": false,
+      "checked_at": "2026-12-14T12:48:38.490Z",
+      "sources": [
+        "DNS-over-HTTPS (Cloudflare/Google)",
+        "disposable-email-domains (CC0)"
+      ],
+      "note": "Domain-level checks only. The mailbox itself is never contacted, so a likely_deliverable result is not a guarantee."
+    },
   validate(q) {
     const p = parseEmail(q.email);
     if (!p) return { ok: false, error: "invalid_email_syntax", hint: "email=name@domain.tld" };

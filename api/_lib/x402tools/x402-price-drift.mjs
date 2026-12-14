@@ -91,7 +91,22 @@ export const priceDriftTool = {
     type: "object",
     properties: { verdict: { type: "string" }, moves_in_window: { type: "number" }, "slug": { "type": "string" }, "name": { "type": "string" }, "days_back": { "type": "number" }, "last_move_pct": { "type": "string" }, "events": { "type": "array" }, "signals": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "price_moved", moves_in_window: 1 },
+  outputExample: {
+      "verdict": "price_stable",
+      "slug": "sipiteno-agent-pre-checks",
+      "name": "Sipiteno agent pre-checks",
+      "days_back": 30,
+      "moves_in_window": 0,
+      "last_move_pct": null,
+      "events": [],
+      "signals": [
+        "no price changes observed in the last 30 days"
+      ],
+      "headline": "stable: no price edits on record for Sipiteno agent pre-checks in 30 days - your budgeted per-call price still holds",
+      "action": "keep the budget: re-run weekly or after any seller announcement; pair with x402-payto-stability so wallet swaps cannot ride under a calm price chart",
+      "source_note": "x402-list.com public change log (CC BY 4.0); price changes are diffed on every 5-15 minute probe, window capped at 100 most recent events",
+      "context_note": "buyer trust triad: x402-payto-stability (wallet swaps), x402-delist-risk (listing survival), x402-price-drift (budget integrity)"
+    },
   validate(q) {
     const out = {};
     const url = String(q?.url || "").trim();

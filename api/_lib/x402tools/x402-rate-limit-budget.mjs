@@ -29,7 +29,15 @@ export const rateLimitBudgetTool = {
   required: ["calls_per_day"],
   exampleQuery: { budget_usd: "50", call_cost: "0.01", calls_per_day: "5000", rate_limit_per_min: "60" },
   outputSchema: { type: "object", properties: { days_left: { type: "number" }, "affordable_calls": { "type": "number" }, "spend_per_day_usd": { "type": "number" }, "daily_capacity_calls": { "type": "number" }, "pace_fits": { "type": "boolean" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { days_left: 0.5 },
+  outputExample: {
+      "affordable_calls": 5000,
+      "spend_per_day_usd": 50,
+      "days_left": 1,
+      "daily_capacity_calls": 86400,
+      "pace_fits": true,
+      "money_note": "5000 calls/day at 0.01 = 50/day; budget 50 lasts 1 days; limit 60/min carries 86400/day",
+      "action": "pace fits: 5000 calls affordable, 1 days left at 50/day"
+    },
   validate(q) {
     if (q?.calls_per_day === undefined) return { ok: false, error: "calls_per_day_required" };
     const calls = Number(q.calls_per_day);

@@ -39,15 +39,15 @@ export const colorContrastTool = {
     required: ["ratio", "aa_normal"],
   },
   outputExample: {
-    fg: "#767676",
-    bg: "#ffffff",
-    ratio: 4.54,
-    aa_normal: true,
-    aa_large: true,
-    aaa_normal: false,
-    aaa_large: true,
-    verdict: "passes AA everywhere, passes AAA only for large text; darken the text or lighten the background for AAA normal",
-  },
+      "fg": "#767676",
+      "bg": "#ffffff",
+      "ratio": 4.54,
+      "aa_normal": true,
+      "aa_large": true,
+      "aaa_normal": false,
+      "aaa_large": true,
+      "verdict": "passes AA everywhere, AAA only for large text: 4.54:1; darken the text or lighten the background for AAA normal"
+    },
   validate(q) {
     const fg = String(q?.fg || "").trim();
     const bg = String(q?.bg || "").trim();

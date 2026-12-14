@@ -31,7 +31,16 @@ export const agentOverlapTool = {
   required: ["tasks_per_month", "agents_per_task", "context_tokens", "read_share_pct", "price_in_per_M"],
   exampleQuery: { tasks_per_month: "100", agents_per_task: "3", context_tokens: "5000", read_share_pct: "20", price_in_per_M: "3" },
   outputSchema: { type: "object", properties: { fleet_month_usd: { type: "number" }, "coordinator_month_usd": { "type": "number" }, "savings_coordinator_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "brief_read_per_agent_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { fleet_month_usd: 4.5 },
+  outputExample: {
+      "fleet_month_usd": 4.5,
+      "coordinator_month_usd": 1.8,
+      "savings_coordinator_usd": 2.7,
+      "savings_share_pct": 60,
+      "brief_read_per_agent_usd": 0.015,
+      "money_note": "100 tasks x 3 agents x 5000 tokens = $4.5/mo; coordinator + 20% summary = $1.8 (60% saved)",
+      "headline": "share one doc: 3 agents per task cost $4.5/mo in repeated brief reads, small enough that a shared doc beats a coordinator layer",
+      "action": "put the brief in one shared doc agents append to instead of re-reading: savings $2.7/mo with no new orchestration"
+    },
   validate(q) {
     const out = {};
     for (const k of ["tasks_per_month", "agents_per_task", "context_tokens", "read_share_pct", "price_in_per_M"]) {

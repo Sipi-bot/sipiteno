@@ -26,7 +26,23 @@ export const extractBearingsTool = {
   required: [],
   exampleQuery: { text: "heading 45 degrees, then NE" },
   outputSchema: { type: "object", properties: { bearings: { type: "array" }, count: { type: "number" } }, required: ["bearings", "count"] },
-  outputExample: { bearings: [{ raw: "45 degrees", degrees: 45, compass: "NE", first_at: 8 }], count: 1 },
+  outputExample: {
+      "bearings": [
+        {
+          "raw": "45 degrees",
+          "degrees": 45,
+          "compass": "NE",
+          "first_at": 8
+        },
+        {
+          "raw": "NE",
+          "degrees": 45,
+          "compass": "NE",
+          "first_at": 25
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

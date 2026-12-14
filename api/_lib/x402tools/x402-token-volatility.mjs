@@ -28,13 +28,26 @@ export const tokenVolatilityTool = {
     required: ["ranked"],
   },
   outputExample: {
-    ranked: [
-      { token: "coingecko:bitcoin", volatility_30d: 1.8, verdict: "calm" },
-      { token: "coingecko:ethereum", volatility_30d: 3.1, verdict: "moderate" },
-      { token: "coingecko:solana", volatility_30d: 5.4, verdict: "wild" },
-    ],
-    verdict: "3 of 3 tokens ranked; wildest: coingecko:solana at 5.4% daily",
-  },
+      "ranked": [
+        {
+          "token": "coingecko:ethereum",
+          "volatility_30d": 3.92,
+          "verdict": "moderate"
+        },
+        {
+          "token": "coingecko:bitcoin",
+          "volatility_30d": 4.63,
+          "verdict": "moderate"
+        },
+        {
+          "token": "coingecko:solana",
+          "volatility_30d": 4.8,
+          "verdict": "moderate"
+        }
+      ],
+      "errors": [],
+      "verdict": "3 of 3 tokens ranked; wildest: coingecko:solana at 4.8% daily"
+    },
   validate(q) {
     const raw = String(q?.tokens || "").trim();
     const ids = raw.split(",").map((s) => s.trim()).filter(Boolean);

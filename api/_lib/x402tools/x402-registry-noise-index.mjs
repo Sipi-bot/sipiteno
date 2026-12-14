@@ -78,7 +78,36 @@ export const registryNoiseIndexTool = {
   required: [],
   exampleQuery: {},
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, noise_pct: { type: "number" }, live_ratio_pct: { type: "number" }, "raw_registrations": { "type": "number" }, "distinct_agents": { "type": "number" }, "live_endpoints": { "type": "number" }, "chains": { "type": "object" }, "source_updated_at": { "type": "string" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict"] },
-  outputExample: { verdict: "thin_market", noise_pct: 97.9, live_ratio_pct: 10.2, raw_registrations: 1291878, distinct_agents: 27528, live_endpoints: 2798 },
+  outputExample: {
+      "verdict": "thin_market",
+      "raw_registrations": 1293074,
+      "distinct_agents": 27556,
+      "live_endpoints": 2819,
+      "noise_pct": 97.9,
+      "live_ratio_pct": 10.2,
+      "chains": {
+        "base": {
+          "raw_registrations": 1236123,
+          "distinct_agents": 24236,
+          "live_endpoints": 1360,
+          "noise_pct": 98,
+          "live_ratio_pct": 5.6,
+          "verdict": "discovery_danger_zone"
+        },
+        "eth": {
+          "raw_registrations": 56951,
+          "distinct_agents": 3320,
+          "live_endpoints": 1459,
+          "noise_pct": 94.2,
+          "live_ratio_pct": 43.9,
+          "verdict": "healthy_market"
+        }
+      },
+      "source_updated_at": "2026-12-14T12:07:08Z",
+      "money_note": "registry noise check: 10.2% of distinct agents answer live; 97.9% of raw registrations are junk or duplicates",
+      "headline": "thin_market: about 1 in 10 registered agents is live - treat every listing as a claim until probed",
+      "action": "shortlist from discovery, but run a preflight or trust-ladder probe on each finalist before the first paid call"
+    },
   validate() {
     return { ok: true, value: {} };
   },

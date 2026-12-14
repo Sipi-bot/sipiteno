@@ -26,7 +26,22 @@ export const extractTimezonesTool = {
   required: [],
   exampleQuery: { text: "cron runs at europe/kyiv 09:00, fallback UTC" },
   outputSchema: { type: "object", properties: { timezones: { type: "array" }, count: { type: "number" } }, required: ["timezones", "count"] },
-  outputExample: { timezones: [{ tz: "Europe/Kyiv", raw: "europe/kyiv", first_at: 13 }], count: 2 },
+  outputExample: {
+      "timezones": [
+        {
+          "tz": "Europe/Kyiv",
+          "raw": "europe/kyiv",
+          "first_at": 13
+        },
+        {
+          "tz": "UTC",
+          "raw": "UTC",
+          "first_at": 41,
+          "utc": true
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

@@ -26,7 +26,26 @@ export const extractPalindromesTool = {
   required: [],
   exampleQuery: { text: "Level up at noon with the radar on" },
   outputSchema: { type: "object", properties: { palindromes: { type: "array" }, count: { type: "number" } }, required: ["palindromes", "count"] },
-  outputExample: { palindromes: [{ word: "Level", length: 5, first_at: 0 }], count: 1 },
+  outputExample: {
+      "palindromes": [
+        {
+          "word": "Level",
+          "length": 5,
+          "first_at": 0
+        },
+        {
+          "word": "noon",
+          "length": 4,
+          "first_at": 12
+        },
+        {
+          "word": "radar",
+          "length": 5,
+          "first_at": 26
+        }
+      ],
+      "count": 3
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

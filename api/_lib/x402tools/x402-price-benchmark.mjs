@@ -132,7 +132,21 @@ export const priceBenchmarkTool = {
     type: "object",
     properties: { band: { type: "string" }, percentile: { type: "number" }, "price_usdc": { "type": "number" }, "price_source": { "type": "string" }, "catalog_median_usdc": { "type": "number" }, "catalog_p25_usdc": { "type": "number" }, "catalog_p75_usdc": { "type": "number" }, "catalog_n": { "type": "number" }, "note": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { band: "in_range", percentile: 52 },
+  outputExample: {
+      "band": "in_range",
+      "price_usdc": 0.002,
+      "price_source": "live_402",
+      "percentile": 77,
+      "catalog_median_usdc": 0.002,
+      "catalog_p25_usdc": 0.002,
+      "catalog_p75_usdc": 0.002,
+      "catalog_n": 357,
+      "note": "in_range: mid-band - agents price-compare inside the catalog, so the lever is trust signals (readiness grade, Bazaar card), not another cut",
+      "action": "hold or test +25% on new callers; spend the effort on trust signals instead of price",
+      "source_note": "Sipiteno x402 catalog distribution (live manifest) + target 402 challenge",
+      "context_note": "revenue family: x402-price-benchmark (what to charge), x402-ontario-readiness (can agents find you), x402-bazaar-metadata (can they see the card)",
+      "money_note": "pricing is the fastest revenue lever a per-call API has, and nobody benchmarks it"
+    },
   validate(q) {
     const out = {};
     const url = String(q?.url || "").trim();

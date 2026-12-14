@@ -130,19 +130,19 @@ export const reviewIncentiveFitTool = {
     required: ["organic_reviews", "extra_reviews", "incentive_cost", "conversion_lift_total_pct", "extra_orders", "revenue_gain", "net_monthly_gain", "roi_multiple", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    organic_reviews: 40,
-    extra_reviews: 12,
-    incentive_cost: 60,
-    conversion_lift_total_pct: 0.24,
-    extra_orders: 19.2,
-    revenue_gain: 1152,
-    net_monthly_gain: 1092,
-    roi_multiple: 19.2,
-    verdict: "pay_for_reviews",
-    money_note: "review incentive fit: every dollar of review payout pulls back over 3x in conversion-lift revenue - the cash is buying reviews that measurably move checkout, so the spend nets out positive",
-    headline: "pay_for_reviews: 400 orders/mo at 10% baseline review rate - paying 5.00 USD/review buys 12 extra reviews for 60.00 USD/month, lifting visitor conversion 0.2400pp into 19.2 extra orders worth 1152.00 USD - net 1092.00 USD/month (roi 19.2x)",
-    action: "fund the incentive at this per-review rate and cap the monthly budget at the payout spend; re-run after 90 days with the measured lift, since paid-review lifts usually decay once the novelty wears off",
-  },
+      "organic_reviews": 40,
+      "extra_reviews": 12,
+      "incentive_cost": 60,
+      "conversion_lift_total_pct": 0.24,
+      "extra_orders": 19.2,
+      "revenue_gain": 1152,
+      "net_monthly_gain": 1092,
+      "roi_multiple": 19.2,
+      "verdict": "pay_for_reviews",
+      "money_note": "review incentive fit: every dollar of review payout pulls back over 3x in conversion-lift revenue - the cash is buying reviews that measurably move checkout, so the spend nets out positive",
+      "headline": "pay_for_reviews: 400 orders/mo at 10% baseline review rate - paying 5.00 USD/review buys 12 extra reviews for 60.00 USD/month, lifting visitor conversion 0.2400pp into 19.2 extra orders worth 1152.00 USD - net 1092.00 USD/month (roi 19.2x)",
+      "action": "fund the incentive at this per-review rate and cap the monthly budget at the payout spend; re-run after 90 days with the measured lift, since paid-review lifts usually decay once the novelty wears off"
+    },
   validate(q) {
     if (q?.orders_per_month === undefined || String(q.orders_per_month).trim() === "") return { ok: false, error: "ORDERS_PER_MONTH_REQUIRED" };
     const orders = Number(q.orders_per_month);

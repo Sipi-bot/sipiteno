@@ -21,7 +21,23 @@ export const ipGeoTool = {
   required: ["ip"],
   exampleQuery: { ip: "8.8.8.8" },
   outputSchema: { type: "object", properties: { ip: { type: "string" }, "type": { "type": "string" }, "country": { "type": "string" }, "country_code": { "type": "string" }, "region": { "type": "string" }, "city": { "type": "string" }, "lat": { "type": "number" }, "lon": { "type": "number" }, "postal": { "type": "string" }, "timezone": { "type": "string" }, "utc_offset": { "type": "string" }, "currency": { "type": "string" }, "asn": { "type": "number" }, "org": { "type": "string" }, "isp": { "type": "string" } }, required: ["ip"] },
-  outputExample: { ip: "8.8.8.8", country: "United States" },
+  outputExample: {
+      "ip": "8.8.8.8",
+      "type": "IPv4",
+      "country": "United States",
+      "country_code": "US",
+      "region": "California",
+      "city": "San Jose",
+      "lat": 37.3393939,
+      "lon": -121.8949553,
+      "postal": "95025",
+      "timezone": "America/Los_Angeles",
+      "utc_offset": "-08:00",
+      "currency": null,
+      "asn": 15169,
+      "org": "Google LLC",
+      "isp": "Google LLC"
+    },
   validate(q) {
     let ip = String(q?.ip ?? "").trim();
     const v4 = /^(\d{1,3}\.){3}\d{1,3}$/.test(ip) && ip.split(".").every((o) => Number(o) <= 255);

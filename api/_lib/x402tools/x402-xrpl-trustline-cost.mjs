@@ -103,15 +103,15 @@ export const trustlineCostTool = {
     required: ["locked_xrp", "locked_usd", "carry_pct", "per_trustline_usd", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    locked_xrp: 1.6,
-    locked_usd: 4,
-    carry_pct: 0.8,
-    per_trustline_usd: 0.5,
-    verdict: "cheap_lock",
-    money_note: "trustline cost: the stablecoin rail is free to USE but its trustline reserves are dead capital - this lock is small next to volume, so price it once and scale the merchant count",
-    headline: "cheap_lock: 1.6 XRP locked (4.00 USD) is 0.8% of monthly inbound volume - accept the rail",
-    action: "accept RLUSD/IOU inbound; re-run after real volume materializes to confirm the carry stays under 5% of monthly inflow",
-  },
+      "locked_xrp": 1.6,
+      "locked_usd": 4,
+      "carry_pct": 0.8,
+      "per_trustline_usd": 0.5,
+      "verdict": "cheap_lock",
+      "money_note": "trustline cost: the stablecoin rail is free to USE but its trustline reserves are dead capital - this lock is small next to volume, so price it once and scale the merchant count",
+      "headline": "cheap_lock: 1.6 XRP locked (4.00 USD) is 0.8% of monthly inbound volume - accept the rail",
+      "action": "accept RLUSD/IOU inbound; re-run after real volume materializes to confirm the carry stays under 5% of monthly inflow"
+    },
   validate(q) {
     if (q?.trustlines_planned === undefined || String(q.trustlines_planned).trim() === "") return { ok: false, error: "TRUSTLINES_PLANNED_REQUIRED" };
     const trustlines = Number(q.trustlines_planned);

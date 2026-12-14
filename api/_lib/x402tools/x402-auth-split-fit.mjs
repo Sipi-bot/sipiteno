@@ -30,7 +30,18 @@ export const authSplitFitTool = {
   required: ["price_per_call", "calls_per_month", "refund_rate_pct", "unrecoverable_fee_pct", "split_fee_per_call"],
   exampleQuery: { price_per_call: "0.05", calls_per_month: "10000", refund_rate_pct: "5", unrecoverable_fee_pct: "3", split_fee_per_call: "0.001" },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, "monthly_volume_usd": { "type": "number" }, "refunded_calls_per_month": { "type": "number" }, "direct_refund_loss_usd": { "type": "number" }, "split_overhead_usd": { "type": "number" }, "delta_usd": { "type": "number" }, "breakeven_refund_rate_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { verdict: "split_wins" },
+  outputExample: {
+      "verdict": "direct_wins",
+      "monthly_volume_usd": 500,
+      "refunded_calls_per_month": 500,
+      "direct_refund_loss_usd": 0.75,
+      "split_overhead_usd": 10,
+      "delta_usd": -9.25,
+      "breakeven_refund_rate_pct": 66.6667,
+      "money_note": "10000 calls x $0.05 = $500/month volume; 500 refunded calls at 5%; direct mode permanently loses 3% of each = $0.75/month; split overhead 10000 x $0.001 = $10/month; breakeven refund rate 66.6667%; verdict direct_wins",
+      "headline": "direct_wins: refund loss is only $0.75/month while the split would cost $10/month in extra per-call overhead",
+      "action": "keep direct settlement; the split only pays at a refund rate of 66.6667% or higher, so revisit if refunds climb or your per-call price rises"
+    },
   validate(q) {
     const out = {};
     for (const k of ["price_per_call", "calls_per_month", "refund_rate_pct", "unrecoverable_fee_pct", "split_fee_per_call"]) {

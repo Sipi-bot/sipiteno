@@ -67,9 +67,19 @@ export const ensLookupTool = {
     required: ["result"],
   },
   outputExample: {
-    query: "vitalik.eth", kind: "forward",
-    result: { address: "0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", records: { "com.twitter": "VitalikButerin" } },
-  },
+      "query": "vitalik.eth",
+      "kind": "forward",
+      "result": {
+        "address": "0xd8da6bf26964af9d7eed9e03e53415d37aa96045",
+        "records": {
+          "com.twitter": "VitalikButerin",
+          "url": "https://vitalik.ca",
+          "description": "mi pinxe lo crino tcati"
+        }
+      },
+      "source": "ENS registry on Ethereum mainnet (on-chain read)",
+      "note": "Charged only when the record resolved."
+    },
   validate(q) {
     const s = String(q?.name ?? "").trim();
     if (isEthName(s)) return { ok: true, value: { kind: "forward", name: s } };

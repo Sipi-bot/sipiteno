@@ -105,16 +105,16 @@ export const cartRecoveryTool = {
     required: ["recovered", "gross_usd", "incentive_cost_usd", "net_usd", "per_cart_net", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    recovered: 36,
-    gross_usd: 3060,
-    incentive_cost_usd: 306,
-    net_usd: 2739,
-    per_cart_net: 9.13,
-    verdict: "run_recovery",
-    money_note: "cart recovery: those abandoned carts are revenue already earned and left at checkout - this flow covers the incentive and the send cost with real margin, so run it and push the recovery rate higher",
-    headline: "run_recovery: 36 of 300 abandoned carts recovered is 3060.00 USD gross, 2739.00 USD net (9.1300 per abandoned cart) - the flow pays",
-    action: "launch the recovery flow at this incentive; re-run monthly and raise recovery_rate_pct until per-cart net drops near the 1 USD line",
-  },
+      "recovered": 36,
+      "gross_usd": 3060,
+      "incentive_cost_usd": 306,
+      "net_usd": 2739,
+      "per_cart_net": 9.13,
+      "verdict": "run_recovery",
+      "money_note": "cart recovery: those abandoned carts are revenue already earned and left at checkout - this flow covers the incentive and the send cost with real margin, so run it and push the recovery rate higher",
+      "headline": "run_recovery: 36 of 300 abandoned carts recovered is 3060.00 USD gross, 2739.00 USD net (9.1300 per abandoned cart) - the flow pays",
+      "action": "launch the recovery flow at this incentive; re-run monthly and raise recovery_rate_pct until per-cart net drops near the 1 USD line"
+    },
   validate(q) {
     const cartsRaw = q?.abandoned_carts_per_month;
     if (cartsRaw === undefined || String(cartsRaw).trim() === "") return { ok: false, error: "ABANDONED_CARTS_PER_MONTH_REQUIRED" };

@@ -45,7 +45,12 @@ export const timestampConvertTool = {
   required: [],
   exampleQuery: { ts: "1765410600" },
   outputSchema: { type: "object", properties: { iso: { type: "string" }, human: { type: "string" }, weekday: { type: "string" }, "ms_detected": { "type": "boolean" } }, required: ["iso", "human"] },
-  outputExample: { iso: "2026-12-11T07:30:00.000Z", human: "Thu, 11 Dec 2026, 09:30:00 GMT+2", weekday: "Thursday" },
+  outputExample: {
+      "iso": "2025-12-10T23:50:00.000Z",
+      "human": "Wed, 10 Dec 2025, 23:50:00 GMT+0",
+      "weekday": "Wednesday",
+      "ms_detected": false
+    },
   validate(q) {
     const tz = String(q?.tz || "UTC");
     try { new Intl.DateTimeFormat("en", { timeZone: tz }); } catch { return { ok: false, error: "invalid_tz", hint: "IANA zone name" }; }

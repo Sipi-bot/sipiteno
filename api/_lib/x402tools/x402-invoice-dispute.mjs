@@ -135,7 +135,22 @@ export const invoiceDisputeTool = {
     evidence_tx: "0x9c2f4b7a1e8d6c3b5a09f7e2d4c6b8a0f3e5d7c9b1a3f5e7d9c2b4a6f8e0d3c5b",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, letter_markdown: { type: "string" }, delta: { type: "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" }, "proof_lines": { "type": "array" } }, required: ["verdict", "letter_markdown"] },
-  outputExample: { verdict: "dispute_partial", delta: 128.5, headline: "dispute_partial: concede the 128.5 delta, keep the rest - the letter closes the gap without a refund argument", letter_markdown: "Re: invoice INV-2041-88 - response to dispute (services_not_received)..." },
+  outputExample: {
+      "verdict": "dispute_invalid",
+      "delta": null,
+      "money_note": "invoice dispute: your records contradict the claim, so conceding here converts a valid sale into a refund you did not owe",
+      "headline": "dispute_invalid: the records answer the claim - send the letter with the log line and keep the invoice",
+      "action": "send the letter as written; attach the usage-log excerpt and the settlement reference",
+      "letter_markdown": "Re: invoice INV-2041-88 - response to dispute (services_not_received)\n\nHello,\n\nWe reviewed invoice INV-2041-88 against your claim that the invoiced services were not received. Our usage records show 118 delivered calls against this invoice in the billing window ending 2026-12-14T12:49:45.088Z. The settlement reference below ties the payment to the delivered volume.\n\n- invoice total: 25 USDC\n- amount paid: 25 USDC\n- delivered calls (logged): 118\n- settlement reference: 0x9c2f4b7a1e8d6c3b5a09f7e2d4c6b8a0f3e5d7c9b1a3f5e7d9c2b4a6f8e0d3c5b\n\nIf any line above does not match what you observed, reply with the exact value you saw and we will reconcile within one business day. Otherwise we consider the invoice confirmed and the dispute closed.\n\n- Sipiteno Delivery Desk",
+      "proof_lines": [
+        "- invoice: INV-2041-88",
+        "- invoice total: 25 USDC",
+        "- amount paid: 25 USDC",
+        "- delivered calls (logged): 118",
+        "- settlement reference: 0x9c2f4b7a1e8d6c3b5a09f7e2d4c6b8a0f3e5d7c9b1a3f5e7d9c2b4a6f8e0d3c5b",
+        "- dispute reason: services_not_received"
+      ]
+    },
   validate(q) {
     if (q?.invoice_id === undefined || String(q.invoice_id).trim() === "") return { ok: false, error: "invoice_id_required" };
     const invoice_total = Number(q.invoice_total);

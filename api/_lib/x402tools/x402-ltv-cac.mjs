@@ -28,7 +28,16 @@ export const ltvCacTool = {
   required: ["price_usd_monthly", "gross_margin_pct", "monthly_churn_pct", "cac_usd"],
   exampleQuery: { price_usd_monthly: "29", gross_margin_pct: "85", monthly_churn_pct: "4", cac_usd: "120" },
   outputSchema: { type: "object", properties: { ltv_usd: { type: "number" }, "customer_lifetime_months": { "type": "number" }, "monthly_margin_usd": { "type": "number" }, "cac_payback_months": { "type": "number" }, "ltv_to_cac_ratio": { "type": "number" }, "max_cac_at_3_to_1_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { ltv_usd: 616.88 },
+  outputExample: {
+      "ltv_usd": 616.25,
+      "customer_lifetime_months": 25,
+      "monthly_margin_usd": 24.65,
+      "cac_payback_months": 4.87,
+      "ltv_to_cac_ratio": 5.14,
+      "max_cac_at_3_to_1_usd": 205.42,
+      "money_note": "LTV $616.25 over 25 months vs CAC $120: ratio 5.14:1, payback 4.87 months, healthy cap $205.42 CAC at 3:1",
+      "action": "the model scales: a customer is worth $616.25 against $120 to win, that is 5.14:1, and payback lands in 4.87 months; spend more on acquisition while this holds, churn is your only real enemy"
+    },
   validate(q) {
     for (const k of ["price_usd_monthly", "gross_margin_pct", "monthly_churn_pct", "cac_usd"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

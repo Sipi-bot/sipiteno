@@ -29,7 +29,12 @@ export const supportReplyTool = {
   required: ["issue"],
   exampleQuery: { issue: "refund", customer: "Dana", order: "1042-A" },
   outputSchema: { type: "object", properties: { subject: { type: "string" }, body: { type: "string" }, "tone": { "type": "string" }, "issue": { "type": "string" } }, required: ["subject", "body"] },
-  outputExample: { subject: "Update on your refund (ref 1042-A)", body: "Hi Dana, ..." },
+  outputExample: {
+      "subject": "Update on your refund request (ref 1042-A)",
+      "body": "Hi Dana,\n\nI am sorry for the trouble with your refund.\n\nThe refund goes back to your original payment method once approved.\n\nBest regards,\nSupport Team",
+      "tone": "apologetic",
+      "issue": "refund"
+    },
   validate(q) {
     const ISSUES = ["refund", "delay", "bug", "billing", "shipping", "account"];
     const TONES = ["apologetic", "friendly", "formal"];

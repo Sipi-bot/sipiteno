@@ -27,7 +27,13 @@ export const passwordStrengthTool = {
   required: [],
   exampleQuery: { password: "Tr0ub4dor%263" },
   outputSchema: { type: "object", properties: { entropy_bits: { type: "number" }, verdict: { type: "string" }, "weaknesses": { "type": "array" }, "length": { "type": "number" }, "pool": { "type": "number" } }, required: ["entropy_bits", "verdict"] },
-  outputExample: { entropy_bits: 52.4, verdict: "strong", weaknesses: [], length: 11 },
+  outputExample: {
+      "entropy_bits": 85.4,
+      "verdict": "excellent",
+      "weaknesses": [],
+      "length": 13,
+      "pool": 95
+    },
   validate(q) {
     const p = String(q?.password ?? "");
     if (!p) return { ok: false, error: "missing_password" };

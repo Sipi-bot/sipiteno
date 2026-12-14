@@ -78,7 +78,31 @@ export const chargebackRiskTool = {
     type: "object",
     properties: { verdict: { type: "string" }, annual_refund_exposure: { type: "number" }, expected_claims: { type: "number" }, "mode": { "type": "string" }, "ok": { "type": "boolean" }, "model_version": { "type": "string" }, "inputs": { "type": "object" }, "annual_calls": { "type": "number" }, "worst_month_exposure": { "type": "number" }, "thresholds": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { verdict: "cb_manageable", annual_refund_exposure: 10.95, expected_claims: 5475 },
+  outputExample: {
+      "mode": "model",
+      "ok": true,
+      "model_version": "cr.v1",
+      "inputs": {
+        "price_usdc": 0.002,
+        "refund_rate_pct": 3,
+        "calls_per_day": 500
+      },
+      "annual_calls": 182500,
+      "expected_claims": 5475,
+      "annual_refund_exposure": 10.95,
+      "worst_month_exposure": 1.825,
+      "thresholds": {
+        "negligible_below": 10,
+        "serious_above": 500,
+        "critical_above": 5000
+      },
+      "verdict": "cb_manageable",
+      "headline": "cb_manageable: 10.95 USDC/year across 5475 expected claims - ring-fence one worst month and monitor",
+      "action": "ring-fence a refund reserve and re-run when volume or refund rate moves",
+      "source_note": "agentic-economy consensus (TechCrunch Disrupt 2026 agentic-economy panel): sellers cannot price agent traffic until refund and chargeback risk is a number, not a fear",
+      "context_note": "trust family: x402-refund-sla (refund path), x402-refund-buffer-fit (refund float), x402-chargeback-risk (exposure sizing)",
+      "money_note": "an exposure you have not priced is a refund you will pay at the worst possible moment"
+    },
   validate(q) {
     const price = Number(q?.price_usdc);
     const rate = Number(q?.refund_rate_pct);

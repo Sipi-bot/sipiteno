@@ -38,7 +38,20 @@ export const promptCacheTool = {
   required: ["calls_per_month", "avg_tokens_in", "avg_tokens_out", "price_in_per_M", "price_out_per_M", "cache_read_pct", "cache_hit_share_pct"],
   exampleQuery: { calls_per_month: "100000", avg_tokens_in: "12000", avg_tokens_out: "800", price_in_per_M: "3", price_out_per_M: "15", cache_read_pct: "10", cache_hit_share_pct: "70", cache_write_markup_pct: "25" },
   outputSchema: { type: "object", properties: { savings_pct: { type: "number" }, "cost_no_cache_monthly_usd": { "type": "number" }, "cost_cached_monthly_usd": { "type": "number" }, "savings_monthly_usd": { "type": "number" }, "savings_annual_usd": { "type": "number" }, "cacheable_tokens_per_call": { "type": "number" }, "cache_read_pct": { "type": "number" }, "cache_hit_share_pct": { "type": "number" }, "min_hit_share_to_halve_input_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { savings_pct: 20.3 },
+  outputExample: {
+      "cost_no_cache_monthly_usd": 4800,
+      "cost_cached_monthly_usd": 2802,
+      "savings_monthly_usd": 1998,
+      "savings_annual_usd": 23976,
+      "savings_pct": 41.6,
+      "cacheable_tokens_per_call": 8400,
+      "cache_read_pct": 10,
+      "cache_hit_share_pct": 70,
+      "min_hit_share_to_halve_input_pct": 65.2,
+      "money_note": "$0.048 per call uncached vs $0.028 cached, 70% hit share at 10% cache-read saves $1998/mo (41.6%)",
+      "headline": "turn caching on: $4800/mo drops to $2802/mo, saving $1998/mo (41.6%) or $23976/yr with 8400 of 12000 input tokens marked cacheable per call",
+      "action": "mark the stable prefix (8400 tokens: system prompt, tool schemas, shared context) as the cacheable block, keep per-call data outside it, and watch the provider cache-hit rate for a week; at your 10% discount you need roughly 65.2% hit share to halve the input bill"
+    },
   validate(q) {
     const out = {};
     for (const k of ["calls_per_month", "avg_tokens_in", "avg_tokens_out", "price_in_per_M", "price_out_per_M", "cache_read_pct", "cache_hit_share_pct"]) {

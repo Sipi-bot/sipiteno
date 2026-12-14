@@ -32,7 +32,17 @@ export const uptimeSlaCalculatorTool = {
   required: ["sla_pct"],
   exampleQuery: { sla_pct: "99.9", monthly_revenue: "5000", actual_downtime_min: "90" },
   outputSchema: { type: "object", properties: { allowed_downtime_min: { type: "number" }, "sla_pct": { "type": "number" }, "actual_downtime_min": { "type": "number" }, "actual_uptime_pct": { "type": "number" }, "breached": { "type": "boolean" }, "credit_owed_pct": { "type": "number" }, "credit_owed_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { allowed_downtime_min: 43.2 },
+  outputExample: {
+      "sla_pct": 99.9,
+      "allowed_downtime_min": 43.2,
+      "actual_downtime_min": 90,
+      "actual_uptime_pct": 99.791667,
+      "breached": true,
+      "credit_owed_pct": 10,
+      "credit_owed_usd": 500,
+      "money_note": "99.9% SLA allows 43.2 minutes down per month; actual 90 min breaches it, 10% credit = $500",
+      "action": "owe the customer 10%: schedule credits proactively, silence turns one outage into a churned account"
+    },
   validate(q) {
     if (q?.sla_pct === undefined) return { ok: false, error: "sla_pct_required" };
     const sla = Number(q.sla_pct);

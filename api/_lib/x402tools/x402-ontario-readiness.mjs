@@ -174,7 +174,35 @@ export const ontarioReadinessTool = {
     type: "object",
     properties: { verdict: { type: "string" }, score: { type: "number" }, fixes: { type: "array" }, "signals": { "type": "object" }, "passed": { "type": "number" }, "total": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { verdict: "ontario_spec_ready", score: 100 },
+  outputExample: {
+      "verdict": "ontario_spec_ready",
+      "score": 100,
+      "signals": {
+        "endpoint_reachable": true,
+        "https": true,
+        "homepage_reachable": true,
+        "robots_present": true,
+        "schema_org_present": true,
+        "x402_manifest_present": true,
+        "x402_manifest_well_formed": true,
+        "openapi_schema": true,
+        "payment_challenge": true,
+        "accepts_entries": true,
+        "bazaar_metadata": true,
+        "facilitator_metadata": true,
+        "manifest_fresh": true,
+        "network_consistent": true,
+        "price_format_valid": true
+      },
+      "passed": 15,
+      "total": 15,
+      "fixes": [],
+      "headline": "ontario_spec_ready: 15/15 Ontario verify signals pass - grade=ready territory (discovery catalog eligibility)",
+      "action": "run the Ontario verify scan to publish your signed report: POST https://ontarioprotocol.com/api/verify/x402-readiness {target_url}; grade=ready reports enter their discovery catalog",
+      "source_note": "ontarioprotocol.com/.well-known/x402-trust.json + /trust/what-ontario-checks + live target surfaces",
+      "context_note": "trust family: x402-seller-safety (is it safe to pay), x402-ontario-visibility (directory tier), x402-endpoint-trust, x402-ontario-readiness (their exact verify spec)",
+      "money_note": "grade=ready sellers enter Ontario's discovery catalog where funded agents pick who to pay"
+    },
   validate(q) {
     const url = String(q?.url || "").trim();
     if (!url) return { ok: false, error: "url_required" };

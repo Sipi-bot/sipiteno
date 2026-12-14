@@ -24,7 +24,25 @@ export const extractDistancesTool = {
   required: [],
   exampleQuery: { text: "ran 5 km, walked 3.2 miles" },
   outputSchema: { type: "object", properties: { distances: { type: "array" }, count: { type: "number" } }, required: ["distances", "count"] },
-  outputExample: { distances: [{ raw: "5 km", value: 5, unit: "km", meters: 5000, first_at: 4 }], count: 1 },
+  outputExample: {
+      "distances": [
+        {
+          "raw": "5 km",
+          "value": 5,
+          "unit": "km",
+          "meters": 5000,
+          "first_at": 4
+        },
+        {
+          "raw": "3.2 miles",
+          "value": 3.2,
+          "unit": "mi",
+          "meters": 5149.9008,
+          "first_at": 17
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

@@ -109,17 +109,17 @@ export const emailBlastRoiTool = {
     required: ["opens", "clicks", "revenue_usd", "profit_usd", "roi_pct", "cpc_effective_usd", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    opens: 1100,
-    clicks: 88,
-    revenue_usd: 1056,
-    profit_usd: 1041,
-    roi_pct: 98.6,
-    cpc_effective_usd: 0.1705,
-    verdict: "tune_list",
-    money_note: "email blast economics: the segment is profitable but under 100% ROI - the send cost eats too much of what the clicks earn, so the funnel works but the lever is thin",
-    headline: "tune_list: 1100 opens turned into 88 clicks and $1041.00 profit (98.6% ROI on $1056.00 revenue) at $0.1705 effective CPC - profitable, not yet compounding",
-    action: "tune before scaling - lift open_rate_pct or click_rate_pct_of_opens, or raise revenue_per_click_usd, so ROI clears 100% before you pour budget in",
-  },
+      "opens": 1100,
+      "clicks": 88,
+      "revenue_usd": 1056,
+      "profit_usd": 1041,
+      "roi_pct": 98.6,
+      "cpc_effective_usd": 0.1705,
+      "verdict": "tune_list",
+      "money_note": "email blast economics: the segment is profitable but under 100% ROI - the send cost eats too much of what the clicks earn, so the funnel works but the lever is thin",
+      "headline": "tune_list: 1100 opens turned into 88 clicks and $1041.00 profit (98.6% ROI on $1056.00 revenue) at $0.1705 effective CPC - profitable, not yet compounding",
+      "action": "tune before scaling - lift open_rate_pct or click_rate_pct_of_opens, or raise revenue_per_click_usd, so ROI clears 100% before you pour budget in"
+    },
   validate(q) {
     if (q?.list_size === undefined || String(q.list_size).trim() === "") return { ok: false, error: "LIST_SIZE_REQUIRED" };
     const list = Number(q.list_size);

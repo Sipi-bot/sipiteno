@@ -26,7 +26,32 @@ export const extractMoneyTool = {
   required: [],
   exampleQuery: { text: "invoice $1,250.50, deposit EUR 100, fee 50 USD" },
   outputSchema: { type: "object", properties: { amounts: { type: "array" }, totals: { type: "object" } }, required: ["amounts", "totals"] },
-  outputExample: { amounts: [{ value: 1250.5, currency: "USD", raw: "$1,250.50", first_at: 8 }], totals: { USD: 1300.5, EUR: 100 } },
+  outputExample: {
+      "amounts": [
+        {
+          "value": 1250.5,
+          "currency": "USD",
+          "raw": "$1,250.50",
+          "first_at": 8
+        },
+        {
+          "value": 100,
+          "currency": "EUR",
+          "raw": "EUR 100",
+          "first_at": 27
+        },
+        {
+          "value": 50,
+          "currency": "USD",
+          "raw": "50 USD",
+          "first_at": 40
+        }
+      ],
+      "totals": {
+        "USD": 1300.5,
+        "EUR": 100
+      }
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

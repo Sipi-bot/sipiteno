@@ -101,13 +101,15 @@ export const xrplDisputePackTool = {
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, completeness_pct: { type: "number" }, missing_core: { type: "array" }, "present_core_count": { "type": "number" }, "window_open": { "type": "boolean" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "completeness_pct"] },
   outputExample: {
-    verdict: "disputable",
-    completeness_pct: 100,
-    present_core_count: 4,
-    missing_core: [],
-    window_open: true,
-    headline: "disputable (100% memo evidence, window open, 1/2 delivered): the memo carries the argument - file the refund demand inside the window",
-  },
+      "verdict": "disputable",
+      "completeness_pct": 100,
+      "present_core_count": 4,
+      "missing_core": [],
+      "window_open": true,
+      "money_note": "XRPL panel point: on XRPL there is no chargeback - the memo IS the dispute; a payment without core memo fields cannot be argued, only apologized for. This payment carries the full core record, the refund window is open and delivery fell short - the memo argues for you.",
+      "headline": "disputable (100% memo evidence, window open, 1/2 delivered): the memo carries the argument - file the refund demand inside the window",
+      "action": "build the dispute from these memo fields (merchant_id, order_id, item_list, price_breakdown) plus the delivered/paid shortfall and send it before the refund window closes"
+    },
   validate(q) {
     if (q?.memo_fields_present === undefined) return { ok: false, error: "MEMO_FIELDS_PRESENT_REQUIRED" };
     if (typeof q.memo_fields_present !== "string" || !q.memo_fields_present.trim()) {

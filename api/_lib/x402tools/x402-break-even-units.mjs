@@ -28,7 +28,15 @@ export const breakEvenUnitsTool = {
   required: ["fixed_costs_usd_monthly", "price_per_unit", "variable_cost_per_unit", "target_profit_usd_monthly"],
   exampleQuery: { fixed_costs_usd_monthly: "4000", price_per_unit: "49", variable_cost_per_unit: "11", target_profit_usd_monthly: "3000" },
   outputSchema: { type: "object", properties: { break_even_units: { type: "integer" }, "contribution_margin_usd": { "type": "number" }, "break_even_revenue_usd": { "type": "number" }, "target_profit_units": { "type": "number" }, "margin_pct_of_price": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { break_even_units: 106 },
+  outputExample: {
+      "contribution_margin_usd": 38,
+      "break_even_units": 106,
+      "break_even_revenue_usd": 5194,
+      "target_profit_units": 185,
+      "margin_pct_of_price": 77.55,
+      "money_note": "margin $38/unit (77.55% of $49): 106 units ($5194/mo) to break even, 185 for the $3000 profit target",
+      "action": "strong margin: each unit keeps $38 of the $49 price (77.55%); 106 units ($5194/mo) just cover $4000 of fixed costs, and unit 4029 onward is nearly pure profit; your $3000 profit goal takes 185 units, so every sale above that is yours"
+    },
   validate(q) {
     for (const k of ["fixed_costs_usd_monthly", "price_per_unit", "variable_cost_per_unit", "target_profit_usd_monthly"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

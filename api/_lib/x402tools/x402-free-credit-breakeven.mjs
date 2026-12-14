@@ -29,7 +29,15 @@ export const freeCreditBreakevenTool = {
   required: ["free_credits_per_user", "price_per_call_usd", "paid_calls_per_user", "conversion_pct"],
   exampleQuery: { free_credits_per_user: "10", price_per_call_usd: "0.01", paid_calls_per_user: "100", conversion_pct: "8" },
   outputSchema: { type: "object", properties: { breakeven_conversion_pct: { type: "number" }, "cost_per_signup_usd": { "type": "number" }, "revenue_per_paying_user_usd": { "type": "number" }, "actual_conversion_pct": { "type": "number" }, "funnel_status": { "type": "string" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { breakeven_conversion_pct: 10 },
+  outputExample: {
+      "cost_per_signup_usd": 0.1,
+      "revenue_per_paying_user_usd": 1,
+      "breakeven_conversion_pct": 10,
+      "actual_conversion_pct": 8,
+      "funnel_status": "burning",
+      "money_note": "each signup costs $0.1 in free credits; a paying user brings $1, so conversion must reach 10% to break even and yours is 8%",
+      "action": "free tier is a money pit at 8%: cut free credits to 8 or lift paid calls per user to 125"
+    },
   validate(q) {
     for (const k of ["free_credits_per_user", "price_per_call_usd", "paid_calls_per_user", "conversion_pct"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

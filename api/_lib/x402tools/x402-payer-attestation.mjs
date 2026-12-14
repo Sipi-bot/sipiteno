@@ -107,7 +107,29 @@ export const payerAttestationTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, pa: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", pa: { version: "pa.v1" } },
+  outputExample: {
+      "mode": "make",
+      "pa": {
+        "version": "pa.v1",
+        "identity_wallet": "0x1111111111111111111111111111111111111111",
+        "principal": "acme-procurement",
+        "spend_envelope": {
+          "max_per_call_usdc": 0.05,
+          "max_daily_usdc": 0.5
+        },
+        "contact": "agents@acme.example",
+        "attestation": "self_declared"
+      },
+      "self_check": {
+        "verdict": "pa_ready",
+        "score": 100
+      },
+      "headline": "pa.v1 block ready: 0x1111111111111111111111111111111111111111 for acme-procurement, cap 0.05/call and 0.5/day",
+      "action": "attach this block to your buyer requests or agent card so sellers see who is paying",
+      "source_note": "agentic-economy consensus: a seller's first question about an agent purchase is 'who is paying' - a bounded, reachable payer answers it before the 402 is even issued",
+      "context_note": "identity family: x402-proof-of-agency (agent->principal), x402-payer-attestation (buyer self-attestation), x402-seller-identity (seller card)",
+      "money_note": "a bounded buyer is a welcomed buyer; an unbounded one is a risk line-item"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

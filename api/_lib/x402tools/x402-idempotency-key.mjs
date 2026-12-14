@@ -26,7 +26,17 @@ export const idempotencyKeyTool = {
   required: ["ops_per_day", "failure_rate"],
   exampleQuery: { ops_per_day: "500", failure_rate: "0.05", call_cost: "0.002" },
   outputSchema: { type: "object", properties: { key_format: { type: "string" }, "ops_per_day": { "type": "number" }, "failure_rate": { "type": "number" }, "key_rule": { "type": "string" }, "double_charges_per_day": { "type": "number" }, "wasted_per_day": { "type": "number" }, "wasted_per_month": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { key_format: "job-<id>-attempt-<n>" },
+  outputExample: {
+      "ops_per_day": 500,
+      "failure_rate": 0.05,
+      "key_format": "job-<id>-attempt-<n>",
+      "key_rule": "one key per logical job, not per attempt: pass the same key on retry and the server returns the first result instead of charging again",
+      "double_charges_per_day": 25,
+      "wasted_per_day": 0.05,
+      "wasted_per_month": 1.5,
+      "money_note": "at 500 ops/day with 5% retries, no idempotency key means about 25 double charges a day, roughly 1.5 a month",
+      "action": "send header \"Idempotency-Key: job-<job-id>\" on every paid call and its retries; on 409 or a stored-result response, do not re-send"
+    },
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

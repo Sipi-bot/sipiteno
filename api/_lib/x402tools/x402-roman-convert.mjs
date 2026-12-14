@@ -25,7 +25,10 @@ export const romanConvertTool = {
   required: [],
   exampleQuery: { roman: "XIV" },
   outputSchema: { type: "object", properties: { roman: { type: "string" }, value: { type: "number" } }, required: ["value"] },
-  outputExample: { value: 14, roman: "XIV" },
+  outputExample: {
+      "value": 14,
+      "roman": "XIV"
+    },
   validate(q) {
     if (q?.roman !== undefined && q?.roman !== "") {
       const r = String(q.roman).trim().toUpperCase().replace(/\s+/g, "");

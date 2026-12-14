@@ -27,7 +27,16 @@ export const numberWordsTool = {
   required: [],
   exampleQuery: { text: "pay twenty-five dollars in three days" },
   outputSchema: { type: "object", properties: { numbers: { type: "array" }, count: { type: "number" } }, required: ["numbers", "count"] },
-  outputExample: { numbers: [{ words: "twenty-five", value: 25, first_at: 4 }], count: 1 },
+  outputExample: {
+      "numbers": [
+        {
+          "words": "twenty-five",
+          "value": 25,
+          "first_at": 4
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

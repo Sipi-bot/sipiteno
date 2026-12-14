@@ -36,10 +36,23 @@ export const latencyProbeTool = {
     required: ["median_ms", "verdict"],
   },
   outputExample: {
-    endpoint: "https://a.com/x", probes: 3, statuses: [402, 402, 402],
-    ttfb_ms: [180, 210, 190], median_ms: 190, payload_bytes: 1200,
-    verdict: "fast: median 190 ms across 3 stable 402 probes, payload 1.2 KB - safe for high-frequency agent loops",
-  },
+      "endpoint": "https://sipiteno.com/api/x402/x402-catalog-stats",
+      "probes": 3,
+      "statuses": [
+        402,
+        402,
+        402
+      ],
+      "ttfb_ms": [
+        294,
+        235,
+        227
+      ],
+      "median_ms": 235,
+      "payload_bytes": 4320,
+      "challenge_price": 0.005,
+      "verdict": "fast: median 235 ms across 3 stable 402 probes, payload 4.3 KB - safe for high-frequency agent loops"
+    },
   validate(q) {
     const raw = String(q?.endpoint || "").trim();
     if (!/^https?:\/\//i.test(raw) || raw.length > 500) return { ok: false, error: "invalid_endpoint", hint: "a URL like https://seller.com/api/x402/tool" };

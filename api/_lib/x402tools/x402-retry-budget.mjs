@@ -26,7 +26,21 @@ export const retryBudgetTool = {
   required: ["success_rate"],
   exampleQuery: { call_cost: "0.002", success_rate: "0.8", budget: "0.05" },
   outputSchema: { type: "object", properties: { recommended_retries: { type: "integer" }, "call_cost": { "type": "number" }, "success_rate": { "type": "number" }, "budget": { "type": "number" }, "attempts_by_budget": { "type": "number" }, "attempts_for_98pct": { "type": "number" }, "odds_at_recommended": { "type": "number" }, "expected_attempts": { "type": "number" }, "expected_spend": { "type": "number" }, "budget_headroom": { "type": "number" }, "cap_verdict": { "type": "string" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { recommended_retries: 4 },
+  outputExample: {
+      "call_cost": 0.002,
+      "success_rate": 0.8,
+      "budget": 0.05,
+      "attempts_by_budget": 25,
+      "recommended_retries": 3,
+      "attempts_for_98pct": 4,
+      "odds_at_recommended": 100,
+      "expected_attempts": 1.25,
+      "expected_spend": 0.0025,
+      "budget_headroom": 0.0475,
+      "cap_verdict": null,
+      "money_note": "at 80% success a job lands after ~1.3 attempts on average, about 0.0025 per landing attempt; the budget fits 25 attempts",
+      "action": "retry up to 3 times, stop and alert when the cap or the budget hits"
+    },
   validate(q) {
     const num = (v, d, lo, hi) => {
       const n = Number(v);

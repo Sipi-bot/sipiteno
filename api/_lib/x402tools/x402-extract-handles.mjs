@@ -27,7 +27,21 @@ export const extractHandlesTool = {
   required: [],
   exampleQuery: { text: "ping @Maryan_K and @support_team" },
   outputSchema: { type: "object", properties: { handles: { type: "array" }, count: { type: "number" } }, required: ["handles", "count"] },
-  outputExample: { handles: [{ handle: "maryan_k", raw: "@Maryan_K", first_at: 5 }], count: 2 },
+  outputExample: {
+      "handles": [
+        {
+          "handle": "maryan_k",
+          "raw": "@Maryan_K",
+          "first_at": 5
+        },
+        {
+          "handle": "support_team",
+          "raw": "@support_team",
+          "first_at": 19
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

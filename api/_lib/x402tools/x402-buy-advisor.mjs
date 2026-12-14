@@ -67,10 +67,54 @@ export const buyAdvisorTool = {
     required: ["matched", "pick", "verdict"],
   },
   outputExample: {
-    q: "weather", matched: 47,
-    pick: { name: "Weather API", endpoint: "https://a.com/x", price: 0.001, seller: { host: "a.com", listings: 8, verified: 8, verdict: "established" } },
-    verdict: "pick: cheapest 0.001 USDC from an established seller (8/8 probes verified); 2 runner-ups listed",
-  },
+      "q": "weather",
+      "matched": 47,
+      "pick": {
+        "name": "x402.tbs-digital.com/weather/now",
+        "endpoint": "https://x402.tbs-digital.com/weather/now",
+        "price": 0.001,
+        "category": "data.weather",
+        "verified": true,
+        "host": "x402.tbs-digital.com",
+        "seller": {
+          "listings": 13,
+          "verified": 13,
+          "avg_price": 0.001154,
+          "verdict": "established"
+        }
+      },
+      "runner_ups": [
+        {
+          "name": "Web-Production-18A32 — Current Weather",
+          "endpoint": "https://web-production-18a32.up.railway.app/current-weather",
+          "price": 0.001,
+          "category": "data.weather",
+          "verified": true,
+          "host": "web-production-18a32.up.railway.app",
+          "seller": {
+            "listings": 3,
+            "verified": 3,
+            "avg_price": 0.001,
+            "verdict": "active"
+          }
+        },
+        {
+          "name": "weather.cyberwarex.com/current",
+          "endpoint": "https://weather.cyberwarex.com/current",
+          "price": 0.001,
+          "category": "data.weather",
+          "verified": true,
+          "host": "weather.cyberwarex.com",
+          "seller": {
+            "listings": 2,
+            "verified": 2,
+            "avg_price": 0.0015,
+            "verdict": "new"
+          }
+        }
+      ],
+      "verdict": "pick: cheapest 0.001 USDC from an established seller (13/13 probes verified); 2 runner-ups listed"
+    },
   validate(q) {
     const query = String(q?.q || "").trim().slice(0, 120);
     if (query.length < 2) return { ok: false, error: "invalid_query", hint: "task keywords like weather" };

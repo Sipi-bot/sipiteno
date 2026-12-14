@@ -72,7 +72,11 @@ export const csvTransposeTool = {
   required: ["csv"],
   exampleQuery: { csv: "name,age\nAda,36\nAlan,41" },
   outputSchema: { type: "object", properties: { rows: { type: "number" }, cols: { type: "number" }, csv: { type: "string" } }, required: ["rows", "cols", "csv"] },
-  outputExample: { rows: 2, cols: 3, csv: "name,Ada,Alan\nage,36,41\n" },
+  outputExample: {
+      "rows": 2,
+      "cols": 2,
+      "csv": "name,Ada,Alan\nage,36,41\n"
+    },
   validate(q) {
     const csv = String(q?.csv ?? "");
     if (!csv.trim()) return { ok: false, error: "missing_csv" };

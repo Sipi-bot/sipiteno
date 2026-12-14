@@ -34,7 +34,19 @@ export const retryCostTool = {
   required: ["calls_per_month", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M", "failure_rate_pct", "retries_per_failure"],
   exampleQuery: { calls_per_month: "200000", tokens_in: "4000", tokens_out: "500", price_in_per_M: "3", price_out_per_M: "15", failure_rate_pct: "8", retries_per_failure: "3" },
   outputSchema: { type: "object", properties: { wasted_monthly_usd: { type: "number" }, "attempt_cost_usd": { "type": "number" }, "clean_monthly_usd": { "type": "number" }, "waste_share_pct": { "type": "number" }, "cost_per_successful_call_usd": { "type": "number" }, "one_retry_wasted_monthly_usd": { "type": "number" }, "savings_one_retry_monthly_usd": { "type": "number" }, "savings_one_retry_annual_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { wasted_monthly_usd: 936 },
+  outputExample: {
+      "attempt_cost_usd": 0.0195,
+      "wasted_monthly_usd": 936,
+      "clean_monthly_usd": 3900,
+      "waste_share_pct": 19.4,
+      "cost_per_successful_call_usd": 0.0263,
+      "one_retry_wasted_monthly_usd": 312,
+      "savings_one_retry_monthly_usd": 624,
+      "savings_one_retry_annual_usd": 7488,
+      "money_note": "8% failures x 3 retries waste $936/mo; capping at 1 retry saves $624/mo (66.7% of waste)",
+      "headline": "fix the retry policy: a 8% failure rate with 3 retries wastes $936/mo (clean spend is $3900), and each successful call really costs $0.0263 instead of $0.0195",
+      "action": "cap retries at 1 for idempotent calls and save $624/mo (66.7% of the waste): add a timeout budget per retry, and pass the failure context back to the model so it can fix the request instead of resending it"
+    },
   validate(q) {
     const out = {};
     for (const k of ["calls_per_month", "tokens_in", "tokens_out", "price_in_per_M", "price_out_per_M", "failure_rate_pct", "retries_per_failure"]) {

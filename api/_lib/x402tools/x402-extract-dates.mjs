@@ -23,7 +23,23 @@ export const extractDatesTool = {
   required: ["text"],
   exampleQuery: { text: "Due 03/15/2024 or 2024-03-15" },
   outputSchema: { type: "object", properties: { dates: { type: "object" } }, required: ["dates"] },
-  outputExample: { dates: { _note: "array of matches", first: { raw: "2024-03-15", iso: "2024-03-15" } } },
+  outputExample: {
+      "dates": {
+        "_note": "array of 1",
+        "first": {
+          "raw": "2024-03-15",
+          "iso": "2024-03-15",
+          "ambiguous": false
+        },
+        "all": [
+          {
+            "raw": "2024-03-15",
+            "iso": "2024-03-15",
+            "ambiguous": false
+          }
+        ]
+      }
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

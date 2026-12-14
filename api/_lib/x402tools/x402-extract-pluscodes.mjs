@@ -27,7 +27,19 @@ export const extractPluscodesTool = {
   required: [],
   exampleQuery: { text: "plus code 8FVC9G8F+6W" },
   outputSchema: { type: "object", properties: { pluscodes: { type: "array" }, count: { type: "number" } }, required: ["pluscodes", "count"] },
-  outputExample: { pluscodes: [{ raw: "8FVC9G8F+6W", code: "8FVC9G8F+6W", latitude: 47.365563, longitude: 8.524813, cell_degrees: 0.000125, first_at: 15 }], count: 1 },
+  outputExample: {
+      "pluscodes": [
+        {
+          "raw": "8FVC9G8F+6W",
+          "code": "8FVC9G8F+6W",
+          "latitude": 47.365562,
+          "longitude": 8.524813,
+          "cell_degrees": 0.000125,
+          "first_at": 10
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

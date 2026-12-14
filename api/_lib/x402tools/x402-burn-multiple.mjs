@@ -26,7 +26,12 @@ export const burnMultipleTool = {
   required: ["net_cash_burn_usd", "net_new_arr_usd", "period_months"],
   exampleQuery: { net_cash_burn_usd: "60000", net_new_arr_usd: "40000", period_months: "3" },
   outputSchema: { type: "object", properties: { burn_multiple: { type: "number" }, "band": { "type": "string" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { burn_multiple: 1.5 },
+  outputExample: {
+      "burn_multiple": 1.5,
+      "band": "good",
+      "money_note": "burn multiple $1.5: $60000 burned in 3 months for $40000 net new ARR ($240000/year burn pace)",
+      "action": "good: $1.5 of cash per $1 of new ARR is normal for a healthy SaaS; growth is paying for itself within roughly 5 months of the same period length, so keep the pace and re-measure every quarter: above 2 the story changes"
+    },
   validate(q) {
     for (const k of ["net_cash_burn_usd", "net_new_arr_usd", "period_months"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

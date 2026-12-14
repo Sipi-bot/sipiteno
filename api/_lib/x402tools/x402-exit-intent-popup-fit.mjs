@@ -122,18 +122,18 @@ export const exitIntentPopupFitTool = {
     required: ["bouncers", "emails_captured", "email_value_usd", "tool_cost_usd", "annoyance_cost_usd", "total_cost_usd", "net_usd", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    bouncers: 22000,
-    emails_captured: 660,
-    email_value_usd: 7920,
-    tool_cost_usd: 99,
-    annoyance_cost_usd: 3240,
-    total_cost_usd: 3339,
-    net_usd: 4581,
-    verdict: "add_popup",
-    money_note: "exit-intent popup fit: emails captured from bouncers are worth at least twice the tool bill plus the annoyance tax - the popup pays for itself with room to spare, so add it",
-    headline: "add_popup: 22,000 bouncers yield 660 emails worth 7920.00 USD/month - tool 99.00 + annoyance tax 3240.00 leaves net 4581.00 USD (value covers 2.37x total cost)",
-    action: "ship the exit-intent popup on this traffic mix; re-run after 30 days with the measured capture rate, since declared popup rates usually drift once real UX friction shows up",
-  },
+      "bouncers": 22000,
+      "emails_captured": 660,
+      "email_value_usd": 7920,
+      "tool_cost_usd": 99,
+      "annoyance_cost_usd": 3240,
+      "total_cost_usd": 3339,
+      "net_usd": 4581,
+      "verdict": "add_popup",
+      "money_note": "exit-intent popup fit: emails captured from bouncers are worth at least twice the tool bill plus the annoyance tax - the popup pays for itself with room to spare, so add it",
+      "headline": "add_popup: 22,000 bouncers yield 660 emails worth 7920.00 USD/month - tool 99.00 + annoyance tax 3240.00 leaves net 4581.00 USD (value covers 2.37x total cost)",
+      "action": "ship the exit-intent popup on this traffic mix; re-run after 30 days with the measured capture rate, since declared popup rates usually drift once real UX friction shows up"
+    },
   validate(q) {
     if (q?.monthly_visitors === undefined || String(q.monthly_visitors).trim() === "") return { ok: false, error: "MONTHLY_VISITORS_REQUIRED" };
     const visitors = Number(q.monthly_visitors);

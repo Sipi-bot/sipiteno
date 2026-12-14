@@ -144,7 +144,43 @@ export const bazaarMetadataTool = {
     type: "object",
     properties: { verdict: { type: "string" }, score: { type: "number" }, fixes: { type: "array" }, "signals": { "type": "object" }, "passed": { "type": "number" }, "total": { "type": "number" }, "bazaar_info": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { verdict: "bazaar_ready", score: 100 },
+  outputExample: {
+      "verdict": "bazaar_ready",
+      "score": 100,
+      "signals": {
+        "challenge_present": true,
+        "bazaar_extension_declared": true,
+        "input_declared": true,
+        "output_declared": true,
+        "schema_valid_when_present": true,
+        "resource_named": true,
+        "accepts_pair_with_bazaar": true
+      },
+      "passed": 7,
+      "total": 7,
+      "fixes": [],
+      "bazaar_info": {
+        "input": {
+          "type": "http",
+          "method": "GET",
+          "queryParams": {
+            "url": "https://sipiteno.com"
+          }
+        },
+        "output": {
+          "type": "json",
+          "example": {
+            "verdict": "safe",
+            "flag_count": 0
+          }
+        }
+      },
+      "headline": "bazaar_ready: 7/7 Bazaar metadata signals pass - agent UIs can render a complete purchase card",
+      "action": "keep it fresh: any route or price change must also update the Bazaar extension",
+      "source_note": "x402.org v2 discovery extension spec + live 402 challenge",
+      "context_note": "discovery family: x402-ontario-readiness (full Ontario verify spec), x402-bazaar-metadata (Bazaar card), x402-seller-safety (pay-safety)",
+      "money_note": "Bazaar metadata is what turns a bare 402 into a rendered buy card agents actually click"
+    },
   validate(q) {
     const url = String(q?.url || "").trim();
     if (!url) return { ok: false, error: "url_required" };

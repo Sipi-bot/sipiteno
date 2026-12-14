@@ -104,16 +104,16 @@ export const docsDecayTool = {
     required: ["stale_pages", "exposed_queries", "wrong_answers", "monthly_waste", "refresh_priority_pages", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    stale_pages: 120,
-    exposed_queries: 1500,
-    wrong_answers: 225,
-    monthly_waste: 5625,
-    refresh_priority_pages: 24,
-    verdict: "refresh_now",
-    money_note: "docs decay cost: stale pages are quietly paying an agent-error tax every month - the human fix bill outruns any refresh budget, so rewriting the stale 20% now is cheaper than one more quarter of wrong answers",
-    headline: "refresh_now: 120 of 400 pages are stale, feeding ~225 wrong agent answers a month at 5625.00 USD of fix work - refresh pays for itself immediately",
-    action: "start with the 24 highest-traffic stale pages - that slice faces most agent queries and clears the bulk of the 5625.00 USD monthly leak",
-  },
+      "stale_pages": 120,
+      "exposed_queries": 1500,
+      "wrong_answers": 225,
+      "monthly_waste": 5625,
+      "refresh_priority_pages": 24,
+      "verdict": "refresh_now",
+      "money_note": "docs decay cost: stale pages are quietly paying an agent-error tax every month - the human fix bill outruns any refresh budget, so rewriting the stale 20% now is cheaper than one more quarter of wrong answers",
+      "headline": "refresh_now: 120 of 400 pages are stale, feeding ~225 wrong agent answers a month at 5625.00 USD of fix work - refresh pays for itself immediately",
+      "action": "start with the 24 highest-traffic stale pages - that slice faces most agent queries and clears the bulk of the 5625.00 USD monthly leak"
+    },
   validate(q) {
     if (q?.pages === undefined || String(q.pages).trim() === "") return { ok: false, error: "PAGES_REQUIRED" };
     const pages = Number(q.pages);

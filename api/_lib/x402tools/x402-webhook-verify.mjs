@@ -77,7 +77,12 @@ export const webhookVerifyTool = {
   required: ["provider", "secret", "payload", "sig"],
   exampleQuery: { provider: "stripe", secret: "whsec_k", payload: "hello", sig: "t=1,v1=x" },
   outputSchema: { type: "object", properties: { valid: { type: "boolean" }, "provider": { "type": "string" }, "reason": { "type": "string" }, "age_seconds": { "type": "number" } }, required: ["valid"] },
-  outputExample: { provider: "stripe", valid: true },
+  outputExample: {
+      "provider": "stripe",
+      "valid": false,
+      "reason": "timestamp_out_of_tolerance",
+      "age_seconds": 1797250856
+    },
   validate(q) {
     const provider = String(q?.provider ?? "").trim().toLowerCase();
     if (!["stripe", "github", "shopify", "slack"].includes(provider)) return { ok: false, error: "bad_provider" };

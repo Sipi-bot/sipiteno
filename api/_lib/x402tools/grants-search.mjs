@@ -101,11 +101,44 @@ export const grantsSearchTool = {
     required: ["awards"],
   },
   outputExample: {
-    keyword: "youth literacy",
-    total_found: 12,
-    source: "USAspending.gov (past awards)",
-    awards: [{ award_id: "ZZ31154126", recipient: "UNIVERSITY OF WEST FLORIDA", amount_display: "$25,000", description: "250 GRANT - CELEBRATE-AMERICA [truncated]", agency: "DEPT OF DEFENSE", start_date: "2026-01-15", end_date: "2026-12-31" }],
-  },
+      "keyword": "youth literacy",
+      "total_found": 3,
+      "awards": [
+        {
+          "award_id": "NAB-256538-OLS-24",
+          "recipient": "CONFEDERATED TRIBES AND BANDS OF THE YAKAMA NATION",
+          "amount_usd": 10000,
+          "amount_display": "$10,000",
+          "description": "THE CONFEDERATED TRIBES AND BANDS OF THE YAKAMA NATION WILL USE GRANT FUNDS TO EXPAND ITS COLLECTION OF BOOKS, EBOOK SUBSCRIPTIONS, AND SUPPLIES TO MAINTAIN CORE LIBRARY SERVICES TO ITS COMMUNITY. THE LIBRARY WILL HOLD A SUMMER READING PROG",
+          "agency": "Institute of Museum and Library Services",
+          "start_date": "2024-08-15",
+          "end_date": "2026-03-31"
+        },
+        {
+          "award_id": "NAB-254816-OLS-23",
+          "recipient": "CONFEDERATED TRIBES AND BANDS OF THE YAKAMA NATION",
+          "amount_usd": 4568.86,
+          "amount_display": "$4,569",
+          "description": "THE CONFEDERATED TRIBES AND BANDS OF THE YAKAMA NATION WILL USE GRANT FUNDS TO EXPAND ITS COLLECTION OF BOOKS, EBOOK SUBSCRIPTIONS, AND SUPPLIES TO HELP MANAGE ITS GROWING COLLECTION AND MAINTAIN CORE LIBRARY SERVICES TO ITS COMMUNITY. THE ",
+          "agency": "Institute of Museum and Library Services",
+          "start_date": "2023-08-01",
+          "end_date": "2024-08-30"
+        },
+        {
+          "award_id": "NAB-253806-OLS-23",
+          "recipient": "NOME ESKIMO COMMUNITY",
+          "amount_usd": 10000,
+          "amount_display": "$10,000",
+          "description": "THE NOME ESKIMO COMMUNITY LIBRARY WILL PURCHASE BOOKS FOR THE COLLECTION, INCLUDING ALASKA NATIVE AND AMERICAN INDIAN RESOURCES, AND CHILDREN’S AND YOUNG ADULT BOOKS. IT WILL ALSO SUPPORT SUMMER READING PROGRAMS TO HELP PREVENT THE SUMMER S",
+          "agency": "Institute of Museum and Library Services",
+          "start_date": "2023-08-01",
+          "end_date": "2026-02-28"
+        }
+      ],
+      "source": "USAspending.gov (past awards)",
+      "note": "Past awards, not open calls (open calls included when a Grants.gov key is configured). Amounts are award totals.",
+      "checked_at": "2026-12-14T12:48:47.454Z"
+    },
   validate(q) {
     const keyword = String(q.q ?? "").trim();
     if (keyword.length < 2 || keyword.length > 120) return { ok: false, error: "invalid_q", hint: "2..120 chars keyword" };

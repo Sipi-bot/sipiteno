@@ -28,7 +28,17 @@ export const cronNextRunTool = {
   required: ["cron"],
   exampleQuery: { cron: "*/15 9-17 * * 1-5" },
   outputSchema: { type: "object", properties: { cron: { type: "string" }, next: { type: "array" }, count: { type: "number" } }, required: ["cron", "next", "count"] },
-  outputExample: { cron: "0 12 * * 1", next: ["2026-12-14T12:00:00Z"], count: 1 },
+  outputExample: {
+      "cron": "*/15 9-17 * * 1-5",
+      "next": [
+        "2026-12-14T12:30:00Z",
+        "2026-12-14T12:45:00Z",
+        "2026-12-14T13:00:00Z",
+        "2026-12-14T13:15:00Z",
+        "2026-12-14T13:30:00Z"
+      ],
+      "count": 5
+    },
   validate(q) {
     const cron = String(q?.cron ?? "").trim();
     if (!cron) return { ok: false, error: "missing_cron" };

@@ -120,16 +120,16 @@ export const emailSequenceDecayTool = {
     required: ["decay_pct_per_90d", "decay_pct_per_month", "months_to_floor", "lost_monthly_usd", "redesign_payback_months", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    decay_pct_per_90d: 12,
-    decay_pct_per_month: 4,
-    months_to_floor: 4.25,
-    lost_monthly_usd: 456.96,
-    redesign_payback_months: 3.28,
-    verdict: "rotate_now",
-    money_note: "email sequence decay: the bleed outpaces the redesign cost in under four months - every week kept on the old sequence costs more than the fix itself, so rotate the copy now",
-    headline: "rotate_now: open rate fell 12.00 pct in 90 days (4.0000 pct/month) - the sequence loses 456.96 USD per month and a redesign pays back in 3.28 months",
-    action: "rotate the sequence this month and re-run 90 days after launch with the fresh open rate; if decay still tops 2 pct per quarter, shorten the rotation cycle",
-  },
+      "decay_pct_per_90d": 12,
+      "decay_pct_per_month": 4,
+      "months_to_floor": 4.25,
+      "lost_monthly_usd": 456.96,
+      "redesign_payback_months": 3.28,
+      "verdict": "rotate_now",
+      "money_note": "email sequence decay: the bleed outpaces the redesign cost in under four months - every week kept on the old sequence costs more than the fix itself, so rotate the copy now",
+      "headline": "rotate_now: open rate fell 12.00 pct in 90 days (4.0000 pct/month) - the sequence loses 456.96 USD per month and a redesign pays back in 3.28 months",
+      "action": "rotate the sequence this month and re-run 90 days after launch with the fresh open rate; if decay still tops 2 pct per quarter, shorten the rotation cycle"
+    },
   validate(q) {
     if (q?.list_size === undefined || String(q.list_size).trim() === "") return { ok: false, error: "LIST_SIZE_REQUIRED" };
     const list = Number(q.list_size);

@@ -32,7 +32,35 @@ export const valueLadderTool = {
   required: ["leads", "tripwire_conv_pct", "tripwire_price_usd", "core_conv_pct", "core_price_usd", "continuity_conv_pct", "continuity_price_usd"],
   exampleQuery: { leads: "1000", tripwire_conv_pct: "20", tripwire_price_usd: "7", core_conv_pct: "10", core_price_usd: "97", continuity_conv_pct: "25", continuity_price_usd: "29" },
   outputSchema: { type: "object", properties: { revenue_per_lead_usd: { type: "number" }, "rungs": { "type": "array" }, "total_revenue_usd": { "type": "number" }, "leakiest_rung": { "type": "string" }, "leakiest_conv_pct": { "type": "number" }, "one_point_lift_usd": { "type": "number" }, "money_note": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { revenue_per_lead_usd: 3.8 },
+  outputExample: {
+      "rungs": [
+        {
+          "rung": "tripwire",
+          "buyers": 200,
+          "revenue": 1400,
+          "conv_pct": 20
+        },
+        {
+          "rung": "core",
+          "buyers": 20,
+          "revenue": 1940,
+          "conv_pct": 10
+        },
+        {
+          "rung": "continuity",
+          "buyers": 5,
+          "revenue": 145,
+          "conv_pct": 25
+        }
+      ],
+      "total_revenue_usd": 3485,
+      "revenue_per_lead_usd": 3.49,
+      "leakiest_rung": "core",
+      "leakiest_conv_pct": 10,
+      "one_point_lift_usd": 194,
+      "money_note": "1000 leads -> 200 tripwire, 20 core, 5 continuity = $3485 ($3.49 per lead); weakest rung is core at 10%",
+      "action": "fix core first: at 10% it leaks the most, a one-point lift there is worth $194 on the same traffic"
+    },
   validate(q) {
     for (const k of ["leads", "tripwire_conv_pct", "tripwire_price_usd", "core_conv_pct", "core_price_usd", "continuity_conv_pct", "continuity_price_usd"]) {
       if (q?.[k] === undefined) return { ok: false, error: `${k}_required` };

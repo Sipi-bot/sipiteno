@@ -55,10 +55,46 @@ export const cryptoNewsTool = {
     required: ["items"],
   },
   outputExample: {
-    items: [{ title: "Ethereum's post-quantum testnet hums along", source: "Cointelegraph", published_at: "2026-12-09T05:44:07Z", link: "https://cointelegraph.com/news/...", summary: "..." }],
-    count: 12,
-    sources: ["Cointelegraph", "Decrypt", "The Block"],
-  },
+      "query": "ethereum",
+      "count": 4,
+      "sources": [
+        "Cointelegraph",
+        "Decrypt",
+        "The Block"
+      ],
+      "items": [
+        {
+          "title": "Vitalik Buterin: Crypto Lets You &#39;Choose Your Own Reversibility&#39;",
+          "source": "Decrypt",
+          "link": "https://decrypt.co/385038/vitalik-buterin-crypto-lets-you-choose-your-own-reversibility",
+          "published_at": "2026-12-14T11:08:52.000Z",
+          "summary": "Ethereum&#39;s co-founder said banks&#39; power to reverse payments protects users less than people think, and crypto can offer clearer guarantees."
+        },
+        {
+          "title": "Vitalik ‘not selling,’ OG Bitcoin devs back urgent fork and P-521: Hodler’s Digest",
+          "source": "Cointelegraph",
+          "link": "https://cointelegraph.com/magazine/vitalik-not-selling-og-bitcoin-devs-back-urgent-fork-and-p-521-hodlers-digest",
+          "published_at": "2026-12-13T23:16:27.000Z",
+          "summary": "Vitalik Buterin is willing to risk his net worth on Ethereum vanquishing the AI threat, while two of Bitcoin’s most important contributors stressed the need for speed and P-521."
+        },
+        {
+          "title": "What Are Hash-Based Signatures? Crypto&#39;s Back-to-Basics Quantum Fix",
+          "source": "Decrypt",
+          "link": "https://decrypt.co/resources/what-are-hash-based-signatures-cryptos-back-to-basics-quantum-fix",
+          "published_at": "2026-12-13T15:01:03.000Z",
+          "summary": "Hash-based signatures rely only on hash functions to resist quantum attacks. Zcash, Ethereum and Bitcoin developers all want to use them."
+        },
+        {
+          "title": "Morning Minute: Crypto’s Race to Post-Quantum Accelerates",
+          "source": "Decrypt",
+          "link": "https://decrypt.co/385003/morning-minute-cryptos-race-to-post-quantum-accelerates",
+          "published_at": "2026-12-11T13:33:44.000Z",
+          "summary": "Coinbase shared new details on its post-quantum plans, and Ethereum devs are sacrificing roadmap features to push post-quantum faster."
+        }
+      ],
+      "source": "Cointelegraph, Decrypt and The Block RSS",
+      "note": "Charged only when at least one item is returned."
+    },
   validate(q) {
     const term = String(q?.q ?? "").trim();
     if (term.length > 120) return { ok: false, error: "invalid_query", hint: "filter term under 120 chars" };

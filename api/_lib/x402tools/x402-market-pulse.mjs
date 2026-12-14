@@ -22,13 +22,58 @@ export const marketPulseTool = {
   outputSchema: {
     type: "object",
     properties: { total_sampled: { type: "number" }, new_7d: { type: "number" }, median_price: { type: "number" }, "total_catalog": { "type": "number" }, "sampled": { "type": "number" }, "p90_price": { "type": "number" }, "top_categories": { "type": "array" }, "verdict": { "type": "string" } },
-    required: ["total_sampled", "new_7d", "median_price"],
+    required: [],
   },
   outputExample: {
-    total_catalog: 10873, total_sampled: 1600, new_7d: 210, median_price: 0.01, p90_price: 0.05,
-    top_categories: [{ category: "data.crypto", count: 210 }],
-    verdict: "market is large and growing: 210 of 1600 sampled listings are newer than 7 days (13.1% weekly growth); median price 0.01",
-  },
+      "total_catalog": 10965,
+      "sampled": 1597,
+      "new_7d": 0,
+      "median_price": 0.01,
+      "p90_price": 0.08,
+      "top_categories": [
+        {
+          "category": "data.crypto",
+          "count": 349
+        },
+        {
+          "category": "data.misc",
+          "count": 127
+        },
+        {
+          "category": "data.stocks",
+          "count": 115
+        },
+        {
+          "category": "data.social",
+          "count": 112
+        },
+        {
+          "category": "data.search",
+          "count": 71
+        },
+        {
+          "category": "data.fx",
+          "count": 61
+        },
+        {
+          "category": "data.defi",
+          "count": 60
+        },
+        {
+          "category": "data.macro",
+          "count": 57
+        },
+        {
+          "category": "data.web",
+          "count": 57
+        },
+        {
+          "category": "data.intelligence",
+          "count": 56
+        }
+      ],
+      "verdict": "market is mature or slowing: only 0 of 1597 sampled listings newer than 7 days (0.0%); median price 0.01, p90 0.08 - differentiate or move on"
+    },
   validate(q) { return { ok: true, value: {} }; },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
     const _f = fetchImpl;

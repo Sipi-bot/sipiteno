@@ -31,7 +31,20 @@ export const embedBillTool = {
   required: ["docs_tokens", "reembed_pct", "queries_per_day", "query_tokens", "usd_per_mtok", "days_per_month"],
   exampleQuery: { docs_tokens: "50000000", reembed_pct: "10", queries_per_day: "5000", query_tokens: "40", usd_per_mtok: "0.02", days_per_month: "30" },
   outputSchema: { type: "object", properties: { total_month_usd: { type: "number" }, "docs_tokens": { "type": "number" }, "reembed_pct": { "type": "number" }, "corpus_tokens_month": { "type": "number" }, "corpus_month_usd": { "type": "number" }, "query_tokens_month": { "type": "number" }, "query_month_usd": { "type": "number" }, "corpus_share_pct": { "type": "number" }, "query_share_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { total_month_usd: 0.22 },
+  outputExample: {
+      "docs_tokens": 50000000,
+      "reembed_pct": 10,
+      "corpus_tokens_month": 5000000,
+      "corpus_month_usd": 0.1,
+      "query_tokens_month": 6000000,
+      "query_month_usd": 0.12,
+      "total_month_usd": 0.22,
+      "corpus_share_pct": 45.4545,
+      "query_share_pct": 54.5455,
+      "money_note": "50M doc tokens x 10% re-embed = 5M tok = $0.1/mo corpus; 5,000 q/day x 40 tok x 30d = 6M tok = $0.12/mo queries; total $0.22/mo",
+      "headline": "balanced: corpus refresh $0.1/mo (45.4545%) and query embeds $0.12/mo (54.5455%) share the $0.22/mo bill",
+      "action": "no single lever to pull at $0.22/mo; revisit when the corpus change rate or search volume doubles, and batch re-embeds off-peak to ride cheaper capacity"
+    },
   validate(q) {
     const out = {};
     for (const k of ["docs_tokens", "reembed_pct", "queries_per_day", "query_tokens", "usd_per_mtok", "days_per_month"]) {

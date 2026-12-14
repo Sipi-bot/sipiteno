@@ -38,7 +38,40 @@ export const dnsLookupTool = {
   required: ["host"],
   exampleQuery: { host: "gmail.com", types: "A,MX" },
   outputSchema: { type: "object", properties: { host: { type: "string" }, "nxdomain": { "type": "boolean" }, "records": { "type": "object" } }, required: ["host"] },
-  outputExample: { host: "gmail.com", records: {} },
+  outputExample: {
+      "host": "gmail.com",
+      "nxdomain": false,
+      "records": {
+        "A": [
+          {
+            "address": "172.217.20.69",
+            "ttl": 167
+          }
+        ],
+        "MX": [
+          {
+            "priority": 5,
+            "exchange": "gmail-smtp-in.l.google.com"
+          },
+          {
+            "priority": 10,
+            "exchange": "alt1.gmail-smtp-in.l.google.com"
+          },
+          {
+            "priority": 20,
+            "exchange": "alt2.gmail-smtp-in.l.google.com"
+          },
+          {
+            "priority": 30,
+            "exchange": "alt3.gmail-smtp-in.l.google.com"
+          },
+          {
+            "priority": 40,
+            "exchange": "alt4.gmail-smtp-in.l.google.com"
+          }
+        ]
+      }
+    },
   validate(q) {
     const host = String(q?.host || "").trim().toLowerCase();
     if (!/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(host)) return { ok: false, error: "bad_host" };

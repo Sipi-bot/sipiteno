@@ -105,16 +105,16 @@ export const canvaDesignCostTool = {
     required: ["designer_total", "template_hours", "template_total", "saving", "per_asset", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    designer_total: 1800,
-    template_hours: 10,
-    template_total: 363,
-    saving: 1437,
-    per_asset: 9.075,
-    verdict: "use_templates",
-    money_note: "canva design cost: templates land each asset under half the designer quote - the subscription and operator minutes are rounding errors next to per-asset design fees, so lock the template lane this month",
-    headline: "use_templates: 40 assets cost 363.00 USD via templates vs 1800.00 USD via a designer - saving 1437.00 USD (9.0750 USD per asset)",
-    action: "standardize on Canva templates this month; re-run if asset complexity rises so template minutes per asset approach the designer quote",
-  },
+      "designer_total": 1800,
+      "template_hours": 10,
+      "template_total": 363,
+      "saving": 1437,
+      "per_asset": 9.075,
+      "verdict": "use_templates",
+      "money_note": "canva design cost: templates land each asset under half the designer quote - the subscription and operator minutes are rounding errors next to per-asset design fees, so lock the template lane this month",
+      "headline": "use_templates: 40 assets cost 363.00 USD via templates vs 1800.00 USD via a designer - saving 1437.00 USD (9.0750 USD per asset)",
+      "action": "standardize on Canva templates this month; re-run if asset complexity rises so template minutes per asset approach the designer quote"
+    },
   validate(q) {
     if (q?.assets_per_month === undefined || String(q.assets_per_month).trim() === "") return { ok: false, error: "ASSETS_PER_MONTH_REQUIRED" };
     const assets = Number(q.assets_per_month);

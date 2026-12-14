@@ -66,11 +66,54 @@ export const weatherTool = {
     required: ["location", "current"],
   },
   outputExample: {
-    location: { name: "Larnaca", country: "Cyprus", country_code: "CY", latitude: 34.92, longitude: 33.62, timezone: "Asia/Nicosia" },
-    current: { time: "2026-12-08T15:30", temperature_c: 19.4, apparent_c: 18.9, humidity_pct: 62, precipitation_mm: 0, wind_kmh: 14.3, condition: "clear sky", weather_code: 0 },
-    daily: [{ date: "2026-12-08", temp_max_c: 20.1, temp_min_c: 13.7, precipitation_mm: 0, condition: "partly cloudy", weather_code: 2 }],
-    source: "Open-Meteo", note: "Open-Meteo data under CC-BY 4.0; forecast accuracy decreases after ~3 days.",
-  },
+      "location": {
+        "name": "Larnaca",
+        "country": "Cyprus",
+        "country_code": "CY",
+        "admin1": "Larnaka",
+        "latitude": 34.9221,
+        "longitude": 33.62794,
+        "timezone": "Asia/Nicosia"
+      },
+      "current": {
+        "time": "2026-12-14T14:15",
+        "temperature_c": 15.9,
+        "apparent_c": 13.8,
+        "humidity_pct": 72,
+        "precipitation_mm": 0,
+        "wind_kmh": 15.6,
+        "weather_code": 3,
+        "condition": "overcast"
+      },
+      "daily": [
+        {
+          "date": "2026-12-14",
+          "temp_max_c": 16.3,
+          "temp_min_c": 11.4,
+          "precipitation_mm": 6.5,
+          "weather_code": 80,
+          "condition": "slight rain showers"
+        },
+        {
+          "date": "2026-12-15",
+          "temp_max_c": 16.9,
+          "temp_min_c": 10.8,
+          "precipitation_mm": 0,
+          "weather_code": 3,
+          "condition": "overcast"
+        },
+        {
+          "date": "2026-12-16",
+          "temp_max_c": 14.6,
+          "temp_min_c": 10.9,
+          "precipitation_mm": 4.1,
+          "weather_code": 80,
+          "condition": "slight rain showers"
+        }
+      ],
+      "source": "Open-Meteo",
+      "note": "Open-Meteo data under CC-BY 4.0; forecast accuracy decreases after ~3 days."
+    },
   validate(q) {
     const days = q.days ? Number(q.days) : 3;
     if (!Number.isInteger(days) || days < 1 || days > 7) return { ok: false, error: "invalid_days", hint: "1-7" };

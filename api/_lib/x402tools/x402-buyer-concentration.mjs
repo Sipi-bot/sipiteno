@@ -111,21 +111,23 @@ export const buyerConcentrationTool = {
     required: ["total", "shares", "top1_share_pct", "top3_share_pct", "hhi", "verdict", "market_context", "money_note", "headline", "action"],
   },
   outputExample: {
-    total: 9850,
-    shares: [50.76, 30.46, 12.18, 4.06, 2.54],
-    top1_share_pct: 50.76,
-    top3_share_pct: 93.4,
-    hhi: 3675.68,
-    verdict: "whale_dependent",
-    market_context:
-      "top 0.02% of x402 buyers = ~48% of adjusted volume per Visa/Artemis (April 2026), so whale dependence is the norm to manage, not a shame",
-    money_note:
-      "buyer concentration: one wallet is half the book or the HHI says near-monopoly - in x402 that is common since the top 0.02% of buyers move ~48% of adjusted volume, but it is still single-point-of-failure revenue",
-    headline:
-      "whale_dependent: top buyer is 50.76% of 9850 USD volume (HHI 3675.68) - the book rides on one wallet",
-    action:
-      "do not churn the whale - cap new whale share, pull mid-tier buyers up, and hold enough runway that one paused wallet cannot stop the service",
-  },
+      "total": 9850,
+      "shares": [
+        50.76,
+        30.46,
+        12.18,
+        4.06,
+        2.54
+      ],
+      "top1_share_pct": 50.76,
+      "top3_share_pct": 93.4,
+      "hhi": 3675.68,
+      "verdict": "whale_dependent",
+      "market_context": "top 0.02% of x402 buyers = ~48% of adjusted volume per Visa/Artemis (April 2026), so whale dependence is the norm to manage, not a shame",
+      "money_note": "buyer concentration: one wallet is half the book or the HHI says near-monopoly - in x402 that is common since the top 0.02% of buyers move ~48% of adjusted volume, but it is still single-point-of-failure revenue",
+      "headline": "whale_dependent: top buyer is 50.76% of 9850 USD volume (HHI 3675.68) - the book rides on one wallet",
+      "action": "do not churn the whale - cap new whale share, pull mid-tier buyers up, and hold enough runway that one paused wallet cannot stop the service"
+    },
   validate(q) {
     if (q?.buyer_revenues_csv === undefined || String(q.buyer_revenues_csv).trim() === "") {
       return { ok: false, error: "BUYER_REVENUES_CSV_REQUIRED" };

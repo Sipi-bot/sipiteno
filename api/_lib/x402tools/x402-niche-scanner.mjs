@@ -43,7 +43,15 @@ export const nicheScannerTool = {
     properties: { scanned: { type: "number" }, gaps: { type: "number" }, verdict: { type: "string" }, "gap_keywords": { "type": "array" }, "thin_keywords": { "type": "array" } },
     required: ["scanned", "gaps", "verdict"],
   },
-  outputExample: {"scanned": 27, "gaps": 27, "gap_keywords": ["sms", "calendar", "whois", "ssl", "dns", "pdf", "ocr", "scrape", "sentiment", "translate", "image", "nft", "map", "ip", "barcode", "qr", "voice", "screenshot", "mlb", "nasa", "jokes", "quotes", "dictionary", "covid", "lottery", "spotify", "youtube"], "thin_keywords": [], "verdict": "27 of 27 niches have zero paid tools - market gaps: sms, calendar, whois, ssl, dns, pdf, ocr, scrape, sentiment, translate, image, nft, map, ip, barcode, qr, voice, screenshot, mlb, nasa, jokes, quotes, dictionary, covid, lottery, spotify, youtube"},
+  outputExample: {
+      "scanned": 27,
+      "gaps": 0,
+      "gap_keywords": [],
+      "thin_keywords": [
+        "covid"
+      ],
+      "verdict": "no zero-match gaps among 27 niches; thin (1-2 tools): covid"
+    },
   validate(q) {
     let kws;
     if (q?.keywords != null && String(q.keywords).trim() !== "") {

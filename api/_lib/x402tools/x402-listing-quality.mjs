@@ -33,13 +33,26 @@ export const listingQualityTool = {
     required: ["score", "issues"],
   },
   outputExample: {
-    score: 55,
-    issues: [
-      "description 9 chars - aim 100-500 with what it does, the price and a preview link",
-      "no example query - reviewers and agents try the example first",
-      "price 0.005 is fine, but state it in the description",
-    ],
-  },
+      "score": 20,
+      "verdict": "not ready - fix before paying any listing fee",
+      "issues": [
+        "description 10 chars - aim 100-500: what it does, the price, when to use it",
+        "price not stated in the description - say it, buyers scan for it",
+        "no preview or example pointer in the description",
+        "name \"My cool tool\" is vague - name it like a buyer would search",
+        "no example query - agents and reviewers try the example first",
+        "no tags - tags are how buyers find you in search"
+      ],
+      "checked": [
+        "description length",
+        "price stated",
+        "preview pointer",
+        "name clarity",
+        "example query",
+        "tags",
+        "price tier"
+      ]
+    },
   validate(q) {
     const name = String(q?.name || "").trim();
     const description = String(q?.description || "").trim();

@@ -26,7 +26,9 @@ export const t9Tool = {
   required: [],
   exampleQuery: { text: "hello" },
   outputSchema: { type: "object", properties: { result: { type: "string" } }, required: ["result"] },
-  outputExample: { result: "43556" },
+  outputExample: {
+      "result": "43556"
+    },
   validate(q) {
     if (q?.text !== undefined && q?.text !== "") {
       const t = String(q.text);

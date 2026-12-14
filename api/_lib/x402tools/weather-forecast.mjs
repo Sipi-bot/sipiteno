@@ -25,12 +25,71 @@ export const weatherForecastTool = {
     required: ["days"],
   },
   outputExample: {
-    city: "Lisbon, Portugal",
-    lat: 38.7167, lon: -9.1333,
-    notable: null,
-    days: [{ date: "2026-12-10", high_c: 17.2, low_c: 9.8, precip_mm: 0.0, wind_kmh: 14.3, condition: "clear sky" }],
-    source: "Open-Meteo",
-  },
+      "city": "Lisbon, Lisbon District, Portugal",
+      "lat": 38.72509,
+      "lon": -9.1498,
+      "notable": null,
+      "days": [
+        {
+          "date": "2026-12-14",
+          "high_c": 15.3,
+          "low_c": 6.8,
+          "precip_mm": 0,
+          "wind_kmh": 6.7,
+          "condition": "mainly clear"
+        },
+        {
+          "date": "2026-12-15",
+          "high_c": 15.2,
+          "low_c": 8.3,
+          "precip_mm": 0,
+          "wind_kmh": 7.2,
+          "condition": "partly cloudy"
+        },
+        {
+          "date": "2026-12-16",
+          "high_c": 15.8,
+          "low_c": 9.5,
+          "precip_mm": 7.2,
+          "wind_kmh": 22.2,
+          "condition": "light showers"
+        },
+        {
+          "date": "2026-12-17",
+          "high_c": 15,
+          "low_c": 8.8,
+          "precip_mm": 1.2,
+          "wind_kmh": 19.1,
+          "condition": "light rain"
+        },
+        {
+          "date": "2026-12-18",
+          "high_c": 16.7,
+          "low_c": 11.9,
+          "precip_mm": 2.1,
+          "wind_kmh": 20,
+          "condition": "light rain"
+        },
+        {
+          "date": "2026-12-19",
+          "high_c": 17.6,
+          "low_c": 11.9,
+          "precip_mm": 0,
+          "wind_kmh": 27.1,
+          "condition": "overcast"
+        },
+        {
+          "date": "2026-12-20",
+          "high_c": 14.3,
+          "low_c": 11.3,
+          "precip_mm": 0.6,
+          "wind_kmh": 28.8,
+          "condition": "overcast"
+        }
+      ],
+      "source": "Open-Meteo",
+      "note": "notable lists thunderstorms, heavy rain or snow, extreme heat or cold and strong wind if any appear in the window. Charged on resolution."
+    },
   validate(q) {
     const city = String(q.city ?? "").trim();
     if (city.length < 2 || city.length > 100) return { ok: false, error: "invalid_city", hint: "city name, 2-100 chars" };

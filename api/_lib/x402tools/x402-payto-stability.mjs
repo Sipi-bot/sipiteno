@@ -74,7 +74,34 @@ export const paytoStabilityTool = {
     type: "object",
     properties: { verdict: { type: "string" }, signals: { type: "array" }, "slug": { "type": "string" }, "name": { "type": "string" }, "base_url": { "type": "string" }, "verified": { "type": "boolean" }, "payment_ready": { "type": "boolean" }, "uptime_24h": { "type": "number" }, "uptime_30d": { "type": "number" }, "compliance_grade": { "type": "string" }, "risk_level": { "type": "string" }, "price_stability": { "type": "number" }, "distinct_price_count": { "type": "number" }, "payto_changes_90d": { "type": "number" }, "payto_events": { "type": "array" }, "traction_30d": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "stable", signals: [] },
+  outputExample: {
+      "verdict": "watch",
+      "slug": "sipiteno-agent-pre-checks",
+      "name": "Sipiteno agent pre-checks",
+      "base_url": "https://sipiteno.com",
+      "verified": false,
+      "payment_ready": true,
+      "uptime_24h": 100,
+      "uptime_30d": 100,
+      "compliance_grade": "A",
+      "risk_level": "clean",
+      "price_stability": 0,
+      "distinct_price_count": 7,
+      "payto_changes_90d": 0,
+      "payto_events": [],
+      "traction_30d": {
+        "volume_usd": 2.111,
+        "tx_count": 394,
+        "unique_buyers": 14
+      },
+      "signals": [
+        "7 distinct prices observed across endpoints"
+      ],
+      "headline": "watch: no payTo swaps, but 7 distinct prices observed across endpoints - fine for small calls, size limits before big commitments",
+      "action": "cap exposure per seller until the signal clears: keep first calls small and re-run this check weekly; drift here is usually repackaging, not theft, but price stability is what your margin assumes",
+      "source_note": "x402-list.com public API, CC BY 4.0 (attribution required); probes run every 5-15 minutes, payTo changes diffed on every probe",
+      "context_note": "pair with x402-check-endpoint for the live 402 challenge and x402-pay-decode to pin per-quote payment terms before signing"
+    },
   validate(q) {
     const out = {};
     const url = String(q?.url || "").trim();

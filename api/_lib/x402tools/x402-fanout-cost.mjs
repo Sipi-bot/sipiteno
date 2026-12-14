@@ -31,7 +31,17 @@ export const fanoutCostTool = {
   required: ["subagents", "context_tokens", "output_tokens_per_sub", "price_in_per_M", "price_out_per_M"],
   exampleQuery: { subagents: "5", context_tokens: "8000", output_tokens_per_sub: "500", price_in_per_M: "3", price_out_per_M: "15" },
   outputSchema: { type: "object", properties: { fanout_cost_usd: { type: "number" }, "sequential_cost_usd": { "type": "number" }, "dup_input_cost_usd": { "type": "number" }, "premium_pct": { "type": "number" }, "fanout_premium_usd": { "type": "number" }, "fanout_premium_100_steps_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { fanout_cost_usd: 0.16 },
+  outputExample: {
+      "fanout_cost_usd": 0.1575,
+      "sequential_cost_usd": 0.069,
+      "dup_input_cost_usd": 0.12,
+      "premium_pct": 128.3,
+      "fanout_premium_usd": 0.0885,
+      "fanout_premium_100_steps_usd": 8.85,
+      "money_note": "5 subagents x 8000 ctx tokens duplicate $0.12 of input per step; premium 128.3% vs sequential",
+      "headline": "batch the fanout: 5 subagents each re-reading 8000 tokens of context cost $0.1575 per step vs $0.069 sequential, a 128.3% duplication premium, of which $0.12 is pure repeated input",
+      "action": "ship one prompt with all 5 tasks listed (or ship each subagent only its slice of context, not the full session) and pay $0.0885 per step less; at 100 steps that is $8.85/mo"
+    },
   validate(q) {
     const out = {};
     for (const k of ["subagents", "context_tokens", "output_tokens_per_sub", "price_in_per_M", "price_out_per_M"]) {

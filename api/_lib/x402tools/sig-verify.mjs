@@ -33,8 +33,14 @@ export const sigVerifyTool = {
     required: ["valid"],
   },
   outputExample: {
-    valid: true, siwe: false, parsed_domain: null, parsed_nonce: null,
-  },
+      "valid": true,
+      "siwe": false,
+      "parsed_domain": null,
+      "parsed_nonce": null,
+      "parsed_address": null,
+      "source": "offline ecrecover (EIP-191), no chain call",
+      "note": "valid means the signature over this exact message came from this address. siwe_checks bind the SIWE fields you passed. Charged on every well-formed check."
+    },
   validate(q) {
     const a = String(q?.address ?? "").trim();
     if (!isAddress(a)) return { ok: false, error: "invalid_address", hint: "0x signer address" };

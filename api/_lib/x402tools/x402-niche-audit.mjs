@@ -31,15 +31,23 @@ export const nicheAuditTool = {
     required: ["verdict", "suggested_price"],
   },
   outputExample: {
-    keyword: "iban",
-    searched: ["iban", "iban validation", "bank account check"],
-    paid_competitors: 4,
-    cheapest: 0.003,
-    median_price: 0.008,
-    verdict: "crowded: 4 paid competitors, enter only with a sharper angle",
-    suggested_price: 0.002,
-    adjacent: ["swift code lookup", "bank country rules"],
-  },
+      "keyword": "iban",
+      "searched": [
+        "iban",
+        "iban check",
+        "iban validation"
+      ],
+      "paid_competitors": 18,
+      "cheapest": 0.001,
+      "median_price": 0.003,
+      "verdict": "saturated: 18 paid competitors, pick an adjacent niche instead",
+      "suggested_price": 0.001,
+      "adjacent": [
+        "iban + api",
+        "bulk iban"
+      ],
+      "note": "scanned live at request time; prices in USDC"
+    },
   validate(q) {
     const qk = String(q?.q || "").trim().toLowerCase();
     if (!qk) return { ok: false, error: "missing_keyword", hint: "niche keyword like iban or ssl" };

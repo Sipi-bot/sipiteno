@@ -63,13 +63,22 @@ export const macInfoTool = {
     required: ["normalized", "valid"],
   },
   outputExample: {
-    input: "b8-27-eb-12-34-56",
-    valid: true,
-    normalized: { colon: "b8:27:eb:12:34:56", hyphen: "b8-27-eb-12-34-56", dot: "b827.eb12.3456", eui48: "B827EB123456" },
-    vendor: "Raspberry Pi",
-    flags: { multicast: false, locally_administered: false, likely_randomized: false },
-    warnings: [],
-  },
+      "input": "b8-27-eb-12-34-56",
+      "valid": true,
+      "normalized": {
+        "colon": "b8:27:eb:12:34:56",
+        "hyphen": "b8-27-eb-12-34-56",
+        "dot": "b827.eb12.3456",
+        "eui48": "B827EB123456"
+      },
+      "vendor": "Raspberry Pi",
+      "flags": {
+        "multicast": false,
+        "locally_administered": false,
+        "likely_randomized": false
+      },
+      "warnings": []
+    },
   validate(q) {
     const mac = String(q?.mac || "").trim();
     if (!mac) return { ok: false, error: "missing_mac" };

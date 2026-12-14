@@ -115,7 +115,47 @@ export const companyEnrichTool = {
     properties: { domain: { type: "string" }, name: { type: ["string", "null"] }, description: { type: ["string", "null"] }, emails: { type: "array", items: { type: "string" } }, socials: { type: "array", items: { type: "string" } }, tech_stack: { type: "array", items: { type: "string" } }, identity_score: { type: "number" }, "lang": { "type": "string" }, "phones": { "type": "array" }, "address": { "type": "string" }, "key_pages": { "type": "object" }, "pages_checked": { "type": "array" }, "fetched_url": { "type": "string" }, "checked_at": { "type": "string" }, "note": { "type": "string" } },
     required: ["domain", "identity_score"],
   },
-  outputExample: { domain: "linear.app", name: "Linear", description: "Linear is a purpose-built tool for planning and building products", emails: [], socials: ["https://x.com/linear"], tech_stack: ["next.js"], key_pages: { "/about": 200, "/pricing": 200 }, identity_score: 78, fetched_url: "https://linear.app/", checked_at: "2026-12-08T20:00:00.000Z", note: "Parsed from public pages of the company site only. Absence of a field means the site does not expose it." },
+  outputExample: {
+      "domain": "linear.app",
+      "name": "Linear",
+      "description": "Linear is the product development system for teams and agents. Bring customers, plans, code, and reviews together in one purpose-built system.",
+      "lang": "en",
+      "emails": [],
+      "phones": [],
+      "socials": [
+        "https://x.com/linear",
+        "https://github.com/linear",
+        "https://youtube.com/@linear"
+      ],
+      "tech_stack": [
+        "next.js",
+        "intercom",
+        "cloudflare",
+        "zendesk",
+        "salesforce"
+      ],
+      "address": null,
+      "key_pages": {
+        "/contact": 200,
+        "/careers": 200,
+        "/docs": 200,
+        "/pricing": 200,
+        "/about": 200,
+        "/blog": 200
+      },
+      "pages_checked": [
+        "/about",
+        "/contact",
+        "/pricing",
+        "/careers",
+        "/docs",
+        "/blog"
+      ],
+      "identity_score": 70,
+      "fetched_url": "https://linear.app/",
+      "checked_at": "2026-12-14T12:48:33.581Z",
+      "note": "Parsed from public pages of the company site only. Absence of a field means the site does not expose it, not that the company lacks it."
+    },
   validate(q) {
     const domain = hostFromInput(q.domain);
     if (!domain) return { ok: false, error: "invalid_domain", hint: "domain=stripe.com" };

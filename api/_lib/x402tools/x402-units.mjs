@@ -42,7 +42,13 @@ export const unitsTool = {
   required: ["category", "from", "to", "value"],
   exampleQuery: { category: "length", from: "mi", to: "km", value: "100" },
   outputSchema: { type: "object", properties: { converted: { type: "number" }, "category": { "type": "string" }, "from": { "type": "string" }, "to": { "type": "string" }, "value": { "type": "number" } }, required: ["converted"] },
-  outputExample: { category: "length", from: "mi", to: "km", value: 100, converted: 160.9344 },
+  outputExample: {
+      "category": "length",
+      "from": "mi",
+      "to": "km",
+      "value": 100,
+      "converted": 160.9344
+    },
   validate(q) {
     if (q?.list) return { ok: true, value: { mode: "list" } };
     const cat = String(q?.category ?? "").toLowerCase().trim();

@@ -122,19 +122,17 @@ export const uptoPlanTool = {
     required: ["expected_spend", "sigma", "utilization", "z", "p_exceed", "cap_min_safe", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    expected_spend: 200,
-    sigma: 40,
-    utilization: 0.4,
-    z: 7.5,
-    p_exceed: 0,
-    cap_min_safe: 280,
-    verdict: "authorize_ok",
-    money_note:
-      "upto cap: the authorization is free to SET but an agent that overshoots it spends real money - here the variance-tail risk of exceeding the cap is small, so authorize once and monitor actual burn",
-    headline:
-      "authorize_ok: expected spend 200.00 USD against a 500.00 USD cap (40.0% utilized) - P(exceed) 0.00% - the cap holds",
-    action: "authorize the upto cap as sized; re-run when unit volume or price volatility changes so the tail stays under 5%",
-  },
+      "expected_spend": 200,
+      "sigma": 40,
+      "utilization": 0.4,
+      "z": 7.5,
+      "p_exceed": 0,
+      "cap_min_safe": 280,
+      "verdict": "authorize_ok",
+      "money_note": "upto cap: the authorization is free to SET but an agent that overshoots it spends real money - here the variance-tail risk of exceeding the cap is small, so authorize once and monitor actual burn",
+      "headline": "authorize_ok: expected spend 200.00 USD against a 500.00 USD cap (40.0% utilized) - P(exceed) 0.00% - the cap holds",
+      "action": "authorize the upto cap as sized; re-run when unit volume or price volatility changes so the tail stays under 5%"
+    },
   validate(q) {
     if (q?.upto_cap_usd === undefined || String(q.upto_cap_usd).trim() === "") return { ok: false, error: "UPTO_CAP_USD_REQUIRED" };
     const cap = Number(q.upto_cap_usd);

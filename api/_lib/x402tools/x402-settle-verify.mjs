@@ -44,10 +44,15 @@ export const settleVerifyTool = {
     required: ["verdict", "amount", "to"],
   },
   outputExample: {
-    tx: "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a", expected_payto: "0xe30f...", expected_min: 0.003,
-    amount: 0.003, to: "0xe30f...", block_time: "2026-12-10T05:00:00Z",
-    verdict: "settled-exactly: 0.003 USDC went to 0xe30f... as expected at 2026-12-10T05:00:00Z",
-  },
+      "tx": "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a",
+      "expected_payto": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "expected_min": 0.003,
+      "amount": 10,
+      "to": "0x28aebe972f79e1e8ad7fc3ea9733f3bb9477c588",
+      "from": "0x54f1da66584ecafe93ae0b8eb9f780cdc39773f4",
+      "block_time": "2026-12-13T20:07:52Z",
+      "verdict": "wrong-recipient: 10 USDC went to 0x28aebe972f79e1e8ad7fc3ea9733f3bb9477c588 but you expected 0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+    },
   validate(q) {
     const tx = String(q?.tx || "").trim();
     if (!/^0x[0-9a-fA-F]{64}$/.test(tx)) return { ok: false, error: "invalid_tx_hash", hint: "64-hex 0x transaction hash" };

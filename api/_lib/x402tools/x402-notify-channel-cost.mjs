@@ -116,18 +116,18 @@ export const notifyChannelCostTool = {
     required: ["sms_count", "other_count", "shifted", "current_cost", "new_cost", "saving", "saving_pct", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    sms_count: 15000,
-    other_count: 35000,
-    shifted: 12000,
-    current_cost: 132.5,
-    new_cost: 37.7,
-    saving: 94.8,
-    saving_pct: 71.5,
-    verdict: "shift_to_push",
-    money_note: "notify channel cost: the SMS slice dominates the bill - per-send SMS pricing is dead capital next to free push - so the share of SMS that can become push should become push",
-    headline: "shift_to_push: moving 12000 of 15000 SMS to push cuts the bill from 132.50 to 37.70 USD - 71.5% saved",
-    action: "make push the default channel and reserve SMS for what cannot reach a device any other way; the per-send saving scales with every notification added",
-  },
+      "sms_count": 15000,
+      "other_count": 35000,
+      "shifted": 12000,
+      "current_cost": 132.5,
+      "new_cost": 37.7,
+      "saving": 94.8,
+      "saving_pct": 71.5,
+      "verdict": "shift_to_push",
+      "money_note": "notify channel cost: the SMS slice dominates the bill - per-send SMS pricing is dead capital next to free push - so the share of SMS that can become push should become push",
+      "headline": "shift_to_push: moving 12000 of 15000 SMS to push cuts the bill from 132.50 to 37.70 USD - 71.5% saved",
+      "action": "make push the default channel and reserve SMS for what cannot reach a device any other way; the per-send saving scales with every notification added"
+    },
   validate(q) {
     if (q?.notifications_per_month === undefined || String(q.notifications_per_month).trim() === "") return { ok: false, error: "NOTIFICATIONS_PER_MONTH_REQUIRED" };
     const n = Number(q.notifications_per_month);

@@ -106,14 +106,14 @@ export const sigSlaTool = {
     required: ["decayed_value_usd", "value_loss_usd", "total_delay_cost_usd", "money_note", "headline", "action", "verdict"],
   },
   outputExample: {
-    decayed_value_usd: 2582.63,
-    value_loss_usd: 217.37,
-    total_delay_cost_usd: 242.37,
-    money_note: "signature sla: decay has started but the window is open - one sharp nudge now re-anchors urgency before the loss curve steepens",
-    headline: "nudge_day_3: day 4 of waiting, 217.37 of expected value already decayed - send a value-restating nudge today",
-    action: "send a nudge that restates the outcome, not the reminder; name a specific reply-by day and attach the one-page summary",
-    verdict: "nudge_day_3",
-  },
+      "decayed_value_usd": 2582.63,
+      "value_loss_usd": 217.37,
+      "total_delay_cost_usd": 242.37,
+      "money_note": "signature sla: decay has started but the window is open - one sharp nudge now re-anchors urgency before the loss curve steepens",
+      "headline": "nudge_day_3: day 4 of waiting, 217.37 of expected value already decayed - send a value-restating nudge today",
+      "action": "send a nudge that restates the outcome, not the reminder; name a specific reply-by day and attach the one-page summary",
+      "verdict": "nudge_day_3"
+    },
   validate(q) {
     if (q?.deal_value_usd === undefined || String(q.deal_value_usd).trim() === "") return { ok: false, error: "DEAL_VALUE_REQUIRED" };
     const deal_value_usd = Number(q.deal_value_usd);

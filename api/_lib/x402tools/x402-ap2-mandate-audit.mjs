@@ -202,7 +202,42 @@ export const ap2MandateAuditTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" }, "flags": { "type": "object" }, "missing": { "type": "array" }, "notes": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "mandate", verdict: "conforms", score: { passed: 10, total: 10, ratio: 1 } },
+  outputExample: {
+      "mode": "mandate",
+      "verdict": "partial",
+      "score": {
+        "passed": 10,
+        "total": 11,
+        "ratio": 0.909
+      },
+      "flags": {
+        "parsed": true,
+        "vct_recognized": true,
+        "mandate_kind": "closed",
+        "checkout_jwt_present": true,
+        "jwt_alg_nondeterministic": true,
+        "checkout_hash_present": true,
+        "hash_binding_valid": true,
+        "iat_valid": true,
+        "exp_valid": true,
+        "exp_after_iat": true,
+        "not_expired": false
+      },
+      "missing": [
+        "mandate expired (exp is in the past)"
+      ],
+      "notes": [
+        "checkout JWT alg: ES256"
+      ],
+      "fix_list": [
+        "mandate expired (exp is in the past)"
+      ],
+      "headline": "AP2 mandate (closed): partial (10/11 signals; 1 fix(es))",
+      "action": "bring it to conformance: mandate expired (exp is in the past)",
+      "source_note": "graded against the public AP2 v0.2 specification (https://ap2-protocol.org/ap2/specification/, Checkout Mandate + Receipt schemas; AP2 is Google's Agent Payments Protocol, an extension for A2A and UCP)",
+      "context_note": "mode=mandate grades the Checkout Mandate (hash binding recomputed for closed mandates); mode=receipt grades the Checkout Receipt",
+      "money_note": "one 0.002 USDC audit tells a merchant whether an agent's proof of authorization actually binds to its checkout"
+    },
   validate(q) {
     const mode = String(q?.mode || "mandate").toLowerCase();
     if (!["mandate", "receipt"].includes(mode)) return { ok: false, error: "BAD_MODE" };

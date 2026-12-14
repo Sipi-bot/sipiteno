@@ -46,9 +46,16 @@ export const priceForgeTool = {
     required: ["suggested_price", "market_median", "verdict"],
   },
   outputExample: {
-    cost: 0.001, margin: 0.7, suggested_price: 0.003, market_median: 0.004, market_percentile: 30,
-    break_even_calls: 1000, verdict: "price it at 0.003: covers cost with 70% margin and stays below market median 0.004",
-  },
+      "cost": 0.001,
+      "margin": 0.7,
+      "suggested_price": 0.003333,
+      "break_even_calls": 300,
+      "category": "data.crypto",
+      "market_median": 0.01,
+      "market_percentile": 16,
+      "verdict": "price it at 0.003333: covers cost with 70% margin, sits in the 16th percentile of data.crypto tools, you can ratchet up toward the market median 0.01",
+      "source": "nohumans.directory public catalog (keyless, cached 15 min)"
+    },
   validate(q) {
     const cost = num(q?.cost, 0.000001, 1000);
     if (cost == null) return { ok: false, error: "invalid_cost", hint: "cost per call in USDC, e.g. 0.001" };

@@ -67,7 +67,36 @@ export const actionLogChainTool = {
     prev_chain_head: "a3f1b2c4d5e6f7089a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f6071",
   },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, chain_head: { type: "string" }, link_count: { type: "number" }, links: { type: "array" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "chain_head", "link_count"] },
-  outputExample: { verdict: "chain_continued", chain_head: "0".repeat(64), link_count: 4, links: [{ index: 0, action: "read_inbox", hash: "0".repeat(64) }, { index: 1, action: "draft_reply", hash: "0".repeat(64) }] },
+  outputExample: {
+      "verdict": "chain_continued",
+      "chain_head": "0106e29a27acbe811dfa7a1b218ccfa9238910c78fdcc74f54f649b6d100357d",
+      "link_count": 4,
+      "links": [
+        {
+          "index": 0,
+          "action": "read_inbox",
+          "hash": "63209345253e3b499e2ed6a8d4801728abc88e7a5f4c122b3f22f266ec8ff795"
+        },
+        {
+          "index": 1,
+          "action": "draft_reply",
+          "hash": "e281426f6adf44ac65a04218b2b5d5a4d50cb184b97e2d71ce660a6323bbd237"
+        },
+        {
+          "index": 2,
+          "action": "pay_invoice_0x9c2f",
+          "hash": "9adbce45c858c1984838bef6f20887c506ffcf8094353d8aea70885701f9624d"
+        },
+        {
+          "index": 3,
+          "action": "send_reply",
+          "hash": "0106e29a27acbe811dfa7a1b218ccfa9238910c78fdcc74f54f649b6d100357d"
+        }
+      ],
+      "money_note": "action log: the chain extends the anchored head - if anyone edits an old action, its hash and this head both change, so the tamper is provable",
+      "headline": "chain_continued: actions sealed under the anchored head - any retroactive edit breaks verification",
+      "action": "store this new chain_head and hand it to whoever audits the agent later"
+    },
   validate(q) {
     const actions_raw = q?.actions;
     if (actions_raw === undefined || String(actions_raw).trim() === "") return { ok: false, error: "ACTIONS_REQUIRED" };

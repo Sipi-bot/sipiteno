@@ -39,11 +39,173 @@ export const polymarketOddsTool = {
     required: ["markets"],
   },
   outputExample: {
-    query: "bitcoin",
-    count: 2,
-    markets: [{ question: "Will the price of Bitcoin be above $150,000 on February 23?", outcomes: ["Yes", "No"], prices: [0.42, 0.58], yes_price: 0.42, volume: 1234567.5, end_date: "2027-02-23T12:00:00Z", active: true }],
-    source: "Polymarket Gamma public API",
-  },
+      "query": "bitcoin",
+      "count": 10,
+      "markets": [
+        {
+          "event": "What price will Bitcoin hit in 2026?",
+          "question": "Will Bitcoin reach $95,000 by December 31, 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            0.0055,
+            0.9945
+          ],
+          "yes_price": 0.0055,
+          "volume": 2286056.766827,
+          "end_date": "2027-01-01T05:00:00Z",
+          "active": true
+        },
+        {
+          "event": "What price will Bitcoin hit in 2026?",
+          "question": "Will Bitcoin reach $200,000 by December 31, 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            0.002,
+            0.998
+          ],
+          "yes_price": 0.002,
+          "volume": 2344789.149961,
+          "end_date": "2027-01-01T05:00:00Z",
+          "active": true
+        },
+        {
+          "event": "What price will Bitcoin hit in 2026?",
+          "question": "Will Bitcoin reach $190,000 by December 31, 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            0.002,
+            0.998
+          ],
+          "yes_price": 0.002,
+          "volume": 972608.8421519998,
+          "end_date": "2027-01-01T05:00:00Z",
+          "active": true
+        },
+        {
+          "event": "What price will Bitcoin hit in 2026?",
+          "question": "Will Bitcoin reach $180,000 by December 31, 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            0.0025,
+            0.9975
+          ],
+          "yes_price": 0.0025,
+          "volume": 732024.9598259999,
+          "end_date": "2027-01-01T05:00:00Z",
+          "active": true
+        },
+        {
+          "event": "What price will Bitcoin hit in 2026?",
+          "question": "Will Bitcoin reach $170,000 by December 31, 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            0.0025,
+            0.9975
+          ],
+          "yes_price": 0.0025,
+          "volume": 589493.4643099998,
+          "end_date": "2027-01-01T05:00:00Z",
+          "active": true
+        },
+        {
+          "event": "What price will Bitcoin hit in 2026?",
+          "question": "Will Bitcoin reach $160,000 by December 31, 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            0.0015,
+            0.9985
+          ],
+          "yes_price": 0.0015,
+          "volume": 916681.8917619998,
+          "end_date": "2027-01-01T05:00:00Z",
+          "active": true
+        },
+        {
+          "event": "What price will Bitcoin hit in 2026?",
+          "question": "Will Bitcoin reach $150,000 by December 31, 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            0.0015,
+            0.9985
+          ],
+          "yes_price": 0.0015,
+          "volume": 1486655.1924120001,
+          "end_date": "2027-01-01T05:00:00Z",
+          "active": true
+        },
+        {
+          "event": "What price will Bitcoin hit in 2026?",
+          "question": "Will Bitcoin reach $140,000 by December 31, 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            0.0015,
+            0.9985
+          ],
+          "yes_price": 0.0015,
+          "volume": 1671050.149857,
+          "end_date": "2027-01-01T05:00:00Z",
+          "active": true
+        },
+        {
+          "event": "What price will Bitcoin hit in 2026?",
+          "question": "Will Bitcoin reach $130,000 by December 31, 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            0.0025,
+            0.9975
+          ],
+          "yes_price": 0.0025,
+          "volume": 2627129.339139,
+          "end_date": "2027-01-01T05:00:00Z",
+          "active": true
+        },
+        {
+          "event": "What price will Bitcoin hit in 2026?",
+          "question": "Will Bitcoin reach $120,000 by December 31, 2026?",
+          "outcomes": [
+            "Yes",
+            "No"
+          ],
+          "prices": [
+            0.0015,
+            0.9985
+          ],
+          "yes_price": 0.0015,
+          "volume": 2876601.0836770004,
+          "end_date": "2027-01-01T05:00:00Z",
+          "active": true
+        }
+      ],
+      "source": "Polymarket Gamma public API",
+      "note": "prices are implied probabilities in [0,1]; yes_price is the first outcome. Charged only when at least one active market resolved."
+    },
   validate(q) {
     const term = String(q.q ?? "").trim();
     if (!term || term.length > 120) return { ok: false, error: "invalid_query", hint: "search term like bitcoin or fed rates" };

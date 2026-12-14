@@ -36,7 +36,21 @@ export const toolResponseCostTool = {
   required: ["calls_per_month", "tool_price", "response_tokens", "turns_after", "price_in_per_M", "response_reduction_pct"],
   exampleQuery: { calls_per_month: "10000", tool_price: "0.002", response_tokens: "2000", turns_after: "20", price_in_per_M: "3", response_reduction_pct: "80" },
   outputSchema: { type: "object", properties: { tax_ratio: { type: "number" }, "sticker_monthly_usd": { "type": "number" }, "true_monthly_usd": { "type": "number" }, "context_tax_per_call_usd": { "type": "number" }, "true_cost_per_call_usd": { "type": "number" }, "trimmed_cost_per_call_usd": { "type": "number" }, "trimmed_monthly_usd": { "type": "number" }, "savings_monthly_usd": { "type": "number" }, "savings_annual_usd": { "type": "number" }, "savings_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { tax_ratio: 60 },
+  outputExample: {
+      "sticker_monthly_usd": 20,
+      "true_monthly_usd": 1220,
+      "context_tax_per_call_usd": 0.12,
+      "true_cost_per_call_usd": 0.122,
+      "tax_ratio": 60,
+      "trimmed_cost_per_call_usd": 0.026,
+      "trimmed_monthly_usd": 260,
+      "savings_monthly_usd": 960,
+      "savings_annual_usd": 11520,
+      "savings_pct": 78.7,
+      "money_note": "sticker $0.002 vs true $0.122 per call (tax 60x), trimming 80% saves $960/mo (78.7%)",
+      "headline": "the context tax is 60x the sticker: a $0.002 call really costs $0.122, $1220/mo across 10000 calls, and the response (not the tool) is 98% of it",
+      "action": "trim the response or drop the tool: cutting 80% of the response drops true cost to $0.026/call, saving $960/mo (78.7%) or $11520/yr; keep the fields the agent actually reads and summarize the rest"
+    },
   validate(q) {
     const out = {};
     for (const k of ["calls_per_month", "tool_price", "response_tokens", "turns_after", "price_in_per_M", "response_reduction_pct"]) {

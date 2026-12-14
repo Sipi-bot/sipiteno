@@ -104,16 +104,16 @@ export const authCostTool = {
     required: ["mau", "provider_cost", "build_cost", "cost_per_login", "at_10k_mau", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    mau: 8000,
-    provider_cost: 280,
-    build_cost: 560,
-    cost_per_login: 0.0088,
-    at_10k_mau: 7.58,
-    verdict: "keep_renting",
-    money_note: "auth cost: neither side dominates - the meter is not cheap enough to celebrate nor expensive enough to justify carrying an auth stack on payroll",
-    headline: "keep_renting: 8000 MAU cost 280.00 USD rented vs 560.00 USD/month of build time - 0.0088 USD per login all-in, too close to call",
-    action: "keep renting and re-run after the next MAU jump or scope change - the 2x and 0.5x crossover points are where this flips",
-  },
+      "mau": 8000,
+      "provider_cost": 280,
+      "build_cost": 560,
+      "cost_per_login": 0.0088,
+      "at_10k_mau": 7.58,
+      "verdict": "keep_renting",
+      "money_note": "auth cost: neither side dominates - the meter is not cheap enough to celebrate nor expensive enough to justify carrying an auth stack on payroll",
+      "headline": "keep_renting: 8000 MAU cost 280.00 USD rented vs 560.00 USD/month of build time - 0.0088 USD per login all-in, too close to call",
+      "action": "keep renting and re-run after the next MAU jump or scope change - the 2x and 0.5x crossover points are where this flips"
+    },
   validate(q) {
     if (q?.monthly_active_users === undefined || String(q.monthly_active_users).trim() === "") return { ok: false, error: "MONTHLY_ACTIVE_USERS_REQUIRED" };
     const mau = Number(q.monthly_active_users);

@@ -33,7 +33,49 @@ export const headerCheckTool = {
   required: ["url"],
   exampleQuery: { url: "https://sipiteno.com" },
   outputSchema: { type: "object", properties: { status: { type: "integer" }, "url": { "type": "string" }, "final_url": { "type": "string" }, "server": { "type": "string" }, "headers": { "type": "object" }, "security": { "type": "object" } }, required: ["status"] },
-  outputExample: {"status":200},
+  outputExample: {
+      "url": "https://sipiteno.com",
+      "final_url": "https://sipiteno.com/",
+      "status": 200,
+      "server": "Vercel",
+      "headers": {
+        "access-control-allow-origin": "https://sipiteno.com",
+        "age": "3090",
+        "cache-control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+        "content-disposition": "inline",
+        "content-encoding": "br",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'unsafe-inline' https://eu.i.posthog.com https://us.i.posthog.com https://eu-assets.i.posthog.com https://us-assets.i.posthog.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https: blob:; connect-src 'self' https://*.supabase.co https://eu.i.posthog.com https://us.i.posthog.com https://eu-assets.i.posthog.com https://us-assets.i.posthog.com https://*.clarity.ms https://www.clarity.ms https://e.clarity.ms https://report.clarity.ms https://t.clarity.ms; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests",
+        "content-type": "text/html; charset=utf-8",
+        "cross-origin-embedder-policy": "credentialless",
+        "cross-origin-opener-policy": "same-origin",
+        "cross-origin-resource-policy": "same-site",
+        "date": "Mon, 14 Dec 2026 12:49:44 GMT",
+        "etag": "W/\"b28a1cbc9c66799cb458c7be2cc785b1\"",
+        "last-modified": "Mon, 14 Dec 2026 11:58:14 GMT",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "server": "Vercel",
+        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
+        "vary": "Origin",
+        "x-content-type-options": "nosniff",
+        "x-dns-prefetch-control": "on",
+        "x-frame-options": "DENY",
+        "x-vercel-cache": "HIT",
+        "x-vercel-id": "fra1::d7brl-1797252584521-04ba3ed1304c"
+      },
+      "security": {
+        "score": "6/6",
+        "present": [
+          "HSTS",
+          "CSP",
+          "frame protection",
+          "MIME protection",
+          "referrer policy",
+          "permissions policy"
+        ],
+        "missing": []
+      }
+    },
   validate(q) {
     let u = String(q?.url ?? "").trim();
     if (!/^https?:\/\//.test(u)) u = "https://" + u;

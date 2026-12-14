@@ -30,7 +30,17 @@ export const caseTool = {
   required: ["text"],
   exampleQuery: { text: "user_account_total" },
   outputSchema: { type: "object", properties: { camel: { type: "string" }, snake: { type: "string" }, "pascal": { "type": "string" }, "kebab": { "type": "string" }, "title": { "type": "string" }, "upper": { "type": "string" }, "lower": { "type": "string" }, "slug": { "type": "string" }, "words": { "type": "number" } }, required: ["camel", "snake"] },
-  outputExample: { camel: "userAccountTotal", snake: "user_account_total", kebab: "user-account-total" },
+  outputExample: {
+      "camel": "userAccountTotal",
+      "pascal": "UserAccountTotal",
+      "snake": "user_account_total",
+      "kebab": "user-account-total",
+      "title": "User Account Total",
+      "upper": "USER ACCOUNT TOTAL",
+      "lower": "user account total",
+      "slug": "user-account-total",
+      "words": 3
+    },
   validate(q) {
     const text = String(q?.text ?? "").trim();
     if (!text) return { ok: false, error: "text_required" };

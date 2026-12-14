@@ -122,16 +122,16 @@ export const uptimeSlaCreditTool = {
     required: ["downtime_minutes", "minutes_over_commitment", "credit_owed_usd", "churn_revenue_risk", "total_exposure", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    downtime_minutes: 120.96,
-    minutes_over_commitment: 77.76,
-    credit_owed_usd: 280,
-    churn_revenue_risk: 10000,
-    total_exposure: 10280,
-    verdict: "sla_breach",
-    money_note: "uptime sla credit: breach territory - credits owed plus churn risk dwarf the credit line itself, so pay out, publish the postmortem and fund reliability before customers vote with their feet",
-    headline: "sla_breach: 120.96 min downtime vs a 99.9 pct commitment - 77.76 min over, credits 280.00 USD plus 10000.00 USD churn risk, total exposure 10280.00 USD",
-    action: "pay the credits immediately, then re-run with a raised commitment only after redundancy lands - do not promise 99.95 on an uptime pattern that just missed 99.9",
-  },
+      "downtime_minutes": 120.96,
+      "minutes_over_commitment": 77.76,
+      "credit_owed_usd": 280,
+      "churn_revenue_risk": 10000,
+      "total_exposure": 10280,
+      "verdict": "sla_breach",
+      "money_note": "uptime sla credit: breach territory - credits owed plus churn risk dwarf the credit line itself, so pay out, publish the postmortem and fund reliability before customers vote with their feet",
+      "headline": "sla_breach: 120.96 min downtime vs a 99.9 pct commitment - 77.76 min over, credits 280.00 USD plus 10000.00 USD churn risk, total exposure 10280.00 USD",
+      "action": "pay the credits immediately, then re-run with a raised commitment only after redundancy lands - do not promise 99.95 on an uptime pattern that just missed 99.9"
+    },
   validate(q) {
     if (q?.monthly_revenue_usd === undefined || String(q.monthly_revenue_usd).trim() === "") return { ok: false, error: "MONTHLY_REVENUE_USD_REQUIRED" };
     const revenue = Number(q.monthly_revenue_usd);

@@ -35,7 +35,24 @@ export const modelFallbackCostTool = {
   required: ["calls_per_day", "input_tokens", "output_tokens", "primary_input_usd_per_mtok", "primary_output_usd_per_mtok", "fallback_input_usd_per_mtok", "fallback_output_usd_per_mtok", "spill_rate", "days_per_month"],
   exampleQuery: { calls_per_day: "5000", input_tokens: "3000", output_tokens: "500", primary_input_usd_per_mtok: "2.5", primary_output_usd_per_mtok: "10", fallback_input_usd_per_mtok: "6", fallback_output_usd_per_mtok: "30", spill_rate: "0.08", days_per_month: "30" },
   outputSchema: { type: "object", properties: { total_month_usd: { type: "number" }, "calls_month": { "type": "number" }, "spill_calls": { "type": "number" }, "keep_calls": { "type": "number" }, "primary_per_call_usd": { "type": "number" }, "fallback_per_call_usd": { "type": "number" }, "premium_per_call_usd": { "type": "number" }, "premium_pct": { "type": "number" }, "primary_bill_usd": { "type": "number" }, "fallback_bill_usd": { "type": "number" }, "all_primary_month_usd": { "type": "number" }, "premium_month_usd": { "type": "number" }, "premium_share_pct": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { total_month_usd: 2121 },
+  outputExample: {
+      "calls_month": 150000,
+      "spill_calls": 12000,
+      "keep_calls": 138000,
+      "primary_per_call_usd": 0.0125,
+      "fallback_per_call_usd": 0.033,
+      "premium_per_call_usd": 0.0205,
+      "premium_pct": 164,
+      "primary_bill_usd": 1725,
+      "fallback_bill_usd": 396,
+      "total_month_usd": 2121,
+      "all_primary_month_usd": 1875,
+      "premium_month_usd": 246,
+      "premium_share_pct": 11.5983,
+      "money_note": "5000 calls x 30 days = 150000 calls/mo; 8% spill = 12000 calls on the fallback at $0.033 per call vs $0.0125 primary; bill $1725 primary + $396 fallback = $2121/mo, a $246/mo premium over all-primary $1875/mo",
+      "headline": "cheap insurance: fallback bills 164% more per call but only 8.0% of traffic spills, a $246/mo premium (11.5983% of the $2121 bill) for keeping 92% of calls on the cheaper primary",
+      "action": "keep the routing as is, but log spill reasons: if the spill rate climbs past 20% the premium stops being insurance and starts being the bill; alert at that line"
+    },
   validate(q) {
     const out = {};
     for (const k of ["calls_per_day", "input_tokens", "output_tokens", "primary_input_usd_per_mtok", "primary_output_usd_per_mtok", "fallback_input_usd_per_mtok", "fallback_output_usd_per_mtok", "spill_rate", "days_per_month"]) {

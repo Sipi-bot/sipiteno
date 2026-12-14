@@ -165,7 +165,91 @@ export const ascPolicyBundleTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" }, "flags": { "type": "object" }, "layer_results": { "type": "array" }, "missing": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "check", verdict: "conforms", score: { passed: 10, total: 10, ratio: 1 } },
+  outputExample: {
+      "mode": "check",
+      "verdict": "conforms",
+      "flags": {
+        "parsed": true,
+        "version_recognized": true,
+        "checksum_present": true,
+        "checksum_valid": true,
+        "self_check_passed": true,
+        "parsable_generated_at": true,
+        "all_layers_present": true
+      },
+      "layer_results": [
+        {
+          "layer": "pp",
+          "version": "pp.v1",
+          "verdict": "conforms",
+          "score": {
+            "passed": 5,
+            "total": 5,
+            "ratio": 1
+          },
+          "missing": [],
+          "flags": {
+            "version": "pp.v1"
+          }
+        },
+        {
+          "layer": "ds",
+          "version": "ds.v1",
+          "verdict": "conforms",
+          "score": {
+            "passed": 5,
+            "total": 5,
+            "ratio": 1
+          },
+          "missing": [],
+          "flags": {
+            "version": "ds.v1"
+          }
+        },
+        {
+          "layer": "va",
+          "version": "va.v1",
+          "verdict": "conforms",
+          "score": {
+            "passed": 9,
+            "total": 9,
+            "ratio": 1
+          },
+          "missing": [],
+          "flags": {
+            "version": "va.v1"
+          }
+        },
+        {
+          "layer": "da",
+          "version": "da.v1",
+          "verdict": "conforms",
+          "score": {
+            "passed": 7,
+            "total": 7,
+            "ratio": 1
+          },
+          "missing": [],
+          "flags": {
+            "version": "da.v1"
+          }
+        }
+      ],
+      "score": {
+        "passed": 11,
+        "total": 11,
+        "ratio": 1
+      },
+      "missing": [],
+      "fix_list": [
+        "no fixes needed: bundle verifies and every layer conforms"
+      ],
+      "headline": "asc.bundle.v1: conforms (11/11 signals)",
+      "action": "bundle verifies; ship it with the agent and re-verify after any object edit",
+      "source_note": "bundle format and per-layer rules follow the open Agent Spend Control v0 spec (CC BY 4.0) at https://sipiteno.com/agent-spend-control",
+      "context_note": "grade single objects with x402-asc-conformance; generate layers with x402-payment-policy, x402-agent-delegation-scope, x402-vendor-allowlist, x402-delegation-arc",
+      "money_note": "one signed bundle turns four policy objects into one verifiable contract; 0.002 USDC per verification"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "BAD_MODE" };

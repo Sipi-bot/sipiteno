@@ -108,7 +108,27 @@ export const sellerIdentityTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, si: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", si: { version: "si.v1" } },
+  outputExample: {
+      "mode": "make",
+      "si": {
+        "version": "si.v1",
+        "operator_name": "Sipiteno Ltd",
+        "endpoint": "https://seller.example/api/paid",
+        "contact": "support@seller.example",
+        "jurisdiction": "CY",
+        "since": "2024-03-01",
+        "identity": "seller_declared"
+      },
+      "self_check": {
+        "verdict": "si_ready",
+        "score": 100
+      },
+      "headline": "si.v1 block ready: Sipiteno Ltd behind https://seller.example/api/paid, jurisdiction CY, since 2024-03-01",
+      "action": "embed this block as seller_identity in your x402 manifest, then re-register in catalogs",
+      "source_note": "agentic-economy consensus: agent owners authorize spend only against sellers they can name, reach and locate - an identity card is the entry ticket to agent carts",
+      "context_note": "identity family: x402-proof-of-agency (agent->principal), x402-payer-attestation (buyer self-attestation), x402-seller-identity (seller card)",
+      "money_note": "a named seller sells at sticker price; an anonymous one sells at a discount nobody pays"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

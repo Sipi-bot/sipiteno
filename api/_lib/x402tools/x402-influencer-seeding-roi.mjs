@@ -117,17 +117,17 @@ export const influencerSeedingRoiTool = {
     required: ["seeding_cost", "expected_ugc_posts", "impressions", "expected_conversions", "cac_seed", "cac_paid_post", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    seeding_cost: 2700,
-    expected_ugc_posts: 12,
-    impressions: 48000,
-    expected_conversions: 57.6,
-    cac_seed: 46.875,
-    cac_paid_post: 166.6667,
-    verdict: "seed_first",
-    money_note: "influencer seeding roi: each seeded customer costs under half a paid-post acquisition - gifting units is rounding-error money next to paid post fees, so seed the list first",
-    headline: "seed_first: seeding 60 influencers costs 2700.00 USD for 57.6 expected customers (CAC 46.875 USD) vs 166.6667 USD per paid-post customer at 120 USD LTV",
-    action: "seed the full list now and track ugc posts per parcel; re-run with your measured ugc rate once the first wave posts",
-  },
+      "seeding_cost": 2700,
+      "expected_ugc_posts": 12,
+      "impressions": 48000,
+      "expected_conversions": 57.6,
+      "cac_seed": 46.875,
+      "cac_paid_post": 166.6667,
+      "verdict": "seed_first",
+      "money_note": "influencer seeding roi: each seeded customer costs under half a paid-post acquisition - gifting units is rounding-error money next to paid post fees, so seed the list first",
+      "headline": "seed_first: seeding 60 influencers costs 2700.00 USD for 57.6 expected customers (CAC 46.875 USD) vs 166.6667 USD per paid-post customer at 120 USD LTV",
+      "action": "seed the full list now and track ugc posts per parcel; re-run with your measured ugc rate once the first wave posts"
+    },
   validate(q) {
     if (q?.influencers_seeded === undefined || String(q.influencers_seeded).trim() === "") return { ok: false, error: "INFLUENCERS_SEEDED_REQUIRED" };
     const influencers = Number(q.influencers_seeded);

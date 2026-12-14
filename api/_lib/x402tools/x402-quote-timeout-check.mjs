@@ -44,7 +44,30 @@ export const quoteTimeoutTool = {
   required: ["max_timeout_seconds", "quoted_amount_usd", "signings_per_day"],
   exampleQuery: { max_timeout_seconds: "3196859", quoted_amount_usd: "0.05", signings_per_day: "20" },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, window_days: { type: "number" }, "window_seconds": { "type": "number" }, "window_hours": { "type": "number" }, "verdict_limits": { "type": "object" }, "quoted_amount_usd": { "type": "number" }, "signings_per_day": { "type": "number" }, "committed_per_day_usd": { "type": "number" }, "committed_month_usd": { "type": "number" }, "market": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "money_note": { "type": "string" } } },
-  outputExample: { verdict: "open_authorization", window_days: 37 },
+  outputExample: {
+      "verdict": "open_authorization",
+      "window_seconds": 3196859,
+      "window_hours": 888.02,
+      "window_days": 37.0007,
+      "verdict_limits": {
+        "short_lived_max_seconds": 900,
+        "extended_window_max_seconds": 86400
+      },
+      "quoted_amount_usd": 0.05,
+      "signings_per_day": 20,
+      "committed_per_day_usd": 1,
+      "committed_month_usd": 30,
+      "market": {
+        "sample_listings": 90879,
+        "median_timeout_seconds": 300,
+        "share_within_5_min": 97.1,
+        "share_over_1_day": 1.8,
+        "longest_timeout_seconds": 3196859
+      },
+      "headline": "open authorization: 37.0007 days is far past the market's 97th percentile; signing commits 0.05 USD for 37.0007 days at the seller's discretion",
+      "action": "do not sign at this window without an escrow or a delivery-verified seller; ask for the same call quoted at 300 seconds, or cap signing at one quote per workflow step and log each settlement address",
+      "money_note": "worst case at 20 signings/day: $1 committed per day, $30/mo floating if settlement lags the window"
+    },
   validate(q) {
     const out = {};
     for (const k of ["max_timeout_seconds", "quoted_amount_usd"]) {

@@ -25,7 +25,30 @@ export const extractRgbColorsTool = {
   required: [],
   exampleQuery: { text: "bg rgb(26, 43, 60) fg rgba(255,0,128,0.5)" },
   outputSchema: { type: "object", properties: { colors: { type: "array" }, count: { type: "number" } }, required: ["colors", "count"] },
-  outputExample: { colors: [{ rgb: [26, 43, 60], hex: "#1a2b3c", first_at: 3 }], count: 2 },
+  outputExample: {
+      "colors": [
+        {
+          "rgb": [
+            26,
+            43,
+            60
+          ],
+          "hex": "#1a2b3c",
+          "first_at": 3
+        },
+        {
+          "rgb": [
+            255,
+            0,
+            128
+          ],
+          "hex": "#ff0080",
+          "first_at": 22,
+          "alpha": 0.5
+        }
+      ],
+      "count": 2
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

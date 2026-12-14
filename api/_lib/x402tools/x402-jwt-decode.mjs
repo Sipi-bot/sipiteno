@@ -30,13 +30,31 @@ export const jwtDecodeTool = {
     required: ["header", "payload"],
   },
   outputExample: {
-    header: { alg: "HS256", typ: "JWT" },
-    payload: { sub: "u-1", exp: 9999999999 },
-    times: { issued_at: null, expires_at: "2286-11-20T17:46:39Z", seconds_left: 252460474, human_left: "8 years 1 month" },
-    flags: { expired: false, not_yet_valid: false, short_lived: false, algorithm: "HS256" },
-    signature_verified: false,
-    warnings: ["signature NOT verified: offline decode only, do not use for auth decisions"],
-  },
+      "header": {
+        "alg": "HS256"
+      },
+      "payload": {
+        "sub": "u-1",
+        "exp": 9999999999
+      },
+      "times": {
+        "issued_at": null,
+        "not_before": null,
+        "expires_at": "2286-11-20T17:46:39Z",
+        "seconds_left": 8202749240,
+        "human_left": "94939 days 5 hours"
+      },
+      "flags": {
+        "expired": false,
+        "not_yet_valid": false,
+        "short_lived": false,
+        "algorithm": "HS256"
+      },
+      "signature_verified": false,
+      "warnings": [
+        "signature NOT verified: offline decode only, do not use for auth decisions"
+      ]
+    },
   validate(q) {
     const jwt = String(q?.jwt || "").trim();
     const claim = String(q?.claim || "").trim();

@@ -113,14 +113,14 @@ export const crmFollowupRoiTool = {
     required: ["verdict", "optimal_touches", "additional_touches", "expected_extra_value_usd", "money_note", "headline", "action"],
   },
   outputExample: {
-    verdict: "keep_going",
-    optimal_touches: 8,
-    additional_touches: 7,
-    expected_extra_value_usd: 644,
-    money_note: "crm follow-up roi: each remaining touch earns 96.00 against a 12.00 bar (3x the touch cost), so 7 more touches convert ~644.00 of expected extra value on this deal",
-    headline: "keep_going: run 7 more touches - the math says the deal is still paying for attention",
-    action: "queue 7 follow-ups at your normal cadence; re-run this check after each reply and stop the moment the marginal gain drops under 12.00",
-  },
+      "verdict": "keep_going",
+      "optimal_touches": 8,
+      "additional_touches": 7,
+      "expected_extra_value_usd": 644,
+      "money_note": "crm follow-up roi: each remaining touch earns 96.00 against a 12.00 bar (3x the touch cost), so 7 more touches convert ~644.00 of expected extra value on this deal",
+      "headline": "keep_going: run 7 more touches - the math says the deal is still paying for attention",
+      "action": "queue 7 follow-ups at your normal cadence; re-run this check after each reply and stop the moment the marginal gain drops under 12.00"
+    },
   validate(q) {
     const deal_value_usd = Number(q?.deal_value_usd);
     if (q?.deal_value_usd === undefined || String(q.deal_value_usd).trim() === "") return { ok: false, error: "DEAL_VALUE_USD_REQUIRED" };

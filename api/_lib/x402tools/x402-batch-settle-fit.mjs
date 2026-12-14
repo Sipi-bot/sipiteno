@@ -39,7 +39,24 @@ export const batchSettleFitTool = {
     type: "object",
     properties: { verdict: { type: "string" }, price_per_call_usd: { type: "number" }, "calls_per_day": { "type": "number" }, "batch_settlements_per_day": { "type": "number" }, "monthly_volume_usd": { "type": "number" }, "onchain_tx_per_month_with_batch": { "type": "number" }, "onchain_tx_saved_per_month": { "type": "number" }, "compression_ratio_x": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "counterparty_note": { "type": "string" }, "scheme_map_note": { "type": "string" }, "news_context": { "type": "object" } },
   },
-  outputExample: { verdict: "batch_wins", price_per_call_usd: 0.004 },
+  outputExample: {
+      "verdict": "batch_wins",
+      "price_per_call_usd": 0.004,
+      "calls_per_day": 800,
+      "batch_settlements_per_day": 1,
+      "monthly_volume_usd": 96,
+      "onchain_tx_per_month_with_batch": 30,
+      "onchain_tx_saved_per_month": 23970,
+      "compression_ratio_x": 800,
+      "headline": "the spec's target profile: $0.004/call at 800 calls/day compresses to ~1 onchain settlement/day (800x compression, ~23970 onchain tx skipped per month) while the hot path stays signature-math only - sub-cent economics without per-request gas",
+      "action": "ship batch-settlement from the TS or Go SDK (Python still in development): advertise a signed per-interaction ceiling in your 402 header, capture actual usage against the escrow, settle in bulk on your schedule, and honor the spec's refund and withdrawal exit ramps",
+      "counterparty_note": "no operator credit risk - funds sit in an explicit escrow with signed limits and defined buyer refund semantics; your risk is escrow bookkeeping discipline, not someone else's balance sheet",
+      "scheme_map_note": "batch = your escrow + vouchers + bulk settlement (trust-minimized, no operator); clearing = offchain operator holds pre-funded buyer deposits and nets closes (operator credit risk); upto = one capped signature, individual settlement",
+      "news_context": {
+        "source": "x402.org/x402-batch-settlement (Cloudflare + Coinbase authors): session escrow, signed cumulative vouchers, signature-math hot path with no chain lookups, amortized bulk onchain redemption, up-to ceilings per interaction; TS and Go SDK support shipped, Python in development",
+        "note": "protocol-level announcement and SDK support - verify current SDK release behaviour before going live"
+      }
+    },
   validate(q) {
     const out = {};
     if (q?.price_per_call_usd === undefined) return { ok: false, error: "price_per_call_usd_required" };

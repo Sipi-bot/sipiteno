@@ -34,7 +34,23 @@ export const checkEndpointTool = {
   required: ["url"],
   exampleQuery: { url: "https://sipiteno.com/api/x402/x402-hash" },
   outputSchema: { type: "object", properties: { verdict: { type: "string" }, "url": { "type": "string" }, "status": { "type": "number" }, "checks": { "type": "object" }, "flags": { "type": "array" } }, required: ["verdict"] },
-  outputExample: {"verdict":"looks-sound","checks":{}},
+  outputExample: {
+      "url": "https://sipiteno.com/api/x402/x402-hash",
+      "verdict": "looks-sound",
+      "status": 402,
+      "checks": {
+        "status_402": true,
+        "header_found": true,
+        "header_name": "payment-required",
+        "challenge_parsed": true,
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+        "amount": "2000",
+        "amount_usd": 0.002
+      },
+      "flags": []
+    },
   validate(q) {
     let url = String(q?.url || "").trim();
     if (!/^https?:\/\//i.test(url)) return { ok: false, error: "bad_url", hint: "must be http(s)" };

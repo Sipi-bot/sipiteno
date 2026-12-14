@@ -39,7 +39,20 @@ export const refundBufferFitTool = {
     type: "object",
     properties: { verdict: { type: "string" }, pending_refund_exposure_usd: { type: "number" }, "escrow_commit_usd": { "type": "number" }, "sessions_per_day": { "type": "number" }, "settle_interval_days": { "type": "number" }, "daily_refund_rate_usd": { "type": "number" }, "suggested_float_usd": { "type": "number" }, "refund_window_days": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "spec_note": { "type": "string" }, "context_note": { "type": "string" } },
   },
-  outputExample: { verdict: "buffer_tiered_wins", pending_refund_exposure_usd: 11.2 },
+  outputExample: {
+      "verdict": "buffer_tiered_wins",
+      "escrow_commit_usd": 0.4,
+      "sessions_per_day": 4,
+      "settle_interval_days": 7,
+      "pending_refund_exposure_usd": 11.2,
+      "daily_refund_rate_usd": 1.6,
+      "suggested_float_usd": 1.6,
+      "refund_window_days": 0,
+      "headline": "max pending refunds between closes is $11.2: real money but pre-fundable, so hold one day of refunds ($1.6) as an instant-refund float and let the rest ride the batch",
+      "action": "keep $1.6 in a hot wallet for instant refunds under that size, batch anything bigger, and publish \"instant under $1.6, settled with the next batch close (max 7 days)\" - that one line is your whole payout page",
+      "spec_note": "x402.org/x402-batch-settlement (Cloudflare + Coinbase authors): settlements are netted offchain and redeemed onchain in batches, so refunds requested between closes sit as pending money until the batch closes",
+      "context_note": "buyer-side counterpart to x402-settle-schedule-fit (when you close) and x402-escrow-session-fit (how much is committed per session); use it to write the payout and refund page after those two picked the mechanics"
+    },
   validate(q) {
     const out = {};
     if (q?.escrow_commit_usd === undefined) return { ok: false, error: "escrow_commit_usd_required" };

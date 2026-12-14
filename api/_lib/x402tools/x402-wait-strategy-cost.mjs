@@ -35,7 +35,18 @@ export const waitStrategyTool = {
   required: ["duration_min", "poll_interval_min", "poll_tokens_per_poll", "resume_tokens", "price_in_per_M", "waits_per_month"],
   exampleQuery: { duration_min: "120", poll_interval_min: "5", poll_tokens_per_poll: "8000", resume_tokens: "8000", price_in_per_M: "0.25", waits_per_month: "200" },
   outputSchema: { type: "object", properties: { poll_month_usd: { type: "number" }, "polls": { "type": "number" }, "poll_per_turn_usd": { "type": "number" }, "resume_month_usd": { "type": "number" }, "savings_sleep_usd": { "type": "number" }, "savings_share_pct": { "type": "number" }, "backoff_month_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { poll_month_usd: 9.6 },
+  outputExample: {
+      "polls": 24,
+      "poll_per_turn_usd": 0.002,
+      "poll_month_usd": 9.6,
+      "resume_month_usd": 0.4,
+      "savings_sleep_usd": 9.2,
+      "savings_share_pct": 95.8,
+      "backoff_month_usd": 4.8,
+      "money_note": "ceil(120/5)=24 polls x $0.002 = $0.048/wait; x200 waits = $9.6/mo vs $0.4 sleep",
+      "headline": "switch to webhook or sleep: 24 polls at 5 min cadence bill $9.6/mo across 200 waits, one resume bills $0.4",
+      "action": "end the loop and resume once on completion: saves $9.2/mo (95.8% of the wait bill); if a webhook is not available, a sleep resume reads the same context once for $0.4"
+    },
   validate(q) {
     const out = {};
     for (const k of ["duration_min", "poll_interval_min", "poll_tokens_per_poll", "resume_tokens", "price_in_per_M", "waits_per_month"]) {

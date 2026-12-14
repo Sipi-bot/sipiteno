@@ -41,7 +41,24 @@ export const clearingFitTool = {
     type: "object",
     properties: { verdict: { type: "string" }, avg_price_usd: { type: "number" }, "calls_per_day": { "type": "number" }, "settle_latency_s": { "type": "number" }, "monthly_volume_usd": { "type": "number" }, "worst_case_serial_settle_minutes_per_day": { "type": "number" }, "latency_share_of_call_second": { "type": "number" }, "headline": { "type": "string" }, "action": { "type": "string" }, "counterparty_note": { "type": "string" }, "money_note": { "type": "string" }, "news_context": { "type": "object" } },
   },
-  outputExample: { verdict: "clearing_wins", avg_price_usd: 0.004 },
+  outputExample: {
+      "verdict": "clearing_wins",
+      "avg_price_usd": 0.004,
+      "calls_per_day": 800,
+      "settle_latency_s": 20,
+      "monthly_volume_usd": 96,
+      "worst_case_serial_settle_minutes_per_day": 267,
+      "latency_share_of_call_second": 33.333,
+      "headline": "this is the spec's target profile: $0.004/call at 800 calls/day is high-frequency low-value - clearing gives preconfirmation before the resource ships, vs 20s onchain per call today (267 min/day of worst-case serial wait)",
+      "action": "pilot clearing on the Base scheme (@x402/base, PR 4620): one deposit per buyer funds every call, you receive periodic netted closes, and reconciliation keys on the offchain payment digest - never query a block explorer for it; keep your direct rail as fallback while the scheme is new",
+      "counterparty_note": "buyers pre-fund with the operator and you get netted closes, not per-payment settlement - that is operator credit exposure plus payout lag on $96/month of volume",
+      "money_note": "clearing does not make payments cheaper, it moves where you wait and who you trust: preconfirmation replaces block waits, but operator credit exposure and digest-based reconciliation replace per-payment settlement you can audit on-chain",
+      "news_context": {
+        "source": "x402 clearing scheme spec PR 4619 (commit 557f566) and @x402/base TypeScript client/server PR 4620 (commit 5a74911), both merged 12 Dec 2026; spec: offchain operator countersigns pre-funded payment states, periodic netted onchain closes, upfront payment flow required, settlement_pending resolved by retrying the identical signed payload",
+        "clearing_status": "spec merged 12 Dec 2026, Base TypeScript binding shipped same day - shipping-grade on Base only",
+        "note": "verify the released SDK behaviour before going live; this tool prices the design, not the release"
+      }
+    },
   validate(q) {
     const out = {};
     if (q?.avg_price_usd === undefined) return { ok: false, error: "avg_price_usd_required" };

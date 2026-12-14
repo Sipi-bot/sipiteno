@@ -28,7 +28,19 @@ export const revenueChurnTool = {
   required: ["starting_mrr_usd", "lost_mrr_usd", "expansion_mrr_usd", "period_months"],
   exampleQuery: { starting_mrr_usd: "20000", lost_mrr_usd: "1800", expansion_mrr_usd: "1200", period_months: "3" },
   outputSchema: { type: "object", properties: { gross_churn_pct: { type: "number" }, "net_churn_pct": { "type": "number" }, "net_revenue_retention_pct": { "type": "number" }, "quick_ratio": { "type": "number" }, "quick_ratio_band": { "type": "string" }, "projected_mrr_12mo": { "type": "number" }, "projected_growth_pct": { "type": "number" }, "end_of_period_mrr": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } } },
-  outputExample: { gross_churn_pct: 9 },
+  outputExample: {
+      "gross_churn_pct": 9,
+      "net_churn_pct": 3,
+      "net_revenue_retention_pct": 97,
+      "quick_ratio": 0.67,
+      "quick_ratio_band": "shrinking",
+      "projected_mrr_12mo": 17706,
+      "projected_growth_pct": -11.47,
+      "end_of_period_mrr": 19400,
+      "money_note": "gross churn 9% vs net 3%: $20000 MRR, lost $1800, expanded $1200 over 3m, NRR 97%",
+      "headline": "retention 97%: close to the 100 percent line, the base holds its own; the fastest lever is expansion revenue (upgrades, seats, add-ons) because each expansion dollar cancels a churn dollar one for one",
+      "action": "quick ratio 0.67: you churn more revenue from existing customers than you expand; fix retention first, every new sale walks into a leaking bucket"
+    },
   validate(q) {
     const out = {};
     for (const k of ["starting_mrr_usd", "lost_mrr_usd", "expansion_mrr_usd", "period_months"]) {

@@ -138,19 +138,19 @@ export const emailSegmentRoiFitTool = {
     required: ["blast_sends", "blast_revenue", "segmented_open_rate_pct", "segmented_revenue", "extra_revenue", "segmentation_labor_cost", "net_gain", "roi_multiple", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    blast_sends: 80000,
-    blast_revenue: 4000,
-    segmented_open_rate_pct: 32.5,
-    segmented_revenue: 6760,
-    extra_revenue: 2760,
-    segmentation_labor_cost: 250,
-    net_gain: 2510,
-    roi_multiple: 11.04,
-    verdict: "segment_blasts",
-    money_note: "email segment roi: segmentation earns at least 3x its own labor cost per month - the open-rate and per-send lift on your list volume dwarf the hours spent building segments, so segment the whole list",
-    headline: "segment_blasts: 80,000 sends/month earn 4000.00 USD blasted vs 6760.00 USD segmented (+2760.00 USD) against 250.00 USD labor (10h @ 25.00 USD/h) - 11.04x payback, net 2510.00 USD/month",
-    action: "segment the full list now; re-run quarterly with your measured open-rate lift and actual hours logged, since teams usually overestimate hours after the segments are built",
-  },
+      "blast_sends": 80000,
+      "blast_revenue": 4000,
+      "segmented_open_rate_pct": 32.5,
+      "segmented_revenue": 6760,
+      "extra_revenue": 2760,
+      "segmentation_labor_cost": 250,
+      "net_gain": 2510,
+      "roi_multiple": 11.04,
+      "verdict": "segment_blasts",
+      "money_note": "email segment roi: segmentation earns at least 3x its own labor cost per month - the open-rate and per-send lift on your list volume dwarf the hours spent building segments, so segment the whole list",
+      "headline": "segment_blasts: 80,000 sends/month earn 4000.00 USD blasted vs 6760.00 USD segmented (+2760.00 USD) against 250.00 USD labor (10h @ 25.00 USD/h) - 11.04x payback, net 2510.00 USD/month",
+      "action": "segment the full list now; re-run quarterly with your measured open-rate lift and actual hours logged, since teams usually overestimate hours after the segments are built"
+    },
   validate(q) {
     if (q?.subscribers === undefined || String(q.subscribers).trim() === "") return { ok: false, error: "SUBSCRIBERS_REQUIRED" };
     const subscribers = Number(q.subscribers);

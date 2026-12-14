@@ -104,16 +104,16 @@ export const oncallCostTool = {
     required: ["base_hours", "after_hours_h", "total_cost", "cost_per_incident", "automation_win_usd", "verdict", "money_note", "headline", "action"],
   },
   outputExample: {
-    base_hours: 18,
-    after_hours_h: 9,
-    total_cost: 1575,
-    cost_per_incident: 131.25,
-    automation_win_usd: 551.25,
-    verdict: "watch_burn",
-    money_note: "on-call cost: the pager is priced like PagerDuty prices downtime - humans times minutes times hourly rate - and this burn is a visible monthly line item an agent could shrink",
-    headline: "watch_burn: 12 incidents cost 1575.00 USD/month (131.25 per incident) - workable, not cheap",
-    action: "automate the top repeat incident class first - resolving 35% of these automatically returns roughly 551.25 USD/month",
-  },
+      "base_hours": 18,
+      "after_hours_h": 9,
+      "total_cost": 1575,
+      "cost_per_incident": 131.25,
+      "automation_win_usd": 551.25,
+      "verdict": "watch_burn",
+      "money_note": "on-call cost: the pager is priced like PagerDuty prices downtime - humans times minutes times hourly rate - and this burn is a visible monthly line item an agent could shrink",
+      "headline": "watch_burn: 12 incidents cost 1575.00 USD/month (131.25 per incident) - workable, not cheap",
+      "action": "automate the top repeat incident class first - resolving 35% of these automatically returns roughly 551.25 USD/month"
+    },
   validate(q) {
     if (q?.incidents_per_month === undefined || String(q.incidents_per_month).trim() === "") return { ok: false, error: "INCIDENTS_PER_MONTH_REQUIRED" };
     const incidents = Number(q.incidents_per_month);

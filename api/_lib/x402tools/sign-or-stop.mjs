@@ -53,15 +53,65 @@ export const signOrStopTool = {
     required: ["verdict", "advice", "risk_score", "summary", "reasons", "kind", "flags", "rules_version", "checked_at"],
   },
   outputExample: {
-    verdict: "block", advice: "do not sign", risk_score: 90,
-    summary: "approve: UNLIMITED USDC to 0x1111…1111 (plain wallet, no contract code)",
-    reasons: ["critical: token allowance to 0x1111…, a plain wallet (no contract code). Approvals to wallets are the usual phishing-drainer pattern", "high: unlimited allowance; prefer the exact amount"],
-    kind: "transaction", chain: "base",
-    flags: [{ id: "approval_to_eoa", severity: "critical", detail: "token allowance to 0x1111…, a plain wallet (no contract code). Approvals to wallets are the usual phishing-drainer pattern" }, { id: "unlimited_approval", severity: "high", detail: "unlimited allowance; prefer the exact amount" }],
-    action: { fn: "approve", token: { address: "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913", symbol: "USDC", decimals: 6 }, spender: { address: "0x1111111111111111111111111111111111111111", is_contract: false, known_as: null } },
-    simulation: { checked: true, success: true, revert_reason: null, gas_estimate: 55000 },
-    rules_version: RULES_VERSION, checked_at: "2026-12-05T20:00:00.000Z",
-  },
+      "verdict": "block",
+      "advice": "do not sign",
+      "risk_score": 90,
+      "summary": "approve: UNLIMITED USDC to 0x1111…1111 (plain wallet, no contract code)",
+      "reasons": [
+        "critical: token allowance to 0x1111111111111111111111111111111111111111, a plain wallet (no contract code). Approvals to wallets are the usual phishing-drainer pattern",
+        "high: unlimited allowance; prefer the exact amount"
+      ],
+      "kind": "transaction",
+      "chain": "base",
+      "flags": [
+        {
+          "id": "approval_to_eoa",
+          "severity": "critical",
+          "detail": "token allowance to 0x1111111111111111111111111111111111111111, a plain wallet (no contract code). Approvals to wallets are the usual phishing-drainer pattern"
+        },
+        {
+          "id": "unlimited_approval",
+          "severity": "high",
+          "detail": "unlimited allowance; prefer the exact amount"
+        }
+      ],
+      "action": {
+        "fn": "approve",
+        "selector": "0x095ea7b3",
+        "token": {
+          "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+          "symbol": "USDC",
+          "decimals": 6
+        },
+        "spender": {
+          "address": "0x1111111111111111111111111111111111111111",
+          "is_contract": false,
+          "known_as": null,
+          "source_verified": null
+        },
+        "amount": {
+          "raw": "115792089237316195423570985008687907853269984665640564039457584007913129639935",
+          "formatted": "unlimited",
+          "unlimited": true
+        }
+      },
+      "simulation": {
+        "checked": true,
+        "success": true,
+        "revert_reason": null,
+        "gas_estimate": 56589,
+        "as_from": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85"
+      },
+      "current_allowance": "0",
+      "rules_version": "sos-2026-12-05",
+      "checked_at": "2026-12-14T12:49:02.153Z",
+      "sources": [
+        "Base JSON-RPC",
+        "OFAC SDN EVM snapshot 2026-12-04",
+        "Sourcify (optional)"
+      ],
+      "note": "Rule-based signals, not a guarantee. A clean result does not prove a contract is safe; a warn can be normal for new protocols."
+    },
   validate: (q) => txGuardTool.validate(q),
   async run(v, ctx) {
     const r = await analyzeTx(v, ctx);

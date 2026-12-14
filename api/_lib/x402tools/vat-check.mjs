@@ -32,7 +32,18 @@ export const vatCheckTool = {
     properties: { vat: { type: "string" }, country: { type: "string" }, valid: { type: "boolean" }, name: { type: ["string", "null"] }, address: { type: ["string", "null"] }, checked_at: { type: "string" }, "name_disclosed": { "type": "boolean" }, "vies_status": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["vat", "country", "valid", "checked_at"],
   },
-  outputExample: { vat: "IE6388047V", country: "IE", valid: true, name: "GOOGLE IRELAND LIMITED", address: "3RD FLOOR, GORDON HOUSE, BARROW STREET, DUBLIN 4", name_disclosed: true, checked_at: "2026-12-04T08:00:00.000Z", source: "European Commission VIES", note: "VIES confirms registration status only; it does not prove the caller is dealing with that company." },
+  outputExample: {
+      "vat": "IE6388047V",
+      "country": "IE",
+      "valid": true,
+      "name": "GOOGLE IRELAND LIMITED",
+      "address": "3RD FLOOR, GORDON HOUSE, BARROW STREET, DUBLIN 4",
+      "name_disclosed": true,
+      "vies_status": "VALID",
+      "checked_at": "2026-12-14T12:49:19.713Z",
+      "source": "European Commission VIES",
+      "note": "VIES confirms registration status only; it does not prove the caller is dealing with that company."
+    },
   validate(q) {
     const p = parseVat(q.vat);
     if (!p) return { ok: false, error: "invalid_vat_format", hint: "country prefix + number, e.g. IE6388047V" };

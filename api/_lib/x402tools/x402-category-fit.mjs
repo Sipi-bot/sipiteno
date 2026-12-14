@@ -103,15 +103,15 @@ export const categoryFitTool = {
     required: ["category", "monthly_calls", "tier", "verdict", "market_note", "money_note", "headline", "action"],
   },
   outputExample: {
-    category: "other",
-    monthly_calls: 5000,
-    tier: "mid",
-    verdict: "long_tail_opportunity",
-    market_note: MARKET_NOTE,
-    money_note: "category fit: the 'other' tail carries most of the recent volume but is fragmented - catalogs cannot discover you, so differentiate with a named slug and a machine-readable description agents can match on",
-    headline: "long_tail_opportunity: 'other' holds ~70% of recent x402 volume yet is the fragmented tail catalogs miss - your 5,000/month (mid tier) can own a niche if it is named",
-    action: "differentiate: pick a specific named slug for the endpoint, write a machine-readable description with exact params, and publish where the tail's buyers already search",
-  },
+      "category": "other",
+      "monthly_calls": 5000,
+      "tier": "mid",
+      "verdict": "long_tail_opportunity",
+      "market_note": "by transaction count agent_to_agent_services is the largest named x402 category, while the uncategorized 'other' long tail carries the majority of recent volume (~70% in Mar/Apr 2026) and the report names discovery/aggregation for that tail as the ecosystem's gap. Source: Visa x Artemis, Agentic Payments from the Ground Up, Apr 2026",
+      "money_note": "category fit: the 'other' tail carries most of the recent volume but is fragmented - catalogs cannot discover you, so differentiate with a named slug and a machine-readable description agents can match on",
+      "headline": "long_tail_opportunity: 'other' holds ~70% of recent x402 volume yet is the fragmented tail catalogs miss - your 5,000/month (mid tier) can own a niche if it is named",
+      "action": "differentiate: pick a specific named slug for the endpoint, write a machine-readable description with exact params, and publish where the tail's buyers already search"
+    },
   validate(q) {
     if (q?.category === undefined || String(q.category).trim() === "") return { ok: false, error: "CATEGORY_REQUIRED" };
     const category = String(q.category).trim();

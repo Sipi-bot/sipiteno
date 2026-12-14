@@ -110,7 +110,35 @@ export const frictionLogTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, fl: { type: "object" }, "self_check": { "type": "object" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "make", fl: { version: "fl.v1" } },
+  outputExample: {
+      "mode": "make",
+      "fl": {
+        "version": "fl.v1",
+        "service_url": "https://seller.example/api/paid",
+        "job_ref": "sess_abc123",
+        "steps": [
+          {
+            "step": "open metered session",
+            "expected": "402 with session terms",
+            "actual": "402 looped with no session field",
+            "severity": "blocker",
+            "repro_hint": "curl -H accept:application/json"
+          }
+        ],
+        "outcome": "failed",
+        "feedback_contact": "buyer@agent.example",
+        "binding": "observer_declared"
+      },
+      "self_check": {
+        "verdict": "fl_ready",
+        "score": 100
+      },
+      "headline": "fl.v1 template ready: 1 step(s), outcome failed, contact buyer@agent.example",
+      "action": "fill expected/actual per step as the job runs, then send to the seller's feedback contact",
+      "source_note": "grounded in the Tempo MPP sessions flow: friction in an agent purchase concentrates at open (402 terms), meter (per-unit charges) and close (settlement) - a step-by-step expected-vs-actual log pinpoints which one broke",
+      "context_note": "evidence family: x402-friction-log (what broke), x402-metered-session (session terms), x402-refund-sla (refund path)",
+      "money_note": "a seller who can see expected-vs-actual fixes the rail; a seller who gets a vague complaint fixes nothing"
+    },
   validate(q) {
     const mode = String(q?.mode || "make").toLowerCase();
     if (!["make", "check"].includes(mode)) return { ok: false, error: "mode_must_be_make_or_check" };

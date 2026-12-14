@@ -25,7 +25,17 @@ export const extractRatiosTool = {
   required: [],
   exampleQuery: { text: "aspect ratio 16:9" },
   outputSchema: { type: "object", properties: { ratios: { type: "array" }, count: { type: "number" } }, required: ["ratios", "count"] },
-  outputExample: { ratios: [{ raw: "16:9", simplified: "16:9", decimal: 1.78, first_at: 13 }], count: 1 },
+  outputExample: {
+      "ratios": [
+        {
+          "raw": "16:9",
+          "simplified": "16:9",
+          "decimal": 1.78,
+          "first_at": 13
+        }
+      ],
+      "count": 1
+    },
   validate(q) {
     const text = String(q?.text ?? "");
     if (!text.trim()) return { ok: false, error: "missing_text" };

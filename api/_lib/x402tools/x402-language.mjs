@@ -47,7 +47,27 @@ export const languageTool = {
   required: ["text"],
   exampleQuery: { text: "Gdzie jest najblizsza apteka" },
   outputSchema: { type: "object", properties: { code: { type: "string" }, name: { type: "string" }, confidence: { type: "number" }, "score": { "type": "number" }, "chars": { "type": "number" }, "candidates": { "type": "array" } }, required: ["code", "name", "confidence"] },
-  outputExample: { code: "pol", name: "Polish", confidence: 0.99 },
+  outputExample: {
+      "code": "pol",
+      "name": "Polish",
+      "confidence": 0.805,
+      "score": 0.183,
+      "chars": 28,
+      "candidates": [
+        {
+          "code": "pol",
+          "score": 0.183
+        },
+        {
+          "code": "fra",
+          "score": 0.045
+        },
+        {
+          "code": "deu",
+          "score": 0.038
+        }
+      ]
+    },
   validate(q) {
     const text = String(q?.text ?? "").trim();
     if (!text) return { ok: false, error: "text_required" };

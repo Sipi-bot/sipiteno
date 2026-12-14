@@ -49,7 +49,32 @@ export const diffTool = {
   required: ["a", "b"],
   exampleQuery: { a: "price: 10\ncolor: red", b: "price: 12\ncolor: red\nnote: sale" },
   outputSchema: { type: "object", properties: { summary: { type: "object" }, changes: { type: "array" }, "identical": { "type": "boolean" } }, required: ["summary"] },
-  outputExample: { summary: { added: 2, removed: 1, unchanged: 4 } },
+  outputExample: {
+      "summary": {
+        "added": 2,
+        "removed": 1,
+        "unchanged": 1
+      },
+      "identical": false,
+      "changes": [
+        {
+          "op": "removed",
+          "line": "price: 10"
+        },
+        {
+          "op": "added",
+          "line": "price: 12"
+        },
+        {
+          "op": "same",
+          "line": "color: red"
+        },
+        {
+          "op": "added",
+          "line": "note: sale"
+        }
+      ]
+    },
   validate(q) {
     const a = String(q?.a ?? ""), b = String(q?.b ?? "");
     if (!a && !b) return { ok: false, error: "a_and_b_required" };

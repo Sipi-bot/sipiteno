@@ -154,7 +154,39 @@ export const ucpReadinessTool = {
     type: "object",
     properties: { mode: { type: "string" }, verdict: { type: "string" }, score: { type: "object" }, "flags": { "type": "object" }, "missing": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { mode: "checkout", verdict: "conforms", score: { passed: 12, total: 12, ratio: 1 } },
+  outputExample: {
+      "mode": "checkout",
+      "verdict": "conforms",
+      "score": {
+        "passed": 13,
+        "total": 13,
+        "ratio": 1
+      },
+      "flags": {
+        "parsed": true,
+        "id_present": true,
+        "ucp_present": true,
+        "line_items_present": true,
+        "status_valid": true,
+        "currency_valid": true,
+        "totals_present": true,
+        "links_present": true,
+        "payment_handlers_present": true,
+        "handlers_clean": true,
+        "escalation_handled": true,
+        "expires_at_valid": true,
+        "not_expired": true
+      },
+      "missing": [],
+      "fix_list": [
+        "no fixes needed: meets the UCP 2026-01-11 requirements we check"
+      ],
+      "headline": "UCP checkout: conforms (13/13 signals)",
+      "action": "ready for the checks we run; re-grade after every schema change",
+      "source_note": "graded against the public UCP 2026-01-11 specification reference at https://ucp.dev/2026-01-11/specification/reference/ (open standard, Google x Shopify)",
+      "context_note": "mode=discovery grades your metadata/capabilities profile; mode=checkout grades a checkout response object",
+      "money_note": "one 0.002 USDC grade tells you if Google AI Mode / Gemini agents can buy from you"
+    },
   validate(q) {
     const mode = String(q?.mode || "discovery").toLowerCase();
     if (!["discovery", "checkout"].includes(mode)) return { ok: false, error: "BAD_MODE" };

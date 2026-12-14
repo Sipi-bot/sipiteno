@@ -160,7 +160,44 @@ export const acpCheckoutAuditTool = {
     type: "object",
     properties: { verdict: { type: "string" }, score: { type: "object" }, "mode": { "type": "string" }, "flags": { "type": "object" }, "missing": { "type": "array" }, "notes": { "type": "array" }, "fix_list": { "type": "array" }, "headline": { "type": "string" }, "action": { "type": "string" }, "source_note": { "type": "string" }, "context_note": { "type": "string" }, "money_note": { "type": "string" } },
   },
-  outputExample: { verdict: "conforms", score: { passed: 15, total: 15, ratio: 1 } },
+  outputExample: {
+      "mode": "session",
+      "verdict": "conforms",
+      "score": {
+        "passed": 17,
+        "total": 17,
+        "ratio": 1
+      },
+      "flags": {
+        "parsed": true,
+        "id_present": true,
+        "status_valid": true,
+        "currency_valid": true,
+        "protocol_version_valid": true,
+        "line_items_present": true,
+        "totals_present": true,
+        "fulfillment_options_present": true,
+        "messages_field_present": true,
+        "links_field_present": true,
+        "capabilities_present": true,
+        "payment_handlers_present": true,
+        "expires_at_valid": true,
+        "quote_expires_at_valid": true,
+        "created_at_valid": true,
+        "updated_at_valid": true,
+        "not_expired": true
+      },
+      "missing": [],
+      "notes": [],
+      "fix_list": [
+        "no fixes needed: meets the ACP 2026-04-17 checks we run"
+      ],
+      "headline": "ACP checkout session: conforms (17/17 signals)",
+      "action": "structure verifies; agents can render and pay this checkout - re-audit after any schema change",
+      "source_note": "graded against the public ACP checkout JSON schema, spec version 2026-04-17 (https://github.com/agentic-commerce-protocol/agentic-commerce-protocol, maintained by OpenAI and Stripe)",
+      "context_note": "ACP is the checkout protocol behind Instant Checkout in ChatGPT; pairs with our UCP (Google) and AP2 (payments) checkers",
+      "money_note": "one 0.002 USDC audit tells you whether an OpenAI-surface agent can actually complete a purchase from your checkout"
+    },
   validate(q) {
     const raw = q?.session;
     if (raw === undefined || String(raw).trim() === "") return { ok: false, error: "SESSION_REQUIRED" };

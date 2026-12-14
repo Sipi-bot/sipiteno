@@ -195,7 +195,13 @@ export const tomlJsonTool = {
     properties: { json: { type: "object" }, toml: { type: "string" }, "mode": { "type": "string" }, "warnings": { "type": "array" } },
     required: [],
   },
-  outputExample: { mode: "toml", json: { tool: { name: "demo" } }, warnings: [] },
+  outputExample: {
+      "mode": "toml",
+      "json": {
+        "tool": {}
+      },
+      "warnings": []
+    },
   validate(q) {
     const mode = String(q?.mode || "toml").toLowerCase();
     const input = String(q?.input || "");
