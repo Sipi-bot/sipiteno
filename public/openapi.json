@@ -39851,6 +39851,346 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-sms-cost": {
+      "get": {
+        "summary": "Agent SMS Cost",
+        "description": "x402-agent-sms-cost: what does agent SMS traffic cost? Messages x average segments x per-segment price plus platform fee, with failed-delivery waste and trim_segments / switch_sender / sms_healthy. Params: messages_per_month=, segments_avg= (required), price_per_segment_usd=, platform_monthly_usd=, delivery_fail_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "messages_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "SMS messages sent per month, required",
+            "example": "12000"
+          },
+          {
+            "name": "segments_avg",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average segments per message, required",
+            "example": "1.6"
+          },
+          {
+            "name": "price_per_segment_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per segment, default 0.0079",
+            "example": "0.0079"
+          },
+          {
+            "name": "platform_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "SMS platform monthly fee, default 20",
+            "example": "20"
+          },
+          {
+            "name": "delivery_fail_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent failed deliveries 0-100, default 8",
+            "example": "8"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-transcription-cost": {
+      "get": {
+        "summary": "Agent Transcription Cost",
+        "description": "x402-agent-transcription-cost: what does speech-to-text cost the agent loop? Audio minutes x per-minute price with re-transcription waste and human review labor, returning cache_transcripts / review_broader / transcription_healthy. Params: audio_minutes=, price_per_minute_usd= (required), redundancy_pct=, human_review_minutes_pct=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "audio_minutes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "audio minutes transcribed per month, required",
+            "example": "9000"
+          },
+          {
+            "name": "price_per_minute_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "STT price per audio minute, required",
+            "example": "0.0043"
+          },
+          {
+            "name": "redundancy_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of audio re-transcribed 0-100, default 15",
+            "example": "15"
+          },
+          {
+            "name": "human_review_minutes_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of minutes human-reviewed 0-100, default 0",
+            "example": "10"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "reviewer hourly rate, default 40",
+            "example": "40"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-maps-cost": {
+      "get": {
+        "summary": "Agent Maps Cost",
+        "description": "x402-agent-maps-cost: what does geocoding and places data cost the agent? Base calls plus premium-endpoint share at the multiplier with duplicate-call waste, returning drop_premium / cache_geocode / maps_healthy. Params: calls_per_month=, price_per_call_usd= (required), premium_pct=, premium_multiplier=, duplicate_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "calls_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "maps API calls per month, required",
+            "example": "50000"
+          },
+          {
+            "name": "price_per_call_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "base price per call, required",
+            "example": "0.005"
+          },
+          {
+            "name": "premium_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of calls on premium endpoints 0-100, default 0",
+            "example": "0"
+          },
+          {
+            "name": "premium_multiplier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price multiplier for premium calls, default 5",
+            "example": "5"
+          },
+          {
+            "name": "duplicate_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent duplicate calls 0-100, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-scraper-cost": {
+      "get": {
+        "summary": "Agent Scraper Cost",
+        "description": "x402-agent-scraper-cost: what does web scraping cost the agent? Requests x price x proxy multiplier with blocked-request waste, returning per-success USD and rotate_residential / drop_proxy / scraper_healthy. Params: requests_per_month=, price_per_request_usd= (required), proxy_multiplier=, block_pct=, platform_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "requests_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "scrape requests per month, required",
+            "example": "100000"
+          },
+          {
+            "name": "price_per_request_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per request at multiplier 1, required",
+            "example": "0.001"
+          },
+          {
+            "name": "proxy_multiplier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average credit multiplier, default 2",
+            "example": "2"
+          },
+          {
+            "name": "block_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent requests blocked 0-100, default 25",
+            "example": "25"
+          },
+          {
+            "name": "platform_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "scraping platform monthly fee, default 99",
+            "example": "99"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-accounting-cost": {
+      "get": {
+        "summary": "Agent Accounting Cost",
+        "description": "x402-agent-accounting-cost: what does bookkeeping cost the agent operation? Seats x price plus reconciliation labor x rate on unmatched transactions, returning per-transaction USD and raise_automatch / consolidate_seats / accounting_healthy. Params: seats=, transactions_per_month= (required), seat_cost_usd=, recon_hours=, hourly_rate_usd=, auto_match_pct=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "bookkeeper seats, required",
+            "example": "6"
+          },
+          {
+            "name": "transactions_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "transactions posted per month, required",
+            "example": "2400"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 35",
+            "example": "35"
+          },
+          {
+            "name": "recon_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "manual reconciliation hours per month, default 8",
+            "example": "9"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "bookkeeper hourly rate, default 45",
+            "example": "45"
+          },
+          {
+            "name": "auto_match_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent transactions auto-matched 0-100, default 60",
+            "example": "60"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

@@ -475,6 +475,11 @@ import { knowledgeBaseCostTool } from "../_lib/x402tools/x402-agent-kb-cost.mjs"
 import { helpdeskCostTool } from "../_lib/x402tools/x402-agent-helpdesk-cost.mjs";
 import { backupCostTool } from "../_lib/x402tools/x402-agent-backup-cost.mjs";
 import { statusPageCostTool } from "../_lib/x402tools/x402-agent-status-page-cost.mjs";
+import { smsCostTool } from "../_lib/x402tools/x402-agent-sms-cost.mjs";
+import { transcriptionCostTool } from "../_lib/x402tools/x402-agent-transcription-cost.mjs";
+import { mapsCostTool } from "../_lib/x402tools/x402-agent-maps-cost.mjs";
+import { scraperCostTool } from "../_lib/x402tools/x402-agent-scraper-cost.mjs";
+import { accountingCostTool } from "../_lib/x402tools/x402-agent-accounting-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -956,6 +961,11 @@ export const TOOLS = {
   "x402-agent-helpdesk-cost": helpdeskCostTool,
   "x402-agent-backup-cost": backupCostTool,
   "x402-agent-status-page-cost": statusPageCostTool,
+  "x402-agent-sms-cost": smsCostTool,
+  "x402-agent-transcription-cost": transcriptionCostTool,
+  "x402-agent-maps-cost": mapsCostTool,
+  "x402-agent-scraper-cost": scraperCostTool,
+  "x402-agent-accounting-cost": accountingCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,

@@ -12267,6 +12267,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-sms-cost",
+      "description": "x402-agent-sms-cost: what does agent SMS traffic cost? Messages x average segments x per-segment price plus platform fee, with failed-delivery waste and trim_segments / switch_sender / sms_healthy. Params: messages_per_month=, segments_avg= (required), price_per_segment_usd=, platform_monthly_usd=, delivery_fail_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-transcription-cost",
+      "description": "x402-agent-transcription-cost: what does speech-to-text cost the agent loop? Audio minutes x per-minute price with re-transcription waste and human review labor, returning cache_transcripts / review_broader / transcription_healthy. Params: audio_minutes=, price_per_minute_usd= (required), redundancy_pct=, human_review_minutes_pct=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-maps-cost",
+      "description": "x402-agent-maps-cost: what does geocoding and places data cost the agent? Base calls plus premium-endpoint share at the multiplier with duplicate-call waste, returning drop_premium / cache_geocode / maps_healthy. Params: calls_per_month=, price_per_call_usd= (required), premium_pct=, premium_multiplier=, duplicate_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-scraper-cost",
+      "description": "x402-agent-scraper-cost: what does web scraping cost the agent? Requests x price x proxy multiplier with blocked-request waste, returning per-success USD and rotate_residential / drop_proxy / scraper_healthy. Params: requests_per_month=, price_per_request_usd= (required), proxy_multiplier=, block_pct=, platform_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-accounting-cost",
+      "description": "x402-agent-accounting-cost: what does bookkeeping cost the agent operation? Seats x price plus reconciliation labor x rate on unmatched transactions, returning per-transaction USD and raise_automatch / consolidate_seats / accounting_healthy. Params: seats=, transactions_per_month= (required), seat_cost_usd=, recon_hours=, hourly_rate_usd=, auto_match_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
