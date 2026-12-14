@@ -25,6 +25,7 @@ function truncate(value, depth = 0) {
 export async function serveGenericPreview(tool, req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("X-API-Feedback", `https://sipiteno.com/api/x402-feedback?tool=${tool.slug}`);
   const ip = String((req.headers && (req.headers["x-forwarded-for"] || req.headers["x-real-ip"])) || "local").split(",")[0].trim();
   const now = Date.now();
   const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
@@ -69,6 +70,7 @@ export async function serveGenericPreview(tool, req, res) {
     would_charge: ok,
     decision: ok ? `paid call would settle $${tool.priceLabel}` : `paid call would NOT be charged: ${(out && out.error) || "error"}`,
     result: truncate(resultSource),
+    feedback: `https://sipiteno.com/api/x402-feedback?tool=${tool.slug}`,
     paid_endpoint: tool.path,
     full_call: tool.method === "POST" ? `POST ${tool.path} JSON ${JSON.stringify(tool.exampleQuery || {})}` : `GET ${tool.path}?${new URLSearchParams(tool.exampleQuery || {}).toString()}`,
   };
