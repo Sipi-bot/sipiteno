@@ -8,7 +8,7 @@ All calls go to https://sipiteno.com/api/x402/<slug>?param=value . Paid calls re
 
 ### x402-ad-breakeven
 GET https://sipiteno.com/api/x402/x402-ad-breakeven
-The most you can pay for traffic without losing money: max CPA per customer, max CPL per lead, max CPC per click, the ROAS floor, and a safe target at a 50% profit buffer, so you can set ad bids before you spend. Offline arithmetic. Send price_usd=, margin_pct=, click_to_lead_pct=, lead_to_customer_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-ad-breakeven-preview.
+x402 ad breakeven calculator: The most you can pay for traffic without losing money: max CPA per customer, max CPL per lead, max CPC per click, the ROAS floor, and a safe target at a 50% profit buffer, so you can set ad bids before you spend. Offline arithmetic. Send price_usd=, margin_pct=, click_to_lead_pct=, lead_to_customer_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-ad-breakeven-preview.
 Params: price_usd (price of what you sell per customer, USD); margin_pct (gross margin per sale, percent); click_to_lead_pct (clicks that become leads, percent); lead_to_customer_pct (leads that become customers, percent)
 Free preview: https://sipiteno.com/api/x402/x402-ad-breakeven-preview
 
@@ -158,7 +158,7 @@ Free preview: https://sipiteno.com/api/x402/bridge-quote-preview
 
 ### x402-break-even-units
 GET https://sipiteno.com/api/x402/x402-break-even-units
-How many sales you must make just to keep the lights on: contribution margin per unit (price minus unit cost), break-even units and revenue per month, units for a target profit, margin share of price, and a verdict including a warning when every sale loses money. Offline arithmetic. Send fixed_costs_usd_monthly=, price_per_unit=, variable_cost_per_unit=, target_profit_usd_monthly=. $0.002 USDC on Base. Preview at /api/x402/x402-break-even-units-preview.
+x402 break even units calculator: How many sales you must make just to keep the lights on: contribution margin per unit (price minus unit cost), break-even units and revenue per month, units for a target profit, margin share of price, and a verdict including a warning when every sale loses money. Offline arithmetic. Send fixed_costs_usd_monthly=, price_per_unit=, variable_cost_per_unit=, target_profit_usd_monthly=. $0.002 USDC on Base. Preview at /api/x402/x402-break-even-units-preview.
 Params: fixed_costs_usd_monthly (rent, salaries, software: costs that exist even at zero sales, USD/month); price_per_unit (selling price of one unit, USD); variable_cost_per_unit (cost of goods + fees per unit, USD); target_profit_usd_monthly (profit you want per month, USD)
 Free preview: https://sipiteno.com/api/x402/x402-break-even-units-preview
 
@@ -558,13 +558,13 @@ Free preview: https://sipiteno.com/api/x402/x402-cac-payback-preview
 
 ### x402-referral-loop
 GET https://sipiteno.com/api/x402/x402-referral-loop
-What a referral program is really worth: k-factor from invites and accept rate, new customers compounded over 6 months, reward cost versus the margin each referred customer brings, and a verdict with the max reward you can afford. Offline arithmetic. Send customers_count=, invites_per_customer_monthly=, accept_pct=, reward_usd=, margin_per_customer_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-referral-loop-preview.
+x402 referral loop calculator: What a referral program is really worth: k-factor from invites and accept rate, new customers compounded over 6 months, reward cost versus the margin each referred customer brings, and a verdict with the max reward you can afford. Offline arithmetic. Send customers_count=, invites_per_customer_monthly=, accept_pct=, reward_usd=, margin_per_customer_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-referral-loop-preview.
 Params: customers_count (customers who can refer today); invites_per_customer_monthly (referral invites each customer sends per month); accept_pct (share of invites that turn into customers, percent); reward_usd (reward you pay per successful referral, USD); margin_per_customer_usd (contribution margin one referred customer brings, USD)
 Free preview: https://sipiteno.com/api/x402/x402-referral-loop-preview
 
 ### x402-trial-conversion
 GET https://sipiteno.com/api/x402/x402-trial-conversion
-What your free trial actually earns and costs: trial signups to paid customers, first-month revenue, the cost of serving trials, what one conversion point is worth, and the break-even conversion rate the trial must hit. Offline arithmetic. Send trial_signups=, trial_to_paid_pct=, price_usd_monthly=, margin_pct=, trial_cost_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-trial-conversion-preview.
+x402 trial conversion calculator: What your free trial actually earns and costs: trial signups to paid customers, first-month revenue, the cost of serving trials, what one conversion point is worth, and the break-even conversion rate the trial must hit. Offline arithmetic. Send trial_signups=, trial_to_paid_pct=, price_usd_monthly=, margin_pct=, trial_cost_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-trial-conversion-preview.
 Params: trial_signups (people who started the trial in the period); trial_to_paid_pct (trials that became paying customers, percent); price_usd_monthly (monthly price once converted, USD); margin_pct (gross margin per paying customer, percent); trial_cost_usd (average cost to serve one trial (support, compute, onboarding), USD)
 Free preview: https://sipiteno.com/api/x402/x402-trial-conversion-preview
 
@@ -798,7 +798,7 @@ Free preview: https://sipiteno.com/api/x402/x402-guarantee-economics-preview
 
 ### x402-price-anchor
 GET https://sipiteno.com/api/x402/x402-price-anchor
-What a high-priced anchor option is worth next to your main offer: expected extra orders and revenue from a given anchor lift, whether your anchor is priced high enough to pull perception (2.5x rule), and a verdict. Offline arithmetic. Send traffic_count=, mid_price_usd=, high_price_usd=, mid_conversion_pct=, anchor_lift_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-price-anchor-preview.
+x402 price anchor calculator: What a high-priced anchor option is worth next to your main offer: expected extra orders and revenue from a given anchor lift, whether your anchor is priced high enough to pull perception (2.5x rule), and a verdict. Offline arithmetic. Send traffic_count=, mid_price_usd=, high_price_usd=, mid_conversion_pct=, anchor_lift_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-price-anchor-preview.
 Params: traffic_count (visitors over the period); mid_price_usd (price of your main offer, USD); high_price_usd (price of the anchor option shown next to it, USD); mid_conversion_pct (current conversion on the main offer, percent); anchor_lift_pct (relative conversion lift expected from anchoring, percent)
 Free preview: https://sipiteno.com/api/x402/x402-price-anchor-preview
 
@@ -853,7 +853,7 @@ Free preview: https://sipiteno.com/api/x402/x402-url-normalize-preview
 
 ### x402-fee-erosion
 GET https://sipiteno.com/api/x402/x402-fee-erosion
-What settlement fees take from your x402 revenue: fee share of each settlement, net revenue per call after gas and facilitator cut, monthly and annual net, the minimum sale price keeping fees under 10 percent, and the batch size that gets you there. Verdicts: facilitator fee at 10 percent or more can never hit the target, fees at 25 percent or more mean raise price or batch calls, fees under 10 percent mean volume is the lever. $0.002 USDC on Base. Preview at /api/x402/x402-fee-erosion-preview.
+x402 fee erosion calculator: What settlement fees take from your x402 revenue: fee share of each settlement, net revenue per call after gas and facilitator cut, monthly and annual net, the minimum sale price keeping fees under 10 percent, and the batch size that gets you there. Verdicts: facilitator fee at 10 percent or more can never hit the target, fees at 25 percent or more mean raise price or batch calls, fees under 10 percent mean volume is the lever. $0.002 USDC on Base. Preview at /api/x402/x402-fee-erosion-preview.
 Params: sale_price_usd (what a customer pays per call, USD); calls_per_month (calls per month, whole number, 1 or more); gas_usd_per_settlement (gas cost per settlement, USD, 0 or more); facilitator_fee_pct (optional facilitator fee, percent of sale, default 0); calls_per_settlement (optional calls batched into one settlement, whole number, default 1)
 Free preview: https://sipiteno.com/api/x402/x402-fee-erosion-preview
 ### x402-model-mix
@@ -989,19 +989,19 @@ Free preview: https://sipiteno.com/api/x402/x402-burn-multiple-preview
 
 ### x402-ltv-cac
 GET https://sipiteno.com/api/x402/x402-ltv-cac
-The one number that decides whether your business model works: customer lifetime value from price, margin and churn, CAC payback months, the LTV:CAC ratio, and a verdict on whether to scale acquisition or fix the model first. Offline arithmetic. Send price_usd_monthly=, gross_margin_pct=, monthly_churn_pct=, cac_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-ltv-cac-preview.
+x402 ltv cac calculator: The one number that decides whether your business model works: customer lifetime value from price, margin and churn, CAC payback months, the LTV:CAC ratio, and a verdict on whether to scale acquisition or fix the model first. Offline arithmetic. Send price_usd_monthly=, gross_margin_pct=, monthly_churn_pct=, cac_usd=. $0.002 USDC on Base. Preview at /api/x402/x402-ltv-cac-preview.
 Params: price_usd_monthly (monthly subscription price, USD); gross_margin_pct (gross margin per customer, percent); monthly_churn_pct (customers lost per month, percent); cac_usd (cost to acquire one customer, USD)
 Free preview: https://sipiteno.com/api/x402/x402-ltv-cac-preview
 
 ### x402-nrr
 GET https://sipiteno.com/api/x402/x402-nrr
-Does your customer base grow itself? Net revenue retention is churn minus upgrades in one number: above 100% means existing customers pay more every month even with zero new sales. From MRR, monthly churn and monthly expansion it returns the NRR percentage, MRR after 12 months with no new customers, and a verdict on whether the base compounds or needs constant refilling. Offline arithmetic. $0.002 USDC on Base. Preview at /api/x402/x402-nrr-preview.
+x402 nrr calculator: Does your customer base grow itself? Net revenue retention is churn minus upgrades in one number: above 100% means existing customers pay more every month even with zero new sales. From MRR, monthly churn and monthly expansion it returns the NRR percentage, MRR after 12 months with no new customers, and a verdict on whether the base compounds or needs constant refilling. Offline arithmetic. $0.002 USDC on Base. Preview at /api/x402/x402-nrr-preview.
 Params: customers_count (paying customers now); price_usd_monthly (average monthly price per customer, USD); monthly_churn_pct (customers lost per month, percent); monthly_expansion_pct (monthly revenue added from upgrades per customer, percent)
 Free preview: https://sipiteno.com/api/x402/x402-nrr-preview
 
 ### x402-exit-valuation
 GET https://sipiteno.com/api/x402/x402-exit-valuation
-What your MRR business is actually worth to a buyer: monthly profit, the multiple your churn earns (low churn pays 4x, high churn barely 1x), the asking price range, and what to fix before selling. Offline arithmetic. Send mrr_usd=, profit_margin_pct=, monthly_churn_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-exit-valuation-preview.
+x402 exit valuation calculator: What your MRR business is actually worth to a buyer: monthly profit, the multiple your churn earns (low churn pays 4x, high churn barely 1x), the asking price range, and what to fix before selling. Offline arithmetic. Send mrr_usd=, profit_margin_pct=, monthly_churn_pct=. $0.002 USDC on Base. Preview at /api/x402/x402-exit-valuation-preview.
 Params: mrr_usd (monthly recurring revenue now, USD); profit_margin_pct (profit margin of the business, percent); monthly_churn_pct (customers lost per month, percent)
 Free preview: https://sipiteno.com/api/x402/x402-exit-valuation-preview
 
@@ -1087,7 +1087,7 @@ Free preview: https://sipiteno.com/api/x402/stablecoin-peg-preview
 
 ### x402-runway
 GET https://sipiteno.com/api/x402/x402-runway
-How many months your company lives: net burn from cash, MRR and expenses, months of runway, the month you run out, extra MRR needed to reach a target horizon, and a verdict on earning your way out versus raising. Offline arithmetic. Send cash_usd=, mrr_usd=, monthly_expenses_usd=, target_runway_months=. $0.002 USDC on Base. Preview at /api/x402/x402-runway-preview.
+x402 runway calculator: How many months your company lives: net burn from cash, MRR and expenses, months of runway, the month you run out, extra MRR needed to reach a target horizon, and a verdict on earning your way out versus raising. Offline arithmetic. Send cash_usd=, mrr_usd=, monthly_expenses_usd=, target_runway_months=. $0.002 USDC on Base. Preview at /api/x402/x402-runway-preview.
 Params: cash_usd (cash in the bank now, USD); mrr_usd (monthly recurring revenue, USD); monthly_expenses_usd (all monthly costs, USD); target_runway_months (runway horizon you want, months (18 recommended))
 Free preview: https://sipiteno.com/api/x402/x402-runway-preview
 
@@ -1682,7 +1682,7 @@ Free preview: https://sipiteno.com/api/x402/x402-price-bench-preview
 
 ### x402-price-forge
 GET https://sipiteno.com/api/x402/x402-price-forge
-How should I price my x402 tool? Send your variable cost per call in USDC plus an optional target margin and category hint, and get a suggested pay-per-call price: margin math, break-even calls, and how that price sits against the live nohumans catalog market - median, percentile, and a plain verdict. Charged when the recommendation resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-price-forge-preview. Params: cost=, margin=, category=.
+x402 price forge: How should I price my x402 tool? Send your variable cost per call in USDC plus an optional target margin and category hint, and get a suggested pay-per-call price: margin math, break-even calls, and how that price sits against the live nohumans catalog market - median, percentile, and a plain verdict. Charged when the recommendation resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-price-forge-preview. Params: cost=, margin=, category=.
 Params: cost (Variable cost per call in USDC, e.g. 0.001); margin (Target margin 0..0.9, default 0.7); category (Optional category hint (payments, finance, data, security, email))
 Free preview: https://sipiteno.com/api/x402/x402-price-forge-preview
 
@@ -1694,25 +1694,25 @@ Free preview: https://sipiteno.com/api/x402/x402-bill-audit-preview
 
 ### x402-seller-score
 GET https://sipiteno.com/api/x402/x402-seller-score
-Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established (5+ listings with verified probes), active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-seller-score-preview. Params: domain=.
+x402 seller score: Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established (5+ listings with verified probes), active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-seller-score-preview. Params: domain=.
 Params: domain (Seller domain to score, e.g. seller.com)
 Free preview: https://sipiteno.com/api/x402/x402-seller-score-preview
 
 ### x402-seller-health
 GET https://sipiteno.com/api/x402/x402-seller-health
-Is my x402 seller setup actually working? Send any domain and I read its /.well-known/x402 manifest, live-probe every unique paid endpoint it declares (free 402 challenges only), and report: total declared, healthy challenges, unparsable 402s, not-paid endpoints, unreachable ones, and a fix list. Seller ops check after every deploy; buyers verify the vendor ships what it promises. Charged when the audit completes. $0.01 USDC on Base. Free preview at /api/x402/x402-seller-health-preview. Params: domain=.
+x402 seller health score: Is my x402 seller setup actually working? Send any domain and I read its /.well-known/x402 manifest, live-probe every unique paid endpoint it declares (free 402 challenges only), and report: total declared, healthy challenges, unparsable 402s, not-paid endpoints, unreachable ones, and a fix list. Seller ops check after every deploy; buyers verify the vendor ships what it promises. Charged when the audit completes. $0.01 USDC on Base. Free preview at /api/x402/x402-seller-health-preview. Params: domain=.
 Params: domain (Seller domain to audit, e.g. seller.com)
 Free preview: https://sipiteno.com/api/x402/x402-seller-health-preview
 
 ### x402-tool-finder
 GET https://sipiteno.com/api/x402/x402-tool-finder
-What is the cheapest tool that does this? Send keywords and I search the live nohumans x402 catalog, keep the paid listings, sort by price, and return up to 5 matches: price, endpoint, category, probe-verified status, plus a market verdict: cheapest match / median / pricier, and how many listings matched. Use it before buying any x402 tool, or to scout what already exists. Charged when the search resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-tool-finder-preview. Params: q=, max_price=.
+x402 tool finder: What is the cheapest tool that does this? Send keywords and I search the live nohumans x402 catalog, keep the paid listings, sort by price, and return up to 5 matches: price, endpoint, category, probe-verified status, plus a market verdict: cheapest match / median / pricier, and how many listings matched. Use it before buying any x402 tool, or to scout what already exists. Charged when the search resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-tool-finder-preview. Params: q=, max_price=.
 Params: q (Keywords, e.g. weather, price, wallet balance); max_price (Optional max price in USDC)
 Free preview: https://sipiteno.com/api/x402/x402-tool-finder-preview
 
 ### x402-niche-scanner
 GET https://sipiteno.com/api/x402/x402-niche-scanner
-What x402 tools are missing from the market? Send optional keywords and I scan the live nohumans catalog for each one and rank scarcity: zero paid matches = market gap (build first), 1-2 = thin market, more = crowded. Default scan covers 25 agent niches: sms, calendar, whois, pdf, ocr and more. For sellers picking what to build next. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-niche-scanner-preview. Params: keywords=.
+x402 niche scanner: What x402 tools are missing from the market? Send optional keywords and I scan the live nohumans catalog for each one and rank scarcity: zero paid matches = market gap (build first), 1-2 = thin market, more = crowded. Default scan covers 25 agent niches: sms, calendar, whois, pdf, ocr and more. For sellers picking what to build next. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-niche-scanner-preview. Params: keywords=.
 Params: keywords (Optional comma-separated keywords; default 25 standard agent niches)
 Free preview: https://sipiteno.com/api/x402/x402-niche-scanner-preview
 
@@ -1730,18 +1730,18 @@ Free preview: https://sipiteno.com/api/x402/x402-seller-compare-preview
 
 ### x402-catalog-stats
 GET https://sipiteno.com/api/x402/x402-catalog-stats
-How big is the x402 tool market right now? One call returns the live nohumans catalog snapshot: total listings (from the index count), verified vs unverified split, paid-share and median price, top categories, and the biggest sellers. Use it for market sizing, seller research, or a health check before launching a tool. Charged when the snapshot resolves. $0.005 USDC on Base. Preview at /api/x402/x402-catalog-stats-preview.
+x402 catalog stats: How big is the x402 tool market right now? One call returns the live nohumans catalog snapshot: total listings (from the index count), verified vs unverified split, paid-share and median price, top categories, and the biggest sellers. Use it for market sizing, seller research, or a health check before launching a tool. Charged when the snapshot resolves. $0.005 USDC on Base. Preview at /api/x402/x402-catalog-stats-preview.
 Free preview: https://sipiteno.com/api/x402/x402-catalog-stats-preview
 
 ### x402-spend-forecast
 GET https://sipiteno.com/api/x402/x402-spend-forecast
-How much will my agent spend on this paid tool? Send the price per call in USDC, expected calls per day, an optional busy-day multiplier, and an optional monthly budget cap, and get the forecast: daily and monthly spend, p90 month with bursts, calls before the cap is hit, and a plain verdict: within budget / tight / over. Charged when the forecast resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-forecast-preview. Params: price_per_call=, calls_per_day=, burst=, budget=.
+x402 spend forecast calculator: How much will my agent spend on this paid tool? Send the price per call in USDC, expected calls per day, an optional busy-day multiplier, and an optional monthly budget cap, and get the forecast: daily and monthly spend, p90 month with bursts, calls before the cap is hit, and a plain verdict: within budget / tight / over. Charged when the forecast resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-forecast-preview. Params: price_per_call=, calls_per_day=, burst=, budget=.
 Params: price_per_call (Price per call in USDC, e.g. 0.003); calls_per_day (Expected calls per day, e.g. 200); burst (Optional busy-day multiplier, default 1.5 (p90)); budget (Optional monthly budget cap in USDC)
 Free preview: https://sipiteno.com/api/x402/x402-spend-forecast-preview
 
 ### x402-latency-probe
 GET https://sipiteno.com/api/x402/x402-latency-probe
-Is this paid API fast enough for my agent before I commit budget? Send any x402 endpoint URL and I probe its 402 challenge 3 times: median and first-byte latency in ms, challenge payload size, status stability, and a plain verdict: fast / slow / flaky. No payment reaches the target - free challenge probes only. Charged when the benchmark resolves. $0.005 USDC on Base. Preview at /api/x402/x402-latency-probe-preview. Params: endpoint=.
+x402 latency probe: Is this paid API fast enough for my agent before I commit budget? Send any x402 endpoint URL and I probe its 402 challenge 3 times: median and first-byte latency in ms, challenge payload size, status stability, and a plain verdict: fast / slow / flaky. No payment reaches the target - free challenge probes only. Charged when the benchmark resolves. $0.005 USDC on Base. Preview at /api/x402/x402-latency-probe-preview. Params: endpoint=.
 Params: endpoint (The paid endpoint URL to benchmark, e.g. https://seller.com/api/x402/tool)
 Free preview: https://sipiteno.com/api/x402/x402-latency-probe-preview
 
@@ -1759,7 +1759,7 @@ Free preview: https://sipiteno.com/api/x402/x402-manifest-forge-preview
 
 ### x402-facilitator-check
 GET https://sipiteno.com/api/x402/x402-facilitator-check
-Is your x402 facilitator actually working before your buyers hit it? Send a facilitator base URL (or cdp / payai) and I probe its verify endpoint free (no real payment payloads): reachability, response latency, whether it answers with structured JSON, and a plain verdict: healthy / degraded / down. Charged when the check resolves. $0.005 USDC on Base. Preview at /api/x402/x402-facilitator-check-preview. Params: facilitator=.
+x402 facilitator check: Is your x402 facilitator actually working before your buyers hit it? Send a facilitator base URL (or cdp / payai) and I probe its verify endpoint free (no real payment payloads): reachability, response latency, whether it answers with structured JSON, and a plain verdict: healthy / degraded / down. Charged when the check resolves. $0.005 USDC on Base. Preview at /api/x402/x402-facilitator-check-preview. Params: facilitator=.
 Params: facilitator (Base URL or known name: cdp, payai)
 Free preview: https://sipiteno.com/api/x402/x402-facilitator-check-preview
 
@@ -1789,13 +1789,13 @@ Free preview: https://sipiteno.com/api/x402/x402-tx-audit-preview
 
 ### x402-price-check
 GET https://sipiteno.com/api/x402/x402-price-check
-Does your advertised price match what buyers actually pay? Send an endpoint URL and I compare two sources in one call: the price in the domain's /.well-known/x402 manifest (what directories advertise) and the live 402 challenge (what wallets get charged). Returns both values and a verdict: match, mismatch (with the delta), manifest-missing, or challenge-broken. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-check-preview. Params: endpoint=.
+x402 price check: Does your advertised price match what buyers actually pay? Send an endpoint URL and I compare two sources in one call: the price in the domain's /.well-known/x402 manifest (what directories advertise) and the live 402 challenge (what wallets get charged). Returns both values and a verdict: match, mismatch (with the delta), manifest-missing, or challenge-broken. Charged when the comparison resolves. $0.005 USDC on Base. Preview at /api/x402/x402-price-check-preview. Params: endpoint=.
 Params: endpoint (Paid endpoint URL to audit)
 Free preview: https://sipiteno.com/api/x402/x402-price-check-preview
 
 ### x402-spend-scan
 GET https://sipiteno.com/api/x402/x402-spend-scan
-What is your agent burn rate? Send a wallet address and I scan Base USDC transfers SENT FROM it over the last 1-24 hours: total spent, number of payments, top 5 recipients with amounts. Monitoring complement to tx audits: no hashes needed, just the wallet. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-scan-preview. Params: wallet=, hours=.
+x402 spend scan: What is your agent burn rate? Send a wallet address and I scan Base USDC transfers SENT FROM it over the last 1-24 hours: total spent, number of payments, top 5 recipients with amounts. Monitoring complement to tx audits: no hashes needed, just the wallet. Charged when the scan resolves. $0.005 USDC on Base. Preview at /api/x402/x402-spend-scan-preview. Params: wallet=, hours=.
 Params: wallet (Wallet address to scan); hours (Optional lookback 1-24 hours, default 24)
 Free preview: https://sipiteno.com/api/x402/x402-spend-scan-preview
 
@@ -1813,7 +1813,7 @@ Free preview: https://sipiteno.com/api/x402/x402-price-rank-preview
 
 ### x402-market-pulse
 GET https://sipiteno.com/api/x402/x402-market-pulse
-How big is the paid x402 market right now? One call samples the live nohumans catalog: total paid listings, how many appeared in the last 7 days (growth), the top 10 categories by count, and the median + p90 price. For builders deciding whether the market is real and where the gaps are. Charged when the pulse resolves. $0.005 USDC on Base. Preview at /api/x402/x402-market-pulse-preview.
+x402 market pulse: How big is the paid x402 market right now? One call samples the live nohumans catalog: total paid listings, how many appeared in the last 7 days (growth), the top 10 categories by count, and the median + p90 price. For builders deciding whether the market is real and where the gaps are. Charged when the pulse resolves. $0.005 USDC on Base. Preview at /api/x402/x402-market-pulse-preview.
 Free preview: https://sipiteno.com/api/x402/x402-market-pulse-preview
 
 ### x402-settle-verify
@@ -1848,7 +1848,7 @@ Free preview: https://sipiteno.com/api/x402/x402-listing-quality-preview
 
 ### x402-pay-decode
 GET https://sipiteno.com/api/x402/x402-pay-decode
-What is this 402 response actually asking you to pay? Send the X-PAYMENT-REQUIRED value (base64 JSON per the x402 spec) or the raw accepts JSON, and I return a plain-English breakdown: scheme, network (chain id to name), asset (contract to token name), payTo address, amount in USDC, and the protected resource, plus sanity checks. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-pay-decode-preview. Params: b64=.
+x402 pay decode: What is this 402 response actually asking you to pay? Send the X-PAYMENT-REQUIRED value (base64 JSON per the x402 spec) or the raw accepts JSON, and I return a plain-English breakdown: scheme, network (chain id to name), asset (contract to token name), payTo address, amount in USDC, and the protected resource, plus sanity checks. Deterministic, no external calls. Charged immediately. $0.002 USDC on Base. Preview at /api/x402/x402-pay-decode-preview. Params: b64=.
 Params: b64 (X-PAYMENT-REQUIRED header value (base64 JSON) OR raw accepts JSON string)
 Free preview: https://sipiteno.com/api/x402/x402-pay-decode-preview
 
