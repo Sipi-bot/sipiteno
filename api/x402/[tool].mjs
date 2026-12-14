@@ -465,6 +465,11 @@ import { vectorSearchCostTool } from "../_lib/x402tools/x402-vector-search-cost.
 import { agentContractCostTool } from "../_lib/x402tools/x402-agent-contract-cost.mjs";
 import { callMinutesCostTool } from "../_lib/x402tools/x402-agent-call-minutes-cost.mjs";
 import { dataLabelingCostTool } from "../_lib/x402tools/x402-agent-data-labeling-cost.mjs";
+import { ciMinutesCostTool } from "../_lib/x402tools/x402-agent-ci-minutes-cost.mjs";
+import { schedulingCostTool } from "../_lib/x402tools/x402-agent-scheduling-cost.mjs";
+import { copyQaCostTool } from "../_lib/x402tools/x402-agent-copyqa-cost.mjs";
+import { egressCostTool } from "../_lib/x402tools/x402-agent-egress-cost.mjs";
+import { secretsCostTool } from "../_lib/x402tools/x402-agent-secrets-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -936,6 +941,11 @@ export const TOOLS = {
   "x402-agent-contract-cost": agentContractCostTool,
   "x402-agent-call-minutes-cost": callMinutesCostTool,
   "x402-agent-data-labeling-cost": dataLabelingCostTool,
+  "x402-agent-ci-minutes-cost": ciMinutesCostTool,
+  "x402-agent-scheduling-cost": schedulingCostTool,
+  "x402-agent-copyqa-cost": copyQaCostTool,
+  "x402-agent-egress-cost": egressCostTool,
+  "x402-agent-secrets-cost": secretsCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,
