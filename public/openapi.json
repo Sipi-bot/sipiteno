@@ -39491,6 +39491,366 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-form-builder-cost": {
+      "get": {
+        "summary": "Agent Form Builder Cost",
+        "description": "x402-agent-form-builder-cost: what do form responses cost an agent funnel? Platform fee spread over completed responses after completion and spam rates, with completed-value ROI and move_up / cap_responses / forms_healthy. Params: responses_per_month=, forms= (required), platform_monthly_usd=, completion_pct=, spam_pct=, value_per_completed_response_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "responses_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "form responses per month, required",
+            "example": "5000"
+          },
+          {
+            "name": "forms",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "active forms, required",
+            "example": "8"
+          },
+          {
+            "name": "platform_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "form platform monthly fee, default 25",
+            "example": "89"
+          },
+          {
+            "name": "completion_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "completion percent 0-100, default 65",
+            "example": "65"
+          },
+          {
+            "name": "spam_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "spam/junk percent 0-100, default 5",
+            "example": "5"
+          },
+          {
+            "name": "value_per_completed_response_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "revenue value of one completed response, default 0",
+            "example": "2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-kb-cost": {
+      "get": {
+        "summary": "Agent Knowledge Base Cost",
+        "description": "x402-agent-kb-cost: what does the agent knowledge base cost? Seats x price plus monthly refresh labor x rate against the stale-page share, returning automate_refresh / prune_stale / kb_healthy. Params: pages=, seats= (required), seat_cost_usd=, stale_pct=, refresh_hours=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "pages",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "live pages in the knowledge base, required",
+            "example": "1200"
+          },
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "editor seats, required",
+            "example": "14"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 10",
+            "example": "10"
+          },
+          {
+            "name": "stale_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of pages stale 0-100, default 40",
+            "example": "40"
+          },
+          {
+            "name": "refresh_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human refresh hours per month, default 6",
+            "example": "6"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "editor hourly rate, default 50",
+            "example": "50"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-helpdesk-cost": {
+      "get": {
+        "summary": "Agent Helpdesk Cost",
+        "description": "x402-agent-helpdesk-cost: what does the support desk cost per ticket? Seats x price plus agent handling minutes after deflection x rate, returning per-ticket USD and deflect_more / tweak_macros / helpdesk_healthy. Params: tickets_per_month=, seats= (required), seat_cost_usd=, deflection_pct=, minutes_per_ticket=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "tickets_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tickets opened per month, required",
+            "example": "800"
+          },
+          {
+            "name": "seats",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent seats on the helpdesk, required",
+            "example": "5"
+          },
+          {
+            "name": "seat_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-seat monthly price, default 19",
+            "example": "19"
+          },
+          {
+            "name": "deflection_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent tickets deflected 0-100, default 30",
+            "example": "30"
+          },
+          {
+            "name": "minutes_per_ticket",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent minutes per handled ticket, default 12",
+            "example": "12"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent hourly rate, default 35",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-backup-cost": {
+      "get": {
+        "summary": "Agent Backup Cost",
+        "description": "x402-agent-backup-cost: what does protecting agent data cost? Data GB x per-GB price x retention multiplier plus restore-drill labor x rate, returning tier_storage / automate_drills / backup_healthy. Params: data_gb=, price_per_gb_usd= (required), retention_multiplier=, restore_drill_hours=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "data_gb",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "primary data GB to protect, required",
+            "example": "5000"
+          },
+          {
+            "name": "price_per_gb_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "backup storage price per GB-month, required",
+            "example": "0.006"
+          },
+          {
+            "name": "retention_multiplier",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "storage multiplier from retention copies, default 2",
+            "example": "2"
+          },
+          {
+            "name": "restore_drill_hours",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "manual restore drill hours per month, default 4",
+            "example": "4"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "engineer hourly rate, default 85",
+            "example": "85"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-status-page-cost": {
+      "get": {
+        "summary": "Agent Status Page Cost",
+        "description": "x402-agent-status-page-cost: what does incident communication cost? Status platform fee plus notification minutes per incident x rate, returning per-incident USD and template_updates / right_size_plan / status_healthy. Params: incidents_per_month=, subscribers= (required), platform_monthly_usd=, notify_minutes=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "incidents_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "incidents posted per month, required",
+            "example": "12"
+          },
+          {
+            "name": "subscribers",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "status page subscribers, required",
+            "example": "1200"
+          },
+          {
+            "name": "platform_monthly_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "status page monthly fee, default 99",
+            "example": "99"
+          },
+          {
+            "name": "notify_minutes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human minutes per incident update, default 8",
+            "example": "8"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "communicator hourly rate, default 60",
+            "example": "60"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

@@ -12227,6 +12227,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-form-builder-cost",
+      "description": "x402-agent-form-builder-cost: what do form responses cost an agent funnel? Platform fee spread over completed responses after completion and spam rates, with completed-value ROI and move_up / cap_responses / forms_healthy. Params: responses_per_month=, forms= (required), platform_monthly_usd=, completion_pct=, spam_pct=, value_per_completed_response_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-kb-cost",
+      "description": "x402-agent-kb-cost: what does the agent knowledge base cost? Seats x price plus monthly refresh labor x rate against the stale-page share, returning automate_refresh / prune_stale / kb_healthy. Params: pages=, seats= (required), seat_cost_usd=, stale_pct=, refresh_hours=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-helpdesk-cost",
+      "description": "x402-agent-helpdesk-cost: what does the support desk cost per ticket? Seats x price plus agent handling minutes after deflection x rate, returning per-ticket USD and deflect_more / tweak_macros / helpdesk_healthy. Params: tickets_per_month=, seats= (required), seat_cost_usd=, deflection_pct=, minutes_per_ticket=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-backup-cost",
+      "description": "x402-agent-backup-cost: what does protecting agent data cost? Data GB x per-GB price x retention multiplier plus restore-drill labor x rate, returning tier_storage / automate_drills / backup_healthy. Params: data_gb=, price_per_gb_usd= (required), retention_multiplier=, restore_drill_hours=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-status-page-cost",
+      "description": "x402-agent-status-page-cost: what does incident communication cost? Status platform fee plus notification minutes per incident x rate, returning per-incident USD and template_updates / right_size_plan / status_healthy. Params: incidents_per_month=, subscribers= (required), platform_monthly_usd=, notify_minutes=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
