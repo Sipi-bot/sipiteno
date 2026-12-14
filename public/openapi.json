@@ -27462,11 +27462,12 @@
           }
         },
         "x-sipiteno-example-query": {
-          "images_per_day": "500",
-          "image_width": "1024",
-          "image_height": "1024",
-          "detail": "high",
+          "calls_per_day": "2000",
+          "schema_tokens": "1200",
+          "output_tokens": "400",
           "input_usd_per_mtok": "2.5",
+          "output_usd_per_mtok": "10",
+          "freeform_fail_rate": "0.05",
           "days_per_month": "30"
         },
         "x-sipiteno-params": {
@@ -34332,6 +34333,82 @@
             },
             "description": "hourly cost of the engineer waiting on pipelines, default 70",
             "example": "70"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-embed-bill": {
+      "get": {
+        "summary": "Embed Bill",
+        "description": "x402-embed-bill Embedding bill for a RAG stack: prices the monthly corpus re-embed policy plus the query-embed stream. Re-embedding the whole index re-bills stored text; queries bill per search. Shows both monthly bills, their shares, verdicts: re-embed deltas / cache query embeds / balanced. Send docs_tokens=, reembed_pct=, queries_per_day=, query_tokens=, usd_per_mtok=, days_per_month=. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "docs_tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "total tokens in the embedded corpus, whole number",
+            "example": "50000000"
+          },
+          {
+            "name": "reembed_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of the corpus re-embedded per month, 0-100",
+            "example": "10"
+          },
+          {
+            "name": "queries_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "embed queries per day, whole number",
+            "example": "5000"
+          },
+          {
+            "name": "query_tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tokens per query embedding",
+            "example": "40"
+          },
+          {
+            "name": "usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "embedding price per 1M tokens, USD",
+            "example": "0.02"
+          },
+          {
+            "name": "days_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "serving days per month, whole number",
+            "example": "30"
           }
         ],
         "responses": {

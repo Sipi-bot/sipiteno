@@ -456,6 +456,7 @@ import { refundBufferFitTool } from "../_lib/x402tools/x402-refund-buffer-fit.mj
 import { mppFitTool } from "../_lib/x402tools/x402-mpp-fit.mjs";
 import { uptimeSlaCalculatorTool } from "../_lib/x402tools/x402-uptime-sla-calculator.mjs";
 import { mdLinksTool } from "../_lib/x402tools/x402-md-links.mjs";
+import { embedBillTool } from "../_lib/x402tools/x402-embed-bill.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -914,6 +915,7 @@ export const TOOLS = {
   "x402-mpp-fit": mppFitTool,
     "x402-uptime-sla-calculator": uptimeSlaCalculatorTool,
   "x402-md-links": mdLinksTool,
+  "x402-embed-bill": embedBillTool,
 };
 
 export default async function handler(req, res, deps = {}) {

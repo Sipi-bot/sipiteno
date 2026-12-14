@@ -12078,6 +12078,14 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-embed-bill",
+      "description": "x402-embed-bill Embedding bill for a RAG stack: prices the monthly corpus re-embed policy plus the query-embed stream. Re-embedding the whole index re-bills stored text; queries bill per search. Shows both monthly bills, their shares, verdicts: re-embed deltas / cache query embeds / balanced. Send docs_tokens=, reembed_pct=, queries_per_day=, query_tokens=, usd_per_mtok=, days_per_month=. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
