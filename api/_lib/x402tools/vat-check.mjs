@@ -30,7 +30,7 @@ export const vatCheckTool = {
   outputSchema: {
     type: "object",
     properties: {
-    "reason": {"type":"string","nullable":true}, vat: { type: "string" }, country: { type: "string" }, valid: { type: "boolean" }, name: { type: ["string", "null"] }, address: { type: ["string", "null"] }, checked_at: { type: "string" }, "name_disclosed": { "type": "boolean" }, "vies_status": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
+    "reason": {"type":"string","nullable":true}, vat: { type: "string" }, country: { type: "string" }, valid: { type: "boolean" }, name: { type: ["string", "null"] }, address: { type: ["string", "null"] }, checked_at: { type: "string" }, "name_disclosed": { "type": "boolean" }, "vies_status": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" }, "error": { "type": "string", description: "present only when the check could not complete (vies_unreachable / vies_member_state_unavailable / invalid_vat_format); no payment is taken for these" }, "details": { "type": "string", description: "failure detail from the VIES gateway, present only with error" }, "hint": { "type": "string", description: "usage hint for invalid_vat_format" } },
     required: ["vat", "country", "valid", "checked_at"],
   },
   outputExample: {
