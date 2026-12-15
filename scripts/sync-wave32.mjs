@@ -22,6 +22,7 @@ const SLUGS = [
   ["x402-buyer-conformance-suite", "buyerConformanceSuiteTool", "buyer-trust"],
   ["x402-organic-bar-check", "organicBarCheckTool", "seller-growth"],
   ["x402-organic-progress-tracker", "organicProgressTrackerTool", "seller-growth"],
+  ["x402-promoted-placement-fit", "promotedPlacementFitTool", "seo"],
 ];
 
 const tools = [];
