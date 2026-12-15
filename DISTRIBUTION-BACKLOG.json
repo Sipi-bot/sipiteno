@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15 12:09 EET: routine pass - jaypay 3x201 (1897-1899), payapi 3x409 already-live, 402index 3x201 live, dash 429 window full (3 slugs queued in dash_pending), agent402 listed true, IndexNow 200, pbb 185/539 missing 354",
+  "updated": "2026-12-16 20:10 EET: x402-agent-readiness jaypay 201 #1909 approved (intake probe 402 x402v2), the402 200, dash 429 window still full -> dash_pending, retry next window",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -157,7 +157,8 @@
     "x402-price-benchmark",
     "x402-splits-validator",
     "x402-chain-price-fit",
-    "x402-pii-redact"
+    "x402-pii-redact",
+    "x402-agent-readiness (1909)"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -232,6 +233,7 @@
     "x402-subscription-health",
     "x402-store-check",
     "email-send",
-    "erc20-allowance"
+    "erc20-allowance",
+    "x402-agent-readiness"
   ]
 }
