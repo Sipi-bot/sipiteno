@@ -2,7 +2,7 @@
 
 533 machine-payable tools on Base (dual x402 + MPP). Pay $0.002 per call in USDC via x402, no account, no API key. For agents: every tool has a free preview endpoint (append -preview) that returns the exact response shape with charged:false and would_charge:true, so probe before you pay. For developers: plain GET/POST, JSON in and out, offline arithmetic tools never rate-limit.
 
-All calls go to https://sipiteno.com/api/x402/<slug>?param=value . Paid calls return HTTP 402 with an x402 payment challenge (x402Version 2). MCP clients: JSON-RPC 2.0 endpoint at https://sipiteno.com/api/mcp (initialize, tools/list, tools/call - tools/call runs free preview implementations). Guides: /mpp-api-sellers (selling over MPP), /bedrock-agents-x402 (AWS AgentCore buyers), /state-of-x402-december-2026 (market data), /agent-payment-audit-trail (FCA-ready audit trail), /agent-commerce-standards-comparison (six protocols compared).
+All calls go to https://sipiteno.com/api/x402/<slug>?param=value . Paid calls return HTTP 402 with an x402 payment challenge (x402Version 2). MCP clients: x402-over-MCP server at https://sipiteno.com/api/mcp-x402 (streamable HTTP, tools/list + paid calls via the x402 payment meta; free list_tools_pricing first). Guides: /mpp-api-sellers (selling over MPP), /bedrock-agents-x402 (AWS AgentCore buyers), /state-of-x402-december-2026 (market data), /agent-payment-audit-trail (FCA-ready audit trail), /agent-commerce-standards-comparison (six protocols compared).
 
 ## Ads
 
