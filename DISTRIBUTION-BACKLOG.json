@@ -3,7 +3,13 @@
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
-  "priority": [],
+  "priority": [
+    "x402-figma-seat-cost",
+    "x402-search-api-cost",
+    "x402-image-cdn-cost",
+    "x402-realtime-connections-cost",
+    "x402-headless-cms-cost"
+  ],
   "jaypay_submitted": [
     "base-tx (1758)",
     "bridge-quote (1755)",
@@ -129,7 +135,12 @@
     "x402-vector-search-cost",
     "x402-wait-strategy-cost (1116)",
     "x402-warehouse-scan-cost",
-    "x402-webhook-verify (1251)"
+    "x402-webhook-verify (1251)",
+    "x402-figma-seat-cost",
+    "x402-search-api-cost",
+    "x402-image-cdn-cost",
+    "x402-realtime-connections-cost",
+    "x402-headless-cms-cost"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -177,11 +188,6 @@
     "x402-freemium-margin"
   ],
   "dash_pending": [
-    "x402-agent-approval-lag-cost",
-    "x402-agent-mpp-channel-cost",
-    "x402-agent-pm-seat-cost",
-    "x402-agent-retool-cost",
-    "x402-agent-session-replay-cost",
     "x402-agent-slack-cost",
     "x402-agent-stripe-cost",
     "x402-agent-support-resolution-cost",
