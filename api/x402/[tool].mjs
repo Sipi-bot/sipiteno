@@ -434,6 +434,9 @@ import { agentMarketShareTool } from "../_lib/x402tools/x402-agent-market-share.
 import { accountantLoopTool } from "../_lib/x402tools/x402-agent-accountant-loop.mjs";
 import { agentAgeCheckTool } from "../_lib/x402tools/x402-agent-age-check.mjs";
 import { registryNoiseIndexTool } from "../_lib/x402tools/x402-registry-noise-index.mjs";
+import { payeeBindingCheckTool } from "../_lib/x402tools/x402-payee-binding-check.mjs";
+import { lifecycleAuditTool } from "../_lib/x402tools/x402-lifecycle-audit.mjs";
+import { lnbtcReadinessTool } from "../_lib/x402tools/x402-lnbtc-readiness.mjs";
 import { deliveryProofTool } from "../_lib/x402tools/x402-delivery-proof.mjs";
 import { disputePackTool } from "../_lib/x402tools/x402-dispute-pack.mjs";
 import { splitNetTool } from "../_lib/x402tools/x402-split-net.mjs";
@@ -976,6 +979,9 @@ export const TOOLS = {
   "x402-agent-accountant-loop": accountantLoopTool,
   "x402-agent-age-check": agentAgeCheckTool,
   "x402-registry-noise-index": registryNoiseIndexTool,
+  "x402-payee-binding-check": payeeBindingCheckTool,
+  "x402-lifecycle-audit": lifecycleAuditTool,
+  "x402-lnbtc-readiness": lnbtcReadinessTool,
   "x402-delivery-proof": deliveryProofTool,
   "x402-dispute-pack": disputePackTool,
   "x402-split-net": splitNetTool,

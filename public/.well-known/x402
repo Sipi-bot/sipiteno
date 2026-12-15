@@ -12755,6 +12755,30 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payee-binding-check",
+      "description": "x402 payee binding check: verify an x402 endpoint keeps asking one stable wallet for one stable price before you pay. We GET the URL twice unpaid and check: 402 challenge, one accept with a payTo wallet, same wallet and same integer amount both fetches, resource.url matching the request, x402Version 2, scheme exact on eip155. Returns per-check results and a bound / partial / unbound verdict. Params: url (required). $0.003 USDC on Base. Free preview at /api/x402/x402-payee-binding-check-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security-audit"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-lifecycle-audit",
+      "description": "x402-lifecycle-audit: seller-side self-audit of a paid x402 endpoint's payment lifecycle, inspired by Dec 2026 lifecycle-security research (RelPay). Five keyless bare GETs: 402 with a challenge, replay-stable pricing (same amount+payTo twice, no A/B double-charge), no paid-output leak in the -preview tier, a feedback/refund path, and paymentHeader+facilitator declared. Verdict: sound / partial / risky. $0.003 USDC on Base. Free preview at /api/x402/x402-lifecycle-audit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security-audit"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-lnbtc-readiness",
+      "description": "x402-lnbtc-readiness: is your paid endpoint ready for Lightning x402 buyers? Send a URL and we probe, keyless: your /.well-known/x402 manifest, the bare 402 challenge (accepts[] scheme lnbtc or l402, howto, extensions) and ai-plugin.json / llms.txt for lightning mentions. Verdict ready / partial / absent plus 1-3 concrete fixes: add an lnbtc accept, document the preimage flow, list in AgentPay402. Charged $0.002 when the scan resolves.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security-audit"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
