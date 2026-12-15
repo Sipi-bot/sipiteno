@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16 20:10 EET: x402-agent-readiness jaypay 201 #1909 approved (intake probe 402 x402v2), the402 200, dash 429 window still full -> dash_pending, retry next window",
+  "updated": "2026-12-16 20:30 EET: x402-agent-readiness dash REGISTERED verified:true (endpoint_id sipiteno.com/api/x402/x402-agent-readiness), jaypay #1909 approved, the402 200 accepted (public visibility via moderation queue, not yet listed - same for pii-redact)",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -233,7 +233,6 @@
     "x402-subscription-health",
     "x402-store-check",
     "email-send",
-    "erc20-allowance",
-    "x402-agent-readiness"
+    "erc20-allowance"
   ]
 }
