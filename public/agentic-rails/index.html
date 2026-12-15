@@ -30,6 +30,9 @@ ul{padding-left:1.2rem}a{color:#0b5fff}
 <tr><td><strong>JPYC on Polygon</strong></td><td>JPY stablecoin</td><td>AgentPay402 MCP in Claude or Muse (alpha), live since late November</td><td>Signed as EIP-3009, no POL needed; defaults 15 JPYC per payment, 150 per 24 h</td></tr>
 <tr><td><strong>Lightning L402</strong></td><td>Bitcoin sats</td><td>AgentPay402 MCP alpha (13 Dec); user picks Lightning, pays from own wallet, submits preimage</td><td>Tested 1–50 sats per call; default caps 150 sats per payment, 1500 per 24 h; irreversible</td></tr>
 <tr><td><strong>Lightning lnbtc</strong></td><td>Bitcoin sats</td><td>Same alpha; extends the x402 exact scheme to Lightning; invoice carries a request hash, payee checked against the signer</td><td>Same caps; preimage must match before the seller is called</td></tr>
+<tr><td><strong>EUR MiCAR tokens</strong></td><td>EURC/CHF/SEK-style regulated tokens</td><td>AllUnity (BaFin-licensed, Germany) launched an x402-based agentic paywall and facilitator on 9 Dec 2026; same x402 exact flow, EUR settlement</td><td>MiCAR-regulated EUR settlement for EU buyers; useful when the buyer's treasury cannot hold USD stablecoins</td></tr>
+<tr><td><strong>Agent virtual wallets</strong></td><td>x402 rails, merchant-approved</td><td>Cloudflare launched agent Virtual Wallets with per-agent spending limits and approved-merchant lists (9 Dec 2026)</td><td>The agent's operator whitelists sellers; being listed in verified directories decides whether you are reachable at all</td></tr>
+<tr><td><strong>Card rails (enterprise)</strong></td><td>Cards via Visa/Mastercard agent protocols</td><td>Visa Trusted Agent Protocol verifies agents and blocks malicious ones; Mastercard Agent Pay and ACI Agentic Commerce target large merchants</td><td>Not reachable for independent x402 sellers yet; watch it, do not build for it</td></tr>
 </table>
 
 <h2>What sellers should do about it</h2>
@@ -39,6 +42,7 @@ ul{padding-left:1.2rem}a{color:#0b5fff}
 <li><strong>Add Lightning only when buyers show up.</strong> Three of seven services failed first-try retrieval in the alpha tests; check readiness first with the <a href="/api/x402/x402-lnbtc-readiness">lnbtc readiness tool</a>.</li>
 <li><strong>On Cardano, bundle or leave.</strong> Cardano joined x402 mainnet on 10 Dec, but minimum output and fees make single sub-dollar calls wasteful (fee share ~17% at 1 ADA, ~2% at 10 ADA). Check fit with the <a href="/api/x402/x402-chain-price-fit">chain price fit tool</a>.</li>
 <li><strong>Validate split configs before you list them.</strong> Solana splits have strict spec rules (fixed amounts, distinct wallets, merchant keeps the remainder). The <a href="/api/x402/x402-splits-validator">splits validator</a> checks them for $0.003.</li>
+<li><strong>Scrub personal data before your agent forwards text anywhere.</strong> Buyers are already paying for this: redaction was the first thing agents paid for on new catalogs. The <a href="/api/x402/x402-pii-redact">pii-redact tool</a> masks emails, phones, Luhn-checked cards, SSNs, API keys and IPs in one $0.001 call.</li>
 </ul>
 
 <h2>Tools on this site</h2>
