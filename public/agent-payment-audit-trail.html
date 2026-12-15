@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent payment audit trail: the FCA-ready action log for AI agent spend (2026)</title>
+<meta name="description" content="Regulators from the UK FCA onward now ask whether a firm accepts payments instructed by AI agents. What an agent payment audit trail must contain: per-call action log, settlement verification, delegation caps, and how to grade your readiness in one call.">
+<meta name="keywords" content="agent payment audit trail, fca agentic ai, ai agent payments compliance, agent spend log, delegation cap, machine payment record keeping">
+<link rel="canonical" href="https://sipiteno.com/agent-payment-audit-trail">
+<meta property="og:title" content="Your agents move money. Can you show the log?">
+<meta property="og:description" content="The FCA now asks firms whether they accept payments instructed by AI agents. The audit trail an agent operation needs, and free checkers for each piece.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/agent-payment-audit-trail">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.6rem 0 .5rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+code{background:var(--card);padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1.5rem 0}
+.small{font-size:.85rem;color:var(--mut)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What did the FCA say about agentic AI payments?","acceptedAnswer":{"@type":"Answer","text":"On 24 November 2026 the UK Financial Conduct Authority warned firms that agentic AI products moving money can blur the boundary between regulated and unregulated activity, and said firms should consider whether to accept payments instructed by an AI agent or sent from an agent-controlled wallet."}},
+{"@type":"Question","name":"What must an agent payment audit trail contain?","acceptedAnswer":{"@type":"Answer","text":"Four pieces: a per-call action log linking every payment to the instruction that caused it, independent settlement verification against the chain, delegation caps proving spend authority was bounded before it was used, and retention the regulator can read without your agents' help."}},
+{"@type":"Question","name":"What does an audit-trail readiness check cost?","acceptedAnswer":{"@type":"Answer","text":"The component checkers on this page are free previews. The full $29 readiness teardown grades your live endpoint stack against the same checks."}}]}
+</script>
+</head>
+<body>
+<main>
+<h1>Your agents move money. Can you show the log?</h1>
+<p class="lead">On 24 November 2026 the UK's Financial Conduct Authority told firms the quiet part out loud: if an AI agent instructs a payment, the firm may be inside regulated territory - and it should decide, deliberately, whether to accept <strong>payments instructed by an agent or sent from an agent-controlled wallet</strong>. Meanwhile Chainalysis just acquired an AI-agent-payments startup, which tells you where the compliance money is going. Every firm operating agents is about to be asked one question: <em>show me the trail</em>.</p>
+
+<h2>The four pieces of an agent payment audit trail</h2>
+<table>
+<tr><th>Piece</th><th>What it proves</th><th>Free checker</th></tr>
+<tr><td>Per-call action log</td><td>every payment links to the instruction that caused it, in order</td><td><a href="https://sipiteno.com/api/x402/x402-action-log-chain-preview">x402-action-log-chain</a></td></tr>
+<tr><td>Settlement verification</td><td>the on-chain record matches what your books claim</td><td><a href="https://sipiteno.com/api/x402/x402-tx-audit-preview">x402-tx-audit</a></td></tr>
+<tr><td>Delegation caps</td><td>spend authority was bounded before it was used, not after</td><td><a href="https://sipiteno.com/api/x402/x402-delegation-cap-preview">x402-delegation-cap</a></td></tr>
+<tr><td>Approval cost model</td><td>human-in-the-loop lag is measured, not vibes</td><td><a href="https://sipiteno.com/api/x402/x402-agent-approval-lag-cost-preview?approvals_monthly=300&amp;avg_wait_min=15">x402-agent-approval-lag-cost</a></td></tr>
+</table>
+
+<h2>The pattern regulators accept</h2>
+<p>Three properties, all boring on purpose: <strong>deterministic</strong> (the same inputs produce the same log entry, so the trail cannot drift), <strong>chained</strong> (each entry binds to the previous one, so gaps are visible), and <strong>machine-first</strong> (a log your agents cannot read is a log your agents will break). Everything on this page ships as $0.002-per-call endpoints - no dashboard, no account - because the audit trail has to outlive the vendor.</p>
+
+<div class="cta">
+<h3 style="margin-top:0">Grade your whole stack before the regulator asks</h3>
+<p>The <a href="https://buy.stripe.com/3cIdR86gP4lacEKdYk0x21v"><strong>$29 readiness teardown</strong></a> runs the same checks on your live endpoints that we run on every catalog listing here - payment flow, identity, delegation and audit trail - and hands you the fix list as a document you can forward.</p>
+</div>
+
+<h2>FAQ</h2>
+<h3>Is FCA guidance binding outside the UK?</h3>
+<p>It is guidance, not rules - but it names the test every regulator is converging on: deliberate, documented acceptance of agent-instructed payments. Building the trail now is cheaper than building it under a deadline.</p>
+<h3>Do micropayments even need this?</h3>
+<p>Especially micropayments: thousands of $0.002 calls generate exactly the kind of volume nobody reconciles by hand. The trail must be automatic or it does not exist.</p>
+<p class="small">Part of the <a href="https://sipiteno.com/x402-catalog.html">Sipiteno x402 catalog</a> - deterministic, keyless tools agents and their auditors can both read.</p>
+</main>
+</body>
+</html>

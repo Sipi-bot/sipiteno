@@ -12667,6 +12667,54 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-mpp-channel-cost",
+      "description": "x402-agent-mpp-channel-cost: does a Tempo MPP payment channel beat per-call settlement at your volume? Open fee plus channel fee percent plus topups vs per-call percent, returning use_channel / use_per_call / either_healthy. Params: calls_monthly=, per_call_price_usd= (required), per_call_fee_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-micropayments-price-floor",
+      "description": "x402-micropayments-price-floor: the lowest price a per-call agent API can charge before settlement fees eat the margin. Price floor from settlement fee and target margin percent, returning raise_price / price_floor_ok / settlement_too_heavy. Params: current_price_usd=, settlement_fee_usd= (required), min_margin_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-chain-coverage-cost",
+      "description": "x402-chain-coverage-cost: which chain should your paid agent API settle on? Per-chain settlement cost and finality from a fixed coverage table (base, solana, polygon, arbitrum, bnb, avalanche, sei, cardano), returning base_optimal / near_base / costly_chain. Params: chain=, calls_monthly= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-approval-lag-cost",
+      "description": "x402-agent-approval-lag-cost: what does human approval lag cost an agent operation? Approval wait time x operator rate plus SLA breach cost, returning raise_autonomy / batch_approvals / approval_healthy. Params: approvals_monthly=, avg_wait_min= (required), operator_hourly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payer-risk-cost",
+      "description": "x402-payer-risk-cost: how risky is your agent payer base? Top-payer concentration and repeat-payer share with a verdict, returning diversify / nurture_repeat / payer_base_healthy. Params: total_volume_usd=, top_payer_volume_usd=, payers_count= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-web-bot-auth-cost",
+      "description": "x402-agent-web-bot-auth-cost: what does missing verified bot identity cost an API seller? Readiness score out of 5 flags (manifest, openapi, llms.txt, preview, web bot auth) plus missed agent traffic value, returning add_web_bot_auth / add_machine_signs / identity_ready. Params: agent_calls_monthly= (required), flags as 1/0. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

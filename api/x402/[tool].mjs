@@ -525,6 +525,12 @@ import { analyticsCostTool } from "../_lib/x402tools/x402-agent-analytics-cost.m
 import { newsletterCostTool } from "../_lib/x402tools/x402-agent-newsletter-cost.mjs";
 import { databaseCostTool } from "../_lib/x402tools/x402-agent-database-cost.mjs";
 import { llmSpendCostTool } from "../_lib/x402tools/x402-agent-llm-spend-cost.mjs";
+import { mppChannelCostTool } from "../_lib/x402tools/x402-agent-mpp-channel-cost.mjs";
+import { priceFloorTool } from "../_lib/x402tools/x402-micropayments-price-floor.mjs";
+import { chainCoverageTool } from "../_lib/x402tools/x402-chain-coverage-cost.mjs";
+import { approvalLagTool } from "../_lib/x402tools/x402-agent-approval-lag-cost.mjs";
+import { payerRiskTool } from "../_lib/x402tools/x402-payer-risk-cost.mjs";
+import { webBotAuthTool } from "../_lib/x402tools/x402-agent-web-bot-auth-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -1056,6 +1062,12 @@ export const TOOLS = {
   "x402-agent-newsletter-cost": newsletterCostTool,
   "x402-agent-database-cost": databaseCostTool,
   "x402-agent-llm-spend-cost": llmSpendCostTool,
+  "x402-agent-mpp-channel-cost": mppChannelCostTool,
+  "x402-micropayments-price-floor": priceFloorTool,
+  "x402-chain-coverage-cost": chainCoverageTool,
+  "x402-agent-approval-lag-cost": approvalLagTool,
+  "x402-payer-risk-cost": payerRiskTool,
+  "x402-agent-web-bot-auth-cost": webBotAuthTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,
