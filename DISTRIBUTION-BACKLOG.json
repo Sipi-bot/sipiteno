@@ -1,5 +1,5 @@
 {
-  "updated": "17 Dec 2026 01:10 EET: price-intel jaypay 201 #1915 approved, the402 200; snapshot generator scans all 562 modules -> 555 priced entries (public/data/x402-price-snapshot.json); dash still 429, drain queue 26",
+  "updated": "17 Dec 2026 01:55 EET: sla-check jaypay 201 #1916 approved, the402 200; dogfood caught our own cold start (p95 4310ms first run vs warm p50 82ms) - tool works as designed; dash queue 27, drain covers",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -161,7 +161,8 @@
     "x402-agent-readiness (1909)",
     "x402-monetization-gateway-readiness (1913)",
     "x402-mcp-listing-check (1914)",
-    "x402-price-intel (1915)"
+    "x402-price-intel (1915)",
+    "x402-sla-check (1916)"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -240,6 +241,7 @@
     "x402-monetization-gateway-readiness",
     "x402-payer-risk-cost",
     "x402-price-intel",
+    "x402-sla-check",
     "x402-store-check",
     "x402-subscription-health"
   ]
