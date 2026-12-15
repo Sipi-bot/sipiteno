@@ -34,10 +34,14 @@ t("accept payTo r-address", /^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(acc.payTo), ac
 t("accept memoData is slug utf8 hex", acc.extra.memoData === Buffer.from(tool.slug, "utf-8").toString("hex").toUpperCase());
 
 const ch = challengeFor(tool, "0x" + "e".repeat(40)).challenge;
-t("challenge has 2 accepts", Array.isArray(ch.accepts) && ch.accepts.length === 2);
+t("default challenge has 1 accept (single wallet)", Array.isArray(ch.accepts) && ch.accepts.length === 1);
 t("accepts[0] untouched exact/base", ch.accepts[0].scheme === "exact" && ch.accepts[0].network === "eip155:8453" && ch.accepts[0].amount === "2000");
-t("accepts[1] xrpl", ch.accepts[1].network === "xrpl:0");
-t("howto names all rails", /X-RPPL-TX/.test(ch.howto) && /tempo:4217/.test(ch.howto) && /X-PAYMENT/.test(ch.howto));
+t("default challenge advertises xrpl_opt_in", ch.extensions.xrpl_opt_in && /rail=xrpl/.test(ch.extensions.xrpl_opt_in.how));
+t("default howto still names X-RPPL-TX", /X-RPPL-TX/.test(ch.howto) && /tempo:4217/.test(ch.howto) && /X-PAYMENT/.test(ch.howto));
+const chXrpl = challengeFor(tool, "0x" + "e".repeat(40), { xrpl: true }).challenge;
+t("opt-in challenge has 2 accepts", Array.isArray(chXrpl.accepts) && chXrpl.accepts.length === 2);
+t("opt-in accepts[1] xrpl", chXrpl.accepts[1].network === "xrpl:0");
+t("opt-in challenge has no xrpl_opt_in hint", !chXrpl.extensions.xrpl_opt_in);
 
 // verifyXrplPayment with mocked RPC
 function rpcMock(result) { return async () => ({ json: async () => ({ result }) }); }
