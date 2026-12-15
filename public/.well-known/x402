@@ -12341,40 +12341,8 @@
       "category": "microsaas-analog"
     },
     {
-      "url": "https://sipiteno.com/api/x402/x402-agent-adspend-cost",
-      "description": "x402-agent-adspend-cost: how much of the agent's ad budget never converts? Monthly spend x zero-converting share against target CPA, returning effective CPA and pause_zero_converters / cut_wasted_keywords / ads_healthy. Params: spend_monthly_usd=, conversions_per_month= (required), target_cpa_usd=, waste_pct=. Deterministic math, no ad account, $0.002 on Base.",
-      "methods": [
-        "GET"
-      ],
-      "category": "microsaas-analog"
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-agent-crm-cost",
-      "description": "x402-agent-crm-cost: what does the CRM cost per actually-active seller? Seats x price plus database cleanup labor, with inactive-seat waste and per-active-seller cost, returning consolidate_seats / clean_db / crm_healthy. Params: seats=, active_sellers= (required), seat_cost_usd=, stale_contacts_pct=, cleanup_hours=, hourly_rate_usd=. Deterministic math, no CRM account, $0.002 on Base.",
-      "methods": [
-        "GET"
-      ],
-      "category": "microsaas-analog"
-    },
-    {
       "url": "https://sipiteno.com/api/x402/x402-agent-support-resolution-cost",
       "description": "x402-agent-support-resolution-cost: what does one resolved support ticket cost now that AI answers part of them? AI resolutions x per-resolution price plus human agent minutes and rate, with savings vs human-only support, returning keep_human / raise_automation / chat_healthy. Params: tickets_per_month= (required), ai_resolution_pct=, ai_cost_per_resolution_usd=, human_minutes_per_ticket=, human_rate_usd=. Deterministic math, no account, $0.002 on Base.",
-      "methods": [
-        "GET"
-      ],
-      "category": "microsaas-analog"
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-agent-time-tracking-cost",
-      "description": "x402-agent-time-tracking-cost: how much billable agency time never reaches an invoice? Tracked hours x billable share x unbilled share at hourly rate, returning leaked USD and bill_weekly / prune_nonbillable / time_healthy. Params: tracked_hours=, hourly_rate_usd= (required), billable_pct=, unbilled_pct=. Deterministic math, no account, $0.002 on Base.",
-      "methods": [
-        "GET"
-      ],
-      "category": "microsaas-analog"
-    },
-    {
-      "url": "https://sipiteno.com/api/x402/x402-agent-seo-tools-cost",
-      "description": "x402-agent-seo-tools-cost: what does the SEO stack cost per tracked keyword, and how much of the bill pays for reports nobody opens? Subscriptions vs report utilization, returning wasted USD and trim_subscriptions / consolidate_projects / seo_healthy. Params: subscriptions_monthly_usd=, tracked_keywords= (required), reports_used_pct=. Deterministic math, no account, $0.002 on Base.",
       "methods": [
         "GET"
       ],
@@ -12615,6 +12583,46 @@
     {
       "url": "https://sipiteno.com/api/x402/x402-agent-lambda-cost",
       "description": "x402-agent-lambda-cost: what does one serverless function really cost with over-provisioned memory? Invocations x GB-seconds plus requests, returning right_size_memory / trim_duration / lambda_healthy. Params: invocations_monthly= (required), memory_mb=, avg_duration_ms=, memory_used_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-booking-noshow-cost",
+      "description": "x402-agent-booking-noshow-cost: what do no-show appointments actually cost? Appointments x avg value x no-show rate, returning require_deposit / add_reminders / booking_healthy. Params: appointments_monthly=, avg_value_usd= (required), no_show_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-retool-cost",
+      "description": "x402-agent-retool-cost: what does internal-tool sprawl cost in seats nobody uses? Builders x viewers with active-share waste, returning cut_viewers / audit_builders / internal_healthy. Params: builders=, viewers= (required), builder_cost_usd=, viewer_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-session-replay-cost",
+      "description": "x402-agent-session-replay-cost: what does recording sessions nobody watches cost? Sessions x capture rate x per-session price plus storage, returning sample_replays / trim_retention / replay_healthy. Params: sessions_monthly= (required), capture_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-pm-seat-cost",
+      "description": "x402-agent-pm-seat-cost: what does project-management seat sprawl cost? Seats x price vs active contributors and stale boards, returning demote_spectators / archive_stale / pm_healthy. Params: seats=, active_contributors= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-airtable-cost",
+      "description": "x402-agent-airtable-cost: what does a base sprawl bill cost? Seats x price plus API overage against included calls, returning batch_api_calls / cut_seats / airtable_healthy. Params: bases=, seats= (required), api_calls_monthly=. Deterministic math, no account, $0.002 on Base.",
       "methods": [
         "GET"
       ],
