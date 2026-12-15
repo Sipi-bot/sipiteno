@@ -79,19 +79,29 @@ export const marketPulseTool = {
     const _f = fetchImpl;
     const rows = [];
     let total = null;
-    for (let off = 0; off < 1600; off += 200) {
-      try {
-        const res = await _f(CATALOG + "?limit=200&offset=" + off, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
-        if (!res.ok) break;
-        const j = await res.json();
-        const list = j.results || [];
-        total = j.total != null ? j.total : total;
-        for (const r of list) {
-          if (r.price_amount == null || !(Number(r.price_amount) > 0)) continue;
-          rows.push({ price: Number(r.price_amount), category: r.category || "", created: Date.parse(r.created_at || "") || 0 });
-        }
-        if (list.length < 200) break;
-      } catch { break; }
+    const collect = (j) => {
+      if (!j) return 0;
+      const list = j.results || [];
+      total = j.total != null ? j.total : total;
+      let n = 0;
+      for (const r of list) {
+        if (r.price_amount == null || !(Number(r.price_amount) > 0)) continue;
+        rows.push({ price: Number(r.price_amount), category: r.category || "", created: Date.parse(r.created_at || "") || 0 });
+        n++;
+      }
+      return list.length;
+    };
+    const firstRes = await _f(CATALOG + "?limit=200&offset=0", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } }).catch(() => null);
+    const first = firstRes && firstRes.ok ? await firstRes.json().catch(() => null) : null;
+    const firstLen = collect(first);
+    if (firstLen >= 200) {
+      const totalPages = Math.min(8, Math.ceil(Number(total || 1600) / 200));
+      const rest = await Promise.all(Array.from({ length: totalPages - 1 }, (_, i) =>
+        _f(CATALOG + "?limit=200&offset=" + (i + 1) * 200, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } })
+          .then((res) => (res.ok ? res.json() : null))
+          .catch(() => null)
+      ));
+      for (const j of rest) collect(j);
     }
     if (!rows.length) {
       return { ok: true, result: { total_catalog: total, sampled: 0, new_7d: 0, median_price: null, verdict: "catalog unavailable: could not sample the nohumans catalog - retry shortly" } };

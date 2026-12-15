@@ -45,7 +45,7 @@ test("exampleQuery values are strings and validate cleanly", () => {
   const w = priceBenchmarkTool.validate(priceBenchmarkTool.exampleQuery);
   assert.equal(w.ok, true);
   assert.equal(w.value.price, 0.003);
-  assert.equal(w.value.tag, "pricing");
+  assert.equal(w.value.tag, "Security");
 });
 
 test("validate: missing price rejected", () => {

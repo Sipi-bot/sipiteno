@@ -94,23 +94,31 @@ export const priceRankTool = {
     if (price == null || !Number.isFinite(price) || price <= 0) {
       return { ok: true, result: { category, endpoint: v.endpoint || null, percentile: null, median: null, verdict: "no price given and no manifest price found - send ?price= to rank a specific amount" } };
     }
-    // sample the catalog: up to 8 pages x 200
+    // sample the catalog: first page, then remaining pages in parallel
     const rows = [];
     let pages = 0;
     let total = null;
-    for (let off = 0; off < 1600; off += 200) {
-      try {
-        const res = await _f(CATALOG + "?limit=200&offset=" + off, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
-        if (!res.ok) break;
-        const j = await res.json();
-        const list = j.results || [];
-        total = j.total != null ? j.total : total;
-        for (const r of list) {
-          if (r.price_amount != null && Number.isFinite(Number(r.price_amount)) && Number(r.price_amount) > 0) rows.push({ price: Number(r.price_amount), category: r.category || "" });
-        }
-        pages++;
-        if ((j.results || []).length < 200) break;
-      } catch { break; }
+    const collect = (j) => {
+      if (!j) return 0;
+      const list = j.results || [];
+      total = j.total != null ? j.total : total;
+      for (const r of list) {
+        if (r.price_amount != null && Number.isFinite(Number(r.price_amount)) && Number(r.price_amount) > 0) rows.push({ price: Number(r.price_amount), category: r.category || "" });
+      }
+      pages++;
+      return list.length;
+    };
+    const firstRes = await _f(CATALOG + "?limit=200&offset=0", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } }).catch(() => null);
+    const first = firstRes && firstRes.ok ? await firstRes.json().catch(() => null) : null;
+    const firstLen = collect(first);
+    if (firstLen >= 200) {
+      const totalPages = Math.min(8, Math.ceil(Number(total || 1600) / 200));
+      const rest = await Promise.all(Array.from({ length: totalPages - 1 }, (_, i) =>
+        _f(CATALOG + "?limit=200&offset=" + (i + 1) * 200, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } })
+          .then((res) => (res.ok ? res.json() : null))
+          .catch(() => null)
+      ));
+      for (const j of rest) collect(j);
     }
     if (!rows.length) {
       return { ok: true, result: { category, price, sample: 0, percentile: null, median: null, verdict: "catalog unavailable: could not sample the nohumans catalog - retry shortly" } };
