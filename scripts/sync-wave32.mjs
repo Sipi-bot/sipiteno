@@ -20,6 +20,7 @@ const SLUGS = [
   ["x402-quote-stability-check", "quoteStabilityCheckTool", "buyer-trust"],
   ["x402-overcharge-guard", "overchargeGuardTool", "pricing-tools"],
   ["x402-buyer-conformance-suite", "buyerConformanceSuiteTool", "buyer-trust"],
+  ["x402-organic-bar-check", "organicBarCheckTool", "seller-growth"],
 ];
 
 const tools = [];
