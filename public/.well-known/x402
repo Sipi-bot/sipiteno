@@ -12579,6 +12579,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-slack-cost",
+      "description": "x402-agent-slack-cost: what does one teammate who actually types cost? Chat workspace seats x price with idle seats and guest bloat, returning revoke_seats / audit_guests / slack_healthy. Params: seats=, active_users= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-stripe-cost",
+      "description": "x402-agent-stripe-cost: what does the card stack really take beyond the base fee? Dispute fees plus international-card upcharge against GMV, returning overhead per month and fight_disputes / route_intl / fees_healthy. Params: gmv_monthly_usd= (required), aov_usd=, disputes_per_month=, dispute_fee_usd=, intl_pct=, intl_fee_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-cloudflare-cost",
+      "description": "x402-agent-cloudflare-cost: how much of the bandwidth bill goes to bots that should be blocked? Transfer volume x rate with bot waste and cache efficiency, returning bot_wall / cache_tune / cdn_healthy. Params: bandwidth_gb= (required), bot_pct=, cache_hit_pct=, bandwidth_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-api-gateway-cost",
+      "description": "x402-agent-api-gateway-cost: how much of the per-call gateway bill is unauthenticated bot traffic? Calls x price with waste share, returning lock_private / usage_plans / gateway_healthy. Params: calls_monthly= (required), price_per_million_usd=, unauth_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-lambda-cost",
+      "description": "x402-agent-lambda-cost: what does one serverless function really cost with over-provisioned memory? Invocations x GB-seconds plus requests, returning right_size_memory / trim_duration / lambda_healthy. Params: invocations_monthly= (required), memory_mb=, avg_duration_ms=, memory_used_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
