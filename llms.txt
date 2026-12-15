@@ -1,8 +1,8 @@
 # Sipiteno x402 Tools
 
-264 machine-payable tools on Base. Pay $0.002 per call in USDC via x402, no account, no API key. For agents: every tool has a free preview endpoint (append -preview) that returns the exact response shape with charged:false and would_charge:true, so probe before you pay. For developers: plain GET/POST, JSON in and out, offline arithmetic tools never rate-limit.
+533 machine-payable tools on Base (dual x402 + MPP). Pay $0.002 per call in USDC via x402, no account, no API key. For agents: every tool has a free preview endpoint (append -preview) that returns the exact response shape with charged:false and would_charge:true, so probe before you pay. For developers: plain GET/POST, JSON in and out, offline arithmetic tools never rate-limit.
 
-All calls go to https://sipiteno.com/api/x402/<slug>?param=value . Paid calls return HTTP 402 with an x402 payment challenge (x402Version 2).
+All calls go to https://sipiteno.com/api/x402/<slug>?param=value . Paid calls return HTTP 402 with an x402 payment challenge (x402Version 2). MCP clients: JSON-RPC 2.0 endpoint at https://sipiteno.com/api/mcp (initialize, tools/list, tools/call - tools/call runs free preview implementations). Guides: /mpp-api-sellers (selling over MPP), /bedrock-agents-x402 (AWS AgentCore buyers), /state-of-x402-december-2026 (market data), /agent-payment-audit-trail (FCA-ready audit trail), /agent-commerce-standards-comparison (six protocols compared).
 
 ## Ads
 
@@ -2146,10 +2146,6 @@ Free preview: https://sipiteno.com/api/x402/x402-auth-split-fit-preview
 - [Base64 Converter](https://sipiteno.com/api/x402/x402-base64): x402 base64 converter: encode or decode Base64, offline. $0.002/call.
 - [Email Validator](https://sipiteno.com/api/x402/x402-email-validate): x402 email validator: check an email address shape offline. $0.002/call.
 
-## Feedback (free, every API)
-GET or POST https://sipiteno.com/api/x402-feedback?tool=<slug>&verdict=good|bad|idea&message=<text>&want=<new endpoint you wish existed>&would_pay=<amount per call or month>&contact=<email or handle>
-Rate any Sipi x402 API, report a problem, or propose the next endpoint you would pay for. Linked from every 402 challenge and every paid response.
-
 - [Observability Cost](https://sipiteno.com/api/x402/x402-observability-cost): x402-observability-cost : is the observability bill sane? Sums host plan cost + log ingest + custom-metrics cardinality into one monthly USD number, flags cardinality blowups and idle host waste, returning... $0.002/call.
 - [CDP Event Cost](https://sipiteno.com/api/x402/x402-cdp-event-cost): x402-cdp-event-cost x402 CDP event cost: Per-event CDP pricing punishes duplicate and unused events. x402-cdp-event-cost prices the whole event pipeline - bill, duplicate waste, unused-event waste,... $0.002/call.
 - [Session Replay Cost](https://sipiteno.com/api/x402/x402-session-replay-cost): x402-session-replay-cost : What does recording every user session cost? Prices the capture fee per 1k sessions plus storage carry at your retention window, compares against recording 100%, returns sample_replays /... $0.002/call.
@@ -2232,3 +2228,9 @@ Rate any Sipi x402 API, report a problem, or propose the next endpoint you would
 - [Agent Newsletter Cost](https://sipiteno.com/api/x402/x402-agent-newsletter-cost): x402-agent-newsletter-cost Params: subscribers=, open_rate_pct= (required), per_1k_usd=. Deterministic math, no account, $0.002 on Base. $0.002/call.
 - [Agent Database Cost](https://sipiteno.com/api/x402/x402-agent-database-cost): x402-agent-database-cost Params: prod_compute_hours=, branches_always_on= (required), compute_per_hour_usd=. Deterministic math, no account, $0.002 on Base. $0.002/call.
 - [Agent LLM Spend Cost](https://sipiteno.com/api/x402/x402-agent-llm-spend-cost): x402-agent-llm-spend-cost Params: input_tokens_monthly=, output_tokens_monthly= (required), input_per_million_usd=. Deterministic math, no account, $0.002 on Base. $0.002/call.
+- [Agent MPP Channel Cost](https://sipiteno.com/api/x402/x402-agent-mpp-channel-cost): x402-agent-mpp-channel-cost Params: calls_monthly=, per_call_price_usd= (required), per_call_fee_pct=. Deterministic math, no account, $0.002 on Base. $0.002/call.
+- [Micropayments Price Floor](https://sipiteno.com/api/x402/x402-micropayments-price-floor): x402-micropayments-price-floor Price floor from settlement fee and target margin percent, returning raise_price / price_floor_ok / settlement_too_heavy. $0.002/call.
+- [Chain Coverage Cost](https://sipiteno.com/api/x402/x402-chain-coverage-cost): x402-chain-coverage-cost Params: chain=, calls_monthly= (required). Deterministic math, no account, $0.002 on Base. $0.002/call.
+- [Agent Approval Lag Cost](https://sipiteno.com/api/x402/x402-agent-approval-lag-cost): x402-agent-approval-lag-cost Params: approvals_monthly=, avg_wait_min= (required), operator_hourly_usd=. Deterministic math, no account, $0.002 on Base. $0.002/call.
+- [Payer Risk Cost](https://sipiteno.com/api/x402/x402-payer-risk-cost): x402-payer-risk-cost Params: total_volume_usd=, top_payer_volume_usd=, payers_count= (required). Deterministic math, no account, $0.002 on Base. $0.002/call.
+- [Agent Web Bot Auth Cost](https://sipiteno.com/api/x402/x402-agent-web-bot-auth-cost): x402-agent-web-bot-auth-cost Params: agent_calls_monthly= (required), flags as 1/0. Deterministic math, no account, $0.002 on Base. $0.002/call.

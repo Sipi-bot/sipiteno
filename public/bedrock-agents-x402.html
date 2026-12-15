@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your AWS Bedrock agents already speak x402 and MPP: sell APIs to AgentCore buyers (2026)</title>
+<meta name="description" content="Amazon Bedrock AgentCore agents can pay for APIs, MCP servers and content over x402 and MPP with platform-enforced spending limits. How to list your paid API where enterprise agent builders on AWS already shop - checklist, pricing math, and a $19 listing kit.">
+<meta name="keywords" content="bedrock agentcore x402, aws agent payments, sell api to ai agents, agentcore marketplace, x402 aws, machine payable api enterprise">
+<link rel="canonical" href="https://sipiteno.com/bedrock-agents-x402">
+<meta property="og:title" content="AWS enterprise agents can now pay per call. Your API is not listed.">
+<meta property="og:description" content="Bedrock AgentCore speaks x402 and MPP with spending limits enforced at platform level. Here is the checklist to get your paid API in front of those buyers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/bedrock-agents-x402">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:960px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.6rem 0 .5rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.88rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+code{background:var(--card);padding:.1rem .3rem;border-radius:3px;font-size:.9em}
+.cta{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:1rem 1.25rem;margin:1.5rem 0}
+.small{font-size:.85rem;color:var(--mut)}
+pre{background:var(--card);padding:.8rem;border-radius:6px;font-size:.8rem;overflow-x:auto}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can Amazon Bedrock agents pay for API calls?","acceptedAnswer":{"@type":"Answer","text":"Yes. Agents built on Amazon Bedrock AgentCore can pay for APIs, MCP servers and content over x402 and MPP, with spending limits enforced at the platform level."}},
+{"@type":"Question","name":"What does an enterprise agent buyer need from a paid API?","acceptedAnswer":{"@type":"Answer","text":"A machine-readable catalog entry (openapi or x402 manifest), a free preview to probe before paying, a fixed per-call price, and no API key or signup. Enterprise builders configure a budget once and let agents pay per call."}},
+{"@type":"Question","name":"How much does it cost to make an API machine-payable?","acceptedAnswer":{"@type":"Answer","text":"A keyless $0.002-per-call endpoint on Base needs a 402 challenge response, a manifest, and catalog listings. The x402 Listing Kit at $19 ships the templates and the submission list."}}]}
+</script>
+</head>
+<body>
+<main>
+<h1>Your next best customer runs on AWS and pays per call</h1>
+<p class="lead">Amazon Bedrock AgentCore agents can now pay for APIs, MCP servers and content over <strong>x402 and MPP</strong>, with spending limits enforced at platform level. That means thousands of enterprise builders - people with budgets, compliance sign-off and agents already in production - woke up as machine buyers. Most paid APIs are invisible to them: no manifest, no openapi price, no preview. The gap between "agent can pay" and "agent can find something worth paying for" is the whole opportunity.</p>
+
+<h2>What an AgentCore buyer needs from your endpoint</h2>
+<table>
+<tr><th>Requirement</th><th>Why</th><th>Free checker</th></tr>
+<tr><td>Machine-readable price</td><td>the agent reads the 402 challenge, not your pricing page</td><td><a href="https://sipiteno.com/api/x402/x402-store-check-preview">x402-store-check</a></td></tr>
+<tr><td>Free preview</td><td>builders probe the shape before wiring a budget</td><td>append <code>-preview</code> to any endpoint</td></tr>
+<tr><td>No signup, no key</td><td>an agent cannot fill your registration form</td><td><a href="https://sipiteno.com/api/x402/x402-earn-readiness-preview">x402-earn-readiness</a></td></tr>
+<tr><td>Deterministic spend</td><td>platform spending limits need a fixed per-call price</td><td><a href="https://sipiteno.com/api/x402/x402-micropayments-price-floor-preview?current_price_usd=0.002&amp;settlement_fee_usd=0.0002">price floor</a></td></tr>
+</table>
+
+<h2>A request an AgentCore agent can make today</h2>
+<pre>GET https://sipiteno.com/api/x402/x402-gas-fees?chain=ethereum
+HTTP/1.1 402 Payment Required
+WWW-Authenticate: Payment realm="sipiteno", price="0.002", ...
+
+# agent pays from its configured budget, gets the JSON answer. no account, no key.</pre>
+<p>Every endpoint on this site answers like that - 533 of them, $0.002 per call on Base, dual x402 + MPP. That is the shape enterprise buyers are wiring budgets against right now.</p>
+
+<div class="cta">
+<h3 style="margin-top:0">Turn your API into an AgentCore supplier this week</h3>
+<p>The <a href="https://buy.stripe.com/cNi00i48HcRG48ef2o0x21u"><strong>$19 x402 Listing Kit</strong></a> ships the manifest, 402 handler templates, preview pattern and the full directory submission list. The <a href="https://buy.stripe.com/3cIdR86gP4lacEKdYk0x21v">$29 readiness teardown</a> grades your live endpoint first and hands you the fix list.</p>
+</div>
+
+<h2>FAQ</h2>
+<h3>Can Amazon Bedrock agents pay for API calls?</h3>
+<p>Yes - over x402 and MPP, with spending limits enforced at the AgentCore platform level.</p>
+<h3>Do enterprise buyers really buy per call?</h3>
+<p>For tool calls and data, yes: the Visa and Artemis study of live on-chain data puts the average x402 payment at $0.14, with 109.6 million transactions. Micro budgets, macro volume.</p>
+<p class="small">Part of the <a href="https://sipiteno.com/x402-catalog.html">Sipiteno x402 catalog</a> - every tool has a free preview endpoint so builders can probe before they pay.</p>
+</main>
+</body>
+</html>
