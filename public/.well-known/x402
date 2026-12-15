@@ -12795,6 +12795,14 @@
         "GET"
       ],
       "category": "pricing-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-pii-redact",
+      "description": "x402-pii-redact: Scrub personal data from text an agent is about to send to a third-party API or LLM. Emails, phones, Luhn-valid cards, SSN-like IDs, API keys (sk-, pk_, ghp_, AKIA, xox) and IPv4 addresses are replaced with typed placeholders like [EMAIL] and [CARD] - never deleted, so structure survives. Pass keep_domain=true to keep email domains as ***@acme.com. Pure deterministic regex, nothing leaves the function. $0.001 USDC on Base. Free preview at /api/x402/x402-pii-redact-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security-tools"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

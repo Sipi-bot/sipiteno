@@ -49785,6 +49785,42 @@
           }
         }
       }
+    },
+    "/api/x402/x402-pii-redact": {
+      "get": {
+        "summary": "PII Redact",
+        "description": "x402-pii-redact: Scrub personal data from text an agent is about to send to a third-party API or LLM. Emails, phones, Luhn-valid cards, SSN-like IDs, API keys (sk-, pk_, ghp_, AKIA, xox) and IPv4 addresses are replaced with typed placeholders like [EMAIL] and [CARD] - never deleted, so structure survives. Pass keep_domain=true to keep email domains as ***@acme.com. Pure deterministic regex, nothing leaves the function. $0.001 USDC on Base. Free preview at /api/x402/x402-pii-redact-preview.",
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Text to scrub, 1-20000 characters",
+            "example": "Contact jane.doe@acme.com or +1 (555) 123-4567. Card 4532015112830366, SSN 123-45-6789, key sk-live9f8e7d6c5b4a3f2e1d0c, from 192.168.1.42."
+          },
+          {
+            "name": "keep_domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional true/false (default false): keep the domain part of emails as ***@domain",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

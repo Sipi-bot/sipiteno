@@ -4,6 +4,7 @@
   "dash_total": 305,
   "dash_covered": 69,
   "priority": [
+    "x402-pii-redact",
     "x402-splits-validator",
     "x402-chain-price-fit",
     "x402-price-benchmark",
@@ -155,7 +156,8 @@
     "x402-lnbtc-readiness",
     "x402-price-benchmark",
     "x402-splits-validator",
-    "x402-chain-price-fit"
+    "x402-chain-price-fit",
+    "x402-pii-redact"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",

@@ -8,6 +8,7 @@ const H = "/Users/sipi/sipiteno";
 const SLUGS = [
   ["x402-splits-validator", "splitsValidatorTool", "developer-tools"],
   ["x402-chain-price-fit", "chainPriceFitTool", "pricing-tools"],
+  ["x402-pii-redact", "piiRedactTool", "security-tools"],
 ];
 
 const tools = [];
