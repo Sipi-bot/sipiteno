@@ -443,6 +443,7 @@ import { piiRedactTool } from "../_lib/x402tools/x402-pii-redact.mjs";
 import { agentReadinessTool } from "../_lib/x402tools/x402-agent-readiness.mjs";
 import { payerQualityAuditTool } from "../_lib/x402tools/x402-payer-quality-audit.mjs";
 import { foundationReadinessTool } from "../_lib/x402tools/x402-foundation-readiness.mjs";
+import { mgReadinessTool } from "../_lib/x402tools/x402-monetization-gateway-readiness.mjs";
 import { deliveryProofTool } from "../_lib/x402tools/x402-delivery-proof.mjs";
 import { disputePackTool } from "../_lib/x402tools/x402-dispute-pack.mjs";
 import { splitNetTool } from "../_lib/x402tools/x402-split-net.mjs";
@@ -994,6 +995,7 @@ export const TOOLS = {
   "x402-agent-readiness": agentReadinessTool,
   "x402-payer-quality-audit": payerQualityAuditTool,
   "x402-foundation-readiness": foundationReadinessTool,
+  "x402-monetization-gateway-readiness": mgReadinessTool,
   "x402-delivery-proof": deliveryProofTool,
   "x402-dispute-pack": disputePackTool,
   "x402-split-net": splitNetTool,
