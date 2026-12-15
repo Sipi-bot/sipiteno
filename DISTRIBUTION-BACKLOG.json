@@ -1,5 +1,5 @@
 {
-  "updated": "17 Dec 2026 01:55 EET: sla-check jaypay 201 #1916 approved, the402 200; dogfood caught our own cold start (p95 4310ms first run vs warm p50 82ms) - tool works as designed; dash queue 27, drain covers",
+  "updated": "17 Dec 2026 02:25 EET: dash window OPENED - test-buy-readiness 201 verified live; repeat payers subscription-health/delivery-proof/invoice-dispute/payer-quality-audit all confirmed on dash (409). Remaining queue: 5 slugs. test-buy dogfood: our seller-score passed 100/A",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -162,7 +162,8 @@
     "x402-monetization-gateway-readiness (1913)",
     "x402-mcp-listing-check (1914)",
     "x402-price-intel (1915)",
-    "x402-sla-check (1916)"
+    "x402-sla-check (1916)",
+    "x402-test-buy-readiness (1917)"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -233,9 +234,7 @@
     "x402-agent-whiteboard-cost",
     "x402-agent-workspace-cost",
     "x402-chain-coverage-cost",
-    "x402-delivery-proof",
     "x402-foundation-readiness",
-    "x402-invoice-dispute",
     "x402-mcp-listing-check",
     "x402-micropayments-price-floor",
     "x402-monetization-gateway-readiness",
@@ -243,6 +242,14 @@
     "x402-price-intel",
     "x402-sla-check",
     "x402-store-check",
-    "x402-subscription-health"
+    "x402-test-buy-readiness"
+  ],
+  "dash_registered": [
+    "x402-keyless-roi",
+    "x402-subscription-health",
+    "x402-delivery-proof",
+    "x402-invoice-dispute",
+    "x402-payer-quality-audit",
+    "x402-test-buy-readiness (201 verified 17 Dec)"
   ]
 }
