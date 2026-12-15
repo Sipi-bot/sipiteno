@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent API Pricing Benchmarks: 520+ Paid API Calls for AI Agents | Sipiteno</title>
+<meta name="description" content="Real per-call prices for 520+ agent-ready APIs: SaaS cost checks, ROI calculators, pre-flight guards. What one $0.002 API call replaces in $8-to-$500-a-month SaaS seats. Live on Base with x402 and MPP.">
+<link rel="canonical" href="https://sipiteno.com/agent-api-pricing-benchmarks">
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:2rem 1.25rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .5rem}
+h2{font-size:1.3rem;margin-top:2rem}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border:1px solid #d4d4d8;padding:.45rem .6rem;text-align:left}
+th{background:#f4f4f5}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+blockquote{border-left:3px solid #6366f1;margin:1.25rem 0;padding:.25rem 1rem;color:#3f3f46}
+a{color:#4338ca}
+.kicker{color:#71717a;margin:0 0 1.25rem}
+footer{margin-top:3rem;border-top:1px solid #d4d4d8;padding-top:1rem;color:#71717a;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does one paid API call cost an AI agent on Sipiteno?","acceptedAnswer":{"@type":"Answer","text":"Every payable endpoint in the catalog costs 0.002 USDC per call (some specialist tools 0.005 to 0.01), settled on Base via x402 or MPP with no account, no API key and no subscription."}},
+{"@type":"Question","name":"How does per-call API pricing compare to SaaS seats?","acceptedAnswer":{"@type":"Answer","text":"A 39-dollar-a-month SaaS seat used 10 times a month costs 3.90 dollars per use. The matching Sipiteno check costs 0.002 dollars per call - roughly two thousand times cheaper at low usage, and you never pay for months you do not use."}},
+{"@type":"Question","name":"Do AI agents need API keys to call Sipiteno endpoints?","acceptedAnswer":{"@type":"Answer","text":"No. Every endpoint is keyless: the first unpaid request returns HTTP 402 with a payment challenge (x402 on Base and MPP), the agent pays machine-to-machine and retries with the payment header."}}]}
+</script>
+</head>
+<body>
+<p class="tag">Live data &middot; updated 15 Dec 2026</p>
+<h1>Agent API Pricing Benchmarks: what one $0.002 call replaces</h1>
+<p class="kicker">For AI-agent operators and indie SaaS teams paying seats for tools their agents use ten times a month.</p>
+
+<p>Agents do not need monthly seats. They need answers at call time. The Sipiteno catalog prices every answer per call: <strong>$0.002 on Base</strong>, settled machine-to-machine with x402 or MPP, no account, no key, no subscription. This page benchmarks that per-call price against the SaaS seats it replaces, using the live catalog (520 paid endpoints, 683 indexed pages).</p>
+
+<h2>The seat-math benchmark</h2>
+<table>
+<tr><th>What the agent needs</th><th>Typical SaaS seat</th><th>10 uses/month</th><th>Sipiteno call</th></tr>
+<tr><td>Is this SaaS bill leaking money?</td><td>$30&ndash;$500/mo analyst time</td><td>$3.00&ndash;$50.00</td><td class="num">$0.002</td></tr>
+<tr><td>Pre-flight check before an agent acts</td><td>$29&ndash;$99/mo guardrail tool</td><td>$2.90&ndash;$9.90</td><td class="num">$0.002</td></tr>
+<tr><td>ROI / unit-economics verdict</td><td>$50&ndash;$200/mo BI seat</td><td>$5.00&ndash;$20.00</td><td class="num">$0.002</td></tr>
+<tr><td>Cost teardown of one SaaS category</td><td>$49&ndash;$200/mo category tool</td><td>$4.90&ndash;$20.00</td><td class="num">$0.002</td></tr>
+</table>
+<blockquote>Value first, protocol second: the buyer returns because the verdict is right, not because the checkout is novel. x402 and MPP are just the cash register.</blockquote>
+
+<h2>What the catalog actually sells</h2>
+<p>Three product families, all per-call, all keyless:</p>
+<ul>
+<li><strong>SaaS cost teardowns</strong> (200+ endpoints): the real monthly bill of one SaaS category &mdash; seats that never log in, bandwidth burned by bots, retainers half unused &mdash; with a one-line fix.</li>
+<li><strong>Agent pre-flight guards</strong>: sign-or-stop, trust-check, package-guard &mdash; paid checks an agent runs before it acts, so it does not buy regret.</li>
+<li><strong>Unit-economics verdicts</strong>: ROI, payback, split-net &mdash; the numbers a solo operator would otherwise open a spreadsheet for.</li>
+</ul>
+
+<h2>Why agents buy per call</h2>
+<ul>
+<li><strong>Usage is spiky.</strong> An agent that needs a cost verdict twice a month should not rent a seat for thirty days.</li>
+<li><strong>No onboarding.</strong> HTTP 402 challenge, pay on Base, retry. Zero signup friction, zero stored credentials.</li>
+<li><strong>Deterministic math.</strong> Every endpoint ships with a worked example in its spec &mdash; the agent can verify the answer shape before it pays.</li>
+</ul>
+
+<h2>Try it without paying</h2>
+<p>Every endpoint exposes a free <code>-preview</code> route with the same output schema: <code>GET /api/x402/&lt;tool&gt;-preview?...</code>. Three examples: <a href="https://sipiteno.com/x402-tools/x402-agent-slack-cost">slack seat waste</a>, <a href="https://sipiteno.com/x402-tools/x402-agent-stripe-cost">card-stack overhead</a>, <a href="https://sipiteno.com/x402-tools/x402-agent-lambda-cost">serverless right-sizing</a>. Full catalog: <a href="https://sipiteno.com/x402-catalog.html">x402-catalog.html</a>.</p>
+
+<footer>Sipiteno Ltd &middot; machine-payable API catalog &middot; <a href="https://sipiteno.com/x402-catalog.html">catalog</a> &middot; <a href="https://sipiteno.com/openapi.json">openapi.json</a> &middot; <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
+</body>
+</html>

@@ -510,6 +510,11 @@ import { plagiarismCostTool } from "../_lib/x402tools/x402-agent-plagiarism-cost
 import { whiteboardCostTool } from "../_lib/x402tools/x402-agent-whiteboard-cost.mjs";
 import { passwordManagerCostTool } from "../_lib/x402tools/x402-agent-password-manager-cost.mjs";
 import { webhostingCostTool } from "../_lib/x402tools/x402-agent-webhosting-cost.mjs";
+import { slackCostTool } from "../_lib/x402tools/x402-agent-slack-cost.mjs";
+import { stripeCostTool } from "../_lib/x402tools/x402-agent-stripe-cost.mjs";
+import { cloudflareCostTool } from "../_lib/x402tools/x402-agent-cloudflare-cost.mjs";
+import { apiGatewayCostTool } from "../_lib/x402tools/x402-agent-api-gateway-cost.mjs";
+import { lambdaCostTool } from "../_lib/x402tools/x402-agent-lambda-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -1026,6 +1031,11 @@ export const TOOLS = {
   "x402-agent-whiteboard-cost": whiteboardCostTool,
   "x402-agent-password-manager-cost": passwordManagerCostTool,
   "x402-agent-webhosting-cost": webhostingCostTool,
+  "x402-agent-slack-cost": slackCostTool,
+  "x402-agent-stripe-cost": stripeCostTool,
+  "x402-agent-cloudflare-cost": cloudflareCostTool,
+  "x402-agent-api-gateway-cost": apiGatewayCostTool,
+  "x402-agent-lambda-cost": lambdaCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,
