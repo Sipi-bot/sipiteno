@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14 12:16 Athens - wave-8: dash 0 (429 5/h limit), jaypay 3, payapi 0 new (1 updated, 2 already live), 402index 3, pbb 190/455",
+  "updated": "2026-12-15 12:03 EET: youraitools resubmitted - single-wallet 402 shipped (XRPL opt-in ?rail=xrpl), their x402fix grades A/90 networks[Base]",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -166,7 +166,8 @@
     "x402-metered-session (8ee60d7e pending_review)",
     "base-tx (10f60111 pending_review updated 14 Dec)",
     "bridge-quote (409 already live 14 Dec)",
-    "company-enrich (409 already live 14 Dec)"
+    "company-enrich (409 already live 14 Dec)",
+    "x402-discovery-files (65f40c02-f5ea-46b1-9299-1b91fcd6a488 pending_review, retry 2026-12-15 after ip_rate_limit)"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
