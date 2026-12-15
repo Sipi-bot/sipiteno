@@ -49627,6 +49627,84 @@
           }
         }
       }
+    },
+    "/api/x402/x402-payee-binding-check": {
+      "get": {
+        "summary": "x402 Payee Binding Check",
+        "description": "x402 payee binding check: make sure an x402 endpoint keeps asking one stable wallet for the same price before you pay it. We GET the URL twice with no payment header and check seven things: a 402 challenge, exactly one accept with a payTo wallet, the same wallet and the same positive integer amount on both fetches, resource.url matching the requested URL (no substitution or downgrade), x402Version 2, and scheme exact on an eip155 network. You get a per-check list with a bound / partial / unbound verdict. Params: url (required, the x402 endpoint to check). $0.003 USDC on Base. Free preview at /api/x402/x402-payee-binding-check-preview.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The x402 endpoint URL to check (https public host).",
+            "example": "https://sipiteno.com/api/x402/email-check"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-lifecycle-audit": {
+      "get": {
+        "summary": "x402 Lifecycle Audit",
+        "description": "x402-lifecycle-audit: seller-side self-audit of a paid x402 endpoint's payment lifecycle, inspired by Dec 2026 lifecycle-security research (RelPay). Five keyless bare GETs: 402 with a challenge, replay-stable pricing (same amount+payTo twice, no A/B double-charge), no paid-output leak in the -preview tier, a feedback/refund path, and paymentHeader+facilitator declared. Verdict: sound / partial / risky. $0.003 USDC on Base. Free preview at /api/x402/x402-lifecycle-audit-preview.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid x402 endpoint to audit, e.g. https://seller.com/api/x402/tool",
+            "example": "https://sipiteno.com/api/x402/x402-hash"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-lnbtc-readiness": {
+      "get": {
+        "summary": "lnbtc Readiness",
+        "description": "x402-lnbtc-readiness: is your paid endpoint ready for Lightning x402 buyers? Send a URL and we probe, keyless: your /.well-known/x402 manifest, the bare 402 challenge (accepts[] scheme lnbtc or l402, howto, extensions) and ai-plugin.json / llms.txt for lightning mentions. Verdict ready / partial / absent plus 1-3 concrete fixes: add an lnbtc accept, document the preimage flow, list in AgentPay402. Charged $0.002 when the scan resolves.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid endpoint (or site origin) to scan, e.g. https://seller.com/api/weather",
+            "example": "https://sipiteno.com/api/x402/x402-seller-score"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
