@@ -12715,6 +12715,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-figma-seat-cost",
+      "description": "x402-figma-seat-cost: how much are idle Figma editor seats costing you every month? Idle-seat math, monthly waste in USD, viewer-migration upside and a verdict, returning rightsizing / migrate_viewers / ok. Params: editor_seats_total=120, editor_seats_active_30d=54, editor_seat_price_usd=15, viewer_requester_seats=80, org_tier=professional (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-search-api-cost",
+      "description": "x402-search-api-cost: hosted search API spend analyzer (Algolia-style). Billable ops after caching, overage cost, total monthly bill and cache savings with a verdict, returning add_cache / upgrade_plan / healthy. Params: search_ops_month=, records_indexed=, plan_price_usd=, included_ops=, overage_per_1k_usd=, cacheable_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-image-cdn-cost",
+      "description": "x402-image-cdn-cost: what does your image CDN/transform pipeline really cost per month? Transform overage, bandwidth overage, an AVIF/WebP modern-format savings estimate and a verdict, returning enable_modern_formats / upgrade_plan / healthy. Params: transformations_month=, included_transformations=, transform_overage_per_1k_usd=, bandwidth_gb=, bandwidth_overage_per_gb_usd=, plan_price_usd=, avif_webp_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-realtime-connections-cost",
+      "description": "x402-realtime-connections-cost: realtime infra spend analyzer - splits your Pusher/Ably-style bill into connection overage and message blocks, shows what a documented 30% polling fallback saves, and returns a verdict: add_polling_fallback / upgrade_plan / healthy. Params: peak_concurrent_connections=, included_connections=, connection_overage_per_unit_usd=, messages_month=, message_block_price_usd=, plan_price_usd= (all required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-headless-cms-cost",
+      "description": "x402-headless-cms-cost: is your Contentful/Sanity-style headless CMS bill sane for what you publish? Seat cost, API overage and asset storage with a verdict, returning downgrade_tier / cache_deliver / healthy. Params: content_editors=, editor_seat_price_usd=, api_calls_month=, included_api_calls=, api_overage_per_100k_usd=, assets_gb=, asset_overage_per_gb_usd=, plan_price_usd=, publish_frequency_per_week= (all required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
