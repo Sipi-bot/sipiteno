@@ -1,5 +1,5 @@
 {
-  "updated": "17 Dec 2026 00:20 EET: mcp-listing-check jaypay 201 #1914 approved, the402 200; dash window stuck >1.5h even after quiet period - all pending slugs rely on background drain (proven: keyless-roi registered itself, 409 live proof); MG access request submitted and confirmed (see ledger)",
+  "updated": "17 Dec 2026 01:10 EET: price-intel jaypay 201 #1915 approved, the402 200; snapshot generator scans all 562 modules -> 555 priced entries (public/data/x402-price-snapshot.json); dash still 429, drain queue 26",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -160,7 +160,8 @@
     "x402-pii-redact",
     "x402-agent-readiness (1909)",
     "x402-monetization-gateway-readiness (1913)",
-    "x402-mcp-listing-check (1914)"
+    "x402-mcp-listing-check (1914)",
+    "x402-price-intel (1915)"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -238,6 +239,7 @@
     "x402-micropayments-price-floor",
     "x402-monetization-gateway-readiness",
     "x402-payer-risk-cost",
+    "x402-price-intel",
     "x402-store-check",
     "x402-subscription-health"
   ]
