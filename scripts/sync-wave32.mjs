@@ -9,6 +9,7 @@ const SLUGS = [
   ["x402-splits-validator", "splitsValidatorTool", "developer-tools"],
   ["x402-chain-price-fit", "chainPriceFitTool", "pricing-tools"],
   ["x402-pii-redact", "piiRedactTool", "security-tools"],
+  ["x402-agent-readiness", "agentReadinessTool", "agent-readiness"],
 ];
 
 const tools = [];

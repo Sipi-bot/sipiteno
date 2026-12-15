@@ -1,0 +1,25 @@
+{
+  "name": "Sipiteno",
+  "description": "Machine-payable tool catalog for AI agents: x402 seller/buyer diagnostics, market data, text and dev utilities. Agents pay per call in USDC on Base via x402.",
+  "url": "https://sipiteno.com",
+  "capabilities": [
+    "machine-payable APIs",
+    "x402 diagnostics",
+    "agent-readiness audits"
+  ],
+  "endpoints": {
+    "tool_catalog": "https://sipiteno.com/.well-known/x402",
+    "docs": "https://sipiteno.com/llms.txt",
+    "openapi": "https://sipiteno.com/openapi.json",
+    "mcp": "https://sipiteno.com/mcp"
+  },
+  "auth": {
+    "type": "none"
+  },
+  "payment": {
+    "protocol": "x402",
+    "network": "base",
+    "currency": "USDC"
+  },
+  "contact": "sales@sipiteno.com"
+}
