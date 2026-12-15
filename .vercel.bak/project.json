@@ -1,0 +1,16 @@
+{
+  "projectId": "prj_RNHMEShbWKAOYXWcS3MoCv2E367z",
+  "orgId": "team_VqIhc5enyfXN91ZlfQhyz2bC",
+  "projectName": "sipiteno",
+  "settings": {
+    "createdAt": 1783451191134,
+    "framework": null,
+    "devCommand": null,
+    "installCommand": null,
+    "buildCommand": null,
+    "outputDirectory": null,
+    "rootDirectory": null,
+    "directoryListing": false,
+    "nodeVersion": "24.x"
+  }
+}

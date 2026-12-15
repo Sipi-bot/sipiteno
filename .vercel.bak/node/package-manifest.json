@@ -1,0 +1,657 @@
+{
+  "version": "20260304",
+  "runtime": "node",
+  "runtimeVersion": {
+    "resolved": "24"
+  },
+  "dependencies": [
+    {
+      "name": "@eslint/js",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^9.32.0",
+      "resolved": ""
+    },
+    {
+      "name": "@hookform/resolvers",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^3.10.0",
+      "resolved": ""
+    },
+    {
+      "name": "@microsoft/clarity",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.0.2",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-accordion",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.2.11",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-alert-dialog",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.14",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-aspect-ratio",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.7",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-avatar",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.10",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-checkbox",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.3.2",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-collapsible",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.11",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-context-menu",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^2.2.15",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-dialog",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.14",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-dropdown-menu",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^2.1.15",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-hover-card",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.14",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-label",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^2.1.7",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-menubar",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.15",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-navigation-menu",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.2.13",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-popover",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.14",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-progress",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.7",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-radio-group",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.3.7",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-scroll-area",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.2.9",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-select",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^2.2.5",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-separator",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.7",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-slider",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.3.5",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-slot",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.2.3",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-switch",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.2.5",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-tabs",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.12",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-toast",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.2.14",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-toggle",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.9",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-toggle-group",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.10",
+      "resolved": ""
+    },
+    {
+      "name": "@radix-ui/react-tooltip",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.2.7",
+      "resolved": ""
+    },
+    {
+      "name": "@supabase/supabase-js",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^2.81.1",
+      "resolved": ""
+    },
+    {
+      "name": "@tailwindcss/typography",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^0.5.16",
+      "resolved": ""
+    },
+    {
+      "name": "@tanstack/react-query",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^5.83.0",
+      "resolved": ""
+    },
+    {
+      "name": "@types/node",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^22.16.5",
+      "resolved": ""
+    },
+    {
+      "name": "@types/react",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^18.3.23",
+      "resolved": ""
+    },
+    {
+      "name": "@types/react-dom",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^18.3.7",
+      "resolved": ""
+    },
+    {
+      "name": "@vitejs/plugin-react-swc",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^3.11.0",
+      "resolved": ""
+    },
+    {
+      "name": "autoprefixer",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^10.4.21",
+      "resolved": ""
+    },
+    {
+      "name": "class-variance-authority",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^0.7.1",
+      "resolved": ""
+    },
+    {
+      "name": "clsx",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^2.1.1",
+      "resolved": ""
+    },
+    {
+      "name": "cmdk",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.1.1",
+      "resolved": ""
+    },
+    {
+      "name": "date-fns",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^3.6.0",
+      "resolved": ""
+    },
+    {
+      "name": "embla-carousel-react",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^8.6.0",
+      "resolved": ""
+    },
+    {
+      "name": "eslint",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^9.32.0",
+      "resolved": ""
+    },
+    {
+      "name": "eslint-plugin-react-hooks",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^5.2.0",
+      "resolved": ""
+    },
+    {
+      "name": "eslint-plugin-react-refresh",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^0.4.20",
+      "resolved": ""
+    },
+    {
+      "name": "globals",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^15.15.0",
+      "resolved": ""
+    },
+    {
+      "name": "i18next",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^26.3.4",
+      "resolved": ""
+    },
+    {
+      "name": "input-otp",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.4.2",
+      "resolved": ""
+    },
+    {
+      "name": "lightningcss",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^1.32.0",
+      "resolved": ""
+    },
+    {
+      "name": "lucide-react",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^0.462.0",
+      "resolved": ""
+    },
+    {
+      "name": "next-themes",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^0.3.0",
+      "resolved": ""
+    },
+    {
+      "name": "postcss",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^8.5.6",
+      "resolved": ""
+    },
+    {
+      "name": "posthog-js",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.362.0",
+      "resolved": ""
+    },
+    {
+      "name": "react",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^18.3.1",
+      "resolved": ""
+    },
+    {
+      "name": "react-day-picker",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^8.10.1",
+      "resolved": ""
+    },
+    {
+      "name": "react-dom",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^18.3.1",
+      "resolved": ""
+    },
+    {
+      "name": "react-hook-form",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^7.61.1",
+      "resolved": ""
+    },
+    {
+      "name": "react-i18next",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^17.0.8",
+      "resolved": ""
+    },
+    {
+      "name": "react-markdown",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^10.1.0",
+      "resolved": ""
+    },
+    {
+      "name": "react-resizable-panels",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^2.1.9",
+      "resolved": ""
+    },
+    {
+      "name": "react-router-dom",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^6.30.1",
+      "resolved": ""
+    },
+    {
+      "name": "recharts",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^2.15.4",
+      "resolved": ""
+    },
+    {
+      "name": "sonner",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.7.4",
+      "resolved": ""
+    },
+    {
+      "name": "tailwind-merge",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^2.6.0",
+      "resolved": ""
+    },
+    {
+      "name": "tailwindcss",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^3.4.17",
+      "resolved": ""
+    },
+    {
+      "name": "tailwindcss-animate",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^1.0.7",
+      "resolved": ""
+    },
+    {
+      "name": "typescript",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^5.8.3",
+      "resolved": ""
+    },
+    {
+      "name": "typescript-eslint",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^8.38.0",
+      "resolved": ""
+    },
+    {
+      "name": "vaul",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^0.9.9",
+      "resolved": ""
+    },
+    {
+      "name": "vite",
+      "type": "direct",
+      "scopes": [
+        "dev"
+      ],
+      "requested": "^6.4.3",
+      "resolved": ""
+    },
+    {
+      "name": "zod",
+      "type": "direct",
+      "scopes": [
+        "prod"
+      ],
+      "requested": "^3.25.76",
+      "resolved": ""
+    }
+  ]
+}

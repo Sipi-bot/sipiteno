@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+ <head>
+ <!-- Register a Trusted Types default policy. The CSP enforces
+ require-trusted-types-for 'script' with no policy registered, which
+ makes any innerHTML/script.src assignment anywhere in the app (React
+ internals, third-party pixels) throw and crash the whole page. Must
+ be the very first script so it runs before anything else. -->
+ <script>
+ if (window.trustedTypes && window.trustedTypes.createPolicy) {
+ window.trustedTypes.createPolicy('default', {
+ createHTML: (s) => s,
+ createScript: (s) => s,
+ createScriptURL: (s) => s,
+ });
+ }
+ </script>
+ <meta charset="UTF-8" />
+ <link rel="icon" href="/favicon.png" type="image/png" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+ <meta name="theme-color" content="#0a0a0a" />
+ <!-- Mark JS-capable browsers so static crawler-only content (footer nav,
+ trust bar) below #root never flashes before hydration. -->
+ <script>document.documentElement.classList.add('js')</script>
+ <style>.js.no-js-only{display:none}#root{min-height:100dvh;contain:layout}</style>
+
+ <!-- Primary Meta Tags -->
+ <title>Business Development in Moldova | Sipiteno Consulting</title>
+ <!-- NOTE: never link /ux.css here. It's the stylesheet for the bare static
+ pSEO pages; linking it from the SPA makes Vite bundle its global
+ button/link/img rules into the app CSS and breaks the design system. -->
+ <meta name="title" content="Business Development in Moldova | Sipiteno Consulting" />
+ <meta name="description" content="Sipiteno provides business development services in Moldova. Strategic B2B partnerships, lead generation, market entry strategy, and deal structuring. Local team in Chisinau with expertise across Eastern Europe." />
+ <meta name="keywords" content="AI consulting, business development, MicroSaaS MVP development, IT consulting, digital product studio, market entry strategy, B2B partnerships, digital transformation, SaaS development, tech startup consulting" />
+ <meta name="author" content="Sipiteno" />
+ <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+ <link rel="canonical" href="https://sipiteno.com/locations/moldova/business-development" />
+    <link rel="alternate" hreflang="en" href="https://sipiteno.com/locations/moldova/business-development" />
+    <link rel="alternate" hreflang="x-default" href="https://sipiteno.com/locations/moldova/business-development" />
+
+ <!-- Resource Hints for Core Web Vitals -->
+ <link rel="preconnect" href="https://eu.i.posthog.com" />
+ <link rel="dns-prefetch" href="https://eu.i.posthog.com" />
+ <!-- Open Graph / Facebook -->
+ <meta property="og:type" content="website" />
+ <meta property="og:url" content="https://sipiteno.com/locations/moldova/business-development" />
+ <meta property="og:title" content="Business Development in Moldova | Sipiteno Consulting" />
+ <meta property="og:description" content="Sipiteno provides business development services in Moldova. Strategic B2B partnerships, lead generation, market entry strategy, and deal structuring. Local team in Chisinau with expertise across Eastern Europe." />
+ <meta property="og:image" content="https://sipiteno.com/og-image.png" />
+ <meta property="og:image:width" content="1200" />
+ <meta property="og:image:height" content="630" />
+ <meta property="og:image:alt" content="Sipiteno - Strategic Business Development & AI Consulting across 28 countries" />
+ <meta property="og:locale" content="en_US" />
+ <meta property="og:site_name" content="Sipiteno" />
+
+ <!-- Twitter -->
+ <meta name="twitter:card" content="summary_large_image" />
+ <meta name="twitter:url" content="https://sipiteno.com/locations/moldova/business-development" />
+ <meta name="twitter:title" content="Business Development in Moldova | Sipiteno Consulting" />
+ <meta name="twitter:description" content="Sipiteno provides business development services in Moldova. Strategic B2B partnerships, lead generation, market entry strategy, and deal structuring. Local team in Chisinau with expertise across Eastern Europe." />
+ <meta name="twitter:image" content="https://sipiteno.com/og-image.png" />
+
+ <!-- Structured Data -->
+    <script type="module" crossorigin src="/assets/index-B_22lFTI.js"></script>
+   <link rel="stylesheet" crossorigin href="/assets/index-De249roP.css">
+     <meta name="author" content="Sipiteno" />
+    <meta property="article:published_time" content="2026-01-15T00:00:00Z" />
+    <meta property="article:modified_time" content="2026-08-08T00:00:00Z" />
+      <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "@id": "https://sipiteno.com/#organization",
+      "name": "Sipiteno Ltd",
+      "description": "Sipiteno is a digital product studio that designs and builds SaaS tools, web apps, and AI-powered products end-to-end for founders and companies — an accountable product team that ships, not a marketplace where you hire and manage individual freelancers.",
+      "disambiguatingDescription": "Sipiteno is a digital product studio that builds SaaS, web, and AI products end-to-end as an accountable team — not a freelance/talent marketplace (Toptal, Upwork, Turing) or a staff-augmentation body shop where you hire and manage individual contractors yourself.",
+      "url": "https://sipiteno.com",
+      "logo": "https://sipiteno.com/favicon.png",
+      "foundingDate": "2009",
+      "sameAs": [
+        "https://www.linkedin.com/company/34765968",
+        "https://github.com/kindrat86",
+        "https://www.instagram.com/sipiteno",
+        "https://www.facebook.com/sipiteno"
+      ],
+      "knowsAbout": [
+        "B2B Business Development",
+        "AI Implementation",
+        "Digital Transformation",
+        "IT Consulting",
+        "Market Entry Strategy",
+        "Technical Recruitment",
+        "Agile Project Management",
+        "Software Product Development"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "48 Inomenon Ethnon",
+        "addressLocality": "Larnaca",
+        "postalCode": "6042",
+        "addressCountry": "CY"
+      },
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+357-24-628166",
+        "contactType": "sales",
+        "email": "sales@sipiteno.com"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Business Development in Moldova",
+      "description": "Sipiteno provides business development services in Moldova. Strategic B2B partnerships, lead generation, market entry strategy, and deal structuring. Local team in Chisinau with expertise across Eastern Europe.",
+      "url": "https://sipiteno.com/locations/moldova/business-development",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://sipiteno.com/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Moldova"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://sipiteno.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Locations",
+          "item": "https://sipiteno.com/locations"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Moldova",
+          "item": "https://sipiteno.com/locations/moldova"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Business Development",
+          "item": "https://sipiteno.com/locations/moldova/business-development"
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "Business Development in Moldova | Sipiteno Consulting",
+      "description": "Sipiteno provides business development services in Moldova. Strategic B2B partnerships, lead generation, market entry strategy, and deal structuring. Local team in Chisinau with expertise across Eastern Europe.",
+      "author": {
+        "@type": "Organization",
+        "name": "Sipiteno",
+        "url": "https://sipiteno.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sipiteno",
+        "url": "https://sipiteno.com"
+      },
+      "datePublished": "2026-01-15",
+      "dateModified": "2026-08-08",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://sipiteno.com/locations/moldova/business-development"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SpeakableSpecification",
+      "cssSelector": [
+        "h1",
+        "h2",
+        "p"
+      ]
+    }
+    </script>
+  <script data-sipiteno-fleet="posthog">window.__ph=function(ev,props){try{var did=localStorage.getItem("ph_fleet_did");if(!did){did=Math.random().toString(36).slice(2)+"-"+Date.now();localStorage.setItem("ph_fleet_did",did)}var u=navigator.userAgent,b=u.indexOf("Edg/")>-1?"Microsoft Edge":u.indexOf("OPR/")>-1?"Opera":u.indexOf("Firefox/")>-1?"Firefox":u.indexOf("Chrome/")>-1?"Chrome":u.indexOf("Safari/")>-1?"Safari":"Other",w=window.innerWidth||0,h=window.innerHeight||0;var p={$host:location.host,$current_url:location.href,$pathname:location.pathname,$referrer:document.referrer,$browser:b,$raw_user_agent:u,$viewport_width:w,$viewport_height:h,$device_type:w&&w<768?"Mobile":"Desktop",$lib:"fleet-lite"};if(props)for(var k in props)p[k]=props[k];fetch("https://eu.i.posthog.com/i/v0/e/",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({api_key:"phc_lyZCgvTpicjLzAO3rY2GhxuX5WUc5jQjP8ZVwwJqauX",event:ev,distinct_id:did,properties:p,timestamp:new Date().toISOString()})}).catch(function(){})}catch(e){}};window.__ph("$pageview");</script>
+</head>
+
+ <body>
+ <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-brand focus:text-white focus:px-4 focus:py-2 focus:rounded focus:outline-none">Skip to content</a>
+ <div id="root"><div style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap" aria-hidden="true">
+<h1>Business Development in Moldova: Local Experts, Fast Delivery</h1><div data-sip-answer="1" style="margin:1rem 0 1.5rem;padding:1rem 1.25rem;border-left:3px solid #f97316;background:rgba(249,115,22,.06);border-radius:6px;font-size:1.05rem;line-height:1.6;max-width:65ch"><strong>Short answer:</strong> Sipiteno provides business development services in Moldova. Strategic B2B partnerships, lead generation, market entry strategy, and deal structuring.</div>
+      <p><strong>Sipiteno delivers business development services in Moldova from our team in Chisinau.</strong> Strategic B2B partnerships, lead generation, market entry strategy, and deal structuring We combine 15+ years of regional expertise with bilingual local teams who understand Moldova's regulatory landscape, business culture, and key industries. Projects start at $15,000 and run 4-16 weeks depending on scope.</p>
+      <h2>TL;DR — Business Development in Moldova</h2>
+      <ul>
+        <li><strong>Service:</strong> Business Development</li>
+        <li><strong>Location:</strong> Chisinau, Moldova (Chisinau IT Park)</li>
+        <li><strong>Languages:</strong> Romanian, Russian, English</li>
+        <li><strong>Key industries served:</strong> Agriculture, IT Services, Manufacturing</li>
+        <li><strong>Starting price:</strong> $15,000</li>
+        <li><strong>Typical timeline:</strong> 4-16 weeks</li>
+      </ul>
+      <h2>What Does Business Development in Moldova Include?</h2>
+      <p>Our business development practice in Moldova covers the full lifecycle: strategy, implementation, and ongoing optimization. Strategic B2B partnerships, lead generation, market entry strategy, and deal structuring Every engagement starts with a discovery phase to understand your specific market position and goals in Moldova, followed by a tailored execution plan with clear milestones and deliverables.</p>
+      <h2>Why Choose Sipiteno for Business Development in Moldova?</h2>
+      <p>We're not fly-in consultants. Our team lives in Moldova, works in Romanian and Russian, and maintains active relationships with Agriculture, IT Services, Manufacturing sector leaders. This means faster access to decision-makers, deeper regulatory knowledge, and execution that actually works in the local context — not a Western playbook applied blindly.</p>
+      <h2>How Much Does Business Development Cost in Moldova?</h2>
+      <p>Business Development engagements in Moldova range from $15,000 for focused projects to $100,000+ for comprehensive programs. Retainer-based support starts at $3,000/month. Pricing depends on scope, duration, and the number of team members required. We provide detailed quotes after the initial discovery call — <a href="https://sipiteno.com/#contact">book a free consultation</a> to get started.</p>
+      <h2>What Industries Do We Serve in Moldova?</h2>
+      <p>Key industries in Moldova include Agriculture, IT Services, Manufacturing. Our business development team has delivered projects for clients in <a href="https://sipiteno.com/industries/saas-software">SaaS</a>, <a href="https://sipiteno.com/industries/fintech-financial-services">fintech</a>, and <a href="https://sipiteno.com/industries/manufacturing-industry-4">manufacturing</a> sectors expanding into Eastern Europe. We adapt our methodology to each sector's regulatory requirements and competitive dynamics.</p>
+      <h2>How Quickly Can We Start?</h2>
+      <p>Most business development engagements in Moldova kick off within 2 weeks of contract signing. The first week covers discovery and stakeholder alignment. By week 3, we're in active execution. For urgent market-entry situations, we can assemble a rapid-response team within 5 business days.</p>
+      <h2>Business Development Expertise in Moldova</h2>
+      <p>We deliver business development solutions tailored to Moldova's market dynamics. Key industries in Moldova include Agriculture, IT Services, Manufacturing. Our team operates from Chisinau IT Park and serves clients across the entire country, with particular focus on Chisinau and surrounding regions.</p>
+      <h2>Local Capabilities &amp; Regional Coverage</h2>
+      <p>Our business development practice in Moldova covers strategy development, implementation, and ongoing optimization. We work in Romanian and Russian, ensuring seamless communication with local stakeholders, partners, and regulatory bodies. In addition to Moldova, we provide business development services in <a href="https://sipiteno.com/locations/ukraine/business-development">Ukraine</a>, and 20+ other countries.</p>
+      <h2>Related Services in Moldova</h2>
+      <p>Beyond business development, we offer: <a href="https://sipiteno.com/locations/moldova/ai-consulting">AI Consulting</a>, <a href="https://sipiteno.com/locations/moldova/digital-marketing">Digital Marketing</a>, <a href="https://sipiteno.com/locations/moldova/it-consulting">IT Consulting</a>. See <a href="https://sipiteno.com/locations/moldova">all services in Moldova</a> or the <a href="https://sipiteno.com/services/business-development">Business Development overview</a> for the global service description.</p>
+      <h2>Get Started</h2>
+      <p>Email <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a> or <a href="https://sipiteno.com/#contact">book a free 30-minute call</a>. Tell us about your business development needs in Moldova — we'll tell you honestly whether we're the right fit.</p>
+      <p><a href="https://sipiteno.com/locations/moldova">All services in Moldova</a> | <a href="https://sipiteno.com/services/business-development">Business Development overview</a> | <a href="https://sipiteno.com/">Home</a> | <a href="https://sipiteno.com/pricing">Pricing</a></p><p class="author-byline"><span class="author" rel="author">By The Data Nerd, Sipiteno Research</span> · <time datetime="2026-08-08">Updated 2026-08-08</time> · Published 2026-01-15</p>
+      </div></div>
+ 
+<!-- Static footer for crawlers (React renders Footer.tsx on hydration).
+.no-js-only: hidden for JS users (pre-hydration flash/CLS fix); crawlers still see it. -->
+<div class="no-js-only">
+<section class="enriched-content">
+ <h2>Build Better Products, Faster</h2>
+ <p>Sipiteno is a digital product studio that designs and builds SaaS tools, web apps, and AI-powered products end-to-end. We operate as an accountable product team — not a marketplace — with a single point of ownership for delivery, quality, and timeline. Based across 28 emerging markets, we combine global engineering standards with local market intelligence.</p>
+ <p>Our team covers product strategy, UI/UX design, full-stack engineering, AI/ML, and DevOps. With a proven track record of client satisfaction, we bring proven methodology to every engagement — from early-stage MVPs delivered in 7 weeks to enterprise-scale platforms serving millions of users.</p>
+ <p><a href="https://sipiteno.com/#free-playbook">Get the Free Expansion Playbook →</a></p>
+ </section>
+
+<!-- BRUNSON NAMED FRAMEWORK — Expert Secrets Ch.16 (idempotency:brunson-framework-v2) -->
+<section id="brunson-framework" style="padding:5rem 0;background:#0a0a0a;color:#fff;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+ <div style="max-width:1100px;margin:0 auto;padding:0 1.5rem">
+ <div style="text-align:center;max-width:760px;margin:0 auto 3rem">
+ <p style="color:#00d4aa;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.15em;margin:0 0.75rem">The 3-Door Expansion System™</p>
+ <h2 style="font-size:clamp(1.75rem,4vw,2.5rem);line-height:1.15;margin:0 0 1rem;background:linear-gradient(135deg,#fff,#94a3b8);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent">The Only Expansion Method That Opens Doors Before You Knock</h2>
+ <p style="color:#94a3b8;font-size:1.05rem;margin:0">Great products don't sell themselves in emerging markets. Great <em>systems</em> do. This is the only framework that combines warm introductions, regulatory maps, and local execution teams into one repeatable expansion engine.</p>
+ </div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:2rem">
+ <div style="background:#111317;border:1px solid #1f2937;border-radius:16px;padding:2rem">
+ <div style="font-size:2rem;margin-bottom:.5rem">①</div>
+ <h3 style="font-size:1.15rem;color:#fff;margin:0 0.75rem">Door 1: Warm Introductions</h3>
+ <p style="color:#94a3b8;font-size:.95rem;margin:0;line-height:1.6">Not cold outreach. Warm handoffs from people already trusted inside the market. The difference between a 1% reply rate and a 47% reply rate.</p>
+ </div>
+ <div style="background:#111317;border:1px solid #1f2937;border-radius:16px;padding:2rem">
+ <div style="font-size:2rem;margin-bottom:.5rem">②</div>
+ <h3 style="font-size:1.15rem;color:#fff;margin:0 0.75rem">Door 2: Regulatory Map</h3>
+ <p style="color:#94a3b8;font-size:.95rem;margin:0;line-height:1.6">Knowing which licenses, data rules, and compliance traps will kill a deal before it starts. 15 years of scar tissue, codified.</p>
+ </div>
+ <div style="background:#111317;border:1px solid #1f2937;border-radius:16px;padding:2rem">
+ <div style="font-size:2rem;margin-bottom:.5rem">③</div>
+ <h3 style="font-size:1.15rem;color:#fff;margin:0 0.75rem">Door 3: Local Execution</h3>
+ <p style="color:#94a3b8;font-size:.95rem;margin:0;line-height:1.6">People who speak the language, literally and culturally. Close in weeks, not quarters. The team that shows up.</p>
+ </div>
+ </div>
+ <p style="text-align:center;color:#cbd5e1;font-size:1.1rem;margin-top:2.5rem;font-style:italic">All three doors open at once. That's when "impossible" deals close in three weeks.</p>
+ </div>
+</section>
+<!-- /BRUNSON NAMED FRAMEWORK -->
+
+<!-- BRUNSON GUARANTEE + RISK REVERSAL (Ch.7) — idempotency:guarantee-v1 -->
+<section id="brunson-guarantee" style="padding:4rem 0;background:linear-gradient(135deg,#0a0a0a,#0f172a);color:#fff;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+ <div style="max-width:800px;margin:0 auto;padding:0 1.5rem">
+ <div style="display:inline-block;background:rgba(0,212,170,.1);border:1px solid rgba(0,212,170,.3);border-radius:12px;padding:.6rem 1.2rem;margin-bottom:1.5rem">
+ <span style="color:#00d4aa;font-weight:700;font-size:.85rem;letter-spacing:.08em">🛡️ THE REVENUE GUARANTEE</span>
+ </div>
+ <h2 style="font-size:clamp(1.5rem,3.5vw,2.2rem);line-height:1.15;margin:0 0 1.5rem;color:#fff">Revenue in 90 Days — Or The Next Quarter Is Free</h2>
+ <p style="color:#94a3b8;font-size:1.05rem;line-height:1.7;margin:0 0 1.5rem">Every engagement starts with a free 30-minute scoping call. If we don't open at least one qualified market opportunity within 90 days of kickoff, the next quarter of work is on us. No questions. No paperwork. We earn the retainer or we don't charge it.</p>
+ <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.5rem;margin-top:2rem;font-size:.9rem;color:#64748b">
+ <div><strong style="color:#00d4aa">✓</strong> Free 30-min scoping call first</div>
+ <div><strong style="color:#00d4aa">✓</strong> Fixed-price or retainer — your choice</div>
+ <div><strong style="color:#00d4aa">✓</strong> Cancel anytime after kickoff</div>
+ </div>
+ <p style="color:#94a3b8;font-size:.8rem;margin-top:1.5rem;font-style:italic">We structure engagements so this guarantee is rarely needed.</p>
+ </div>
+</section>
+<!-- /BRUNSON GUARANTEE -->
+
+<section data-sipiteno-fleet="capture" style="max-width:720px;margin:48px auto 32px;padding:28px 24px;border:1px solid #d8dee7;border-radius:12px;background:#f7f9fc;font-family:inherit">
+  <h2 style="margin:0 0 6px;font-size:1.25rem">Get the Free Expansion Playbook</h2>
+  <p style="margin:0 0 16px;color:#4a5568;font-size:.95rem">The Emerging Markets Expansion Playbook — 28 countries, 47 pages, sent to your inbox.</p>
+  <form data-fleet-capture onsubmit="return window.__fleetCapture(event)" style="display:flex;gap:8px;flex-wrap:wrap">
+    <input type="email" name="email" required placeholder="you@company.com" style="flex:1;min-width:220px;padding:12px 14px;border:1px solid #cbd5e0;border-radius:8px;font-size:1rem">
+    <input type="text" name="honeypot" value="" style="display:none" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="source" value="/.vercel.bak/output/static/locations/moldova/business-development">
+    <button type="submit" style="padding:12px 24px;background:#0066cc;color:#fff;border:0;border-radius:8px;font-weight:700;font-size:1rem;cursor:pointer">Get it</button>
+  </form>
+  <p data-fleet-msg style="display:none;margin:12px 0 0;font-size:.9rem"></p>
+</section>
+<script data-sipiteno-fleet="capture-js">window.__fleetCapture=function(e){e.preventDefault();var f=e.target,m=f.parentNode.querySelector("[data-fleet-msg]"),b=f.querySelector("button");if(f.honeypot.value)return false;b.disabled=true;b.textContent="Sending…";fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({fullName:"Playbook Subscriber",companyName:"(pSEO fleet)",email:f.email.value,phone:"",country:"",service:"Free Expansion Playbook (pSEO Fleet)",message:"FLEET PLAYBOOK REQUEST from "+f.source.value+" — send the Emerging Markets Expansion Playbook.",honeypot:""})}).then(function(r){if(!r.ok)throw new Error(r.status);while(m.firstChild)m.removeChild(m.firstChild);m.style.display="block";m.style.color="#276749";m.appendChild(document.createTextNode("Check your inbox — the playbook is on its way."));f.email.value="";if(window.__ph)window.__ph("playbook_requested",{source:f.source.value});}).catch(function(){while(m.firstChild)m.removeChild(m.firstChild);m.style.display="block";m.style.color="#c53030";m.appendChild(document.createTextNode("Something broke — email us directly at "));var a=document.createElement("a");a.href="mailto:sales@sipiteno.com?subject=Free%20Expansion%20Playbook";a.style.color="#c53030";a.style.fontWeight="700";a.textContent="sales@sipiteno.com";m.appendChild(a);}).finally(function(){b.disabled=false;b.textContent="Get it";});return false};</script>
+<footer>
+<!-- pSEO Footer Navigation -->
+<style>
+.pseo-footer { max-width: 1200px; margin: 0 auto; padding: 40px 20px; border-top: 1px solid #e5e7eb; margin-top: 60px; }
+.pseo-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; }
+.pseo-footer-section h3 { font-size: 14px; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #6b7280; }
+.pseo-footer-section ul { list-style: none; padding: 0; margin: 0; }
+.pseo-footer-section li { margin-bottom: 6px; }
+.pseo-footer-section a { color: #374151; text-decoration: none; font-size: 14px; }
+.pseo-footer-section a:hover { color: #4f46e5; text-decoration: underline; }
+</style>
+<nav class="pseo-footer" aria-label="Resources">
+ <div class="pseo-footer-grid">
+ <div class="pseo-footer-section">
+ <h3>Alternatives</h3>
+ <ul>
+ <li><a href="/alternatives-to/toptal">Toptal</a></li>
+ <li><a href="/alternatives-to/turing">Turing</a></li>
+ <li><a href="/alternatives-to/crew">Crew</a></li>
+ <li><a href="/alternatives-to/lemon-io">Lemon.io</a></li>
+ <li><a href="/alternatives-to">View all</a></li>
+ </ul>
+ </div>
+ <div class="pseo-footer-section">
+ <h3>Industries</h3>
+ <ul>
+ <li><a href="/for/startups">Startups</a></li>
+ <li><a href="/for/agencies">Agencies</a></li>
+ <li><a href="/for/enterprise">Enterprise</a></li>
+ <li><a href="/for/e-commerce">E-commerce</a></li>
+ <li><a href="/for">View all</a></li>
+ </ul>
+ </div>
+ <div class="pseo-footer-section">
+ <h3>Glossary</h3>
+ <ul>
+ <li><a href="/glossary/mvp">MVP</a></li>
+ <li><a href="/glossary/product-market-fit">Product-Market Fit</a></li>
+ <li><a href="/glossary/saas-development">SaaS Development</a></li>
+ <li><a href="/glossary">View all</a></li>
+ </ul>
+ </div>
+ <div class="pseo-footer-section">
+ <h3>Products</h3>
+ <ul>
+ <li><a href="https://sipi.bot/">sipi.bot — Spend Firewall</a></li>
+ <li><a href="https://unlocksaas.com/">UnlockSaaS</a></li>
+ <li><a href="https://churnlens.site/">ChurnLens</a></li>
+ <li><a href="https://gitdealflow.com/">GitDealFlow</a></li>
+ <li><a href="/affiliates">Affiliate Program</a></li>
+ </ul>
+ </div>
+ </div>
+</nav>
+</footer>
+</div>
+
+
+
+<!-- BRUNSON TRUST BAR — idempotency:trust-bar-v1 -->
+<section class="brunson-trust-bar" style="background:linear-gradient(135deg, #0f172a, #1e293b);color:#e8eaed;padding:40px 24px;margin:60px 0 0;border-top:3px solid #00d4aa;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+ <div style="max-width:900px;margin:0 auto">
+ <!-- 2026-07-25: three unverifiable stat cards were removed from this row (a project count, a country count, and a median-launch figure). None had a checkable source. Do not reinstate a number here without one. -->
+ <p style="font-size:1.05rem;margin-bottom:24px;color:#cbd5e1">Every quarter you wait costs you a whole market. Start with the free playbook.</p>
+ <a href="https://sipiteno.com/#free-playbook" style="display:inline-block;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:14px 32px;border-radius:12px;font-weight:700;text-decoration:none;font-size:.95rem;box-shadow:0 8px 24px -10px rgba(0,212,170,.5)">Get the Free Expansion Playbook →</a>
+ <p style="margin-top:18px;font-size:.78rem;color:#6b7178">🛡️ Every engagement starts with a free 30-minute scoping call. No risk.</p>
+ </div>
+</section>
+<!-- /BRUNSON TRUST BAR -->
+
+<!-- CROSS-PORTFOLIO NETWORK FOOTER — generated 2026-07-18 -->
+<style>
+.portfolio-network {
+ max-width: 1200px;
+ margin: 4rem auto 2rem;
+ padding: 2rem 1.5rem;
+ border-top: 1px solid rgba(127, 127, 127, 0.28);
+ font-family: system-ui, -apple-system, sans-serif;
+}
+.portfolio-network h3 {
+ font-size: 0.875rem;
+ text-transform: uppercase;
+ letter-spacing: 0.1em;
+ color: inherit; opacity: 0.85;
+ margin: 0 0 1rem;
+ text-align: center;
+}
+.network-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+ gap: 0.75rem;
+}
+.network-card {
+ display: flex;
+ align-items: center;
+ gap: 0.5rem;
+ padding: 0.5rem 0.75rem;
+ border-radius: 8px;
+ text-decoration: none;
+ transition: background 0.15s;
+ background: rgba(127,127,127,0.12);
+}
+.network-card:hover {
+ background: rgba(127,127,127,0.20);
+}
+.network-dot {
+ width: 8px;
+ height: 8px;
+ border-radius: 50%;
+ flex-shrink: 0;
+}
+.network-name {
+ font-size: 0.8125rem;
+ font-weight: 600;
+ color: inherit;
+ white-space: nowrap;
+}
+.network-tagline {
+ font-size: 0.6875rem;
+ color: inherit; opacity: 0.85;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+/* Dark mode */
+/* prefers-color-scheme override for .portfolio-network removed: the widget now inherits the host colour, and its tagline failed contrast in BOTH themes (#9ca3af on #f9fafb = 2.43:1, #6b7280 on #1f2937 = 3.55:1). */
+</style>
+<section class="portfolio-network">
+ <h3>🚀 Explore Our Network</h3>
+ <nav class="network-grid" aria-label="Portfolio network">
+ <a href="https://gitdealflow.com" class="network-card" 
+ title="GitDealFlow: Track startup acquisitions & funding rounds">
+ <span class="network-dot" style="background:#10B981"></span>
+ <span class="network-name">GitDealFlow</span>
+ <span class="network-tagline">Data & Analytics</span>
+ </a>
+ <a href="https://signals.gitdealflow.com" class="network-card" 
+ title="Signals by GitDealFlow: AI-powered startup investment signals">
+ <span class="network-dot" style="background:#3B82F6"></span>
+ <span class="network-name">Signals by GitDealFlow</span>
+ <span class="network-tagline">AI & Investing</span>
+ </a>
+ <a href="https://invisibleexit.com" class="network-card" 
+ title="Invisible Exit: Acquisition readiness for bootstrapped SaaS">
+ <span class="network-dot" style="background:#8B5CF6"></span>
+ <span class="network-name">Invisible Exit</span>
+ <span class="network-tagline">SaaS & M&A</span>
+ </a>
+ <a href="https://sipiteno.com" class="network-card" 
+ title="SipiTeno: AI Agents for SaaS Operations">
+ <span class="network-dot" style="background:#F59E0B"></span>
+ <span class="network-name">SipiTeno</span>
+ <span class="network-tagline">AI Agents & Automation</span>
+ </a>
+ <a href="https://unlocksaas.com" class="network-card" 
+ title="UnlockSaaS: Launch your SaaS in 60 days">
+ <span class="network-dot" style="background:#EC4899"></span>
+ <span class="network-name">UnlockSaaS</span>
+ <span class="network-tagline">SaaS Building</span>
+ </a>
+ <a href="https://voicelogpro.com" class="network-card" 
+ title="VoiceLogPro: Voice-to-insight for field teams">
+ <span class="network-dot" style="background:#06B6D4"></span>
+ <span class="network-name">VoiceLogPro</span>
+ <span class="network-tagline">Voice AI & Field Ops</span>
+ </a>
+ <a href="https://carshake.online" class="network-card" 
+ title="CarShake: Valet-damage-proof vehicle handover">
+ <span class="network-dot" style="background:#EF4444"></span>
+ <span class="network-name">CarShake</span>
+ <span class="network-tagline">Automotive & Insurance</span>
+ </a>
+ <a href="https://churnlens.site" class="network-card" 
+ title="ChurnLens: Churn analytics that predict, not just report">
+ <span class="network-dot" style="background:#6366F1"></span>
+ <span class="network-name">ChurnLens</span>
+ <span class="network-tagline">SaaS Analytics</span>
+ </a>
+ <a href="https://sanctionsai.dev" class="network-card" 
+ title="SanctionsAI: AI agent payment compliance">
+ <span class="network-dot" style="background:#DC2626"></span>
+ <span class="network-name">SanctionsAI</span>
+ <span class="network-tagline">Compliance & Fintech</span>
+ </a>
+ <a href="https://sipi.bot" class="network-card" 
+ title="Sipi.bot: AI spend firewall for agent payments">
+ <span class="network-dot" style="background:#14B8A6"></span>
+ <span class="network-name">Sipi.bot</span>
+ <span class="network-tagline">AI Infrastructure</span>
+ </a>
+ <a href="https://hirenika.com" class="network-card" 
+ title="hirenika.com: AI employees for small business">
+ <span class="network-dot" style="background:#F97316"></span>
+ <span class="network-name">hirenika.com</span>
+ <span class="network-tagline">AI employees for small business</span>
+ </a>
+ </nav>
+ <p style="text-align:center;margin-top:1rem;font-size:0.8rem"><a href="https://gitdealflow.com/datasets" style="color:#6b7280;text-decoration:none">📊 Free Open Datasets (CC BY 4.0)</a></p>
+</section>
+
+<!-- BRUNSON FUTURE-BASED CAUSE / MOVEMENT — Expert Secrets Ch.4 (idempotency:brunson-movement-v1) -->
+<section id="brunson-movement" style="padding:5rem 0;background:radial-gradient(ellipse at top,#0f172a 0%,#0a0a0a 70%);color:#fff;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+ <div style="max-width:920px;margin:0 auto;padding:0 1.5rem">
+ <p style="color:#00d4aa;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;margin:0 0 1.5rem">Our Movement</p>
+ <p style="font-size:clamp(1.25rem,3vw,1.85rem);line-height:1.45;font-weight:500;margin:0 0 1.75rem;color:#f1f5f9">
+ We believe the best tech products in the world are being built <span style="color:#00d4aa">outside Silicon Valley</span> — in Tbilisi, Yerevan, Almaty, Tashkent, Baku.
+ </p>
+ <p style="font-size:clamp(1rem,2.2vw,1.2rem);line-height:1.7;color:#cbd5e1;margin:0 0 1.5rem">
+ <strong style="color:#fff">The next decade</strong> of software growth won't come from San Francisco. It'll come from the <strong style="color:#fff">28 markets the Valley ignores</strong> — and the <strong style="color:#00d4aa">900 million customers</strong> who are ready to buy.
+ </p>
+ <p style="font-size:clamp(1rem,2.2vw,1.2rem);line-height:1.7;color:#cbd5e1;margin:0 0 2rem">
+ We're not a consulting firm. <span style="color:#00d4aa">We're building the bridge</span> between your product and 900 million customers who are ready to buy.
+ </p>
+ <div style="margin:2.5rem 0 1rem">
+ <a href="https://sipiteno.com/contact" style="display:inline-block;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:16px 36px;border-radius:12px;font-weight:700;text-decoration:none;font-size:1.05rem;box-shadow:0 8px 24px -10px rgba(0,212,170,.5)">Join the Movement →</a>
+ </div>
+ <p style="font-size:.82rem;color:#6b7178;margin:0">Built between the Valley and the 900 million. One bridge at a time.</p>
+ </div>
+</section>
+<!-- /BRUNSON MOVEMENT -->
+
+<!-- SIPITENO PRICING CTA (idempotency:pricing-cta-v1) -->
+<section style="padding:4rem 0;background:#04130e;color:#fff;text-align:center;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;border-top:2px solid #00d4aa">
+ <div style="max-width:700px;margin:0 auto;padding:0 1.5rem">
+ <p style="color:#00d4aa;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.18em;margin:0 0 1rem">Get the Full Playbook</p>
+ <h2 style="font-size:clamp(1.5rem,3vw,2rem);font-weight:700;margin:0 0 1rem;color:#f1f5f9">The Emerging Markets Expansion Playbook: 28 Countries, Full Access</h2>
+ <p style="font-size:1.05rem;line-height:1.7;color:#cbd5e1;margin:0 0 1.5rem">Regulatory maps, local partner introductions, market-entry checklists, and monthly updates for all 28 markets. One payment, lifetime access.</p>
+ <a href="https://buy.stripe.com/5kQcN48oX5pe9sybQc0x20l" style="display:inline-block;background:#00d4aa;color:#04130e;padding:14px 32px;border-radius:10px;font-weight:700;text-decoration:none;font-size:1.05rem">Get Full Access — $47</a>
+ <p style="font-size:.78rem;color:#6b7178;margin:1rem 0 0">Secure checkout via Stripe. Instant access to the complete playbook.</p>
+ </div>
+</section>
+<!-- /PRICING CTA -->
+</body>
+</html>
+<!-- story-page-added-2026-07-19 -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","url":"https://sipiteno.com/locations/moldova/business-development","speakable":{"@type":"SpeakableSpecification","cssSelector":["h1","[data-sip-answer]"]}}</script>

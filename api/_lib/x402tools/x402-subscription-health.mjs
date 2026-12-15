@@ -20,6 +20,19 @@ export function subsHealth(v = {}) {
   const revenue_at_risk_usd = round2(churned_per_month * v.arpu_usd);
   const g = v.active_subscribers > 0 ? (v.active_subscribers + net_change) / v.active_subscribers : 0;
   const projected_12mo_mrr_usd = round2(Math.max(0, mrr * Math.pow(g, 12)));
+  const hasPrev = v.prev_mrr_usd !== undefined && v.prev_mrr_usd !== null && Number.isFinite(Number(v.prev_mrr_usd)) && Number(v.prev_mrr_usd) >= 0;
+  let delta = null;
+  if (hasPrev) {
+    const prev = round2(Number(v.prev_mrr_usd));
+    const d = round2(mrr - prev);
+    const direction = d > 0 ? "improving" : d < 0 ? "worsening" : "flat";
+    delta = {
+      prev_mrr_usd: prev,
+      mrr_delta_usd: d,
+      mrr_delta_pct: prev > 0 ? round2((d / prev) * 100) : null,
+      trend: direction,
+    };
+  }
   let verdict;
   if (months_to_half >= 24) verdict = "healthy";
   else if (months_to_half >= 12) verdict = "watch";
@@ -50,6 +63,7 @@ export function subsHealth(v = {}) {
     recovery_ceiling_usd: recovery_ceiling,
     revenue_at_risk_usd,
     projected_12mo_mrr_usd,
+    ...(delta ? { delta } : {}),
     money_note: copy[verdict].money_note,
     headline: copy[verdict].headline,
     action: copy[verdict].action,
@@ -65,12 +79,13 @@ export const subscriptionHealthTool = {
   serviceName: "Sipiteno Subscription Health",
   tags: ["agent-tools", "saas-ops", "churn"],
   description:
-    "x402 subscription health score: Is the subscription base healthy? x402-subscription-health computes MRR, net monthly change, months to half the base at current churn, revenue at risk per month, projected MRR in 12 months, and the ceiling on sane retention spend (3x monthly churned revenue), returning healthy / watch / bleeding. Deterministic math, no account, $0.002 on Base. Params: active_subscribers= (required), monthly_churn_pct= (required, 0-50), arpu_usd=, new_per_month=.",
+    "x402-subscription-health: is the subscription base healthy? Computes MRR, net monthly change, months to half the base at current churn, revenue at risk, projected MRR in 12 months, and the ceiling on sane retention spend, returning healthy / watch / bleeding. prev_mrr_usd= adds an mrr delta and improving / flat / worsening trend. Deterministic, no account, $0.002 on Base. Params: active_subscribers= (required), monthly_churn_pct= (required, 0-50), arpu_usd=, new_per_month=, prev_mrr_usd=.",
   params: {
     active_subscribers: { description: "active subscribers, required" },
     monthly_churn_pct: { description: "monthly churn percent 0-50, required" },
     arpu_usd: { description: "monthly revenue per subscriber, required" },
     new_per_month: { description: "new subscribers per month, default 0" },
+    prev_mrr_usd: { description: "MRR from your previous call (USD >= 0); adds delta and trend" },
   },
   required: ["active_subscribers", "monthly_churn_pct", "arpu_usd"],
   exampleQuery: {
@@ -78,8 +93,9 @@ export const subscriptionHealthTool = {
     monthly_churn_pct: "2.5",
     arpu_usd: "29",
     new_per_month: "12",
+    prev_mrr_usd: "22500",
   },
-  outputSchema: { type: "object", properties: { verdict: { type: "string" }, mrr_usd: { type: "number" }, months_to_half: { type: "number" }, recovery_ceiling_usd: { type: "number" }, "churned_per_month": { "type": "number" }, "net_change": { "type": "number" }, "revenue_at_risk_usd": { "type": "number" }, "projected_12mo_mrr_usd": { "type": "number" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "mrr_usd", "months_to_half", "recovery_ceiling_usd", "revenue_at_risk_usd", "projected_12mo_mrr_usd"] },
+  outputSchema: { type: "object", properties: { verdict: { type: "string" }, mrr_usd: { type: "number" }, months_to_half: { type: "number" }, recovery_ceiling_usd: { type: "number" }, "churned_per_month": { "type": "number" }, "net_change": { "type": "number" }, "revenue_at_risk_usd": { "type": "number" }, "projected_12mo_mrr_usd": { "type": "number" }, "delta": { "type": "object" }, "money_note": { "type": "string" }, "headline": { "type": "string" }, "action": { "type": "string" } }, required: ["verdict", "mrr_usd", "months_to_half", "recovery_ceiling_usd", "revenue_at_risk_usd", "projected_12mo_mrr_usd"] },
   outputExample: {
       "verdict": "healthy",
       "mrr_usd": 23200,
@@ -89,6 +105,7 @@ export const subscriptionHealthTool = {
       "recovery_ceiling_usd": 1740,
       "revenue_at_risk_usd": 580,
       "projected_12mo_mrr_usd": 20564.13,
+      "delta": { "prev_mrr_usd": 22500, "mrr_delta_usd": 700, "mrr_delta_pct": 3.11, "trend": "improving" },
       "money_note": "subscription health: the base grows or decays slower than 2 years to half - spend on acquisition, not rescue",
       "headline": "healthy: 23200 USD MRR, half-life 69+ months - the base holds",
       "action": "keep acquisition spend as the lever; re-score after any price change"
@@ -102,7 +119,9 @@ export const subscriptionHealthTool = {
     if (!Number.isFinite(arpu_usd) || arpu_usd <= 0) return { ok: false, error: "ARPU_INVALID (positive number)" };
     const new_per_month = q.new_per_month !== undefined && q.new_per_month !== "" ? Number(q.new_per_month) : 0;
     if (!Number.isInteger(new_per_month) || new_per_month < 0) return { ok: false, error: "NEW_PER_MONTH_INVALID (integer >= 0)" };
-    return { ok: true, value: { active_subscribers, monthly_churn_pct, arpu_usd, new_per_month } };
+    const prev_mrr_usd = q.prev_mrr_usd !== undefined && q.prev_mrr_usd !== "" ? Number(q.prev_mrr_usd) : undefined;
+    if (prev_mrr_usd !== undefined && (!Number.isFinite(prev_mrr_usd) || prev_mrr_usd < 0)) return { ok: false, error: "PREV_MRR_INVALID (number >= 0)" };
+    return { ok: true, value: { active_subscribers, monthly_churn_pct, arpu_usd, new_per_month, ...(prev_mrr_usd !== undefined ? { prev_mrr_usd } : {}) } };
   },
   async run(v) {
     return subsHealth(v);

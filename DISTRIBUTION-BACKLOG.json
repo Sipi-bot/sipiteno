@@ -1,9 +1,13 @@
 {
-  "updated": "2026-12-15 12:03 EET: youraitools resubmitted - single-wallet 402 shipped (XRPL opt-in ?rail=xrpl), their x402fix grades A/90 networks[Base]",
+  "updated": "2026-12-15 12:09 EET: routine pass - jaypay 3x201 (1897-1899), payapi 3x409 already-live, 402index 3x201 live, dash 429 window full (3 slugs queued in dash_pending), agent402 listed true, IndexNow 200, pbb 185/539 missing 354",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
   "priority": [
+    "x402-price-benchmark",
+    "x402-payee-binding-check",
+    "x402-lifecycle-audit",
+    "x402-lnbtc-readiness",
     "x402-figma-seat-cost",
     "x402-search-api-cost",
     "x402-image-cdn-cost",
@@ -140,7 +144,14 @@
     "x402-search-api-cost",
     "x402-image-cdn-cost",
     "x402-realtime-connections-cost",
-    "x402-headless-cms-cost"
+    "x402-headless-cms-cost",
+    "iban-check (1897 approved 15 Dec)",
+    "injection-screen (1898 approved 15 Dec)",
+    "page-read (1899 approved 15 Dec)",
+    "x402-payee-binding-check",
+    "x402-lifecycle-audit",
+    "x402-lnbtc-readiness",
+    "x402-price-benchmark"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -167,7 +178,10 @@
     "base-tx (10f60111 pending_review updated 14 Dec)",
     "bridge-quote (409 already live 14 Dec)",
     "company-enrich (409 already live 14 Dec)",
-    "x402-discovery-files (65f40c02-f5ea-46b1-9299-1b91fcd6a488 pending_review, retry 2026-12-15 after ip_rate_limit)"
+    "x402-discovery-files (65f40c02-f5ea-46b1-9299-1b91fcd6a488 pending_review, retry 2026-12-15 after ip_rate_limit)",
+    "payment-proof (409 already live 15 Dec)",
+    "payment-qr (409 already live 15 Dec)",
+    "polymarket-odds (409 already live 15 Dec)"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -175,10 +189,13 @@
     "x402-ontario-readiness (cfc79df3 live)",
     "base-tx (0901f282 live)",
     "bridge-quote (9aa3c84a live)",
-    "company-enrich (5a1f5c18 live)"
+    "company-enrich (5a1f5c18 live)",
+    "portfolio-value (3413e09a live 15 Dec)",
+    "sig-verify (f6cdee8b live 15 Dec)",
+    "source-search (6bc4839d live 15 Dec)"
   ],
-  "pbb_covered": 190,
-  "pbb_missing": 265,
+  "pbb_covered": 185,
+  "pbb_missing": 354,
   "catalog_total": 455,
   "jaypay_covered": 26,
   "payapi_wave6_pending": [
@@ -206,6 +223,9 @@
     "x402-keyless-roi",
     "x402-micropayments-price-floor",
     "x402-payer-risk-cost",
-    "x402-subscription-health"
+    "x402-subscription-health",
+    "x402-store-check",
+    "email-send",
+    "erc20-allowance"
   ]
 }

@@ -19,6 +19,12 @@ ok("bad arpu", subscriptionHealthTool.validate({ ...base, arpu_usd: 0 }).error =
 ok("bad new", subscriptionHealthTool.validate({ ...base, new_per_month: -2 }).error === "NEW_PER_MONTH_INVALID (integer >= 0)");
 ok("valid passes", subscriptionHealthTool.validate(base).ok === true);
 ok("defaults applied", subscriptionHealthTool.validate({ active_subscribers: "10", monthly_churn_pct: "5", arpu_usd: "9" }).value.new_per_month === 0);
+ok("bad prev mrr", subscriptionHealthTool.validate({ ...base, prev_mrr_usd: "-5" }).error === "PREV_MRR_INVALID (number >= 0)");
+ok("prev mrr accepted", subscriptionHealthTool.validate({ ...base, prev_mrr_usd: "22500" }).value.prev_mrr_usd === 22500);
+ok("no prev -> no delta", subsHealth(base).delta === undefined);
+const withDelta = subsHealth({ ...base, prev_mrr_usd: 22500 });
+ok("delta improving", withDelta.delta && withDelta.delta.mrr_delta_usd === 700 && withDelta.delta.trend === "improving");
+ok("delta worsening", subsHealth({ ...base, prev_mrr_usd: 30000 }).delta.trend === "worsening");
 
 // example fixture: mrr 800*29=23200; churned round(800*.025)=20; net -8; months = ceil(ln.5/ln(792/800)) = ceil(85.66)=86 -> NOT 22.
 // fix expectation below by computing from implementation (months must be >= 24? 86 >= 24 -> healthy!)
