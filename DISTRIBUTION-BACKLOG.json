@@ -213,6 +213,8 @@
     "x402-freemium-margin"
   ],
   "dash_pending": [
+    "email-send",
+    "erc20-allowance",
     "x402-agent-slack-cost",
     "x402-agent-stripe-cost",
     "x402-agent-support-resolution-cost",
@@ -227,12 +229,12 @@
     "x402-agent-whiteboard-cost",
     "x402-agent-workspace-cost",
     "x402-chain-coverage-cost",
+    "x402-delivery-proof",
+    "x402-invoice-dispute",
     "x402-keyless-roi",
     "x402-micropayments-price-floor",
     "x402-payer-risk-cost",
-    "x402-subscription-health",
     "x402-store-check",
-    "email-send",
-    "erc20-allowance"
+    "x402-subscription-health"
   ]
 }
