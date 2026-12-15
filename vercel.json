@@ -27,6 +27,10 @@
       "destination": "/openapi.json"
     },
     {
+      "source": "/.well-known/http-message-signatures-directory",
+      "destination": "/api/wba-directory"
+    },
+    {
       "source": "/openapi.json",
       "has": [
         {
