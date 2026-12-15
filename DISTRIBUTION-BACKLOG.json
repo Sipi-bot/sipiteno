@@ -1,5 +1,5 @@
 {
-  "updated": "17 Dec 2026 06:00 EET: promoted-placement-fit jaypay 201 #1923, the402 200, dash -> queue (window closed). Queue 31",
+  "updated": "drain 2026-12-15T22:21:27.349Z: 201x3 x402-agent-slack-cost,x402-agent-stripe-cost,x402-agent-support-resolution-cost; 409x2 email-send,erc20-allowance; queue 26",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -222,11 +222,6 @@
     "x402-freemium-margin"
   ],
   "dash_pending": [
-    "email-send",
-    "erc20-allowance",
-    "x402-agent-slack-cost",
-    "x402-agent-stripe-cost",
-    "x402-agent-support-resolution-cost",
     "x402-agent-survey-cost",
     "x402-agent-time-tracking-cost",
     "x402-agent-transcription-cost",
