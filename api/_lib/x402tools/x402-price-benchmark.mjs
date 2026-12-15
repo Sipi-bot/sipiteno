@@ -36,10 +36,10 @@ export const priceBenchmarkTool = {
     "x402-price-benchmark: see where your per-call price sits against the live x402 seller market before you list. We compare your price against the sipiteno catalog distribution (median, quartiles, most common price, optional tag median) and return a concrete pricing suggestion. Params: price (required), tag (optional). $0.003 USDC on Base. Free preview at /api/x402/x402-price-benchmark-preview.",
   params: {
     price: { description: "Your price in USD, e.g. 0.003 or 0.005" },
-    tag: { description: "Optional catalog tag to compare against, e.g. pricing, security, images" },
+    tag: { description: "Optional catalog tag, case-insensitive. Real tags: Crypto, x402, Apis, Agents, Text, Data, SaaS, Security" },
   },
   required: ["price"],
-  exampleQuery: { price: "0.003", tag: "pricing" },
+  exampleQuery: { price: "0.003", tag: "Security" },
   outputSchema: {
     type: "object",
     properties: { price: { type: "number" }, overall: { type: "object" }, position: { type: "string" }, pct_vs_median: { type: "number" }, mode_price: { type: "number" }, mode_count: { type: "number" }, tag: { type: ["object", "null"] }, suggestion: { type: "array" }, generated_at: { type: "string" } },
@@ -52,10 +52,10 @@ export const priceBenchmarkTool = {
     pct_vs_median: 50,
     mode_price: 0.002,
     mode_count: 210,
-    tag: { tag: "pricing", count: 40, median_price: 0.003, position: "at_median", pct_vs_median: 0 },
+    tag: { tag: "Security", count: 5, median_price: 0.002, position: "above_median", pct_vs_median: 50 },
     suggestion: [
       "Median listing is $0.002 - you are 50% above; either justify with a differentiator or test $0.002 on a sibling endpoint.",
-      "Within the \"pricing\" tag the median is $0.003 - you are right at your tag peers.",
+      "Within the \"Security\" tag the median is $0.002 - you are 50% above your tag peers.",
     ],
     generated_at: "2026-12-15T09:00:00Z",
   },
@@ -117,7 +117,8 @@ export const priceBenchmarkTool = {
     const suggestion = [s1];
 
     let tagOut = null;
-    const t = v.tag ? (data.by_tag || {})[v.tag] : null;
+    const byTag = data.by_tag || {};
+    const t = v.tag ? (byTag[v.tag] || byTag[Object.keys(byTag).find((k) => k.toLowerCase() === v.tag.toLowerCase())] || null) : null;
     if (v.tag && t && t.median_price > 0) {
       const tp = pctVs(v.price, t.median_price);
       tagOut = {

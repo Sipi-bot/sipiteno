@@ -107,14 +107,7 @@ export const sellerDashboardTool = {
       const perHour = 1800;
       const toTopic = "0x" + "0".repeat(24) + payto.toLowerCase().slice(2);
       const rows = new Map();
-      for (let i = 0; i < 24; i++) {
-        const toBlock = latest - i * perHour;
-        const fromBlock = Math.max(0, toBlock - perHour + 1);
-        let logs = [];
-        try {
-          const got = (await rpc("eth_getLogs", [{ address: USDC, fromBlock: "0x" + fromBlock.toString(16), toBlock: "0x" + toBlock.toString(16), topics: [TRANSFER_TOPIC, null, toTopic] }], _f)) || [];
-          if (Array.isArray(got)) logs = got;
-        } catch { logs = []; }
+      const ingest = (logs) => {
         for (const log of logs) {
           if (!log.topics || log.topics.length < 3) continue;
           const from = "0x" + log.topics[1].slice(26);
@@ -123,6 +116,25 @@ export const sellerDashboardTool = {
           row.amount += amount; row.payments += 1;
           rows.set(from, row);
         }
+      };
+      // fast path: one wide-range getLogs over 24h (small result: payments to one address)
+      let gotWide = null;
+      try {
+        gotWide = await rpc("eth_getLogs", [{ address: USDC, fromBlock: "0x" + Math.max(0, latest - 24 * perHour + 1).toString(16), toBlock: "0x" + latest.toString(16), topics: [TRANSFER_TOPIC, null, toTopic] }], _f);
+        if (!Array.isArray(gotWide)) gotWide = null;
+      } catch { gotWide = null; }
+      if (gotWide && gotWide.length > 0) {
+        ingest(gotWide);
+      } else {
+        // fallback: 24 hourly windows in parallel
+        const logBatches = await Promise.all(Array.from({ length: 24 }, (_, i) => {
+          const toBlock = latest - i * perHour;
+          const fromBlock = Math.max(0, toBlock - perHour + 1);
+          return rpc("eth_getLogs", [{ address: USDC, fromBlock: "0x" + fromBlock.toString(16), toBlock: "0x" + toBlock.toString(16), topics: [TRANSFER_TOPIC, null, toTopic] }], _f)
+            .then((got) => (Array.isArray(got) ? got : []))
+            .catch(() => []);
+        }));
+        for (const logs of logBatches) ingest(logs);
       }
       topPayers = [...rows.values()].sort((a, b) => b.amount - a.amount).slice(0, 3);
       for (const r of topPayers) r.amount = Math.round(r.amount * 1e6) / 1e6;
@@ -134,12 +146,22 @@ export const sellerDashboardTool = {
     const myMedian = prices.length ? prices.sort((a, b) => a - b)[Math.floor((prices.length - 1) / 2)] : null;
     try {
       const rows = [];
-      for (let off = 0; off < 800 && rows.length < 800; off += 200) {
-        const res = await _f(CATALOG + "?limit=200&offset=" + off, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
-        if (!res.ok) break;
-        const j = await res.json();
-        for (const r of j.results || []) if (r.price_amount != null && Number(r.price_amount) > 0) rows.push(Number(r.price_amount));
-        if ((j.results || []).length < 200) break;
+      const collect = (j) => {
+        if (!j) return 0;
+        const list = j.results || [];
+        for (const r of list) if (r.price_amount != null && Number(r.price_amount) > 0) rows.push(Number(r.price_amount));
+        return list.length;
+      };
+      const firstRes = await _f(CATALOG + "?limit=200&offset=0", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } }).catch(() => null);
+      const first = firstRes && firstRes.ok ? await firstRes.json().catch(() => null) : null;
+      const firstLen = collect(first);
+      if (firstLen >= 200) {
+        const rest = await Promise.all(Array.from({ length: 3 }, (_, i) =>
+          _f(CATALOG + "?limit=200&offset=" + (i + 1) * 200, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } })
+            .then((res) => (res.ok ? res.json() : null))
+            .catch(() => null)
+        ));
+        for (const j of rest) collect(j);
       }
       sample = rows.length;
       if (sample && myMedian != null) {
