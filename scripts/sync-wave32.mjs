@@ -11,6 +11,7 @@ const SLUGS = [
   ["x402-pii-redact", "piiRedactTool", "security-tools"],
   ["x402-agent-readiness", "agentReadinessTool", "agent-readiness"],
   ["x402-payer-quality-audit", "payerQualityAuditTool", "seller-analytics"],
+  ["x402-foundation-readiness", "foundationReadinessTool", "x402-foundation"],
 ];
 
 const tools = [];
@@ -29,6 +30,10 @@ for (const [t, category] of tools) {
   if (have.has("https://sipiteno.com" + t.path)) { console.log("manifest skip (exists)", t.slug); continue; }
   mani.resources.push({ url: "https://sipiteno.com" + t.path, description: t.description, methods: [t.method], category });
 }
+mani.mcp = "https://sipiteno.com/api/mcp-x402";
+mani.openapi = "https://sipiteno.com/openapi.json";
+mani.x402 = "2";
+mani.accepts = [{ scheme: "exact", network: "eip155:8453", version: "2", payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }];
 fs.writeFileSync(maniPath, JSON.stringify(mani, null, 2) + "\n");
 console.log("manifest resources:", mani.resources.length);
 
