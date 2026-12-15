@@ -1,5 +1,5 @@
 {
-  "updated": "16 Dec 2026 23:10 EET: keyless-roi CONFIRMED on x402dash (409 already-registered = live presence proof, background drain works); subscription-health/delivery-proof/invoice-dispute queued, rolling 1h window full from probe attempts; mg-readiness + foundation-readiness queued",
+  "updated": "17 Dec 2026 00:20 EET: mcp-listing-check jaypay 201 #1914 approved, the402 200; dash window stuck >1.5h even after quiet period - all pending slugs rely on background drain (proven: keyless-roi registered itself, 409 live proof); MG access request submitted and confirmed (see ledger)",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -158,7 +158,9 @@
     "x402-splits-validator",
     "x402-chain-price-fit",
     "x402-pii-redact",
-    "x402-agent-readiness (1909)"
+    "x402-agent-readiness (1909)",
+    "x402-monetization-gateway-readiness (1913)",
+    "x402-mcp-listing-check (1914)"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -232,6 +234,7 @@
     "x402-delivery-proof",
     "x402-foundation-readiness",
     "x402-invoice-dispute",
+    "x402-mcp-listing-check",
     "x402-micropayments-price-floor",
     "x402-monetization-gateway-readiness",
     "x402-payer-risk-cost",
