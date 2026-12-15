@@ -450,6 +450,7 @@ import { slaCheckTool } from "../_lib/x402tools/x402-sla-check.mjs";
 import { testBuyReadinessTool } from "../_lib/x402tools/x402-test-buy-readiness.mjs";
 import { quoteStabilityCheckTool } from "../_lib/x402tools/x402-quote-stability-check.mjs";
 import { overchargeGuardTool } from "../_lib/x402tools/x402-overcharge-guard.mjs";
+import { buyerConformanceSuiteTool } from "../_lib/x402tools/x402-buyer-conformance-suite.mjs";
 import { deliveryProofTool } from "../_lib/x402tools/x402-delivery-proof.mjs";
 import { disputePackTool } from "../_lib/x402tools/x402-dispute-pack.mjs";
 import { splitNetTool } from "../_lib/x402tools/x402-split-net.mjs";
@@ -1008,6 +1009,7 @@ export const TOOLS = {
   "x402-test-buy-readiness": testBuyReadinessTool,
   "x402-quote-stability-check": quoteStabilityCheckTool,
   "x402-overcharge-guard": overchargeGuardTool,
+  "x402-buyer-conformance-suite": buyerConformanceSuiteTool,
   "x402-delivery-proof": deliveryProofTool,
   "x402-dispute-pack": disputePackTool,
   "x402-split-net": splitNetTool,
