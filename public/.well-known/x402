@@ -12627,6 +12627,46 @@
         "GET"
       ],
       "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-notion-cost",
+      "description": "x402-agent-notion-cost: what does knowledge-base sprawl cost in seats and guests nobody uses? Seats x price plus guest bloat, returning cut_guests / archive_spaces / notion_healthy. Params: seats=, guests= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-analytics-cost",
+      "description": "x402-agent-analytics-cost: what does the analytics bill waste on MTU tiers and oversampled events? MTUs x tier price plus event volume, returning sample_events / reset_mtu_tiers / analytics_healthy. Params: mtus=, events_monthly= (required), per_mtu_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-newsletter-cost",
+      "description": "x402-agent-newsletter-cost: what does the newsletter bill waste on ghost subscribers? Subscribers x platform tier vs open rate, returning prune_ghosts / move_tier / newsletter_healthy. Params: subscribers=, open_rate_pct= (required), per_1k_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-database-cost",
+      "description": "x402-agent-database-cost: what does the database bill waste on always-on dev branches? Compute hours x price plus storage, returning suspend_branches / downsize_compute / db_healthy. Params: prod_compute_hours=, branches_always_on= (required), compute_per_hour_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-llm-spend-cost",
+      "description": "x402-agent-llm-spend-cost: what does the LLM bill waste on retries and uncached prompts? Tokens x model price plus retry amplification, returning enable_caching / fix_retries / llm_healthy. Params: input_tokens_monthly=, output_tokens_monthly= (required), input_per_million_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
