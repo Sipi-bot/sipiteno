@@ -30132,34 +30132,22 @@
         "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (330+ shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
         "parameters": [
           {
-            "name": "url",
+            "name": "price",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string"
             },
-            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
-            "example": "https%3A//sipiteno.com"
+            "description": "Your price in USD, e.g. 0.003 or 0.005"
           },
           {
-            "name": "slug",
+            "name": "tag",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string"
             },
-            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
-            "example": "sipiteno-agent-pre-checks"
-          },
-          {
-            "name": "days_back",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "description": "look-back window in days, 7-90, default 30",
-            "example": "30"
+            "description": "Optional catalog tag to compare against, e.g. pricing, security, images"
           }
         ],
         "responses": {

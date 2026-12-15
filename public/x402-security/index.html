@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 Security &amp; Pricing Tools for AI Agent Sellers | Sipiteno</title>
+<meta name="description" content="Free-check and pay-per-call tools that audit x402 paid endpoints: payee binding (anti payee-swap), payment lifecycle security, Lightning/lnbtc readiness, and price benchmarking against the live seller market. Built on sipiteno.com, 540+ pay-per-call APIs on Base.">
+<link rel="canonical" href="https://sipiteno.com/x402-security/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"CollectionPage","name":"x402 Security & Pricing Tools","url":"https://sipiteno.com/x402-security/","isPartOf":{"@type":"WebSite","name":"Sipiteno","url":"https://sipiteno.com/"},"mainEntity":[{"@type":"SoftwareApplication","name":"x402 payee binding check","applicationCategory":"SecurityApplication","offers":{"@type":"Offer","price":"0.003","priceCurrency":"USDC"},"url":"https://sipiteno.com/api/x402/x402-payee-binding-check"},{"@type":"SoftwareApplication","name":"x402 lifecycle audit","applicationCategory":"SecurityApplication","offers":{"@type":"Offer","price":"0.003","priceCurrency":"USDC"},"url":"https://sipiteno.com/api/x402/x402-lifecycle-audit"},{"@type":"SoftwareApplication","name":"x402 lnbtc readiness","applicationCategory":"SecurityApplication","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USDC"},"url":"https://sipiteno.com/api/x402/x402-lnbtc-readiness"},{"@type":"SoftwareApplication","name":"x402 price benchmark","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0.003","priceCurrency":"USDC"},"url":"https://sipiteno.com/api/x402/x402-price-benchmark"}]}
+</script>
+<style>
+body{font-family:system-ui,sans-serif;margin:0 auto;max-width:760px;padding:2rem 1.25rem;line-height:1.6;color:#1a1a1a}
+h1{font-size:1.9rem;line-height:1.25}h2{margin-top:2rem;font-size:1.25rem}
+.card{border:1px solid #ddd;border-radius:10px;padding:1rem 1.1rem;margin:.8rem 0}
+.card h3{margin:.1rem 0 .3rem;font-size:1.05rem}
+.price{color:#0a7d38;font-weight:600}
+a{color:#0b5fff}.muted{color:#666;font-size:.92rem}
+ul{padding-left:1.2rem}
+</style>
+</head>
+<body>
+<p class="muted"><a href="/">Sipiteno</a> / x402 security &amp; pricing</p>
+<h1>x402 Security &amp; Pricing Tools for AI Agent Sellers</h1>
+<p>Agentic payments went mainstream in 2026: agents now pay per API call over x402 on Base. December 2026 research (an academic SoK on payee binding, a 22-finding lifecycle security paper, and the AgentPay402 Lightning alpha for Claude and Muse) exposed exactly where sellers and buyers get hurt. These four pay-per-call tools check each risk before it costs you money. Every tool has a <strong>free preview endpoint</strong>: you only pay $0.002&ndash;$0.003 USDC on Base when you want the full result.</p>
+
+<h2>The four tools</h2>
+<div class="card"><h3><a href="/api/x402/x402-payee-binding-check">x402 payee binding check</a> &middot; <span class="price">$0.003</span></h3>
+<p>Before your agent pays a new endpoint: we fetch its 402 challenge twice, unpaid, and verify it keeps asking <strong>one stable wallet for one stable price</strong> (no payee-swap, no amount drift, resource URL not substituted). Returns a bound / partial / unbound verdict with 7 per-check results.</p></div>
+
+<div class="card"><h3><a href="/api/x402/x402-lifecycle-audit">x402 lifecycle audit</a> &middot; <span class="price">$0.003</span></h3>
+<p>For sellers: a self-audit of your paid endpoint's payment lifecycle &mdash; replay-stable pricing, no data leak in the free preview tier, a visible support/refund path, and declared payment header + facilitator. Sound / partial / risky verdict.</p></div>
+
+<div class="card"><h3><a href="/api/x402/x402-lnbtc-readiness">x402 lnbtc readiness</a> &middot; <span class="price">$0.002</span></h3>
+<p>The AgentPay402 channel lets Claude and Muse agents pay over Lightning. Three of seven seller services failed their first retrieval test. This check tells you if your endpoint would pass (manifest mentions, lnbtc/L402 accept, preimage flow docs) and lists the concrete steps to get ready.</p></div>
+
+<div class="card"><h3><a href="/api/x402/x402-price-benchmark">x402 price benchmark</a> &middot; <span class="price">$0.003</span></h3>
+<p>Where does your per-call price sit against the live market? We compare it with the sipiteno catalog distribution (292+ priced tools: median, quartiles, most common price, category medians) and return a concrete pricing suggestion. Data from our own catalog &mdash; nobody else publishes this.</p></div>
+
+<h2>Why these exist</h2>
+<ul>
+<li><strong>Payee substitution is undetected by default.</strong> The Dec 2026 SoK found none of the common protocol-wallet combinations binds the payee address, so a tampered 402 challenge can redirect your payment. Check before you pay.</li>
+<li><strong>Lifecycle bugs drain sellers.</strong> Replayed entitlements, double charges on channel close, and free-tier leaks were all demonstrated in a 22-finding security study across x402, MPP, AP2, ACP, UCP, TAP and Solana Pay.</li>
+<li><strong>New channels have broken sellers.</strong> Lightning payments from Claude and Muse agents work, but seller endpoints that are not L402-ready fail silently.</li>
+<li><strong>Median seller revenue is tiny.</strong> Independent 30-day stats put the median x402 seller at about $0.04 a month; the top 10% take most volume. Pricing inside the market's sweet spot ($0.002&ndash;$0.005) matters more than another endpoint.</li>
+</ul>
+
+<h2>How agents call these</h2>
+<p>Standard x402: GET the endpoint, receive a 402 challenge with a single Base USDC accept, pay, retry with the payment header, get JSON. No API keys, no signup. Free previews return the structure without the full verdict. Full catalog: <a href="/x402-tools/">540+ pay-per-call APIs</a> &middot; machine-readable: <a href="/llms.txt">llms.txt</a>, <a href="/openapi.json">openapi.json</a>, <a href="/.well-known/x402">x402 manifest</a>.</p>
+</body>
+</html>

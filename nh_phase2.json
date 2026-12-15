@@ -1,0 +1,178 @@
+[
+ {
+  "name": "Sipiteno Sign Or Stop",
+  "description": "Ask before your agent signs: send a Base transaction or EIP-712 payload, get allow, warn or block with reasons. Flags approvals to plain wallets, unlimited allowances, Permit2/Seaport drains, OFAC addresses, failing simulations. Never signs. $0.01 USDC, settled only after a verdict; RPC failure or unknown verdict = no charge. Free: 20/wallet/UTC day via Sign-In-With-X, global cap 1,000/day.",
+  "endpoint_url": "https://sipiteno.com/api/x402/sign-or-stop",
+  "price_amount": 0.01,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/sign-or-stop-preview"
+ },
+ {
+  "name": "Sipiteno Preflight",
+  "description": "Check an x402 endpoint before your agent pays it. Reads the endpoint's unpaid 402 (never pays it), decodes v1/v2 challenges, confirms the asset is real USDC, gives the price in USD, payTo and network, and looks it up in the Coinbase x402 Bazaar for 30-day payers and calls. Returns allow, warn or block with reasons. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
+  "endpoint_url": "https://sipiteno.com/api/x402/preflight",
+  "price_amount": 0.005,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/preflight-preview"
+ },
+ {
+  "name": "Sipiteno Trust Check",
+  "description": "Public-signal check of an x402 endpoint (never pays it): 402 challenge, Coinbase Bazaar 30-day payers and calls, PayAPI Market listed or settlement-verified flag, domain age, OFAC SDN ETH-address snapshot of payTo (123 addresses, 2026-12-04, 0xB10C list) and price vs the market. Returns a 0-100 score with reasons. Signals, not guarantees: a high score does not prove the API returns correct data. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
+  "endpoint_url": "https://sipiteno.com/api/x402/trust-check",
+  "price_amount": 0.005,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/trust-check-preview"
+ },
+ {
+  "name": "Sipiteno Package Guard",
+  "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached.",
+  "endpoint_url": "https://sipiteno.com/api/x402/package-guard",
+  "price_amount": 0.005,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/package-guard-preview"
+ },
+ {
+  "name": "Sipiteno Token Safety",
+  "description": "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.02 USDC on Base. Not charged if the chain cannot be read.",
+  "endpoint_url": "https://sipiteno.com/api/x402/token-safety",
+  "price_amount": 0.02,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/token-safety-preview"
+ },
+ {
+  "name": "Sipiteno Domain Trust",
+  "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.",
+  "endpoint_url": "https://sipiteno.com/api/x402/domain-trust",
+  "price_amount": 0.01,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/domain-trust-preview"
+ },
+ {
+  "name": "Sipiteno Email Check",
+  "description": "Check an e-mail address before an agent sends to it or stores it. Validates syntax, looks up the domain's MX records, flags disposable-mail domains (10,000+ listed), free providers and role accounts (info@, sales@), suggests a fix for typo domains (gmial.com) and detects null-MX domains that refuse mail. Does not contact the mailbox. Returns deliverability signal and reasons. $0.003 USDC on Base. Not charged if DNS cannot be reached.",
+  "endpoint_url": "https://sipiteno.com/api/x402/email-check",
+  "price_amount": 0.003,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/email-check-preview"
+ },
+ {
+  "name": "Sipiteno Vat Check",
+  "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country.",
+  "endpoint_url": "https://sipiteno.com/api/x402/vat-check",
+  "price_amount": 0.01,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/vat-check-preview"
+ },
+ {
+  "name": "Sipiteno Fx Rate",
+  "description": "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Optional date within the last 90 days returns the rate for that working day. Returns rate, inverse rate, converted amount and the ECB publication date. Reference rates, not tradable quotes. $0.002 USDC on Base. Not charged if the ECB feed cannot be read.",
+  "endpoint_url": "https://sipiteno.com/api/x402/fx-rate",
+  "price_amount": 0.002,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/fx-rate-preview"
+ },
+ {
+  "name": "Sipiteno Page Read",
+  "description": "Fetch a public web page for an agent and return clean markdown-style text (up to 20,000 chars), title, description, canonical URL, language and links, plus HTTP status and flags for bot walls (Cloudflare, CAPTCHA) and paywalls. Respects robots.txt, follows 3 redirects, blocks private addresses, no JavaScript rendering. $0.01 USDC on Base. Not charged when the page cannot be read, robots.txt forbids it or a bot wall answers.",
+  "endpoint_url": "https://sipiteno.com/api/x402/page-read",
+  "price_amount": 0.01,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/page-read-preview"
+ },
+ {
+  "name": "Sipiteno Store Policy",
+  "description": "Six answers a shopping agent needs before checkout, read from a Shopify store's own Storefront MCP (/api/mcp): return window in days, exchanges, who pays return shipping, international shipping, free-shipping threshold and holiday order cutoff. Each answer quotes the store's sentence and policy URL, plus a 0-6 score. $0.02 USDC on Base. Not charged if the store cannot be reached.",
+  "endpoint_url": "https://sipiteno.com/api/x402/store-policy",
+  "price_amount": 0.02,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/store-policy-preview"
+ },
+ {
+  "name": "Sipiteno Injection Screen",
+  "description": "Screen text an agent is about to read (web page, e-mail, tool output, document) for embedded orders aimed at the agent: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.003 USDC on Base.",
+  "endpoint_url": "https://sipiteno.com/api/x402/injection-screen",
+  "price_amount": 0.003,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/injection-screen-preview"
+ },
+ {
+  "name": "Sipiteno Sanctions Screen",
+  "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Not charged if OFAC is unreachable.",
+  "endpoint_url": "https://sipiteno.com/api/x402/sanctions-screen",
+  "price_amount": 0.005,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/sanctions-screen-preview"
+ },
+ {
+  "name": "Sipiteno Tx Guard",
+  "description": "Check a Base transaction or EIP-712 signature before your agent signs it. Decodes approve, setApprovalForAll, transfers, EIP-2612 and Permit2 permits, Seaport orders and multicall; flags unlimited approvals, approvals to plain wallets, unverified spenders, OFAC-listed addresses and failing simulations (eth_call). Returns allow, warn or block with reasons. Never signs or sends. POST JSON {to,data,value,from} or {typed_data}. $0.01 USDC on Base. Not charged if Base RPC is unreachable.",
+  "endpoint_url": "https://sipiteno.com/api/x402/tx-guard",
+  "price_amount": 0.01,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/tx-guard-preview"
+ },
+ {
+  "name": "Sipiteno Iban Check",
+  "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.003 USDC on Base.",
+  "endpoint_url": "https://sipiteno.com/api/x402/iban-check",
+  "price_amount": 0.003,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/iban-check-preview"
+ },
+ {
+  "name": "Sipiteno Source Search",
+  "description": "Citable search over Wikipedia, Crossref and OpenAlex with a licence line per result. You set min_useful: charged $0.003 USDC on Base only if at least that many results actually contain your query terms; empty or irrelevant results = 404, no charge. No LLM, no personal data.",
+  "endpoint_url": "https://sipiteno.com/api/x402/source-search",
+  "price_amount": 0.003,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/source-search-preview"
+ },
+ {
+  "name": "Sipiteno Csv Preflight",
+  "description": "Structural preflight for a CSV an agent is about to ingest: delimiter and header detection, ragged rows, duplicate rows, missing rates per column, column types, mixed-type and constant columns, untrimmed cells, BOM and encoding red flags. Deterministic parsing, no AI model, nothing stored. 0-100 quality score and pass/warn/fail verdict. $0.005 USDC on Base, charged only if the CSV parses.",
+  "endpoint_url": "https://sipiteno.com/api/x402/csv-preflight",
+  "price_amount": 0.005,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/csv-preflight-preview"
+ },
+ {
+  "name": "Sipiteno Company Enrich",
+  "description": "Enrich a company from its domain for B2B prospecting agents. Deterministic parse of the company's own site: official name, description, contact e-mails and phones, social profiles (LinkedIn, X, GitHub, YouTube and more), postal address when exposed, detected tech stack (WordPress, Shopify, Next.js, Stripe, HubSpot, analytics), site language and which standard pages exist. No paid data sources, nothing stored. $0.02 USDC on Base, charged only if the site is reached.",
+  "endpoint_url": "https://sipiteno.com/api/x402/company-enrich",
+  "price_amount": 0.02,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/company-enrich-preview"
+ },
+ {
+  "name": "Sipiteno Rtl Fix",
+  "description": "Repair visually-ordered or bidi-mangled mixed Hebrew/Arabic and English text: agents that copy text from right-aligned renderings often get reversed characters back. Detects per line whether it was read in visual order or has individually reversed RTL runs, applies the right repair, returns fixed text with a per-line report, strategy and confidence. Deterministic pure logic, no external service. $0.002 USDC on Base. Free preview at /api/x402/rtl-fix-preview.",
+  "endpoint_url": "https://sipiteno.com/api/x402/rtl-fix",
+  "price_amount": 0.002,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/rtl-fix-preview"
+ },
+ {
+  "name": "Sipiteno Uk Officers Psc",
+  "description": "Directors, secretaries and persons with significant control (PSC) for any UK company by its Companies House number, plus the company profile (name, status, type, incorporation date, registered address). Official Companies House public register. $0.02 USDC on Base. Not charged if the company number does not exist or the register cannot be read. Free preview at /api/x402/uk-officers-psc-preview.",
+  "endpoint_url": "https://sipiteno.com/api/x402/uk-officers-psc",
+  "price_amount": 0.02,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/uk-officers-psc-preview"
+ },
+ {
+  "name": "Sipiteno Funding Rates",
+  "description": "Per-call perpetual futures funding rates across venues: Binance USD-M and Bybit linear side by side for one USDT pair, with mark prices, next funding times and the cross-venue funding spread (the arb signal). Keyless public APIs, charged only when the pair resolves on both venues. $0.003 USDC on Base. Free preview at /api/x402/funding-rates-preview.",
+  "endpoint_url": "https://sipiteno.com/api/x402/funding-rates",
+  "price_amount": 0.003,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/funding-rates-preview"
+ },
+ {
+  "name": "Sipiteno Gas Cost Estimate",
+  "description": "Per-call cost check for YOUR action on Base: pass the target address, optional ETH value and optional calldata, and get the real fee for that exact transaction - gas units, gas price in gwei, fee in ETH and fee in USD at the live ETH price. Use it before an agent spends or to quote a job. Charged when the simulation resolves; a reverting call returns the revert reason free. $0.002 USDC on Base. Free preview at /api/x402/gas-cost-estimate-preview.",
+  "endpoint_url": "https://sipiteno.com/api/x402/gas-cost-estimate",
+  "price_amount": 0.002,
+  "category": "Finance",
+  "sample_query": "https://sipiteno.com/api/x402/gas-cost-estimate-preview"
+ }
+]
