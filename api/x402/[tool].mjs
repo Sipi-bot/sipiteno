@@ -531,6 +531,11 @@ import { chainCoverageTool } from "../_lib/x402tools/x402-chain-coverage-cost.mj
 import { approvalLagTool } from "../_lib/x402tools/x402-agent-approval-lag-cost.mjs";
 import { payerRiskTool } from "../_lib/x402tools/x402-payer-risk-cost.mjs";
 import { webBotAuthTool } from "../_lib/x402tools/x402-agent-web-bot-auth-cost.mjs";
+import { figmaSeatCostTool } from "../_lib/x402tools/x402-figma-seat-cost.mjs";
+import { searchApiCostTool } from "../_lib/x402tools/x402-search-api-cost.mjs";
+import { imageCdnCostTool } from "../_lib/x402tools/x402-image-cdn-cost.mjs";
+import { realtimeConnectionsCostTool } from "../_lib/x402tools/x402-realtime-connections-cost.mjs";
+import { headlessCmsCostTool } from "../_lib/x402tools/x402-headless-cms-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -1068,6 +1073,11 @@ export const TOOLS = {
   "x402-agent-approval-lag-cost": approvalLagTool,
   "x402-payer-risk-cost": payerRiskTool,
   "x402-agent-web-bot-auth-cost": webBotAuthTool,
+  "x402-figma-seat-cost": figmaSeatCostTool,
+  "x402-search-api-cost": searchApiCostTool,
+  "x402-image-cdn-cost": imageCdnCostTool,
+  "x402-realtime-connections-cost": realtimeConnectionsCostTool,
+  "x402-headless-cms-cost": headlessCmsCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,
