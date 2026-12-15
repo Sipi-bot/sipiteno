@@ -1,5 +1,5 @@
 {
-  "updated": "17 Dec 2026 04:15 EET: organic-bar-check jaypay 201 #1921 approved, the402 200 (organic-bar; overcharge-guard retry still 429 - next pass). Dogfood: example dust wallet 42.50/2 buyers -> honest fail + buyers-first lever with call math. Queue 29 + the402 retry 1",
+  "updated": "17 Dec 2026 05:30 EET: organic-progress-tracker dash 201 verified; 4 queue items confirmed 409 already-registered and removed; queue now 30; foundation-readiness 429 (slot) stays. the402: organic-progress-tracker 200, overcharge-guard retry 200 earlier",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -244,6 +244,7 @@
     "x402-micropayments-price-floor",
     "x402-monetization-gateway-readiness",
     "x402-organic-bar-check",
+    "x402-organic-progress-tracker",
     "x402-overcharge-guard",
     "x402-payer-risk-cost",
     "x402-price-intel",

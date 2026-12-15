@@ -21,6 +21,7 @@ const SLUGS = [
   ["x402-overcharge-guard", "overchargeGuardTool", "pricing-tools"],
   ["x402-buyer-conformance-suite", "buyerConformanceSuiteTool", "buyer-trust"],
   ["x402-organic-bar-check", "organicBarCheckTool", "seller-growth"],
+  ["x402-organic-progress-tracker", "organicProgressTrackerTool", "seller-growth"],
 ];
 
 const tools = [];
