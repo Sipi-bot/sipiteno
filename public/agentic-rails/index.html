@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI Agents Pay for APIs: x402 Buyer Rails Map (USDC, JPYC, Lightning) | Sipiteno</title>
+<meta name="description" content="Every rail AI agents use to pay for APIs in December 2026: USDC on Base via x402, USDC on Solana, JPYC on Polygon through AgentPay402, and Bitcoin Lightning via L402 and lnbtc. Which one to pick, what each costs, and how to make your paid API reachable from Claude and Muse.">
+<link rel="canonical" href="https://sipiteno.com/agentic-rails/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How AI Agents Pay for APIs: the x402 buyer rails map","datePublished":"2026-12-15","author":{"@type":"Organization","name":"Sipiteno"},"publisher":{"@type":"Organization","name":"Sipiteno"}}
+</script>
+<style>
+body{font-family:system-ui,sans-serif;margin:0 auto;max-width:760px;padding:2rem 1.25rem;line-height:1.6;color:#1a1a1a}
+h1{font-size:1.8rem;line-height:1.25}h2{margin-top:2rem;font-size:1.25rem}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border:1px solid #ddd;padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:#f4f6f8}.muted{color:#666;font-size:.92rem}code{background:#f2f2f2;padding:.1rem .3rem;border-radius:4px;font-size:.9em}
+ul{padding-left:1.2rem}a{color:#0b5fff}
+</style>
+</head>
+<body>
+<p class="muted"><a href="/">Sipiteno</a> / agent payment rails</p>
+<h1>How AI Agents Pay for APIs: the x402 Buyer Rails Map</h1>
+<p>By December 2026 an AI agent that wants to buy API data has more than one way to pay. This page maps every live buyer rail, what it costs the buyer, and what a seller must support to be reachable from Claude, Muse, or any x402 wallet. Facts below are from operator releases dated November 30 to December 14, 2026.</p>
+
+<table>
+<tr><th>Rail</th><th>Network / token</th><th>How the buyer reaches it</th><th>Buyer cost notes</th></tr>
+<tr><td><strong>x402 exact (default)</strong></td><td>USDC on Base</td><td>Any x402 wallet or agent; Agentic.Market and the x402 Bazaar index it automatically</td><td>No signup, no API key; settlement in 1–2 s; EIP-3009 so no gas token needed from the buyer</td></tr>
+<tr><td><strong>x402 on Solana</strong></td><td>USDC on Solana</td><td>Same x402 flow, Solana exact scheme; SDK 2.33.0 added multi-payee splits (1 Dec)</td><td>Facilitator is fee payer; splits let one payment cover merchant + up to 8 parties</td></tr>
+<tr><td><strong>JPYC on Polygon</strong></td><td>JPY stablecoin</td><td>AgentPay402 MCP in Claude or Muse (alpha), live since late November</td><td>Signed as EIP-3009, no POL needed; defaults 15 JPYC per payment, 150 per 24 h</td></tr>
+<tr><td><strong>Lightning L402</strong></td><td>Bitcoin sats</td><td>AgentPay402 MCP alpha (13 Dec); user picks Lightning, pays from own wallet, submits preimage</td><td>Tested 1–50 sats per call; default caps 150 sats per payment, 1500 per 24 h; irreversible</td></tr>
+<tr><td><strong>Lightning lnbtc</strong></td><td>Bitcoin sats</td><td>Same alpha; extends the x402 exact scheme to Lightning; invoice carries a request hash, payee checked against the signer</td><td>Same caps; preimage must match before the seller is called</td></tr>
+</table>
+
+<h2>What sellers should do about it</h2>
+<ul>
+<li><strong>Stay listed where agents already look.</strong> The x402 Bazaar and Agentic.Market index sellers automatically through the facilitator; a valid <code>/.well-known/x402</code> manifest is what gets you found.</li>
+<li><strong>Keep prices in the buyer's default range.</strong> Buyer-side defaults (150 sats ≈ $0.10–0.15 per call; 15 JPYC ≈ $0.10) put the comfortable per-call band at roughly $0.001–$0.01. Our own catalog median is $0.002.</li>
+<li><strong>Add Lightning only when buyers show up.</strong> Three of seven services failed first-try retrieval in the alpha tests; check readiness first with the <a href="/api/x402/x402-lnbtc-readiness">lnbtc readiness tool</a>.</li>
+<li><strong>On Cardano, bundle or leave.</strong> Cardano joined x402 mainnet on 10 Dec, but minimum output and fees make single sub-dollar calls wasteful (fee share ~17% at 1 ADA, ~2% at 10 ADA). Check fit with the <a href="/api/x402/x402-chain-price-fit">chain price fit tool</a>.</li>
+<li><strong>Validate split configs before you list them.</strong> Solana splits have strict spec rules (fixed amounts, distinct wallets, merchant keeps the remainder). The <a href="/api/x402/x402-splits-validator">splits validator</a> checks them for $0.003.</li>
+</ul>
+
+<h2>Tools on this site</h2>
+<p>Every check has a free preview: pay per call only when you want the full verdict. Start from the <a href="/x402-security/">security and pricing hub</a> or browse the <a href="/x402-tools/">full 540+ pay-per-call catalog</a>. Machine-readable: <a href="/llms.txt">llms.txt</a>, <a href="/openapi.json">openapi.json</a>.</p>
+</body>
+</html>

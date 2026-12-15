@@ -437,6 +437,8 @@ import { registryNoiseIndexTool } from "../_lib/x402tools/x402-registry-noise-in
 import { payeeBindingCheckTool } from "../_lib/x402tools/x402-payee-binding-check.mjs";
 import { lifecycleAuditTool } from "../_lib/x402tools/x402-lifecycle-audit.mjs";
 import { lnbtcReadinessTool } from "../_lib/x402tools/x402-lnbtc-readiness.mjs";
+import { splitsValidatorTool } from "../_lib/x402tools/x402-splits-validator.mjs";
+import { chainPriceFitTool } from "../_lib/x402tools/x402-chain-price-fit.mjs";
 import { deliveryProofTool } from "../_lib/x402tools/x402-delivery-proof.mjs";
 import { disputePackTool } from "../_lib/x402tools/x402-dispute-pack.mjs";
 import { splitNetTool } from "../_lib/x402tools/x402-split-net.mjs";
@@ -982,6 +984,8 @@ export const TOOLS = {
   "x402-payee-binding-check": payeeBindingCheckTool,
   "x402-lifecycle-audit": lifecycleAuditTool,
   "x402-lnbtc-readiness": lnbtcReadinessTool,
+  "x402-splits-validator": splitsValidatorTool,
+  "x402-chain-price-fit": chainPriceFitTool,
   "x402-delivery-proof": deliveryProofTool,
   "x402-dispute-pack": disputePackTool,
   "x402-split-net": splitNetTool,
