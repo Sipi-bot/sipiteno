@@ -12779,6 +12779,22 @@
         "GET"
       ],
       "category": "security-audit"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-splits-validator",
+      "description": "x402-splits-validator: Check a Solana x402 splits config before you ship it. Send pay_to plus a JSON array of splits (wallet, amount_atomic, optional memo <=64 chars) and get a verdict: duplicate wallets, pay_to overlap, zero or non-integer amounts, missing wallets, over 8 splits (tx size cap) and long memos are caught. Reports sum_splits so your merchant remainder stays positive. Deterministic, no network. Charged $0.003 USDC on Base. Free preview at /api/x402/x402-splits-validator-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-chain-price-fit",
+      "description": "x402-chain-price-fit: Will your x402 price survive the chain you picked? Send price_usd, a bundle size (items) and chain (base, cardano, solana or all) and get a verdict: fit or bundle_required, with fee share percent, ADA equivalent and a concrete fix - bundle items to ~10 ADA gross for a ~2% fee, or move to a stablecoin-friendly chain. Cardano min-UTxO and network fees baked in. $0.002 USDC on Base. Free preview at /api/x402/x402-chain-price-fit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "pricing-tools"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
