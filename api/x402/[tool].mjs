@@ -515,6 +515,11 @@ import { stripeCostTool } from "../_lib/x402tools/x402-agent-stripe-cost.mjs";
 import { cloudflareCostTool } from "../_lib/x402tools/x402-agent-cloudflare-cost.mjs";
 import { apiGatewayCostTool } from "../_lib/x402tools/x402-agent-api-gateway-cost.mjs";
 import { lambdaCostTool } from "../_lib/x402tools/x402-agent-lambda-cost.mjs";
+import { bookingNoShowTool } from "../_lib/x402tools/x402-agent-booking-noshow-cost.mjs";
+import { retoolCostTool } from "../_lib/x402tools/x402-agent-retool-cost.mjs";
+import { sessionReplayCostTool as agentSessionReplayCostTool } from "../_lib/x402tools/x402-agent-session-replay-cost.mjs";
+import { pmSeatCostTool } from "../_lib/x402tools/x402-agent-pm-seat-cost.mjs";
+import { airtableCostTool } from "../_lib/x402tools/x402-agent-airtable-cost.mjs";
 import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
@@ -1036,6 +1041,11 @@ export const TOOLS = {
   "x402-agent-cloudflare-cost": cloudflareCostTool,
   "x402-agent-api-gateway-cost": apiGatewayCostTool,
   "x402-agent-lambda-cost": lambdaCostTool,
+  "x402-agent-booking-noshow-cost": bookingNoShowTool,
+  "x402-agent-retool-cost": retoolCostTool,
+  "x402-agent-session-replay-cost": agentSessionReplayCostTool,
+  "x402-agent-pm-seat-cost": pmSeatCostTool,
+  "x402-agent-airtable-cost": airtableCostTool,
   "x402-cdp-event-cost": cdpEventCostTool,
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,
