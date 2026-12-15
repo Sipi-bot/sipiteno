@@ -15,6 +15,7 @@ const SLUGS = [
   ["x402-monetization-gateway-readiness", "mgReadinessTool", "cloudflare-mg"],
   ["x402-mcp-listing-check", "mcpListingCheckTool", "mcp-discovery"],
   ["x402-price-intel", "priceIntelTool", "pricing-tools"],
+  ["x402-sla-check", "slaCheckTool", "reliability"],
 ];
 
 const tools = [];

@@ -446,6 +446,7 @@ import { foundationReadinessTool } from "../_lib/x402tools/x402-foundation-readi
 import { mgReadinessTool } from "../_lib/x402tools/x402-monetization-gateway-readiness.mjs";
 import { mcpListingCheckTool } from "../_lib/x402tools/x402-mcp-listing-check.mjs";
 import { priceIntelTool } from "../_lib/x402tools/x402-price-intel.mjs";
+import { slaCheckTool } from "../_lib/x402tools/x402-sla-check.mjs";
 import { deliveryProofTool } from "../_lib/x402tools/x402-delivery-proof.mjs";
 import { disputePackTool } from "../_lib/x402tools/x402-dispute-pack.mjs";
 import { splitNetTool } from "../_lib/x402tools/x402-split-net.mjs";
@@ -1000,6 +1001,7 @@ export const TOOLS = {
   "x402-monetization-gateway-readiness": mgReadinessTool,
   "x402-mcp-listing-check": mcpListingCheckTool,
   "x402-price-intel": priceIntelTool,
+  "x402-sla-check": slaCheckTool,
   "x402-delivery-proof": deliveryProofTool,
   "x402-dispute-pack": disputePackTool,
   "x402-split-net": splitNetTool,
