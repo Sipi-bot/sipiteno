@@ -1,5 +1,5 @@
 {
-  "updated": "17 Dec 2026 02:50 EET: quote-stability-check jaypay 201 #1918 approved, the402 200, dash 429 (window spent on test-buy + 409s). Dogfood: seller-score quote stable 4/4, $5000 atomic constant, payTo constant, 0 flags. Queue 26",
+  "updated": "17 Dec 2026 03:15 EET: overcharge-guard jaypay 201 #1919 approved; the402 429 this pass (retry in drain); dash 429 (window spent). Dogfood: seller-score $0.005 = 2.5x trust median -> fair, no flags; reference pool 35 trust entries. Queue 27 + the402 retry 1",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -164,7 +164,8 @@
     "x402-price-intel (1915)",
     "x402-sla-check (1916)",
     "x402-test-buy-readiness (1917)",
-    "x402-quote-stability-check (1918)"
+    "x402-quote-stability-check (1918)",
+    "x402-overcharge-guard (1919)"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -239,6 +240,7 @@
     "x402-mcp-listing-check",
     "x402-micropayments-price-floor",
     "x402-monetization-gateway-readiness",
+    "x402-overcharge-guard",
     "x402-payer-risk-cost",
     "x402-price-intel",
     "x402-quote-stability-check",
@@ -253,5 +255,8 @@
     "x402-invoice-dispute",
     "x402-payer-quality-audit",
     "x402-test-buy-readiness (201 verified 17 Dec)"
+  ],
+  "the402_pending": [
+    "x402-overcharge-guard (429, retry)"
   ]
 }

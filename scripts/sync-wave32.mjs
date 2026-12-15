@@ -18,6 +18,7 @@ const SLUGS = [
   ["x402-sla-check", "slaCheckTool", "reliability"],
   ["x402-test-buy-readiness", "testBuyReadinessTool", "buyer-trust"],
   ["x402-quote-stability-check", "quoteStabilityCheckTool", "buyer-trust"],
+  ["x402-overcharge-guard", "overchargeGuardTool", "pricing-tools"],
 ];
 
 const tools = [];
