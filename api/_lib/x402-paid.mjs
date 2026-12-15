@@ -111,7 +111,7 @@ export function bazaarFor(tool) {
   };
 }
 
-export function challengeFor(tool, payTo) {
+export function challengeFor(tool, payTo, opts = {}) {
   const requirements = {
     scheme: "exact",
     network: BASE_CHAIN,
@@ -124,8 +124,11 @@ export function challengeFor(tool, payTo) {
   // XRPL rail: deterministic drops price from the x402 USDC price at a fixed
   // reference XRP rate (overpay accepted, underpay rejected). MemoData must
   // contain the slug so a tx hash cannot be replayed across endpoints.
-  const xrplEntry = xrplAcceptFor(tool, process.env);
-  const accepts = [requirements, xrplEntry];
+  // The accept entry appears ONLY on opt-in (?rail=xrpl / Accept header) so the
+  // default 402 advertises a single wallet; X-RPPL-TX verification stays active
+  // on every challenge regardless.
+  const xrplEntry = opts.xrpl ? xrplAcceptFor(tool, process.env) : null;
+  const accepts = xrplEntry ? [requirements, xrplEntry] : [requirements];
   const resource = {
     url: PUBLIC_URL + tool.path,
     description: tool.description,
@@ -136,7 +139,13 @@ export function challengeFor(tool, payTo) {
   const bazaar = bazaarFor(tool);
   const extra = typeof tool.extraExtensions === "function" ? tool.extraExtensions() : {};
   const facilitators = { default: "https://api.cdp.coinbase.com/platform/v2/x402", cdp: "https://api.cdp.coinbase.com/platform/v2/x402" };
-  return { requirements, resource, bazaar, facilitators, challenge: { x402Version: 2, error: "Payment required", resource, accepts, extensions: { bazaar, facilitators, ...extra }, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", feedback: { url: PUBLIC_URL + "/api/x402-feedback", note: "free: rate this API or request a new endpoint, optionally with what you would pay for it (params: tool, verdict=good|bad|idea, message, want, would_pay, contact)" }, howto: "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: MPP Tempo (tempo:4217). Rail 3: XRPL payment of accepts[1].amount drops to accepts[1].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash. Free preview: <slug>-preview. Feedback: free GET /api/x402-feedback?tool=<slug>&verdict=good|bad|idea&message=<text>&want=<new endpoint>&would_pay=<amount>." } };
+  const howto = "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: MPP Tempo (tempo:4217)."
+    + (xrplEntry
+      ? " Rail 3: XRPL payment of accepts[1].amount drops to accepts[1].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash."
+      : " Rail 3 (XRPL, opt-in): append ?rail=xrpl to this URL (or send Accept: application/x402+xrpl) to receive XRPL terms (drops to the XRPL wallet, memo MemoType=sipiteno MemoData=<slug> utf-8 hex), pay, then retry with X-RPPL-TX header = tx hash.")
+    + " Free preview: <slug>-preview. Feedback: free GET /api/x402-feedback?tool=<slug>&verdict=good|bad|idea&message=<text>&want=<new endpoint>&would_pay=<amount>.";
+  const extensions = { bazaar, facilitators, ...(xrplEntry ? {} : { xrpl_opt_in: { how: "append ?rail=xrpl or send Accept: application/x402+xrpl", note: "XRPL rail available on request; X-RPPL-TX verification is always active" } }), ...extra };
+  return { requirements, resource, bazaar, facilitators, challenge: { x402Version: 2, error: "Payment required", resource, accepts, extensions, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", feedback: { url: PUBLIC_URL + "/api/x402-feedback", note: "free: rate this API or request a new endpoint, optionally with what you would pay for it (params: tool, verdict=good|bad|idea, message, want, would_pay, contact)" }, howto } };
 }
 
 // ---- XRPL rail helpers ----
@@ -238,7 +247,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     // method differs. Answer the protocol-standard 402 challenge (with Allow), never a
     // bare 405: a non-402 answer fails directory verification. Input is validated only
     // after payment settles, so challenging first is protocol-correct.
-    const { challenge: probeChallenge } = challengeFor(tool, PAY_TO);
+    const { challenge: probeChallenge } = challengeFor(tool, PAY_TO, { xrpl: false });
     const probeBody = { ...probeChallenge, error: "Payment required", note: `Use ${allowedMethod} on ${tool.path}; input is validated after settlement.` };
     res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(probeBody)).toString("base64"));
     // Payment-discovery draft (paymentauth.org) wants a standard WWW-Authenticate
@@ -261,7 +270,8 @@ export async function servePaid(tool, req, res, deps = {}) {
   const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET) && tool.facilitator !== "payai";
   const FACILITATOR = USE_CDP ? CDP_FACILITATOR : String(env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
 
-  const { requirements, resource, bazaar, challenge } = challengeFor(tool, PAY_TO);
+  const wantsXrpl = /(?:\?|&)rail=xrpl/i.test(req.url || "") || String((req.headers && req.headers.accept) || "").toLowerCase().includes("xrpl");
+  const { requirements, resource, bazaar, challenge } = challengeFor(tool, PAY_TO, { xrpl: wantsXrpl });
   const health = isHealthProbe(req);
   async function record(status, ev = {}) {
     await logCall({
