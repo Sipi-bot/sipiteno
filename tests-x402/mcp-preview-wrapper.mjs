@@ -2,17 +2,26 @@
 // tools/call source_search_preview (and source_search in preview mode) hits the
 // protected Vercel preview via `vercel curl`. Never sends a payment header or
 // copies credentials. Default preview: sipiteno-mqf7rfuay (6 Dec 2026).
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, statSync } from "node:fs";
 
 export const PREVIEW = process.env.PREVIEW || "https://sipiteno-mqf7rfuay-sipiteno.vercel.app";
 export const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
-const CWD = "/workspace/x402-api-factory-20261204/sipiteno-search";
+// CWD must exist or spawn() fails with a misleading ENOENT on the binary.
+const DEFAULT_CWD = "/workspace/x402-api-factory-20261204/sipiteno-search";
+const CWD = existsSync(DEFAULT_CWD) && statSync(DEFAULT_CWD).isDirectory() ? DEFAULT_CWD : process.cwd();
 
 export function vercelCurl(url, headers = {}, timeoutMs = 90000) {
   return new Promise((resolve, reject) => {
     const args = ["vercel", "curl", url, "--scope", "sipiteno", "--", "-s", "-m", "80", "-w", "\nHTTP %{http_code}\n", "-H", "Accept: application/json", "-H", "User-Agent: sipiteno-mcp-preview-wrapper/0.1"];
     for (const [k, v] of Object.entries(headers)) args.push("-H", `${k}: ${v}`);
-    const p = spawn("npx", args, { cwd: CWD });
+    // Prefer the installed vercel binary; fall back to npx when absent.
+    let bin = "npx";
+    if (existsSync("/Users/sipi/.local/bin/vercel")) bin = "/Users/sipi/.local/bin/vercel";
+    else {
+      try { spawnSync("vercel", ["--version"], { stdio: "ignore" }); bin = "vercel"; } catch { /* keep npx */ }
+    }
+    const p = spawn(bin, bin === "npx" ? args : args.slice(1), { cwd: CWD });
     let out = "", err = "";
     const t = setTimeout(() => { p.kill("SIGKILL"); reject(new Error("timeout")); }, timeoutMs);
     p.stdout.on("data", (d) => { out += d; });
