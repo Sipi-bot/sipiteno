@@ -25,7 +25,11 @@ edit("index.html", (s) => s
   .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${HOME_TITLE}$2`)
   .replace(/(<meta name="description" content=")[^"]*(")/, `$1${HOME_DESC}$2`)
   .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${HOME_DESC}$2`)
-  .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${HOME_DESC}$2`));
+  .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${HOME_DESC}$2`)
+  // no-JS fallback block (appears on every SPA page) carries the same H1 and count
+  .replace(/(<section class="enriched-content" data-single-offer="dial-sheet">\s*<h1>)[^<]*(<\/h1>)/, `$1${N} x402 tools for AI agents on Base$2`)
+  .replace(/Browse all \d+ x402 tools/, `Browse all ${N} x402 tools`)
+  .replace(/(then )\$[\d.]+ to \$[\d.]+( per call in USDC on Base via x402\. No API key)/, `$1${RANGE}$2`));
 
 // /x402-tools hub: count in title/meta/H1, price range, and rows for paid tools that have a
 // landing page but were missing from the table.
@@ -67,6 +71,8 @@ edit("public/x402-catalog.html", (s) => s
   .replace(/<span class="badge">\$0\.002 USDC per call<\/span>/, `<span class="badge">${RANGE} USDC per call</span>`));
 
 edit("public/intel-feed.html", (s) => s.replace(/<a href="\/x402-tools">all \d+ tools<\/a>/, `<a href="/x402-tools">all ${N} tools</a>`));
+
+edit("public/x402-catalog.html", (s) => s.replace(/receives a 402 challenge with the \$0\.002 USDC price/g, `receives a 402 challenge with the price (${RANGE} USDC per call)`));
 
 console.log(`apply-seo-static: count ${N}, range ${RANGE}`);
 for (const l of log) console.log("  " + l);
