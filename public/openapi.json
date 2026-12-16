@@ -50683,6 +50683,82 @@
           }
         }
       }
+    },
+    "/api/x402/x402-image-gen-cost": {
+      "get": {
+        "summary": "Image Gen Cost",
+        "description": "x402-image-gen-cost: what does an agent's image-generation pipeline cost per month? Raw generations, the regen tax on rejected images, storage carry, the human-design equivalent for the same volume and a verdict, returning cut_regen / keep_automating / cost_fine. Params: images_day=, price_per_image_usd=, regen_rate_pct=, storage_gb_month=, storage_usd_gb_month=, human_design_cost_usd= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "images_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "images your agent generates per day, required",
+            "example": "80"
+          },
+          {
+            "name": "price_per_image_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD cost per generation on your image API, required",
+            "example": "0.04"
+          },
+          {
+            "name": "regen_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of images rejected and regenerated, 0-100, required",
+            "example": "25"
+          },
+          {
+            "name": "storage_gb_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "gigabytes of generated images stored per month, required",
+            "example": "12"
+          },
+          {
+            "name": "storage_usd_gb_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD per stored GB per month, required",
+            "example": "0.021"
+          },
+          {
+            "name": "human_design_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD cost of one human-designed image of similar quality, required",
+            "example": "40"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
