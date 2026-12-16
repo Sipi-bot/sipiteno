@@ -54479,6 +54479,110 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-agent-partner-conversion-fit": {
+      "get": {
+        "summary": "x402 Agent Partner Conversion Fit",
+        "description": "x402-agent-partner-conversion-fit: merchants inside an agent checkout partnership convert agent purchases at 1.4-4.0x outsiders (FirstPage Sage 2 Dec), and Instant Checkout's March 2026 retirement moved agents to discovery-first traffic. Send monthly_agent_sessions=, baseline_conversion_pct=, uplift_multiple=, avg_order_value_usd=, partner_fee_pct=, integration_cost_usd_month= to price incremental orders, fees, net - and get a join/skip verdict. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "monthly_agent_sessions",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent-originated sessions per month, integer, required",
+            "example": "5000"
+          },
+          {
+            "name": "baseline_conversion_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "current conversion rate on agent sessions, percent, required",
+            "example": "2"
+          },
+          {
+            "name": "uplift_multiple",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected conversion multiple inside the partnership, e.g. 1.4-4.0, required",
+            "example": "3.0"
+          },
+          {
+            "name": "avg_order_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average order value, USD, required",
+            "example": "85"
+          },
+          {
+            "name": "partner_fee_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "platform fee on partner-channel revenue, percent, required",
+            "example": "5"
+          },
+          {
+            "name": "integration_cost_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly integration and maintenance cost, USD, required",
+            "example": "400"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Agent Partner Conversion Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {
