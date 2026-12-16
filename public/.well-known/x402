@@ -13029,6 +13029,14 @@
         "GET"
       ],
       "category": "saas-metrics"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-bank-link-cost",
+      "description": "x402-bank-link-cost: what does bank account linking cost an agent or fintech flow per month? Successful links, the re-auth tax on expiring tokens, the manual-statement ops equivalent for the same volume and a verdict, returning drop_link / batch_links / keep_link. Params: links_month=, price_per_link_usd=, reauth_rate_pct=, manual_minutes_per_link=, ops_usd_hour= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "fintech"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
