@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Sipiteno x402 tools inside Claude, ChatGPT and Cursor (2-minute setup)</title>
+<meta name="description" content="Add one remote MCP server URL - https://sipiteno.com/mcp - and Claude, ChatGPT or Cursor gets 601 paid x402 API tools: prechecks, sanctions screening, invoices, FX, research data. Pay per call in USDC, no API keys.">
+<meta name="keywords" content="add MCP server to Claude, ChatGPT MCP connector, Cursor MCP setup, x402 tools in Claude, sipiteno mcp">
+<link rel="canonical" href="https://sipiteno.com/connect">
+<meta property="og:title" content="Use Sipiteno x402 tools inside Claude, ChatGPT and Cursor">
+<meta property="og:description" content="One connector URL, 601 paid tools, per-call USDC pricing. Setup takes about two minutes per client.">
+<meta property="og:type" content="article">
+<meta property="og:url" href="https://sipiteno.com/connect">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+pre{background:#0f172a;color:#e2e8f0;padding:.9rem 1rem;border-radius:.5rem;overflow:auto;font-size:.9rem}
+code{background:var(--card);border:1px solid var(--line);border-radius:.3rem;padding:.1rem .35rem;font-size:.9em}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+.cta{background:#0f172a;color:#e2e8f0;border-radius:.6rem;padding:1.3rem 1.4rem;margin:1.6rem 0}
+.cta a{color:#7dd3fc}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"Use Sipiteno x402 tools inside Claude, ChatGPT and Cursor","description":"Add the remote MCP server https://sipiteno.com/mcp to your AI client and get 601 paid x402 API tools with per-call USDC pricing.","totalTime":"PT2M","step":[{"@type":"HowToStep","name":"Copy the connector URL","text":"Copy https://sipiteno.com/mcp"},{"@type":"HowToStep","name":"Open your client's connector settings","text":"Claude: Settings, Connectors, Add custom connector. ChatGPT: Settings, Apps and Connectors, Create. Cursor: mcp.json."},{"@type":"HowToStep","name":"Paste and save","text":"Paste the URL, save, and the 601 Sipiteno tools appear in your client."}]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I add Sipiteno tools to Claude?","acceptedAnswer":{"@type":"Answer","text":"In Claude open Settings, then Connectors, then Add custom connector, and paste https://sipiteno.com/mcp. The 601 paid x402 tools appear in the conversation."}},{"@type":"Question","name":"Does it work in ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Yes. In ChatGPT open Settings, then Apps and Connectors, create a custom connector with the remote MCP URL https://sipiteno.com/mcp."}},{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"Each tool call is paid per call in USDC on Base through the x402 protocol - typically fractions of a cent. There are no accounts, subscriptions or API keys. Free checks like preflight cost zero."}}]}
+</script>
+</head>
+<body>
+<main>
+<h1>Use Sipiteno x402 tools inside Claude, ChatGPT and Cursor</h1>
+<p class="lead">One connector URL gives your AI client 601 paid x402 API tools: endpoint preflights, sanctions screening, IBAN validation, invoices, QR codes, FX rates and verified business data. The client pays per call in USDC on Base - no accounts, no API keys, no subscription.</p>
+
+<div class="card"><strong>The only thing you need:</strong> the remote MCP server URL<br><code>https://sipiteno.com/mcp</code></div>
+
+<h2>Add it to Claude (2 clicks)</h2>
+<ol>
+<li>Open <strong>Claude &gt; Settings &gt; Connectors</strong>.</li>
+<li>Choose <strong>Add custom connector</strong> and paste <code>https://sipiteno.com/mcp</code>.</li>
+<li>Start a chat and ask: <em>"Run a sanctions screen on this company"</em> - Claude will offer the tool and settle the per-call price itself.</li>
+</ol>
+
+<h2>Add it to ChatGPT</h2>
+<ol>
+<li>Open <strong>ChatGPT &gt; Settings &gt; Apps &amp; Connectors</strong> and create a custom connector (developer mode).</li>
+<li>Paste <code>https://sipiteno.com/mcp</code> as the remote MCP server URL.</li>
+<li>Ask your question - ChatGPT calls the matching Sipiteno tool and pays the per-call fee in USDC when needed.</li>
+</ol>
+
+<h2>Add it to Cursor, Windsurf or any MCP client</h2>
+<pre>{
+  "mcpServers": {
+    "sipiteno": { "url": "https://sipiteno.com/mcp" }
+  }
+}</pre>
+
+<h2>What your agent can do once connected</h2>
+<table>
+<tr><th>Ask your agent to...</th><th>Tool it uses</th><th>Typical price</th></tr>
+<tr><td>Check an x402 endpoint before paying it</td><td>preflight</td><td>free preview, then per call</td></tr>
+<tr><td>Screen a counterparty against sanctions lists</td><td>sanctions-screen</td><td>fractions of a cent</td></tr>
+<tr><td>Validate an IBAN before a transfer</td><td>iban-check</td><td>fractions of a cent</td></tr>
+<tr><td>Generate a payment QR or invoice</td><td>payment-qr / invoice-usdc</td><td>fractions of a cent</td></tr>
+<tr><td>Pull verified business records for research</td><td>research-list endpoints</td><td>per record</td></tr>
+</table>
+
+<h2>How payment works inside the chat</h2>
+<p>Every tool follows the <a href="https://sipiteno.com/x402-catalog">x402 standard</a>: the first call returns a signed payment challenge, your client's wallet settles it in USDC on Base, and the answer comes back in the same request. No sign-up step exists - the payment IS the account. Full catalog: <a href="https://sipiteno.com/x402-tools">x402-tools</a>, machine-readable: <a href="https://sipiteno.com/.well-known/x402">manifest</a>, <a href="https://sipiteno.com/llms.txt">llms.txt</a>.</p>
+
+<div class="cta"><strong>Prefer to browse before connecting?</strong> See the full paid catalog at <a href="https://sipiteno.com/x402-tools">sipiteno.com/x402-tools</a> - every tool has a free preview URL. Sellers: the free <a href="https://kit.sipi.bot">x402 Listing Kit</a> walks you through listing your own API the same way.</div>
+
+<footer>Sipiteno Ltd - paid x402 API tools for AI agents. Official MCP registry entry: bot.sipi/agent-prechecks.</footer>
+</main>
+</body>
+</html>
