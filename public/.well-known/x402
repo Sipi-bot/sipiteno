@@ -13237,6 +13237,14 @@
         "GET"
       ],
       "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-protection-fit",
+      "description": "x402-seller-protection-fit: PayPal's Agentic Virtual Card terms (23 Nov) put agent orders OUTSIDE Seller Protection, plus the 2 Dec House hearing on agent errors - sellers carry the risk. Send payment_rail=paypal_agentic_vcard|card_network|x402_usdc, agent_identity_verified=yes|no, digital_delivery=yes|no, order_value_usd=, monthly_agent_orders=, agent_dispute_rate_pct= to price your monthly dispute-liability exposure and get the containment path. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

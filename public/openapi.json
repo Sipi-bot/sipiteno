@@ -54375,6 +54375,110 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-seller-protection-fit": {
+      "get": {
+        "summary": "x402 Seller Protection Fit",
+        "description": "x402-seller-protection-fit: PayPal's Agentic Virtual Card terms (23 Nov) put agent orders OUTSIDE Seller Protection, plus the 2 Dec House hearing on agent errors - sellers carry the risk. Send payment_rail=paypal_agentic_vcard|card_network|x402_usdc, agent_identity_verified=yes|no, digital_delivery=yes|no, order_value_usd=, monthly_agent_orders=, agent_dispute_rate_pct= to price your monthly dispute-liability exposure and get the containment path. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "payment_rail",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paypal_agentic_vcard|card_network|x402_usdc, required",
+            "example": "paypal_agentic_vcard"
+          },
+          {
+            "name": "agent_identity_verified",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "is the buying agent identity verified, yes|no, required",
+            "example": "no"
+          },
+          {
+            "name": "digital_delivery",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "is the product delivered digitally, yes|no, required",
+            "example": "yes"
+          },
+          {
+            "name": "order_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average agent order value, USD, required",
+            "example": "38.5"
+          },
+          {
+            "name": "monthly_agent_orders",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent orders per month, integer, required",
+            "example": "400"
+          },
+          {
+            "name": "agent_dispute_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "historical dispute rate on agent orders, percent, required",
+            "example": "1.2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Seller Protection Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {

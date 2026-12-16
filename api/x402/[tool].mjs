@@ -595,6 +595,7 @@ import { kyaTierFitTool } from "../_lib/x402tools/x402-kya-tier-fit.mjs";
 import { cardVsProtocolFitTool } from "../_lib/x402tools/x402-card-vs-protocol-fit.mjs";
 import { walletFundFitTool } from "../_lib/x402tools/x402-wallet-fund-fit.mjs";
 import { aiActDisclosureFitTool } from "../_lib/x402tools/x402-ai-act-disclosure-fit.mjs";
+import { sellerProtectionFitTool } from "../_lib/x402tools/x402-seller-protection-fit.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -1193,6 +1194,7 @@ export const TOOLS = {
   "x402-card-vs-protocol-fit": cardVsProtocolFitTool,
   "x402-wallet-fund-fit": walletFundFitTool,
   "x402-ai-act-disclosure-fit": aiActDisclosureFitTool,
+  "x402-seller-protection-fit": sellerProtectionFitTool,
 };
 
 export default async function handler(req, res, deps = {}) {
