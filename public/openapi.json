@@ -51261,6 +51261,82 @@
           }
         }
       }
+    },
+    "/api/x402/x402-cohort-mrr-forecast": {
+      "get": {
+        "summary": "Cohort MRR Forecast",
+        "description": "x402-cohort-mrr-forecast: where does the MRR land in 12 months from cohort retention? LTV from the month-3 retention rate, CAC payback, the projected month-12 MRR from the cohort decay curve and a verdict, returning fix_retention / fix_cac / on_track / below_target. Params: cohorts_month=, arpu_usd=, m1_retention_pct=, m3_retention_pct=, cac_usd=, target_mrr_usd= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "cohorts_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "new customers acquired per month (one cohort), required",
+            "example": "100"
+          },
+          {
+            "name": "arpu_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD average revenue per customer per month, required",
+            "example": "29"
+          },
+          {
+            "name": "m1_retention_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of a cohort still active after month 1, 0-100, required",
+            "example": "70"
+          },
+          {
+            "name": "m3_retention_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of a cohort still active after month 3, 0-99, required",
+            "example": "85"
+          },
+          {
+            "name": "cac_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD blended customer acquisition cost, required",
+            "example": "120"
+          },
+          {
+            "name": "target_mrr_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD MRR you want at month 12, required",
+            "example": "20000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
