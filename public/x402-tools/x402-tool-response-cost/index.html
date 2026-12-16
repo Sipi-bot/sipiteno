@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>True cost of a tool call inside an agent loop: API -…</title>
-<meta name="description" content="True cost of a tool call inside an agent loop:: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay…">
+<title>Tool Response Cost API, $0.002 per call | Sipiteno</title>
+<meta name="description" content="Tool Response Cost: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/x402-tool-response-cost">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"True cost of a tool call inside an agent loop:","item":"https://sipiteno.com/x402-tools/x402-tool-response-cost"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"True cost of a tool call inside an agent loop:","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-tool-response-cost","description":"the sticker price plus the context tax (the response rides in the context window and is re-billed on every later LLM turn). Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tool_price=, response_tokens=, turns_after=, price_in_per_M=, response_reduction_pct=.…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Tool Response Cost","item":"https://sipiteno.com/x402-tools/x402-tool-response-cost"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tool Response Cost","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-tool-response-cost","description":"the sticker price plus the context tax (the response rides in the context window and is re-billed on every later LLM turn). Offline arithmetic, JSON, no API key, free preview endpoint. Send calls_per_month=, tool_price=, response_tokens=, turns_after=, price_in_per_M=, response_reduction_pct=.…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -29,8 +29,8 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 </head>
 <body>
 <main>
-<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; True cost of a tool call inside an agent loop:</p>
-<h1>True cost of a tool call inside an agent loop:</h1>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Tool Response Cost</p>
+<h1>Tool Response Cost</h1>
 <p class="badge"><span class="price">$0.002 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
@@ -41,7 +41,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <h2>Parameters</h2><ul><li><code>calls_per_month</code> (required) - tool calls per month, whole number, 1 or more</li><li><code>tool_price</code> (required) - tool sticker price per call, USD (e</li><li><code>response_tokens</code> (required) - tokens the tool response adds to the context window</li><li><code>turns_after</code> (required) - average LLM turns after the tool call that re-bill the context, whole number, 0 or more</li><li><code>price_in_per_M</code> (required) - model input price per 1M tokens, USD</li><li><code>response_reduction_pct</code> (required) - share of the response you could cut by trimming or summarizing, percent</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
-<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-agent-overlap-cost">Agent overlap tax: three agents on one task each</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Retry waste in agent loops: every failed tool</a></li><li><a href="/x402-tools/x402-api-margin">Margin economics of a paid API endpoint: gross</a></li><li><a href="/x402-tools/x402-cold-start-cost">x402-cold-start-cost Cold start cost</a></li><li><a href="/x402-tools/x402-crash-redo-cost">Crash tax: a session without checkpoints that</a></li><li><a href="/x402-tools/x402-duplicate-work-tax">Coordination tax: when several agents work</a></li><li><a href="/x402-tools/x402-eval-suite-cost">Eval battery tax: running the full eval suite on</a></li><li><a href="/x402-tools/x402-fanout-cost">Parallel agent fanout tax: when an agent spawns N</a></li></ul>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-agent-overlap-cost">Agent Overlap Cost</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Agent Retry Cost</a></li><li><a href="/x402-tools/x402-api-margin">API Margin</a></li><li><a href="/x402-tools/x402-cold-start-cost">Cold Start Cost</a></li><li><a href="/x402-tools/x402-crash-redo-cost">Crash Redo Cost</a></li><li><a href="/x402-tools/x402-duplicate-work-tax">Duplicate Work Tax</a></li><li><a href="/x402-tools/x402-eval-suite-cost">Eval Suite Cost</a></li><li><a href="/x402-tools/x402-fanout-cost">Agent Fanout Cost</a></li></ul>
 <footer>Sipiteno runs 601 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>

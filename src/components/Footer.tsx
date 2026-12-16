@@ -168,7 +168,7 @@ const Footer = () => {
                  boxShadow: "0 -4px 12px rgba(0, 0, 0, 0.08)" }}
       >
         <Link
-          to="/#order"
+          to="/monday-dial-sheet#order"
           className="flex items-center justify-center w-full gap-2 px-6 py-3.5 rounded-xl bg-primary text-white font-bold text-base shadow-lg active:scale-95 transition-transform"
         >
           Get 5 free rows

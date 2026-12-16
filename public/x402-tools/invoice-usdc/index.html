@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Per-call USDC invoice generator: give the payer, API -…</title>
-<meta name="description" content="Per-call USDC invoice generator: give the payer,: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay…">
+<title>Invoice USDC API, $0.004 per call | Sipiteno</title>
+<meta name="description" content="Invoice USDC: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.004 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/invoice-usdc">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Per-call USDC invoice generator: give the payer,","item":"https://sipiteno.com/x402-tools/invoice-usdc"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Per-call USDC invoice generator: give the payer,","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/invoice-usdc","description":"give the payer, the seller wallet and an amount or line items, and get the complete invoice - JSON with line items and totals, an ERC-681 payment link Base wallets open as a prefilled transfer, a QR PNG data URL, and markdown ready to paste into an email. Agents bill clients without a payments…","offers":{"@type":"Offer","price":"0.004","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Invoice USDC","item":"https://sipiteno.com/x402-tools/invoice-usdc"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Invoice USDC","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/invoice-usdc","description":"give the payer, the seller wallet and an amount or line items, and get the complete invoice - JSON with line items and totals, an ERC-681 payment link Base wallets open as a prefilled transfer, a QR PNG data URL, and markdown ready to paste into an email. Agents bill clients without a payments…","offers":{"@type":"Offer","price":"0.004","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -29,8 +29,8 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 </head>
 <body>
 <main>
-<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Per-call USDC invoice generator: give the payer,</p>
-<h1>Per-call USDC invoice generator: give the payer,</h1>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Invoice USDC</p>
+<h1>Invoice USDC</h1>
 <p class="badge"><span class="price">$0.004 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
@@ -41,7 +41,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <h2>Parameters</h2><ul><li><code>seller_address</code> (required) - 0x wallet that receives the USDC (the seller's payTo)</li><li><code>seller_name</code> (required) - Seller name shown on the invoice, e</li><li><code>payer_name</code> (required) - Who pays, e</li><li><code>amount</code> - Total USDC amount, e</li><li><code>items</code> - Optional JSON array of line items: [{&quot;desc&quot;:&quot;API calls&quot;,&quot;qty&quot;:100,&quot;unit_price&quot;:0</li><li><code>memo</code> - Optional note shown on the invoice</li><li><code>due_days</code> - Optional payment due window in days, default 14</li><li><code>invoice_id</code> - Optional custom invoice id, default auto INV-YYYYMMDD-XXXX</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
-<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-ad-breakeven">x402 ad breakeven calculator</a></li><li><a href="/x402-tools/x402-agent-overlap-cost">Agent overlap tax: three agents on one task each</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Retry waste in agent loops: every failed tool</a></li><li><a href="/x402-tools/x402-agent-task-cost">Unit economics of one AI agent task: token cost</a></li><li><a href="/x402-tools/x402-alphabet-index">Letter positions both ways, offline</a></li><li><a href="/x402-tools/x402-annual-plan-pricer">Should your annual plan exist, and at what</a></li><li><a href="/x402-tools/x402-api-latency-credit">Price an API latency SLA miss before it happens:</a></li><li><a href="/x402-tools/x402-api-margin">Margin economics of a paid API endpoint: gross</a></li></ul>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-ad-breakeven">Ad Breakeven</a></li><li><a href="/x402-tools/x402-agent-overlap-cost">Agent Overlap Cost</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Agent Retry Cost</a></li><li><a href="/x402-tools/x402-agent-task-cost">Agent Task Cost</a></li><li><a href="/x402-tools/x402-alphabet-index">x402 Alphabet Index</a></li><li><a href="/x402-tools/x402-annual-plan-pricer">Annual Plan Pricer</a></li><li><a href="/x402-tools/x402-api-latency-credit">API Latency Credit</a></li><li><a href="/x402-tools/x402-api-margin">API Margin</a></li></ul>
 <footer>Sipiteno runs 601 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>

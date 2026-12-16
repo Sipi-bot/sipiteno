@@ -8,6 +8,46 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'fs';
 import { join } from 'path';
+import { toolFacts } from './seo-facts.mjs';
+
+// SEO fix (d), 16 Dec 2026: titles and H1 use the registry service name (short, complete)
+// instead of a description sentence cut at 50/60 chars. Price comes from priceAtomic.
+const FACTS = toolFacts();
+const BY_PATH = new Map(FACTS.tools.map(t => [t.path, t]));
+const DANGLING = new Set(['a','an','the','or','and','of','to','for','from','in','on','at','by','with','before','after','is','are','it','its','that','as','into','your','one','any','no','per','vs','be','this','than','if','when','which','who','what','how','can','not','up','out','off','over','under','about','each','every','more','most','so','but','nor','via','you','they','their','our','was','were','has','have','will','would','should','do','does','between','without','while','until','because']);
+function cleanCut(s, cap) {
+  s = String(s).trim();
+  if (s.length <= cap) return s.replace(/[\s,;:\-]+$/, '');
+  let cut = s.slice(0, cap + 1).replace(/\s+\S*$/, '');
+  let words = cut.split(/\s+/);
+  while (words.length > 1 && (DANGLING.has(words[words.length - 1].toLowerCase().replace(/[^a-z]/g, '')) || /[,;:(\-]$/.test(words[words.length - 1]))) words.pop();
+  cut = words.join(' ').replace(/[\s,;:\-]+$/, '');
+  if ((cut.match(/\(/g) || []).length > (cut.match(/\)/g) || []).length) cut = cut.slice(0, cut.lastIndexOf('(')).trim();
+  return cut;
+}
+function registryTool(r) {
+  const path = r.url.replace('https://sipiteno.com', '');
+  return BY_PATH.get(path) || null;
+}
+function toolName(r) {
+  const t = registryTool(r);
+  if (t) return cleanCut(t.name, 60);
+  return cleanCut(plainName(r.description), 50);
+}
+function toolPrice(r) {
+  const t = registryTool(r);
+  if (t) return t.price.replace(/^\$/, '');
+  return priceOf(r.description);
+}
+function makeTitle(nm, free, price) {
+  const tail = free ? 'free' : '$' + price + ' per call';
+  for (const suffix of [` API, ${tail} | Sipiteno`, ` API, ${tail}`, `, ${tail}`]) {
+    const budget = 60 - suffix.length;
+    if (nm.length <= budget) return nm + suffix;
+  }
+  const suffix = `, ${tail}`;
+  return cleanCut(nm, 60 - suffix.length) + suffix;
+}
 
 const H = process.cwd();
 const mani = JSON.parse(readFileSync(join(H, 'public/.well-known/x402'), 'utf8'));
@@ -56,12 +96,12 @@ function related(cat, slug) {
 let written = 0, over = 0;
 for (const r of resources) {
   const slug = r.url.replace('https://sipiteno.com/api/x402/', '');
-  const nm = plainName(r.description);
+  const nm = toolName(r);
   const body = bodyText(r.description).trim();
-  const price = priceOf(r.description);
+  const price = toolPrice(r);
   const free = isFree(price);
   const url = `https://sipiteno.com/x402-tools/${slug}`;
-  const title = trunc(`${nm} API - ${free ? 'free' : '$' + price + ' per call'} on Base`, 60);
+  const title = makeTitle(nm, free, price);
   const meta = trunc(`${nm}: ${free ? 'free agent API' : 'pay-per-call x402 API'} on Base. No API key, no account.${free ? '' : ' Free preview endpoint, charged:false, then pay $' + price + ' USDC per call.'}`, 155);
   const params = paramsOf(r.url);
   const rel = related(r.category, slug);
@@ -77,7 +117,7 @@ for (const r of resources) {
     : '';
   const relLinks = `<h2>More x402 tools</h2><ul>${rel.map(x => {
     const s = x.url.replace('https://sipiteno.com/api/x402/', '');
-    return `<li><a href="/x402-tools/${s}">${esc(plainName(x.description))}</a></li>`;
+    return `<li><a href="/x402-tools/${s}">${esc(toolName(x))}</a></li>`;
   }).join('')}</ul>`;
 
   const html = `<!DOCTYPE html>
@@ -124,7 +164,7 @@ ${paramRows}
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 ${relLinks}
-<footer>Sipiteno runs ${mani.resources.length} machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<footer>Sipiteno runs ${FACTS.count} machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>

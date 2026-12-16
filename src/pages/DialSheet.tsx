@@ -75,9 +75,9 @@ export default function DialSheet() {
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       <SEOHead
-        title="x402 pre-checks for AI agents: tx, token, sanctions, IBAN | Sipiteno"
-        description="15 pay-per-call checks an agent runs before it pays or signs: tx guard ($0.01), token safety ($0.02), OFAC name screen ($0.005), IBAN check ($0.003) and more. USDC on Base via x402, no API key. MCP at sipiteno.com/mcp."
-        url="https://sipiteno.com/"
+        title="Monday Dial Sheet: 50 HVAC, plumbing or roofing owners with a reason to call | Sipiteno"
+        description="50 owner-run trade businesses in one US metro, each with a public reason to buy, the page that proves it, the license holder's name, a phone number and an opening line. $97 a sheet."
+        url="https://sipiteno.com/monday-dial-sheet"
         schemas={[faqSchema]}
       />
       <Navigation />

@@ -1,0 +1,86 @@
+// gen-llms-short.mjs (SWE, 16 Dec 2026): short /llms.txt (< 10 KB) for AI agents.
+// - positions Sipiteno as pay-per-call x402 tools for AI agents (no old consultancy text)
+// - one tool count from the paid tool registry (scripts/seo-facts.mjs)
+// - links crawlable /x402-tools/<slug> pages, never robots-blocked /api/ URLs
+// - names the MCP Registry server com.sipiteno/agent-prechecks (browser GET on /mcp returns 405)
+// The full tool list goes to /llms-full.txt (existing site index kept, list appended).
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { toolFacts, pageSlugFor } from "./seo-facts.mjs";
+
+const F = toolFacts();
+const RANGE = `${F.minPrice} to ${F.maxPrice}`;
+const TOP = ["preflight", "trust-check", "package-guard", "token-safety", "tx-guard", "sign-or-stop", "sanctions-screen", "iban-check", "vat-check", "domain-trust"];
+const pageExists = (p) => existsSync(`public/x402-tools/${p}/index.html`);
+const link = (t) => {
+  const p = pageSlugFor(t);
+  return pageExists(p) ? `https://sipiteno.com/x402-tools/${p}` : "https://sipiteno.com/x402-tools";
+};
+const oneLine = (s, cap = 150) => {
+  s = String(s).replace(/\s+/g, " ").trim();
+  const first = s.match(/^.*?[.!?](?=\s|$)/);
+  if (first && first[0].length >= 30) s = first[0];
+  if (s.length > cap) s = s.slice(0, cap).replace(/\s+\S*$/, "");
+  return s;
+};
+
+const top = TOP.map((sl) => F.tools.find((t) => t.slug === sl)).filter(Boolean);
+const lines = [];
+lines.push("# Sipiteno");
+lines.push("");
+lines.push(`> Sipiteno sells ${F.count} pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays ${RANGE} per call in USDC with the x402 protocol, and gets a JSON answer. No API key, no account, no subscription. Every tool has a free preview.`);
+lines.push("");
+lines.push("Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com");
+lines.push("");
+lines.push("## How an agent pays");
+lines.push("");
+lines.push("1. Call the free preview of a tool to see the answer format. The preview is not charged.");
+lines.push("2. Call the paid endpoint. It answers HTTP 402 with the price and payment details.");
+lines.push("3. Pay in USDC on Base and repeat the call to get the full JSON answer.");
+lines.push("");
+lines.push("## Key pages");
+lines.push("");
+lines.push("- [All x402 tools](https://sipiteno.com/x402-tools): one page listing every tool");
+lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
+lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
+lines.push("- [EU VAT number validation API](https://sipiteno.com/eu-vat-number-validation-api)");
+lines.push("- [IBAN validation API](https://sipiteno.com/iban-validation-api)");
+lines.push("- [Sanctions screening API](https://sipiteno.com/sanctions-screening-api)");
+lines.push("");
+lines.push("## Core pre-check tools");
+lines.push("");
+for (const t of top) lines.push(`- [${t.name}](${link(t)}): ${t.price} per call. ${oneLine(t.description)}`);
+lines.push("");
+lines.push("## Machine-readable discovery");
+lines.push("");
+lines.push("- MCP server (MCP Registry name): com.sipiteno/agent-prechecks, streamable HTTP at https://sipiteno.com/mcp");
+lines.push("- x402 manifest: https://sipiteno.com/.well-known/x402");
+lines.push("- OpenAPI: https://sipiteno.com/openapi.json");
+lines.push(`- Full tool list (${F.count} tools with price): https://sipiteno.com/llms-full.txt`);
+lines.push("- Sitemap: https://sipiteno.com/sitemap.xml");
+lines.push("");
+lines.push("## Other Sipiteno offers");
+lines.push("");
+lines.push("- [Monday Dial Sheet](https://sipiteno.com/monday-dial-sheet): call sheets for appointment-setting agencies");
+lines.push("- [Research lists](https://sipiteno.com/research-list): raw rows of local businesses");
+lines.push("");
+const short = lines.join("\n");
+writeFileSync("llms.txt", short);
+writeFileSync("public/llms.txt", short);
+
+// Full list appended to llms-full.txt (idempotent via markers).
+const START = "<!-- x402-full-tool-list:start -->";
+const END = "<!-- x402-full-tool-list:end -->";
+const full = [START, "", `## x402 tools: full list (${F.count} paid tools)`, "", `Pay per call in USDC on Base, ${RANGE} per call. Each link is the tool's page with its free preview.`, ""];
+for (const t of [...F.tools].sort((a, b) => a.slug.localeCompare(b.slug))) {
+  full.push(`- [${t.name}](${link(t)}): ${t.price} per call`);
+}
+full.push("", END, "");
+for (const file of ["llms-full.txt", "public/llms-full.txt"]) {
+  if (!existsSync(file)) continue;
+  let s = readFileSync(file, "utf8");
+  const i = s.indexOf(START), j = s.indexOf(END);
+  if (i !== -1 && j !== -1) s = s.slice(0, i) + s.slice(j + END.length).replace(/^\n+/, "");
+  s = s.replace(/\s*$/, "\n\n") + full.join("\n");
+  writeFileSync(file, s);
+}
+console.log(`llms: short ${Buffer.byteLength(short)} bytes, ${F.count} tools, ${top.length} core tools`);

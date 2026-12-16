@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Churn sanity check for SaaS diligence API - $0.005 per…</title>
-<meta name="description" content="Churn sanity check for SaaS diligence: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.005 USDC…">
+<title>Churn Sanity Check API, $0.005 per call | Sipiteno</title>
+<meta name="description" content="Churn Sanity Check: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.005 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/x402-churn-sanity-check">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Churn sanity check for SaaS diligence","item":"https://sipiteno.com/x402-tools/x402-churn-sanity-check"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Churn sanity check for SaaS diligence","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-churn-sanity-check","description":"grade a seller's claimed churn against raw customer numbers. Implied churn from headcounts, cohort impossibility, churned-count drift, revenue-below-logo flag, MRR at risk, verdict plausible/stretched/red_flag plus 10 seller questions. $0.005 USDC on Base. Params: churn_claimed_pct=,…","offers":{"@type":"Offer","price":"0.005","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Churn Sanity Check","item":"https://sipiteno.com/x402-tools/x402-churn-sanity-check"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Churn Sanity Check","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-churn-sanity-check","description":"grade a seller's claimed churn against raw customer numbers. Implied churn from headcounts, cohort impossibility, churned-count drift, revenue-below-logo flag, MRR at risk, verdict plausible/stretched/red_flag plus 10 seller questions. $0.005 USDC on Base. Params: churn_claimed_pct=,…","offers":{"@type":"Offer","price":"0.005","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -29,8 +29,8 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 </head>
 <body>
 <main>
-<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Churn sanity check for SaaS diligence</p>
-<h1>Churn sanity check for SaaS diligence</h1>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Churn Sanity Check</p>
+<h1>Churn Sanity Check</h1>
 <p class="badge"><span class="price">$0.005 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
@@ -41,7 +41,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <h2>Parameters</h2><ul><li><code>churn_claimed_pct</code> (required) - Seller's claimed monthly churn, percent</li><li><code>customers_start</code> (required) - Customers at period start</li><li><code>customers_end</code> (required) - Customers at period end</li><li><code>churned_customers</code> - Churned customers reported over the period</li><li><code>new_customers</code> - New customers won over the period</li><li><code>months</code> - Period length in months (default 12)</li><li><code>mrr_usd</code> - Current MRR in USD, for dollars-at-risk</li><li><code>revenue_churn_claimed_pct</code> - Seller's claimed monthly revenue churn, percent</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
-<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-ad-breakeven">x402 ad breakeven calculator</a></li><li><a href="/x402-tools/x402-agent-overlap-cost">Agent overlap tax: three agents on one task each</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Retry waste in agent loops: every failed tool</a></li><li><a href="/x402-tools/x402-agent-task-cost">Unit economics of one AI agent task: token cost</a></li><li><a href="/x402-tools/x402-alphabet-index">Letter positions both ways, offline</a></li><li><a href="/x402-tools/x402-annual-plan-pricer">Should your annual plan exist, and at what</a></li><li><a href="/x402-tools/x402-api-latency-credit">Price an API latency SLA miss before it happens:</a></li><li><a href="/x402-tools/x402-api-margin">Margin economics of a paid API endpoint: gross</a></li></ul>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-ad-breakeven">Ad Breakeven</a></li><li><a href="/x402-tools/x402-agent-overlap-cost">Agent Overlap Cost</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Agent Retry Cost</a></li><li><a href="/x402-tools/x402-agent-task-cost">Agent Task Cost</a></li><li><a href="/x402-tools/x402-alphabet-index">x402 Alphabet Index</a></li><li><a href="/x402-tools/x402-annual-plan-pricer">Annual Plan Pricer</a></li><li><a href="/x402-tools/x402-api-latency-credit">API Latency Credit</a></li><li><a href="/x402-tools/x402-api-margin">API Margin</a></li></ul>
 <footer>Sipiteno runs 601 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>

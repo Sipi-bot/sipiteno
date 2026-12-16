@@ -1,7 +1,7 @@
-import DialSheet from "@/pages/DialSheet";
+import AgentHome from "@/pages/AgentHome";
 
-// Homepage = the Monday Dial Sheet offer (SIP-224 relaunch, 29 Nov 2026).
-// The old research-list homepage lives on at /research-list as the $50 raw-rows downsell.
-const Index = () => <DialSheet />;
+// Homepage = the x402 agent tools (SEO fixes, 16 Dec 2026). The Monday Dial Sheet homepage
+// (SIP-224, 29 Nov 2026) moved to /monday-dial-sheet.
+const Index = () => <AgentHome />;
 
 export default Index;

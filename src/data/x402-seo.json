@@ -1,0 +1,4815 @@
+{
+ "count": 601,
+ "minPrice": "$0.001",
+ "maxPrice": "$0.50",
+ "tools": [
+  {
+   "slug": "preflight",
+   "page": "preflight",
+   "name": "x402 Pay Preflight",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/preflight"
+  },
+  {
+   "slug": "trust-check",
+   "page": "trust-check",
+   "name": "x402 Trust Check",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/trust-check"
+  },
+  {
+   "slug": "package-guard",
+   "page": "package-guard",
+   "name": "Package Guard",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/package-guard"
+  },
+  {
+   "slug": "token-safety",
+   "page": "token-safety",
+   "name": "Base Token Safety",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/token-safety"
+  },
+  {
+   "slug": "domain-trust",
+   "page": "domain-trust",
+   "name": "Domain Trust Check",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/domain-trust"
+  },
+  {
+   "slug": "email-check",
+   "page": "email-check",
+   "name": "Email Check",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/email-check"
+  },
+  {
+   "slug": "vat-check",
+   "page": "vat-check",
+   "name": "EU VAT Check (VIES)",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/vat-check"
+  },
+  {
+   "slug": "fx-rate",
+   "page": "fx-rate",
+   "name": "FX Rate (ECB)",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/fx-rate"
+  },
+  {
+   "slug": "page-read",
+   "page": "page-read",
+   "name": "Page Read",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/page-read"
+  },
+  {
+   "slug": "store-policy",
+   "page": "store-policy",
+   "name": "Store Policy Card",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/store-policy"
+  },
+  {
+   "slug": "injection-screen",
+   "page": "injection-screen",
+   "name": "Prompt-Injection Screen",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/injection-screen"
+  },
+  {
+   "slug": "store-check",
+   "page": "x402-store-check",
+   "name": "Store Check",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402-store-check"
+  },
+  {
+   "slug": "sanctions-screen",
+   "page": "sanctions-screen",
+   "name": "Sanctions Name Screen (OFAC)",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/sanctions-screen"
+  },
+  {
+   "slug": "tx-guard",
+   "page": "tx-guard",
+   "name": "Tx Guard (pre-sign check, Base)",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/tx-guard"
+  },
+  {
+   "slug": "iban-check",
+   "page": "iban-check",
+   "name": "IBAN + BIC Check",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/iban-check"
+  },
+  {
+   "slug": "sign-or-stop",
+   "page": "sign-or-stop",
+   "name": "Sign-or-Stop: pre-sign verdict for Base transactions",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/sign-or-stop"
+  },
+  {
+   "slug": "source-search",
+   "page": "source-search",
+   "name": "Source Search (pay only for useful results)",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/source-search"
+  },
+  {
+   "slug": "csv-preflight",
+   "page": "csv-preflight",
+   "name": "CSV Preflight (structural quality report)",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/csv-preflight"
+  },
+  {
+   "slug": "company-enrich",
+   "page": "company-enrich",
+   "name": "Company Enrich",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/company-enrich"
+  },
+  {
+   "slug": "web-search",
+   "page": "web-search",
+   "name": "Web Search",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/web-search"
+  },
+  {
+   "slug": "weather",
+   "page": "weather",
+   "name": "Weather",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/weather"
+  },
+  {
+   "slug": "rtl-fix",
+   "page": "rtl-fix",
+   "name": "RTL Fix",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/rtl-fix"
+  },
+  {
+   "slug": "uk-officers-psc",
+   "page": "uk-officers-psc",
+   "name": "UK Officers & PSC",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/uk-officers-psc"
+  },
+  {
+   "slug": "email-send",
+   "page": "email-send",
+   "name": "Email Send",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/email-send"
+  },
+  {
+   "slug": "grants-search",
+   "page": "grants-search",
+   "name": "Grants Search",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/grants-search"
+  },
+  {
+   "slug": "crypto-price",
+   "page": "crypto-price",
+   "name": "Crypto Price",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/crypto-price"
+  },
+  {
+   "slug": "weather-forecast",
+   "page": "weather-forecast",
+   "name": "Weather Forecast",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/weather-forecast"
+  },
+  {
+   "slug": "funding-rates",
+   "page": "funding-rates",
+   "name": "Funding Rates",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/funding-rates"
+  },
+  {
+   "slug": "polymarket-odds",
+   "page": "polymarket-odds",
+   "name": "Polymarket Odds",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/polymarket-odds"
+  },
+  {
+   "slug": "stock-quote",
+   "page": "stock-quote",
+   "name": "Stock Quote",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/stock-quote"
+  },
+  {
+   "slug": "gas-fees",
+   "page": "gas-fees",
+   "name": "Gas Fees",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/gas-fees"
+  },
+  {
+   "slug": "trending-coins",
+   "page": "trending-coins",
+   "name": "Trending Coins",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/trending-coins"
+  },
+  {
+   "slug": "crypto-news",
+   "page": "crypto-news",
+   "name": "Crypto News",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/crypto-news"
+  },
+  {
+   "slug": "swap-quote",
+   "page": "swap-quote",
+   "name": "Swap Quote",
+   "price": "$0.004",
+   "priceAtomic": 4000,
+   "path": "/api/x402/swap-quote"
+  },
+  {
+   "slug": "ens-lookup",
+   "page": "ens-lookup",
+   "name": "ENS Lookup",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/ens-lookup"
+  },
+  {
+   "slug": "defi-yields",
+   "page": "defi-yields",
+   "name": "DeFi Yields",
+   "price": "$0.004",
+   "priceAtomic": 4000,
+   "path": "/api/x402/defi-yields"
+  },
+  {
+   "slug": "wallet-balance",
+   "page": "wallet-balance",
+   "name": "Wallet Balance",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/wallet-balance"
+  },
+  {
+   "slug": "base-tx",
+   "page": "base-tx",
+   "name": "Base Tx Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/base-tx"
+  },
+  {
+   "slug": "erc20-allowance",
+   "page": "erc20-allowance",
+   "name": "ERC20 Allowance",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/erc20-allowance"
+  },
+  {
+   "slug": "stablecoin-peg",
+   "page": "stablecoin-peg",
+   "name": "Stablecoin Peg",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/stablecoin-peg"
+  },
+  {
+   "slug": "payment-qr",
+   "page": "payment-qr",
+   "name": "Payment QR",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/payment-qr"
+  },
+  {
+   "slug": "sig-verify",
+   "page": "sig-verify",
+   "name": "Sig Verify",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/sig-verify"
+  },
+  {
+   "slug": "bridge-quote",
+   "page": "bridge-quote",
+   "name": "Bridge Quote",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/bridge-quote"
+  },
+  {
+   "slug": "wallet-multicall",
+   "page": "wallet-multicall",
+   "name": "Wallet Multicall",
+   "price": "$0.004",
+   "priceAtomic": 4000,
+   "path": "/api/x402/wallet-multicall"
+  },
+  {
+   "slug": "crypto-history",
+   "page": "crypto-history",
+   "name": "Crypto History",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/crypto-history"
+  },
+  {
+   "slug": "invoice-usdc",
+   "page": "invoice-usdc",
+   "name": "Invoice USDC",
+   "price": "$0.004",
+   "priceAtomic": 4000,
+   "path": "/api/x402/invoice-usdc"
+  },
+  {
+   "slug": "portfolio-value",
+   "page": "portfolio-value",
+   "name": "Portfolio Value",
+   "price": "$0.006",
+   "priceAtomic": 6000,
+   "path": "/api/x402/portfolio-value"
+  },
+  {
+   "slug": "payment-proof",
+   "page": "payment-proof",
+   "name": "Payment Proof",
+   "price": "$0.004",
+   "priceAtomic": 4000,
+   "path": "/api/x402/payment-proof"
+  },
+  {
+   "slug": "gas-cost-estimate",
+   "page": "gas-cost-estimate",
+   "name": "Gas Cost Estimate",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/gas-cost-estimate"
+  },
+  {
+   "slug": "x402-price-bench",
+   "page": "x402-price-bench",
+   "name": "x402 Price Bench",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-price-bench"
+  },
+  {
+   "slug": "x402-price-forge",
+   "page": "x402-price-forge",
+   "name": "x402 Price Forge",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-price-forge"
+  },
+  {
+   "slug": "x402-bill-audit",
+   "page": "x402-bill-audit",
+   "name": "x402 Bill Audit",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-bill-audit"
+  },
+  {
+   "slug": "x402-seller-score",
+   "page": "x402-seller-score",
+   "name": "x402 Seller Score",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-seller-score"
+  },
+  {
+   "slug": "x402-seller-health",
+   "page": "x402-seller-health",
+   "name": "x402 Seller Health",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/x402-seller-health"
+  },
+  {
+   "slug": "x402-tool-finder",
+   "page": "x402-tool-finder",
+   "name": "x402 Tool Finder",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-tool-finder"
+  },
+  {
+   "slug": "x402-niche-scanner",
+   "page": "x402-niche-scanner",
+   "name": "x402 Niche Scanner",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-niche-scanner"
+  },
+  {
+   "slug": "x402-buy-advisor",
+   "page": "x402-buy-advisor",
+   "name": "x402 Buy Advisor",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-buy-advisor"
+  },
+  {
+   "slug": "x402-seller-compare",
+   "page": "x402-seller-compare",
+   "name": "x402 Seller Compare",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-seller-compare"
+  },
+  {
+   "slug": "x402-catalog-stats",
+   "page": "x402-catalog-stats",
+   "name": "x402 Catalog Stats",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-catalog-stats"
+  },
+  {
+   "slug": "x402-spend-forecast",
+   "page": "x402-spend-forecast",
+   "name": "x402 Spend Forecast",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-spend-forecast"
+  },
+  {
+   "slug": "x402-latency-probe",
+   "page": "x402-latency-probe",
+   "name": "x402 Latency Probe",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-latency-probe"
+  },
+  {
+   "slug": "x402-bulk-quote",
+   "page": "x402-bulk-quote",
+   "name": "x402 Bulk Quote",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/x402-bulk-quote"
+  },
+  {
+   "slug": "x402-manifest-forge",
+   "page": "x402-manifest-forge",
+   "name": "x402 Manifest Forge",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-manifest-forge"
+  },
+  {
+   "slug": "x402-facilitator-check",
+   "page": "x402-facilitator-check",
+   "name": "x402 Facilitator Check",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-facilitator-check"
+  },
+  {
+   "slug": "x402-sla-probe",
+   "page": "x402-sla-probe",
+   "name": "x402 SLA Probe",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-sla-probe"
+  },
+  {
+   "slug": "x402-manifest-diff",
+   "page": "x402-manifest-diff",
+   "name": "x402 Manifest Diff",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-manifest-diff"
+  },
+  {
+   "slug": "x402-compat-check",
+   "page": "x402-compat-check",
+   "name": "x402 Compat Check",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-compat-check"
+  },
+  {
+   "slug": "x402-tx-audit",
+   "page": "x402-tx-audit",
+   "name": "x402 Tx Audit",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/x402-tx-audit"
+  },
+  {
+   "slug": "x402-price-check",
+   "page": "x402-price-check",
+   "name": "x402 Price Check",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-price-check"
+  },
+  {
+   "slug": "x402-spend-scan",
+   "page": "x402-spend-scan",
+   "name": "x402 Spend Scan",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-spend-scan"
+  },
+  {
+   "slug": "x402-revenue-scan",
+   "page": "x402-revenue-scan",
+   "name": "x402 Revenue Scan",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-revenue-scan"
+  },
+  {
+   "slug": "x402-price-rank",
+   "page": "x402-price-rank",
+   "name": "x402 Price Rank",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-price-rank"
+  },
+  {
+   "slug": "x402-market-pulse",
+   "page": "x402-market-pulse",
+   "name": "x402 Market Pulse",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-market-pulse"
+  },
+  {
+   "slug": "x402-settle-verify",
+   "page": "x402-settle-verify",
+   "name": "x402 Settle Verify",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-settle-verify"
+  },
+  {
+   "slug": "x402-seller-dashboard",
+   "page": "x402-seller-dashboard",
+   "name": "x402 Seller Dashboard",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/x402-seller-dashboard"
+  },
+  {
+   "slug": "x402-bulk-probe",
+   "page": "x402-bulk-probe",
+   "name": "x402 Bulk Probe",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/x402-bulk-probe"
+  },
+  {
+   "slug": "x402-token-snapshot",
+   "page": "x402-token-snapshot",
+   "name": "x402 Token Snapshot",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-token-snapshot"
+  },
+  {
+   "slug": "x402-token-compare",
+   "page": "x402-token-compare",
+   "name": "x402 Token Compare",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-token-compare"
+  },
+  {
+   "slug": "x402-token-range",
+   "page": "x402-token-range",
+   "name": "x402 Token Range",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-token-range"
+  },
+  {
+   "slug": "x402-token-volatility",
+   "page": "x402-token-volatility",
+   "name": "x402 Token Volatility",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-token-volatility"
+  },
+  {
+   "slug": "x402-niche-audit",
+   "page": "x402-niche-audit",
+   "name": "x402 Niche Audit",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/x402-niche-audit"
+  },
+  {
+   "slug": "x402-listing-quality",
+   "page": "x402-listing-quality",
+   "name": "x402 Listing Quality",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-listing-quality"
+  },
+  {
+   "slug": "x402-color-contrast",
+   "page": "x402-color-contrast",
+   "name": "x402 Color Contrast",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-color-contrast"
+  },
+  {
+   "slug": "x402-utm-builder",
+   "page": "x402-utm-builder",
+   "name": "x402 UTM Builder",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-utm-builder"
+  },
+  {
+   "slug": "x402-pay-decode",
+   "page": "x402-pay-decode",
+   "name": "x402 Pay Decode",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-pay-decode"
+  },
+  {
+   "slug": "x402-md-table",
+   "page": "x402-md-table",
+   "name": "x402 MD Table",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-md-table"
+  },
+  {
+   "slug": "x402-html-escape",
+   "page": "x402-html-escape",
+   "name": "x402 HTML Escape",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-html-escape"
+  },
+  {
+   "slug": "x402-duration-format",
+   "page": "x402-duration-format",
+   "name": "x402 Duration Format",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-duration-format"
+  },
+  {
+   "slug": "x402-mac-info",
+   "page": "x402-mac-info",
+   "name": "x402 MAC Info",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-mac-info"
+  },
+  {
+   "slug": "x402-jwt-decode",
+   "page": "x402-jwt-decode",
+   "name": "x402 JWT Decode",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-jwt-decode"
+  },
+  {
+   "slug": "x402-filename-clean",
+   "page": "x402-filename-clean",
+   "name": "x402 Filename Clean",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-filename-clean"
+  },
+  {
+   "slug": "x402-percent",
+   "page": "x402-percent",
+   "name": "x402 Percent",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-percent"
+  },
+  {
+   "slug": "x402-geo-distance",
+   "page": "x402-geo-distance",
+   "name": "x402 Geo Distance",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-geo-distance"
+  },
+  {
+   "slug": "x402-grammar-count",
+   "page": "x402-grammar-count",
+   "name": "x402 Grammar Count",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-grammar-count"
+  },
+  {
+   "slug": "x402-date-math",
+   "page": "x402-date-math",
+   "name": "x402 Date Math",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-date-math"
+  },
+  {
+   "slug": "x402-card-validate",
+   "page": "x402-card-validate",
+   "name": "x402 Card Validate",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-card-validate"
+  },
+  {
+   "slug": "x402-toml-json",
+   "page": "x402-toml-json",
+   "name": "x402 TOML JSON",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-toml-json"
+  },
+  {
+   "slug": "x402-list-format",
+   "page": "x402-list-format",
+   "name": "x402 List Format",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-list-format"
+  },
+  {
+   "slug": "x402-text-wrap",
+   "page": "x402-text-wrap",
+   "name": "x402 Text Wrap",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-text-wrap"
+  },
+  {
+   "slug": "x402-text-stats",
+   "page": "x402-text-stats",
+   "name": "x402 Text Stats",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-text-stats"
+  },
+  {
+   "slug": "x402-rot-shift",
+   "page": "x402-rot-shift",
+   "name": "x402 Rot Shift",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-rot-shift"
+  },
+  {
+   "slug": "x402-text-extract",
+   "page": "x402-text-extract",
+   "name": "x402 Text Extract",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-text-extract"
+  },
+  {
+   "slug": "x402-byte-size",
+   "page": "x402-byte-size",
+   "name": "x402 Byte Size",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-byte-size"
+  },
+  {
+   "slug": "x402-url-parse",
+   "page": "x402-url-parse",
+   "name": "x402 URL Parse",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-url-parse"
+  },
+  {
+   "slug": "x402-sentences",
+   "page": "x402-sentences",
+   "name": "x402 Sentences",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-sentences"
+  },
+  {
+   "slug": "x402-word-frequency",
+   "page": "x402-word-frequency",
+   "name": "x402 Word Frequency",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-word-frequency"
+  },
+  {
+   "slug": "x402-text-case",
+   "page": "x402-text-case",
+   "name": "x402 Text Case",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-text-case"
+  },
+  {
+   "slug": "x402-csv-transpose",
+   "page": "x402-csv-transpose",
+   "name": "x402 CSV Transpose",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-csv-transpose"
+  },
+  {
+   "slug": "x402-strip-html",
+   "page": "x402-strip-html",
+   "name": "x402 Strip HTML",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-strip-html"
+  },
+  {
+   "slug": "x402-time-ago",
+   "page": "x402-time-ago",
+   "name": "x402 Time Ago",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-time-ago"
+  },
+  {
+   "slug": "x402-num-abbreviate",
+   "page": "x402-num-abbreviate",
+   "name": "x402 Num Abbreviate",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-num-abbreviate"
+  },
+  {
+   "slug": "x402-sort-lines",
+   "page": "x402-sort-lines",
+   "name": "x402 Sort Lines",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-sort-lines"
+  },
+  {
+   "slug": "x402-line-numbers",
+   "page": "x402-line-numbers",
+   "name": "x402 Line Numbers",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-line-numbers"
+  },
+  {
+   "slug": "x402-url-encode",
+   "page": "x402-url-encode",
+   "name": "x402 URL Encode",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-url-encode"
+  },
+  {
+   "slug": "x402-ini-json",
+   "page": "x402-ini-json",
+   "name": "x402 INI JSON",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ini-json"
+  },
+  {
+   "slug": "x402-plist-json",
+   "page": "x402-plist-json",
+   "name": "x402 Plist JSON",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-plist-json"
+  },
+  {
+   "slug": "x402-env-parse",
+   "page": "x402-env-parse",
+   "name": "x402 Env Parse",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-env-parse"
+  },
+  {
+   "slug": "x402-timestamp-convert",
+   "page": "x402-timestamp-convert",
+   "name": "x402 Timestamp Convert",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-timestamp-convert"
+  },
+  {
+   "slug": "x402-soundex",
+   "page": "x402-soundex",
+   "name": "x402 Soundex",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-soundex"
+  },
+  {
+   "slug": "x402-reading-time",
+   "page": "x402-reading-time",
+   "name": "x402 Reading Time",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-reading-time"
+  },
+  {
+   "slug": "x402-extract-emails",
+   "page": "x402-extract-emails",
+   "name": "x402 Extract Emails",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-emails"
+  },
+  {
+   "slug": "x402-color-convert",
+   "page": "x402-color-convert",
+   "name": "x402 Color Convert",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-color-convert"
+  },
+  {
+   "slug": "x402-password-strength",
+   "page": "x402-password-strength",
+   "name": "x402 Password Strength",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-password-strength"
+  },
+  {
+   "slug": "x402-extract-phones",
+   "page": "x402-extract-phones",
+   "name": "x402 Extract Phones",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-phones"
+  },
+  {
+   "slug": "x402-extract-domains",
+   "page": "x402-extract-domains",
+   "name": "x402 Extract Domains",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-domains"
+  },
+  {
+   "slug": "x402-parse-name",
+   "page": "x402-parse-name",
+   "name": "x402 Parse Name",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-parse-name"
+  },
+  {
+   "slug": "x402-strip-accents",
+   "page": "x402-strip-accents",
+   "name": "x402 Strip Accents",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-strip-accents"
+  },
+  {
+   "slug": "x402-normalize-whitespace",
+   "page": "x402-normalize-whitespace",
+   "name": "x402 Normalize Whitespace",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-normalize-whitespace"
+  },
+  {
+   "slug": "x402-alphabet-index",
+   "page": "x402-alphabet-index",
+   "name": "x402 Alphabet Index",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-alphabet-index"
+  },
+  {
+   "slug": "x402-extract-ips",
+   "page": "x402-extract-ips",
+   "name": "x402 Extract IPs",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-ips"
+  },
+  {
+   "slug": "x402-country-codes",
+   "page": "x402-country-codes",
+   "name": "x402 Country Codes",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-country-codes"
+  },
+  {
+   "slug": "x402-extract-nums",
+   "page": "x402-extract-nums",
+   "name": "x402 Extract Numbers",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-nums"
+  },
+  {
+   "slug": "x402-strip-markdown",
+   "page": "x402-strip-markdown",
+   "name": "x402 Strip Markdown",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-strip-markdown"
+  },
+  {
+   "slug": "x402-url-resolve",
+   "page": "x402-url-resolve",
+   "name": "x402 URL Resolve",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-url-resolve"
+  },
+  {
+   "slug": "x402-extract-times",
+   "page": "x402-extract-times",
+   "name": "x402 Extract Times",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-times"
+  },
+  {
+   "slug": "x402-extract-money",
+   "page": "x402-extract-money",
+   "name": "x402 Extract Money",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-money"
+  },
+  {
+   "slug": "x402-iso-week",
+   "page": "x402-iso-week",
+   "name": "x402 ISO Week",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-iso-week"
+  },
+  {
+   "slug": "x402-extract-macs",
+   "page": "x402-extract-macs",
+   "name": "x402 Extract MACs",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-macs"
+  },
+  {
+   "slug": "x402-fiscal-quarter",
+   "page": "x402-fiscal-quarter",
+   "name": "x402 Fiscal Quarter",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-fiscal-quarter"
+  },
+  {
+   "slug": "x402-extract-cashtags",
+   "page": "x402-extract-cashtags",
+   "name": "x402 Extract Cashtags",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-cashtags"
+  },
+  {
+   "slug": "x402-extract-hex-colors",
+   "page": "x402-extract-hex-colors",
+   "name": "x402 Extract Hex Colors",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-hex-colors"
+  },
+  {
+   "slug": "x402-extract-rgb-colors",
+   "page": "x402-extract-rgb-colors",
+   "name": "x402 Extract RGB Colors",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-rgb-colors"
+  },
+  {
+   "slug": "x402-extract-timezones",
+   "page": "x402-extract-timezones",
+   "name": "x402 Extract Timezones",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-timezones"
+  },
+  {
+   "slug": "x402-extract-ports",
+   "page": "x402-extract-ports",
+   "name": "x402 Extract Ports",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-ports"
+  },
+  {
+   "slug": "x402-extract-measurements",
+   "page": "x402-extract-measurements",
+   "name": "x402 Extract Measurements",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-measurements"
+  },
+  {
+   "slug": "x402-extract-md-links",
+   "page": "x402-extract-md-links",
+   "name": "x402 Extract MD Links",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-md-links"
+  },
+  {
+   "slug": "x402-extract-handles",
+   "page": "x402-extract-handles",
+   "name": "x402 Extract Handles",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-handles"
+  },
+  {
+   "slug": "x402-extract-emojis",
+   "page": "x402-extract-emojis",
+   "name": "x402 Extract Emojis",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-emojis"
+  },
+  {
+   "slug": "x402-extract-code-blocks",
+   "page": "x402-extract-code-blocks",
+   "name": "x402 Extract Code Blocks",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-code-blocks"
+  },
+  {
+   "slug": "x402-extract-uuids",
+   "page": "x402-extract-uuids",
+   "name": "x402 Extract UUIDs",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-uuids"
+  },
+  {
+   "slug": "x402-extract-roman-numerals",
+   "page": "x402-extract-roman-numerals",
+   "name": "x402 Extract Roman Numerals",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-roman-numerals"
+  },
+  {
+   "slug": "x402-number-words",
+   "page": "x402-number-words",
+   "name": "x402 Number Words",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-number-words"
+  },
+  {
+   "slug": "x402-extract-quotes",
+   "page": "x402-extract-quotes",
+   "name": "x402 Extract Quotes",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-quotes"
+  },
+  {
+   "slug": "x402-extract-file-paths",
+   "page": "x402-extract-file-paths",
+   "name": "x402 Extract File Paths",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-file-paths"
+  },
+  {
+   "slug": "x402-extract-temperatures",
+   "page": "x402-extract-temperatures",
+   "name": "x402 Extract Temperatures",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-temperatures"
+  },
+  {
+   "slug": "x402-extract-versions",
+   "page": "x402-extract-versions",
+   "name": "x402 Extract Versions",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-versions"
+  },
+  {
+   "slug": "x402-extract-palindromes",
+   "page": "x402-extract-palindromes",
+   "name": "x402 Extract Palindromes",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-palindromes"
+  },
+  {
+   "slug": "x402-extract-hashtags",
+   "page": "x402-extract-hashtags",
+   "name": "x402 Extract Hashtags",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-hashtags"
+  },
+  {
+   "slug": "x402-extract-acronyms",
+   "page": "x402-extract-acronyms",
+   "name": "x402 Extract Acronyms",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-acronyms"
+  },
+  {
+   "slug": "x402-extract-coordinates",
+   "page": "x402-extract-coordinates",
+   "name": "x402 Extract Coordinates",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-coordinates"
+  },
+  {
+   "slug": "x402-extract-distances",
+   "page": "x402-extract-distances",
+   "name": "x402 Extract Distances",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-distances"
+  },
+  {
+   "slug": "x402-extract-volumes",
+   "page": "x402-extract-volumes",
+   "name": "x402 Extract Volumes",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-volumes"
+  },
+  {
+   "slug": "x402-extract-speeds",
+   "page": "x402-extract-speeds",
+   "name": "x402 Extract Speeds",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-speeds"
+  },
+  {
+   "slug": "x402-extract-fractions",
+   "page": "x402-extract-fractions",
+   "name": "x402 Extract Fractions",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-fractions"
+  },
+  {
+   "slug": "x402-extract-elevations",
+   "page": "x402-extract-elevations",
+   "name": "x402 Extract Elevations",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-elevations"
+  },
+  {
+   "slug": "x402-extract-bearings",
+   "page": "x402-extract-bearings",
+   "name": "x402 Extract Bearings",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-bearings"
+  },
+  {
+   "slug": "x402-extract-dimensions",
+   "page": "x402-extract-dimensions",
+   "name": "x402 Extract Dimensions",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-dimensions"
+  },
+  {
+   "slug": "x402-extract-ages",
+   "page": "x402-extract-ages",
+   "name": "x402 Extract Ages",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-ages"
+  },
+  {
+   "slug": "x402-extract-angles",
+   "page": "x402-extract-angles",
+   "name": "x402 Extract Angles",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-angles"
+  },
+  {
+   "slug": "x402-extract-geohashes",
+   "page": "x402-extract-geohashes",
+   "name": "x402 Extract Geohashes",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-geohashes"
+  },
+  {
+   "slug": "x402-extract-isbns",
+   "page": "x402-extract-isbns",
+   "name": "x402 Extract ISBNs",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-isbns"
+  },
+  {
+   "slug": "x402-extract-ratios",
+   "page": "x402-extract-ratios",
+   "name": "x402 Extract Ratios",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-ratios"
+  },
+  {
+   "slug": "x402-cron-next-run",
+   "page": "x402-cron-next-run",
+   "name": "x402 Cron Next Run",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cron-next-run"
+  },
+  {
+   "slug": "x402-url-normalize",
+   "page": "x402-url-normalize",
+   "name": "x402 URL Normalize",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-url-normalize"
+  },
+  {
+   "slug": "x402-rot-cipher",
+   "page": "x402-rot-cipher",
+   "name": "x402 Rot Cipher",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-rot-cipher"
+  },
+  {
+   "slug": "x402-startup-signal-lookup",
+   "page": "x402-startup-signal-lookup",
+   "name": "Startup Signal Lookup",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-startup-signal-lookup"
+  },
+  {
+   "slug": "x402-churn-sanity-check",
+   "page": "x402-churn-sanity-check",
+   "name": "Churn Sanity Check",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-churn-sanity-check"
+  },
+  {
+   "slug": "x402-roman-convert",
+   "page": "x402-roman-convert",
+   "name": "x402 Roman Convert",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-roman-convert"
+  },
+  {
+   "slug": "x402-extract-dates",
+   "page": "x402-extract-dates",
+   "name": "x402 Extract Dates",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-dates"
+  },
+  {
+   "slug": "x402-swift-bic",
+   "page": "x402-swift-bic",
+   "name": "x402 Swift BIC",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-swift-bic"
+  },
+  {
+   "slug": "x402-nato-alphabet",
+   "page": "x402-nato-alphabet",
+   "name": "x402 NATO Alphabet",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-nato-alphabet"
+  },
+  {
+   "slug": "x402-t9",
+   "page": "x402-t9",
+   "name": "x402 T9",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-t9"
+  },
+  {
+   "slug": "x402-slugify",
+   "page": "x402-slugify",
+   "name": "x402 Slugify",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-slugify"
+  },
+  {
+   "slug": "x402-regex",
+   "page": "x402-regex",
+   "name": "x402 Regex Tester",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-regex"
+  },
+  {
+   "slug": "x402-base64",
+   "page": "x402-base64",
+   "name": "x402 Base64 Converter",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-base64"
+  },
+  {
+   "slug": "x402-email-validate",
+   "page": "x402-email-validate",
+   "name": "x402 Email Validator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-email-validate"
+  },
+  {
+   "slug": "x402-srt-shift",
+   "page": "x402-srt-shift",
+   "name": "x402 SRT Shift",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-srt-shift"
+  },
+  {
+   "slug": "x402-support-reply",
+   "page": "x402-support-reply",
+   "name": "x402 Support Reply",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-support-reply"
+  },
+  {
+   "slug": "x402-phone-validate",
+   "page": "x402-phone-validate",
+   "name": "x402 Phone Validate",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-phone-validate"
+  },
+  {
+   "slug": "x402-lottery",
+   "page": "x402-lottery",
+   "name": "x402 Lottery",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-lottery"
+  },
+  {
+   "slug": "x402-barcode",
+   "page": "x402-barcode",
+   "name": "x402 Barcode",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-barcode"
+  },
+  {
+   "slug": "x402-hash",
+   "page": "x402-hash",
+   "name": "x402 Hash",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-hash"
+  },
+  {
+   "slug": "x402-uuid-gen",
+   "page": "x402-uuid-gen",
+   "name": "x402 UUID Gen",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-uuid-gen"
+  },
+  {
+   "slug": "x402-webhook-verify",
+   "page": "x402-webhook-verify",
+   "name": "x402 Webhook Verify",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-webhook-verify"
+  },
+  {
+   "slug": "x402-secret-token",
+   "page": "x402-secret-token",
+   "name": "x402 Secret Token",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-secret-token"
+  },
+  {
+   "slug": "list402",
+   "page": "list402",
+   "name": "list402",
+   "price": "$0.50",
+   "priceAtomic": 500000,
+   "path": "/api/x402/list402"
+  },
+  {
+   "slug": "x402-dns-lookup",
+   "page": "x402-dns-lookup",
+   "name": "x402 DNS Lookup",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-dns-lookup"
+  },
+  {
+   "slug": "x402-mercator",
+   "page": "x402-mercator",
+   "name": "x402 Mercator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-mercator"
+  },
+  {
+   "slug": "x402-check-endpoint",
+   "page": "x402-check-endpoint",
+   "name": "x402 Endpoint Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-check-endpoint"
+  },
+  {
+   "slug": "x402-whois",
+   "page": "x402-whois",
+   "name": "Whois",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-whois"
+  },
+  {
+   "slug": "x402-translate",
+   "page": "x402-translate",
+   "name": "Translate",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-translate"
+  },
+  {
+   "slug": "x402-ip-geo",
+   "page": "x402-ip-geo",
+   "name": "IP Geo",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ip-geo"
+  },
+  {
+   "slug": "x402-define",
+   "page": "x402-define",
+   "name": "Define",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-define"
+  },
+  {
+   "slug": "x402-geocode",
+   "page": "x402-geocode",
+   "name": "Geocode",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-geocode"
+  },
+  {
+   "slug": "x402-jokes",
+   "page": "x402-jokes",
+   "name": "Jokes",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-jokes"
+  },
+  {
+   "slug": "x402-quotes",
+   "page": "x402-quotes",
+   "name": "Quotes",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-quotes"
+  },
+  {
+   "slug": "x402-covid-stats",
+   "page": "x402-covid-stats",
+   "name": "Covid Stats",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-covid-stats"
+  },
+  {
+   "slug": "x402-fx",
+   "page": "x402-fx",
+   "name": "FX",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-fx"
+  },
+  {
+   "slug": "x402-holidays",
+   "page": "x402-holidays",
+   "name": "Holidays",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-holidays"
+  },
+  {
+   "slug": "x402-header-check",
+   "page": "x402-header-check",
+   "name": "Header Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-header-check"
+  },
+  {
+   "slug": "x402-units",
+   "page": "x402-units",
+   "name": "Units",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-units"
+  },
+  {
+   "slug": "x402-og-meta",
+   "page": "x402-og-meta",
+   "name": "OG Meta",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-og-meta"
+  },
+  {
+   "slug": "x402-pdf-text",
+   "page": "x402-pdf-text",
+   "name": "PDF Text",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-pdf-text"
+  },
+  {
+   "slug": "x402-language",
+   "page": "x402-language",
+   "name": "Language",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-language"
+  },
+  {
+   "slug": "x402-cron",
+   "page": "x402-cron",
+   "name": "Cron",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cron"
+  },
+  {
+   "slug": "x402-ua-parse",
+   "page": "x402-ua-parse",
+   "name": "UA Parse",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ua-parse"
+  },
+  {
+   "slug": "x402-diff",
+   "page": "x402-diff",
+   "name": "Diff",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-diff"
+  },
+  {
+   "slug": "x402-json2csv",
+   "page": "x402-json2csv",
+   "name": "JSON2CSV",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-json2csv"
+  },
+  {
+   "slug": "x402-readability",
+   "page": "x402-readability",
+   "name": "Readability",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-readability"
+  },
+  {
+   "slug": "x402-html-text",
+   "page": "x402-html-text",
+   "name": "HTML2Text",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-html-text"
+  },
+  {
+   "slug": "x402-case",
+   "page": "x402-case",
+   "name": "Case",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-case"
+  },
+  {
+   "slug": "x402-phone",
+   "page": "x402-phone",
+   "name": "Phone",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-phone"
+  },
+  {
+   "slug": "x402-csv2json",
+   "page": "x402-csv2json",
+   "name": "CSV2JSON",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-csv2json"
+  },
+  {
+   "slug": "x402-iban",
+   "page": "x402-iban",
+   "name": "IBAN",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-iban"
+  },
+  {
+   "slug": "x402-duration",
+   "page": "x402-duration",
+   "name": "Duration",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-duration"
+  },
+  {
+   "slug": "x402-loan-payment",
+   "page": "x402-loan-payment",
+   "name": "Loan Payment",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-loan-payment"
+  },
+  {
+   "slug": "x402-invoice-check",
+   "page": "x402-invoice-check",
+   "name": "Invoice Check",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-invoice-check"
+  },
+  {
+   "slug": "x402-receipt-check",
+   "page": "x402-receipt-check",
+   "name": "Receipt Check",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-receipt-check"
+  },
+  {
+   "slug": "x402-tax-rate-check",
+   "page": "x402-tax-rate-check",
+   "name": "Tax Rate Check",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-tax-rate-check"
+  },
+  {
+   "slug": "x402-prompt-budget",
+   "page": "x402-prompt-budget",
+   "name": "Prompt Budget",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-prompt-budget"
+  },
+  {
+   "slug": "x402-rate-plan",
+   "page": "x402-rate-plan",
+   "name": "Rate Plan",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-rate-plan"
+  },
+  {
+   "slug": "x402-circuit-breaker",
+   "page": "x402-circuit-breaker",
+   "name": "Circuit Breaker",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-circuit-breaker"
+  },
+  {
+   "slug": "x402-queue-depth",
+   "page": "x402-queue-depth",
+   "name": "Queue Depth",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-queue-depth"
+  },
+  {
+   "slug": "x402-deadline-check",
+   "page": "x402-deadline-check",
+   "name": "Deadline Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-deadline-check"
+  },
+  {
+   "slug": "x402-batch-planner",
+   "page": "x402-batch-planner",
+   "name": "Batch Planner",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-batch-planner"
+  },
+  {
+   "slug": "x402-cooldown-jitter",
+   "page": "x402-cooldown-jitter",
+   "name": "Cooldown Jitter",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cooldown-jitter"
+  },
+  {
+   "slug": "x402-poll-interval",
+   "page": "x402-poll-interval",
+   "name": "Poll Interval",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-poll-interval"
+  },
+  {
+   "slug": "x402-timeout-advisor",
+   "page": "x402-timeout-advisor",
+   "name": "Timeout Advisor",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-timeout-advisor"
+  },
+  {
+   "slug": "x402-retry-budget",
+   "page": "x402-retry-budget",
+   "name": "Retry Budget",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-retry-budget"
+  },
+  {
+   "slug": "x402-idempotency-key",
+   "page": "x402-idempotency-key",
+   "name": "Idempotency Key",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-idempotency-key"
+  },
+  {
+   "slug": "x402-token-estimator",
+   "page": "x402-token-estimator",
+   "name": "Token Estimator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-token-estimator"
+  },
+  {
+   "slug": "x402-context-window-check",
+   "page": "x402-context-window-check",
+   "name": "Context Window Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-context-window-check"
+  },
+  {
+   "slug": "x402-batch-cost-compare",
+   "page": "x402-batch-cost-compare",
+   "name": "Batch Cost Compare",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-batch-cost-compare"
+  },
+  {
+   "slug": "x402-webhook-health-check",
+   "page": "x402-webhook-health-check",
+   "name": "Webhook Health Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-webhook-health-check"
+  },
+  {
+   "slug": "x402-rate-limit-budget",
+   "page": "x402-rate-limit-budget",
+   "name": "Rate Limit Budget",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-rate-limit-budget"
+  },
+  {
+   "slug": "x402-api-latency-credit",
+   "page": "x402-api-latency-credit",
+   "name": "API Latency Credit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-api-latency-credit"
+  },
+  {
+   "slug": "x402-human-vs-agent-cost",
+   "page": "x402-human-vs-agent-cost",
+   "name": "Human vs Agent Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-human-vs-agent-cost"
+  },
+  {
+   "slug": "x402-free-credit-breakeven",
+   "page": "x402-free-credit-breakeven",
+   "name": "Free Credit Breakeven",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-free-credit-breakeven"
+  },
+  {
+   "slug": "x402-irresistible-offer",
+   "page": "x402-irresistible-offer",
+   "name": "Irresistible Offer",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-irresistible-offer"
+  },
+  {
+   "slug": "x402-value-ladder",
+   "page": "x402-value-ladder",
+   "name": "Value Ladder",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-value-ladder"
+  },
+  {
+   "slug": "x402-cac-payback",
+   "page": "x402-cac-payback",
+   "name": "CAC Payback",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cac-payback"
+  },
+  {
+   "slug": "x402-annual-plan-pricer",
+   "page": "x402-annual-plan-pricer",
+   "name": "Annual Plan Pricer",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-annual-plan-pricer"
+  },
+  {
+   "slug": "x402-guarantee-economics",
+   "page": "x402-guarantee-economics",
+   "name": "Guarantee Economics",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-guarantee-economics"
+  },
+  {
+   "slug": "x402-price-anchor",
+   "page": "x402-price-anchor",
+   "name": "Price Anchor",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-price-anchor"
+  },
+  {
+   "slug": "x402-referral-loop",
+   "page": "x402-referral-loop",
+   "name": "Referral Loop",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-referral-loop"
+  },
+  {
+   "slug": "x402-trial-conversion",
+   "page": "x402-trial-conversion",
+   "name": "Trial Conversion",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-trial-conversion"
+  },
+  {
+   "slug": "x402-ad-breakeven",
+   "page": "x402-ad-breakeven",
+   "name": "Ad Breakeven",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ad-breakeven"
+  },
+  {
+   "slug": "x402-ltv-cac",
+   "page": "x402-ltv-cac",
+   "name": "LTV CAC",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ltv-cac"
+  },
+  {
+   "slug": "x402-nrr",
+   "page": "x402-nrr",
+   "name": "NRR",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-nrr"
+  },
+  {
+   "slug": "x402-exit-valuation",
+   "page": "x402-exit-valuation",
+   "name": "Exit Valuation",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-exit-valuation"
+  },
+  {
+   "slug": "x402-runway",
+   "page": "x402-runway",
+   "name": "Runway",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-runway"
+  },
+  {
+   "slug": "x402-break-even-units",
+   "page": "x402-break-even-units",
+   "name": "Break-Even Units",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-break-even-units"
+  },
+  {
+   "slug": "x402-burn-multiple",
+   "page": "x402-burn-multiple",
+   "name": "Burn Multiple",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-burn-multiple"
+  },
+  {
+   "slug": "x402-price-elasticity",
+   "page": "x402-price-elasticity",
+   "name": "Price Elasticity",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-price-elasticity"
+  },
+  {
+   "slug": "x402-nps",
+   "page": "x402-nps",
+   "name": "NPS",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-nps"
+  },
+  {
+   "slug": "x402-revenue-churn",
+   "page": "x402-revenue-churn",
+   "name": "Revenue Churn",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-revenue-churn"
+  },
+  {
+   "slug": "x402-agent-task-cost",
+   "page": "x402-agent-task-cost",
+   "name": "Agent Task Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-task-cost"
+  },
+  {
+   "slug": "x402-api-margin",
+   "page": "x402-api-margin",
+   "name": "API Margin",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-api-margin"
+  },
+  {
+   "slug": "x402-fee-erosion",
+   "page": "x402-fee-erosion",
+   "name": "Fee Erosion",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-fee-erosion"
+  },
+  {
+   "slug": "x402-model-mix",
+   "page": "x402-model-mix",
+   "name": "Model Mix",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-model-mix"
+  },
+  {
+   "slug": "x402-prompt-cache-economics",
+   "page": "x402-prompt-cache-economics",
+   "name": "Prompt Cache Economics",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-prompt-cache-economics"
+  },
+  {
+   "slug": "x402-tool-response-cost",
+   "page": "x402-tool-response-cost",
+   "name": "Tool Response Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-tool-response-cost"
+  },
+  {
+   "slug": "x402-tool-registry-audit",
+   "page": "x402-tool-registry-audit",
+   "name": "Tool Registry Audit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-tool-registry-audit"
+  },
+  {
+   "slug": "x402-agent-retry-cost",
+   "page": "x402-agent-retry-cost",
+   "name": "Agent Retry Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-retry-cost"
+  },
+  {
+   "slug": "x402-fanout-cost",
+   "page": "x402-fanout-cost",
+   "name": "Agent Fanout Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-fanout-cost"
+  },
+  {
+   "slug": "x402-session-growth-cost",
+   "page": "x402-session-growth-cost",
+   "name": "Session Growth Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-session-growth-cost"
+  },
+  {
+   "slug": "x402-duplicate-work-tax",
+   "page": "x402-duplicate-work-tax",
+   "name": "Duplicate Work Tax",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-duplicate-work-tax"
+  },
+  {
+   "slug": "x402-plan-churn-cost",
+   "page": "x402-plan-churn-cost",
+   "name": "Plan Churn Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-plan-churn-cost"
+  },
+  {
+   "slug": "x402-loop-overrun-cost",
+   "page": "x402-loop-overrun-cost",
+   "name": "Loop Overrun Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-loop-overrun-cost"
+  },
+  {
+   "slug": "x402-idle-run-cost",
+   "page": "x402-idle-run-cost",
+   "name": "Idle Run Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-idle-run-cost"
+  },
+  {
+   "slug": "x402-handoff-cost",
+   "page": "x402-handoff-cost",
+   "name": "Handoff Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-handoff-cost"
+  },
+  {
+   "slug": "x402-crash-redo-cost",
+   "page": "x402-crash-redo-cost",
+   "name": "Crash Redo Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-crash-redo-cost"
+  },
+  {
+   "slug": "x402-memory-bloat-cost",
+   "page": "x402-memory-bloat-cost",
+   "name": "Memory Bloat Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-memory-bloat-cost"
+  },
+  {
+   "slug": "x402-tool-schema-cost",
+   "page": "x402-tool-schema-cost",
+   "name": "Tool Schema Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-tool-schema-cost"
+  },
+  {
+   "slug": "x402-eval-suite-cost",
+   "page": "x402-eval-suite-cost",
+   "name": "Eval Suite Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-eval-suite-cost"
+  },
+  {
+   "slug": "x402-verbosity-cost",
+   "page": "x402-verbosity-cost",
+   "name": "Verbosity Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-verbosity-cost"
+  },
+  {
+   "slug": "x402-agent-overlap-cost",
+   "page": "x402-agent-overlap-cost",
+   "name": "Agent Overlap Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-overlap-cost"
+  },
+  {
+   "slug": "x402-history-reread-cost",
+   "page": "x402-history-reread-cost",
+   "name": "History Reread Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-history-reread-cost"
+  },
+  {
+   "slug": "x402-model-escalation-cost",
+   "page": "x402-model-escalation-cost",
+   "name": "Model Escalation Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-model-escalation-cost"
+  },
+  {
+   "slug": "x402-thinking-token-tax",
+   "page": "x402-thinking-token-tax",
+   "name": "Thinking Token Tax",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-thinking-token-tax"
+  },
+  {
+   "slug": "x402-secure-random",
+   "page": "x402-secure-random",
+   "name": "x402 Secure Random",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-secure-random"
+  },
+  {
+   "slug": "x402-cold-start-cost",
+   "page": "x402-cold-start-cost",
+   "name": "Cold Start Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cold-start-cost"
+  },
+  {
+   "slug": "x402-vision-token-cost",
+   "page": "x402-vision-token-cost",
+   "name": "Vision Token Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-vision-token-cost"
+  },
+  {
+   "slug": "x402-structured-output-tax",
+   "page": "x402-structured-output-tax",
+   "name": "Structured Output Tax",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-structured-output-tax"
+  },
+  {
+   "slug": "x402-model-fallback-cost",
+   "page": "x402-model-fallback-cost",
+   "name": "Model Fallback Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-model-fallback-cost"
+  },
+  {
+   "slug": "x402-token-latency-budget",
+   "page": "x402-token-latency-budget",
+   "name": "Token Latency Budget",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-token-latency-budget"
+  },
+  {
+   "slug": "x402-model-swap-tradeoff",
+   "page": "x402-model-swap-tradeoff",
+   "name": "Model Swap Tradeoff",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-model-swap-tradeoff"
+  },
+  {
+   "slug": "x402-agent-position-check",
+   "page": "x402-agent-position-check",
+   "name": "Agent Position Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-position-check"
+  },
+  {
+   "slug": "x402-agent-budget-pacing",
+   "page": "x402-agent-budget-pacing",
+   "name": "Agent Budget Pacing",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-budget-pacing"
+  },
+  {
+   "slug": "x402-agent-fleet-budget",
+   "page": "x402-agent-fleet-budget",
+   "name": "Agent Fleet Budget",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-fleet-budget"
+  },
+  {
+   "slug": "x402-auth-split-fit",
+   "page": "x402-auth-split-fit",
+   "name": "Auth Split Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-auth-split-fit"
+  },
+  {
+   "slug": "x402-payto-stability",
+   "page": "x402-payto-stability",
+   "name": "PayTo Stability",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-payto-stability"
+  },
+  {
+   "slug": "x402-directory-coverage",
+   "page": "x402-directory-coverage",
+   "name": "Directory Coverage",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-directory-coverage"
+  },
+  {
+   "slug": "x402-delist-risk",
+   "page": "x402-delist-risk",
+   "name": "Delist Risk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-delist-risk"
+  },
+  {
+   "slug": "x402-price-drift",
+   "page": "x402-price-drift",
+   "name": "Price Drift",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-price-drift"
+  },
+  {
+   "slug": "x402-seller-safety",
+   "page": "x402-seller-safety",
+   "name": "Seller Safety",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-seller-safety"
+  },
+  {
+   "slug": "x402-search-rank",
+   "page": "x402-search-rank",
+   "name": "Search Rank",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-search-rank"
+  },
+  {
+   "slug": "x402-ontario-visibility",
+   "page": "x402-ontario-visibility",
+   "name": "Ontario Visibility",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ontario-visibility"
+  },
+  {
+   "slug": "x402-ontario-readiness",
+   "page": "x402-ontario-readiness",
+   "name": "Ontario Readiness",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ontario-readiness"
+  },
+  {
+   "slug": "x402-bazaar-metadata",
+   "page": "x402-bazaar-metadata",
+   "name": "Bazaar Metadata",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-bazaar-metadata"
+  },
+  {
+   "slug": "x402-price-benchmark",
+   "page": "x402-price-benchmark",
+   "name": "x402 Price Benchmark",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-price-benchmark"
+  },
+  {
+   "slug": "x402-payment-policy",
+   "page": "x402-payment-policy",
+   "name": "Payment Policy",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-payment-policy"
+  },
+  {
+   "slug": "x402-agent-delegation-scope",
+   "page": "x402-agent-delegation-scope",
+   "name": "Delegation Scope",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-delegation-scope"
+  },
+  {
+   "slug": "x402-refund-sla",
+   "page": "x402-refund-sla",
+   "name": "Refund SLA",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-refund-sla"
+  },
+  {
+   "slug": "x402-friction-log",
+   "page": "x402-friction-log",
+   "name": "Friction Log",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-friction-log"
+  },
+  {
+   "slug": "x402-vendor-allowlist",
+   "page": "x402-vendor-allowlist",
+   "name": "Vendor Allowlist",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-vendor-allowlist"
+  },
+  {
+   "slug": "x402-delegation-arc",
+   "page": "x402-delegation-arc",
+   "name": "Delegation Arc",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-delegation-arc"
+  },
+  {
+   "slug": "x402-asc-conformance",
+   "page": "x402-asc-conformance",
+   "name": "ASC Conformance",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-asc-conformance"
+  },
+  {
+   "slug": "x402-asc-policy-bundle",
+   "page": "x402-asc-policy-bundle",
+   "name": "ASC Policy Bundle",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-asc-policy-bundle"
+  },
+  {
+   "slug": "x402-ucp-readiness",
+   "page": "x402-ucp-readiness",
+   "name": "UCP Readiness",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ucp-readiness"
+  },
+  {
+   "slug": "x402-cf-gateway-audit",
+   "page": "x402-cf-gateway-audit",
+   "name": "CF Gateway Audit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cf-gateway-audit"
+  },
+  {
+   "slug": "x402-ap2-mandate-audit",
+   "page": "x402-ap2-mandate-audit",
+   "name": "AP2 Mandate Audit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ap2-mandate-audit"
+  },
+  {
+   "slug": "x402-acp-checkout-audit",
+   "page": "x402-acp-checkout-audit",
+   "name": "ACP Checkout Audit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-acp-checkout-audit"
+  },
+  {
+   "slug": "x402-a2a-agent-card-audit",
+   "page": "x402-a2a-agent-card-audit",
+   "name": "A2A Agent Card Audit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-a2a-agent-card-audit"
+  },
+  {
+   "slug": "x402-position-sizing",
+   "page": "x402-position-sizing",
+   "name": "Position Sizing",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-position-sizing"
+  },
+  {
+   "slug": "x402-invoice-dispute",
+   "page": "x402-invoice-dispute",
+   "name": "Invoice Dispute Desk",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-invoice-dispute"
+  },
+  {
+   "slug": "x402-seller-standing",
+   "page": "x402-seller-standing",
+   "name": "Seller Standing",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-seller-standing"
+  },
+  {
+   "slug": "x402-xrpl-address-verify",
+   "page": "x402-xrpl-address-verify",
+   "name": "XRPL Address Verify Desk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-xrpl-address-verify"
+  },
+  {
+   "slug": "x402-xrpl-rail-choice",
+   "page": "x402-xrpl-rail-choice",
+   "name": "XRPL Rail Choice Desk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-xrpl-rail-choice"
+  },
+  {
+   "slug": "x402-xrpl-dispute-pack",
+   "page": "x402-xrpl-dispute-pack",
+   "name": "XRPL Dispute Pack",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-xrpl-dispute-pack"
+  },
+  {
+   "slug": "x402-xrpl-micropay-fit",
+   "page": "x402-xrpl-micropay-fit",
+   "name": "XRPL Micropay Fit Desk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-xrpl-micropay-fit"
+  },
+  {
+   "slug": "x402-xrpl-trustline-cost",
+   "page": "x402-xrpl-trustline-cost",
+   "name": "XRPL Trustline Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-xrpl-trustline-cost"
+  },
+  {
+   "slug": "x402-upto-plan",
+   "page": "x402-upto-plan",
+   "name": "Upto Authorization Planner",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-upto-plan"
+  },
+  {
+   "slug": "x402-buyer-concentration",
+   "page": "x402-buyer-concentration",
+   "name": "Buyer Concentration Risk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-buyer-concentration"
+  },
+  {
+   "slug": "x402-category-fit",
+   "page": "x402-category-fit",
+   "name": "x402 Category Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-category-fit"
+  },
+  {
+   "slug": "x402-seller-qualification",
+   "page": "x402-seller-qualification",
+   "name": "Adjusted Seller Qualification",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-seller-qualification"
+  },
+  {
+   "slug": "x402-volume-hygiene",
+   "page": "x402-volume-hygiene",
+   "name": "Volume Hygiene Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-volume-hygiene"
+  },
+  {
+   "slug": "x402-support-deflection-roi",
+   "page": "x402-support-deflection-roi",
+   "name": "Support Deflection ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-support-deflection-roi"
+  },
+  {
+   "slug": "x402-cart-abandonment-recovery",
+   "page": "x402-cart-abandonment-recovery",
+   "name": "Cart Abandonment Recovery Math",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cart-abandonment-recovery"
+  },
+  {
+   "slug": "x402-docs-decay-cost",
+   "page": "x402-docs-decay-cost",
+   "name": "Docs Decay Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-docs-decay-cost"
+  },
+  {
+   "slug": "x402-incident-oncall-cost",
+   "page": "x402-incident-oncall-cost",
+   "name": "Incident On-Call Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-incident-oncall-cost"
+  },
+  {
+   "slug": "x402-abtest-runtime-cost",
+   "page": "x402-abtest-runtime-cost",
+   "name": "A/B Test Runtime Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-abtest-runtime-cost"
+  },
+  {
+   "slug": "x402-reconciliation-cost",
+   "page": "x402-reconciliation-cost",
+   "name": "Reconciliation Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-reconciliation-cost"
+  },
+  {
+   "slug": "x402-contractor-vs-hire",
+   "page": "x402-contractor-vs-hire",
+   "name": "Contractor vs Hire Math",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-contractor-vs-hire"
+  },
+  {
+   "slug": "x402-email-blast-roi",
+   "page": "x402-email-blast-roi",
+   "name": "Email Blast ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-email-blast-roi"
+  },
+  {
+   "slug": "x402-spend-guard-roi",
+   "page": "x402-spend-guard-roi",
+   "name": "Spend Guard ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-spend-guard-roi"
+  },
+  {
+   "slug": "x402-auth-cost-per-user",
+   "page": "x402-auth-cost-per-user",
+   "name": "Auth Cost Per User",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-auth-cost-per-user"
+  },
+  {
+   "slug": "x402-payroll-run-cost",
+   "page": "x402-payroll-run-cost",
+   "name": "Payroll Run Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-payroll-run-cost"
+  },
+  {
+   "slug": "x402-copilot-dev-roi",
+   "page": "x402-copilot-dev-roi",
+   "name": "Copilot Dev ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-copilot-dev-roi"
+  },
+  {
+   "slug": "x402-canva-design-cost",
+   "page": "x402-canva-design-cost",
+   "name": "Canva Design Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-canva-design-cost"
+  },
+  {
+   "slug": "x402-notify-channel-cost",
+   "page": "x402-notify-channel-cost",
+   "name": "Notify Channel Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-notify-channel-cost"
+  },
+  {
+   "slug": "x402-build-minute-cost",
+   "page": "x402-build-minute-cost",
+   "name": "Build Minute Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-build-minute-cost"
+  },
+  {
+   "slug": "x402-dunning-recovery-roi",
+   "page": "x402-dunning-recovery-roi",
+   "name": "Dunning Recovery ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-dunning-recovery-roi"
+  },
+  {
+   "slug": "x402-referral-program-roi",
+   "page": "x402-referral-program-roi",
+   "name": "Referral Program ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-referral-program-roi"
+  },
+  {
+   "slug": "x402-loyalty-points-liability",
+   "page": "x402-loyalty-points-liability",
+   "name": "Loyalty Points Liability",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-loyalty-points-liability"
+  },
+  {
+   "slug": "x402-shipping-sla-cost",
+   "page": "x402-shipping-sla-cost",
+   "name": "Shipping SLA Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-shipping-sla-cost"
+  },
+  {
+   "slug": "x402-webinar-roi",
+   "page": "x402-webinar-roi",
+   "name": "Webinar ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-webinar-roi"
+  },
+  {
+   "slug": "x402-chargeback-fight-roi",
+   "page": "x402-chargeback-fight-roi",
+   "name": "Chargeback Fight ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-chargeback-fight-roi"
+  },
+  {
+   "slug": "x402-dso-reduction-roi",
+   "page": "x402-dso-reduction-roi",
+   "name": "DSO Reduction ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-dso-reduction-roi"
+  },
+  {
+   "slug": "x402-uptime-sla-credit",
+   "page": "x402-uptime-sla-credit",
+   "name": "Uptime SLA Credit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-uptime-sla-credit"
+  },
+  {
+   "slug": "x402-reorder-point-cost",
+   "page": "x402-reorder-point-cost",
+   "name": "Reorder Point Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-reorder-point-cost"
+  },
+  {
+   "slug": "x402-affiliate-payout-audit",
+   "page": "x402-affiliate-payout-audit",
+   "name": "Affiliate Payout Audit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-affiliate-payout-audit"
+  },
+  {
+   "slug": "x402-email-sequence-decay",
+   "page": "x402-email-sequence-decay",
+   "name": "Email Sequence Decay",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-email-sequence-decay"
+  },
+  {
+   "slug": "x402-ad-fatigue-rotate",
+   "page": "x402-ad-fatigue-rotate",
+   "name": "Ad Fatigue Rotate",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ad-fatigue-rotate"
+  },
+  {
+   "slug": "x402-fba-storage-fee",
+   "page": "x402-fba-storage-fee",
+   "name": "FBA Storage Fee",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-fba-storage-fee"
+  },
+  {
+   "slug": "x402-annual-discount-fit",
+   "page": "x402-annual-discount-fit",
+   "name": "Annual Discount Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-annual-discount-fit"
+  },
+  {
+   "slug": "x402-freemium-margin",
+   "page": "x402-freemium-margin",
+   "name": "Freemium Margin",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-freemium-margin"
+  },
+  {
+   "slug": "x402-cold-email-warmup",
+   "page": "x402-cold-email-warmup",
+   "name": "Cold Email Warmup",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cold-email-warmup"
+  },
+  {
+   "slug": "x402-cancel-flow-save-rate",
+   "page": "x402-cancel-flow-save-rate",
+   "name": "Cancel Flow Save Rate",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cancel-flow-save-rate"
+  },
+  {
+   "slug": "x402-podcast-sponsor-roi",
+   "page": "x402-podcast-sponsor-roi",
+   "name": "Podcast Sponsor ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-podcast-sponsor-roi"
+  },
+  {
+   "slug": "x402-app-store-tax-fit",
+   "page": "x402-app-store-tax-fit",
+   "name": "App Store Tax Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-app-store-tax-fit"
+  },
+  {
+   "slug": "x402-influencer-seeding-roi",
+   "page": "x402-influencer-seeding-roi",
+   "name": "Influencer Seeding ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-influencer-seeding-roi"
+  },
+  {
+   "slug": "x402-sales-call-no-show-cost",
+   "page": "x402-sales-call-no-show-cost",
+   "name": "Sales Call No-Show Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-sales-call-no-show-cost"
+  },
+  {
+   "slug": "x402-seo-content-decay-cost",
+   "page": "x402-seo-content-decay-cost",
+   "name": "SEO Content Decay Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-seo-content-decay-cost"
+  },
+  {
+   "slug": "x402-subscription-pause-fit",
+   "page": "x402-subscription-pause-fit",
+   "name": "Subscription Pause Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-subscription-pause-fit"
+  },
+  {
+   "slug": "x402-churn-prediction-payback",
+   "page": "x402-churn-prediction-payback",
+   "name": "Churn Prediction Payback",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-churn-prediction-payback"
+  },
+  {
+   "slug": "x402-review-response-roi",
+   "page": "x402-review-response-roi",
+   "name": "Review Response ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-review-response-roi"
+  },
+  {
+   "slug": "x402-email-deliverability-cost",
+   "page": "x402-email-deliverability-cost",
+   "name": "Email Deliverability Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-email-deliverability-cost"
+  },
+  {
+   "slug": "x402-channel-payback-fit",
+   "page": "x402-channel-payback-fit",
+   "name": "Channel Payback Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-channel-payback-fit"
+  },
+  {
+   "slug": "x402-price-increase-fit",
+   "page": "x402-price-increase-fit",
+   "name": "Price Increase Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-price-increase-fit"
+  },
+  {
+   "slug": "x402-trial-length-fit",
+   "page": "x402-trial-length-fit",
+   "name": "Trial Length Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-trial-length-fit"
+  },
+  {
+   "slug": "x402-onboarding-ttv-cost",
+   "page": "x402-onboarding-ttv-cost",
+   "name": "Onboarding TTV Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-onboarding-ttv-cost"
+  },
+  {
+   "slug": "x402-landing-page-abandonment-cost",
+   "page": "x402-landing-page-abandonment-cost",
+   "name": "Landing Page Abandonment Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-landing-page-abandonment-cost"
+  },
+  {
+   "slug": "x402-review-incentive-fit",
+   "page": "x402-review-incentive-fit",
+   "name": "Review Incentive Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-review-incentive-fit"
+  },
+  {
+   "slug": "x402-pricing-page-teardown-cost",
+   "page": "x402-pricing-page-teardown-cost",
+   "name": "Pricing Page Teardown Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-pricing-page-teardown-cost"
+  },
+  {
+   "slug": "x402-support-sla-fit",
+   "page": "x402-support-sla-fit",
+   "name": "Support SLA Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-support-sla-fit"
+  },
+  {
+   "slug": "x402-community-mrr-cost",
+   "page": "x402-community-mrr-cost",
+   "name": "Community MRR Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-community-mrr-cost"
+  },
+  {
+   "slug": "x402-lead-response-time-cost",
+   "page": "x402-lead-response-time-cost",
+   "name": "Lead Response Time Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-lead-response-time-cost"
+  },
+  {
+   "slug": "x402-usage-based-pricing-fit",
+   "page": "x402-usage-based-pricing-fit",
+   "name": "Usage-Based Pricing Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-usage-based-pricing-fit"
+  },
+  {
+   "slug": "x402-invoice-late-fee-fit",
+   "page": "x402-invoice-late-fee-fit",
+   "name": "Invoice Late Fee Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-invoice-late-fee-fit"
+  },
+  {
+   "slug": "x402-csat-roi-fit",
+   "page": "x402-csat-roi-fit",
+   "name": "CSAT ROI Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-csat-roi-fit"
+  },
+  {
+   "slug": "x402-exit-intent-popup-fit",
+   "page": "x402-exit-intent-popup-fit",
+   "name": "Exit-Intent Popup Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-exit-intent-popup-fit"
+  },
+  {
+   "slug": "x402-email-segment-roi-fit",
+   "page": "x402-email-segment-roi-fit",
+   "name": "Email Segment ROI Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-email-segment-roi-fit"
+  },
+  {
+   "slug": "x402-referral-program-fit",
+   "page": "x402-referral-program-fit",
+   "name": "Referral Program Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-referral-program-fit"
+  },
+  {
+   "slug": "x402-affiliate-commission-fit",
+   "page": "x402-affiliate-commission-fit",
+   "name": "Affiliate Commission Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-affiliate-commission-fit"
+  },
+  {
+   "slug": "x402-loyalty-points-fit",
+   "page": "x402-loyalty-points-fit",
+   "name": "Loyalty Points Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-loyalty-points-fit"
+  },
+  {
+   "slug": "x402-free-shipping-threshold-fit",
+   "page": "x402-free-shipping-threshold-fit",
+   "name": "Free Shipping Threshold Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-free-shipping-threshold-fit"
+  },
+  {
+   "slug": "x402-meeting-cost",
+   "page": "x402-meeting-cost",
+   "name": "Meeting Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-meeting-cost"
+  },
+  {
+   "slug": "x402-notification-priority",
+   "page": "x402-notification-priority",
+   "name": "Notification Priority Desk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-notification-priority"
+  },
+  {
+   "slug": "x402-workflow-pricing",
+   "page": "x402-workflow-pricing",
+   "name": "Workflow Pricing",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-workflow-pricing"
+  },
+  {
+   "slug": "x402-signature-sla",
+   "page": "x402-signature-sla",
+   "name": "Signature SLA Desk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-signature-sla"
+  },
+  {
+   "slug": "x402-task-queue-cost",
+   "page": "x402-task-queue-cost",
+   "name": "Task Queue Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-task-queue-cost"
+  },
+  {
+   "slug": "x402-crm-followup-roi",
+   "page": "x402-crm-followup-roi",
+   "name": "CRM Follow-up ROI Desk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-crm-followup-roi"
+  },
+  {
+   "slug": "x402-subscription-health",
+   "page": "x402-subscription-health",
+   "name": "Subscription Health",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-subscription-health"
+  },
+  {
+   "slug": "x402-agent-unit-economics",
+   "page": "x402-agent-unit-economics",
+   "name": "Agent Unit Economics Desk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-unit-economics"
+  },
+  {
+   "slug": "x402-delegation-cap",
+   "page": "x402-delegation-cap",
+   "name": "Delegation Cap",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-delegation-cap"
+  },
+  {
+   "slug": "x402-action-log-chain",
+   "page": "x402-action-log-chain",
+   "name": "Action Log Chain",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-action-log-chain"
+  },
+  {
+   "slug": "x402-keyless-roi",
+   "page": "x402-keyless-roi",
+   "name": "Keyless ROI Desk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-keyless-roi"
+  },
+  {
+   "slug": "x402-earn-readiness",
+   "page": "x402-earn-readiness",
+   "name": "Earn Readiness Desk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-earn-readiness"
+  },
+  {
+   "slug": "x402-tool-reputation",
+   "page": "x402-tool-reputation",
+   "name": "Tool Reputation",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-tool-reputation"
+  },
+  {
+   "slug": "x402-marginal-value",
+   "page": "x402-marginal-value",
+   "name": "Marginal Value Desk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-marginal-value"
+  },
+  {
+   "slug": "x402-vendor-compare",
+   "page": "x402-vendor-compare",
+   "name": "Vendor Compare",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-vendor-compare"
+  },
+  {
+   "slug": "x402-payment-methods-manifest",
+   "page": "x402-payment-methods-manifest",
+   "name": "Payment Methods Manifest",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-payment-methods-manifest"
+  },
+  {
+   "slug": "x402-metered-session",
+   "page": "x402-metered-session",
+   "name": "Metered Session",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-metered-session"
+  },
+  {
+   "slug": "x402-liability-terms",
+   "page": "x402-liability-terms",
+   "name": "Liability Terms",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-liability-terms"
+  },
+  {
+   "slug": "x402-dispute-log-spec",
+   "page": "x402-dispute-log-spec",
+   "name": "Dispute Log Spec",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-dispute-log-spec"
+  },
+  {
+   "slug": "x402-chargeback-risk",
+   "page": "x402-chargeback-risk",
+   "name": "Chargeback Risk",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-chargeback-risk"
+  },
+  {
+   "slug": "x402-seller-payer-stats",
+   "page": "x402-seller-payer-stats",
+   "name": "Seller Payer Stats",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-seller-payer-stats"
+  },
+  {
+   "slug": "x402-jurisdiction-check",
+   "page": "x402-jurisdiction-check",
+   "name": "Jurisdiction Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-jurisdiction-check"
+  },
+  {
+   "slug": "x402-insurance-fit",
+   "page": "x402-insurance-fit",
+   "name": "Insurance Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-insurance-fit"
+  },
+  {
+   "slug": "x402-audit-log-spec",
+   "page": "x402-audit-log-spec",
+   "name": "Audit Log Spec",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-audit-log-spec"
+  },
+  {
+   "slug": "x402-review-feed",
+   "page": "x402-review-feed",
+   "name": "Review Feed",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-review-feed"
+  },
+  {
+   "slug": "x402-first-tx-flag",
+   "page": "x402-first-tx-flag",
+   "name": "First TX Flag",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-first-tx-flag"
+  },
+  {
+   "slug": "x402-payment-hold",
+   "page": "x402-payment-hold",
+   "name": "Payment Hold",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-payment-hold"
+  },
+  {
+   "slug": "x402-conditional-settlement",
+   "page": "x402-conditional-settlement",
+   "name": "Conditional Settlement",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-conditional-settlement"
+  },
+  {
+   "slug": "x402-seller-identity",
+   "page": "x402-seller-identity",
+   "name": "Seller Identity",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-seller-identity"
+  },
+  {
+   "slug": "x402-payer-attestation",
+   "page": "x402-payer-attestation",
+   "name": "Payer Attestation",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-payer-attestation"
+  },
+  {
+   "slug": "x402-proof-of-agency",
+   "page": "x402-proof-of-agency",
+   "name": "Proof of Agency",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-proof-of-agency"
+  },
+  {
+   "slug": "x402-protocol-coverage",
+   "page": "x402-protocol-coverage",
+   "name": "Protocol Coverage",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-protocol-coverage"
+  },
+  {
+   "slug": "x402-can-i-pay",
+   "page": "x402-can-i-pay",
+   "name": "Can I Pay",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-can-i-pay"
+  },
+  {
+   "slug": "x402-agent-trust-ladder",
+   "page": "x402-agent-trust-ladder",
+   "name": "Agent Trust Ladder",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-trust-ladder"
+  },
+  {
+   "slug": "x402-agent-market-share",
+   "page": "x402-agent-market-share",
+   "name": "Agent Market Share",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-agent-market-share"
+  },
+  {
+   "slug": "x402-agent-accountant-loop",
+   "page": "x402-agent-accountant-loop",
+   "name": "Accountant Loop",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/x402-agent-accountant-loop"
+  },
+  {
+   "slug": "x402-agent-age-check",
+   "page": "x402-agent-age-check",
+   "name": "Agent Age Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-age-check"
+  },
+  {
+   "slug": "x402-registry-noise-index",
+   "page": "x402-registry-noise-index",
+   "name": "Registry Noise Index",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-registry-noise-index"
+  },
+  {
+   "slug": "x402-payee-binding-check",
+   "page": "x402-payee-binding-check",
+   "name": "x402 Payee Binding Check",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-payee-binding-check"
+  },
+  {
+   "slug": "x402-lifecycle-audit",
+   "page": "x402-lifecycle-audit",
+   "name": "x402 Lifecycle Audit",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-lifecycle-audit"
+  },
+  {
+   "slug": "x402-lnbtc-readiness",
+   "page": "x402-lnbtc-readiness",
+   "name": "lnbtc Readiness",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-lnbtc-readiness"
+  },
+  {
+   "slug": "x402-splits-validator",
+   "page": "x402-splits-validator",
+   "name": "x402 Splits Validator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-splits-validator"
+  },
+  {
+   "slug": "x402-chain-price-fit",
+   "page": "x402-chain-price-fit",
+   "name": "x402 Chain Price Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-chain-price-fit"
+  },
+  {
+   "slug": "x402-pii-redact",
+   "page": "x402-pii-redact",
+   "name": "PII Redact",
+   "price": "$0.001",
+   "priceAtomic": 1000,
+   "path": "/api/x402/x402-pii-redact"
+  },
+  {
+   "slug": "x402-agent-readiness",
+   "page": "x402-agent-readiness",
+   "name": "Agent Readiness Audit",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-agent-readiness"
+  },
+  {
+   "slug": "x402-payer-quality-audit",
+   "page": "x402-payer-quality-audit",
+   "name": "Payer Quality Audit",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-payer-quality-audit"
+  },
+  {
+   "slug": "x402-foundation-readiness",
+   "page": "x402-foundation-readiness",
+   "name": "x402 Foundation Readiness",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-foundation-readiness"
+  },
+  {
+   "slug": "x402-monetization-gateway-readiness",
+   "page": "x402-monetization-gateway-readiness",
+   "name": "Monetization Gateway Readiness",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-monetization-gateway-readiness"
+  },
+  {
+   "slug": "x402-mcp-listing-check",
+   "page": "x402-mcp-listing-check",
+   "name": "MCP Listing Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-mcp-listing-check"
+  },
+  {
+   "slug": "x402-price-intel",
+   "page": "x402-price-intel",
+   "name": "Price Intel",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-price-intel"
+  },
+  {
+   "slug": "x402-sla-check",
+   "page": "x402-sla-check",
+   "name": "SLA Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-sla-check"
+  },
+  {
+   "slug": "x402-test-buy-readiness",
+   "page": "x402-test-buy-readiness",
+   "name": "Test-Buy Readiness",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-test-buy-readiness"
+  },
+  {
+   "slug": "x402-quote-stability-check",
+   "page": "x402-quote-stability-check",
+   "name": "Quote Stability Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-quote-stability-check"
+  },
+  {
+   "slug": "x402-overcharge-guard",
+   "page": "x402-overcharge-guard",
+   "name": "Overcharge Guard",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-overcharge-guard"
+  },
+  {
+   "slug": "x402-buyer-conformance-suite",
+   "page": "x402-buyer-conformance-suite",
+   "name": "Buyer Conformance Suite",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-buyer-conformance-suite"
+  },
+  {
+   "slug": "x402-organic-bar-check",
+   "page": "x402-organic-bar-check",
+   "name": "Organic Bar Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-organic-bar-check"
+  },
+  {
+   "slug": "x402-organic-progress-tracker",
+   "page": "x402-organic-progress-tracker",
+   "name": "Organic Progress Tracker",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-organic-progress-tracker"
+  },
+  {
+   "slug": "x402-promoted-placement-fit",
+   "page": "x402-promoted-placement-fit",
+   "name": "Promoted Placement Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-promoted-placement-fit"
+  },
+  {
+   "slug": "x402-retention-bar-check",
+   "page": "x402-retention-bar-check",
+   "name": "Retention Bar Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-retention-bar-check"
+  },
+  {
+   "slug": "x402-agent-credential-exposure",
+   "page": "x402-agent-credential-exposure",
+   "name": "Agent Credential Exposure",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-credential-exposure"
+  },
+  {
+   "slug": "x402-delivery-proof",
+   "page": "x402-delivery-proof",
+   "name": "Delivery Proof",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-delivery-proof"
+  },
+  {
+   "slug": "x402-dispute-pack",
+   "page": "x402-dispute-pack",
+   "name": "Dispute Pack",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-dispute-pack"
+  },
+  {
+   "slug": "x402-split-net",
+   "page": "x402-split-net",
+   "name": "Split Net",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-split-net"
+  },
+  {
+   "slug": "x402-discovery-files",
+   "page": "x402-discovery-files",
+   "name": "Discovery Files",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/x402-discovery-files"
+  },
+  {
+   "slug": "catalog",
+   "page": "catalog",
+   "name": "Tool Catalog",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402"
+  },
+  {
+   "slug": "x402-wait-strategy-cost",
+   "page": "x402-wait-strategy-cost",
+   "name": "Wait Strategy Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-wait-strategy-cost"
+  },
+  {
+   "slug": "x402-quote-timeout-check",
+   "page": "x402-quote-timeout-check",
+   "name": "Quote Timeout Check",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-quote-timeout-check"
+  },
+  {
+   "slug": "x402-price-band-fit",
+   "page": "x402-price-band-fit",
+   "name": "Price Band Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-price-band-fit"
+  },
+  {
+   "slug": "x402-description-quality",
+   "page": "x402-description-quality",
+   "name": "Description Quality",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-description-quality"
+  },
+  {
+   "slug": "x402-rail-fit",
+   "page": "x402-rail-fit",
+   "name": "Rail Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-rail-fit"
+  },
+  {
+   "slug": "x402-upto-fit",
+   "page": "x402-upto-fit",
+   "name": "Upto Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-upto-fit"
+  },
+  {
+   "slug": "x402-clearing-fit",
+   "page": "x402-clearing-fit",
+   "name": "Clearing Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-clearing-fit"
+  },
+  {
+   "slug": "x402-batch-settle-fit",
+   "page": "x402-batch-settle-fit",
+   "name": "Batch Settle Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-batch-settle-fit"
+  },
+  {
+   "slug": "x402-escrow-session-fit",
+   "page": "x402-escrow-session-fit",
+   "name": "Escrow Session Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-escrow-session-fit"
+  },
+  {
+   "slug": "x402-settle-schedule-fit",
+   "page": "x402-settle-schedule-fit",
+   "name": "Settle Schedule Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-settle-schedule-fit"
+  },
+  {
+   "slug": "x402-refund-buffer-fit",
+   "page": "x402-refund-buffer-fit",
+   "name": "Refund Buffer Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-refund-buffer-fit"
+  },
+  {
+   "slug": "x402-mpp-fit",
+   "page": "x402-mpp-fit",
+   "name": "MPP Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-mpp-fit"
+  },
+  {
+   "slug": "x402-uptime-sla-calculator",
+   "page": "x402-uptime-sla-calculator",
+   "name": "Uptime SLA Calculator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-uptime-sla-calculator"
+  },
+  {
+   "slug": "x402-md-links",
+   "page": "x402-md-links",
+   "name": "Markdown Links",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-md-links"
+  },
+  {
+   "slug": "x402-embed-bill",
+   "page": "x402-embed-bill",
+   "name": "Embed Bill",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-embed-bill"
+  },
+  {
+   "slug": "x402-observability-cost",
+   "page": "x402-observability-cost",
+   "name": "Observability Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-observability-cost"
+  },
+  {
+   "slug": "x402-error-budget-cost",
+   "page": "x402-error-budget-cost",
+   "name": "Error Budget Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-error-budget-cost"
+  },
+  {
+   "slug": "x402-agent-compliance-cost",
+   "page": "x402-agent-compliance-cost",
+   "name": "Agent Compliance Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-compliance-cost"
+  },
+  {
+   "slug": "x402-agent-email-campaign-cost",
+   "page": "x402-agent-email-campaign-cost",
+   "name": "Agent Email Campaign Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-email-campaign-cost"
+  },
+  {
+   "slug": "x402-warehouse-scan-cost",
+   "page": "x402-warehouse-scan-cost",
+   "name": "Warehouse Scan Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-warehouse-scan-cost"
+  },
+  {
+   "slug": "x402-agent-localization-cost",
+   "page": "x402-agent-localization-cost",
+   "name": "Agent Localization Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-localization-cost"
+  },
+  {
+   "slug": "x402-feature-flag-cost",
+   "page": "x402-feature-flag-cost",
+   "name": "Feature Flag Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-feature-flag-cost"
+  },
+  {
+   "slug": "x402-vector-search-cost",
+   "page": "x402-vector-search-cost",
+   "name": "Vector Search Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-vector-search-cost"
+  },
+  {
+   "slug": "x402-agent-contract-cost",
+   "page": "x402-agent-contract-cost",
+   "name": "Agent Contract Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-contract-cost"
+  },
+  {
+   "slug": "x402-agent-call-minutes-cost",
+   "page": "x402-agent-call-minutes-cost",
+   "name": "Agent Call Minutes Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-call-minutes-cost"
+  },
+  {
+   "slug": "x402-agent-data-labeling-cost",
+   "page": "x402-agent-data-labeling-cost",
+   "name": "Agent Data Labeling Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-data-labeling-cost"
+  },
+  {
+   "slug": "x402-agent-ci-minutes-cost",
+   "page": "x402-agent-ci-minutes-cost",
+   "name": "Agent CI Minutes Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-ci-minutes-cost"
+  },
+  {
+   "slug": "x402-agent-scheduling-cost",
+   "page": "x402-agent-scheduling-cost",
+   "name": "Agent Scheduling Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-scheduling-cost"
+  },
+  {
+   "slug": "x402-agent-copyqa-cost",
+   "page": "x402-agent-copyqa-cost",
+   "name": "Agent Copy QA Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-copyqa-cost"
+  },
+  {
+   "slug": "x402-agent-egress-cost",
+   "page": "x402-agent-egress-cost",
+   "name": "Agent Egress Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-egress-cost"
+  },
+  {
+   "slug": "x402-agent-secrets-cost",
+   "page": "x402-agent-secrets-cost",
+   "name": "Agent Secrets Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-secrets-cost"
+  },
+  {
+   "slug": "x402-agent-form-builder-cost",
+   "page": "x402-agent-form-builder-cost",
+   "name": "Agent Form Builder Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-form-builder-cost"
+  },
+  {
+   "slug": "x402-agent-kb-cost",
+   "page": "x402-agent-kb-cost",
+   "name": "Agent Knowledge Base Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-kb-cost"
+  },
+  {
+   "slug": "x402-agent-helpdesk-cost",
+   "page": "x402-agent-helpdesk-cost",
+   "name": "Agent Helpdesk Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-helpdesk-cost"
+  },
+  {
+   "slug": "x402-agent-backup-cost",
+   "page": "x402-agent-backup-cost",
+   "name": "Agent Backup Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-backup-cost"
+  },
+  {
+   "slug": "x402-agent-status-page-cost",
+   "page": "x402-agent-status-page-cost",
+   "name": "Agent Status Page Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-status-page-cost"
+  },
+  {
+   "slug": "x402-agent-sms-cost",
+   "page": "x402-agent-sms-cost",
+   "name": "Agent SMS Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-sms-cost"
+  },
+  {
+   "slug": "x402-agent-transcription-cost",
+   "page": "x402-agent-transcription-cost",
+   "name": "Agent Transcription Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-transcription-cost"
+  },
+  {
+   "slug": "x402-agent-maps-cost",
+   "page": "x402-agent-maps-cost",
+   "name": "Agent Maps Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-maps-cost"
+  },
+  {
+   "slug": "x402-agent-scraper-cost",
+   "page": "x402-agent-scraper-cost",
+   "name": "Agent Scraper Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-scraper-cost"
+  },
+  {
+   "slug": "x402-agent-accounting-cost",
+   "page": "x402-agent-accounting-cost",
+   "name": "Agent Accounting Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-accounting-cost"
+  },
+  {
+   "slug": "x402-agent-adspend-cost",
+   "page": "x402-agent-adspend-cost",
+   "name": "Agent Adspend Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-adspend-cost"
+  },
+  {
+   "slug": "x402-agent-crm-cost",
+   "page": "x402-agent-crm-cost",
+   "name": "Agent CRM Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-crm-cost"
+  },
+  {
+   "slug": "x402-agent-support-resolution-cost",
+   "page": "x402-agent-support-resolution-cost",
+   "name": "Agent Support Resolution Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-support-resolution-cost"
+  },
+  {
+   "slug": "x402-agent-time-tracking-cost",
+   "page": "x402-agent-time-tracking-cost",
+   "name": "Agent Time Tracking Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-time-tracking-cost"
+  },
+  {
+   "slug": "x402-agent-seo-tools-cost",
+   "page": "x402-agent-seo-tools-cost",
+   "name": "Agent SEO Tools Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-seo-tools-cost"
+  },
+  {
+   "slug": "x402-agent-olap-cost",
+   "page": "x402-agent-olap-cost",
+   "name": "Agent OLAP Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-olap-cost"
+  },
+  {
+   "slug": "x402-agent-storage-cost",
+   "page": "x402-agent-storage-cost",
+   "name": "Agent Storage Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-storage-cost"
+  },
+  {
+   "slug": "x402-agent-survey-cost",
+   "page": "x402-agent-survey-cost",
+   "name": "Agent Survey Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-survey-cost"
+  },
+  {
+   "slug": "x402-agent-webinar-cost",
+   "page": "x402-agent-webinar-cost",
+   "name": "Agent Webinar Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-webinar-cost"
+  },
+  {
+   "slug": "x402-agent-recruiting-cost",
+   "page": "x402-agent-recruiting-cost",
+   "name": "Agent Recruiting Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-recruiting-cost"
+  },
+  {
+   "slug": "x402-agent-workspace-cost",
+   "page": "x402-agent-workspace-cost",
+   "name": "Agent Workspace Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-workspace-cost"
+  },
+  {
+   "slug": "x402-agent-translation-cost",
+   "page": "x402-agent-translation-cost",
+   "name": "Agent Translation Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-translation-cost"
+  },
+  {
+   "slug": "x402-agent-standup-cost",
+   "page": "x402-agent-standup-cost",
+   "name": "Agent Standup Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-standup-cost"
+  },
+  {
+   "slug": "x402-agent-kyc-cost",
+   "page": "x402-agent-kyc-cost",
+   "name": "Agent KYC Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-kyc-cost"
+  },
+  {
+   "slug": "x402-agent-background-check-cost",
+   "page": "x402-agent-background-check-cost",
+   "name": "Agent Background Check Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-background-check-cost"
+  },
+  {
+   "slug": "x402-agent-stock-photos-cost",
+   "page": "x402-agent-stock-photos-cost",
+   "name": "Agent Stock Photos Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-stock-photos-cost"
+  },
+  {
+   "slug": "x402-agent-render-cost",
+   "page": "x402-agent-render-cost",
+   "name": "Agent Render Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-render-cost"
+  },
+  {
+   "slug": "x402-agent-proxy-cost",
+   "page": "x402-agent-proxy-cost",
+   "name": "Agent Proxy Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-proxy-cost"
+  },
+  {
+   "slug": "x402-agent-captcha-cost",
+   "page": "x402-agent-captcha-cost",
+   "name": "Agent Captcha Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-captcha-cost"
+  },
+  {
+   "slug": "x402-agent-voip-cost",
+   "page": "x402-agent-voip-cost",
+   "name": "Agent VoIP Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-voip-cost"
+  },
+  {
+   "slug": "x402-agent-bug-bounty-cost",
+   "page": "x402-agent-bug-bounty-cost",
+   "name": "Agent Bug Bounty Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-bug-bounty-cost"
+  },
+  {
+   "slug": "x402-agent-job-board-cost",
+   "page": "x402-agent-job-board-cost",
+   "name": "Agent Job Board Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-job-board-cost"
+  },
+  {
+   "slug": "x402-agent-conference-cost",
+   "page": "x402-agent-conference-cost",
+   "name": "Agent Conference Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-conference-cost"
+  },
+  {
+   "slug": "x402-agent-ecommerce-cost",
+   "page": "x402-agent-ecommerce-cost",
+   "name": "Agent Ecommerce Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-ecommerce-cost"
+  },
+  {
+   "slug": "x402-agent-legal-cost",
+   "page": "x402-agent-legal-cost",
+   "name": "Agent Legal Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-legal-cost"
+  },
+  {
+   "slug": "x402-agent-lms-cost",
+   "page": "x402-agent-lms-cost",
+   "name": "Agent LMS Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-lms-cost"
+  },
+  {
+   "slug": "x402-agent-plagiarism-cost",
+   "page": "x402-agent-plagiarism-cost",
+   "name": "Agent Plagiarism Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-plagiarism-cost"
+  },
+  {
+   "slug": "x402-agent-whiteboard-cost",
+   "page": "x402-agent-whiteboard-cost",
+   "name": "Agent Whiteboard Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-whiteboard-cost"
+  },
+  {
+   "slug": "x402-agent-password-manager-cost",
+   "page": "x402-agent-password-manager-cost",
+   "name": "Agent Password Manager Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-password-manager-cost"
+  },
+  {
+   "slug": "x402-agent-webhosting-cost",
+   "page": "x402-agent-webhosting-cost",
+   "name": "Agent Webhosting Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-webhosting-cost"
+  },
+  {
+   "slug": "x402-agent-slack-cost",
+   "page": "x402-agent-slack-cost",
+   "name": "Agent Slack Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-slack-cost"
+  },
+  {
+   "slug": "x402-agent-stripe-cost",
+   "page": "x402-agent-stripe-cost",
+   "name": "Agent Stripe Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-stripe-cost"
+  },
+  {
+   "slug": "x402-agent-cloudflare-cost",
+   "page": "x402-agent-cloudflare-cost",
+   "name": "Agent Cloudflare Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-cloudflare-cost"
+  },
+  {
+   "slug": "x402-agent-api-gateway-cost",
+   "page": "x402-agent-api-gateway-cost",
+   "name": "Agent API Gateway Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-api-gateway-cost"
+  },
+  {
+   "slug": "x402-agent-lambda-cost",
+   "page": "x402-agent-lambda-cost",
+   "name": "Agent Lambda Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-lambda-cost"
+  },
+  {
+   "slug": "x402-agent-booking-noshow-cost",
+   "page": "x402-agent-booking-noshow-cost",
+   "name": "Agent Booking NoShow Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-booking-noshow-cost"
+  },
+  {
+   "slug": "x402-agent-retool-cost",
+   "page": "x402-agent-retool-cost",
+   "name": "Agent Retool Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-retool-cost"
+  },
+  {
+   "slug": "x402-agent-session-replay-cost",
+   "page": "x402-agent-session-replay-cost",
+   "name": "Agent Session Replay Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-session-replay-cost"
+  },
+  {
+   "slug": "x402-agent-pm-seat-cost",
+   "page": "x402-agent-pm-seat-cost",
+   "name": "Agent PM Seat Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-pm-seat-cost"
+  },
+  {
+   "slug": "x402-agent-airtable-cost",
+   "page": "x402-agent-airtable-cost",
+   "name": "Agent Airtable Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-airtable-cost"
+  },
+  {
+   "slug": "x402-agent-notion-cost",
+   "page": "x402-agent-notion-cost",
+   "name": "Agent Notion Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-notion-cost"
+  },
+  {
+   "slug": "x402-agent-analytics-cost",
+   "page": "x402-agent-analytics-cost",
+   "name": "Agent Analytics Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-analytics-cost"
+  },
+  {
+   "slug": "x402-agent-newsletter-cost",
+   "page": "x402-agent-newsletter-cost",
+   "name": "Agent Newsletter Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-newsletter-cost"
+  },
+  {
+   "slug": "x402-agent-database-cost",
+   "page": "x402-agent-database-cost",
+   "name": "Agent Database Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-database-cost"
+  },
+  {
+   "slug": "x402-agent-llm-spend-cost",
+   "page": "x402-agent-llm-spend-cost",
+   "name": "Agent LLM Spend Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-llm-spend-cost"
+  },
+  {
+   "slug": "x402-agent-mpp-channel-cost",
+   "page": "x402-agent-mpp-channel-cost",
+   "name": "Agent MPP Channel Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-mpp-channel-cost"
+  },
+  {
+   "slug": "x402-micropayments-price-floor",
+   "page": "x402-micropayments-price-floor",
+   "name": "Micropayments Price Floor",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-micropayments-price-floor"
+  },
+  {
+   "slug": "x402-chain-coverage-cost",
+   "page": "x402-chain-coverage-cost",
+   "name": "Chain Coverage Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-chain-coverage-cost"
+  },
+  {
+   "slug": "x402-agent-approval-lag-cost",
+   "page": "x402-agent-approval-lag-cost",
+   "name": "Agent Approval Lag Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-approval-lag-cost"
+  },
+  {
+   "slug": "x402-payer-risk-cost",
+   "page": "x402-payer-risk-cost",
+   "name": "Payer Risk Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-payer-risk-cost"
+  },
+  {
+   "slug": "x402-agent-web-bot-auth-cost",
+   "page": "x402-agent-web-bot-auth-cost",
+   "name": "Agent Web Bot Auth Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-web-bot-auth-cost"
+  },
+  {
+   "slug": "x402-figma-seat-cost",
+   "page": "x402-figma-seat-cost",
+   "name": "Figma Seat Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-figma-seat-cost"
+  },
+  {
+   "slug": "x402-search-api-cost",
+   "page": "x402-search-api-cost",
+   "name": "Search API Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-search-api-cost"
+  },
+  {
+   "slug": "x402-image-cdn-cost",
+   "page": "x402-image-cdn-cost",
+   "name": "Image CDN Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-image-cdn-cost"
+  },
+  {
+   "slug": "x402-realtime-connections-cost",
+   "page": "x402-realtime-connections-cost",
+   "name": "Realtime Connections Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-realtime-connections-cost"
+  },
+  {
+   "slug": "x402-headless-cms-cost",
+   "page": "x402-headless-cms-cost",
+   "name": "Headless CMS Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-headless-cms-cost"
+  },
+  {
+   "slug": "x402-cdp-event-cost",
+   "page": "x402-cdp-event-cost",
+   "name": "CDP Event Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cdp-event-cost"
+  },
+  {
+   "slug": "x402-session-replay-cost",
+   "page": "x402-session-replay-cost",
+   "name": "Session Replay Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-session-replay-cost"
+  },
+  {
+   "slug": "x402-async-video-cost",
+   "page": "x402-async-video-cost",
+   "name": "Async Video Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-async-video-cost"
+  },
+  {
+   "slug": "x402-rank-tracking-cost",
+   "page": "x402-rank-tracking-cost",
+   "name": "Rank Tracking Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-rank-tracking-cost"
+  },
+  {
+   "slug": "x402-sandbox-fit",
+   "page": "x402-sandbox-fit",
+   "name": "Sandbox Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-sandbox-fit"
+  },
+  {
+   "slug": "x402-image-gen-cost",
+   "page": "x402-image-gen-cost",
+   "name": "Image Gen Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-image-gen-cost"
+  },
+  {
+   "slug": "x402-tts-cost",
+   "page": "x402-tts-cost",
+   "name": "TTS Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-tts-cost"
+  },
+  {
+   "slug": "x402-video-gen-cost",
+   "page": "x402-video-gen-cost",
+   "name": "Video Gen Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-video-gen-cost"
+  },
+  {
+   "slug": "x402-lifetime-deal-fit",
+   "page": "x402-lifetime-deal-fit",
+   "name": "Lifetime Deal Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-lifetime-deal-fit"
+  },
+  {
+   "slug": "x402-bank-link-cost",
+   "page": "x402-bank-link-cost",
+   "name": "Bank Link Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-bank-link-cost"
+  },
+  {
+   "slug": "x402-browser-agent-cost",
+   "page": "x402-browser-agent-cost",
+   "name": "Browser Agent Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-browser-agent-cost"
+  },
+  {
+   "slug": "x402-ocr-cost",
+   "page": "x402-ocr-cost",
+   "name": "OCR Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ocr-cost"
+  },
+  {
+   "slug": "x402-ssl-cert-cost",
+   "page": "x402-ssl-cert-cost",
+   "name": "SSL Cert Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ssl-cert-cost"
+  },
+  {
+   "slug": "x402-cohort-mrr-forecast",
+   "page": "x402-cohort-mrr-forecast",
+   "name": "Cohort MRR Forecast",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-cohort-mrr-forecast"
+  },
+  {
+   "slug": "x402-machine-paywall-fit",
+   "page": "x402-machine-paywall-fit",
+   "name": "Machine Paywall Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-machine-paywall-fit"
+  },
+  {
+   "slug": "x402-agent-autonomy-fit",
+   "page": "x402-agent-autonomy-fit",
+   "name": "Agent Autonomy Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-autonomy-fit"
+  },
+  {
+   "slug": "x402-agent-permission-fit",
+   "page": "x402-agent-permission-fit",
+   "name": "Agent Permission Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-permission-fit"
+  },
+  {
+   "slug": "x402-agent-orchestration-cost",
+   "page": "x402-agent-orchestration-cost",
+   "name": "Agent Orchestration Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-orchestration-cost"
+  },
+  {
+   "slug": "x402-agent-spend-cap-fit",
+   "page": "x402-agent-spend-cap-fit",
+   "name": "Agent Spend Cap Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-spend-cap-fit"
+  },
+  {
+   "slug": "x402-agent-token-vault-fit",
+   "page": "x402-agent-token-vault-fit",
+   "name": "Agent Token Vault Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-token-vault-fit"
+  },
+  {
+   "slug": "x402-instant-settlement-value",
+   "page": "x402-instant-settlement-value",
+   "name": "Instant Settlement Value",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-instant-settlement-value"
+  },
+  {
+   "slug": "x402-agent-audit-trail-fit",
+   "page": "x402-agent-audit-trail-fit",
+   "name": "Agent Audit Trail Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-audit-trail-fit"
+  },
+  {
+   "slug": "x402-browser-fleet-hosting-fit",
+   "page": "x402-browser-fleet-hosting-fit",
+   "name": "Browser Fleet Hosting Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-browser-fleet-hosting-fit"
+  },
+  {
+   "slug": "x402-tool-paywall-fit",
+   "page": "x402-tool-paywall-fit",
+   "name": "Tool Paywall Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-tool-paywall-fit"
+  },
+  {
+   "slug": "x402-agent-model-router-fit",
+   "page": "x402-agent-model-router-fit",
+   "name": "Agent Model Router Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-model-router-fit"
+  },
+  {
+   "slug": "x402-data-licensing-fit",
+   "page": "x402-data-licensing-fit",
+   "name": "Data Licensing Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-data-licensing-fit"
+  },
+  {
+   "slug": "x402-agent-liability-fit",
+   "page": "x402-agent-liability-fit",
+   "name": "Agent Liability Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-liability-fit"
+  },
+  {
+   "slug": "x402-agent-marketplace-fit",
+   "page": "x402-agent-marketplace-fit",
+   "name": "Agent Marketplace Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-marketplace-fit"
+  },
+  {
+   "slug": "x402-net-terms-vs-instant-fit",
+   "page": "x402-net-terms-vs-instant-fit",
+   "name": "Net Terms vs Instant Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-net-terms-vs-instant-fit"
+  },
+  {
+   "slug": "x402-guided-onboarding-fit",
+   "page": "x402-guided-onboarding-fit",
+   "name": "Guided Onboarding Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-guided-onboarding-fit"
+  },
+  {
+   "slug": "x402-clearing-readiness",
+   "page": "x402-clearing-readiness",
+   "name": "x402 Clearing Readiness",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-clearing-readiness"
+  },
+  {
+   "slug": "x402-kya-tier-fit",
+   "page": "x402-kya-tier-fit",
+   "name": "x402 KYA Tier Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-kya-tier-fit"
+  },
+  {
+   "slug": "x402-regional-rail-fit",
+   "page": "x402-regional-rail-fit",
+   "name": "x402 Regional Rail Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-regional-rail-fit"
+  },
+  {
+   "slug": "x402-chain-fit",
+   "page": "x402-chain-fit",
+   "name": "x402 Chain Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-chain-fit"
+  },
+  {
+   "slug": "x402-funnel-gap",
+   "page": "x402-funnel-gap",
+   "name": "x402 Funnel Gap",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-funnel-gap"
+  },
+  {
+   "slug": "x402-card-vs-protocol-fit",
+   "page": "x402-card-vs-protocol-fit",
+   "name": "x402 Card vs Protocol Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-card-vs-protocol-fit"
+  },
+  {
+   "slug": "x402-wallet-fund-fit",
+   "page": "x402-wallet-fund-fit",
+   "name": "x402 Wallet Fund Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-wallet-fund-fit"
+  },
+  {
+   "slug": "x402-ai-act-disclosure-fit",
+   "page": "x402-ai-act-disclosure-fit",
+   "name": "x402 AI Act Disclosure Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-ai-act-disclosure-fit"
+  },
+  {
+   "slug": "x402-seller-protection-fit",
+   "page": "x402-seller-protection-fit",
+   "name": "x402 Seller Protection Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-seller-protection-fit"
+  },
+  {
+   "slug": "x402-agent-partner-conversion-fit",
+   "page": "x402-agent-partner-conversion-fit",
+   "name": "x402 Agent Partner Conversion Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-partner-conversion-fit"
+  },
+  {
+   "slug": "x402-split-payout-fit",
+   "page": "x402-split-payout-fit",
+   "name": "x402 Split Payout Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-split-payout-fit"
+  },
+  {
+   "slug": "x402-seller-traction-benchmark",
+   "page": "x402-seller-traction-benchmark",
+   "name": "x402 Seller Traction Benchmark",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-seller-traction-benchmark"
+  }
+ ]
+}

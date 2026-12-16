@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x402-machine-paywall-fit API - $0.002 per call on Base</title>
-<meta name="description" content="x402-machine-paywall-fit: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
+<title>Machine Paywall Fit API, $0.002 per call | Sipiteno</title>
+<meta name="description" content="Machine Paywall Fit: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/x402-machine-paywall-fit">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"x402-machine-paywall-fit","item":"https://sipiteno.com/x402-tools/x402-machine-paywall-fit"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"x402-machine-paywall-fit","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-machine-paywall-fit","description":"should a site charge AI agents for access instead of serving them free? The infra cost agents generate today, the revenue a per-request machine paywall would collect, the overhead of running it and a verdict, returning add_paywall / tune_price / keep_free. Params: agent_requests_month=,…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Machine Paywall Fit","item":"https://sipiteno.com/x402-tools/x402-machine-paywall-fit"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Machine Paywall Fit","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-machine-paywall-fit","description":"should a site charge AI agents for access instead of serving them free? The infra cost agents generate today, the revenue a per-request machine paywall would collect, the overhead of running it and a verdict, returning add_paywall / tune_price / keep_free. Params: agent_requests_month=,…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -29,8 +29,8 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 </head>
 <body>
 <main>
-<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; x402-machine-paywall-fit</p>
-<h1>x402-machine-paywall-fit</h1>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Machine Paywall Fit</p>
+<h1>Machine Paywall Fit</h1>
 <p class="badge"><span class="price">$0.002 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
@@ -41,7 +41,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <h2>Parameters</h2><ul><li><code>agent_requests_month</code> (required) - AI agent requests your site serves per month, required</li><li><code>infra_cost_per_1000_usd</code> (required) - USD infra cost per 1000 requests served, required</li><li><code>price_per_1000_usd</code> (required) - USD you would charge agents per 1000 requests, required</li><li><code>pay_share_pct</code> (required) - percent of agent traffic expected to accept the paid tier, 0-100, required</li><li><code>overhead_usd_month</code> (required) - USD monthly cost of running the paywall (verification, support, abuse), required</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
-<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-ad-breakeven">x402 ad breakeven calculator</a></li><li><a href="/x402-tools/x402-agent-overlap-cost">Agent overlap tax: three agents on one task each</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Retry waste in agent loops: every failed tool</a></li><li><a href="/x402-tools/x402-agent-task-cost">Unit economics of one AI agent task: token cost</a></li><li><a href="/x402-tools/x402-alphabet-index">Letter positions both ways, offline</a></li><li><a href="/x402-tools/x402-annual-plan-pricer">Should your annual plan exist, and at what</a></li><li><a href="/x402-tools/x402-api-latency-credit">Price an API latency SLA miss before it happens:</a></li><li><a href="/x402-tools/x402-api-margin">Margin economics of a paid API endpoint: gross</a></li></ul>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-ad-breakeven">Ad Breakeven</a></li><li><a href="/x402-tools/x402-agent-overlap-cost">Agent Overlap Cost</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Agent Retry Cost</a></li><li><a href="/x402-tools/x402-agent-task-cost">Agent Task Cost</a></li><li><a href="/x402-tools/x402-alphabet-index">x402 Alphabet Index</a></li><li><a href="/x402-tools/x402-annual-plan-pricer">Annual Plan Pricer</a></li><li><a href="/x402-tools/x402-api-latency-credit">API Latency Credit</a></li><li><a href="/x402-tools/x402-api-margin">API Margin</a></li></ul>
 <footer>Sipiteno runs 601 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>

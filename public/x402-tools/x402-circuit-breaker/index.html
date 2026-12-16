@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Circuit-breaker decision for agent call loops: API -…</title>
-<meta name="description" content="Circuit-breaker decision for agent call loops:: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay…">
+<title>Circuit Breaker API, $0.002 per call | Sipiteno</title>
+<meta name="description" content="Circuit Breaker: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/x402-circuit-breaker">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Circuit-breaker decision for agent call loops:","item":"https://sipiteno.com/x402-tools/x402-circuit-breaker"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Circuit-breaker decision for agent call loops:","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-circuit-breaker","description":"read a sliding window of call outcomes (failures, successes) and get the breaker state (closed / open / half-open), failure rate and the cooldown before the next probe call. Stop paying into a dead API. Offline arithmetic. Send failures=, successes=, threshold_pct=, min_calls=, cooldown_s=. $0.002…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Circuit Breaker","item":"https://sipiteno.com/x402-tools/x402-circuit-breaker"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Circuit Breaker","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-circuit-breaker","description":"read a sliding window of call outcomes (failures, successes) and get the breaker state (closed / open / half-open), failure rate and the cooldown before the next probe call. Stop paying into a dead API. Offline arithmetic. Send failures=, successes=, threshold_pct=, min_calls=, cooldown_s=. $0.002…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -29,8 +29,8 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 </head>
 <body>
 <main>
-<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Circuit-breaker decision for agent call loops:</p>
-<h1>Circuit-breaker decision for agent call loops:</h1>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Circuit Breaker</p>
+<h1>Circuit Breaker</h1>
 <p class="badge"><span class="price">$0.002 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
@@ -41,7 +41,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <h2>Parameters</h2><ul><li><code>failures</code> (required) - failed calls in window</li><li><code>successes</code> (required) - successful calls in window</li><li><code>threshold_pct</code> - trip threshold percent, default 50</li><li><code>min_calls</code> - minimum calls before deciding, default 10</li><li><code>cooldown_s</code> - cooldown before probe, default 30</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
-<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-agent-task-cost">Unit economics of one AI agent task: token cost</a></li><li><a href="/x402-tools/x402-api-latency-credit">Price an API latency SLA miss before it happens:</a></li><li><a href="/x402-tools/x402-batch-cost-compare">Pricing-plan compare for agent spend:</a></li><li><a href="/x402-tools/x402-batch-planner">Batch planner for agent workloads: split a total</a></li><li><a href="/x402-tools/x402-context-window-check">Context-window fit check for paid LLM calls:</a></li><li><a href="/x402-tools/x402-cooldown-jitter">Cooldown with jitter for agent retry loops: base</a></li><li><a href="/x402-tools/x402-deadline-check">Deadline feasibility check for agent tasks: given</a></li><li><a href="/x402-tools/x402-human-vs-agent-cost">Price the hire before you make it: what a</a></li></ul>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-agent-task-cost">Agent Task Cost</a></li><li><a href="/x402-tools/x402-api-latency-credit">API Latency Credit</a></li><li><a href="/x402-tools/x402-batch-cost-compare">Batch Cost Compare</a></li><li><a href="/x402-tools/x402-batch-planner">Batch Planner</a></li><li><a href="/x402-tools/x402-context-window-check">Context Window Check</a></li><li><a href="/x402-tools/x402-cooldown-jitter">Cooldown Jitter</a></li><li><a href="/x402-tools/x402-deadline-check">Deadline Check</a></li><li><a href="/x402-tools/x402-human-vs-agent-cost">Human vs Agent Cost</a></li></ul>
 <footer>Sipiteno runs 601 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>

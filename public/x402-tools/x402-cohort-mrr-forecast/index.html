@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x402-cohort-mrr-forecast API - $0.002 per call on Base</title>
-<meta name="description" content="x402-cohort-mrr-forecast: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
+<title>Cohort MRR Forecast API, $0.002 per call | Sipiteno</title>
+<meta name="description" content="Cohort MRR Forecast: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/x402-cohort-mrr-forecast">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"x402-cohort-mrr-forecast","item":"https://sipiteno.com/x402-tools/x402-cohort-mrr-forecast"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"x402-cohort-mrr-forecast","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-cohort-mrr-forecast","description":"where does the MRR land in 12 months from cohort retention? LTV from the month-3 retention rate, CAC payback, the projected month-12 MRR from the cohort decay curve and a verdict, returning fix_retention / fix_cac / on_track / below_target. Params: cohorts_month=, arpu_usd=, m1_retention_pct=,…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Cohort MRR Forecast","item":"https://sipiteno.com/x402-tools/x402-cohort-mrr-forecast"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Cohort MRR Forecast","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-cohort-mrr-forecast","description":"where does the MRR land in 12 months from cohort retention? LTV from the month-3 retention rate, CAC payback, the projected month-12 MRR from the cohort decay curve and a verdict, returning fix_retention / fix_cac / on_track / below_target. Params: cohorts_month=, arpu_usd=, m1_retention_pct=,…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -29,8 +29,8 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 </head>
 <body>
 <main>
-<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; x402-cohort-mrr-forecast</p>
-<h1>x402-cohort-mrr-forecast</h1>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Cohort MRR Forecast</p>
+<h1>Cohort MRR Forecast</h1>
 <p class="badge"><span class="price">$0.002 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
@@ -41,7 +41,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <h2>Parameters</h2><ul><li><code>cohorts_month</code> (required) - new customers acquired per month (one cohort), required</li><li><code>arpu_usd</code> (required) - USD average revenue per customer per month, required</li><li><code>m1_retention_pct</code> (required) - percent of a cohort still active after month 1, 0-100, required</li><li><code>m3_retention_pct</code> (required) - percent of a cohort still active after month 3, 0-99, required</li><li><code>cac_usd</code> (required) - USD blended customer acquisition cost, required</li><li><code>target_mrr_usd</code> (required) - USD MRR you want at month 12, required</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
-<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-ad-breakeven">x402 ad breakeven calculator</a></li><li><a href="/x402-tools/x402-agent-overlap-cost">Agent overlap tax: three agents on one task each</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Retry waste in agent loops: every failed tool</a></li><li><a href="/x402-tools/x402-agent-task-cost">Unit economics of one AI agent task: token cost</a></li><li><a href="/x402-tools/x402-alphabet-index">Letter positions both ways, offline</a></li><li><a href="/x402-tools/x402-annual-plan-pricer">Should your annual plan exist, and at what</a></li><li><a href="/x402-tools/x402-api-latency-credit">Price an API latency SLA miss before it happens:</a></li><li><a href="/x402-tools/x402-api-margin">Margin economics of a paid API endpoint: gross</a></li></ul>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-ad-breakeven">Ad Breakeven</a></li><li><a href="/x402-tools/x402-agent-overlap-cost">Agent Overlap Cost</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Agent Retry Cost</a></li><li><a href="/x402-tools/x402-agent-task-cost">Agent Task Cost</a></li><li><a href="/x402-tools/x402-alphabet-index">x402 Alphabet Index</a></li><li><a href="/x402-tools/x402-annual-plan-pricer">Annual Plan Pricer</a></li><li><a href="/x402-tools/x402-api-latency-credit">API Latency Credit</a></li><li><a href="/x402-tools/x402-api-margin">API Margin</a></li></ul>
 <footer>Sipiteno runs 601 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
