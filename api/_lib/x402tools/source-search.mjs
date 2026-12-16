@@ -316,7 +316,9 @@ export async function servePreview(req, res, deps = {}) {
   const now = Date.now(), win = 3600e3, list = (previewHits.get(ip) || []).filter((t) => now - t < win);
   if (list.length >= 120) return res.status(429).json({ error: "preview_limit", limit: "120 previews per hour per IP", paid: sourceSearchTool.path, charged: false });
   list.push(now); previewHits.set(ip, list);
-  const v = validateQuery(req.query || {});
+  const raw = req.query || {};
+  const q = Object.keys(raw).length ? raw : { ...(sourceSearchTool.exampleQuery || {}) }; // same no-param example fallback as the generic preview
+  const v = validateQuery(q);
   if (!v.ok) return res.status(400).json({ error: v.error, hint: v.hint, charged: false });
   const out = await runSearch(v.value, { fetch: deps.fetch || fetch, env: deps.env || process.env });
   const src = out.ok ? out.result : out.body || {};
