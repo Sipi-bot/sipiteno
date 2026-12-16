@@ -40,10 +40,10 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <h1>Sanctions screening API for agents that pay, onboard or ship</h1>
 <p class="lead">One call before money or goods move: is this name on the OFAC SDN or Consolidated list? Fuzzy, order-insensitive matching over names and aliases.</p>
 <div class="card">
-<p><strong>Price:</strong> $0.005 per call, USDC on Base via x402. No API key, no account.<br>
+<p><strong>Price:</strong> $0.005 per call, USDC on Base via x402. No API key, no account. Also payable with MPP (Tempo), and via XRPL by opt-in (<code>?rail=xrpl</code>).<br>
 <strong>Paid route:</strong> <code>GET https://sipiteno.com/api/x402/sanctions-screen?name=Banco%20Nacional%20de%20Cuba&amp;type=entity</code><br>
 <strong>Free preview:</strong> <code>GET https://sipiteno.com/api/x402/sanctions-screen-preview?name=Banco%20Nacional%20de%20Cuba</code> (returns the result with <code>charged:false</code>)<br>
-<strong>Also on:</strong> <a href="https://sipiteno.com/api/mcp">MCP server</a> · <a href="https://sipiteno.com/openapi.json">OpenAPI</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></p>
+<strong>Also on:</strong> <a href="https://sipiteno.com/connect">Claude, ChatGPT and Cursor setup</a> · <a href="https://sipiteno.com/api/mcp">MCP server</a> · <a href="https://sipiteno.com/openapi.json">OpenAPI</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></p>
 </div>
 <h2>What you get back</h2>
 <p><code>verdict</code> = potential_match or no_match, the top score, scored hits, and which list version was used (OFAC list last-modified time, cached up to 6 hours). Optional filters: type, country, birth_year, min_score (0.80 to 0.99, default 0.88).</p>

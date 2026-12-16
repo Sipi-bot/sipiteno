@@ -40,10 +40,10 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <h1>IBAN validation API: catch a bad IBAN before money moves</h1>
 <p class="lead">Typos and swapped bank details are cheaper to catch before a payment than after. This check runs offline, answers instantly and stores nothing.</p>
 <div class="card">
-<p><strong>Price:</strong> $0.005 per call, USDC on Base via x402. No API key, no account.<br>
+<p><strong>Price:</strong> $0.005 per call, USDC on Base via x402. No API key, no account. Also payable with MPP (Tempo), and via XRPL by opt-in (<code>?rail=xrpl</code>).<br>
 <strong>Paid route:</strong> <code>GET https://sipiteno.com/api/x402/iban-check?iban=DE89370400440532013000&amp;bic=COBADEFFXXX</code><br>
 <strong>Free preview:</strong> <code>GET https://sipiteno.com/api/x402/iban-check-preview?iban=DE89370400440532013000</code> (returns the result with <code>charged:false</code>)<br>
-<strong>Also on:</strong> <a href="https://sipiteno.com/api/mcp">MCP server</a> · <a href="https://sipiteno.com/openapi.json">OpenAPI</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></p>
+<strong>Also on:</strong> <a href="https://sipiteno.com/connect">Claude, ChatGPT and Cursor setup</a> · <a href="https://sipiteno.com/api/mcp">MCP server</a> · <a href="https://sipiteno.com/openapi.json">OpenAPI</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></p>
 </div>
 <h2>What is checked</h2>
 <ul><li>Length for the country (89 IBAN countries)</li><li>Mod-97 check digits</li><li>Bank code extracted from the BBAN</li><li>SEPA and EU/EEA scope</li><li>Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL)</li></ul>

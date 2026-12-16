@@ -1,6 +1,6 @@
 # Sipiteno
 
-> Sipiteno sells 601 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. No API key, no account, no subscription. Every tool has a free preview.
+> Sipiteno sells 601 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. Payment is also possible with MPP (Tempo), and via XRPL by opt-in. No API key, no account, no subscription. Every tool has a free preview.
 
 Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 
@@ -8,16 +8,19 @@ Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 
 1. Call the free preview of a tool to see the answer format. The preview is not charged.
 2. Call the paid endpoint. It answers HTTP 402 with the price and payment details.
-3. Pay in USDC on Base and repeat the call to get the full JSON answer.
+3. Pay in USDC on Base (or with MPP Tempo, or via XRPL by opt-in) and repeat the call to get the full JSON answer.
 
 ## Key pages
 
 - [All x402 tools](https://sipiteno.com/x402-tools): one page listing every tool
 - [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price
 - [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links
-- [EU VAT number validation API](https://sipiteno.com/eu-vat-number-validation-api)
-- [IBAN validation API](https://sipiteno.com/iban-validation-api)
-- [Sanctions screening API](https://sipiteno.com/sanctions-screening-api)
+- [Use Sipiteno tools inside Claude, ChatGPT and Cursor](https://sipiteno.com/connect): add the remote MCP server https://sipiteno.com/mcp
+- [EU VAT number validation API](https://sipiteno.com/eu-vat-number-validation-api): VIES check, $0.01 per call, free preview
+- [IBAN validation API](https://sipiteno.com/iban-validation-api): length, mod-97, SEPA scope, optional BIC fit, $0.005 per call, free preview
+- [Sanctions screening API](https://sipiteno.com/sanctions-screening-api): OFAC SDN and Consolidated lists, $0.005 per call, free preview
+- [Payee checks before an AI agent pays an invoice](https://sipiteno.com/agent-payee-checks): VAT, IBAN and OFAC checks, $0.02 per payee
+- [EU VAT check: free VIES API vs pay-per-call](https://sipiteno.com/eu-vat-check-vs-vies)
 
 ## Core pre-check tools
 
