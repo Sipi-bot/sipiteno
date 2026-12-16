@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI content cost checklist: image, voice and video bills before they surprise you (2026 guide)</title>
+<meta name="description" content="AI content bills rarely surprise teams with volume - they surprise with the regen tax. The checklist that keeps your image, text-to-speech and video generation pipelines predictable, with three free cost calculators.">
+<meta name="keywords" content="AI content cost, AI image generation cost, text to speech cost calculator, AI video generation cost, regen tax, AI content budget 2027">
+<link rel="canonical" href="https://sipiteno.com/ai-content-cost-checklist">
+<meta property="og:title" content="AI content cost checklist: the regen tax eats budgets first">
+<meta property="og:description" content="Image, voice and video generation bills rarely surprise with volume - they surprise with regeneration. The 2026 checklist, free calculators included.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/ai-content-cost-checklist">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+.cta{background:#0f172a;color:#e2e8f0;border-radius:.6rem;padding:1.3rem 1.4rem;margin:1.6rem 0}
+.cta a{color:#7dd3fc}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the regen tax in AI content pipelines?","acceptedAnswer":{"@type":"Answer","text":"The share of your generation bill spent re-creating output the first pass got wrong: images rejected and regenerated, voice takes re-synthesized, video clips re-rendered. At 25% regen rate the tax alone is 20% of total spend, and past 40% it becomes the biggest line item - bigger than storage or the base generations."}},
+{"@type":"Question","name":"How much cheaper is AI content than human production?","acceptedAnswer":{"@type":"Answer","text":"For steady volume it is routinely 10x or more: 80 images a day cost about 120 USD a month on typical image APIs versus 96,000 USD human-designed; 20 minutes of narration a day costs about 69 USD on TTS versus 30,000 USD voice-over; generated footage often beats 120 USD per finished minute of human editing."}},
+{"@type":"Question","name":"How do I calculate my AI content pipeline cost?","acceptedAnswer":{"@type":"Answer","text":"Multiply daily volume by 30, add the regen rate as extra generations, multiply by per-unit price, and add storage carry. The free calculators at sipiteno.com do this for image, text-to-speech and video pipelines and return a verdict: cut the regen tax, keep automating, or the bill is already fine."}}
+]}
+</script>
+</head>
+<body>
+<main>
+<h1>AI content cost checklist: the bill that surprises is never volume</h1>
+<p class="lead">Teams budget for images, narration and video by counting what they plan to make. The invoice disagrees: what it counts is what they made <em>plus everything they remade</em>. This is the checklist that keeps the three big AI content pipelines predictable.</p>
+
+<h2>The regen tax is the line item nobody budgets</h2>
+<p>Every generative pipeline has a hidden multiplier: the regen tax. Agents reject the first image and run it again. Narration comes out flat and gets re-synthesized. Video clips miss the brief and re-render. At a 25% regen rate, one in four generations is a second take you pay full price for, and the tax alone is 20% of your total spend. Past a 40% regen rate the tax becomes your single biggest line item, bigger than storage, bigger than the first passes.</p>
+
+<h2>The three pipelines, one checklist</h2>
+<table>
+<tr><th>Pipeline</th><th>What drives the bill</th><th>The human comparison</th></tr>
+<tr><td>Image generation</td><td>images/day x price + regen rate + storage carry</td><td>human design per image (typically 40 USD+)</td></tr>
+<tr><td>Text-to-speech</td><td>chars/day x per-1k price + retry rate on takes</td><td>voice-over per finished minute (typically 50 USD+)</td></tr>
+<tr><td>Video generation</td><td>clips/day x seconds x per-second price + regen rate</td><td>video editing per finished minute (typically 120 USD+)</td></tr>
+</table>
+
+<h2>The checklist</h2>
+<div class="card">
+<p><strong>1. Measure your real regen rate.</strong> Most teams guess 5-10%. Logs usually show 20-35%. This one number decides where the money goes.</p>
+<p><strong>2. Pin prompts and seeds for anything reusable.</strong> Brand assets, recurring formats and templates should never regenerate from scratch.</p>
+<p><strong>3. Only regenerate on hard failures.</strong> "Different but fine" output that you regenerate anyway is pure tax.</p>
+<p><strong>4. Put storage in the model.</strong> Images and video pile up in object storage; a few cents per GB per month becomes real at scale.</p>
+<p><strong>5. Compare against the human quote, not against zero.</strong> If your pipeline saves 10x or more against human production, scale it; optimizing pennies wastes the win.</p>
+<p><strong>6. Set a monthly cap and a 2x alert.</strong> Generative APIs are the easiest line item in the company to double overnight.</p>
+<p><strong>7. Re-run the numbers monthly.</strong> Prices on generation APIs move every quarter; a verdict from last quarter may be stale.</p>
+</div>
+
+<h2>Free calculators for each pipeline</h2>
+<p>Each one takes your volumes and prices, prices the regen tax and the human equivalent, and returns a verdict with a next action. Every calculator has a free preview, no account, pay-per-call only if you automate it:</p>
+<ul>
+<li><a href="/x402-tools/x402-image-gen-cost">Image generation cost</a> - regen tax, storage carry, human-design equivalent</li>
+<li><a href="/x402-tools/x402-tts-cost">Text-to-speech cost</a> - retry tax on takes, audio minutes, voice-over equivalent</li>
+<li><a href="/x402-tools/x402-video-gen-cost">Video generation cost</a> - regen tax on clips, finished minutes, editor equivalent</li>
+</ul>
+
+<div class="cta">
+<p><strong>Automate the check.</strong> All three calculators are machine-payable x402 APIs on Base: an agent calls the endpoint, gets a 402 challenge, pays 0.002 USDC and gets the verdict as JSON. Catalog and docs: <a href="/x402-catalog">sipiteno.com/x402-catalog</a>.</p>
+</div>
+
+<footer>Sipiteno runs 567 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+</main>
+</body>
+</html>

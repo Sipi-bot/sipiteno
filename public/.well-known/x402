@@ -13013,6 +13013,14 @@
         "GET"
       ],
       "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-video-gen-cost",
+      "description": "x402-video-gen-cost: what does an agent's video-generation pipeline cost per month? Raw generated seconds, the regen tax on rejected clips, finished minutes produced, the human video-editor equivalent for the same footage and a verdict, returning cut_regen / keep_automating / cost_fine. Params: clips_day=, seconds_per_clip=, price_per_second_usd=, regen_rate_pct=, human_editor_usd_min= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
