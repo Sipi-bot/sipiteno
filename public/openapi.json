@@ -54583,6 +54583,90 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-split-payout-fit": {
+      "get": {
+        "summary": "x402 Split Payout Fit",
+        "description": "x402-split-payout-fit: @x402/svm 2.33.0 (2 Dec 2026) settles one x402 payment to a merchant plus up to eight recipients atomically on Solana - fees, commissions, revenue shares without manual payouts. Send payees_count=2..9+, monthly_split_payments=, manual_payout_usd_each=, split_overhead_usd_per_payment= to price manual vs atomic payout cost per month and get an adopt/keep verdict. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "payees_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "recipients per split payment including you, integer 1-50, required",
+            "example": "4"
+          },
+          {
+            "name": "monthly_split_payments",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "split payments per month, integer, required",
+            "example": "600"
+          },
+          {
+            "name": "manual_payout_usd_each",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "all-in cost of one manual payout (labor, fees, gas), USD, required",
+            "example": "0.85"
+          },
+          {
+            "name": "split_overhead_usd_per_payment",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "per-payment cost of the atomic split, USD, required",
+            "example": "0.02"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Split Payout Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {
