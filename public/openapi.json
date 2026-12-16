@@ -53707,6 +53707,194 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-guided-onboarding-fit": {
+      "get": {
+        "summary": "Guided Onboarding Fit",
+        "description": "x402-guided-onboarding-fit: should a seller walk every new agent buyer through onboarding or ship self-serve docs? Guided labor cost versus the activation value it adds and a verdict, returning go_guided / hybrid_tier / go_self_serve. Params: signups_month=, guided_minutes_per_signup=, ops_usd_hour=, activation_uplift_pct=, value_per_activation_usd= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "signups_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "new agent buyer signups per month, integer, required",
+            "example": "150"
+          },
+          {
+            "name": "guided_minutes_per_signup",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes of guided setup per signup, required",
+            "example": "45"
+          },
+          {
+            "name": "ops_usd_hour",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD hourly cost of the team running onboarding, required",
+            "example": "40"
+          },
+          {
+            "name": "activation_uplift_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "extra activations guided onboarding produces versus self-serve, 0-100, required",
+            "example": "40"
+          },
+          {
+            "name": "value_per_activation_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly value of one activated buyer, required",
+            "example": "25"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Guided Onboarding Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-net-terms-vs-instant-fit": {
+      "get": {
+        "summary": "Net Terms vs Instant Fit",
+        "description": "x402-net-terms-vs-instant-fit: should a seller offer agent buyers net-30/60 invoice terms or push instant x402 settlement with a discount? Capital carry plus default risk versus the discount cost and a verdict, returning push_instant / test_both / offer_terms. Params: invoice_usd_month=, net_days=, capital_apr_pct=, default_rate_pct=, instant_discount_pct= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "invoice_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly invoiced sales volume, required",
+            "example": "50000"
+          },
+          {
+            "name": "net_days",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "payment terms length in days (30, 60), required",
+            "example": "30"
+          },
+          {
+            "name": "capital_apr_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your annual cost of capital, percent, required",
+            "example": "12"
+          },
+          {
+            "name": "default_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected share of invoiced revenue never collected, 0-100, required",
+            "example": "1"
+          },
+          {
+            "name": "instant_discount_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "discount you would give for instant x402 settlement, 0-100, required",
+            "example": "1.5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Net Terms vs Instant Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {
