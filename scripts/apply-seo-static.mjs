@@ -74,5 +74,17 @@ edit("public/intel-feed.html", (s) => s.replace(/<a href="\/x402-tools">all \d+ 
 
 edit("public/x402-catalog.html", (s) => s.replace(/receives a 402 challenge with the \$0\.002 USDC price/g, `receives a 402 challenge with the price (${RANGE} USDC per call)`));
 
+// /connect and /x402-mcp-server (added/refreshed by 252ca67c9): keep their tool count on the computed count.
+for (const file of ["public/connect.html", "public/x402-mcp-server.html"]) {
+  edit(file, (s) => s
+    .replace(/\b\d{2,4}(?= (?:paid )?(?:x402 )?(?:API )?tools\b)/g, String(N))
+    .replace(/\b\d{2,4}(?= Tools Your AI Agent)/g, String(N))
+    .replace(/\b\d{2,4}(?= paid tools for your AI agent)/g, String(N)));
+}
+// "Prices start at $0.002" is below the real minimum ($0.001, x402-pii-redact): use the computed minimum.
+edit("public/x402-mcp-server.html", (s) => s
+  .replace(/Prices start at \$[\d.]+\./, `Prices start at ${F.minPrice}.`)
+  .replace(/tools priced per call from \$[\d.]+ USDC/, `tools priced per call from ${F.minPrice} USDC`));
+
 console.log(`apply-seo-static: count ${N}, range ${RANGE}`);
 for (const l of log) console.log("  " + l);
