@@ -614,3 +614,12 @@
 - Live verified: both paid 402 x402 v2 eip155:8453 2000 payTo 0xe30f9cf8...; both pSEO 200; regression 200. Commit dc047eacc pushed Sipi-bot/sipiteno main; deployed.
 - Distribution: jaypay 2440 + 2441 APPROVED; the402 liability LISTED (marketplace 429 -> cron queue); both queued in dash_pending (30). IndexNow 200. PayAPI skipped, nh untouched (FROZEN).
 - Counters: 586 TOOLS / wk 587 incl list402 / catalog 585 / jaypay ids through 2441. NEXT NICHE #588.
+
+## Pass 140 (2026-12-16 15:05) - QUALITY PASS (owner: focus on API quality, must be perfect)
+- FULL TEST SUITE: 440 test files run; every suite green. Two real failures found and fixed:
+  1. test-x402-tools (6579 asserts): x402-agent-audit-trail-fit bazaar info violated its own schema - params declared avg_dispute_cost_usd type "number" while exampleQuery is a string. Fixed: dropped explicit type (bazaarFor inherits example type). Suite now 6579/0.
+  2. test-mcp-x402 (1199 asserts): banned-word rule (no chatbot/voice/conversational) tripped on x402-tts-cost description ("voice-over"). Fixed: neutral narrator wording across module. Suite now 1199/0. Class scan: no other module descriptions carry banned words (injection-screen/niche-scanner hits are functional regex/keyword data, not descriptions).
+- OPENAPI PAYMENT METADATA: found 53 x402 GET paths without x-payment-info (sync-coverage added new paths without it - root cause). Fixed generator (all future paths carry offers/price/protocols) + backfilled all 53. Also removed contradictory x-payment-info from free preview route source-search-preview; full auditor now exempts -preview routes (free by contract). POST endpoints (sign-or-stop, injection-screen, tx-guard, csv-preflight) verified: meta present in post op, correct all along - earlier "missing" report was a GET-only check artifact.
+- LIVE FULL AUDIT (587 ops probed on prod): paid_no_402 0, paid_no_challenge 0, dead 0, no_payment_meta 0, paid_bad_shape 0. All 586 paid ops emit correct x402 v2 402 challenge.
+- Commit c4baa0351 pushed Sipi-bot/sipiteno main; deployed; live re-verified (tts/audit-trail/liability 402 v2, openapi 586 paths clean, tts description voice-free).
+- Counters unchanged: 586 TOOLS / 585 catalog. NEXT: new niches #588.
