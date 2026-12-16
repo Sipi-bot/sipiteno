@@ -3,6 +3,21 @@
 // 8 search-phrased tags and bazaar.category/tags in the extension; ours led with the brand word.
 // Only the 402 discovery fields change. Prices, params, behaviour unchanged.
 export const DISCOVERY_META = {
+  "mydata-precheck": {
+    "serviceName": "Greek myDATA Invoice Precheck (AADE e-invoice validation)",
+    "descriptionLead": "myDATA invoice pre-check by Sipiteno (AADE v2.0.2 rules, E3 classifications). ",
+    "tags": [
+      "mydata",
+      "aade",
+      "greece",
+      "e-invoicing",
+      "invoice-validation",
+      "e3-classification",
+      "vat",
+      "accounting-agents"
+    ],
+    "category": "data"
+  },
   "sanctions-screen": {
     "serviceName": "Sanctions Screening API (OFAC SDN + Consolidated)",
     "descriptionLead": "Sanctions check by Sipiteno. ",

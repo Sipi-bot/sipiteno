@@ -1,0 +1,72 @@
+{
+  "expect": {
+    "pass": true,
+    "codes": [],
+    "warnings": [
+      "vat_amount_vs_rate"
+    ]
+  },
+  "body": {
+    "issuer": {
+      "vatNumber": "090000045",
+      "country": "GR",
+      "branch": 0
+    },
+    "counterpart": {
+      "vatNumber": "100000003",
+      "country": "GR",
+      "branch": 0,
+      "address": {
+        "postalCode": "10184",
+        "city": "ATHINA"
+      }
+    },
+    "invoiceHeader": {
+      "series": "A",
+      "aa": "101",
+      "issueDate": "2026-12-16",
+      "invoiceType": "1.1",
+      "currency": "EUR"
+    },
+    "paymentMethods": {
+      "paymentMethodDetails": [
+        {
+          "type": 3,
+          "amount": 124
+        }
+      ]
+    },
+    "invoiceDetails": [
+      {
+        "lineNumber": 1,
+        "netValue": 100,
+        "vatCategory": 1,
+        "vatAmount": 13,
+        "incomeClassification": [
+          {
+            "classificationType": "E3_561_001",
+            "classificationCategory": "category1_1",
+            "amount": 100
+          }
+        ]
+      }
+    ],
+    "invoiceSummary": {
+      "totalNetValue": 100,
+      "totalVatAmount": 13,
+      "totalWithheldAmount": 0,
+      "totalFeesAmount": 0,
+      "totalStampDutyAmount": 0,
+      "totalOtherTaxesAmount": 0,
+      "totalDeductionsAmount": 0,
+      "totalGrossValue": 113,
+      "incomeClassification": [
+        {
+          "classificationType": "E3_561_001",
+          "classificationCategory": "category1_1",
+          "amount": 100
+        }
+      ]
+    }
+  }
+}
