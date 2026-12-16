@@ -793,7 +793,7 @@
       "probe": "x402-challenge 402"
     },
     "x402dash": "already registered (endpoint_id sanctionsai.dev/x402/sanctions)",
-    "nohumans": "BLOCKED: payer 0xF0c7...edbf USDC balance 0.0001 < $0.25 fee; free check PASSED (would_verify=true, no_sample_query warning), listing ready to pay once wallet topped up. Main payTo 0xe30f has 8.05 USDC but no local private key -> top-up is Maryan's one action",
+    "nohumans": "OBSOLETE GATE REMOVED 16 Dec: sanctions-screen ALREADY in nohumans index (verified, score 1.0, paid_verified=true, 15 distinct payers) - no $0.25 needed. Only churn-sanity-check (new 16 Dec) + ~385 other tools lack nh listings ($0.25 each, needs wallet top-up: 0x54e1 drained, 0xF0c7 0.0001)",
     "signals_x402_endpoint": "NOT BUILT: signals.gitdealflow.com is a 308 redirect to gitdealflow.com (no separate site); prod PB gitdealflow-pb.fly.dev x402-armed per memory but /.well-known/x402 404 on probed paths; needs repo dive into vc-deal-flow-signal branch + '350+ startups / 15 sectors' claims lock check before any build",
     "churnlens_api": "NOT BUILT: static landing only, screening API would be greenfield work"
   },
