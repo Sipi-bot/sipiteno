@@ -51677,6 +51677,82 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-token-vault-fit": {
+      "get": {
+        "summary": "Agent Token Vault Fit",
+        "description": "x402-agent-token-vault-fit: should agent payment credentials live in a token vault (Stripe Vault, Lithic Strata style) instead of raw card data? The raw-card compliance and labor bill versus the vaulted setup and a verdict, returning adopt_vault / trial_vault / keep_raw. Params: card_ops_minutes_month=, ops_usd_hour=, pci_audit_usd_month=, vault_fee_usd_month=, labor_savings_pct=, pci_savings_pct= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "card_ops_minutes_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes per month your team spends handling raw card credentials for agents, required",
+            "example": "600"
+          },
+          {
+            "name": "ops_usd_hour",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD hourly cost of that team, required",
+            "example": "35"
+          },
+          {
+            "name": "pci_audit_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly cost of PCI scope from handling raw cards, required",
+            "example": "1500"
+          },
+          {
+            "name": "vault_fee_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly fee of the token vault, required",
+            "example": "300"
+          },
+          {
+            "name": "labor_savings_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of card-handling labor the vault removes, 0-100, required",
+            "example": "70"
+          },
+          {
+            "name": "pci_savings_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of PCI scope cost the vault removes, 0-100, required",
+            "example": "60"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

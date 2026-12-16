@@ -79,6 +79,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/agentic-commerce-cost-guides</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/agentic-commerce-standards-checker</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1741,6 +1747,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-orchestration-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-overlap-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1748,6 +1760,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-password-manager-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-permission-fit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1844,6 +1862,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-sms-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-spend-cap-fit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -4566,7 +4590,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://sipiteno.com/agentic-commerce-cost-guides</loc></url>
-  <url><loc>https://sipiteno.com/x402-tools/x402-machine-paywall-fit</loc></url>
-  <url><loc>https://sipiteno.com/x402-tools/x402-agent-autonomy-fit</loc></url>
+  <url><loc>https://sipiteno.com/agentic-economy-news-2026-12</loc></url>
+  <url><loc>https://sipiteno.com/x402-tools/x402-agent-token-vault-fit</loc></url>
 </urlset>
