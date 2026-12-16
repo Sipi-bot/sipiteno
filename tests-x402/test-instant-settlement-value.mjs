@@ -1,0 +1,28 @@
+// tests-x402/test-instant-settlement-value.mjs
+import { instantSettlementValueTool } from "../api/_lib/x402tools/x402-instant-settlement-value.mjs";
+const t = instantSettlementValueTool;
+let pass = 0, fail = 0;
+const ok = (n, c) => { if (c) pass++; else { fail++; console.log("FAIL:", n); } };
+ok("slug", t.slug === "x402-instant-settlement-value");
+ok("priceAtomic", t.priceAtomic === 2000);
+ok("desc", t.description.length <= 500 && t.description.endsWith("Deterministic math, no account, $0.002 on Base."));
+ok("example covers required", t.required.every((k) => t.exampleQuery[k] !== undefined));
+ok("validate ok", t.validate(t.exampleQuery).ok === true);
+const res = t.run(t.validate(t.exampleQuery).value);
+ok("float 493.15", res.float_cost_month_usd === 493.15);
+ok("switch_instant", res.verdict === "switch_instant");
+ok("split_rails", t.run({ revenue_month_usd: 50000, card_settlement_days: 30, apr_pct: 12, instant_cost_usd_month: 250 }).verdict === "split_rails");
+ok("keep_cards", t.run({ revenue_month_usd: 50000, card_settlement_days: 30, apr_pct: 12, instant_cost_usd_month: 1200 }).verdict === "keep_cards");
+ok("boundary float just over 2x instant: instant 246.57 -> 2x 493.14 < 493.15 -> switch", t.run({ revenue_month_usd: 50000, card_settlement_days: 30, apr_pct: 12, instant_cost_usd_month: 246.57 }).verdict === "switch_instant");
+ok("boundary float exactly 2x instant: instant 246.58 -> 493.16 > 493.15 false -> split", t.run({ revenue_month_usd: 50000, card_settlement_days: 30, apr_pct: 12, instant_cost_usd_month: 246.58 }).verdict === "split_rails");
+ok("boundary instant exactly 2x float: 986.3 -> not > -> split", t.run({ revenue_month_usd: 50000, card_settlement_days: 30, apr_pct: 12, instant_cost_usd_month: 986.3 }).verdict === "split_rails");
+ok("boundary instant just over 2x float: 986.31 -> keep_cards", t.run({ revenue_month_usd: 50000, card_settlement_days: 30, apr_pct: 12, instant_cost_usd_month: 986.31 }).verdict === "keep_cards");
+ok("zero volume split_rails", t.run({ revenue_month_usd: 0, card_settlement_days: 0, apr_pct: 0, instant_cost_usd_month: 0 }).verdict === "split_rails");
+ok("bad days 366 rejected", t.validate({ revenue_month_usd: 1, card_settlement_days: 366, apr_pct: 1, instant_cost_usd_month: 1 }).ok === false);
+ok("bad apr 101 rejected", t.validate({ revenue_month_usd: 1, card_settlement_days: 1, apr_pct: 101, instant_cost_usd_month: 1 }).ok === false);
+ok("negative revenue rejected", t.validate({ revenue_month_usd: -1, card_settlement_days: 1, apr_pct: 1, instant_cost_usd_month: 1 }).ok === false);
+ok("run throws", (() => { try { t.run({}); return false; } catch { return true; } })());
+ok("no NaN", !JSON.stringify(res).includes("NaN"));
+ok("example matches", JSON.stringify(t.outputExample) === JSON.stringify(res));
+console.log(`PASS: ${pass} FAIL: ${fail}`);
+if (fail > 0) process.exit(1);

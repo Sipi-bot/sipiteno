@@ -51753,6 +51753,128 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-audit-trail-fit": {
+      "get": {
+        "summary": "Agent Audit Trail Fit",
+        "description": "x402-agent-audit-trail-fit: should you keep signed audit trails for agent payments? The dispute recovery a proven record wins versus the storage bill and a verdict, returning keep_trails / trim_trails / drop_trails. Params: payments_month=, dispute_rate_pct=, avg_dispute_cost_usd=, win_rate_uplift_pct=, storage_cost_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "payments_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent payments you process per month, required",
+            "example": "5000"
+          },
+          {
+            "name": "dispute_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of payments that end in a dispute or refund fight, 0-100, required",
+            "example": "2"
+          },
+          {
+            "name": "avg_dispute_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD average value of one dispute or refund fight, required",
+            "example": "220"
+          },
+          {
+            "name": "win_rate_uplift_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "extra disputes won with a signed trail versus without, 0-100, required",
+            "example": "30"
+          },
+          {
+            "name": "storage_cost_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly cost of storing signed trails, required",
+            "example": "400"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-instant-settlement-value": {
+      "get": {
+        "summary": "Instant Settlement Value",
+        "description": "x402-instant-settlement-value: what is the working-capital value of instant stablecoin settlement versus card rails that settle in N days? The float cost of waiting and a verdict, returning switch_instant / split_rails / keep_cards. Params: revenue_month_usd=, card_settlement_days=, apr_pct=, instant_cost_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "revenue_month_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD revenue that would settle instantly instead of after card settlement, required",
+            "example": "50000"
+          },
+          {
+            "name": "card_settlement_days",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "days a card payout takes to reach your account, required",
+            "example": "30"
+          },
+          {
+            "name": "apr_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your annual cost of capital or APR, 0-100, required",
+            "example": "12"
+          },
+          {
+            "name": "instant_cost_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly cost of instant rails (gas, processor fees), required",
+            "example": "50"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

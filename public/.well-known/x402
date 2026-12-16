@@ -13117,6 +13117,22 @@
         "GET"
       ],
       "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-instant-settlement-value",
+      "description": "x402-instant-settlement-value: what is the working-capital value of instant stablecoin settlement versus card rails that settle in N days? The float cost of waiting and a verdict, returning switch_instant / split_rails / keep_cards. Params: revenue_month_usd=, card_settlement_days=, apr_pct=, instant_cost_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-audit-trail-fit",
+      "description": "x402-agent-audit-trail-fit: should you keep signed audit trails for agent payments? The dispute recovery a proven record wins versus the storage bill and a verdict, returning keep_trails / trim_trails / drop_trails. Params: payments_month=, dispute_rate_pct=, avg_dispute_cost_usd=, win_rate_uplift_pct=, storage_cost_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
