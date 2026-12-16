@@ -165,6 +165,7 @@ const STALE_COUNTS_2 = [
   ["public/ai-plugin.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
   ["public/.well-known/agent-card.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
   ["public/.well-known/ai-plugin.json", /\b\d+\+? deterministic machine-payable APIs/g, `${N} deterministic machine-payable APIs`],
+  ["public/agent-readiness/index.html", /\b\d+\+?-agent-ready tools/g, `${N}-agent-ready tools`],
   ["public/.well-known/ai-plugin.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
   ["public/openapi.json", /catalog distribution \(\d+\+? shipped tools\)/g, `catalog distribution (${N} shipped tools)`],
   ["public/openapi.json", /catalog of \d+\+? priced tools/g, `catalog of ${N} priced tools`],
