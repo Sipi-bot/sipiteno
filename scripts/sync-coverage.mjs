@@ -54,12 +54,24 @@ for (const f of files) {
       description: (p && p.description) || name,
       example: String((tool.exampleQuery || {})[name] ?? "")
     }));
-    oa.paths[apiPath] = { get: {
+    const op = {
       summary: (tool.serviceName || slug).replace(/^Sipiteno /, ""),
       description: tool.description || "",
       parameters: params,
       responses: { "200": { description: "result" }, "402": { description: "x402 v2 payment challenge" } }
-    } };
+    };
+    // paid routes must carry x-payment-info discovery metadata
+    if (tool.priceAtomic !== undefined) {
+      op["x-payment-info"] = {
+        offers: [{
+          intent: "charge", method: "x402", amount: String(tool.priceAtomic),
+          currency: "usdc", description: tool.serviceName || slug
+        }],
+        price: { mode: "fixed", currency: "USD", amount: (tool.priceAtomic / 1e6).toString() },
+        protocols: [{ x402: {} }, { mpp: { method: "x402", intent: "charge", currency: "USDC" } }]
+      };
+    }
+    oa.paths[apiPath] = { get: op };
     addedOa++;
   }
 

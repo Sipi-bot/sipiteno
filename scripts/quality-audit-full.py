@@ -79,7 +79,8 @@ for p, methods in d["paths"].items():
                 proto_keys.update(pr.keys())
             if not proto_keys:
                 fails["paid_bad_shape"].append(f"{p}: protocols empty")
-        elif p.startswith("/api/x402/"):
+        elif p.startswith("/api/x402/") and not p.endswith("-preview"):
+            # -preview routes are free by contract; only paid endpoints need metadata
             fails["no_payment_meta"].append(f"{m.upper()} {p}")
 
 out = {

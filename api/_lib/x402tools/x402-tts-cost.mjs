@@ -1,6 +1,6 @@
 // x402-tts-cost: what does an agent's text-to-speech pipeline really cost per
 // month? Raw characters synthesized, the retry tax (takes rejected and
-// re-synthesized), audio minutes produced, the human voice-over equivalent for
+// re-synthesized), audio minutes produced, the human narrator equivalent for
 // the same audio and a verdict, returning cut_regen / keep_automating / cost_fine.
 
 const round2 = (n) => Math.round(n * 100) / 100;
@@ -25,24 +25,24 @@ function ttsCost(v) {
   const copy = {
     cut_regen: {
       money_note:
-        "tts cost: the retry tax is the biggest line item - rejected takes re-synthesized eat over 40% of the bill, so every script or voice-stability fix pays for itself immediately",
+        "tts cost: the retry tax is the biggest line item - rejected takes re-synthesized eat over 40% of the bill, so every script or narration-stability fix pays for itself immediately",
       action:
-        "lock narration scripts before synthesis, pin voice settings, and only re-synthesize on hard failures, then re-run this tool to watch the retry share drop below 40%",
+        "lock narration scripts before synthesis, pin narration settings, and only re-synthesize on hard failures, then re-run this tool to watch the retry share drop below 40%",
     },
     keep_automating: {
       money_note:
-        "tts cost: machine speech is at least 10x cheaper than a human voice-over for this audio volume - the pipeline is a bargain, scale volume before optimizing pennies",
+        "tts cost: machine speech is at least 10x cheaper than a human narrator for this audio volume - the pipeline is a bargain, scale volume before optimizing pennies",
       action:
         "raise chars_day toward your real narration demand, keep price_per_1k_chars on the cheapest tier that passes your quality bar, and re-run monthly to confirm the human-equivalent gap stays wide",
     },
     cost_fine: {
       money_note:
-        "tts cost: synthesis spend is small next to the human voice-over alternative - no lever is worth pulling yet, just keep the bill visible",
+        "tts cost: synthesis spend is small next to the human narrator alternative - no lever is worth pulling yet, just keep the bill visible",
       action:
         "set a monthly budget cap on the TTS provider, alert at 2x this month's total, and re-run this tool if audio volume or the per-character price moves",
     },
   };
-  const headline = `tts cost: ${v.chars_day} chars/day with ${v.retry_rate_pct}% retries runs ${total_chars_month} chars/month = ${tts_month_usd} USD/month all-in; ${audio_minutes_month} audio minutes human-voiced would cost ${human_equiv_month_usd} USD (retry tax ${retry_tax_month_usd} USD = ${retry_share_pct}% of spend)`;
+  const headline = `tts cost: ${v.chars_day} chars/day with ${v.retry_rate_pct}% retries runs ${total_chars_month} chars/month = ${tts_month_usd} USD/month all-in; ${audio_minutes_month} audio minutes human-narrated would cost ${human_equiv_month_usd} USD (retry tax ${retry_tax_month_usd} USD = ${retry_share_pct}% of spend)`;
   return {
     raw_chars_month,
     retry_extra_chars,
@@ -70,13 +70,13 @@ export const ttsCostTool = {
   serviceName: "Sipiteno TTS Cost",
   tags: ["agent-tools", "developer-tools", "cost"],
   description:
-    "x402-tts-cost: what does an agent's text-to-speech pipeline cost per month? Raw characters, the retry tax on rejected takes, audio minutes produced, the human voice-over equivalent for the same audio and a verdict, returning cut_regen / keep_automating / cost_fine. Params: chars_day=, price_per_1k_chars_usd=, retry_rate_pct=, chars_per_audio_minute=, human_vo_usd_min= (required). Deterministic math, no account, $0.002 on Base.",
+    "x402-tts-cost: what does an agent's text-to-speech pipeline cost per month? Raw characters, the retry tax on rejected takes, audio minutes produced, the human narrator equivalent for the same audio and a verdict, returning cut_regen / keep_automating / cost_fine. Params: chars_day=, price_per_1k_chars_usd=, retry_rate_pct=, chars_per_audio_minute=, human_vo_usd_min= (required). Deterministic math, no account, $0.002 on Base.",
   params: {
     chars_day: { description: "characters your agent synthesizes per day, required" },
     price_per_1k_chars_usd: { description: "USD cost per 1,000 characters on your TTS API, required" },
     retry_rate_pct: { description: "percent of audio rejected and re-synthesized, 0-100, required" },
     chars_per_audio_minute: { description: "characters of script per minute of finished audio (~1000), required" },
-    human_vo_usd_min: { description: "USD per minute for a human voice-over of similar quality, required" },
+    human_vo_usd_min: { description: "USD per minute for a human narrator of similar quality, required" },
   },
   required: [
     "chars_day",
@@ -122,9 +122,9 @@ export const ttsCostTool = {
     retry_share_pct: 13,
     verdict: "keep_automating",
     money_note:
-      "tts cost: machine speech is at least 10x cheaper than a human voice-over for this audio volume - the pipeline is a bargain, scale volume before optimizing pennies",
+      "tts cost: machine speech is at least 10x cheaper than a human narrator for this audio volume - the pipeline is a bargain, scale volume before optimizing pennies",
     headline:
-      "tts cost: 20000 chars/day with 15% retries runs 690000 chars/month = 69 USD/month all-in; 600 audio minutes human-voiced would cost 30000 USD (retry tax 9 USD = 13% of spend)",
+      "tts cost: 20000 chars/day with 15% retries runs 690000 chars/month = 69 USD/month all-in; 600 audio minutes human-narrated would cost 30000 USD (retry tax 9 USD = 13% of spend)",
     action:
       "raise chars_day toward your real narration demand, keep price_per_1k_chars on the cheapest tier that passes your quality bar, and re-run monthly to confirm the human-equivalent gap stays wide",
     formula_note:
