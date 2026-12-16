@@ -389,7 +389,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Token contract address on Base (0x\u202640 hex)"
+            "description": "Token contract address on Base (0x…40 hex)"
           }
         ],
         "x-sipiteno-example-query": {
@@ -1367,7 +1367,7 @@
             "description": "Invalid input; no payment was taken."
           },
           "402": {
-            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f\u20264b85, amount 5000 atomic USDC on Base."
+            "description": "Payment Required (x402 v2 challenge). payTo 0xe30f…4b85, amount 5000 atomic USDC on Base."
           },
           "404": {
             "description": "no_useful_results: fewer than min_useful useful results, so no payment was taken."
@@ -11360,7 +11360,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "caf\u00e9 Zo\u00eb na\u00efve"
+          "text": "café Zoë naïve"
         },
         "x-sipiteno-params": {
           "text": {
@@ -12828,7 +12828,7 @@
       "get": {
         "operationId": "api_x402_gas_cost_estimate",
         "summary": "Pull quantity+unit pairs from text, offline",
-        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+        "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
         "tags": [
           "x402"
         ],
@@ -13103,7 +13103,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "great launch \ud83c\udf89\ud83c\udf89 thanks \ud83d\udc4d\ud83c\udffd"
+          "text": "great launch 🎉🎉 thanks 👍🏽"
         },
         "x-sipiteno-params": {
           "text": {
@@ -15584,7 +15584,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "text": "Caf\u00e9 Gr\u00fcnde: Best Coffee!"
+          "text": "Café Gründe: Best Coffee!"
         },
         "x-sipiteno-params": {
           "text": {
@@ -50498,6 +50498,102 @@
           },
           "402": {
             "description": "payment required"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-churn-sanity-check": {
+      "get": {
+        "summary": "Churn Sanity Check",
+        "description": "Churn sanity check for SaaS diligence (x402-churn-sanity-check): grade a seller's claimed churn against raw customer numbers. Implied churn from headcounts, cohort impossibility, churned-count drift, revenue-below-logo flag, MRR at risk, verdict plausible/stretched/red_flag plus 10 seller questions. $0.005 USDC on Base. Params: churn_claimed_pct=, customers_start=, customers_end= required; churned_customers=, new_customers=, months=, mrr_usd=, revenue_churn_claimed_pct= optional.",
+        "parameters": [
+          {
+            "name": "churn_claimed_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Seller's claimed monthly churn, percent",
+            "example": "1.5"
+          },
+          {
+            "name": "customers_start",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Customers at period start",
+            "example": "400"
+          },
+          {
+            "name": "customers_end",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Customers at period end",
+            "example": "520"
+          },
+          {
+            "name": "churned_customers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Churned customers reported over the period",
+            "example": "96"
+          },
+          {
+            "name": "new_customers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "New customers won over the period",
+            "example": "216"
+          },
+          {
+            "name": "months",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Period length in months (default 12)",
+            "example": "12"
+          },
+          {
+            "name": "mrr_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Current MRR in USD, for dollars-at-risk",
+            "example": "85000"
+          },
+          {
+            "name": "revenue_churn_claimed_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Seller's claimed monthly revenue churn, percent",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
           }
         }
       }

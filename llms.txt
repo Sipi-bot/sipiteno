@@ -2266,4 +2266,4 @@ GET https://sipiteno.com/api/x402/x402-startup-signal-lookup
 GitHub engineering signals for a tracked startup org (x402-startup-signal-lookup): 14-day commit velocity, velocity change, contributors, contributor growth, new repos, signal type (deceleration, deploy spike, hiring burst, framework migration), stage, geography and sector. 921 GitHub orgs across 20 sectors, quarterly snapshots. Agents use it for VC due diligence, lead gen and market maps before a call. $0.005 USDC on Base. Params: org= (required, GitHub org slug), sector= (optional filter).
 Params: org (GitHub org slug, e.g. langchain-ai); sector (Optional sector slug filter, e.g. ai-ml)
 Free preview: https://sipiteno.com/api/x402/x402-startup-signal-lookup-preview
-
+- [Churn Sanity Check](https://sipiteno.com/api/x402/x402-churn-sanity-check): Churn sanity check for SaaS diligence (x402-churn-sanity-check): grade a seller's claimed churn against raw customer numbers. $0.005/call.

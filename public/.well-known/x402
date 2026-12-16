@@ -3636,7 +3636,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-extract-measurements",
-      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
       "methods": [
         "GET"
       ],
@@ -12981,6 +12981,14 @@
         "GET"
       ],
       "category": "buyer-trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-churn-sanity-check",
+      "description": "Churn sanity check for SaaS diligence (x402-churn-sanity-check): grade a seller's claimed churn against raw customer numbers. Implied churn from headcounts, cohort impossibility, churned-count drift, revenue-below-logo flag, MRR at risk, verdict plausible/stretched/red_flag plus 10 seller questions. $0.005 USDC on Base. Params: churn_claimed_pct=, customers_start=, customers_end= required; churned_customers=, new_customers=, months=, mrr_usd=, revenue_churn_claimed_pct= optional.",
+      "methods": [
+        "GET"
+      ],
+      "category": "diligence"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -15419,7 +15427,7 @@
     {
       "id": "sipiteno.x402-extract-measurements",
       "name": "x402-extract-measurements",
-      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weigh",
+      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weigh",
       "endpoint": "https://sipiteno.com/api/x402/x402-extract-measurements",
       "method": "GET",
       "price_atomic": 2000,
