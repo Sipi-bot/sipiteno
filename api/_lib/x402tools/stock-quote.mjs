@@ -57,6 +57,7 @@ export const stockQuoteTool = {
   },
   async run({ symbol }, { fetch: fetchImpl }) {
     const res = await fetchImpl(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=5d`, { signal: AbortSignal.timeout(15000), headers: UA });
+    if (res.status === 404) return { ok: false, status: 404, error: "symbol_not_found", note: "no payment was taken", hint: "US ticker like AAPL" };
     if (!res.ok) throw new Error(`yahoo_${res.status}`);
     const d = await res.json();
     const r = d?.chart?.result?.[0];
@@ -65,9 +66,23 @@ export const stockQuoteTool = {
     if (price === null || !isFinite(price)) {
       return { ok: false, status: 404, error: "symbol_not_found", note: "no payment was taken", hint: "US ticker like AAPL" };
     }
-    const prev = typeof meta?.chartPreviousClose === "number" ? meta.chartPreviousClose : null;
-    const mkts = (r?.timestamp || []).length;
-    const closes = (r?.indicators?.quote?.[0]?.close || []).filter((c) => typeof c === "number" && isFinite(c));
+    // previous_close = the last completed session's close, NOT meta.chartPreviousClose
+    // (that is the close before the 5-day window starts, which made change_pct wrong:
+    // AAPL 16 Dec showed -7.7% instead of -0.7%).
+    const ts = r?.timestamp || [];
+    const rawCloses = r?.indicators?.quote?.[0]?.close || [];
+    const bars = ts.map((t, i) => ({ t, c: rawCloses[i] })).filter((b) => typeof b.c === "number" && isFinite(b.c));
+    const closes = bars.map((b) => b.c);
+    const mkts = ts.length;
+    const dayKey = (sec) => new Date(sec * 1000).toISOString().slice(0, 10);
+    let prev = typeof meta?.previousClose === "number" ? meta.previousClose : null;
+    if (prev === null && bars.length) {
+      const last = bars[bars.length - 1];
+      const lastIsToday = typeof meta?.regularMarketTime === "number" && dayKey(last.t) === dayKey(meta.regularMarketTime);
+      const ref = lastIsToday ? bars[bars.length - 2] : last;
+      prev = ref ? ref.c : null;
+    }
+    if (prev === null && typeof meta?.chartPreviousClose === "number" && bars.length <= 1) prev = meta.chartPreviousClose;
     const dayRange = [
       typeof meta?.regularMarketDayHigh === "number" ? meta.regularMarketDayHigh : null,
       typeof meta?.regularMarketDayLow === "number" ? meta.regularMarketDayLow : null,
@@ -82,7 +97,7 @@ export const stockQuoteTool = {
         symbol,
         name: meta?.longName || meta?.shortName || null,
         price,
-        previous_close: prev,
+        previous_close: prev !== null ? Math.round(prev * 100) / 100 : null,
         change: prev !== null ? Math.round((price - prev) * 100) / 100 : null,
         change_pct: prev ? Math.round(((price - prev) / prev) * 10000) / 100 : null,
         currency: meta?.currency || "USD",
