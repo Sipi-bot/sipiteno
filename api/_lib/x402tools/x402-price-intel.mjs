@@ -80,7 +80,7 @@ export const priceIntelTool = {
         const local = JSON.parse(fs.readFileSync(path.join(ctx?.cwd || process.cwd(), "public/data/x402-price-snapshot.json"), "utf8"));
         entries = local.entries || [];
       } catch (e) {
-        errors.push("snapshot read failed");
+        // local snapshot is optional (absent in serverless bundles); remote fetch below is the fail-safe
       }
     }
     if (!entries.length) {
@@ -88,7 +88,7 @@ export const priceIntelTool = {
         const res = await _f("https://sipiteno.com/data/x402-price-snapshot.json", { signal: AbortSignal.timeout(10000) });
         const j = await res.json();
         entries = j.entries || [];
-      } catch { errors.push("remote snapshot fetch failed"); }
+      } catch { errors.push("snapshot fetch failed"); }
     }
     const inCat = entries.filter(e => e.category === v.category);
     const pool = inCat.length ? inCat : entries;
