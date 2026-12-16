@@ -13053,6 +13053,14 @@
         "GET"
       ],
       "category": "document-automation"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ssl-cert-cost",
+      "description": "x402-ssl-cert-cost: what does a TLS certificate estate cost per month? Manual renewal labor, the outage risk from missed renewals, and the verdict on automated certificate management, returning switch_auto / migrate_auto / keep_manual. Params: domains=, renew_minutes=, ops_usd_hour=, miss_rate_pct=, outage_cost_usd=, auto_month_usd= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "devops"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

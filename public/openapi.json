@@ -51185,6 +51185,82 @@
           }
         }
       }
+    },
+    "/api/x402/x402-ssl-cert-cost": {
+      "get": {
+        "summary": "SSL Cert Cost",
+        "description": "x402-ssl-cert-cost: what does a TLS certificate estate cost per month? Manual renewal labor, the outage risk from missed renewals, and the verdict on automated certificate management, returning switch_auto / migrate_auto / keep_manual. Params: domains=, renew_minutes=, ops_usd_hour=, miss_rate_pct=, outage_cost_usd=, auto_month_usd= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "domains",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "number of TLS certificates (domains) you maintain, required",
+            "example": "50"
+          },
+          {
+            "name": "renew_minutes",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ops minutes to manually renew one certificate, required",
+            "example": "15"
+          },
+          {
+            "name": "ops_usd_hour",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD hourly cost of the person renewing certificates, required",
+            "example": "30"
+          },
+          {
+            "name": "miss_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of renewals missed per cycle causing an outage, 0-100, required",
+            "example": "2"
+          },
+          {
+            "name": "outage_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD total cost of one missed-renewal outage (downtime, refunds, trust), required",
+            "example": "2500"
+          },
+          {
+            "name": "auto_month_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly cost of automated certificate management, required",
+            "example": "29"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
