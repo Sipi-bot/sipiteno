@@ -768,13 +768,8 @@
       "permanent": true
     },
     {
-      "source": "/pricing",
-      "destination": "/#pricing",
-      "statusCode": 302
-    },
-    {
       "source": "/contact",
-      "destination": "/#order",
+      "destination": "/monday-dial-sheet#order",
       "statusCode": 302
     },
     {
@@ -1019,7 +1014,7 @@
     },
     {
       "source": "/faq",
-      "destination": "/#faq",
+      "destination": "/monday-dial-sheet#faq",
       "permanent": true
     },
     {

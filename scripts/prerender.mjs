@@ -10,6 +10,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
+import { toolFacts, pageSlugFor } from './seo-facts.mjs';
 
 const DIST = join(process.cwd(), 'dist');
 const templatePath = join(DIST, 'index.html');
@@ -355,8 +356,48 @@ function buildResearchListBody() {
 const DS_TITLE = "Monday Dial Sheet: 50 HVAC, plumbing or roofing owners with a reason to call | Sipiteno";
 const DS_DESC = "50 owner-run trade businesses in one US metro, each with a public reason to buy, the page that proves it, the license holder's name, a phone number and an opening line. $97 a sheet.";
 // t2997u (5 Dec 2026): homepage <head> meta describes the x402 pre-checks (x402scan/agents read it); page body stays the Dial Sheet.
-const HOME_X402_TITLE = "264 x402 tools for AI agents on Base: pay per call in USDC | Sipiteno";
-const HOME_X402_DESC = "264 machine-payable tools your AI agent calls without an API key: pre-checks before it pays or signs, SaaS unit economics (LTV, NRR, churn, runway, break-even, exit value), crypto and data lookups. $0.002 per call in USDC on Base via x402, free preview on every tool. MCP at sipiteno.com/mcp.";
+// SEO fixes (16 Dec 2026, approved by Maryan 16 Dec 22:08): homepage title, H1 and meta all describe
+// the x402 agent tools. Count and price range come from the paid tool registry (scripts/seo-facts.mjs).
+const SEO = toolFacts();
+const escHtml = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const HOME_X402_TITLE = `${SEO.count} x402 tools for AI agents on Base: pay per call in USDC | Sipiteno`;
+const HOME_X402_DESC = `${SEO.count} machine-payable tools your AI agent calls without an API key: pre-checks before it pays or signs, SaaS unit economics, crypto and data lookups. From ${SEO.minPrice} to ${SEO.maxPrice} per call in USDC on Base via x402, free preview on every tool. MCP server: com.sipiteno/agent-prechecks.`;
+const HOME_FEATURED = ["preflight", "package-guard", "vat-check", "iban-check", "sanctions-screen", "tx-guard", "token-safety", "sign-or-stop", "domain-trust", "email-check", "fx-rate", "source-search"];
+function buildAgentHomeBody() {
+  const items = HOME_FEATURED.map(sl => SEO.tools.find(t => t.slug === sl)).filter(Boolean)
+    .map(t => `<li><a href="https://sipiteno.com/x402-tools/${pageSlugFor(t)}">${escHtml(t.name)}</a>: ${t.price} per call</li>`).join('\n        ');
+  return `<h1>${SEO.count} x402 tools for AI agents on Base</h1>
+      <p>Pre-checks an agent runs before it pays, signs or sends, plus SaaS unit economics, crypto and data lookups. No API key and no account. Each tool has a free preview; the paid call costs ${SEO.minPrice} to ${SEO.maxPrice} in USDC.</p>
+      <p><a href="https://sipiteno.com/x402-tools">Browse all ${SEO.count} tools</a> | <a href="https://sipiteno.com/pricing">See prices per call</a></p>
+      <ul><li>Free preview on every tool before you pay</li><li>Pay per call, ${SEO.minPrice} to ${SEO.maxPrice} in USDC on Base</li><li>No API key, no account, no monthly plan</li></ul>
+      <h2>Tools agents call before they act</h2>
+      <ul>
+        ${items}
+      </ul>
+      <p><a href="https://sipiteno.com/x402-tools">All ${SEO.count} x402 tools</a></p>
+      <h2>How an agent pays</h2>
+      <ol><li>Call the free preview to see the answer format. The preview is not charged.</li><li>Call the paid endpoint. It answers HTTP 402 with the price and payment details.</li><li>Pay in USDC on Base with the x402 protocol and repeat the call to get the full JSON answer.</li></ol>
+      <p>Agents that speak MCP can use the same tools through the MCP server com.sipiteno/agent-prechecks. Machine-readable lists: <a href="https://sipiteno.com/.well-known/x402">/.well-known/x402</a>, <a href="https://sipiteno.com/openapi.json">openapi.json</a>, <a href="https://sipiteno.com/llms.txt">llms.txt</a>.</p>
+      <h2>Other Sipiteno offers</h2>
+      <p>Appointment-setting agencies: the <a href="https://sipiteno.com/monday-dial-sheet">Monday Dial Sheet</a> and <a href="https://sipiteno.com/research-list">raw research rows</a>.</p>`;
+}
+function buildPricingBody() {
+  const by = new Map();
+  for (const t of SEO.tools) { if (!by.has(t.priceAtomic)) by.set(t.priceAtomic, []); by.get(t.priceAtomic).push(t); }
+  const tiers = [...by.entries()].sort((a, b) => a[0] - b[0]);
+  const rows = tiers.map(([, ts]) => `<tr><td>${ts[0].price} per call</td><td>${ts.length}</td><td>${[...ts].sort((a, b) => a.name.localeCompare(b.name)).map(t => (t.slug === 'catalog' || t.slug === 'store-check') ? escHtml(t.name) : `<a href="https://sipiteno.com/x402-tools/${pageSlugFor(t)}">${escHtml(t.name)}</a>`).join(', ')}</td></tr>`).join('\n          ');
+  return `<h1>x402 tool pricing: free preview, then pay per call</h1>
+      <p>All ${SEO.count} tools cost ${SEO.minPrice} to ${SEO.maxPrice} per paid call, in USDC on Base via x402. Try the free preview of any tool first. No API key, no account, no monthly plan.</p>
+      <table>
+        <thead><tr><th>Price</th><th>Tools</th><th>Tool names</th></tr></thead>
+        <tbody>
+          ${rows}
+        </tbody>
+      </table>
+      <h2>How payment works</h2>
+      <ol><li>Call the free preview to see the answer format. The preview is not charged.</li><li>Call the paid endpoint. It answers HTTP 402 with the price and payment details.</li><li>Pay in USDC on Base with the x402 protocol and repeat the call to get the full JSON answer.</li></ol>
+      <p><a href="https://sipiteno.com/x402-tools">See all ${SEO.count} x402 tools</a> | <a href="https://sipiteno.com/">Home</a></p>`;
+}
 const DS_FAQS = [
   ["Lists are cheap. Why pay $97?", "Raw rows are cheap. A reason to call isn't. Every row here has a trigger, the page that proves it and an opener written for it."],
   ["Where does the data come from?", "Public pages only: state license registers, the business's own website and public job posts. Phone numbers come from the business's own site or listing."],
@@ -383,7 +424,7 @@ function buildDialSheetBody() {
 }
 
 function buildHomepageBody() {
-  return buildDialSheetBody();
+  return buildAgentHomeBody();
 }
 
 function buildHomepageBodyLegacy() {
@@ -766,9 +807,19 @@ const corePages = [
     title: HOME_X402_TITLE,
     description: HOME_X402_DESC,
     canonicalUrl: "https://sipiteno.com/",
-    schemas: [orgSchema, webSiteSchema, DS_FAQ_SCHEMA],
+    schemas: [orgSchema, webSiteSchema],
     breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }],
     bodyContent: buildHomepageBody(),
+  },
+  {
+    // Monday Dial Sheet moved off the homepage (SEO fixes, 16 Dec 2026); same approved copy.
+    path: ['monday-dial-sheet'],
+    title: DS_TITLE,
+    description: DS_DESC,
+    canonicalUrl: "https://sipiteno.com/monday-dial-sheet",
+    schemas: [orgSchema, webSiteSchema, DS_FAQ_SCHEMA],
+    breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }, { name: "Monday Dial Sheet", url: "https://sipiteno.com/monday-dial-sheet" }],
+    bodyContent: buildDialSheetBody(),
   },
   {
     path: ['blog'],
@@ -818,42 +869,10 @@ const corePages = [
   },
   {
     path: ['pricing'],
-    title: "Pricing | Sipiteno - Transparent Consulting Rates",
-    description: "Sipiteno pricing: Business Development $3K-$10K/month, AI Consulting $25K-$100K+, MicroSaaS MVP $15K-$50K, IT Consulting $15K-$75K+. Flexible engagement models.",
+    title: `x402 Tool Pricing: ${SEO.minPrice} to ${SEO.maxPrice} per Call, Free Preview | Sipiteno`,
+    description: `Prices for all ${SEO.count} Sipiteno x402 tools: free preview first, then ${SEO.minPrice} to ${SEO.maxPrice} per paid call in USDC on Base. No API key, no account, no subscription.`,
     canonicalUrl: "https://sipiteno.com/pricing",
-    bodyContent: `<h1>Sipiteno Pricing &amp; Engagement Models — Transparent Rates for Market Expansion</h1>
-      <p><strong>Sipiteno engagements start at $3,000/month for business development retainers and $15,000 for fixed-scope projects.</strong> We offer five engagement models below — from free strategy calls through to comprehensive AI implementation programs. Every proposal includes clear deliverables, timelines, and payment milestones. No hidden fees.</p>
-      <h2>How Much Does Sipiteno Cost?</h2>
-      <p>Our pricing is designed to align with your outcomes. The table below shows our five engagement tiers:</p>
-      <table>
-        <thead>
-          <tr><th>Engagement</th><th>Price Range</th><th>Timeline</th><th>Best For</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Free Strategy Call</td><td>$0</td><td>30 minutes</td><td>Assessment &amp; market scoring</td></tr>
-          <tr><td>Business Development Retainer</td><td>$3,000-$10,000/month</td><td>Ongoing (3+ months)</td><td>Pipeline generation</td></tr>
-          <tr><td>MicroSaaS MVP Development</td><td>$15,000-$50,000</td><td>4-8 weeks</td><td>Product validation, rapid prototyping</td></tr>
-          <tr><td>Market Entry Project</td><td>$25,000-$75,000</td><td>12-16 weeks</td><td>Full country expansion: strategy + execution</td></tr>
-          <tr><td>AI Implementation Program</td><td>$25,000-$100,000+</td><td>8-24 weeks</td><td>Custom AI solutions, ML pipelines, automation</td></tr>
-          <tr><td>Hourly Consulting</td><td>$150-$300/hour</td><td>Flexible</td><td>Advisory, code review, technical assessment</td></tr>
-        </tbody>
-      </table>
-      <h2>What's Included in Each Engagement?</h2>
-      <h3>Business Development Retainer ($3,000-$10,000/month)</h3>
-      <p>Includes: warm introductions to decision-makers, weekly pipeline reports, bilingual sales support, and access to our partner network in each target market. We work alongside your team to close deals, not just hand off leads.</p>
-      <h3>Market Entry Project ($25,000-$75,000)</h3>
-      <p>Includes: market assessment and scoring for 2-3 target countries, regulatory mapping, partnership identification, 12-16 weeks of active business development execution, and a transition plan for self-sufficient operations. This is our most popular engagement for companies entering their second or third geographic market.</p>
-      <h3>AI Implementation Program ($25,000-$100,000+)</h3>
-      <p>Includes: AI strategy development, model selection and training, infrastructure setup, integration with existing systems, team training, and ongoing optimization. We deliver production AI systems, not proofs of concept. <a href="https://sipiteno.com/services/ai-consulting">Learn more about AI consulting</a>.</p>
-      <h2>How Do We Pay?</h2>
-      <p>Payment structure is typically 30-50% upfront with milestone-based releases. For retainers, we bill monthly in advance. For fixed-scope projects, payments are tied to agreed deliverables. We accept bank transfer, credit card, and can work with most international payment systems.</p>
-      <h2>Do You Offer Performance-Based Pricing?</h2>
-      <p>Yes. For business development engagements, we can structure a portion of our fee around outcomes: deals signed, pipeline generated, or revenue attributed. This aligns our incentives with yours — we win when you win. Talk to us about <a href="https://sipiteno.com/#contact">performance-based arrangements</a>.</p>
-      <h2>Which Markets Are Included?</h2>
-      <p>All engagements include access to our regional network: <a href="https://sipiteno.com/locations/poland">Poland</a>, <a href="https://sipiteno.com/locations/romania">Romania</a>, <a href="https://sipiteno.com/locations/serbia">Serbia</a>, <a href="https://sipiteno.com/locations/ukraine">Ukraine</a>, <a href="https://sipiteno.com/locations/georgia">Georgia</a>, <a href="https://sipiteno.com/locations/kazakhstan">Kazakhstan</a>, and 22 more. See all <a href="https://sipiteno.com/locations">locations</a>.</p>
-      <h2>Ready to Get a Custom Quote?</h2>
-      <p>The fastest way to get pricing for your specific situation is a free 30-minute strategy call. We'll assess your needs, recommend the right engagement model, and give you a transparent price range. <a href="https://sipiteno.com/#contact">Book your free call</a> or email <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>.</p>
-      <p><a href="https://sipiteno.com/">Home</a> | <a href="https://sipiteno.com/case-studies">Case studies</a> | <a href="https://sipiteno.com/services/ai-consulting">AI Consulting</a> | <a href="https://sipiteno.com/alternatives">Compare alternatives</a> | <a href="https://sipiteno.com/methodology">Our methodology</a></p>`,
+    bodyContent: buildPricingBody(),
   },
   {
     path: ['services'],

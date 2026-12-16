@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>X402 Tool Catalog - 599 paid-per-use APIs for AI agents | Sipiteno</title>
-<meta name="description" content="Browse all 599 x402 tools on sipiteno.com. AI agents pay $0.002 USDC per call on Base: safety checks, economics, crypto, data, text extraction and more. No signup, try each tool free on its preview endpoint.">
-<meta property="og:title" content="X402 Tool Catalog - 599 pay-per-call APIs">
-<meta property="og:description" content="599 x402 tools for AI agents, $0.002 USDC per call on Base. Try free.">
+<title>X402 Tool Catalog - 601 paid-per-use APIs for AI agents | Sipiteno</title>
+<meta name="description" content="Browse all 601 x402 tools on sipiteno.com. AI agents pay $0.001 to $0.50 USDC per call on Base: safety checks, economics, crypto, data, text extraction and more. No signup, try each tool free on its preview endpoint.">
+<meta property="og:title" content="X402 Tool Catalog - 601 pay-per-call APIs">
+<meta property="og:description" content="601 x402 tools for AI agents, $0.001 to $0.50 USDC per call on Base. Try free.">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://sipiteno.com/x402-catalog">
 <style>
@@ -25,7 +25,7 @@ code { background: #00000008; padding: 1px 5px; border-radius: 4px; }
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is x402 and how do agents pay per call?","acceptedAnswer":{"@type":"Answer","text":"x402 is the HTTP 402 payment protocol on Base. An agent calls an endpoint, receives a 402 challenge with the $0.002 USDC price, pays from its x402 wallet in the retry header, and gets the JSON result. No signup, no API keys, no subscriptions."}},{"@type":"Question","name":"Is there a free way to try each API before paying?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every tool has a /api/x402/<tool>-preview endpoint that returns real output labeled preview:true with no charge. Click any tool below to try it free in the browser."}},{"@type":"Question","name":"What can AI agents use these pay-per-use APIs for?","acceptedAnswer":{"@type":"Answer","text":"Cost economics (serverless vs warm, retries, cold starts), safety checks (prompt injection, disposable domains, OFAC), crypto data (prices, gas, yields, ENS), text extraction, and agent infra utilities like UUIDs, QR codes and secure random draws."}},{"@type":"Question","name":"How do agents discover all 295 tools programmatically?","acceptedAnswer":{"@type":"Answer","text":"GET https://sipiteno.com/.well-known/x402 for the machine-readable registry with descriptions and input schemas, or openapi.json for OpenAPI 3. Both are free to fetch."}}]}</script></head>
 <body>
 <h1>X402 Tool Catalog</h1>
-<p class="sub">599 pay-per-use tools for AI agents &middot; <span class="badge">$0.002 USDC per call</span> &middot; Base network &middot; no signup &middot; x402 protocol</p>
+<p class="sub">601 pay-per-use tools for AI agents &middot; <span class="badge">$0.001 to $0.50 USDC per call</span> &middot; Base network &middot; no signup &middot; x402 protocol</p>
 <p>Agents discover every tool via <code>GET /.well-known/x402</code> and <code>openapi.json</code>, pay the 402 price with an x402 wallet, and get JSON. Humans and builders can try any tool free on its preview endpoint below.</p>
 <div class="grid">
 <a class="tool" href="/api/x402/base-tx-preview?text=sample+text" target="_blank" rel="noopener"><span class="name">base-tx</span><span class="hint">try free &rarr;</span></a>

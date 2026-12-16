@@ -10,16 +10,16 @@ const navItems = [
     groupKey: "nav.pages",
     items: [
       { labelKey: "nav.home", path: "/" },
-      { labelKey: "nav.dialSample", path: "/#sample", scroll: true },
-      { labelKey: "nav.dialPrice", path: "/#pricing", scroll: true },
+      { labelKey: "nav.dialSample", path: "/monday-dial-sheet#sample", scroll: true },
+      { labelKey: "nav.dialPrice", path: "/monday-dial-sheet#pricing", scroll: true },
       { labelKey: "nav.rawRows", path: "/research-list" },
     ],
   },
   {
     groupKey: "nav.resources",
     items: [
-      { labelKey: "nav.faq", path: "/#faq", scroll: true },
-      { labelKey: "nav.contact", path: "/#order", scroll: true },
+      { labelKey: "nav.faq", path: "/monday-dial-sheet#faq", scroll: true },
+      { labelKey: "nav.contact", path: "/monday-dial-sheet#order", scroll: true },
     ],
   },
 ];
@@ -188,7 +188,7 @@ const Navigation = () => {
               );
             })}
             <button
-              onClick={() => handleNavAction({ labelKey: "nav.contact", path: "/#order", scroll: true })}
+              onClick={() => handleNavAction({ labelKey: "nav.contact", path: "/monday-dial-sheet#order", scroll: true })}
               className="px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
             >
               {t("nav.contact")}
