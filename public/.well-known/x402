@@ -12114,11 +12114,6 @@
       "category": "tools"
     },
     {
-      "url": "https://sipiteno.com/api/x402-feedback",
-      "description": "free agent feedback for any sipiteno API: rate the service, report a problem, or propose a new endpoint and what you would pay for it",
-      "type": "application/json"
-    },
-    {
       "url": "https://sipiteno.com/api/x402/x402-observability-cost",
       "description": "x402-observability-cost: is the observability bill sane? Sums host plan cost + log ingest + custom-metrics cardinality into one monthly USD number, flags cardinality blowups and idle host waste, returning trim_cardinality / negotiate_plan / bill_healthy. Params: hosts=, host_plan_cost_usd=, log_gb=, log_price_per_gb_usd= (all required), custom_metrics_count=, metric_price_per_100_usd=, idle_hosts_pct=. Deterministic math, no account, $0.002 on Base.",
       "methods": [
@@ -13293,6 +13288,34 @@
         "GET"
       ],
       "category": "funnels"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402",
+      "description": "The full paid Sipiteno x402 tool catalog in one call: every endpoint URL, category, description and USDC price. Free previews exist for every tool at /api/x402/<tool>-preview. $0.005 on Base. Also the site-level x402 402 discovery probe target on /api.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402",
+      "method": "GET",
+      "priceUsdc": 0.005,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

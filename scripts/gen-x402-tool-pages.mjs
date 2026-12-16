@@ -41,11 +41,12 @@ function toolPrice(r) {
 }
 function makeTitle(nm, free, price) {
   const tail = free ? 'free' : '$' + price + ' per call';
-  for (const suffix of [` API, ${tail} | Sipiteno`, ` API, ${tail}`, `, ${tail}`]) {
+  // QA 16 Dec 2026: every tool title keeps the "| Sipiteno" brand suffix; shorten the name instead.
+  for (const suffix of [` API, ${tail} | Sipiteno`, `, ${tail} | Sipiteno`]) {
     const budget = 60 - suffix.length;
     if (nm.length <= budget) return nm + suffix;
   }
-  const suffix = `, ${tail}`;
+  const suffix = `, ${tail} | Sipiteno`;
   return cleanCut(nm, 60 - suffix.length) + suffix;
 }
 

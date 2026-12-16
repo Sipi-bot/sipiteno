@@ -4,6 +4,8 @@
 
 Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 
+Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.com
+
 ## How an agent pays
 
 1. Call the free preview of a tool to see the answer format. The preview is not charged.
@@ -25,12 +27,12 @@ Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 ## Core pre-check tools
 
 - [x402 Pay Preflight](https://sipiteno.com/x402-tools/preflight): $0.005 per call. Check an x402 endpoint before your agent pays it.
-- [x402 Trust Check](https://sipiteno.com/x402-tools/trust-check): $0.005 per call. Public-signal check of an x402 endpoint (never pays it): 402 challenge, Coinbase Bazaar 30-day payers and calls, PayAPI Market listed or
+- [x402 Trust Check](https://sipiteno.com/x402-tools/trust-check): $0.005 per call. Public-signal check of an x402 endpoint (never pays it): 402 challenge, Coinbase Bazaar 30-day payers and calls, PayAPI Market listed or settlement-verified flag.
 - [Package Guard](https://sipiteno.com/x402-tools/package-guard): $0.005 per call. Call before a coding agent installs an npm or PyPI package.
-- [Base Token Safety](https://sipiteno.com/x402-tools/token-safety): $0.02 per call. Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy,
+- [Base Token Safety](https://sipiteno.com/x402-tools/token-safety): $0.02 per call. Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy.
 - [Tx Guard (pre-sign check, Base)](https://sipiteno.com/x402-tools/tx-guard): $0.01 per call. Check a Base transaction or EIP-712 signature before your agent signs it.
 - [Sign-or-Stop: pre-sign verdict for Base transactions](https://sipiteno.com/x402-tools/sign-or-stop): $0.01 per call. Ask before your agent signs: send a Base transaction or EIP-712 payload, get allow, warn or block with reasons.
-- [Sanctions Name Screen (OFAC)](https://sipiteno.com/x402-tools/sanctions-screen): $0.005 per call. Screen a person, company, vessel or aircraft name against the U.S.
+- [Sanctions Name Screen (OFAC)](https://sipiteno.com/x402-tools/sanctions-screen): $0.005 per call. Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping.
 - [IBAN + BIC Check](https://sipiteno.com/x402-tools/iban-check): $0.005 per call. Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope.
 - [EU VAT Check (VIES)](https://sipiteno.com/x402-tools/vat-check): $0.01 per call. Validate an EU VAT number before invoicing or onboarding a B2B customer.
 - [Domain Trust Check](https://sipiteno.com/x402-tools/domain-trust): $0.01 per call. Check a domain before an agent emails it, pays it or trusts its content.

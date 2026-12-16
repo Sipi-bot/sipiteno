@@ -112,8 +112,8 @@ function isHeroPrerender(canonicalUrl = "", pathSegments = null) {
       return "";
     }
   })();
-  if (pathFromUrl === "/" || pathFromUrl === "/research-list") return true;
-  if (Array.isArray(pathSegments) && (pathSegments.length === 0 || (pathSegments.length === 1 && pathSegments[0] === "research-list"))) {
+  if (pathFromUrl === "/" || pathFromUrl === "/research-list" || pathFromUrl === "/monday-dial-sheet") return true;
+  if (Array.isArray(pathSegments) && (pathSegments.length === 0 || (pathSegments.length === 1 && (pathSegments[0] === "research-list" || pathSegments[0] === "monday-dial-sheet")))) {
     return true;
   }
   return false;
@@ -385,7 +385,7 @@ function buildPricingBody() {
   const by = new Map();
   for (const t of SEO.tools) { if (!by.has(t.priceAtomic)) by.set(t.priceAtomic, []); by.get(t.priceAtomic).push(t); }
   const tiers = [...by.entries()].sort((a, b) => a[0] - b[0]);
-  const rows = tiers.map(([, ts]) => `<tr><td>${ts[0].price} per call</td><td>${ts.length}</td><td>${[...ts].sort((a, b) => a.name.localeCompare(b.name)).map(t => (t.slug === 'catalog' || t.slug === 'store-check') ? escHtml(t.name) : `<a href="https://sipiteno.com/x402-tools/${pageSlugFor(t)}">${escHtml(t.name)}</a>`).join(', ')}</td></tr>`).join('\n          ');
+  const rows = tiers.map(([, ts]) => `<tr><td>${ts[0].price} per call</td><td>${ts.length}</td><td>${[...ts].sort((a, b) => a.name.localeCompare(b.name)).map(t => t.slug === 'catalog' ? `<a href="https://sipiteno.com/x402-catalog">${escHtml(t.name)}</a>` : `<a href="https://sipiteno.com/x402-tools/${pageSlugFor(t)}">${escHtml(t.name)}</a>`).join(', ')}</td></tr>`).join('\n          ');
   return `<h1>x402 tool pricing: free preview, then pay per call</h1>
       <p>All ${SEO.count} tools cost ${SEO.minPrice} to ${SEO.maxPrice} per paid call, in USDC on Base via x402. Try the free preview of any tool first. No API key, no account, no monthly plan.</p>
       <table>
@@ -608,6 +608,23 @@ function buildSimpleBody(title, description, links = []) {
   return `<h1>${title}</h1>\n      <p>${description}</p>\n      ${linkHtml}`;
 }
 
+// Page-appropriate no-JS fallback (QA 16 Dec 2026). The SPA shell carries the agent-tools
+// fallback; /monday-dial-sheet gets the original Dial Sheet fallback back, /pricing its own.
+const DIAL_FALLBACK = `<section class="enriched-content" data-single-offer="dial-sheet">
+ <h1>Monday Dial Sheet: 50 trade businesses in your metro with a reason to say yes</h1>
+ <p>For appointment-setting agencies and call centres that book meetings with US HVAC, plumbing and roofing owners. Every row has the trigger, the public page that proves it, the license holder's name, a phone number and an opening line. $97 a sheet, or $297 a month for a new sheet every Monday.</p>
+ <p><a href="https://sipiteno.com/monday-dial-sheet#order">Get 5 free rows for your trade and city</a> · <a href="https://sipiteno.com/research-list">100 raw rows, $50</a> · <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a></p>`;
+const PRICING_FALLBACK = `<section class="enriched-content" data-single-offer="dial-sheet">
+ <h1>x402 tool pricing: free preview, then pay per call</h1>
+ <p>Prices for all ${SEO.count} Sipiteno x402 tools: free preview first, then ${SEO.minPrice} to ${SEO.maxPrice} per paid call in USDC on Base. No API key, no account, no subscription.</p>
+ <p><a href="https://sipiteno.com/x402-tools">Browse all ${SEO.count} x402 tools</a> &middot; <a href="https://sipiteno.com/">Home</a> &middot; <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a></p>`;
+function pageFallback(routeKey, html) {
+  const repl = routeKey === 'monday-dial-sheet' ? DIAL_FALLBACK : routeKey === 'pricing' ? PRICING_FALLBACK : null;
+  if (!repl) return html;
+  if (routeKey === 'monday-dial-sheet') html = html.replace('<!-- Static fallback for crawlers / no-JS. SEO fixes 16 Dec 2026: describes the x402 agent tools, same as the homepage title and H1. -->', '<!-- Static fallback for crawlers / no-JS (SIP-224, 29 Nov 2026). Old consulting, 3-Door, pSEO footer and network blocks removed. -->');
+  return html.replace(/<section class="enriched-content" data-single-offer="dial-sheet">[\s\S]*?<p>Sipiteno Ltd, 48 Inomenon Ethnon/, repl + '\n <p>Sipiteno Ltd, 48 Inomenon Ethnon');
+}
+
 function writeRoute(pathSegments, html) {
   // Owner decision 2026-11-23: no legacy $47 playbook CTA on the homepage or /research-list.
   const routeKey = pathSegments.join('/');
@@ -623,6 +640,8 @@ function writeRoute(pathSegments, html) {
       .replace('', '')
       .replace('', '');
   }
+  // QA 16 Dec 2026: the shared no-JS fallback describes the page it sits on.
+  html = pageFallback(routeKey, html);
   const dir = join(DIST, ...pathSegments);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, 'index.html'), html);
