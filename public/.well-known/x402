@@ -13261,6 +13261,14 @@
         "GET"
       ],
       "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-traction-benchmark",
+      "description": "x402-seller-traction-benchmark: benchmark your x402 seller month vs State of Agents 2026 (10 Dec): typical seller $0.02/mo, only 62 of 11,560 Base sellers cleared $100 in Nov, real-buying rule = 3+ unfunded buyers, loop share 61% falling to 32%, avg real-buyer spend $0.19, 1 in 5 sellers survive 3 months. Send monthly_gross_usdc=, distinct_paying_wallets=, top_buyer_share_pct=, months_active= for a verdict, $100-club gap and buyer target. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402-seller-traction-benchmark API - $0.02 per call on Base</title>
+<meta name="description" content="x402-seller-traction-benchmark: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.02 USDC per call.">
+<link rel="canonical" href="https://sipiteno.com/x402-tools/x402-seller-traction-benchmark">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"x402-seller-traction-benchmark","item":"https://sipiteno.com/x402-tools/x402-seller-traction-benchmark"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"x402-seller-traction-benchmark","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-seller-traction-benchmark","description":"benchmark your x402 seller month vs State of Agents 2026 (10 Dec): typical seller $0.02/mo, only 62 of 11,560 Base sellers cleared $100 in Nov, real-buying rule = 3+ unfunded buyers, loop share 61% falling to 32%, avg real-buyer spend $0.19, 1 in 5 sellers survive 3 months. Send…","offers":{"@type":"Offer","price":"0.02","priceCurrency":"USD"}}</script>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; background: #0b0f14; color: #e6edf3; }
+main { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+.crumbs { font-size: 13px; color: #8b949e; margin-bottom: 24px; }
+.crumbs a { color: #8b949e; }
+h1 { font-size: 30px; margin: 0 0 8px; }
+.badge { display: inline-block; font-size: 13px; background: #16202b; border: 1px solid #2d3d4d; border-radius: 20px; padding: 2px 12px; margin: 4px 6px 12px 0; color: #9fb3c8; }
+.price { color: #4ade80; font-weight: 600; }
+.cta { display: inline-block; background: #1d4ed8; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; padding: 10px 18px; margin: 12px 12px 0 0; }
+.cta.ghost { background: transparent; border: 1px solid #2d3d4d; color: #9fb3c8; }
+h2 { font-size: 20px; margin-top: 36px; }
+code { background: #16202b; border-radius: 4px; padding: 1px 6px; font-size: 14px; }
+a { color: #7dd3fc; }
+ul { padding-left: 20px; }
+footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; font-size: 14px; color: #8b949e; }
+</style>
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; x402-seller-traction-benchmark</p>
+<h1>x402-seller-traction-benchmark</h1>
+<p class="badge"><span class="price">$0.02 per call</span></p>
+<p class="badge">USDC on Base</p>
+<p class="badge">no API key</p>
+<p class="badge">x402 v2</p>
+<p>benchmark your x402 seller month vs State of Agents 2026 (10 Dec): typical seller $0.02/mo, only 62 of 11,560 Base sellers cleared $100 in Nov, real-buying rule = 3+ unfunded buyers, loop share 61% falling to 32%, avg real-buyer spend $0.19, 1 in 5 sellers survive 3 months. Send monthly_gross_usdc=, distinct_paying_wallets=, top_buyer_share_pct=, months_active= for a verdict, $100-club gap and buyer target. Deterministic math, no account, $0.002 on Base.</p>
+<p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
+<p><a class="cta" href="https://sipiteno.com/api/x402/x402-seller-traction-benchmark-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-seller-traction-benchmark">Endpoint docs (402 challenge)</a></p>
+<h2>Parameters</h2><ul><li><code>monthly_gross_usdc</code> (required) - your gross paid-call revenue this month, USD value of USDC, required</li><li><code>distinct_paying_wallets</code> (required) - paying wallets this month that you did not fund yourself, integer 0-1000000, required</li><li><code>top_buyer_share_pct</code> (required) - share of this month's revenue coming from your single largest buyer, percent 0-100, required</li><li><code>months_active</code> (required) - months your listing has been live with payments, integer 0-240, required</li></ul>
+<h2>Machine discovery</h2>
+<p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-agent-token-vault-fit">x402-agent-token-vault-fit</a></li><li><a href="/x402-tools/x402-instant-settlement-value">x402-instant-settlement-value</a></li><li><a href="/x402-tools/x402-agent-audit-trail-fit">x402-agent-audit-trail-fit</a></li><li><a href="/x402-tools/x402-net-terms-vs-instant-fit">x402-net-terms-vs-instant-fit</a></li><li><a href="/x402-tools/x402-clearing-readiness">x402-clearing-readiness</a></li><li><a href="/x402-tools/x402-kya-tier-fit">x402-kya-tier-fit</a></li><li><a href="/x402-tools/x402-card-vs-protocol-fit">x402-card-vs-protocol-fit</a></li><li><a href="/x402-tools/x402-wallet-fund-fit">x402-wallet-fund-fit</a></li></ul>
+<footer>Sipiteno runs 598 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+</main>
+</body>
+</html>
