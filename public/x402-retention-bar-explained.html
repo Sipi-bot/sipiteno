@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The x402 Retention Bar: how to tell recurring buyers from one-and-done wallets - 2026</title>
+<meta name="description" content="Fireblocks' Agent Economy report set buyer-quality bars for x402: 89% of funded wallets top up within 30 days, and the median wallet pays 18 minutes after funding. What these numbers mean for sellers, and how to check your cohort against the industry floor in one call.">
+<meta name="keywords" content="x402 retention bar, x402 buyer retention, agent economy numbers, fireblocks x402, x402 wallet top-up rate, recurring agent buyers, x402 micropayments 2027">
+<link rel="canonical" href="https://sipiteno.com/x402-retention-bar-explained">
+<meta property="og:title" content="The x402 Retention Bar explained">
+<meta property="og:description" content="89% of funded wallets top up within 30 days and the median wallet pays 18 minutes after funding. Where does your buyer cohort stand?">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-retention-bar-explained">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+.cta{background:#0f172a;color:#e2e8f0;border-radius:.6rem;padding:1.3rem 1.4rem;margin:1.6rem 0}
+.cta a{color:#7dd3fc}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TechArticle","headline":"The x402 Retention Bar explained","description":"Fireblocks' 2026 buyer-quality bars for x402: 89% 30-day top-up rate and 18-minute funding-to-first-payment, and how sellers can benchmark their cohort.","author":{"@type":"Organization","name":"Sipiteno","url":"https://sipiteno.com"},"datePublished":"2026-12-17"}
+</script>
+</head>
+<body>
+<main>
+<h1>The x402 Retention Bar, explained</h1>
+<p class="lead">While everyone quoted transaction counts, <a href="https://www.fireblocks.com/blog/agent-economy-numbers-x402-data">Fireblocks' "Agent Economy by the Numbers"</a> quietly published the two numbers that decide whether an x402 seller has a business or a faucet: how many funded wallets come back, and how fast they pay the first time.</p>
+
+<h2>The two bars</h2>
+<table>
+<tr><th>Bar</th><th>2026 value</th><th>What it was</th><th>Why it matters</th></tr>
+<tr><td>30-day top-up rate</td><td><strong>89%</strong></td><td>71% for the 2025 cohort</td><td>The onchain equivalent of renewing a subscription after a trial</td></tr>
+<tr><td>Funding-to-first-payment</td><td><strong>18 minutes</strong></td><td>73 days in late 2025</td><td>Wallets are funded to execute one specific workflow, now</td></tr>
+</table>
+
+<div class="card"><strong>The context:</strong> CoinDesk reports agents' crypto use stayed mostly in micropayments - an estimated 99% of agent crypto payments settle in USDC - while big-ticket purchases went through card rails like Visa Intelligent Commerce and Lithic Strata. The micropayment zone is where repeat rate, not price, is the whole business model.</div>
+
+<h2>Why sellers should care</h2>
+<p>At a $0.002 price point, a buyer who pays once and never returns is worth almost nothing. The 89% top-up bar is the industry's line between "repeatable commerce" and "one-hit traffic." And the 18-minute bar defines onboarding: buyers arrive pre-funded and impatient, so every extra step before the first paid call costs you the cohort.</p>
+
+<h2>Benchmark your cohort in one call</h2>
+<div class="cta">
+<p><strong>x402-retention-bar-check</strong> takes your funded wallets, 30-day top-ups, and median funding-to-first-payment, and returns pass/fail against both bars, your lost-wallet count, and the fix that matches your gap. Deterministic, $0.002 per check on Base.</p>
+<p>Free preview: <a href="https://sipiteno.com/api/x402/x402-retention-bar-check-preview?funded_wallets=40&amp;topped_up_within_30d=29&amp;minutes_to_first_payment=35">benchmark your cohort now</a> &middot; Paid endpoint: <code>GET /api/x402/x402-retention-bar-check</code></p>
+<p>Related: <a href="https://sipiteno.com/x402-organic-bar-explained/">the organic bar explained</a> (revenue, buyers, average) &middot; <a href="https://sipiteno.com/x402-tools/x402-organic-progress-tracker/">organic-progress-tracker</a> &middot; <a href="https://sipiteno.com/x402-tools/x402-buyer-conformance-suite/">buyer-conformance-suite</a></p>
+</div>
+
+<p><em>Source: Fireblocks "The Agent Economy by the Numbers" (Dec 2026); CoinDesk (Dec 2026). Sipiteno Ltd is unaffiliated with Fireblocks or CoinDesk.</em></p>
+
+<footer>Sipiteno Ltd &middot; x402 seller tools on Base &middot; <a href="https://sipiteno.com/x402-tools/">all 561 tools</a></footer>
+</main>
+</body>
+</html>
