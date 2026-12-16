@@ -564,6 +564,7 @@ import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs"
 import { rankTrackingCostTool } from "../_lib/x402tools/x402-rank-tracking-cost.mjs";
 import { startupSignalLookupTool } from "../_lib/x402tools/x402-startup-signal-lookup.mjs";
 import { churnSanityCheckTool } from "../_lib/x402tools/x402-churn-sanity-check.mjs";
+import { sandboxFitTool } from "../_lib/x402tools/x402-sandbox-fit.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -1131,6 +1132,7 @@ export const TOOLS = {
   "x402-session-replay-cost": sessionReplayCostTool,
   "x402-async-video-cost": asyncVideoCostTool,
   "x402-rank-tracking-cost": rankTrackingCostTool,
+  "x402-sandbox-fit": sandboxFitTool,
 };
 
 export default async function handler(req, res, deps = {}) {

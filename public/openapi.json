@@ -50597,6 +50597,92 @@
           }
         }
       }
+    },
+    "/api/x402/x402-sandbox-fit": {
+      "get": {
+        "summary": "Sandbox Fit",
+        "description": "x402-sandbox-fit: should your agent team test paid-API calls on mainnet or in a sandbox? Mainnet test burn, sandbox setup amortized over 6 months plus run cost, expected caught-incident savings and a verdict, returning use_sandbox / smoke_only / mainnet_ok. Params: test_calls_day=, price_usdc=, sandbox_setup_hours=, hourly_rate_usd=, sandbox_cost_month_usd=, mainnet_bug_cost_usd=, expected_bugs_month= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "test_calls_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid-API calls per day your agent burns while testing, required",
+            "example": "200"
+          },
+          {
+            "name": "price_usdc",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USDC price per call on mainnet, required",
+            "example": "0.002"
+          },
+          {
+            "name": "sandbox_setup_hours",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-time developer hours to stand up the sandbox, required",
+            "example": "4"
+          },
+          {
+            "name": "hourly_rate_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "developer hourly rate in USD, required",
+            "example": "60"
+          },
+          {
+            "name": "sandbox_cost_month_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly run cost of the sandbox in USD, required",
+            "example": "10"
+          },
+          {
+            "name": "mainnet_bug_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average USD cost of one prod incident caused by an untested change, required",
+            "example": "50"
+          },
+          {
+            "name": "expected_bugs_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "incidents per month the sandbox is expected to catch, required",
+            "example": "1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
