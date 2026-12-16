@@ -743,5 +743,27 @@
       "typical price band $0.01-0.50 - our flat $0.002 undercuts everyone; nobody sells seller-side market intelligence or a weekly data feed for x402 sellers"
     ],
     "gap_candidate": "paid weekly x402 market intelligence feed (subscription, $9-29/mo) - recurring, SaaS analog: newsletters/alerts; needs Dream Customer approval per Brunson rule before build"
+  },
+  "agentic_first_audit": {
+    "date": "18 Dec 2026 07:05 EET",
+    "trigger": "Maryan: переробити всі MVP agentic-first з оплатами від агентів",
+    "already_agentic": {
+      "sipiteno.com": "616 x402 tools + hub + guides (flagship)",
+      "sanctionsai.dev": "x402 v2 LIVE: /x402/sanctions $0.05 USDC Base, 402 flow verified - needs catalog listings (NEXT ACTION)",
+      "sipi.bot": "pre-spend firewall for agents, MCP; x402 on paid tools (not on root manifest) - candidate for listing too"
+    },
+    "high_fit_agentic_layer_candidates": {
+      "signals.gitdealflow.com": "startup signal data - agents want API access; add x402 metered data endpoint (verify '350+ startups / 15 sectors' claims lock before building)",
+      "churnlens.site": "LOI walk-away number - could expose $1-5 screening API next to human delivery"
+    },
+    "low_fit_human_products": {
+      "gitdealflow.com": "human SaaS funnel; keep human checkout, add x402 preview endpoint only if a buyer demands it",
+      "carshake.online": "Turo ops with integrations; agents are not the buyer",
+      "hirenika.com": "$149 human service, 72h delivery; not agent-purchasable scope",
+      "unlocksaas.com": "playbook for founders",
+      "invisibleexit.com": "content/audience brand",
+      "voicelogpro.com": "thin landing; clarify product before any agentic layer"
+    },
+    "strategy": "agentic-first where the buyer can be an agent (data, checks, screens); keep human checkout elsewhere; one x402 endpoint per product max, $0.05-1 range, list every new endpoint in jaypay + the402 same day"
   }
 }
