@@ -45,10 +45,11 @@ const fetchMock = async (url) => {
 };
 let r5 = await t.run({ category: "trust", price: 0.003 }, { fetch: fetchMock, cwd: "/nonexistent-cwd-for-test" });
 ok(r5.result.catalog_n === 8 && r5.result.median_usd === 0.003, "remote fallback works");
+ok(!("notes" in r5.result), "clean success: local snapshot absence is silent (fail-safe)");
 
 const dead = async () => { throw new Error("down"); };
 let r6 = await t.run({ category: "trust" }, { fetch: dead, cwd: "/nonexistent-cwd-for-test" });
-ok(r6.ok === true && r6.result.catalog_n === 0 && r6.result.notes.length === 2, "no data -> honest zeros + notes");
+ok(r6.ok === true && r6.result.catalog_n === 0 && r6.result.notes.length === 1 && r6.result.notes[0] === "snapshot fetch failed", "no data -> honest zeros + single fetch-failed note");
 
 ok(t.exampleQuery.category === "pricing-tools", "exampleQuery");
 console.log("ALL-15-PASS");
