@@ -328,6 +328,8 @@ export async function servePreview(req, res, deps = {}) {
     preview: true, charged: false, would_charge: Boolean(out.ok), would_status: out.ok ? 200 : out.status, decision: out.ok ? "paid call would settle $0.005" : (out.error + ": paid call would NOT be charged"),
     useful_count: src.useful_count || 0, top_titles: ((out.ok && src.results) || []).slice(0, 3).map((r) => ({ source: r.source, title: r.title })),
     results_per_source: src.results_per_source, sources_failed: src.sources_failed, rejected_not_useful: src.rejected_not_useful, min_useful: v.value.min_useful,
+    // family contract: same payload mirrored under result like every other preview
+    result: out.ok ? { useful_count: src.useful_count || 0, top_titles: ((out.ok && src.results) || []).slice(0, 3).map((r) => ({ source: r.source, title: r.title })), results_per_source: src.results_per_source, sources_failed: src.sources_failed, rejected_not_useful: src.rejected_not_useful, min_useful: v.value.min_useful } : undefined,
     paid_endpoint: sourceSearchTool.path,
   });
 }

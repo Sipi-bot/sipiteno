@@ -273,6 +273,18 @@ export async function servePreview(req, res, deps = {}) {
     r.issues = (src.issues || []).slice(0, 6);
     r.warnings = (src.warnings || []).slice(0, 6);
     r.column_profiles = (src.column_profiles || []).slice(0, 8);
+    // family contract: same payload mirrored under result like every other preview
+    r.result = {
+      verdict: src.verdict,
+      quality_score: src.quality_score,
+      rows: src.rows,
+      columns: src.columns,
+      delimiter: src.delimiter,
+      header_detected: src.header_detected,
+      issues: (src.issues || []).slice(0, 6),
+      warnings: (src.warnings || []).slice(0, 6),
+      column_profiles: (src.column_profiles || []).slice(0, 8),
+    };
     r.full_report_available_at = csvPreflightTool.path + " (POST JSON {csv}, max 100,000 chars)";
   } else {
     r.would_charge = false;
