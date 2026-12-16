@@ -13221,6 +13221,22 @@
         "GET"
       ],
       "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-wallet-fund-fit",
+      "description": "x402-wallet-fund-fit: Visa opened its US AI agent wallet to all (15 Dec) and Cloudflare shipped agent wallets - pick a funding vehicle: card-linked wallets toll purchases but add bank recourse and spending caps, self-custody pays face value plus gas but carries key-loss risk. Send monthly_agent_spend_usd=, calls_per_month=, card_wallet_fee_pct=, self_custody_fee_pct=, self_custody_gas_usd_per_call=, annual_key_loss_risk_pct= for a verdict. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ai-act-disclosure-fit",
+      "description": "x402-ai-act-disclosure-fit: since 2 Dec 2026 the EU AI Act requires machine-readable marking on generative output plus transparency duties - AI API sellers reaching EU users carry real obligations. Send serves_eu_users=yes|no, ai_generated_content=yes|no, direct_to_consumer=yes|no, human_review_pct= to get in/out-of-scope, the obligation checklist, estimated monthly compliance drag, and the cheapest compliant path. Deterministic checklist, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
