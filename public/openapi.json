@@ -53895,6 +53895,110 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-clearing-readiness": {
+      "get": {
+        "summary": "x402 Clearing Readiness",
+        "description": "x402-clearing-readiness: after the x402 spec merged the clearing scheme (12 Dec 2026, first binding on Base), buyers prefer sellers whose settlement waits on a machine-checkable delivery proof. Send calls_per_day=, price_per_call_usd=, delivery_proof=hash_receipt|webhook|none, payout_delay_hours=, refund_share_pct=, annual_capital_cost_pct= to get a readiness score 0-100, your settlement float cost in USD, and the adopt-or-wait verdict. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "calls_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid API calls per day, integer, required",
+            "example": "400"
+          },
+          {
+            "name": "price_per_call_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "price per paid call in USD, e.g. 0.002, required",
+            "example": "0.002"
+          },
+          {
+            "name": "delivery_proof",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "how a buyer verifies delivery: hash_receipt, webhook, or none, required",
+            "example": "hash_receipt"
+          },
+          {
+            "name": "payout_delay_hours",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "hours between payment and your payout, number, required",
+            "example": "24"
+          },
+          {
+            "name": "refund_share_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of revenue refunded monthly, percent, required",
+            "example": "3"
+          },
+          {
+            "name": "annual_capital_cost_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your annual cost of capital, percent, e.g. 12, required",
+            "example": "12"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Clearing Readiness"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {
