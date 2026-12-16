@@ -11217,6 +11217,2080 @@
       "methods": [
         "GET"
       ]
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-startup-signal-lookup",
+      "description": "GitHub engineering signals for a tracked startup org (x402-startup-signal-lookup): 14-day commit velocity, velocity change, contributors, contributor growth, new repos, signal type (deceleration, deploy spike, hiring burst, framework migration), stage, geography and sector. 921 GitHub orgs across 20 sectors, quarterly snapshots. Agents use it for VC due diligence, lead gen and market maps before a call. $0.005 USDC on Base. Params: org= (required, GitHub org slug), sector= (optional filter). Free preview at https://sipiteno.com/api/x402/x402-startup-signal-lookup-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Data",
+      "metadata": {
+        "exampleQuery": {
+          "org": "langchain-ai"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "org": {
+              "type": "string"
+            },
+            "sector": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "org"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "org": {
+              "type": "string"
+            },
+            "sector": {
+              "type": "string"
+            },
+            "commit_velocity_14d": {
+              "type": "number"
+            },
+            "last_seen": {
+              "type": "string"
+            }
+          }
+        },
+        "exampleOutput": {
+          "org": "langchain-ai",
+          "sector": "enterprise-saas",
+          "commit_velocity_14d": 226,
+          "last_seen": "2026-11-23"
+        }
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-churn-sanity-check",
+      "description": "Churn sanity check for SaaS diligence (x402-churn-sanity-check): grade a seller's claimed churn against raw customer numbers. Implied churn from headcounts, cohort impossibility, churned-count drift, revenue-below-logo flag, MRR at risk, verdict plausible/stretched/red_flag plus 10 seller questions. $0.005 USDC on Base. Params: churn_claimed_pct=, customers_start=, customers_end= required; churned_customers=, new_customers=, months=, mrr_usd=, revenue_churn_claimed_pct= optional.",
+      "methods": [
+        "GET"
+      ],
+      "category": "diligence"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-regex",
+      "description": "x402 regex tester: test a regular expression against a text, offline. Send pattern= and text=, optional flags= (g, i, m, s), optional replace= to preview the substitution. Returns match count, matches with positions (max 50), and the replace result. Guarded against runaway patterns: pattern max 120 chars, text max 5000. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-regex-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-base64",
+      "description": "x402 base64 converter: encode or decode Base64, offline. Send mode=encode or mode=decode and text=. Decode validates padding and alphabet, reports decoded byte length. Unicode handled via UTF-8. Input max 5000 chars. Deterministic, no network. $0.002 USDC on Base. Preview at /api/x402/x402-base64-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-email-validate",
+      "description": "x402 email validator: check an email address shape offline. Send email= and get verdict valid or invalid with the exact reason, normalized lowercase form, domain, and typo flags (double @, consecutive dots, leading or trailing dot, missing TLD). Structural check only: no DNS, no network. Deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-email-validate-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ontario-readiness",
+      "description": "x402-ontario-readiness: grade your x402 paid endpoint against the Ontario Protocol's published verify spec before their scanner does. Returns all 15 public signals (real 402 challenge, /.well-known/x402.json services array, /.well-known/openapi.json, Bazaar extension, facilitator context, freshness, network and price consistency), the verdict (ontario_spec_ready / ontario_close / ontario_needs_work), a 0-100 score, and an exact fix list. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "distribution"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-bazaar-metadata",
+      "description": "x402-bazaar-metadata: decode your x402 v2 402 challenge and grade its Coinbase Bazaar discovery extension against the x402.org spec - info.input (how agents call you), info.output (what they get), schema, resource description, accepts completeness. Bazaar cards and catalog scanners depend on this metadata and give no detail when it is wrong. One call returns all signals, the verdict (bazaar_ready / bazaar_partial / bazaar_missing) and an exact fix list. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "discovery"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-price-benchmark",
+      "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (330+ shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "pricing"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payment-policy",
+      "description": "x402-payment-policy: rule-based protective fencing for an agent wallet. mode=policy generates a canonical pp.v1 payment policy (per-call/hourly/daily caps, domain allowlist and blocklist) from a few params; mode=evaluate checks one payment request against a pp.v1 policy and returns allow or deny with exact reasons. The condition layer panelists say agents need before they can be trusted with money. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-delegation-scope",
+      "description": "x402-agent-delegation-scope: spending-authority scopes for sub-agents. mode=make builds a canonical ds.v1 delegation spec (per-sub per-call and daily caps, domain allowlists, principal reserve, revocation) from an orchestrator budget plus a sub-agent list; mode=check tests one sub-agent's payment request against it and returns allow or deny with exact reasons. The fencing layer for orchestrators that spawn many transacting sub-agents. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-refund-sla",
+      "description": "x402-refund-sla: machine-readable refund SLA for x402 sellers. mode=make builds a canonical rs.v1 block (window, conditions, process, contact, binding) ready to embed in your manifest; mode=check grades an existing block and returns the verdict (rs_ready / rs_partial / rs_missing), all signals and the exact fix list. The refund path is the trust objection agent owners raise first - publish it or lose the sale. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-friction-log",
+      "description": "x402-friction-log: machine-readable friction log for x402 agent purchases. mode=make builds a canonical fl.v1 template (steps with expected vs actual, blocker/major/minor severity, outcome, feedback contact) tied to a service URL and job ref; mode=check grades an existing log (fl_ready / fl_partial / fl_missing) with every signal and the exact fix list. Evidence of where a purchase broke gets fixed; complaints get ignored. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-vendor-allowlist",
+      "description": "x402-vendor-allowlist: checksummed vendor allowlist for x402 agent spending. mode=make builds a canonical va.v1 spec (registrable domains, per-day atomic cap, human-approval threshold, expiry, sha256 checksum, self-check proving off-list vendors are denied); mode=check evaluates one vendor call - allowed / human_approval_required / denied_not_listed / denied_expired. Agents spend only with pre-approved sellers. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-delegation-arc",
+      "description": "Grade how much money-handling autonomy an AI agent has earned on the delegation arc: advisor, researcher, rule-bound, verified-autonomous, full-autonomy. mode=grade scores real actions (purchase/execute with had_rule, within_budget, vendor_listed, receipt_kept) into level 0-4 with risk flags; mode=plan builds promotion steps from current_level to target_level with promote/rollback criteria and daily spend caps. x402-delegation-arc is offline and deterministic. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-asc-conformance",
+      "description": "x402-asc-conformance: grade one Agent Spend Control v0 object (pp.v1, ds.v1, va.v1 or da.v1) against the published open spec at sipiteno.com/agent-spend-control. Known-version check, per-layer required fields, va.v1 sha256 checksum recomputation, self_check presence, named flags and a conforms/partial/non_conformant verdict with a fix list. mode=spec returns the full rubric. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-asc-policy-bundle",
+      "description": "x402-asc-policy-bundle: compose the four Agent Spend Control v0 objects (pp.v1, ds.v1, va.v1, da.v1) into ONE signed bundle an agent carries everywhere, or verify one: bundle sha256 recomputation, self_check, per-layer conformance grades and one overall verdict with a fix list. mode=make composes, mode=check verifies. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ucp-readiness",
+      "description": "x402-ucp-readiness: grade a merchant's readiness for the Universal Commerce Protocol, the open agentic-commerce standard by Google and Shopify. mode=discovery grades a UCP discovery profile (version, capabilities, services, checkout capability); mode=checkout grades a checkout response against the spec's required fields (line_items, status enum, currency, totals, legal links, payment handlers). Verdict plus a named fix list. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cf-gateway-audit",
+      "description": "x402-cf-gateway-audit: audit a x402 v2 payment-requirements payload against the open x402 v2 protocol and the conventions Cloudflare's Monetization Gateway documents. Checks x402Version=2, https resource URL, accepts entries (scheme exact/upto, CAIP-2 network, atomic-units amount, EVM payTo, maxTimeoutSeconds), and raises the variable-pricing settlement duty: origin must validate PAYMENT-CONTEXT and report PAYMENT-SETTLEMENT. Pass base64 PAYMENT-REQUIRED or raw JSON. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ap2-mandate-audit",
+      "description": "x402-ap2-mandate-audit: grade an AP2 Checkout Mandate or receipt, the verifiable credential a shopping agent hands a merchant in the Agent Payments Protocol (Google). mode=mandate checks vct (mandate.checkout / mandate.checkout.open), the base64url checkout_jwt, and RECOMPUTES the sha-256 hash binding of a closed mandate to catch tampering; mode=receipt checks status, iss, iat, reference, and the error/order_id rules. Verdict plus a named fix list. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-acp-checkout-audit",
+      "description": "x402-acp-checkout-audit: grade an ACP checkout session, the object a business returns so an AI agent can render checkout and pay (Agentic Commerce Protocol by OpenAI and Stripe, behind Instant Checkout in ChatGPT). Checks the 2026-04-17 schema requirements: id, 11-value status enum, ISO 4217 currency, protocol version, line_items, minor-unit totals, fulfillment options, messages, links, payment handlers, RFC 3339 expiry (expired never conforms). Verdict plus a named fix list. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-a2a-agent-card-audit",
+      "description": "x402-a2a-agent-card-audit: grade an A2A Agent Card, the discovery object every Agent2Agent server must publish so clients can find and configure it (Linux Foundation standard). mode=card grades your JSON: required fields, supportedInterfaces (https url, protocolBinding, protocolVersion), skills with tags, capabilities, JWS signatures. mode=discover fetches {domain}/.well-known/agent-card.json live and grades what clients actually see. Verdict plus a named fix list. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-position-sizing",
+      "description": "x402-position-sizing: funding-aware position sizing for trading agents, pure math no keys. mode=kelly sizes from win rate and payoff (25% half-Kelly cap), mode=fixed_fraction risks a fixed % of equity, mode=vol_target scales by target/realized vol. All modes apply your stop distance, a leverage ceiling and a funding cap: leverage is capped at funding budget / funding APR, so high funding shrinks the trade or blocks it. Verdict sized, capped or blocked with full numbers. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trading"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-invoice-dispute",
+      "description": "x402 invoice dispute checker: A buyer disputes your USDC invoice: wrong amount, duplicate charge, services not received, unauthorized. x402-invoice-dispute grades the claim against your records and writes the same-day response letter: dispute_invalid, dispute_partial with the exact refund delta, or dispute_valid. Deterministic math, no account. $0.005 on Base. Params: invoice_id= (required), invoice_total=, amount_paid=, delivered_calls=, disputed_reason=, evidence_tx=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-standing",
+      "description": "x402 seller standing score: Before a buyer wires an agent seller, x402-seller-standing scores the seller's job history: delivered jobs, disputes, lost disputes, voluntary refunds and evidence-complete receipts in one call. Score 0-100 with flags (no_lost_disputes, evidence_complete_90) and a verdict trusted / watch / risky. Deterministic math, no account. $0.005 on Base. Params: delivered_jobs= (required), disputed_jobs=, disputes_lost=, voluntary_refunds=, evidence_complete_jobs=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xrpl-address-verify",
+      "description": "x402 xrpl address verify: An agent cannot see a typo: one flipped character and the XRP lands at a stranger's address forever. x402-xrpl-address-verify checks an XRPL classic address fully offline BEFORE paying: base58 decode, classic-mainnet version byte, 4-byte double-SHA256 checksum, burn-address flag. Verdicts: valid, checksum_fail, malformed. No network, no account, deterministic. $0.002 on Base. Params: address= (required), label=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "xrpl"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xrpl-rail-choice",
+      "description": "x402 xrpl rail choice: An agent pays you on XRPL and can settle in volatile XRP or stable RLUSD: which rail for THIS payment? x402-xrpl-rail-choice prices worst-case drift during the ~4s settlement window against your tolerance and deadline, then picks rail_xrp, rail_either, or rail_rlusd. Deterministic math, no account. $0.002 on Base. Params: amount_usd=, max_settlement_seconds=, volatility_tolerance_pct=, receipt_required=, xrp_price_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "xrpl"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xrpl-dispute-pack",
+      "description": "x402 xrpl dispute pack: XRPL payments are final - no chargeback, so the memo fields at payment time are the whole dispute. x402-xrpl-dispute-pack grades if a memo carries enough evidence to dispute later: core completeness %, missing fields, refund window open or closed, verdict disputable / evidence_partial / blind. Pure math, no network. $0.002 on Base. Params: memo_fields_present=, paid_items=, delivered_items=, payment_final_hours=, refund_window_hours_declared=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "xrpl"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xrpl-micropay-fit",
+      "description": "x402 xrpl micropay fit calculator: Grades per-request data micropayments settled on XRPL: enter call volume and per-request price, get the fee share of revenue and settlement-overhead hours per day. x402-xrpl-micropay-fit returns micropay_viable, batch_first, or skip. Deterministic math, no account. $0.002 on Base. Params: requests_per_day= (required), per_request_value_usd= (required), xrp_price_usd=, settlement_overhead_seconds=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "xrpl"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xrpl-trustline-cost",
+      "description": "x402 xrpl trustline cost calculator: Before an agent accepts RLUSD or any IOU on XRPL, x402-xrpl-trustline-cost prices the locked reserve: account reserve plus per-trustline owner reserve vs monthly volume. Use when onboarding merchants to a stablecoin rail. Returns locked_usd, carry_pct, cheap_lock / watch_lock / heavy_lock. Pure math, no network. $0.002 on Base. Params: trustlines_planned= (required), xrp_price_usd=, monthly_inbound_usd=, account_reserve_xrp=, owner_reserve_xrp=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "xrpl"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-upto-plan",
+      "description": "x402 upto plan: Before an agent burns an upto-style prepaid authorization, x402-upto-plan checks the cap against expected spend and its variance: expected spend, sigma, utilization, P(exceed) via a normal CDF. Use when sizing agent budgets under the Visa/Artemis Upto payment model. Returns p_exceed, cap_min_safe, authorize_ok / risky / raise_cap. Pure math, no network. $0.002 on Base. Params: upto_cap_usd= (required), expected_units= (required), unit_price_usd= (required), variance_pct= (default 20, 0-100).",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-buyer-concentration",
+      "description": "x402 buyer concentration score: Before an agent leans on one big x402 customer, x402-buyer-concentration grades whale risk from a CSV of buyer revenues: per-buyer shares, top1_share_pct, top3_share_pct and HHI. Use when pricing concentration risk or planning diversification. Returns whale_dependent / concentrated / healthy plus market_context: top 0.02% of x402 buyers move ~48% of adjusted volume (Visa/Artemis). Pure math, no network. $0.002 on Base. Param: buyer_revenues_csv= (required, >=2 positive USD values).",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-category-fit",
+      "description": "Position a paid x402 endpoint in the Artemis taxonomy before you ship it. x402-category-fit checks the category against Visa x Artemis demand data - agent_to_agent_services leads named categories, the uncategorized 'other' tail carries ~70% of recent volume - and returns a verdict: head_category, long_tail_opportunity or thin_category. Pure math, no network. $0.002 on Base. Params: category= (required, taxonomy value), monthly_calls= (required, integer >= 0).",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-qualification",
+      "description": "x402-seller-qualification is the Artemis adjusted-seller TEST: a wallet qualifies as an x402 SELLER only with >= 3 ADJUSTED transactions from >= 2 UNIQUE buyers (adjusted = received minus self-paid and developer-test payments). Verdicts: qualified_seller, unqualified_self_dealing, unqualified_low_demand. Binary qualification from counts, not reputation. Pure math, no network. $0.002 on Base. Params: unique_buyers= (required), total_received_tx= (required), self_paid_tx=, test_tx=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-volume-hygiene",
+      "description": "x402 volume hygiene check: Before quoting x402 volume, x402-volume-hygiene separates raw from adjusted per the Artemis methodology that filters wash/test activity - market precedent: $135.7M raw vs $15.0M adjusted on x402 as of Apr 2026 (~89% wash/test). Returns adjusted_volume, inflation_ratio, clean / inflated / wash_heavy. Pure math, no network. $0.002 on Base. Params: raw_volume_usd= (required), raw_tx_count= (required), wash_test_share_pct= (required).",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-support-deflection-roi",
+      "description": "Prices AI support deflection: x402-support-deflection-roi takes tickets off the human queue, human cost avoided, minus AI cost per deflection and a CSAT-drop penalty. Use when sizing a Zendesk/Intercom-style deflection funnel. Returns net_monthly_usd, roi_pct, scale_deflection / tune_deflection / hold_human. Pure math, no network. $0.002 on Base. Params: tickets_per_month=, human_cost_per_ticket_usd=, deflection_pct= (all required), ai_cost_per_deflection_usd=, csat_drop_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cart-abandonment-recovery",
+      "description": "x402 cart abandonment recovery calculator: Before a store launches a cart-abandonment recovery flow, x402-cart-abandonment-recovery prices the ROI: recovered carts (floored) times avg cart, minus incentive cost and per-cart flow cost. Use when sizing Shopify-style email/SMS recovery incentives. Returns recovered, net_usd, per_cart_net, run_recovery / margin_tight / kill_incentive. Pure math, no network. $0.002 on Base. Params: abandoned_carts_per_month=, avg_cart_usd=, recovery_rate_pct= (required).",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-docs-decay-cost",
+      "description": "Stale docs feed AI agents wrong answers, and every wrong answer costs a human fix. x402-docs-decay-cost prices that leak: stale share of the knowledge base times agent query volume times wrong-answer rate times fix cost. Use when budgeting a Notion/Guru refresh. Returns stale_pages, wrong_answers, monthly_waste, refresh_now / refresh_top_20 / monitor. Pure math, no network. $0.002 on Base. Params: pages=, stale_pct=, agent_queries_per_month= required.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-incident-oncall-cost",
+      "description": "x402 incident oncall cost calculator: Before an agent keeps humans on the pager, x402-incident-oncall-cost prices monthly on-call burn PagerDuty-style: incidents x mean minutes x responders x hourly, after-hours share billed at 1.5x. Returns total_cost, cost_per_incident, automation_win_usd, healthy / watch_burn / automate_now. Pure math, no network. $0.002 on Base. Params: incidents_per_month=, mean_minutes_to_resolve=, responder_hourly_usd= (required), responders_per_incident=, after_hours_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-abtest-runtime-cost",
+      "description": "x402 abtest runtime cost calculator: Before an agent burns traffic on an A/B test, x402-abtest-runtime-cost prices the runtime: n per variant, days to significance, opportunity cost of visitors landing on losing variants vs baseline revenue. Optimizely/VWO economics in one call. Returns n_per_variant, days, opportunity_cost_usd, test_worth_it / skip_test / shorten_test. Pure math, no network. $0.002 on Base. Params: monthly_visitors=, baseline_conversion_pct=, mde_pct_relative= (required), variants=, revenue_per_conversion_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-reconciliation-cost",
+      "description": "x402 reconciliation cost calculator: Before selling reconciliation automation, x402-reconciliation-cost prices the manual bank-rec grind - transactions x minutes per match x accountant rate - against the residual after an auto-matching agent, setup amortized 12 months. QuickBooks/Xero analog. Returns manual_cost, net_saving, reconcile_by_agent / partial_automation / stay_manual. Pure math. $0.002 on Base. Params: transactions_per_month=, minutes_per_match_manual=, accountant_hourly_usd=, match_rate_pct=, agent_setup_hours=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-contractor-vs-hire",
+      "description": "Deel/Rippling math in one call: x402-contractor-vs-hire prices contractor hours against a fully-loaded salary (benefits overhead, paid idle hours at a util share of 160h) and returns the breakeven hour count. Use before scaling a bench or a first hire. Returns contractor_cost, employee_cost, breakeven_hours, verdict stay_contractor / revisit_quarterly / hire_employee. Pure math, no network. $0.002 on Base. Params: monthly_hours=, contractor_hourly_usd=, employee_monthly_salary_usd= required.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-email-blast-roi",
+      "description": "x402 email blast roi calculator: Before an agent pays for a campaign blast, x402-email-blast-roi prices the Mailchimp/Klaviyo-style economics: opens, clicks, revenue per click and send cost in one call. Use when deciding if a segment is worth mailing. Returns profit_usd, roi_pct, cpc_effective_usd, scale_sends / tune_list / kill_segment. Pure math, no network. $0.002 on Base. Params: list_size= (required), open_rate_pct= (required), click_rate_pct_of_opens= (required), revenue_per_click_usd= (required), send_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-spend-guard-roi",
+      "description": "Ramp/Brex analog: x402-spend-guard-roi prices what spend-policy automation saves - policy-breach review labor, freed finance hours and the ~1.5% of card spend leakage eats - against monthly card volume. Use before buying spend controls. Returns breaches, total_monthly_saving_usd, roi_pct, deploy_guard / pilot_guard / not_worth_it. Pure math, no network. $0.002 on Base. Params: monthly_card_spend_usd=, tx_count= required.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-auth-cost-per-user",
+      "description": "x402 auth cost per user calculator: Before an agent team ships its own auth stack, x402-auth-cost-per-user prices the rented one Auth0/Okta style: per-MAU provider bill plus in-house build/maintain hours, compared per login. Returns provider_cost, cost_per_login, at_10k_mau, rent_auth / build_in_house / keep_renting. Pure math, no network. $0.002 on Base. Params: monthly_active_users= (required), auth_provider_price_per_mau_usd= (required), logins_per_mau_month=, build_maintain_hours_month=, engineer_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payroll-run-cost",
+      "description": "x402 payroll run cost calculator: Before an agent takes over payroll, x402-payroll-run-cost prices the monthly run three ways: manual admin minutes at full rate, a Gusto-style SaaS fee plus half the manual touch, and an agent fee plus a tenth of it. Returns manual_cost, saas_total, agent_total, saving, per_run_best, run_payroll_by_agent / keep_saas / stay_manual. Pure math. $0.002 on Base. Params: employees=, payroll_runs_per_month=, manual_minutes_per_run=, admin_hourly_usd=, saas_cost_per_run_usd=, agent_run_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-copilot-dev-roi",
+      "description": "x402 copilot dev roi calculator: Before a team buys GitHub Copilot or Cursor seats, x402-copilot-dev-roi prices the seat license stack against the hours it gives back: seat cost times headcount vs hours saved per dev times hourly rate, haircut by the AI rework share. Returns license_cost, saved_usd, net, roi_pct, buy_seats / pilot_one_team / skip_licenses. Pure math, no network. $0.002 on Base. Params: developers=, seat_cost_per_month_usd=, hours_saved_per_dev_month=, engineer_hourly_usd= required; rework_pct default 10.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-canva-design-cost",
+      "description": "x402-canva-design-cost prices a month of creative assets both ways: freelance designer per asset vs Canva templates (operator minutes plus subscription). Use when budgeting marketing or content asset production. Returns designer_total, template_total, saving, per_asset, use_templates / hybrid_flow / hire_designer. Pure math, no network. $0.002 on Base. Params: assets_per_month= (required), designer_cost_per_asset_usd= (required), template_minutes_per_asset=, hourly_usd=, canva_subscription_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-notify-channel-cost",
+      "description": "x402 notify channel cost calculator: Before an agent commits to a Twilio-style notify stack, x402-notify-channel-cost prices the channel mix: SMS at per-send rates vs email and free push, then prices shifting SMS share to push. Returns current_cost, new_cost, saving_pct, channel_fine / shift_urgent_only / shift_to_push. Pure math, no network. $0.002 on Base. Params: notifications_per_month=, sms_share_pct=, shift_to_push_pct= (required), sms_cost_usd=, email_cost_usd=, push_cost_usd.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-build-minute-cost",
+      "description": "Signing a Vercel/Netlify-style CI plan? x402-build-minute-cost prices the build-minute meter: monthly minutes vs the included pool, overage USD, cache savings and engineer idle wait. Use when sizing CI plans. Returns overage, overage_after, wait_cost, total_monthly, add_cache / upgrade_plan / within_included. Pure math, no network. $0.002 on Base. Params: builds_per_day, avg_build_minutes, included_minutes, overage_per_minute_usd (all required); cache_savings_pct, engineer_wait_hourly_usd.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-dunning-recovery-roi",
+      "description": "x402-dunning-recovery-roi prices failed-payment recovery: gross recoverable, dunning fees per attempt, chase labor, net monthly, net per failed dollar, run_dunning / tune_sequence / skip_dunning. Pure math, no network. $0.002 on Base. Params: failed_payments_count= (required), avg_failed_payment_usd= (required), dunning_recovery_rate_pct= (default 30), dunning_fee_per_attempt_usd= (default 0.05), attempts_per_failed_payment=, manual_chase_hours_monthly=, ops_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-referral-program-roi",
+      "description": "x402-referral-program-roi sizes a referral program before you fund it: advocates from customers, rewards paid per referral vs margin. Returns referred_customers, referred_revenue, reward_cost, margin_cost, net_monthly, effective_cpa, launch_program / sweeten_reward / organic_fine. Pure math. $0.002 on Base. Params: customers_per_month= (required), avg_order_value_usd= (required), advocate_participation_pct=, referrals_per_advocate=, reward_giver_usd=, reward_invitee_usd=, product_margin_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-loyalty-points-liability",
+      "description": "x402-loyalty-points-liability prices a loyalty points program's liability: members x avg points x point value, split by redemption rate into expected redemption vs breakage. Smile.io-style valuation; flags points creep. Returns total_liability_usd, expected_redemption_usd, breakage_usd, breakage_pct, liability_pct_of_revenue, verdict points_creep / healthy_breakage / dead_program. Pure math, $0.002 on Base. Params: active_members=, avg_points_per_member=, point_value_usd=, redemption_rate_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-shipping-sla-cost",
+      "description": "x402-shipping-sla-cost prices late deliveries per month: SLA credits owed plus revenue lost to churned late-delivery customers. Use before a carrier contract renewal. Returns late_orders, credit_cost, churn_revenue_loss, total_monthly_cost, cost_pct_of_revenue, fix_carrier / renegotiate_sla / within_tolerance. Pure math, no network. $0.002 on Base. Params: orders_per_month=, avg_order_value_usd=, late_delivery_pct= (all required), sla_credit_pct=, churn_from_late_pct=, clv_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-webinar-roi",
+      "description": "x402-webinar-roi scores a Zoom webinar funnel: registrants x attendance_rate_pct = attendees, x conversion_pct = customers, x avg_deal_usd = revenue vs cost_total_usd. Use before booking or budgeting the next webinar. Returns roi_pct, cost_per_lead, cost_per_customer, scale_webinar / tune_webinar / kill_webinar. Pure math, no network. $0.002 on Base. Params: registrants= (required), attendance_rate_pct=, conversion_pct=, avg_deal_usd= (required), cost_total_usd= (required).",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-chargeback-fight-roi",
+      "description": "x402-chargeback-fight-roi prices a chargeback batch both ways: representment (win rate x disputed value minus per-case fees and ops labor) vs auto-refund (full write-off). Returns disputed_value, expected_recovered, net_from_fighting, fight_chargebacks / auto_refund / prevent_instead. Pure math, no network. $0.002 on Base. Params: chargebacks_per_month= (required), avg_disputed_usd= (required), historical_win_rate_pct=, representment_fee_usd=, hours_per_case=, ops_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-dso-reduction-roi",
+      "description": "x402-dso-reduction-roi prices cash acceleration from cutting DSO: released cash, annualized opportunity and late-fee recovery, dunning labor, factoring fee, net monthly. Use when an invoicing team weighs dunning vs factoring. Returns cash_released_usd, annualized_benefit_usd, net_monthly_usd, use_factoring / tune_dunning / cashflow_healthy. Pure math. $0.002 on Base. Params: revenue, current_dso_days, target_dso_days (required), factoring_fee_pct=, dunning_labor_hours=, ops_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-uptime-sla-credit",
+      "description": "x402 uptime sla credit calculator: x402-uptime-sla-credit prices a month of downtime: credits owed on the downtime fraction vs the SLA commitment plus a churn proxy for down-month churn. Use when budgeting reliability. Returns downtime_minutes, credit_owed_usd, churn_revenue_risk, total_exposure, sla_fine / pay_credits / sla_breach. Pure math, no network. $0.002 on Base. Params: monthly_revenue_usd= (required), actual_uptime_pct= (required), sla_uptime_commitment_pct=, credit_multiplier=, churn_from_downtime_pct=, clv_share_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-reorder-point-cost",
+      "description": "x402-reorder-point-cost prices a SKU reorder buffer: safety-stock carrying cost vs expected stockout bill (frequency x lost margin x 1.5-day demand proxy). The inFlow/Zoho reorder-point check. Returns reorder point, safety units, carrying cost, stockout cost, verdict safety_too_thin / balanced / carrying_bloat. Pure math, $0.002 on Base. Params: sku_demand_units_month=, lead_time_days= required; safety_stock_days=, holding_cost_pct_monthly=, stockout_frequency_per_month=, lost_margin_per_unit=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-affiliate-payout-audit",
+      "description": "x402-affiliate-payout-audit audits a month of affiliate commissions for overpayment: refund clawbacks owed back, cookie-overlap double attribution, reclaim vs audit labor. PartnerStack / Refersion analog. Returns reclaimable_estimate, audit_labor, net_reclaim, audit_now / sample_audit / clean_books. Pure math, $0.002 on Base. Params: affiliate_sales_month=, commission_pct= (both required), refund_rate_pct=, cookie_overlap_pct=, payout_threshold_usd=, audit_cost_hours=, ops_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-email-sequence-decay",
+      "description": "x402-email-sequence-decay prices the decay of an aging email sequence and returns rotate_now / plan_rotation / healthy_sequence. Open rate now vs 90d ago sets the bleed pace; pace times revenue per open sizes the monthly loss; redesign cost over it gives payback months. Pure math, no network. $0.002 on Base. Params: list_size= (req), open_rate_now_pct= (req), open_rate_90d_ago_pct= (req), sends_per_month=, revenue_per_open_usd=, redesign_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ad-fatigue-rotate",
+      "description": "x402-ad-fatigue-rotate decides when rotating ad creative pays: CTR decay vs the cost of a new batch. Use before scaling a Facebook/Google ad set that has run for weeks. Returns fatigue_pct, cpa_inflation_usd, wasted_30d_usd, rotate_now / refresh_soon / still_fresh. Pure math, no network. $0.002 on Base. Params: daily_spend_usd= (required), ctr_start_pct= (required), ctr_now_pct= (required), days_running= (required), target_ctr_pct=, cpa_baseline_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-fba-storage-fee",
+      "description": "x402-fba-storage-fee prices FBA inventory monthly: cubic-foot storage plus the aged (>180d) surcharge, versus removal fees to exit now. Returns storage_monthly_usd, aged_units, aged_surcharge_monthly, total_monthly, sell_through_months, removal_now_cost, liquidate_aged / keep_selling / volume_fix. Pure math, $0.002 on Base. Params: units_stored= (required), avg_unit_volume_cuft=, months_stored=, monthly_rate_per_cuft_usd=, aged_surcharge_per_unit_usd=, sell_through_units_month=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-annual-discount-fit",
+      "description": "x402-annual-discount-fit fits an annual-plan discount without burning MRR: weighs discount cannibalization on takers against churn the 12-month lock saves. Returns annual_revenue_per_sub, churn_saved_value, mrr_cannibalized, net_annual, breakeven_discount_pct, discount_works / tighten_discount / skip_annual. $0.002 on Base. Params: monthly_price_usd=, active_subscribers= (required), target_annual_take_rate_pct=, churn_monthly_pct=, discount_offered_pct=, payment_fee_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-freemium-margin",
+      "description": "x402-freemium-margin prices a micro-SaaS free tier against its conversion: infra + support set the burn, paid users x price set MRR. Use when deciding if freemium survives or gets cut. Returns free_tier_cost, paid_mrr, cac_proxy, free_ratio, freemium_pays / cap_features / cut_free_tier. Pure math, no network. $0.002 on Base. Params: free_users= (required), paid_users= (required), infra_cost_per_free_user_usd=, support_hours_per_1000_free=, ops_hourly_usd=, conversion_rate_pct=, paid_price_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cold-email-warmup",
+      "description": "x402-cold-email-warmup prices the warmup ramp before cold volume: safe daily send now, weeks to target at 20/week, warmup emails, expected replies, domains at 150/day each. Use before Instantly/Smartlead warmup or scaling outbound. Returns safe_daily_volume_now, weeks_to_target, need_warmup / ramp_ready / split_volume. Pure math, no network. $0.002 on Base. Params: daily_volume_target= (required), current_daily_volume=, warmup_weeks=, reply_rate_pct=, bounce_risk_pct=, domain_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cancel-flow-save-rate",
+      "description": "x402-cancel-flow-save-rate prices a cancel-flow save offer pre-build: baseline saves vs offer saves, offer cost on new saves only, net lift and payback on the build. Returns saved_now_mrr, saved_with_offer_mrr, net_lift_mrr, payback_months, build_flow / test_offer / skip_flow. Pure math, no network. $0.002 on Base. Params: monthly_cancel_attempts= (required), avg_mrr_usd= (required), current_save_rate_pct=, offer_discount_pct=, offer_save_lift_pct=, offer_margin_cost_pct=, flow_build_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-podcast-sponsor-roi",
+      "description": "x402-podcast-sponsor-roi prices a podcast sponsorship before signing: monthly CPM cost, attributed signups, promo-code leak adjustment, true CAC vs listener LTV. Verdict sponsor_fits / negotiate_rate / pass_sponsor. Pure math, no network. $0.002 on Base. Params: listens_per_episode= (required), cpm_usd= (required), episodes_per_month=, conversion_rate_pct=, ltv_usd=, promo_code_leak_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-app-store-tax-fit",
+      "description": "x402-app-store-tax-fit prices the Apple/Google 30% store cut vs migrating a subscription app's checkout to the web: store_take_monthly, web_take_monthly, monthly_saving, payback_months, churn_spike_risk_mrr, verdict migrate_web / hybrid_checkout / stay_on_store. Pure math, no network. $0.002 on Base. Params: app_subscribers= (required), monthly_price_usd=, store_cut_pct=, migration_cost_usd=, web_checkout_fee_pct=, subscription_churn_monthly_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-influencer-seeding-roi",
+      "description": "x402-influencer-seeding-roi prices product seeding vs paid influencer posts: gift unit_cost_usd to influencers_seeded creators, ugc_rate_pct post organically at ugc_impressions_avg impressions each, converting at conversion_per_1k_impressions per 1k. Returns seeding_cost, expected_ugc_posts, impressions, expected_conversions, cac_seed, cac_paid_post, seed_first / seed_strategic / pay_direct. Pure math, no network. $0.002 on Base. Params: influencers_seeded= (required).",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-meeting-cost",
+      "description": "x402 meeting cost calculator: Before an agent books or accepts a meeting, price it. x402-meeting-cost totals attendee hours at loaded hourly rates with an overhead multiplier, adds recurrence, and returns cost per session, monthly burn and a kill_it / trim_it / worth_it verdict. Deterministic math, no account, $0.002 on Base. Params: attendees= (required, >=2), avg_hourly_usd=, minutes=, meeting_hourly_overhead_multiplier=, recurring_per_month=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-notification-priority",
+      "description": "x402 notification priority ranker: Agents ping humans constantly; most of it can wait. x402-notification-priority is the Slack-inbox analog for agent traffic: send hourly_human_usd, interruption_minutes, urgency_score (1-10), events_backlog_count and optional money_involved_usd, and it prices the interruption in USD, scores priority and rules: interrupt_now, batch_hourly, or drop_or_digest. Deterministic math, no account. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-workflow-pricing",
+      "description": "x402 workflow pricing calculator: Before an agent sells an automation, price the run. x402-workflow-pricing converts minutes saved per run into a floor price at your target margin, nets out the platform fee, multiplies by monthly volume and returns price_it / under_priced / skip. Deterministic math, no account, $0.002 on Base. Params: steps_count=, manual_minutes_saved_per_run= (required), runs_per_month=, human_hourly_usd=, platform_fee_pct=, target_margin_pct=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-signature-sla",
+      "description": "x402 signature sla calculator: DocuSign analog for agents: what is waiting for a signature costing you? x402-signature-sla compounds your deal's expected value against daily decay while unsigned, adds chase cost, and returns decayed_value_usd, value_loss_usd, total_delay_cost_usd plus verdict: escalate_today, nudge_day_3, still_in_window. $0.002 on Base. Params: deal_value_usd=, days_waiting= (required); close_probability_pct=, daily_decay_pct=, chase_cost_usd= (optional).",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-task-queue-cost",
+      "description": "x402 task queue cost calculator: What does an open backlog cost? x402-task-queue-cost values the queue at builder rates, applies a 3%-per-month illiquidity carry on the stale share, computes months to clear at the current completion rate, and returns freeze_intake / burn_stale_first / healthy. Deterministic math, no account, $0.002 on Base. Params: open_tasks= (required), stale_tasks= (required, <= open_tasks), avg_task_hours=, dev_hourly_usd=, completion_rate_per_month=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-crm-followup-roi",
+      "description": "x402 crm followup roi calculator: x402-crm-followup-roi answers the HubSpot follow-up question with math: how many more touches does this deal deserve? Given deal_value_usd, touches_done and uplift per touch vs touch cost, it returns optimal_touches, additional_touches, expected_extra_value_usd and a verdict: keep_going, one_more_then_stop or stop_touching. Deterministic, no CRM login. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-subscription-health",
+      "description": "x402 subscription health score: Is the subscription base healthy? x402-subscription-health computes MRR, net monthly change, months to half the base at current churn, and the ceiling on sane retention spend (3x monthly churned revenue), returning healthy / watch / bleeding. Deterministic math, no account, $0.002 on Base. Params: active_subscribers= (required), monthly_churn_pct= (required, 0-50), arpu_usd=, new_per_month=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-ops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-unit-economics",
+      "description": "x402-agent-unit-economics answers who captures the value: per successful task it adds model spend, tool spend and the human fix bill on failures against revenue - cost_per_task_usd, margin_usd, margin_pct, verdict profitable / thin / underwater. Pure math, no account, $0.002 on Base. Params: revenue_per_task_usd= (required), model_cost_usd=, tool_costs_usd=, failure_rate_pct= (0-95), human_fix_minutes_per_failure=, human_hourly_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-delegation-cap",
+      "description": "A parent agent with a wallet hires sub-agents; one runaway sub can drain it. x402-delegation-cap computes worst-case exposure (paid x budget), capped exposure, % the cap removes and whether human checkpoints guard the loop. Verdict contained / watch / runaway. Pure math, no account. $0.002 on Base. Params: parent_budget_usd= subagents_count= subagents_paid_access= (all required), max_per_subagent_usd=, human_checkpoint_every_n=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-action-log-chain",
+      "description": "x402 action log chain: Agents cover their tracks in editable logs. x402-action-log-chain seals an agent's action list into a sha256 hash chain: anchor once, extend by passing prev_chain_head, and any retroactive edit to a past action changes the head provably. Deterministic, no network, $0.002 on Base. Params: actions= (required, comma-separated, max 50), agent_id= (required), prev_chain_head= (optional, 64 hex).",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-keyless-roi",
+      "description": "x402 keyless roi calculator: You run a paid API: a human provisions a key per customer and answers key tickets. x402-keyless-roi prices dropping keys for x402: ops-hours saved/month at 50 USD/h, churn recovered from easier onboarding, minus one-time setup. Verdict: switch_now / breakeven / keep_keys. $0.002 on Base. Params: current_paid_customers=, onboarding_minutes_per_customer=, support_tickets_per_month=, arpu_usd= (required), minutes_per_ticket=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-earn-readiness",
+      "description": "x402 earn readiness score: Can your API earn from agents unattended? x402-earn-readiness grades weekly human approvals, key provisioning minutes and three machine flags (manifest, auto receipt, webhook/poll). Verdicts: earn_ready, earn_partial, manual_loop, plus friction hours and gaps. $0.002 on Base. Params: human_approvals_per_week=, key_provisioning_minutes_per_week=, supports_machine_manifest=, supports_auto_receipt=, supports_webhook_or_poll=, refund_sla_hours=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-tool-reputation",
+      "description": "x402 tool reputation score: Per x402 Foundation, tool reputation is NOT solved at the protocol layer. x402-tool-reputation grades ONE paid tool from the buyer's history: calls made, verified results, disputes opened/lost, refunds, price vs median. Score 0-100, flags, verdict reputable / unproven / avoid. Deterministic, no account. $0.002 on Base. Params: calls_made=, calls_verified=, disputes_opened=, disputes_lost=, refunds_voluntary=, price_usd=, category_median_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-marginal-value",
+      "description": "x402 marginal value calculator: With an API key an agent spams retries because it never sees a price; with 402 the price is in context and it must reason about marginal cost. x402-marginal-value grades ONE buy decision from task value, price, remaining budget and success odds. Verdicts: call, thin, skip_price, over_budget. Pure math, no account. $0.002 on Base. Params: task_value_usd= (required), price_usd=, budget_remaining_usd=, expected_success_pct=, calls_planned=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-vendor-compare",
+      "description": "x402 vendor compare: Agentic buyer-side discovery: x402-vendor-compare picks between two candidate paid tools for one job. Per-vendor price, receipts pct, disputes and uptime in; each vendor gets price_score, reliability, total, a pick_a / pick_b / tie verdict, margin and reasons. Deterministic math, no network. $0.002 on Base. Params: price_a=, price_b=, verified_a=, verified_b=, disputes_a=, disputes_b=, uptime_a=, uptime_b=, price_weight= (default 0.4).",
+      "methods": [
+        "GET"
+      ],
+      "category": "discovery"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payment-methods-manifest",
+      "description": "x402-payment-methods-manifest: machine-readable payment-methods manifest for x402 sellers. mode=make builds a canonical pm.v1 block (rails with asset+network+min/max, price parity, fallback rule, discovery links, contact); mode=check grades an existing block (pm_ready / pm_partial / pm_missing) with every signal and the exact fix list. Agents that know your rails - x402/USDC/Base, mpp/OUSD/Tempo - pay on the first try instead of failing on the first 402. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-metered-session",
+      "description": "x402-metered-session: metered-session config for x402 sellers on the Tempo MPP sessions model - open once, meter continuously, settle at close. mode=make builds a canonical ms.v1 block (unit, price, granularity, settle threshold, cap, expiry, close terms); mode=check grades a block (ms_ready / ms_partial / ms_missing) with signals and fixes. Long agent jobs need one session, not a pay-per-call loop. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-liability-terms",
+      "description": "x402-liability-terms: machine-readable liability terms for a paid x402 endpoint. mode=make builds a canonical lt.v1 block (responsible party, agent-vs-owner liability split summing to 100, per-incident cap_usdc, governing note, contact); mode=check grades an existing block and returns the verdict (lt_ready / lt_partial / lt_missing), all signals and the exact fix list. Cap the tail before the owner asks. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-dispute-log-spec",
+      "description": "x402-dispute-log-spec: machine-readable dispute event log spec for x402 sellers. mode=make builds a canonical dl.v1 dispute event schema (parties, tx_hash, evidence_links, decision enum, open/decide window, contact) ready to embed in your manifest; mode=check grades an existing spec and returns the verdict (dl_ready / dl_partial / dl_missing), all signals and the exact fix list. Disputes become machine-processable, not he-said-she-said. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-chargeback-risk",
+      "description": "x402-chargeback-risk: what does refund/chargeback exposure cost an x402 seller per year? Pure offline model: give price_usdc, refund_rate_pct and calls_per_day; get expected refund claims, annual dollar exposure, a worst-month tail proxy and a verdict (cb_negligible / cb_manageable / cb_serious / cb_critical) with every number rounded to 4 decimals and thresholds shown. No network, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-payer-stats",
+      "description": "x402-seller-payer-stats: machine-readable payer-stats feed declaration for x402 sellers. mode=make builds a canonical sps.v1 declaration (metrics_published like repeat_buyer_share and median_order_value, data_window_days, update_cadence, contact); mode=check grades the DECLARATION - completeness and freshness of what you commit to publish, not the data itself. Verdicts: sps_ready / sps_partial / sps_missing. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-jurisdiction-check",
+      "description": "x402-jurisdiction-check: static compliance notes for cross-border x402 sales. Give seller_country and buyer_country; get sanctions-screening, VAT/GST and AML notes for each side plus a verdict (standard_review / enhanced_review / restricted_pair) from a small hardcoded public-knowledge table. Explicitly a static heuristic, NOT legal advice. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-insurance-fit",
+      "description": "x402-insurance-fit: should an x402 seller insure refund exposure or self-insure? Pure offline model: give price_usdc, calls_per_day and refund_rate_pct; get annual refund exposure, expected claim count, a worst-month tail proxy and a verdict (insure_worthwhile / self_insure / negligible) with every number rounded to 4 decimals and thresholds shown. No network, no market data, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-audit-log-spec",
+      "description": "x402-audit-log-spec: canonical agent-activity audit log schema for x402 sellers. mode=make builds an al.v1 schema (event fields ts, agent_id, endpoint, amount, decision; retention_days, storage_hint); mode=check grades a schema and returns the verdict (al_ready / al_partial / al_missing), signals and fix list. Replayable activity history is what turns agent pilots into contracts. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-review-feed",
+      "description": "x402-review-feed: machine-readable seller review-feed spec for x402 sellers. mode=make builds a canonical rf.v1 block (source, coverage_days, update_cadence_hours, contact, binding) ready to embed in your manifest; mode=check grades an existing spec and returns the verdict (rf_ready / rf_partial / rf_missing), all signals and the exact fix list. Verifiable review history kills the fake-review objection. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-first-tx-flag",
+      "description": "x402-first-tx-flag: pure offline buyer-trust flag for an x402 transaction. Give {registry_joined_at, payments_made, distinct_sellers, wallet_age_days} and get a verdict (veteran / established / rookie / unknown) with named signals, a one-line reason each and risk flags like ROOKIE_WITH_WALLET - the panel's KYA/AML pattern of aged wallets with zero payment history. No network, fully deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payment-hold",
+      "description": "x402-payment-hold: build or grade a ph.v1 delayed-settlement block for x402 sellers. mode=make builds the block (hold_window_hours, release_condition, refund_if_not_released, settlement rail); mode=check grades an existing block and returns the verdict (ph_ready / ph_partial / ph_missing), all 7 signals and the exact fix list. A hold with a stated release condition and refund-on-expiry is the escrow-shaped trust signal agent buyers look for. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-conditional-settlement",
+      "description": "x402-conditional-settlement: build or grade a cs.v1 'pay only when Y' spec for x402 endpoints. mode=make builds the block (trigger condition, max_amount cap, verify_method, on_fail action, expiry); mode=check grades an existing spec and returns the verdict (cs_ready / cs_partial / cs_missing), all 7 signals and the exact fix list. Conditional settlement removes the blind-trust objection that keeps agent purchases small. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-identity",
+      "description": "x402-seller-identity: a human-verifiable identity card for a paid endpoint. mode=make builds a canonical si.v1 block (operator name, endpoint, contact, jurisdiction, since date); mode=check grades any si block on 7 signals (present, version, operator, endpoint, contact, jurisdiction, since) with verdict si_ready / si_partial / si_missing and the exact fix list. Show who stands behind the endpoint. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payer-attestation",
+      "description": "x402-payer-attestation: a buyer agent's self-attestation for sellers. mode=make builds a canonical pa.v1 block (identity wallet, principal, spend envelope, contact); mode=check grades any pa block on 7 signals (present, version, wallet, principal, envelope, contact, self-attested) with verdict pa_ready / pa_partial / pa_missing and the exact fix list. Sellers see who is paying before the first 402. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-proof-of-agency",
+      "description": "x402-proof-of-agency: a portable 'this agent represents me' declaration. mode=make builds a canonical poa.v1 block (agent_id, principal_ref, scopes of action, expiry, signature placeholder) an agent presents to sellers; mode=check grades any poa block on 7 signals (present, version, agent_id, principal_ref, scopes, expiry, binding) with verdict poa_ready / poa_partial / poa_missing and the exact fix list. Offline, deterministic. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-can-i-pay",
+      "description": "x402-can-i-pay: one word before your agent pays a new seller - pay, pay_with_limits, or do_not_pay. Composes probe history, payTo/price change log, a fresh live 402 conformance check and third-party catalog corroboration into a single buyer verdict with named spend conditions. Built for agents that must decide fast and pay safely. $0.003 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "distribution",
+      "path": "/api/x402/x402-can-i-pay",
+      "method": "GET",
+      "priceUsdc": 0.003,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "3000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payee-binding-check",
+      "description": "x402 payee binding check: verify an x402 endpoint keeps asking one stable wallet for one stable price before you pay. We GET the URL twice unpaid and check: 402 challenge, one accept with a payTo wallet, same wallet and same integer amount both fetches, resource.url matching the request, x402Version 2, scheme exact on eip155. Returns per-check results and a bound / partial / unbound verdict. Params: url (required). $0.003 USDC on Base. Free preview at /api/x402/x402-payee-binding-check-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security-audit"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-lifecycle-audit",
+      "description": "x402-lifecycle-audit: seller-side self-audit of a paid x402 endpoint's payment lifecycle, inspired by Dec 2026 lifecycle-security research (RelPay). Five keyless bare GETs: 402 with a challenge, replay-stable pricing (same amount+payTo twice, no A/B double-charge), no paid-output leak in the -preview tier, a feedback/refund path, and paymentHeader+facilitator declared. Verdict: sound / partial / risky. $0.003 USDC on Base. Free preview at /api/x402/x402-lifecycle-audit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security-audit"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-lnbtc-readiness",
+      "description": "x402-lnbtc-readiness: is your paid endpoint ready for Lightning x402 buyers? Send a URL and we probe, keyless: your /.well-known/x402 manifest, the bare 402 challenge (accepts[] scheme lnbtc or l402, howto, extensions) and ai-plugin.json / llms.txt for lightning mentions. Verdict ready / partial / absent plus 1-3 concrete fixes: add an lnbtc accept, document the preimage flow, list in AgentPay402. Charged $0.002 when the scan resolves.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security-audit"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-splits-validator",
+      "description": "x402-splits-validator: Check a Solana x402 splits config before you ship it. Send pay_to plus a JSON array of splits (wallet, amount_atomic, optional memo <=64 chars) and get a verdict: duplicate wallets, pay_to overlap, zero or non-integer amounts, missing wallets, over 8 splits (tx size cap) and long memos are caught. Reports sum_splits so your merchant remainder stays positive. Deterministic, no network. Charged $0.003 USDC on Base. Free preview at /api/x402/x402-splits-validator-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-chain-price-fit",
+      "description": "x402-chain-price-fit: Will your x402 price survive the chain you picked? Send price_usd, a bundle size (items) and chain (base, cardano, solana or all) and get a verdict: fit or bundle_required, with fee share percent, ADA equivalent and a concrete fix - bundle items to ~10 ADA gross for a ~2% fee, or move to a stablecoin-friendly chain. Cardano min-UTxO and network fees baked in. $0.002 USDC on Base. Free preview at /api/x402/x402-chain-price-fit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "pricing-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-pii-redact",
+      "description": "x402-pii-redact: Scrub personal data from text an agent is about to send to a third-party API or LLM. Emails, phones, Luhn-valid cards, SSN-like IDs, API keys (sk-, pk_, ghp_, AKIA, xox) and IPv4 addresses are replaced with typed placeholders like [EMAIL] and [CARD] - never deleted, so structure survives. Pass keep_domain=true to keep email domains as ***@acme.com. Pure deterministic regex, nothing leaves the function. $0.001 USDC on Base. Free preview at /api/x402/x402-pii-redact-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-readiness",
+      "description": "x402-agent-readiness: Grade how ready any domain is for agentic-economy traffic. Five deterministic surface checks - robots.txt AI-crawler rules, ai-plugin.json, agent card, .well-known/x402 payment manifest, llms.txt docs - scored 0-100 with a letter grade and one concrete fix per miss. Built after ACI launched merchant agentic-commerce tooling: merchants must see and serve agent traffic or lose it. $0.003 USDC on Base. Free preview at /api/x402/x402-agent-readiness-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-readiness"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payer-quality-audit",
+      "description": "x402-payer-quality-audit: Separate real buyers from catalog-probe noise on any x402 payTo wallet. Deterministic Base USDC transfer scan, then every payer is classified engaged (payments spread over time) vs likely-probe (all payments burst in one or two blocks, the catalog-verifier fingerprint). Outputs probe share of revenue, real buyer count and a fix list. Built because verification canaries inflate x402 seller dashboards - we measured 88 of 106 payments were one probe. $0.003 USDC on Base. Free preview at /api/x402/x402-payer-quality-audit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seller-analytics"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-foundation-readiness",
+      "description": "x402-foundation-readiness: Grade any x402 seller manifest against the conventions buyers now filter on after the x402 Foundation launched operationally under the Linux Foundation. Deterministic checks on /.well-known/x402: spec version 2, single scheme and asset per accept, valid payTo address, resource list present, MCP endpoint declared, OpenAPI linked. Score 0-100 with one fix per miss. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "x402-foundation"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-monetization-gateway-readiness",
+      "description": "x402-monetization-gateway-readiness: Check whether a paid endpoint is ready for Cloudflare Monetization Gateway buyers. Probes your URL for a 402 and grades the payment challenge: PAYMENT-REQUIRED header with Base64 JSON, x402 version 2, accepts scheme exact or upto, CAIP-2 network, atomic integer amount, payTo wallet, maxTimeoutSeconds. Classic body-only 402s score lower with an upgrade fix. Score 0-100 plus fixes. $0.003 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "cloudflare-mg"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-mcp-listing-check",
+      "description": "x402-mcp-listing-check: Grade any MCP server on agent discoverability. Probes common MCP paths, performs the JSON-RPC initialize handshake, calls tools/list and grades: reachable path, valid initialize response with protocolVersion and serverInfo, tools/list with unique names, and a non-empty catalog. Directories and assistants like Google's Agent Registry skip servers that fail these. Score 0-100 with one fix per miss. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "mcp-discovery"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-price-intel",
+      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 548+ priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "pricing-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-sla-check",
+      "description": "x402-sla-check: Probe any paid endpoint three times and grade its agent-facing reliability: availability percent, latency per probe, p50 and p95, plus a verdict with fixes. Buyers run automated test-buys and publish vendor trust lists - a slow or dropping endpoint loses agents before price matters. Works on any URL that answers with 402 or a valid paid response. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "reliability"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-test-buy-readiness",
+      "description": "x402-test-buy-readiness: Simulate the automated test-buy agent buyers run before trusting a seller. Five checks on any paid URL: fast 402 answer, payment details in the 402, free preview available, seller manifest lists the tool, median latency under 1.5s. Each miss costs buyer trust; pass all five and you are test-buy ready. Returns per-check pass/fail with fixes. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "buyer-trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-quote-stability-check",
+      "description": "x402-quote-stability-check: Hit a paid endpoint's 402 four times and verify the quote holds. Buyer harnesses flag sellers for payto_changed, price_discrimination and duplicate settlements - all visible as quote drift before anyone pays. Returns the amounts and payTo seen across probes, a stability verdict, and the exact taxonomy flag each mismatch trips. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "buyer-trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-overcharge-guard",
+      "description": "x402-overcharge-guard: Catch the overcharge flag before a buyer harness does. paidfor.dev classifies any call priced above a reference price as overcharge - a headline seller failure. This tool reads your live 402 quote and benchmarks it against the category median from our 558-entry priced catalog. Send url= and optionally category= or max_usd=. Returns your quote, the reference, the multiple, verdict and fixes. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "pricing-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-buyer-conformance-suite",
+      "description": "x402-buyer-conformance-suite: One paid call, full buyer-era conformance check for any x402 seller. paidfor.dev ranks sellers publicly from its failure taxonomy - this suite tells you where you rank before they do. Composes quote stability (payto_changed, price_discrimination), overcharge guard against our 559-entry priced catalog, and 3-probe SLA into one weighted score with a combined fix list. $0.005 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "buyer-trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-organic-bar-check",
+      "description": "x402-organic-bar-check: Are you a real x402 business or part of the dust? The State of x402 report set the de-facto bar - $100 monthly revenue, 3+ distinct buyers, average payment $0.001+ - and only 88 of 13,933 receiving wallets cleared it. Send revenue_usd=, buyers= and avg_payment_usd= (or total_usd and calls= and we compute it) and get a pass/fail per criterion, the exact gaps, and the cheapest lever to pull first. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seller-growth"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-organic-progress-tracker",
+      "description": "x402-organic-progress-tracker: Am I organic yet? Send this week's AND last week's metrics (revenue_now=, buyers_now=, avg_now=, revenue_prev=, buyers_prev=, avg_prev=) and get progress toward the organic bar per criterion, week-over-week deltas, and an honest weeks-to-organic projection - including 'never at this rate' when the trend is flat. Deterministic arithmetic. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seller-growth"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-promoted-placement-fit",
+      "description": "x402-promoted-placement-fit: Would your listing win agent catalog search? Shopify just added paid placements to agent catalog search - the promoted-slots moment for agent commerce. This tool scores your listing like a search ranker: keyword breadth, title hygiene (marketing noise penalized), description depth, tag coverage. Send title=, description=, tags= and category= and get a promoted-ready verdict with keyword recommendations. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seo"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-retention-bar-check",
+      "description": "x402-retention-bar-check: Are your buyers recurring or one-and-done? Fireblocks' Agent Economy report set the bars: 89% of funded wallets top up within 30 days, and the median wallet pays 18 minutes after funding. Send funded_wallets=, topped_up_within_30d= and minutes_to_first_payment= and get pass/fail against both bars, your cohort quality vs the industry floor, and what one-and-done buyers cost you. Deterministic arithmetic. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seller-growth"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-credential-exposure",
+      "description": "x402-agent-credential-exposure: The industry moved to tokenized single-use agent credentials (Self Labs Agent Vault, Lithic Strata x Visa). Are you still the weak link? Answer 5 yes/no questions - store_credentials=, accept_single_use_tokens=, log_payment_fields=, email_payment_data=, third_party_shared= - and get an exposure score, a tokenization-readiness verdict, and the exact migration steps. Deterministic. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "buyer-trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402",
+      "description": "The full paid Sipiteno x402 tool catalog in one call: every endpoint URL, category, description and USDC price. Free previews exist for every tool at /api/x402/<tool>-preview. $0.005 on Base. Also the site-level x402 402 discovery probe target on /api.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402",
+      "method": "GET",
+      "priceUsdc": 0.005,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-embed-bill",
+      "description": "x402-embed-bill Embedding bill for a RAG stack: prices the monthly corpus re-embed policy plus the query-embed stream. Re-embedding the whole index re-bills stored text; queries bill per search. Shows both monthly bills, their shares, verdicts: re-embed deltas / cache query embeds / balanced. Send docs_tokens=, reembed_pct=, queries_per_day=, query_tokens=, usd_per_mtok=, days_per_month=. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Apis"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-observability-cost",
+      "description": "x402-observability-cost: is the observability bill sane? Sums host plan cost + log ingest + custom-metrics cardinality into one monthly USD number, flags cardinality blowups and idle host waste, returning trim_cardinality / negotiate_plan / bill_healthy. Params: hosts=, host_plan_cost_usd=, log_gb=, log_price_per_gb_usd= (all required), custom_metrics_count=, metric_price_per_100_usd=, idle_hosts_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-error-budget-cost",
+      "description": "x402-error-budget-cost: what does your error budget burn in dollars? Sums failed-call refund cost (calls x errors_per_1000 x cost_per_call) plus downtime cost against the monthly budget, returning burn_budget / burn_warning / budget_healthy with burn percent. Params: calls_per_month=, cost_per_call_usd=, errors_per_1000= (required), downtime_minutes=, cost_per_downtime_minute_usd=, budget_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-compliance-cost",
+      "description": "x402-agent-compliance-cost: what does SOC 2 evidence really cost an agent company? Compares manual hours x rate vs automated platform math across controls, auditor fee included, returning automate_now / modest_savings / keep_manual with saved USD per cycle. Params: controls_count=, auditor_fee_usd=, hourly_rate_usd= (required), hours_per_control=, automation_pct=, platform_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-email-campaign-cost",
+      "description": "x402-agent-email-campaign-cost: what does an agent outreach campaign cost per reply? Sums platform fee + per-send cost, divides by replies from reply rate, and scores value per reply against cost, returning scale_campaign / tune_targeting / stop_sending with ROI multiple. Params: sends_per_month=, per_send_cost_usd=, value_per_reply_usd= (required), platform_monthly_usd=, reply_rate_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-warehouse-scan-cost",
+      "description": "x402-warehouse-scan-cost: what do agent queries cost to scan? Multiplies queries x avg GB scanned x days against per-TB pricing, applies cache-hit discount, and returns monthly USD plus per-query cost with restructure_queries / tune_cache / scan_healthy. Params: queries_per_day=, avg_gb_per_query=, price_per_tb_usd= (required), days_per_month=, cache_hit_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-localization-cost",
+      "description": "x402-agent-localization-cost: what does localizing an agent product into N languages cost? Words x languages x per-word MT rate plus a human-review share, returning per-language USD and negotiate_tier / phase_rollout / localization_healthy. Params: word_count=, languages= (required), per_word_cost_usd=, review_pct=, review_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-feature-flag-cost",
+      "description": "x402-feature-flag-cost: is your feature-flag vendor cheaper than DIY? Sums seats x seat price + MAU pricing against amortized build hours plus monthly maintenance, returning vendor_wins / diy_wins / wash with the USD diff. Params: seats=, flags_active= (required), seat_cost_usd=, mau=, per_mau_cost_usd=, setup_hours=, hourly_rate_usd=, maintenance_hours=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-vector-search-cost",
+      "description": "x402-vector-search-cost: what does agent RAG retrieval cost? Query volume x per-million pricing plus embedding storage x per-GB with reindex multiplier, returning total monthly USD and per-query cost with batch_queries / cache_embeddings / search_healthy. Params: queries_per_month=, price_per_million_queries_usd= (required), storage_gb=, price_per_gb_month_usd=, reindexes_per_month=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-contract-cost",
+      "description": "x402-agent-contract-cost: what does contract paperwork on agent deal flow cost? Envelope fees x volume plus human review minutes x rate, with automation discount, returning per-contract USD and automate_review / template_library / contract_healthy. Params: contracts_per_month=, envelope_cost_usd=, hourly_rate_usd= (required), review_minutes=, automation_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-call-minutes-cost",
+      "description": "x402-agent-call-minutes-cost: what do call agents cost per minute and per resolved call? Minutes x per-minute rate + platform fee, scored against resolved-call value, returning negotiate_minutes / optimize_prompts / minutes_healthy with ROI multiple. Params: minutes_per_month=, per_minute_usd= (required), platform_monthly_usd=, calls_resolved=, value_per_resolved_call_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-data-labeling-cost",
+      "description": "x402-agent-data-labeling-cost: what does agent training or eval labeling cost? Examples x per-label rate with a QA rework share, returning per-1k USD and active_learning / sample_first / labeling_healthy verdicts for full-set vs sampled labeling. Params: examples_count=, per_label_usd= (required), qa_rework_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-ci-minutes-cost",
+      "description": "x402-agent-ci-minutes-cost: what does agent CI cost per month and per build? Minutes x runner multiplier x per-minute rate with a cache-savings discount and platform fee, returning per-build USD and self_host_runners / trim_matrix / ci_healthy. Params: minutes_per_month=, per_minute_usd= (required), runner_multiplier=, platform_monthly_usd=, builds_per_month=, cache_savings_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-scheduling-cost",
+      "description": "x402-agent-scheduling-cost: what does agent-assisted meeting booking cost? Human scheduling minutes x rate + platform fee, scored against meeting value after no-shows, returning scale_bookings / tune_flow / add_reminders with ROI multiple. Params: meetings_per_month=, value_per_meeting_usd= (required), platform_monthly_usd=, no_show_pct=, human_minutes=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-copyqa-cost",
+      "description": "x402-agent-copyqa-cost: does a copy-QA tool beat human proofreading? Human QA minutes per 1k words x volume at your rate vs tool-reduced hours plus seat cost, returning net saving and roll_out_tool / pilot_first / keep_human. Params: words_per_month=, seats= (required), seat_cost_usd=, minutes_per_1k_words=, hourly_rate_usd=, qa_reduction_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-egress-cost",
+      "description": "x402-agent-egress-cost: what does serving agent traffic cost in egress? GB x per-GB pricing after free allowance and CDN offload, returning effective per-GB cost and offload_static / add_cdn / egress_healthy. Params: gb_per_month=, price_per_gb_usd= (required), free_allowance_gb=, cdn_offload_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-secrets-cost",
+      "description": "x402-agent-secrets-cost: what does secrets management cost an agent team? Seats x price plus manual rotation hours x rate, returning total monthly USD and automate_rotation / consolidate_seats / secrets_healthy. Params: secrets_count=, team_members= (required), seat_cost_usd=, rotation_hours=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-form-builder-cost",
+      "description": "x402-agent-form-builder-cost: what do form responses cost an agent funnel? Platform fee spread over completed responses after completion and spam rates, with completed-value ROI and move_up / cap_responses / forms_healthy. Params: responses_per_month=, forms= (required), platform_monthly_usd=, completion_pct=, spam_pct=, value_per_completed_response_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-kb-cost",
+      "description": "x402-agent-kb-cost: what does the agent knowledge base cost? Seats x price plus monthly refresh labor x rate against the stale-page share, returning automate_refresh / prune_stale / kb_healthy. Params: pages=, seats= (required), seat_cost_usd=, stale_pct=, refresh_hours=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-helpdesk-cost",
+      "description": "x402-agent-helpdesk-cost: what does the support desk cost per ticket? Seats x price plus agent handling minutes after deflection x rate, returning per-ticket USD and deflect_more / tweak_macros / helpdesk_healthy. Params: tickets_per_month=, seats= (required), seat_cost_usd=, deflection_pct=, minutes_per_ticket=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-backup-cost",
+      "description": "x402-agent-backup-cost: what does protecting agent data cost? Data GB x per-GB price x retention multiplier plus restore-drill labor x rate, returning tier_storage / automate_drills / backup_healthy. Params: data_gb=, price_per_gb_usd= (required), retention_multiplier=, restore_drill_hours=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-status-page-cost",
+      "description": "x402-agent-status-page-cost: what does incident communication cost? Status platform fee plus notification minutes per incident x rate, returning per-incident USD and template_updates / right_size_plan / status_healthy. Params: incidents_per_month=, subscribers= (required), platform_monthly_usd=, notify_minutes=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-sms-cost",
+      "description": "x402-agent-sms-cost: what does agent SMS traffic cost? Messages x average segments x per-segment price plus platform fee, with failed-delivery waste and trim_segments / switch_sender / sms_healthy. Params: messages_per_month=, segments_avg= (required), price_per_segment_usd=, platform_monthly_usd=, delivery_fail_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-transcription-cost",
+      "description": "x402-agent-transcription-cost: what does speech-to-text cost the agent loop? Audio minutes x per-minute price with re-transcription waste and human review labor, returning cache_transcripts / review_broader / transcription_healthy. Params: audio_minutes=, price_per_minute_usd= (required), redundancy_pct=, human_review_minutes_pct=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-maps-cost",
+      "description": "x402-agent-maps-cost: what does geocoding and places data cost the agent? Base calls plus premium-endpoint share at the multiplier with duplicate-call waste, returning drop_premium / cache_geocode / maps_healthy. Params: calls_per_month=, price_per_call_usd= (required), premium_pct=, premium_multiplier=, duplicate_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-scraper-cost",
+      "description": "x402-agent-scraper-cost: what does web scraping cost the agent? Requests x price x proxy multiplier with blocked-request waste, returning per-success USD and rotate_residential / drop_proxy / scraper_healthy. Params: requests_per_month=, price_per_request_usd= (required), proxy_multiplier=, block_pct=, platform_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-accounting-cost",
+      "description": "x402-agent-accounting-cost: what does bookkeeping cost the agent operation? Seats x price plus reconciliation labor x rate on unmatched transactions, returning per-transaction USD and raise_automatch / consolidate_seats / accounting_healthy. Params: seats=, transactions_per_month= (required), seat_cost_usd=, recon_hours=, hourly_rate_usd=, auto_match_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-adspend-cost",
+      "description": "x402-agent-adspend-cost: how much of the agent's ad budget never converts? Monthly spend x zero-converting share against target CPA, returning effective CPA and pause_zero_converters / cut_wasted_keywords / ads_healthy. Params: spend_monthly_usd=, conversions_per_month= (required), target_cpa_usd=, waste_pct=. Deterministic math, no ad account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-crm-cost",
+      "description": "x402-agent-crm-cost: what does the CRM cost per actually-active seller? Seats x price plus database cleanup labor, with inactive-seat waste and per-active-seller cost, returning consolidate_seats / clean_db / crm_healthy. Params: seats=, active_sellers= (required), seat_cost_usd=, stale_contacts_pct=, cleanup_hours=, hourly_rate_usd=. Deterministic math, no CRM account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-support-resolution-cost",
+      "description": "x402-agent-support-resolution-cost: what does one resolved support ticket cost now that AI answers part of them? AI resolutions x per-resolution price plus human agent minutes and rate, with savings vs human-only support, returning keep_human / raise_automation / chat_healthy. Params: tickets_per_month= (required), ai_resolution_pct=, ai_cost_per_resolution_usd=, human_minutes_per_ticket=, human_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-time-tracking-cost",
+      "description": "x402-agent-time-tracking-cost: how much billable agency time never reaches an invoice? Tracked hours x billable share x unbilled share at hourly rate, returning leaked USD and bill_weekly / prune_nonbillable / time_healthy. Params: tracked_hours=, hourly_rate_usd= (required), billable_pct=, unbilled_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-seo-tools-cost",
+      "description": "x402-agent-seo-tools-cost: what does the SEO stack cost per tracked keyword, and how much of the bill pays for reports nobody opens? Subscriptions vs report utilization, returning wasted USD and trim_subscriptions / consolidate_projects / seo_healthy. Params: subscriptions_monthly_usd=, tracked_keywords= (required), reports_used_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-olap-cost",
+      "description": "x402-agent-olap-cost: what does the analytics warehouse cost per query? Queries x credits x credit price plus idle-warehouse burn, returning cost per query and kill_idle_warehouse / cluster_downsize / warehouse_healthy. Params: queries_per_month= (required), credits_per_query=, credit_price_usd=, idle_pct=. Deterministic math, no warehouse account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-storage-cost",
+      "description": "x402-agent-storage-cost: what does team file storage cost per active user? Seats x price plus stored-GB fees with stale-data share and inactive-seat waste, returning downgrade_plan / dedupe_files / storage_healthy. Params: seats=, active_users= (required), seat_cost_usd=, stale_files_pct=, storage_gb=, per_gb_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-survey-cost",
+      "description": "x402-agent-survey-cost: what does one completed survey response cost? Responses x per-response price plus seats with partial-response waste, returning cost per completed response and shorten_survey / drop_premium_tier / survey_healthy. Params: responses_per_month= (required), price_per_response_usd=, seats=, seat_cost_usd=, partial_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-webinar-cost",
+      "description": "x402-agent-webinar-cost: what does one webinar attendee really cost? Registrants x price plus platform fee with no-show waste, returning cost per attendee and fix_reminders / cap_registration / webinar_healthy. Params: registrants= (required), price_per_registrant_usd=, show_rate_pct=, platform_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-recruiting-cost",
+      "description": "x402-agent-recruiting-cost: what does one hire cost through the recruiting stack? Recruiter seats x price plus sourcing hours with ignored-outreach waste, returning cost per hire and rewrite_outreach / drop_recruiter_seats / hiring_healthy. Params: seats=, hires_per_month= (required), seat_cost_usd=, ignored_pct=, recruiter_hours_per_hire=, hourly_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-workspace-cost",
+      "description": "x402-agent-workspace-cost: what does the productivity suite cost per active user? Seats x price with inactive-license reclaim and per-active-user cost, returning reclaim_licenses / trim_pairs / workspace_healthy. Params: seats=, active_users= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-translation-cost",
+      "description": "x402-agent-translation-cost: what does machine translation cost per character and how much goes to re-translating repeats? Chars x price with translation-memory savings, returning cache_repeated / split_providers / translation_healthy. Params: chars_per_month= (required), price_per_million_chars_usd=, repeat_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-standup-cost",
+      "description": "x402-agent-standup-cost: what does the daily live standup cost in developer hours vs async written check-ins? Devs x minutes x rate x days against an async subscription, returning monthly waste and switch_async / keep_live / standup_healthy. Params: devs= (required), standup_minutes=, hourly_rate_usd=, days=, async_minutes=, tool_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-kyc-cost",
+      "description": "x402-agent-kyc-cost: what does one verified user really cost? Verifications x price plus manual-review hours with failed-check waste, returning cost per verified user and fix_funnel / automate_reviews / kyc_healthy. Params: verifications_per_month= (required), price_per_verification_usd=, pass_rate_pct=, manual_review_pct=, review_minutes=, reviewer_hourly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-background-check-cost",
+      "description": "x402-agent-background-check-cost: what does one completed background check really cost? Screens x price with rerun waste and ghosted candidates, returning cost per completed screen and run_screen_late / fix_data_entry / screening_healthy. Params: screens_per_month= (required), price_per_screen_usd=, rerun_pct=, candidate_drop_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-stock-photos-cost",
+      "description": "x402-agent-stock-photos-cost: what does an actually-downloaded stock image cost? Seats x price with expiring-credit waste and effective per-image cost, returning drop_downgrade / share_pool / photos_healthy. Params: seats= (required), monthly_download_credits=, price_per_seat_usd=, unused_credits_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-render-cost",
+      "description": "x402-agent-render-cost: what does the GPU render pipeline cost per hour? Render hours x GPU price with idle-node burn and spot savings, returning kill_idle_nodes / switch_spot / render_healthy. Params: render_hours_per_month= (required), gpu_price_per_hour_usd=, idle_gpu_pct=, spot_discount_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-proxy-cost",
+      "description": "x402-agent-proxy-cost: what does one effective GB of residential proxy bandwidth cost? GB x price with cache savings and banned-exit waste, returning rotate_targets / enable_cache / proxy_healthy. Params: gb_per_month= (required), price_per_gb_usd=, cache_hit_pct=, banned_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-captcha-cost",
+      "description": "x402-agent-captcha-cost: what does one actually-solved captcha cost? Solves x per-1000 price with retry waste, returning cost per 1000 effective solves and fix_payload / switch_solver / captcha_healthy. Params: solves_per_month= (required), price_per_1000_usd=, retry_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-voip-cost",
+      "description": "x402-agent-voip-cost: what does one phone seat that actually dials cost? Seats x price plus idle seats and unused numbers, returning cost per active caller and drop_idle_seats / purge_numbers / voip_healthy. Params: seats=, active_callers= (required), seat_cost_usd=, unused_numbers=, number_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-bug-bounty-cost",
+      "description": "x402-agent-bug-bounty-cost: what does one valid vulnerability report really cost? Paid reports x average reward with duplicate-report waste, returning cost per valid report and fix_triage / tier_payouts / bounty_healthy. Params: reports_per_month= (required), avg_reward_usd=, dup_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-job-board-cost",
+      "description": "x402-agent-job-board-cost: what does one qualified applicant really cost? Sponsored posts x price split by applicant quality, returning cost per qualified applicant and fix_ad_copy / budget_posts / hiring_healthy. Params: sponsored_posts_per_month= (required), applicants_per_month= (required), price_per_post_usd=, qualified_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-conference-cost",
+      "description": "x402-agent-conference-cost: what does one attendee who actually shows up cost? Tickets x price plus booth amortization with no-show waste, returning cost per attendee and trim_sponsorship / sell_internals / conference_healthy. Params: tickets_per_event=, events_per_month= (required), price_per_ticket_usd=, booth_cost_usd=, no_show_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-ecommerce-cost",
+      "description": "x402-agent-ecommerce-cost: what does the storefront really take per sale? GMV x payment and platform fees plus app subscriptions, returning fee per order and drop_dead_apps / negotiate_plan / shop_healthy. Params: gmv_monthly_usd= (required), aov_usd=, payment_fee_pct=, platform_fee_pct=, apps_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-legal-cost",
+      "description": "x402-agent-legal-cost: what does one executed legal document cost? Docs x price plus retainer utilization, returning all-in cost per doc and kill_retainer / template_pack / legal_healthy. Params: docs_per_month= (required), price_per_doc_usd=, retainer_monthly_usd=, retainer_hours_used=, retainer_hourly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-lms-cost",
+      "description": "x402-agent-lms-cost: what does the course platform cost per student who actually logs in? Flat plan split by enrollment activity, returning cost per active learner and rotate_catalog / upsell_tiers / lms_healthy. Params: enrolled_students= (required), active_learners= (required), plan_monthly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-plagiarism-cost",
+      "description": "x402-agent-plagiarism-cost: what does one unique plagiarism check cost? Docs x price with repeat-submission waste, returning cost per unique document and dedupe_corpus / batch_licensing / plagiarism_healthy. Params: docs_checked_per_month= (required), price_per_doc_usd=, repeat_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-whiteboard-cost",
+      "description": "x402-agent-whiteboard-cost: what does one actually-editing whiteboard seat cost? Paid editor seats x price with idle seats that belong on the free viewer tier, returning move_viewers_free / consolidate_boards / whiteboard_healthy. Params: seats=, active_editors= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-password-manager-cost",
+      "description": "x402-agent-password-manager-cost: what does one person who actually opens the vault cost? Seats x price with idle vaults and family-plan arbitrage for small teams, returning revoke_seats / family_arbitrage / vault_healthy. Params: seats=, active_users= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-webhosting-cost",
+      "description": "x402-agent-webhosting-cost: how much headroom does the hosting plan really use? Monthly bill split by sites with CPU utilization, returning cost per site and downgrade_tier / upgrade_tier / hosting_healthy. Params: sites= (required), plan_monthly_usd=, cpu_used_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-slack-cost",
+      "description": "x402-agent-slack-cost: what does one teammate who actually types cost? Chat workspace seats x price with idle seats and guest bloat, returning revoke_seats / audit_guests / slack_healthy. Params: seats=, active_users= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-stripe-cost",
+      "description": "x402-agent-stripe-cost: what does the card stack really take beyond the base fee? Dispute fees plus international-card upcharge against GMV, returning overhead per month and fight_disputes / route_intl / fees_healthy. Params: gmv_monthly_usd= (required), aov_usd=, disputes_per_month=, dispute_fee_usd=, intl_pct=, intl_fee_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-cloudflare-cost",
+      "description": "x402-agent-cloudflare-cost: how much of the bandwidth bill goes to bots that should be blocked? Transfer volume x rate with bot waste and cache efficiency, returning bot_wall / cache_tune / cdn_healthy. Params: bandwidth_gb= (required), bot_pct=, cache_hit_pct=, bandwidth_rate_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-api-gateway-cost",
+      "description": "x402-agent-api-gateway-cost: how much of the per-call gateway bill is unauthenticated bot traffic? Calls x price with waste share, returning lock_private / usage_plans / gateway_healthy. Params: calls_monthly= (required), price_per_million_usd=, unauth_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-lambda-cost",
+      "description": "x402-agent-lambda-cost: what does one serverless function really cost with over-provisioned memory? Invocations x GB-seconds plus requests, returning right_size_memory / trim_duration / lambda_healthy. Params: invocations_monthly= (required), memory_mb=, avg_duration_ms=, memory_used_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-booking-noshow-cost",
+      "description": "x402-agent-booking-noshow-cost: what do no-show appointments actually cost? Appointments x avg value x no-show rate, returning require_deposit / add_reminders / booking_healthy. Params: appointments_monthly=, avg_value_usd= (required), no_show_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-retool-cost",
+      "description": "x402-agent-retool-cost: what does internal-tool sprawl cost in seats nobody uses? Builders x viewers with active-share waste, returning cut_viewers / audit_builders / internal_healthy. Params: builders=, viewers= (required), builder_cost_usd=, viewer_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-session-replay-cost",
+      "description": "x402-agent-session-replay-cost: what does recording sessions nobody watches cost? Sessions x capture rate x per-session price plus storage, returning sample_replays / trim_retention / replay_healthy. Params: sessions_monthly= (required), capture_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-pm-seat-cost",
+      "description": "x402-agent-pm-seat-cost: what does project-management seat sprawl cost? Seats x price vs active contributors and stale boards, returning demote_spectators / archive_stale / pm_healthy. Params: seats=, active_contributors= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-airtable-cost",
+      "description": "x402-agent-airtable-cost: what does a base sprawl bill cost? Seats x price plus API overage against included calls, returning batch_api_calls / cut_seats / airtable_healthy. Params: bases=, seats= (required), api_calls_monthly=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-notion-cost",
+      "description": "x402-agent-notion-cost: what does knowledge-base sprawl cost in seats and guests nobody uses? Seats x price plus guest bloat, returning cut_guests / archive_spaces / notion_healthy. Params: seats=, guests= (required), seat_cost_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-analytics-cost",
+      "description": "x402-agent-analytics-cost: what does the analytics bill waste on MTU tiers and oversampled events? MTUs x tier price plus event volume, returning sample_events / reset_mtu_tiers / analytics_healthy. Params: mtus=, events_monthly= (required), per_mtu_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-newsletter-cost",
+      "description": "x402-agent-newsletter-cost: what does the newsletter bill waste on ghost subscribers? Subscribers x platform tier vs open rate, returning prune_ghosts / move_tier / newsletter_healthy. Params: subscribers=, open_rate_pct= (required), per_1k_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-database-cost",
+      "description": "x402-agent-database-cost: what does the database bill waste on always-on dev branches? Compute hours x price plus storage, returning suspend_branches / downsize_compute / db_healthy. Params: prod_compute_hours=, branches_always_on= (required), compute_per_hour_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-llm-spend-cost",
+      "description": "x402-agent-llm-spend-cost: what does the LLM bill waste on retries and uncached prompts? Tokens x model price plus retry amplification, returning enable_caching / fix_retries / llm_healthy. Params: input_tokens_monthly=, output_tokens_monthly= (required), input_per_million_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-mpp-channel-cost",
+      "description": "x402-agent-mpp-channel-cost: does a Tempo MPP payment channel beat per-call settlement at your volume? Open fee plus channel fee percent plus topups vs per-call percent, returning use_channel / use_per_call / either_healthy. Params: calls_monthly=, per_call_price_usd= (required), per_call_fee_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-micropayments-price-floor",
+      "description": "x402-micropayments-price-floor: the lowest price a per-call agent API can charge before settlement fees eat the margin. Price floor from settlement fee and target margin percent, returning raise_price / price_floor_ok / settlement_too_heavy. Params: current_price_usd=, settlement_fee_usd= (required), min_margin_pct=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-chain-coverage-cost",
+      "description": "x402-chain-coverage-cost: which chain should your paid agent API settle on? Per-chain settlement cost and finality from a fixed coverage table (base, solana, polygon, arbitrum, bnb, avalanche, sei, cardano), returning base_optimal / near_base / costly_chain. Params: chain=, calls_monthly= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-approval-lag-cost",
+      "description": "x402-agent-approval-lag-cost: what does human approval lag cost an agent operation? Approval wait time x operator rate plus SLA breach cost, returning raise_autonomy / batch_approvals / approval_healthy. Params: approvals_monthly=, avg_wait_min= (required), operator_hourly_usd=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payer-risk-cost",
+      "description": "x402-payer-risk-cost: how risky is your agent payer base? Top-payer concentration and repeat-payer share with a verdict, returning diversify / nurture_repeat / payer_base_healthy. Params: total_volume_usd=, top_payer_volume_usd=, payers_count= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-web-bot-auth-cost",
+      "description": "x402-agent-web-bot-auth-cost: what does missing verified bot identity cost an API seller? Readiness score out of 5 flags (manifest, openapi, llms.txt, preview, web bot auth) plus missed agent traffic value, returning add_web_bot_auth / add_machine_signs / identity_ready. Params: agent_calls_monthly= (required), flags as 1/0. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-figma-seat-cost",
+      "description": "x402-figma-seat-cost: how much are idle Figma editor seats costing you every month? Idle-seat math, monthly waste in USD, viewer-migration upside and a verdict, returning rightsizing / migrate_viewers / ok. Params: editor_seats_total=120, editor_seats_active_30d=54, editor_seat_price_usd=15, viewer_requester_seats=80, org_tier=professional (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-search-api-cost",
+      "description": "x402-search-api-cost: hosted search API spend analyzer (Algolia-style). Billable ops after caching, overage cost, total monthly bill and cache savings with a verdict, returning add_cache / upgrade_plan / healthy. Params: search_ops_month=, records_indexed=, plan_price_usd=, included_ops=, overage_per_1k_usd=, cacheable_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-image-cdn-cost",
+      "description": "x402-image-cdn-cost: what does your image CDN/transform pipeline really cost per month? Transform overage, bandwidth overage, an AVIF/WebP modern-format savings estimate and a verdict, returning enable_modern_formats / upgrade_plan / healthy. Params: transformations_month=, included_transformations=, transform_overage_per_1k_usd=, bandwidth_gb=, bandwidth_overage_per_gb_usd=, plan_price_usd=, avif_webp_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-realtime-connections-cost",
+      "description": "x402-realtime-connections-cost: realtime infra spend analyzer - splits your Pusher/Ably-style bill into connection overage and message blocks, shows what a documented 30% polling fallback saves, and returns a verdict: add_polling_fallback / upgrade_plan / healthy. Params: peak_concurrent_connections=, included_connections=, connection_overage_per_unit_usd=, messages_month=, message_block_price_usd=, plan_price_usd= (all required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-headless-cms-cost",
+      "description": "x402-headless-cms-cost: is your Contentful/Sanity-style headless CMS bill sane for what you publish? Seat cost, API overage and asset storage with a verdict, returning downgrade_tier / cache_deliver / healthy. Params: content_editors=, editor_seat_price_usd=, api_calls_month=, included_api_calls=, api_overage_per_100k_usd=, assets_gb=, asset_overage_per_gb_usd=, plan_price_usd=, publish_frequency_per_week= (all required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cdp-event-cost",
+      "description": "x402 CDP event cost: Per-event CDP pricing punishes duplicate and unused events. x402-cdp-event-cost prices the whole event pipeline - bill, duplicate waste, unused-event waste, per-destination overhead - and shows what pruning saves, returning prune_events / sample_events / clean_pipeline. Deterministic math, no account, $0.002 on Base. Params: tracked_events_per_month= (required), price_per_10k_events_usd= (required), duplicate_pct=, unused_events_pct=, dest_count=, per_dest_overhead_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-session-replay-cost",
+      "description": "x402-session-replay-cost: What does recording every user session cost? Prices the capture fee per 1k sessions plus storage carry at your retention window, compares against recording 100%, returns sample_replays / shorten_retention / record_ok. Deterministic math, $0.002 on Base. Params: sessions_per_month= (required), recorded_pct= (required, 0-100), cost_per_1k_sessions_usd= (required), retention_months= (required, 1-36), storage_per_session_mb=, storage_price_per_gb_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-async-video-cost",
+      "description": "x402-async-video-cost prices the status-meeting tax: what your recurring meetings cost in payroll hours and what replacing them with async video (record once, watch on your time) actually saves. Verdict go_async / hybrid_async / keep_meetings. Pure math, no network. $0.002 on Base. Params: meetings_per_month=, avg_meeting_hours=, attendees=, hourly_rate_usd= (all required), async_overhead_pct=, tool_cost_usd=.",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-rank-tracking-cost",
+      "description": "x402 rank tracking cost: Pay for Ahrefs/SEMrush rank tracking or check by hand? x402-rank-tracking-cost prices the manual labor you do and the full weekly coverage your keywords need, vs the plan price, returning keep_tool / downgrade_plan / manual_ok. Deterministic math, no account, $0.002 on Base. Params: keywords_tracked= (required, int >=10), plan_cost_usd= (required, >=0), manual_checks_per_month= (required, int >=1), minutes_per_check= (>0), hourly_rate_usd= (>0).",
+      "methods": [
+        "GET"
+      ],
+      "category": "microsaas-analog"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-sandbox-fit",
+      "description": "x402-sandbox-fit: should your agent team test paid-API calls on mainnet or in a sandbox? Mainnet test burn, sandbox setup amortized over 6 months plus run cost, expected caught-incident savings and a verdict, returning use_sandbox / smoke_only / mainnet_ok. Params: test_calls_day=, price_usdc=, sandbox_setup_hours=, hourly_rate_usd=, sandbox_cost_month_usd=, mainnet_bug_cost_usd=, expected_bugs_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-image-gen-cost",
+      "description": "x402-image-gen-cost: what does an agent's image-generation pipeline cost per month? Raw generations, the regen tax on rejected images, storage carry, the human-design equivalent for the same volume and a verdict, returning cut_regen / keep_automating / cost_fine. Params: images_day=, price_per_image_usd=, regen_rate_pct=, storage_gb_month=, storage_usd_gb_month=, human_design_cost_usd= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-tts-cost",
+      "description": "x402-tts-cost: what does an agent's text-to-speech pipeline cost per month? Raw characters, the retry tax on rejected takes, audio minutes produced, the human voice-over equivalent for the same audio and a verdict, returning cut_regen / keep_automating / cost_fine. Params: chars_day=, price_per_1k_chars_usd=, retry_rate_pct=, chars_per_audio_minute=, human_vo_usd_min= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-video-gen-cost",
+      "description": "x402-video-gen-cost: what does an agent's video-generation pipeline cost per month? Raw generated seconds, the regen tax on rejected clips, finished minutes produced, the human video-editor equivalent for the same footage and a verdict, returning cut_regen / keep_automating / cost_fine. Params: clips_day=, seconds_per_clip=, price_per_second_usd=, regen_rate_pct=, human_editor_usd_min= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-lifetime-deal-fit",
+      "description": "x402-lifetime-deal-fit: should a subscription product sell a lifetime deal? LTD net cash after refunds, the recurring revenue those buyers would have paid as normal subscribers, first-year support carry, and a verdict, returning avoid_ltd / cap_ltd / run_ltd. Params: seats_sold=, price_ltd_usd=, avg_monthly_value_usd=, avg_lifetime_months=, support_cost_usd_per_seat_year=, refund_rate_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-metrics"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-bank-link-cost",
+      "description": "x402-bank-link-cost: what does bank account linking cost an agent or fintech flow per month? Successful links, the re-auth tax on expiring tokens, the manual-statement ops equivalent for the same volume and a verdict, returning drop_link / batch_links / keep_link. Params: links_month=, price_per_link_usd=, reauth_rate_pct=, manual_minutes_per_link=, ops_usd_hour= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "fintech"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-browser-agent-cost",
+      "description": "x402-browser-agent-cost: what does a browser-using agent fleet cost per month? Headless browser minutes including the retry tax on failed sessions, the human-takeover cost of finishing failures manually and a verdict, returning cut_fail / reduce_takeover / scale_sessions. Params: sessions_day=, minutes_per_session=, infra_usd_minute=, fail_rate_pct=, takeover_minutes_per_fail=, ops_usd_hour= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ocr-cost",
+      "description": "x402-ocr-cost: what does a document OCR pipeline cost per month? The OCR API bill, the human-correction cost on misread pages, the manual typing equivalent for the same volume and a verdict, returning drop_ocr / fix_accuracy / keep_ocr. Params: pages_month=, price_per_page_usd=, correction_rate_pct=, correction_minutes_per_page=, typing_minutes_per_page=, ops_usd_hour= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "document-automation"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ssl-cert-cost",
+      "description": "x402-ssl-cert-cost: what does a TLS certificate estate cost per month? Manual renewal labor, the outage risk from missed renewals, and the verdict on automated certificate management, returning switch_auto / migrate_auto / keep_manual. Params: domains=, renew_minutes=, ops_usd_hour=, miss_rate_pct=, outage_cost_usd=, auto_month_usd= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "devops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cohort-mrr-forecast",
+      "description": "x402-cohort-mrr-forecast: where does the MRR land in 12 months from cohort retention? LTV from the month-3 retention rate, CAC payback, the projected month-12 MRR from the cohort decay curve and a verdict, returning fix_retention / fix_cac / on_track / below_target. Params: cohorts_month=, arpu_usd=, m1_retention_pct=, m3_retention_pct=, cac_usd=, target_mrr_usd= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-metrics"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-machine-paywall-fit",
+      "description": "x402-machine-paywall-fit: should a site charge AI agents for access instead of serving them free? The infra cost agents generate today, the revenue a per-request machine paywall would collect, the overhead of running it and a verdict, returning add_paywall / tune_price / keep_free. Params: agent_requests_month=, infra_cost_per_1000_usd=, price_per_1000_usd=, pay_share_pct=, overhead_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-autonomy-fit",
+      "description": "x402-agent-autonomy-fit: how much autonomy should an agent fleet get? The labor cost of human review on the gated share, the error cost of the unreviewed share, and the verdict on the autonomy split, returning raise_autonomy / tuned / lower_autonomy. Params: tasks_month=, autonomy_rate_pct=, review_minutes_per_task=, ops_usd_hour=, auto_error_rate_pct=, error_cost_usd= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-permission-fit",
+      "description": "x402-agent-permission-fit: how narrow should agent API keys be? The labor cost of scoping keys properly versus the expected breach loss from over-scoped keys, and a verdict, returning scope_down / balanced / keep_scopes. Params: integrations_month=, provision_minutes_per_key=, ops_usd_hour=, over_scope_pct=, breach_cost_usd=, leak_rate_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-orchestration-cost",
+      "description": "x402-agent-orchestration-cost: is a multi-agent pipeline worth its handoff overhead? The single-agent baseline, the pipeline cost with handoff token overhead and a verdict, returning collapse_pipeline / trim_handoffs / keep_pipeline. Params: tasks_month=, single_usd_per_task=, pipeline_agents=, handoff_overhead_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-spend-cap-fit",
+      "description": "x402-agent-spend-cap-fit: is the per-agent spend cap set right? The cost of tasks the cap blocks (requeues, human touch) versus the runaway spend it prevents, and a verdict, returning cap_too_tight / well_set / cap_too_loose. Params: tasks_month=, spend_per_task_usd=, cap_block_rate_pct=, retry_cost_usd_per_block=, runaway_rate_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-token-vault-fit",
+      "description": "x402-agent-token-vault-fit: should agent payment credentials live in a token vault (Stripe Vault, Lithic Strata style) instead of raw card data? The raw-card compliance and labor bill versus the vaulted setup and a verdict, returning adopt_vault / trial_vault / keep_raw. Params: card_ops_minutes_month=, ops_usd_hour=, pci_audit_usd_month=, vault_fee_usd_month=, labor_savings_pct=, pci_savings_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-instant-settlement-value",
+      "description": "x402-instant-settlement-value: what is the working-capital value of instant stablecoin settlement versus card rails that settle in N days? The float cost of waiting and a verdict, returning switch_instant / split_rails / keep_cards. Params: revenue_month_usd=, card_settlement_days=, apr_pct=, instant_cost_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-audit-trail-fit",
+      "description": "x402-agent-audit-trail-fit: should you keep signed audit trails for agent payments? The dispute recovery a proven record wins versus the storage bill and a verdict, returning keep_trails / trim_trails / drop_trails. Params: payments_month=, dispute_rate_pct=, avg_dispute_cost_usd=, win_rate_uplift_pct=, storage_cost_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-browser-fleet-hosting-fit",
+      "description": "x402-browser-fleet-hosting-fit: should an agent fleet self-host its browser farm (Chromium, open-source Kitesurf) or rent managed cloud browsers? The managed bill versus the self-host bill and a verdict, returning self_host / hybrid / managed. Params: browser_hours_month=, managed_usd_per_hour=, self_host_infra_usd_month=, self_host_ops_hours_month=, ops_usd_hour= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "browser-agents"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-tool-paywall-fit",
+      "description": "x402-tool-paywall-fit: should a free API or MCP tool start charging agents? The infra bill of free calls, the revenue the same traffic would bring at a pay conversion rate and a verdict, returning start_charging / hybrid_tier / keep_free. Params: free_calls_month=, infra_cost_per_1000_usd=, price_per_1000_usd=, pay_conversion_pct=, overhead_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-model-router-fit",
+      "description": "x402-agent-model-router-fit: how aggressively should an agent fleet route calls from the premium model to the cheap one? The premium-only bill versus the routed bill (cheap calls plus a rework tax on routed quality) and a verdict, returning route_aggressive / route_selective / keep_premium. Params: calls_month=, premium_usd_per_call=, cheap_usd_per_call=, routable_pct=, quality_tax_usd_per_routed= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "llm"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-data-licensing-fit",
+      "description": "x402-data-licensing-fit: should a content or data site license its content to AI providers, negotiate, or block agent access and keep ad revenue? The ad revenue lost to agent attrition versus the license offer and a verdict, returning take_license / negotiate / block_agents. Params: monthly_visits=, ad_rpm_usd=, agent_attrition_pct=, license_offer_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "content"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-liability-fit",
+      "description": "x402-agent-liability-fit: should a business buy liability insurance for its agent deployments and scale autonomy, or keep human sign-off? The review labor insurance could replace versus the effective premium and a verdict, returning insure_autonomy / insure_partial / keep_review. Params: gated_tasks_month=, review_minutes_per_task=, ops_usd_hour=, premium_usd_month=, uncovered_loss_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-marketplace-fit",
+      "description": "x402-agent-marketplace-fit: should an agent seller list on agent marketplaces or sell direct? Net marketplace revenue versus net direct revenue and a verdict, returning go_marketplace / dual_channel / stay_direct. Params: marketplace_sales_usd_month=, marketplace_fee_pct=, direct_sales_usd_month=, direct_marketing_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-net-terms-vs-instant-fit",
+      "description": "x402-net-terms-vs-instant-fit: should a seller offer agent buyers net-30/60 invoice terms or push instant x402 settlement with a discount? Capital carry plus default risk versus the discount cost and a verdict, returning push_instant / test_both / offer_terms. Params: invoice_usd_month=, net_days=, capital_apr_pct=, default_rate_pct=, instant_discount_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-guided-onboarding-fit",
+      "description": "x402-guided-onboarding-fit: should a seller walk every new agent buyer through onboarding or ship self-serve docs? Guided labor cost versus the activation value it adds and a verdict, returning go_guided / hybrid_tier / go_self_serve. Params: signups_month=, guided_minutes_per_signup=, ops_usd_hour=, activation_uplift_pct=, value_per_activation_usd= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-clearing-readiness",
+      "description": "x402-clearing-readiness: after the x402 spec merged the clearing scheme (12 Dec 2026, first binding on Base), buyers prefer sellers whose settlement waits on a machine-checkable delivery proof. Send calls_per_day=, price_per_call_usd=, delivery_proof=hash_receipt|webhook|none, payout_delay_hours=, refund_share_pct=, annual_capital_cost_pct= to get a readiness score 0-100, your settlement float cost in USD, and the adopt-or-wait verdict. Params: calls_per_day=, price_per_call_usd=, delivery_proof=, payout_delay_hours=, refund_share_pct=, annual_capital_cost_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-kya-tier-fit",
+      "description": "x402-kya-tier-fit: Know-Your-Agent went mainstream in December 2026 (NIST KYA guidance; ~$0.33 per KYC check). Pick the buyer-verification tier that maximizes net margin: anonymous, session-bound, KYA-light attestation, or full KYC. Send avg_transaction_usd=, transactions_per_day=, anon_fraud_loss_pct=, kyc_cost_per_check_usd= to get the winning tier, per-tier fraud and verify costs in USD, and the margin verdict. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-regional-rail-fit",
+      "description": "x402-regional-rail-fit: December 2026 agent rails went regional - Kakao Pay x Meta Muse (KR, live), Kanana Business Connect (KR), MUFG KYA consortium (JP, Mar 2027), Mastercard-Krungthai PromptPay A2A (TH), EU banks (EBA 14%). Grade each rail: net revenue after the fee, payback on integration cost, pilot delay, adopt/pilot/watch verdict. Send region_revenue_usd_month=, integration_cost_usd=, rail_fee_pct=, launch_horizon_months=. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-chain-fit",
+      "description": "x402-chain-fit: x402 went multi-chain - Shibarium settled its first payment Dec 16 2026 with zero real agent volume day one. Grade a chain before spending integration dollars: net revenue, payback, evidence penalty under 4 weeks of observed agent payments, facilitator risk, adopt/pilot/watch/skip - unproven chains never beat proven ones. Send chain=, expected_chain_revenue_usd_month=, integration_cost_usd=, launch_horizon_months=, weeks_live=, facilitator_mode=. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-funnel-gap",
+      "description": "x402-funnel-gap: a paid endpoint is a funnel - discovery, retention, scale - and a Dec 16 2026 audit found 96.7% of 92,364 Bazaar endpoints stuck under 10 calls (median 1). Send your own 30-day numbers and get the ONE broken stage with the highest-impact fix: more catalogs, repeat-payer value, or scaled discovery. Send preview_calls_30d=, paid_calls_30d=, unique_payers_30d=, repeat_payers_30d=, price_per_call_usd=, catalog_listings=, target_monthly_revenue_usd=. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "funnels"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-card-vs-protocol-fit",
+      "description": "x402-card-vs-protocol-fit: AgentCore, Visa Agentic Ready and Mastercard made card rails a real agent-pay lane (Nov-Dec 2026), but cards carry chargebacks that anonymous agent buyers amplify while x402 is flat-fee with on-chain finality. Send sales_usd_month=, agent_share_pct=, card_fee_pct=, chargeback_rate_pct=, chargeback_fee_usd=, x402_fee_pct= to price both lanes and get a protocol_first / hybrid_split / keep_cards verdict. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-wallet-fund-fit",
+      "description": "x402-wallet-fund-fit: Visa opened its US AI agent wallet to all (15 Dec) and Cloudflare shipped agent wallets - pick a funding vehicle: card-linked wallets toll purchases but add bank recourse and spending caps, self-custody pays face value plus gas but carries key-loss risk. Send monthly_agent_spend_usd=, calls_per_month=, card_wallet_fee_pct=, self_custody_fee_pct=, self_custody_gas_usd_per_call=, annual_key_loss_risk_pct= for a verdict. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ai-act-disclosure-fit",
+      "description": "x402-ai-act-disclosure-fit: since 2 Dec 2026 the EU AI Act requires machine-readable marking on generative output plus transparency duties - AI API sellers reaching EU users carry real obligations. Send serves_eu_users=yes|no, ai_generated_content=yes|no, direct_to_consumer=yes|no, human_review_pct= to get in/out-of-scope, the obligation checklist, estimated monthly compliance drag, and the cheapest compliant path. Deterministic checklist, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-protection-fit",
+      "description": "x402-seller-protection-fit: PayPal's Agentic Virtual Card terms (23 Nov) put agent orders OUTSIDE Seller Protection, plus the 2 Dec House hearing on agent errors - sellers carry the risk. Send payment_rail=paypal_agentic_vcard|card_network|x402_usdc, agent_identity_verified=yes|no, digital_delivery=yes|no, order_value_usd=, monthly_agent_orders=, agent_dispute_rate_pct= to price your monthly dispute-liability exposure and get the containment path. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-partner-conversion-fit",
+      "description": "x402-agent-partner-conversion-fit: merchants inside an agent checkout partnership convert agent purchases at 1.4-4.0x outsiders (FirstPage Sage 2 Dec), and Instant Checkout's March 2026 retirement moved agents to discovery-first traffic. Send monthly_agent_sessions=, baseline_conversion_pct=, uplift_multiple=, avg_order_value_usd=, partner_fee_pct=, integration_cost_usd_month= to price incremental orders, fees, net - and get a join/skip verdict. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-split-payout-fit",
+      "description": "x402-split-payout-fit: @x402/svm 2.33.0 (2 Dec 2026) settles one x402 payment to a merchant plus up to eight recipients atomically on Solana - fees, commissions, revenue shares without manual payouts. Send payees_count=2..9+, monthly_split_payments=, manual_payout_usd_each=, split_overhead_usd_per_payment= to price manual vs atomic payout cost per month and get an adopt/keep verdict. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-seller-traction-benchmark",
+      "description": "x402-seller-traction-benchmark: benchmark your x402 seller month vs State of Agents 2026 (10 Dec): typical seller $0.02/mo, only 62 of 11,560 Base sellers cleared $100 in Nov, real-buying rule = 3+ unfunded buyers, loop share 61% falling to 32%, avg real-buyer spend $0.19, 1 in 5 sellers survive 3 months. Send monthly_gross_usdc=, distinct_paying_wallets=, top_buyer_share_pct=, months_active= for a verdict, $100-club gap and buyer target. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

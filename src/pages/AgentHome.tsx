@@ -1,7 +1,6 @@
+import { AgentNav, AgentFooter } from "@/components/AgentChrome";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import seo from "@/data/x402-seo.json";
@@ -36,7 +35,7 @@ export default function AgentHome() {
   return (
     <div id="top" className="min-h-screen bg-background text-foreground">
       <SEOHead title={HOME_TITLE} description={HOME_DESC} url="https://sipiteno.com/" />
-      <Navigation />
+      <AgentNav />
 
       <main id="main" className="pt-16">
         {/* HERO */}
@@ -137,7 +136,7 @@ export default function AgentHome() {
         </section>
       </main>
 
-      <Footer />
+      <AgentFooter />
     </div>
   );
 }

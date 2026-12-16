@@ -1,7 +1,9 @@
 // seo-facts.mjs (SWE, 16 Dec 2026): ONE source for the public tool count and price range.
 // Source of truth = the paid tool registry that backs the MCP server (api/mcp-x402.mjs PAID,
 // itself built from the HTTP router registry api/x402/[tool].mjs TOOLS + store-check).
-// Count = number of paid tools an agent can call (MCP tools/list minus the free list_tools_pricing).
+// Count = number of PAID tools an agent can call (MCP tools/list minus the free list_tools_pricing).
+// It INCLUDES the paid catalog tool GET /api/x402 ($0.005) and Store Check (/api/x402-store-check, $0.05).
+// It EXCLUDES free endpoints (list_tools_pricing, x402-feedback, source-search-preview, *-preview routes).
 import { PAID, usd } from "../api/mcp-x402.mjs";
 
 export function toolFacts() {

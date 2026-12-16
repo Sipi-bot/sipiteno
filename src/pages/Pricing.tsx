@@ -1,9 +1,8 @@
+import { AgentNav, AgentFooter } from "@/components/AgentChrome";
 import { Link } from "react-router-dom";
 import { CheckCircle, DollarSign, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import Navigation from "@/components/Navigation";
-import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
 import seo from "@/data/x402-seo.json";
 
@@ -48,7 +47,7 @@ const Pricing = () => {
       />
 
       <div className="min-h-screen bg-background">
-        <Navigation />
+        <AgentNav />
 
         <main id="main" className="pt-24 pb-16">
           <section className="container mx-auto px-6 mb-16">
@@ -103,13 +102,9 @@ const Pricing = () => {
                       {tier.tools.slice(0, 6).map((t) => (
                         <li key={t.slug} className="flex items-start gap-2 text-sm text-muted-foreground">
                           <CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />
-                          {t.slug === "catalog" || t.slug === "store-check" ? (
-                            <span>{t.name}</span>
-                          ) : (
-                            <a href={`/x402-tools/${t.page}`} className="hover:text-primary underline-offset-4 hover:underline">
-                              {t.name}
-                            </a>
-                          )}
+                          <a href={t.slug === "catalog" ? "/x402-catalog" : `/x402-tools/${t.page}`} className="hover:text-primary underline-offset-4 hover:underline">
+                            {t.name}
+                          </a>
                         </li>
                       ))}
                     </ul>
@@ -119,13 +114,9 @@ const Pricing = () => {
                         <ul className="mt-2 space-y-1.5">
                           {tier.tools.slice(6).map((t) => (
                             <li key={t.slug}>
-                              {t.slug === "catalog" || t.slug === "store-check" ? (
-                                <span>{t.name}</span>
-                              ) : (
-                                <a href={`/x402-tools/${t.page}`} className="hover:text-primary underline-offset-4 hover:underline">
-                                  {t.name}
-                                </a>
-                              )}
+                              <a href={t.slug === "catalog" ? "/x402-catalog" : `/x402-tools/${t.page}`} className="hover:text-primary underline-offset-4 hover:underline">
+                                {t.name}
+                              </a>
                             </li>
                           ))}
                         </ul>
@@ -150,7 +141,7 @@ const Pricing = () => {
           </section>
         </main>
 
-        <Footer />
+        <AgentFooter />
       </div>
     </>
   );

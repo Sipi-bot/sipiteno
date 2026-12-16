@@ -840,7 +840,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 
 - [Base Tx Check](https://sipiteno.com/x402-tools/base-tx): $0.002 per call
 - [Bridge Quote](https://sipiteno.com/x402-tools/bridge-quote): $0.005 per call
-- [Tool Catalog](https://sipiteno.com/x402-tools): $0.005 per call
+- [Tool Catalog](https://sipiteno.com/x402-catalog): $0.005 per call
 - [Company Enrich](https://sipiteno.com/x402-tools/company-enrich): $0.02 per call
 - [Crypto History](https://sipiteno.com/x402-tools/crypto-history): $0.005 per call
 - [Crypto News](https://sipiteno.com/x402-tools/crypto-news): $0.005 per call
@@ -875,7 +875,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Source Search (pay only for useful results)](https://sipiteno.com/x402-tools/source-search): $0.005 per call
 - [Stablecoin Peg](https://sipiteno.com/x402-tools/stablecoin-peg): $0.002 per call
 - [Stock Quote](https://sipiteno.com/x402-tools/stock-quote): $0.002 per call
-- [Store Check](https://sipiteno.com/x402-tools): $0.05 per call
+- [Store Check](https://sipiteno.com/x402-tools/x402-store-check): $0.05 per call
 - [Store Policy Card](https://sipiteno.com/x402-tools/store-policy): $0.02 per call
 - [Swap Quote](https://sipiteno.com/x402-tools/swap-quote): $0.004 per call
 - [Base Token Safety](https://sipiteno.com/x402-tools/token-safety): $0.02 per call

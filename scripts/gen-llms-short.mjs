@@ -12,15 +12,21 @@ const RANGE = `${F.minPrice} to ${F.maxPrice}`;
 const TOP = ["preflight", "trust-check", "package-guard", "token-safety", "tx-guard", "sign-or-stop", "sanctions-screen", "iban-check", "vat-check", "domain-trust"];
 const pageExists = (p) => existsSync(`public/x402-tools/${p}/index.html`);
 const link = (t) => {
+  if (t.slug === "catalog") return "https://sipiteno.com/x402-catalog";
   const p = pageSlugFor(t);
   return pageExists(p) ? `https://sipiteno.com/x402-tools/${p}` : "https://sipiteno.com/x402-tools";
 };
-const oneLine = (s, cap = 150) => {
+const oneLine = (s, cap = 170) => {
   s = String(s).replace(/\s+/g, " ").trim();
-  const first = s.match(/^.*?[.!?](?=\s|$)/);
-  if (first && first[0].length >= 30) s = first[0];
-  if (s.length > cap) s = s.slice(0, cap).replace(/\s+\S*$/, "");
-  return s;
+  // Sentence end = punctuation followed by a space, but not an abbreviation such as "U.S.".
+  const ends = [...s.matchAll(/[.!?](?=\s|$)/g)].filter((m) => !/\b(?:U\.S|e\.g|i\.e|etc)$/i.test(s.slice(0, m.index)));
+  const first = ends.length ? s.slice(0, ends[0].index + 1) : s;
+  if (first.length >= 30 && first.length <= cap) return first;
+  if (s.length <= cap) return s;
+  const head = s.slice(0, cap);
+  const clause = Math.max(head.lastIndexOf("; "), head.lastIndexOf(", "), head.lastIndexOf(": "));
+  if (clause >= 40) return head.slice(0, clause) + ".";
+  return head.replace(/\s+\S*$/, "") + "...";
 };
 
 const top = TOP.map((sl) => F.tools.find((t) => t.slug === sl)).filter(Boolean);
@@ -30,6 +36,8 @@ lines.push("");
 lines.push(`> Sipiteno sells ${F.count} pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays ${RANGE} per call in USDC with the x402 protocol, and gets a JSON answer. Payment is also possible with MPP (Tempo), and via XRPL by opt-in. No API key, no account, no subscription. Every tool has a free preview.`);
 lines.push("");
 lines.push("Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com");
+lines.push("");
+lines.push("Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.com");
 lines.push("");
 lines.push("## How an agent pays");
 lines.push("");
