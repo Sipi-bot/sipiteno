@@ -54187,6 +54187,194 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-ai-act-disclosure-fit": {
+      "get": {
+        "summary": "x402 AI Act Disclosure Fit",
+        "description": "x402-ai-act-disclosure-fit: since 2 Dec 2026 the EU AI Act requires machine-readable marking on generative output plus transparency duties - AI API sellers reaching EU users carry real obligations. Send serves_eu_users=yes|no, ai_generated_content=yes|no, direct_to_consumer=yes|no, human_review_pct= to get in/out-of-scope, the obligation checklist, estimated monthly compliance drag, and the cheapest compliant path. Deterministic checklist, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "serves_eu_users",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "does the service reach EU users, yes|no, required",
+            "example": "yes"
+          },
+          {
+            "name": "ai_generated_content",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "does the service output AI-generated content, yes|no, required",
+            "example": "yes"
+          },
+          {
+            "name": "direct_to_consumer",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "consumer-facing product or B2B API, yes|no, required",
+            "example": "no"
+          },
+          {
+            "name": "human_review_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of AI output with human review before delivery, percent, required",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 AI Act Disclosure Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-wallet-fund-fit": {
+      "get": {
+        "summary": "x402 Wallet Fund Fit",
+        "description": "x402-wallet-fund-fit: Visa opened its US AI agent wallet to all (15 Dec) and Cloudflare shipped agent wallets - pick a funding vehicle: card-linked wallets toll purchases but add bank recourse and spending caps, self-custody pays face value plus gas but carries key-loss risk. Send monthly_agent_spend_usd=, calls_per_month=, card_wallet_fee_pct=, self_custody_fee_pct=, self_custody_gas_usd_per_call=, annual_key_loss_risk_pct= for a verdict. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "monthly_agent_spend_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly spend your agents make, USD, required",
+            "example": "500"
+          },
+          {
+            "name": "calls_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid calls per month, integer, required",
+            "example": "3000"
+          },
+          {
+            "name": "card_wallet_fee_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "card-linked wallet fee per purchase, percent, required",
+            "example": "1.5"
+          },
+          {
+            "name": "self_custody_fee_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "self-custody protocol fee per purchase, percent, required",
+            "example": "0"
+          },
+          {
+            "name": "self_custody_gas_usd_per_call",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "gas cost per on-chain call, USD, required",
+            "example": "0.0001"
+          },
+          {
+            "name": "annual_key_loss_risk_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "annual probability of key loss/freeze, percent, required",
+            "example": "2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Wallet Fund Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {
