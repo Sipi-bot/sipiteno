@@ -1,5 +1,5 @@
 {
-  "updated": "18 Dec 2026 06:35 EET: jaypay catalog COMPLETE 616/616; dash queue 23 blocked by shared-IP 429; product candidate agent-spend-approval noted (needs Dream Customer approval); SEO pages awaiting first index",
+  "updated": "18 Dec 2026 06:40 EET: competitive snapshot saved; feed-product candidate awaiting Dream Customer approval",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -731,5 +731,17 @@
       "idea": "seller-side approval flow checker or consumer-side spend-approval mini-app; outside seller lane - needs scoping",
       "noted": "18 Dec 2026 06:35 EET"
     }
-  ]
+  ],
+  "competitive_snapshot": {
+    "date": "18 Dec 2026 06:35 EET",
+    "source": "402directory.com/directory (browser render)",
+    "key_findings": [
+      "BountySignal Pro: $29 USDC / 30-day private feed - the only recurring-priced product seen; ~40 listings visible from ~8 sellers",
+      "verdict-series cluster (BountyVerdict/HarnessVerdict/RunVerdict/FlakeVerdict/SkillVerdict/MCPDriftVerdict) owns bounty/CI niches at $0.02-0.07",
+      "IntentFence owns payment-risk/wallet-risk preflight at $0.002-0.005 with signed receipts",
+      "Pyrimid sells MCP audits at $0.10-0.25; Bincrease sells waste-bill/csv/repo-intel at $0.03-0.50",
+      "typical price band $0.01-0.50 - our flat $0.002 undercuts everyone; nobody sells seller-side market intelligence or a weekly data feed for x402 sellers"
+    ],
+    "gap_candidate": "paid weekly x402 market intelligence feed (subscription, $9-29/mo) - recurring, SaaS analog: newsletters/alerts; needs Dream Customer approval per Brunson rule before build"
+  }
 }
