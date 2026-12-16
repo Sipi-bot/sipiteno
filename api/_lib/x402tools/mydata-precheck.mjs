@@ -276,7 +276,7 @@ export function precheck(inv) {
     if (isObj(party) && String(party.country || "").trim() === "GR" && present(party.vatNumber) && !afmValid(party.vatNumber))
       errors.push(mkErr("afm_check_digit", 202, p + ".vatNumber", party.vatNumber, [], "Invalid Greek VAT number (ΑΦΜ check digit or format)", SRC_DOC));
     else if (isObj(party) && String(party.country || "").trim() === "GR" && present(party.vatNumber) && /^EL/i.test(String(party.vatNumber).trim()))
-      warn("afm_el_prefix", p + ".vatNumber", party.vatNumber, "Greek VAT number has an 'EL' prefix: the check digit was checked after removing it, but the AADE XSD expects the 9-digit AFM without the EL prefix. Warning only.", SRC_XSD, ["9 digits, no EL prefix"]);
+      warn("afm_el_prefix", p + ".vatNumber", party.vatNumber, "Greek VAT number has an 'EL' prefix: the check digit was checked after removing it, but AADE myDATA samples use the 9-digit AFM without the EL prefix. Warning only.", SRC_XSD, ["9 digits, no EL prefix"]);
   }
 
   // 3. totals and 4. VAT per line
