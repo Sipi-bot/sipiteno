@@ -5,8 +5,12 @@
 // Keys from env or vault defaults documented in scripts/vault-read.sh pattern.
 import fs from "fs";
 
-const STRIPE_SK = process.env.STRIPE_SK || fs.readFileSync("/tmp/sk.txt", "utf8").trim();
-const RESEND_KEY = process.env.RESEND_KEY || fs.readFileSync("/tmp/resend.txt", "utf8").trim();
+const STRIPE_SK = process.env.STRIPE_SK
+  ? fs.readFileSync(process.env.STRIPE_SK, "utf8").trim()
+  : fs.readFileSync("/tmp/sk.txt", "utf8").trim();
+const RESEND_KEY = process.env.RESEND_KEY
+  ? fs.readFileSync(process.env.RESEND_KEY, "utf8").trim()
+  : fs.readFileSync("/tmp/resend.txt", "utf8").trim();
 const PRICE_ID = "price_1Un9wdCwGoUDklRe94nCGggj";
 const FROM = "Sipi x402 Intel <sales@sipiteno.com>";
 const BCC = "sales@sipiteno.com";
