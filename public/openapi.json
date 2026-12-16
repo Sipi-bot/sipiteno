@@ -54835,6 +54835,110 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-chain-fit": {
+      "get": {
+        "summary": "x402 Chain Fit",
+        "description": "x402-chain-fit: x402 went multi-chain - Shibarium settled its first payment Dec 16 2026 (gasless payer, 6 tokens, open-source facilitator) but showed zero real agent volume on day one, and 96.7% of Bazaar endpoints see under 10 calls/month. Before spending integration dollars on a new chain, grade it: net revenue (no settlement fee), payback, evidence penalty for chains under 4 weeks of observed agent payments, facilitator risk, adopt/pilot/watch/skip verdict - unproven chains can never beat a proven one. Send chain= (base|shibarium|custom), expected_chain_revenue_usd_month=, integration_cost_usd=, launch_horizon_months=, weeks_live=, facilitator_mode= (proxy|self_host). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "chain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "chain to grade: base (your demand baseline), shibarium (Dec 16 launch), or custom with weeks_live, required",
+            "example": "shibarium"
+          },
+          {
+            "name": "expected_chain_revenue_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your own estimate of monthly agent revenue on that chain at maturity, USD, required",
+            "example": "500"
+          },
+          {
+            "name": "integration_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-time engineering cost to accept x402 on that chain, USD, required",
+            "example": "600"
+          },
+          {
+            "name": "launch_horizon_months",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "how many months of payback you accept before shipping, integer, required",
+            "example": "3"
+          },
+          {
+            "name": "weeks_live",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "weeks of observed agent payments on the chain (0 for shibarium, required for custom), integer, required",
+            "example": "0"
+          },
+          {
+            "name": "facilitator_mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "proxy (shared Coinbase-style facilitator, default risk) or self_host (you run it, +0.5 months risk), required",
+            "example": "proxy"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Chain Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {

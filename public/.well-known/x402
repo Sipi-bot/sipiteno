@@ -13277,6 +13277,14 @@
         "GET"
       ],
       "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-chain-fit",
+      "description": "x402-chain-fit: x402 went multi-chain - Shibarium settled its first payment Dec 16 2026 with zero real agent volume day one. Grade a chain before spending integration dollars: net revenue, payback, evidence penalty under 4 weeks of observed agent payments, facilitator risk, adopt/pilot/watch/skip - unproven chains never beat proven ones. Send chain=, expected_chain_revenue_usd_month=, integration_cost_usd=, launch_horizon_months=, weeks_live=, facilitator_mode=. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
