@@ -13045,6 +13045,14 @@
         "GET"
       ],
       "category": "agent-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ocr-cost",
+      "description": "x402-ocr-cost: what does a document OCR pipeline cost per month? The OCR API bill, the human-correction cost on misread pages, the manual typing equivalent for the same volume and a verdict, returning drop_ocr / fix_accuracy / keep_ocr. Params: pages_month=, price_per_page_usd=, correction_rate_pct=, correction_minutes_per_page=, typing_minutes_per_page=, ops_usd_hour= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "document-automation"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

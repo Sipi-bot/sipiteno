@@ -51109,6 +51109,82 @@
           }
         }
       }
+    },
+    "/api/x402/x402-ocr-cost": {
+      "get": {
+        "summary": "OCR Cost",
+        "description": "x402-ocr-cost: what does a document OCR pipeline cost per month? The OCR API bill, the human-correction cost on misread pages, the manual typing equivalent for the same volume and a verdict, returning drop_ocr / fix_accuracy / keep_ocr. Params: pages_month=, price_per_page_usd=, correction_rate_pct=, correction_minutes_per_page=, typing_minutes_per_page=, ops_usd_hour= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "pages_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "document pages your pipeline OCRs per month, required",
+            "example": "20000"
+          },
+          {
+            "name": "price_per_page_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD price per page on your OCR provider, required",
+            "example": "0.10"
+          },
+          {
+            "name": "correction_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of pages a human must correct after OCR, 0-100, required",
+            "example": "12"
+          },
+          {
+            "name": "correction_minutes_per_page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes to correct one misread page, required",
+            "example": "2"
+          },
+          {
+            "name": "typing_minutes_per_page",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes to type one page fully by hand, required",
+            "example": "8"
+          },
+          {
+            "name": "ops_usd_hour",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD hourly cost of the person doing corrections or typing, required",
+            "example": "6"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
