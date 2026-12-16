@@ -115,7 +115,7 @@ export const priceIntelTool = {
       else verdict = "in_band";
     }
     const band = inCat.length && prices.length ? `$${p25.toFixed(3)} - $${Math.max(p75, median).toFixed(3)}` : "insufficient data";
-    return {
+    const out = {
       ok: true,
       result: {
         category: v.category,
@@ -130,9 +130,10 @@ export const priceIntelTool = {
         your_percentile: percentile,
         suggested_band: band,
         verdict,
-        notes: errors.length ? errors : undefined,
         sampled_at: new Date().toISOString(),
       },
     };
+    if (errors.length) out.result.notes = errors;
+    return out;
   },
 };
