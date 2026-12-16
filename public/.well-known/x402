@@ -12997,6 +12997,14 @@
         "GET"
       ],
       "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-image-gen-cost",
+      "description": "x402-image-gen-cost: what does an agent's image-generation pipeline cost per month? Raw generations, the regen tax on rejected images, storage carry, the human-design equivalent for the same volume and a verdict, returning cut_regen / keep_automating / cost_fine. Params: images_day=, price_per_image_usd=, regen_rate_pct=, storage_gb_month=, storage_usd_gb_month=, human_design_cost_usd= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
