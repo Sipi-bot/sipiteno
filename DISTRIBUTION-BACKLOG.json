@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep 2026-12-16T05:18:07.473Z :: jaypay queue 0, sent 0, 201 0 | the402 sent 1, 200 0, total submitted 5 | dash sent 1, 201 0, 409 0, queue left 19 | payapi sent 0, 200 0, total tracked 16 | 402index sent 5, ok 5, total 24",
+  "updated": "catalog-sweep 2026-12-16T05:57:26.494Z :: jaypay queue 1, sent 1, 201 1 | the402 sent 1, 200 0, total submitted 5 | dash sent 6, 201 5, 409 0, queue left 14 | payapi sent 0, 200 0, total tracked 16 | 402index sent 5, ok 5, total 29",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -634,7 +634,8 @@
     "x402-xrpl-dispute-pack",
     "x402-xrpl-micropay-fit",
     "x402-xrpl-rail-choice",
-    "x402-xrpl-trustline-cost"
+    "x402-xrpl-trustline-cost",
+    "x402-churn-sanity-check"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -696,7 +697,12 @@
     "email-send",
     "ens-lookup",
     "erc20-allowance",
-    "funding-rates"
+    "funding-rates",
+    "fx-rate",
+    "gas-cost-estimate",
+    "gas-fees",
+    "grants-search",
+    "iban-check"
   ],
   "pbb_covered": 185,
   "pbb_missing": 354,
@@ -710,11 +716,6 @@
     "x402-freemium-margin"
   ],
   "dash_pending": [
-    "x402-agent-whiteboard-cost",
-    "x402-agent-workspace-cost",
-    "x402-buyer-conformance-suite",
-    "x402-chain-coverage-cost",
-    "x402-foundation-readiness",
     "x402-mcp-listing-check",
     "x402-micropayments-price-floor",
     "x402-monetization-gateway-readiness",
