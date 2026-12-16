@@ -7,6 +7,7 @@
 // AGENTMAIL_X402_FACILITATOR or facilitator.payai.network. payTo always comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./call-log.mjs";
+import { discoveryFor } from "./x402-discovery-meta.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -129,14 +130,16 @@ export function challengeFor(tool, payTo, opts = {}) {
   // on every challenge regardless.
   const xrplEntry = opts.xrpl ? xrplAcceptFor(tool, process.env) : null;
   const accepts = xrplEntry ? [requirements, xrplEntry] : [requirements];
+  const disc = discoveryFor(tool);
   const resource = {
     url: PUBLIC_URL + tool.path,
-    description: tool.description,
+    description: disc.description,
     mimeType: "application/json",
-    serviceName: tool.serviceName,
-    tags: tool.tags,
+    serviceName: disc.serviceName,
+    tags: disc.tags,
+    iconUrl: PUBLIC_URL + "/favicon.png",
   };
-  const bazaar = bazaarFor(tool);
+  const bazaar = { ...bazaarFor(tool), ...(disc.category ? { category: disc.category } : {}), ...(disc.tags ? { tags: disc.tags } : {}) };
   const extra = typeof tool.extraExtensions === "function" ? tool.extraExtensions() : {};
   const facilitators = { default: "https://api.cdp.coinbase.com/platform/v2/x402", cdp: "https://api.cdp.coinbase.com/platform/v2/x402" };
   const howto = "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: MPP Tempo (tempo:4217)."
