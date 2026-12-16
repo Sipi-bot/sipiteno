@@ -13285,6 +13285,14 @@
         "GET"
       ],
       "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-funnel-gap",
+      "description": "x402-funnel-gap: a paid endpoint is a funnel - discovery, retention, scale - and a Dec 16 2026 audit found 96.7% of 92,364 Bazaar endpoints stuck under 10 calls (median 1). Send your own 30-day numbers and get the ONE broken stage with the highest-impact fix: more catalogs, repeat-payer value, or scaled discovery. Send preview_calls_30d=, paid_calls_30d=, unique_payers_30d=, repeat_payers_30d=, price_per_call_usd=, catalog_listings=, target_monthly_revenue_usd=. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "funnels"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

@@ -54939,6 +54939,120 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-funnel-gap": {
+      "get": {
+        "summary": "x402 Funnel Gap",
+        "description": "x402-funnel-gap: a paid endpoint is a funnel - discovery, retention, scale - and a Dec 16 2026 audit found 96.7% of 92,364 Bazaar endpoints stuck under 10 calls (median 1). Send your own 30-day numbers and get the ONE broken stage with the highest-impact fix: more catalogs, repeat-payer value, or scaled discovery. Send preview_calls_30d=, paid_calls_30d=, unique_payers_30d=, repeat_payers_30d=, price_per_call_usd=, catalog_listings=, target_monthly_revenue_usd=. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "preview_calls_30d",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "free preview calls in the last 30 days, integer, required",
+            "example": "12"
+          },
+          {
+            "name": "paid_calls_30d",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid calls in the last 30 days, integer, required",
+            "example": "4"
+          },
+          {
+            "name": "unique_payers_30d",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "distinct payer wallets in the last 30 days, integer, required",
+            "example": "3"
+          },
+          {
+            "name": "repeat_payers_30d",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "payers who paid 2+ times in the last 30 days, integer, required",
+            "example": "1"
+          },
+          {
+            "name": "price_per_call_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your paid endpoint price, USD, required",
+            "example": "0.002"
+          },
+          {
+            "name": "catalog_listings",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "how many agent catalogs/registries currently list you, integer, required",
+            "example": "2"
+          },
+          {
+            "name": "target_monthly_revenue_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your monthly revenue target for this endpoint, USD, required",
+            "example": "100"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Funnel Gap"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {

@@ -594,6 +594,7 @@ import { clearingReadinessTool } from "../_lib/x402tools/x402-clearing-readiness
 import { kyaTierFitTool } from "../_lib/x402tools/x402-kya-tier-fit.mjs";
 import { regionalRailFitTool } from "../_lib/x402tools/x402-regional-rail-fit.mjs";
 import { x402ChainFitTool } from "../_lib/x402tools/x402-chain-fit.mjs";
+import { x402FunnelGapTool } from "../_lib/x402tools/x402-funnel-gap.mjs";
 import { cardVsProtocolFitTool } from "../_lib/x402tools/x402-card-vs-protocol-fit.mjs";
 import { walletFundFitTool } from "../_lib/x402tools/x402-wallet-fund-fit.mjs";
 import { aiActDisclosureFitTool } from "../_lib/x402tools/x402-ai-act-disclosure-fit.mjs";
@@ -1198,6 +1199,7 @@ export const TOOLS = {
   "x402-kya-tier-fit": kyaTierFitTool,
   "x402-regional-rail-fit": regionalRailFitTool,
   "x402-chain-fit": x402ChainFitTool,
+  "x402-funnel-gap": x402FunnelGapTool,
   "x402-card-vs-protocol-fit": cardVsProtocolFitTool,
   "x402-wallet-fund-fit": walletFundFitTool,
   "x402-ai-act-disclosure-fit": aiActDisclosureFitTool,

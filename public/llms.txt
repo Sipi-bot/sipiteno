@@ -61,7 +61,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 
 ## x402 Machine-Payable Tools
 
-598 tools an AI agent can call with x402: pay per call in USDC on Base, no API key. Free preview at any tool URL + '-preview'.
+599 tools an AI agent can call with x402: pay per call in USDC on Base, no API key. Free preview at any tool URL + '-preview'.
 
 ### Ads
 
@@ -702,6 +702,10 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 
 - [x402-bank-link-cost](https://sipiteno.com/api/x402/x402-bank-link-cost) - GET. x402-bank-link-cost: what does bank account linking cost an agent or fintech flow per month? Successful links, the re-auth tax on expiring tokens, the manual-statement ops equivalent for the same volume and a verdict, returning drop_link / batch_links / keep_link. Params: links_month=, price_per_link_usd=, reauth_rate_pct=, manual_minutes_per_link=, ops_usd_hour= (required). Deterministic math, no account, $0.002 on Base.
 
+### funnels
+
+- [x402-funnel-gap](https://sipiteno.com/api/x402/x402-funnel-gap) - GET. x402-funnel-gap: a paid endpoint is a funnel - discovery, retention, scale - and a Dec 16 2026 audit found 96.7% of 92,364 Bazaar endpoints stuck under 10 calls (median 1). Send your own 30-day numbers and get the ONE broken stage with the highest-impact fix: more catalogs, repeat-payer value, or scaled discovery. Send preview_calls_30d=, paid_calls_30d=, unique_payers_30d=, repeat_payers_30d=, price_per_call_usd=, catalog_listings=, target_monthly_revenue_usd=. $0.002 on Base.
+
 ### llm
 
 - [x402-agent-model-router-fit](https://sipiteno.com/api/x402/x402-agent-model-router-fit) - GET. x402-agent-model-router-fit: how aggressively should an agent fleet route calls from the premium model to the cheap one? The premium-only bill versus the routed bill (cheap calls plus a rework tax on routed quality) and a verdict, returning route_aggressive / route_selective / keep_premium. Params: calls_month=, premium_usd_per_call=, cheap_usd_per_call=, routable_pct=, quality_tax_usd_per_routed= (required). Deterministic math, no account, $0.002 on Base.
@@ -875,7 +879,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [x402-split-payout-fit](https://sipiteno.com/api/x402/x402-split-payout-fit) - GET. x402-split-payout-fit: @x402/svm 2.33.0 (2 Dec 2026) settles one x402 payment to a merchant plus up to eight recipients atomically on Solana - fees, commissions, revenue shares without manual payouts. Send payees_count=2..9+, monthly_split_payments=, manual_payout_usd_each=, split_overhead_usd_per_payment= to price manual vs atomic payout cost per month and get an adopt/keep verdict. Deterministic math, no account, $0.002 on Base.
 - [x402-seller-traction-benchmark](https://sipiteno.com/api/x402/x402-seller-traction-benchmark) - GET. x402-seller-traction-benchmark: benchmark your x402 seller month vs State of Agents 2026 (10 Dec): typical seller $0.02/mo, only 62 of 11,560 Base sellers cleared $100 in Nov, real-buying rule = 3+ unfunded buyers, loop share 61% falling to 32%, avg real-buyer spend $0.19, 1 in 5 sellers survive 3 months. Send monthly_gross_usdc=, distinct_paying_wallets=, top_buyer_share_pct=, months_active= for a verdict, $100-club gap and buyer target. Deterministic math, no account, $0.002 on Base.
 - [x402-regional-rail-fit](https://sipiteno.com/api/x402/x402-regional-rail-fit) - GET. x402-regional-rail-fit: December 2026 agent rails went regional - Kakao Pay x Meta Muse (KR, live), Kanana Business Connect (KR), MUFG KYA consortium (JP, Mar 2027), Mastercard-Krungthai PromptPay A2A (TH), EU banks (EBA 14%). Grade each rail: net revenue after the fee, payback on integration cost, pilot delay, adopt/pilot/watch verdict. Send region_revenue_usd_month=, integration_cost_usd=, rail_fee_pct=, launch_horizon_months=. Deterministic math, no account, $0.002 on Base.
-- [x402-chain-fit](https://sipiteno.com/api/x402/x402-chain-fit) - GET. x402-chain-fit: x402 went multi-chain - Shibarium settled its first payment Dec 16 2026 with zero real agent volume day one. Grade a chain before spending integration dollars: net revenue, payback, evidence penalty under 4 weeks of observed agent payments, facilitator risk, adopt/pilot/watch/skip - unproven chains never beat proven ones. Send chain= (base|shibarium|custom), expected_chain_revenue_usd_month=, integration_cost_usd=, launch_horizon_months=, weeks_live=, facilitator_mode= (proxy|self_host). $0.002 on Base.
+- [x402-chain-fit](https://sipiteno.com/api/x402/x402-chain-fit) - GET. x402-chain-fit: x402 went multi-chain - Shibarium settled its first payment Dec 16 2026 with zero real agent volume day one. Grade a chain before spending integration dollars: net revenue, payback, evidence penalty under 4 weeks of observed agent payments, facilitator risk, adopt/pilot/watch/skip - unproven chains never beat proven ones. Send chain=, expected_chain_revenue_usd_month=, integration_cost_usd=, launch_horizon_months=, weeks_live=, facilitator_mode=. $0.002 on Base.
 
 ### pricing
 
