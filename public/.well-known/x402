@@ -19979,5 +19979,6 @@
       "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
     }
-  ]
+  ],
+  "repository": "github.com/Sipi-bot/sipiteno-x402"
 }
