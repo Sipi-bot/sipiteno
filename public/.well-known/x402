@@ -13021,6 +13021,14 @@
         "GET"
       ],
       "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-lifetime-deal-fit",
+      "description": "x402-lifetime-deal-fit: should a subscription product sell a lifetime deal? LTD net cash after refunds, the recurring revenue those buyers would have paid as normal subscribers, first-year support carry, and a verdict, returning avoid_ltd / cap_ltd / run_ltd. Params: seats_sold=, price_ltd_usd=, avg_monthly_value_usd=, avg_lifetime_months=, support_cost_usd_per_seat_year=, refund_rate_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-metrics"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

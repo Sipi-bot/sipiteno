@@ -50891,6 +50891,82 @@
           }
         }
       }
+    },
+    "/api/x402/x402-lifetime-deal-fit": {
+      "get": {
+        "summary": "Lifetime Deal Fit",
+        "description": "x402-lifetime-deal-fit: should a subscription product sell a lifetime deal? LTD net cash after refunds, the recurring revenue those buyers would have paid as normal subscribers, first-year support carry, and a verdict, returning avoid_ltd / cap_ltd / run_ltd. Params: seats_sold=, price_ltd_usd=, avg_monthly_value_usd=, avg_lifetime_months=, support_cost_usd_per_seat_year=, refund_rate_pct= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "seats_sold",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "lifetime-deal seats/codes you plan to sell, required",
+            "example": "300"
+          },
+          {
+            "name": "price_ltd_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-time USD price per lifetime seat, required",
+            "example": "69"
+          },
+          {
+            "name": "avg_monthly_value_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly USD a normal paying subscriber brings, required",
+            "example": "9"
+          },
+          {
+            "name": "avg_lifetime_months",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected subscription lifetime in months for a normal subscriber, required",
+            "example": "8"
+          },
+          {
+            "name": "support_cost_usd_per_seat_year",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "annual USD support cost per lifetime seat (LTD seats are support-heavy), required",
+            "example": "15"
+          },
+          {
+            "name": "refund_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected LTD refund rate, 0-100, required",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
