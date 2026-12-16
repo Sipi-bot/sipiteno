@@ -13069,6 +13069,22 @@
         "GET"
       ],
       "category": "saas-metrics"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-machine-paywall-fit",
+      "description": "x402-machine-paywall-fit: should a site charge AI agents for access instead of serving them free? The infra cost agents generate today, the revenue a per-request machine paywall would collect, the overhead of running it and a verdict, returning add_paywall / tune_price / keep_free. Params: agent_requests_month=, infra_cost_per_1000_usd=, price_per_1000_usd=, pay_share_pct=, overhead_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-autonomy-fit",
+      "description": "x402-agent-autonomy-fit: how much autonomy should an agent fleet get? The labor cost of human review on the gated share, the error cost of the unreviewed share, and the verdict on the autonomy split, returning raise_autonomy / tuned / lower_autonomy. Params: tasks_month=, autonomy_rate_pct=, review_minutes_per_task=, ops_usd_hour=, auto_error_rate_pct=, error_cost_usd= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
