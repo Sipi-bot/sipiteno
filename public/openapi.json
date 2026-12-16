@@ -50759,6 +50759,72 @@
           }
         }
       }
+    },
+    "/api/x402/x402-tts-cost": {
+      "get": {
+        "summary": "TTS Cost",
+        "description": "x402-tts-cost: what does an agent's text-to-speech pipeline cost per month? Raw characters, the retry tax on rejected takes, audio minutes produced, the human voice-over equivalent for the same audio and a verdict, returning cut_regen / keep_automating / cost_fine. Params: chars_day=, price_per_1k_chars_usd=, retry_rate_pct=, chars_per_audio_minute=, human_vo_usd_min= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "chars_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "characters your agent synthesizes per day, required",
+            "example": "20000"
+          },
+          {
+            "name": "price_per_1k_chars_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD cost per 1,000 characters on your TTS API, required",
+            "example": "0.10"
+          },
+          {
+            "name": "retry_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of audio rejected and re-synthesized, 0-100, required",
+            "example": "15"
+          },
+          {
+            "name": "chars_per_audio_minute",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "characters of script per minute of finished audio (~1000), required",
+            "example": "1000"
+          },
+          {
+            "name": "human_vo_usd_min",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD per minute for a human voice-over of similar quality, required",
+            "example": "50"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
