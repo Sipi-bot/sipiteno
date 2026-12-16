@@ -1,5 +1,5 @@
 {
- "count": 601,
+ "count": 602,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -1418,6 +1418,14 @@
    "price": "$0.005",
    "priceAtomic": 5000,
    "path": "/api/x402/x402-churn-sanity-check"
+  },
+  {
+   "slug": "mydata-precheck",
+   "page": "mydata-precheck",
+   "name": "myDATA Precheck (Greek e-invoice pre-submission check)",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/mydata-precheck"
   },
   {
    "slug": "x402-roman-convert",

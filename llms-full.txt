@@ -834,7 +834,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (601 paid tools)
+## x402 tools: full list (602 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -861,6 +861,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Prompt-Injection Screen](https://sipiteno.com/x402-tools/injection-screen): $0.005 per call
 - [Invoice USDC](https://sipiteno.com/x402-tools/invoice-usdc): $0.004 per call
 - [list402](https://sipiteno.com/x402-tools/list402): $0.50 per call
+- [myDATA Precheck (Greek e-invoice pre-submission check)](https://sipiteno.com/x402-tools/mydata-precheck): $0.01 per call
 - [Package Guard](https://sipiteno.com/x402-tools/package-guard): $0.005 per call
 - [Page Read](https://sipiteno.com/x402-tools/page-read): $0.01 per call
 - [Payment Proof](https://sipiteno.com/x402-tools/payment-proof): $0.004 per call

@@ -1,6 +1,6 @@
 # Sipiteno
 
-> Sipiteno sells 601 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. Payment is also possible with MPP (Tempo), and via XRPL by opt-in. No API key, no account, no subscription. Every tool has a free preview.
+> Sipiteno sells 602 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. Payment is also possible with MPP (Tempo), and via XRPL by opt-in. No API key, no account, no subscription. Every tool has a free preview.
 
 Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 
@@ -42,7 +42,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - MCP server (MCP Registry name): com.sipiteno/agent-prechecks, streamable HTTP at https://sipiteno.com/mcp
 - x402 manifest: https://sipiteno.com/.well-known/x402
 - OpenAPI: https://sipiteno.com/openapi.json
-- Full tool list (601 tools with price): https://sipiteno.com/llms-full.txt
+- Full tool list (602 tools with price): https://sipiteno.com/llms-full.txt
 - Sitemap: https://sipiteno.com/sitemap.xml
 
 ## Other Sipiteno offers
