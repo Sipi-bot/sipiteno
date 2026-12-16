@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Payee Checks Before an AI Agent Pays an Invoice: VAT, IBAN, Sanctions</title>
+<title>Payee Checks Before an AI Agent Pays an Invoice: VAT, IBAN, Sanctions | Sipiteno</title>
 <meta name="description" content="Three pay-per-call checks before an agent pays a supplier: EU VAT (VIES), IBAN and OFAC sanctions. $0.02 per payee, free previews, no API key, HTTP or MCP.">
 <meta name="keywords" content="payee verification api, supplier verification api ai agent, check vat iban sanctions before payment, mcp server vat iban check">
 <link rel="canonical" href="https://sipiteno.com/agent-payee-checks">
-<meta property="og:title" content="Payee Checks Before an AI Agent Pays an Invoice: VAT, IBAN, Sanctions">
+<meta property="og:title" content="Payee Checks Before an AI Agent Pays an Invoice: VAT, IBAN, Sanctions | Sipiteno">
 <meta property="og:description" content="Three pay-per-call checks before an agent pays a supplier: EU VAT (VIES), IBAN and OFAC sanctions. $0.02 per payee, free previews, no API key, HTTP or MCP.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sipiteno.com/agent-payee-checks">
@@ -18,6 +18,8 @@ main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
 h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
 p.lead{font-size:1.08rem;color:var(--mut)}
 table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media (max-width:640px){th,td{overflow-wrap:break-word;word-break:normal;hyphens:manual}table{font-size:.86rem}}
 th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
 th{background:var(--card)}
 .badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
@@ -38,14 +40,14 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <main>
 <p><a href="https://sipiteno.com/">Sipiteno</a> / <a href="https://sipiteno.com/x402-tools">x402 tools</a></p>
 <h1>Payee checks before an AI agent pays an invoice</h1>
-<p class="lead"><strong>Short answer:</strong> before an agent pays a new supplier, three checks catch most avoidable mistakes: is the supplier's EU VAT number active (VIES), is the IBAN well-formed and does the BIC fit it, and is the payee name on the OFAC SDN or Consolidated list. Sipiteno runs each as one HTTP call, paid per call with no account or API key, with a free preview on every route.</p>
+<p class="lead"><strong>Short answer:</strong> before an agent pays a new supplier, three checks are available: is the supplier's EU VAT number active (VIES), is the IBAN well-formed and does the BIC fit it, and is the payee name on the OFAC SDN or Consolidated list. Sipiteno runs each as one HTTP call, paid per call with no account or API key, with a free preview on every route.</p>
 <h2>The three checks</h2>
-<table>
+<div class="table-scroll"><table>
 <tr><th>Check</th><th>Question it answers</th><th>Price per call</th><th>Limits, stated plainly</th><th>Page</th></tr>
 <tr><td>EU VAT (VIES)</td><td>Is this VAT number active, and what name and address does VIES disclose?</td><td>$0.01</td><td>Registration status only; it does not prove you deal with that company. Not charged if VIES is down for that country.</td><td><a href="https://sipiteno.com/eu-vat-number-validation-api">EU VAT number validation API</a></td></tr>
 <tr><td>IBAN</td><td>Is the IBAN well-formed for its country, and does the BIC fit it?</td><td>$0.005</td><td>Does not prove the account exists or who owns it. Runs offline, nothing stored.</td><td><a href="https://sipiteno.com/iban-validation-api">IBAN validation API</a></td></tr>
 <tr><td>Sanctions</td><td>Is this name a potential match on OFAC SDN or Consolidated?</td><td>$0.005</td><td>US OFAC lists only; EU, UN and UK lists are not included. A potential match is a lead for human review, not a legal finding.</td><td><a href="https://sipiteno.com/sanctions-screening-api">Sanctions screening API</a></td></tr>
-</table>
+</table></div>
 <p>All three together cost $0.02 per payee.</p>
 <h2>How an agent calls them</h2>
 <ul>
@@ -65,7 +67,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <p>No. Payment is the authorisation: the route answers HTTP 402 with the price, the agent pays and retries.</p>
 <h3>Which sanctions lists are covered?</h3>
 <p>The US Treasury OFAC SDN and Consolidated lists. EU, UN and UK lists are not included.</p>
-<footer>Sipiteno Ltd, Larnaca, Cyprus · EU VAT CY10395652Y · <a href="https://sipiteno.com/contact">Contact</a></footer>
+<footer>Sipiteno Ltd, Larnaca, Cyprus · EU VAT CY10395652Y · <a href="mailto:sales@sipiteno.com">Contact: sales@sipiteno.com</a></footer>
 </main>
 </body>
 </html>

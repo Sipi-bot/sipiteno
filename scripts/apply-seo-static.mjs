@@ -156,5 +156,39 @@ edit("public/x402-tools.html", (s) => {
   return s;
 });
 
+
+// QA delta 16 Dec 2026 (P1-3): remaining stale counts, all set to the computed paid count.
+const STALE_COUNTS_2 = [
+  ["public/agent-ready-commerce-checklist.html", /We run \d+\+ paid API endpoints/g, `We run ${N} paid API endpoints`],
+  ["public/shopify-agent-readiness.html", /\d+\+ paid per-call APIs/g, `${N} paid per-call APIs`],
+  ["public/agent.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
+  ["public/ai-plugin.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
+  ["public/.well-known/agent-card.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
+  ["public/.well-known/ai-plugin.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
+  ["public/openapi.json", /catalog distribution \(\d+\+ shipped tools\)/g, `catalog distribution (${N} shipped tools)`],
+  ["public/openapi.json", /catalog of \d+\+ priced tools/g, `catalog of ${N} priced tools`],
+  ["public/bedrock-agents-x402.html", /Every endpoint on this site answers like that - \d+ of them/g, `Every endpoint on this site answers like that - ${N} of them`],
+  ["public/intel-feed.html", /we hold \d+ listings with it/g, `we hold ${N} listings with it`],
+  ["public/intel-feed.html", /We closed ours \(\d+\/\d+ in one morning\)/g, `We closed ours (${N}/${N} in one morning)`],
+];
+for (const [file, re, rep] of STALE_COUNTS_2) edit(file, (s) => s.replace(re, rep));
+
+// Malformed tool-page dirs /x402-tools/https:/sipiteno.com/api/... (generator bug: the page slug
+// was taken from the full endpoint URL). Store Check now lives at /x402-tools/x402-store-check;
+// point any remaining link at the clean page, and send the free feedback link to the x402 manifest.
+for (const file of ["llms-full.txt", "public/llms-full.txt"]) {
+  edit(file, (s) => s
+    .replace(/https:\/\/sipiteno\.com\/x402-tools\/https:\/sipiteno\.com\/api\/x402-store-check/g, "https://sipiteno.com/x402-tools/x402-store-check")
+    .replace(/https:\/\/sipiteno\.com\/x402-tools\/https:\/sipiteno\.com\/api\/x402-feedback/g, "https://sipiteno.com/.well-known/x402"));
+}
+
+
+// QA delta 16 Dec 2026: stale counts inside tool descriptions copied into the well-known files.
+for (const file of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
+  edit(file, (s) => s
+    .replace(/catalog distribution \(\d+\+ shipped tools\)/g, `catalog distribution (${N} shipped tools)`)
+    .replace(/catalog of \d+\+ priced tools/g, `catalog of ${N} priced tools`));
+}
+
 console.log(`apply-seo-static: count ${N}, range ${RANGE}`);
 for (const l of log) console.log("  " + l);

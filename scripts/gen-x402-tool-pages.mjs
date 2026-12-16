@@ -55,9 +55,21 @@ const mani = JSON.parse(readFileSync(join(H, 'public/.well-known/x402'), 'utf8')
 const oa = JSON.parse(readFileSync(join(H, 'public/openapi.json'), 'utf8'));
 
 const resources = mani.resources.filter(r => {
-  const slug = r.url.replace('https://sipiteno.com/api/x402/', '');
-  return !slug.endsWith('-preview') && slug.length > 0;
+  const slug = pageSlug(r.url);
+  return slug !== null && !slug.endsWith('-preview') && slug.length > 0;
 });
+
+// Page slug. Most resources live at /api/x402/<slug>. The paid catalog routes outside that
+// prefix (/api/x402-store-check) get a slug from the last path segment; URLs that are not
+// under https://sipiteno.com/api/ are skipped. Previously the full URL became the directory
+// name, which created public/x402-tools/https:/... pages that leaked into llms-full and the sitemap.
+function pageSlug(u) {
+  const base = 'https://sipiteno.com/api/x402/';
+  if (u.startsWith(base)) return u.slice(base.length);
+  if (!u.startsWith('https://sipiteno.com/api/')) return null;
+  const last = u.split('/').filter(Boolean).pop() || '';
+  return last && !last.includes(':') ? last : null;
+}
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const trunc = (s, cap) => s.length <= cap ? s : s.slice(0, cap - 1).replace(/\s+\S*$/, '') + '…';
@@ -90,13 +102,13 @@ function related(cat, slug) {
   const pool = mani.resources.filter(r => r.url !== `https://sipiteno.com/api/x402/${slug}`
     && !r.url.endsWith('-preview') && r.url.includes('/api/x402/x402-')
     && (r.category === cat));
-  const list = pool.length >= 8 ? pool : mani.resources.filter(r => !r.url.endsWith('-preview') && r.url.includes('/api/x402/x402-') && r.url !== `https://sipiteno.com/api/x402/${slug}`);
+  const list = pool.length >= 8 ? pool : mani.resources.filter(r => pageSlug(r.url) !== null && !r.url.endsWith('-preview') && r.url.includes('/api/x402/x402-') && r.url !== `https://sipiteno.com/api/x402/${slug}`);
   return list.slice(0, 8);
 }
 
 let written = 0, over = 0;
 for (const r of resources) {
-  const slug = r.url.replace('https://sipiteno.com/api/x402/', '');
+  const slug = pageSlug(r.url);
   const nm = toolName(r);
   const body = bodyText(r.description).trim();
   const price = toolPrice(r);
@@ -117,7 +129,7 @@ for (const r of resources) {
     ? `<h2>Parameters</h2><ul>${params.map(p => `<li><code>${esc(p.name)}</code>${p.required ? ' (required)' : ''}${p.desc ? ' - ' + esc(p.desc) : ''}</li>`).join('')}</ul>`
     : '';
   const relLinks = `<h2>More x402 tools</h2><ul>${rel.map(x => {
-    const s = x.url.replace('https://sipiteno.com/api/x402/', '');
+    const s = pageSlug(x.url);
     return `<li><a href="/x402-tools/${s}">${esc(toolName(x))}</a></li>`;
   }).join('')}</ul>`;
 
