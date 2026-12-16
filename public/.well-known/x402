@@ -3636,7 +3636,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-extract-measurements",
-      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
+      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weight->kg, length->m, volume->l, F->C). Product codes like m1 ignored. No network, deterministic. $0.002 USDC on Base. Preview at /api/x402/x402-extract-measurements-preview.",
       "methods": [
         "GET"
       ],
@@ -8762,6 +8762,56 @@
       "x402Version": 2
     },
     {
+      "url": "https://sipiteno.com/api/x402/x402-startup-signal-lookup",
+      "description": "GitHub engineering signals for a tracked startup org (x402-startup-signal-lookup): 14-day commit velocity, velocity change, contributors, contributor growth, new repos, signal type (deceleration, deploy spike, hiring burst, framework migration), stage, geography and sector. 921 GitHub orgs across 20 sectors, quarterly snapshots. Agents use it for VC due diligence, lead gen and market maps before a call. $0.005 USDC on Base. Params: org= (required, GitHub org slug), sector= (optional filter). Free preview at https://sipiteno.com/api/x402/x402-startup-signal-lookup-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Data",
+      "metadata": {
+        "exampleQuery": {
+          "org": "langchain-ai"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "org": {
+              "type": "string"
+            },
+            "sector": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "org"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "org": {
+              "type": "string"
+            },
+            "sector": {
+              "type": "string"
+            },
+            "commit_velocity_14d": {
+              "type": "number"
+            },
+            "last_seen": {
+              "type": "string"
+            }
+          }
+        },
+        "exampleOutput": {
+          "org": "langchain-ai",
+          "sector": "enterprise-saas",
+          "commit_velocity_14d": 226,
+          "last_seen": "2026-11-23"
+        }
+      }
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-strip-accents",
       "description": "Remove diacritics from text, offline. text= returns the accent-free form: each character is decomposed and combining marks are dropped, so accented cafe and Zoe become plain cafe and Zoe. Non-Latin scripts pass through unchanged; the character count is returned so odd cases stand out. Useful for search keys, slugs and deduping records where accents break matching. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-strip-accents-preview.",
       "methods": [
@@ -12803,6 +12853,134 @@
         "GET"
       ],
       "category": "security-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-readiness",
+      "description": "x402-agent-readiness: Grade how ready any domain is for agentic-economy traffic. Five deterministic surface checks - robots.txt AI-crawler rules, ai-plugin.json, agent card, .well-known/x402 payment manifest, llms.txt docs - scored 0-100 with a letter grade and one concrete fix per miss. Built after ACI launched merchant agentic-commerce tooling: merchants must see and serve agent traffic or lose it. $0.003 USDC on Base. Free preview at /api/x402/x402-agent-readiness-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-readiness"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-payer-quality-audit",
+      "description": "x402-payer-quality-audit: Separate real buyers from catalog-probe noise on any x402 payTo wallet. Deterministic Base USDC transfer scan, then every payer is classified engaged (payments spread over time) vs likely-probe (all payments burst in one or two blocks, the catalog-verifier fingerprint). Outputs probe share of revenue, real buyer count and a fix list. Built because verification canaries inflate x402 seller dashboards - we measured 88 of 106 payments were one probe. $0.003 USDC on Base. Free preview at /api/x402/x402-payer-quality-audit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seller-analytics"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-foundation-readiness",
+      "description": "x402-foundation-readiness: Grade any x402 seller manifest against the conventions buyers now filter on after the x402 Foundation launched operationally under the Linux Foundation. Deterministic checks on /.well-known/x402: spec version 2, single scheme and asset per accept, valid payTo address, resource list present, MCP endpoint declared, OpenAPI linked. Score 0-100 with one fix per miss. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "x402-foundation"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-monetization-gateway-readiness",
+      "description": "x402-monetization-gateway-readiness: Check whether a paid endpoint is ready for Cloudflare Monetization Gateway buyers. Probes your URL for a 402 and grades the payment challenge: PAYMENT-REQUIRED header with Base64 JSON, x402 version 2, accepts scheme exact or upto, CAIP-2 network, atomic integer amount, payTo wallet, maxTimeoutSeconds. Classic body-only 402s score lower with an upgrade fix. Score 0-100 plus fixes. $0.003 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "cloudflare-mg"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-mcp-listing-check",
+      "description": "x402-mcp-listing-check: Grade any MCP server on agent discoverability. Probes common MCP paths, performs the JSON-RPC initialize handshake, calls tools/list and grades: reachable path, valid initialize response with protocolVersion and serverInfo, tools/list with unique names, and a non-empty catalog. Directories and assistants like Google's Agent Registry skip servers that fail these. Score 0-100 with one fix per miss. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "mcp-discovery"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-price-intel",
+      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 548+ priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "pricing-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-sla-check",
+      "description": "x402-sla-check: Probe any paid endpoint three times and grade its agent-facing reliability: availability percent, latency per probe, p50 and p95, plus a verdict with fixes. Buyers run automated test-buys and publish vendor trust lists - a slow or dropping endpoint loses agents before price matters. Works on any URL that answers with 402 or a valid paid response. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "reliability"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-test-buy-readiness",
+      "description": "x402-test-buy-readiness: Simulate the automated test-buy agent buyers run before trusting a seller. Five checks on any paid URL: fast 402 answer, payment details in the 402, free preview available, seller manifest lists the tool, median latency under 1.5s. Each miss costs buyer trust; pass all five and you are test-buy ready. Returns per-check pass/fail with fixes. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "buyer-trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-quote-stability-check",
+      "description": "x402-quote-stability-check: Hit a paid endpoint's 402 four times and verify the quote holds. Buyer harnesses flag sellers for payto_changed, price_discrimination and duplicate settlements - all visible as quote drift before anyone pays. Returns the amounts and payTo seen across probes, a stability verdict, and the exact taxonomy flag each mismatch trips. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "buyer-trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-overcharge-guard",
+      "description": "x402-overcharge-guard: Catch the overcharge flag before a buyer harness does. paidfor.dev classifies any call priced above a reference price as overcharge - a headline seller failure. This tool reads your live 402 quote and benchmarks it against the category median from our 558-entry priced catalog. Send url= and optionally category= or max_usd=. Returns your quote, the reference, the multiple, verdict and fixes. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "pricing-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-buyer-conformance-suite",
+      "description": "x402-buyer-conformance-suite: One paid call, full buyer-era conformance check for any x402 seller. paidfor.dev ranks sellers publicly from its failure taxonomy - this suite tells you where you rank before they do. Composes quote stability (payto_changed, price_discrimination), overcharge guard against our 559-entry priced catalog, and 3-probe SLA into one weighted score with a combined fix list. $0.005 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "buyer-trust"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-organic-bar-check",
+      "description": "x402-organic-bar-check: Are you a real x402 business or part of the dust? The State of x402 report set the de-facto bar - $100 monthly revenue, 3+ distinct buyers, average payment $0.001+ - and only 88 of 13,933 receiving wallets cleared it. Send revenue_usd=, buyers= and avg_payment_usd= (or total_usd and calls= and we compute it) and get a pass/fail per criterion, the exact gaps, and the cheapest lever to pull first. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seller-growth"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-organic-progress-tracker",
+      "description": "x402-organic-progress-tracker: Am I organic yet? Send this week's AND last week's metrics (revenue_now=, buyers_now=, avg_now=, revenue_prev=, buyers_prev=, avg_prev=) and get progress toward the organic bar per criterion, week-over-week deltas, and an honest weeks-to-organic projection - including 'never at this rate' when the trend is flat. Deterministic arithmetic. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seller-growth"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-promoted-placement-fit",
+      "description": "x402-promoted-placement-fit: Would your listing win agent catalog search? Shopify just added paid placements to agent catalog search - the promoted-slots moment for agent commerce. This tool scores your listing like a search ranker: keyword breadth, title hygiene (marketing noise penalized), description depth, tag coverage. Send title=, description=, tags= and category= and get a promoted-ready verdict with keyword recommendations. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seo"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-retention-bar-check",
+      "description": "x402-retention-bar-check: Are your buyers recurring or one-and-done? Fireblocks' Agent Economy report set the bars: 89% of funded wallets top up within 30 days, and the median wallet pays 18 minutes after funding. Send funded_wallets=, topped_up_within_30d= and minutes_to_first_payment= and get pass/fail against both bars, your cohort quality vs the industry floor, and what one-and-done buyers cost you. Deterministic arithmetic. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seller-growth"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-credential-exposure",
+      "description": "x402-agent-credential-exposure: The industry moved to tokenized single-use agent credentials (Self Labs Agent Vault, Lithic Strata x Visa). Are you still the weak link? Answer 5 yes/no questions - store_credentials=, accept_single_use_tokens=, log_payment_fields=, email_payment_data=, third_party_shared= - and get an exposure score, a tokenization-readiness verdict, and the exact migration steps. Deterministic. $0.002 USDC on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "buyer-trust"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -15241,7 +15419,7 @@
     {
       "id": "sipiteno.x402-extract-measurements",
       "name": "x402-extract-measurements",
-      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3°C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weigh",
+      "description": "Pull quantity+unit pairs from text, offline. Recipes, specs and logs write measurements as 5kg, 12.5 km, 90 mph or 3\u00b0C. text= returns each measurement found, deduplicated, with first-seen position, numeric value and unit as written, plus a canonical family, unit and exact conversion (weigh",
       "endpoint": "https://sipiteno.com/api/x402/x402-extract-measurements",
       "method": "GET",
       "price_atomic": 2000,
@@ -19613,5 +19791,17 @@
   "site": "https://sipiteno.com",
   "payment_protocols": [
     "x402_v2"
+  ],
+  "mcp": "https://sipiteno.com/api/mcp-x402",
+  "openapi": "https://sipiteno.com/openapi.json",
+  "x402": "2",
+  "accepts": [
+    {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "version": "2",
+      "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+    }
   ]
 }

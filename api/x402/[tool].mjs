@@ -562,6 +562,7 @@ import { cdpEventCostTool } from "../_lib/x402tools/x402-cdp-event-cost.mjs";
 import { sessionReplayCostTool } from "../_lib/x402tools/x402-session-replay-cost.mjs";
 import { asyncVideoCostTool } from "../_lib/x402tools/x402-async-video-cost.mjs";
 import { rankTrackingCostTool } from "../_lib/x402tools/x402-rank-tracking-cost.mjs";
+import { startupSignalLookupTool } from "../_lib/x402tools/x402-startup-signal-lookup.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 
@@ -576,6 +577,7 @@ export const TOOLS = {
   "token-safety": tokenSafetyTool,
   "vat-check": vatCheckTool,
   "fx-rate": fxRateTool,
+  "x402-startup-signal-lookup": startupSignalLookupTool,
   "trust-check": endpointTrustTool,
   "sanctions-screen": sanctionsScreenTool,
   "tx-guard": txGuardTool,
