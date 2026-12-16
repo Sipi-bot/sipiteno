@@ -52129,6 +52129,128 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-liability-fit": {
+      "get": {
+        "summary": "Agent Liability Fit",
+        "description": "x402-agent-liability-fit: should a business buy liability insurance for its agent deployments and scale autonomy, or keep human sign-off? The review labor insurance could replace versus the effective premium and a verdict, returning insure_autonomy / insure_partial / keep_review. Params: gated_tasks_month=, review_minutes_per_task=, ops_usd_hour=, premium_usd_month=, uncovered_loss_pct= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "gated_tasks_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "agent tasks per month currently gated by human sign-off, integer, required",
+            "example": "2000"
+          },
+          {
+            "name": "review_minutes_per_task",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "minutes of human review per gated task, required",
+            "example": "3"
+          },
+          {
+            "name": "ops_usd_hour",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD hourly cost of the reviewers, required",
+            "example": "40"
+          },
+          {
+            "name": "premium_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly liability premium quoted for the agent deployments, required",
+            "example": "1500"
+          },
+          {
+            "name": "uncovered_loss_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of losses the policy does not cover (deductibles, exclusions), 0-100, required",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-marketplace-fit": {
+      "get": {
+        "summary": "Agent Marketplace Fit",
+        "description": "x402-agent-marketplace-fit: should an agent seller list on agent marketplaces or sell direct? Net marketplace revenue versus net direct revenue and a verdict, returning go_marketplace / dual_channel / stay_direct. Params: marketplace_sales_usd_month=, marketplace_fee_pct=, direct_sales_usd_month=, direct_marketing_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "marketplace_sales_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly sales you could make through agent marketplaces, required",
+            "example": "2000"
+          },
+          {
+            "name": "marketplace_fee_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "marketplace fee or commission, 0-100, required",
+            "example": "5"
+          },
+          {
+            "name": "direct_sales_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly direct sales, required",
+            "example": "800"
+          },
+          {
+            "name": "direct_marketing_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly marketing cost that drives the direct sales, required",
+            "example": "300"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

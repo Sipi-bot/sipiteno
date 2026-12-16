@@ -13165,6 +13165,22 @@
         "GET"
       ],
       "category": "content"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-liability-fit",
+      "description": "x402-agent-liability-fit: should a business buy liability insurance for its agent deployments and scale autonomy, or keep human sign-off? The review labor insurance could replace versus the effective premium and a verdict, returning insure_autonomy / insure_partial / keep_review. Params: gated_tasks_month=, review_minutes_per_task=, ops_usd_hour=, premium_usd_month=, uncovered_loss_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-marketplace-fit",
+      "description": "x402-agent-marketplace-fit: should an agent seller list on agent marketplaces or sell direct? Net marketplace revenue versus net direct revenue and a verdict, returning go_marketplace / dual_channel / stay_direct. Params: marketplace_sales_usd_month=, marketplace_fee_pct=, direct_sales_usd_month=, direct_marketing_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
