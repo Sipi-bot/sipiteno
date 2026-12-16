@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Churn Sanity Check API: Grade a Seller's Claimed Churn Mid-Diligence</title>
+<meta name="description" content="Holding an LOI on a SaaS and the seller's churn looks too good? One API call grades the claim against raw customer numbers: implied churn, cohort impossibility, dollars at risk, verdict plus 10 questions for the seller. $0.005 per call, free preview.">
+<meta name="keywords" content="churn sanity check api, saas due diligence api, churn verification m&a, verify seller churn claim, saas acquisition diligence, walk away number, churn red flags">
+<link rel="canonical" href="https://sipiteno.com/churn-sanity-api">
+<meta property="og:title" content="Churn Sanity Check API for SaaS diligence agents">
+<meta property="og:description" content="Grade a seller's claimed churn against raw customer numbers in one API call. Verdict, discrepancies, MRR at risk and 10 seller questions. $0.005 per call.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/churn-sanity-api">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--bad:#991b1b;--badbg:#fef2f2}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.badge.red{background:var(--badbg);color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em;white-space:pre-wrap;word-break:break-all}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does the churn sanity check API do?","acceptedAnswer":{"@type":"Answer","text":"It grades a SaaS seller's claimed monthly churn against the raw customer numbers you already have from the data room: headcounts at period start and end, reported churned customers, new logos, period length. It returns a verdict (plausible, stretched, red_flag), the implied churn, discrepancies, MRR at risk and up to 10 questions to put back to the seller."}},
+{"@type":"Question","name":"How much does it cost?","acceptedAnswer":{"@type":"Answer","text":"$0.005 USDC per call on Base via x402, paid by your agent without a card or account. A free preview route returns the same verdict without charge."}},
+{"@type":"Question","name":"What inputs does it need?","acceptedAnswer":{"@type":"Answer","text":"Required: churn_claimed_pct, customers_start, customers_end. Optional: churned_customers, new_customers, months, mrr_usd, revenue_churn_claimed_pct. Everything is plain numbers, no files."}},
+{"@type":"Question","name":"When should my diligence agent call it?","acceptedAnswer":{"@type":"Answer","text":"The moment the seller's churn metrics land in the data room. A two-second sanity check tells the agent whether the claim hangs together before anyone pays for a full 48-hour churn review."}}]}
+</script>
+</head>
+<body>
+<main>
+<h1>Churn Sanity Check API: grade the seller's churn claim before you price the deal</h1>
+<p class="lead">One decorated churn line in a data room can move a SaaS price by 30%. This endpoint lets your diligence agent recompute what the raw numbers actually imply, in one call, for $0.005.</p>
+
+<h2>The math it runs</h2>
+<table>
+<tr><th>Check</th><th>What it catches</th></tr>
+<tr><td>Implied churn from headcounts</td><td>Net customer movement that contradicts the polished claim</td></tr>
+<tr><td>Cohort impossibility</td><td>End headcount larger than start plus new logos - numbers that cannot all be true</td></tr>
+<tr><td>Churned count vs claim drift</td><td>A reported churned count 1.5x+ higher than the claimed percentage supports</td></tr>
+<tr><td>Revenue churn below logo churn</td><td>An implicit expansion story with no cohort evidence offered</td></tr>
+<tr><td>Implausibly low claim</td><td>Monthly churn under 0.5% without an annual-contract explanation</td></tr>
+</table>
+
+<h2>Call it</h2>
+<div class="card">
+<p><strong>Free preview (no charge, honest would_charge):</strong></p>
+<code>GET https://sipiteno.com/api/x402/x402-churn-sanity-check-preview?churn_claimed_pct=1.5&amp;customers_start=400&amp;customers_end=520&amp;churned_customers=96&amp;new_customers=216&amp;months=12&amp;mrr_usd=85000</code>
+<p><strong>Paid endpoint (x402, $0.005 USDC on Base):</strong></p>
+<code>GET https://sipiteno.com/api/x402/x402-churn-sanity-check?churn_claimed_pct=1.5&amp;customers_start=400&amp;customers_end=520</code>
+<p style="margin-bottom:0">Optional params: <code>churned_customers=</code>, <code>new_customers=</code>, <code>months=</code>, <code>mrr_usd=</code>, <code>revenue_churn_claimed_pct=</code>.</p>
+</div>
+
+<h2>What comes back</h2>
+<ul>
+<li><span class="badge">verdict</span> plausible, stretched, or <span class="badge red">red_flag</span></li>
+<li><strong>implied_monthly_churn_pct</strong> - what the raw numbers say, not what the deck says</li>
+<li><strong>discrepancies</strong> - each flagged contradiction, in plain sentences you can paste to the seller</li>
+<li><strong>mrr_at_risk_usd_12mo</strong> - the dollars walking away at the claimed churn</li>
+<li><strong>seller_questions</strong> - up to 10 pointed questions, targeted at whichever flags fired</li>
+</ul>
+
+<h2>Where it fits</h2>
+<p>Use it mid-diligence, the moment churn metrics land in the data room. If the verdict is <em>stretched</em> or <em>red_flag</em>, reprice the deal at the implied churn or demand the raw cohort export. For the full 48-hour human recompute with a walk-away number, ChurnLens does the deep version at <a href="https://churnlens.site">churnlens.site</a>; this API is the two-second sanity gate in front of it.</p>
+
+<h2>FAQ</h2>
+<ul>
+<li><strong>Does it need files or credentials?</strong> No. Eight plain number params, no account, no card - your agent pays per call over x402.</li>
+<li><strong>Is the math deterministic?</strong> Yes. Same inputs, same verdict, no model calls.</li>
+<li><strong>What if numbers are missing?</strong> It still grades on what it has; more inputs mean sharper flags. Missing required params return an error and no payment is taken.</li>
+</ul>
+
+<footer>Sipiteno runs <a href="/x402-catalog">563 machine-payable APIs on Base</a>. Machine discovery: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</footer>
+</main>
+</body>
+</html>
