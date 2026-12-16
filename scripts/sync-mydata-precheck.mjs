@@ -45,9 +45,19 @@ for (const f of ["llms.txt", "public/llms.txt"]) {
   let txt = fs.readFileSync(f, "utf8");
   if (txt.includes("](" + URL + ")")) continue;
   const i = txt.indexOf("### Invoice\n");
-  if (i < 0) throw new Error("no ### Invoice section in " + f);
-  const end = txt.indexOf("\n\n###", i + 12);
-  txt = txt.slice(0, end) + "\n" + line + txt.slice(end);
+  if (i >= 0) {
+    // pre-SEO layout: append at the end of the "### Invoice" section
+    let end = txt.indexOf("\n\n###", i + 12);
+    if (end < 0) end = txt.replace(/\s*$/, "").length;
+    txt = txt.slice(0, end) + "\n" + line + txt.slice(end);
+  } else {
+    // SEO short llms.txt (no per-tool sections): put the line in its own small section before
+    // "## Machine-readable discovery", else before "## Other Sipiteno offers", else at the end.
+    const block = "## Invoice pre-check\n\n" + line + "\n\n";
+    const anchors = ["## Machine-readable discovery", "## Other Sipiteno offers"].map((a) => txt.indexOf("\n" + a)).filter((x) => x >= 0);
+    if (anchors.length) { const at = Math.min(...anchors) + 1; txt = txt.slice(0, at) + block + txt.slice(at); }
+    else txt = txt.replace(/\s*$/, "\n\n") + block.replace(/\n\n$/, "\n");
+  }
   fs.writeFileSync(f, txt);
 }
 console.log("synced", t.slug, "price $" + usd, "resources", mani.resources.length, "openapi paths", Object.keys(oa.paths).length, "discovery", discoveryFor(t).serviceName);

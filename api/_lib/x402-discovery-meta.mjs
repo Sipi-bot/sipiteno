@@ -4,7 +4,7 @@
 // Only the 402 discovery fields change. Prices, params, behaviour unchanged.
 export const DISCOVERY_META = {
   "mydata-precheck": {
-    "serviceName": "Greek myDATA Invoice Precheck (AADE e-invoice validation)",
+    "serviceName": "Greek myDATA e-invoice precheck (AADE rules)",
     "descriptionLead": "myDATA invoice pre-check by Sipiteno (AADE v2.0.2 rules, E3 classifications). ",
     "tags": [
       "mydata",

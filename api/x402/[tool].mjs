@@ -19,7 +19,7 @@ import { ibanCheckTool } from "../_lib/x402tools/iban-check.mjs";
 import { signOrStopTool } from "../_lib/x402tools/sign-or-stop.mjs";
 import { sourceSearchTool, servePreview as sourceSearchPreview } from "../_lib/x402tools/source-search.mjs";
 import { csvPreflightTool, servePreview as csvPreflightPreview } from "../_lib/x402tools/csv-preflight.mjs";
-import { mydataPrecheckTool, servePreview as mydataPrecheckPreview } from "../_lib/x402tools/mydata-precheck.mjs";
+import { mydataPrecheckTool, servePreview as mydataPrecheckPreview, DISCLAIMER as MYDATA_DISCLAIMER } from "../_lib/x402tools/mydata-precheck.mjs";
 import { companyEnrichTool } from "../_lib/x402tools/company-enrich.mjs";
 import { webSearchTool } from "../_lib/x402tools/web-search.mjs";
 import { weatherTool } from "../_lib/x402tools/weather.mjs";
@@ -1213,6 +1213,43 @@ export const TOOLS = {
 
 export default async function handler(req, res, deps = {}) {
   const slug = String((req.query && req.query.tool) || "").toLowerCase();
+  // mydata-precheck only: the fixed disclaimer goes on this tool's shared-rate-limit 429 and on its
+  // 402 JSON body as a top-level field (QA P2, 16 Dec 2026). Other tools are untouched.
+  if (slug === "mydata-precheck" || slug === "mydata-precheck-preview") {
+    // track the status set via res.status(): plain adapters (local harness) do not expose res.statusCode
+    let code = res.statusCode;
+    if (typeof res.status === "function") {
+      const status = res.status.bind(res);
+      res.status = (c) => { code = c; return status(c); };
+    }
+    const withDisclaimer = (body) => (body && typeof body === "object" && !Array.isArray(body) && body.disclaimer === undefined ? { ...body, disclaimer: MYDATA_DISCLAIMER } : body);
+    // keep the PAYMENT-REQUIRED header and the x402 WWW-Authenticate "Payment <b64>" blob equal to the 402 body
+    const addToB64Json = (v) => {
+      try {
+        const o = JSON.parse(Buffer.from(String(v), "base64").toString("utf8"));
+        if (!o || typeof o !== "object" || Array.isArray(o) || o.disclaimer !== undefined) return v;
+        return Buffer.from(JSON.stringify(withDisclaimer(o))).toString("base64");
+      } catch { return v; }
+    };
+    if (typeof res.setHeader === "function") {
+      const setHeader = res.setHeader.bind(res);
+      res.setHeader = (k, v) => {
+        const name = String(k).toLowerCase();
+        if (name === "payment-required") v = addToB64Json(v);
+        else if (name === "www-authenticate") {
+          const fix = (x) => (typeof x === "string" && x.startsWith("Payment ") && !x.includes("=") ? "Payment " + addToB64Json(x.slice(8)) : x);
+          v = Array.isArray(v) ? v.map(fix) : fix(v);
+        }
+        return setHeader(k, v);
+      };
+    }
+    const json = res.json.bind(res);
+    res.json = (body) => {
+      if (code === undefined) code = res.statusCode;
+      if (code === 402 || code === 429) body = withDisclaimer(body);
+      return json(body);
+    };
+  }
   if (slug === "_health") return handleHealth(req, res, deps);
   if (slug === "_stats") return handleStats(req, res, deps);
   if (slug.endsWith("-preview") && !previewRateLimit(req, res)) return;
