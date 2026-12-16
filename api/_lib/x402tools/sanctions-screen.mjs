@@ -196,8 +196,8 @@ export const sanctionsScreenTool = {
     required: ["query", "verdict", "top_score", "hits", "lists", "checked_at"],
   },
   outputExample: {
-    query: { name: "Viktor Bout", type: "individual", min_score: 0.88 }, verdict: "potential_match", top_score: 0.98,
-    hits: [{ list: "OFAC SDN", uid: 9271, name: "BOUT, Viktor Anatolijevitch", matched_name: "BOUT, Victor", matched_name_kind: "aka", type: "individual", programs: ["SDGT"], countries: ["Russia"], birth_years: [1967], score: 0.98, notes: [] }],
+    query: { name: "Viktor Bout", type: "individual", min_score: 0.88 }, verdict: "potential_match", top_score: 0.93,
+    hits: [{ list: "OFAC SDN", uid: 8279, name: "BOUT, Viktor Anatolijevitch", matched_name: "BOUT, Viktor Anatolijevitch", matched_name_kind: "primary", type: "individual", programs: ["DRCONGO"], countries: [], birth_years: [1967, 1970], score: 0.93, notes: [] }],
     hits_total: 1, lists: { source: "U.S. Treasury OFAC Sanctions List Service (SDN + Consolidated)", last_modified: "2026-12-02T14:33:12.000Z", sdn_entries: 18000, consolidated_entries: 400, cache: "fresh" },
     checked_at: "2026-12-05T08:00:00.000Z", note: "A fuzzy name match is a lead for human review, not a determination. Confirm with date of birth, address and ID before acting. EU, UN and UK lists are not included.",
   },
