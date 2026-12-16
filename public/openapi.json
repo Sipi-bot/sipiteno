@@ -50825,6 +50825,72 @@
           }
         }
       }
+    },
+    "/api/x402/x402-video-gen-cost": {
+      "get": {
+        "summary": "Video Gen Cost",
+        "description": "x402-video-gen-cost: what does an agent's video-generation pipeline cost per month? Raw generated seconds, the regen tax on rejected clips, finished minutes produced, the human video-editor equivalent for the same footage and a verdict, returning cut_regen / keep_automating / cost_fine. Params: clips_day=, seconds_per_clip=, price_per_second_usd=, regen_rate_pct=, human_editor_usd_min= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "clips_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "video clips your agent generates per day, required",
+            "example": "10"
+          },
+          {
+            "name": "seconds_per_clip",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "seconds per generated clip, required",
+            "example": "10"
+          },
+          {
+            "name": "price_per_second_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD cost per generated second on your video API, required",
+            "example": "0.15"
+          },
+          {
+            "name": "regen_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of clips rejected and regenerated, 0-100, required",
+            "example": "25"
+          },
+          {
+            "name": "human_editor_usd_min",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD per finished minute for a human video editor of similar quality, required",
+            "example": "120"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
