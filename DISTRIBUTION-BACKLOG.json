@@ -1,5 +1,5 @@
 {
-  "updated": "drain 2026-12-16T03:43:41.417Z: 201x5 x402-agent-survey-cost,x402-agent-time-tracking-cost,x402-agent-transcription-cost,x402-agent-translation-cost,x402-agent-voip-cost; 409x0 ; queue 22",
+  "updated": "17 Dec 2026 08:30 EET: agent-credential-exposure jaypay 201 #1925, the402 200, dash -> queue (window). Queue 23",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -222,6 +222,7 @@
     "x402-freemium-margin"
   ],
   "dash_pending": [
+    "x402-agent-credential-exposure",
     "x402-agent-web-bot-auth-cost",
     "x402-agent-webhosting-cost",
     "x402-agent-webinar-cost",

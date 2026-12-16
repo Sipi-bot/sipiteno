@@ -455,6 +455,7 @@ import { organicBarCheckTool } from "../_lib/x402tools/x402-organic-bar-check.mj
 import { organicProgressTrackerTool } from "../_lib/x402tools/x402-organic-progress-tracker.mjs";
 import { promotedPlacementFitTool } from "../_lib/x402tools/x402-promoted-placement-fit.mjs";
 import { retentionBarCheckTool } from "../_lib/x402tools/x402-retention-bar-check.mjs";
+import { agentCredentialExposureTool } from "../_lib/x402tools/x402-agent-credential-exposure.mjs";
 import { deliveryProofTool } from "../_lib/x402tools/x402-delivery-proof.mjs";
 import { disputePackTool } from "../_lib/x402tools/x402-dispute-pack.mjs";
 import { splitNetTool } from "../_lib/x402tools/x402-split-net.mjs";
@@ -1018,6 +1019,7 @@ export const TOOLS = {
   "x402-organic-progress-tracker": organicProgressTrackerTool,
   "x402-promoted-placement-fit": promotedPlacementFitTool,
   "x402-retention-bar-check": retentionBarCheckTool,
+  "x402-agent-credential-exposure": agentCredentialExposureTool,
   "x402-delivery-proof": deliveryProofTool,
   "x402-dispute-pack": disputePackTool,
   "x402-split-net": splitNetTool,
