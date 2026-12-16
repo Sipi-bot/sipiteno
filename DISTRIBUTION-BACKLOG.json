@@ -1,5 +1,5 @@
 {
-  "updated": "drain 2026-12-15T22:21:27.349Z: 201x3 x402-agent-slack-cost,x402-agent-stripe-cost,x402-agent-support-resolution-cost; 409x2 email-send,erc20-allowance; queue 26",
+  "updated": "drain 2026-12-16T03:43:41.417Z: 201x5 x402-agent-survey-cost,x402-agent-time-tracking-cost,x402-agent-transcription-cost,x402-agent-translation-cost,x402-agent-voip-cost; 409x0 ; queue 22",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -222,11 +222,6 @@
     "x402-freemium-margin"
   ],
   "dash_pending": [
-    "x402-agent-survey-cost",
-    "x402-agent-time-tracking-cost",
-    "x402-agent-transcription-cost",
-    "x402-agent-translation-cost",
-    "x402-agent-voip-cost",
     "x402-agent-web-bot-auth-cost",
     "x402-agent-webhosting-cost",
     "x402-agent-webinar-cost",
@@ -245,6 +240,7 @@
     "x402-price-intel",
     "x402-promoted-placement-fit",
     "x402-quote-stability-check",
+    "x402-retention-bar-check",
     "x402-sla-check",
     "x402-store-check",
     "x402-test-buy-readiness"
