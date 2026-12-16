@@ -13133,6 +13133,22 @@
         "GET"
       ],
       "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-browser-fleet-hosting-fit",
+      "description": "x402-browser-fleet-hosting-fit: should an agent fleet self-host its browser farm (Chromium, open-source Kitesurf) or rent managed cloud browsers? The managed bill versus the self-host bill and a verdict, returning self_host / hybrid / managed. Params: browser_hours_month=, managed_usd_per_hour=, self_host_infra_usd_month=, self_host_ops_hours_month=, ops_usd_hour= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "browser-agents"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-tool-paywall-fit",
+      "description": "x402-tool-paywall-fit: should a free API or MCP tool start charging agents? The infra bill of free calls, the revenue the same traffic would bring at a pay conversion rate and a verdict, returning start_charging / hybrid_tier / keep_free. Params: free_calls_month=, infra_cost_per_1000_usd=, price_per_1000_usd=, pay_conversion_pct=, overhead_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
