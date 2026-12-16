@@ -13205,6 +13205,22 @@
         "GET"
       ],
       "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-kya-tier-fit",
+      "description": "x402-kya-tier-fit: Know-Your-Agent went mainstream in December 2026 (NIST KYA guidance; ~$0.33 per KYC check). Pick the buyer-verification tier that maximizes net margin: anonymous, session-bound, KYA-light attestation, or full KYC. Send avg_transaction_usd=, transactions_per_day=, anon_fraud_loss_pct=, kyc_cost_per_check_usd= to get the winning tier, per-tier fraud and verify costs in USD, and the margin verdict. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-card-vs-protocol-fit",
+      "description": "x402-card-vs-protocol-fit: AgentCore, Visa Agentic Ready and Mastercard made card rails a real agent-pay lane (Nov-Dec 2026), but cards carry chargebacks that anonymous agent buyers amplify while x402 is flat-fee with on-chain finality. Send sales_usd_month=, agent_share_pct=, card_fee_pct=, chargeback_rate_pct=, chargeback_fee_usd=, x402_fee_pct= to price both lanes and get a protocol_first / hybrid_split / keep_cards verdict. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

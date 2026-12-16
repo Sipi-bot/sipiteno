@@ -53999,6 +53999,194 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-card-vs-protocol-fit": {
+      "get": {
+        "summary": "x402 Card vs Protocol Fit",
+        "description": "x402-card-vs-protocol-fit: AgentCore, Visa Agentic Ready and Mastercard made card rails a real agent-pay lane (Nov-Dec 2026), but cards carry chargebacks that anonymous agent buyers amplify while x402 is flat-fee with on-chain finality. Send sales_usd_month=, agent_share_pct=, card_fee_pct=, chargeback_rate_pct=, chargeback_fee_usd=, x402_fee_pct= to price both lanes and get a protocol_first / hybrid_split / keep_cards verdict. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "sales_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly sales in USD, required",
+            "example": "20000"
+          },
+          {
+            "name": "agent_share_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of sales from AI agent buyers, percent, required",
+            "example": "25"
+          },
+          {
+            "name": "card_fee_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "card processor fee, percent, required",
+            "example": "2.9"
+          },
+          {
+            "name": "chargeback_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "chargeback rate on agent purchases, percent, required",
+            "example": "1.2"
+          },
+          {
+            "name": "chargeback_fee_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cost per chargeback in USD, required",
+            "example": "15"
+          },
+          {
+            "name": "x402_fee_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "x402 facilitator/protocol fee, percent, required",
+            "example": "0.5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Card vs Protocol Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-kya-tier-fit": {
+      "get": {
+        "summary": "x402 KYA Tier Fit",
+        "description": "x402-kya-tier-fit: Know-Your-Agent went mainstream in December 2026 (NIST KYA guidance; ~$0.33 per KYC check). Pick the buyer-verification tier that maximizes net margin: anonymous, session-bound, KYA-light attestation, or full KYC. Send avg_transaction_usd=, transactions_per_day=, anon_fraud_loss_pct=, kyc_cost_per_check_usd= to get the winning tier, per-tier fraud and verify costs in USD, and the margin verdict. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "avg_transaction_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average paid transaction in USD, required",
+            "example": "5"
+          },
+          {
+            "name": "transactions_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid transactions per day, integer, required",
+            "example": "200"
+          },
+          {
+            "name": "anon_fraud_loss_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "fraud+dispute loss share at the anonymous tier, percent, required",
+            "example": "4"
+          },
+          {
+            "name": "kyc_cost_per_check_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your cost per full KYC check in USD, e.g. 0.33, required",
+            "example": "0.33"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 KYA Tier Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {
