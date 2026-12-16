@@ -41,7 +41,7 @@ async function post(url, body, form) {
   return { s: r.status, id: j && (j.id || j.endpoint_id), d: (j ? JSON.stringify(j) : "").slice(0, 100) };
 }
 
-const report = { jaypay: [], the402: [], dash: [], note: [] };
+const report = { jaypay: [], the402: [], dash: [], payapi: [], idx402: [], note: [] };
 
 // --- lane 1: jaypay (free, batch 10, skip already submitted)
 {
@@ -115,6 +115,56 @@ const report = { jaypay: [], the402: [], dash: [], note: [] };
   report.note.push(`dash sent ${sent}, 201 ${ok}, 409 ${rm}, queue left ${(bk.dash_pending || []).length}`);
 }
 
+// --- lane 4: payapi.market (POST /api/agent/submit-listing {url, email}; only paid URL, bare-curl 402 confirm first)
+{
+  if (!bk.payapi_submitted) bk.payapi_submitted = [];
+  const doneSlugs = new Set((bk.payapi_submitted || []).map((x) => x.split(" ")[0]));
+  const queue = allSlugs.filter((s) => !doneSlugs.has(s)).slice(0, 5);
+  let sent = 0, ok = 0;
+  for (const slug of queue) {
+    const r = res.find((x) => slugOf(x.url) === slug);
+    if (!r) continue;
+    // rule: submit only the PAID route URL after bare-curl confirms 402
+    try {
+      const probe = await fetch(r.url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
+      if (probe.status !== 402) { report.payapi.push(`${slug} skip: probe ${probe.status}, not 402`); continue; }
+    } catch (e) { report.payapi.push(`${slug} skip: probe network error`); continue; }
+    const out = await post("https://payapi.market/api/agent/submit-listing", { url: r.url, email: CONTACT });
+    report.payapi.push(`${slug} ${out.s} ${out.d}`);
+    if (out.s === 200) { ok++; bk.payapi_submitted.push(`${slug} submitted`); }
+    else if (out.s === 409) { bk.payapi_submitted.push(`${slug} already-live`); }
+    else if (out.s === 400) { bk.payapi_submitted.push(`${slug} needs-example-query`); report.payapi.push(`  -> queued for manual sample_input fix`); }
+    sent++;
+    await new Promise((r2) => setTimeout(r2, 5000));
+  }
+  report.note.push(`payapi sent ${sent}, 200 ${ok}, total tracked ${(bk.payapi_submitted || []).length}`);
+}
+
+// --- lane 5: 402index.io (POST /api/v1/register, full listing body)
+{
+  if (!bk.idx402_submitted) bk.idx402_submitted = [];
+  const done = new Set(bk.idx402_submitted);
+  const queue = allSlugs.filter((s) => !done.has(s)).slice(0, 5);
+  let sent = 0, ok = 0;
+  for (const slug of queue) {
+    const r = res.find((x) => slugOf(x.url) === slug);
+    if (!r) continue;
+    const v = svc(r);
+    const out = await post("https://402index.io/api/v1/register", {
+      url: v.url, name: v.name, protocol: "x402", http_method: v.method,
+      description: v.description.slice(0, 290), price_usd: v.price_usdc,
+      payment_asset: "USDC", payment_network: "Base", category: v.category,
+      provider: "Sipiteno", contact_email: CONTACT,
+    });
+    report.idx402.push(`${slug} ${out.s} ${out.d}`);
+    if (out.s === 200 || out.s === 201) { bk.idx402_submitted.push(slug); ok++; }
+    else if (out.s === 409) { bk.idx402_submitted.push(slug); }
+    sent++;
+    await new Promise((r2) => setTimeout(r2, 3000));
+  }
+  report.note.push(`402index sent ${sent}, ok ${ok}, total ${bk.idx402_submitted.length}`);
+}
+
 // --- persist + report
 bk.updated = "catalog-sweep " + new Date().toISOString() + " :: " + report.note.join(" | ");
 fs.writeFileSync(bkPath, JSON.stringify(bk, null, 2));
@@ -123,4 +173,6 @@ for (const line of report.note) console.log("  * " + line);
 for (const l of report.jaypay) console.log("  jaypay: " + l);
 for (const l of report.the402) console.log("  the402: " + l);
 for (const l of report.dash) console.log("  dash: " + l);
-console.log("  catalog slugs: " + allSlugs.length + " | jaypay done: " + (bk.jaypay_submitted || []).length + " | the402 done: " + (bk.the402_submitted || []).length + " | dash queue: " + (bk.dash_pending || []).length);
+for (const l of report.payapi || []) console.log("  payapi: " + l);
+for (const l of report.idx402 || []) console.log("  402index: " + l);
+console.log("  catalog slugs: " + allSlugs.length + " | jaypay done: " + (bk.jaypay_submitted || []).length + " | the402 done: " + (bk.the402_submitted || []).length + " | dash queue: " + (bk.dash_pending || []).length + " | payapi tracked: " + (bk.payapi_submitted || []).length + " | 402index done: " + (bk.idx402_submitted || []).length);

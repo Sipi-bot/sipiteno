@@ -1,5 +1,5 @@
 {
-  "updated": "18 Dec 2026 06:40 EET: competitive snapshot saved; feed-product candidate awaiting Dream Customer approval",
+  "updated": "catalog-sweep 2026-12-16T05:06:55.471Z :: jaypay queue 0, sent 0, 201 0 | the402 sent 1, 200 0, total submitted 5 | dash sent 1, 201 0, 409 0, queue left 19 | payapi sent 5, 200 0, total tracked 14 | 402index sent 5, ok 5, total 14",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -663,7 +663,11 @@
     "x402-discovery-files (65f40c02-f5ea-46b1-9299-1b91fcd6a488 pending_review, retry 2026-12-15 after ip_rate_limit)",
     "payment-proof (409 already live 15 Dec)",
     "payment-qr (409 already live 15 Dec)",
-    "polymarket-odds (409 already live 15 Dec)"
+    "polymarket-odds (409 already live 15 Dec)",
+    "x402-store-check already-live",
+    "crypto-history already-live",
+    "crypto-news already-live",
+    "crypto-price already-live"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -674,7 +678,12 @@
     "company-enrich (5a1f5c18 live)",
     "portfolio-value (3413e09a live 15 Dec)",
     "sig-verify (f6cdee8b live 15 Dec)",
-    "source-search (6bc4839d live 15 Dec)"
+    "source-search (6bc4839d live 15 Dec)",
+    "x402-store-check",
+    "base-tx",
+    "bridge-quote",
+    "company-enrich",
+    "crypto-history"
   ],
   "pbb_covered": 185,
   "pbb_missing": 354,
@@ -688,10 +697,6 @@
     "x402-freemium-margin"
   ],
   "dash_pending": [
-    "x402-agent-credential-exposure",
-    "x402-agent-web-bot-auth-cost",
-    "x402-agent-webhosting-cost",
-    "x402-agent-webinar-cost",
     "x402-agent-whiteboard-cost",
     "x402-agent-workspace-cost",
     "x402-buyer-conformance-suite",
@@ -777,5 +782,12 @@
     "nohumans": "BLOCKED: payer 0xF0c7...edbf USDC balance 0.0001 < $0.25 fee; free check PASSED (would_verify=true, no_sample_query warning), listing ready to pay once wallet topped up. Main payTo 0xe30f has 8.05 USDC but no local private key -> top-up is Maryan's one action",
     "signals_x402_endpoint": "NOT BUILT: signals.gitdealflow.com is a 308 redirect to gitdealflow.com (no separate site); prod PB gitdealflow-pb.fly.dev x402-armed per memory but /.well-known/x402 404 on probed paths; needs repo dive into vc-deal-flow-signal branch + '350+ startups / 15 sectors' claims lock check before any build",
     "churnlens_api": "NOT BUILT: static landing only, screening API would be greenfield work"
-  }
+  },
+  "the402_submitted": [
+    "x402-store-check",
+    "base-tx",
+    "bridge-quote",
+    "company-enrich",
+    "crypto-history"
+  ]
 }
