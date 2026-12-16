@@ -1,0 +1,9 @@
+{
+  "expect": {
+    "pass": true,
+    "codes": []
+  },
+  "body": {
+    "xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<InvoicesDoc xmlns=\"http://www.aade.gr/myDATA/invoice/v1.0\" xmlns:icls=\"https://www.aade.gr/myDATA/incomeClassificaton/v1.0\">\n<invoice>\n<issuer><vatNumber>090000045</vatNumber><country>GR</country><branch>0</branch></issuer>\n<counterpart><vatNumber>100000003</vatNumber><country>GR</country><branch>0</branch><address><postalCode>10184</postalCode><city>ATHINA</city></address></counterpart>\n<invoiceHeader><series>A</series><aa>101</aa><issueDate>2026-12-16</issueDate><invoiceType>1.1</invoiceType><currency>EUR</currency></invoiceHeader>\n<paymentMethods><paymentMethodDetails><type>3</type><amount>124.00</amount></paymentMethodDetails></paymentMethods>\n<invoiceDetails><lineNumber>1</lineNumber><netValue>100.00</netValue><vatCategory>1</vatCategory><vatAmount>24.00</vatAmount>\n<incomeClassification><icls:classificationType>E3_561_001</icls:classificationType><icls:classificationCategory>category1_1</icls:classificationCategory><icls:amount>100.00</icls:amount></incomeClassification></invoiceDetails>\n<invoiceSummary><totalNetValue>100.00</totalNetValue><totalVatAmount>24.00</totalVatAmount><totalWithheldAmount>0.00</totalWithheldAmount><totalFeesAmount>0.00</totalFeesAmount><totalStampDutyAmount>0.00</totalStampDutyAmount><totalOtherTaxesAmount>0.00</totalOtherTaxesAmount><totalDeductionsAmount>0.00</totalDeductionsAmount><totalGrossValue>124.00</totalGrossValue>\n<incomeClassification><icls:classificationType>E3_561_001</icls:classificationType><icls:classificationCategory>category1_1</icls:classificationCategory><icls:amount>100.00</icls:amount></incomeClassification></invoiceSummary>\n</invoice>\n</InvoicesDoc>\n"
+  }
+}

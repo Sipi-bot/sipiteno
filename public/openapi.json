@@ -55053,6 +55053,243 @@
           ]
         }
       }
+    },
+    "/api/x402/mydata-precheck": {
+      "post": {
+        "operationId": "api_x402_mydata_precheck",
+        "summary": "Pre-check a Greek myDATA invoice before sending it to AADE",
+        "description": "Pre-check one Greek myDATA invoice before you send it to AADE: XSD v2.0.2 structure (subset), ΑΦΜ check digit, line and summary totals, VAT exemption, and income/expense classification combinations (E3) per invoice type from AADE's v2.0.2 table. Returns pass/fail per rule with field path, allowed values and the AADE doc version. POST JSON invoice or {xml}. Unofficial; nothing sent to AADE. $0.01 USDC on Base.",
+        "tags": [
+          "x402"
+        ],
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "10000",
+              "currency": "usdc",
+              "description": "Pre-check a Greek myDATA invoice before sending it to AADE"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.01"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "invoiceHeader": {
+                    "type": "object",
+                    "description": "myDATA invoiceHeader object (series, aa, issueDate, invoiceType, currency…)"
+                  },
+                  "issuer": {
+                    "type": "object",
+                    "description": "myDATA issuer PartyType (vatNumber, country, branch)"
+                  },
+                  "counterpart": {
+                    "type": "object",
+                    "description": "myDATA counterpart PartyType (optional)"
+                  },
+                  "paymentMethods": {
+                    "type": "object",
+                    "description": "myDATA paymentMethods (optional; not checked in v1)"
+                  },
+                  "invoiceDetails": {
+                    "type": "array",
+                    "description": "array of myDATA invoice lines with income/expensesClassification"
+                  },
+                  "invoiceSummary": {
+                    "type": "object",
+                    "description": "myDATA invoiceSummary totals"
+                  },
+                  "xml": {
+                    "type": "string",
+                    "description": "alternative to the JSON fields: the myDATA <InvoicesDoc> XML (one invoice) as a string, max 100,000 chars"
+                  }
+                }
+              },
+              "example": {
+                "issuer": {
+                  "vatNumber": "090000045",
+                  "country": "GR",
+                  "branch": 0
+                },
+                "counterpart": {
+                  "vatNumber": "100000003",
+                  "country": "GR",
+                  "branch": 0,
+                  "address": {
+                    "postalCode": "10184",
+                    "city": "ATHINA"
+                  }
+                },
+                "invoiceHeader": {
+                  "series": "A",
+                  "aa": "101",
+                  "issueDate": "2026-12-16",
+                  "invoiceType": "1.1",
+                  "currency": "EUR"
+                },
+                "paymentMethods": {
+                  "paymentMethodDetails": [
+                    {
+                      "type": 3,
+                      "amount": 124
+                    }
+                  ]
+                },
+                "invoiceDetails": [
+                  {
+                    "lineNumber": 1,
+                    "netValue": 100,
+                    "vatCategory": 1,
+                    "vatAmount": 24,
+                    "incomeClassification": [
+                      {
+                        "classificationType": "E3_561_001",
+                        "classificationCategory": "category1_1",
+                        "amount": 100
+                      }
+                    ]
+                  }
+                ],
+                "invoiceSummary": {
+                  "totalNetValue": 100,
+                  "totalVatAmount": 24,
+                  "totalWithheldAmount": 0,
+                  "totalFeesAmount": 0,
+                  "totalStampDutyAmount": 0,
+                  "totalOtherTaxesAmount": 0,
+                  "totalDeductionsAmount": 0,
+                  "totalGrossValue": 124,
+                  "incomeClassification": [
+                    {
+                      "classificationType": "E3_561_001",
+                      "classificationCategory": "category1_1",
+                      "amount": 100
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Precheck report (pass, errors[], warnings[], aade_doc_version, disclaimer)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "pass": {
+                      "type": "boolean"
+                    },
+                    "invoice_type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lines": {
+                      "type": "integer"
+                    },
+                    "errors": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "rule": {
+                            "type": "string"
+                          },
+                          "aade_code": {
+                            "type": "integer"
+                          },
+                          "path": {
+                            "type": "string"
+                          },
+                          "got": {},
+                          "allowed": {
+                            "type": "array"
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "source": {
+                            "type": "string"
+                          },
+                          "aade_doc_version": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "warnings": {
+                      "type": "array"
+                    },
+                    "checks": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "aade_doc_version": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "object"
+                    },
+                    "method": {
+                      "type": "string"
+                    },
+                    "input_format": {
+                      "type": "string"
+                    },
+                    "disclaimer": {
+                      "type": "string"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "pass",
+                    "errors",
+                    "warnings",
+                    "aade_doc_version",
+                    "disclaimer"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input; nothing charged"
+          },
+          "402": {
+            "description": "Payment Required"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

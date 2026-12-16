@@ -1,0 +1,71 @@
+{
+  "expect": {
+    "pass": false,
+    "codes": [
+      101
+    ]
+  },
+  "body": {
+    "issuer": {
+      "vatNumber": "090000045",
+      "country": "XX",
+      "branch": 0
+    },
+    "counterpart": {
+      "vatNumber": "100000003",
+      "country": "GR",
+      "branch": "abc",
+      "address": {
+        "postalCode": "10184",
+        "city": "ATHINA"
+      }
+    },
+    "invoiceHeader": {
+      "series": "A",
+      "aa": "101",
+      "invoiceType": "1.99",
+      "currency": "EUR"
+    },
+    "paymentMethods": {
+      "paymentMethodDetails": [
+        {
+          "type": 3,
+          "amount": 124
+        }
+      ]
+    },
+    "invoiceDetails": [
+      {
+        "lineNumber": 1,
+        "netValue": 100,
+        "vatCategory": 1,
+        "vatAmount": 24,
+        "incomeClassification": [
+          {
+            "classificationType": "E3_561_001",
+            "classificationCategory": "category1_1",
+            "amount": 100
+          }
+        ]
+      }
+    ],
+    "invoiceSummary": {
+      "totalNetValue": 100,
+      "totalVatAmount": 24,
+      "totalWithheldAmount": 0,
+      "totalFeesAmount": 0,
+      "totalStampDutyAmount": 0,
+      "totalOtherTaxesAmount": 0,
+      "totalDeductionsAmount": 0,
+      "totalGrossValue": 124,
+      "incomeClassification": [
+        {
+          "classificationType": "E3_561_001",
+          "classificationCategory": "category1_1",
+          "amount": 100
+        }
+      ]
+    }
+  },
+  "note": "missing issueDate, invoiceType not in XSD enum, counterpart.branch not an integer, issuer.country not in XSD CountryType"
+}
