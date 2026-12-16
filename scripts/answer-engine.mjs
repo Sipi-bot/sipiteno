@@ -53,7 +53,7 @@ function extractAnswer(html) {
   let text = unescapeJson(m[1]);
   if (!text || text.length < 40) return null;
   // Prefer first 2 sentences; hard-cap length.
-  const sentences = text.match(/[^.!?]+[.!?]+/g);
+  const sentences = text.match(/\S[\s\S]*?(?:[.!?]+(?=\s|$)|$)/g)?.map((x) => x + ' '); // a sentence ends only at punctuation followed by space/end, so prices like $0.001 stay whole
   if (sentences && sentences.length >= 2) text = (sentences[0] + sentences[1]).trim();
   const words = text.split(/\s+/);
   if (words.length > 55) text = words.slice(0, 55).join(' ').replace(/[,;:]$/, '') + '…';
