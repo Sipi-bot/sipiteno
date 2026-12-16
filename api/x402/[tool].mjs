@@ -568,6 +568,7 @@ import { sandboxFitTool } from "../_lib/x402tools/x402-sandbox-fit.mjs";
 import { imageGenCostTool } from "../_lib/x402tools/x402-image-gen-cost.mjs";
 import { ttsCostTool } from "../_lib/x402tools/x402-tts-cost.mjs";
 import { videoGenCostTool } from "../_lib/x402tools/x402-video-gen-cost.mjs";
+import { lifetimeDealFitTool } from "../_lib/x402tools/x402-lifetime-deal-fit.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -1139,6 +1140,7 @@ export const TOOLS = {
   "x402-image-gen-cost": imageGenCostTool,
   "x402-tts-cost": ttsCostTool,
   "x402-video-gen-cost": videoGenCostTool,
+  "x402-lifetime-deal-fit": lifetimeDealFitTool,
 };
 
 export default async function handler(req, res, deps = {}) {
