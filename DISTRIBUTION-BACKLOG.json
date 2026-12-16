@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep 2026-12-16T05:06:55.471Z :: jaypay queue 0, sent 0, 201 0 | the402 sent 1, 200 0, total submitted 5 | dash sent 1, 201 0, 409 0, queue left 19 | payapi sent 5, 200 0, total tracked 14 | 402index sent 5, ok 5, total 14",
+  "updated": "catalog-sweep 2026-12-16T05:09:16.000Z :: jaypay queue 0, sent 0, 201 0 | the402 sent 1, 200 0, total submitted 5 | dash sent 1, 201 0, 409 0, queue left 19 | payapi sent 5, 200 0, total tracked 16 | 402index sent 5, ok 5, total 19",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -667,7 +667,9 @@
     "x402-store-check already-live",
     "crypto-history already-live",
     "crypto-news already-live",
-    "crypto-price already-live"
+    "crypto-price already-live",
+    "csv-preflight needs-example-query",
+    "defi-yields already-live"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -683,7 +685,12 @@
     "base-tx",
     "bridge-quote",
     "company-enrich",
-    "crypto-history"
+    "crypto-history",
+    "crypto-news",
+    "crypto-price",
+    "csv-preflight",
+    "defi-yields",
+    "domain-trust"
   ],
   "pbb_covered": 185,
   "pbb_missing": 354,

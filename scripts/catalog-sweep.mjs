@@ -134,6 +134,7 @@ const report = { jaypay: [], the402: [], dash: [], payapi: [], idx402: [], note:
     if (out.s === 200) { ok++; bk.payapi_submitted.push(`${slug} submitted`); }
     else if (out.s === 409) { bk.payapi_submitted.push(`${slug} already-live`); }
     else if (out.s === 400) { bk.payapi_submitted.push(`${slug} needs-example-query`); report.payapi.push(`  -> queued for manual sample_input fix`); }
+    else if (out.s === 429) { report.payapi.push("IP rate limit, stopping payapi lane"); break; }
     sent++;
     await new Promise((r2) => setTimeout(r2, 5000));
   }
