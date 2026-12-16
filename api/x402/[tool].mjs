@@ -574,6 +574,8 @@ import { browserAgentCostTool } from "../_lib/x402tools/x402-browser-agent-cost.
 import { ocrCostTool } from "../_lib/x402tools/x402-ocr-cost.mjs";
 import { sslCertCostTool } from "../_lib/x402tools/x402-ssl-cert-cost.mjs";
 import { cohortMrrForecastTool } from "../_lib/x402tools/x402-cohort-mrr-forecast.mjs";
+import { machinePaywallFitTool } from "../_lib/x402tools/x402-machine-paywall-fit.mjs";
+import { agentAutonomyFitTool } from "../_lib/x402tools/x402-agent-autonomy-fit.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -1151,6 +1153,8 @@ export const TOOLS = {
   "x402-ocr-cost": ocrCostTool,
   "x402-ssl-cert-cost": sslCertCostTool,
   "x402-cohort-mrr-forecast": cohortMrrForecastTool,
+  "x402-machine-paywall-fit": machinePaywallFitTool,
+  "x402-agent-autonomy-fit": agentAutonomyFitTool,
 };
 
 export default async function handler(req, res, deps = {}) {

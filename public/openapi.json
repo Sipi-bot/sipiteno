@@ -51337,6 +51337,148 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-autonomy-fit": {
+      "get": {
+        "summary": "Agent Autonomy Fit",
+        "description": "x402-agent-autonomy-fit: how much autonomy should an agent fleet get? The labor cost of human review on the gated share, the error cost of the unreviewed share, and the verdict on the autonomy split, returning raise_autonomy / tuned / lower_autonomy. Params: tasks_month=, autonomy_rate_pct=, review_minutes_per_task=, ops_usd_hour=, auto_error_rate_pct=, error_cost_usd= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "tasks_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tasks your agent fleet runs per month, required",
+            "example": "4000"
+          },
+          {
+            "name": "autonomy_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of tasks agents complete without human review, 0-100, required",
+            "example": "70"
+          },
+          {
+            "name": "review_minutes_per_task",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "human minutes to review one gated task, required",
+            "example": "3"
+          },
+          {
+            "name": "ops_usd_hour",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD hourly cost of the reviewer, required",
+            "example": "30"
+          },
+          {
+            "name": "auto_error_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "error rate on autonomous (unreviewed) tasks, 0-100, required",
+            "example": "2"
+          },
+          {
+            "name": "error_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD total cost of one undetected error reaching a customer, required",
+            "example": "70"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-machine-paywall-fit": {
+      "get": {
+        "summary": "Machine Paywall Fit",
+        "description": "x402-machine-paywall-fit: should a site charge AI agents for access instead of serving them free? The infra cost agents generate today, the revenue a per-request machine paywall would collect, the overhead of running it and a verdict, returning add_paywall / tune_price / keep_free. Params: agent_requests_month=, infra_cost_per_1000_usd=, price_per_1000_usd=, pay_share_pct=, overhead_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "agent_requests_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "AI agent requests your site serves per month, required",
+            "example": "5000000"
+          },
+          {
+            "name": "infra_cost_per_1000_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD infra cost per 1000 requests served, required",
+            "example": "0.01"
+          },
+          {
+            "name": "price_per_1000_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD you would charge agents per 1000 requests, required",
+            "example": "0.05"
+          },
+          {
+            "name": "pay_share_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of agent traffic expected to accept the paid tier, 0-100, required",
+            "example": "40"
+          },
+          {
+            "name": "overhead_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly cost of running the paywall (verification, support, abuse), required",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
