@@ -97,14 +97,14 @@ edit("public/x402-mcp-server.html", (s) => s
 // Definition: paid tools only, including the paid catalog tool GET /api/x402 ($0.005) and Store Check.
 const STALE_COUNTS = [
   ["public/accountant/index.html", /Full catalog \(\d+ tools\)/g, `Full catalog (${N} tools)`],
-  ["public/agent-api-pricing-benchmarks.html", /per-call prices for \d+\+ agent-ready APIs/g, `per-call prices for ${N} agent-ready APIs`],
+  ["public/agent-api-pricing-benchmarks.html", /per-call prices for \d+\+? agent-ready APIs/g, `per-call prices for ${N} agent-ready APIs`],
   ["public/agent-api-pricing-benchmarks.html", /live catalog \(\d+ paid endpoints,/g, `live catalog (${N} paid endpoints,`],
-  ["public/agent-ready-commerce-checklist.html", /Sipiteno runs \d+\+ x402 endpoints/g, `Sipiteno runs ${N} x402 endpoints`],
-  ["public/agent-spend-control.html", /operates \d+\+ paid endpoints/g, `operates ${N} paid endpoints`],
+  ["public/agent-ready-commerce-checklist.html", /Sipiteno runs \d+\+? x402 endpoints/g, `Sipiteno runs ${N} x402 endpoints`],
+  ["public/agent-spend-control.html", /operates \d+\+? paid endpoints/g, `operates ${N} paid endpoints`],
   ["public/agent-tool-reputation.html", /\d+ deterministic tools for agent economies/g, `${N} deterministic tools for agent economies`],
-  ["public/agentic-commerce-cost-guides.html", /full catalog of \d+\+ paid x402 APIs/g, `full catalog of ${N} paid x402 APIs`],
+  ["public/agentic-commerce-cost-guides.html", /full catalog of \d+\+? paid x402 APIs/g, `full catalog of ${N} paid x402 APIs`],
   ["public/agentic-commerce-standards-checker.html", /full x402 catalog \(\d+ tools\)/g, `full x402 catalog (${N} tools)`],
-  ["public/agentic-economy-news-2026-12.html", /browse all \d+\+ paid x402 APIs/g, `browse all ${N} paid x402 APIs`],
+  ["public/agentic-economy-news-2026-12.html", /browse all \d+\+? paid x402 APIs/g, `browse all ${N} paid x402 APIs`],
   ["public/ai-content-cost-checklist.html", /Sipiteno runs \d+ machine-payable APIs/g, `Sipiteno runs ${N} machine-payable APIs`],
   ["public/churn-sanity-api.html", /(\d+ machine-payable APIs on Base)/g, `${N} machine-payable APIs on Base`],
   ["public/intel-feed.html", /runs \d+ live x402 tools/g, `runs ${N} live x402 tools`],
@@ -113,28 +113,28 @@ const STALE_COUNTS = [
   ["public/mpp-api-sellers.html", /\d+ machine-payable tools, dual x402/g, `${N} machine-payable tools, dual x402`],
   ["public/position-sizing-api.html", /sipiteno\.com - \d+ shipped tools/g, `sipiteno.com - ${N} shipped tools`],
   ["public/saas-analogs-for-agents.html", /\d+ deterministic tools for agent economies/g, `${N} deterministic tools for agent economies`],
-  ["public/shopify-agent-readiness.html", /sipiteno\.com - \d+\+ shipped tools/g, `sipiteno.com - ${N} shipped tools`],
+  ["public/shopify-agent-readiness.html", /sipiteno\.com - \d+\+? shipped tools/g, `sipiteno.com - ${N} shipped tools`],
   ["public/state-of-x402-december-2026.html", /a real \d+-tool catalog/g, `a real ${N}-tool catalog`],
   ["public/state-of-x402-december-2026.html", /Sipiteno runs \d+ machine-payable endpoints/g, `Sipiteno runs ${N} machine-payable endpoints`],
   ["public/x402-agent-spending-limits.html", /sipiteno\.com - \d+ shipped tools/g, `sipiteno.com - ${N} shipped tools`],
   ["public/x402-agent-trust-checklist.html", /from \d+ shipped tools/g, `from ${N} shipped tools`],
   ["public/x402-agent-trust-checklist.html", /from \d+ shipped paid tools/g, `from ${N} shipped paid tools`],
   ["public/x402-agent-trust-checklist.html", /sipiteno\.com - \d+ shipped tools/g, `sipiteno.com - ${N} shipped tools`],
-  ["public/x402-agent-trust-checklist.html", /catalog of \d+\+ shipped tools/g, `catalog of ${N} shipped tools`],
+  ["public/x402-agent-trust-checklist.html", /catalog of \d+\+? shipped tools/g, `catalog of ${N} shipped tools`],
   ["public/x402-catalog.html", /discover all \d+ tools programmatically/g, `discover all ${N} tools programmatically`],
   ["public/x402-catalog.html", /"numberOfItems":\d+/g, `"numberOfItems":${N}`],
   ["public/x402-mpp-comparison.html", /x402-catalog">\d+ tools<\/a>/g, `x402-catalog">${N} tools</a>`],
   ["public/x402-organic-bar-explained.html", /x402-tools\/">all \d+ tools/g, `x402-tools/">all ${N} tools`],
   ["public/x402-refund-policy.html", /\d+-tool catalog/g, `${N}-tool catalog`],
-  ["public/x402-security/index.html", /sipiteno\.com, \d+\+ pay-per-call APIs/g, `sipiteno.com, ${N} pay-per-call APIs`],
-  ["public/x402-security/index.html", /catalog distribution \(\d+\+ priced tools/g, `catalog distribution (${N} priced tools`],
-  ["public/x402-security/index.html", /\/x402-tools\/">\d+\+ pay-per-call APIs/g, `/x402-tools/">${N} pay-per-call APIs`],
-  ["public/x402-seller-safe.html", /Sipiteno runs \d+\+ paid x402 endpoints/g, `Sipiteno runs ${N} paid x402 endpoints`],
+  ["public/x402-security/index.html", /sipiteno\.com, \d+\+? pay-per-call APIs/g, `sipiteno.com, ${N} pay-per-call APIs`],
+  ["public/x402-security/index.html", /catalog distribution \(\d+\+? priced tools/g, `catalog distribution (${N} priced tools`],
+  ["public/x402-security/index.html", /\/x402-tools\/">\d+\+? pay-per-call APIs/g, `/x402-tools/">${N} pay-per-call APIs`],
+  ["public/x402-seller-safe.html", /Sipiteno runs \d+\+? paid x402 endpoints/g, `Sipiteno runs ${N} paid x402 endpoints`],
   ["public/x402-seller-trust.html", /Sipiteno runs \d+ paid x402 tools/g, `Sipiteno runs ${N} paid x402 tools`],
-  ["public/x402-tools.html", /catalog of \d+\+ priced tools/g, `catalog of ${N} priced tools`],
-  ["public/x402-tools/x402-price-intel/index.html", /catalog of \d+\+ priced tools/g, `catalog of ${N} priced tools`],
-  ["public/x402-tools/x402-price-benchmark/index.html", /catalog distribution \(\d+\+ shipped tools\)/g, `catalog distribution (${N} shipped tools)`],
-  ["public/x402-where-to-list.html", /Sipiteno runs \d+\+ paid x402 endpoints/g, `Sipiteno runs ${N} paid x402 endpoints`],
+  ["public/x402-tools.html", /catalog of \d+\+? priced tools/g, `catalog of ${N} priced tools`],
+  ["public/x402-tools/x402-price-intel/index.html", /catalog of \d+\+? priced tools/g, `catalog of ${N} priced tools`],
+  ["public/x402-tools/x402-price-benchmark/index.html", /catalog distribution \(\d+\+? shipped tools\)/g, `catalog distribution (${N} shipped tools)`],
+  ["public/x402-where-to-list.html", /Sipiteno runs \d+\+? paid x402 endpoints/g, `Sipiteno runs ${N} paid x402 endpoints`],
   ["public/xrpl-agent-payments.html", /x402-catalog\.html">\d+ tools<\/a>/g, `x402-catalog.html">${N} tools</a>`],
 ];
 for (const [file, re, rep] of STALE_COUNTS) edit(file, (s) => s.replace(re, rep));
@@ -159,14 +159,14 @@ edit("public/x402-tools.html", (s) => {
 
 // QA delta 16 Dec 2026 (P1-3): remaining stale counts, all set to the computed paid count.
 const STALE_COUNTS_2 = [
-  ["public/agent-ready-commerce-checklist.html", /We run \d+\+ paid API endpoints/g, `We run ${N} paid API endpoints`],
-  ["public/shopify-agent-readiness.html", /\d+\+ paid per-call APIs/g, `${N} paid per-call APIs`],
+  ["public/agent-ready-commerce-checklist.html", /We run \d+\+? paid API endpoints/g, `We run ${N} paid API endpoints`],
+  ["public/shopify-agent-readiness.html", /\d+\+? paid per-call APIs/g, `${N} paid per-call APIs`],
   ["public/agent.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
   ["public/ai-plugin.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
   ["public/.well-known/agent-card.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
   ["public/.well-known/ai-plugin.json", /\b\d+ paid API tools/g, `${N} paid API tools`],
-  ["public/openapi.json", /catalog distribution \(\d+\+ shipped tools\)/g, `catalog distribution (${N} shipped tools)`],
-  ["public/openapi.json", /catalog of \d+\+ priced tools/g, `catalog of ${N} priced tools`],
+  ["public/openapi.json", /catalog distribution \(\d+\+? shipped tools\)/g, `catalog distribution (${N} shipped tools)`],
+  ["public/openapi.json", /catalog of \d+\+? priced tools/g, `catalog of ${N} priced tools`],
   ["public/bedrock-agents-x402.html", /Every endpoint on this site answers like that - \d+ of them/g, `Every endpoint on this site answers like that - ${N} of them`],
   ["public/intel-feed.html", /we hold \d+ listings with it/g, `we hold ${N} listings with it`],
   ["public/intel-feed.html", /We closed ours \(\d+\/\d+ in one morning\)/g, `We closed ours (${N}/${N} in one morning)`],
@@ -186,9 +186,19 @@ for (const file of ["llms-full.txt", "public/llms-full.txt"]) {
 // QA delta 16 Dec 2026: stale counts inside tool descriptions copied into the well-known files.
 for (const file of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
   edit(file, (s) => s
-    .replace(/catalog distribution \(\d+\+ shipped tools\)/g, `catalog distribution (${N} shipped tools)`)
-    .replace(/catalog of \d+\+ priced tools/g, `catalog of ${N} priced tools`));
+    .replace(/catalog distribution \(\d+\+? shipped tools\)/g, `catalog distribution (${N} shipped tools)`)
+    .replace(/catalog of \d+\+? priced tools/g, `catalog of ${N} priced tools`));
 }
+
+// Combined SEO + myDATA build (SWE, 16 Dec 2026): counts that the lists above missed, set to the computed count.
+const STALE_COUNTS_3 = [
+  ["public/connect.html", /the \d+ Sipiteno tools appear/g, `the ${N} Sipiteno tools appear`],
+  ["public/accept-ai-payments.html", /every one of its \d+ tools/g, `every one of its ${N} tools`],
+  ["public/accept-ai-payments.html", /\d+ live paid tools/g, `${N} live paid tools`],
+  ["public/what-is-x402.html", /\d+ paid tools, each with a free preview/g, `${N} paid tools, each with a free preview`],
+  ["public/x402-catalog.html", /og:description" content="\d+ x402 tools/g, `og:description" content="${N} x402 tools`],
+];
+for (const [file, re, rep] of STALE_COUNTS_3) edit(file, (s) => s.replace(re, rep));
 
 console.log(`apply-seo-static: count ${N}, range ${RANGE}`);
 for (const l of log) console.log("  " + l);

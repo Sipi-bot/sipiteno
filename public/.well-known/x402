@@ -11139,7 +11139,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-price-benchmark",
-      "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (601 shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
+      "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (602 shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
       "methods": [
         "GET"
       ],
@@ -12891,7 +12891,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-price-intel",
-      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 601 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 602 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
       "methods": [
         "GET"
       ],
@@ -13304,6 +13304,34 @@
           "scheme": "exact",
           "network": "eip155:8453",
           "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/mydata-precheck",
+      "description": "Pre-check one Greek myDATA invoice before you send it to AADE: XSD v2.0.2 structure (subset), ΑΦΜ check digit, line and summary totals, VAT exemption, and income/expense classification combinations (E3) per invoice type from AADE's v2.0.2 table. Returns pass/fail per rule with field path, allowed values and the AADE doc version. POST JSON invoice or {xml}. Unofficial; nothing sent to AADE. $0.01 USDC on Base. Params: invoiceHeader=, issuer=, counterpart=, paymentMethods=, invoiceDetails=, invoiceSummary=, xml=. Free preview at /api/x402/mydata-precheck-preview.",
+      "methods": [
+        "POST"
+      ],
+      "category": "Invoice",
+      "path": "/api/x402/mydata-precheck",
+      "method": "POST",
+      "priceUsdc": 0.01,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -22281,7 +22309,7 @@
     {
       "id": "sipiteno.x402-price-intel",
       "name": "x402-price-intel",
-      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 601 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 602 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
       "endpoint": "https://sipiteno.com/api/x402/x402-price-intel",
       "method": "GET",
       "price_atomic": 2000,
@@ -25014,6 +25042,26 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/x402-seller-traction-benchmark-preview"
+    },
+    {
+      "id": "sipiteno.mydata-precheck",
+      "name": "mydata-precheck",
+      "description": "Pre-check one Greek myDATA invoice before you send it to AADE: XSD v2.0.2 structure (subset), ΑΦΜ check digit, line and summary totals, VAT exemption, and income/expense classification combinations (E3) per invoice type from AADE's v2.0.2 table. Returns pass/fail per rule with field path, allowed va",
+      "endpoint": "https://sipiteno.com/api/x402/mydata-precheck",
+      "method": "POST",
+      "price_atomic": 10000,
+      "price_usdc": "0.01",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "Invoice",
+      "tags": [
+        "x402",
+        "base",
+        "usdc"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/mydata-precheck-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
