@@ -1705,6 +1705,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-liability-fit</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-llm-spend-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1730,6 +1736,18 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-market-share</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-marketplace-fit</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-model-router-fit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -2143,6 +2161,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-browser-fleet-hosting-fit</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-build-minute-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -2438,6 +2462,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-csv2json</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-data-licensing-fit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -3001,6 +3031,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-guided-onboarding-fit</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-handoff-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -3404,6 +3440,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-nato-alphabet</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-net-terms-vs-instant-fit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -4339,6 +4381,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-tool-paywall-fit</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-tool-registry-audit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -4614,6 +4662,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://sipiteno.com/x402-tools/x402-browser-fleet-hosting-fit</loc></url>
-  <url><loc>https://sipiteno.com/x402-tools/x402-tool-paywall-fit</loc></url>
 </urlset>
