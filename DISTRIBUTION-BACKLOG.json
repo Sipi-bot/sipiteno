@@ -1,5 +1,5 @@
 {
-  "updated": "18 Dec 2026 05:30 EET: NEW TOOL x402-startup-signal-lookup ($0.005) LIVE on sipiteno.com - GitHub engineering signals for 921 tracked orgs across 20 sectors (vc-deal-flow-signal dataset, snapshot 2026-11-23). Preview 200, paid 402 v2, jaypay #2410 approved. Sweep covers remaining catalogs.",
+  "updated": "catalog-sweep 2026-12-16T05:18:07.473Z :: jaypay queue 0, sent 0, 201 0 | the402 sent 1, 200 0, total submitted 5 | dash sent 1, 201 0, 409 0, queue left 19 | payapi sent 0, 200 0, total tracked 16 | 402index sent 5, ok 5, total 24",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -691,7 +691,12 @@
     "crypto-price",
     "csv-preflight",
     "defi-yields",
-    "domain-trust"
+    "domain-trust",
+    "email-check",
+    "email-send",
+    "ens-lookup",
+    "erc20-allowance",
+    "funding-rates"
   ],
   "pbb_covered": 185,
   "pbb_missing": 354,
