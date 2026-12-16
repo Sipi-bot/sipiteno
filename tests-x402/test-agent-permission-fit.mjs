@@ -1,0 +1,31 @@
+// tests-x402/test-agent-permission-fit.mjs
+import { agentPermissionFitTool } from "../api/_lib/x402tools/x402-agent-permission-fit.mjs";
+const t = agentPermissionFitTool;
+let pass = 0, fail = 0;
+const ok = (n, c) => { if (c) pass++; else { fail++; console.log("FAIL:", n); } };
+ok("slug", t.slug === "x402-agent-permission-fit");
+ok("priceAtomic", t.priceAtomic === 2000);
+ok("desc", t.description.length <= 500 && t.description.endsWith("Deterministic math, no account, $0.002 on Base."));
+ok("example covers required", t.required.every((k) => t.exampleQuery[k] !== undefined));
+ok("validate ok", t.validate(t.exampleQuery).ok === true);
+const res = t.run(t.validate(t.exampleQuery).value);
+ok("over scoped 72", res.over_scoped_keys_year === 72);
+ok("breaches 1.44", res.expected_breaches_year === 1.44);
+ok("risk 3000", res.breach_risk_month_usd === 3000);
+ok("labor 266.67", res.scoping_labor_month_usd === 266.67);
+ok("scope_down", res.verdict === "scope_down");
+ok("keep_scopes", t.run({ integrations_month: 20, provision_minutes_per_key: 20, ops_usd_hour: 40, over_scope_pct: 1, breach_cost_usd: 25000, leak_rate_pct: 2 }).verdict === "keep_scopes");
+ok("balanced", t.run({ integrations_month: 20, provision_minutes_per_key: 20, ops_usd_hour: 40, over_scope_pct: 5, breach_cost_usd: 25000, leak_rate_pct: 2 }).verdict === "balanced");
+// boundary risk just under 2x: labor 1500 (minutes 112.5), risk 3000 -> 3000 > 3000 false -> balanced
+ok("boundary risk exactly 2x labor is balanced", t.run({ integrations_month: 20, provision_minutes_per_key: 112.5, ops_usd_hour: 40, over_scope_pct: 30, breach_cost_usd: 25000, leak_rate_pct: 2 }).verdict === "balanced");
+ok("boundary risk just over: labor 299.9 -> use minutes 22.49: 20*22.49/60*40 = 299.866->round 299.87; 3000 > 599.74 -> scope_down", t.run({ integrations_month: 20, provision_minutes_per_key: 22.49, ops_usd_hour: 40, over_scope_pct: 30, breach_cost_usd: 25000, leak_rate_pct: 2 }).verdict === "scope_down");
+ok("boundary labor exactly 2x risk: labor 6000 vs risk 3000 -> not strict > -> balanced (minutes 450: 20*450/60*40=6000)", t.run({ integrations_month: 20, provision_minutes_per_key: 450, ops_usd_hour: 40, over_scope_pct: 30, breach_cost_usd: 25000, leak_rate_pct: 2 }).verdict === "balanced");
+ok("boundary labor just over: minutes 451 -> 20*451/60*40=6001.33 -> 6001.33 > 6000 -> keep_scopes", t.run({ integrations_month: 20, provision_minutes_per_key: 451, ops_usd_hour: 40, over_scope_pct: 30, breach_cost_usd: 25000, leak_rate_pct: 2 }).verdict === "keep_scopes");
+ok("zero volume balanced", t.run({ integrations_month: 0, provision_minutes_per_key: 0, ops_usd_hour: 0, over_scope_pct: 0, breach_cost_usd: 0, leak_rate_pct: 0 }).verdict === "balanced");
+ok("bad leak 101 rejected", t.validate({ integrations_month: 1, provision_minutes_per_key: 1, ops_usd_hour: 1, over_scope_pct: 1, breach_cost_usd: 1, leak_rate_pct: 101 }).ok === false);
+ok("fractional integrations rejected", t.validate({ integrations_month: 1.5, provision_minutes_per_key: 1, ops_usd_hour: 1, over_scope_pct: 1, breach_cost_usd: 1, leak_rate_pct: 1 }).ok === false);
+ok("run throws", (() => { try { t.run({}); return false; } catch { return true; } })());
+ok("no NaN", !JSON.stringify(res).includes("NaN"));
+ok("example matches", JSON.stringify(t.outputExample) === JSON.stringify(res));
+console.log(`PASS: ${pass} FAIL: ${fail}`);
+if (fail > 0) process.exit(1);

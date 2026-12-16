@@ -13085,6 +13085,30 @@
         "GET"
       ],
       "category": "agentic-commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-permission-fit",
+      "description": "x402-agent-permission-fit: how narrow should agent API keys be? The labor cost of scoping keys properly versus the expected breach loss from over-scoped keys, and a verdict, returning scope_down / balanced / keep_scopes. Params: integrations_month=, provision_minutes_per_key=, ops_usd_hour=, over_scope_pct=, breach_cost_usd=, leak_rate_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "security"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-orchestration-cost",
+      "description": "x402-agent-orchestration-cost: is a multi-agent pipeline worth its handoff overhead? The single-agent baseline, the pipeline cost with handoff token overhead and a verdict, returning collapse_pipeline / trim_handoffs / keep_pipeline. Params: tasks_month=, single_usd_per_task=, pipeline_agents=, handoff_overhead_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-spend-cap-fit",
+      "description": "x402-agent-spend-cap-fit: is the per-agent spend cap set right? The cost of tasks the cap blocks (requeues, human touch) versus the runaway spend it prevents, and a verdict, returning cap_too_tight / well_set / cap_too_loose. Params: tasks_month=, spend_per_task_usd=, cap_block_rate_pct=, retry_cost_usd_per_block=, runaway_rate_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agentic-commerce"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

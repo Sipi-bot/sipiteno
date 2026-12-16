@@ -51479,6 +51479,204 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-orchestration-cost": {
+      "get": {
+        "summary": "Agent Orchestration Cost",
+        "description": "x402-agent-orchestration-cost: is a multi-agent pipeline worth its handoff overhead? The single-agent baseline, the pipeline cost with handoff token overhead and a verdict, returning collapse_pipeline / trim_handoffs / keep_pipeline. Params: tasks_month=, single_usd_per_task=, pipeline_agents=, handoff_overhead_pct= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "tasks_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tasks your agent pipeline runs per month, required",
+            "example": "1000"
+          },
+          {
+            "name": "single_usd_per_task",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD cost of one capable agent completing a task alone, required",
+            "example": "0.50"
+          },
+          {
+            "name": "pipeline_agents",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "number of agents in the multi-agent pipeline, integer >= 1, required",
+            "example": "4"
+          },
+          {
+            "name": "handoff_overhead_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "extra cost per handoff from context re-reads, 0-100, required",
+            "example": "15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-permission-fit": {
+      "get": {
+        "summary": "Agent Permission Fit",
+        "description": "x402-agent-permission-fit: how narrow should agent API keys be? The labor cost of scoping keys properly versus the expected breach loss from over-scoped keys, and a verdict, returning scope_down / balanced / keep_scopes. Params: integrations_month=, provision_minutes_per_key=, ops_usd_hour=, over_scope_pct=, breach_cost_usd=, leak_rate_pct= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "integrations_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "new API keys or integrations you provision for agents per month, required",
+            "example": "20"
+          },
+          {
+            "name": "provision_minutes_per_key",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "extra minutes to provision one key with narrow scopes, required",
+            "example": "20"
+          },
+          {
+            "name": "ops_usd_hour",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD hourly cost of the person provisioning keys, required",
+            "example": "40"
+          },
+          {
+            "name": "over_scope_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of agent keys broader than they need to be, 0-100, required",
+            "example": "30"
+          },
+          {
+            "name": "breach_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD total cost of one leaked-key incident (response, refunds, trust), required",
+            "example": "25000"
+          },
+          {
+            "name": "leak_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "chance a key leaks or is abused per year, 0-100, required",
+            "example": "2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-agent-spend-cap-fit": {
+      "get": {
+        "summary": "Agent Spend Cap Fit",
+        "description": "x402-agent-spend-cap-fit: is the per-agent spend cap set right? The cost of tasks the cap blocks (requeues, human touch) versus the runaway spend it prevents, and a verdict, returning cap_too_tight / well_set / cap_too_loose. Params: tasks_month=, spend_per_task_usd=, cap_block_rate_pct=, retry_cost_usd_per_block=, runaway_rate_pct= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "tasks_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "tasks your capped agents attempt per month, required",
+            "example": "10000"
+          },
+          {
+            "name": "spend_per_task_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD an agent spends per task on paid APIs, required",
+            "example": "0.05"
+          },
+          {
+            "name": "cap_block_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of tasks blocked by the current spend cap, 0-100, required",
+            "example": "3"
+          },
+          {
+            "name": "retry_cost_usd_per_block",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD cost to handle one blocked task (requeue, human touch), required",
+            "example": "2"
+          },
+          {
+            "name": "runaway_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "chance per month an agent would overspend without a cap, 0-100, required",
+            "example": "5"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
