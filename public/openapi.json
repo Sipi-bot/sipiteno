@@ -1514,34 +1514,6 @@
           "429": {
             "description": "Preview rate limit"
           }
-        },
-        "x-payment-info": {
-          "offers": [
-            {
-              "intent": "charge",
-              "method": "x402",
-              "amount": "2000",
-              "currency": "usdc",
-              "description": "Free preview of Source Search (never settles)"
-            }
-          ],
-          "price": {
-            "mode": "fixed",
-            "currency": "USD",
-            "amount": "0.002"
-          },
-          "protocols": [
-            {
-              "x402": {}
-            },
-            {
-              "mpp": {
-                "method": "x402",
-                "intent": "charge",
-                "currency": "USDC"
-              }
-            }
-          ]
         }
       }
     },
@@ -49269,6 +49241,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Figma Seat Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49345,6 +49345,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Search API Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49431,6 +49459,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Image CDN Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49507,6 +49563,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Realtime Connections Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49613,6 +49697,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Headless CMS Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49639,6 +49751,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "3000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Payee Binding Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49665,6 +49805,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "3000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Lifecycle Audit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49691,6 +49859,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno lnbtc Readiness"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49737,6 +49933,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "3000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Splits Validator"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49783,6 +50007,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Chain Price Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49819,6 +50071,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "1000",
+              "currency": "usdc",
+              "description": "Sipiteno PII Redact"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.001"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49845,6 +50125,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "3000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Readiness Audit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49881,6 +50189,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "3000",
+              "currency": "usdc",
+              "description": "Sipiteno Payer Quality Audit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49907,6 +50243,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Foundation Readiness"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49933,6 +50297,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "3000",
+              "currency": "usdc",
+              "description": "Sipiteno Monetization Gateway Readiness"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.003"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49959,6 +50351,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno MCP Listing Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -49995,6 +50415,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Price Intel"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50021,6 +50469,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno SLA Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50047,6 +50523,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Test-Buy Readiness"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50073,6 +50577,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Quote Stability Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50119,6 +50651,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Overcharge Guard"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50165,6 +50725,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "5000",
+              "currency": "usdc",
+              "description": "Sipiteno Buyer Conformance Suite"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50221,6 +50809,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Organic Bar Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50297,6 +50913,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Organic Progress Tracker"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50353,6 +50997,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Promoted Placement Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50399,6 +51071,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Retention Bar Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50465,6 +51165,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Credential Exposure"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50499,6 +51227,34 @@
           "402": {
             "description": "payment required"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "5000",
+              "currency": "usdc",
+              "description": "Sipiteno Startup Signal Lookup"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50595,6 +51351,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "5000",
+              "currency": "usdc",
+              "description": "Sipiteno Churn Sanity Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50681,6 +51465,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Sandbox Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50757,6 +51569,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Image Gen Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50823,6 +51663,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno TTS Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50889,6 +51757,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Video Gen Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -50965,6 +51861,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Lifetime Deal Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51031,6 +51955,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Bank Link Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51107,6 +52059,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Browser Agent Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51183,6 +52163,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno OCR Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51259,6 +52267,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno SSL Cert Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51335,6 +52371,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Cohort MRR Forecast"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51411,6 +52475,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Autonomy Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51477,6 +52569,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Machine Paywall Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51533,6 +52653,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Orchestration Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51609,6 +52757,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Permission Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51675,6 +52851,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Spend Cap Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51751,6 +52955,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Token Vault Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51817,6 +53049,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Audit Trail Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51873,6 +53133,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Instant Settlement Value"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -51939,6 +53227,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Browser Fleet Hosting Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -52005,6 +53321,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Tool Paywall Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -52071,6 +53415,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Model Router Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -52127,6 +53499,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Data Licensing Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -52193,6 +53593,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Liability Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     },
@@ -52249,6 +53677,34 @@
           "402": {
             "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Marketplace Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     }

@@ -60,7 +60,7 @@ export const agentAuditTrailFitTool = {
   params: {
     payments_month: { description: "agent payments you process per month, required" },
     dispute_rate_pct: { description: "percent of payments that end in a dispute or refund fight, 0-100, required" },
-    avg_dispute_cost_usd: { type: "number", description: "USD average value of one dispute or refund fight, required" },
+    avg_dispute_cost_usd: { description: "USD average value of one dispute or refund fight, required" },
     win_rate_uplift_pct: { description: "extra disputes won with a signed trail versus without, 0-100, required" },
     storage_cost_usd_month: { description: "USD monthly cost of storing signed trails, required" },
   },
