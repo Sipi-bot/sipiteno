@@ -572,6 +572,7 @@ import { lifetimeDealFitTool } from "../_lib/x402tools/x402-lifetime-deal-fit.mj
 import { bankLinkCostTool } from "../_lib/x402tools/x402-bank-link-cost.mjs";
 import { browserAgentCostTool } from "../_lib/x402tools/x402-browser-agent-cost.mjs";
 import { ocrCostTool } from "../_lib/x402tools/x402-ocr-cost.mjs";
+import { sslCertCostTool } from "../_lib/x402tools/x402-ssl-cert-cost.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -1147,6 +1148,7 @@ export const TOOLS = {
   "x402-bank-link-cost": bankLinkCostTool,
   "x402-browser-agent-cost": browserAgentCostTool,
   "x402-ocr-cost": ocrCostTool,
+  "x402-ssl-cert-cost": sslCertCostTool,
 };
 
 export default async function handler(req, res, deps = {}) {
