@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep 2026-12-16T05:57:26.494Z :: jaypay queue 1, sent 1, 201 1 | the402 sent 1, 200 0, total submitted 5 | dash sent 6, 201 5, 409 0, queue left 14 | payapi sent 0, 200 0, total tracked 16 | 402index sent 5, ok 5, total 29",
+  "updated": "catalog-sweep 2026-12-16T08:01:41.120Z :: jaypay queue 0, sent 0, 201 0 | the402 sent 1, 200 0, total submitted 9 | dash sent 1, 201 0, 409 0, queue left 15 | payapi sent 5, 200 0, total tracked 21 | 402index sent 5, ok 4, total 33",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run",
   "dash_total": 305,
   "dash_covered": 69,
@@ -635,7 +635,33 @@
     "x402-xrpl-micropay-fit",
     "x402-xrpl-rail-choice",
     "x402-xrpl-trustline-cost",
-    "x402-churn-sanity-check"
+    "x402-churn-sanity-check",
+    "x402-sandbox-fit",
+    "x402-image-gen-cost",
+    "x402-tts-cost",
+    "x402-video-gen-cost",
+    "x402-lifetime-deal-fit",
+    "x402-bank-link-cost",
+    "x402-browser-agent-cost",
+    "x402-ocr-cost",
+    "x402-ssl-cert-cost",
+    "x402-cohort-mrr-forecast",
+    "x402-machine-paywall-fit",
+    "x402-agent-autonomy-fit",
+    "x402-agent-permission-fit",
+    "x402-agent-orchestration-cost",
+    "x402-agent-spend-cap-fit",
+    "x402-agent-token-vault-fit",
+    "x402-instant-settlement-value",
+    "x402-agent-audit-trail-fit",
+    "x402-browser-fleet-hosting-fit",
+    "x402-tool-paywall-fit",
+    "x402-agent-model-router-fit",
+    "x402-data-licensing-fit",
+    "x402-agent-liability-fit",
+    "x402-agent-marketplace-fit",
+    "x402-net-terms-vs-instant-fit",
+    "x402-guided-onboarding-fit"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -671,7 +697,12 @@
     "crypto-news already-live",
     "crypto-price already-live",
     "csv-preflight needs-example-query",
-    "defi-yields already-live"
+    "defi-yields already-live",
+    "domain-trust already-live",
+    "email-check already-live",
+    "email-send needs-example-query",
+    "ens-lookup already-live",
+    "erc20-allowance already-live"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -702,7 +733,11 @@
     "gas-cost-estimate",
     "gas-fees",
     "grants-search",
-    "iban-check"
+    "iban-check",
+    "injection-screen",
+    "list402",
+    "package-guard",
+    "page-read"
   ],
   "pbb_covered": 185,
   "pbb_missing": 354,
@@ -729,7 +764,26 @@
     "x402-retention-bar-check",
     "x402-sla-check",
     "x402-store-check",
-    "x402-test-buy-readiness"
+    "x402-test-buy-readiness",
+    "x402-lifetime-deal-fit",
+    "x402-ocr-cost",
+    "x402-cohort-mrr-forecast",
+    "x402-machine-paywall-fit",
+    "x402-agent-autonomy-fit",
+    "x402-agent-permission-fit",
+    "x402-agent-orchestration-cost",
+    "x402-agent-spend-cap-fit",
+    "x402-agent-token-vault-fit",
+    "x402-instant-settlement-value",
+    "x402-agent-audit-trail-fit",
+    "x402-browser-fleet-hosting-fit",
+    "x402-tool-paywall-fit",
+    "x402-agent-model-router-fit",
+    "x402-data-licensing-fit",
+    "x402-agent-liability-fit",
+    "x402-agent-marketplace-fit",
+    "x402-net-terms-vs-instant-fit",
+    "x402-guided-onboarding-fit"
   ],
   "dash_registered": [
     "x402-keyless-roi",
@@ -765,7 +819,7 @@
   },
   "agentic_first_audit": {
     "date": "18 Dec 2026 07:05 EET",
-    "trigger": "Maryan: переробити всі MVP agentic-first з оплатами від агентів",
+    "trigger": "Maryan: \u043f\u0435\u0440\u0435\u0440\u043e\u0431\u0438\u0442\u0438 \u0432\u0441\u0456 MVP agentic-first \u0437 \u043e\u043f\u043b\u0430\u0442\u0430\u043c\u0438 \u0432\u0456\u0434 \u0430\u0433\u0435\u043d\u0442\u0456\u0432",
     "already_agentic": {
       "sipiteno.com": "616 x402 tools + hub + guides (flagship)",
       "sanctionsai.dev": "x402 v2 LIVE: /x402/sanctions $0.05 USDC Base, 402 flow verified - needs catalog listings (NEXT ACTION)",
@@ -802,6 +856,19 @@
     "base-tx",
     "bridge-quote",
     "company-enrich",
-    "crypto-history"
+    "crypto-history",
+    "x402-sandbox-fit",
+    "x402-image-gen-cost",
+    "x402-tts-cost",
+    "x402-video-gen-cost",
+    "x402-bank-link-cost",
+    "x402-ocr-cost",
+    "x402-ssl-cert-cost",
+    "x402-cohort-mrr-forecast",
+    "x402-machine-paywall-fit",
+    "x402-browser-fleet-hosting-fit",
+    "x402-agent-liability-fit",
+    "x402-net-terms-vs-instant-fit",
+    "x402-guided-onboarding-fit"
   ]
 }
