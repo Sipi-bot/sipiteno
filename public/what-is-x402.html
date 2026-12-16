@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is x402? The HTTP payment protocol AI agents use (plain-English guide)</title>
+<meta name="description" content="x402 is an open payment standard built on the HTTP 402 status code: an AI agent requests an API, gets a signed price challenge, settles it in USDC on Base, and receives the answer in the same flow. Plain-English guide with examples, free-preview pattern, and how sellers adopt it.">
+<meta name="keywords" content="what is x402, x402 protocol, HTTP 402 payments, AI agent payments, machine payable API, USDC on Base, agentic commerce">
+<link rel="canonical" href="https://sipiteno.com/what-is-x402">
+<meta property="og:title" content="What is x402? The payment protocol AI agents actually use">
+<meta property="og:description" content="One 402 response, one USDC settlement on Base, one answer. The plain-English guide to x402 for buyers and sellers.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/what-is-x402">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+pre{background:#0f172a;color:#e2e8f0;padding:.9rem 1rem;border-radius:.5rem;overflow:auto;font-size:.9rem}
+code{background:var(--card);border:1px solid var(--line);border-radius:.3rem;padding:.1rem .35rem;font-size:.9em}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+.cta{background:#0f172a;color:#e2e8f0;border-radius:.6rem;padding:1.3rem 1.4rem;margin:1.6rem 0}
+.cta a{color:#7dd3fc}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"What is x402? The HTTP payment protocol AI agents use","description":"Plain-English guide to x402: how the HTTP 402 status code became a machine payment standard on USDC and Base, and how sellers adopt it.","author":{"@type":"Organization","name":"Sipiteno","url":"https://sipiteno.com"},"datePublished":"2026-12-16"}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does x402 stand for?","acceptedAnswer":{"@type":"Answer","text":"It reuses the HTTP 402 Payment Required status code. The API answers a request with a 402 response that carries a signed payment challenge; the client settles it and repeats the request with payment proof to get the answer."}},{"@type":"Question","name":"Which token and chain does x402 use?","acceptedAnswer":{"@type":"Answer","text":"USDC on Base is the default rail. A facilitator service verifies and settles the payment on-chain, so the client never needs to manage gas or accounts itself."}},{"@type":"Question","name":"Do I need an API key for x402?","acceptedAnswer":{"@type":"Answer","text":"No. The wallet payment replaces the account. A buyer never signs up; a seller never issues keys. Each priced request carries its own payment proof."}},{"@type":"Question","name":"How does an AI agent pay with x402?","acceptedAnswer":{"@type":"Answer","text":"The agent reads the 402 challenge, checks the price against its budget, signs a USDC transfer on Base, and retries the request with the payment header. The whole loop happens without a human."}}]}
+</script>
+</head>
+<body>
+<main>
+<h1>What is x402?</h1>
+<p class="lead">x402 is an open payment standard for machine-to-machine commerce. It turns the long-unused <strong>HTTP 402 "Payment Required"</strong> status code into a working settlement rail: an AI agent calls an API, the API answers with a 402 and a signed price challenge, the agent pays in USDC on Base, and the same request completes with the answer. No accounts, no API keys, no subscriptions - the payment itself is the login.</p>
+
+<h2>The flow in four lines</h2>
+<pre>GET /api/price-of-eth
+HTTP/1.1 402 Payment Required
+  x402 challenge: pay 0.003 USDC to 0x... (facilitator: verify.x402.org)
+agent signs USDC transfer on Base, retries with payment header
+HTTP/1.1 200 OK  {"price": "3,412.55"}</pre>
+
+<h2>Why it matters for AI agents</h2>
+<p>Agents cannot fill in signup forms or accept card terms of service. They can hold a wallet. x402 matches the shape of agent behaviour: stateless per-call payments, prices measured in fractions of a cent, and a machine-readable description of what each endpoint costs. An agent reads the cost before it spends, budgets per task, and stops when the budget is empty. There is no idle billing - a subscription charges a sleeping agent; per-call does not.</p>
+
+<h2>The pieces a seller runs</h2>
+<table>
+<tr><th>Piece</th><th>What it does</th></tr>
+<tr><td>Priced endpoints</td><td>Return a 402 challenge for paid calls, 200 for free previews</td></tr>
+<tr><td>Discovery manifest</td><td><code>/.well-known/x402</code> - a JSON file listing every priced resource, its price and pay-to address</td></tr>
+<tr><td>Facilitator</td><td>Third-party service that verifies the buyer's payment on-chain so neither side needs to run infrastructure</td></tr>
+<tr><td>Machine-readable docs</td><td>OpenAPI, <code>llms.txt</code>, MCP listing - so agents and assistants can read what you sell</td></tr>
+</table>
+
+<h2>The free-preview pattern</h2>
+<div class="card">The strongest x402 listings pair every paid endpoint with a free preview - the same answer over sample data or a trimmed result. Buyers verify quality before spending, and agents compare listings honestly. Sipiteno runs this pattern across its whole catalog: <a href="https://sipiteno.com/x402-tools">601 paid tools, each with a free preview</a>.</div>
+
+<h2>What exists around the standard</h2>
+<p>x402 is not alone: it sits next to the official MCP registry for tool discovery, agent catalogs that index manifests, and seller-safety checkers that grade listings before an agent spends. A buyer's typical question - <em>"can I trust this seller before my agent pays?"</em> - is answered by checks like <a href="https://sipiteno.com/x402-seller-safe">seller safety grades</a> and <a href="https://sipiteno.com/x402-security">security preflights</a>.</p>
+
+<div class="cta"><strong>Selling your own API to agents?</strong> The free <a href="https://kit.sipi.bot">x402 Listing Kit</a> walks you through manifest, payment and conformance checks across 16 catalog channels. Or see how one catalog looks in practice: <a href="https://sipiteno.com/x402-catalog">the Sipiteno x402 catalog</a>.</div>
+
+<footer>Sipiteno Ltd - paid x402 API tools for AI agents on Base. Questions: sales@sipiteno.com</footer>
+</main>
+</body>
+</html>

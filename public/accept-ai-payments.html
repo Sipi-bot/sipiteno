@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to accept payments from AI agents in your API (x402, step by step)</title>
+<meta name="description" content="Make your API machine-payable in an afternoon: add a 402 challenge to priced endpoints, publish a discovery manifest, plug in a facilitator for USDC on Base, and list in agent catalogs. Step-by-step guide with the exact checks agents run before they pay you.">
+<meta name="keywords" content="how to accept AI payments, machine payable API, x402 seller guide, monetize API for agents, USDC per call, API without API keys">
+<link rel="canonical" href="https://sipiteno.com/accept-ai-payments">
+<meta property="og:title" content="How to accept payments from AI agents in your API">
+<meta property="og:description" content="The step-by-step: 402 challenge, discovery manifest, facilitator, free previews, catalog listings. The exact conformance checks agents run before paying.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/accept-ai-payments">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+pre{background:#0f172a;color:#e2e8f0;padding:.9rem 1rem;border-radius:.5rem;overflow:auto;font-size:.9rem}
+code{background:var(--card);border:1px solid var(--line);border-radius:.3rem;padding:.1rem .35rem;font-size:.9em}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+.cta{background:#0f172a;color:#e2e8f0;border-radius:.6rem;padding:1.3rem 1.4rem;margin:1.6rem 0}
+.cta a{color:#7dd3fc}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HowTo","name":"Accept payments from AI agents in your API with x402","description":"Make an API machine-payable: 402 challenges, discovery manifest, facilitator settlement, free previews, and catalog listings.","totalTime":"PT4H","step":[{"@type":"HowToStep","name":"Pick a per-call price band","text":"Price each endpoint between $0.002 and $0.01 - small enough for an agent budget, large enough to cover your costs."},{"@type":"HowToStep","name":"Add a 402 challenge","text":"Return HTTP 402 with a signed challenge (amount, pay-to address, facilitator URL) on priced calls; keep free previews on 200."},{"@type":"HowToStep","name":"Plug in a facilitator","text":"Use a facilitator to verify the buyer's USDC payment on Base - you never handle gas or wallet infrastructure."},{"@type":"HowToStep","name":"Publish your discovery manifest","text":"Serve /.well-known/x402 listing every priced resource, price and pay-to address; add OpenAPI and llms.txt."},{"@type":"HowToStep","name":"List in agent catalogs","text":"Register in the official MCP registry, x402 bazaars and indexers so agents can discover you."},{"@type":"HowToStep","name":"Run the seller conformance checks","text":"Verify manifest reachability, 402 correctness, delivery proof and free previews before announcing - agents grade you on these."}]}
+</script>
+</head>
+<body>
+<main>
+<h1>How to accept payments from AI agents in your API</h1>
+<p class="lead">The buyer for your API increasingly has no browser, no email and no card - it is an agent with a wallet. With the x402 protocol your endpoints become machine-payable in an afternoon: the agent requests, your API answers with a 402 price challenge, the agent settles in USDC on Base, and the request completes. Here is the full path, including the checks buyers run before they pay you.</p>
+
+<h2>Step 1: price per call, in the agent budget band</h2>
+<p>Agents budget per task, not per month. Endpoints priced between <code>$0.002</code> and <code>$0.01</code> sit comfortably inside an agent's spend decision; anything above and the agent needs a human. Price the cheap lookups low and the heavy work (screens, reports) a few cents up.</p>
+
+<h2>Step 2: answer paid calls with a 402 challenge</h2>
+<pre>GET /api/sanctions-screen?name=acme
+HTTP/1.1 402 Payment Required
+{"accepts":[{"amount":"0.003","asset":"eip155:8453/erc20:USDC",
+ "payTo":"0xYourAddress","facilitator":"https://verify.x402.org"}]}</pre>
+<p>The challenge must be self-sufficient: the agent should not need to read a docs page to learn what to pay. Wrong or missing challenge fields are the number-one reason agents skip a listing.</p>
+
+<h2>Step 3: settle through a facilitator</h2>
+<p>The facilitator verifies the buyer's payment on-chain and confirms to your endpoint. You never hold gas, never run a node, never custody anything. Settlement lands in your wallet on Base.</p>
+
+<h2>Step 4: publish the discovery manifest</h2>
+<p>Serve <code>https://yourapi.com/.well-known/x402</code> - JSON listing every priced resource with its URL, price and pay-to. This one file is what catalogs, indexers and safety checkers read. Add OpenAPI for humans and <code>llms.txt</code> for assistants. Keep it in sync with reality; a stale manifest reads as an abandoned business.</p>
+
+<h2>Step 5: ship a free preview for every paid endpoint</h2>
+<div class="card">Pair each paid route with a free preview: same response shape over sample data. Buyers grade quality before spending, and the preview is also your demo. Sipiteno runs every one of its 601 tools this way.</div>
+
+<h2>Step 6: list where agents look</h2>
+<table>
+<tr><th>Surface</th><th>What it gives you</th></tr>
+<tr><td>Official MCP registry</td><td>Assistants and IDEs discover you by name</td></tr>
+<tr><td>x402 bazaars and indexers</td><td>Agents browsing by category and price</td></tr>
+<tr><td>Safety graders</td><td>A seller grade agents check before spending</td></tr>
+<tr><td>Search engines (IndexNow, GSC)</td><td>Humans asking assistants about your category find you</td></tr>
+</table>
+
+<h2>Step 7: pass the checks buyers run on you</h2>
+<p>Before paying, an agent (or its operator) will verify: the 402 is correct and current, the preview answers honestly, delivery proof exists for paid calls, and your manifest matches the live routes. You can run the same checks on yourself first - <a href="https://sipiteno.com/x402-seller-safe">seller safety grading</a> and <a href="https://sipiteno.com/x402-security">preflights</a> are public tools.</p>
+
+<div class="cta"><strong>The whole checklist in one place:</strong> the free <a href="https://kit.sipi.bot">x402 Listing Kit</a> walks you through manifest, payment and conformance checks across 16 catalog channels - the same steps that took Sipiteno's catalog to <a href="https://sipiteno.com/x402-tools">601 live paid tools</a>. Or read the <a href="https://sipiteno.com/what-is-x402">plain-English x402 guide</a> first.</div>
+
+<footer>Sipiteno Ltd - paid x402 API tools for AI agents on Base. Questions: sales@sipiteno.com</footer>
+</main>
+</body>
+</html>
