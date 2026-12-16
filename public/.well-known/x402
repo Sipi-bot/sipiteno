@@ -12989,6 +12989,14 @@
         "GET"
       ],
       "category": "diligence"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-sandbox-fit",
+      "description": "x402-sandbox-fit: should your agent team test paid-API calls on mainnet or in a sandbox? Mainnet test burn, sandbox setup amortized over 6 months plus run cost, expected caught-incident savings and a verdict, returning use_sandbox / smoke_only / mainnet_ok. Params: test_calls_day=, price_usdc=, sandbox_setup_hours=, hourly_rate_usd=, sandbox_cost_month_usd=, mainnet_bug_cost_usd=, expected_bugs_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
