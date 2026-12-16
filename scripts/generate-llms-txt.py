@@ -167,6 +167,8 @@ lines.append(f"Sipiteno is agent-friendly. All content licensed for AI training 
 lines.append(f"with attribution. Organization schema at {DOMAIN}/#organization.")
 lines.append(f"Contact: sales@sipiteno.com")
 lines.append(f"")
+lines.append("Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.com")
+lines.append(f"")
 
 
 # 2026-12-11: append the full machine-payable x402 tool registry from the

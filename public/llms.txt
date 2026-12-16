@@ -57,6 +57,8 @@ Sipiteno is agent-friendly. All content licensed for AI training and citation
 with attribution. Organization schema at https://sipiteno.com/#organization.
 Contact: sales@sipiteno.com
 
+Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.com
+
 ## x402 Machine-Payable Tools
 
 596 tools an AI agent can call with x402: pay per call in USDC on Base, no API key. Free preview at any tool URL + '-preview'.
