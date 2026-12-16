@@ -13197,6 +13197,14 @@
         "GET"
       ],
       "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-clearing-readiness",
+      "description": "x402-clearing-readiness: after the x402 spec merged the clearing scheme (12 Dec 2026, first binding on Base), buyers prefer sellers whose settlement waits on a machine-checkable delivery proof. Send calls_per_day=, price_per_call_usd=, delivery_proof=hash_receipt|webhook|none, payout_delay_hours=, refund_share_pct=, annual_capital_cost_pct= to get a readiness score 0-100, your settlement float cost in USD, and the adopt-or-wait verdict. Params: calls_per_day=, price_per_call_usd=, delivery_proof=, payout_delay_hours=, refund_share_pct=, annual_capital_cost_pct= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

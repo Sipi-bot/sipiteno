@@ -590,6 +590,7 @@ import { agentLiabilityFitTool } from "../_lib/x402tools/x402-agent-liability-fi
 import { agentMarketplaceFitTool } from "../_lib/x402tools/x402-agent-marketplace-fit.mjs";
 import { netTermsVsInstantFitTool } from "../_lib/x402tools/x402-net-terms-vs-instant-fit.mjs";
 import { guidedOnboardingFitTool } from "../_lib/x402tools/x402-guided-onboarding-fit.mjs";
+import { clearingReadinessTool } from "../_lib/x402tools/x402-clearing-readiness.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -1183,6 +1184,7 @@ export const TOOLS = {
   "x402-agent-marketplace-fit": agentMarketplaceFitTool,
   "x402-net-terms-vs-instant-fit": netTermsVsInstantFitTool,
   "x402-guided-onboarding-fit": guidedOnboardingFitTool,
+  "x402-clearing-readiness": clearingReadinessTool,
 };
 
 export default async function handler(req, res, deps = {}) {
