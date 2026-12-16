@@ -1,0 +1,28 @@
+// tests-x402/test-browser-fleet-hosting-fit.mjs
+import { browserFleetHostingFitTool } from "../api/_lib/x402tools/x402-browser-fleet-hosting-fit.mjs";
+const t = browserFleetHostingFitTool;
+let pass = 0, fail = 0;
+const ok = (n, c) => { if (c) pass++; else { fail++; console.log("FAIL:", n); } };
+ok("slug", t.slug === "x402-browser-fleet-hosting-fit");
+ok("priceAtomic", t.priceAtomic === 2000);
+ok("desc", t.description.length <= 500 && t.description.endsWith("Deterministic math, no account, $0.002 on Base."));
+ok("example covers required", t.required.every((k) => t.exampleQuery[k] !== undefined));
+ok("validate ok", t.validate(t.exampleQuery).ok === true);
+const res = t.run(t.validate(t.exampleQuery).value);
+ok("managed 1500", res.managed_month_usd === 1500);
+ok("self host 360", res.self_host_month_usd === 360);
+ok("self_host verdict", res.verdict === "self_host");
+ok("hybrid", t.run({ browser_hours_month: 3000, managed_usd_per_hour: 0.24, self_host_infra_usd_month: 120, self_host_ops_hours_month: 6, ops_usd_hour: 40 }).verdict === "hybrid");
+ok("managed verdict", t.run({ browser_hours_month: 3000, managed_usd_per_hour: 0.05, self_host_infra_usd_month: 120, self_host_ops_hours_month: 6, ops_usd_hour: 40 }).verdict === "managed");
+ok("boundary managed exactly 2x self: rate 0.24 -> 720 vs 360 -> not strict > -> hybrid", t.run({ browser_hours_month: 3000, managed_usd_per_hour: 0.24, self_host_infra_usd_month: 120, self_host_ops_hours_month: 6, ops_usd_hour: 40 }).verdict === "hybrid");
+ok("boundary managed just over: rate 0.25 -> 750 > 720 -> self_host", t.run({ browser_hours_month: 3000, managed_usd_per_hour: 0.25, self_host_infra_usd_month: 120, self_host_ops_hours_month: 6, ops_usd_hour: 40 }).verdict === "self_host");
+ok("boundary self exactly 2x managed: rate 0.06 -> 180: 360 > 360 false -> hybrid", t.run({ browser_hours_month: 3000, managed_usd_per_hour: 0.06, self_host_infra_usd_month: 120, self_host_ops_hours_month: 6, ops_usd_hour: 40 }).verdict === "hybrid");
+ok("boundary self just over: rate 0.05 -> 150: 360 > 300 -> managed", t.run({ browser_hours_month: 3000, managed_usd_per_hour: 0.05, self_host_infra_usd_month: 120, self_host_ops_hours_month: 6, ops_usd_hour: 40 }).verdict === "managed");
+ok("zero volume hybrid", t.run({ browser_hours_month: 0, managed_usd_per_hour: 0, self_host_infra_usd_month: 0, self_host_ops_hours_month: 0, ops_usd_hour: 0 }).verdict === "hybrid");
+ok("negative hours rejected", t.validate({ browser_hours_month: -1, managed_usd_per_hour: 1, self_host_infra_usd_month: 1, self_host_ops_hours_month: 1, ops_usd_hour: 1 }).ok === false);
+ok("negative rate rejected", t.validate({ browser_hours_month: 1, managed_usd_per_hour: -1, self_host_infra_usd_month: 1, self_host_ops_hours_month: 1, ops_usd_hour: 1 }).ok === false);
+ok("run throws", (() => { try { t.run({}); return false; } catch { return true; } })());
+ok("no NaN", !JSON.stringify(res).includes("NaN"));
+ok("example matches", JSON.stringify(t.outputExample) === JSON.stringify(res));
+console.log(`PASS: ${pass} FAIL: ${fail}`);
+if (fail > 0) process.exit(1);

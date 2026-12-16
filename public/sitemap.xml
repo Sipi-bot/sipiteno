@@ -91,6 +91,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/agentic-economy-news-2026-12</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/agentic-rails</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1513,6 +1519,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-audit-trail-fit</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-autonomy-fit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1922,6 +1934,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-time-tracking-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-token-vault-fit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -3080,6 +3098,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-ini-json</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-instant-settlement-value</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -4590,6 +4614,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
-  <url><loc>https://sipiteno.com/agentic-economy-news-2026-12</loc></url>
-  <url><loc>https://sipiteno.com/x402-tools/x402-agent-token-vault-fit</loc></url>
+  <url><loc>https://sipiteno.com/x402-tools/x402-browser-fleet-hosting-fit</loc></url>
+  <url><loc>https://sipiteno.com/x402-tools/x402-tool-paywall-fit</loc></url>
 </urlset>
