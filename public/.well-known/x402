@@ -13149,6 +13149,22 @@
         "GET"
       ],
       "category": "agentic-commerce"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-model-router-fit",
+      "description": "x402-agent-model-router-fit: how aggressively should an agent fleet route calls from the premium model to the cheap one? The premium-only bill versus the routed bill (cheap calls plus a rework tax on routed quality) and a verdict, returning route_aggressive / route_selective / keep_premium. Params: calls_month=, premium_usd_per_call=, cheap_usd_per_call=, routable_pct=, quality_tax_usd_per_routed= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "llm"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-data-licensing-fit",
+      "description": "x402-data-licensing-fit: should a content or data site license its content to AI providers, negotiate, or block agent access and keep ad revenue? The ad revenue lost to agent attrition versus the license offer and a verdict, returning take_license / negotiate / block_agents. Params: monthly_visits=, ad_rpm_usd=, agent_attrition_pct=, license_offer_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "content"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

@@ -584,6 +584,8 @@ import { instantSettlementValueTool } from "../_lib/x402tools/x402-instant-settl
 import { agentAuditTrailFitTool } from "../_lib/x402tools/x402-agent-audit-trail-fit.mjs";
 import { browserFleetHostingFitTool } from "../_lib/x402tools/x402-browser-fleet-hosting-fit.mjs";
 import { toolPaywallFitTool } from "../_lib/x402tools/x402-tool-paywall-fit.mjs";
+import { agentModelRouterFitTool } from "../_lib/x402tools/x402-agent-model-router-fit.mjs";
+import { dataLicensingFitTool } from "../_lib/x402tools/x402-data-licensing-fit.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -1171,6 +1173,8 @@ export const TOOLS = {
   "x402-agent-audit-trail-fit": agentAuditTrailFitTool,
   "x402-browser-fleet-hosting-fit": browserFleetHostingFitTool,
   "x402-tool-paywall-fit": toolPaywallFitTool,
+  "x402-agent-model-router-fit": agentModelRouterFitTool,
+  "x402-data-licensing-fit": dataLicensingFitTool,
 };
 
 export default async function handler(req, res, deps = {}) {
