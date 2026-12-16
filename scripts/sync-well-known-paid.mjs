@@ -51,6 +51,49 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
   }
   const before = (d.resources || []).length;
   d.resources = out;
+
+  // services[] is a second list in the same files (was a stale 352 / 351 subset). Make it the paid set too.
+  if (Array.isArray(d.services)) {
+    const svcBefore = d.services.length;
+    const pool = new Map();
+    for (const ff of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
+      if (!existsSync(ff)) continue;
+      for (const sv of JSON.parse(readFileSync(ff, "utf8")).services || []) if (!pool.has(sv.endpoint)) pool.set(sv.endpoint, sv);
+    }
+    const svcPath = (sv) => String(sv.endpoint || "").replace("https://sipiteno.com", "");
+    const svcOut = [];
+    const seen = new Set();
+    for (const sv of d.services) { const pth = svcPath(sv); if (paidSet.has(pth) && !seen.has(pth)) { svcOut.push(sv); seen.add(pth); } }
+    for (const pth of paidPaths) {
+      if (seen.has(pth)) continue;
+      const url = `https://sipiteno.com${pth}`;
+      const have = pool.get(url);
+      if (have) { svcOut.push(have); seen.add(pth); continue; }
+      const p = bySlug.get(pth);
+      if (!p) continue;
+      const t = p.tool;
+      const entry = {
+        id: `sipiteno.${p.slug}`,
+        name: p.slug,
+        description: String(t.description || ""),
+        endpoint: url,
+        method: p.method || t.method || "GET",
+        price_atomic: Number(t.priceAtomic),
+        price_usdc: (Number(t.priceAtomic) / 1e6).toFixed(3).replace(/0+$/, "").replace(/\.$/, ""),
+        network: "base",
+        network_id: "eip155:8453",
+        asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        category: (t.tags || []).find((x) => x !== "x402") || "x402",
+        tags: t.tags || ["x402"],
+        owner_url: "https://sipiteno.com",
+      };
+      if (pth !== "/api/x402") entry.preview = `${url}-preview`;
+      svcOut.push(entry);
+      seen.add(pth);
+    }
+    d.services = svcOut;
+    console.log(`well-known ${f}: services ${svcBefore} -> ${svcOut.length}`);
+  }
   const next = JSON.stringify(d, null, 2) + (raw.endsWith("\n") ? "\n" : "");
   if (next !== raw) writeFileSync(f, next);
   const extra = out.filter((r) => !paidSet.has(r.path || r.url.replace("https://sipiteno.com", ""))).length;

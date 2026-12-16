@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EU VAT Check for AI Agents: Free VIES API vs Pay-per-call API</title>
+<title>EU VAT Check for AI Agents: Free VIES API vs Pay-per-call API | Sipiteno</title>
 <meta name="description" content="The official VIES API is free. When a pay-per-call EU VAT check helps an AI agent, and when it does not. Side-by-side table, free preview.">
 <meta name="keywords" content="eu vat validation api, vies api, vies api free, eu vat check ai agent, vat validation mcp">
 <link rel="canonical" href="https://sipiteno.com/eu-vat-check-vs-vies">
-<meta property="og:title" content="EU VAT Check for AI Agents: Free VIES API vs Pay-per-call API">
+<meta property="og:title" content="EU VAT Check for AI Agents: Free VIES API vs Pay-per-call API | Sipiteno">
 <meta property="og:description" content="The official VIES API is free. When a pay-per-call EU VAT check helps an AI agent, and when it does not. Side-by-side table, free preview.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sipiteno.com/eu-vat-check-vs-vies">
@@ -18,6 +18,8 @@ main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
 h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
 p.lead{font-size:1.08rem;color:var(--mut)}
 table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+@media (max-width:640px){th,td{overflow-wrap:break-word;word-break:normal;hyphens:manual}table{font-size:.86rem}}
 th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
 th{background:var(--card)}
 .badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
@@ -40,7 +42,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <h1>EU VAT check for an AI agent: the free VIES API or a pay-per-call API?</h1>
 <p class="lead"><strong>Short answer:</strong> the European Commission's VIES REST API is free and needs no API key, so if your agent can call it directly and handle its errors, use it. A pay-per-call API makes sense when you want one GET request, a stable JSON shape, a free preview of the exact response, no charge when VIES is down for a country, and the same payment flow (x402, MPP or XRPL) as the IBAN and sanctions checks you run next to it.</p>
 <h2>Side by side</h2>
-<table>
+<div class="table-scroll"><table>
 <tr><th></th><th>Official VIES REST API</th><th>Sipiteno vat-check</th></tr>
 <tr><td>Price</td><td>Free</td><td>$0.01 per call; free preview route returns the same result with charged:false</td></tr>
 <tr><td>Account or key</td><td>None</td><td>None; payment is the authorisation</td></tr>
@@ -49,7 +51,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <tr><td>Greece / Northern Ireland</td><td>EL for Greece</td><td>Accepts EL or GR for Greece, XI for Northern Ireland</td></tr>
 <tr><td>When VIES is unavailable for a country</td><td>Errors such as MS_UNAVAILABLE must be treated as "unknown", not "invalid"</td><td>Returns an error and you are not charged</td></tr>
 <tr><td>Agent interfaces</td><td>REST</td><td>REST, MCP server (<a href="https://sipiteno.com/mcp">sipiteno.com/mcp</a>), OpenAPI</td></tr>
-</table>
+</table></div>
 <p>Source for the VIES side: the European Commission VIES technical information. VIES confirms registration status only; it does not prove you are dealing with that company.</p>
 <h2>Try it</h2>
 <p><code>curl "https://sipiteno.com/api/x402/vat-check-preview?vat=CY10395652Y"</code></p>
@@ -62,7 +64,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <p>Only if the pay-per-call wrapper saves it work: one GET request, a fixed JSON shape, no charge when VIES is unavailable for that country, and the same payment flow as the IBAN and sanctions checks. If it does not, the free VIES API is the right choice.</p>
 <h3>Does a valid VAT number prove who the company is?</h3>
 <p>No. VIES confirms that the number is registered and active. Pair it with an IBAN check before paying and a sanctions screen before onboarding.</p>
-<footer>Sipiteno Ltd, Larnaca, Cyprus · EU VAT CY10395652Y · <a href="https://sipiteno.com/contact">Contact</a></footer>
+<footer>Sipiteno Ltd, Larnaca, Cyprus · EU VAT CY10395652Y · <a href="mailto:sales@sipiteno.com">Contact: sales@sipiteno.com</a></footer>
 </main>
 </body>
 </html>

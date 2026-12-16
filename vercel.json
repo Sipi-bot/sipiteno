@@ -736,6 +736,8 @@
     }
   ],
   "redirects": [
+    { "source": "/x402-tools/https:/sipiteno.com/api/x402-store-check", "destination": "/x402-tools/x402-store-check", "permanent": true },
+    { "source": "/x402-tools/https:/sipiteno.com/api/x402-feedback", "destination": "/x402-tools", "permanent": true },
     {
       "source": "/agent-store-checklist",
       "destination": "/shopify-agent-ready",
