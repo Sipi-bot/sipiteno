@@ -54751,6 +54751,90 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-regional-rail-fit": {
+      "get": {
+        "summary": "x402 Regional Rail Fit",
+        "description": "x402-regional-rail-fit: December 2026 agent rails went regional - Kakao Pay x Meta Muse (KR, live), Kanana Business Connect (KR), MUFG KYA consortium (JP, Mar 2027), Mastercard-Krungthai PromptPay A2A (TH), EU banks (EBA 14%). Grade each rail: net revenue after the fee, payback on integration cost, pilot delay, adopt/pilot/watch verdict. Send region_revenue_usd_month=, integration_cost_usd=, rail_fee_pct=, launch_horizon_months=. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "region_revenue_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected monthly agent revenue from the region at maturity, USD, required",
+            "example": "5000"
+          },
+          {
+            "name": "integration_cost_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one-time engineering cost to add the rail, USD, required",
+            "example": "800"
+          },
+          {
+            "name": "rail_fee_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "merchant fee of the regional rail, percent, required",
+            "example": "2.5"
+          },
+          {
+            "name": "launch_horizon_months",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "how many months of payback you accept before launching, integer, required",
+            "example": "6"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Regional Rail Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {

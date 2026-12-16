@@ -61,7 +61,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 
 ## x402 Machine-Payable Tools
 
-596 tools an AI agent can call with x402: pay per call in USDC on Base, no API key. Free preview at any tool URL + '-preview'.
+597 tools an AI agent can call with x402: pay per call in USDC on Base, no API key. Free preview at any tool URL + '-preview'.
 
 ### Ads
 
@@ -874,6 +874,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [x402-agent-partner-conversion-fit](https://sipiteno.com/api/x402/x402-agent-partner-conversion-fit) - GET. x402-agent-partner-conversion-fit: merchants inside an agent checkout partnership convert agent purchases at 1.4-4.0x outsiders (FirstPage Sage 2 Dec), and Instant Checkout's March 2026 retirement moved agents to discovery-first traffic. Send monthly_agent_sessions=, baseline_conversion_pct=, uplift_multiple=, avg_order_value_usd=, partner_fee_pct=, integration_cost_usd_month= to price incremental orders, fees, net - and get a join/skip verdict. Deterministic math, no account, $0.002 on Base.
 - [x402-split-payout-fit](https://sipiteno.com/api/x402/x402-split-payout-fit) - GET. x402-split-payout-fit: @x402/svm 2.33.0 (2 Dec 2026) settles one x402 payment to a merchant plus up to eight recipients atomically on Solana - fees, commissions, revenue shares without manual payouts. Send payees_count=2..9+, monthly_split_payments=, manual_payout_usd_each=, split_overhead_usd_per_payment= to price manual vs atomic payout cost per month and get an adopt/keep verdict. Deterministic math, no account, $0.002 on Base.
 - [x402-seller-traction-benchmark](https://sipiteno.com/api/x402/x402-seller-traction-benchmark) - GET. x402-seller-traction-benchmark: benchmark your x402 seller month vs State of Agents 2026 (10 Dec): typical seller $0.02/mo, only 62 of 11,560 Base sellers cleared $100 in Nov, real-buying rule = 3+ unfunded buyers, loop share 61% falling to 32%, avg real-buyer spend $0.19, 1 in 5 sellers survive 3 months. Send monthly_gross_usdc=, distinct_paying_wallets=, top_buyer_share_pct=, months_active= for a verdict, $100-club gap and buyer target. Deterministic math, no account, $0.002 on Base.
+- [x402-regional-rail-fit](https://sipiteno.com/api/x402/x402-regional-rail-fit) - GET. x402-regional-rail-fit: December 2026 agent rails went regional - Kakao Pay x Meta Muse (KR, live), Kanana Business Connect (KR), MUFG KYA consortium (JP, Mar 2027), Mastercard-Krungthai PromptPay A2A (TH), EU banks (EBA 14%). Grade each rail: net revenue after the fee, payback on integration cost, pilot delay, adopt/pilot/watch verdict. Send region_revenue_usd_month=, integration_cost_usd=, rail_fee_pct=, launch_horizon_months=. Deterministic math, no account, $0.002 on Base.
 
 ### pricing
 
