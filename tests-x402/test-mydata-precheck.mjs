@@ -121,6 +121,78 @@ await t("preview 429 after 30/hour/IP", async () => {
   assert.equal(res.code, 429); assert.equal(res.body.charged, false);
 });
 
+
+// QA P1-1 (16 Dec 2026): xs:date exactly as XSD v2.0.2 / W3C XML Schema defines it. Cases = QA qa/date-check.txt.
+const withDate = (field, d) => { const b = structuredClone(SAMPLE_INVOICE); b.invoiceHeader[field] = d; return precheck(b); };
+const codesOf = (r) => r.errors.map((e) => e.aade_code + " " + e.path);
+await t("101 dates: QA date-check cases (issueDate)", () => {
+  const expect = { "2026-02-31": false, "2026-02-29": false, "2024-02-29": true, "2026-04-31": false, "2026-06-31": false, "2026-00-10": false, "2026-12-00": false, "2026-12-16+02:00": true, "2026-12-16Z": true, " 2026-12-16 ": true };
+  for (const [d, ok] of Object.entries(expect)) {
+    const r = withDate("issueDate", d);
+    assert.equal(r.pass, ok, JSON.stringify(d) + " pass=" + r.pass + " errors=" + JSON.stringify(codesOf(r)));
+    if (!ok) assert.deepEqual(codesOf(r), ["101 invoiceHeader.issueDate"], JSON.stringify(d));
+  }
+});
+await t("101 dates: dispatchDate and other forms", () => {
+  assert.equal(withDate("dispatchDate", "2026-02-31").pass, false);
+  assert.deepEqual(codesOf(withDate("dispatchDate", "2026-02-31")), ["101 invoiceHeader.dispatchDate"]);
+  for (const d of ["2026-02-31", "2026-04-31", "2026-06-31", "2026-09-31", "2026-11-31", "2024-02-30", "1900-02-29", "2026-12-16+0200", "2026-12-16+14:01", "2026-12-16-15:00", "2026-12-16+2:00", "2026-1-16", "26-12-16", "2026-12-16z", "2026-12-16+02:00:00", "2026-12-16T00:00:00", "0000-12-16", "2026-12-16+02:60", "2026-13-01", "16/12/2026"])
+    assert.equal(withDate("dispatchDate", d).pass, false, "should reject " + d);
+  for (const d of ["2000-02-29", "2026-12-16-05:00", "2026-12-16+14:00", "2026-12-16-14:00", "2026-12-16+00:00", "2026-12-31"])
+    assert.equal(withDate("dispatchDate", d).pass, true, "should accept " + d);
+  // XML input path uses the same check
+  const xml = (d) => ({ xml: "<InvoicesDoc><invoice>" + "<issuer><vatNumber>090000045</vatNumber><country>GR</country><branch>0</branch></issuer>" + "<invoiceHeader><series>A</series><aa>101</aa><issueDate>" + d + "</issueDate><invoiceType>1.1</invoiceType><currency>EUR</currency></invoiceHeader>" + "</invoice></InvoicesDoc>" });
+  const n1 = T.validate(xml("2026-02-31")); assert.equal(n1.ok, true);
+  assert.ok(precheck(n1.value.invoice).errors.some((e) => e.aade_code === 101 && e.path === "invoiceHeader.issueDate"), "xml impossible date -> 101");
+  const n2 = T.validate(xml("2026-12-16+02:00")); assert.equal(precheck(n2.value.invoice).errors.some((e) => e.path === "invoiceHeader.issueDate"), false, "xml tz date ok");
+});
+
+// QA P2 (16 Dec 2026): "+100" decimal and EL-prefixed AFM
+await t("P2 +100 decimal and EL AFM prefix", () => {
+  const b = structuredClone(SAMPLE_INVOICE); b.invoiceDetails[0].netValue = "+100";
+  assert.equal(precheck(b).pass, true, JSON.stringify(codesOf(precheck(b))));
+  assert.equal(afmValid("EL090000045"), true); assert.equal(afmValid("el090000045"), true); assert.equal(afmValid("EL100000004"), false); assert.equal(afmValid("EL000000000"), false);
+  const c = structuredClone(SAMPLE_INVOICE); c.issuer.vatNumber = "EL090000045";
+  assert.equal(precheck(c).pass, true, JSON.stringify(codesOf(precheck(c))));
+});
+
+// QA P2: MCP schema lists paymentMethods; discovery serviceName wording
+await t("P2 MCP schema paymentMethods + serviceName wording", async () => {
+  const { toolList } = await import("../api/mcp-x402.mjs");
+  const e = toolList().find((x) => x.name === "mydata_precheck");
+  assert.ok(e && e.inputSchema.properties.paymentMethods, "paymentMethods in MCP schema");
+  const meta = await import("../api/_lib/x402-discovery-meta.mjs");
+  const sn = meta.discoveryFor ? meta.discoveryFor(T).serviceName : null;
+  if (sn) { assert.equal(sn, "Greek myDATA e-invoice precheck (AADE rules)"); assert.ok(!/AADE\s+(e-invoice\s+)?validation/i.test(sn)); }
+});
+
+// QA P2: disclaimer as a top-level field on this tool's 402 and on the shared preview rate-limit 429
+await t("P2 disclaimer on 402 body and shared 429 (mydata only)", async () => {
+  process.env.SIPI_X402_PAY_TO_WALLET ||= "0x000000000000000000000000000000000000dEaD";
+  const { default: handler } = await import("../api/x402/[tool].mjs");
+  const rl = await import("../api/_lib/preview-rate-limit.mjs");
+  const call = async (tool, method = "POST", ip = "10.9.0.1") => { const rr = fakeRes(); await handler({ method, headers: { "x-forwarded-for": ip }, query: { tool }, body: {}, url: "/api/x402/" + tool }, rr); return rr; };
+  let res = await call("mydata-precheck");
+  assert.equal(res.code, 402); assert.equal(res.body.disclaimer, DISCLAIMER); assert.equal(res.body.accepts[0].amount, "10000");
+  res = await call("mydata-precheck", "GET");
+  assert.equal(res.code, 402); assert.equal(res.body.disclaimer, DISCLAIMER);
+  res = await call("vat-check", "GET");
+  assert.equal(res.code, 402); assert.equal(res.body.disclaimer, undefined, "other tools' 402 unchanged");
+  if (rl._resetPreviewRateLimit) rl._resetPreviewRateLimit();
+  // shared limit = 120 per 5 min per IP across all previews; this tool's own limit (30/hour) answers first,
+  // so fill the shared counter with another preview slug from the same IP.
+  let last = null;
+  for (let i = 0; i < 121; i++) await call("vat-check-preview", "GET", "10.9.0.77");
+  last = await call("mydata-precheck-preview", "GET", "10.9.0.77");
+  assert.equal(last.code, 429); assert.equal(last.body.error, "preview_rate_limited"); assert.equal(last.body.disclaimer, DISCLAIMER);
+  if (rl._resetPreviewRateLimit) rl._resetPreviewRateLimit();
+  last = null;
+  for (let i = 0; i < 122; i++) last = await call("vat-check-preview", "GET", "10.9.0.78");
+  assert.equal(last.code, 429);
+  if (last && last.code === 429) assert.equal(last.body.disclaimer, undefined, "other previews' 429 unchanged");
+  if (rl._resetPreviewRateLimit) rl._resetPreviewRateLimit();
+});
+
 // wording: "certif"/"guarantee"/"εγγυ" appear only inside the approved fixed disclaimer
 await t("wording", async () => {
   const strip = (s) => s.split(DISCLAIMER).join("");

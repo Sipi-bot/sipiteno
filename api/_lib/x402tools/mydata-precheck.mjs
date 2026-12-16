@@ -62,18 +62,44 @@ function addChild(node, name, val) {
 const arr = (v) => (v === undefined || v === null || v === "" ? [] : Array.isArray(v) ? v : [v]);
 const isObj = (v) => v && typeof v === "object" && !Array.isArray(v);
 const present = (v) => v !== undefined && v !== null && !(typeof v === "string" && v.trim() === "");
-const DEC = /^-?\d+(\.\d+)?$/;
+const DEC = /^[+-]?\d+(\.\d+)?$/; // xs:decimal allows a leading + (QA P2, 16 Dec 2026)
 const toNum = (v) => (typeof v === "number" ? v : DEC.test(String(v).trim()) ? Number(String(v).trim()) : NaN);
 const cents = (v) => Math.round(toNum(v) * 100);
 const fmt = (c) => (c / 100).toFixed(2);
 const cap = (a, n = 60) => (a.length > n ? a.slice(0, n).concat(["…(" + (a.length - n) + " more)"]) : a);
 
 export function afmValid(v) {
-  const s = String(v || "").trim();
+  // Optional "EL" country prefix (QA P2, 16 Dec 2026) is stripped before the check digit.
+  const s = String(v || "").trim().replace(/^EL/i, "");
   if (!/^\d{9}$/.test(s) || s === "000000000") return false;
   let sum = 0;
   for (let i = 0; i < 8; i++) sum += Number(s[i]) * 2 ** (8 - i);
   return (sum % 11) % 10 === Number(s[8]);
+}
+
+// xs:date as defined by W3C XML Schema (used unchanged by AADE XSD v2.0.2):
+//   '-'? yyyy '-' mm '-' dd (timezone)?   timezone = 'Z' | ('+' | '-') hh ':' mm
+// whiteSpace facet = collapse; no year 0000; real day-of-month incl. leap years; timezone -14:00..+14:00.
+// Verified against lxml XMLSchema on the official AADE XSD (QA P1-1, 16 Dec 2026).
+export function xsDateValid(v) {
+  const s = String(v).replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, "").replace(/[ \t\n\r]+/g, " ");
+  const m = /^(-?)(\d{4,})-(\d{2})-(\d{2})(Z|[+-]\d{2}:\d{2})?$/.exec(s);
+  if (!m) return false;
+  const ys = m[2];
+  if (ys.length > 4 && ys[0] === "0") return false;
+  const y = (m[1] ? -1 : 1) * Number(ys);
+  if (y === 0) return false;
+  const mo = Number(m[3]), d = Number(m[4]);
+  if (mo < 1 || mo > 12 || d < 1) return false;
+  const leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  const dim = [31, leap ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mo - 1];
+  if (d > dim) return false;
+  const tz = m[5];
+  if (tz && tz !== "Z") {
+    const hh = Number(tz.slice(1, 3)), mm = Number(tz.slice(4, 6));
+    if (mm > 59 || hh > 14 || (hh === 14 && mm !== 0)) return false;
+  }
+  return true;
 }
 
 // ---------- XSD v2.0.2 structure subset ----------
@@ -102,7 +128,8 @@ function checkValue(path, v, def, errs) {
   } else if (base === "xs:boolean") {
     if (!["true", "false", "1", "0"].includes(s)) return bad(def.name + " must be true/false");
   } else if (base === "xs:date") {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || Number.isNaN(Date.parse(s + "T00:00:00Z"))) return bad(def.name + " must be a date YYYY-MM-DD");
+    // xs:date lexical form (XSD v2.0.2 = W3C XML Schema): real calendar date, optional timezone Z or +/-hh:mm.
+    if (!xsDateValid(String(v))) return bad(def.name + " must be a valid xs:date: YYYY-MM-DD with an optional timezone (Z or +/-hh:mm)");
   } else if (base === "xs:time") {
     if (!/^\d{2}:\d{2}(:\d{2})?/.test(s)) return bad(def.name + " must be a time hh:mm:ss");
   }
