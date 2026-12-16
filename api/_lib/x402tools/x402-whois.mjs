@@ -21,7 +21,7 @@ export const whoisTool = {
   },
   required: ["domain"],
   exampleQuery: { domain: "example.com" },
-  outputSchema: { type: "object", properties: { domain: { type: "string" }, "registered": { "type": "boolean" }, "registrar": { "type": "string" }, "registrar_url": { "type": ["string", "null"] }, "created": { "type": "string" }, "updated": { "type": "string" }, "expires": { "type": "string" }, "statuses": { "type": "array" }, "nameservers": { "type": "array" } }, required: ["domain"] },
+  outputSchema: { type: "object", properties: { domain: { type: "string" }, "registered": { "type": "boolean" }, "registrar": { type: "string" }, "registrar_url": { "type": ["string", "null"] }, "created": { "type": "string" }, "updated": { "type": "string" }, "expires": { "type": "string" }, "statuses": { "type": "array" }, "nameservers": { "type": "array" }, "error": { "type": "string", description: "Present only when the registry lookup itself failed (registry_http_<code> or registry_unreachable); other fields absent in that case" } }, required: ["domain"] },
   outputExample: {
       "domain": "EXAMPLE.COM",
       "registered": true,

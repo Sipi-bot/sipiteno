@@ -81,12 +81,29 @@ export const startupSignalLookupTool = {
   outputSchema: {
     type: "object",
     properties: {
-      org: { type: "string" }, sector: { type: "string" }, period: { type: "string" },
+      org: { type: "string" }, name: { type: "string" },
+      sector: { type: "string" }, sector_name: { type: "string" },
+      period: { type: "string" },
       stage: { type: "string" }, geography: { type: "string" },
       commit_velocity_14d: { type: "number" }, commit_velocity_change: { type: "string" },
-      contributors: { type: "number" }, signal_type: { type: "string" }, last_seen: { type: "string" },
+      contributors: { type: "number" }, contributor_growth: { type: "string" },
+      new_repos: { type: "number" },
+      signal_type: { type: "string" }, last_seen: { type: "string" },
+      github_url: { type: "string" }, website_url: { type: "string" },
+      dataset_fetched_at: { type: "string" }, source: { type: "string" }, note: { type: "string" },
     },
-    required: ["org", "sector", "commit_velocity_14d", "last_seen"],
+    required: ["org", "sector", "commit_velocity_14d", "last_seen", "source", "note"],
+  },
+  outputExample: {
+    org: "langchain-ai", name: "langchain-ai", sector: "enterprise-saas", sector_name: "Enterprise SaaS",
+    period: "q4-2026", stage: "Growth", geography: "US",
+    commit_velocity_14d: 96, commit_velocity_change: "-28%",
+    contributors: 467, contributor_growth: "+1%", new_repos: 0,
+    signal_type: "Deceleration", last_seen: "2026-11-23",
+    github_url: "https://github.com/langchain-ai", website_url: "https://www.langchain.com",
+    dataset_fetched_at: "2026-11-23T10:05:33.391Z",
+    source: "vc-deal-flow-signal GitHub tracking dataset",
+    note: "Static snapshot: signals are as fresh as dataset_fetched_at. Patterns historically preceded fundraise announcements by three to six weeks.",
   },
   validate(q) {
     const org = String(q.org || "").trim();
