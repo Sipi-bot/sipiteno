@@ -538,3 +538,12 @@
 - Distribution 4/4 first try: jaypay id 2422 APPROVED (intake probe x402-challenge v2); x402dash 201 registered verified:true; the402 LISTED; agent402 origin 200. Backlog updated, no cron duplicates. PayAPI skipped, nh untouched (FROZEN).
 - Note: dash_pending still holds x402-tts-cost (#566), x402-lifetime-deal-fit (#568), x402-ocr-cost (#571) for the 5h cron sweep windows.
 - Counters: 571 TOOLS / wk 572 incl list402 / catalog 570 / jaypay ids through 2422. NEXT NICHE #573.
+
+## Pass 132 (2026-12-16 11:40)
+- DASH QUEUE RETRY (owner ask): x402-tts-cost (#566) retry -> 200 registered verified:true, CLEARED from dash_pending after ~2h in queue. lifetime-deal (#568) + ocr (#571) retries hit 429 (5/h window: browser-agent + ssl + tts already took 3 slots) -> stay queued for the 5h cron.
+- BUILT+SHIPPED #573 x402-cohort-mrr-forecast ($0.002): cohort retention MRR projection - LTV from month-3 retention, CAC payback, month-12 MRR from the decay curve (sum m3^k, k=0..11), verdicts fix_retention / fix_cac / on_track / below_target. Niche empty (cohort 0 hits in wk names; x402-ltv-cac uses flat avg_lifetime - distinct lane, no collision; openbot-sync read in full, unclaimed).
+- Tests: 28/0 after correcting MY boundary design again (target-boundary pair built at m3=0 hit the fix_retention branch first - verdict order matters; rebuilt the pair at target=16583.33 exact projection). Auditors 0+0 across 584 files / 572 router tools.
+- Wiring: module + [tool].mjs import/TOOLS + wk + openapi + llms.txt both + catalog regen (571 tools) + pSEO page + IndexNow 200. Commit b4cb347bd pushed to Sipi-bot/sipiteno main; deploy sipiteno-pvhfl3fjz aliased prod.
+- Live verified: preview 200 would_charge:true exact math (100 cohorts x 29 USD, 85% m3 -> LTV 193.33, payback 5 mo, month-12 MRR 16583.33 vs 20000 target -> fix_cac); paid 402 x402 v2 eip155:8453 amount 2000 payTo 0xe30f9cf8...; regressions ssl + ocr previews 200; pSEO 200; catalog 200.
+- Distribution: jaypay id 2424 APPROVED (intake probe x402-challenge v2; id 2423 skipped in sequence); the402 LISTED; agent402 origin 200; dash in 429 window -> cohort queued in dash_pending (slug sorts alphabetically first-5, cron sweeps it). Backlog updated. PayAPI skipped, nh untouched (FROZEN).
+- Counters: 572 TOOLS / wk 573 incl list402 / catalog 571 / jaypay ids through 2424. NEXT NICHE #574.
