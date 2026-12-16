@@ -13245,6 +13245,14 @@
         "GET"
       ],
       "category": "payments"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-partner-conversion-fit",
+      "description": "x402-agent-partner-conversion-fit: merchants inside an agent checkout partnership convert agent purchases at 1.4-4.0x outsiders (FirstPage Sage 2 Dec), and Instant Checkout's March 2026 retirement moved agents to discovery-first traffic. Send monthly_agent_sessions=, baseline_conversion_pct=, uplift_multiple=, avg_order_value_usd=, partner_fee_pct=, integration_cost_usd_month= to price incremental orders, fees, net - and get a join/skip verdict. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
