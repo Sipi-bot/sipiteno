@@ -13037,6 +13037,14 @@
         "GET"
       ],
       "category": "fintech"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-browser-agent-cost",
+      "description": "x402-browser-agent-cost: what does a browser-using agent fleet cost per month? Headless browser minutes including the retry tax on failed sessions, the human-takeover cost of finishing failures manually and a verdict, returning cut_fail / reduce_takeover / scale_sessions. Params: sessions_day=, minutes_per_session=, infra_usd_minute=, fail_rate_pct=, takeover_minutes_per_fail=, ops_usd_hour= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "agent-tools"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
