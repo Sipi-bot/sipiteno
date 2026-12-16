@@ -579,6 +579,7 @@ import { agentAutonomyFitTool } from "../_lib/x402tools/x402-agent-autonomy-fit.
 import { agentPermissionFitTool } from "../_lib/x402tools/x402-agent-permission-fit.mjs";
 import { agentOrchestrationCostTool } from "../_lib/x402tools/x402-agent-orchestration-cost.mjs";
 import { agentSpendCapFitTool } from "../_lib/x402tools/x402-agent-spend-cap-fit.mjs";
+import { agentTokenVaultFitTool } from "../_lib/x402tools/x402-agent-token-vault-fit.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -1161,6 +1162,7 @@ export const TOOLS = {
   "x402-agent-permission-fit": agentPermissionFitTool,
   "x402-agent-orchestration-cost": agentOrchestrationCostTool,
   "x402-agent-spend-cap-fit": agentSpendCapFitTool,
+  "x402-agent-token-vault-fit": agentTokenVaultFitTool,
 };
 
 export default async function handler(req, res, deps = {}) {
