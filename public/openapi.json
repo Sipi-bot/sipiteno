@@ -52007,6 +52007,128 @@
           }
         }
       }
+    },
+    "/api/x402/x402-agent-model-router-fit": {
+      "get": {
+        "summary": "Agent Model Router Fit",
+        "description": "x402-agent-model-router-fit: how aggressively should an agent fleet route calls from the premium model to the cheap one? The premium-only bill versus the routed bill (cheap calls plus a rework tax on routed quality) and a verdict, returning route_aggressive / route_selective / keep_premium. Params: calls_month=, premium_usd_per_call=, cheap_usd_per_call=, routable_pct=, quality_tax_usd_per_routed= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "calls_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "model calls your agent fleet makes per month, integer, required",
+            "example": "100000"
+          },
+          {
+            "name": "premium_usd_per_call",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD average cost of one call on the premium model, required",
+            "example": "0.02"
+          },
+          {
+            "name": "cheap_usd_per_call",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD average cost of one call on the cheap model, required",
+            "example": "0.004"
+          },
+          {
+            "name": "routable_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "percent of calls the cheap model handles acceptably, 0-100, required",
+            "example": "70"
+          },
+          {
+            "name": "quality_tax_usd_per_routed",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD average rework cost per routed call from quality misses, required",
+            "example": "0.001"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
+    },
+    "/api/x402/x402-data-licensing-fit": {
+      "get": {
+        "summary": "Data Licensing Fit",
+        "description": "x402-data-licensing-fit: should a content or data site license its content to AI providers, negotiate, or block agent access and keep ad revenue? The ad revenue lost to agent attrition versus the license offer and a verdict, returning take_license / negotiate / block_agents. Params: monthly_visits=, ad_rpm_usd=, agent_attrition_pct=, license_offer_usd_month= (required). Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "monthly_visits",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "site visits per month, integer, required",
+            "example": "1000000"
+          },
+          {
+            "name": "ad_rpm_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD ad revenue per 1000 visits, required",
+            "example": "3"
+          },
+          {
+            "name": "agent_attrition_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of human visits lost when agents answer instead, 0-100, required",
+            "example": "20"
+          },
+          {
+            "name": "license_offer_usd_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "USD monthly license offer from the AI provider, required",
+            "example": "1500"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
