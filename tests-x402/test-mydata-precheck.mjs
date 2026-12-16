@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { mydataPrecheckTool as T, servePreview, precheck, afmValid, parseXml, DISCLAIMER, SAMPLE_INVOICE, MAX_LINES } from "../api/_lib/x402tools/mydata-precheck.mjs";
+import { mydataPrecheckTool as T, servePreview, precheck, afmValid, parseXml, DISCLAIMER, SAMPLE_INVOICE, MAX_LINES, xsDateValid } from "../api/_lib/x402tools/mydata-precheck.mjs";
 import { AADE_COMBINATIONS, AADE_XSD, AADE_SOURCE } from "../api/_lib/x402tools/mydata-aade-data.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -126,7 +126,7 @@ await t("preview 429 after 30/hour/IP", async () => {
 const withDate = (field, d) => { const b = structuredClone(SAMPLE_INVOICE); b.invoiceHeader[field] = d; return precheck(b); };
 const codesOf = (r) => r.errors.map((e) => e.aade_code + " " + e.path);
 await t("101 dates: QA date-check cases (issueDate)", () => {
-  const expect = { "2026-02-31": false, "2026-02-29": false, "2024-02-29": true, "2026-04-31": false, "2026-06-31": false, "2026-00-10": false, "2026-12-00": false, "2026-12-16+02:00": true, "2026-12-16Z": true, " 2026-12-16 ": true };
+  const expect = { "2026-02-31": false, "2026-02-29": false, "2024-02-29": true, "2026-04-31": false, "2026-06-31": false, "2026-00-10": false, "2026-12-00": false, "2026-12-16+02:00": true, "2026-12-16Z": true, " 2026-12-16 ": false }  // whitespace rejected (QA combined-tree P2);
   for (const [d, ok] of Object.entries(expect)) {
     const r = withDate("issueDate", d);
     assert.equal(r.pass, ok, JSON.stringify(d) + " pass=" + r.pass + " errors=" + JSON.stringify(codesOf(r)));
@@ -191,6 +191,43 @@ await t("P2 disclaimer on 402 body and shared 429 (mydata only)", async () => {
   assert.equal(last.code, 429);
   if (last && last.code === 429) assert.equal(last.body.disclaimer, undefined, "other previews' 429 unchanged");
   if (rl._resetPreviewRateLimit) rl._resetPreviewRateLimit();
+});
+
+
+// QA P2 (combined tree, 16 Dec 2026): whitespace around dates and empty optional dispatchDate are rejected
+await t("P2 dates: whitespace and empty dispatchDate rejected", () => {
+  for (const d of [" 2026-12-16", "2026-12-16 ", " 2026-12-16 ", "\t2026-12-16", "2026-12-16\n", " 2026-12-16+02:00 "]) {
+    const r = withDate("issueDate", d);
+    assert.equal(r.pass, false, "should reject " + JSON.stringify(d));
+    assert.deepEqual(codesOf(r), ["101 invoiceHeader.issueDate"]);
+    const r2 = withDate("dispatchDate", d);
+    assert.equal(r2.pass, false, "dispatchDate should reject " + JSON.stringify(d));
+  }
+  for (const d of ["", " ", "\t"]) {
+    const r = withDate("dispatchDate", d);
+    assert.equal(r.pass, false, "empty dispatchDate " + JSON.stringify(d));
+    assert.deepEqual(codesOf(r), ["101 invoiceHeader.dispatchDate"]);
+  }
+  const r0 = withDate("issueDate", "");
+  assert.equal(r0.pass, false); assert.ok(codesOf(r0).includes("101 invoiceHeader.issueDate"));
+  // absent dispatchDate stays fine; clean dates still pass
+  const b = structuredClone(SAMPLE_INVOICE); delete b.invoiceHeader.dispatchDate;
+  assert.equal(precheck(b).pass, true);
+  assert.equal(withDate("dispatchDate", "2026-12-16").pass, true);
+  assert.equal(xsDateValid(""), false); assert.equal(xsDateValid(" 2026-12-16 "), false); assert.equal(xsDateValid("2026-12-16"), true);
+});
+
+// QA P2: EL-prefixed AFM -> check digit after stripping EL, plus non-blocking warning
+await t("P2 EL AFM prefix warning (non-blocking)", () => {
+  const c = structuredClone(SAMPLE_INVOICE); c.issuer.vatNumber = "EL090000045";
+  const r = precheck(c);
+  assert.equal(r.pass, true, JSON.stringify(codesOf(r)));
+  assert.ok(r.warnings.some((w) => w.rule === "afm_el_prefix" && w.path === "issuer.vatNumber"), "warning present");
+  const d = structuredClone(SAMPLE_INVOICE); d.issuer.vatNumber = "EL100000004";
+  const r2 = precheck(d);
+  assert.equal(r2.pass, false); assert.ok(codesOf(r2).includes("202 issuer.vatNumber"));
+  assert.ok(!r2.warnings.some((w) => w.rule === "afm_el_prefix"), "no warning when the check digit fails");
+  assert.ok(!precheck(SAMPLE_INVOICE).warnings.some((w) => w.rule === "afm_el_prefix"), "no warning without prefix");
 });
 
 // wording: "certif"/"guarantee"/"εγγυ" appear only inside the approved fixed disclaimer

@@ -79,10 +79,12 @@ export function afmValid(v) {
 
 // xs:date as defined by W3C XML Schema (used unchanged by AADE XSD v2.0.2):
 //   '-'? yyyy '-' mm '-' dd (timezone)?   timezone = 'Z' | ('+' | '-') hh ':' mm
-// whiteSpace facet = collapse; no year 0000; real day-of-month incl. leap years; timezone -14:00..+14:00.
+// no year 0000; real day-of-month incl. leap years; timezone -14:00..+14:00.
 // Verified against lxml XMLSchema on the official AADE XSD (QA P1-1, 16 Dec 2026).
 export function xsDateValid(v) {
-  const s = String(v).replace(/^[ \t\n\r]+|[ \t\n\r]+$/g, "").replace(/[ \t\n\r]+/g, " ");
+  // QA P2 (combined tree, 16 Dec 2026): leading/trailing whitespace and empty values are rejected,
+  // matching lxml validation against the official AADE XSD.
+  const s = String(v);
   const m = /^(-?)(\d{4,})-(\d{2})-(\d{2})(Z|[+-]\d{2}:\d{2})?$/.exec(s);
   if (!m) return false;
   const ys = m[2];
@@ -145,6 +147,11 @@ function checkComplex(path, obj, typeName, errs) {
   if (!isObj(obj)) { errs.push(mkErr("xsd_structure", 101, path, obj, [], typeName + " must be an object", SRC_XSD)); return; }
   for (const def of EL[typeName]) {
     const v = obj[def.name];
+    if (def.type === "xs:date" && v !== undefined && v !== null && !Array.isArray(v) && !present(v)) {
+      // optional date element present but empty (e.g. dispatchDate "") is not a valid xs:date
+      errs.push(mkErr("xsd_structure", 101, path + "." + def.name, v, [], def.name + " must be a valid xs:date: YYYY-MM-DD with an optional timezone (Z or +/-hh:mm)", SRC_XSD));
+      continue;
+    }
     if (!present(v) || (Array.isArray(v) && !v.length)) {
       if (def.minOccurs !== "0") errs.push(mkErr("xsd_structure", 101, path + "." + def.name, null, [], "required element " + def.name + " is missing", SRC_XSD));
       continue;
@@ -268,6 +275,8 @@ export function precheck(inv) {
     const party = inv[p];
     if (isObj(party) && String(party.country || "").trim() === "GR" && present(party.vatNumber) && !afmValid(party.vatNumber))
       errors.push(mkErr("afm_check_digit", 202, p + ".vatNumber", party.vatNumber, [], "Invalid Greek VAT number (ΑΦΜ check digit or format)", SRC_DOC));
+    else if (isObj(party) && String(party.country || "").trim() === "GR" && present(party.vatNumber) && /^EL/i.test(String(party.vatNumber).trim()))
+      warn("afm_el_prefix", p + ".vatNumber", party.vatNumber, "Greek VAT number has an 'EL' prefix: the check digit was checked after removing it, but the AADE XSD expects the 9-digit AFM without the EL prefix. Warning only.", SRC_XSD, ["9 digits, no EL prefix"]);
   }
 
   // 3. totals and 4. VAT per line
