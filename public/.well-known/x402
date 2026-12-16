@@ -13061,6 +13061,14 @@
         "GET"
       ],
       "category": "devops"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-cohort-mrr-forecast",
+      "description": "x402-cohort-mrr-forecast: where does the MRR land in 12 months from cohort retention? LTV from the month-3 retention rate, CAC payback, the projected month-12 MRR from the cohort decay curve and a verdict, returning fix_retention / fix_cac / on_track / below_target. Params: cohorts_month=, arpu_usd=, m1_retention_pct=, m3_retention_pct=, cac_usd=, target_mrr_usd= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "saas-metrics"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
