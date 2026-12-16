@@ -49,7 +49,19 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/agent-readiness</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/agent-ready-commerce-checklist</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/agent-seo-explained</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -74,6 +86,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/agentic-rails</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/agentic-regulation-explained</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -344,6 +362,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/instant-checkout-seller-requirements</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/intel-feed</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1015,6 +1039,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-organic-bar-explained</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-payment-rail-fit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1033,6 +1063,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-retention-bar-explained</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-security</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1046,6 +1082,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-seller-trust</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1531,6 +1573,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-credential-exposure</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-crm-cost</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -1706,6 +1754,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-agent-proxy-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-agent-readiness</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -2048,6 +2102,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-buyer-concentration</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-buyer-conformance-suite</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -2797,6 +2857,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-foundation-readiness</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-free-credit-breakeven</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -3145,6 +3211,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-mcp-listing-check</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-md-links</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -3206,6 +3278,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-model-swap-tradeoff</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-monetization-gateway-readiness</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -3307,6 +3385,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-organic-bar-check</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-organic-progress-tracker</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-overcharge-guard</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-parse-name</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -3332,6 +3428,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-payer-attestation</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-payer-quality-audit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -3487,6 +3589,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-price-intel</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-price-rank</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -3494,6 +3602,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-pricing-page-teardown-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-promoted-placement-fit</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -3524,6 +3638,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-queue-depth</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-quote-stability-check</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -3638,6 +3758,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-reorder-point-cost</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-retention-bar-check</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -3835,6 +3961,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-sla-check</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-sla-probe</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
@@ -3968,6 +4100,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-tools/x402-tax-rate-check</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-tools/x402-test-buy-readiness</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
