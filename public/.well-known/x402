@@ -13005,6 +13005,14 @@
         "GET"
       ],
       "category": "developer-tools"
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-tts-cost",
+      "description": "x402-tts-cost: what does an agent's text-to-speech pipeline cost per month? Raw characters, the retry tax on rejected takes, audio minutes produced, the human voice-over equivalent for the same audio and a verdict, returning cut_regen / keep_automating / cost_fine. Params: chars_day=, price_per_1k_chars_usd=, retry_rate_pct=, chars_per_audio_minute=, human_vo_usd_min= (required). Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "developer-tools"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
