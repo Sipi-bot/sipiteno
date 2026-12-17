@@ -61,14 +61,14 @@ export function toolList() {
     title: "List tools and prices (free)",
     description: "Free. Lists every paid Sipiteno tool with its price in USDC on Base, the x402 payment details (scheme, network, asset, payTo) and the equivalent HTTP route. Call this first to see what each check costs.",
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
-    annotations: { readOnlyHint: true, openWorldHint: false },
+    annotations: { title: "List tools and prices (free)", readOnlyHint: true, openWorldHint: false },
   };
   const paid = PAID.map((p) => ({
     name: p.name,
     title: p.tool.serviceName,
     description: `${p.tool.description} Paid tool: ${usd(p.tool.priceAtomic)} USDC on Base via x402. Without payment it returns the x402 PaymentRequired (isError) - pay and retry with _meta["x402/payment"].`,
     inputSchema: inputSchemaFor(p.tool),
-    annotations: { readOnlyHint: true, openWorldHint: true, idempotentHint: true },
+    annotations: { title: p.tool.serviceName, readOnlyHint: true, openWorldHint: true, idempotentHint: true },
     _meta: { "x402/price": { amount: String(p.tool.priceAtomic), asset: "USDC", network: "eip155:8453", usd: usd(p.tool.priceAtomic) }, "x402/http": `${p.method} https://sipiteno.com${p.tool.path}` },
   }));
   return [free, ...paid];

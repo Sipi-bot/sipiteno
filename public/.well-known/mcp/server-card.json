@@ -35,7 +35,8 @@
       },
       "annotations": {
         "readOnlyHint": true,
-        "openWorldHint": false
+        "openWorldHint": false,
+        "title": "List tools and prices (free)"
       }
     },
     {
@@ -75,7 +76,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Sign-or-Stop: pre-sign verdict for Base transactions"
       },
       "_meta": {
         "x402/price": {
@@ -119,7 +121,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno x402 Pay Preflight"
       }
     },
     {
@@ -154,7 +157,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno x402 Trust Check"
       }
     },
     {
@@ -186,7 +190,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Package Guard"
       }
     },
     {
@@ -209,7 +214,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Base Token Safety"
       }
     },
     {
@@ -232,7 +238,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Domain Trust Check"
       }
     },
     {
@@ -255,7 +262,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Email Check"
       }
     },
     {
@@ -278,7 +286,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno EU VAT Check (VIES)"
       }
     },
     {
@@ -314,7 +323,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno FX Rate (ECB)"
       }
     },
     {
@@ -337,7 +347,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Page Read"
       }
     },
     {
@@ -360,7 +371,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Store Policy Card"
       }
     },
     {
@@ -383,7 +395,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Prompt-Injection Screen"
       }
     },
     {
@@ -406,7 +419,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Store Check"
       }
     },
     {
@@ -452,7 +466,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Sanctions Name Screen (OFAC)"
       }
     },
     {
@@ -492,7 +507,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno Tx Guard (pre-sign check, Base)"
       }
     },
     {
@@ -519,7 +535,8 @@
       "annotations": {
         "readOnlyHint": true,
         "openWorldHint": true,
-        "idempotentHint": true
+        "idempotentHint": true,
+        "title": "Sipiteno IBAN + BIC Check"
       }
     }
   ]
