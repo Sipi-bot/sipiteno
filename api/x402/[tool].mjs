@@ -603,6 +603,9 @@ import { x402ShibariumRailFitTool } from "../_lib/x402tools/x402-shibarium-rail-
 import { x402PayerQualityClassifierTool } from "../_lib/x402tools/x402-payer-quality-classifier.mjs";
 import { x402XdcRailFitTool } from "../_lib/x402tools/x402-xdc-rail-fit.mjs";
 import { x402PersonalAgentOptTool } from "../_lib/x402tools/x402-personal-agent-opt.mjs";
+import { x402TronUsdtFitTool } from "../_lib/x402tools/x402-tron-usdt-fit.mjs";
+import { x402RealVolumeAuditTool } from "../_lib/x402tools/x402-real-volume-audit.mjs";
+import { x402ShoppingAgentPricingTool } from "../_lib/x402tools/x402-shopping-agent-pricing.mjs";
 import { x402CatalogShortlistTool } from "../_lib/x402tools/x402-catalog-shortlist.mjs";
 import { cardVsProtocolFitTool } from "../_lib/x402tools/x402-card-vs-protocol-fit.mjs";
 import { walletFundFitTool } from "../_lib/x402tools/x402-wallet-fund-fit.mjs";
@@ -1217,6 +1220,9 @@ export const TOOLS = {
   "x402-payer-quality-classifier": x402PayerQualityClassifierTool,
   "x402-xdc-rail-fit": x402XdcRailFitTool,
   "x402-personal-agent-opt": x402PersonalAgentOptTool,
+  "x402-tron-usdt-fit": x402TronUsdtFitTool,
+  "x402-real-volume-audit": x402RealVolumeAuditTool,
+  "x402-shopping-agent-pricing": x402ShoppingAgentPricingTool,
   "x402-catalog-shortlist": x402CatalogShortlistTool,
   "x402-card-vs-protocol-fit": cardVsProtocolFitTool,
   "x402-wallet-fund-fit": walletFundFitTool,
