@@ -30101,7 +30101,7 @@
     "/api/x402/x402-price-benchmark": {
       "get": {
         "summary": "x402-price-benchmark",
-        "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (616 shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
+        "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (619 shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
         "parameters": [
           {
             "name": "price",
@@ -50385,7 +50385,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 616 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 619 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
@@ -56757,6 +56757,248 @@
               "amount": "2000",
               "currency": "usdc",
               "description": "Sipiteno x402 Promo Agent Exposure"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-billing-semantics-fit": {
+      "get": {
+        "summary": "x402 Billing Semantics Fit",
+        "description": "Use when you need to pick a billing semantic for a paid tool - Treg's engine (2026-12-17) splits tool billing into per_call, per_success and per_result and never charges caller-faultless errors; Protocolis bills $0.10 only for a finished verified task. Failure rate, result variability and outcome verifiability decide the accepted bill. Send failure_rate_pct=, result_size_varies=, outcome_verifiable= to x402-billing-semantics-fit. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "failure_rate_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of calls that fail or return nothing useful, percent, number, required",
+            "example": "22"
+          },
+          {
+            "name": "result_size_varies",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if the amount of returned data varies call to call, else 0, required",
+            "example": "0"
+          },
+          {
+            "name": "outcome_verifiable",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if success is machine-verifiable (delivered row, confirmed answer), else 0, required",
+            "example": "1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Billing Semantics Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-storefront-vs-domain-fit": {
+      "get": {
+        "summary": "x402 Storefront vs Domain Fit",
+        "description": "Use when you need to choose between a no-code agent storefront and your own domain storefront - Xona Merchant (16 Dec) lists APIs, files or notes for AI agents, zero code, USDC via PayAI Network, but listings live on the storefront's domain, so catalog scale, brand needs and receipt ownership decide the surface. Send listing_count=, brand_control_needed=, own_receipts_needed=, speed_over_control= to x402-storefront-vs-domain-fit. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "listing_count",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "number of listings you intend to sell, integer, required",
+            "example": "3"
+          },
+          {
+            "name": "brand_control_needed",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if buyers must associate the tool with your brand, else 0, required",
+            "example": "0"
+          },
+          {
+            "name": "own_receipts_needed",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if you need your own receipts and settlement records, else 0, required",
+            "example": "0"
+          },
+          {
+            "name": "speed_over_control",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if listing today matters more than owning the surface, else 0, required",
+            "example": "1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Storefront vs Domain Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-undercut-response-fit": {
+      "get": {
+        "summary": "x402 Undercut Response Fit",
+        "description": "Use when a paid competitor undercuts your API price - Protoface launched Muse Video 2 at $0.079/s on 2026-12-17, 10% under the $0.08 standard for the same model, and agents route to the cheapest qualifying endpoint, so the right response depends on undercut depth, demand base and switching friction. Send undercut_pct=, paid_settlements_30d=, switching_cost_low=, same_capability= to x402-undercut-response-fit. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "undercut_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "how much cheaper the competitor is in percent, number, required",
+            "example": "10"
+          },
+          {
+            "name": "paid_settlements_30d",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your settled paid calls in 30 days, integer, required",
+            "example": "150"
+          },
+          {
+            "name": "switching_cost_low",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if buyers can switch with a one-line change, else 0, required",
+            "example": "1"
+          },
+          {
+            "name": "same_capability",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if the competitor offers the same capability, else 0, required",
+            "example": "1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Undercut Response Fit"
             }
           ],
           "price": {
