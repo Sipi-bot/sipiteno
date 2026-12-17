@@ -1592,12 +1592,14 @@
   },
   "watchlist_2026_12_17": {
     "mcpbay": "SUBMITTED 17 Dec via sales@sipiteno.com Google OAuth; review by email",
-    "chatgpt_apps_sdk": "PREP DONE 17 Dec: annotations.title on all 624 MCP tools + server-card sync deployed to prod (was Claude's 662 suggestions). Next: connect at chatgpt.com/plugins -> needs ChatGPT login in Vault",
+    "chatgpt_apps_sdk": "BLOCKED on account: no ChatGPT login in Vault, chatgpt.com/plugins not signed in; prod metadata ready (624 tools annotations.title deployed 17 Dec). Need Maryan to save/login ChatGPT once, then connect https://sipiteno.com/mcp as custom plugin",
     "suprsonic_47_list": "DONE: extracted all 47 -> backlog key suprsonic_47_2026_12_17 with coverage flags",
     "sui_agent_payments": "Sui Agent Payments mainnet public beta (Dec 10) with own directory; new rail - only if a buyer/channel demands (fleet playbook rule)",
     "allunity_micar": "AllUnity (BaFin) launched agentic payments in MiCAR e-money tokens (Dec 9); EU rail option, watch",
     "stripe_agentic": "Stripe expanding into agentic commerce + stablecoin APIs; we already sell kit via Stripe links - watch for agent checkout",
-    "x402_market_data": "C Research Dec 2-15: 3.7M x402 payments = $737K total; 55% count to one contest (AX1), 50% of value from one payer loop - real buyer demand is small; keep per-call pricing + free previews + distribution breadth strategy"
+    "x402_market_data": "C Research Dec 2-15: 3.7M x402 payments = $737K total; 55% count to one contest (AX1), 50% of value from one payer loop - real buyer demand is small; keep per-call pricing + free previews + distribution breadth strategy",
+    "aws_marketplace": "Listing prod-4mduabltwdrb4 (Agent Prechecks, FREE) in review - public URL 404 on 18 Dec (not yet live). Portal re-check blocked: AWS 'Making sure it's you' image challenge does not render in embedded browser; needs Maryan GUI login (password in Vault, TOTP via shared-totp)",
+    "claude_directory": "SUBMITTED 17 Dec for review (624 tools, connector). Metadata fixes (annotations.title) deployed 17 Dec - resync next refresh"
   },
   "suprsonic_47_2026_12_17": {
     "source": "https://suprsonic.ai/articles/where-to-list-your-api-or-mcp-server-2026 (extracted via browser 17 Dec)",
