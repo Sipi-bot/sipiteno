@@ -214,6 +214,11 @@ export default async function handler(req, res, deps = {}) {
     resource,
     accepts: [requirements],
     extensions: { bazaar },
+    facilitator: CDP_FACILITATOR,
+    facilitatorCdp: CDP_FACILITATOR,
+    paymentHeader: "X-PAYMENT",
+    howto: "GET this URL unpaid -> 402 challenge. Retry with X-PAYMENT (EIP-3009 Base USDC -> payTo via CDP facilitator) to run the store check.",
+    payment_safety: "No charge on error: payment settles only after a real answer from the store.",
   };
 
   async function paymentRequired(error, extra = {}, ev = {}) {
