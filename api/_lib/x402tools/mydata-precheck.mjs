@@ -381,6 +381,24 @@ const SAMPLE_INVOICE = {
 };
 export { SAMPLE_INVOICE };
 
+// Flat-string example for the query-string contract (GET previews, llms, docs):
+// one xml param carrying the same sample invoice as SAMPLE_INVOICE.
+const SAMPLE_XML = [
+  "<InvoicesDoc><invoice>",
+  "<issuer><vatNumber>090000045</vatNumber><country>GR</country><branch>0</branch></issuer>",
+  "<counterpart><vatNumber>100000003</vatNumber><country>GR</country><branch>0</branch>",
+  "<address><postalCode>10184</postalCode><city>ATHINA</city></address></counterpart>",
+  "<invoiceHeader><series>A</series><aa>101</aa><issueDate>2026-12-16</issueDate><invoiceType>1.1</invoiceType><currency>EUR</currency></invoiceHeader>",
+  "<paymentMethods><paymentMethodDetails><type>3</type><amount>124.00</amount></paymentMethodDetails></paymentMethods>",
+  "<invoiceDetails><lineNumber>1</lineNumber><netValue>100.00</netValue><vatCategory>1</vatCategory><vatAmount>24.00</vatAmount>",
+  "<incomeClassification><classificationType>E3_561_001</classificationType><classificationCategory>category1_1</classificationCategory><amount>100.00</amount></incomeClassification></invoiceDetails>",
+  "<invoiceSummary><totalNetValue>100.00</totalNetValue><totalVatAmount>24.00</totalVatAmount><totalWithheldAmount>0</totalWithheldAmount>",
+  "<totalFeesAmount>0</totalFeesAmount><totalStampDutyAmount>0</totalStampDutyAmount><totalOtherTaxesAmount>0</totalOtherTaxesAmount>",
+  "<totalDeductionsAmount>0</totalDeductionsAmount><totalGrossValue>124.00</totalGrossValue>",
+  "<incomeClassification><classificationType>E3_561_001</classificationType><classificationCategory>category1_1</classificationCategory><amount>100.00</amount></incomeClassification></invoiceSummary>",
+  "</invoice></InvoicesDoc>",
+].join("");
+
 export const mydataPrecheckTool = {
   slug: "mydata-precheck",
   path: "/api/x402/mydata-precheck",
@@ -401,7 +419,7 @@ export const mydataPrecheckTool = {
     xml: { type: "string", description: "alternative to the JSON fields: the myDATA <InvoicesDoc> XML (one invoice) as a string, max 100,000 chars" },
   },
   required: [],
-  exampleQuery: SAMPLE_INVOICE,
+  exampleQuery: { xml: SAMPLE_XML },
   outputSchema: {
     type: "object",
     properties: {
@@ -426,8 +444,22 @@ export const mydataPrecheckTool = {
     if (!n.ok) return { ok: false, error: n.error, hint: (n.hint ? n.hint + " | " : "") + DISCLAIMER };
     return n;
   },
-  async run({ invoice, input_format }) {
-    return { ok: true, result: { ...precheck(invoice), input_format, checked_at: new Date().toISOString() } };
+  async run(q) {
+    // run() normalizes raw input itself so both the router path (validate ->
+    // normalized {invoice, input_format}) and direct run(exampleQuery) work;
+    // never throws: invalid input returns a structured failing verdict.
+    const n = normalizeInput(q && typeof q === "object" ? q : {});
+    if (!n.ok) {
+      return {
+        ok: true,
+        result: {
+          pass: false, invoice_type: null, lines: 0,
+          errors: [{ rule: "input", aade_code: 0, path: "$", got: "", allowed: [], message: n.error + (n.hint ? ": " + n.hint : ""), source: "input", aade_doc_version: AADE_DOC_VERSION }],
+          warnings: [], checks: [], aade_doc_version: AADE_DOC_VERSION, source: AADE_SOURCE, method: "POST", input_format: "json", disclaimer: DISCLAIMER,
+        },
+      };
+    }
+    return { ok: true, result: { ...precheck(n.value.invoice), input_format: n.value.input_format, checked_at: new Date().toISOString() } };
   },
 };
 

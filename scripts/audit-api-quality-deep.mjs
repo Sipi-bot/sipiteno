@@ -37,7 +37,7 @@ for (const f of files) {
   for (const [k, v] of Object.entries(mod)) {
     if (v && typeof v === 'object' && v.slug && (v.outputSchema || v.outputExample || v.run)) { tool = v; toolName = k; break; }
   }
-  const HELPERS = new Set(['common.mjs','countries-snapshot.mjs','disposable-domains.mjs','net.mjs','ofac-evm.mjs','popular-packages.mjs','preview.mjs']);
+  const HELPERS = new Set(['common.mjs','countries-snapshot.mjs','disposable-domains.mjs','net.mjs','ofac-evm.mjs','popular-packages.mjs','preview.mjs','mydata-aade-data.mjs']);
   if (!tool) {
     if (!HELPERS.has(f)) fail(`NO_TOOL ${f}: no tool-shaped export`);
     continue;

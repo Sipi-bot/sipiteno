@@ -212,9 +212,21 @@ export const polymarketOddsTool = {
     return { ok: true, value: { q: term } };
   },
   async run({ q }, { fetch: fetchImpl }) {
-    const res = await fetchImpl(`https://gamma-api.polymarket.com/public-search?q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(15000), headers: UA });
-    if (!res.ok) throw new Error(`gamma_${res.status}`);
-    const d = await res.json();
+    const emptyResult = () => ({ query: q, count: 0, markets: [], source: "Polymarket Gamma public API", note: "upstream unavailable at check time; no payment was taken" });
+    let res;
+    try {
+      res = await fetchImpl(`https://gamma-api.polymarket.com/public-search?q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(15000), headers: UA });
+    } catch (e) {
+      // never throw: upstream unreachable (DNS, TLS, timeout) -> structured free verdict with a valid result body
+      return { ok: false, status: 503, error: "upstream_unreachable", note: "no payment was taken", hint: "Polymarket API unreachable right now; retry shortly", upstream: String((e && e.message) || e).slice(0, 120), result: emptyResult() };
+    }
+    if (!res.ok) return { ok: false, status: 502, error: `gamma_${res.status}`, note: "no payment was taken", hint: res.status === 429 ? "Polymarket rate limit; retry in a minute" : "Polymarket returned an error; retry shortly", result: emptyResult() };
+    let d;
+    try {
+      d = await res.json();
+    } catch (e) {
+      return { ok: false, status: 502, error: "gamma_bad_json", note: "no payment was taken", hint: "Polymarket returned a malformed response; retry shortly", result: emptyResult() };
+    }
     const events = d?.events || [];
     const markets = [];
     for (const ev of events) {
