@@ -58,6 +58,7 @@ import { sellerScoreTool } from "../_lib/x402tools/x402-seller-score.mjs";
 import { sellerHealthTool } from "../_lib/x402tools/x402-seller-health.mjs";
 import { toolFinderTool } from "../_lib/x402tools/x402-tool-finder.mjs";
 import { nicheScannerTool } from "../_lib/x402tools/x402-niche-scanner.mjs";
+import { scoutSnapshotTool } from "../_lib/x402tools/x402-scout-snapshot.mjs";
 import { buyAdvisorTool } from "../_lib/x402tools/x402-buy-advisor.mjs";
 import { sellerCompareTool } from "../_lib/x402tools/x402-seller-compare.mjs";
 import { catalogStatsTool } from "../_lib/x402tools/x402-catalog-stats.mjs";
@@ -686,6 +687,7 @@ export const TOOLS = {
   "x402-seller-health": sellerHealthTool,
   "x402-tool-finder": toolFinderTool,
   "x402-niche-scanner": nicheScannerTool,
+  "x402-scout-snapshot": scoutSnapshotTool,
   "x402-buy-advisor": buyAdvisorTool,
   "x402-seller-compare": sellerCompareTool,
   "x402-catalog-stats": catalogStatsTool,

@@ -848,7 +848,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (604 paid tools)
+## x402 tools: full list (623 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -904,6 +904,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Weather](https://sipiteno.com/x402-tools/weather): $0.005 per call
 - [Weather Forecast](https://sipiteno.com/x402-tools/weather-forecast): $0.005 per call
 - [Web Search](https://sipiteno.com/x402-tools/web-search): $0.01 per call
+- [x402 3D Commerce Fit](https://sipiteno.com/x402-tools/x402-3d-commerce-fit): $0.002 per call
 - [A2A Agent Card Audit](https://sipiteno.com/x402-tools/x402-a2a-agent-card-audit): $0.002 per call
 - [A/B Test Runtime Cost](https://sipiteno.com/x402-tools/x402-abtest-runtime-cost): $0.002 per call
 - [ACP Checkout Audit](https://sipiteno.com/x402-tools/x402-acp-checkout-audit): $0.002 per call
@@ -1027,6 +1028,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Batch Settle Fit](https://sipiteno.com/x402-tools/x402-batch-settle-fit): $0.002 per call
 - [Bazaar Metadata](https://sipiteno.com/x402-tools/x402-bazaar-metadata): $0.002 per call
 - [x402 Bill Audit](https://sipiteno.com/x402-tools/x402-bill-audit): $0.005 per call
+- [x402 Billing Semantics Fit](https://sipiteno.com/x402-tools/x402-billing-semantics-fit): $0.002 per call
 - [Break-Even Units](https://sipiteno.com/x402-tools/x402-break-even-units): $0.002 per call
 - [Browser Agent Cost](https://sipiteno.com/x402-tools/x402-browser-agent-cost): $0.002 per call
 - [Browser Fleet Hosting Fit](https://sipiteno.com/x402-tools/x402-browser-fleet-hosting-fit): $0.002 per call
@@ -1046,6 +1048,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [x402 Card vs Protocol Fit](https://sipiteno.com/x402-tools/x402-card-vs-protocol-fit): $0.002 per call
 - [Cart Abandonment Recovery Math](https://sipiteno.com/x402-tools/x402-cart-abandonment-recovery): $0.002 per call
 - [Case](https://sipiteno.com/x402-tools/x402-case): $0.002 per call
+- [x402 Catalog Shortlist](https://sipiteno.com/x402-tools/x402-catalog-shortlist): $0.003 per call
 - [x402 Catalog Stats](https://sipiteno.com/x402-tools/x402-catalog-stats): $0.005 per call
 - [x402 Category Fit](https://sipiteno.com/x402-tools/x402-category-fit): $0.002 per call
 - [CDP Event Cost](https://sipiteno.com/x402-tools/x402-cdp-event-cost): $0.002 per call
@@ -1056,6 +1059,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Channel Payback Fit](https://sipiteno.com/x402-tools/x402-channel-payback-fit): $0.002 per call
 - [Chargeback Fight ROI](https://sipiteno.com/x402-tools/x402-chargeback-fight-roi): $0.002 per call
 - [Chargeback Risk](https://sipiteno.com/x402-tools/x402-chargeback-risk): $0.002 per call
+- [x402 Chat Commerce Fit](https://sipiteno.com/x402-tools/x402-chat-commerce-fit): $0.002 per call
 - [x402 Endpoint Check](https://sipiteno.com/x402-tools/x402-check-endpoint): $0.002 per call
 - [Churn Prediction Payback](https://sipiteno.com/x402-tools/x402-churn-prediction-payback): $0.002 per call
 - [Churn Sanity Check](https://sipiteno.com/x402-tools/x402-churn-sanity-check): $0.005 per call
@@ -1168,6 +1172,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [First TX Flag](https://sipiteno.com/x402-tools/x402-first-tx-flag): $0.002 per call
 - [x402 Fiscal Quarter](https://sipiteno.com/x402-tools/x402-fiscal-quarter): $0.002 per call
 - [x402 Foundation Readiness](https://sipiteno.com/x402-tools/x402-foundation-readiness): $0.002 per call
+- [x402 Free Competitor Fit](https://sipiteno.com/x402-tools/x402-free-competitor-fit): $0.002 per call
 - [Free Credit Breakeven](https://sipiteno.com/x402-tools/x402-free-credit-breakeven): $0.002 per call
 - [Free Shipping Threshold Fit](https://sipiteno.com/x402-tools/x402-free-shipping-threshold-fit): $0.002 per call
 - [Freemium Margin](https://sipiteno.com/x402-tools/x402-freemium-margin): $0.002 per call
@@ -1260,6 +1265,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [x402 Number Words](https://sipiteno.com/x402-tools/x402-number-words): $0.002 per call
 - [Observability Cost](https://sipiteno.com/x402-tools/x402-observability-cost): $0.002 per call
 - [OCR Cost](https://sipiteno.com/x402-tools/x402-ocr-cost): $0.002 per call
+- [x402 Offer Surface Fit](https://sipiteno.com/x402-tools/x402-offer-surface-fit): $0.002 per call
 - [OG Meta](https://sipiteno.com/x402-tools/x402-og-meta): $0.002 per call
 - [Onboarding TTV Cost](https://sipiteno.com/x402-tools/x402-onboarding-ttv-cost): $0.002 per call
 - [Ontario Readiness](https://sipiteno.com/x402-tools/x402-ontario-readiness): $0.002 per call
@@ -1273,6 +1279,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [x402 Payee Binding Check](https://sipiteno.com/x402-tools/x402-payee-binding-check): $0.003 per call
 - [Payer Attestation](https://sipiteno.com/x402-tools/x402-payer-attestation): $0.002 per call
 - [Payer Quality Audit](https://sipiteno.com/x402-tools/x402-payer-quality-audit): $0.003 per call
+- [x402 Payer Quality Classifier](https://sipiteno.com/x402-tools/x402-payer-quality-classifier): $0.002 per call
 - [Payer Risk Cost](https://sipiteno.com/x402-tools/x402-payer-risk-cost): $0.002 per call
 - [Payment Hold](https://sipiteno.com/x402-tools/x402-payment-hold): $0.002 per call
 - [Payment Methods Manifest](https://sipiteno.com/x402-tools/x402-payment-methods-manifest): $0.002 per call
@@ -1281,6 +1288,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [PayTo Stability](https://sipiteno.com/x402-tools/x402-payto-stability): $0.002 per call
 - [PDF Text](https://sipiteno.com/x402-tools/x402-pdf-text): $0.002 per call
 - [x402 Percent](https://sipiteno.com/x402-tools/x402-percent): $0.002 per call
+- [x402 Personal Agent Opt](https://sipiteno.com/x402-tools/x402-personal-agent-opt): $0.003 per call
 - [Phone](https://sipiteno.com/x402-tools/x402-phone): $0.002 per call
 - [x402 Phone Validate](https://sipiteno.com/x402-tools/x402-phone-validate): $0.002 per call
 - [PII Redact](https://sipiteno.com/x402-tools/x402-pii-redact): $0.001 per call
@@ -1302,6 +1310,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Price Intel](https://sipiteno.com/x402-tools/x402-price-intel): $0.002 per call
 - [x402 Price Rank](https://sipiteno.com/x402-tools/x402-price-rank): $0.005 per call
 - [Pricing Page Teardown Cost](https://sipiteno.com/x402-tools/x402-pricing-page-teardown-cost): $0.002 per call
+- [x402 Promo Agent Exposure](https://sipiteno.com/x402-tools/x402-promo-agent-exposure): $0.002 per call
 - [Promoted Placement Fit](https://sipiteno.com/x402-tools/x402-promoted-placement-fit): $0.002 per call
 - [Prompt Budget](https://sipiteno.com/x402-tools/x402-prompt-budget): $0.003 per call
 - [Prompt Cache Economics](https://sipiteno.com/x402-tools/x402-prompt-cache-economics): $0.002 per call
@@ -1317,6 +1326,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Rate Plan](https://sipiteno.com/x402-tools/x402-rate-plan): $0.002 per call
 - [Readability](https://sipiteno.com/x402-tools/x402-readability): $0.002 per call
 - [x402 Reading Time](https://sipiteno.com/x402-tools/x402-reading-time): $0.002 per call
+- [x402 Real Volume Audit](https://sipiteno.com/x402-tools/x402-real-volume-audit): $0.002 per call
 - [Realtime Connections Cost](https://sipiteno.com/x402-tools/x402-realtime-connections-cost): $0.002 per call
 - [Receipt Check](https://sipiteno.com/x402-tools/x402-receipt-check): $0.003 per call
 - [Reconciliation Cost](https://sipiteno.com/x402-tools/x402-reconciliation-cost): $0.002 per call
@@ -1342,6 +1352,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Runway](https://sipiteno.com/x402-tools/x402-runway): $0.002 per call
 - [Sales Call No-Show Cost](https://sipiteno.com/x402-tools/x402-sales-call-no-show-cost): $0.002 per call
 - [Sandbox Fit](https://sipiteno.com/x402-tools/x402-sandbox-fit): $0.002 per call
+- [x402 Scout Snapshot](https://sipiteno.com/x402-tools/x402-scout-snapshot): $0.01 per call
 - [Search API Cost](https://sipiteno.com/x402-tools/x402-search-api-cost): $0.002 per call
 - [Search Rank](https://sipiteno.com/x402-tools/x402-search-rank): $0.002 per call
 - [x402 Secret Token](https://sipiteno.com/x402-tools/x402-secret-token): $0.002 per call
@@ -1363,8 +1374,12 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Session Replay Cost](https://sipiteno.com/x402-tools/x402-session-replay-cost): $0.002 per call
 - [Settle Schedule Fit](https://sipiteno.com/x402-tools/x402-settle-schedule-fit): $0.002 per call
 - [x402 Settle Verify](https://sipiteno.com/x402-tools/x402-settle-verify): $0.005 per call
+- [x402 Settlement Survival](https://sipiteno.com/x402-tools/x402-settlement-survival): $0.002 per call
+- [x402 Shibarium Rail Fit](https://sipiteno.com/x402-tools/x402-shibarium-rail-fit): $0.002 per call
 - [Shipping SLA Cost](https://sipiteno.com/x402-tools/x402-shipping-sla-cost): $0.002 per call
+- [x402 Shopping Agent Pricing](https://sipiteno.com/x402-tools/x402-shopping-agent-pricing): $0.002 per call
 - [Signature SLA Desk](https://sipiteno.com/x402-tools/x402-signature-sla): $0.002 per call
+- [x402 Skill Supply Chain Audit](https://sipiteno.com/x402-tools/x402-skill-supply-chain-audit): $0.002 per call
 - [SLA Check](https://sipiteno.com/x402-tools/x402-sla-check): $0.002 per call
 - [x402 SLA Probe](https://sipiteno.com/x402-tools/x402-sla-probe): $0.005 per call
 - [x402 Slugify](https://sipiteno.com/x402-tools/x402-slugify): $0.002 per call
@@ -1379,6 +1394,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [x402 SRT Shift](https://sipiteno.com/x402-tools/x402-srt-shift): $0.002 per call
 - [SSL Cert Cost](https://sipiteno.com/x402-tools/x402-ssl-cert-cost): $0.002 per call
 - [Startup Signal Lookup](https://sipiteno.com/x402-tools/x402-startup-signal-lookup): $0.005 per call
+- [x402 Storefront vs Domain Fit](https://sipiteno.com/x402-tools/x402-storefront-vs-domain-fit): $0.002 per call
 - [x402 Strip Accents](https://sipiteno.com/x402-tools/x402-strip-accents): $0.002 per call
 - [x402 Strip HTML](https://sipiteno.com/x402-tools/x402-strip-html): $0.002 per call
 - [x402 Strip Markdown](https://sipiteno.com/x402-tools/x402-strip-markdown): $0.002 per call
@@ -1417,10 +1433,12 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Translate](https://sipiteno.com/x402-tools/x402-translate): $0.002 per call
 - [Trial Conversion](https://sipiteno.com/x402-tools/x402-trial-conversion): $0.002 per call
 - [Trial Length Fit](https://sipiteno.com/x402-tools/x402-trial-length-fit): $0.002 per call
+- [x402 TRON USDT Fit](https://sipiteno.com/x402-tools/x402-tron-usdt-fit): $0.002 per call
 - [TTS Cost](https://sipiteno.com/x402-tools/x402-tts-cost): $0.002 per call
 - [x402 Tx Audit](https://sipiteno.com/x402-tools/x402-tx-audit): $0.01 per call
 - [UA Parse](https://sipiteno.com/x402-tools/x402-ua-parse): $0.002 per call
 - [UCP Readiness](https://sipiteno.com/x402-tools/x402-ucp-readiness): $0.002 per call
+- [x402 Undercut Response Fit](https://sipiteno.com/x402-tools/x402-undercut-response-fit): $0.002 per call
 - [Units](https://sipiteno.com/x402-tools/x402-units): $0.002 per call
 - [Uptime SLA Calculator](https://sipiteno.com/x402-tools/x402-uptime-sla-calculator): $0.002 per call
 - [Uptime SLA Credit](https://sipiteno.com/x402-tools/x402-uptime-sla-credit): $0.002 per call
@@ -1451,6 +1469,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [x402 Word Frequency](https://sipiteno.com/x402-tools/x402-word-frequency): $0.002 per call
 - [Workflow Pricing](https://sipiteno.com/x402-tools/x402-workflow-pricing): $0.002 per call
 - [Workspace MCP Quota Fit](https://sipiteno.com/x402-tools/x402-workspace-mcp-quota-fit): $0.002 per call
+- [x402 XDC Rail Fit](https://sipiteno.com/x402-tools/x402-xdc-rail-fit): $0.002 per call
 - [XRPL Address Verify Desk](https://sipiteno.com/x402-tools/x402-xrpl-address-verify): $0.002 per call
 - [XRPL Dispute Pack](https://sipiteno.com/x402-tools/x402-xrpl-dispute-pack): $0.002 per call
 - [XRPL Micropay Fit Desk](https://sipiteno.com/x402-tools/x402-xrpl-micropay-fit): $0.002 per call
