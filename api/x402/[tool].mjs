@@ -609,6 +609,9 @@ import { x402ShoppingAgentPricingTool } from "../_lib/x402tools/x402-shopping-ag
 import { x402SkillSupplyChainAuditTool } from "../_lib/x402tools/x402-skill-supply-chain-audit.mjs";
 import { x402ThreeDCommerceFitTool } from "../_lib/x402tools/x402-3d-commerce-fit.mjs";
 import { x402FreeCompetitorFitTool } from "../_lib/x402tools/x402-free-competitor-fit.mjs";
+import { x402PromoAgentExposureTool } from "../_lib/x402tools/x402-promo-agent-exposure.mjs";
+import { x402OfferSurfaceFitTool } from "../_lib/x402tools/x402-offer-surface-fit.mjs";
+import { x402ChatCommerceFitTool } from "../_lib/x402tools/x402-chat-commerce-fit.mjs";
 import { x402CatalogShortlistTool } from "../_lib/x402tools/x402-catalog-shortlist.mjs";
 import { cardVsProtocolFitTool } from "../_lib/x402tools/x402-card-vs-protocol-fit.mjs";
 import { walletFundFitTool } from "../_lib/x402tools/x402-wallet-fund-fit.mjs";
@@ -1229,6 +1232,9 @@ export const TOOLS = {
   "x402-skill-supply-chain-audit": x402SkillSupplyChainAuditTool,
   "x402-3d-commerce-fit": x402ThreeDCommerceFitTool,
   "x402-free-competitor-fit": x402FreeCompetitorFitTool,
+  "x402-promo-agent-exposure": x402PromoAgentExposureTool,
+  "x402-offer-surface-fit": x402OfferSurfaceFitTool,
+  "x402-chat-commerce-fit": x402ChatCommerceFitTool,
   "x402-catalog-shortlist": x402CatalogShortlistTool,
   "x402-card-vs-protocol-fit": cardVsProtocolFitTool,
   "x402-wallet-fund-fit": walletFundFitTool,
