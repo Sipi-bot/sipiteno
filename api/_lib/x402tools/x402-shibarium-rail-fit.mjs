@@ -106,7 +106,7 @@ export const x402ShibariumRailFitTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno x402 Shibarium Rail Fit",
   tags: ["x402", "payments", "apis"],
-  description: "Use when you need to decide whether to add the Shibarium x402 rail - it went live 2026-12-16 with six tokens and same-contract-addresses compatibility, but settled zero SHIB payments and no confirmed agent payer in its first morning, so the rail works and demand is unproven. Send base_settlements_30d=, price_usd=, shib_audience=, multi_rail_already= and get add, wait or skip with the ops cost spelled out. $0.002 on Base.",
+  description: "Use when you need to decide whether to add the Shibarium x402 rail - it went live 2026-12-16 with six tokens and same-contract-addresses compatibility, but settled zero SHIB payments and no confirmed agent payer in its first morning. Send base_settlements_30d=, price_usd=, shib_audience=, multi_rail_already= to x402-shibarium-rail-fit for add, wait or skip with the ops cost spelled out. $0.002 on Base.",
   params: {
     base_settlements_30d: { description: "settled paid calls on your main rail in the last 30 days, integer, required" },
     price_usd: { description: "your price per call in USD, number, required" },

@@ -193,5 +193,35 @@ a{color:#1a56db}
 <div class="money"><strong>Monetization:</strong> sell to budget-owners, not to chat users - price per delivered task with <a href="/x402-tools/x402-agent-task-cost">x402-agent-task-cost</a> ($0.002), and publish revocation/limit semantics next to your checkout to pass the trust screen.</div>
 </div>
 
+<div class="news">
+<h3>26. XDC Network adds x402 support; no volumes, no timeline <span class="tag">new rail</span></h3>
+<p>XDC Network (trade finance, cross-border and supply-chain settlement) announced x402 support as an M2M settlement channel. The announcement discloses no transaction volumes, no partners, no launch timeline, and how know-your-agent checks and payee whitelists embed into settlement is an open question.</p>
+<div class="money"><strong>Monetization:</strong> grade the add/wait/skip decision with <a href="/x402-tools/x402-xdc-rail-fit">x402-xdc-rail-fit</a> ($0.002) - with no client integration path published, even audience-fit sellers belong on a watchlist first.</div>
+</div>
+
+<div class="news">
+<h3>27. 57% of classified x402 payments on Base are script-like; humans are 0.1% of payers but 10.8% of value <span class="tag">market data</span></h3>
+<p>A 30-day Base snapshot (89,559 payments, 4,508 payers) classified payers by on-chain behavior: 57.3% script-like (same amount repeated, one payTo hammered), 35.1% operator-test (funded by the seller's own side), 7.5% agent-like, 0.1% human-like. The 17 human-like payers carried 10.8% of USDC value - bots pay fractions of a cent, so settlement COUNTS are the manufacturable metric.</p>
+<div class="money"><strong>Monetization:</strong> classify your own payer mix with <a href="/x402-tools/x402-payer-quality-classifier">x402-payer-quality-classifier</a> ($0.002) and quote dollars plus distinct payers, never raw settlement counts.</div>
+</div>
+
+<div class="news">
+<h3>28. Adobe ships Personal Agent Optimization; 1 in 10 agent-visited pages errors <span class="tag">new budget</span></h3>
+<p>Adobe unveiled Commerce Business Agent and Personal Agent Optimization: recognize personal AI agents, read intent signals, and let brands authorize exactly which products, offers and actions agents may complete (display-only allowed). Cyber Week data: LLM-channel traffic +91% YoY converting 72% higher than non-AI channels; 1 in 10 retail pages an agent visits hit an error, 1 in 8 agent searches failed.</p>
+<div class="money"><strong>Monetization:</strong> score PAO readiness from your own numbers with <a href="/x402-tools/x402-personal-agent-opt">x402-personal-agent-opt</a> ($0.003) - fix agent errors first, declare authorized actions second, then sell into the 72%-lift channel.</div>
+</div>
+
+<div class="news">
+<h3>29. 136.7M x402 settlements, 21% provably fictitious; only 52% of advertised hosts still answer <span class="tag">measurement</span></h3>
+<p>A population-scale Base study (280 days) put settlements at 136,708,672 worth $44.1M, with 21.2% fictitious and genuine independent value bounded between $187,861 and $20.26M. Of 910 advertised hosts, only 52.09% still return a live payment challenge - half the advertised supply is dead.</p>
+<div class="money"><strong>Monetization:</strong> stay in the alive half: check your runway before the cull with <a href="/x402-tools/x402-settlement-survival">x402-settlement-survival</a> ($0.002) and keep your 402 challenge live - the other half is disappearing from discovery.</div>
+</div>
+
+<div class="news">
+<h3>30. Three header bugs break agent wallets; fixes validate on x402scan <span class="tag">validation</span></h3>
+<p>Ledger and Loom tested x402 v2 across 95 live Base endpoints: the three silent killers are legacy v1 payloads (network "base" instead of CAIP-2 eip155:8453), oversized PAYMENT-REQUIRED headers over 4 KB tripping HEADERS_OVERFLOW, and invalid Bazaar discovery schemas. Their fix bar: header under 1.8 KB and zero x402scan warnings.</p>
+<div class="money"><strong>Monetization:</strong> this is the spec our catalog already meets - every sipiteno.com route ships v2 CAIP-2 challenges, max decoded header 561 B (measured across all 610 routes on 17 Dec), and valid Bazaar schemas. Copy the bar into your own listing pitch.</div>
+</div>
+
 </body>
 </html>

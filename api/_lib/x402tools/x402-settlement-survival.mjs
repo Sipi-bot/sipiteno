@@ -108,7 +108,7 @@ export const x402SettlementSurvivalTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno x402 Settlement Survival",
   tags: ["x402", "catalogs", "apis"],
-  description: "Use when you need to know whether your catalog listing survives the 30-day no-settlement cull - the Coinbase catalog removes endpoints that go a month without a settlement, deletes ~720 listings a day, and the Bazaar median listing has exactly 1 paying wallet. Send days_since_last_settlement=, distinct_payers_30d=, listing_age_days=, price_usd= and get the runway, the risk verdict and the one action that keeps you listed. $0.002 on Base.",
+  description: "Use when you need to know whether your catalog listing survives the 30-day no-settlement cull - the Coinbase catalog removes endpoints that go a month without a settlement, deletes ~720 listings a day, and the Bazaar median listing has 1 paying wallet. Send days_since_last_settlement=, distinct_payers_30d=, listing_age_days=, price_usd= to x402-settlement-survival for runway, risk verdict and the action that keeps you listed. $0.002 on Base.",
   params: {
     days_since_last_settlement: { description: "days since your endpoint's last settled (paid) call, integer, required" },
     distinct_payers_30d: { description: "distinct paying wallets in the last 30 days, integer, required" },
@@ -152,7 +152,7 @@ export const x402SettlementSurvivalTool = {
       { check: "payer_base_repeat_buyers", pass: false, note: "1 distinct payers in 30 days - the Bazaar median is 1 and only 3.48% of 53,512 listings reached 5+ payers; one-time buyers do not keep a listing alive" },
       { check: "price_band_discoverability", pass: true, note: "price $0.005 sits in a discoverable band (median $0.005, 90th percentile $0.031)" },
       { check: "new_listing_churn_window", pass: true, note: "listing is past the highest-churn new-listing window" },
-      { check: "settlement_recency_watch", pass: false, note: "26 days without settlement is in the watch band (7-19 days) - one promotion action this week resets the clock" },
+      { check: "settlement_recency_watch", pass: true, note: "settlement recency is healthy" },
     ],
     verdict: "at_risk",
     money_note: "26 days since the last settlement leaves 4 days before the catalog cull - with 1 payers there is no organic demand buying time",

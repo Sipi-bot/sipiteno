@@ -7,7 +7,7 @@
 <meta name="description" content="x402 Strip HTML: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/x402-strip-html">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"x402 Strip HTML","item":"https://sipiteno.com/x402-tools/x402-strip-html"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"x402 Strip HTML","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-strip-html","description":"html=, keep_lines=.","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"x402 Strip HTML","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-strip-html","description":"HTML to plain text, offline. script/style/noscript contents dropped, block tags become line breaks, inline tags vanish, common named and numeric entities decoded (from &amp; to &#39;). keep_lines=true (default) preserves line structure; keep_lines=false collapses to single spaces. Returns the…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -35,14 +35,14 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
-<p>html=, keep_lines=.</p>
+<p>HTML to plain text, offline. script/style/noscript contents dropped, block tags become line breaks, inline tags vanish, common named and numeric entities decoded (from &amp;amp; to &amp;#39;). keep_lines=true (default) preserves line structure; keep_lines=false collapses to single spaces. Returns the text, tags-removed count and word count. For cleaning scraped pages before LLM input. Deterministic, no external calls. $0.002 USDC on Base. Preview at /api/x402/x402-strip-html-preview.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-strip-html-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-strip-html">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>html</code> (required) - The HTML to convert to plain text</li><li><code>keep_lines</code> - false to collapse all whitespace to single spaces (default true)</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 <h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-alphabet-index">x402 Alphabet Index</a></li><li><a href="/x402-tools/x402-case">Case</a></li><li><a href="/x402-tools/x402-extract-acronyms">x402 Extract Acronyms</a></li><li><a href="/x402-tools/x402-extract-ages">x402 Extract Ages</a></li><li><a href="/x402-tools/x402-extract-angles">x402 Extract Angles</a></li><li><a href="/x402-tools/x402-extract-bearings">x402 Extract Bearings</a></li><li><a href="/x402-tools/x402-extract-cashtags">x402 Extract Cashtags</a></li><li><a href="/x402-tools/x402-extract-code-blocks">x402 Extract Code Blocks</a></li></ul>
-<footer>Sipiteno runs 604 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<footer>Sipiteno runs 610 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>

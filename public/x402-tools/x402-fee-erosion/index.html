@@ -35,14 +35,14 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
-<p>What settlement fees take from your x402 revenue: fee share of each settlement, net revenue per call after gas and facilitator cut, monthly and annual net, the minimum sale price keeping fees under 10 percent, and the batch size that gets you there. Verdicts: facilitator fee at 10 percent or more can never hit the target, fees at 25 percent or more mean raise price or batch calls, fees under 10 percent mean volume is the lever. $0.002 USDC on Base. Preview at /api/x402/x402-fee-erosion-preview.</p>
+<p>What settlement fees take from your x402 revenue: fee share of each settlement, net revenue per call after gas and facilitator cut, monthly and annual net, the minimum sale price keeping fees under 10 percent, and the batch size that gets you there. Verdicts: facilitator fee at 10 percent or more can never hit the target, fees at 25 percent or more mean raise price or batch calls, fees under 10 percent mean volume is the lever. $0.002 USDC on Base. Preview at /api...</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-fee-erosion-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-fee-erosion">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>sale_price_usd</code> (required) - what a customer pays per call, USD</li><li><code>calls_per_month</code> (required) - calls per month, whole number, 1 or more</li><li><code>gas_usd_per_settlement</code> (required) - gas cost per settlement, USD, 0 or more</li><li><code>facilitator_fee_pct</code> - optional facilitator fee, percent of sale, default 0</li><li><code>calls_per_settlement</code> - optional calls batched into one settlement, whole number, default 1</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 <h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-agent-overlap-cost">Agent Overlap Cost</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Agent Retry Cost</a></li><li><a href="/x402-tools/x402-api-margin">API Margin</a></li><li><a href="/x402-tools/x402-cold-start-cost">Cold Start Cost</a></li><li><a href="/x402-tools/x402-crash-redo-cost">Crash Redo Cost</a></li><li><a href="/x402-tools/x402-duplicate-work-tax">Duplicate Work Tax</a></li><li><a href="/x402-tools/x402-eval-suite-cost">Eval Suite Cost</a></li><li><a href="/x402-tools/x402-fanout-cost">Agent Fanout Cost</a></li></ul>
-<footer>Sipiteno runs 604 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<footer>Sipiteno runs 610 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>

@@ -7,7 +7,7 @@
 <meta name="description" content="Landing Page Abandonment Cost: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/x402-landing-page-abandonment-cost">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Landing Page Abandonment Cost","item":"https://sipiteno.com/x402-tools/x402-landing-page-abandonment-cost"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Landing Page Abandonment Cost","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-landing-page-abandonment-cost","description":"monthly_lp_visitors= (required), conversion_rate_pct= (required), acv_usd= (required), drop_off_pct=, form_fields_now=, form_fields_target=, redesign_cost_usd=.","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Landing Page Abandonment Cost","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-landing-page-abandonment-cost","description":"monthly_lp_visitors=, conversion_rate_pct=, acv_usd= (all three required), drop_off_pct=, form_fields_now=, form_fields_target=, redesign_cost_usd=.","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -35,14 +35,14 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
-<p>monthly_lp_visitors= (required), conversion_rate_pct= (required), acv_usd= (required), drop_off_pct=, form_fields_now=, form_fields_target=, redesign_cost_usd=.</p>
+<p>monthly_lp_visitors=, conversion_rate_pct=, acv_usd= (all three required), drop_off_pct=, form_fields_now=, form_fields_target=, redesign_cost_usd=.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-landing-page-abandonment-cost-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-landing-page-abandonment-cost">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>monthly_lp_visitors</code> (required) - landing page visitors per month, required, integer &gt;= 1</li><li><code>conversion_rate_pct</code> (required) - visitor-to-lead conversion rate in %, required, &gt;= 0</li><li><code>acv_usd</code> (required) - average contract value per lead in USD, required, &gt; 0</li><li><code>drop_off_pct</code> - share of would-be leads that abandon the page in %, default 40</li><li><code>form_fields_now</code> - form fields on the page today, default 9</li><li><code>form_fields_target</code> - form fields after the cut, default 4</li><li><code>redesign_cost_usd</code> - one-off full redesign cost in USD, default 15000</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 <h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-support-deflection-roi">Support Deflection ROI</a></li><li><a href="/x402-tools/x402-cart-abandonment-recovery">Cart Abandonment Recovery Math</a></li><li><a href="/x402-tools/x402-docs-decay-cost">Docs Decay Cost</a></li><li><a href="/x402-tools/x402-incident-oncall-cost">Incident On-Call Cost</a></li><li><a href="/x402-tools/x402-abtest-runtime-cost">A/B Test Runtime Cost</a></li><li><a href="/x402-tools/x402-reconciliation-cost">Reconciliation Cost</a></li><li><a href="/x402-tools/x402-contractor-vs-hire">Contractor vs Hire Math</a></li><li><a href="/x402-tools/x402-email-blast-roi">Email Blast ROI</a></li></ul>
-<footer>Sipiteno runs 604 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<footer>Sipiteno runs 610 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>
