@@ -30101,7 +30101,7 @@
     "/api/x402/x402-price-benchmark": {
       "get": {
         "summary": "x402-price-benchmark",
-        "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (613 shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
+        "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (616 shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
         "parameters": [
           {
             "name": "price",
@@ -50385,7 +50385,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 613 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 616 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
@@ -56515,6 +56515,248 @@
               "amount": "2000",
               "currency": "usdc",
               "description": "Sipiteno x402 Skill Supply Chain Audit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-chat-commerce-fit": {
+      "get": {
+        "summary": "x402 Chat Commerce Fit",
+        "description": "Use when you need to decide whether to sell through a chat-agent commerce channel - Kakao's Kanana Business Connect (16 Dec) links a chat channel and online store so an AI agent consults, orders and settles with user-approved payments, and the channel only pays if audience, catalog data, support and order value clear the bar. Send audience_on_chat=, catalog_data_ready=, support_capacity=, avg_order_usd= to x402-chat-commerce-fit. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "audience_on_chat",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if your buyers are on the chat platform, else 0, required",
+            "example": "1"
+          },
+          {
+            "name": "catalog_data_ready",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if product data is structured and agent-readable, else 0, required",
+            "example": "1"
+          },
+          {
+            "name": "support_capacity",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if you can handle conversational inquiries, else 0, required",
+            "example": "1"
+          },
+          {
+            "name": "avg_order_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your average order value in USD, number, required",
+            "example": "35"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Chat Commerce Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-offer-surface-fit": {
+      "get": {
+        "summary": "x402 Offer Surface Fit",
+        "description": "Use when you need to decide whether to fund incentives into agent offer surfaces - Cardlytics' ACCLO protocol (2026-12-16) lets shopping agents activate card-linked cash-back inside the chat before checkout, and the incentive only pays if order size, repeat-buyer share and agent reach clear the bar. Send avg_order_usd=, incentive_depth_pct=, repeat_buyers_share_pct=, agent_audience= to x402-offer-surface-fit. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "avg_order_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your average order value in USD, number, required",
+            "example": "60"
+          },
+          {
+            "name": "incentive_depth_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "cash-back or incentive value per conversion in USD, number, required",
+            "example": "6"
+          },
+          {
+            "name": "repeat_buyers_share_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of buyers who purchase again within 90 days, percent, number, required",
+            "example": "45"
+          },
+          {
+            "name": "agent_audience",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if buyers reach you through AI agents, else 0, required",
+            "example": "1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Offer Surface Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-promo-agent-exposure": {
+      "get": {
+        "summary": "x402 Promo Agent Exposure",
+        "description": "Use when you need to know if a promotion survives deal-watching agents - Google's Gemini agent now buys the moment a promo goes live via Google Pay (2026-12-16), so a deep, limited-stock promo gets stripped by machines in minutes and never reaches the customers it targeted. Send promo_depth_pct=, stock_units=, agent_audience= to x402-promo-agent-exposure. $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "promo_depth_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "discount depth of the promotion in percent, number, required",
+            "example": "30"
+          },
+          {
+            "name": "stock_units",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "number of promo allocation units, integer, required",
+            "example": "120"
+          },
+          {
+            "name": "agent_audience",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "1 if agents can buy from you today, else 0, required",
+            "example": "1"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Promo Agent Exposure"
             }
           ],
           "price": {
