@@ -94,29 +94,32 @@ const report = { jaypay: [], the402: [], dash: [], payapi: [], idx402: [], note:
 }
 
 // --- lane 3: x402dash (5/h window until 429)
+// 17 Dec directive (Maryan): ALL endpoints in EVERY listing, so the queue is
+// now every catalog slug not yet confirmed in dash_submitted. The old
+// jaypay-filtered "new tools only" strategy is retired. Hourly cron drains
+// ~6 per window; ~600 endpoints = ~4-5 days of autonomous runs.
 {
-  const jaypayDone = bk.jaypay_submitted || [];
-  // free, network-less skip: drop every slug already distributed via jaypay before the quota slice
-  const skipped = (bk.dash_pending || []).filter((s) => jaypayDone.includes(s)).length;
-  bk.dash_pending = (bk.dash_pending || []).filter((s) => !jaypayDone.includes(s));
-  const queue = (bk.dash_pending || []).filter(Boolean);
+  if (!bk.dash_submitted) bk.dash_submitted = [];
+  const dashDone = new Set(bk.dash_submitted);
+  const queue = allSlugs.filter((s) => !dashDone.has(s));
   let sent = 0, ok = 0, rm = 0, windowOpen = true;
   for (const slug of queue.slice(0, 6)) {
     if (!windowOpen) break;
-    const r = res.find((x) => x.url.includes("/" + slug));
-    if (!r) { report.dash.push(`${slug} not-in-manifest, removed`); bk.dash_pending = (bk.dash_pending || []).filter((s) => s !== slug); continue; }
+    const r = res.find((x) => slugOf(x.url) === slug);
+    if (!r) { report.dash.push(`${slug} not-in-manifest, skipped`); continue; }
     const v = svc(r);
     const out = await post("https://api.x402dash.com/v1/register", {
       url: v.url, name: v.name, description: v.description, category: v.category, tags: ["x402"],
     });
     report.dash.push(`${slug} ${out.s} ${out.d}`);
-    if (out.s === 201) { ok++; bk.dash_pending = (bk.dash_pending || []).filter((s) => s !== slug); }
-    else if (out.s === 409) { rm++; bk.dash_pending = (bk.dash_pending || []).filter((s) => s !== slug); }
+    if (out.s === 201) { ok++; bk.dash_submitted.push(slug); }
+    else if (out.s === 409) { rm++; bk.dash_submitted.push(slug); }
     else if (out.s === 429 || out.s === 0) { windowOpen = false; report.dash.push("window closed, stopping"); }
     sent++;
     await new Promise((r2) => setTimeout(r2, 1500));
   }
-  report.note.push(`dash sent ${sent}, 201 ${ok}, 409 ${rm}, skipped ${skipped} (in jaypay_submitted), queue left ${(bk.dash_pending || []).length}`);
+  const left = Math.max(0, queue.length - sent);
+  report.note.push(`dash sent ${sent}, 201 ${ok}, 409 ${rm}, queue left ${left} of ${allSlugs.length}`);
 }
 
 // --- lane 4: payapi.market (POST /api/agent/submit-listing {url, email}; only paid URL, bare-curl 402 confirm first)
@@ -180,4 +183,4 @@ for (const l of report.the402) console.log("  the402: " + l);
 for (const l of report.dash) console.log("  dash: " + l);
 for (const l of report.payapi || []) console.log("  payapi: " + l);
 for (const l of report.idx402 || []) console.log("  402index: " + l);
-console.log("  catalog slugs: " + allSlugs.length + " | jaypay done: " + (bk.jaypay_submitted || []).length + " | the402 done: " + (bk.the402_submitted || []).length + " | dash queue: " + (bk.dash_pending || []).length + " | payapi tracked: " + (bk.payapi_submitted || []).length + " | 402index done: " + (bk.idx402_submitted || []).length);
+console.log("  catalog slugs: " + allSlugs.length + " | jaypay done: " + (bk.jaypay_submitted || []).length + " | the402 done: " + (bk.the402_submitted || []).length + " | dash done: " + (bk.dash_submitted || []).length + " | payapi tracked: " + (bk.payapi_submitted || []).length + " | 402index done: " + (bk.idx402_submitted || []).length);
