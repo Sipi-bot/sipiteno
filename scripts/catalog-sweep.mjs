@@ -95,6 +95,10 @@ const report = { jaypay: [], the402: [], dash: [], payapi: [], idx402: [], note:
 
 // --- lane 3: x402dash (5/h window until 429)
 {
+  const jaypayDone = bk.jaypay_submitted || [];
+  // free, network-less skip: drop every slug already distributed via jaypay before the quota slice
+  const skipped = (bk.dash_pending || []).filter((s) => jaypayDone.includes(s)).length;
+  bk.dash_pending = (bk.dash_pending || []).filter((s) => !jaypayDone.includes(s));
   const queue = (bk.dash_pending || []).filter(Boolean);
   let sent = 0, ok = 0, rm = 0, windowOpen = true;
   for (const slug of queue.slice(0, 6)) {
@@ -112,7 +116,7 @@ const report = { jaypay: [], the402: [], dash: [], payapi: [], idx402: [], note:
     sent++;
     await new Promise((r2) => setTimeout(r2, 1500));
   }
-  report.note.push(`dash sent ${sent}, 201 ${ok}, 409 ${rm}, queue left ${(bk.dash_pending || []).length}`);
+  report.note.push(`dash sent ${sent}, 201 ${ok}, 409 ${rm}, skipped ${skipped} (in jaypay_submitted), queue left ${(bk.dash_pending || []).length}`);
 }
 
 // --- lane 4: payapi.market (POST /api/agent/submit-listing {url, email}; only paid URL, bare-curl 402 confirm first)
