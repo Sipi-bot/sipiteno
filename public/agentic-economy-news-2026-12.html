@@ -85,7 +85,7 @@ a{color:#1a56db}
 <div class="money"><strong>Monetization:</strong> complete machine-readable data wins agent orders. Keep the catalog fresh with <a href="/x402-tools/x402-price-intel">price intel</a>, and audit what your data says with <a href="/x402-tools/x402-agent-api-gateway-cost">API gateway cost</a>.</div>
 </div>
 
-<p><a href="/agentic-commerce-cost-guides">Back to the full agentic commerce cost guides</a> or <a href="/x402-catalog">browse all 604 paid x402 APIs</a>.</p>
+<p><a href="/agentic-commerce-cost-guides">Back to the full agentic commerce cost guides</a> or <a href="/x402-catalog">browse all 607 paid x402 APIs</a>.</p>
 
 <h2>Deep dive: infrastructure, security and market numbers (December 2026)</h2>
 
@@ -161,6 +161,36 @@ a{color:#1a56db}
 <h3>20. Visa's x402 report: $15M adjusted volume, 109.6M transactions <span class="tag">market proof</span></h3>
 <p>Visa's agentic payments report puts x402 at roughly $15.0M in adjusted organic volume across 109.6M transactions, with monthly organic volume recovering to $5.5M in November 2026. Real money, real volume - but still concentrated in a small share of endpoints.</p>
 <div class="money"><strong>Monetization:</strong> benchmark whether your endpoint can reach the organic bar with <a href="/x402-tools/x402-organic-bar-check">organic bar check</a> and <a href="/x402-tools/x402-seller-traction-benchmark">seller traction benchmark</a>.</div>
+</div>
+
+<div class="news">
+<h3>21. Shibarium settles its first x402 payment; six tokens live <span class="tag">new rail</span></h3>
+<p>Shibarium's first x402 payment settled at 02:19 UTC on 2026-12-16 (0.01 WBONE test; facilitator gas ~0.0001 BONE). Six tokens supported (USDC, USDT, DAI, SHIB, TREAT, WBONE) with one-time Permit2 approvals; Permit2, the x402 proxy and the signature validator sit at the same addresses as Ethereum/Base; the facilitator pays gas and is open-source. Caveat from the same morning: zero SHIB payments and no confirmed AI-agent payer - the rail works, demand is unproven.</p>
+<div class="money"><strong>Monetization:</strong> decide add/wait/skip with your own volume and audience via <a href="/x402-tools/x402-shibarium-rail-fit">x402-shibarium-rail-fit</a> ($0.002). Same-addresses design means integration is a day of work when demand shows up.</div>
+</div>
+
+<div class="news">
+<h3>22. Tanod State of the Bazaar: 53,057 listings, 30-day no-settlement cull, median listing has 1 payer <span class="tag">market data</span></h3>
+<p>Tanod's 2026-12-17 snapshot: 53,057 listings on 3,933 hosts, median price $0.005, 67.9% under $0.01, churn +1,860/-720 in one day, median 30-day paying wallets per listing = 1 and only 3.48% of 53,512 listings reached 5+ payers. The Coinbase catalog drops endpoints that go 30 days without a settlement.</p>
+<div class="money"><strong>Monetization:</strong> check your runway before the cull with <a href="/x402-tools/x402-settlement-survival">x402-settlement-survival</a> ($0.002) - it converts settlement recency and payer count into a risk verdict and one action.</div>
+</div>
+
+<div class="news">
+<h3>23. Measured audit of 22 x402 catalogs: only 4 accept self-registration <span class="tag">distribution</span></h3>
+<p>A 2026-12-15 audit tried to list 46 paid endpoints on every x402 catalog: 4 accepted self-registration (PayAI, UltravioletaDAO, Dexter/OpenDexter, Questflow), the Coinbase CDP Bazaar requires an account key (401), Heurist is read-only feed-fed (405 on POST), 402104 was down (502), and the rest publish no registration route. CDP indexing is settle-driven: no payment, no listing.</p>
+<div class="money"><strong>Monetization:</strong> turn your endpoint state into a ranked no-spend submission plan with <a href="/x402-tools/x402-catalog-shortlist">x402-catalog-shortlist</a> ($0.003).</div>
+</div>
+
+<div class="news">
+<h3>24. x402 List reliability report: $2.38M/12.6M settlements in 30 days, only 18 delivery-verified <span class="tag">trust gap</span></h3>
+<p>x402 List monitors 1,834 services (1,758 payment-ready); 30-day average uptime 98.4% but latest-day 92.9%, and only 18 services have passed a real paid delivery probe. Settlement volume through tracked facilitators was $2.38M across 12,642,774 settlements over 30 days.</p>
+<div class="money"><strong>Monetization:</strong> the trust gap is the upsell - state no-charge-on-error in your 402 body ("No charge on error: payment settles only after a successful response.", live on every sipiteno.com route since 17 Dec) and chase delivery-verified badges on the directories that offer them.</div>
+</div>
+
+<div class="news">
+<h3>25. Agents out-spend humans 8.3x on tokens; 99% of agent deployers had an incident <span class="tag">buyer budgeting</span></h3>
+<p>OpenRouter data (week of Nov 23): agentic keys burned 203T tokens vs 24.4T for human keys - 21% of requests, 79% of tokens, 54% of spend. EY surveyed 1,754 leaders: 99% of organizations using AI agents had at least one issue requiring intervention; RSA found 78.6% of organizations need an hour or more (or cannot) revoke a compromised agent.</p>
+<div class="money"><strong>Monetization:</strong> sell to budget-owners, not to chat users - price per delivered task with <a href="/x402-tools/x402-agent-task-cost">x402-agent-task-cost</a> ($0.002), and publish revocation/limit semantics next to your checkout to pass the trust screen.</div>
 </div>
 
 </body>

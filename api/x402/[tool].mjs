@@ -598,6 +598,9 @@ import { x402ChainFitTool } from "../_lib/x402tools/x402-chain-fit.mjs";
 import { x402FunnelGapTool } from "../_lib/x402tools/x402-funnel-gap.mjs";
 import { x402WorkspaceMcpQuotaFitTool } from "../_lib/x402tools/x402-workspace-mcp-quota-fit.mjs";
 import { x402PriceCapFitTool } from "../_lib/x402tools/x402-price-cap-fit.mjs";
+import { x402SettlementSurvivalTool } from "../_lib/x402tools/x402-settlement-survival.mjs";
+import { x402ShibariumRailFitTool } from "../_lib/x402tools/x402-shibarium-rail-fit.mjs";
+import { x402CatalogShortlistTool } from "../_lib/x402tools/x402-catalog-shortlist.mjs";
 import { cardVsProtocolFitTool } from "../_lib/x402tools/x402-card-vs-protocol-fit.mjs";
 import { walletFundFitTool } from "../_lib/x402tools/x402-wallet-fund-fit.mjs";
 import { aiActDisclosureFitTool } from "../_lib/x402tools/x402-ai-act-disclosure-fit.mjs";
@@ -1206,6 +1209,9 @@ export const TOOLS = {
   "x402-funnel-gap": x402FunnelGapTool,
   "x402-workspace-mcp-quota-fit": x402WorkspaceMcpQuotaFitTool,
   "x402-price-cap-fit": x402PriceCapFitTool,
+  "x402-settlement-survival": x402SettlementSurvivalTool,
+  "x402-shibarium-rail-fit": x402ShibariumRailFitTool,
+  "x402-catalog-shortlist": x402CatalogShortlistTool,
   "x402-card-vs-protocol-fit": cardVsProtocolFitTool,
   "x402-wallet-fund-fit": walletFundFitTool,
   "x402-ai-act-disclosure-fit": aiActDisclosureFitTool,

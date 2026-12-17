@@ -45,9 +45,18 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
   for (const r of d.resources || []) { const pth = pathOf(r); if (paidSet.has(pth) && !order.includes(pth)) order.push(pth); }
   for (const pth of paidPaths) if (!order.includes(pth)) order.push(pth);
   for (const path of order) {
-    const have = (d.resources || []).find((r) => (r.path || r.url.replace("https://sipiteno.com", "")) === path) || known.get(path);
-    if (have) out.push(have);
-    else if (bySlug.has(path)) out.push(catalogEntry(bySlug.get(path)));
+    let have = (d.resources || []).find((r) => (r.path || r.url.replace("https://sipiteno.com", "")) === path) || known.get(path);
+    if (have) {
+      // Refresh protocol fields from the live tool source: descriptions (B5 Use-when),
+      // price, accepts and methods change in the modules; the merge previously kept
+      // stale copies forever, so the manifest drifted from the code.
+      const p = bySlug.get(path);
+      if (p) {
+        const fresh = catalogEntry(p);
+        have = { ...have, description: fresh.description, accepts: fresh.accepts, priceUsdc: fresh.priceUsdc, methods: fresh.methods, method: fresh.method, x402Version: fresh.x402Version };
+      }
+      out.push(have);
+    } else if (bySlug.has(path)) out.push(catalogEntry(bySlug.get(path)));
   }
   const before = (d.resources || []).length;
   d.resources = out;
@@ -63,7 +72,7 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
     const svcPath = (sv) => String(sv.endpoint || "").replace("https://sipiteno.com", "");
     const svcOut = [];
     const seen = new Set();
-    for (const sv of d.services) { const pth = svcPath(sv); if (paidSet.has(pth) && !seen.has(pth)) { svcOut.push(sv); seen.add(pth); } }
+    for (const sv of d.services) { const pth = svcPath(sv); if (paidSet.has(pth) && !seen.has(pth)) { const p = bySlug.get(pth); if (p) { sv.description = String(p.tool.description || ""); sv.price_atomic = Number(p.tool.priceAtomic); sv.price_usdc = (Number(p.tool.priceAtomic) / 1e6).toFixed(3).replace(/0+$/, "").replace(/\.$/, ""); } svcOut.push(sv); seen.add(pth); } }
     for (const pth of paidPaths) {
       if (seen.has(pth)) continue;
       const url = `https://sipiteno.com${pth}`;
