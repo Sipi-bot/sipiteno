@@ -84,18 +84,33 @@ for (const route of routes) {
   if (paid.status === 200) {
     try {
       const j = JSON.parse(body);
-      console.log("  x402:", JSON.stringify(j.x402 || {}).slice(0, 220));
+      const tx = j.x402 && j.x402.transaction ? "tx " + j.x402.transaction : "";
+      console.log("  x402:", JSON.stringify(j.x402 || {}).slice(0, 200), tx);
     } catch {}
   } else {
     console.log("  body head:", body.slice(0, 260));
   }
 }
 
-// payer balance after
+// payer balance after - poll until two consecutive reads match so a pending
+// settlement tx is never missed (a racing read once made an already-settled
+// route look unsettled and caused a duplicate $0.002 re-settle).
 const pub = createPublicClient({ transport: http("https://mainnet.base.org") });
-const bal = await pub.readContract({
-  address: USDC_BASE,
-  abi: [{ name: "balanceOf", type: "function", stateMutability: "view", inputs: [{ type: "address" }], outputs: [{ type: "uint256" }] }],
-  args: [account.address],
-});
-console.log("payer Base USDC balance:", formatUnits(bal, 6));
+async function readBal() {
+  return formatUnits(
+    await pub.readContract({
+      address: USDC_BASE,
+      abi: [{ name: "balanceOf", type: "function", stateMutability: "view", inputs: [{ type: "address" }], outputs: [{ type: "uint256" }] }],
+      args: [account.address],
+    }),
+    6,
+  );
+}
+let bal = await readBal();
+for (let i = 0; i < 12; i++) {
+  await new Promise((r) => setTimeout(r, 1000));
+  const next = await readBal();
+  if (next === bal) break;
+  bal = next;
+}
+console.log("payer Base USDC balance:", bal, "(stable)");
