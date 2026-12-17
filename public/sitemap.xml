@@ -4171,6 +4171,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-scout-snapshot</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-search-api-cost</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>monthly</changefreq>
