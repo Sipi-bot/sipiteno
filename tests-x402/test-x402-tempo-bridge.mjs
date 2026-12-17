@@ -79,11 +79,15 @@ ok(amountDecimalLike("2000000") === "2", "price 2000000 -> 2");
 //    guard for the paid-but-402 bug) and both must call verifyTempoPayment.
 {
   const paid = await import("node:fs").then(fs => fs.readFileSync(new URL("../api/_lib/x402-paid.mjs", import.meta.url), "utf8"));
-  ok(paid.includes("!paymentHeader && !siwxHeader && !tempoPaid"), "x402-paid: guard passes MPP-only requests");
+  ok(paid.includes("!paymentHeader && !siwxHeader && !tempoCred"), "x402-paid: guard passes MPP-only requests (credential detected without charging)");
+  ok(paid.includes("hasTempoCredential(req)"), "x402-paid: detects MPP credential without settling");
   ok(paid.includes("verifyTempoPayment(tool, req, env)"), "x402-paid: calls verifyTempoPayment");
+  // B6 verify-then-settle: the settle call must come AFTER the tool run in the tempo branch.
+  const tempoBranch = paid.slice(paid.indexOf("Tempo rail paid path"), paid.indexOf("let payload;"));
+  ok(/tool\.run[\s\S]*verifyTempoPayment/.test(tempoBranch), "x402-paid: tempo settle runs only after tool.run success");
   ok(paid.includes('waValues.push(tempoChallenge.value)'), "x402-paid: pushes MPP challenge to WWW-Authenticate");
   const store = await import("node:fs").then(fs => fs.readFileSync(new URL("../api/x402-store-check.mjs", import.meta.url), "utf8"));
-  ok(store.includes("!paymentHeader && !tempoPaid"), "store-check: guard passes MPP-only requests");
+  ok(store.includes("!paymentHeader && !tempoCred"), "store-check: guard passes MPP-only requests");
   ok(store.includes("verifyTempoPayment"), "store-check: calls verifyTempoPayment");
   ok(store.includes("tempoChallengeFor"), "store-check: emits MPP challenge");
   ok(store.includes('priceAtomic: "50000"'), "store-check: advertises 0.05 price to bridge");

@@ -7,7 +7,7 @@
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
-import { tempoChallengeFor, verifyTempoPayment } from "./_lib/x402-tempo.mjs";
+import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -218,8 +218,11 @@ export default async function handler(req, res, deps = {}) {
 
   async function paymentRequired(error, extra = {}, ev = {}) {
     const body = { ...challenge, error, ...extra };
-    res.setHeader("PAYMENT-REQUIRED", Buffer.from(JSON.stringify(body)).toString("base64"));
-    const waValues = [`Payment ${Buffer.from(JSON.stringify(body)).toString("base64")}`];
+    // B1: slim base64 blob in the header; full terms stay in the JSON body.
+    const slim = { x402Version: 2, resource: { url: resource.url, mimeType: resource.mimeType || "application/json" }, accepts: [requirements] };
+    const slimB64 = Buffer.from(JSON.stringify(slim)).toString("base64");
+    res.setHeader("PAYMENT-REQUIRED", slimB64);
+    const waValues = [`Payment ${slimB64}`];
     const tempoChallenge = await tempoChallengeFor({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
     if (tempoChallenge && tempoChallenge.value) {
       waValues.push(tempoChallenge.value);
@@ -230,17 +233,12 @@ export default async function handler(req, res, deps = {}) {
     return res.status(402).json(body);
   }
 
-  // Tempo (MPP) rail: a Payment credential settles via mppx before the x402
-  // facilitator path. Failures fall through to the standard 402.
-  const tempoResult = await verifyTempoPayment({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
-  if (tempoResult && !tempoResult.ok) {
-    await record(402, { billed: "tempo-invalid", payer: null });
-    return paymentRequired(tempoResult.error);
-  }
-  const tempoPaid = tempoResult && tempoResult.ok ? tempoResult : null;
+  // Tempo (MPP) rail: DETECT the credential without charging (B6 17 Dec,
+  // verify-then-settle). Settlement happens only after the backend answered.
+  const tempoCred = hasTempoCredential(req);
 
   const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
-  if (!paymentHeader && !tempoPaid) return paymentRequired("Payment required");
+  if (!paymentHeader && !tempoCred) return paymentRequired("Payment required");
 
   // Reject a bad domain before touching the payment, so nobody is charged for it.
   if (!domainValid) {
@@ -248,11 +246,10 @@ export default async function handler(req, res, deps = {}) {
     return res.status(400).json({ error: "invalid_domain", example: "/api/x402-store-check?domain=mudwtr.com", note: "no payment was taken" });
   }
 
-  // Tempo (MPP) paid path: settlement already happened in verifyTempoPayment
-  // (mppx broadcast + receipt), so the x402 facilitator is skipped entirely.
-  // Charge only on a real answer: if the backend fails, the payment is already
-  // settled, so the buyer gets an error with the receipt reference for a refund.
-  if (tempoPaid) {
+  // Tempo (MPP) paid path (B6 verify-then-settle): query the backend FIRST and
+  // settle the MPP credential only on a real answer. A backend failure never
+  // charges - the credential is left unsettled and the agent can retry.
+  if (tempoCred && !paymentHeader) {
     let result = null;
     let backendStatus = 0;
     try {
@@ -261,8 +258,13 @@ export default async function handler(req, res, deps = {}) {
       if (backend.ok) result = await backend.json().catch(() => null);
     } catch { result = null; }
     if (!result || typeof result !== "object" || !Array.isArray(result.questions)) {
-      await record(502, { billed: "tempo-paid", payer: tempoPaid.payer });
-      return res.status(502).json({ error: "store_check_unavailable", charged: true, rail: "tempo:4217", payer: tempoPaid.payer || null, note: "the Tempo charge settled but the backend failed; contact sales@sipiteno.com for a refund", backend_status: backendStatus || null });
+      await record(502, { billed: "tempo-unpaid", payer: null });
+      return res.status(502).json({ error: "store_check_unavailable", charged: false, rail: "tempo:4217", note: "no payment was taken: settlement happens only after a successful response; please retry", backend_status: backendStatus || null });
+    }
+    const tempoPaid = await verifyTempoPayment({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
+    if (!tempoPaid || !tempoPaid.ok) {
+      await record(402, { billed: "tempo-invalid", payer: null });
+      return paymentRequired((tempoPaid && tempoPaid.error) || "tempo_payment_invalid");
     }
     const receiptB64 = tempoPaid.receipt ? Buffer.from(JSON.stringify(tempoPaid.receipt)).toString("base64") : null;
     if (receiptB64) res.setHeader("RECEIPT-PROOF", receiptB64);
