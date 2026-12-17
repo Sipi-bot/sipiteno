@@ -93,7 +93,11 @@ export async function tempoChallengeFor(tool, req, env) {
       if (String(env.TEMPO_DEBUG || "") === "on") return { value: null, debug: "challenge-no-wa-header" };
       return null;
     }
-    return { value: wa, problem: await result.challenge.text() };
+    // B2(a) 17 Dec: mppx emits TWO identical method="tempo" challenges (same request,
+    // different id/opaque). Agents must see exactly one MPP challenge per route;
+    // keep the first and drop the duplicate (base64 blobs never contain ", Payment ").
+    const waSingle = String(wa).split(", Payment ")[0];
+    return { value: waSingle, problem: await result.challenge.text() };
   } catch (e) {
     const msg = String((e && (e.stack || e.message)) || e).slice(0, 300);
     if (String(env.TEMPO_DEBUG || "") === "on") { console.error("tempoChallengeFor:", msg); return { value: null, debug: `throw: ${msg}` }; }
@@ -153,4 +157,14 @@ export async function verifyTempoPayment(tool, req, env) {
 
 function allowedMethodOf(tool) {
   return tool.method === "POST" ? "POST" : "GET";
+}
+
+// B6 17 Dec: presence-only check (no charge, no settle). Lets the caller run the
+// tool first and settle the MPP credential only after a successful response.
+export function hasTempoCredential(req) {
+  const auth = String((req && req.headers && req.headers.authorization) || "");
+  return Boolean(
+    (req && req.headers && req.headers["payment-authorization"]) ||
+      /^Payment\s/i.test(auth)
+  );
 }
