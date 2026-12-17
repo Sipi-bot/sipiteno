@@ -19,6 +19,7 @@ const maniUrls = new Set(mani.resources.map(r => r.url.replace('https://sipiteno
 const oa = JSON.parse(readFileSync('public/openapi.json', 'utf8'));
 const llmsRoot = readFileSync('llms.txt', 'utf8');
 const llmsPub = readFileSync('public/llms.txt', 'utf8');
+const llmsFull = readFileSync(existsSync('llms-full.txt') ? 'llms-full.txt' : 'public/llms-full.txt', 'utf8');
 const catalog = readFileSync('public/x402-catalog.html', 'utf8');
 const routerSrc = readFileSync('api/x402/[tool].mjs', 'utf8');
 const { TOOLS: httpTools } = await import(pathToFileURL(path.resolve('api/x402/[tool].mjs')).href);
@@ -129,11 +130,15 @@ for (const f of files) {
     }
   }
 
-  // 9. llms.txt both (match on path tail regardless of how tool.path was written)
+  // 9. llms contract (16 Dec 2026 design): /llms.txt is a short (< 10 KB) agent
+  // briefing that links /llms-full.txt; the full per-tool list lives in
+  // llms-full.txt and public/llms-full.txt as x402-tools/<page> links.
   const tail = apiPath.replace(/^https:\/\/sipiteno\.com/, '');
   if (!isClosed) {
-    if (!llmsRoot.includes(tail)) fail(`LLMS ${f}: missing in root llms.txt`);
-    if (!llmsPub.includes(tail)) fail(`LLMS ${f}: missing in public/llms.txt`);
+    if (!llmsFull.includes("/" + slug + "\"") && !llmsFull.includes(`/${slug})`) && !llmsFull.includes(`/x402-tools/${slug}`))
+      fail(`LLMS ${f}: missing in llms-full.txt`);
+    if (llmsRoot.length > 10240) fail(`LLMS ${f}: root llms.txt exceeds 10 KB short-briefing budget`);
+    if (!llmsRoot.includes("/llms-full.txt")) fail(`LLMS ${f}: root llms.txt does not link /llms-full.txt`);
   }
 
   // 10. pSEO page
