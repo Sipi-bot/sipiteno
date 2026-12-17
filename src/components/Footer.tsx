@@ -153,6 +153,16 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-white/15 pt-6 text-center text-sm text-white/75">
+          {/* Directory badges: required for free listing verification
+              (SaaSCity/startupfa.me, Smol Launch). Light theme assets. */}
+          <div className="flex flex-wrap items-center justify-center gap-4 mb-4">
+            <a href="https://smollaunch.com" target="_blank" rel="noopener">
+              <img src="https://smollaunch.com/badges/featured.svg" alt="Featured on Smol Launch" loading="lazy" width={125} height={30} className="h-7 w-auto rounded" />
+            </a>
+            <a href="https://startupfa.me" target="_blank" rel="noopener">
+              <img src="https://startupfa.me/badges/featured/dark.webp" alt="Sipiteno - Featured on Startup Fame" loading="lazy" width={114} height={36} className="h-7 w-auto rounded" />
+            </a>
+          </div>
           <p>&copy; {year} {t("footer.copyright")}</p>
           <p className="mt-2 text-white/70 text-xs">Sipiteno Ltd, a company registered in Cyprus at 48 Inomenon Ethnon, 6042 Larnaca, Cyprus (EU VAT CY10395652Y).</p>
         </div>
