@@ -1520,7 +1520,16 @@
     "mcpbay": {
       "url": "https://mcpbay.pro/submit.html",
       "why": "Free catalog + hosting, per-call paid tools (1 credit = $0.001, 20% fee) - payouts not open yet; self-hosted server URL accepted.",
-      "blocked_on": "OAuth sign-in (GitHub/Google) required for submit; GitHub account is off-limits per owner decision"
+      "status": "SUBMITTED 17 Dec",
+      "account": "Google OAuth sales@sipiteno.com (browser session)",
+      "listing": {
+        "name": "Sipiteno Agent Pre-checks",
+        "category": "devtools",
+        "url": "https://sipiteno.com/mcp",
+        "docs": "https://sipiteno.com/openapi.json",
+        "author": "Maryan K. (Sipiteno Ltd)"
+      },
+      "next": "await email review (few business days)"
     },
     "apify": {
       "url": "https://apify.com",
@@ -1582,12 +1591,93 @@
     }
   },
   "watchlist_2026_12_17": {
-    "mcpbay": "https://mcpbay.pro - needs account signup before submit.html; queue for grokbot-inbox signup flow",
-    "chatgpt_apps_sdk": "OpenAI Apps SDK builds on MCP; ChatGPT Wallet (Nov 13) + Dots agent 10k+ plugins + Plugins Checkout API - our sipiteno MCP server can become a ChatGPT app with per-call monetization via OpenAI checkout. HIGH priority next build",
-    "suprsonic_47_list": "https://suprsonic.ai/articles/where-to-list-your-api-or-mcp-server-2026 claims 47 marketplaces/registries - extract full list and diff vs this backlog (page is JS-heavy, needs browser route)",
+    "mcpbay": "SUBMITTED 17 Dec via sales@sipiteno.com Google OAuth; review by email",
+    "chatgpt_apps_sdk": "PREP DONE 17 Dec: annotations.title on all 624 MCP tools + server-card sync deployed to prod (was Claude's 662 suggestions). Next: connect at chatgpt.com/plugins -> needs ChatGPT login in Vault",
+    "suprsonic_47_list": "DONE: extracted all 47 -> backlog key suprsonic_47_2026_12_17 with coverage flags",
     "sui_agent_payments": "Sui Agent Payments mainnet public beta (Dec 10) with own directory; new rail - only if a buyer/channel demands (fleet playbook rule)",
     "allunity_micar": "AllUnity (BaFin) launched agentic payments in MiCAR e-money tokens (Dec 9); EU rail option, watch",
     "stripe_agentic": "Stripe expanding into agentic commerce + stablecoin APIs; we already sell kit via Stripe links - watch for agent checkout",
     "x402_market_data": "C Research Dec 2-15: 3.7M x402 payments = $737K total; 55% count to one contest (AX1), 50% of value from one payer loop - real buyer demand is small; keep per-call pricing + free previews + distribution breadth strategy"
+  },
+  "suprsonic_47_2026_12_17": {
+    "source": "https://suprsonic.ai/articles/where-to-list-your-api-or-mcp-server-2026 (extracted via browser 17 Dec)",
+    "method_note": "machine-readable registries first (compounding), human directories second, launch events third",
+    "top10_by_impact": [
+      "npm/PyPI 9.8",
+      "GitHub 9.5",
+      "Official MCP Registry 9.0",
+      "Awesome MCP Servers 8.9",
+      "PulseMCP 8.4",
+      "Glama 8.4",
+      "Postman 8.1",
+      "Smithery 8.0",
+      "Hacker News 7.2",
+      "Product Hunt 6.3"
+    ],
+    "platforms": {
+      "mcp_registries": [
+        "Official MCP Registry (registry.modelcontextprotocol.io)",
+        "Glama (auto-index if GitHub OSS)",
+        "PulseMCP (hand review)",
+        "Smithery (CLI publish)",
+        "mcp.so (usage-ranked)",
+        "MCP Market (mcpmarket.com)",
+        "LobeHub marketplace",
+        "Composio MCP Directory",
+        "Claude Desktop Extensions Directory (editorial review)",
+        "Kong MCP Registry (enterprise)",
+        "MACH Alliance MCP Registry (enterprise, open)",
+        "Azure API Center MCP (enterprise)",
+        "AWS Agent Registry / Bedrock AgentCore (enterprise, preview)"
+      ],
+      "package_registries": [
+        "npm",
+        "PyPI",
+        "GitHub",
+        "Docker Hub"
+      ],
+      "api_marketplaces": [
+        "RapidAPI",
+        "Postman API Network",
+        "AWS Marketplace",
+        "Azure Marketplace"
+      ],
+      "ai_directories": [
+        "There's An AI For That",
+        "Futurepedia",
+        "Toolify.ai",
+        "TopAI.tools",
+        "ToolPilot AI",
+        "SaaSHub (DONE - shared account)",
+        "G2",
+        "AlternativeTo"
+      ],
+      "communities": [
+        "Hacker News Show HN",
+        "DEV Community",
+        "Reddit",
+        "DevHunt",
+        "BetaList"
+      ],
+      "framework_integrations": [
+        "OpenAI GPT Store / ChatGPT Apps (IN PROGRESS - manifest built)",
+        "Hugging Face Spaces",
+        "LangChain Hub",
+        "LlamaIndex LlamaHub",
+        "CrewAI Tools",
+        "Zapier directory",
+        "Make directory",
+        "Dify Marketplace",
+        "Vercel Marketplace",
+        "Cloudflare AI"
+      ],
+      "standards_layer": [
+        "llms.txt (DONE - sipiteno.com/llms.txt live)",
+        "OpenAPI spec (DONE - /openapi.json)",
+        "APIs.guru / OpenAPI Directory",
+        "Schema.org structured data"
+      ]
+    },
+    "gaps_vs_backlog": "NEW actionable targets: Official MCP Registry (namespace via domain), PulseMCP submit, mcp.so submit, Docker Hub, RapidAPI, APIs.guru, Postman collection; DONE: SaaSHub, llms.txt, openapi, AWS Marketplace; IN PROGRESS: ChatGPT Apps, Claude Directory (submitted), o11 (submitted), mcp-marketplace.io (awaiting confirm), MCPBay (OAuth gate), MCPize (locked)"
   }
 }
