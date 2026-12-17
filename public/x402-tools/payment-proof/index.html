@@ -35,14 +35,14 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
-<p>pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview. Params: tx_hash=, payee=, min_amount=.</p>
+<p>pass the tx hash and the expected payee (plus an optional minimum USDC amount), and get a verified true/false with the decoded transfer record - sender, recipient, amount, block and timestamp. Charged when the receipt resolves; unknown tx hashes cost nothing. $0.004 USDC on Base. Free preview at /api/x402/payment-proof-preview.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/payment-proof-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/payment-proof">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>tx_hash</code> (required) - 0x transaction hash of the claimed payment on Base</li><li><code>payee</code> (required) - 0x address the payment should have gone to</li><li><code>min_amount</code> - Optional minimum USDC amount to assert, e</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 <h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-ad-breakeven">Ad Breakeven</a></li><li><a href="/x402-tools/x402-agent-overlap-cost">Agent Overlap Cost</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Agent Retry Cost</a></li><li><a href="/x402-tools/x402-agent-task-cost">Agent Task Cost</a></li><li><a href="/x402-tools/x402-alphabet-index">x402 Alphabet Index</a></li><li><a href="/x402-tools/x402-annual-plan-pricer">Annual Plan Pricer</a></li><li><a href="/x402-tools/x402-api-latency-credit">API Latency Credit</a></li><li><a href="/x402-tools/x402-api-margin">API Margin</a></li></ul>
-<footer>Sipiteno runs 604 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<footer>Sipiteno runs 610 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>

@@ -35,14 +35,14 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
-<p>Before selling reconciliation automation, x402-reconciliation-cost prices the manual bank-rec grind - transactions x minutes per match x accountant rate - against the residual after an auto-matching agent, setup amortized 12 months. QuickBooks/Xero analog. Returns manual_cost, net_saving, reconcile_by_agent / partial_automation / stay_manual. Pure math. $0.002 on Base. Params: transactions_per_month=, minutes_per_match_manual=, accountant_hourly_usd=, match_rate_pct=, agent_setup_hours=.</p>
+<p>Before selling reconciliation automation, x402-reconciliation-cost prices the manual bank-rec grind - transactions x minutes per match x accountant rate - against the residual after an auto-matching agent, setup amortized 12 months. QuickBooks/Xero analog. Returns manual_cost, net_saving, reconcile_by_agent / partial_automation / stay_manual. Pure math. $0.002 on Base</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-reconciliation-cost-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-reconciliation-cost">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>transactions_per_month</code> (required) - transactions reconciled per month, required, integer &gt;= 1</li><li><code>minutes_per_match_manual</code> (required) - minutes a human spends per manual match, required, number &gt; 0</li><li><code>accountant_hourly_usd</code> (required) - accountant hourly rate in USD, required, &gt; 0</li><li><code>match_rate_pct</code> - share of transactions the agent auto-matches, 0-100, default 80</li><li><code>agent_setup_hours</code> - one-off agent setup hours, amortized over 12 months, default 4</li></ul>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 <h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-support-deflection-roi">Support Deflection ROI</a></li><li><a href="/x402-tools/x402-cart-abandonment-recovery">Cart Abandonment Recovery Math</a></li><li><a href="/x402-tools/x402-docs-decay-cost">Docs Decay Cost</a></li><li><a href="/x402-tools/x402-incident-oncall-cost">Incident On-Call Cost</a></li><li><a href="/x402-tools/x402-abtest-runtime-cost">A/B Test Runtime Cost</a></li><li><a href="/x402-tools/x402-contractor-vs-hire">Contractor vs Hire Math</a></li><li><a href="/x402-tools/x402-email-blast-roi">Email Blast ROI</a></li><li><a href="/x402-tools/x402-spend-guard-roi">Spend Guard ROI</a></li></ul>
-<footer>Sipiteno runs 604 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<footer>Sipiteno runs 610 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>

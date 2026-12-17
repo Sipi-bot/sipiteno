@@ -117,7 +117,7 @@ export const x402CatalogShortlistTool = {
   priceLabel: "0.003",
   serviceName: "Sipiteno x402 Catalog Shortlist",
   tags: ["x402", "distribution", "apis"],
-  description: "Use when you need to know which x402 catalogs will actually accept your listing - a measured audit of 22 facilitator domains found only 4 accept self-registration (PayAI, UltravioletaDAO, Dexter, Questflow), the Coinbase catalog is settle-driven and read-only ones waste submissions. Send catalog_listings=, settled_ever=, use_when_present=, description_len=, price_usd=, has_mcp= and get a ranked no-spend submission plan. $0.003 on Base.",
+  description: "Use when you need to know which x402 catalogs actually accept listings - a 2026-12-15 audit of 22 catalogs found only 4 accept self-registration, the Coinbase catalog is settle-driven, and read-only feeds waste submissions. Send catalog_listings=, settled_ever=, use_when_present=, description_len=, price_usd=, has_mcp= to x402-catalog-shortlist for a ranked no-spend plan. $0.003 on Base.",
   params: {
     catalog_listings: { description: "how many agent catalogs currently list this endpoint, integer, required" },
     settled_ever: { description: "1 if at least one facilitator-processed payment ever settled, else 0, required" },

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 Payer Quality Classifier, $0.002 per call | Sipiteno</title>
+<meta name="description" content="x402 Payer Quality Classifier: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
+<link rel="canonical" href="https://sipiteno.com/x402-tools/x402-payer-quality-classifier">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"x402 Payer Quality Classifier","item":"https://sipiteno.com/x402-tools/x402-payer-quality-classifier"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"x402 Payer Quality Classifier","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-payer-quality-classifier","description":"Use when you need to know whether your x402 settlements are real buyers or manufactured volume - a 2026-12-17 Base study classified 57.3% of payments script-like, 35.1% operator-test self-dealing, only 7.5% agent-like and 0.1% human, yet humans carried 10.8% of the value. Send…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; background: #0b0f14; color: #e6edf3; }
+main { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+.crumbs { font-size: 13px; color: #8b949e; margin-bottom: 24px; }
+.crumbs a { color: #8b949e; }
+h1 { font-size: 30px; margin: 0 0 8px; }
+.badge { display: inline-block; font-size: 13px; background: #16202b; border: 1px solid #2d3d4d; border-radius: 20px; padding: 2px 12px; margin: 4px 6px 12px 0; color: #9fb3c8; }
+.price { color: #4ade80; font-weight: 600; }
+.cta { display: inline-block; background: #1d4ed8; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; padding: 10px 18px; margin: 12px 12px 0 0; }
+.cta.ghost { background: transparent; border: 1px solid #2d3d4d; color: #9fb3c8; }
+h2 { font-size: 20px; margin-top: 36px; }
+code { background: #16202b; border-radius: 4px; padding: 1px 6px; font-size: 14px; }
+a { color: #7dd3fc; }
+ul { padding-left: 20px; }
+footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; font-size: 14px; color: #8b949e; }
+</style>
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; x402 Payer Quality Classifier</p>
+<h1>x402 Payer Quality Classifier</h1>
+<p class="badge"><span class="price">$0.002 per call</span></p>
+<p class="badge">USDC on Base</p>
+<p class="badge">no API key</p>
+<p class="badge">x402 v2</p>
+<p>Use when you need to know whether your x402 settlements are real buyers or manufactured volume - a 2026-12-17 Base study classified 57.3% of payments script-like, 35.1% operator-test self-dealing, only 7.5% agent-like and 0.1% human, yet humans carried 10.8% of the value. Send repeat_amount_share_pct=, payments_per_payer_30d=, distinct_payers_30d=, price_usd=, same_funder_suspected= and get your verdict. $0.002 on Base.</p>
+<p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
+<p><a class="cta" href="https://sipiteno.com/api/x402/x402-payer-quality-classifier-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-payer-quality-classifier">Endpoint docs (402 challenge)</a></p>
+<h2>Parameters</h2><ul><li><code>repeat_amount_share_pct</code> (required) - share of your 30d payments with the exact same amount, percent 0-100, required</li><li><code>payments_per_payer_30d</code> (required) - average settled calls per payer in 30 days, number, required</li><li><code>distinct_payers_30d</code> (required) - distinct paying wallets in 30 days, integer, required</li><li><code>price_usd</code> (required) - your price per call in USD, number, required</li><li><code>same_funder_suspected</code> (required) - 1 if any payer was funded by your own payTo or your funder, else 0, required</li></ul>
+<h2>Machine discovery</h2>
+<p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-ad-breakeven">Ad Breakeven</a></li><li><a href="/x402-tools/x402-agent-overlap-cost">Agent Overlap Cost</a></li><li><a href="/x402-tools/x402-agent-retry-cost">Agent Retry Cost</a></li><li><a href="/x402-tools/x402-agent-task-cost">Agent Task Cost</a></li><li><a href="/x402-tools/x402-alphabet-index">x402 Alphabet Index</a></li><li><a href="/x402-tools/x402-annual-plan-pricer">Annual Plan Pricer</a></li><li><a href="/x402-tools/x402-api-latency-credit">API Latency Credit</a></li><li><a href="/x402-tools/x402-api-margin">API Margin</a></li></ul>
+<footer>Sipiteno runs 610 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+</main>
+</body>
+</html>
