@@ -85,7 +85,7 @@ a{color:#1a56db}
 <div class="money"><strong>Monetization:</strong> complete machine-readable data wins agent orders. Keep the catalog fresh with <a href="/x402-tools/x402-price-intel">price intel</a>, and audit what your data says with <a href="/x402-tools/x402-agent-api-gateway-cost">API gateway cost</a>.</div>
 </div>
 
-<p><a href="/agentic-commerce-cost-guides">Back to the full agentic commerce cost guides</a> or <a href="/x402-catalog">browse all 607 paid x402 APIs</a>.</p>
+<p><a href="/agentic-commerce-cost-guides">Back to the full agentic commerce cost guides</a> or <a href="/x402-catalog">browse all 610 paid x402 APIs</a>.</p>
 
 <h2>Deep dive: infrastructure, security and market numbers (December 2026)</h2>
 
@@ -221,6 +221,24 @@ a{color:#1a56db}
 <h3>30. Three header bugs break agent wallets; fixes validate on x402scan <span class="tag">validation</span></h3>
 <p>Ledger and Loom tested x402 v2 across 95 live Base endpoints: the three silent killers are legacy v1 payloads (network "base" instead of CAIP-2 eip155:8453), oversized PAYMENT-REQUIRED headers over 4 KB tripping HEADERS_OVERFLOW, and invalid Bazaar discovery schemas. Their fix bar: header under 1.8 KB and zero x402scan warnings.</p>
 <div class="money"><strong>Monetization:</strong> this is the spec our catalog already meets - every sipiteno.com route ships v2 CAIP-2 challenges, max decoded header 561 B (measured across all 610 routes on 17 Dec), and valid Bazaar schemas. Copy the bar into your own listing pitch.</div>
+</div>
+
+<div class="news">
+<h3>31. x402 spec merges a clearing scheme with a Base binding <span class="tag">protocol</span></h3>
+<p>The x402 Foundation merged a clearing payment scheme into the spec: buyers pay from a pre-deposited balance, an offchain operator nets obligations and anchors closes on Base. Built for high-frequency, low-value calls; the operator's receipt is a preconfirmation, not an on-chain hash, the operator charges a protocol fee on top of the seller's price (1% clamped, testnet example), and the only operator is on testnet so far.</p>
+<div class="money"><strong>Monetization:</strong> we already shipped the grading pair - <a href="/x402-tools/x402-clearing-fit">x402-clearing-fit</a> and <a href="/x402-tools/x402-clearing-readiness">x402-clearing-readiness</a> - before this news cycle confirmed the spec merge; sellers will need exactly this decision support when a mainnet operator lands.</div>
+</div>
+
+<div class="news">
+<h3>32. Wallet-level tracker: only 9% of Base x402 volume passes reality screens <span class="tag">market data</span></h3>
+<p>Agent Pay Tracker reads every Base settlement: 442,419 payments worth $270,548 in 7 days, with only 9% of volume surviving screens for self-payments, circular flows, merchant-funded buyers and dust spam. Solana sampled 53% real, combined 17%. Raw settlement counts now read as wash by default.</p>
+<div class="money"><strong>Monetization:</strong> pre-screen your own mix with <a href="/x402-tools/x402-real-volume-audit">x402-real-volume-audit</a> ($0.002) - report the subset that survives, not the raw count.</div>
+</div>
+
+<div class="news">
+<h3>33. Shopping agents ordered at 55% of retailers but made under 1% of purchases <span class="tag">buyer behavior</span></h3>
+<p>CoinDesk/Accertify Black Friday data: AI shopping agents placed orders at 55% of sampled online retailers yet under 1% of purchases. Allium counted 68.3M agent payments in Q3 worth $3.7M - about $0.05 each. Retail-agent commerce mostly runs through stores' normal pages and card rails, not x402.</p>
+<div class="money"><strong>Monetization:</strong> price into the channel with <a href="/x402-tools/x402-shopping-agent-pricing">x402-shopping-agent-pricing</a> ($0.002) - and if your retail price exceeds the $0.05 agent average, split an agent tier out before the channel lifts.</div>
 </div>
 
 </body>

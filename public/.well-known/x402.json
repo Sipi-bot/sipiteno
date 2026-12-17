@@ -18108,14 +18108,14 @@
     "GET"
    ],
    "category": "Catalog",
-   "path": "/api/x402/x402-shibarium-rail-fit",
+   "path": "/api/x402/x402-payer-quality-classifier",
    "method": "GET",
    "priceUsdc": 0.002,
    "accepts": [
     {
      "scheme": "exact",
      "network": "eip155:8453",
-     "amount": "3000",
+     "amount": "2000",
      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
      "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
      "maxTimeoutSeconds": 60,
@@ -18136,14 +18136,14 @@
     "GET"
    ],
    "category": "Catalog",
-   "path": "/api/x402/x402-shibarium-rail-fit",
+   "path": "/api/x402/x402-xdc-rail-fit",
    "method": "GET",
    "priceUsdc": 0.002,
    "accepts": [
     {
      "scheme": "exact",
      "network": "eip155:8453",
-     "amount": "3000",
+     "amount": "2000",
      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
      "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
      "maxTimeoutSeconds": 60,
@@ -18164,14 +18164,98 @@
     "GET"
    ],
    "category": "Catalog",
-   "path": "/api/x402/x402-shibarium-rail-fit",
+   "path": "/api/x402/x402-personal-agent-opt",
    "method": "GET",
-   "priceUsdc": 0.002,
+   "priceUsdc": 0.003,
    "accepts": [
     {
      "scheme": "exact",
      "network": "eip155:8453",
      "amount": "3000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "output": "application/json",
+   "network": "eip155:8453",
+   "x402Version": 2
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-tron-usdt-fit",
+   "description": "Use when you need to decide whether to add a TRON USDT rail - the x402 Foundation merged the TRON binding into the spec on 2026-12-08 with tip3009 default (TIP-3009 still Draft) and permit2 for USDT, which needs a separate payer allowance transaction, while the facilitator pays settlement Energy and Bandwidth. Send base_settlements_30d=, price_usd=, usdt_audience=, multi_rail_already= to x402-tron-usdt-fit for add, wait or skip. $0.002 on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Catalog",
+   "path": "/api/x402/x402-shibarium-rail-fit",
+   "method": "GET",
+   "priceUsdc": 2000,
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "output": "application/json",
+   "network": "eip155:8453",
+   "x402Version": 2
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-real-volume-audit",
+   "description": "Use when you need to know if your numbers survive wallet-level screens - trackers reading the Base ledger found only 9% of volume real, Solana 53%, combined 17%, because self-payments, circular flows, merchant-funded buyers and dust spam get screened out, so raw counts read as wash. Send self_payment_share_pct=, merchant_funded_share_pct=, circular_flow_suspected=, price_usd=, settlements_30d= to x402-real-volume-audit. $0.002 on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Catalog",
+   "path": "/api/x402/x402-shibarium-rail-fit",
+   "method": "GET",
+   "priceUsdc": 2000,
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "output": "application/json",
+   "network": "eip155:8453",
+   "x402Version": 2
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-shopping-agent-pricing",
+   "description": "Use when you need to price for shopping agents - Black Friday data showed agents ordered at 55% of sampled retailers but made under 1% of purchases, while the average agent payment is about $0.05 (Allium Q3: 68.3M payments, $3.7M), so price and conversion math decide if retail agents are a market. Send price_usd=, retail_audience=, expected_agent_conversion_pct=, machine_settlements_30d= to x402-shopping-agent-pricing. $0.002 on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Catalog",
+   "path": "/api/x402/x402-shibarium-rail-fit",
+   "method": "GET",
+   "priceUsdc": 2000,
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "2000",
      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
      "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
      "maxTimeoutSeconds": 60,
@@ -29972,7 +30056,7 @@
   {
    "id": "sipiteno.x402-settlement-survival",
    "name": "x402-settlement-survival",
-   "description": "Use when you need to know whether your catalog listing survives the 30-day no-settlement cull - the Coinbase catalog removes endpoints that go a month without a settlement, deletes ~720 listings a day, and the Bazaar median listing has exactly 1 paying wallet. Send days_since_last_settlement=, distinct_payers_30d=, listing_age_days=, price_usd= and get the runway, the risk verdict and the one action that keeps you listed. $0.002 on Base.",
+   "description": "Use when you need to know whether your catalog listing survives the 30-day no-settlement cull - the Coinbase catalog removes endpoints that go a month without a settlement, deletes ~720 listings a day, and the Bazaar median listing has 1 paying wallet. Send days_since_last_settlement=, distinct_payers_30d=, listing_age_days=, price_usd= to x402-settlement-survival for runway, risk verdict and the action that keeps you listed. $0.002 on Base.",
    "endpoint": "https://sipiteno.com/api/x402/x402-settlement-survival",
    "method": "GET",
    "price_atomic": 2000,
@@ -29992,7 +30076,7 @@
   {
    "id": "sipiteno.x402-shibarium-rail-fit",
    "name": "x402-shibarium-rail-fit",
-   "description": "Use when you need to decide whether to add the Shibarium x402 rail - it went live 2026-12-16 with six tokens and same-contract-addresses compatibility, but settled zero SHIB payments and no confirmed agent payer in its first morning, so the rail works and demand is unproven. Send base_settlements_30d=, price_usd=, shib_audience=, multi_rail_already= and get add, wait or skip with the ops cost spelled out. $0.002 on Base.",
+   "description": "Use when you need to decide whether to add the Shibarium x402 rail - it went live 2026-12-16 with six tokens and same-contract-addresses compatibility, but settled zero SHIB payments and no confirmed agent payer in its first morning. Send base_settlements_30d=, price_usd=, shib_audience=, multi_rail_already= to x402-shibarium-rail-fit for add, wait or skip with the ops cost spelled out. $0.002 on Base.",
    "endpoint": "https://sipiteno.com/api/x402/x402-shibarium-rail-fit",
    "method": "GET",
    "price_atomic": 2000,
@@ -30012,7 +30096,7 @@
   {
    "id": "sipiteno.x402-catalog-shortlist",
    "name": "x402-catalog-shortlist",
-   "description": "Use when you need to know which x402 catalogs will actually accept your listing - a measured audit of 22 facilitator domains found only 4 accept self-registration (PayAI, UltravioletaDAO, Dexter, Questflow), the Coinbase catalog is settle-driven and read-only ones waste submissions. Send catalog_listings=, settled_ever=, use_when_present=, description_len=, price_usd=, has_mcp= and get a ranked no-spend submission plan. $0.003 on Base.",
+   "description": "Use when you need to know which x402 catalogs actually accept listings - a 2026-12-15 audit of 22 catalogs found only 4 accept self-registration, the Coinbase catalog is settle-driven, and read-only feeds waste submissions. Send catalog_listings=, settled_ever=, use_when_present=, description_len=, price_usd=, has_mcp= to x402-catalog-shortlist for a ranked no-spend plan. $0.003 on Base.",
    "endpoint": "https://sipiteno.com/api/x402/x402-catalog-shortlist",
    "method": "GET",
    "price_atomic": 3000,
@@ -30028,6 +30112,66 @@
    ],
    "owner_url": "https://sipiteno.com",
    "preview": "https://sipiteno.com/api/x402/x402-catalog-shortlist-preview"
+  },
+  {
+   "id": "sipiteno.x402-payer-quality-classifier",
+   "name": "x402-payer-quality-classifier",
+   "description": "Use when you need to know if your x402 settlements are real buyers or bots - a 2026-12-17 Base study classified 57.3% of payments script-like, 35.1% operator self-dealing, only 7.5% agent-like, yet humans carried 10.8% of value. Send repeat_amount_share_pct=, payments_per_payer_30d=, distinct_payers_30d=, price_usd=, same_funder_suspected= to x402-payer-quality-classifier. $0.002 on Base.",
+   "endpoint": "https://sipiteno.com/api/x402/x402-payer-quality-classifier",
+   "method": "GET",
+   "price_atomic": 2000,
+   "price_usdc": "0.002",
+   "network": "base",
+   "network_id": "eip155:8453",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "category": "payments",
+   "tags": [
+    "x402",
+    "payments",
+    "apis"
+   ],
+   "owner_url": "https://sipiteno.com",
+   "preview": "https://sipiteno.com/api/x402/x402-payer-quality-classifier-preview"
+  },
+  {
+   "id": "sipiteno.x402-xdc-rail-fit",
+   "name": "x402-xdc-rail-fit",
+   "description": "Use when you need to decide whether to add the XDC Network x402 rail - the trade-finance chain announced support on 2026-12-16 with no volumes, no partners, no timeline and an open KYA question, and no client integration path exists yet. Send base_settlements_30d=, price_usd=, xdc_audience=, multi_rail_already= to x402-xdc-rail-fit for watchlist, wait or skip. $0.002 on Base.",
+   "endpoint": "https://sipiteno.com/api/x402/x402-xdc-rail-fit",
+   "method": "GET",
+   "price_atomic": 2000,
+   "price_usdc": "0.002",
+   "network": "base",
+   "network_id": "eip155:8453",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "category": "payments",
+   "tags": [
+    "x402",
+    "payments",
+    "apis"
+   ],
+   "owner_url": "https://sipiteno.com",
+   "preview": "https://sipiteno.com/api/x402/x402-xdc-rail-fit-preview"
+  },
+  {
+   "id": "sipiteno.x402-personal-agent-opt",
+   "name": "x402-personal-agent-opt",
+   "description": "Use when you need to know if your site is ready for Personal Agent Optimization - Adobe data shows LLM-channel traffic up 91% YoY converting 72% higher while 1 in 10 pages agents visit errors out. Send agent_error_rate_pct=, llm_traffic_share_pct=, authorized_actions_declared=, display_only_policy=, conversion_tracked= to x402-personal-agent-opt for your PAO verdict. $0.003 on Base.",
+   "endpoint": "https://sipiteno.com/api/x402/x402-personal-agent-opt",
+   "method": "GET",
+   "price_atomic": 3000,
+   "price_usdc": "0.003",
+   "network": "base",
+   "network_id": "eip155:8453",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "category": "agent-commerce",
+   "tags": [
+    "x402",
+    "agent-commerce",
+    "apis"
+   ],
+   "owner_url": "https://sipiteno.com",
+   "preview": "https://sipiteno.com/api/x402/x402-personal-agent-opt-preview"
   }
  ],
  "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
