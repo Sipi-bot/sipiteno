@@ -1,5 +1,5 @@
 {
- "count": 602,
+ "count": 604,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -4762,6 +4762,22 @@
    "price": "$0.002",
    "priceAtomic": 2000,
    "path": "/api/x402/x402-funnel-gap"
+  },
+  {
+   "slug": "x402-workspace-mcp-quota-fit",
+   "page": "x402-workspace-mcp-quota-fit",
+   "name": "Workspace MCP Quota Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-workspace-mcp-quota-fit"
+  },
+  {
+   "slug": "x402-price-cap-fit",
+   "page": "x402-price-cap-fit",
+   "name": "x402 Price Cap Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-price-cap-fit"
   },
   {
    "slug": "x402-card-vs-protocol-fit",

@@ -11139,7 +11139,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-price-benchmark",
-      "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (602 shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
+      "description": "x402-price-benchmark: is your per-call x402 price in the band agents actually pay? Benchmarks your live 402 amount against the Sipiteno catalog distribution (604 shipped tools) and returns your percentile, median and quartiles, a band verdict (underpriced / in_range / premium) and the revenue note for that band. No other catalog publishes a price distribution. Re-run after every price experiment. $0.002 on Base.",
       "methods": [
         "GET"
       ],
@@ -12891,7 +12891,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-price-intel",
-      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 602 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 604 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
       "methods": [
         "GET"
       ],
@@ -13332,6 +13332,62 @@
           "scheme": "exact",
           "network": "eip155:8453",
           "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-workspace-mcp-quota-fit",
+      "description": "x402-workspace-mcp-quota-fit: from 2027-02-01 Google holds external AI agents calling Workspace REST APIs directly to Standard quotas no matter what tier you pay, and from 2027-04-01 the Scaled Tier bills Gmail/Calendar/Drive MCP usage from the first request and strips the free allowance project-wide. Send your agent MCP volume and get your tier verdict: free tier, internal exception, Scaled move, and the REST downgrade trap check. Send mcp_requests_per_day=, products_count=, direct_rest_requests_per_day=, scaled_tier_now=, internal_only=. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-workspace-mcp-quota-fit",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-price-cap-fit",
+      "description": "x402-price-cap-fit: agent clients silently cap what they will pay - the official x402 client stops at $1 per payment by default, Stripe MPP cards need $0.50 minimum, and a live checkout with a $4 slot took ZERO payments in two months while its MCP server got 1,371 calls a day. Send your price and 30-day traffic and get the cap verdict plus the fix: split, upto scheme, or checkout cross-link. Send price_usd=, mcp_calls_30d=, paid_calls_30d=, catalog_listings=. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-price-cap-fit",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -22309,7 +22365,7 @@
     {
       "id": "sipiteno.x402-price-intel",
       "name": "x402-price-intel",
-      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 602 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 604 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
       "endpoint": "https://sipiteno.com/api/x402/x402-price-intel",
       "method": "GET",
       "price_atomic": 2000,
@@ -25062,6 +25118,47 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/mydata-precheck-preview"
+    },
+    {
+      "id": "sipiteno.x402-workspace-mcp-quota-fit",
+      "name": "x402-workspace-mcp-quota-fit",
+      "description": "x402-workspace-mcp-quota-fit: from 2027-02-01 Google holds external AI agents calling Workspace REST APIs directly to Standard quotas no matter what tier you pay, and from 2027-04-01 the Scaled Tier bills Gmail/Calendar/Drive MCP usage from the first request and strips the free allowance project-wide. Send your agent MCP volume and get your tier verdict: free tier, internal exception, Scaled move, and the REST downgrade trap check. Send mcp_requests_per_day=, products_count=, direct_rest_requests_per_day=, scaled_tier_now=, internal_only=. $0.002 on Base.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-workspace-mcp-quota-fit",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "google-workspace",
+      "tags": [
+        "x402",
+        "google-workspace",
+        "mcp",
+        "apis"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-workspace-mcp-quota-fit-preview"
+    },
+    {
+      "id": "sipiteno.x402-price-cap-fit",
+      "name": "x402-price-cap-fit",
+      "description": "x402-price-cap-fit: agent clients silently cap what they will pay - the official x402 client stops at $1 per payment by default, Stripe MPP cards need $0.50 minimum, and a live checkout with a $4 slot took ZERO payments in two months while its MCP server got 1,371 calls a day. Send your price and 30-day traffic and get the cap verdict plus the fix: split, upto scheme, or checkout cross-link. Send price_usd=, mcp_calls_30d=, paid_calls_30d=, catalog_listings=. $0.002 on Base.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-price-cap-fit",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "pricing",
+      "tags": [
+        "x402",
+        "pricing",
+        "apis"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-price-cap-fit-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
