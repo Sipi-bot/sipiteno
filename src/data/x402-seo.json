@@ -1,5 +1,5 @@
 {
- "count": 604,
+ "count": 623,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -1426,6 +1426,14 @@
    "price": "$0.01",
    "priceAtomic": 10000,
    "path": "/api/x402/mydata-precheck"
+  },
+  {
+   "slug": "x402-scout-snapshot",
+   "page": "x402-scout-snapshot",
+   "name": "x402 Scout Snapshot",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/x402-scout-snapshot"
   },
   {
    "slug": "x402-roman-convert",
@@ -4778,6 +4786,150 @@
    "price": "$0.002",
    "priceAtomic": 2000,
    "path": "/api/x402/x402-price-cap-fit"
+  },
+  {
+   "slug": "x402-settlement-survival",
+   "page": "x402-settlement-survival",
+   "name": "x402 Settlement Survival",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-settlement-survival"
+  },
+  {
+   "slug": "x402-shibarium-rail-fit",
+   "page": "x402-shibarium-rail-fit",
+   "name": "x402 Shibarium Rail Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-shibarium-rail-fit"
+  },
+  {
+   "slug": "x402-payer-quality-classifier",
+   "page": "x402-payer-quality-classifier",
+   "name": "x402 Payer Quality Classifier",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-payer-quality-classifier"
+  },
+  {
+   "slug": "x402-xdc-rail-fit",
+   "page": "x402-xdc-rail-fit",
+   "name": "x402 XDC Rail Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-xdc-rail-fit"
+  },
+  {
+   "slug": "x402-personal-agent-opt",
+   "page": "x402-personal-agent-opt",
+   "name": "x402 Personal Agent Opt",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-personal-agent-opt"
+  },
+  {
+   "slug": "x402-tron-usdt-fit",
+   "page": "x402-tron-usdt-fit",
+   "name": "x402 TRON USDT Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-tron-usdt-fit"
+  },
+  {
+   "slug": "x402-real-volume-audit",
+   "page": "x402-real-volume-audit",
+   "name": "x402 Real Volume Audit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-real-volume-audit"
+  },
+  {
+   "slug": "x402-shopping-agent-pricing",
+   "page": "x402-shopping-agent-pricing",
+   "name": "x402 Shopping Agent Pricing",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-shopping-agent-pricing"
+  },
+  {
+   "slug": "x402-skill-supply-chain-audit",
+   "page": "x402-skill-supply-chain-audit",
+   "name": "x402 Skill Supply Chain Audit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-skill-supply-chain-audit"
+  },
+  {
+   "slug": "x402-3d-commerce-fit",
+   "page": "x402-3d-commerce-fit",
+   "name": "x402 3D Commerce Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-3d-commerce-fit"
+  },
+  {
+   "slug": "x402-free-competitor-fit",
+   "page": "x402-free-competitor-fit",
+   "name": "x402 Free Competitor Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-free-competitor-fit"
+  },
+  {
+   "slug": "x402-promo-agent-exposure",
+   "page": "x402-promo-agent-exposure",
+   "name": "x402 Promo Agent Exposure",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-promo-agent-exposure"
+  },
+  {
+   "slug": "x402-offer-surface-fit",
+   "page": "x402-offer-surface-fit",
+   "name": "x402 Offer Surface Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-offer-surface-fit"
+  },
+  {
+   "slug": "x402-chat-commerce-fit",
+   "page": "x402-chat-commerce-fit",
+   "name": "x402 Chat Commerce Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-chat-commerce-fit"
+  },
+  {
+   "slug": "x402-billing-semantics-fit",
+   "page": "x402-billing-semantics-fit",
+   "name": "x402 Billing Semantics Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-billing-semantics-fit"
+  },
+  {
+   "slug": "x402-undercut-response-fit",
+   "page": "x402-undercut-response-fit",
+   "name": "x402 Undercut Response Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-undercut-response-fit"
+  },
+  {
+   "slug": "x402-storefront-vs-domain-fit",
+   "page": "x402-storefront-vs-domain-fit",
+   "name": "x402 Storefront vs Domain Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-storefront-vs-domain-fit"
+  },
+  {
+   "slug": "x402-catalog-shortlist",
+   "page": "x402-catalog-shortlist",
+   "name": "x402 Catalog Shortlist",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/x402-catalog-shortlist"
   },
   {
    "slug": "x402-card-vs-protocol-fit",
