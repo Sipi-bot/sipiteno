@@ -1606,11 +1606,7 @@
       "account": "mkondratyuk86@gmail.com via Google OAuth (Free plan)",
       "verification": "chat temp 6b245ca9: tool call returned 623 tools, sign_or_stop $0.01 USDC eip155:8453"
     },
-    "o11": {
-      "status": "RESUBMITTED 18 Dec ~00:20 EEST: all 4 o11 change requests fixed (price/tag + traction queryParams schemas, examples, descriptions without market-cap/nearest-competitors promises), Revision 2, dashboard status IN REVIEW",
-      "account": "mkondratyuk86@gmail.com Google OAuth, seller username @sipiteno.ltd",
-      "listing": "Sipiteno Ltd: 4 free preview endpoints (crypto-price, gas-fees, price-benchmark, seller-traction)"
-    }
+    "o11": "RESUBMITTED 18 Dec ~00:20 EEST, all 4 change requests fixed, dashboard IN REVIEW (rev 2)"
   },
   "watchlist_2026_12_17": {
     "mcpbay": "SUBMITTED 17 Dec via sales@sipiteno.com Google OAuth; review by email",
@@ -1623,10 +1619,10 @@
     "aws_marketplace": "Listing prod-4mduabltwdrb4 (Agent Prechecks, FREE) in review - public URL 404 on 18 Dec (not yet live). Portal re-check blocked: AWS 'Making sure it's you' image challenge does not render in embedded browser; needs Maryan GUI login (password in Vault, TOTP via shared-totp)",
     "claude_directory": "SUBMITTED 17 Dec for review (624 tools, connector). Metadata fixes (annotations.title) deployed 17 Dec - resync next refresh",
     "mcpso": {
-      "status": "BLOCKED ON ACCOUNT: paid listing requires login. sales@sipiteno.com account (signed in): 0 payments, 0 subscriptions, only old free 'Sipi Bot' submission queued 18 Jul. mkondratyuk86 Google sign-in failed via FedCM. Standard $69 / Launch Boost $99. Ask Maryan which email holds the paid order or for the mcp.so receipt email"
+      "status": "ALREADY PAID+LIVE: 'Agent Prechecks by Sipiteno' listing live at mcp.so/server/agent-prechecks-by-sipiteno (Verified+Featured, $69 premium bought 13 Dec via guest checkout - NOT on either mcp.so account, dashboards show 0 payments). NO new submission needed (would duplicate + re-charge). Pending: listing description says 336 tools, actual 624; needs support@mcp.so update (draft ready for Maryan's approval, sent from sales@sipiteno.com thread). Also open from 12 Dec: dofollow links still nofollow per Maryan's email"
     },
-    "pulsemcp": "Submissions PAUSED indefinitely; they auto-ingest from Official MCP Registry -> our v1.3.0 publish will be picked up automatically",
-    "official_mcp_registry": "bot.sipi/agent-prechecks v1.3.0 LIVE isLatest (18 Dec 00:13 EEST): 624 tools, DNS-auth relogin via ~/.mcp/sipiteno.com.mcp.seed (ed25519 seed hex; base64 key file needs seed not key). Commit 93cb48d25"
+    "pulsemcp": "Submissions PAUSED; auto-ingests Official MCP Registry -> v1.3.0 will be picked up",
+    "official_mcp_registry": "bot.sipi/agent-prechecks v1.3.0 LIVE isLatest (18 Dec): 624 tools"
   },
   "suprsonic_47_2026_12_17": {
     "source": "https://suprsonic.ai/articles/where-to-list-your-api-or-mcp-server-2026 (extracted via browser 17 Dec)",
