@@ -606,6 +606,9 @@ import { x402PersonalAgentOptTool } from "../_lib/x402tools/x402-personal-agent-
 import { x402TronUsdtFitTool } from "../_lib/x402tools/x402-tron-usdt-fit.mjs";
 import { x402RealVolumeAuditTool } from "../_lib/x402tools/x402-real-volume-audit.mjs";
 import { x402ShoppingAgentPricingTool } from "../_lib/x402tools/x402-shopping-agent-pricing.mjs";
+import { x402SkillSupplyChainAuditTool } from "../_lib/x402tools/x402-skill-supply-chain-audit.mjs";
+import { x402ThreeDCommerceFitTool } from "../_lib/x402tools/x402-3d-commerce-fit.mjs";
+import { x402FreeCompetitorFitTool } from "../_lib/x402tools/x402-free-competitor-fit.mjs";
 import { x402CatalogShortlistTool } from "../_lib/x402tools/x402-catalog-shortlist.mjs";
 import { cardVsProtocolFitTool } from "../_lib/x402tools/x402-card-vs-protocol-fit.mjs";
 import { walletFundFitTool } from "../_lib/x402tools/x402-wallet-fund-fit.mjs";
@@ -1223,6 +1226,9 @@ export const TOOLS = {
   "x402-tron-usdt-fit": x402TronUsdtFitTool,
   "x402-real-volume-audit": x402RealVolumeAuditTool,
   "x402-shopping-agent-pricing": x402ShoppingAgentPricingTool,
+  "x402-skill-supply-chain-audit": x402SkillSupplyChainAuditTool,
+  "x402-3d-commerce-fit": x402ThreeDCommerceFitTool,
+  "x402-free-competitor-fit": x402FreeCompetitorFitTool,
   "x402-catalog-shortlist": x402CatalogShortlistTool,
   "x402-card-vs-protocol-fit": cardVsProtocolFitTool,
   "x402-wallet-fund-fit": walletFundFitTool,
