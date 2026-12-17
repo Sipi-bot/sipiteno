@@ -612,6 +612,9 @@ import { x402FreeCompetitorFitTool } from "../_lib/x402tools/x402-free-competito
 import { x402PromoAgentExposureTool } from "../_lib/x402tools/x402-promo-agent-exposure.mjs";
 import { x402OfferSurfaceFitTool } from "../_lib/x402tools/x402-offer-surface-fit.mjs";
 import { x402ChatCommerceFitTool } from "../_lib/x402tools/x402-chat-commerce-fit.mjs";
+import { x402BillingSemanticsFitTool } from "../_lib/x402tools/x402-billing-semantics-fit.mjs";
+import { x402UndercutResponseFitTool } from "../_lib/x402tools/x402-undercut-response-fit.mjs";
+import { x402StorefrontVsDomainFitTool } from "../_lib/x402tools/x402-storefront-vs-domain-fit.mjs";
 import { x402CatalogShortlistTool } from "../_lib/x402tools/x402-catalog-shortlist.mjs";
 import { cardVsProtocolFitTool } from "../_lib/x402tools/x402-card-vs-protocol-fit.mjs";
 import { walletFundFitTool } from "../_lib/x402tools/x402-wallet-fund-fit.mjs";
@@ -1235,6 +1238,9 @@ export const TOOLS = {
   "x402-promo-agent-exposure": x402PromoAgentExposureTool,
   "x402-offer-surface-fit": x402OfferSurfaceFitTool,
   "x402-chat-commerce-fit": x402ChatCommerceFitTool,
+  "x402-billing-semantics-fit": x402BillingSemanticsFitTool,
+  "x402-undercut-response-fit": x402UndercutResponseFitTool,
+  "x402-storefront-vs-domain-fit": x402StorefrontVsDomainFitTool,
   "x402-catalog-shortlist": x402CatalogShortlistTool,
   "x402-card-vs-protocol-fit": cardVsProtocolFitTool,
   "x402-wallet-fund-fit": walletFundFitTool,

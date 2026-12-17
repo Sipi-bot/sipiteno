@@ -18360,9 +18360,9 @@
     "GET"
    ],
    "category": "Catalog",
-   "path": "/api/x402/x402-shibarium-rail-fit",
+   "path": "/api/x402/x402-promo-agent-exposure",
    "method": "GET",
-   "priceUsdc": 2000,
+   "priceUsdc": 0.002,
    "accepts": [
     {
      "scheme": "exact",
@@ -18384,6 +18384,62 @@
   {
    "url": "https://sipiteno.com/api/x402/x402-offer-surface-fit",
    "description": "Use when you need to decide whether to fund incentives into agent offer surfaces - Cardlytics' ACCLO protocol (2026-12-16) lets shopping agents activate card-linked cash-back inside the chat before checkout, and the incentive only pays if order size, repeat-buyer share and agent reach clear the bar. Send avg_order_usd=, incentive_depth_pct=, repeat_buyers_share_pct=, agent_audience= to x402-offer-surface-fit. $0.002 on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Catalog",
+   "path": "/api/x402/x402-offer-surface-fit",
+   "method": "GET",
+   "priceUsdc": 0.002,
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "output": "application/json",
+   "network": "eip155:8453",
+   "x402Version": 2
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-chat-commerce-fit",
+   "description": "Use when you need to decide whether to sell through a chat-agent commerce channel - Kakao's Kanana Business Connect (16 Dec) links a chat channel and online store so an AI agent consults, orders and settles with user-approved payments, and the channel only pays if audience, catalog data, support and order value clear the bar. Send audience_on_chat=, catalog_data_ready=, support_capacity=, avg_order_usd= to x402-chat-commerce-fit. $0.002 on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Catalog",
+   "path": "/api/x402/x402-chat-commerce-fit",
+   "method": "GET",
+   "priceUsdc": 0.002,
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "output": "application/json",
+   "network": "eip155:8453",
+   "x402Version": 2
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-billing-semantics-fit",
+   "description": "Use when you need to pick a billing semantic for a paid tool - Treg's engine (2026-12-17) splits tool billing into per_call, per_success and per_result and never charges caller-faultless errors; Protocolis bills $0.10 only for a finished verified task. Failure rate, result variability and outcome verifiability decide the accepted bill. Send failure_rate_pct=, result_size_varies=, outcome_verifiable= to x402-billing-semantics-fit. $0.002 on Base.",
    "methods": [
     "GET"
    ],
@@ -18410,8 +18466,36 @@
    "x402Version": 2
   },
   {
-   "url": "https://sipiteno.com/api/x402/x402-chat-commerce-fit",
-   "description": "Use when you need to decide whether to sell through a chat-agent commerce channel - Kakao's Kanana Business Connect (16 Dec) links a chat channel and online store so an AI agent consults, orders and settles with user-approved payments, and the channel only pays if audience, catalog data, support and order value clear the bar. Send audience_on_chat=, catalog_data_ready=, support_capacity=, avg_order_usd= to x402-chat-commerce-fit. $0.002 on Base.",
+   "url": "https://sipiteno.com/api/x402/x402-undercut-response-fit",
+   "description": "Use when a paid competitor undercuts your API price - Protoface launched Muse Video 2 at $0.079/s on 2026-12-17, 10% under the $0.08 standard for the same model, and agents route to the cheapest qualifying endpoint, so the right response depends on undercut depth, demand base and switching friction. Send undercut_pct=, paid_settlements_30d=, switching_cost_low=, same_capability= to x402-undercut-response-fit. $0.002 on Base.",
+   "methods": [
+    "GET"
+   ],
+   "category": "Catalog",
+   "path": "/api/x402/x402-shibarium-rail-fit",
+   "method": "GET",
+   "priceUsdc": 2000,
+   "accepts": [
+    {
+     "scheme": "exact",
+     "network": "eip155:8453",
+     "amount": "2000",
+     "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+     "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+     "maxTimeoutSeconds": 60,
+     "extra": {
+      "name": "USD Coin",
+      "version": "2"
+     }
+    }
+   ],
+   "output": "application/json",
+   "network": "eip155:8453",
+   "x402Version": 2
+  },
+  {
+   "url": "https://sipiteno.com/api/x402/x402-storefront-vs-domain-fit",
+   "description": "Use when you need to choose between a no-code agent storefront and your own domain storefront - Xona Merchant (16 Dec) lists APIs, files or notes for AI agents, zero code, USDC via PayAI Network, but listings live on the storefront's domain, so catalog scale, brand needs and receipt ownership decide the surface. Send listing_count=, brand_control_needed=, own_receipts_needed=, speed_over_control= to x402-storefront-vs-domain-fit. $0.002 on Base.",
    "methods": [
     "GET"
    ],
@@ -30460,6 +30544,66 @@
    ],
    "owner_url": "https://sipiteno.com",
    "preview": "https://sipiteno.com/api/x402/x402-free-competitor-fit-preview"
+  },
+  {
+   "id": "sipiteno.x402-promo-agent-exposure",
+   "name": "x402-promo-agent-exposure",
+   "description": "Use when you need to know if a promotion survives deal-watching agents - Google's Gemini agent now buys the moment a promo goes live via Google Pay (2026-12-16), so a deep, limited-stock promo gets stripped by machines in minutes and never reaches the customers it targeted. Send promo_depth_pct=, stock_units=, agent_audience= to x402-promo-agent-exposure. $0.002 on Base.",
+   "endpoint": "https://sipiteno.com/api/x402/x402-promo-agent-exposure",
+   "method": "GET",
+   "price_atomic": 2000,
+   "price_usdc": "0.002",
+   "network": "base",
+   "network_id": "eip155:8453",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "category": "pricing",
+   "tags": [
+    "x402",
+    "pricing",
+    "apis"
+   ],
+   "owner_url": "https://sipiteno.com",
+   "preview": "https://sipiteno.com/api/x402/x402-promo-agent-exposure-preview"
+  },
+  {
+   "id": "sipiteno.x402-offer-surface-fit",
+   "name": "x402-offer-surface-fit",
+   "description": "Use when you need to decide whether to fund incentives into agent offer surfaces - Cardlytics' ACCLO protocol (2026-12-16) lets shopping agents activate card-linked cash-back inside the chat before checkout, and the incentive only pays if order size, repeat-buyer share and agent reach clear the bar. Send avg_order_usd=, incentive_depth_pct=, repeat_buyers_share_pct=, agent_audience= to x402-offer-surface-fit. $0.002 on Base.",
+   "endpoint": "https://sipiteno.com/api/x402/x402-offer-surface-fit",
+   "method": "GET",
+   "price_atomic": 2000,
+   "price_usdc": "0.002",
+   "network": "base",
+   "network_id": "eip155:8453",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "category": "agent-commerce",
+   "tags": [
+    "x402",
+    "agent-commerce",
+    "apis"
+   ],
+   "owner_url": "https://sipiteno.com",
+   "preview": "https://sipiteno.com/api/x402/x402-offer-surface-fit-preview"
+  },
+  {
+   "id": "sipiteno.x402-chat-commerce-fit",
+   "name": "x402-chat-commerce-fit",
+   "description": "Use when you need to decide whether to sell through a chat-agent commerce channel - Kakao's Kanana Business Connect (16 Dec) links a chat channel and online store so an AI agent consults, orders and settles with user-approved payments, and the channel only pays if audience, catalog data, support and order value clear the bar. Send audience_on_chat=, catalog_data_ready=, support_capacity=, avg_order_usd= to x402-chat-commerce-fit. $0.002 on Base.",
+   "endpoint": "https://sipiteno.com/api/x402/x402-chat-commerce-fit",
+   "method": "GET",
+   "price_atomic": 2000,
+   "price_usdc": "0.002",
+   "network": "base",
+   "network_id": "eip155:8453",
+   "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+   "category": "agent-commerce",
+   "tags": [
+    "x402",
+    "agent-commerce",
+    "apis"
+   ],
+   "owner_url": "https://sipiteno.com",
+   "preview": "https://sipiteno.com/api/x402/x402-chat-commerce-fit-preview"
   }
  ],
  "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
