@@ -5,13 +5,14 @@
 > sanctions checks and more, paid per call via x402, MPP Tempo or XRPL (opt-in),
 > with a free preview on every route. Sipiteno is also a digital product studio
 > and business development consultancy helping B2B technology companies enter
-> and operate in 28 countries across Eastern Europe, the Caucasus, and Central Asia.
+> and operate in 28 countries across
+> Eastern Europe, the Caucasus, and Central Asia.
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes every page on the site (785 URLs as of 2026-12-16).
+> This file indexes every page on the site (798 URLs as of 2026-12-17).
 > It is generated from sitemap.xml by scripts/generate-llms-full-txt.py, and
-> every URL below was verified to return HTTP 200 on 2026-12-16.
+> every URL below was verified to return HTTP 200 on 2026-12-17.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
 
@@ -20,10 +21,12 @@
 - [Homepage](https://sipiteno.com/)
 - [A2A Agent Discovery](https://sipiteno.com/a2a-agent-discovery)
 - [About Sipiteno](https://sipiteno.com/about)
+- [Accept Ai Payments](https://sipiteno.com/accept-ai-payments)
 - [Accountant](https://sipiteno.com/accountant)
 - [Affiliates programme](https://sipiteno.com/affiliates)
 - [Agent Api Pricing Benchmarks](https://sipiteno.com/agent-api-pricing-benchmarks)
 - [Agent Commerce Standards Comparison](https://sipiteno.com/agent-commerce-standards-comparison)
+- [Agent Payee Checks](https://sipiteno.com/agent-payee-checks)
 - [Agent Payment Audit Trail](https://sipiteno.com/agent-payment-audit-trail)
 - [Agent Readiness](https://sipiteno.com/agent-readiness)
 - [Agent Ready Commerce Checklist](https://sipiteno.com/agent-ready-commerce-checklist)
@@ -42,13 +45,18 @@
 - [Market entry calculator](https://sipiteno.com/calculator)
 - [Case studies](https://sipiteno.com/case-studies)
 - [Churn Sanity Api](https://sipiteno.com/churn-sanity-api)
+- [Connect](https://sipiteno.com/connect)
 - [Contact](https://sipiteno.com/contact)
 - [1235480](https://sipiteno.com/erc8004/agent/1235480)
+- [Eu Vat Check Vs Vies](https://sipiteno.com/eu-vat-check-vs-vies)
+- [Eu Vat Number Validation Api](https://sipiteno.com/eu-vat-number-validation-api)
 - [The 3-Door Expansion System](https://sipiteno.com/expansion-system)
+- [Iban Validation Api](https://sipiteno.com/iban-validation-api)
 - [Instant Checkout Seller Requirements](https://sipiteno.com/instant-checkout-seller-requirements)
 - [Intel Feed](https://sipiteno.com/intel-feed)
 - [Market entry scorecard](https://sipiteno.com/market-entry-scorecard)
 - [Delivery methodology](https://sipiteno.com/methodology)
+- [Monday Dial Sheet](https://sipiteno.com/monday-dial-sheet)
 - [Mpp Api Sellers](https://sipiteno.com/mpp-api-sellers)
 - [Position Sizing Api](https://sipiteno.com/position-sizing-api)
 - [Pricing](https://sipiteno.com/pricing)
@@ -134,10 +142,12 @@
 - [Prospect Signal Hq](https://sipiteno.com/research-list/vs/prospect-signal-hq)
 - [Web Design Agencies](https://sipiteno.com/research-list/web-design-agencies)
 - [Saas Analogs For Agents](https://sipiteno.com/saas-analogs-for-agents)
+- [Sanctions Screening Api](https://sipiteno.com/sanctions-screening-api)
 - [Shopify Agent Readiness](https://sipiteno.com/shopify-agent-readiness)
 - [Shopify Agent Ready](https://sipiteno.com/shopify-agent-ready)
 - [State Of X402 December 2026](https://sipiteno.com/state-of-x402-december-2026)
 - [Our story](https://sipiteno.com/story)
+- [What Is X402](https://sipiteno.com/what-is-x402)
 - [X402 Agent Spending Limits](https://sipiteno.com/x402-agent-spending-limits)
 - [X402 Agent Trust Checklist](https://sipiteno.com/x402-agent-trust-checklist)
 - [X402 Catalog](https://sipiteno.com/x402-catalog)
@@ -170,12 +180,11 @@
 - [Gas Cost Estimate](https://sipiteno.com/x402-tools/gas-cost-estimate)
 - [Gas Fees](https://sipiteno.com/x402-tools/gas-fees)
 - [Grants Search](https://sipiteno.com/x402-tools/grants-search)
-- [X402 Feedback](https://sipiteno.com/.well-known/x402)
-- [X402 Store Check](https://sipiteno.com/x402-tools/x402-store-check)
 - [Iban Check](https://sipiteno.com/x402-tools/iban-check)
 - [Injection Screen](https://sipiteno.com/x402-tools/injection-screen)
 - [Invoice Usdc](https://sipiteno.com/x402-tools/invoice-usdc)
 - [List402](https://sipiteno.com/x402-tools/list402)
+- [Mydata Precheck](https://sipiteno.com/x402-tools/mydata-precheck)
 - [Package Guard](https://sipiteno.com/x402-tools/package-guard)
 - [Page Read](https://sipiteno.com/x402-tools/page-read)
 - [Payment Proof](https://sipiteno.com/x402-tools/payment-proof)
@@ -350,6 +359,7 @@
 - [X402 Cdp Event Cost](https://sipiteno.com/x402-tools/x402-cdp-event-cost)
 - [X402 Cf Gateway Audit](https://sipiteno.com/x402-tools/x402-cf-gateway-audit)
 - [X402 Chain Coverage Cost](https://sipiteno.com/x402-tools/x402-chain-coverage-cost)
+- [X402 Chain Fit](https://sipiteno.com/x402-tools/x402-chain-fit)
 - [X402 Chain Price Fit](https://sipiteno.com/x402-tools/x402-chain-price-fit)
 - [X402 Channel Payback Fit](https://sipiteno.com/x402-tools/x402-channel-payback-fit)
 - [X402 Chargeback Fight Roi](https://sipiteno.com/x402-tools/x402-chargeback-fight-roi)
@@ -470,6 +480,7 @@
 - [X402 Free Shipping Threshold Fit](https://sipiteno.com/x402-tools/x402-free-shipping-threshold-fit)
 - [X402 Freemium Margin](https://sipiteno.com/x402-tools/x402-freemium-margin)
 - [X402 Friction Log](https://sipiteno.com/x402-tools/x402-friction-log)
+- [X402 Funnel Gap](https://sipiteno.com/x402-tools/x402-funnel-gap)
 - [X402 Fx](https://sipiteno.com/x402-tools/x402-fx)
 - [X402 Geo Distance](https://sipiteno.com/x402-tools/x402-geo-distance)
 - [X402 Geocode](https://sipiteno.com/x402-tools/x402-geocode)
@@ -622,6 +633,7 @@
 - [X402 Refund Buffer Fit](https://sipiteno.com/x402-tools/x402-refund-buffer-fit)
 - [X402 Refund Sla](https://sipiteno.com/x402-tools/x402-refund-sla)
 - [X402 Regex](https://sipiteno.com/x402-tools/x402-regex)
+- [X402 Regional Rail Fit](https://sipiteno.com/x402-tools/x402-regional-rail-fit)
 - [X402 Registry Noise Index](https://sipiteno.com/x402-tools/x402-registry-noise-index)
 - [X402 Reorder Point Cost](https://sipiteno.com/x402-tools/x402-reorder-point-cost)
 - [X402 Retention Bar Check](https://sipiteno.com/x402-tools/x402-retention-bar-check)
@@ -651,6 +663,7 @@
 - [X402 Seller Safety](https://sipiteno.com/x402-tools/x402-seller-safety)
 - [X402 Seller Score](https://sipiteno.com/x402-tools/x402-seller-score)
 - [X402 Seller Standing](https://sipiteno.com/x402-tools/x402-seller-standing)
+- [X402 Seller Traction Benchmark](https://sipiteno.com/x402-tools/x402-seller-traction-benchmark)
 - [X402 Sentences](https://sipiteno.com/x402-tools/x402-sentences)
 - [X402 Seo Content Decay Cost](https://sipiteno.com/x402-tools/x402-seo-content-decay-cost)
 - [X402 Session Growth Cost](https://sipiteno.com/x402-tools/x402-session-growth-cost)
@@ -673,6 +686,7 @@
 - [X402 Srt Shift](https://sipiteno.com/x402-tools/x402-srt-shift)
 - [X402 Ssl Cert Cost](https://sipiteno.com/x402-tools/x402-ssl-cert-cost)
 - [X402 Startup Signal Lookup](https://sipiteno.com/x402-tools/x402-startup-signal-lookup)
+- [X402 Store Check](https://sipiteno.com/x402-tools/x402-store-check)
 - [X402 Strip Accents](https://sipiteno.com/x402-tools/x402-strip-accents)
 - [X402 Strip Html](https://sipiteno.com/x402-tools/x402-strip-html)
 - [X402 Strip Markdown](https://sipiteno.com/x402-tools/x402-strip-markdown)
@@ -834,7 +848,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (602 paid tools)
+## x402 tools: full list (604 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -1279,6 +1293,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Price Band Fit](https://sipiteno.com/x402-tools/x402-price-band-fit): $0.002 per call
 - [x402 Price Bench](https://sipiteno.com/x402-tools/x402-price-bench): $0.005 per call
 - [x402 Price Benchmark](https://sipiteno.com/x402-tools/x402-price-benchmark): $0.003 per call
+- [x402 Price Cap Fit](https://sipiteno.com/x402-tools/x402-price-cap-fit): $0.002 per call
 - [x402 Price Check](https://sipiteno.com/x402-tools/x402-price-check): $0.005 per call
 - [Price Drift](https://sipiteno.com/x402-tools/x402-price-drift): $0.002 per call
 - [Price Elasticity](https://sipiteno.com/x402-tools/x402-price-elasticity): $0.002 per call
@@ -1435,6 +1450,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Whois](https://sipiteno.com/x402-tools/x402-whois): $0.002 per call
 - [x402 Word Frequency](https://sipiteno.com/x402-tools/x402-word-frequency): $0.002 per call
 - [Workflow Pricing](https://sipiteno.com/x402-tools/x402-workflow-pricing): $0.002 per call
+- [Workspace MCP Quota Fit](https://sipiteno.com/x402-tools/x402-workspace-mcp-quota-fit): $0.002 per call
 - [XRPL Address Verify Desk](https://sipiteno.com/x402-tools/x402-xrpl-address-verify): $0.002 per call
 - [XRPL Dispute Pack](https://sipiteno.com/x402-tools/x402-xrpl-dispute-pack): $0.002 per call
 - [XRPL Micropay Fit Desk](https://sipiteno.com/x402-tools/x402-xrpl-micropay-fit): $0.002 per call
