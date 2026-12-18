@@ -64,6 +64,7 @@ lines.push("- [FAQ schema validator](https://sipiteno.com/faq-schema-validator):
 lines.push("- [SKILL.md validator](https://sipiteno.com/skill-md-validator): free check for agent skill files - frontmatter name pattern, description trigger quality, allowed-tools format");
 lines.push("- [AGENTS.md validator](https://sipiteno.com/agents-md-validator): free structure check plus secret leak scan for your agent instructions file");
 lines.push("- [MCP config validator](https://sipiteno.com/mcp-config-validator): free entry-by-entry check for your mcpServers JSON - stdio command vs remote url, args, env, headers");
+lines.push("- [A2A agent card validator](https://sipiteno.com/a2a-agent-card-validator): free check for your A2A agent-card.json against the official a2aproject spec v1.0.0 - interfaces, capabilities, MIME modes, skills, provider");
 lines.push("- [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");

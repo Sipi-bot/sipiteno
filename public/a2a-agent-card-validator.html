@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2A Agent Card Validator: Free Check for agent-card.json | Sipiteno</title>
+<meta name="description" content="Free validator for A2A protocol Agent Cards: paste your agent-card.json and check it against the official a2aproject spec v1.0.0 - required fields, supportedInterfaces, capabilities, default input/output modes, skills with id/name/description/tags, provider.">
+<link rel="canonical" href="https://sipiteno.com/a2a-agent-card-validator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"A2A Agent Card Validator","url":"https://sipiteno.com/a2a-agent-card-validator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free validator for A2A Agent Cards: paste agent-card.json and check it against the a2aproject spec v1.0.0 - name, description, version, supportedInterfaces with valid https urls, capabilities flags, non-empty defaultInputModes and defaultOutputModes MIME arrays, skills with id, name, description and tags, optional provider with organization and url, plus a legacy 0.2.x warning for a top-level url without supportedInterfaces."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is an A2A Agent Card?","acceptedAnswer":{"@type":"Answer","text":"The discovery document of the A2A protocol (agent-to-agent, started by Google, now the a2aproject). Every A2A server publishes its card at /.well-known/agent-card.json so other agents can find it, learn its skills and see how to talk to it. It is the front door of agent-to-agent commerce: a client agent picks your agent from the card alone."}},
+{"@type":"Question","name":"Which fields does the spec require?","acceptedAnswer":{"@type":"Answer","text":"Per the official a2aproject spec v1.0.0, the card must have name, description, version, a non-empty supportedInterfaces list (ordered, first is preferred), a capabilities object, non-empty defaultInputModes and defaultOutputModes MIME arrays, and a non-empty skills list where every skill has id, name, description and tags. provider, documentationUrl, iconUrl and securitySchemes are optional."}},
+{"@type":"Question","name":"Why do agents skip my card?","acceptedAnswer":{"@type":"Answer","text":"Because one required field is missing or malformed: an interface url without a scheme, empty MIME mode arrays, a skill without tags, or a provider object with only one of organization and url. Client SDKs reject the card silently and move on to the next agent - the validator shows exactly which field fails."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+textarea{width:100%;min-height:240px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.gen{margin-top:12px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.res{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:.92rem}
+.res.ok{border-color:#a7f3d0;background:#f0fdf4}
+.res.bad{border-color:#fecaca;background:#fef2f2}
+.res.warn{border-color:#fde68a;background:#fffbeb}
+.res b{display:block;margin-bottom:2px}
+.stat{margin-bottom:12px;font-size:.95rem;font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Will client agents accept your A2A card?</h1>
+<p class="lead">Paste your agent-card.json below. Field-by-field check against the official a2aproject spec v1.0.0. Nothing leaves your browser.</p>
+<textarea id="src" spellcheck="false" placeholder='{
+  "name": "Recipe Agent",
+  "description": "Agent that helps users with recipes and cooking.",
+  "version": "1.0.0",
+  "supportedInterfaces": [
+    { "url": "https://recipes.example.com/a2a" }
+  ],
+  "capabilities": { "streaming": true },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [
+    {
+      "id": "find-recipe",
+      "name": "Find a recipe",
+      "description": "Suggests recipes from ingredients.",
+      "tags": ["cooking", "recipes"]
+    }
+  ]
+}'></textarea>
+<button class="gen" id="b" type="button">Validate</button>
+<div id="out"></div>
+<div class="kitline">Discovery brings agents to you. To make them <b>pay</b>, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/mcp-listing-check">MCP listing check</a> &middot; <a href="/mcp-server-json-validator">server.json validator</a> &middot; <a href="/mcp-config-validator">MCP config validator</a> &middot; <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/agent-price-check">agent price check</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+function strArrOk(v,min){return Array.isArray(v)&&v.length>=min&&v.every(x=>typeof x==='string'&&x.trim());}
+function urlOk(u){try{const x=new URL(u);return x.protocol==='http:'||x.protocol==='https:';}catch(e){return false;}}
+function add(el,cls,title,msg){
+ const d=document.createElement('div');d.className='res '+cls;
+ const b=document.createElement('b');b.textContent=title;
+ d.appendChild(b);d.appendChild(document.createTextNode(msg));
+ el.appendChild(d);
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const out=document.getElementById('out');out.textContent='';
+ let c=null;
+ try{c=JSON.parse(document.getElementById('src').value);}
+ catch(e){add(out,'bad','Not valid JSON','Parse error: '+e.message+'.');document.getElementById('out').style.display='block';return;}
+ let pass=0,fail=0,warn=0;
+ const ok=(t,m)=>{add(out,'ok',t,m);pass++;};
+ const bad=(t,m)=>{add(out,'bad',t,m);fail++;};
+ const w=(t,m)=>{add(out,'warn',t,m);warn++;};
+ ['name','description','version'].forEach(f=>{
+  if(typeof c[f]==='string'&&c[f].trim())ok(f,'"'+(c[f].length>50?c[f].slice(0,50)+'...':c[f])+'"');
+  else bad(f,'Required: a non-empty string.');
+ });
+ const si=c.supportedInterfaces;
+ if(!Array.isArray(si)||!si.length)bad('supportedInterfaces','Required: a non-empty, ordered list of AgentInterface objects (first entry is preferred).');
+ else{
+  ok('supportedInterfaces',si.length+' interface(s), first is preferred.');
+  si.forEach((it,i)=>{
+   if(!it||typeof it!=='object'||typeof it.url!=='string'||!urlOk(it.url))bad('interface '+(i+1),'Needs a valid http/https "url".');
+   else ok('interface '+(i+1),it.url);
+  });
+ }
+ if(!c.capabilities||typeof c.capabilities!=='object'||Array.isArray(c.capabilities))bad('capabilities','Required: an object, e.g. {"streaming":true}.');
+ else{
+  const known=['streaming','pushNotifications','extendedAgentCard','extensions'];
+  ok('capabilities','Present.');
+  Object.keys(c.capabilities).filter(k=>k!=='extensions').forEach(k=>{
+   if(!known.includes(k))w('capabilities.'+k,'Unknown capability key.');
+   else if(typeof c.capabilities[k]!=='boolean')bad('capabilities.'+k,'Must be a boolean.');
+  });
+ }
+ ['defaultInputModes','defaultOutputModes'].forEach(f=>{
+  if(strArrOk(c[f],1))ok(f,c[f].join(', '));
+  else if(Array.isArray(c[f])&&!c[f].length)bad(f,'Required and must not be empty - declare at least one MIME type like "text/plain".');
+  else bad(f,'Required: a non-empty array of MIME type strings.');
+  if(strArrOk(c[f],1)&&c[f].some(x=>!/^[a-z]+\/[a-z0-9.+-]+$/i.test(x)))w(f+' MIME format','Some entries do not look like MIME types, e.g. "text/plain".');
+ });
+ const sk=c.skills;
+ if(!Array.isArray(sk)||!sk.length)bad('skills','Required: a non-empty list of AgentSkill objects.');
+ else{
+  ok('skills',sk.length+' skill(s).');
+  sk.forEach((s,i)=>{
+   const tag='skill '+(i+1);
+   if(!s||typeof s!=='object'){bad(tag,'Must be an object.');return;}
+   ['id','name','description'].forEach(f=>{
+    if(typeof s[f]==='string'&&s[f].trim())pass++;
+    else bad(tag+' '+f,'Required: a non-empty string.');
+   });
+   if(strArrOk(s.tags,1))ok(tag+' tags',s.tags.join(', '));
+   else bad(tag+' tags','Required: a non-empty array of keyword strings - this is how client agents search for you.');
+   if('examples' in s&&!strArrOk(s.examples,1))bad(tag+' examples','Must be an array of example prompt strings.');
+  });
+ }
+ if('provider' in c){
+  const p=c.provider;
+  if(!p||typeof p!=='object'||typeof p.organization!=='string'||!p.organization.trim()||typeof p.url!=='string'||!urlOk(p.url))bad('provider','Needs both "organization" and a valid http/https "url".');
+  else ok('provider',p.organization);
+ }
+ if('documentationUrl' in c&&!urlOk(c.documentationUrl))bad('documentationUrl','Must be a valid http/https URL.');
+ if('iconUrl' in c&&!urlOk(c.iconUrl))bad('iconUrl','Must be a valid http/https URL.');
+ if(!('supportedInterfaces' in c)&&typeof c.url==='string')w('legacy 0.2.x card','A top-level "url" with no supportedInterfaces matches the older 0.2.x format; v1.0.0 clients expect supportedInterfaces.');
+ if(!c.protocolVersion)w('protocolVersion absent','Recommended: the protocol version you implement, e.g. "1.0.0".');
+ const s=document.createElement('div');s.className='stat';
+ s.textContent='Result: '+pass+' passed, '+warn+' warnings, '+fail+' errors.';
+ s.style.color=fail?'var(--bad)':'var(--ok)';
+ out.prepend(s);
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
