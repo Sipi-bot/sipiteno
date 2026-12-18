@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "sipiteno": {
+      "type": "http",
+      "url": "https://sipiteno.com/mcp"
+    }
+  }
+}

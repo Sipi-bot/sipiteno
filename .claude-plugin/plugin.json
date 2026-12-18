@@ -1,0 +1,13 @@
+{
+  "name": "sipiteno-agent-prechecks",
+  "description": "bot.sipi/agent-prechecks: 624+ pay-per-call tools for AI agents over MCP. Sanctions/OFAC pre-checks, economics and market data, crypto and Base-chain lookups, x402 catalog utilities. Remote streamable HTTP at https://sipiteno.com/mcp; calls settled per request in USDC on Base via x402, no API keys. 33 tools free.",
+  "version": "1.3.0",
+  "author": {
+    "name": "Sipiteno Ltd",
+    "url": "https://sipiteno.com"
+  },
+  "homepage": "https://sipiteno.com",
+  "repository": "https://github.com/Sipi-bot/sipiteno",
+  "license": "MIT",
+  "keywords": ["mcp", "x402", "ofac", "sanctions", "prechecks", "pay-per-call", "base", "usdc"]
+}
