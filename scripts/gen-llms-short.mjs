@@ -56,6 +56,7 @@ lines.push("- [AGENTS.md generator](https://sipiteno.com/agents-md-generator): f
 lines.push("- [Agent skill generator](https://sipiteno.com/agent-skill-generator): free SKILL.md builder to package a workflow as a reusable agent skill");
 lines.push("- [MCP server.json generator](https://sipiteno.com/mcp-server-json-generator): free manifest builder for the official MCP Registry, matching the 2025-12-11 schema");
 lines.push("- [MCP config generator](https://sipiteno.com/mcp-config-generator): free ready-to-paste MCP install snippets for Claude Desktop, Cursor, Claude Code, Windsurf and VS Code");
+lines.push("- [Tool schema generator](https://sipiteno.com/tool-schema-generator): free JSON Schema builder for tool calling in OpenAI, Anthropic and MCP formats");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
 lines.push("- [Use Sipiteno tools inside Claude, ChatGPT and Cursor](https://sipiteno.com/connect): add the remote MCP server https://sipiteno.com/mcp");

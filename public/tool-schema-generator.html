@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool Schema Generator: Free JSON Schema for OpenAI, Anthropic &amp; MCP | Sipiteno</title>
+<meta name="description" content="Free tool schema generator: define a tool's name, description and parameters once, get valid JSON Schema in OpenAI function-calling format, Anthropic tool format and MCP inputSchema. Copy and use in your agent or API.">
+<link rel="canonical" href="https://sipiteno.com/tool-schema-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tool Schema Generator","url":"https://sipiteno.com/tool-schema-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for LLM tool-calling schemas: enter a tool name, description and parameter list once, and get valid JSON Schema in OpenAI function-calling format, Anthropic tool format and MCP inputSchema."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does a tool schema do?","acceptedAnswer":{"@type":"Answer","text":"A tool schema tells an LLM which functions it may call, what each function does and which arguments it takes. OpenAI expects a function wrapper with JSON Schema parameters, Anthropic expects an input_schema field, and MCP servers expose the same JSON Schema as inputSchema. Same shape of data, three envelope formats."}},
+{"@type":"Question","name":"What makes a good tool description?","acceptedAnswer":{"@type":"Answer","text":"Say when the agent should call the tool, not just what it does: agents choose tools by reading descriptions. Describe each parameter in a few words and mark only truly required ones - every required field is a chance for the model to invent a value."}},
+{"@type":"Question","name":"How do I sell a tool to agents?","acceptedAnswer":{"@type":"Answer","text":"Wrap the endpoint with an x402 payment envelope so agent wallets can pay per call, list it in agent catalogs, and validate the listing first. The free x402 API check at sipiteno.com/x402-api-check grades your endpoint, and the x402 Listing Kit covers the full setup."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;padding:9px 11px;font-size:.92rem;border:1px solid var(--line);border-radius:7px;font-family:inherit}
+.f textarea{min-height:60px;resize:vertical}
+.rows{margin-bottom:14px}
+.row{display:grid;grid-template-columns:1.2fr .8fr .5fr 1.6fr 34px;gap:8px;margin-bottom:6px;align-items:center}
+.row input{padding:8px 10px;font-size:.88rem;border:1px solid var(--line);border-radius:7px;font-family:inherit}
+.row select{padding:8px 6px;font-size:.88rem;border:1px solid var(--line);border-radius:7px}
+.del{background:#fff;border:1px solid var(--line);border-radius:7px;color:#dc2626;cursor:pointer;font-size:1rem;height:34px}
+.add{padding:8px 16px;font-size:.88rem;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:7px;cursor:pointer}
+.gen{margin-top:6px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.sn{margin-bottom:20px}
+.sn .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.sn b{font-size:.92rem}
+.copy{padding:5px 12px;font-size:.82rem;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:6px}
+pre{background:#0b1020;color:#dbe4ff;padding:16px;border-radius:10px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre-wrap;margin:0}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+@media(max-width:720px){.row{grid-template-columns:1fr 1fr;}}
+</style>
+</head>
+<body>
+<main>
+<h1>One tool definition, every agent format</h1>
+<p class="lead">Name the tool, describe it, list the parameters. Get valid JSON Schema in OpenAI function-calling format, Anthropic tool format and MCP inputSchema. Nothing leaves your browser.</p>
+<div class="f"><label>Tool name (snake_case)</label><input id="nm" placeholder="get_weather"></div>
+<div class="f"><label>Tool description (when should the agent call it?)</label><textarea id="ds" placeholder="Fetch current weather for a city. Call when the user asks about weather conditions somewhere."></textarea></div>
+<label class="fl" style="font-size:.85rem;font-weight:600;display:block;margin-bottom:4px">Parameters</label>
+<div class="rows" id="rows"></div>
+<button class="add" id="a" type="button">+ Add parameter</button>
+<button class="gen" id="b" type="button" style="float:right">Generate schemas</button>
+<div style="clear:both"></div>
+<div id="out"></div>
+<div class="kitline">A tool agents can <b>pay</b> for beats a tool agents can call. The <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">More free agent tools: <a href="/x402-api-check">x402 API check</a> &middot; <a href="/mcp-config-generator">MCP config generator</a> &middot; <a href="/mcp-server-json-generator">MCP server.json generator</a> &middot; <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/agent-skill-generator">agent skill generator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+const TYPES=['string','number','boolean','array','object','integer'];
+const rows=document.getElementById('rows');
+function addRow(nm='',tp='string',req=false,dsc=''){
+ const r=document.createElement('div');r.className='row';
+ const i1=document.createElement('input');i1.placeholder='name';i1.value=nm;
+ const s=document.createElement('select');
+ TYPES.forEach(t=>{const o=document.createElement('option');o.value=t;o.textContent=t;if(t===tp)o.selected=true;s.appendChild(o);});
+ const i2=document.createElement('input');i2.type='checkbox';i2.checked=req;i2.title='required';
+ const lb=document.createElement('span');lb.textContent='req';lb.style.cssText='font-size:.75rem;color:#6b7280';
+ const i3=document.createElement('input');i3.placeholder='description';i3.value=dsc;
+ const d=document.createElement('button');d.className='del';d.textContent='x';
+ d.addEventListener('click',()=>r.remove());
+ r.appendChild(i1);r.appendChild(s);r.appendChild(i2);r.appendChild(lb);r.appendChild(i3);r.appendChild(d);
+ rows.appendChild(r);
+}
+addRow('city','string',true,'City name, e.g. Athens');
+addRow('units','string',false,'metric or imperial');
+const NM_RE=/^[a-zA-Z_][a-zA-Z0-9_]*$/;
+document.getElementById('a').addEventListener('click',()=>addRow());
+document.getElementById('b').addEventListener('click',()=>{
+ const nm=document.getElementById('nm').value.trim();
+ const ds=document.getElementById('ds').value.trim();
+ if(!NM_RE.test(nm)){alert('Tool name must be snake_case, e.g. get_weather');return;}
+ if(!ds){alert('Description is required.');return;}
+ const ps=[];let bad=null;
+ document.querySelectorAll('.row').forEach(r=>{
+  const ins=r.querySelectorAll('input');
+  const pn=ins[0].value.trim(),pt=r.querySelector('select').value,pr=ins[1].checked,pd=ins[2].value.trim();
+  if(!pn)return;
+  if(!NM_RE.test(pn)){bad=pn;return;}
+  ps.push({name:pn,type:pt,req:pr,desc:pd});
+ });
+ if(bad){alert('Parameter names must be snake_case: '+bad);return;}
+ const props={},required=[];
+ ps.forEach(p=>{props[p.name]={type:p.type};if(p.desc)props[p.name].description=p.desc;if(p.req)required.push(p.name);});
+ const schema={type:'object',properties:props};
+ if(required.length)schema.required=required;
+ const mk=(title,text)=>{
+  const out=document.getElementById('out');
+  const sn=document.createElement('div');sn.className='sn';
+  const bar=document.createElement('div');bar.className='bar';
+  const b=document.createElement('b');b.textContent=title;
+  const c=document.createElement('button');c.className='copy';c.textContent='Copy';
+  const pre=document.createElement('pre');const code=document.createElement('code');code.textContent=text;
+  c.addEventListener('click',()=>{navigator.clipboard.writeText(text);c.textContent='Copied';setTimeout(()=>{c.textContent='Copy';},1500);});
+  bar.appendChild(b);bar.appendChild(c);
+  pre.appendChild(code);sn.appendChild(bar);sn.appendChild(pre);out.appendChild(sn);
+ };
+ const out=document.getElementById('out');out.textContent='';
+ mk('OpenAI (function calling)',JSON.stringify({type:'function',function:{name:nm,description:ds,parameters:schema}},null,2)+'\n');
+ mk('Anthropic (tool use)',JSON.stringify({name:nm,description:ds,input_schema:schema},null,2)+'\n');
+ mk('MCP (inputSchema)',JSON.stringify({name:nm,description:ds,inputSchema:schema},null,2)+'\n');
+ out.style.display='block';
+});
+</script>
+</body>
+</html>
