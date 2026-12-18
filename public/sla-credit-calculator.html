@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLA Credit Calculator: Free Downtime Refund Estimate | Sipiteno</title>
+<meta name="description" content="Free SLA credit calculator: enter your monthly API spend and the availability you actually got, and see the service credit you can claim under a typical cloud-style tier table - or the credit you would owe buyers if you are the seller. Example tiers, always check your real contract.">
+<link rel="canonical" href="https://sipiteno.com/sla-credit-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SLA Credit Calculator","url":"https://sipiteno.com/sla-credit-calculator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for SLA service credits: enter monthly spend and achieved availability to see the credit under a typical cloud-provider style tier table, in USD or EUR. Shows each tier and which one applies. The tiers are a widely used example pattern, not legal advice - your contract defines the real ones."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is an SLA service credit?","acceptedAnswer":{"@type":"Answer","text":"It is the compensation a provider owes you when availability drops below the promised level, usually as a percentage of that month's bill rather than cash. Cloud providers publish tier tables: the deeper the miss, the larger the share of the bill comes back as a credit. Credits are the teeth of an SLA - without them the promise is just marketing."}},
+{"@type":"Question","name":"How much credit is 99.5% uptime worth?","acceptedAnswer":{"@type":"Answer","text":"Under a typical cloud-style tier table, 99.5% availability lands in the 25% credit bracket for a 99.9% commitment. On a 200 USD monthly bill that is a 50 USD credit. The calculator above applies the bracket for any availability and spend figure you enter, and shows the whole table so you can see exactly where the number came from."}},
+{"@type":"Question","name":"Should a solo API seller offer credits?","acceptedAnswer":{"@type":"Answer","text":"A simple tier table makes your SLA credible without costing much: downtime months are rare, so expected credit cost is small, while buyers choosing between two paid APIs pick the one that pays them back when it fails. Keep brackets modest, cap the credit at the monthly bill, and say plainly that the table is in your terms of service. This calculator's tiers are a common example pattern, not a legal standard - have your terms checked before you publish."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+.sec h2{font-size:1rem;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+tr.hit td{background:#fef3c7;font-weight:700}
+.creditline{margin-top:12px;font-size:1.1rem;font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>What is your downtime worth in credits?</h1>
+<p class="lead">Enter the monthly spend and the availability you actually got. See the SLA credit under a typical cloud-style tier table - as a buyer claiming it back, or as a seller budgeting what you owe.</p>
+<div class="row">
+<div><label for="fs">Monthly spend *</label><input type="text" id="fs" placeholder="200"></div>
+<div><label for="fc">Currency</label><select id="fc"><option>USD</option><option>EUR</option></select></div>
+<div><label for="fa">Achieved availability % *</label><input type="text" id="fa" placeholder="99.5"></div>
+</div>
+<button class="gen" id="b" type="button">Calculate credit</button>
+<div class="sec" id="out1"><h2>Tier table</h2><table><thead><tr><th>Availability</th><th>Credit</th><th>On your bill</th><th></th></tr></thead><tbody id="tb"></tbody></table><div class="creditline" id="cl"></div><div class="hint" id="disc">Tiers are a widely used example pattern (in the spirit of major cloud providers' tables), not legal advice: your contract defines the real brackets.</div></div>
+<div class="kitline">Credits are the teeth of an SLA. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/sla-uptime-calculator">SLA downtime calculator</a> &middot; <a href="/api-status-page-generator">public status page</a> &middot; <a href="/api-usage-invoice-generator">invoice your API usage</a> &middot; <a href="/api-bill-estimator">monthly API bill estimator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+// Example tiers: lower bound of availability bracket -> credit share of the bill.
+const TIERS=[[99.99,0],[99.9,10],[99.0,25],[95.0,50],[0,100]];
+function tier(avail){
+ for(const [min,pct] of TIERS){if(avail>=min)return pct;}
+ return 100;
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const spend=parseFloat(document.getElementById('fs').value);
+ const avail=parseFloat(document.getElementById('fa').value);
+ const cur=document.getElementById('fc').value;
+ if(!(spend>0)||!(avail>=0&&avail<=100)){return;}
+ const tb=document.getElementById('tb');tb.textContent='';
+ const pct=tier(avail);
+ TIERS.forEach(([min,p],i)=>{
+  const tr=document.createElement('tr');
+  const lo=min===0?'below 95%':(min+'% or above');
+  const upper=i===0?100:TIERS[i-1][0];
+  if(p===pct)tr.className='hit';
+  const range=min===0?'below 95%':min+'% to '+(upper===100?'100%':'below '+upper+'%');
+  [range,p+'%',cur+' '+(spend*p/100).toFixed(2),p===pct?'YOUR BRACKET':''].forEach(c=>{
+   const td=document.createElement('td');td.textContent=c;tr.appendChild(td);
+  });
+  tb.appendChild(tr);
+ });
+ document.getElementById('cl').textContent='At '+avail+'% availability you can claim '+cur+' '+(spend*pct/100).toFixed(2)+' ('+pct+'% of '+cur+' '+spend.toFixed(2)+').';
+ document.getElementById('out1').style.display='block';
+});
+</script>
+</body>
+</html>

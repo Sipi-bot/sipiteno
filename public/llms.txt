@@ -42,6 +42,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [API usage invoice generator](https://sipiteno.com/api-usage-invoice-generator): free invoice builder for per-call API sellers - usage lines, EU VAT with reverse-charge note, printable totals
 - [API status page generator](https://sipiteno.com/api-status-page-generator): free static statuspage.io alternative for API sellers - component status, incident history, self-contained HTML plus status JSON
 - [SLA uptime calculator](https://sipiteno.com/sla-uptime-calculator): free allowed-downtime calculator for any availability target and period, plus reverse mode to check real downtime against an SLA
+- [SLA credit calculator](https://sipiteno.com/sla-credit-calculator): free service-credit estimator - monthly spend and achieved availability against a typical cloud-style tier table, both sides can check
 - [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin
 - [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price
 - [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links
