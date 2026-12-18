@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md Validator: Free Check + Secret Leak Scan | Sipiteno</title>
+<meta name="description" content="Free AGENTS.md validator: paste your agent instructions file and check structure (title, setup/test/style sections, balanced code fences) plus a secret leak scan for API keys and private keys before agents read them.">
+<link rel="canonical" href="https://sipiteno.com/agents-md-validator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AGENTS.md Validator","url":"https://sipiteno.com/agents-md-validator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free validator for AGENTS.md files: paste the markdown and check the structure agents expect - a title, setup, test and code-style sections, balanced code fences, reasonable length - plus a secret leak scan for API keys (OpenAI sk-, AWS AKIA, GitHub ghp_, Slack xox) and private key blocks."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What should AGENTS.md contain?","acceptedAnswer":{"@type":"Answer","text":"The conventions agents follow: a short title, how to set the project up (install and build commands in fenced code blocks), how to run tests, the code style rules that matter, and commit or PR guidance. Keep it short and imperative - agents read it every session. Anything a quick command would answer does not belong there."}},
+{"@type":"Question","name":"Why scan AGENTS.md for secrets?","acceptedAnswer":{"@type":"Answer","text":"Because AGENTS.md is frequently committed to public repositories and pasted into agent context. A single example command with a real key (an sk- token, an AWS AKIA id, a ghp_ GitHub token) leaks it to every reader and every model call. The scan flags these patterns so you replace them with placeholders before the file ships."}},
+{"@type":"Question","name":"Can I generate a clean AGENTS.md here?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free AGENTS.md generator at sipiteno.com/agents-md-generator builds the file from your project name, commands and style rules. Generate, then paste the result here to validate before committing it."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+textarea{width:100%;min-height:240px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.gen{margin-top:12px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.res{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:.92rem}
+.res.ok{border-color:#a7f3d0;background:#f0fdf4}
+.res.bad{border-color:#fecaca;background:#fef2f2}
+.res.warn{border-color:#fde68a;background:#fffbeb}
+.res b{display:block;margin-bottom:2px}
+.stat{margin-bottom:12px;font-size:.95rem;font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Is your AGENTS.md safe and useful?</h1>
+<p class="lead">Paste your AGENTS.md below. Structure check for what agents expect, plus a secret leak scan before the file reaches a repo or a model context. Nothing leaves your browser.</p>
+<textarea id="src" spellcheck="false" placeholder="# My Project
+
+## Setup
+
+```bash
+npm install
+```
+
+## Tests
+
+```bash
+npm test
+```
+
+## Code style
+
+- Prefer small functions"></textarea>
+<button class="gen" id="b" type="button">Validate</button>
+<div id="out"></div>
+<div class="kitline">Instructions bring agents to your project. To make agents <b>pay</b> for your APIs, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/agents-md-generator">AGENTS.md generator</a> &middot; <a href="/skill-md-validator">SKILL.md validator</a> &middot; <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/llms-txt-validator">llms.txt validator</a> &middot; <a href="/mcp-server-json-validator">server.json validator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+const SECRET_PATTERNS=[
+ ['OpenAI key',/sk-[A-Za-z0-9_-]{20,}/],
+ ['AWS access key',/AKIA[0-9A-Z]{16}/],
+ ['GitHub token',/gh[pousr]_[A-Za-z0-9]{36,}/],
+ ['Slack token',/xox[baprs]-[A-Za-z0-9-]{10,}/],
+ ['Private key block',/-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+ ['Google API key',/AIza[0-9A-Za-z_-]{35}/],
+ ['Stripe key',/(sk|pk)_(live|test)_[A-Za-z0-9]{16,}/],
+ ['Generic password line',/(password|passwd|secret)\s*[:=]\s*["']?[^"'\s]{6,}/i]
+];
+const RECOMMENDED=[['setup',/##?\s*(setup|install|getting started|build)/i],['tests',/##?\s*(test|running tests|testing)/i],['style',/##?\s*(code style|style|conventions|guidelines)/i],['commits',/##?\s*(commit|pull request|pr |branches|releases)/i]];
+function add(el,cls,title,msg){
+ const d=document.createElement('div');d.className='res '+cls;
+ const b=document.createElement('b');b.textContent=title;
+ d.appendChild(b);d.appendChild(document.createTextNode(msg));
+ el.appendChild(d);
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const out=document.getElementById('out');out.textContent='';
+ const src=document.getElementById('src').value;
+ let pass=0,fail=0,warn=0;
+ const ok=(t,m)=>{add(out,'ok',t,m);pass++;};
+ const bad=(t,m)=>{add(out,'bad',t,m);fail++;};
+ const w=(t,m)=>{add(out,'warn',t,m);warn++;};
+ if(!src.trim()){bad('Empty','Paste an AGENTS.md file to validate.');document.getElementById('out').style.display='block';return;}
+ const h1=src.match(/^# [^\n#]/m);
+ if(h1)ok('Title','Starts with an H1 project title.');
+ else w('No H1 title','Recommended: a one-line "# Project Name" at the top.');
+ const found=RECOMMENDED.filter(([,re])=>re.test(src));
+ if(found.length)ok('Sections','Found: '+found.map(([n])=>n).join(', ')+'.');
+ else w('No standard sections','Agents look for Setup, Tests, Code style and Commit/PR sections. None matched.');
+ const fences=(src.match(/```/g)||[]).length;
+ if(fences%2===0)ok('Code fences','All '+fences/2+' code block(s) are closed.');
+ else bad('Unclosed code fence','Odd number of ``` markers - a code block never closes and agents read everything after it as code.');
+ if(/```bash|```sh|```shell/.test(src))ok('Shell commands fenced','Commands are in fenced blocks - agents can copy them directly.');
+ const abs=src.match(/\/(Users|home)\/[A-Za-z0-9._-]+/g);
+ if(abs)w('Machine-specific paths','Found '+abs.length+' absolute path(s) like "'+abs[0]+'". Use relative paths so the file survives other machines.');
+ if(src.length>32000)w('File is large',Math.round(src.length/1000)+' KB. Agents read this every session - keep it lean, move details to linked docs.');
+ let leaks=0;
+ SECRET_PATTERNS.forEach(([name,re])=>{
+  const m=src.match(re);
+  if(m){leaks++;bad('Possible '+name+' in file','Found "'+m[0].slice(0,6)+'..." at or near "'+m[0].slice(0,24)+'...". Replace with a placeholder before committing - AGENTS.md often ends up public.');}
+ });
+ if(!leaks)ok('Secret scan','No API key or private key patterns found.');
+ const s=document.createElement('div');s.className='stat';
+ s.textContent='Result: '+pass+' passed, '+warn+' warnings, '+fail+' errors.';
+ s.style.color=fail?'var(--bad)':'var(--ok)';
+ out.prepend(s);
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>

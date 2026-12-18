@@ -62,6 +62,7 @@ lines.push("- [MCP server.json validator](https://sipiteno.com/mcp-server-json-v
 lines.push("- [robots.txt validator](https://sipiteno.com/robots-txt-validator): free syntax check plus AI crawler coverage report for your robots.txt");
 lines.push("- [FAQ schema validator](https://sipiteno.com/faq-schema-validator): free paste-and-check for JSON-LD FAQPage markup against the schema.org rich-result format");
 lines.push("- [SKILL.md validator](https://sipiteno.com/skill-md-validator): free check for agent skill files - frontmatter name pattern, description trigger quality, allowed-tools format");
+lines.push("- [AGENTS.md validator](https://sipiteno.com/agents-md-validator): free structure check plus secret leak scan for your agent instructions file");
 lines.push("- [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
