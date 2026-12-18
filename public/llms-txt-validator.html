@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llms.txt Validator: Free Format Check Against the llmstxt Spec | Sipiteno</title>
+<meta name="description" content="Free llms.txt validator: paste your llms.txt and check it against the llmstxt.org spec - H1 title, blockquote summary, H2 sections and markdown link lists. Fix format issues so AI assistants parse your site cleanly.">
+<link rel="canonical" href="https://sipiteno.com/llms-txt-validator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"llms.txt Validator","url":"https://sipiteno.com/llms-txt-validator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free validator for llms.txt files: paste the file and check it against the llmstxt.org format - required H1 title, optional blockquote summary, H2 sections and markdown link lists with link-text and optional descriptions."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What format does llms.txt need to follow?","acceptedAnswer":{"@type":"Answer","text":"Per the llmstxt.org spec: the file must start with an H1 heading that is the project name, followed by a blockquote summary. Then any number of H2 sections, each containing markdown bullet lists. Every bullet should be a markdown link with link text, optionally followed by a short description after a colon. Free-form prose is allowed at the end of a section but not inside the lists."}},
+{"@type":"Question","name":"Where should llms.txt live?","acceptedAnswer":{"@type":"Answer","text":"At the root of your domain: https://yourdomain.com/llms.txt. AI assistants that support the format fetch it there. Serve it as text/plain or text/markdown, and keep it short - it is a table of contents, not a full dump. Many sites also serve llms-full.txt with the complete content."}},
+{"@type":"Question","name":"My file failed the check - how do I fix it?","acceptedAnswer":{"@type":"Answer","text":"Run the free llms.txt generator at sipiteno.com/llms-txt-generator: enter your site name, description and important links, and it produces a spec-compliant file to copy. Then paste the result back into this validator to confirm."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+textarea{width:100%;min-height:220px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.gen{margin-top:12px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.res{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:10px;font-size:.92rem}
+.res.ok{border-color:#a7f3d0;background:#f0fdf4}
+.res.bad{border-color:#fecaca;background:#fef2f2}
+.res.warn{border-color:#fde68a;background:#fffbeb}
+.res b{display:block;margin-bottom:2px}
+.stat{margin-bottom:12px;font-size:.95rem}
+.stat span{font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Is your llms.txt valid?</h1>
+<p class="lead">Paste your llms.txt below. Get a line-by-line check against the llmstxt.org spec: title, summary, sections, link lists. Nothing leaves your browser.</p>
+<textarea id="src" spellcheck="false" placeholder="# My Site
+
+> My Site helps developers ship faster.
+
+## Docs
+
+- [Getting started](https://mysite.com/start): install and first steps
+- [API reference](https://mysite.com/api)
+
+## Optional
+
+- [About](https://mysite.com/about)"></textarea>
+<button class="gen" id="b" type="button">Validate</button>
+<div id="out"></div>
+<div class="kitline">Building AI-visible docs? The <b>x402 Listing Kit</b> also covers machine-discovery and monetization for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/llms-txt-generator">llms.txt generator</a> &middot; <a href="/ai-robots-txt-generator">AI robots.txt generator</a> &middot; <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/schema-faq-generator">FAQ schema generator</a> &middot; <a href="/agents-md-generator">AGENTS.md generator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+const LINK_RE=/^- \[(.+?)\]\((https?:\/\/[^\s)]+)\)(?::\s*(.+))?$/;
+function add(el,cls,title,msg){
+ const d=document.createElement('div');d.className='res '+cls;
+ const b=document.createElement('b');b.textContent=title;
+ d.appendChild(b);d.appendChild(document.createTextNode(msg));
+ el.appendChild(d);
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const src=document.getElementById('src').value.replace(/\r\n?/g,'\n');
+ const out=document.getElementById('out');out.textContent='';
+ const lines=src.split('\n');
+ let pass=0,fail=0,warn=0;
+ const ok=(t,m)=>{add(out,'ok',t,m);pass++;};
+ const bad=(t,m)=>{add(out,'bad',t,m);fail++;};
+ const w=(t,m)=>{add(out,'warn',t,m);warn++;};
+ if(!src.trim()){bad('Empty','Paste an llms.txt file to validate.');document.getElementById('out').style.display='block';return;}
+ const h1=lines.find(l=>/^# [^#]/.test(l));
+ if(h1&&lines.indexOf(h1)===0)ok('H1 title','Starts with an H1 heading: "'+h1.slice(2).trim()+'".');
+ else if(h1)bad('H1 position','Found the H1 heading "'+h1.slice(2).trim()+'" but not on line 1. The spec requires the H1 title as the very first line.');
+ else bad('No H1 title','The file must start with an H1 heading (# Project Name).');
+ const bq=lines.find(l=>/^> /.test(l));
+ if(bq)ok('Blockquote summary','Found a blockquote summary near the top.');
+ else w('No blockquote summary','Recommended: a one-line "> summary" after the H1 describing what the site does.');
+ const h2s=lines.filter(l=>/^## /.test(l));
+ if(h2s.length)ok('H2 sections','Found '+h2s.length+' section(s): '+h2s.map(x=>x.slice(3).trim()).join(', ')+'.');
+ else w('No H2 sections','Recommended: group links under H2 sections like "## Docs" and "## Optional".');
+ let links=0,broken=0;
+ lines.forEach((l,i)=>{
+  if(/^\s*[-*] /.test(l)){
+   if(!LINK_RE.test(l)){
+    if(!/^\s*- \[/.test(l)){broken++;w('Line '+(i+1)+': bullet is not a markdown link','Lists should be links: "- [Title](https://...): short description".');}
+    else{broken++;bad('Line '+(i+1)+': link format','Expected "- [Title](URL)" with an absolute https URL. Got: "'+l.trim()+'".');}
+   } else links++;
+  }
+ });
+ if(links&&!broken)ok('Link list','All '+links+' markdown links parse cleanly (link text + absolute URL + optional ": description").');
+ else if(!links&&!broken)w('No links found','A useful llms.txt lists its important pages as markdown links.');
+ if(/<(html|head|body|!DOCTYPE)/i.test(src))bad('Looks like HTML','This content contains HTML tags. llms.txt must be plain markdown, not a web page.');
+ if(src.length>40000)w('Large file','Found '+src.length.toLocaleString()+' characters. Keep llms.txt lean; put full content in llms-full.txt.');
+ const s=document.createElement('div');s.className='stat';
+ const sp=document.createElement('span');
+ sp.textContent='Result: '+pass+' passed, '+warn+' warnings, '+fail+' errors.';
+ sp.style.color=fail?'var(--bad)':'var(--ok)';
+ s.appendChild(sp);out.prepend(s);
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
