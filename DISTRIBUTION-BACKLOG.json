@@ -1652,7 +1652,9 @@
     "mcpso": {
       "status": "ALREADY PAID+LIVE: 'Agent Prechecks by Sipiteno' listing live at mcp.so/server/agent-prechecks-by-sipiteno (Verified+Featured, $69 premium bought 13 Dec via guest checkout - NOT on either mcp.so account, dashboards show 0 payments). NO new submission needed (would duplicate + re-charge). Pending: listing description says 336 tools, actual 624; needs support@mcp.so update (draft ready for Maryan's approval, sent from sales@sipiteno.com thread). Also open from 12 Dec: dofollow links still nofollow per Maryan's email"
     },
-    "pulsemcp": "Submissions PAUSED; auto-ingests Official MCP Registry -> v1.3.0 will be picked up",
+    "pulsemcp": {
+      "status": "PAUSED INDEFINITELY: submissions closed (18 Dec check). They auto-pick-up from Official MCP Registry when reopened - we are registered there v1.3.0. No action until they reopen."
+    },
     "official_mcp_registry": "bot.sipi/agent-prechecks v1.3.0 LIVE isLatest (18 Dec): 624 tools",
     "tensorblock": {
       "status": "MERGED: issue #10249 accepted, docs PR #10250 merged (18 Dec, maintainer wilsonccccc). Update issue #10562 open (269->624 tools + endpoint URL). Metadata endpoint https://sipiteno.com/mcp."
@@ -1665,6 +1667,12 @@
     },
     "postman": {
       "status": "COLLECTION LIVE 18 Dec: https://sipiteno.com/postman_collection.json (623 ops, 2 folders, v2.1 importable). Public URL listing on Postman network requires Postman account - skipped (email-verify gate)."
+    },
+    "mcp_marketplace": {
+      "status": "LIVE CONFIRMED 18 Dec: 3 entries (bot-sipi-agent-prechecks score 8.0 Low risk endpoint verified 209ms; com-sipiteno-agent-prechecks; io-github-kindrat86-sipiteno dup from old index). Optional: claim ownership via account (email-verify gate) for dashboard/reviews - skipped for now."
+    },
+    "rapidapi": {
+      "status": "DEFERRED: seller onboarding needs RapidAPI account with their subscription billing model - conflicts with x402 pay-per-call pricing. Needs owner decision on free-tier exposure before listing. Not autonomous."
     }
   },
   "suprsonic_47_2026_12_17": {

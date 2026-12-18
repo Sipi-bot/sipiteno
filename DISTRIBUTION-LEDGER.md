@@ -703,3 +703,4 @@
 - 2026-12-18 02:50 EEST mcpHQ awesome-mcp-servers PR #1677 CONFIRMED MERGED. Two awesome-lists live: mcpHQ + TensorBlock (#10250).
 - 2026-12-18 03:05 EEST APIs.guru: add-API issue #5377 filed (openapi.json 623 paths, payments). TensorBlock #10562 awaiting triage bot. mcp.so unchanged (336/nofollow). o11/mcpbay/claude-dir: no email replies yet.
 - 2026-12-18 03:15 EEST Postman collection v2.1 live at sipiteno.com/postman_collection.json (623 ops from openapi.json). TB #10562 + guru #5377 still awaiting bot triage; inbox quiet.
+- 2026-12-18 03:25 EEST mcp-marketplace.io: LIVE 3 entries, bot-sipi score 8.0 Low risk (endpoint verified). PulseMCP paused (registry auto-pickup later). RapidAPI deferred (billing-model conflict, owner decision). TB #10562 + guru #5377 still untriaged. Inbox quiet.
