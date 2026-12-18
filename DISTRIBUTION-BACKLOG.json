@@ -1,5 +1,5 @@
 {
-  "updated": "sanctions-sweep 2026-12-18T00:28 EEST :: idx402 201 live | the402 429 retry | payapi 429 retry | 402directory already-listed skip",
+  "updated": "sanctions complete all 4 catalogs 2026-12-18T02:05 EEST",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate)",
   "dash_total": 305,
   "dash_covered": 50,
@@ -732,7 +732,12 @@
     "email-send",
     "ens-lookup",
     "erc20-allowance",
-    "funding-rates"
+    "funding-rates",
+    "gas-cost-estimate",
+    "gas-fees",
+    "grants-search",
+    "iban-check",
+    "injection-screen"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -857,7 +862,12 @@
     "x402-extract-dimensions submitted",
     "x402-extract-distances submitted",
     "x402-extract-domains submitted",
-    "x402-extract-elevations submitted"
+    "x402-extract-elevations submitted",
+    "x402-extract-emails needs-example-query",
+    "x402-extract-emojis needs-example-query",
+    "x402-extract-file-paths needs-example-query",
+    "x402-extract-fractions needs-example-query",
+    "x402-extract-geohashes needs-example-query"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -1039,7 +1049,22 @@
     "x402-history-reread-cost",
     "x402-holidays",
     "x402-html-escape",
-    "x402-html-text"
+    "x402-html-text",
+    "x402-human-vs-agent-cost",
+    "x402-iban",
+    "x402-idempotency-key",
+    "x402-idle-run-cost",
+    "x402-ini-json",
+    "x402-invoice-check",
+    "x402-ip-geo",
+    "x402-irresistible-offer",
+    "x402-iso-week",
+    "x402-jokes",
+    "x402-json2csv",
+    "x402-jwt-decode",
+    "x402-language",
+    "x402-latency-probe",
+    "x402-line-numbers"
   ],
   "pbb_covered": 622,
   "pbb_missing": 0,
@@ -1318,7 +1343,7 @@
     "nohumans": "OBSOLETE GATE REMOVED 16 Dec: sanctions-screen ALREADY in nohumans index (verified, score 1.0, paid_verified=true, 15 distinct payers) - no $0.25 needed. Only churn-sanity-check (new 16 Dec) + ~385 other tools lack nh listings ($0.25 each, needs wallet top-up: 0x54e1 drained, 0xF0c7 0.0001)",
     "signals_x402_endpoint": "NOT BUILT: signals.gitdealflow.com is a 308 redirect to gitdealflow.com (no separate site); prod PB gitdealflow-pb.fly.dev x402-armed per memory but /.well-known/x402 404 on probed paths; needs repo dive into vc-deal-flow-signal branch + '350+ startups / 15 sectors' claims lock check before any build",
     "churnlens_api": "NOT BUILT: static landing only, screening API would be greenfield work",
-    "catalog_lane_18dec": "402index: LIVE 201 (18 Dec, domain verified). the402: 429 rate window, retry via scripts/sanctions-sweep.mjs. payapi: 429 IP limit, retry. 402directory: already present (2523 entries, dedupe pass 18 Dec) - skip. Script: scripts/sanctions-sweep.mjs (idempotent, tracks sanctionsai_submitted)"
+    "catalog_lane_18dec": "ALL 4 LIVE: the402 200 (01:02), payapi already-live 409, 402index 201 domain-verified, 402directory already listed (dedupe 18 Dec). Done - no retries needed."
   },
   "the402_submitted": [
     "x402-store-check",
@@ -1430,7 +1455,12 @@
     "x402-duration",
     "x402-duration-format",
     "x402-env-parse",
-    "x402-eval-suite-cost"
+    "x402-eval-suite-cost",
+    "x402-exit-valuation",
+    "x402-extract-acronyms",
+    "x402-extract-ages",
+    "x402-extract-angles",
+    "x402-extract-bearings"
   ],
   "audit_20261216": {
     "manifest": 597,
@@ -1623,7 +1653,13 @@
       "status": "ALREADY PAID+LIVE: 'Agent Prechecks by Sipiteno' listing live at mcp.so/server/agent-prechecks-by-sipiteno (Verified+Featured, $69 premium bought 13 Dec via guest checkout - NOT on either mcp.so account, dashboards show 0 payments). NO new submission needed (would duplicate + re-charge). Pending: listing description says 336 tools, actual 624; needs support@mcp.so update (draft ready for Maryan's approval, sent from sales@sipiteno.com thread). Also open from 12 Dec: dofollow links still nofollow per Maryan's email"
     },
     "pulsemcp": "Submissions PAUSED; auto-ingests Official MCP Registry -> v1.3.0 will be picked up",
-    "official_mcp_registry": "bot.sipi/agent-prechecks v1.3.0 LIVE isLatest (18 Dec): 624 tools"
+    "official_mcp_registry": "bot.sipi/agent-prechecks v1.3.0 LIVE isLatest (18 Dec): 624 tools",
+    "tensorblock": {
+      "status": "MERGED: issue #10249 accepted, docs PR #10250 merged (18 Dec, maintainer wilsonccccc). Update issue #10562 open (269->624 tools + endpoint URL). Metadata endpoint https://sipiteno.com/mcp."
+    },
+    "awesome_mcp_hq": {
+      "status": "PR #1677 checked 18 Dec: open, awaiting maintainer merge."
+    }
   },
   "suprsonic_47_2026_12_17": {
     "source": "https://suprsonic.ai/articles/where-to-list-your-api-or-mcp-server-2026 (extracted via browser 17 Dec)",
@@ -1707,6 +1743,8 @@
     "gaps_vs_backlog": "NEW actionable targets: Official MCP Registry (namespace via domain), PulseMCP submit, mcp.so submit, Docker Hub, RapidAPI, APIs.guru, Postman collection; DONE: SaaSHub, llms.txt, openapi, AWS Marketplace; IN PROGRESS: ChatGPT Apps, Claude Directory (submitted), o11 (submitted), mcp-marketplace.io (awaiting confirm), MCPBay (OAuth gate), MCPize (locked)"
   },
   "sanctionsai_submitted": [
-    "idx402 201"
+    "idx402 201",
+    "the402",
+    "payapi already-live"
   ]
 }
