@@ -11,7 +11,7 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What does an x402 API endpoint return when agents should pay?","acceptedAnswer":{"@type":"Answer","text":"HTTP 402 with a machine-readable envelope: either a WWW-Authenticate X-402 header carrying payTo, asset and amount parameters, or a JSON body with an accepts[] array describing scheme, network, maxAmountRequired and payTo. Agent clients read that envelope to build the payment."},
+{"@type":"Question","name":"What does an x402 API endpoint return when agents should pay?","acceptedAnswer":{"@type":"Answer","text":"HTTP 402 with a machine-readable envelope: either a WWW-Authenticate X-402 header carrying payTo, asset and amount parameters, or a JSON body with an accepts[] array describing scheme, network, maxAmountRequired and payTo. Agent clients read that envelope to build the payment."}},
 {"@type":"Question","name":"Why do agents skip my paid endpoint even though it returns 402?","acceptedAnswer":{"@type":"Answer","text":"Most often the 402 carries a human-readable message instead of a parseable envelope, or the payTo value is not a valid address. Agents cannot size the spend or route the payment, so they move to the next source in their list."}},
 {"@type":"Question","name":"How much should a per-call x402 price be?","acceptedAnswer":{"@type":"Answer","text":"Measured agent traffic clusters at $0.001-0.01 per call, with a median agentic payment around $0.32. Prices inside the impulse band convert without operator review; above a few dollars most agents stop and ask a human."}}]}
 </script>
