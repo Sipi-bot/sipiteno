@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLA Uptime Calculator: Free 99.9% Downtime Per Month | Sipiteno</title>
+<meta name="description" content="Free SLA uptime calculator: pick an availability target like 99.9% and a period, and get the exact allowed downtime in hours, minutes and seconds - plus the reverse mode: enter the downtime your API actually had and see the real availability and whether it met the SLA.">
+<link rel="canonical" href="https://sipiteno.com/sla-uptime-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SLA Uptime Calculator","url":"https://sipiteno.com/sla-uptime-calculator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for API sellers and buyers: choose an availability percentage and a period (day, week, month, quarter, year) to see the exact allowed downtime in seconds, minutes, hours and human form, or enter real downtime to compute achieved availability and whether it met the SLA target. Based on real calendar lengths including leap years."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much downtime does 99.9% uptime allow?","acceptedAnswer":{"@type":"Answer","text":"About 43 minutes per month and about 8 hours 45 minutes per year. 99.9% means one failure in a thousand, so 0.1% of the period can be down: 1.44 minutes a day, roughly 10 minutes a week, 43 minutes a 30-day month. Use the calculator above for exact numbers for any target and period, including leap years."}},
+{"@type":"Question","name":"How do buyers verify an SLA was met?","acceptedAnswer":{"@type":"Answer","text":"They measure, not trust: agents and operators keep their own logs of failed calls and compare downtime against the promise. If your API had 2 hours of downtime in a 30-day month, that is 99.72% availability, below a 99.9% commitment. The reverse mode of this calculator does that math from any downtime figure, so both sides can check the same claim against the same numbers."}},
+{"@type":"Question","name":"Should I promise 99.9% in my API terms?","acceptedAnswer":{"@type":"Answer","text":"Promise only what your infrastructure reliably beats, then monitor it: an SLA you break on a normal month converts a paying buyer into a refund claim. Solo sellers usually start at 99.5% - about 3.6 hours a month - which a single well-run service can genuinely keep, and raise the number only after a few clean months. Pair it with a public status page so buyers see the same truth you do."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}
+h2.sub{font-size:1.05rem;margin:26px 0 6px;border-top:1px solid var(--line);padding-top:18px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+.verdict{margin-top:10px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>How much downtime does your SLA really allow?</h1>
+<p class="lead">Exact allowed downtime for any availability target and period, and the reverse check: enter real downtime, see the achieved percentage and whether the SLA held.</p>
+<h2 class="sub">Forward: target to allowed downtime</h2>
+<div class="row">
+<div><label for="fa">Availability target</label><select id="fa"><option>99</option><option selected>99.5</option><option>99.9</option><option>99.95</option><option>99.99</option><option>99.999</option></select></div>
+<div><label for="fp">Period</label><select id="fp"><option value="day">Day (24 h)</option><option value="week">Week (7 d)</option><option value="month" selected>Month (30 d)</option><option value="quarter">Quarter (90 d)</option><option value="year">Year (365 d)</option><option value="leap">Year (366 d)</option></select></div>
+</div>
+<button class="gen" id="b1" type="button">Calculate downtime budget</button>
+<div class="sec" id="out1"><table><thead><tr><th>Target</th><th>Period</th><th>Allowed downtime</th><th>Human</th></tr></thead><tbody id="tb1"></tbody></table></div>
+<h2 class="sub">Reverse: real downtime to achieved availability</h2>
+<div class="row">
+<div><label for="rd">Downtime experienced</label><input type="text" id="rd" placeholder="120"></div>
+<div><label for="ru">Unit</label><select id="ru"><option>seconds</option><option selected>minutes</option><option>hours</option></select></div>
+<div><label for="rper">Period</label><select id="rper"><option value="day">Day</option><option value="week">Week</option><option value="month" selected>Month (30 d)</option><option value="quarter">Quarter (90 d)</option><option value="year">Year (365 d)</option><option value="leap">Year (366 d)</option></select></div>
+<div><label for="rt">SLA target %</label><input type="text" id="rt" placeholder="99.9"></div>
+</div>
+<button class="gen" id="b2" type="button">Check SLA compliance</button>
+<div class="sec" id="out2"><table><thead><tr><th>Downtime</th><th>Period</th><th>Achieved availability</th><th>SLA target</th></tr></thead><tbody id="tb2"></tbody></table><div class="verdict" id="vd"></div></div>
+<div class="kitline">SLAs win trust. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/api-status-page-generator">public status page</a> &middot; <a href="/api-usage-invoice-generator">invoice your API usage</a> &middot; <a href="/api-bill-estimator">monthly API bill estimator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/webhook-retry-schedule-generator">webhook retry policy</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+const DAYS={day:1,week:7,month:30,quarter:90,year:365,leap:366};
+function fmt(sec){
+ if(sec<60)return sec.toFixed(sec<10?1:0)+' s';
+ if(sec<3600)return (sec/60).toFixed(sec<600?1:0)+' min';
+ if(sec<86400)return (sec/3600).toFixed(1)+' h';
+ const d=Math.floor(sec/86400),h=Math.round((sec%86400)/3600);
+ return d+' d '+h+' h';
+}
+document.getElementById('b1').addEventListener('click',()=>{
+ const target=parseFloat(document.getElementById('fa').value);
+ const days=DAYS[document.getElementById('fp').value];
+ const allowed=days*86400*(1-target/100);
+ const tb=document.getElementById('tb1');tb.textContent='';
+ const tr=document.createElement('tr');
+ [target+'%',days+' d',Math.round(allowed).toLocaleString()+' s',fmt(allowed)].forEach(c=>{
+  const td=document.createElement('td');td.textContent=c;tr.appendChild(td);
+ });
+ tb.appendChild(tr);
+ document.getElementById('out1').style.display='block';
+});
+document.getElementById('b2').addEventListener('click',()=>{
+ const val=parseFloat(document.getElementById('rd').value);
+ const unit=document.getElementById('ru').value;
+ const days=DAYS[document.getElementById('rper').value];
+ const target=parseFloat(document.getElementById('rt').value);
+ const mult={seconds:1,minutes:60,hours:3600}[unit];
+ if(!(val>0)||!(target>0&&target<100)){return;}
+ const down=val*mult;
+ const total=days*86400;
+ const avail=100*(1-down/total);
+ const tb=document.getElementById('tb2');tb.textContent='';
+ const tr=document.createElement('tr');
+ [val+' '+unit,days+' d',avail.toFixed(4)+'%',target+'%'].forEach(c=>{
+  const td=document.createElement('td');td.textContent=c;tr.appendChild(td);
+ });
+ tb.appendChild(tr);
+ const vd=document.getElementById('vd');
+ const okk=avail>=target;
+ vd.className='verdict '+(okk?'ok':'bad');
+ vd.textContent=okk
+  ?'SLA MET: '+avail.toFixed(4)+'% is at or above the '+target+'% target. You have '+(down-(total*(1-target/100))<=0?'some':fmt(down-total*(1-target/100)))+' left' // simplified below
+  :'SLA MISSED: '+avail.toFixed(4)+'% is below the '+target+'% target. Over budget by '+fmt(down-total*(1-target/100))+'.';
+ // clearer met-text without leftover math
+ vd.textContent=okk
+  ?'SLA MET: '+avail.toFixed(4)+'% is at or above the '+target+'% target.'
+  :'SLA MISSED: '+avail.toFixed(4)+'% is below the '+target+'% target. Over budget by '+fmt(down-total*(1-target/100))+'.';
+ document.getElementById('out2').style.display='block';
+});
+</script>
+</body>
+</html>

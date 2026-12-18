@@ -74,6 +74,7 @@ lines.push("- [Webhook retry schedule generator](https://sipiteno.com/webhook-re
 lines.push("- [API bill estimator](https://sipiteno.com/api-bill-estimator): free monthly and yearly cost calculator for the paid APIs your agent calls - per provider breakdown, retry margin, one stack total");
 lines.push("- [API usage invoice generator](https://sipiteno.com/api-usage-invoice-generator): free invoice builder for per-call API sellers - usage lines, EU VAT with reverse-charge note, printable totals");
 lines.push("- [API status page generator](https://sipiteno.com/api-status-page-generator): free static statuspage.io alternative for API sellers - component status, incident history, self-contained HTML plus status JSON");
+lines.push("- [SLA uptime calculator](https://sipiteno.com/sla-uptime-calculator): free allowed-downtime calculator for any availability target and period, plus reverse mode to check real downtime against an SLA");
 lines.push("- [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
