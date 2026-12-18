@@ -622,6 +622,7 @@ import { x402SuiVaultFitTool } from "../_lib/x402tools/x402-sui-vault-fit.mjs";
 import { x402CheckoutSurvivalTool } from "../_lib/x402tools/x402-agent-checkout-survival.mjs";
 import { x402CatalogShortlistTool } from "../_lib/x402tools/x402-catalog-shortlist.mjs";
 import { cardVsProtocolFitTool } from "../_lib/x402tools/x402-card-vs-protocol-fit.mjs";
+import { payoutThresholdTimingTool } from "../_lib/x402tools/x402-payout-threshold-timing.mjs";
 import { walletFundFitTool } from "../_lib/x402tools/x402-wallet-fund-fit.mjs";
 import { aiActDisclosureFitTool } from "../_lib/x402tools/x402-ai-act-disclosure-fit.mjs";
 import { sellerProtectionFitTool } from "../_lib/x402tools/x402-seller-protection-fit.mjs";
@@ -1253,6 +1254,7 @@ export const TOOLS = {
   "x402-agent-checkout-survival": x402CheckoutSurvivalTool,
   "x402-catalog-shortlist": x402CatalogShortlistTool,
   "x402-card-vs-protocol-fit": cardVsProtocolFitTool,
+  "x402-payout-threshold-timing": payoutThresholdTimingTool,
   "x402-wallet-fund-fit": walletFundFitTool,
   "x402-ai-act-disclosure-fit": aiActDisclosureFitTool,
   "x402-seller-protection-fit": sellerProtectionFitTool,
