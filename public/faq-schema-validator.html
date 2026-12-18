@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ Schema Validator: Free JSON-LD Check for Rich Results | Sipiteno</title>
+<meta name="description" content="Free FAQ schema validator: paste your JSON-LD and check it against the schema.org FAQPage format - @context, @type, mainEntity with Question name and acceptedAnswer text. Fix issues before Google sees them.">
+<link rel="canonical" href="https://sipiteno.com/faq-schema-validator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"FAQ Schema Validator","url":"https://sipiteno.com/faq-schema-validator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free JSON-LD validator for FAQPage structured data: paste the script content and check @context, @type, a non-empty mainEntity array and every Question's name and acceptedAnswer.text, with warnings for content that reduces rich-result eligibility."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does Google require in FAQ structured data?","acceptedAnswer":{"@type":"Answer","text":"The JSON-LD must declare @context https://schema.org and @type FAQPage, then a mainEntity array. Every entry is a Question with a non-empty name (the question text) and an acceptedAnswer whose text is non-empty. Answers should be plain HTML or text without links back to the page itself. All of this must be visible content on the page - marking up questions the page does not show risks a manual action."}},
+{"@type":"Question","name":"Why did my FAQ stop showing rich results?","acceptedAnswer":{"@type":"Answer","text":"Google now shows FAQ rich results mainly for well-known government and health sites; other sites still get the markup but rarely the display. The markup remains worth having: it is clean machine-readable Q&A that AI assistants and answer engines quote directly, which is exactly how AI citations form."}},
+{"@type":"Question","name":"How do I generate valid FAQ markup quickly?","acceptedAnswer":{"@type":"Answer","text":"Use the free FAQ schema generator at sipiteno.com/schema-faq-generator: type your questions and answers, and it emits ready-to-paste JSON-LD. Paste the result back here to confirm it validates."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+textarea{width:100%;min-height:240px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.gen{margin-top:12px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.res{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:.92rem}
+.res.ok{border-color:#a7f3d0;background:#f0fdf4}
+.res.bad{border-color:#fecaca;background:#fef2f2}
+.res.warn{border-color:#fde68a;background:#fffbeb}
+.res b{display:block;margin-bottom:2px}
+.stat{margin-bottom:12px;font-size:.95rem;font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Will Google parse your FAQ schema?</h1>
+<p class="lead">Paste the content of your &lt;script type="application/ld+json"&gt; tag below. Field-by-field check against the schema.org FAQPage format. Nothing leaves your browser.</p>
+<textarea id="src" spellcheck="false" placeholder='{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Do you ship internationally?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, to 40+ countries." }
+    }
+  ]
+}'></textarea>
+<button class="gen" id="b" type="button">Validate</button>
+<div id="out"></div>
+<div class="kitline">FAQ markup feeds answer engines. The <b>x402 Listing Kit</b> goes further: it makes agents <b>pay</b> to use your APIs - envelope validation, previews, pricing, catalog distribution. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/schema-faq-generator">FAQ schema generator</a> &middot; <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/llms-txt-validator">llms.txt validator</a> &middot; <a href="/robots-txt-validator">robots.txt validator</a> &middot; <a href="/agents-md-generator">AGENTS.md generator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+function add(el,cls,title,msg){
+ const d=document.createElement('div');d.className='res '+cls;
+ const b=document.createElement('b');b.textContent=title;
+ d.appendChild(b);d.appendChild(document.createTextNode(msg));
+ el.appendChild(d);
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const out=document.getElementById('out');out.textContent='';
+ let m=null;
+ const raw=document.getElementById('src').value.trim();
+ try{m=JSON.parse(raw);}
+ catch(e){add(out,'bad','Not valid JSON','Parse error: '+e.message+'. Fix the JSON syntax first.');document.getElementById('out').style.display='block';return;}
+ let pass=0,fail=0,warn=0;
+ const ok=(t,msg)=>{add(out,'ok',t,msg);pass++;};
+ const bad=(t,msg)=>{add(out,'bad',t,msg);fail++;};
+ const w=(t,msg)=>{add(out,'warn',t,msg);warn++;};
+ if(m['@context']==='https://schema.org')ok('@context','Correct: https://schema.org.');
+ else if(!m['@context'])bad('@context missing','Required. Add "@context": "https://schema.org".');
+ else bad('@context wrong','Got "'+String(m['@context'])+'". Use exactly "https://schema.org".');
+ if(m['@type']==='FAQPage')ok('@type','FAQPage declared.');
+ else if(Array.isArray(m['@type'])&&m['@type'].includes('FAQPage'))ok('@type','FAQPage in type list.');
+ else if(!m['@type'])bad('@type missing','Required. Add "@type": "FAQPage".');
+ else bad('@type mismatch','Expected FAQPage, got "'+String(m['@type'])+'".');
+ const me=m.mainEntity;
+ if(!Array.isArray(me)||!me.length){bad('mainEntity','Must be a non-empty array of Questions.');}
+ else{
+  ok('mainEntity',me.length+' question(s) found.');
+  me.forEach((q,i)=>{
+   const tag='Question '+(i+1);
+   if(!q||typeof q!=='object'||q['@type']!=='Question'){bad(tag,'@type must be exactly "Question".');return;}
+   const name=q.name;
+   if(typeof name==='string'&&name.trim())ok(tag+' name','"'+(name.length>60?name.slice(0,60)+'...':name)+'"');
+   else bad(tag+' name','Missing or empty. Rich results need question text.');
+   const a=q.acceptedAnswer;
+   if(!a||typeof a!=='object'){bad(tag+' acceptedAnswer','Missing. Needs {"@type":"Answer","text":"..."}.');return;}
+   if(a['@type']!=='Answer'){bad(tag+' acceptedAnswer @type','Must be exactly "Answer".');}
+   const txt=a.text;
+   if(typeof txt==='string'&&txt.trim()){
+    const plain=txt.replace(/<[^>]*>/g,'').trim();
+    ok(tag+' answer',plain.length+' characters of answer text.');
+    if(!plain)bad(tag+' answer text','Text is HTML tags only - it needs readable content.');
+    else{
+     if(/<a\s/i.test(txt))w(tag+' links in answer','Google advises against links inside FAQ answers; keep answers self-contained.');
+     if(a.url||a['@id'])w(tag+' answer url','The url/@id field inside acceptedAnswer is not part of the FAQ rich-result format.');
+    }
+   } else bad(tag+' answer text','Missing or empty answer text.');
+  });
+ }
+ if(!m.url)w('url absent','Recommended: the canonical URL of the page carrying this markup.');
+ const s=document.createElement('div');s.className='stat';
+ s.textContent='Result: '+pass+' passed, '+warn+' warnings, '+fail+' errors.';
+ s.style.color=fail?'var(--bad)':'var(--ok)';
+ out.prepend(s);
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
