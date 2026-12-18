@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook Test Event Generator: Free Signed Test Payloads | Sipiteno</title>
+<meta name="description" content="Free webhook test event generator: create a signed test payload for your webhook receiver - event type, fields, your signing secret - and get the body, the t=,v1= signature header and a ready curl command. Verify your endpoint accepts valid signatures and rejects tampered ones.">
+<link rel="canonical" href="https://sipiteno.com/webhook-test-event-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Webhook Test Event Generator","url":"https://sipiteno.com/webhook-test-event-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for signed webhook test events: enter an event type, payload fields and your signing secret, and get a JSON body, a timestamped t=,v1= HMAC-SHA256 signature header computed in your browser, a tampered-body variant for negative testing, and a ready curl command that POSTs everything to your endpoint."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I test my webhook receiver?","acceptedAnswer":{"@type":"Answer","text":"Generate a signed event here, then send the provided curl command to your endpoint. Your receiver should verify the HMAC and return 2xx. Then send the tampered variant, where one byte of the body changed but the signature stayed the same: your receiver must reject it. If it accepts both, your signature check is not actually running."}},
+{"@type":"Question","name":"Which signature scheme does the generated header use?","acceptedAnswer":{"@type":"Answer","text":"The timestamped scheme used by Stripe and similar providers: the header is t=<unix-seconds>,v1=<hex-digest> and the signed payload is the timestamp, a dot, then the raw body. The digest is HMAC-SHA256 keyed by your signing secret, computed locally in your browser with the Web Crypto API."}},
+{"@type":"Question","name":"Can I use any secret?","acceptedAnswer":{"@type":"Answer","text":"Yes, but the verification only passes if your receiver uses the same secret you typed here. Use your real endpoint's signing secret for a positive test, or pair this generator with the free Webhook Signature Checker to verify the payload before you send it."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 4px}
+input[type=text]{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+textarea{width:100%;min-height:110px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical;background:#f9fafb}
+pre{background:#f9fafb;border:1px solid var(--line);border-radius:9px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre-wrap}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+.sec h2{font-size:1rem;margin:0 0 8px}
+.warn{margin-top:8px;font-size:.85rem;color:#8a5a00;background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 12px}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Fire a signed test webhook at your endpoint</h1>
+<p class="lead">Generate a signed test event with a valid header and a tampered variant. If your receiver accepts the valid one and rejects the tampered one, your verification code works. Everything is computed in your browser.</p>
+<label for="fev">Event type *</label>
+<input type="text" id="fev" placeholder="payment.settled">
+<label for="famt">Amount (optional)</label>
+<input type="text" id="famt" placeholder="0.005">
+<label for="fsecret">Signing secret *</label>
+<input type="text" id="fsecret" placeholder="whsec_...">
+<label for="furl">Your endpoint URL *</label>
+<input type="text" id="furl" placeholder="https://api.example.com/webhooks/x402">
+<button class="gen" id="b" type="button">Generate test event</button>
+<div class="sec" id="out1"><h2>Body (send exactly these bytes)</h2><textarea id="tbody" spellcheck="false" readonly></textarea><h2 style="margin-top:14px">Signature header</h2><pre id="thdr"></pre></div>
+<div class="sec" id="out2"><h2>Tampered variant (receiver must REJECT)</h2><textarea id="tbad" spellcheck="false" readonly></textarea><div class="warn">Same signature header, one byte changed in the body. If your endpoint returns 2xx for this too, the signature check is not running.</div></div>
+<div class="sec" id="out3"><h2>Send it</h2><pre id="tcurl"></pre></div>
+<div class="kitline">Testing hooks is step one. To make agents <b>pay</b>, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/webhook-signature-checker">webhook signature checker</a> &middot; <a href="/x402-envelope-check">402 envelope validator</a> &middot; <a href="/x402-api-check">grade your live paid endpoint</a> &middot; <a href="/pricing-manifest-validator">pricing.json validator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a></p>
+</main>
+<script>
+// User input echoed via textContent/value only; no dynamic innerHTML.
+async function hmacHex(secret,payload){
+ const enc=new TextEncoder();
+ const key=await crypto.subtle.importKey('raw',enc.encode(secret),{name:'HMAC',hash:'SHA-256'},false,['sign']);
+ const sig=await crypto.subtle.sign('HMAC',key,enc.encode(payload));
+ return [...new Uint8Array(sig)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+document.getElementById('b').addEventListener('click',async()=>{
+ const ev=document.getElementById('fev').value.trim();
+ const amt=document.getElementById('famt').value.trim();
+ const secret=document.getElementById('fsecret').value;
+ const url=document.getElementById('furl').value.trim();
+ if(!ev||!secret||!url){return;}
+ const body=JSON.stringify({type:ev,amount:amt||null,ts:Date.now()});
+ const t=Math.floor(Date.now()/1000);
+ const hex=await hmacHex(secret,t+'.'+body);
+ const header='t='+t+',v1='+hex;
+ document.getElementById('tbody').textContent=body;
+ document.getElementById('thdr').textContent=header;
+ const bad=body.length>2?body.slice(0,-2)+'1}':body;
+ document.getElementById('tbad').textContent=bad;
+ const esc=body.replace(/'/g,"'\\''");
+ document.getElementById('tcurl').textContent=
+"curl -X POST "+JSON.stringify(url)+" \\\n  -H 'Content-Type: application/json' \\\n  -H '"+header+"' \\\n  -d '"+esc+"'";
+ document.getElementById('out1').style.display='block';
+ document.getElementById('out2').style.display='block';
+ document.getElementById('out3').style.display='block';
+});
+</script>
+</body>
+</html>
