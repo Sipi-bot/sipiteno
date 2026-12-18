@@ -708,3 +708,4 @@
 - 2026-12-18 03:40 EEST Glama: connector current (624 tools) and healthy (100% uptime, auto-tested). TDQS 3.1/5 - naming/completeness of tool defs is the lever; day task. TB/guru issues still untriaged; inbox quiet.
 - 2026-12-18 03:50 EEST TDQS audit: no broken descriptions (all 627 complete); 404 tools lack when-to-use guidance - day task, needs owner-reviewed sample before batch edit. Glama 3.1/5 is structural, not a defect.
 - 2026-12-18 03:30 EEST Glama TDQS re-check: unchanged 3.1 (expected, no MCP def change). llms.txt got Postman link (commit 4d7280945); prod serves prebuilt output - copied llms.txt+collection into .vercel/output/static and redeployed; collection live 200 (213452 bytes); llms.txt shows after CDN TTL (~1h cache).
+- 2026-12-18 03:45 EEST README.md written (endpoints, previews, wallet, deploy quirk, Postman link) - push a7af7f65a to backup. llms.txt CDN cache still serving old copy (TTL ~04:25). TB/guru still untriaged; inbox quiet.
