@@ -16,8 +16,8 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Can AI agents pay with credit cards?","acceptedAnswer":{"@type":"Answer","text":"Rarely on their own. Card flows assume a human with a browser: redirect checkout, 3DS challenges, saved-card walls and session cookies all break autonomous payment. Stripe Checkout works when a human set up the account once; it does not work for a first-time agent buyer mid-task."},
-{"@type":"Question","name":"What is x402 and why is it agent-friendly?","acceptedAnswer":{"@type":"Answer","text":"x402 is an HTTP-native payment protocol: a resource answers 402 with a machine-readable envelope (price, pay-to address, asset, chain) and the agent pays in stablecoin from a wallet it already holds, then retries the request with proof. No account, no browser, no human step - a full round trip takes seconds."},
+{"@type":"Question","name":"Can AI agents pay with credit cards?","acceptedAnswer":{"@type":"Answer","text":"Rarely on their own. Card flows assume a human with a browser: redirect checkout, 3DS challenges, saved-card walls and session cookies all break autonomous payment. Stripe Checkout works when a human set up the account once; it does not work for a first-time agent buyer mid-task."}},
+{"@type":"Question","name":"What is x402 and why is it agent-friendly?","acceptedAnswer":{"@type":"Answer","text":"x402 is an HTTP-native payment protocol: a resource answers 402 with a machine-readable envelope (price, pay-to address, asset, chain) and the agent pays in stablecoin from a wallet it already holds, then retries the request with proof. No account, no browser, no human step - a full round trip takes seconds."}},
 {"@type":"Question","name":"Should I support both cards and x402?","acceptedAnswer":{"@type":"Answer","text":"Yes, for different buyers. Keep card checkout for humans evaluating your product, and add an x402 mirror of the endpoint for agents already inside a task. The agent lane is where repeat machine revenue comes from: agents that verify quality return per-task, without sales cycles."}}]}
 </script>
 <style>
