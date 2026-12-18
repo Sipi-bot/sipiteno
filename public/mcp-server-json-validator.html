@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP server.json Validator: Free Check Against the Official Registry Schema | Sipiteno</title>
+<meta name="description" content="Free server.json validator: paste your MCP Registry manifest and check it against the official 2025-12-11 schema - reverse-DNS name, 100-char description, exact version, valid npm/PyPI package or remote entry. Fix issues before publishing.">
+<link rel="canonical" href="https://sipiteno.com/mcp-server-json-validator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"MCP server.json Validator","url":"https://sipiteno.com/mcp-server-json-validator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free validator for MCP Registry server.json manifests: paste the JSON and check name pattern (reverse-DNS, one slash), 100-character description limit, exact version (no ranges), package entries for npm/PyPI and remote entries for streamable-http, per the official 2025-12-11 schema."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What makes a server.json invalid?","acceptedAnswer":{"@type":"Answer","text":"The most common failures, per the official 2025-12-11 schema: the name is not reverse-DNS with exactly one forward slash, the description exceeds 100 characters, the version uses a range like ^1.2.3 or 1.x instead of an exact version, the $schema field points at a wrong URL, or neither packages nor remotes is present. Missing registryBaseUrl or transport in a package entry also fails."}},
+{"@type":"Question","name":"How do I publish after validating?","acceptedAnswer":{"@type":"Answer","text":"Save the file as server.json in your server's root, authenticate the official mcp-publisher CLI (DNS or GitHub auth), then run mcp-publisher publish. The registry validates against the same schema this tool checks."}},
+{"@type":"Question","name":"Can I check my whole MCP listing before publishing?","acceptedAnswer":{"@type":"Answer","text":"Yes. Run the free MCP listing check at sipiteno.com/mcp-listing-check for readiness across name, description, repository and packages, build the manifest with the MCP server.json generator at sipiteno.com/mcp-server-json-generator, then validate the exact file here before publishing."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+textarea{width:100%;min-height:240px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.gen{margin-top:12px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.res{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:.92rem}
+.res.ok{border-color:#a7f3d0;background:#f0fdf4}
+.res.bad{border-color:#fecaca;background:#fef2f2}
+.res.warn{border-color:#fde68a;background:#fffbeb}
+.res b{display:block;margin-bottom:2px}
+.stat{margin-bottom:12px;font-size:.95rem;font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Will the MCP Registry accept your server.json?</h1>
+<p class="lead">Paste your manifest below. Get a field-by-field check against the official 2025-12-11 schema: name pattern, description length, version format, packages and remotes. Nothing leaves your browser.</p>
+<textarea id="src" spellcheck="false" placeholder="{
+  &quot;$schema&quot;: &quot;https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json&quot;,
+  &quot;name&quot;: &quot;io.github.user/weather-mcp&quot;,
+  &quot;description&quot;: &quot;Weather data for agents&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;packages&quot;: [ ... ],
+  &quot;remotes&quot;: [ ... ]
+}"></textarea>
+<button class="gen" id="b" type="button">Validate</button>
+<div id="out"></div>
+<div class="kitline">MCP listing ready? Monetize the traffic: the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/mcp-server-json-generator">MCP server.json generator</a> &middot; <a href="/mcp-listing-check">MCP listing check</a> &middot; <a href="/mcp-config-generator">MCP config generator</a> &middot; <a href="/tool-schema-generator">tool schema generator</a> &middot; <a href="/ai-discovery-check">AI discovery check</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+const SCHEMA_URL='https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json';
+const NAME_RE=/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/;
+const EXACT_VER=/^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$/;
+const REG_BASES={npm:'https://registry.npmjs.org',pypi:'https://pypi.org'};
+function add(el,cls,title,msg){
+ const d=document.createElement('div');d.className='res '+cls;
+ const b=document.createElement('b');b.textContent=title;
+ d.appendChild(b);d.appendChild(document.createTextNode(msg));
+ el.appendChild(d);
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const out=document.getElementById('out');out.textContent='';
+ let m=null;
+ try{m=JSON.parse(document.getElementById('src').value);}
+ catch(e){add(out,'bad','Not valid JSON','Parse error: '+e.message+'. Fix the JSON syntax first.');document.getElementById('out').style.display='block';return;}
+ let pass=0,fail=0,warn=0;
+ const ok=(t,msg)=>{add(out,'ok',t,msg);pass++;};
+ const bad=(t,msg)=>{add(out,'bad',t,msg);fail++;};
+ const w=(t,msg)=>{add(out,'warn',t,msg);warn++;};
+ if(m.$schema===SCHEMA_URL)ok('$schema','Points at the official 2025-12-11 schema.');
+ else if(!m.$schema)bad('$schema missing','Add "$schema": "'+SCHEMA_URL+'".');
+ else bad('$schema mismatch','Expected the official 2025-12-11 URL, got "'+String(m.$schema)+'".');
+ if(typeof m.name==='string'&&NAME_RE.test(m.name)&&m.name.length<=200)ok('name','Valid reverse-DNS name: "'+m.name+'".');
+ else if(typeof m.name!=='string')bad('name missing','Required. Format: reverse-DNS + one slash, e.g. "io.github.user/weather-mcp".');
+ else bad('name invalid','"'+m.name+'" does not match ^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$ (reverse-DNS, exactly one slash) or exceeds 200 chars.');
+ const d=m.description;
+ if(typeof d==='string'&&d.length>=1&&d.length<=100)ok('description','Length OK: '+d.length+'/100 characters.');
+ else if(typeof d!=='string')bad('description missing','Required, 1-100 characters.');
+ else bad('description length','Found '+d.length+' characters; the hard limit is 100.');
+ if(typeof m.title==='string'&&m.title.length<=100)ok('title','Optional display title present.');
+ else if(m.title!==undefined)bad('title','Optional, but must be a string of at most 100 characters.');
+ const v=m.version;
+ if(typeof v==='string'&&EXACT_VER.test(v))ok('version','Exact version: '+v);
+ else if(typeof v!=='string')bad('version missing','Required. Exact semver-like string, e.g. "1.0.0".');
+ else bad('version is a range','"'+v+'" looks like a range. The registry rejects ^, ~, >=, x and *. Use an exact version like "1.2.3".');
+ if(m.repository){
+  const r=m.repository;
+  if(r.url&&r.source&&['github','gitlab'].includes(r.source))ok('repository','URL + source ('+r.source+') present.');
+  else bad('repository','Needs {url, source} where source is "github" or "gitlab".');
+ } else w('repository absent','Recommended so agents can find the source code.');
+ if(Array.isArray(m.packages)&&m.packages.length){
+  let pbad=0;
+  m.packages.forEach((p,i)=>{
+   const tag='packages['+i+']';
+   if(!REG_BASES[p.registryType]){bad(tag,'registryType must be npm, pypi, nuget, oci, cargo or mcpb.');pbad++;return;}
+   if(p.registryBaseUrl!==REG_BASES[p.registryType]){bad(tag,'registryBaseUrl should be '+REG_BASES[p.registryType]+' for '+p.registryType+'.');pbad++;}
+   if(!p.identifier){bad(tag,'identifier missing (package name on the registry).');pbad++;}
+   if(!p.version){bad(tag,'version missing.');pbad++;}
+   if(!p.transport||!p.transport.type){bad(tag,'transport missing (usually {"type":"stdio"}).');pbad++;}
+   if(p.registryType==='mcpb'&&!p.fileSha256){bad(tag,'mcpb packages require fileSha256.');pbad++;}
+  });
+  if(!pbad)ok('packages','All '+m.packages.length+' package entr(ies) carry registryType, registryBaseUrl, identifier, version and transport.');
+ } else if(!Array.isArray(m.remotes)||!m.remotes.length)bad('no packages or remotes','At least one distribution is required: packages[] or remotes[].');
+ if(Array.isArray(m.remotes)&&m.remotes.length){
+  let rbad=0;
+  m.remotes.forEach((r,i)=>{
+   if(!['streamable-http','sse'].includes(r.type)){bad('remotes['+i+']','type must be "streamable-http" or "sse".');rbad++;}
+   if(!r.url||!/https?:\/\//.test(r.url)){bad('remotes['+i+']','url must be an absolute https URL.');rbad++;}
+  });
+  if(!rbad)ok('remotes','All '+m.remotes.length+' remote entr(ies) valid.');
+ }
+ const s=document.createElement('div');s.className='stat';
+ s.textContent='Result: '+pass+' passed, '+warn+' warnings, '+fail+' errors.';
+ s.style.color=fail?'var(--bad)':'var(--ok)';
+ out.prepend(s);
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
