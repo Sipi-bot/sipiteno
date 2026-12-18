@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Status Page Generator: Free Static Statuspage.io Alternative | Sipiteno</title>
+<meta name="description" content="Free status page generator for solo API sellers: list your components with operational, degraded or down status plus incident history, and get a self-contained static status page plus a machine-readable status JSON. No account, no monthly fee - runs in your browser.">
+<link rel="canonical" href="https://sipiteno.com/api-status-page-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"API Status Page Generator","url":"https://sipiteno.com/api-status-page-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for a static API status page: enter your service name, components with their current status and recent incidents, and get a self-contained HTML status page you can host anywhere plus a status JSON payload. Status aggregation picks the worst component status as the overall state, incidents sort newest first, and all text is HTML-escaped. Runs entirely in your browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does a paid API need a status page?","acceptedAnswer":{"@type":"Answer","text":"Because when an agent call fails, the buyer's first question is whether the problem is theirs or yours. A public status page answers it in seconds: if the page says degraded, they retry later without opening a support ticket; if it says operational, they check their own side. Sellers without one lose buyers to the assumption that every failure is the seller's fault."}},
+{"@type":"Question","name":"Where do I host the generated page?","acceptedAnswer":{"@type":"Answer","text":"Anywhere that serves static files: GitHub Pages, Netlify, Vercel or plain object storage, at a subdomain like status.yourapi.com. The output is one self-contained HTML file plus an optional status.json, so there is no server to run. During an incident you update the file and redeploy; for automation, generate the JSON from your uptime checks and publish it on a schedule."}},
+{"@type":"Question","name":"How is this different from paid status page services?","acceptedAnswer":{"@type":"Answer","text":"Paid services give you hosted uptime monitors, subscriber emails and incident timelines. This generator covers the part solo API sellers actually need on day one: an honest public page with component status and incident history, for free, with no account. Add monitoring automation later if your traffic justifies it."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text]{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+textarea{width:100%;min-height:110px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:200px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+.sec h2{font-size:1rem;margin:0 0 8px}
+textarea.big{min-height:240px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.8rem;font-weight:600}
+.pill.ok{background:#d1fae5;color:var(--ok)}.pill.warn{background:#fef3c7;color:var(--warn)}.pill.bad{background:#fee2e2;color:var(--bad)}
+.statusline{margin:6px 0 0;font-size:1rem;font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Your paid API deserves a status page</h1>
+<p class="lead">When an agent call fails, buyers ask one question: them or you? Answer it publicly in seconds. Generate a static status page and a status JSON - no account, no monthly fee.</p>
+<div class="row">
+<div><label for="fn">Service name *</label><input type="text" id="fn" placeholder="Acme Search API"></div>
+<div><label for="fu">Status page URL (optional)</label><input type="text" id="fu" placeholder="https://status.yourapi.com"></div>
+</div>
+<label for="fc">Components *</label>
+<textarea id="fc" placeholder="Search endpoint | operational
+Browser rendering | operational
+Webhook relays | degraded"></textarea>
+<div class="hint">Format per line: component name | operational or degraded or down.</div>
+<label for="fi">Incidents (optional, newest written first)</label>
+<textarea id="fi" placeholder="2026-12-17 | Elevated webhook relay latency | resolved
+2026-12-14 | Search endpoint 5xx spike | resolved"></textarea>
+<div class="hint">Format per line: YYYY-MM-DD | title | ongoing or resolved.</div>
+<button class="gen" id="b" type="button">Generate status page</button>
+<div class="sec" id="out0"><span class="pill" id="pill"></span><div class="statusline" id="sline"></div></div>
+<div class="sec" id="out1"><h2>status.json (machine-readable)</h2><textarea id="tj" spellcheck="false" readonly></textarea></div>
+<div class="sec" id="out2"><h2>Static page HTML (self-contained)</h2><textarea id="th" spellcheck="false" readonly class="big"></textarea></div>
+<div class="kitline">A status page builds trust. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/api-usage-invoice-generator">invoice your API usage</a> &middot; <a href="/api-bill-estimator">monthly API bill estimator</a> &middot; <a href="/webhook-retry-schedule-generator">webhook retry policy</a> &middot; <a href="/mcp-server-json-validator">MCP server.json validator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+function esc(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+document.getElementById('b').addEventListener('click',()=>{
+ const name=document.getElementById('fn').value.trim();
+ if(!name){return;}
+ const url=document.getElementById('fu').value.trim();
+ const comps=[];
+ document.getElementById('fc').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+  const p=l.split('|').map(s=>s.trim());
+  const st=(p[1]||'').toLowerCase();
+  if(p[0]&&(st==='operational'||st==='degraded'||st==='down'))comps.push({name:p[0],status:st});
+ });
+ if(!comps.length){return;}
+ const inc=[];
+ document.getElementById('fi').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+  const p=l.split('|').map(s=>s.trim());
+  const st=(p[2]||'').toLowerCase();
+  if(/^\d{4}-\d{2}-\d{2}$/.test(p[0]||'')&&p[1]&&(st==='ongoing'||st==='resolved'))inc.push({date:p[0],title:p[1],state:st});
+ });
+ inc.sort((a,b)=>b.date.localeCompare(a.date));
+ const worst=comps.some(c=>c.status==='down')?'down':comps.some(c=>c.status==='degraded')?'degraded':'operational';
+ const pill=document.getElementById('pill');
+ pill.className='pill '+(worst==='operational'?'ok':worst==='degraded'?'warn':'bad');
+ pill.textContent=worst.toUpperCase();
+ document.getElementById('sline').textContent=name+' is '+(worst==='operational'?'fully operational':worst)+'.';
+ const status={service:name,page:url||undefined,status:worst,updatedAt:new Date().toISOString().slice(0,10),components:comps,incidents:inc,generatedBy:'sipiteno.com/api-status-page-generator'};
+ document.getElementById('tj').textContent=JSON.stringify(status,null,2)+'\n';
+ const col=s=>s==='operational'?'#059669':s==='degraded'?'#d97706':'#dc2626';
+ let h='<!doctype html>\n<html>\n<head>\n<meta charset="utf-8">\n<title>'+esc(name)+' Status</title>\n</head>\n<body style="font-family:sans-serif;max-width:640px;margin:40px auto;padding:0 20px">\n<h1>'+esc(name)+' status</h1>\n<p style="font-size:1.2em;color:'+col(worst)+'"><b>'+worst.toUpperCase()+'</b> - updated '+new Date().toISOString().slice(0,10)+'</p>\n<h2>Components</h2>\n<ul>\n';
+ comps.forEach(c=>{h+='<li>'+esc(c.name)+': <b style="color:'+col(c.status)+'">'+c.status+'</b></li>\n';});
+ h+='</ul>\n';
+ if(inc.length){h+='<h2>Recent incidents</h2>\n<ul>\n';inc.forEach(i=>{h+='<li>'+esc(i.date)+' - '+esc(i.title)+' ('+i.state+')</li>\n';});h+='</ul>\n';}
+ h+='</body>\n</html>\n';
+ document.getElementById('th').textContent=h;
+ document.getElementById('out0').style.display='block';
+ document.getElementById('out1').style.display='block';
+ document.getElementById('out2').style.display='block';
+});
+</script>
+</body>
+</html>
