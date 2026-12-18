@@ -71,6 +71,7 @@ lines.push("- [Pricing manifest validator](https://sipiteno.com/pricing-manifest
 lines.push("- [Webhook signature checker](https://sipiteno.com/webhook-signature-checker): free client-side HMAC-SHA256 verification of webhook callbacks - plain hex, base64 and timestamped t=,v1= schemes");
 lines.push("- [Webhook test event generator](https://sipiteno.com/webhook-test-event-generator): free signed test payloads for webhook receivers - valid header, tampered negative-test variant, ready curl command");
 lines.push("- [Webhook retry schedule generator](https://sipiteno.com/webhook-retry-schedule-generator): free backoff policy builder for failed webhook deliveries - exact timetable, JSON policy and pseudocode with jitter");
+lines.push("- [API bill estimator](https://sipiteno.com/api-bill-estimator): free monthly and yearly cost calculator for the paid APIs your agent calls - per provider breakdown, retry margin, one stack total");
 lines.push("- [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
