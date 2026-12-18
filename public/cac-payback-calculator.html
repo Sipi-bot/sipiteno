@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAC Payback Calculator: Free Unit Economics for Subscriptions | Sipiteno</title>
+<meta name="description" content="Free CAC payback calculator for subscription and API sellers: enter acquisition cost per customer, monthly price, gross margin and churn, and see customer lifetime value, how many months until a customer pays back what they cost, the LTV to CAC ratio, and verdict bands for each.">
+<link rel="canonical" href="https://sipiteno.com/cac-payback-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CAC Payback Calculator","url":"https://sipiteno.com/cac-payback-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free unit economics math for subscription and API sellers: customer acquisition cost against monthly price, gross margin and churn shows customer lifetime value, the payback period in months, the LTV to CAC ratio, and verdict bands - payback under 12 months is healthy, a ratio under 3 usually means growth burns cash."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is CAC payback period?","acceptedAnswer":{"@type":"Answer","text":"The months a customer needs to pay back what they cost to win. A customer costing 60 USD to acquire, on a 20 USD monthly plan at 80% gross margin, contributes 16 USD of margin each month, so payback is 60 divided by 16 - about 3.75 months. Under 12 months is generally healthy for a small subscription product. Every month of payback beyond that is cash you front for growth."}},
+{"@type":"Question","name":"What LTV to CAC ratio is healthy?","acceptedAnswer":{"@type":"Answer","text":"Around 3 to 1 is the classic benchmark: lifetime value three times acquisition cost. With 320 USD of LTV against a 60 USD CAC the ratio is about 5.3 - strong room to spend on growth. Near 1 to 1 every sale roughly returns its own cost, and growth spends cash without building equity. Above about 5 you may be underspending: if unit economics are this good, more acquisition usually pays."}},
+{"@type":"Question","name":"What do I fix first: CAC, price, margin or churn?","acceptedAnswer":{"@type":"Answer","text":"Churn first, then CAC. Lifetime value is price times margin divided by churn, so halving churn doubles LTV with no extra spend - the same leverage the MRR churn calculator shows. Price and margin moves are second; they change LTV linearly. Cutting CAC last: it improves payback and ratio, but if customers leave in month four, a cheap customer still barely pays. Fix retention before you scale acquisition."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:160px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+tr.tot td{font-weight:700;background:#eef2ff}
+.verdict{margin-top:12px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.warn{color:var(--warn)}.verdict.bad{color:var(--bad)}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>How many months until a customer pays for itself?</h1>
+<p class="lead">Acquisition cost, price, margin, churn: the four numbers that decide whether growth builds equity or burns cash.</p>
+<div class="row">
+<div><label for="c">Customer acquisition cost *</label><input type="text" id="c" placeholder="60"></div>
+<div><label for="p">Monthly price *</label><input type="text" id="p" placeholder="20"></div>
+<div><label for="m">Gross margin % *</label><input type="text" id="m" placeholder="80"></div>
+<div><label for="ch">Monthly churn % *</label><input type="text" id="ch" placeholder="5"></div>
+<div><label for="cu">Currency</label><select id="cu"><option>USD</option><option>EUR</option></select></div>
+</div>
+<button class="gen" id="b" type="button">Calculate payback</button>
+<div class="sec" id="out"><table><tbody id="tb"></tbody></table><div class="verdict" id="vd"></div></div>
+<div class="kitline">Unit economics only pay when someone buys. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/mrr-churn-calculator">MRR churn calculator</a> &middot; <a href="/freemium-conversion-calculator">free tier to paid conversion</a> &middot; <a href="/api-break-even-calculator">API break-even calculator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/chargeback-cost-calculator">chargeback cost calculator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+function num(id){const v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)&&v>=0?v:NaN;}
+document.getElementById('b').addEventListener('click',()=>{
+ const c=num('c'),p=num('p'),m=num('m'),ch=num('ch');
+ const cur=document.getElementById('cu').value;
+ if(!(c>0)||!(p>0)||!Number.isFinite(m)||m<=0||m>=100||!Number.isFinite(ch)){return;}
+ const margin=p*m/100;
+ if(!(margin>0)){return;}
+ if(!(ch>0)){return;}
+ const ltv=margin/(ch/100);
+ const payback=c/margin;
+ const ratio=ltv/c;
+ const tb=document.getElementById('tb');tb.textContent='';
+ [['Margin per customer per month',cur+' '+margin.toFixed(2)],
+  ['Customer lifetime value (LTV)',cur+' '+ltv.toFixed(2)],
+  ['CAC payback period',payback.toFixed(1)+' months'],
+  ['LTV to CAC ratio',ratio.toFixed(1)+' to 1']].forEach(([l,v],i)=>{
+  const tr=document.createElement('tr');if(i>=1)tr.className='tot';
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=v;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ const pbClass=payback>18?'bad':payback>12?'warn':'ok';
+ const rClass=ratio<1.5?'bad':ratio<3?'warn':'ok';
+ const worst={ok:0,warn:1,bad:2}[pbClass]<{ok:0,warn:1,bad:2}[rClass]?pbClass:rClass;
+ const vd=document.getElementById('vd');
+ vd.className='verdict '+worst;
+ const parts=[];
+ parts.push(payback>18?'Payback at '+payback.toFixed(1)+' months means you front more than a year of revenue per customer.':payback>12?'Payback at '+payback.toFixed(1)+' months is above the 12-month healthy line.':'Payback at '+payback.toFixed(1)+' months is inside the healthy 12-month line.');
+ parts.push(ratio<1.5?'A '+ratio.toFixed(1)+'-to-1 LTV to CAC ratio means growth spends cash without building equity.':ratio<3?'A '+ratio.toFixed(1)+'-to-1 ratio is below the classic 3-to-1 benchmark.':'A '+ratio.toFixed(1)+'-to-1 ratio clears the classic 3-to-1 benchmark'+(ratio>5?' and suggests room to spend more on acquisition.':'.'));
+ vd.textContent=parts.join(' ');
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
