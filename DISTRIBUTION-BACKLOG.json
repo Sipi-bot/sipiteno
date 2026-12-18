@@ -1678,11 +1678,13 @@
       "status": "SUBMITTED CONFIRMED 18 Dec: devpost.com/software/paid-tool-scout, submitted to Open Agentic Web Challenge (cognizant-agenticweb.devpost.com, deadline Jan 11 2027). Account sales@sipiteno.com (Google OAuth, portfolio sales705). Full description, demo video youtu.be/grbJXEMC6rA, links to live site+manifest+repo (Sipi-bot, MIT). Gallery not published by managers yet - normal. Edits allowed until deadline; site is live and validator PASS."
     },
     "glama": {
-      "status": "HEALTHY + CURRENT 18 Dec: connector bot.sipi/agent-prechecks description now 624 tools, status Healthy, uptime 100% 24h, auto-tested 02:38. TDQS 3.1/5: disambiguation 1/5 (A/B suffix names), tool count 1/5, completeness 2/5 - improving tool naming/descriptions in the catalog would raise Glama ranking; day task for owner, not a night fix. Claim ownership optional (GitHub)."
+      "status": "HEALTHY + CURRENT 18 Dec: connector bot.sipi/agent-prechecks description now 624 tools, status Healthy, uptime 100% 24h, auto-tested 02:38. TDQS 3.1/5: disambiguation 1/5 (A/B suffix names), tool count 1/5, completeness 2/5 - improving tool naming/descriptions in the catalog would raise Glama ranking; day task for owner, not a night fix. Claim ownership optional (GitHub).",
+      "tdqs_rescore": "18 Dec check: TDQS unchanged at 3.1 (scored 02:20) - expected: manifest sync touched agents-sipiteno Agentic-Web manifest, not MCP tools/list; Glama rescores only on inputHash change. Recheck after any tool-definition change."
     },
     "tdqs": {
       "status": "ANALYZED 18 Dec: all 627 tool descriptions complete (>150 chars), no degenerate min(TDQS) - the 40% min-weight term is safe. 404 tools lack explicit when-to-use guidance (Usage Guidelines = 20% of per-tool TDQS). Fix = writing real usage guidance per tool, NOT templated text; batch with owner review of a 10-tool sample before rollout. Disambiguation 1/5 and Tool Count 1/5 are structural (500+ similar names in one catalog) - would need splitting into several MCP surfaces; owner decision. Night loop takes no TDQS action."
-    }
+    },
+    "deploy_note": "18 Dec: sipiteno prod serves prebuilt .vercel/output/static (builds.json) - files edited in public/ are NOT picked up by vercel deploy --prebuilt; copy changed files into .vercel/output/static/ first. llms.txt cached by Vercel CDN up to 3600s (TTL) - new Postman link visible by ~04:25 EEST."
   },
   "suprsonic_47_2026_12_17": {
     "source": "https://suprsonic.ai/articles/where-to-list-your-api-or-mcp-server-2026 (extracted via browser 17 Dec)",
