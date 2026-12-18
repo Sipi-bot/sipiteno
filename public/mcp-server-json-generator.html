@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Server Manifest Generator: Free server.json Builder | Sipiteno</title>
+<meta name="description" content="Free server.json generator for the official MCP Registry: reverse-DNS name, packages or remote transport, verified against the 2025-12-11 schema. Copy the JSON and publish your MCP server.">
+<link rel="canonical" href="https://sipiteno.com/mcp-server-json-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"MCP Server Manifest Generator","url":"https://sipiteno.com/mcp-server-json-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for server.json, the manifest the official MCP Registry expects: reverse-DNS server name, title, description (100-char limit enforced), version, npm or PyPI package or remote streamable-http transport, built from the official 2025-12-11 schema."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is server.json for MCP?","acceptedAnswer":{"@type":"Answer","text":"server.json is the manifest that describes an MCP server for the official MCP Registry and for client discovery. It carries the reverse-DNS server name, a short description, the version, and how clients should run the server: as a package (npm, PyPI, NuGet, OCI, cargo, MCPB) or as a remote service over streamable-http or SSE."}},
+{"@type":"Question","name":"What are the required fields?","acceptedAnswer":{"@type":"Answer","text":"Per the official schema (2025-12-11): name must be reverse-DNS with exactly one forward slash (pattern like io.github.user/weather, max 200 chars), description is 1-100 characters, version should be semantic versioning (ranges like ^1.2.3 are rejected), and you need at least one package or remote entry. Repository metadata is optional but recommended for transparency."}},
+{"@type":"Question","name":"How do I publish to the official MCP Registry?","acceptedAnswer":{"@type":"Answer","text":"Save the generated file as server.json next to your MCP server, then use the official mcp-publisher CLI: log in with DNS or GitHub authentication and run mcp-publisher publish. Before publishing, run the free MCP listing check at sipiteno.com/mcp-listing-check to catch common listing mistakes."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+.f input,.f select{width:100%;padding:9px 11px;font-size:.92rem;border:1px solid var(--line);border-radius:7px;font-family:inherit}
+.cnt{font-size:.75rem;color:var(--mut);margin-top:2px}
+.cnt.bad{color:#dc2626;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gen{margin-top:6px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bar b{font-size:.95rem}
+.copy{padding:6px 14px;font-size:.85rem;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:6px}
+pre{background:#0b1020;color:#dbe4ff;padding:18px;border-radius:10px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre-wrap;margin:0}
+.hint{color:var(--mut);font-size:.82rem;margin-top:2px}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>server.json for the MCP Registry, built in one minute</h1>
+<p class="lead">Fill in your server details, pick how clients run it, copy the JSON, save it as server.json and publish with mcp-publisher. Built from the official 2025-12-11 schema. Nothing leaves your browser.</p>
+<div class="f"><label>Server name (reverse-DNS: namespace/server-name)</label><input id="nm" placeholder="io.github.youruser/your-mcp-server"></div>
+<div class="f"><label>Description (max 100 chars)<span class="cnt" id="dc"></span></label><input id="ds" placeholder="MCP server that fetches current weather from city names"></div>
+<div class="two">
+<div class="f"><label>Title (optional)</label><input id="ti" placeholder="Weather MCP"></div>
+<div class="f"><label>Version</label><input id="vn" value="1.0.0"></div>
+</div>
+<div class="f"><label>Repository URL (optional, recommended)</label><input id="rp" placeholder="https://github.com/youruser/your-mcp-server"></div>
+<div class="two">
+<div class="f"><label>Distribution</label><select id="dt"><option value="npm">npm package</option><option value="pypi">PyPI package</option><option value="remote">Remote (streamable-http)</option></select></div>
+<div class="f"><label>Package name or remote URL</label><input id="pi" placeholder="@youruser/your-mcp-server"></div>
+</div>
+<button class="gen" id="b" type="button">Generate server.json</button>
+<div id="out">
+<div class="bar"><b>server.json</b><button class="copy" id="c" type="button">Copy</button></div>
+<pre><code id="code"></code></pre>
+<div class="hint">Save as server.json in your server's root (or the subfolder of a monorepo), then publish with the official mcp-publisher CLI. Check your listing first with the free <a href="/mcp-listing-check">MCP listing check</a>.</div>
+<div class="kitline">Selling your MCP server to agents? The <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">More free agent tools: <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/llms-txt-generator">llms.txt generator</a> &middot; <a href="/schema-faq-generator">FAQ schema generator</a> &middot; <a href="/agents-md-generator">AGENTS.md generator</a> &middot; <a href="/agent-skill-generator">agent skill generator</a></p>
+</div>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+const SCHEMA='https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json';
+const NM_RE=/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/;
+const ds=document.getElementById('ds'),dc=document.getElementById('dc');
+function upd(){const n=ds.value.length;dc.textContent=n+'/100'+(n>100?' - over the limit':'');dc.classList.toggle('bad',n>100);}
+ds.addEventListener('input',upd);upd();
+document.getElementById('b').addEventListener('click',()=>{
+ const nm=document.getElementById('nm').value.trim();
+ const d=ds.value.trim();
+ const v=document.getElementById('vn').value.trim()||'1.0.0';
+ if(!NM_RE.test(nm)){alert('Name must be reverse-DNS with exactly one slash, e.g. io.github.user/my-server');return;}
+ if(!d||d.length>100){alert('Description is required and must be 100 characters or fewer.');return;}
+ if(/[\^~>=<]|x|\*/.test(v)){alert('Version ranges (^, ~, >=, x, *) are rejected by the registry. Use an exact version like 1.0.0.');return;}
+ const m={ '$schema':SCHEMA, name:nm, description:d };
+ const ti=document.getElementById('ti').value.trim();
+ if(ti)m.title=ti;
+ const rp=document.getElementById('rp').value.trim();
+ if(rp){m.repository={url:rp,source:/github\.com/.test(rp)?'github':'gitlab'};}
+ m.version=v;
+ const dt=document.getElementById('dt').value,pi=document.getElementById('pi').value.trim();
+ if(!pi){alert('Package name or remote URL is required.');return;}
+ if(dt==='remote'){
+  m.remotes=[{type:'streamable-http',url:pi}];
+ }else if(dt==='npm'){
+  m.packages=[{registryType:'npm',registryBaseUrl:'https://registry.npmjs.org',identifier:pi,version:v,transport:{type:'stdio'}}];
+ }else{
+  m.packages=[{registryType:'pypi',registryBaseUrl:'https://pypi.org',identifier:pi,version:v,runtimeHint:'uvx',transport:{type:'stdio'}}];
+ }
+ document.getElementById('code').textContent=JSON.stringify(m,null,2)+'\n';
+ document.getElementById('out').style.display='block';
+});
+document.getElementById('c').addEventListener('click',()=>{
+ navigator.clipboard.writeText(document.getElementById('code').textContent);
+ document.getElementById('c').textContent='Copied';
+ setTimeout(()=>{document.getElementById('c').textContent='Copy';},1500);
+});
+</script>
+</body>
+</html>
