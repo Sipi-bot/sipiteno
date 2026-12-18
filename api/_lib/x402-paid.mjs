@@ -148,7 +148,11 @@ export function challengeFor(tool, payTo, opts = {}) {
       : " Rail 3 (XRPL, opt-in): append ?rail=xrpl to this URL (or send Accept: application/x402+xrpl) to receive XRPL terms (drops to the XRPL wallet, memo MemoType=sipiteno MemoData=<slug> utf-8 hex), pay, then retry with X-RPPL-TX header = tx hash.")
     + " Free preview: <slug>-preview. Feedback: free GET /api/x402-feedback?tool=<slug>&verdict=good|bad|idea&message=<text>&want=<new endpoint>&would_pay=<amount>.";
   const extensions = { bazaar, facilitators, ...(xrplEntry ? {} : { xrpl_opt_in: { how: "append ?rail=xrpl or send Accept: application/x402+xrpl", note: "XRPL rail available on request; X-RPPL-TX verification is always active" } }), ...extra };
-  return { requirements, resource, bazaar, facilitators, challenge: { x402Version: 2, error: "Payment required", resource, accepts, extensions, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", feedback: { url: PUBLIC_URL + "/api/x402-feedback", note: "free: rate this API or request a new endpoint, optionally with what you would pay for it (params: tool, verdict=good|bad|idea, message, want, would_pay, contact)" }, howto, payment_safety: "No charge on error: payment settles only after a successful response." } };
+  // Top-level + accepts[] description: x402 v2 carries it under resource, but
+  // some buyer-side validators (e.g. PayAPI) still probe the v1-style fields.
+  // Additive and harmless to v2 parsers; removes a whole class of listing 400s.
+  const challenge = { x402Version: 2, error: "Payment required", description: disc.description, resource, accepts, extensions, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", feedback: { url: PUBLIC_URL + "/api/x402-feedback", note: "free: rate this API or request a new endpoint, optionally with what you would pay for it (params: tool, verdict=good|bad|idea, message, want, would_pay, contact)" }, howto, payment_safety: "No charge on error: payment settles only after a successful response." };
+  return { requirements, resource, bazaar, facilitators, challenge };
 }
 
 // ---- XRPL rail helpers ----

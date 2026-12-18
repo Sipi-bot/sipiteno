@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep 2026-12-18T05:02:02.547Z :: jaypay queue 0, sent 0, 201 0 | the402 sent 5, 200 5, total submitted 129 | dash sent 6, 201 0, 409 5, queue left 579 of 623 | payapi sent 5, 200 0, total tracked 148 | 402index sent 5, ok 5, total 215",
+  "updated": "catalog-sweep 2026-12-18T07:19:42.774Z :: jaypay queue 1, sent 1, 201 1 | the402 sent 5, 200 5, total submitted 139 | dash sent 6, 201 0, 409 5, queue left 574 of 628 | payapi sent 5, 200 0, total tracked 163 | 402index sent 5, ok 5, total 230",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate)",
   "dash_total": 305,
   "dash_covered": 50,
@@ -696,7 +696,12 @@
     "x402-billing-semantics-fit",
     "x402-undercut-response-fit",
     "x402-storefront-vs-domain-fit",
-    "x402-scout-snapshot"
+    "x402-scout-snapshot",
+    "x402-storefront-buyable-audit",
+    "x402-staq-wallet-fit",
+    "x402-sui-vault-fit",
+    "x402-agent-checkout-survival",
+    "x402-payout-threshold-timing"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -752,7 +757,17 @@
     "stablecoin-peg",
     "stock-quote",
     "store-policy",
-    "swap-quote"
+    "swap-quote",
+    "token-safety",
+    "trending-coins",
+    "trust-check",
+    "tx-guard",
+    "uk-officers-psc",
+    "vat-check",
+    "wallet-balance",
+    "wallet-multicall",
+    "weather",
+    "weather-forecast"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -902,7 +917,22 @@
     "x402-extract-roman-numerals needs-example-query",
     "x402-extract-speeds needs-example-query",
     "x402-extract-temperatures needs-example-query",
-    "x402-extract-times needs-example-query"
+    "x402-extract-times needs-example-query",
+    "x402-extract-timezones needs-example-query",
+    "x402-extract-uuids needs-example-query",
+    "x402-extract-versions needs-example-query",
+    "x402-extract-volumes needs-example-query",
+    "x402-facilitator-check needs-example-query",
+    "x402-fanout-cost needs-example-query",
+    "x402-fee-erosion needs-example-query",
+    "x402-filename-clean needs-example-query",
+    "x402-fiscal-quarter needs-example-query",
+    "x402-free-credit-breakeven needs-example-query",
+    "x402-fx needs-example-query",
+    "x402-geo-distance needs-example-query",
+    "x402-geocode needs-example-query",
+    "x402-grammar-count needs-example-query",
+    "x402-guarantee-economics needs-example-query"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -1119,7 +1149,22 @@
     "x402-agent-trust-ladder",
     "x402-auth-split-fit",
     "x402-agent-market-share",
-    "x402-agent-accountant-loop"
+    "x402-agent-accountant-loop",
+    "x402-agent-age-check",
+    "x402-registry-noise-index",
+    "x402-delivery-proof",
+    "x402-dispute-pack",
+    "x402-split-net",
+    "x402-discovery-files",
+    "x402-agent-budget-pacing",
+    "x402-agent-fleet-budget",
+    "x402-agent-position-check",
+    "x402-model-swap-tradeoff",
+    "x402-model-mix",
+    "x402-nato-alphabet",
+    "x402-niche-audit",
+    "x402-niche-scanner",
+    "x402-normalize-whitespace"
   ],
   "pbb_covered": 622,
   "pbb_missing": 0,
@@ -1529,7 +1574,17 @@
     "x402-extract-file-paths",
     "x402-extract-fractions",
     "x402-extract-geohashes",
-    "x402-extract-handles"
+    "x402-extract-handles",
+    "x402-extract-hashtags",
+    "x402-extract-hex-colors",
+    "x402-extract-ips",
+    "x402-extract-isbns",
+    "x402-extract-macs",
+    "x402-extract-md-links",
+    "x402-extract-measurements",
+    "x402-extract-money",
+    "x402-extract-nums",
+    "x402-extract-palindromes"
   ],
   "audit_20261216": {
     "manifest": 597,

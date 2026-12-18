@@ -18,10 +18,13 @@
 const NEWS_ANCHORS = "news anchor (Cross River + Skyfire pilot, Dec 2026): agents with KYA tokens checked out at 100% vs 45% without verifiable identity, 5x faster checkout; SEON KYA update (Dec 11): fraud stacks built for bots block legitimate customer-authorised agents - cloud browsers, datacentre IPs, machine speed; Web Bot Auth signatures identify the operating provider";
 
 function checkoutSurvival(v) {
-  const captcha = v.captcha_on_checkout === 1;
-  const sessionCart = v.stateful_cart_required === 1;
-  const botRules = v.strict_bot_rules === 1;
-  const signedOk = v.accepts_signed_agents === 1;
+  // Direct-call path (audit / agent passes raw exampleQuery strings) must agree
+  // with the router path: coerce the 0/1 flags instead of strict === 1.
+  const flag = (x) => Number(x) === 1;
+  const captcha = flag(v.captcha_on_checkout);
+  const sessionCart = flag(v.stateful_cart_required);
+  const botRules = flag(v.strict_bot_rules);
+  const signedOk = flag(v.accepts_signed_agents);
 
   const checks = [
     {
@@ -74,10 +77,10 @@ function checkoutSurvival(v) {
   const headline = `agent checkout survival: ${passed}/4 - verdict ${verdict}`;
 
   return {
-    captcha_on_checkout: captcha === 1,
-    stateful_cart_required: sessionCart === 1,
-    strict_bot_rules: botRules === 1,
-    accepts_signed_agents: signedOk === 1,
+    captcha_on_checkout: captcha,
+    stateful_cart_required: sessionCart,
+    strict_bot_rules: botRules,
+    accepts_signed_agents: signedOk,
     checks,
     verdict,
     money_note,

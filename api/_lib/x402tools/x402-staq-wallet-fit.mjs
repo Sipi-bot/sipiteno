@@ -17,10 +17,10 @@
 const NEWS_ANCHORS = "news anchor (Pine Labs Staq Wallet, announced 2026-12-17): prepaid wallet for AI agent payments - users load a balance, set per-agent spending limits, the agent pays with a single-use credential for the exact amount that expires within minutes, merchants see an ordinary online payment with no integration; early access early 2027, India online stores first";
 
 function staqWalletFit(v) {
-  const price = v.price_usd_cents;
-  const stateless = v.stateless_api === 1;
-  const idempotent = v.idempotent_calls === 1;
-  const refund = v.refund_path === 1;
+  const price = Number(v.price_usd_cents);  // numeric on both call paths (raw exampleQuery strings)
+  const stateless = Number(v.stateless_api) === 1;  // coerce: raw exampleQuery strings must match the router path
+  const idempotent = Number(v.idempotent_calls) === 1;  // coerce: raw exampleQuery strings must match the router path
+  const refund = Number(v.refund_path) === 1;  // coerce: raw exampleQuery strings must match the router path
 
   const checks = [
     {
