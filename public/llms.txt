@@ -26,6 +26,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [Tool schema generator](https://sipiteno.com/tool-schema-generator): free JSON Schema builder for tool calling in OpenAI, Anthropic and MCP formats
 - [llms.txt validator](https://sipiteno.com/llms-txt-validator): free format check for your llms.txt against the llmstxt.org spec, line by line
 - [MCP server.json validator](https://sipiteno.com/mcp-server-json-validator): free paste-and-check for your server.json against the official MCP Registry 2025-12-11 schema
+- [robots.txt validator](https://sipiteno.com/robots-txt-validator): free syntax check plus AI crawler coverage report for your robots.txt
 - [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin
 - [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price
 - [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links
