@@ -16,10 +16,10 @@
 const NEWS_ANCHORS = "news anchor (CloudWalk JIM.com, 2026-12-17): tens of thousands of small US shops accept orders from AI shopping agents because every JIM.com storefront publishes llms.txt, structured business data and live product and price catalogs in Markdown and JSON by default - agents read availability and prices instead of scraping; a live flower purchase ran on Visa Intelligent Commerce tokenized credentials";
 
 function storefrontBuyableAudit(v) {
-  const llms = v.has_llms_txt === 1;
-  const jsonCat = v.has_json_catalog === 1;
-  const structured = v.has_structured_business_data === 1;
-  const bots = v.allows_ai_bots === 1;
+  const llms = Number(v.has_llms_txt) === 1;  // coerce: raw exampleQuery strings must match the router path
+  const jsonCat = Number(v.has_json_catalog) === 1;  // coerce: raw exampleQuery strings must match the router path
+  const structured = Number(v.has_structured_business_data) === 1;  // coerce: raw exampleQuery strings must match the router path
+  const bots = Number(v.allows_ai_bots) === 1;  // coerce: raw exampleQuery strings must match the router path
 
   const checks = [
     {

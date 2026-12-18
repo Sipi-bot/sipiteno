@@ -17,10 +17,10 @@
 const NEWS_ANCHORS = "news anchor (Sui Agent Payments, public beta 2026-12-17): x402 on Sui Mainnet - 50+ catalog API services, users deposit USDC into a self-custodied vault with total budget, per-payment cap and expiration, agents pay per call with onchain receipts, harness connects via MCP server";
 
 function suiVaultFit(v) {
-  const price = v.price_per_call_cents;
-  const usdc = v.supports_usdc === 1;
-  const baseLocked = v.base_locked === 1;
-  const schema = v.public_schema === 1;
+  const price = Number(v.price_per_call_cents);  // numeric on both call paths (raw exampleQuery strings)
+  const usdc = Number(v.supports_usdc) === 1;  // coerce: raw exampleQuery strings must match the router path
+  const baseLocked = Number(v.base_locked) === 1;  // coerce: raw exampleQuery strings must match the router path
+  const schema = Number(v.public_schema) === 1;  // coerce: raw exampleQuery strings must match the router path
 
   const checks = [
     {

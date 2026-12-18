@@ -10,10 +10,13 @@
 // Deterministic, offline, no network.
 
 export function payoutThresholdTiming(v) {
+  // Raw-query direct calls (audit / agents) pass strings; coerce before math,
+  // otherwise days + "2" concatenates into "502" calendar days.
+  const lag = Number(v.payout_lag_days) || 0;
   const daily = v.price_usdc * v.paid_calls_per_day;
   const daysToThreshold = v.payout_threshold_usdc / daily;
-  const calendarToCash = daysToThreshold + v.payout_lag_days;
-  const inTransit = daily * v.payout_lag_days;
+  const calendarToCash = daysToThreshold + lag;
+  const inTransit = daily * lag;
   const annualRevenue = daily * 365;
   const annualTransitShare = annualRevenue > 0 ? (inTransit / annualRevenue) * 100 : 0;
   const r4 = (x) => Math.round(x * 10000) / 10000;
@@ -39,7 +42,7 @@ export function payoutThresholdTiming(v) {
   return {
     daily_revenue_usdc: r4(daily),
     days_to_threshold: r1(daysToThreshold),
-    payout_lag_days: v.payout_lag_days,
+    payout_lag_days: lag,
     calendar_days_to_cash: r1(calendarToCash),
     in_transit_usdc: r4(inTransit),
     annual_revenue_usdc: r4(annualRevenue),
@@ -121,7 +124,7 @@ export const payoutThresholdTimingTool = {
       "keep the rail but tighten the terms: batch off-ramps just above the threshold and shorten the payout lag if your processor offers faster schedules for the same fee",
     headline: "payout timing: day 52 to first cash, 0.4 USDC in transit - verdict slow_drip",
     formula_note:
-      "model: daily_revenue = price_usdc x paid_calls_per_day; days_to_threshold = payout_threshold_usdc / daily_revenue; calendar_days_to_cash = days_to_threshold + payout_lag_days; in_transit = daily_revenue x payout_lag_days; verdicts: cash_starved (calendar_to_cash > 60d), slow_drip (14-60d), cash_flow_fine (<14d).",
+      "model: daily_revenue = price_usdc x paid_calls_per_day; days_to_threshold = payout_threshold_usdc / daily_revenue; calendar_days_to_cash = days_to_threshold + payout_lag_days; in_transit = daily_revenue x payout_lag_days; verdicts: cash_starved (calendar_to_cash > 60d), slow_drip (14-60d), cash_flow_fine (<14d). x402 per-call settlement to payTo has no threshold or lag by itself; the numbers here price revenue routed through a minimum-payout off-ramp or a scheduled payout processor.",
   },
   validate(q) {
     const num = (k, { min = 0, integer = false, def } = {}) => {
