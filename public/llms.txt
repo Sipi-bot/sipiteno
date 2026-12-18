@@ -42,6 +42,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - MCP server (MCP Registry name): com.sipiteno/agent-prechecks, streamable HTTP at https://sipiteno.com/mcp
 - x402 manifest: https://sipiteno.com/.well-known/x402
 - OpenAPI: https://sipiteno.com/openapi.json
+- Postman collection (all 623 ops, importable): https://sipiteno.com/postman_collection.json
 - Full tool list (623 tools with price): https://sipiteno.com/llms-full.txt
 - Sitemap: https://sipiteno.com/sitemap.xml
 
