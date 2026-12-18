@@ -1658,7 +1658,7 @@
       "status": "MERGED: issue #10249 accepted, docs PR #10250 merged (18 Dec, maintainer wilsonccccc). Update issue #10562 open (269->624 tools + endpoint URL). Metadata endpoint https://sipiteno.com/mcp."
     },
     "awesome_mcp_hq": {
-      "status": "PR #1677 checked 18 Dec: open, awaiting maintainer merge."
+      "status": "MERGED 18 Dec: mcpHQ/awesome-mcp-servers PR #1677 merged (Sipiteno entry in data/servers.json)."
     }
   },
   "suprsonic_47_2026_12_17": {
