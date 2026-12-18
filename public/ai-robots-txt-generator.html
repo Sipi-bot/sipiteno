@@ -109,7 +109,7 @@ function gen(){
  const lines=[];
  for(const [name] of CR){
   const allow = manual[name]!==undefined ? manual[name] : preset==='open' ? true : preset==='block' ? false : !TRAINING.has(name);
-  lines.push('User-agent: '+name,'Disallow: '+(allow?'':' /'),'');
+  lines.push('User-agent: '+name, allow?'Disallow:':'Disallow: /','');
  }
  const sm=document.getElementById('sm').value.trim();
  if(sm)lines.push('Sitemap: '+sm);
