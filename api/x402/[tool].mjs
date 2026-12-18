@@ -619,6 +619,7 @@ import { x402StorefrontVsDomainFitTool } from "../_lib/x402tools/x402-storefront
 import { x402StorefrontBuyableAuditTool } from "../_lib/x402tools/x402-storefront-buyable-audit.mjs";
 import { x402StaqWalletFitTool } from "../_lib/x402tools/x402-staq-wallet-fit.mjs";
 import { x402SuiVaultFitTool } from "../_lib/x402tools/x402-sui-vault-fit.mjs";
+import { x402CheckoutSurvivalTool } from "../_lib/x402tools/x402-agent-checkout-survival.mjs";
 import { x402CatalogShortlistTool } from "../_lib/x402tools/x402-catalog-shortlist.mjs";
 import { cardVsProtocolFitTool } from "../_lib/x402tools/x402-card-vs-protocol-fit.mjs";
 import { walletFundFitTool } from "../_lib/x402tools/x402-wallet-fund-fit.mjs";
@@ -1249,6 +1250,7 @@ export const TOOLS = {
   "x402-storefront-buyable-audit": x402StorefrontBuyableAuditTool,
   "x402-staq-wallet-fit": x402StaqWalletFitTool,
   "x402-sui-vault-fit": x402SuiVaultFitTool,
+  "x402-agent-checkout-survival": x402CheckoutSurvivalTool,
   "x402-catalog-shortlist": x402CatalogShortlistTool,
   "x402-card-vs-protocol-fit": cardVsProtocolFitTool,
   "x402-wallet-fund-fit": walletFundFitTool,
