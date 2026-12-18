@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Skill Generator: Free SKILL.md Builder for AI Agents | Sipiteno</title>
+<meta name="description" content="Free SKILL.md generator: build a reusable skill file for AI agents - name, description, when-to-use trigger, steps, pitfalls and checklist - copy the markdown and drop it in your agent's skills folder.">
+<link rel="canonical" href="https://sipiteno.com/agent-skill-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Agent Skill Generator","url":"https://sipiteno.com/agent-skill-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for SKILL.md files: the reusable skill format AI agents (Claude Code, Claude.ai, OpenBot) load on demand. Pick sections, follow the description length rule, copy valid frontmatter markdown."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a SKILL.md file?","acceptedAnswer":{"@type":"Answer","text":"SKILL.md is the file format for agent skills: a markdown file with YAML frontmatter (a name and a description) plus instructions the agent loads when a task matches the description. Skills turn a one-off workflow into a reusable procedure. Claude Code, Claude.ai and OpenBot-compatible agents read this format."}},
+{"@type":"Question","name":"What makes a good skill description?","acceptedAnswer":{"@type":"Answer","text":"The description is the trigger: the agent scans descriptions to decide when to load the skill. Keep it under roughly 60 characters, start with when to use it, and include the task words a user would actually say. A vague description means the skill never loads."}},
+{"@type":"Question","name":"Where do I put the generated SKILL.md?","acceptedAnswer":{"@type":"Answer","text":"Place it at skills/<skill-name>/SKILL.md in your agent's skills directory (for Claude Code: .claude/skills/<name>/SKILL.md in your project or ~/.claude/skills for personal use). Supporting files live next to it and are referenced by relative path."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+.f{margin-bottom:14px}
+.f label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+.f input,.f textarea{width:100%;padding:9px 11px;font-size:.92rem;border:1px solid var(--line);border-radius:7px;font-family:inherit}
+.f textarea{min-height:70px;resize:vertical}
+.cnt{font-size:.75rem;color:var(--mut);margin-top:2px}
+.cnt.bad{color:#dc2626;font-weight:600}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.bl{display:flex;gap:8px;align-items:center;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.bl input{width:15px;height:15px}
+.gen{margin-top:6px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bar b{font-size:.95rem}
+.copy{padding:6px 14px;font-size:.85rem;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:6px}
+pre{background:#0b1020;color:#dbe4ff;padding:18px;border-radius:10px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre-wrap;margin:0}
+.hint{color:var(--mut);font-size:.82rem;margin-top:2px}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+@media(max-width:720px){.blocks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Turn your workflow into an agent skill, in one minute</h1>
+<p class="lead">Fill in the name and trigger description, pick the sections that fit, copy the markdown, save it as SKILL.md in your agent's skills folder. Nothing leaves your browser.</p>
+<div class="f"><label>Skill name (lowercase, hyphens)</label><input id="nm" placeholder="invoice-pdf-generation"></div>
+<div class="f"><label>Description (the trigger: when should the agent load this skill?)<span class="cnt" id="dc"></span></label><input id="ds" placeholder="Use when generating a customer invoice PDF from order data."></div>
+<div class="f"><label>Goal: one sentence describing the finished result</label><input id="gl" placeholder="Produce an invoice PDF from an order record and verify the totals before reporting done."></div>
+<label class="fl" style="font-size:.85rem;font-weight:600;display:block;margin-bottom:4px">Sections</label>
+<div class="blocks" id="blocks"></div>
+<div class="f"><label>Steps (one per line, optional)</label><textarea id="st" placeholder="Read the order template at templates/order.yaml&#10;Fill totals with a script, not by hand&#10;Verify the PDF opens and totals match"></textarea></div>
+<button class="gen" id="b" type="button">Generate SKILL.md</button>
+<div id="out">
+<div class="bar"><b>SKILL.md</b><button class="copy" id="c" type="button">Copy</button></div>
+<pre><code id="code"></code></pre>
+<div class="hint">Save at skills/&lt;skill-name&gt;/SKILL.md (Claude Code: .claude/skills/&lt;name&gt;/SKILL.md). Supporting files (templates, scripts) live next to it, referenced by relative path.</div>
+<div class="kitline">Skills make agents <b>work</b> for you. To make agents <b>pay</b> you, the <b>x402 Listing Kit</b> covers validation, previews, pricing and catalog distribution. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">More free agent tools: <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/llms-txt-generator">llms.txt generator</a> &middot; <a href="/ai-robots-txt-generator">AI robots.txt generator</a> &middot; <a href="/schema-faq-generator">FAQ schema generator</a> &middot; <a href="/agents-md-generator">AGENTS.md generator</a> &middot; <a href="/x402-paywall-generator">paywall code generator</a></p>
+</div>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+const BLOCKS=[['When to use',true],['Inputs',false],['Steps',true],['Verification',true],['Pitfalls',false],['Output',false]];
+const on=new Set(BLOCKS.filter(x=>x[1]).map(x=>x[0]));
+const be=document.getElementById('blocks');
+BLOCKS.forEach(([t,d])=>{
+ const l=document.createElement('label');l.className='bl';
+ const i=document.createElement('input');i.type='checkbox';i.checked=d;
+ i.addEventListener('change',()=>{i.checked?on.add(t):on.delete(t);});
+ const s=document.createElement('span');s.textContent=t;
+ l.appendChild(i);l.appendChild(s);be.appendChild(l);
+});
+const ds=document.getElementById('ds'),dc=document.getElementById('dc');
+function upd(){const n=ds.value.length;dc.textContent=n+' chars'+(n>60?' - keep it under 60':'');dc.classList.toggle('bad',n>60);}
+ds.addEventListener('input',upd);upd();
+document.getElementById('b').addEventListener('click',()=>{
+ const nm=document.getElementById('nm').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-').replace(/^-+|-+$/g,'');
+ const d=ds.value.trim(),gl=document.getElementById('gl').value.trim();
+ if(!nm||!d){alert('Name and description are required.');return;}
+ const esc=s=>s.replace(/:/g,'\\:'); // YAML frontmatter values are single-line; colon must be escaped
+ let out='---\nname: '+nm+'\ndescription: '+esc(d)+'\n---\n';
+ if(gl)out+='\n'+gl+'\n';
+ const steps=document.getElementById('st').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(on.has('When to use')){out+='\n## When to use\n\nUse when the task matches: '+d+'\n';}
+ if(on.has('Inputs')){out+='\n## Inputs\n\nList every input this skill needs before starting. If one is missing, ask once with concrete options.\n';}
+ if(on.has('Steps')){out+='\n## Steps\n\n'+(steps.length?steps.map(s=>'- '+s).join('\n'):'- (write your steps here, one per line)')+'\n';}
+ if(on.has('Verification')){out+='\n## Verification\n\nRun the result path yourself before reporting done. Never claim success from a plausible-looking output.\n';}
+ if(on.has('Pitfalls')){out+='\n## Pitfalls\n\n- Write the mistakes this workflow tends to hit, one per bullet, so the agent avoids them.\n';}
+ if(on.has('Output')){out+='\n## Output\n\nState what done looks like: the artifact, its location, and the check that proves it.\n';}
+ document.getElementById('code').textContent=out;
+ document.getElementById('out').style.display='block';
+});
+document.getElementById('c').addEventListener('click',()=>{
+ navigator.clipboard.writeText(document.getElementById('code').textContent);
+ document.getElementById('c').textContent='Copied';
+ setTimeout(()=>{document.getElementById('c').textContent='Copy';},1500);
+});
+</script>
+</body>
+</html>

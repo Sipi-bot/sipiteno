@@ -53,6 +53,7 @@ lines.push("- [llms.txt generator](https://sipiteno.com/llms-txt-generator): fre
 lines.push("- [AI robots.txt generator](https://sipiteno.com/ai-robots-txt-generator): free per-crawler allow/block rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot and more");
 lines.push("- [FAQ schema generator](https://sipiteno.com/schema-faq-generator): free FAQPage JSON-LD builder so AI assistants can quote your answers");
 lines.push("- [AGENTS.md generator](https://sipiteno.com/agents-md-generator): free AGENTS.md builder for AI coding agents working in your repository");
+lines.push("- [Agent skill generator](https://sipiteno.com/agent-skill-generator): free SKILL.md builder to package a workflow as a reusable agent skill");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
 lines.push("- [Use Sipiteno tools inside Claude, ChatGPT and Cursor](https://sipiteno.com/connect): add the remote MCP server https://sipiteno.com/mcp");
