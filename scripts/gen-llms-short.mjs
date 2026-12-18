@@ -77,6 +77,7 @@ lines.push("- [API status page generator](https://sipiteno.com/api-status-page-g
 lines.push("- [SLA uptime calculator](https://sipiteno.com/sla-uptime-calculator): free allowed-downtime calculator for any availability target and period, plus reverse mode to check real downtime against an SLA");
 lines.push("- [SLA credit calculator](https://sipiteno.com/sla-credit-calculator): free service-credit estimator - monthly spend and achieved availability against a typical cloud-style tier table, both sides can check");
 lines.push("- [MRR churn calculator](https://sipiteno.com/mrr-churn-calculator): free subscription loss math for API product sellers - gross churn rate, net new MRR, net revenue retention and a 12-month compounding warning");
+lines.push("- [API break-even calculator](https://sipiteno.com/api-break-even-calculator): free break-even math for paid APIs - calls needed per month to cover the fixed bill, per-day figure, and minimum price per call from realistic volume");
 lines.push("- [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
