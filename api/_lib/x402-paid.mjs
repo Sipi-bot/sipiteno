@@ -113,8 +113,10 @@ export function bazaarFor(tool) {
 }
 
 export function challengeFor(tool, payTo, opts = {}) {
+  const disc = discoveryFor(tool);
   const requirements = {
     scheme: "exact",
+    description: disc.description,
     network: BASE_CHAIN,
     amount: String(tool.priceAtomic),
     asset: USDC_BASE,
@@ -130,7 +132,6 @@ export function challengeFor(tool, payTo, opts = {}) {
   // on every challenge regardless.
   const xrplEntry = opts.xrpl ? xrplAcceptFor(tool, process.env) : null;
   const accepts = xrplEntry ? [requirements, xrplEntry] : [requirements];
-  const disc = discoveryFor(tool);
   const resource = {
     url: PUBLIC_URL + tool.path,
     description: disc.description,
