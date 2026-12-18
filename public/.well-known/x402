@@ -18648,6 +18648,31 @@
       "priceUsdc": 0.002,
       "method": "GET",
       "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-checkout-survival",
+      "description": "Use when you need to grade whether an AI agent's checkout order survives a storefront's own defenses - Cross River and Skyfire (Dec) measured 100% checkout success with KYA agent tokens vs 45% without, and fraud stacks built for bots deny legitimate customer-authorised agents. Send captcha_on_checkout=, stateful_cart_required=, strict_bot_rules=, accepts_signed_agents= to x402-agent-checkout-survival. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "commerce",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "priceUsdc": 0.002,
+      "method": "GET",
+      "x402Version": 2
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -30875,6 +30900,26 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/x402-sui-vault-fit-preview"
+    },
+    {
+      "id": "sipiteno.x402-agent-checkout-survival",
+      "name": "x402-agent-checkout-survival",
+      "description": "Use when you need to grade whether an AI agent's checkout order survives a storefront's own defenses - Cross River and Skyfire (Dec) measured 100% checkout success with KYA agent tokens vs 45% without, and fraud stacks built for bots deny legitimate customer-authorised agents. Send captcha_on_checkout=, stateful_cart_required=, strict_bot_rules=, accepts_signed_agents= to x402-agent-checkout-survival. $0.002 on Base.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-agent-checkout-survival",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "commerce",
+      "tags": [
+        "x402",
+        "commerce",
+        "checkout"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-agent-checkout-survival-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
