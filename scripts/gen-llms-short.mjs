@@ -66,6 +66,7 @@ lines.push("");
 lines.push("- MCP server (MCP Registry name): com.sipiteno/agent-prechecks, streamable HTTP at https://sipiteno.com/mcp");
 lines.push("- x402 manifest: https://sipiteno.com/.well-known/x402");
 lines.push("- OpenAPI: https://sipiteno.com/openapi.json");
+lines.push("- Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json");
 lines.push(`- Full tool list (${F.count} tools with price): https://sipiteno.com/llms-full.txt`);
 lines.push("- Sitemap: https://sipiteno.com/sitemap.xml");
 lines.push("");
