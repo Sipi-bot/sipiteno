@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X402 Envelope Validator: Grade Your 402 Payment Challenge | Sipiteno</title>
+<meta name="description" content="Free paste-in validator for the x402 HTTP 402 payment challenge. Checks x402Version, scheme, payTo address, maxAmountRequired, network-asset pair, timeout and EIP-712 extras field by field, and tells you exactly what to fix. Like Google's Rich Results Test, but for AI-agent payments.">
+<link rel="canonical" href="https://sipiteno.com/x402-envelope-check">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"x402 Envelope Check","url":"https://sipiteno.com/x402-envelope-check","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free validator for the x402 HTTP 402 payment challenge envelope: paste the JSON your API returns and get field-by-field grading (x402Version, scheme, payTo, maxAmountRequired, network and asset pairing, maxTimeoutSeconds, EIP-712 extras) with concrete fixes."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does a valid x402 402 response look like?","acceptedAnswer":{"@type":"Answer","text":"A machine-readable JSON body with x402Version 1, an accepts array, and for the exact scheme on Base: scheme exact, network base, a valid EVM payTo address, maxAmountRequired as a decimal string in asset base units (USDC has 6), an https resource URL, a positive maxTimeoutSeconds, the USDC contract address as asset, and extra.name/extra.version for the EIP-712 domain. Agents parse this envelope to build the payment they send back."}},
+{"@type":"Question","name":"Why does my x402 endpoint fail agent payments even though it returns 402?","acceptedAnswer":{"@type":"Answer","text":"Most failures are envelope defects: a placeholder payTo address, an amount like 0.01 USD instead of the base-unit string 10000, a network-asset mismatch, a missing EIP-712 extra block, or HTML instead of JSON in the 402 body. Agents reject malformed challenges silently, so the sale dies with no error visible to you. Validate the envelope before listing anywhere."}},
+{"@type":"Question","name":"How is this different from checking my API with a scanner?","acceptedAnswer":{"@type":"Answer","text":"A scanner probes a live URL once and grades what it sees. This validator grades the exact JSON you are about to ship, before it is live: paste the 402 body straight from your code or curl output and fix every field before agents ever see it. Use both - scanner for what is deployed, validator for what you are changing."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:720px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 24px}
+textarea{width:100%;height:180px;padding:12px 14px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:8px;resize:vertical}
+button{margin-top:12px;padding:12px 20px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6}
+.hint{color:var(--mut);font-size:.9rem;margin:10px 0 24px}
+#result{display:none;border:1px solid var(--line);border-radius:12px;padding:24px}
+#result h2{margin:0 0 6px;font-size:1.2rem}
+.item{padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.item b{font-weight:700}
+.mark{font-weight:700;margin-right:6px}
+.fixtxt{color:var(--mut)}
+.verdict{margin-top:16px;padding:14px;border-radius:10px;font-size:.98rem}
+.v-ok{background:#f0fdf4}.v-warn{background:#fffbeb}.v-bad{background:#fef2f2}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Will agents actually pay your 402? Validate the envelope.</h1>
+<p class="lead">Paste the JSON body your API returns with HTTP 402. The validator grades every field agents parse before they build a payment: x402Version, scheme, payTo, maxAmountRequired, network and asset pairing, timeout, and the EIP-712 extras. Nothing leaves your browser.</p>
+<textarea id="j" spellcheck="false" placeholder='{"x402Version":1,"accepts":[{"scheme":"exact","network":"base","maxAmountRequired":"10000","resource":"https://api.example.com/data","payTo":"0x...","maxTimeoutSeconds":60,"asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}]}'></textarea>
+<button id="b" type="button">Validate envelope</button>
+<p class="hint">Tip: run <code>curl -i https://your-api/endpoint</code> and paste the 402 response body, or paste the accepts array object from your framework config. Pure client-side: no requests are made with your JSON.</p>
+<div id="result" role="region" aria-live="polite">
+<h2 id="headline"></h2>
+<div id="items"></div>
+<div id="verdict" class="verdict"></div>
+<div class="kitline" id="kit"></div>
+<p class="small">More free checks: <a href="/x402-api-check">grade your live paid endpoint</a> &middot; <a href="/agent-price-check">is your per-call price inside the agent impulse band?</a> &middot; <a href="/x402-fee-check">what do you keep per call: x402 or cards?</a> &middot; <a href="/mcp-listing-check">can agents find your MCP server?</a> &middot; <a href="/storefront-check">is your checkout agent-ready?</a> &middot; <a href="/ai-discovery-check">can AI engines find your site?</a></p>
+</div>
+</main>
+<script>
+const b=document.getElementById('b'),j=document.getElementById('j'),res=document.getElementById('result');
+const NETWORKS={base:{asset:'0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',decimals:6,name:'USD Coin',version:'2'},'base-sepolia':{asset:'0x036CbD53842c5426634e7929541eC2318f3dCF7e',decimals:6,name:'USDC',version:'2'}};
+const ADDR=/^0x[0-9a-fA-F]{40}$/;
+const items=[];
+function add(st,label,detail,fix){
+  const d=document.createElement('div');d.className='item';
+  const m=document.createElement('span');m.className='mark';
+  m.style.color=st==='pass'?'var(--ok)':st==='warn'?'var(--warn)':'var(--bad)';
+  m.textContent=st==='pass'?'\u2713':st==='warn'?'!':'\u2717';
+  const lab=document.createElement('b');lab.textContent=label;
+  d.appendChild(m);d.appendChild(lab);
+  if(detail){const dt=document.createElement('div');dt.textContent=detail;d.appendChild(dt);}
+  if(fix){const fx=document.createElement('div');fx.className='fixtxt';fx.textContent='Fix: '+fix;d.appendChild(fx);}
+  document.getElementById('items').appendChild(d);
+  return st;
+}
+// All innerHTML payloads below are static template strings; user JSON is echoed via textContent only.
+b.addEventListener('click',()=>{
+  const raw=j.value.trim();
+  if(!raw){alert('Paste the 402 response body first.');return;}
+  // parse: accept raw JSON or extract the outermost object from mixed text
+  let env=null,parseErr=null;
+  try{env=JSON.parse(raw);}catch(e){
+    const s=raw.indexOf('{'),e2=raw.lastIndexOf('}');
+    if(s>=0&&e2>s){try{env=JSON.parse(raw.slice(s,e2+1));}catch(e3){parseErr=e3.message;}}
+    else parseErr=e.message;
+  }
+  document.getElementById('items').textContent='';
+  let fails=0,warns=0;
+  const rec=(st)=>{if(st==='fail')fails++;if(st==='warn')warns++;return st;};
+  if(!env){
+    rec(add('fail','Body is not valid JSON',parseErr||'','Return JSON, not HTML or plain text, with the 402 status. Agents must machine-parse the challenge.'));
+  }else{
+    if(env.x402Version===1)rec(add('pass','x402Version = 1'));
+    else rec(add('fail','x402Version',String(env.x402Version),'Set x402Version to 1 (current spec version agents implement).'));
+    const acc=env.accepts;
+    if(Array.isArray(acc)&&acc.length>0){
+      rec(add('pass','accepts: '+acc.length+' payment option'+(acc.length>1?'s':'')));
+      const known={};
+      for(let i=0;i<acc.length;i++){
+        const a=acc[i],pre='accepts['+i+'] ';
+        known[a.scheme]=true;
+        if(a.scheme==='exact')rec(add('pass',pre+'scheme = exact'));
+        else rec(add('warn',pre+'scheme',String(a.scheme),'Use the exact scheme unless you specifically support another one; most agents only implement exact.'));
+        const net=NETWORKS[a.network];
+        if(net){
+          rec(add('pass',pre+'network = '+a.network));
+          if(typeof a.payTo==='string'&&ADDR.test(a.payTo)){
+            if(/0x0{40}/i.test(a.payTo))rec(add('fail',pre+'payTo is the zero address','','Put your real wallet or receiver contract address in payTo - the zero address burns the payment.'));
+            else rec(add('pass',pre+'payTo is a valid EVM address'));
+          }else rec(add('fail',pre+'payTo',typeof a.payTo==='string'?a.payTo:'missing','payTo must be a 0x + 40 hex characters EVM address. This is where agent payments land.'));
+          if(a.asset===undefined||a.asset===null)rec(add('warn',pre+'asset missing','','Set asset to the network\u2019s USDC contract: '+net.asset+' for '+a.network+'.'));
+          else if(a.asset.toLowerCase()===net.asset.toLowerCase())rec(add('pass',pre+'asset matches '+a.network+' USDC'));
+          else rec(add('fail',pre+'asset does not match the known USDC for '+a.network,String(a.asset),'Use '+net.asset+' for '+a.network+', or double-check the asset contract for your network.'));
+          const amt=a.maxAmountRequired;
+          if(amt===undefined||amt===null)rec(add('fail',pre+'maxAmountRequired missing','','Set maxAmountRequired as a decimal string in base units: $0.01 USDC = "10000" (6 decimals).'));
+          else if(/^\d+$/.test(String(amt))&&Number(amt)>0){
+            rec(add('pass',pre+'maxAmountRequired = '+amt+' ('+(Number(amt)/Math.pow(10,net.decimals)).toFixed(4)+' USD)'));
+            const usd=Number(amt)/Math.pow(10,net.decimals);
+            if(usd>1)rec(add('warn',pre+'price above $1','','Agent demand clusters in the $0.001-0.01 impulse band and the median agent payment is about $0.32. Consider a cheaper tier for agents.'));
+            if(usd<0.0001)rec(add('warn',pre+'price near zero','','A near-zero amount looks like a misconfigured decimals value. Confirm you meant '+amt+' base units.'));
+          }else rec(add('fail',pre+'maxAmountRequired',String(amt),'Must be a positive decimal STRING in asset base units, e.g. "10000" for $0.01 USDC. Floats like 0.01 or 10000.0 break agent parsers.'));
+          if(typeof a.resource==='string'&&/^https:\/\/.+/.test(a.resource))rec(add('pass',pre+'resource is https'));
+          else rec(add('fail',pre+'resource',String(a.resource||'missing'),'resource must be the full https URL agents are paying for.'));
+          const t=a.maxTimeoutSeconds;
+          if(Number.isInteger(t)&&t>0&&t<=3600)rec(add('pass',pre+'maxTimeoutSeconds = '+t));
+          else rec(add('fail',pre+'maxTimeoutSeconds',String(t),'Set a positive integer in seconds, typically 60; agents reject timeouts they cannot meet.'));
+          const ex=a.extra;
+          if(ex&&ex.name&&ex.version)rec(add('pass',pre+'extra EIP-712 domain present'));
+          else rec(add('warn',pre+'extra missing','','For USDC on '+a.network+' add extra: {"name":"'+net.name+'","version":"'+net.version+'"} so agents build a correct EIP-712 signature.'));
+        }else rec(add('fail',pre+'network',String(a.network),'Unknown network. Supported here: base, base-sepolia (mainnet agents overwhelmingly use base).'));
+      }
+      if(known.exact===undefined&&acc.length>0)rec(add('warn','no exact-scheme offer','','Add an accepts entry with scheme "exact" - it is the only scheme most agents can pay.'));
+    }else rec(add('fail','accepts empty or missing','','Include a non-empty accepts array with at least one payment option.'));
+  }
+  const head=document.getElementById('headline');
+  const v=document.getElementById('verdict'),k=document.getElementById('kit');
+  if(fails>0){
+    head.textContent=fails+' blocker'+(fails>1?'s':'')+', '+warns+' warning'+(warns===1?'':'s');
+    v.className='verdict v-bad';
+    v.textContent='Agents would reject this challenge at one of the marked fields. Fix them, redeploy, then re-validate.';
+    k.innerHTML='Every field above maps to the exact snippet in the <b>x402 Listing Kit</b>: machine-perfect envelope, free preview route, catalog listings. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a>';
+  }else if(warns>0){
+    head.textContent='0 blockers, '+warns+' warning'+(warns===1?'':'s');
+    v.className='verdict v-warn';
+    v.textContent='Structurally payable, but the warnings cost conversions or money. Fix them before you list.';
+    k.innerHTML='Tighten the envelope and get found: the <b>x402 Listing Kit</b> includes the polish checklist and catalog distribution. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a>';
+  }else{
+    head.textContent='All checks passed';
+    v.className='verdict v-ok';
+    v.textContent='This envelope is machine-payable. Next: make sure agents can discover and preview the endpoint.';
+    k.innerHTML='Ship it to the catalogs where agents already browse: the <b>x402 Listing Kit</b> covers listings, previews and pricing. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a>';
+  }
+  res.style.display='block';
+});
+</script>
+</body>
+</html>
