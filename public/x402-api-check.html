@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Your Paid API Speaking x402 Correctly? Free Endpoint Check | Sipiteno</title>
+<meta name="description" content="Free check: does your paid API answer a machine-readable x402 402 envelope agents can parse and pay? Grades status, envelope, payTo address and price sanity in seconds.">
+<link rel="canonical" href="https://sipiteno.com/x402-api-check">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"x402 API Check","url":"https://sipiteno.com/x402-api-check","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free audit of an x402 paid API endpoint: HTTP 402 response, machine-readable envelope (WWW-Authenticate X-402 or accepts[] JSON), valid EVM payTo address and sane per-call price."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does an x402 API endpoint return when agents should pay?","acceptedAnswer":{"@type":"Answer","text":"HTTP 402 with a machine-readable envelope: either a WWW-Authenticate X-402 header carrying payTo, asset and amount parameters, or a JSON body with an accepts[] array describing scheme, network, maxAmountRequired and payTo. Agent clients read that envelope to build the payment."},
+{"@type":"Question","name":"Why do agents skip my paid endpoint even though it returns 402?","acceptedAnswer":{"@type":"Answer","text":"Most often the 402 carries a human-readable message instead of a parseable envelope, or the payTo value is not a valid address. Agents cannot size the spend or route the payment, so they move to the next source in their list."}},
+{"@type":"Question","name":"How much should a per-call x402 price be?","acceptedAnswer":{"@type":"Answer","text":"Measured agent traffic clusters at $0.001-0.01 per call, with a median agentic payment around $0.32. Prices inside the impulse band convert without operator review; above a few dollars most agents stop and ask a human."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:680px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 28px}
+form{display:flex;gap:10px;margin-bottom:8px}
+input{flex:1;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:8px}
+button{padding:12px 20px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:32px}
+#result{display:none;border:1px solid var(--line);border-radius:12px;padding:24px}
+#result h2{margin:0 0 6px;font-size:1.2rem}
+.check{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.mark{font-weight:700;min-width:18px}
+.pass .mark{color:var(--ok)}.fail .mark{color:var(--bad)}
+.kit{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px}
+.kit a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Will AI agents pay for your API?</h1>
+<p class="lead">The x402 protocol (HTTP-native payments) only works if your 402 response carries an envelope agents can parse: payment terms, a valid pay-to address, a sane price. Enter your paid endpoint URL and get the 4-signal grade in seconds. Free, no signup.</p>
+<form id="f">
+<input id="u" type="text" inputmode="url" placeholder="https://yourapi.dev/endpoint" autocomplete="url" required aria-label="Endpoint URL">
+<button id="b" type="submit">Check my endpoint</button>
+</form>
+<p class="hint">We request your endpoint exactly once, unauthenticated, and read the 402 response the way an agent client would. Nothing else.</p>
+<div id="result" role="region" aria-live="polite">
+<h2 id="headline"></h2>
+<div id="checks"></div>
+<div class="kit" id="kit"></div>
+<p class="small">Sell anything to humans too? The storefront check grades your checkout for agentic commerce: <a href="/storefront-check">sipiteno.com/storefront-check</a>. MCP server? Use the <a href="/mcp-listing-check">MCP listing check</a>.</p>
+</div>
+</main>
+<script>
+const f=document.getElementById('f'),u=document.getElementById('u'),b=document.getElementById('b'),res=document.getElementById('result');
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+// innerHTML only receives esc()'d server fields; no raw user input is interpolated.
+f.addEventListener('submit',async e=>{
+e.preventDefault();
+const url=u.value.trim();
+if(!url)return;
+b.disabled=true;b.textContent='Checking...';res.style.display='none';
+try{
+const r=await fetch('/api/x402-api-check?url='+encodeURIComponent(url));
+const j=await r.json();
+if(!r.ok){document.getElementById('headline').textContent=j.error||'Check failed';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';res.style.display='block';return;}
+document.getElementById('headline').textContent=j.headline;
+document.getElementById('checks').innerHTML=j.checks.map(c=>'<div class="check '+(c.pass?'pass':'fail')+'"><span class="mark">'+(c.pass?'\u2713':'\u2717')+'</span><span><b>'+esc(c.check.replace(/_/g,' '))+'</b> - '+esc(c.note)+'</span></div>').join('');
+document.getElementById('kit').innerHTML='<b>What next:</b> '+esc(j.what_next)+'<br><a href="'+esc(j.kit_url)+'" rel="nofollow">Get the x402 Listing Kit ($19)</a>';
+res.style.display='block';
+}catch(err){document.getElementById('headline').textContent='Check failed - try again';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';res.style.display='block';}
+finally{b.disabled=false;b.textContent='Check my endpoint';}
+});
+</script>
+</body>
+</html>
