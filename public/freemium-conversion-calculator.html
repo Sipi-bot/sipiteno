@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freemium Conversion Calculator: Free Tier to Paid Math | Sipiteno</title>
+<meta name="description" content="Free freemium conversion calculator for API and agent product sellers: enter monthly free signups, free-to-paid conversion rate, price and paying-user churn, and see paid customers per month, new MRR, the steady-state ceiling churn sets, and the conversion rate you actually need to hit a revenue target.">
+<link rel="canonical" href="https://sipiteno.com/freemium-conversion-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Freemium Conversion Calculator","url":"https://sipiteno.com/freemium-conversion-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free funnel math for free-to-paid API products: monthly free signups times the conversion rate times price gives paid customers and new MRR per month, churn sets a steady-state ceiling the funnel can never pass, and a reverse mode computes the conversion rate required to hit a revenue target at current signup volume. Runs entirely in the browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a good free-to-paid conversion rate?","acceptedAnswer":{"@type":"Answer","text":"Freemium products commonly convert 2 to 5% of free users to paid; free trials convert far higher, often 25 to 40% of activated trials, because the buyer already agreed to pay. Under 1% usually means the free tier gives away too much or the paid line is invisible. The rate matters more than raw signup volume: 500 signups converting at 4% beat 5,000 converting at 0.2% with none of the support cost."}},
+{"@type":"Question","name":"Why does churn cap my freemium MRR?","acceptedAnswer":{"@type":"Answer","text":"Every month you add signups times conversion times price in new paying customers, and lose a share of existing ones to churn. New MRR divided by the churn rate is the steady-state ceiling: at 200 USD of new MRR a month with 5% monthly churn, the funnel tops out at 4,000 USD no matter how long you wait. Breaking the ceiling takes either more new MRR per month or lower churn - and churn compounds quietly, which is why ceilings look like plateaus."}},
+{"@type":"Question","name":"Should I fix conversion or signups first?","acceptedAnswer":{"@type":"Answer","text":"Conversion first. Doubling signups doubles support, infra and acquisition load, while doubling conversion is free - the same visitors, better paid offer, clearer upgrade line. Work the funnel top to bottom: if visitors never become free users, the landing page is the problem; if free users never pay, the free tier is either too generous or the paid value is hidden. Fix the leak closest to the money."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:170px}
+h2.sub{font-size:1.05rem;margin:26px 0 6px;border-top:1px solid var(--line);padding-top:18px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+tr.tot td{font-weight:700;background:#eef2ff}
+.verdict{margin-top:12px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.warn{color:var(--warn)}.verdict.bad{color:var(--bad)}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Where does your free tier stop paying you?</h1>
+<p class="lead">Signups times conversion times price, capped by churn - the three numbers that decide whether a free tier is a funnel or a charity.</p>
+<h2 class="sub">Forward: signups to MRR</h2>
+<div class="row">
+<div><label for="su">Free signups per month *</label><input type="text" id="su" placeholder="500"></div>
+<div><label for="cv">Conversion rate % *</label><input type="text" id="cv" placeholder="2"></div>
+<div><label for="pr">Price per month *</label><input type="text" id="pr" placeholder="20"></div>
+<div><label for="ch">Paying churn % per month</label><input type="text" id="ch" placeholder="5"></div>
+<div><label for="cu">Currency</label><select id="cu"><option>USD</option><option>EUR</option></select></div>
+</div>
+<button class="gen" id="b1" type="button">Calculate funnel</button>
+<div class="sec" id="out1"><table><tbody id="tb1"></tbody></table><div class="verdict" id="vd"></div></div>
+<h2 class="sub">Reverse: conversion needed for a target</h2>
+<div class="row">
+<div><label for="tm">Target MRR *</label><input type="text" id="tm" placeholder="1000"></div>
+<div><label for="rs">Free signups per month *</label><input type="text" id="rs" placeholder="500"></div>
+<div><label for="rp">Price per month *</label><input type="text" id="rp" placeholder="20"></div>
+</div>
+<button class="gen" id="b2" type="button">Find needed conversion</button>
+<div class="sec" id="out2"><table><tbody id="tb2"></tbody></table><div class="verdict" id="vd2"></div></div>
+<div class="kitline">A funnel is only half the sale. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/mrr-churn-calculator">MRR churn calculator</a> &middot; <a href="/api-break-even-calculator">API break-even calculator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/chargeback-cost-calculator">chargeback cost calculator</a> &middot; <a href="/pricing-manifest-validator">pricing.json validator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+function num(id){const v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)&&v>=0?v:NaN;}
+document.getElementById('b1').addEventListener('click',()=>{
+ const su=num('su'),cv=num('cv'),pr=num('pr'),ch=num('ch');
+ const cur=document.getElementById('cu').value;
+ if(!(su>0)||!(cv>0)||!(pr>0)||!Number.isFinite(ch)){return;}
+ const paid=su*cv/100;
+ const newMrr=paid*pr;
+ const tb=document.getElementById('tb1');tb.textContent='';
+ [['Paid customers added per month',Math.round(paid*100)/100+''],
+  ['New MRR per month',cur+' '+newMrr.toFixed(2)]].forEach(([l,v],i)=>{
+  const tr=document.createElement('tr');if(i===1)tr.className='tot';
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=v;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ const vd=document.getElementById('vd');
+ if(ch>0){
+  const ceiling=newMrr/(ch/100);
+  const row=document.createElement('tr');row.className='tot';
+  const td1=document.createElement('td');td1.textContent='Steady-state MRR ceiling (churn '+ch+'%)';
+  const td2=document.createElement('td');td2.textContent=cur+' '+ceiling.toFixed(2);
+  row.appendChild(td1);row.appendChild(td2);tb.appendChild(row);
+  vd.className='verdict warn';
+  vd.textContent='Churn caps this funnel at '+cur+' '+ceiling.toFixed(0)+' MRR. To grow past it: more new MRR per month or lower churn.';
+ } else {
+  vd.className='verdict ok';
+  vd.textContent='No churn entered: MRR grows by '+cur+' '+newMrr.toFixed(0)+' every month indefinitely. In reality churn caps it - enter a churn rate.';
+ }
+ document.getElementById('out1').style.display='block';
+});
+document.getElementById('b2').addEventListener('click',()=>{
+ const tm=num('tm'),su=num('rs'),pr=num('rp');
+ if(!(tm>0)||!(su>0)||!(pr>0)){return;}
+ const needPct=100*tm/(su*pr);
+ const tb=document.getElementById('tb2');tb.textContent='';
+ [['Paid customers needed per month',(tm/pr).toFixed(2)],
+  ['Conversion needed',needPct.toFixed(2)+'%']].forEach(([l,v],i)=>{
+  const tr=document.createElement('tr');if(i===1)tr.className='tot';
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=v;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ const vd=document.getElementById('vd2');
+ vd.className='verdict '+(needPct>5?'bad':needPct>2?'warn':'ok');
+ vd.textContent=needPct>5
+  ?needPct.toFixed(2)+'% conversion is a stretch above the usual 2-5% band. Consider a higher price or more signups instead.'
+  :needPct>2
+  ?needPct.toFixed(2)+'% sits in the upper freemium band (2-5%). Reachable, but the paid offer must be obvious.'
+  :needPct.toFixed(2)+'% is comfortably inside the usual freemium band (2-5%).';
+ document.getElementById('out2').style.display='block';
+});
+</script>
+</body>
+</html>
