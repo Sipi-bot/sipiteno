@@ -46,11 +46,14 @@ const priority = backlog.priority || [];
 // dash_pending: tools waiting on the 5/h dash window; not re-sent to jaypay
 const dashQueue = [...new Set([...priority, ...(backlog.dash_pending || [])])];
 const jaypayDone = new Set(backlog.jaypay_submitted || []);
+// skip anything already registered on dash (slug may carry "(date status)" annotation)
+const dashDone = new Set((backlog.dash_submitted || []).map((s) => s.replace(/ \(.*\)$/, "").trim()));
 const out = { dash: [], jaypay: [] };
 
 // dash: 5 per pass (5/h window)
 for (const slug of dashQueue) {
   if (out.dash.length >= 5) break;
+  if (dashDone.has(slug)) { out.dash.push({ slug, status: "skipped-already-on-dash" }); continue; }
   const r = resolve(slug);
   if (!r) { out.dash.push({ slug, status: "unresolved" }); continue; }
   const s = svc(r);
@@ -89,6 +92,11 @@ if (newlySubmitted.length > 0) {
 const dashOk = new Set(out.dash.filter((x) => x.ok).map((x) => x.slug));
 if (backlog.dash_pending && dashOk.size > 0) {
   backlog.dash_pending = backlog.dash_pending.filter((s) => !dashOk.has(s));
+}
+if (dashOk.size > 0) {
+  const stamp = new Date().toISOString().slice(0, 16).replace("T", " ");
+  const dashNew = [...dashOk].map((s) => `${s} (${stamp} 201 from sweep)`);
+  backlog.dash_submitted = [...new Set([...(backlog.dash_submitted || []), ...dashNew])];
 }
 if (newlySubmitted.length > 0 || dashOk.size > 0) {
   fs.writeFileSync("DISTRIBUTION-BACKLOG.json", JSON.stringify(backlog, null, 2) + "\n");
