@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Config Validator: Free Check for mcpServers JSON | Sipiteno</title>
+<meta name="description" content="Free MCP config validator: paste your mcpServers JSON (claude_desktop_config.json, .mcp.json) and check every server entry - command vs url, args array, env string map, headers - and catch the mixed stdio+remote mistake before your client refuses to load it.">
+<link rel="canonical" href="https://sipiteno.com/mcp-config-validator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"MCP Config Validator","url":"https://sipiteno.com/mcp-config-validator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free validator for MCP client configuration JSON: paste your mcpServers block and check JSON validity, a non-empty mcpServers object, and every entry - stdio servers need a non-empty command with optional args array and env string map, remote servers need an http/https url with optional headers map; a server declaring both command and url is an error."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does my MCP server not show up in the client?","acceptedAnswer":{"@type":"Answer","text":"Nine times out of ten the config JSON parses fine but an entry is wrong for its transport type. A stdio server needs a command string with optional args and env; a remote server needs an http or https url with optional headers. An entry with both command and url, an empty command, args as a string instead of an array, or env values that are not strings all make the client skip or fail the server silently."}},
+{"@type":"Question","name":"Which files use the mcpServers format?","acceptedAnswer":{"@type":"Answer","text":"Claude Desktop's claude_desktop_config.json, .mcp.json project files, Cursor's mcp.json and most MCP clients share the same shape: a top-level mcpServers object where each key is a server name. Client-specific extras like disabled flags are allowed - the validator checks the core shape and warns on anything it does not recognize."}},
+{"@type":"Question","name":"Can I generate a known-good config here?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free MCP config generator at sipiteno.com/mcp-config-generator builds mcpServers JSON for five clients from your server name, command or url, args and env. Generate, then paste the result here to validate before you restart your client."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+textarea{width:100%;min-height:220px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.gen{margin-top:12px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.res{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:.92rem}
+.res.ok{border-color:#a7f3d0;background:#f0fdf4}
+.res.bad{border-color:#fecaca;background:#fef2f2}
+.res.warn{border-color:#fde68a;background:#fffbeb}
+.res b{display:block;margin-bottom:2px}
+.stat{margin-bottom:12px;font-size:.95rem;font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Will your MCP client actually load this?</h1>
+<p class="lead">Paste your mcpServers JSON below. Entry-by-entry check for stdio and remote servers, so the client does not skip them silently. Nothing leaves your browser.</p>
+<textarea id="src" spellcheck="false" placeholder='{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]
+    },
+    "weather": {
+      "url": "https://weather.example.com/mcp"
+    }
+  }
+}'></textarea>
+<button class="gen" id="b" type="button">Validate</button>
+<div id="out"></div>
+<div class="kitline">Connecting agents to your own APIs? The <b>x402 Listing Kit</b> makes them <b>pay</b>: envelope validation, previews, pricing and catalog distribution. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/mcp-config-generator">MCP config generator</a> &middot; <a href="/mcp-server-json-validator">server.json validator</a> &middot; <a href="/mcp-listing-check">MCP listing check</a> &middot; <a href="/tool-schema-generator">tool schema generator</a> &middot; <a href="/ai-discovery-check">AI discovery check</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+function isStrMap(v){return v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>typeof x==='string');}
+function add(el,cls,title,msg){
+ const d=document.createElement('div');d.className='res '+cls;
+ const b=document.createElement('b');b.textContent=title;
+ d.appendChild(b);d.appendChild(document.createTextNode(msg));
+ el.appendChild(d);
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const out=document.getElementById('out');out.textContent='';
+ let m=null;
+ try{m=JSON.parse(document.getElementById('src').value);}
+ catch(e){add(out,'bad','Not valid JSON','Parse error: '+e.message+'.');document.getElementById('out').style.display='block';return;}
+ let pass=0,fail=0,warn=0;
+ const ok=(t,msg)=>{add(out,'ok',t,msg);pass++;};
+ const bad=(t,msg)=>{add(out,'bad',t,msg);fail++;};
+ const w=(t,msg)=>{add(out,'warn',t,msg);warn++;};
+ const ms=m.mcpServers;
+ if(!ms||typeof ms!=='object'||Array.isArray(ms)){bad('mcpServers','Top level must be an object like {"mcpServers": {"name": {...}}}.');document.getElementById('out').style.display='block';return;}
+ const names=Object.keys(ms);
+ if(!names.length)bad('mcpServers empty','Add at least one server entry.');
+ else ok('mcpServers',names.length+' server(s): '+names.join(', '));
+ names.forEach(name=>{
+  const s=ms[name];
+  const tag='Server "'+name+'"';
+  if(!s||typeof s!=='object'||Array.isArray(s)){bad(tag,'Value must be an object.');return;}
+  const hasCmd=typeof s.command==='string'&&s.command.trim();
+  const hasUrl=typeof s.url==='string'&&s.url.trim();
+  if(hasCmd&&hasUrl)bad(tag,'Declares both command and url - a server is either stdio (command) or remote (url), never both.');
+  else if(!hasCmd&&!hasUrl)bad(tag,'Missing transport: needs a "command" (stdio) or a "url" (remote).');
+  else if(hasCmd){
+   ok(tag+' stdio','command: '+s.command);
+   if('args' in s){
+    if(Array.isArray(s.args)&&s.args.every(a=>typeof a==='string'))ok(tag+' args',s.args.length+' argument(s).');
+    else bad(tag+' args','Must be an array of strings, e.g. ["-y","pkg"].');
+   }
+   if('env' in s){
+    if(isStrMap(s.env))ok(tag+' env',Object.keys(s.env).length+' variable(s).');
+    else bad(tag+' env','Must be an object of strings, e.g. {"API_KEY":"..."}. Numbers or booleans break some clients.');
+   }
+   if(s.url!==undefined)w(tag,'An unused "url" field is present alongside command; remove it to avoid client confusion.');
+  } else {
+   let u;try{u=new URL(s.url);}catch(e){bad(tag+' url','Not a valid URL: '+s.url);return;}
+   if(u.protocol==='http:'||u.protocol==='https:'){
+    if(s.url.startsWith('http://'))w(tag+' http url','Plain http - most clients only accept https for remote servers outside localhost.');
+    ok(tag+' remote','url: '+s.url);
+   } else bad(tag+' url','Remote servers need http:// or https://, got "'+u.protocol+'"');
+   if('headers' in s){
+    if(isStrMap(s.headers))ok(tag+' headers',Object.keys(s.headers).length+' header(s).');
+    else bad(tag+' headers','Must be an object of strings.');
+   }
+   if(s.command!==undefined)w(tag,'An unused "command" field is present alongside url; remove it.');
+  }
+  const KNOWN=['command','args','env','url','headers','type','disabled','autoApprove','alwaysAllow','timeout'];
+  Object.keys(s).forEach(k=>{if(!KNOWN.includes(k))w(tag+' unknown key','"'+k+'" is not part of the common mcpServers shape; fine if your client documents it.');});
+ });
+ const s=document.createElement('div');s.className='stat';
+ s.textContent='Result: '+pass+' passed, '+warn+' warnings, '+fail+' errors.';
+ s.style.color=fail?'var(--bad)':'var(--ok)';
+ out.prepend(s);
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
