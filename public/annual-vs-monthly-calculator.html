@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Annual vs Monthly Pricing Calculator: Free Discount Math | Sipiteno</title>
+<meta name="description" content="Free annual vs monthly pricing calculator for subscription and API products: enter your monthly price and the annual price you plan to charge, and see the effective discount percentage, months free equivalent, cash you get upfront, and the reverse mode computing the annual price that hits a target discount.">
+<link rel="canonical" href="https://sipiteno.com/annual-vs-monthly-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Annual vs Monthly Pricing Calculator","url":"https://sipiteno.com/annual-vs-monthly-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free pricing math for subscription and API sellers: the planned annual price against the monthly price shows the true effective discount, how many months are effectively free, the cash collected upfront per annual customer, and a reverse mode that computes the annual price for a chosen discount such as the classic two months free. Runs entirely in the browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much discount is two months free?","acceptedAnswer":{"@type":"Answer","text":"Two months free means the customer pays for ten of twelve months: an effective discount of about 16.7%. On a 20 USD monthly plan that is an annual price of 200 USD instead of 240 USD. The marketing phrase and the percentage are the same deal wearing different clothes - pick whichever reads better on the pricing page, and check that the percentage survives your rounding."}},
+{"@type":"Question","name":"Why do sellers push annual plans at all?","acceptedAnswer":{"@type":"Answer","text":"Cash and churn. An annual customer pays twelve months upfront, which funds runway immediately, and cannot churn until the year ends - annual billing removes up to twelve monthly cancellation decisions. The discount is the price of that certainty. Many small API sellers find one annual sale worth three monthly ones once support and payment risk are counted, which is why discounts of 15 to 20% are the common band."}},
+{"@type":"Question","name":"Does an annual discount lose money?","acceptedAnswer":{"@type":"Answer","text":"Only if it buys nothing. The 16.7% discount is profitable when the upfront cash and the removed churn risk are worth more than the revenue given up: a customer who would churn in month four pays 200 USD on annual versus 60 USD on monthly, so the discount wins despite the paper loss on the twelve-month total. It loses when the buyer would have stayed all year anyway. The reverse mode above shows the annual price for any discount you choose."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:170px}
+h2.sub{font-size:1.05rem;margin:26px 0 6px;border-top:1px solid var(--line);padding-top:18px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+tr.tot td{font-weight:700;background:#eef2ff}
+.verdict{margin-top:12px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.warn{color:var(--warn)}.verdict.bad{color:var(--bad)}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>What is your annual plan really discounting?</h1>
+<p class="lead">"Two months free" is 16.7% - or is it? Check the true discount, the months-free equivalent and the upfront cash before the pricing page ships.</p>
+<h2 class="sub">Forward: annual price to true discount</h2>
+<div class="row">
+<div><label for="mp">Monthly price *</label><input type="text" id="mp" placeholder="20"></div>
+<div><label for="ap">Planned annual price *</label><input type="text" id="ap" placeholder="200"></div>
+<div><label for="cu">Currency</label><select id="cu"><option>USD</option><option>EUR</option></select></div>
+</div>
+<button class="gen" id="b1" type="button">Check annual pricing</button>
+<div class="sec" id="out1"><table><tbody id="tb1"></tbody></table><div class="verdict" id="vd"></div></div>
+<h2 class="sub">Reverse: target discount to annual price</h2>
+<div class="row">
+<div><label for="rm">Monthly price *</label><input type="text" id="rm" placeholder="20"></div>
+<div><label for="rd">Target discount % *</label><input type="text" id="rd" placeholder="16.7"></div>
+</div>
+<button class="gen" id="b2" type="button">Find annual price</button>
+<div class="sec" id="out2"><table><tbody id="tb2"></tbody></table></div>
+<div class="kitline">Pricing is only half the sale. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/mrr-churn-calculator">MRR churn calculator</a> &middot; <a href="/freemium-conversion-calculator">free tier to paid conversion</a> &middot; <a href="/api-break-even-calculator">API break-even calculator</a> &middot; <a href="/pricing-manifest-validator">pricing.json validator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+function num(id){const v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)&&v>=0?v:NaN;}
+document.getElementById('b1').addEventListener('click',()=>{
+ const mp=num('mp'),ap=num('ap');
+ const cur=document.getElementById('cu').value;
+ if(!(mp>0)||!(ap>0)){return;}
+ const full=12*mp;
+ if(ap>=full){return;}
+ const disc=100*(1-ap/full);
+ const monthsFree=12-ap/mp;
+ const tb=document.getElementById('tb1');tb.textContent='';
+ [['Full price for 12 months',cur+' '+full.toFixed(2)],
+  ['Effective discount',disc.toFixed(1)+'%'],
+  ['Months free equivalent',monthsFree.toFixed(1)+' months'],
+  ['Cash upfront per annual customer',cur+' '+ap.toFixed(2)]].forEach(([l,v],i)=>{
+  const tr=document.createElement('tr');if(i===1)tr.className='tot';
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=v;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ const vd=document.getElementById('vd');
+ vd.className='verdict '+(disc>25?'bad':disc>20?'warn':'ok');
+ vd.textContent=disc>25
+  ?disc.toFixed(1)+'% off is deep: you are giving away a quarter of the year. Check the churn math before committing.'
+  :disc>20
+  ?disc.toFixed(1)+'% is above the common 15-20% annual band. Fine if churn reduction justifies it.'
+  :disc.toFixed(1)+'% sits in the common annual band (15-20%).';
+ document.getElementById('out1').style.display='block';
+});
+document.getElementById('b2').addEventListener('click',()=>{
+ const mp=num('rm'),rd=num('rd');
+ if(!(mp>0)||!(rd>0)||rd>=100){return;}
+ const ap=12*mp*(1-rd/100);
+ const monthsFree=12*rd/100;
+ const tb=document.getElementById('tb2');tb.textContent='';
+ [['Monthly revenue kept per year',((12*mp)-ap).toFixed(2)],
+  ['Annual price to charge',ap.toFixed(2)],
+  ['Months free equivalent',monthsFree.toFixed(1)+' months']].forEach(([l,v],i)=>{
+  const tr=document.createElement('tr');if(i===1)tr.className='tot';
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=v;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ document.getElementById('out2').style.display='block';
+});
+</script>
+</body>
+</html>
