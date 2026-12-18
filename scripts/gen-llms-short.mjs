@@ -57,6 +57,7 @@ lines.push("- [Agent skill generator](https://sipiteno.com/agent-skill-generator
 lines.push("- [MCP server.json generator](https://sipiteno.com/mcp-server-json-generator): free manifest builder for the official MCP Registry, matching the 2025-12-11 schema");
 lines.push("- [MCP config generator](https://sipiteno.com/mcp-config-generator): free ready-to-paste MCP install snippets for Claude Desktop, Cursor, Claude Code, Windsurf and VS Code");
 lines.push("- [Tool schema generator](https://sipiteno.com/tool-schema-generator): free JSON Schema builder for tool calling in OpenAI, Anthropic and MCP formats");
+lines.push("- [llms.txt validator](https://sipiteno.com/llms-txt-validator): free format check for your llms.txt against the llmstxt.org spec, line by line");
 lines.push("- [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
