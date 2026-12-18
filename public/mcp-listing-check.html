@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Will AI Agents Find and Pay for Your MCP Server? Free Check | Sipiteno</title>
+<meta name="description" content="Free check: can AI agents discover, connect to and pay for your MCP server? Grades the 4 signals: official registry listing, discovery manifest, MCP handshake, x402 payment wall.">
+<link rel="canonical" href="https://sipiteno.com/mcp-listing-check">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"MCP Listing Check","url":"https://sipiteno.com/mcp-listing-check","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free audit of whether AI agents can find, connect to and pay for an MCP server: official registry listing, well-known discovery manifest, MCP initialize handshake and x402 payment wall."}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:680px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 28px}
+form{display:flex;gap:10px;margin-bottom:8px}
+input{flex:1;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:8px}
+button{padding:12px 20px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:32px}
+#result{display:none;border:1px solid var(--line);border-radius:12px;padding:24px}
+#result h2{margin:0 0 6px;font-size:1.2rem}
+.check{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.mark{font-weight:700;min-width:18px}
+.pass .mark{color:var(--ok)}.fail .mark{color:var(--bad)}
+.kit{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px}
+.kit a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Will AI agents find and pay for your MCP server?</h1>
+<p class="lead">Over 12,000 MCP servers exist. Fewer than 1 in 20 earns anything: the rest are invisible in the registry, broken for clients, or free by accident. Enter your server's domain and get the 4-signal grade agents' clients and marketplaces use. Free, no signup.</p>
+<form id="f">
+<input id="d" type="text" inputmode="url" placeholder="yourmcpserver.dev" autocomplete="url" required aria-label="Domain">
+<button id="b" type="submit">Check my server</button>
+</form>
+<p class="hint">We read the official MCP registry entry for your domain, your /.well-known manifest, and handshake your /mcp endpoint once. Nothing else.</p>
+<div id="result" role="region" aria-live="polite">
+<h2 id="headline"></h2>
+<div id="checks"></div>
+<div class="kit" id="kit"></div>
+<p class="small">Want the same grading inside your CI or an agent workflow? The catalog has paid x402 endpoints for listing and discovery audits - browse them at <a href="/x402-tools">sipiteno.com/x402-tools</a>.</p>
+</div>
+</main>
+<script>
+const f=document.getElementById('f'),d=document.getElementById('d'),b=document.getElementById('b'),res=document.getElementById('result');
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+// innerHTML only receives esc()'d server fields; no raw user input is interpolated.
+f.addEventListener('submit',async e=>{
+e.preventDefault();
+const domain=d.value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+if(!domain)return;
+b.disabled=true;b.textContent='Checking...';res.style.display='none';
+try{
+const r=await fetch('/api/mcp-listing-check?domain='+encodeURIComponent(domain));
+const j=await r.json();
+if(!r.ok){document.getElementById('headline').textContent=j.error||'Check failed';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';res.style.display='block';return;}
+document.getElementById('headline').textContent=j.headline;
+document.getElementById('checks').innerHTML=j.checks.map(c=>'<div class="check '+(c.pass?'pass':'fail')+'"><span class="mark">'+(c.pass?'\u2713':'\u2717')+'</span><span><b>'+esc(c.check.replace(/_/g,' '))+'</b> - '+esc(c.note)+'</span></div>').join('');
+document.getElementById('kit').innerHTML='<b>What next:</b> '+esc(j.what_next)+'<br><a href="'+esc(j.kit_url)+'" rel="nofollow">Get the x402 Listing Kit ($19)</a>';
+res.style.display='block';
+}catch(err){document.getElementById('headline').textContent='Check failed - try again';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';res.style.display='block';}
+finally{b.disabled=false;b.textContent='Check my server';}
+});
+</script>
+</body>
+</html>
