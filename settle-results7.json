@@ -1,0 +1,18 @@
+{
+ "settled": 2,
+ "balance": 0.949056,
+ "results": [
+  {
+   "slug": "x402-workspace-mcp-quota-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-workspace-mcp-quota-fit?mcp_requests_per_day=24000&products_count=3&direct_rest_requests_per_day=8000&sca"
+  },
+  {
+   "slug": "x402-price-cap-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-price-cap-fit?price_usd=4&mcp_calls_30d=1400&paid_calls_30d=0&catalog_listings=0"
+  }
+ ]
+}

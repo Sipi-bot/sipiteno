@@ -1,5 +1,5 @@
 {
- "count": 623,
+ "count": 626,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -4922,6 +4922,30 @@
    "price": "$0.002",
    "priceAtomic": 2000,
    "path": "/api/x402/x402-storefront-vs-domain-fit"
+  },
+  {
+   "slug": "x402-storefront-buyable-audit",
+   "page": "x402-storefront-buyable-audit",
+   "name": "x402 Storefront Buyable Audit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-storefront-buyable-audit"
+  },
+  {
+   "slug": "x402-staq-wallet-fit",
+   "page": "x402-staq-wallet-fit",
+   "name": "x402 Staq Wallet Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-staq-wallet-fit"
+  },
+  {
+   "slug": "x402-sui-vault-fit",
+   "page": "x402-sui-vault-fit",
+   "name": "x402 Sui Vault Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-sui-vault-fit"
   },
   {
    "slug": "x402-catalog-shortlist",

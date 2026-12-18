@@ -18548,6 +18548,81 @@
       "output": "application/json",
       "network": "eip155:8453",
       "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-storefront-buyable-audit",
+      "description": "Use when you need to grade whether AI shopping agents can discover and buy from a storefront - CloudWalk JIM.com (17 Dec) opened tens of thousands of small US shops to agent orders by publishing llms.txt, structured business data and JSON price catalogs by default, so missing signals mean agent orders go elsewhere. Send has_llms_txt=, has_json_catalog=, has_structured_business_data=, allows_ai_bots= to x402-storefront-buyable-audit. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "commerce",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "priceUsdc": 0.002,
+      "method": "GET",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-staq-wallet-fit",
+      "description": "Use when you need to check whether a pay-per-call API fits prepaid agent wallets - Pine Labs Staq Wallet (17 Dec) gives agents single-use credentials for the exact amount under hard spending ceilings, so stateful, non-idempotent or high-price APIs break while single stateless calls fit by default. Send price_usd_cents=, stateless_api=, idempotent_calls=, refund_path= to x402-staq-wallet-fit. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "priceUsdc": 0.002,
+      "method": "GET",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-sui-vault-fit",
+      "description": "Use when you need to check whether an x402 API can list on vault-funded agent catalogs like Sui Agent Payments - Sui Mainnet beta (17 Dec) runs 50+ services on x402 with USDC vaults, per-payment caps and machine-readable contracts, so Base-locked, non-USDC or schema-less APIs cannot list while clean per-call APIs can. Send supports_usdc=, base_locked=, price_per_call_cents=, public_schema= to x402-sui-vault-fit. $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "distribution",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "priceUsdc": 0.002,
+      "method": "GET",
+      "x402Version": 2
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -30715,6 +30790,66 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/x402-scout-snapshot-preview"
+    },
+    {
+      "id": "sipiteno.x402-storefront-buyable-audit",
+      "name": "x402-storefront-buyable-audit",
+      "description": "Use when you need to grade whether AI shopping agents can discover and buy from a storefront - CloudWalk JIM.com (17 Dec) opened tens of thousands of small US shops to agent orders by publishing llms.txt, structured business data and JSON price catalogs by default, so missing signals mean agent orders go elsewhere. Send has_llms_txt=, has_json_catalog=, has_structured_business_data=, allows_ai_bots= to x402-storefront-buyable-audit. $0.002 on Base.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-storefront-buyable-audit",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "commerce",
+      "tags": [
+        "x402",
+        "commerce",
+        "storefronts"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-storefront-buyable-audit-preview"
+    },
+    {
+      "id": "sipiteno.x402-staq-wallet-fit",
+      "name": "x402-staq-wallet-fit",
+      "description": "Use when you need to check whether a pay-per-call API fits prepaid agent wallets - Pine Labs Staq Wallet (17 Dec) gives agents single-use credentials for the exact amount under hard spending ceilings, so stateful, non-idempotent or high-price APIs break while single stateless calls fit by default. Send price_usd_cents=, stateless_api=, idempotent_calls=, refund_path= to x402-staq-wallet-fit. $0.002 on Base.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-staq-wallet-fit",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "payments",
+      "tags": [
+        "x402",
+        "payments",
+        "wallets"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-staq-wallet-fit-preview"
+    },
+    {
+      "id": "sipiteno.x402-sui-vault-fit",
+      "name": "x402-sui-vault-fit",
+      "description": "Use when you need to check whether an x402 API can list on vault-funded agent catalogs like Sui Agent Payments - Sui Mainnet beta (17 Dec) runs 50+ services on x402 with USDC vaults, per-payment caps and machine-readable contracts, so Base-locked, non-USDC or schema-less APIs cannot list while clean per-call APIs can. Send supports_usdc=, base_locked=, price_per_call_cents=, public_schema= to x402-sui-vault-fit. $0.002 on Base.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-sui-vault-fit",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "sui",
+      "tags": [
+        "x402",
+        "sui",
+        "distribution"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-sui-vault-fit-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
