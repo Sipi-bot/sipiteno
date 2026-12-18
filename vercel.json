@@ -63,6 +63,10 @@
       "destination": "/api/mcp-x402"
     },
     {
+      "source": "/mcp-lite",
+      "destination": "/api/mcp-lite"
+    },
+    {
       "source": "/api/store-check",
       "destination": "https://store-check.fly.dev/api/check"
     },

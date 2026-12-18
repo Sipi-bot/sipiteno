@@ -1,0 +1,31 @@
+// Claude-directory lite MCP surface: same stateless streamable-HTTP JSON-RPC as
+// /mcp, but tools/list and tools/call restricted to the LITE flagship subset so
+// the whole listing stays under Anthropic's 250 KB directory cap.
+import { handleRpc, rpcError } from "./mcp-x402.mjs";
+
+export default async function handler(req, res, deps = {}) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID");
+  res.setHeader("Access-Control-Expose-Headers", "Mcp-Session-Id, Mcp-Protocol-Version");
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("CDN-Cache-Control", "no-store");
+  res.setHeader("Vercel-CDN-Cache-Control", "no-store");
+  if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method !== "POST") {
+    res.setHeader("Allow", "POST, OPTIONS");
+    return res.status(405).json(rpcError(null, -32000, "Method not allowed. POST JSON-RPC to https://sipiteno.com/mcp-lite (MCP streamable HTTP, lite tool surface)."));
+  }
+  let body = req.body;
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch { return res.status(400).json(rpcError(null, -32700, "Parse error")); } }
+  if (Buffer.isBuffer && Buffer.isBuffer(body)) { try { body = JSON.parse(body.toString("utf-8")); } catch { return res.status(400).json(rpcError(null, -32700, "Parse error")); } }
+  if (body == null) return res.status(400).json(rpcError(null, -32700, "Parse error"));
+  const batch = Array.isArray(body);
+  const msgs = batch ? body : [body];
+  if (!msgs.length) return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
+  const out = [];
+  for (const m of msgs) { const r = await handleRpc(m, deps, true); if (r) out.push(r); }
+  if (!out.length) return res.status(202).end();
+  res.setHeader("Content-Type", "application/json");
+  return res.status(200).json(batch ? out : out[0]);
+}
