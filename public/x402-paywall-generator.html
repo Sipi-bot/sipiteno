@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X402 Paywall Code Generator: Express, Next.js &amp; Hono Snippets | Sipiteno</title>
+<meta name="description" content="Free generator for production-ready x402 paywall code in Express, Next.js and Hono. Enter your wallet, price and route, get copy-paste middleware code built from the verified x402 SDK examples, plus the npm install line. Ship a paid API in five minutes.">
+<link rel="canonical" href="https://sipiteno.com/x402-paywall-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"x402 Paywall Code Generator","url":"https://sipiteno.com/x402-paywall-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for x402 paywall middleware code for Express, Next.js and Hono: enter your receiving wallet, per-call price, route path and network, and get copy-paste code based on the official x402 SDK examples plus the npm install command."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I add an x402 paywall to my Express API?","acceptedAnswer":{"@type":"Answer","text":"Install x402-express and wrap your app with paymentMiddleware(payTo, routes), where routes maps each protected path to a price, a network (base or base-sepolia) and an optional description. Every request to that path then gets the standard HTTP 402 challenge with payment instructions; agents pay in USDC and retry with an X-PAYMENT header. This generator produces the exact file for you."}},
+{"@type":"Question","name":"Which framework does x402 support?","acceptedAnswer":{"@type":"Answer","text":"Official middleware exists for Express (x402-express), Next.js (x402-next), and Hono (x402-hono), plus client wrappers x402-fetch and x402-axios. Python frameworks are supported through community packages. All three generated snippets here follow the official SDK quick-start examples."}},
+{"@type":"Question","name":"What price should I charge agents per API call?","acceptedAnswer":{"@type":"Answer","text":"Agent demand clusters in the $0.001-0.01 impulse band, and the median agent payment on the rails is about $0.32. Start between $0.005 and $0.01 per call, measure paid conversions, then raise. The free x402 price calculator at sipiteno.com/agent-price-check grades any price against the band."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#15803d}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+input,select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.82rem;margin-top:2px}
+button{margin-top:16px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:24px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bar b{font-size:.95rem}
+.copy{padding:6px 14px;font-size:.85rem;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:6px;margin-top:0}
+pre{background:#0b1020;color:#dbe4ff;padding:18px;border-radius:10px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre;margin:0}
+.note{margin-top:12px;padding:12px 16px;background:#fffbeb;border-radius:8px;font-size:.9rem}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Copy-paste x402 paywall code for your API</h1>
+<p class="lead">Pick your stack, enter your wallet, price and route, and get working middleware built from the official x402 SDK quick-start examples. Nothing leaves your browser.</p>
+<div class="grid">
+<div><label>Framework</label>
+<select id="stack">
+<option value="express">Express (Node.js)</option>
+<option value="next">Next.js middleware</option>
+<option value="hono">Hono</option>
+</select></div>
+<div><label>Receiving wallet (payTo)</label>
+<input id="payTo" placeholder="0x...">
+<div class="hint">Where USDC lands. Must be 0x + 40 hex characters.</div></div>
+<div><label>Price per call (USD)</label>
+<input id="price" type="number" step="0.001" min="0.001" value="0.01">
+<div class="hint">Agents convert best at $0.005-0.01.</div></div>
+<div><label>Network</label>
+<select id="network">
+<option value="base">base (mainnet)</option>
+<option value="base-sepolia">base-sepolia (testnet)</option>
+</select></div>
+<div><label>Protected route path</label>
+<input id="path" value="/api/data">
+<div class="hint">The endpoint agents pay to call.</div></div>
+<div><label>Payment description</label>
+<input id="desc" value="Access to API data">
+<div class="hint">Shown to the agent in the 402 challenge.</div></div>
+</div>
+<button id="b" type="button">Generate code</button>
+<div id="out">
+<div class="bar"><b id="fname"></b><button class="copy" id="c" type="button">Copy</button></div>
+<pre><code id="code"></code></pre>
+<div class="note" id="inst"></div>
+<div class="note">The SDK packages above implement x402 v1: deprecated but fully working, security patches only. When you migrate, the v2 scoped packages (<code>@x402/express</code>, <code>@x402/next</code>, <code>@x402/hono</code>) follow the <a href="https://docs.x402.org/guides/migration-v1-to-v2" rel="nofollow">official v1 to v2 migration guide</a>.</div>
+<div class="kitline">Code is step one. The <b>x402 Listing Kit</b> covers envelope validation, agent-facing previews, pricing and catalog distribution - the part that actually brings payers. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Check your setup before launch: <a href="/x402-envelope-check">validate your 402 envelope</a> &middot; <a href="/agent-price-check">is your price inside the agent impulse band?</a> &middot; <a href="/x402-api-check">grade your live paid endpoint</a> &middot; <a href="/x402-fee-check">what do you keep per call: x402 or cards?</a> &middot; <a href="/mcp-listing-check">can agents find your MCP server?</a></p>
+</div>
+</main>
+<script>
+// Templates mirror the official SDK quick-start READMEs (x402-express, x402-next, x402-hono, v1 API).
+function tpl(stack,d){
+  const r=`    "${d.path}": {\n      price: "$${d.price}",\n      network: "${d.network}",\n      config: {\n        description: "${d.desc}"\n      }\n    }`;
+  if(stack==='express')return{
+    file:'server.js',
+    install:'npm install x402-express',
+    code:`import express from "express";\nimport { paymentMiddleware } from "x402-express";\n\nconst app = express();\n\n// Configure the payment middleware\napp.use(paymentMiddleware(\n  "${d.payTo}",\n  {\n${r}\n  }\n));\n\n// Implement your route\napp.get("${d.path}", (req, res) => {\n  res.json({ message: "Replace with your data" });\n});\n\napp.listen(3000);`};
+  if(stack==='next')return{
+    file:'middleware.ts',
+    install:'npm install x402-next',
+    code:`import { paymentMiddleware } from "x402-next";\n\nexport const middleware = paymentMiddleware(\n  "${d.payTo}",\n  {\n${r}\n  }\n);\n\n// Configure which paths the middleware should run on\nexport const config = {\n  matcher: ["${d.path}/:path*"],\n  runtime: "nodejs",\n};\n\n// Tip: for API routes prefer withX402(handler, payTo, routeConfig) -\n// it settles payment only after a successful (< 400) response. See the\n// x402-next README for the full signature.`};
+  return{
+    file:'index.ts',
+    install:'npm install x402-hono @hono/node-server',
+    code:`import { Hono } from "hono";\nimport { serve } from "@hono/node-server";\nimport { paymentMiddleware } from "x402-hono";\n\nconst app = new Hono();\n\n// Configure the payment middleware\napp.use(paymentMiddleware(\n  "${d.payTo}",\n  {\n${r}\n  }\n));\n\n// Implement your route\napp.get("${d.path}", (c) => {\n  return c.json({ message: "Replace with your data" });\n});\n\nserve({ fetch: app.fetch, port: 3000 });`};
+}
+const b=document.getElementById('b'),out=document.getElementById('out');
+// innerHTML below only ever receives static strings defined in this file; user input is echoed via textContent only.
+b.addEventListener('click',()=>{
+  const d={
+    payTo:document.getElementById('payTo').value.trim(),
+    price:document.getElementById('price').value.trim(),
+    path:document.getElementById('path').value.trim()||'/api/data',
+    network:document.getElementById('network').value,
+    desc:document.getElementById('desc').value.trim()||'Access to API data'
+  };
+  if(!/^0x[0-9a-fA-F]{40}$/.test(d.payTo)){alert('payTo must be an EVM address: 0x followed by 40 hex characters.');return;}
+  if(!(/^\d*\.?\d+$/.test(d.price)&&Number(d.price)>0)){alert('Price must be a positive number, e.g. 0.01.');return;}
+  const stack=document.getElementById('stack').value;
+  const t=tpl(stack,d);
+  document.getElementById('fname').textContent=t.file;
+  document.getElementById('code').textContent=t.code;
+  document.getElementById('inst').innerHTML='<b>Install:</b> <code>'+t.install+'</code>';
+  out.style.display='block';
+});
+document.getElementById('c').addEventListener('click',()=>{
+  navigator.clipboard.writeText(document.getElementById('code').textContent);
+  document.getElementById('c').textContent='Copied';
+  setTimeout(()=>{document.getElementById('c').textContent='Copy';},1500);
+});
+</script>
+</body>
+</html>
