@@ -711,6 +711,8 @@ function writeLocaleVariants(pathSegments, canonicalUrl, title, description, bod
     // E-E-A-T meta
     const eeatMeta = `    <meta name="author" content="Sipiteno" />\n    <meta property="article:published_time" content="${PUBLISHED}T00:00:00Z" />\n    <meta property="article:modified_time" content="${MODIFIED}T00:00:00Z" />\n  `;
     html = html.replace('</head>', eeatMeta + '</head>');
+    // AllMCPs ownership verification (claimed via /api/v1/agent/claim 19 Dec 2026)
+    html = html.replace('<head>', '<head>\n  <meta name="allmcps-verification" content="allmcps-site-verification=sipiteno-agent-pre-checks-x402:33167ea9-31d5-41bd-8668-621571108a26">');
 
     // Inject schemas before PostHog (or before </head>)
     if (schemas.length > 0) {
