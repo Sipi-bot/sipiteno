@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chargeback Cost Calculator: Free Dispute Fee Math | Sipiteno</title>
+<meta name="description" content="Free chargeback cost calculator for API and digital product sellers: enter transaction amount, count of chargebacks, the dispute fee and monthly volume, and see the true total cost including lost revenue and goods, plus your dispute rate against the 0.90% card network threshold where monitoring programs start.">
+<link rel="canonical" href="https://sipiteno.com/chargeback-cost-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Chargeback Cost Calculator","url":"https://sipiteno.com/chargeback-cost-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for card-accepting API sellers: a single chargeback costs far more than the sale - the transaction amount comes back, the dispute fee is charged on top, and the goods are usually gone. This tool totals the real cost of a month of disputes, computes the dispute rate as a percentage of transactions, and compares it against the 0.90% card-network threshold where monitoring programs and higher fees start."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much does a chargeback really cost?","acceptedAnswer":{"@type":"Answer","text":"More than the sale. A single disputed 20 USD sale with a 15 USD dispute fee costs about 35 USD plus the value of what was delivered: the transaction amount is forced back, the fee is non-refundable even if you win the dispute, and for digital goods the buyer keeps access. Ten chargebacks of that size against 5,000 sales a month cost 350 USD in one go - and set a 0.2% dispute rate that still fits under the network threshold, which is why both numbers need watching."}},
+{"@type":"Question","name":"What is the 0.90% dispute rate threshold?","acceptedAnswer":{"@type":"Answer","text":"Card networks watch your dispute count as a share of transactions: count of chargebacks divided by number of transactions in the month. Cross about 0.90% and Visa or Mastercard put the account into a monitoring program - extra monthly fees, more scrutiny, and eventual risk of losing card acceptance. That is why the rate matters more than the raw dollar cost: a small seller can be a dispute-risk long before the fees hurt."}},
+{"@type":"Question","name":"How do API sellers prevent chargebacks?","acceptedAnswer":{"@type":"Answer","text":"Most disputes from agents and developers are friendly fraud - a legitimate buyer who does not recognize the descriptor or forgot the subscription. The cheap defenses: a clear card statement name, receipts emailed on every charge, one-click cancellation instead of a support ticket, and logging request fingerprints so you can prove usage in a representment. Free status and invoice tooling helps buyers self-serve before they call their bank."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:170px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+tr.tot td{font-weight:700;background:#eef2ff}
+.verdict{margin-top:12px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.warn{color:var(--warn)}.verdict.bad{color:var(--bad)}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>What is a chargeback really costing you?</h1>
+<p class="lead">The sale comes back, the fee stays, the goods are gone - and the dispute rate creeps toward the card networks' 0.90% line. Count the true cost before it counts you.</p>
+<div class="row">
+<div><label for="ta">Average transaction amount *</label><input type="text" id="ta" placeholder="20"></div>
+<div><label for="nc">Chargebacks per month *</label><input type="text" id="nc" placeholder="10"></div>
+<div><label for="vf">Dispute fee (typical $15)</label><input type="text" id="vf" placeholder="15"></div>
+<div><label for="tx">Transactions per month *</label><input type="text" id="tx" placeholder="5000"></div>
+<div><label for="cu">Currency</label><select id="cu"><option>USD</option><option>EUR</option></select></div>
+</div>
+<button class="gen" id="b" type="button">Calculate true cost</button>
+<div class="sec" id="out1"><table><tbody id="tb"></tbody></table><div class="verdict" id="vd"></div><div class="hint" id="cpd"></div></div>
+<div class="kitline">Card rails carry dispute risk. To sell to agents on <b>x402</b> with no chargebacks at all, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/x402-fee-check">what do you keep per call: x402 or cards?</a> &middot; <a href="/api-break-even-calculator">API break-even calculator</a> &middot; <a href="/mrr-churn-calculator">MRR churn calculator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/api-usage-invoice-generator">invoice your API usage</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+function num(id){const v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)&&v>=0?v:NaN;}
+document.getElementById('b').addEventListener('click',()=>{
+ const ta=num('ta'),nc=num('nc'),vf=num('vf'),tx=num('tx');
+ const cur=document.getElementById('cu').value;
+ if(!(ta>0)||!(nc>0)||!(tx>0)||!Number.isFinite(vf)){return;}
+ const lostRevenue=ta*nc;
+ const fees=vf*nc;
+ const total=lostRevenue+fees;
+ const rate=100*nc/tx;
+ const revPct=100*total/(ta*tx);
+ const tb=document.getElementById('tb');tb.textContent='';
+ [['Revenue forced back',cur+' '+lostRevenue.toFixed(2)],
+  ['Dispute fees (non-refundable)',cur+' '+fees.toFixed(2)],
+  ['True total cost',cur+' '+total.toFixed(2)],
+  ['Dispute rate',rate.toFixed(3)+'%'],
+  ['True cost as share of revenue',revPct.toFixed(1)+'%']].forEach(([l,v],i)=>{
+  const tr=document.createElement('tr');if(i===2)tr.className='tot';
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=v;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ const vd=document.getElementById('vd');
+ vd.className='verdict '+(rate>0.9?'bad':rate>0.65?'warn':'ok');
+ vd.textContent=rate>0.9
+  ?'Alarm: '+rate.toFixed(3)+'% dispute rate is over the 0.90% line - card networks can put the account into a monitoring program.'
+  :rate>0.65
+  ?'Watch: '+rate.toFixed(3)+'% dispute rate is close to the 0.90% threshold. Cut the causes now.'
+  :'Safe for now: '+rate.toFixed(3)+'% dispute rate is under the 0.90% card-network threshold.';
+ document.getElementById('cpd').textContent='The dispute rate counts chargebacks against transactions, not dollars: 11 disputes on 1,200 sales is 0.92% even at tiny amounts.';
+ document.getElementById('out1').style.display='block';
+});
+</script>
+</body>
+</html>
