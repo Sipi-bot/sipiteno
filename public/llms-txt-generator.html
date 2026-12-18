@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>llms.txt Generator: Free AI Discovery File Builder | Sipiteno</title>
+<meta name="description" content="Free llms.txt generator: build a clean llms.txt file that tells AI assistants like ChatGPT and Claude what your site is and which pages matter. Pick sections, paste URLs, copy the result, host it at your domain root. Nothing leaves your browser.">
+<link rel="canonical" href="https://sipiteno.com/llms-txt-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"llms.txt Generator","url":"https://sipiteno.com/llms-txt-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for llms.txt, the emerging convention for telling AI assistants what a website is about and which pages to read. Enter brand, tagline and page links, get a formatted llms.txt ready to host at your domain root."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is llms.txt?","acceptedAnswer":{"@type":"Answer","text":"llms.txt is a proposed convention: a markdown file hosted at the root of your domain (example.com/llms.txt) that gives AI assistants a concise map of your site - what it is, and which pages matter most. It follows the same idea as robots.txt and sitemap.xml, but written for large language models that read content instead of crawling links."}},
+{"@type":"Question","name":"Does llms.txt help my site appear in AI answers?","acceptedAnswer":{"@type":"Answer","text":"It helps assistants that support the convention understand and cite your site faster, and it costs nothing to add. It is one input among several: clear pages, fast load, and being listed where assistants already look matter too. Check how your site currently reads to AI with the free AI discovery check at sipiteno.com/ai-discovery-check, then use this generator to add the file."}},
+{"@type":"Question","name":"Where do I host the generated llms.txt?","acceptedAnswer":{"@type":"Answer","text":"Place the file at the root of your domain so it is served at https://yourdomain.com/llms.txt. On static hosts drop it in the output folder; on server frameworks add a route that serves it as text/markdown. Verify it loads in a browser, then re-run the AI discovery check."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+input{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.rows{margin-top:22px}
+.row{display:grid;grid-template-columns:110px 1fr 1.4fr 1.6fr 34px;gap:8px;margin-bottom:8px;align-items:center}
+.row button{background:none;border:0;color:var(--mut);font-size:1.1rem;cursor:pointer;padding:6px}
+.add{margin-top:6px;padding:8px 14px;font-size:.85rem;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:6px;cursor:pointer}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:24px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bar b{font-size:.95rem}
+.copy{padding:6px 14px;font-size:.85rem;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:6px}
+pre{background:#0b1020;color:#dbe4ff;padding:18px;border-radius:10px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre-wrap;margin:0}
+.hint{color:var(--mut);font-size:.82rem;margin-top:2px}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+@media(max-width:720px){.row{grid-template-columns:1fr 1fr;grid-auto-rows:auto}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Build your llms.txt in one minute</h1>
+<p class="lead">Give AI assistants a clean map of your site: what it is and which pages matter. Fill the form, copy the file, host it at your domain root. Nothing leaves your browser.</p>
+<div class="grid">
+<div><label>Brand / site name</label><input id="brand" placeholder="Sipiteno"></div>
+<div><label>One-line description</label><input id="tagline" placeholder="Free x402 tools for agent payments"></div>
+</div>
+<div class="rows">
+<label>Pages (section, name, URL, short description)</label>
+<div id="rows"></div>
+<button class="add" id="add" type="button">+ Add page</button>
+</div>
+<button class="gen" id="b" type="button">Generate llms.txt</button>
+<div id="out">
+<div class="bar"><b>llms.txt</b><button class="copy" id="c" type="button">Copy</button></div>
+<pre><code id="code"></code></pre>
+<div class="hint">Host at https://yourdomain.com/llms.txt (site root, served as text/markdown). Keep it under about 500 lines; link only pages you want cited.</div>
+<div class="kitline">Want agents to <b>pay</b>, not just read? The <b>x402 Listing Kit</b> covers envelope validation, agent previews, pricing and catalog distribution - the part that brings payers. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Check your AI visibility: <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/x402-envelope-check">validate your 402 envelope</a> &middot; <a href="/agent-price-check">price calculator</a> &middot; <a href="/x402-fee-check">fee calculator</a> &middot; <a href="/x402-paywall-generator">paywall code generator</a> &middot; <a href="/mcp-listing-check">MCP listing check</a></p>
+</div>
+</main>
+<script>
+// User input is echoed via textContent only; innerHTML below only receives static strings.
+const rows=document.getElementById('rows');
+const presets=[
+ ['Docs','Documentation','/docs','Guides and reference'],
+ ['API','API reference','/api','Endpoints and pricing'],
+ ['Products','Products','/products','What we sell'],
+ ['Pricing','Pricing','/pricing','Plans and prices'],
+ ['Contact','Contact','/contact','How to reach us']
+];
+function row(sec='',name='',url='',desc=''){
+ const d=document.createElement('div');d.className='row';
+ const mk=(ph,v)=>{const i=document.createElement('input');i.placeholder=ph;i.value=v;return i;};
+ d.appendChild(mk('Section',sec));d.appendChild(mk('Name',name));d.appendChild(mk('/url',url));d.appendChild(mk('Short description',desc));
+ const x=document.createElement('button');x.type='button';x.textContent='\u00d7';x.title='Remove';
+ x.addEventListener('click',()=>d.remove());d.appendChild(x);
+ rows.appendChild(d);
+}
+presets.forEach(p=>row(...p));
+document.getElementById('add').addEventListener('click',()=>row());
+document.getElementById('b').addEventListener('click',()=>{
+ const brand=document.getElementById('brand').value.trim();
+ const tagline=document.getElementById('tagline').value.trim();
+ if(!brand){alert('Enter your brand or site name.');return;}
+ let out='# '+brand+'\n\n'+(tagline?'> '+tagline+'\n\n':'');
+ const secs=new Map();
+ for(const d of rows.children){
+  const [sec,name,url,desc]=[...d.querySelectorAll('input')].map(i=>i.value.trim());
+  if(!name||!url)continue;
+  if(!secs.has(sec||'Pages'))secs.set(sec||'Pages',[]);
+  secs.get(sec||'Pages').push('- ['+name+']('+url+')'+(desc?': '+desc:''));
+ }
+ for(const [sec,items] of secs)out+='## '+sec+'\n'+items.join('\n')+'\n\n';
+ document.getElementById('code').textContent=out.trim()+'\n';
+ document.getElementById('out').style.display='block';
+});
+document.getElementById('c').addEventListener('click',()=>{
+ navigator.clipboard.writeText(document.getElementById('code').textContent);
+ document.getElementById('c').textContent='Copied';
+ setTimeout(()=>{document.getElementById('c').textContent='Copy';},1500);
+});
+</script>
+</body>
+</html>
