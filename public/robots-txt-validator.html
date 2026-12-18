@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>robots.txt Validator: Free Syntax Check + AI Crawler Coverage | Sipiteno</title>
+<meta name="description" content="Free robots.txt validator: paste your robots.txt and get a syntax check (user-agent groups, disallow paths, sitemap URLs) plus a coverage report for AI crawlers like GPTBot, ClaudeBot, PerplexityBot and CCBot.">
+<link rel="canonical" href="https://sipiteno.com/robots-txt-validator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"robots.txt Validator","url":"https://sipiteno.com/robots-txt-validator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free robots.txt checker: paste the file and get syntax validation (directive order, path rules, crawl-delay values, absolute sitemap URLs) plus an AI crawler coverage report for GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot and more."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What are the most common robots.txt mistakes?","acceptedAnswer":{"@type":"Answer","text":"Directives before any User-agent line, relative instead of absolute Sitemap URLs, Crawl-delay values that well-behaved crawlers ignore anyway, typos in the disallow prefix (Disallow: admin without a leading slash technically means an empty rule), and a wildcard User-agent block that accidentally blocks AI crawlers you actually want."}},
+{"@type":"Question","name":"How do I allow or block AI crawlers?","acceptedAnswer":{"@type":"Answer","text":"Add a User-agent group per bot: GPTBot (OpenAI training), ClaudeBot (Anthropic training), Claude-User and Claude-Search (live usage and search), PerplexityBot, Google-Extended (Gemini training), CCBot (Common Crawl datasets), Amazonbot, Bytespider and Meta-ExternalAgent. A Disallow: / line under that group blocks it; removing the group or using Allow: / invites it. The AI robots.txt generator at sipiteno.com/ai-robots-txt-generator writes the whole policy for you."}},
+{"@type":"Question","name":"Where does robots.txt live and what can it not do?","acceptedAnswer":{"@type":"Answer","text":"It must be served at https://yourdomain.com/robots.txt as text. It controls crawling, not indexing: a blocked page can still be indexed without content if other sites link to it. To keep content out of AI answers, robots.txt blocks the fetch; there is currently no standard do-not-quote header."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+textarea{width:100%;min-height:220px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.gen{margin-top:12px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.res{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:.92rem}
+.res.ok{border-color:#a7f3d0;background:#f0fdf4}
+.res.bad{border-color:#fecaca;background:#fef2f2}
+.res.warn{border-color:#fde68a;background:#fffbeb}
+.res b{display:block;margin-bottom:2px}
+.stat{margin-bottom:12px;font-size:.95rem;font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Is your robots.txt valid - and AI-aware?</h1>
+<p class="lead">Paste your robots.txt below. Get a syntax check per the robots exclusion protocol plus a coverage report for the major AI crawlers. Nothing leaves your browser.</p>
+<textarea id="src" spellcheck="false" placeholder="User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+Sitemap: https://mysite.com/sitemap.xml"></textarea>
+<button class="gen" id="b" type="button">Validate</button>
+<div id="out"></div>
+<div class="kitline">Being readable is step one. The <b>x402 Listing Kit</b> makes agents <b>pay</b> to use your APIs: envelope validation, previews, pricing, catalog distribution. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/ai-robots-txt-generator">AI robots.txt generator</a> &middot; <a href="/llms-txt-validator">llms.txt validator</a> &middot; <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/llms-txt-generator">llms.txt generator</a> &middot; <a href="/schema-faq-generator">FAQ schema generator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+const AI_BOTS=[['GPTBot','OpenAI model training'],['ClaudeBot','Anthropic model training'],['Claude-User','Anthropic live user requests'],['PerplexityBot','Perplexity search'],['Google-Extended','Gemini training'],['CCBot','Common Crawl datasets'],['Amazonbot','Alexa/crawling'],['Bytespider','ByteDance training'],['Meta-ExternalAgent','Meta training']];
+function add(el,cls,title,msg){
+ const d=document.createElement('div');d.className='res '+cls;
+ const b=document.createElement('b');b.textContent=title;
+ d.appendChild(b);d.appendChild(document.createTextNode(msg));
+ el.appendChild(d);
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const out=document.getElementById('out');out.textContent='';
+ const lines=document.getElementById('src').value.replace(/\r\n?/g,'\n').split('\n');
+ let pass=0,fail=0,warn=0;
+ const ok=(t,m)=>{add(out,'ok',t,m);pass++;};
+ const bad=(t,m)=>{add(out,'bad',t,m);fail++;};
+ const w=(t,m)=>{add(out,'warn',t,m);warn++;};
+ const nonEmpty=lines.filter(l=>l.trim()&&!l.trim().startsWith('#'));
+ if(!nonEmpty.length){bad('Empty','Paste a robots.txt file to validate.');document.getElementById('out').style.display='block';return;}
+ let uaCount=0,sawDirective=false,sawSitemap=false,directiveIssues=0;
+ lines.forEach((raw,i)=>{
+  const l=raw.trim();if(!l||l.startsWith('#'))return;
+  const idx=l.indexOf(':');
+  if(idx<1){bad('Line '+(i+1)+': not a directive','Expected "Field: value". Got: "'+l+'".');directiveIssues++;return;}
+  const field=l.slice(0,idx).trim(),val=l.slice(idx+1).trim();
+  if(/^user-agent$/i.test(field)){
+   if(!val){bad('Line '+(i+1)+': empty user-agent','User-agent needs a bot name or "*".');directiveIssues++;}
+   else if(val.toLowerCase()==='user-agent'||val.toLowerCase().startsWith('user-agent:')){bad('Line '+(i+1)+': doubled prefix','Looks like "User-agent: User-agent: ...". Use the bot name only.');directiveIssues++;}
+   else uaCount++;
+   sawDirective=false;
+  } else if(/^disallow$|^allow$/i.test(field)){
+   if(!sawDirective&&uaCount===0){bad('Line '+(i+1)+': directive before any User-agent','Every Allow/Disallow belongs to a User-agent group above it.');directiveIssues++;}
+   if(/^disallow$/i.test(field)&&val&&!val.startsWith('/')&&val!=='*'){w('Line '+(i+1)+': path without leading slash','"Disallow: '+val+'" - rules are URL prefixes; you probably meant "/'+val+'".');}
+   sawDirective=true;
+  } else if(/^sitemap$/i.test(field)){
+   sawSitemap=true;
+   if(!/^https?:\/\//i.test(val)){bad('Line '+(i+1)+': relative sitemap URL','Sitemap must be an absolute URL like https://mysite.com/sitemap.xml.');directiveIssues++;}
+  } else if(/^crawl-delay$/i.test(field)){
+   if(!/^\d+$/.test(val)){bad('Line '+(i+1)+': crawl-delay not a number','Use seconds as an integer, e.g. Crawl-delay: 10.');directiveIssues++;}
+   else w('Line '+(i+1)+': crawl-delay is widely ignored','Google ignores Crawl-delay; rely on rate limits in Search Console instead.');
+  } else if(/^cache-delay$/i.test(field)){
+   w('Line '+(i+1)+': unknown-ish field','"'+field+'" is not part of the standard; most crawlers ignore it.');
+  } else if(/^(clean-param|comment)$/.test(field)){
+   // known extensions, fine
+  } else {
+   w('Line '+(i+1)+': unrecognized field','"'+field+'" is not User-agent, Disallow, Allow, Sitemap, Crawl-delay or Clean-param.');
+  }
+ });
+ if(!directiveIssues)ok('Syntax','All directives parse cleanly.');
+ if(uaCount===0)bad('No User-agent group','robots.txt must contain at least one User-agent line.');
+ else ok('Groups',uaCount+' user-agent group(s) found.');
+ if(!sawSitemap)w('No Sitemap line','Recommended: "Sitemap: https://yourdomain.com/sitemap.xml".');
+ const covered=AI_BOTS.filter(([bot])=>lines.some(l=>new RegExp('^user-agent:\\s*'+bot+'\\s*$','i').test(l.trim())));
+ if(covered.length)ok('AI crawler policy',covered.map(([b])=>b).join(', ')+(covered.length===1?' is':' are')+' addressed explicitly.');
+ const unaddressed=AI_BOTS.filter(([bot])=>!covered.includes(AI_BOTS.find(([b])=>b===bot)));
+ if(unaddressed.length)w('AI crawlers not addressed',unaddressed.map(([b,d])=>b+' ('+d+')').join(', ')+'. They fall under your wildcard rules - make sure that is intentional.');
+ const s=document.createElement('div');s.className='stat';
+ s.textContent='Result: '+pass+' passed, '+warn+' warnings, '+fail+' errors.';
+ s.style.color=fail?'var(--bad)':'var(--ok)';
+ out.prepend(s);
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
