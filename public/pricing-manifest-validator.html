@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing Manifest Validator: Free pricing.json Check | Sipiteno</title>
+<meta name="description" content="Free validator for machine-readable pricing manifests: paste your pricing.json and check it entry by entry - API name, base URL, ISO currency code, per-endpoint paths with positive prices and units - so agents parsing your price list get clean data.">
+<link rel="canonical" href="https://sipiteno.com/pricing-manifest-validator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Pricing Manifest Validator","url":"https://sipiteno.com/pricing-manifest-validator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free validator for machine-readable pricing manifests: paste pricing.json and check the API name, a valid http/https base URL, a three-letter ISO currency code, and every endpoint entry - a slash-prefixed path, a positive finite price and a non-empty unit - so AI agents that parse your price list get clean data."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does the validator check in a pricing.json?","acceptedAnswer":{"@type":"Answer","text":"It parses the JSON, then checks: name is a non-empty string, url is a valid http/https base address, currency is a three-letter code like USD or EUR, and every entry in endpoints has a path starting with a slash, a positive finite price and a non-empty unit. It also warns on a missing or negative price, a missing currency, and extra fields it does not recognize."}},
+{"@type":"Question","name":"Why validate before publishing?","acceptedAnswer":{"@type":"Answer","text":"An agent that parses a broken price list treats the API as unreliable and moves on to a competitor. A typo like a price of -1, a missing unit or a path without a leading slash makes automated budgeting fail silently. Validate once, then serve the file with an application/json content type."}},
+{"@type":"Question","name":"I do not have a manifest yet - where do I start?","acceptedAnswer":{"@type":"Answer","text":"Generate one at sipiteno.com/agent-pricing-manifest: fill in your API name, base URL and endpoint lines in the path | price | unit format, and it emits a valid pricing.json plus a discovery link tag for your HTML head. Generate first, then paste the result here for a second opinion."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+textarea{width:100%;min-height:240px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.gen{margin-top:12px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.res{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:.92rem}
+.res.ok{border-color:#a7f3d0;background:#f0fdf4}
+.res.bad{border-color:#fecaca;background:#fef2f2}
+.res.warn{border-color:#fde68a;background:#fffbeb}
+.res b{display:block;margin-bottom:2px}
+.stat{margin-bottom:12px;font-size:.95rem;font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Is your pricing.json safe for agents to parse?</h1>
+<p class="lead">Paste your pricing manifest below. Entry-by-entry check so agents budgeting against your API get clean data. Nothing leaves your browser.</p>
+<textarea id="src" spellcheck="false" placeholder='{
+  "name": "Image Resize API",
+  "url": "https://api.example.com",
+  "currency": "USD",
+  "endpoints": [
+    { "path": "/v1/resize", "price": 0.005, "unit": "per image" },
+    { "path": "/v1/convert", "price": 0.002, "unit": "per image" }
+  ]
+}'></textarea>
+<button class="gen" id="b" type="button">Validate</button>
+<div id="out"></div>
+<div class="kitline">Publishing prices is step one. To make agents <b>pay</b>, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/agent-pricing-manifest">pricing.json generator</a> &middot; <a href="/x402-envelope-check">402 envelope validator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/x402-fee-check">what do you keep per call?</a> &middot; <a href="/llms-txt-generator">llms.txt generator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+function urlOk(u){try{const x=new URL(u);return x.protocol==='http:'||x.protocol==='https:';}catch(e){return false;}}
+function add(el,cls,title,msg){
+ const d=document.createElement('div');d.className='res '+cls;
+ const b=document.createElement('b');b.textContent=title;
+ d.appendChild(b);d.appendChild(document.createTextNode(msg));
+ el.appendChild(d);
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const out=document.getElementById('out');out.textContent='';
+ let c=null;
+ try{c=JSON.parse(document.getElementById('src').value);}
+ catch(e){add(out,'bad','Not valid JSON','Parse error: '+e.message+'.');document.getElementById('out').style.display='block';return;}
+ let pass=0,fail=0,warn=0;
+ const ok=(t,m)=>{add(out,'ok',t,m);pass++;};
+ const bad=(t,m)=>{add(out,'bad',t,m);fail++;};
+ const w=(t,m)=>{add(out,'warn',t,m);warn++;};
+ if(typeof c.name==='string'&&c.name.trim())ok('name',c.name);
+ else bad('name','Required: a non-empty string.');
+ if(typeof c.url==='string'&&urlOk(c.url))ok('url',c.url);
+ else bad('url','Required: a valid http/https base URL.');
+ if(typeof c.currency==='string'&&/^[A-Z]{3}$/.test(c.currency))ok('currency',c.currency);
+ else if(c.currency===undefined)w('currency missing','Add a three-letter ISO code like "USD" or "EUR" - agents cannot guess.');
+ else bad('currency','Must be a three-letter ISO code like "USD".');
+ const eps=c.endpoints;
+ if(!Array.isArray(eps)||!eps.length)bad('endpoints','Required: a non-empty array of {path, price, unit} objects.');
+ else{
+  ok('endpoints',eps.length+' endpoint(s).');
+  eps.forEach((e,i)=>{
+   const tag='endpoint '+(i+1);
+   if(!e||typeof e!=='object'){bad(tag,'Must be an object.');return;}
+   if(typeof e.path==='string'&&e.path.startsWith('/'))ok(tag+' path',e.path);
+   else bad(tag+' path','Must be a string starting with "/", e.g. "/v1/resize".');
+   if(typeof e.price==='number'&&Number.isFinite(e.price)&&e.price>0)ok(tag+' price',e.price);
+   else if(typeof e.price==='number'&&e.price===0)w(tag+' free?','Price is 0 - if this endpoint is intentionally free, fine; otherwise fix the number.');
+   else bad(tag+' price','Must be a positive number.');
+   if(typeof e.unit==='string'&&e.unit.trim())ok(tag+' unit',e.unit);
+   else bad(tag+' unit','Required: a non-empty unit like "per image" or "per call".');
+  });
+ }
+ const KNOWN=['name','url','currency','endpoints','generatedBy'];
+ Object.keys(c).filter(k=>!KNOWN.includes(k)).forEach(k=>w('unknown key "'+k+'"','Not part of the manifest shape; fine if intentional.'));
+ const s=document.createElement('div');s.className='stat';
+ s.textContent='Result: '+pass+' passed, '+warn+' warnings, '+fail+' errors.';
+ s.style.color=fail?'var(--bad)':'var(--ok)';
+ out.prepend(s);
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
