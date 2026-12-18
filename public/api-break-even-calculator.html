@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Break-even Calculator: Free Calls Needed to Cover Costs | Sipiteno</title>
+<meta name="description" content="Free break-even calculator for paid API and agent products: enter your monthly fixed costs, price per call and variable cost per call, and see the exact number of paid calls needed per month to break even, per day at a glance, and the margin per call.">
+<link rel="canonical" href="https://sipiteno.com/api-break-even-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"API Break-even Calculator","url":"https://sipiteno.com/api-break-even-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free break-even calculator for API sellers: monthly fixed costs divided by margin per call gives the exact number of paid calls needed per month to cover the bill, plus a per-day figure and a what-if field that works backwards from a realistic call volume to the minimum price per call. Runs in your browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I calculate the break-even point for a paid API?","acceptedAnswer":{"@type":"Answer","text":"Margin per call is the price minus the variable cost of serving that call - model tokens, hosting per request, payment fees. Divide your monthly fixed costs by that margin and you get the number of paid calls per month needed to break even. Example: a 50 USD fixed bill with a 0.009 USD margin per call breaks even at 5,556 calls, about 185 calls a day."}},
+{"@type":"Question","name":"What counts as a variable cost for an API call?","acceptedAnswer":{"@type":"Answer","text":"Anything that only happens when a call happens: the model tokens you pay for behind the scenes, per-request infrastructure like serverless invocations, and the percentage the payment rail keeps. Fixed costs are the bill whether or not anyone calls: server rent, domain, monitoring subscriptions. The split matters because only the margin - price minus variable cost - can ever pay off the fixed part."}},
+{"@type":"Question","name":"My API gets fewer calls than break-even. What do I change first?","acceptedAnswer":{"@type":"Answer","text":"Price, not volume. The what-if field works backwards: at 2,000 calls a month against a 50 USD bill, the minimum price is 0.025 USD per call assuming near-zero variable cost. Raising price by a few tenths of a cent moves the break-even point more than chasing dozens of extra calls, and costs no infrastructure. Cut fixed costs second - monitoring plans and staging servers are the usual fat. Volume comes last, and it is the only lever that takes months."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}
+h2.sub{font-size:1.05rem;margin:26px 0 6px;border-top:1px solid var(--line);padding-top:18px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+tr.tot td{font-weight:700;background:#eef2ff}
+.verdict{margin-top:12px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>How many paid calls until the bill pays itself?</h1>
+<p class="lead">Margin per call against the monthly fixed bill - the one number that tells you whether your paid API is a business or a hobby with a server.</p>
+<h2 class="sub">Forward: costs to break-even volume</h2>
+<div class="row">
+<div><label for="fx">Monthly fixed costs *</label><input type="text" id="fx" placeholder="50"></div>
+<div><label for="pc">Price per call *</label><input type="text" id="pc" placeholder="0.01"></div>
+<div><label for="vc">Variable cost per call</label><input type="text" id="vc" placeholder="0.001"></div>
+<div><label for="cu">Currency</label><select id="cu"><option>USD</option><option>EUR</option></select></div>
+</div>
+<button class="gen" id="b1" type="button">Calculate break-even</button>
+<div class="sec" id="out1"><table><tbody id="tb1"></tbody></table></div>
+<h2 class="sub">Reverse: volume to minimum price</h2>
+<div class="row">
+<div><label for="rx">Monthly fixed costs *</label><input type="text" id="rx" placeholder="50"></div>
+<div><label for="rv">Calls per month (realistic)</label><input type="text" id="rv" placeholder="2000"></div>
+<div><label for="rc">Variable cost per call</label><input type="text" id="rc" placeholder="0.001"></div>
+</div>
+<button class="gen" id="b2" type="button">Find minimum price</button>
+<div class="sec" id="out2"><table><tbody id="tb2"></tbody></table><div class="verdict" id="vd"></div></div>
+<div class="kitline">Margin is the business. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/api-bill-estimator">monthly API bill estimator</a> &middot; <a href="/agent-task-cost-calculator">cost of one agent run</a> &middot; <a href="/x402-fee-check">what do you keep per call: x402 or cards?</a> &middot; <a href="/mrr-churn-calculator">MRR churn calculator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+function num(id){const v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)&&v>=0?v:NaN;}
+document.getElementById('b1').addEventListener('click',()=>{
+ const fx=num('fx'),pc=num('pc'),vc=num('vc');
+ const cur=document.getElementById('cu').value;
+ if(!(fx>0)||!(pc>0)||!Number.isFinite(vc)||vc>=pc){return;}
+ const margin=pc-vc;
+ const calls=Math.ceil(fx/margin);
+ const perDay=Math.ceil(calls/30);
+ const tb=document.getElementById('tb1');tb.textContent='';
+ [['Margin per call',cur+' '+margin.toFixed(4)],
+  ['Break-even calls per month',calls.toLocaleString()],
+  ['That is per day',perDay.toLocaleString()+' calls'],
+  ['Revenue needed',cur+' '+fx.toFixed(2)]].forEach(([l,v])=>{
+  const tr=document.createElement('tr');
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=v;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ document.getElementById('out1').style.display='block';
+});
+document.getElementById('b2').addEventListener('click',()=>{
+ const fx=num('rx'),vol=num('rv'),vc=num('rc');
+ if(!(fx>0)||!(vol>0)||!Number.isFinite(vc)){return;}
+ const minPrice=fx/vol+vc;
+ const tb=document.getElementById('tb2');tb.textContent='';
+ [['Variable cost per call',document.getElementById('rc').value],
+  ['Fixed cost share per call',(fx/vol).toFixed(6)],
+  ['Minimum price per call',minPrice.toFixed(6)]].forEach(([l,v])=>{
+  const tr=document.createElement('tr');
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=v;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ const vd=document.getElementById('vd');
+ vd.className='verdict bad';
+ vd.textContent='Below this price every call loses money at '+vol.toLocaleString()+' calls per month.';
+ document.getElementById('out2').style.display='block';
+});
+</script>
+</body>
+</html>
