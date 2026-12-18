@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Pricing Manifest Generator: Free pricing.json for APIs | Sipiteno</title>
+<meta name="description" content="Free generator for a machine-readable pricing manifest (pricing.json) that AI agents can parse: declare your API name, base URL and per-endpoint prices in one JSON file, serve it at /pricing.json, and get a link tag so agents find it without crawling your HTML.">
+<link rel="canonical" href="https://sipiteno.com/agent-pricing-manifest">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Agent Pricing Manifest Generator","url":"https://sipiteno.com/agent-pricing-manifest","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for a machine-readable pricing manifest for AI agents: build a pricing.json with your API name, base URL and per-endpoint prices, publish it at /pricing.json, and add a link rel=pricing tag so agent clients discover prices without scraping HTML pricing pages."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does an API need a machine-readable price list?","acceptedAnswer":{"@type":"Answer","text":"Human pricing pages are HTML designed for people. An agent choosing between three rival APIs wants one parseable file: which endpoints exist, what each costs, in what currency and per which unit. A pricing.json manifest removes the scraping step and removes ambiguity, so agents that budget before calling can pick you on price alone."}},
+{"@type":"Question","name":"Where do I publish the manifest?","acceptedAnswer":{"@type":"Answer","text":"Serve the generated file at https://yourdomain.com/pricing.json with an application/json content type, and add <link rel=\"pricing\" href=\"/pricing.json\"> to your HTML head so crawlers and agents can find it from any page. Keep prices in sync with your real billing - an agent that overpays once does not come back."}},
+{"@type":"Question","name":"Is pricing.json a standard?","acceptedAnswer":{"@type":"Answer","text":"It is a convention proposed by Sipiteno for the agentic web, shaped to pair naturally with x402 per-request envelopes: the 402 envelope carries the price for a single call, the manifest lists every endpoint up front. The file is plain JSON, so agents can parse it with no extra libraries."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--bad:#dc2626;--ok:#059669}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 4px}
+input[type=text]{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+textarea{width:100%;min-height:300px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical;background:#f9fafb}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.done{margin-top:10px;font-size:.9rem;color:var(--ok);font-weight:600;display:none}
+pre{background:#f9fafb;border:1px solid var(--line);border-radius:9px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Let agents price your API before they call it</h1>
+<p class="lead">Build a machine-readable pricing manifest and serve it at <code>/pricing.json</code>. Agents budget before they call; give them one parseable file instead of a pricing page to scrape. Everything runs in your browser.</p>
+<label for="fname">API name *</label>
+<input type="text" id="fname" placeholder="Image Resize API">
+<label for="furl">Base URL *</label>
+<input type="text" id="furl" placeholder="https://api.example.com">
+<label for="fcur">Currency</label>
+<input type="text" id="fcur" value="USD">
+<label for="feps">Endpoints (one per line) *</label>
+<textarea id="feps" rows="6" style="min-height:130px" placeholder="/v1/resize | 0.005 | per image
+/v1/convert | 0.002 | per image
+/v1/batch | 0.010 | per batch of 10"></textarea>
+<div class="hint">Format per line: path | price | unit. Price is a decimal in your currency.</div>
+<button class="gen" id="b" type="button">Generate pricing.json</button>
+<div class="done" id="done"></div>
+<textarea id="out" spellcheck="false" readonly style="display:none"></textarea>
+<label for="fsnip" style="margin-top:22px">Discovery tag for your HTML head</label>
+<pre id="fsnip" style="display:none"></pre>
+<div class="kitline">Publishing prices is step one. To make agents <b>pay</b>, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/x402-paywall-generator">paywall code generator</a> &middot; <a href="/x402-envelope-check">402 envelope validator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/x402-fee-check">what do you keep per call?</a> &middot; <a href="/llms-txt-generator">llms.txt generator</a></p>
+</main>
+<script>
+// User input is JSON-stringified before output; no innerHTML receives dynamic data.
+document.getElementById('b').addEventListener('click',()=>{
+ const name=document.getElementById('fname').value.trim();
+ const base=document.getElementById('furl').value.trim().replace(/\/+$/,'');
+ const cur=document.getElementById('fcur').value.trim()||'USD';
+ const eps=[];
+ document.getElementById('feps').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+  const p=l.split('|').map(s=>s.trim());
+  if(p[0]&&p[1])eps.push({path:p[0],price:Number(p[1]),unit:p[2]||'per call'});
+ });
+ const msg=document.getElementById('done');
+ const valid=eps.length>0&&eps.every(e=>Number.isFinite(e.price)&&e.price>0&&e.path.startsWith('/'))&&name&&base.startsWith('http');
+ if(!valid){
+  msg.textContent='Check: name set, base URL starts with http, every line has a path starting with "/" and a positive price.';
+  msg.style.color='#dc2626';msg.style.display='block';return;
+ }
+ const manifest={name,url:base,currency:cur,endpoints:eps,generatedBy:'sipiteno.com/agent-pricing-manifest'};
+ const out=document.getElementById('out');
+ out.textContent=JSON.stringify(manifest,null,2)+'\n';
+ out.style.display='block';
+ const snip=document.getElementById('fsnip');
+ snip.textContent='<link rel="pricing" href="'+base+'/pricing.json">';
+ snip.style.display='block';
+ msg.textContent='Manifest generated. Serve it at '+base+'/pricing.json and paste the tag into your HTML head.';
+ msg.style.color='#059669';msg.style.display='block';
+});
+</script>
+</body>
+</html>
