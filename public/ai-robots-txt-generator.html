@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Robots.txt Generator: Allow or Block GPTBot, ClaudeBot &amp; More | Sipiteno</title>
+<meta name="description" content="Free robots.txt generator for AI crawlers. Choose a preset - open to AI, block training bots, search only - or pick crawlers one by one (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot and more). Copy the file, host it at your domain root.">
+<link rel="canonical" href="https://sipiteno.com/ai-robots-txt-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI Robots.txt Generator","url":"https://sipiteno.com/ai-robots-txt-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free robots.txt generator for AI crawlers: presets for open-to-AI, block training bots, or search only, plus per-crawler control for GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot and more."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Which AI crawlers can I allow or block?","acceptedAnswer":{"@type":"Answer","text":"The generator covers the documented AI crawlers: GPTBot, OAI-SearchBot and ChatGPT-User (OpenAI), ClaudeBot, Claude-User and Claude-SearchBot (Anthropic), PerplexityBot and Perplexity-User, Google-Extended (Gemini training), Applebot-Extended, CCBot (Common Crawl), Bytespider (ByteDance) and meta-externalagent (Meta). Compliance varies by operator, but the major AI companies state they respect robots.txt."}},
+{"@type":"Question","name":"What is the difference between training bots and search bots?","acceptedAnswer":{"@type":"Answer","text":"Training bots (GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider, meta-externalagent) collect content to improve models. Search bots (OAI-SearchBot, Claude-SearchBot, PerplexityBot) index pages so the assistant can cite and link you when users ask. Blocking training bots keeps some control over your content while staying visible in AI answers."}},
+{"@type":"Question","name":"Where do I put the generated robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Host it at the root of your domain at https://yourdomain.com/robots.txt, replacing your existing file. Keep your existing rules for search engines like Googlebot, then add the AI crawler blocks from this generator. Verify it loads in a browser, then re-run the AI discovery check at sipiteno.com/ai-discovery-check."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+.presets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.presets button{padding:12px 8px;font-size:.9rem;background:#fff;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.presets button small{display:block;color:var(--mut);font-weight:400;margin-top:2px}
+.presets button.on{border-color:var(--brand);background:#eef2ff}
+.crawlers{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.cr{display:flex;align-items:center;gap:8px;font-size:.9rem;padding:7px 10px;border:1px solid var(--line);border-radius:8px}
+.cr input{width:16px;height:16px}
+.cr b{font-weight:600}
+.cr span{color:var(--mut);font-size:.78rem;display:block}
+#out{display:none;margin-top:20px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bar b{font-size:.95rem}
+.copy{padding:6px 14px;font-size:.85rem;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:6px}
+pre{background:#0b1020;color:#dbe4ff;padding:18px;border-radius:10px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre-wrap;margin:0}
+.hint{color:var(--mut);font-size:.82rem;margin-top:2px}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+@media(max-width:720px){.presets{grid-template-columns:1fr}.crawlers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>Robots.txt for AI crawlers, built in one click</h1>
+<p class="lead">Decide which AI assistants may read, cite and train on your site. Pick a preset or choose crawlers one by one, copy the file, host it at your domain root. Nothing leaves your browser.</p>
+<div class="presets">
+<button data-p="open">Open to AI<small>allow every crawler below</small></button>
+<button data-p="search" class="on">Search only<small>allow search bots, block training bots</small></button>
+<button data-p="block">Block all AI<small>disallow every crawler below</small></button>
+</div>
+<label style="font-size:.85rem;font-weight:600">Per-crawler override (leave untouched to follow the preset)</label>
+<div class="crawlers" id="cr"></div>
+<div id="out">
+<div class="bar"><b>robots.txt</b><button class="copy" id="c" type="button">Copy</button></div>
+<pre><code id="code"></code></pre>
+<div class="hint">Host at https://yourdomain.com/robots.txt, merged with your existing rules (keep your Googlebot and sitemap lines). Compliance varies by operator; the major AI companies state they respect robots.txt.</div>
+<div class="kitline">Visibility is step one. To get agents to <b>pay</b>, the <b>x402 Listing Kit</b> covers validation, previews, pricing and catalog distribution. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Check your AI visibility: <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/llms-txt-generator">llms.txt generator</a> &middot; <a href="/x402-api-check">is your paid API speaking x402?</a> &middot; <a href="/mcp-listing-check">MCP listing check</a> &middot; <a href="/storefront-check">storefront check</a></p>
+</div>
+</main>
+<script>
+// User input echoed via textContent only; innerHTML below only receives static strings.
+const CR=[
+ ['GPTBot','OpenAI, model training'],
+ ['OAI-SearchBot','OpenAI, search index'],
+ ['ChatGPT-User','OpenAI, user-initiated browsing'],
+ ['ClaudeBot','Anthropic, model training'],
+ ['Claude-SearchBot','Anthropic, search index'],
+ ['Claude-User','Anthropic, user-initiated'],
+ ['PerplexityBot','Perplexity, search index'],
+ ['Perplexity-User','Perplexity, user-initiated'],
+ ['Google-Extended','Gemini, model training'],
+ ['Applebot-Extended','Apple, model training'],
+ ['CCBot','Common Crawl, open dataset'],
+ ['Bytespider','ByteDance, model training'],
+ ['meta-externalagent','Meta, model training']
+];
+const TRAINING=new Set(['GPTBot','ClaudeBot','Google-Extended','Applebot-Extended','CCBot','Bytespider','meta-externalagent']);
+let preset='search', manual={};
+const cr=document.getElementById('cr');
+CR.forEach(([name,use])=>{
+ const l=document.createElement('label');l.className='cr';
+ const i=document.createElement('input');i.type='checkbox';i.dataset.n=name;
+ i.addEventListener('change',()=>{manual[name]=i.checked;preset=null;
+   document.querySelectorAll('.presets button').forEach(b=>b.classList.remove('on'));});
+ const box=document.createElement('div');
+ const b=document.createElement('b');b.textContent=name;
+ const s=document.createElement('span');s.textContent=use;
+ box.appendChild(b);box.appendChild(s);
+ l.appendChild(i);l.appendChild(box);cr.appendChild(l);
+});
+function setChecks(){
+ document.querySelectorAll('#cr input').forEach(i=>{
+  if(manual[i.dataset.n]!==undefined){i.checked=manual[i.dataset.n];return;}
+  i.checked = preset==='open' ? true : preset==='block' ? false : !TRAINING.has(i.dataset.n);
+ });
+}
+document.querySelectorAll('.presets button').forEach(b=>{
+ b.addEventListener('click',()=>{
+  preset=b.dataset.p;manual={};
+  document.querySelectorAll('.presets button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');setChecks();gen();
+ });
+});
+function gen(){
+ const lines=[];
+ for(const [name] of CR){
+  const allow = manual[name]!==undefined ? manual[name] : preset==='open' ? true : preset==='block' ? false : !TRAINING.has(name);
+  lines.push('User-agent: '+name,'Disallow: '+(allow?'':' /'),'');
+ }
+ const sm=document.getElementById('sm').value.trim();
+ if(sm)lines.push('Sitemap: '+sm);
+ document.getElementById('code').textContent=lines.join('\n');
+ document.getElementById('out').style.display='block';
+}
+// The innerHTML below is a static developer-controlled string (a label); no user data is interpolated into it.
+const sm=document.createElement('div');sm.style.marginBottom='12px';
+sm.innerHTML='<label style="font-size:.85rem;font-weight:600">Sitemap URL (optional)</label>';
+const si=document.createElement('input');si.id='sm';si.placeholder='https://yourdomain.com/sitemap.xml';si.style.width='100%';si.style.padding='10px 12px';si.style.fontSize='.95rem';si.style.border='1px solid var(--line)';si.style.borderRadius='8px';
+si.addEventListener('input',gen);sm.appendChild(si);cr.parentNode.insertBefore(sm,cr);
+setChecks();
+document.querySelector('.presets button[data-p=search]').classList.add('on');
+gen();
+document.getElementById('c').addEventListener('click',()=>{
+ navigator.clipboard.writeText(document.getElementById('code').textContent);
+ document.getElementById('c').textContent='Copied';
+ setTimeout(()=>{document.getElementById('c').textContent='Copy';},1500);
+});
+</script>
+</body>
+</html>
