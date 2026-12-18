@@ -22,6 +22,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [AGENTS.md generator](https://sipiteno.com/agents-md-generator): free AGENTS.md builder for AI coding agents working in your repository
 - [Agent skill generator](https://sipiteno.com/agent-skill-generator): free SKILL.md builder to package a workflow as a reusable agent skill
 - [MCP server.json generator](https://sipiteno.com/mcp-server-json-generator): free manifest builder for the official MCP Registry, matching the 2025-12-11 schema
+- [MCP config generator](https://sipiteno.com/mcp-config-generator): free ready-to-paste MCP install snippets for Claude Desktop, Cursor, Claude Code, Windsurf and VS Code
 - [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price
 - [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links
 - [Use Sipiteno tools inside Claude, ChatGPT and Cursor](https://sipiteno.com/connect): add the remote MCP server https://sipiteno.com/mcp
