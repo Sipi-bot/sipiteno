@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Task Cost Calculator: What One Agent Run Really Costs | Sipiteno</title>
+<meta name="description" content="Free agent cost calculator: enter your model's token prices, steps per task and paid tool calls, and see what one full agent run costs - and what you should charge per tool call to keep margins.">
+<link rel="canonical" href="https://sipiteno.com/agent-task-cost-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Agent Task Cost Calculator","url":"https://sipiteno.com/agent-task-cost-calculator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for agentic run economics: model token prices, steps per task, tool calls per run and their per-call price combine into a cost per completed agent task, with a suggested price per call at a target margin."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why does an agent task cost more than one API call?","acceptedAnswer":{"@type":"Answer","text":"An agent rarely calls an endpoint once. A single task can run 5-20 model turns, each turn re-sending the growing context, plus several tool calls along the way. The real cost per task is tokens per turn x turns plus tool fees - usually many times the price of one call. Pricing a tool against the whole run, not the single call, is what keeps margins."}},
+{"@type":"Question","name":"How should I price my tool for agent buyers?","acceptedAnswer":{"@type":"Answer","text":"Work backwards: take the cost of one full agent run, add your tool's own API costs per call, then set a per-call price that keeps the whole run affordable while paying you at your target margin. If your per-call fee pushes the run cost past what the task is worth to the buyer, agents will drop your tool."}},
+{"@type":"Question","name":"What is x402 and how does it fit in?","acceptedAnswer":{"@type":"Answer","text":"x402 is an open protocol that lets agent wallets pay per API call automatically (HTTP 402, stablecoin settlement, no accounts). It is the natural billing rail for per-call tool pricing. The free x402 API check at sipiteno.com/x402-api-check grades whether your endpoint is ready to accept agent payments."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.f label{display:block;font-size:.85rem;font-weight:600;margin-bottom:4px}
+.f input{width:100%;padding:9px 11px;font-size:.92rem;border:1px solid var(--line);border-radius:7px;font-family:inherit}
+.f .hint{font-size:.72rem;color:var(--mut)}
+.gen{padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.card{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:12px}
+.card h2{font-size:.95rem;margin:0 0 8px}
+.card table{width:100%;border-collapse:collapse;font-size:.92rem}
+.card td{padding:5px 0}
+.card td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.card tr.tot td{border-top:1px solid var(--line);padding-top:9px;font-weight:700}
+.big{font-size:1.5rem;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
+.note{color:var(--mut);font-size:.8rem;margin-top:8px}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+@media(max-width:720px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>What does one agent run actually cost you?</h1>
+<p class="lead">Enter your model prices and the shape of a typical task: turns, context size, paid tool calls. Get the real cost per completed task and a suggested per-call price at your target margin. Nothing leaves your browser.</p>
+<div class="two">
+<div class="f"><label>Input price (USD per 1M tokens)</label><input id="pi" type="number" step="0.01" value="3" min="0"><div class="hint">e.g. GPT-class mid-tier</div></div>
+<div class="f"><label>Output price (USD per 1M tokens)</label><input id="po" type="number" step="0.01" value="15" min="0"></div>
+<div class="f"><label>Context per turn (1K tokens)</label><input id="ctx" type="number" step="1" value="8" min="0"><div class="hint">prompt + history, resent every turn</div></div>
+<div class="f"><label>Output per turn (tokens)</label><input id="out" type="number" step="50" value="400" min="0"></div>
+<div class="f"><label>Model turns per task</label><input id="tn" type="number" step="1" value="10" min="1"></div>
+<div class="f"><label>Tool calls per task</label><input id="tc" type="number" step="1" value="4" min="0"></div>
+<div class="f"><label>Your per-call API cost (USD)</label><input id="oc" type="number" step="0.001" value="0.02" min="0"><div class="hint">upstream cost when your tool is called</div></div>
+<div class="f"><label>Target margin on your tool (%)</label><input id="mg" type="number" step="5" value="70" min="0" max="95"></div>
+</div>
+<button class="gen" id="b" type="button">Calculate run cost</button>
+<div id="out">
+<div class="card"><h2>Cost of one completed agent task</h2><table id="t1"></table></div>
+<div class="card"><h2>What to charge per tool call</h2><table id="t2"></table><div class="note" id="nt"></div></div>
+<div class="kitline">Pricing is the easy half. The <b>x402 Listing Kit</b> covers envelope validation, previews, pricing pages and catalog distribution so agent wallets can actually pay you. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">More free agent tools: <a href="/agent-price-check">agent price check</a> &middot; <a href="/x402-api-check">x402 API check</a> &middot; <a href="/x402-fee-check">x402 fee check</a> &middot; <a href="/tool-schema-generator">tool schema generator</a> &middot; <a href="/ai-discovery-check">AI discovery check</a></p>
+</div>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+function num(id,def){const v=parseFloat(document.getElementById(id).value);return isFinite(v)&&v>0?v:def;}
+function row(t,label,val,cls){
+ const tr=document.createElement('tr');if(cls)tr.className=cls;
+ const a=document.createElement('td');a.textContent=label;
+ const b=document.createElement('td');b.textContent=val;
+ tr.appendChild(a);tr.appendChild(b);t.appendChild(tr);
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const pi=num('pi',3),po=num('po',15);       // USD per 1M tokens
+ const ctxK=num('ctx',8),outT=num('out',400); // per turn
+ const turns=num('tn',10),calls=num('tc',4);
+ const apiCost=num('oc',0.02),margin=Math.min(num('mg',70),95)/100;
+ const inTok=ctxK*1000, inCost=turns*inTok/1e6*pi;
+ const outCost=turns*outT/1e6*po;
+ const modelCost=inCost+outCost;
+ const toolCost=calls*apiCost;
+ const runCost=modelCost+toolCost;
+ const price=apiCost<0.000001?0:apiCost/(1-margin);
+ const t1=document.getElementById('t1');t1.textContent='';
+ row(t1,'Model input: '+turns+' turns x '+inTok.toLocaleString()+' tokens','$'+inCost.toFixed(4));
+ row(t1,'Model output: '+turns+' turns x '+outT.toLocaleString()+' tokens','$'+outCost.toFixed(4));
+ row(t1,'Model subtotal','$'+modelCost.toFixed(4));
+ row(t1,'Tool fees: '+calls+' calls x $'+apiCost.toFixed(4),'$'+toolCost.toFixed(4));
+ row(t1,'Total per completed task','$'+runCost.toFixed(4),'tot');
+ const t2=document.getElementById('t2');t2.textContent='';
+ row(t2,'Your cost when called','$'+apiCost.toFixed(4));
+ row(t2,'Price at '+Math.round(margin*100)+'% margin','$'+price.toFixed(4),'tot');
+ row(t2,'Run cost with your fee (all calls yours)','$'+(modelCost+calls*price).toFixed(4));
+ const nt=document.getElementById('nt');
+ nt.textContent=runCost>0&&calls>0
+  ?'At $'+price.toFixed(4)+' per call, a task that calls only your tool costs $'+(modelCost+calls*price).toFixed(4)+' total. If that exceeds the value of the finished task, agents will drop the tool.'
+  :'Set your upstream per-call cost to get a price suggestion.';
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
