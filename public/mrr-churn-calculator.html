@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRR Churn Calculator: Free Subscription Loss Math | Sipiteno</title>
+<meta name="description" content="Free MRR churn calculator for subscription and API product sellers: enter starting MRR, new, expansion, churned and reactivated amounts, and see gross churn rate, net new MRR and net revenue retention - the three numbers that tell you whether recurring revenue is growing or quietly dying.">
+<link rel="canonical" href="https://sipiteno.com/mrr-churn-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"MRR Churn Calculator","url":"https://sipiteno.com/mrr-churn-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for subscription sellers: enter MRR at the start of the month plus new, expansion, churned and reactivated amounts, and get gross churn rate, net new MRR and net revenue retention in one table. Includes a compounding warning: a monthly churn rate converts to an annual loss much bigger than intuition suggests. Runs in your browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a good MRR churn rate?","acceptedAnswer":{"@type":"Answer","text":"For small subscription products, under 3% monthly gross churn is healthy and above 7% is an alarm: at 7% you lose about 58% of your revenue base in a year even before counting new sales. The compounding is the trap - churn rate applies every month to whatever is left, so a rate that looks survivable in month one empties the bucket by month twelve."}},
+{"@type":"Question","name":"What is the difference between gross churn and net revenue retention?","acceptedAnswer":{"@type":"Answer","text":"Gross churn only counts what left: churned MRR divided by starting MRR. Net revenue retention adds what came back: expansion and reactivation against the churn, all divided by starting MRR. Above 100% means existing customers are spending more even after the leavers - the strongest signal a subscription product can show. Below 100% means your growth depends entirely on winning more new customers than you lose."}},
+{"@type":"Question","name":"Why does churn hit tiny subscription products hardest?","acceptedAnswer":{"@type":"Answer","text":"Math and psychology. Math: one lost $9 subscription out of ten customers is 10% churn, a number that would panic a startup at scale. Psychology: at small ticket sizes nobody fights to save a subscription, and buyers of agent tools churn quietly because the tool still 'works', it just stopped being used. The fix is measuring it monthly - this calculator does that in one table - so the leak is visible before it drains the base."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:160px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+.sec h2{font-size:1rem;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+tr.tot td{font-weight:700;background:#eef2ff}
+.verdict{margin-top:12px;font-weight:700}
+.verdict.ok{color:var(--ok)}.verdict.warn{color:var(--warn)}.verdict.bad{color:var(--bad)}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Is your MRR growing or quietly dying?</h1>
+<p class="lead">Recurring revenue never dies loudly. Enter one month's numbers and see gross churn, net new MRR and net revenue retention - the three numbers that tell the truth.</p>
+<div class="row">
+<div><label for="f0">MRR at start of month *</label><input type="text" id="f0" placeholder="500"></div>
+<div><label for="fc">Currency</label><select id="fc"><option>USD</option><option>EUR</option></select></div>
+</div>
+<div class="row">
+<div><label for="fn">New MRR added</label><input type="text" id="fn" placeholder="80"></div>
+<div><label for="fe">Expansion MRR</label><input type="text" id="fe" placeholder="15"></div>
+<div><label for="fd">Churned MRR</label><input type="text" id="fd" placeholder="40"></div>
+<div><label for="fr">Reactivated MRR</label><input type="text" id="fr" placeholder="5"></div>
+</div>
+<button class="gen" id="b" type="button">Calculate churn</button>
+<div class="sec" id="out1"><h2>This month</h2><table><tbody id="tb"></tbody></table><div class="verdict" id="vd"></div><div class="hint" id="cpd"></div></div>
+<div class="kitline">Retention first, growth second. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/agent-task-cost-calculator">cost of one agent run</a> &middot; <a href="/api-usage-invoice-generator">invoice your API usage</a> &middot; <a href="/sla-credit-calculator">SLA credit calculator</a> &middot; <a href="/pricing-manifest-validator">pricing.json validator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+document.getElementById('b').addEventListener('click',()=>{
+ const num=id=>{const v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)&&v>0?v:0;};
+ const start=num('f0');if(!(start>0)){return;}
+ const nw=num('fn'),ex=num('fe'),ch=num('fd'),re=num('fr');
+ const cur=document.getElementById('fc').value;
+ if(!(ch<start)){return;}
+ const grossChurn=100*ch/start;
+ const netNew=nw+ex-ch+re;
+ const end=start+netNew;
+ const nrr=100*(start-ch+ex+re)/start;
+ const tb=document.getElementById('tb');tb.textContent='';
+ [['Gross churn rate',grossChurn.toFixed(2)+'%'],
+  ['Net new MRR',(netNew<0?'-':'')+cur+' '+Math.abs(netNew).toFixed(2)],
+  ['MRR at end of month',cur+' '+end.toFixed(2)],
+  ['Net revenue retention',nrr.toFixed(1)+'%']].forEach(([l,v],i)=>{
+  const tr=document.createElement('tr');if(i===3)tr.className='tot';
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=v;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ const vd=document.getElementById('vd');
+ const cls=grossChurn<=3?'ok':grossChurn<=7?'warn':'bad';
+ vd.className='verdict '+cls;
+ vd.textContent=grossChurn<=3
+  ?'Healthy: '+grossChurn.toFixed(2)+'% monthly churn is in the safe zone (under 3%).'
+  :grossChurn<=7
+  ?'Watch it: '+grossChurn.toFixed(2)+'% monthly churn leaks most of your base within a year.'
+  :'Alarm: '+grossChurn.toFixed(2)+'% monthly churn empties the bucket in months, not years.';
+ const annual=100*(1-Math.pow(1-grossChurn/100,12));
+ document.getElementById('cpd').textContent='Compounding check: at this rate you lose '+annual.toFixed(0)+'% of your revenue base over 12 months'+(nrr>=100?' - but retention above 100% means existing customers more than cover it.':'.');
+ document.getElementById('out1').style.display='block';
+});
+</script>
+</body>
+</html>
