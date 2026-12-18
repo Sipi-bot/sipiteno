@@ -1679,6 +1679,9 @@
     },
     "glama": {
       "status": "HEALTHY + CURRENT 18 Dec: connector bot.sipi/agent-prechecks description now 624 tools, status Healthy, uptime 100% 24h, auto-tested 02:38. TDQS 3.1/5: disambiguation 1/5 (A/B suffix names), tool count 1/5, completeness 2/5 - improving tool naming/descriptions in the catalog would raise Glama ranking; day task for owner, not a night fix. Claim ownership optional (GitHub)."
+    },
+    "tdqs": {
+      "status": "ANALYZED 18 Dec: all 627 tool descriptions complete (>150 chars), no degenerate min(TDQS) - the 40% min-weight term is safe. 404 tools lack explicit when-to-use guidance (Usage Guidelines = 20% of per-tool TDQS). Fix = writing real usage guidance per tool, NOT templated text; batch with owner review of a 10-tool sample before rollout. Disambiguation 1/5 and Tool Count 1/5 are structural (500+ similar names in one catalog) - would need splitting into several MCP surfaces; owner decision. Night loop takes no TDQS action."
     }
   },
   "suprsonic_47_2026_12_17": {
