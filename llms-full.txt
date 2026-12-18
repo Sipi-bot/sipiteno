@@ -848,7 +848,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (626 paid tools)
+## x402 tools: full list (628 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -930,6 +930,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Agent Bug Bounty Cost](https://sipiteno.com/x402-tools/x402-agent-bug-bounty-cost): $0.002 per call
 - [Agent Call Minutes Cost](https://sipiteno.com/x402-tools/x402-agent-call-minutes-cost): $0.002 per call
 - [Agent Captcha Cost](https://sipiteno.com/x402-tools/x402-agent-captcha-cost): $0.002 per call
+- [x402 Agent Checkout Survival](https://sipiteno.com/x402-tools/x402-agent-checkout-survival): $0.002 per call
 - [Agent CI Minutes Cost](https://sipiteno.com/x402-tools/x402-agent-ci-minutes-cost): $0.002 per call
 - [Agent Cloudflare Cost](https://sipiteno.com/x402-tools/x402-agent-cloudflare-cost): $0.002 per call
 - [Agent Compliance Cost](https://sipiteno.com/x402-tools/x402-agent-compliance-cost): $0.002 per call
@@ -1284,6 +1285,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Payment Hold](https://sipiteno.com/x402-tools/x402-payment-hold): $0.002 per call
 - [Payment Methods Manifest](https://sipiteno.com/x402-tools/x402-payment-methods-manifest): $0.002 per call
 - [Payment Policy](https://sipiteno.com/x402-tools/x402-payment-policy): $0.002 per call
+- [x402 Payout Threshold Timing](https://sipiteno.com/x402-tools/x402-payout-threshold-timing): $0.002 per call
 - [Payroll Run Cost](https://sipiteno.com/x402-tools/x402-payroll-run-cost): $0.002 per call
 - [PayTo Stability](https://sipiteno.com/x402-tools/x402-payto-stability): $0.002 per call
 - [PDF Text](https://sipiteno.com/x402-tools/x402-pdf-text): $0.002 per call
