@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook Retry Schedule Generator: Free Backoff Policy | Sipiteno</title>
+<meta name="description" content="Free webhook retry schedule generator: set max retries, initial delay and backoff multiplier, and get the exact retry timetable, a JSON policy your receiver or sender can adopt, and pseudocode with exponential backoff and jitter - the policy Stripe and Svix use for failed webhook deliveries.">
+<link rel="canonical" href="https://sipiteno.com/webhook-retry-schedule-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Webhook Retry Schedule Generator","url":"https://sipiteno.com/webhook-retry-schedule-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for webhook retry policies: enter the maximum number of retries, an initial delay in seconds, an exponential backoff multiplier and an optional delay cap, and get the exact retry timetable, a JSON policy document, and pseudocode with exponential backoff plus jitter. Mirrors the retry behavior of successful payment webhook providers."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many times should a webhook be retried?","acceptedAnswer":{"@type":"Answer","text":"Successful providers retry for roughly a day: about 5 to 8 attempts with exponential backoff covers transient outages without hammering a receiver that is gone for good. Start at a few seconds, multiply each gap (a common default is 2x), and stop at your final attempt. If a payment callback fails every retry, surface it to a human instead of retrying forever."}},
+{"@type":"Question","name":"Why add jitter to the backoff?","acceptedAnswer":{"@type":"Answer","text":"If your sender retries thousands of webhooks on the same fixed schedule, every attempt lands at the same moment and re-overloads a receiver that just came back from an outage. Jitter adds a small random spread to each delay so retries arrive across the interval instead of in one spike."}},
+{"@type":"Question","name":"What happens to money if my receiver misses a webhook?","acceptedAnswer":{"@type":"Answer","text":"The sender marked the payment as delivered or failed without you recording it, so your ledger drifts from reality. That is why the retry policy matters: a clear schedule plus an on-failure alert is the difference between a missed callback you fix in minutes and a reconciliation hole you find next month. Pair this with the free Webhook Test Event Generator to prove your receiver accepts valid and rejects tampered payloads."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 4px}
+input[type=number]{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+.sec h2{font-size:1rem;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+textarea{width:100%;min-height:120px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical;background:#f9fafb}
+pre{background:#f9fafb;border:1px solid var(--line);border-radius:9px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;overflow-x:auto;white-space:pre-wrap}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Give failed webhooks a real second chance</h1>
+<p class="lead">Set your retry policy and get the exact timetable, a JSON policy and pseudocode with jitter - the same pattern Stripe and Svix use so a brief outage never costs you a payment callback.</p>
+<label for="fmax">Max retries *</label>
+<input type="number" id="fmax" value="6" min="1" max="20">
+<div class="hint">Attempts after the first delivery failure. 5-8 is a sane range.</div>
+<label for="fini">Initial delay, seconds *</label>
+<input type="number" id="fini" value="5" min="1" max="3600">
+<label for="fmul">Backoff multiplier</label>
+<input type="number" id="fmul" value="2" min="1" max="10" step="0.1">
+<label for="fcap">Delay cap, seconds (optional)</label>
+<input type="number" id="fcap" placeholder="3600" min="1" max="86400">
+<button class="gen" id="b" type="button">Generate schedule</button>
+<div class="sec" id="out1"><h2>Retry timetable</h2><table id="tbl"><thead><tr><th>Attempt</th><th>Delay before</th><th>Human</th><th>Minutes since failure</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="sec" id="out2"><h2>Policy as JSON</h2><textarea id="tj" spellcheck="false" readonly></textarea></div>
+<div class="sec" id="out3"><h2>Pseudocode (with jitter)</h2><pre id="tp"></pre></div>
+<div class="kitline">Retrying hooks is step one. To make agents <b>pay</b>, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/webhook-test-event-generator">generate a signed test webhook</a> &middot; <a href="/webhook-signature-checker">verify a webhook signature</a> &middot; <a href="/x402-envelope-check">402 envelope validator</a> &middot; <a href="/pricing-manifest-validator">pricing.json validator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+function fmt(s){
+ if(s<60)return s+' s';
+ if(s<3600)return (s/60).toFixed(s%60?1:0)+' min';
+ return (s/3600).toFixed(s%3600?1:0)+' h';
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const max=parseInt(document.getElementById('fmax').value,10);
+ const ini=parseInt(document.getElementById('fini').value,10);
+ const mul=parseFloat(document.getElementById('fmul').value);
+ const capRaw=document.getElementById('fcap').value;
+ const cap=capRaw?parseInt(capRaw,10):null;
+ if(!(max>=1&&max<=20&&ini>=1&&ini<=3600&&mul>=1&&mul<=10)){return;}
+ const delays=[];let d=ini;
+ for(let i=0;i<max;i++){
+  delays.push(cap?Math.min(d,cap):d);
+  d=d*mul;
+ }
+ const tb=document.getElementById('tb');tb.textContent='';
+ let total=0;
+ delays.forEach((dl,i)=>{
+  total+=dl;
+  const tr=document.createElement('tr');
+  const cells=[String(i+1),dl+' s',fmt(dl),fmt(total)];
+  cells.forEach(c=>{const td=document.createElement('td');td.textContent=c;tr.appendChild(td);});
+  tb.appendChild(tr);
+ });
+ const policy={maxRetries:max,initialDelaySeconds:ini,backoffMultiplier:mul,maxDelaySeconds:cap,delaysSeconds:delays,createdBy:'sipiteno.com/webhook-retry-schedule-generator'};
+ document.getElementById('tj').textContent=JSON.stringify(policy,null,2)+'\n';
+ const capLine=cap?'delay = Math.min(delay * '+mul+', '+cap+')':'delay = delay * '+mul;
+ document.getElementById('tp').textContent=
+"attempt = 0\n\
+delay = "+ini+"\n\
+while attempt < "+max+":\n\
+    sleep(delay + random(0, delay * 0.1))   # jitter: spread retry spikes\n\
+    ok = deliver_webhook()\n\
+    if ok: break\n\
+    attempt += 1\n\
+    "+capLine;
+ document.getElementById('out1').style.display='block';
+ document.getElementById('out2').style.display='block';
+ document.getElementById('out3').style.display='block';
+});
+</script>
+</body>
+</html>
