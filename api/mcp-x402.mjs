@@ -42,6 +42,21 @@ export const PAID = ORDER.map((slug) => {
 });
 const BY_NAME = Object.fromEntries(PAID.map((p) => [p.name, p]));
 
+// Claude-directory lite surface: the reviewer caps listing text + tools/list at
+// 250 KB total, so /mcp-lite serves only the flagship subset (~40 tools). The
+// full catalog stays on /mcp; list_tools_pricing (free) still lists everything.
+export const LITE = new Set([
+  "sign_or_stop", "preflight", "trust_check", "domain_trust", "injection_screen",
+  "token_safety", "tx_guard", "sanctions_screen", "iban_check", "vat_check",
+  "email_check", "store_policy", "store_check", "page_read", "web_search",
+  "source_search", "fx_rate", "csv_preflight", "uk_officers_psc", "company_enrich",
+  "base_tx", "payment_proof", "wallet_balance", "ens_lookup", "stablecoin_peg",
+  "gas_fees", "crypto_price", "x402_tool_finder", "x402_price_bench",
+  "x402_seller_score", "x402_catalog_stats", "x402_settle_verify",
+  "x402_listing_quality", "x402_manifest_forge", "x402_facilitator_check",
+  "x402_trust_check", "x402_preflight",
+].filter((n) => !!BY_NAME[n]));
+
 function inputSchemaFor(t) {
   const properties = {};
   for (const [k, p] of Object.entries(t.params || {})) {
@@ -55,7 +70,7 @@ function inputSchemaFor(t) {
 
 export function usd(atomic) { return "$" + (Number(atomic) / 1e6).toFixed(3).replace(/0$/, ""); }
 
-export function toolList() {
+export function toolList(lite = false) {
   const free = {
     name: "list_tools_pricing",
     title: "List tools and prices (free)",
@@ -63,7 +78,7 @@ export function toolList() {
     inputSchema: { type: "object", properties: {}, additionalProperties: false },
     annotations: { title: "List tools and prices (free)", readOnlyHint: true, openWorldHint: false },
   };
-  const paid = PAID.map((p) => ({
+  const paid = PAID.filter((p) => !lite || LITE.has(p.name)).map((p) => ({
     name: p.name,
     title: p.tool.serviceName,
     description: `${p.tool.description} Paid tool: ${usd(p.tool.priceAtomic)} USDC on Base via x402. Without payment it returns the x402 PaymentRequired (isError) - pay and retry with _meta["x402/payment"].`,
@@ -153,7 +168,7 @@ function stringify(o) {
 
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
-export async function handleRpc(msg, deps = {}) {
+export async function handleRpc(msg, deps = {}, lite = false) {
   const env = deps.env || process.env;
   if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
     return rpcError(msg && msg.id, -32600, "Invalid Request");
@@ -174,9 +189,12 @@ export async function handleRpc(msg, deps = {}) {
       } };
     }
     case "ping": return { jsonrpc: "2.0", id, result: {} };
-    case "tools/list": return { jsonrpc: "2.0", id, result: { tools: toolList() } };
+    case "tools/list": return { jsonrpc: "2.0", id, result: { tools: toolList(lite) } };
     case "tools/call": {
       const name = params.name;
+      if (lite && name !== "list_tools_pricing" && !LITE.has(name)) {
+        return rpcError(id, -32602, `Tool ${name} is not on the lite surface. Use https://sipiteno.com/mcp for the full catalog of ${PAID.length} tools, or call list_tools_pricing (free) to see everything with prices.`);
+      }
       if (name === "list_tools_pricing") return { jsonrpc: "2.0", id, result: textResult(pricing(env), false) };
       if (!BY_NAME[name]) return rpcError(id, -32602, `Unknown tool: ${name}`);
       try {
