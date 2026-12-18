@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Bill Estimator: Free Monthly Agent API Cost Calculator | Sipiteno</title>
+<meta name="description" content="Free monthly API bill estimator for agent operators: list each paid API with its per-call price and your daily call volume, and get the monthly and yearly cost per provider plus a total - the budget check to run before an automation starts calling paid endpoints.">
+<link rel="canonical" href="https://sipiteno.com/api-bill-estimator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"API Bill Estimator","url":"https://sipiteno.com/api-bill-estimator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator for agent operators: list each paid API with its price per call and expected calls per day, and see the monthly and yearly bill per provider plus a grand total, in USD or EUR. Built for budgeting automations that call paid endpoints before the first invoice arrives."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much will my agent spend on paid APIs per month?","acceptedAnswer":{"@type":"Answer","text":"Multiply price per call by calls per day by 30. A $0.005 endpoint called 200 times a day costs about $30 a month. The danger is the stack effect: five tools at a few dollars each month look harmless separately and surprise you together. This estimator sums every provider into one number so you budget the stack, not the endpoints."}},
+{"@type":"Question","name":"Does call volume include retries?","acceptedAnswer":{"@type":"Answer","text":"Usually no, and that is where estimates break. Retries, timeouts that still bill, and agent loops that re-run a task count as real calls on most providers. If your automation retries on failure, add a margin of 10 to 30 percent to the daily volume before you budget."}},
+{"@type":"Question","name":"How do I keep the bill down?","acceptedAnswer":{"@type":"Answer","text":"Three levers, in order of impact: cache results that repeat (many agent calls ask the same question twice), batch small calls into one bigger call where the provider allows it, and pick endpoints priced per task rather than per token. Check a provider's machine-readable price list first - if they publish one, you can compare on price before you integrate."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 4px}
+textarea{width:100%;min-height:130px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+select,input[type=number]{padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+.sec h2{font-size:1rem;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+tr.total td{font-weight:700;background:#eef2ff}
+.total-line{margin-top:10px;font-size:1rem;font-weight:700;color:var(--ok)}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>What will your agent's API stack cost per month?</h1>
+<p class="lead">List every paid endpoint your automation calls, with its price and daily volume. Get the monthly and yearly bill per provider, plus one total. The budget check to run before the first invoice arrives.</p>
+<label for="fprov">Providers (one per line) *</label>
+<textarea id="fprov" placeholder="web-search API | 0.004 | 150
+browser rendering | 0.010 | 40
+payment webhook relays | 0.002 | 500"></textarea>
+<div class="hint">Format per line: provider name | price per call | calls per day.</div>
+<label for="fcur">Currency</label>
+<select id="fcur"><option>USD</option><option>EUR</option></select>
+<label for="fmargin">Retry margin, % (optional)</label>
+<input type="number" id="fmargin" placeholder="15" min="0" max="100">
+<div class="hint">Retries and timeouts still bill. 10-30% is a sane margin for automations that retry.</div>
+<button class="gen" id="b" type="button">Estimate bill</button>
+<div class="sec" id="out1"><h2>Monthly bill</h2><table><thead><tr><th>Provider</th><th>Per call</th><th>Calls/day</th><th>Per month</th><th>Per year</th></tr></thead><tbody id="tb"></tbody></table><div class="total-line" id="tline"></div></div>
+<div class="kitline">Budgeting the stack is step one. To make agents <b>pay you</b>, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/agent-task-cost-calculator">cost of one agent run</a> &middot; <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/pricing-manifest-validator">pricing.json validator</a> &middot; <a href="/x402-fee-check">what do you keep per call?</a> &middot; <a href="/webhook-retry-schedule-generator">webhook retry policy</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+document.getElementById('b').addEventListener('click',()=>{
+ const cur=document.getElementById('fcur').value;
+ const mg=parseFloat(document.getElementById('fmargin').value)||0;
+ if(!(mg>=0&&mg<=100)){return;}
+ const rows=[];
+ document.getElementById('fprov').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+  const p=l.split('|').map(s=>s.trim());
+  const price=parseFloat(p[1]);const vol=parseInt(p[2],10);
+  if(p[0]&&Number.isFinite(price)&&price>0&&Number.isInteger(vol)&&vol>0)rows.push({name:p[0],price,vol});
+ });
+ if(!rows.length){return;}
+ const tb=document.getElementById('tb');tb.textContent='';
+ let totalM=0;
+ rows.forEach(r=>{
+  const daily=r.vol*(1+mg/100);
+  const m=daily*r.price*30;totalM+=m;
+  const tr=document.createElement('tr');
+  [r.name,r.price.toFixed(4),String(r.vol),cur+' '+m.toFixed(2),cur+' '+(m*12).toFixed(2)].forEach(c=>{
+   const td=document.createElement('td');td.textContent=c;tr.appendChild(td);
+  });
+  tb.appendChild(tr);
+ });
+ const tr=document.createElement('tr');tr.className='total';
+ ['Total','','',cur+' '+totalM.toFixed(2),cur+' '+(totalM*12).toFixed(2)].forEach(c=>{
+  const td=document.createElement('td');td.textContent=c;tr.appendChild(td);
+ });
+ tb.appendChild(tr);
+ document.getElementById('tline').textContent='Total: about '+cur+' '+totalM.toFixed(2)+' per month, '+cur+' '+(totalM*12).toFixed(2)+' per year'+(mg?' (incl. '+mg+'% retry margin)':'')+'.';
+ document.getElementById('out1').style.display='block';
+});
+</script>
+</body>
+</html>
