@@ -1673,6 +1673,9 @@
     },
     "rapidapi": {
       "status": "DEFERRED: seller onboarding needs RapidAPI account with their subscription billing model - conflicts with x402 pay-per-call pricing. Needs owner decision on free-tier exposure before listing. Not autonomous."
+    },
+    "devpost": {
+      "status": "SUBMITTED CONFIRMED 18 Dec: devpost.com/software/paid-tool-scout, submitted to Open Agentic Web Challenge (cognizant-agenticweb.devpost.com, deadline Jan 11 2027). Account sales@sipiteno.com (Google OAuth, portfolio sales705). Full description, demo video youtu.be/grbJXEMC6rA, links to live site+manifest+repo (Sipi-bot, MIT). Gallery not published by managers yet - normal. Edits allowed until deadline; site is live and validator PASS."
     }
   },
   "suprsonic_47_2026_12_17": {
