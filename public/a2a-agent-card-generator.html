@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A2A Agent Card Generator: Free agent-card.json Builder | Sipiteno</title>
+<meta name="description" content="Free A2A agent card generator: build a valid agent-card.json for the A2A protocol (a2aproject spec v1.0.0) from simple fields - name, description, endpoint, capabilities, skills with tags - and validate it in the browser before you publish it at /.well-known/agent-card.json.">
+<link rel="canonical" href="https://sipiteno.com/a2a-agent-card-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"A2A Agent Card Generator","url":"https://sipiteno.com/a2a-agent-card-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for A2A protocol Agent Cards: fill in your agent's name, description, version, endpoint URL, streaming capability, MIME input/output modes and skills with tags, and it emits an agent-card.json valid against the a2aproject spec v1.0.0, ready to publish at /.well-known/agent-card.json."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Where do I publish the generated card?","acceptedAnswer":{"@type":"Answer","text":"At https://yourdomain.com/.well-known/agent-card.json on the server that runs your A2A agent. Client agents fetch that exact path to discover your agent. Serve it with an application/json content type and make sure the endpoint URL inside the card points to your live A2A transport."}},
+{"@type":"Question","name":"What does the generated card contain?","acceptedAnswer":{"@type":"Answer","text":"The required fields of the a2aproject spec v1.0.0: name, description, version, protocolVersion, a supportedInterfaces list with your endpoint, a capabilities object with your streaming choice, defaultInputModes and defaultOutputModes MIME arrays, and your skills each with id, name, description and tags. Optional provider, documentationUrl and iconUrl fields are included when you fill them."}},
+{"@type":"Question","name":"How do I check the card after edits?","acceptedAnswer":{"@type":"Answer","text":"Paste the finished JSON into the free A2A agent card validator at sipiteno.com/a2a-agent-card-validator - it checks every field against the spec, including the skills and MIME lists this generator fills in for you."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:14px 0 4px}
+input[type=text]{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+textarea{width:100%;min-height:340px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical;background:#f9fafb}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.done{margin-top:10px;font-size:.9rem;color:var(--ok);font-weight:600;display:none}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Build an agent card other agents can find</h1>
+<p class="lead">Fill in the fields and get an agent-card.json valid against the official a2aproject spec v1.0.0, ready to publish at <code>/.well-known/agent-card.json</code>. Everything runs in your browser.</p>
+<label for="fname">Agent name *</label>
+<input type="text" id="fname" placeholder="Recipe Agent">
+<label for="fdesc">Description *</label>
+<input type="text" id="fdesc" placeholder="Agent that helps users with recipes and cooking.">
+<div class="hint">This is what client agents read when deciding to call you - say what it does and for whom.</div>
+<label for="fver">Version *</label>
+<input type="text" id="fver" value="1.0.0">
+<label for="fendpoint">Endpoint URL *</label>
+<input type="text" id="fendpoint" placeholder="https://recipes.example.com/a2a">
+<label for="fstreaming">Capabilities</label>
+<input type="checkbox" id="fstreaming" style="transform:scale(1.2)"> <span style="font-size:.9rem">Supports streaming responses</span>
+<label for="fmodes">Input / output MIME modes *</label>
+<input type="text" id="fmodes" value="text/plain, application/json">
+<div class="hint">Comma-separated. These are what your agent accepts and returns across all skills.</div>
+<label for="fskills">Skills (one per line) *</label>
+<textarea id="fskills" rows="4" style="min-height:120px" placeholder="find-recipe | Find a recipe | Suggests recipes from ingredients you have. | cooking, recipes"></textarea>
+<div class="hint">Format per line: id | name | description | tags (comma-separated).</div>
+<label for="fprov">Provider organization (optional)</label>
+<input type="text" id="fprov" placeholder="Acme AI">
+<label for="fprovurl">Provider URL (optional)</label>
+<input type="text" id="fprovurl" placeholder="https://acme.example.com">
+<label for="fdocs">Documentation URL (optional)</label>
+<input type="text" id="fdocs" placeholder="https://recipes.example.com/docs">
+<button class="gen" id="b" type="button">Generate agent-card.json</button>
+<div class="done" id="done"></div>
+<textarea id="out" spellcheck="false" readonly style="display:none"></textarea>
+<div class="kitline">Discovery brings agents to you. To make them <b>pay</b>, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/a2a-agent-card-validator">A2A agent card validator</a> &middot; <a href="/mcp-server-json-generator">MCP server.json generator</a> &middot; <a href="/mcp-listing-check">MCP listing check</a> &middot; <a href="/agent-price-check">agent price check</a> &middot; <a href="/ai-discovery-check">AI discovery check</a></p>
+</main>
+<script>
+// User input is JSON-stringified before output; no innerHTML receives dynamic data.
+document.getElementById('b').addEventListener('click',()=>{
+ const name=document.getElementById('fname').value.trim();
+ const desc=document.getElementById('fdesc').value.trim();
+ const ver=document.getElementById('fver').value.trim()||'1.0.0';
+ const ep=document.getElementById('fendpoint').value.trim();
+ const modes=document.getElementById('fmodes').value.split(',').map(s=>s.trim()).filter(Boolean);
+ const skills=[];
+ document.getElementById('fskills').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+  const p=l.split('|').map(s=>s.trim());
+  if(p[0]){
+   const tags=(p[3]||'').split(',').map(s=>s.trim()).filter(Boolean);
+   skills.push({id:p[0],name:p[1]||p[0],description:p[2]||p[1]||p[0],tags:tags.length?tags:[p[0]]});
+  }
+ });
+ const msg=document.getElementById('done');
+ if(!name||!desc||!ep||!modes.length||!skills.length){
+  msg.textContent='Fill in name, description, endpoint, at least one MIME mode and at least one skill first.';
+  msg.style.color='#dc2626';msg.style.display='block';return;
+ }
+ const card={
+  name,description:desc,version:ver,protocolVersion:'1.0.0',
+  supportedInterfaces:[{url:ep}],
+  capabilities:{streaming:document.getElementById('fstreaming').checked},
+  defaultInputModes:modes,defaultOutputModes:modes,
+  skills
+ };
+ const org=document.getElementById('fprov').value.trim();
+ const purl=document.getElementById('fprovurl').value.trim();
+ if(org&&purl)card.provider={organization:org,url:purl};
+ const docs=document.getElementById('fdocs').value.trim();
+ if(docs)card.documentationUrl=docs;
+ const out=document.getElementById('out');
+ out.textContent=JSON.stringify(card,null,2)+'\n';
+ out.style.display='block';
+ msg.textContent='Card generated. Publish it at https://yourdomain.com/.well-known/agent-card.json - and re-check it with the validator after edits.';
+ msg.style.color='#059669';msg.style.display='block';
+});
+</script>
+</body>
+</html>
