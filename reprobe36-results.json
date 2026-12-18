@@ -1,0 +1,218 @@
+[
+ {
+  "slug": "x402-extract-quotes",
+  "url": "https://sipiteno.com/api/x402/x402-extract-quotes",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-description-quality",
+  "url": "https://sipiteno.com/api/x402/x402-description-quality",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-first-tx-flag",
+  "url": "https://sipiteno.com/api/x402/x402-first-tx-flag",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-vendor-allowlist",
+  "url": "https://sipiteno.com/api/x402/x402-vendor-allowlist",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-delegation-arc",
+  "url": "https://sipiteno.com/api/x402/x402-delegation-arc",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-upto-plan",
+  "url": "https://sipiteno.com/api/x402/x402-upto-plan",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-buyer-concentration",
+  "url": "https://sipiteno.com/api/x402/x402-buyer-concentration",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-category-fit",
+  "url": "https://sipiteno.com/api/x402/x402-category-fit",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-seller-qualification",
+  "url": "https://sipiteno.com/api/x402/x402-seller-qualification",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-volume-hygiene",
+  "url": "https://sipiteno.com/api/x402/x402-volume-hygiene",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-support-deflection-roi",
+  "url": "https://sipiteno.com/api/x402/x402-support-deflection-roi",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-cart-abandonment-recovery",
+  "url": "https://sipiteno.com/api/x402/x402-cart-abandonment-recovery",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-docs-decay-cost",
+  "url": "https://sipiteno.com/api/x402/x402-docs-decay-cost",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-incident-oncall-cost",
+  "url": "https://sipiteno.com/api/x402/x402-incident-oncall-cost",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-abtest-runtime-cost",
+  "url": "https://sipiteno.com/api/x402/x402-abtest-runtime-cost",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-reconciliation-cost",
+  "url": "https://sipiteno.com/api/x402/x402-reconciliation-cost",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-contractor-vs-hire",
+  "url": "https://sipiteno.com/api/x402/x402-contractor-vs-hire",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-email-blast-roi",
+  "url": "https://sipiteno.com/api/x402/x402-email-blast-roi",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-reorder-point-cost",
+  "url": "https://sipiteno.com/api/x402/x402-reorder-point-cost",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-affiliate-payout-audit",
+  "url": "https://sipiteno.com/api/x402/x402-affiliate-payout-audit",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-email-sequence-decay",
+  "url": "https://sipiteno.com/api/x402/x402-email-sequence-decay",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-ad-fatigue-rotate",
+  "url": "https://sipiteno.com/api/x402/x402-ad-fatigue-rotate",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-fba-storage-fee",
+  "url": "https://sipiteno.com/api/x402/x402-fba-storage-fee",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-annual-discount-fit",
+  "url": "https://sipiteno.com/api/x402/x402-annual-discount-fit",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-freemium-margin",
+  "url": "https://sipiteno.com/api/x402/x402-freemium-margin",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-cold-email-warmup",
+  "url": "https://sipiteno.com/api/x402/x402-cold-email-warmup",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-cancel-flow-save-rate",
+  "url": "https://sipiteno.com/api/x402/x402-cancel-flow-save-rate",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-podcast-sponsor-roi",
+  "url": "https://sipiteno.com/api/x402/x402-podcast-sponsor-roi",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-app-store-tax-fit",
+  "url": "https://sipiteno.com/api/x402/x402-app-store-tax-fit",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-influencer-seeding-roi",
+  "url": "https://sipiteno.com/api/x402/x402-influencer-seeding-roi",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-sales-call-no-show-cost",
+  "url": "https://sipiteno.com/api/x402/x402-sales-call-no-show-cost",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-seo-content-decay-cost",
+  "url": "https://sipiteno.com/api/x402/x402-seo-content-decay-cost",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-subscription-pause-fit",
+  "url": "https://sipiteno.com/api/x402/x402-subscription-pause-fit",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-churn-prediction-payback",
+  "url": "https://sipiteno.com/api/x402/x402-churn-prediction-payback",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-review-response-roi",
+  "url": "https://sipiteno.com/api/x402/x402-review-response-roi",
+  "status": 402,
+  "example": null
+ },
+ {
+  "slug": "x402-email-deliverability-cost",
+  "url": "https://sipiteno.com/api/x402/x402-email-deliverability-cost",
+  "status": 402,
+  "example": null
+ }
+]

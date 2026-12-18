@@ -1,0 +1,680 @@
+{
+ "settled": 110,
+ "balance": 0.953056,
+ "results": [
+  {
+   "slug": "list402",
+   "status": 402,
+   "settled": "no",
+   "note": "no example in body",
+   "error": "Payment required"
+  },
+  {
+   "slug": "x402-feedback",
+   "status": 400,
+   "settled": "no",
+   "note": "no example in body",
+   "error": "message_required"
+  },
+  {
+   "slug": "x402-agent-localization-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-localization-cost?word_count=8200&languages=12&per_word_cost_usd=0.055&review_pct=25&review_rate_us"
+  },
+  {
+   "slug": "x402-feature-flag-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-feature-flag-cost?seats=10&flags_active=34&seat_cost_usd=30&mau=50000&per_mau_cost_usd=0.005&setup_hours="
+  },
+  {
+   "slug": "x402-vector-search-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-vector-search-cost?queries_per_month=2000000&price_per_million_queries_usd=8.00&storage_gb=12&price_per_g"
+  },
+  {
+   "slug": "x402-agent-contract-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-contract-cost?contracts_per_month=60&envelope_cost_usd=15&hourly_rate_usd=85&review_minutes=30&auto"
+  },
+  {
+   "slug": "x402-agent-data-labeling-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-data-labeling-cost?examples_count=20000&per_label_usd=0.12&qa_rework_pct=10"
+  },
+  {
+   "slug": "x402-agent-call-minutes-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-call-minutes-cost?minutes_per_month=5000&per_minute_usd=0.15&platform_monthly_usd=99&calls_resolved"
+  },
+  {
+   "slug": "x402-agent-ci-minutes-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-ci-minutes-cost?minutes_per_month=30000&per_minute_usd=0.008&runner_multiplier=2&platform_monthly_u"
+  },
+  {
+   "slug": "x402-agent-scheduling-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-scheduling-cost?meetings_per_month=60&value_per_meeting_usd=250&platform_monthly_usd=12&no_show_pct"
+  },
+  {
+   "slug": "x402-agent-copyqa-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-copyqa-cost?words_per_month=80000&seats=6&seat_cost_usd=15&minutes_per_1k_words=5&hourly_rate_usd=4"
+  },
+  {
+   "slug": "x402-agent-egress-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-egress-cost?gb_per_month=20000&price_per_gb_usd=0.05&free_allowance_gb=100&cdn_offload_pct=0"
+  },
+  {
+   "slug": "x402-agent-secrets-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-secrets-cost?secrets_count=250&team_members=8&seat_cost_usd=8&rotation_hours=3&hourly_rate_usd=85"
+  },
+  {
+   "slug": "x402-agent-form-builder-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-form-builder-cost?responses_per_month=5000&forms=8&platform_monthly_usd=89&completion_pct=65&spam_p"
+  },
+  {
+   "slug": "x402-agent-kb-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-kb-cost?pages=1200&seats=14&seat_cost_usd=10&stale_pct=40&refresh_hours=6&hourly_rate_usd=50"
+  },
+  {
+   "slug": "x402-agent-helpdesk-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-helpdesk-cost?tickets_per_month=800&seats=5&seat_cost_usd=19&deflection_pct=30&minutes_per_ticket=1"
+  },
+  {
+   "slug": "x402-agent-backup-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-backup-cost?data_gb=5000&price_per_gb_usd=0.006&retention_multiplier=2&restore_drill_hours=4&hourly"
+  },
+  {
+   "slug": "x402-agent-status-page-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-status-page-cost?incidents_per_month=12&subscribers=1200&platform_monthly_usd=99&notify_minutes=8&h"
+  },
+  {
+   "slug": "x402-agent-sms-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-sms-cost?messages_per_month=12000&segments_avg=1.6&price_per_segment_usd=0.0079&platform_monthly_us"
+  },
+  {
+   "slug": "x402-agent-transcription-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-transcription-cost?audio_minutes=9000&price_per_minute_usd=0.0043&redundancy_pct=15&human_review_mi"
+  },
+  {
+   "slug": "x402-agent-maps-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-maps-cost?calls_per_month=50000&price_per_call_usd=0.005&premium_pct=0&premium_multiplier=5&duplica"
+  },
+  {
+   "slug": "x402-agent-scraper-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-scraper-cost?requests_per_month=100000&price_per_request_usd=0.001&proxy_multiplier=2&block_pct=25&"
+  },
+  {
+   "slug": "x402-agent-accounting-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-accounting-cost?seats=6&transactions_per_month=2400&seat_cost_usd=35&recon_hours=9&hourly_rate_usd="
+  },
+  {
+   "slug": "x402-agent-adspend-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-adspend-cost?spend_monthly_usd=4000&conversions_per_month=40&target_cpa_usd=50&waste_pct=25"
+  },
+  {
+   "slug": "x402-agent-crm-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-crm-cost?seats=12&active_sellers=5&seat_cost_usd=100&stale_contacts_pct=40&cleanup_hours=10&hourly_"
+  },
+  {
+   "slug": "x402-agent-time-tracking-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-time-tracking-cost?tracked_hours=600&hourly_rate_usd=75&billable_pct=65&unbilled_pct=22"
+  },
+  {
+   "slug": "x402-agent-seo-tools-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-seo-tools-cost?subscriptions_monthly_usd=400&tracked_keywords=2000&reports_used_pct=25"
+  },
+  {
+   "slug": "x402-agent-support-resolution-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-support-resolution-cost?tickets_per_month=800&ai_resolution_pct=40&ai_cost_per_resolution_usd=0.99&"
+  },
+  {
+   "slug": "x402-agent-olap-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-olap-cost?queries_per_month=100000&credits_per_query=0.5&credit_price_usd=2.3&idle_pct=20"
+  },
+  {
+   "slug": "x402-agent-storage-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-storage-cost?seats=25&active_users=9&seat_cost_usd=15&stale_files_pct=45&storage_gb=500&per_gb_usd="
+  },
+  {
+   "slug": "x402-agent-survey-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-survey-cost?responses_per_month=8000&price_per_response_usd=0.5&seats=3&seat_cost_usd=30&partial_pc"
+  },
+  {
+   "slug": "x402-agent-webinar-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-webinar-cost?registrants=5000&price_per_registrant_usd=0.35&show_rate_pct=40&platform_monthly_usd=9"
+  },
+  {
+   "slug": "x402-agent-recruiting-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-recruiting-cost?seats=4&hires_per_month=6&seat_cost_usd=170&ignored_pct=70&recruiter_hours_per_hire"
+  },
+  {
+   "slug": "x402-agent-kyc-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-kyc-cost?verifications_per_month=400&price_per_verification_usd=1.25&pass_rate_pct=78&manual_review"
+  },
+  {
+   "slug": "x402-agent-background-check-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-background-check-cost?screens_per_month=60&price_per_screen_usd=55&rerun_pct=18&candidate_drop_pct="
+  },
+  {
+   "slug": "x402-agent-job-board-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-job-board-cost?sponsored_posts_per_month=5&applicants_per_month=400&price_per_post_usd=120&qualifie"
+  },
+  {
+   "slug": "x402-agent-conference-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-conference-cost?events_per_month=1&tickets_per_event=4&price_per_ticket_usd=800&booth_cost_usd=5000"
+  },
+  {
+   "slug": "x402-agent-ecommerce-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-ecommerce-cost?gmv_monthly_usd=12000&aov_usd=60&payment_fee_pct=2.9&platform_fee_pct=0.5&apps_month"
+  },
+  {
+   "slug": "x402-agent-legal-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-legal-cost?docs_per_month=3&price_per_doc_usd=150&retainer_monthly_usd=1000&retainer_hours_used=2&r"
+  },
+  {
+   "slug": "x402-agent-stripe-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-stripe-cost?gmv_monthly_usd=50000&aov_usd=50&disputes_per_month=5&dispute_fee_usd=15&intl_pct=20&in"
+  },
+  {
+   "slug": "x402-agent-lambda-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-lambda-cost?invocations_monthly=5000000&memory_mb=1024&avg_duration_ms=300&memory_used_pct=40"
+  },
+  {
+   "slug": "x402-agent-booking-noshow-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-booking-noshow-cost?appointments_monthly=200&avg_value_usd=80&no_show_pct=12"
+  },
+  {
+   "slug": "x402-agent-retool-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-retool-cost?builders=10&viewers=40"
+  },
+  {
+   "slug": "x402-agent-session-replay-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-session-replay-cost?sessions_monthly=200000&capture_pct=25"
+  },
+  {
+   "slug": "x402-agent-pm-seat-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-pm-seat-cost?seats=60&active_contributors=30"
+  },
+  {
+   "slug": "x402-agent-airtable-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-airtable-cost?bases=12&seats=25&api_calls_monthly=120000"
+  },
+  {
+   "slug": "x402-agent-notion-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-notion-cost?seats=30&guests=45"
+  },
+  {
+   "slug": "x402-agent-analytics-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-analytics-cost?mtus=120000&events_monthly=30000000"
+  },
+  {
+   "slug": "x402-agent-newsletter-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-newsletter-cost?subscribers=25000&open_rate_pct=22"
+  },
+  {
+   "slug": "x402-agent-database-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-database-cost?prod_compute_hours=730&branches_always_on=8"
+  },
+  {
+   "slug": "x402-agent-llm-spend-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-llm-spend-cost?input_tokens_monthly=80000000&output_tokens_monthly=6000000"
+  },
+  {
+   "slug": "x402-agent-mpp-channel-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-mpp-channel-cost?calls_monthly=10000&per_call_price_usd=0.002"
+  },
+  {
+   "slug": "x402-micropayments-price-floor",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-micropayments-price-floor?current_price_usd=0.002&settlement_fee_usd=0.0002"
+  },
+  {
+   "slug": "x402-chain-coverage-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-chain-coverage-cost?chain=cardano&calls_monthly=100000"
+  },
+  {
+   "slug": "x402-agent-approval-lag-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-approval-lag-cost?approvals_monthly=300&avg_wait_min=15"
+  },
+  {
+   "slug": "x402-payer-risk-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-payer-risk-cost?total_volume_usd=500&top_payer_volume_usd=420&payers_count=3&repeat_payers=1"
+  },
+  {
+   "slug": "x402-agent-web-bot-auth-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-web-bot-auth-cost?agent_calls_monthly=5000&has_web_bot_auth=0"
+  },
+  {
+   "slug": "x402-agent-readiness",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-readiness?url=stripe.com"
+  },
+  {
+   "slug": "x402-payer-quality-audit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-payer-quality-audit?address=0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85&days=3"
+  },
+  {
+   "slug": "x402-foundation-readiness",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-foundation-readiness?url=sipiteno.com"
+  },
+  {
+   "slug": "x402-monetization-gateway-readiness",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-monetization-gateway-readiness?url=https%3A%2F%2Fsipiteno.com%2Fapi%2Fx402%2Fx402-seller-score"
+  },
+  {
+   "slug": "x402-mcp-listing-check",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-mcp-listing-check?url=sipiteno.com"
+  },
+  {
+   "slug": "x402-price-intel",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-price-intel?category=pricing-tools&price_usd=0.005"
+  },
+  {
+   "slug": "x402-sla-check",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-sla-check?url=https%3A%2F%2Fsipiteno.com%2Fapi%2Fx402%2Fx402-seller-score"
+  },
+  {
+   "slug": "x402-test-buy-readiness",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-test-buy-readiness?url=https%3A%2F%2Fsipiteno.com%2Fapi%2Fx402%2Fx402-seller-score"
+  },
+  {
+   "slug": "x402-quote-stability-check",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-quote-stability-check?url=https%3A%2F%2Fsipiteno.com%2Fapi%2Fx402%2Fx402-seller-score"
+  },
+  {
+   "slug": "x402-overcharge-guard",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-overcharge-guard?url=https%3A%2F%2Fsipiteno.com%2Fapi%2Fx402%2Fx402-seller-score&category=trust"
+  },
+  {
+   "slug": "x402-buyer-conformance-suite",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-buyer-conformance-suite?url=https%3A%2F%2Fsipiteno.com%2Fapi%2Fx402%2Fx402-seller-score&category=trust"
+  },
+  {
+   "slug": "x402-organic-bar-check",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-organic-bar-check?revenue_usd=42.50&buyers=2&avg_payment_usd=0.002"
+  },
+  {
+   "slug": "x402-organic-progress-tracker",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-organic-progress-tracker?revenue_now=12.40&buyers_now=2&avg_now=0.002&revenue_prev=8.10&buyers_prev=1&avg"
+  },
+  {
+   "slug": "x402-promoted-placement-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-promoted-placement-fit?title=x402+quote+stability+check&description=Verify+your+x402+402+quote+holds+acro"
+  },
+  {
+   "slug": "x402-retention-bar-check",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-retention-bar-check?funded_wallets=40&topped_up_within_30d=29&minutes_to_first_payment=35"
+  },
+  {
+   "slug": "x402-agent-credential-exposure",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-credential-exposure?store_credentials=y&accept_single_use_tokens=n&log_payment_fields=y&email_payme"
+  },
+  {
+   "slug": "x402-churn-sanity-check",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-churn-sanity-check?churn_claimed_pct=1.5&customers_start=400&customers_end=520&churned_customers=96&new_c"
+  },
+  {
+   "slug": "x402-sandbox-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-sandbox-fit?test_calls_day=200&price_usdc=0.002&sandbox_setup_hours=4&hourly_rate_usd=60&sandbox_cost_mon"
+  },
+  {
+   "slug": "x402-image-gen-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-image-gen-cost?images_day=80&price_per_image_usd=0.04&regen_rate_pct=25&storage_gb_month=12&storage_usd_g"
+  },
+  {
+   "slug": "x402-tts-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-tts-cost?chars_day=20000&price_per_1k_chars_usd=0.10&retry_rate_pct=15&chars_per_audio_minute=1000&human_"
+  },
+  {
+   "slug": "x402-video-gen-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-video-gen-cost?clips_day=10&seconds_per_clip=10&price_per_second_usd=0.15&regen_rate_pct=25&human_editor_"
+  },
+  {
+   "slug": "x402-lifetime-deal-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-lifetime-deal-fit?seats_sold=300&price_ltd_usd=69&avg_monthly_value_usd=9&avg_lifetime_months=8&support_c"
+  },
+  {
+   "slug": "x402-bank-link-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-bank-link-cost?links_month=500&price_per_link_usd=0.60&reauth_rate_pct=10&manual_minutes_per_link=6&ops_u"
+  },
+  {
+   "slug": "x402-browser-agent-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-browser-agent-cost?sessions_day=200&minutes_per_session=4&infra_usd_minute=0.004&fail_rate_pct=12&takeove"
+  },
+  {
+   "slug": "x402-ocr-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-ocr-cost?pages_month=20000&price_per_page_usd=0.10&correction_rate_pct=12&correction_minutes_per_page=2&t"
+  },
+  {
+   "slug": "x402-ssl-cert-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-ssl-cert-cost?domains=50&renew_minutes=15&ops_usd_hour=30&miss_rate_pct=2&outage_cost_usd=2500&auto_month"
+  },
+  {
+   "slug": "x402-cohort-mrr-forecast",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-cohort-mrr-forecast?cohorts_month=100&arpu_usd=29&m1_retention_pct=70&m3_retention_pct=85&cac_usd=120&tar"
+  },
+  {
+   "slug": "x402-machine-paywall-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-machine-paywall-fit?agent_requests_month=5000000&infra_cost_per_1000_usd=0.01&price_per_1000_usd=0.05&pay"
+  },
+  {
+   "slug": "x402-agent-autonomy-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-autonomy-fit?tasks_month=4000&autonomy_rate_pct=70&review_minutes_per_task=3&ops_usd_hour=30&auto_e"
+  },
+  {
+   "slug": "x402-agent-permission-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-permission-fit?integrations_month=20&provision_minutes_per_key=20&ops_usd_hour=40&over_scope_pct=30"
+  },
+  {
+   "slug": "x402-agent-orchestration-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-orchestration-cost?tasks_month=1000&single_usd_per_task=0.50&pipeline_agents=4&handoff_overhead_pct"
+  },
+  {
+   "slug": "x402-agent-spend-cap-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-spend-cap-fit?tasks_month=10000&spend_per_task_usd=0.05&cap_block_rate_pct=3&retry_cost_usd_per_blo"
+  },
+  {
+   "slug": "x402-agent-token-vault-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-token-vault-fit?card_ops_minutes_month=600&ops_usd_hour=35&pci_audit_usd_month=1500&vault_fee_usd_m"
+  },
+  {
+   "slug": "x402-instant-settlement-value",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-instant-settlement-value?revenue_month_usd=50000&card_settlement_days=30&apr_pct=12&instant_cost_usd_mont"
+  },
+  {
+   "slug": "x402-agent-audit-trail-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-audit-trail-fit?payments_month=5000&dispute_rate_pct=2&avg_dispute_cost_usd=220&win_rate_uplift_pct"
+  },
+  {
+   "slug": "x402-browser-fleet-hosting-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-browser-fleet-hosting-fit?browser_hours_month=3000&managed_usd_per_hour=0.50&self_host_infra_usd_month=12"
+  },
+  {
+   "slug": "x402-tool-paywall-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-tool-paywall-fit?free_calls_month=2000000&infra_cost_per_1000_usd=0.10&price_per_1000_usd=1.00&pay_conver"
+  },
+  {
+   "slug": "x402-agent-model-router-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-model-router-fit?calls_month=100000&premium_usd_per_call=0.02&cheap_usd_per_call=0.004&routable_pct"
+  },
+  {
+   "slug": "x402-data-licensing-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-data-licensing-fit?monthly_visits=1000000&ad_rpm_usd=3&agent_attrition_pct=20&license_offer_usd_month=150"
+  },
+  {
+   "slug": "x402-agent-liability-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-liability-fit?gated_tasks_month=2000&review_minutes_per_task=3&ops_usd_hour=40&premium_usd_month=15"
+  },
+  {
+   "slug": "x402-agent-marketplace-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-marketplace-fit?marketplace_sales_usd_month=2000&marketplace_fee_pct=5&direct_sales_usd_month=800&d"
+  },
+  {
+   "slug": "x402-net-terms-vs-instant-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-net-terms-vs-instant-fit?invoice_usd_month=50000&net_days=30&capital_apr_pct=12&default_rate_pct=1&instan"
+  },
+  {
+   "slug": "x402-guided-onboarding-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-guided-onboarding-fit?signups_month=150&guided_minutes_per_signup=45&ops_usd_hour=40&activation_uplift_pc"
+  },
+  {
+   "slug": "x402-clearing-readiness",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-clearing-readiness?calls_per_day=400&price_per_call_usd=0.002&delivery_proof=hash_receipt&payout_delay_ho"
+  },
+  {
+   "slug": "x402-kya-tier-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-kya-tier-fit?avg_transaction_usd=5&transactions_per_day=200&anon_fraud_loss_pct=4&kyc_cost_per_check_usd="
+  },
+  {
+   "slug": "x402-card-vs-protocol-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-card-vs-protocol-fit?sales_usd_month=20000&agent_share_pct=25&card_fee_pct=2.9&chargeback_rate_pct=1.2&ch"
+  },
+  {
+   "slug": "x402-wallet-fund-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-wallet-fund-fit?monthly_agent_spend_usd=500&calls_per_month=3000&card_wallet_fee_pct=1.5&self_custody_fee"
+  },
+  {
+   "slug": "x402-ai-act-disclosure-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-ai-act-disclosure-fit?serves_eu_users=yes&ai_generated_content=yes&direct_to_consumer=no&human_review_pct"
+  },
+  {
+   "slug": "x402-seller-protection-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-seller-protection-fit?payment_rail=paypal_agentic_vcard&agent_identity_verified=no&digital_delivery=yes&o"
+  },
+  {
+   "slug": "x402-agent-partner-conversion-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-agent-partner-conversion-fit?monthly_agent_sessions=5000&baseline_conversion_pct=2&uplift_multiple=3.0&av"
+  },
+  {
+   "slug": "x402-split-payout-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-split-payout-fit?payees_count=4&monthly_split_payments=600&manual_payout_usd_each=0.85&split_overhead_usd"
+  },
+  {
+   "slug": "x402-seller-traction-benchmark",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-seller-traction-benchmark?monthly_gross_usdc=37.5&distinct_paying_wallets=9&top_buyer_share_pct=48&months"
+  },
+  {
+   "slug": "x402-regional-rail-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-regional-rail-fit?region_revenue_usd_month=5000&integration_cost_usd=800&rail_fee_pct=2.5&launch_horizon_"
+  },
+  {
+   "slug": "x402-chain-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-chain-fit?chain=shibarium&expected_chain_revenue_usd_month=500&integration_cost_usd=600&launch_horizon_mo"
+  },
+  {
+   "slug": "x402-funnel-gap",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-funnel-gap?preview_calls_30d=12&paid_calls_30d=4&unique_payers_30d=3&repeat_payers_30d=1&price_per_call_u"
+  }
+ ]
+}

@@ -1,0 +1,672 @@
+{
+ "settled": 110,
+ "balance": 0.542056,
+ "results": [
+  {
+   "slug": "x402-word-frequency",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"top\":[[\"cat\",2],[\"mat\",1],[\"napped\",1]],\"tokens\":5,\"unique"
+  },
+  {
+   "slug": "x402-sentences",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"count\":2,\"sentences\":[\"Dr. Smith paid $3.14 in the U.S.A. "
+  },
+  {
+   "slug": "x402-url-parse",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"scheme\":\"https\",\"host\":\"example.com\",\"port\":\"8443\",\"path\":"
+  },
+  {
+   "slug": "x402-byte-size",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"readable\":\"1.5 MB\",\"bytes\":1536000,\"base\":1000,\"x402\":{\"pa"
+  },
+  {
+   "slug": "x402-text-extract",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"text\":\"%3Cp%3EHello%20%3Cb%3Eworld%3C%2Fb%3E%3C%2Fp%3E\",\"o"
+  },
+  {
+   "slug": "x402-rot-shift",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"result\":\"Hello World\",\"shift\":\"13\",\"x402\":{\"paid\":true,\"am"
+  },
+  {
+   "slug": "x402-text-stats",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"characters\":19,\"characters_no_spaces\":14,\"words\":6,\"senten"
+  },
+  {
+   "slug": "x402-text-wrap",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"result\":\"one very long line\\nof text\",\"original_length\":26"
+  },
+  {
+   "slug": "x402-list-format",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"items\":[\"apple\",\"pear\",\"plum\"],\"count\":3,\"formatted\":\"appl"
+  },
+  {
+   "slug": "x402-toml-json",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"mode\":\"toml\",\"json\":{\"tool\":{}},\"warnings\":[],\"x402\":{\"pai"
+  },
+  {
+   "slug": "x402-card-validate",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"masked\":\"4***********1111\",\"luhn\":true,\"brand\":\"visa\",\"dig"
+  },
+  {
+   "slug": "x402-date-math",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"input\":\"2026-01-31\",\"clamped\":true,\"add\":[\"+1m\",\"+\",\"1\",\"m"
+  },
+  {
+   "slug": "x402-grammar-count",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"input\":\"apple\",\"singular\":\"apple\",\"plural\":\"apples\",\"artic"
+  },
+  {
+   "slug": "x402-geo-distance",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"points\":[{\"input\":\"40.7128,-74.0060\",\"lat\":40.7128,\"lon\":-"
+  },
+  {
+   "slug": "x402-percent",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"op\":\"of\",\"a\":15,\"b\":240,\"result\":36,\"formula\":\"15% of 240 "
+  },
+  {
+   "slug": "x402-filename-clean",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"input\":\"report%3A%20final%20v2%3F.pdf\",\"clean\":\"report%3A%"
+  },
+  {
+   "slug": "x402-jwt-decode",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"header\":{\"alg\":\"HS256\"},\"payload\":{\"sub\":\"u-1\",\"exp\":99999"
+  },
+  {
+   "slug": "x402-mac-info",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"input\":\"b8-27-eb-12-34-56\",\"valid\":true,\"normalized\":{\"col"
+  },
+  {
+   "slug": "x402-duration-format",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"human\":\"2h 15m 30s\",\"iso\":\"PT2H15M30S\",\"spoken\":\"2 hours, "
+  },
+  {
+   "slug": "x402-html-escape",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"result\":\"%3Cscript%3Ex%3C%2Fscript%3Ehello\",\"mode\":\"escape"
+  },
+  {
+   "slug": "x402-md-table",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"table\":\"| col1 | col2 | col3 | col4 |\\n| --- | --- | --- |"
+  },
+  {
+   "slug": "x402-niche-audit",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"keyword\":\"iban\",\"searched\":[\"iban\",\"iban check\",\"iban vali"
+  },
+  {
+   "slug": "x402-listing-quality",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"score\":20,\"verdict\":\"not ready - fix before paying any lis"
+  },
+  {
+   "slug": "x402-color-contrast",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"fg\":\"#767676\",\"bg\":\"#ffffff\",\"ratio\":4.54,\"aa_normal\":true"
+  },
+  {
+   "slug": "x402-utm-builder",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"url\":\"https://sipiteno.com/x402?utm_source=reddit&utm_medi"
+  },
+  {
+   "slug": "x402-pay-decode",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"parsed\":true,\"scheme\":\"unknown\",\"network\":\"base\",\"asset\":\""
+  },
+  {
+   "slug": "company-enrich",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"domain\":\"linear.app\",\"name\":\"Linear\",\"description\":\"Linear"
+  },
+  {
+   "slug": "csv-preflight",
+   "status": 402,
+   "settled": "no",
+   "head": "{\"x402Version\":2,\"error\":\"Payment required\",\"resource\":{\"url"
+  },
+  {
+   "slug": "gas-cost-estimate",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"to\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"gas_unit"
+  },
+  {
+   "slug": "source-search",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"useful_count\":5,\"results\":[{\"rank\":1,\"source\":\"wikipedia\","
+  },
+  {
+   "slug": "x402-bill-audit",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"endpoint\":\"https://sipiteno.com/api/x402/x402-catalog-stat"
+  },
+  {
+   "slug": "x402-buy-advisor",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"q\":\"weather\",\"matched\":50,\"pick\":{\"name\":\"wallets-demo-sel"
+  },
+  {
+   "slug": "x402-compat-check",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"endpoint\":\"https://sipiteno.com/api/x402/x402-catalog-stat"
+  },
+  {
+   "slug": "x402-facilitator-check",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"facilitator\":\"https://facilitator.payai.network\",\"reachabl"
+  },
+  {
+   "slug": "x402-latency-probe",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"endpoint\":\"https://sipiteno.com/api/x402/x402-catalog-stat"
+  },
+  {
+   "slug": "x402-manifest-diff",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"a\":{\"domain\":\"sipiteno.com\",\"resources\":601},\"b\":{\"domain\""
+  },
+  {
+   "slug": "x402-manifest-forge",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"manifest\":{\"resources\":[{\"url\":\"https://mysite.com/api/wea"
+  },
+  {
+   "slug": "x402-price-check",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"endpoint\":\"https://sipiteno.com/api/x402/x402-catalog-stat"
+  },
+  {
+   "slug": "x402-price-forge",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"cost\":0.001,\"margin\":0.7,\"suggested_price\":0.003333,\"break"
+  },
+  {
+   "slug": "x402-price-rank",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"category\":\"data.defi\",\"endpoint\":null,\"price\":0.01,\"sample"
+  },
+  {
+   "slug": "x402-revenue-scan",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"wallet\":\"0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85\",\"hour"
+  },
+  {
+   "slug": "x402-seller-compare",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"domain_a\":\"sipiteno.com\",\"domain_b\":\"weather.cyberwarex.co"
+  },
+  {
+   "slug": "x402-seller-dashboard",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"domain\":\"sipiteno.com\",\"tools\":601,\"payto\":\"0xe30f9cf88d8A"
+  },
+  {
+   "slug": "x402-seller-health",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"domain\":\"sipiteno.com\",\"declared\":100,\"healthy\":100,\"broke"
+  },
+  {
+   "slug": "x402-seller-score",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"domain\":\"sipiteno.com\",\"listings\":50,\"verified\":50,\"catego"
+  },
+  {
+   "slug": "x402-settle-verify",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"tx\":\"0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f"
+  },
+  {
+   "slug": "x402-sla-probe",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"endpoint\":\"https://sipiteno.com/api/x402/x402-catalog-stat"
+  },
+  {
+   "slug": "x402-spend-forecast",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"price_per_call\":0.003,\"calls_per_day\":200,\"burst\":1.5,\"bud"
+  },
+  {
+   "slug": "x402-spend-scan",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"wallet\":\"0xF0c793636277356DC2c12F215e770E415957edbf\",\"hour"
+  },
+  {
+   "slug": "x402-tool-finder",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"q\":\"weather\",\"matched\":50,\"cheapest\":0.001,\"median\":0.002,"
+  },
+  {
+   "slug": "x402-tx-audit",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"transactions\":[{\"tx\":\"0xbcf8671f2618ff5a2c2f7c5bc456c2e232"
+  },
+  {
+   "slug": "x402-text-case",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"result\":\"The Quick Brown Fox Jumps\",\"mode\":\"title\",\"x402\":"
+  },
+  {
+   "slug": "x402-csv-transpose",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"rows\":2,\"cols\":2,\"csv\":\"name,Ada,Alan\\nage,36,41\\n\",\"x402\""
+  },
+  {
+   "slug": "x402-strip-html",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"text\":\"Title\\n\\nHello & welcome.\",\"tags_removed\":5,\"words\""
+  },
+  {
+   "slug": "x402-time-ago",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"phrase\":\"2 days ago\",\"unit\":\"day\",\"value\":2,\"diff_seconds\""
+  },
+  {
+   "slug": "x402-num-abbreviate",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"abbreviated\":\"1.23M\",\"original\":1234567,\"suffix\":\"M\",\"x402"
+  },
+  {
+   "slug": "x402-sort-lines",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"text\":\"apple\\nbanana\\ncherry\",\"lines\":3,\"x402\":{\"paid\":tru"
+  },
+  {
+   "slug": "x402-line-numbers",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"text\":\"1|def hi():\\n2|    print('hi')\",\"lines\":2,\"x402\":{\""
+  },
+  {
+   "slug": "x402-url-encode",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"text\":\"hello%20world%26more\",\"mode\":\"encode\",\"length\":20,\""
+  },
+  {
+   "slug": "x402-ini-json",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"text\":{\"server\":{\"port\":\"8080\"}},\"sections\":1,\"keys\":1,\"x4"
+  },
+  {
+   "slug": "x402-plist-json",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"text\":{\"id\":7},\"type\":\"dict\",\"x402\":{\"paid\":true,\"amount\":"
+  },
+  {
+   "slug": "x402-env-parse",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"text\":{\"PORT\":\"8080\",\"HOST\":\"localhost\"},\"keys\":2,\"x402\":{"
+  },
+  {
+   "slug": "x402-timestamp-convert",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"iso\":\"2025-12-10T23:50:00.000Z\",\"human\":\"Wed, 10 Dec 2025,"
+  },
+  {
+   "slug": "x402-soundex",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"code\":\"R163\",\"input\":\"Robert\",\"x402\":{\"paid\":true,\"amount\""
+  },
+  {
+   "slug": "x402-reading-time",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"words\":7,\"minutes\":0.031,\"seconds\":1.9,\"chars\":35,\"sentenc"
+  },
+  {
+   "slug": "x402-extract-emails",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"emails\":[\"sales@sipiteno.com\",\"ops@acme.io\"],\"total\":3,\"un"
+  },
+  {
+   "slug": "x402-color-convert",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"hex\":\"#ff8800\",\"rgb\":[255,136,0],\"hsl\":[32,100,50],\"x402\":"
+  },
+  {
+   "slug": "x402-password-strength",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"entropy_bits\":85.4,\"verdict\":\"excellent\",\"weaknesses\":[],\""
+  },
+  {
+   "slug": "x402-extract-phones",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"phones\":[{\"raw\":\"+1 (555) 123-4567\",\"digits\":\"15551234567\""
+  },
+  {
+   "slug": "x402-extract-domains",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"domains\":[\"sipiteno.com\",\"acme.io\"],\"total\":3,\"unique\":2,\""
+  },
+  {
+   "slug": "x402-parse-name",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"salutation\":\"Dr\",\"first_name\":\"Jane\",\"middle_name\":\"A.\",\"l"
+  },
+  {
+   "slug": "x402-strip-accents",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"result\":\"cafe Zoe naive\",\"chars\":14,\"x402\":{\"paid\":true,\"a"
+  },
+  {
+   "slug": "x402-normalize-whitespace",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"result\":\"hello world\\nnext line\",\"chars_before\":27,\"chars_"
+  },
+  {
+   "slug": "x402-alphabet-index",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"mode\":\"excel_to_name\",\"input\":\"702\",\"output\":\"ZZ\",\"x402\":{"
+  },
+  {
+   "slug": "x402-extract-ips",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"ips\":[{\"ip\":\"10.0.0.5\",\"valid\":true,\"first_at\":12},{\"ip\":\""
+  },
+  {
+   "slug": "x402-country-codes",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"hit\":true,\"code\":\"UA\",\"name\":\"Ukraine\",\"currency\":\"UAH\",\"x"
+  },
+  {
+   "slug": "x402-extract-nums",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"numbers\":[{\"value\":41,\"raw\":\"41\",\"first_at\":8},{\"value\":12"
+  },
+  {
+   "slug": "x402-strip-markdown",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"plain\":\"Title\\nbold and x\",\"chars_before\":37,\"chars_after\""
+  },
+  {
+   "slug": "x402-url-resolve",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"resolved\":\"https://example.com/img/logo.png\",\"x402\":{\"paid"
+  },
+  {
+   "slug": "x402-extract-times",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"times\":[{\"hhmm\":\"14:05\",\"raw\":\"14:05\",\"first_at\":8},{\"hhmm"
+  },
+  {
+   "slug": "x402-extract-money",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"amounts\":[{\"value\":1250.5,\"currency\":\"USD\",\"raw\":\"$1,250.5"
+  },
+  {
+   "slug": "x402-iso-week",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"iso_week\":50,\"week_year\":2026,\"monday\":\"2026-12-07\",\"sunda"
+  },
+  {
+   "slug": "x402-extract-macs",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"macs\":[{\"mac\":\"aa:bb:cc:dd:ee:ff\",\"raw\":\"AA-BB-CC-DD-EE-FF"
+  },
+  {
+   "slug": "x402-fiscal-quarter",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"fiscal_year\":2026,\"quarter\":3,\"label\":\"FY2026-Q3\",\"start\":"
+  },
+  {
+   "slug": "x402-extract-cashtags",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"cashtags\":[{\"ticker\":\"AAPL\",\"raw\":\"$AAPL\",\"first_at\":6},{\""
+  },
+  {
+   "slug": "x402-extract-hex-colors",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"colors\":[{\"hex\":\"#1a2b3c\",\"raw\":\"#1A2b3C\",\"first_at\":8},{\""
+  },
+  {
+   "slug": "x402-extract-rgb-colors",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"colors\":[{\"rgb\":[26,43,60],\"hex\":\"#1a2b3c\",\"first_at\":3},{"
+  },
+  {
+   "slug": "x402-extract-timezones",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"timezones\":[{\"tz\":\"Europe/Kyiv\",\"raw\":\"europe/kyiv\",\"first"
+  },
+  {
+   "slug": "x402-extract-ports",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"ports\":[{\"port\":5432,\"host\":\"db.prod.internal\",\"raw\":\"db.p"
+  },
+  {
+   "slug": "x402-extract-measurements",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"measurements\":[{\"value\":5,\"unit\":\"kg\",\"family\":\"weight\",\"c"
+  },
+  {
+   "slug": "x402-extract-md-links",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"links\":[{\"text\":\"docs\",\"url\":\"https://x.com/a\",\"first_at\":"
+  },
+  {
+   "slug": "x402-extract-handles",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"handles\":[{\"handle\":\"maryan_k\",\"raw\":\"@Maryan_K\",\"first_at"
+  },
+  {
+   "slug": "x402-extract-emojis",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"emojis\":[{\"emoji\":\"🎉\",\"occurrences\":2,\"first_at\":13},{\"em"
+  },
+  {
+   "slug": "x402-extract-code-blocks",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"blocks\":[{\"lang\":\"python\",\"code\":\"print('hi')\",\"line_count"
+  },
+  {
+   "slug": "x402-extract-uuids",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"uuids\":[{\"uuid\":\"550e8400-e29b-41d4-a716-446655440000\",\"ra"
+  },
+  {
+   "slug": "x402-extract-roman-numerals",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"numerals\":[{\"numeral\":\"XIV\",\"value\":14,\"first_at\":8},{\"num"
+  },
+  {
+   "slug": "x402-number-words",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"numbers\":[{\"words\":\"twenty-five\",\"value\":25,\"first_at\":4}]"
+  },
+  {
+   "slug": "x402-extract-file-paths",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"paths\":[{\"path\":\"/var/log/app.log\",\"style\":\"posix\",\"first_"
+  },
+  {
+   "slug": "x402-extract-temperatures",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"readings\":[{\"raw\":\"23C\",\"value\":23,\"unit\":\"celsius\",\"celsi"
+  },
+  {
+   "slug": "x402-extract-versions",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"versions\":[{\"raw\":\"v2.1.0-beta.1\",\"major\":2,\"minor\":1,\"pat"
+  },
+  {
+   "slug": "x402-extract-palindromes",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"palindromes\":[{\"word\":\"Level\",\"length\":5,\"first_at\":0},{\"w"
+  },
+  {
+   "slug": "x402-extract-hashtags",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"hashtags\":[{\"tag\":\"launch\",\"casing\":\"launch\",\"occurrences\""
+  },
+  {
+   "slug": "x402-extract-acronyms",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"acronyms\":[{\"acronym\":\"NASA\",\"letters\":4,\"expansion\":null,"
+  },
+  {
+   "slug": "x402-extract-coordinates",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"coordinates\":[{\"latitude\":48.8566,\"longitude\":2.3522,\"lat_"
+  },
+  {
+   "slug": "x402-extract-distances",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"distances\":[{\"raw\":\"5 km\",\"value\":5,\"unit\":\"km\",\"meters\":5"
+  },
+  {
+   "slug": "x402-extract-volumes",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"volumes\":[{\"raw\":\"500 ml\",\"value\":500,\"unit\":\"ml\",\"liters\""
+  },
+  {
+   "slug": "x402-extract-speeds",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"speeds\":[{\"raw\":\"90 km/h\",\"value\":90,\"unit\":\"kmh\",\"mps\":25"
+  },
+  {
+   "slug": "x402-extract-fractions",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"fractions\":[{\"raw\":\"1/2\",\"numerator\":1,\"denominator\":2,\"de"
+  },
+  {
+   "slug": "x402-extract-elevations",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"elevations\":[{\"raw\":\"1,500 m\",\"value\":1500,\"unit\":\"m\",\"met"
+  },
+  {
+   "slug": "x402-extract-bearings",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"bearings\":[{\"raw\":\"45 degrees\",\"degrees\":45,\"compass\":\"NE\""
+  },
+  {
+   "slug": "x402-extract-dimensions",
+   "status": 200,
+   "settled": "yes",
+   "head": "{\"dimensions\":[{\"raw\":\"1920x1080\",\"width\":1920,\"height\":1080"
+  }
+ ]
+}

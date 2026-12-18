@@ -1,0 +1,222 @@
+{
+ "settled": 36,
+ "balance": 0.238056,
+ "results": [
+  {
+   "slug": "x402-extract-quotes",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-extract-quotes?text=she+said+%22fast+delivery%22+ok"
+  },
+  {
+   "slug": "x402-description-quality",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-description-quality?description=Fetches+crypto+prices.+Use+when+an+agent+needs+spot+quotes+before+a+trade"
+  },
+  {
+   "slug": "x402-first-tx-flag",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-first-tx-flag?input=%7B%22registry_joined_at%22%3A%222026-01-15T00%3A00%3A00Z%22%2C%22payments_made%22%3A"
+  },
+  {
+   "slug": "x402-vendor-allowlist",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-vendor-allowlist?mode=make&owner=agent-owner.example&vendors=%5B%7B%22name%22%3A%22Example+Data%22%2C%22d"
+  },
+  {
+   "slug": "x402-delegation-arc",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-delegation-arc?mode=grade&actions=%5B%7B%22type%22%3A%22purchase%22%2C%22had_rule%22%3Atrue%2C%22within_b"
+  },
+  {
+   "slug": "x402-upto-plan",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-upto-plan?upto_cap_usd=500&expected_units=100&unit_price_usd=2&variance_pct=20"
+  },
+  {
+   "slug": "x402-buyer-concentration",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-buyer-concentration?buyer_revenues_csv=5000%2C3000%2C1200%2C400%2C250"
+  },
+  {
+   "slug": "x402-category-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-category-fit?category=other&monthly_calls=5000"
+  },
+  {
+   "slug": "x402-seller-qualification",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-seller-qualification?unique_buyers=7&total_received_tx=40&self_paid_tx=5&test_tx=3"
+  },
+  {
+   "slug": "x402-volume-hygiene",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-volume-hygiene?raw_volume_usd=135700000&raw_tx_count=178300000&wash_test_share_pct=89"
+  },
+  {
+   "slug": "x402-support-deflection-roi",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-support-deflection-roi?tickets_per_month=800&human_cost_per_ticket_usd=6&deflection_pct=40&ai_cost_per_de"
+  },
+  {
+   "slug": "x402-cart-abandonment-recovery",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-cart-abandonment-recovery?abandoned_carts_per_month=300&avg_cart_usd=85&recovery_rate_pct=12&incentive_pc"
+  },
+  {
+   "slug": "x402-docs-decay-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-docs-decay-cost?pages=400&stale_pct=30&agent_queries_per_month=5000&wrong_answer_rate_pct_on_stale=15&fix"
+  },
+  {
+   "slug": "x402-incident-oncall-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-incident-oncall-cost?incidents_per_month=12&mean_minutes_to_resolve=45&responder_hourly_usd=70&responders"
+  },
+  {
+   "slug": "x402-abtest-runtime-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-abtest-runtime-cost?monthly_visitors=30000&baseline_conversion_pct=2.5&mde_pct_relative=10&variants=2&rev"
+  },
+  {
+   "slug": "x402-reconciliation-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-reconciliation-cost?transactions_per_month=1200&minutes_per_match_manual=2&accountant_hourly_usd=45&match"
+  },
+  {
+   "slug": "x402-contractor-vs-hire",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-contractor-vs-hire?monthly_hours=100&contractor_hourly_usd=55&employee_monthly_salary_usd=6000&benefits_o"
+  },
+  {
+   "slug": "x402-email-blast-roi",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-email-blast-roi?list_size=5000&open_rate_pct=22&click_rate_pct_of_opens=8&revenue_per_click_usd=12&send_c"
+  },
+  {
+   "slug": "x402-reorder-point-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-reorder-point-cost?sku_demand_units_month=600&lead_time_days=21&safety_stock_days=7&holding_cost_pct_mont"
+  },
+  {
+   "slug": "x402-affiliate-payout-audit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-affiliate-payout-audit?affiliate_sales_month=27000&commission_pct=20&refund_rate_pct=5&cookie_overlap_pct"
+  },
+  {
+   "slug": "x402-email-sequence-decay",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-email-sequence-decay?list_size=12000&open_rate_now_pct=22&open_rate_90d_ago_pct=34&sends_per_month=8&reve"
+  },
+  {
+   "slug": "x402-ad-fatigue-rotate",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-ad-fatigue-rotate?daily_spend_usd=500&ctr_start_pct=1.8&ctr_now_pct=0.9&days_running=60&target_ctr_pct=1."
+  },
+  {
+   "slug": "x402-fba-storage-fee",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-fba-storage-fee?units_stored=3000&avg_unit_volume_cuft=0.15&months_stored=8&sell_through_units_month=40"
+  },
+  {
+   "slug": "x402-annual-discount-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-annual-discount-fit?monthly_price_usd=49&active_subscribers=800&target_annual_take_rate_pct=25&churn_mont"
+  },
+  {
+   "slug": "x402-freemium-margin",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-freemium-margin?free_users=8000&paid_users=320&infra_cost_per_free_user_usd=0.1&support_hours_per_1000_fr"
+  },
+  {
+   "slug": "x402-cold-email-warmup",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-cold-email-warmup?daily_volume_target=400&current_daily_volume=60&warmup_weeks=3&reply_rate_pct=2&bounce_"
+  },
+  {
+   "slug": "x402-cancel-flow-save-rate",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-cancel-flow-save-rate?monthly_cancel_attempts=25&avg_mrr_usd=58&current_save_rate_pct=8&offer_discount_pc"
+  },
+  {
+   "slug": "x402-podcast-sponsor-roi",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-podcast-sponsor-roi?listens_per_episode=12000&cpm_usd=22&episodes_per_month=4&conversion_rate_pct=0.5&ltv"
+  },
+  {
+   "slug": "x402-app-store-tax-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-app-store-tax-fit?app_subscribers=900&monthly_price_usd=15&store_cut_pct=30&migration_cost_usd=6000&web_c"
+  },
+  {
+   "slug": "x402-influencer-seeding-roi",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-influencer-seeding-roi?influencers_seeded=60&unit_cost_usd=45&ugc_rate_pct=20&ugc_impressions_avg=4000&co"
+  },
+  {
+   "slug": "x402-sales-call-no-show-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-sales-call-no-show-cost?booked_demos_per_month=80&close_rate_pct=25&acv_usd=4800&no_show_rate_pct=15&remi"
+  },
+  {
+   "slug": "x402-seo-content-decay-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-seo-content-decay-cost?ranked_keywords=420&monthly_organic_visits=95000&traffic_decline_pct=7&acv_usd=360"
+  },
+  {
+   "slug": "x402-subscription-pause-fit",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-subscription-pause-fit?pause_requests_monthly=200&arpu_usd=15&would_have_cancelled_pct=70&avg_pause_month"
+  },
+  {
+   "slug": "x402-churn-prediction-payback",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-churn-prediction-payback?customers=800&arpu_usd=49&monthly_churn_pct=3.5&tool_cost_monthly_usd=150&save_r"
+  },
+  {
+   "slug": "x402-review-response-roi",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-review-response-roi?reviews_per_month=40&pct_negative=20&avg_response_minutes=15&hourly_wage_usd=24&month"
+  },
+  {
+   "slug": "x402-email-deliverability-cost",
+   "status": 200,
+   "settled": "yes",
+   "example": "/api/x402/x402-email-deliverability-cost?emails_per_month=50000&open_rate_pct=18&spam_rate_pct=12&revenue_per_email_usd="
+  }
+ ]
+}

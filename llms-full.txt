@@ -848,7 +848,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (623 paid tools)
+## x402 tools: full list (626 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -1393,7 +1393,9 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [x402 Splits Validator](https://sipiteno.com/x402-tools/x402-splits-validator): $0.003 per call
 - [x402 SRT Shift](https://sipiteno.com/x402-tools/x402-srt-shift): $0.002 per call
 - [SSL Cert Cost](https://sipiteno.com/x402-tools/x402-ssl-cert-cost): $0.002 per call
+- [x402 Staq Wallet Fit](https://sipiteno.com/x402-tools/x402-staq-wallet-fit): $0.002 per call
 - [Startup Signal Lookup](https://sipiteno.com/x402-tools/x402-startup-signal-lookup): $0.005 per call
+- [x402 Storefront Buyable Audit](https://sipiteno.com/x402-tools/x402-storefront-buyable-audit): $0.002 per call
 - [x402 Storefront vs Domain Fit](https://sipiteno.com/x402-tools/x402-storefront-vs-domain-fit): $0.002 per call
 - [x402 Strip Accents](https://sipiteno.com/x402-tools/x402-strip-accents): $0.002 per call
 - [x402 Strip HTML](https://sipiteno.com/x402-tools/x402-strip-html): $0.002 per call
@@ -1401,6 +1403,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Structured Output Tax](https://sipiteno.com/x402-tools/x402-structured-output-tax): $0.002 per call
 - [Subscription Health](https://sipiteno.com/x402-tools/x402-subscription-health): $0.002 per call
 - [Subscription Pause Fit](https://sipiteno.com/x402-tools/x402-subscription-pause-fit): $0.002 per call
+- [x402 Sui Vault Fit](https://sipiteno.com/x402-tools/x402-sui-vault-fit): $0.002 per call
 - [Support Deflection ROI](https://sipiteno.com/x402-tools/x402-support-deflection-roi): $0.002 per call
 - [x402 Support Reply](https://sipiteno.com/x402-tools/x402-support-reply): $0.002 per call
 - [Support SLA Fit](https://sipiteno.com/x402-tools/x402-support-sla-fit): $0.002 per call

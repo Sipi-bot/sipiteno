@@ -616,6 +616,9 @@ import { x402ChatCommerceFitTool } from "../_lib/x402tools/x402-chat-commerce-fi
 import { x402BillingSemanticsFitTool } from "../_lib/x402tools/x402-billing-semantics-fit.mjs";
 import { x402UndercutResponseFitTool } from "../_lib/x402tools/x402-undercut-response-fit.mjs";
 import { x402StorefrontVsDomainFitTool } from "../_lib/x402tools/x402-storefront-vs-domain-fit.mjs";
+import { x402StorefrontBuyableAuditTool } from "../_lib/x402tools/x402-storefront-buyable-audit.mjs";
+import { x402StaqWalletFitTool } from "../_lib/x402tools/x402-staq-wallet-fit.mjs";
+import { x402SuiVaultFitTool } from "../_lib/x402tools/x402-sui-vault-fit.mjs";
 import { x402CatalogShortlistTool } from "../_lib/x402tools/x402-catalog-shortlist.mjs";
 import { cardVsProtocolFitTool } from "../_lib/x402tools/x402-card-vs-protocol-fit.mjs";
 import { walletFundFitTool } from "../_lib/x402tools/x402-wallet-fund-fit.mjs";
@@ -1243,6 +1246,9 @@ export const TOOLS = {
   "x402-billing-semantics-fit": x402BillingSemanticsFitTool,
   "x402-undercut-response-fit": x402UndercutResponseFitTool,
   "x402-storefront-vs-domain-fit": x402StorefrontVsDomainFitTool,
+  "x402-storefront-buyable-audit": x402StorefrontBuyableAuditTool,
+  "x402-staq-wallet-fit": x402StaqWalletFitTool,
+  "x402-sui-vault-fit": x402SuiVaultFitTool,
   "x402-catalog-shortlist": x402CatalogShortlistTool,
   "x402-card-vs-protocol-fit": cardVsProtocolFitTool,
   "x402-wallet-fund-fit": walletFundFitTool,

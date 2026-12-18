@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep 2026-12-18T03:02:54.441Z :: jaypay queue 0, sent 0, 201 0 | the402 sent 5, 200 5, total submitted 124 | dash sent 6, 201 0, 409 5, queue left 584 of 623 | payapi sent 5, 200 0, total tracked 138 | 402index sent 5, ok 5, total 205",
+  "updated": "catalog-sweep 2026-12-18T05:02:02.547Z :: jaypay queue 0, sent 0, 201 0 | the402 sent 5, 200 5, total submitted 129 | dash sent 6, 201 0, 409 5, queue left 579 of 623 | payapi sent 5, 200 0, total tracked 148 | 402index sent 5, ok 5, total 215",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - sweep needs skip-if-in-jaypay_submitted patch (awaiting ok) before next run | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate)",
   "dash_total": 305,
   "dash_covered": 50,
@@ -747,7 +747,12 @@
     "rtl-fix",
     "sanctions-screen",
     "sig-verify",
-    "sign-or-stop"
+    "sign-or-stop",
+    "source-search",
+    "stablecoin-peg",
+    "stock-quote",
+    "store-policy",
+    "swap-quote"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -887,7 +892,17 @@
     "x402-extract-md-links needs-example-query",
     "x402-extract-measurements needs-example-query",
     "x402-extract-money needs-example-query",
-    "x402-extract-nums needs-example-query"
+    "x402-extract-nums needs-example-query",
+    "x402-extract-palindromes needs-example-query",
+    "x402-extract-phones needs-example-query",
+    "x402-extract-ports needs-example-query",
+    "x402-extract-quotes needs-example-query",
+    "x402-extract-ratios needs-example-query",
+    "x402-extract-rgb-colors needs-example-query",
+    "x402-extract-roman-numerals needs-example-query",
+    "x402-extract-speeds needs-example-query",
+    "x402-extract-temperatures needs-example-query",
+    "x402-extract-times needs-example-query"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -1094,7 +1109,17 @@
     "x402-mac-info",
     "x402-manifest-diff",
     "x402-manifest-forge",
-    "x402-market-pulse"
+    "x402-market-pulse",
+    "x402-md-links",
+    "x402-md-table",
+    "x402-memory-bloat-cost",
+    "x402-mercator",
+    "x402-model-escalation-cost",
+    "x402-model-fallback-cost",
+    "x402-agent-trust-ladder",
+    "x402-auth-split-fit",
+    "x402-agent-market-share",
+    "x402-agent-accountant-loop"
   ],
   "pbb_covered": 622,
   "pbb_missing": 0,
@@ -1499,7 +1524,12 @@
     "x402-extract-distances",
     "x402-extract-domains",
     "x402-extract-elevations",
-    "x402-extract-emails"
+    "x402-extract-emails",
+    "x402-extract-emojis",
+    "x402-extract-file-paths",
+    "x402-extract-fractions",
+    "x402-extract-geohashes",
+    "x402-extract-handles"
   ],
   "audit_20261216": {
     "manifest": 597,
