@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SKILL.md Validator: Free Check for Agent Skill Files | Sipiteno</title>
+<meta name="description" content="Free SKILL.md validator: paste your agent skill file and check the YAML frontmatter against the Agent Skills format - name pattern and 64-char limit, description length and trigger quality, allowed-tools format, non-empty body.">
+<link rel="canonical" href="https://sipiteno.com/skill-md-validator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SKILL.md Validator","url":"https://sipiteno.com/skill-md-validator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free validator for SKILL.md agent skill files: paste the file and check the YAML frontmatter - name pattern (lowercase, hyphens, max 64 chars), description presence and 1024-char limit with trigger-quality warnings, allowed-tools format, and a non-empty instruction body."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What are the hard rules for SKILL.md frontmatter?","acceptedAnswer":{"@type":"Answer","text":"The file starts with YAML frontmatter between two --- lines. name is required: lowercase letters, digits and hyphens only, at most 64 characters, and it should match the folder name. description is required and may hold up to 1024 characters - it is the text an agent scans to decide when to load the skill. license, allowed-tools and metadata are optional; allowed-tools is a space-delimited list of tool names."}},
+{"@type":"Question","name":"Why does my skill never get loaded by agents?","acceptedAnswer":{"@type":"Answer","text":"Almost always the description. A description like \"This skill helps with files\" does not match the words a user or agent actually uses, so the skill never triggers. Write the description as a trigger: what the user is doing and what words they would say, for example \"Use when generating invoice PDFs for customers\". Short, task-word-dense descriptions load far more often than clever ones."}},
+{"@type":"Question","name":"Can I generate a valid SKILL.md here too?","acceptedAnswer":{"@type":"Answer","text":"Yes. The free SKILL.md generator at sipiteno.com/agent-skill-generator builds the file from your name, trigger description and the sections you pick. Generate, then validate the exact output here before you ship it to your skills folder."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+textarea{width:100%;min-height:240px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.gen{margin-top:12px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.res{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:.92rem}
+.res.ok{border-color:#a7f3d0;background:#f0fdf4}
+.res.bad{border-color:#fecaca;background:#fef2f2}
+.res.warn{border-color:#fde68a;background:#fffbeb}
+.res b{display:block;margin-bottom:2px}
+.stat{margin-bottom:12px;font-size:.95rem;font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Will agents actually load your skill?</h1>
+<p class="lead">Paste your SKILL.md below. Check the frontmatter against the Agent Skills format plus trigger-quality warnings on the description. Nothing leaves your browser.</p>
+<textarea id="src" spellcheck="false" placeholder="---
+name: invoice-pdf-generation
+description: Use when generating invoice PDFs for customers
+---
+
+# Invoice PDF generation
+
+Steps...""></textarea>
+<button class="gen" id="b" type="button">Validate</button>
+<div id="out"></div>
+<div class="kitline">Skills bring agents to you. To make them <b>pay</b>, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/agent-skill-generator">SKILL.md generator</a> &middot; <a href="/agents-md-generator">AGENTS.md generator</a> &middot; <a href="/mcp-server-json-validator">server.json validator</a> &middot; <a href="/tool-schema-generator">tool schema generator</a> &middot; <a href="/ai-discovery-check">AI discovery check</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no innerHTML receives dynamic data on this page.
+function add(el,cls,title,msg){
+ const d=document.createElement('div');d.className='res '+cls;
+ const b=document.createElement('b');b.textContent=title;
+ d.appendChild(b);d.appendChild(document.createTextNode(msg));
+ el.appendChild(d);
+}
+document.getElementById('b').addEventListener('click',()=>{
+ const out=document.getElementById('out');out.textContent='';
+ const lines=document.getElementById('src').value.replace(/\r\n?/g,'\n').split('\n');
+ let pass=0,fail=0,warn=0;
+ const ok=(t,m)=>{add(out,'ok',t,m);pass++;};
+ const bad=(t,m)=>{add(out,'bad',t,m);fail++;};
+ const w=(t,m)=>{add(out,'warn',t,m);warn++;};
+ if(lines[0]===undefined||lines[0].trim()!=='---'){bad('No frontmatter','The file must start with "---" on line 1.');document.getElementById('out').style.display='block';return;}
+ const end=lines.indexOf('---',1);
+ if(end<0){bad('Frontmatter not closed','Missing the closing "---" line.');document.getElementById('out').style.display='block';return;}
+ // Parse simple single-line YAML keys; join multi-line block scalars.
+ const fm={};let cur=null;
+ for(let i=1;i<end;i++){
+  const l=lines[i];
+  const m=/^([A-Za-z][A-Za-z0-9_-]*):\s*(.*)$/.exec(l);
+  if(m&&!/^\s/.test(l)){cur=m[1].toLowerCase();fm[cur]=m[2].trim();}
+  else if(cur!==null&&l.trim()&&!l.trim().startsWith('#')){fm[cur]+=' '+l.trim();}
+ }
+ const body=lines.slice(end+1).join('\n').trim();
+ const nm=fm.name;
+ if(nm===undefined)bad('name missing','Required frontmatter key.');
+ else if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(nm))bad('name pattern','"'+nm+'" is not lowercase letters/digits joined by hyphens, e.g. "invoice-pdf-generation".');
+ else if(nm.length>64)bad('name too long',nm.length+' characters; the limit is 64.');
+ else ok('name','"'+nm+'" is a valid skill name.');
+ const d=fm.description;
+ if(d===undefined)bad('description missing','Required: the agent reads it to decide when to load the skill.');
+ else if(!d.trim())bad('description empty','The description must describe when to use the skill.');
+ else if(d.length>1024)bad('description too long',d.length+' characters; the hard limit is 1024.');
+ else{
+  ok('description','Present, '+d.length+' characters.');
+  if(/^(this skill|this tool|i )/i.test(d.trim()))w('description starts weak','"'+d.trim().slice(0,40)+'..." - agents match task words, not "This skill...". Start with "Use when ...".');
+  if(d.length>300)w('description long','Agents scan quickly; under ~300 characters usually triggers more reliably.');
+  if(!/use when|when the|when a|if the|for generating|for building|for creating/i.test(d))w('no trigger words','No "Use when..." style trigger found. The description is the trigger - name the situation.');
+ }
+ if(fm['allowed-tools']!==undefined){
+  const at=fm['allowed-tools'];
+  if(!at.trim()||at.trim().startsWith(',')||at.trim().endsWith(','))w('allowed-tools format','Space-delimited tool names, e.g. "Read Write Bash". Got: "'+at+'".');
+  else ok('allowed-tools','Present: '+at);
+ }
+ if(fm.license!==undefined&&!fm.license.trim())w('license empty','Set a value like "MIT" or remove the key.');
+ const metaKeys=Object.keys(fm).filter(k=>k.startsWith('metadata'));
+ if(body)ok('body','Instructions after the frontmatter: '+body.length+' characters.');
+ else bad('body empty','The markdown body after the closing "---" must hold the actual instructions.');
+ const s=document.createElement('div');s.className='stat';
+ s.textContent='Result: '+pass+' passed, '+warn+' warnings, '+fail+' errors.';
+ s.style.color=fail?'var(--bad)':'var(--ok)';
+ out.prepend(s);
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
