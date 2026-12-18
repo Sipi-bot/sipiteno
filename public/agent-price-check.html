@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Pricing Calculator for AI Agents: What Should You Charge Per Call? | Sipiteno</title>
+<meta name="description" content="Free calculator: grade your per-call API price against real agent payment behavior - the $0.001-0.01 impulse band, the $0.32 median agent payment, and the ~$500 autonomous spend cap. Get a verdict and a fix in seconds.">
+<link rel="canonical" href="https://sipiteno.com/agent-price-check">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Agent Price Check","url":"https://sipiteno.com/agent-price-check","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator that grades a per-call API price against measured AI-agent payment behavior: impulse band, median payment size, and autonomous spend caps, with a concrete pricing fix."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much should I charge AI agents per API call?","acceptedAnswer":{"@type":"Answer","text":"Measured agent traffic clusters in the $0.001-0.01 per-call band, where agents pay without review. The median agentic payment is about $0.32. Prices inside the impulse band convert without friction; above it, expect agents to skip you or use a cheaper competitor."}},
+{"@type":"Question","name":"Why do AI agents skip expensive APIs?","acceptedAnswer":{"@type":"Answer","text":"Agents operate under spend caps, commonly around $500 of autonomous spend before human approval is required, and most agent operators set far lower per-task budgets. A single call that eats a visible share of the task budget loses to a cheaper equivalent, even if your data is marginally better."}},
+{"@type":"Question","name":"What is a good free preview strategy for a paid API?","acceptedAnswer":{"@type":"Answer","text":"Ship a free preview endpoint (capped calls, reduced depth) plus a paid full endpoint. Agents and their operators verify quality against the preview, then pay per call on the full route. Paid APIs without a free preview lose the trust check that most agent frameworks run before the first purchase."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:680px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 28px}
+form{display:flex;gap:10px;margin-bottom:8px}
+input{flex:1;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:8px}
+button{padding:12px 20px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:32px}
+#result{display:none;border:1px solid var(--line);border-radius:12px;padding:24px}
+#result h2{margin:0 0 6px;font-size:1.2rem}
+.band{padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.mark{font-weight:700}
+.verdict{margin-top:16px;padding:14px;border-radius:10px;font-size:.98rem}
+.v-ok{background:#f0fdf4}.v-warn{background:#fffbeb}.v-bad{background:#fef2f2}
+.fix{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px}
+.fix a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>What should you charge AI agents per call?</h1>
+<p class="lead">Agents are not humans with wallets: they pay inside measured bands. Enter your price per call and get a verdict against the $0.001&ndash;0.01 impulse band, the $0.32 median agent payment, and the ~$500 autonomous spend cap. Free, nothing leaves your browser.</p>
+<form id="f">
+<input id="p" type="number" step="0.0001" min="0" placeholder="your price per call, e.g. 0.005" required aria-label="Price per call in USD">
+<button id="b" type="submit">Grade my price</button>
+</form>
+<p class="hint">The reference points come from public 2026 market data: the nohumans demand band, Token Terminal payment counts, and published autonomous-spend cap guidance.</p>
+<div id="result" role="region" aria-live="polite">
+<h2 id="headline"></h2>
+<div id="bands"></div>
+<div id="verdict" class="verdict"></div>
+<div class="fix" id="fix"></div>
+<p class="small">Selling to agents? The x402 Listing Kit covers the machine-discovery and listing side: <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">$19, one-time</a>.</p>
+</div>
+</main>
+<script>
+const f=document.getElementById('f'),p=document.getElementById('p'),b=document.getElementById('b'),res=document.getElementById('result');
+// All innerHTML payloads below are static template strings; the only user input (p.value) is consumed as a number, never interpolated.
+const usd=v=>v>=1?('$'+v.toFixed(2)):('$'+v.toFixed(v<0.01?4:3));
+f.addEventListener('submit',e=>{
+e.preventDefault();
+const v=parseFloat(p.value);
+if(!(v>0)){return;}
+b.disabled=true;b.textContent='Grading...';res.style.display='none';
+// Bands from Dec 2026 market data: nohumans demand band, Token Terminal median, McKinsey-style cap guidance.
+const bands=[
+{range:'$0.001 - $0.01',label:'Impulse band',ok:v<=0.01,note:'agents pay instantly, no operator review - measured demand clusters here'},
+{range:'$0.01 - $0.50',label:'Approval-light',ok:v<=0.5,note:'median agent payment is about $0.32 - operators allow it, but competitors in the impulse band win on tie-breaks'},
+{range:'$0.50 - $5.00',label:'Budget-visible',ok:v<=5,note:'each call eats a visible share of a task budget - agents comparison-shop hard here'},
+{range:'$5 - $500',label:'Human review',ok:v<=500,note:'single calls near procurement thresholds - expect the agent to stop and ask a human, and most never return'},
+{range:'over $500',label:'Dead zone',ok:false,note:'above published autonomous spend caps - priced for human buyers, invisible to agents'}
+];
+const inDead=v>500;
+document.getElementById('headline').textContent='Your price: '+usd(v)+' per call';
+document.getElementById('bands').innerHTML=bands.map(x=>'<div class="band"><span class="mark" style="color:'+(x.ok?'var(--ok)':'var(--bad)')+'">'+(x.ok?'\u2713':'\u2717')+'</span> <b>'+x.range+'</b> - '+x.label+': '+x.note+'</div>').join('');
+let cls,label,text,fix;
+if(v<=0.01){cls='v-ok';label='Impulse-safe';text='Agents can pay this without thinking. Your problem is not price - it is discovery and trust: make sure agents can find the endpoint and preview it for free.';fix='Next lever: list in the catalogs agents actually search (MCP registry, x402 directories) and ship a free preview endpoint. The <b>x402 Listing Kit</b> walks through both with copy-paste files.';}
+else if(v<=0.5){cls='v-warn';label='Approval-light';text='Payable, but you are above the median agent payment (~$0.32). On equal quality, an agent picks the cheaper equivalent. Give buyers a reason to pay the delta: unique data, faster answers, or a compliance edge.';fix='Levers: keep full depth at this price, add a capped free preview, and make the paid endpoint\u2019s schema machine-perfect so agents resolve you first. The <b>x402 Listing Kit</b> covers schema and listing quality.';}
+else if(v<=5){cls='v-warn';label='Budget-visible';text='Every call is a line item an operator can see. Agents comparison-shop hard in this range and a $0.005 alternative wins most traffic even when your data is better.';fix='Levers: split the endpoint (cheap summary call + premium deep call), or move to a monthly bundle so the per-call sticker stays under $0.50. The <b>x402 Listing Kit</b> includes the preview/bundle pattern.';}
+else if(v<=500){cls='v-bad';label='Human review';text='One call can cross an operator\u2019s approval threshold. Most agents will stop, ask a human, and the human usually says no - agent traffic dies here even with perfect product.';fix='Levers: price for humans separately and publish an agent tier under $0.50 per call. The kit\u2019s teardown covers exactly this split.';}
+else{cls='v-bad';label='Dead zone for agents';text='Above published autonomous spend caps. No autonomous agent can buy this at all - if agents are your market, this price is a wall.';fix='Levers: agent tier under $0.50, human pricing on a separate page. The <b>x402 Listing Kit</b> teardown covers the two-tier split.';}
+const vd=document.getElementById('verdict');vd.className='verdict '+cls;vd.innerHTML='<b>'+label+'.</b> '+text;
+document.getElementById('fix').innerHTML=fix+' <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a>';
+res.style.display='block';
+b.disabled=false;b.textContent='Grade my price';
+});
+</script>
+</body>
+</html>
