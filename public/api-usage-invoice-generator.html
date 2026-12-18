@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>API Usage Invoice Generator: Free Per-Call Billing | Sipiteno</title>
+<meta name="description" content="Free invoice generator for API sellers: turn a month of per-call usage into a clean invoice - usage lines with quantity and unit price, optional EU VAT with reverse-charge note for business buyers, printable totals. Nothing leaves your browser.">
+<link rel="canonical" href="https://sipiteno.com/api-usage-invoice-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"API Usage Invoice Generator","url":"https://sipiteno.com/api-usage-invoice-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free invoice generator for per-call API sellers: enter seller and buyer details, usage lines as description, unit price and quantity, and an optional VAT rate, and get a clean invoice with line totals, subtotal, VAT and grand total. Business buyers in other EU countries get an automatic reverse-charge note. Runs entirely in your browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I bill customers for per-call API usage?","acceptedAnswer":{"@type":"Answer","text":"Count the calls per customer per month, multiply by your agreed unit price, and issue one invoice with a line per endpoint or product. Keep the counts from your own logs and state the period explicitly, for example API calls March 1-31, unit price 0.004 USD, quantity 41,612. If your volume is large, most sellers invoice monthly with a minimum commit so the bill never surprises the buyer."}},
+{"@type":"Question","name":"What about VAT when my buyer is in another country?","acceptedAnswer":{"@type":"Answer","text":"Business-to-business services across EU borders generally fall under the reverse-charge mechanism: you issue the invoice with 0 percent VAT, add a reverse-charge note, and the buyer self-accounts for the VAT in their country. Always confirm your specific case with your accountant - this generator prints the note but does not decide your tax treatment."}},
+{"@type":"Question","name":"Is this legally valid as an invoice?","acceptedAnswer":{"@type":"Answer","text":"It produces the numbers and the standard fields: parties, date, unique number, line items, totals and VAT treatment. Whether that satisfies your local invoicing law depends on your country, for example required registration numbers or delivery format. Treat the output as a draft for your records and your accountant to confirm."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text]{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+textarea{width:100%;min-height:120px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:180px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+.sec h2{font-size:1rem;margin:0 0 8px}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}td.num,th.num{text-align:right}
+tr.tot td{font-weight:600}
+.parties{font-size:.9rem;white-space:pre-wrap}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Turn a month of API calls into an invoice</h1>
+<p class="lead">For per-call API sellers: paste your usage lines, get a clean invoice with totals and VAT handling. Everything stays in your browser.</p>
+<div class="row">
+<div><label for="fs">Seller (your company)</label><input type="text" id="fs" placeholder="Acme API Ltd, VAT CY12345678X"></div>
+<div><label for="fb">Buyer</label><input type="text" id="fb" placeholder="Client GmbH, VAT DE811907980"></div>
+</div>
+<div class="row">
+<div><label for="fn">Invoice number *</label><input type="text" id="fn" placeholder="2026-042"></div>
+<div><label for="fp">Period</label><input type="text" id="fp" placeholder="March 1-31, 2026"></div>
+<div><label for="fc">Currency</label><select id="fc"><option>USD</option><option>EUR</option></select></div>
+<div><label for="fv">VAT % (0 for reverse charge)</label><input type="text" id="fv" placeholder="19"></div>
+</div>
+<label for="fl">Usage lines *</label>
+<textarea id="fl" placeholder="Web search API calls | 0.004 | 41612
+Browser rendering calls | 0.010 | 3200
+Monthly minimum commit adjustment | 25.00 | 1"></textarea>
+<div class="hint">Format per line: description | unit price | quantity.</div>
+<button class="gen" id="b" type="button">Build invoice</button>
+<div class="sec" id="out1"><h2>Invoice <span id="invno"></span></h2><div class="parties" id="parties"></div><table><thead><tr><th>Description</th><th class="num">Unit price</th><th class="num">Qty</th><th class="num">Line total</th></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="sec" id="out2"><h2>Totals</h2><table id="tt"></table><div class="hint" id="vatnote"></div></div>
+<div class="sec" id="out3"><h2>Plain-text copy</h2><textarea id="txt" spellcheck="false" readonly style="min-height:200px"></textarea></div>
+<div class="kitline">Billing usage is step one. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/api-bill-estimator">monthly API bill estimator</a> &middot; <a href="/eu-vat-number-validation-api">EU VAT number validation</a> &middot; <a href="/eu-vat-check-vs-vies">VIES cross-check</a> &middot; <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/pricing-manifest-validator">pricing.json validator</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+document.getElementById('b').addEventListener('click',()=>{
+ const seller=document.getElementById('fs').value.trim();
+ const buyer=document.getElementById('fb').value.trim();
+ const no=document.getElementById('fn').value.trim();
+ const period=document.getElementById('fp').value.trim();
+ const cur=document.getElementById('fc').value;
+ let vat=parseFloat(document.getElementById('fv').value);
+ if(!Number.isFinite(vat)||vat<0||vat>100){vat=0;}
+ if(!no){return;}
+ const lines=[];
+ document.getElementById('fl').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{
+  const p=l.split('|').map(s=>s.trim());
+  const price=parseFloat(p[1]);const qty=parseFloat(p[2]);
+  if(p[0]&&Number.isFinite(price)&&price>0&&Number.isFinite(qty)&&qty>0)lines.push({d:p[0],price,qty});
+ });
+ if(!lines.length){return;}
+ const tb=document.getElementById('tb');tb.textContent='';
+ let sub=0;
+ lines.forEach(r=>{
+  const t=r.price*r.qty;sub+=t;
+  const tr=document.createElement('tr');
+  [r.d,r.price.toFixed(4),String(r.qty),cur+' '+t.toFixed(2)].forEach(c=>{
+   const td=document.createElement('td');td.textContent=c;tr.appendChild(td);
+  });
+  tb.appendChild(tr);
+ });
+ const vatAmt=sub*vat/100;
+ const total=sub+vatAmt;
+ document.getElementById('invno').textContent=no+(period?' - '+period:'');
+ document.getElementById('parties').textContent='From: '+seller+'\nTo: '+buyer;
+ const tt=document.getElementById('tt');tt.textContent='';
+ [['Subtotal',sub],['VAT '+vat+'%',vatAmt],['Total due',total]].forEach(([lbl,val],i)=>{
+  const tr=document.createElement('tr');if(i===2)tr.className='tot';
+  const td1=document.createElement('td');td1.textContent=lbl;
+  const td2=document.createElement('td');td2.className='num';td2.textContent=cur+' '+val.toFixed(2);
+  tr.appendChild(td1);tr.appendChild(td2);tt.appendChild(tr);
+ });
+ document.getElementById('vatnote').textContent=vat===0?'VAT reverse charge: VAT is accounted for by the recipient per Article 196 of Council Directive 2006/112/EC. Confirm your tax treatment with your accountant.':'';
+ const txtLines=[seller||'Seller',buyer||'Buyer','Invoice '+no+(period?' - '+period:''),'',...lines.map(r=>r.d+' x '+r.qty+' @ '+r.price.toFixed(4)+' = '+cur+' '+(r.price*r.qty).toFixed(2)),'','Subtotal: '+cur+' '+sub.toFixed(2),'VAT '+vat+'%: '+cur+' '+vatAmt.toFixed(2),'Total due: '+cur+' '+total.toFixed(2)];
+ document.getElementById('txt').textContent=txtLines.join('\n')+'\n';
+ document.getElementById('out1').style.display='block';
+ document.getElementById('out2').style.display='block';
+ document.getElementById('out3').style.display='block';
+});
+</script>
+</body>
+</html>
