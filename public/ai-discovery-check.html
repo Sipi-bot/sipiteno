@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can AI Answer Engines Discover Your Site? Free llms.txt Check | Sipiteno</title>
+<meta name="description" content="Free check: does your site serve llms.txt, allow AI crawlers in robots.txt and link its discovery file? Grades the 4 signals AI answer engines need to cite and sell from your site.">
+<link rel="canonical" href="https://sipiteno.com/ai-discovery-check">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AI Discovery Check","url":"https://sipiteno.com/ai-discovery-check","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free audit of a site's AI-discovery surface: llms.txt presence and validity, robots.txt AI-crawler rules, and a homepage link to the discovery file."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is llms.txt and why does it matter?","acceptedAnswer":{"@type":"Answer","text":"llms.txt is a proposed convention: a markdown file at a site's root that gives AI answer engines a structured summary of the site with links per page. Engines that read it cite the site more accurately instead of guessing from scattered HTML."}},
+{"@type":"Question","name":"Why would robots.txt block AI crawlers hurt sales?","acceptedAnswer":{"@type":"Answer","text":"Blocking GPTBot, ClaudeBot or PerplexityBot removes the site from AI answers. Buyers who used to find products through search now ask chatbots; a blocked site simply never appears in those answers, and the competitor who allows crawlers gets the mention and the sale."}},
+{"@type":"Question","name":"How do I make my site discoverable to AI agents?","acceptedAnswer":{"@type":"Answer","text":"Publish a valid llms.txt (H1 title plus markdown links per important page), allow AI crawlers in robots.txt or at least do not block them, link llms.txt from the homepage, and keep the file updated. For selling to agents directly, add machine-payable endpoints with a correct x402 402 envelope."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--bad:#b91c1c;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:680px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 28px}
+form{display:flex;gap:10px;margin-bottom:8px}
+input{flex:1;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:8px}
+button{padding:12px 20px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:32px}
+#result{display:none;border:1px solid var(--line);border-radius:12px;padding:24px}
+#result h2{margin:0 0 6px;font-size:1.2rem}
+.check{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.mark{font-weight:700;min-width:18px}
+.pass .mark{color:var(--ok)}.fail .mark{color:var(--bad)}
+.kit{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px}
+.kit a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Can AI answer engines find your site?</h1>
+<p class="lead">Buyers increasingly ask ChatGPT, Claude and Perplexity instead of searching. Engines cite sites they can read: an llms.txt summary, robots.txt that lets AI crawlers in, and links a crawler can follow without guessing. Enter your domain and get the 4-signal grade in seconds. Free, no signup.</p>
+<form id="f">
+<input id="u" type="text" inputmode="url" placeholder="https://yourdomain.com" autocomplete="url" required aria-label="Site URL">
+<button id="b" type="submit">Check my site</button>
+</form>
+<p class="hint">We fetch /llms.txt, /robots.txt and your homepage once each, the way an AI crawler would. Nothing else.</p>
+<div id="result" role="region" aria-live="polite">
+<h2 id="headline"></h2>
+<div id="checks"></div>
+<div class="kit" id="kit"></div>
+<p class="small">More free checks: <a href="/x402-api-check">is your paid API speaking x402?</a> &middot; <a href="/mcp-listing-check">can agents find your MCP server?</a> &middot; <a href="/storefront-check">is your checkout agent-ready?</a> &middot; <a href="/agent-price-check">what should you charge per call?</a> Comparison: <a href="/agent-payments-compared">agent payments x402 vs cards</a>.</p>
+</div>
+</main>
+<script>
+const f=document.getElementById('f'),u=document.getElementById('u'),b=document.getElementById('b'),res=document.getElementById('result');
+const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+// innerHTML only receives esc()'d server fields; no raw user input is interpolated.
+f.addEventListener('submit',async e=>{
+e.preventDefault();
+const url=u.value.trim();
+if(!url)return;
+b.disabled=true;b.textContent='Checking...';res.style.display='none';
+try{
+const r=await fetch('/api/ai-discovery-check?url='+encodeURIComponent(url));
+const j=await r.json();
+if(!r.ok){document.getElementById('headline').textContent=j.error||'Check failed';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';res.style.display='block';return;}
+document.getElementById('headline').textContent=j.headline;
+document.getElementById('checks').innerHTML=j.checks.map(c=>'<div class="check '+(c.pass?'pass':'fail')+'"><span class="mark">'+(c.pass?'\u2713':'\u2717')+'</span><span><b>'+esc(c.check.replace(/_/g,' '))+'</b> - '+esc(c.note)+'</span></div>').join('');
+document.getElementById('kit').innerHTML='<b>What next:</b> '+esc(j.what_next)+'<br><a href="'+esc(j.kit_url)+'" rel="nofollow">Get the x402 Listing Kit ($19)</a>';
+res.style.display='block';
+}catch(err){document.getElementById('headline').textContent='Check failed - try again';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';res.style.display='block';}
+finally{b.disabled=false;b.textContent='Check my site';}
+});
+</script>
+</body>
+</html>
