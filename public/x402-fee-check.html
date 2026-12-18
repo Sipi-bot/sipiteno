@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 Fee Calculator: Your Real Net Per Call vs Cards | Sipiteno</title>
+<meta name="description" content="Free calculator: compare your true net proceeds per API call on x402 (Base USDC, sub-cent settlement) vs credit cards (2.9% + $0.30 fixed fee). See the monthly loss on micropayment pricing and whether cards can serve your price at all.">
+<link rel="canonical" href="https://sipiteno.com/x402-fee-check">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"x402 Fee Check","url":"https://sipiteno.com/x402-fee-check","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free calculator comparing net proceeds per API call on x402 (Base USDC settlement, no fixed fee, no chargebacks) vs card processing (2.9% + $0.30 per transaction), with a monthly revenue comparison across your paid call volume."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can credit cards process $0.005 micropayments?","acceptedAnswer":{"@type":"Answer","text":"No. Card processing carries a fixed fee of about $0.30 per transaction plus roughly 2.9%. On a $0.005 call the fee is 60 times the revenue, so the net is deeply negative. This is why the sub-cent agent payment band ($0.001-0.01) is unreachable on cards and exists on x402 rails, where settlement costs well under one cent."}},
+{"@type":"Question","name":"What does an x402 payment cost the seller?","acceptedAnswer":{"@type":"Answer","text":"x402 settles on-chain (typically USDC on Base) with no protocol fee and no fixed per-transaction fee. The seller pays only the network gas for the transfer, which on Base is a fraction of a cent, and settlement is final: no chargebacks, no dispute fees, no rolling reserves."}},
+{"@type":"Question","name":"Is x402 settlement reversible like a card payment?","acceptedAnswer":{"@type":"Answer","text":"No. An x402 payment is an on-chain transfer that settles final. Cards allow chargebacks for months after the sale, which is a real cost and fraud vector for API sellers. On x402 the trade-off is that payment is irreversible, so a free preview endpoint matters even more: agents and operators verify quality before the first paid call."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:680px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 28px}
+form{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.row{display:flex;gap:10px}
+input{flex:1;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:8px;min-width:0}
+button{padding:12px 20px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:32px}
+#result{display:none;border:1px solid var(--line);border-radius:12px;padding:24px}
+#result h2{margin:0 0 6px;font-size:1.2rem}
+.band{padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.mark{font-weight:700}
+.verdict{margin-top:16px;padding:14px;border-radius:10px;font-size:.98rem}
+.v-ok{background:#f0fdf4}.v-warn{background:#fffbeb}.v-bad{background:#fef2f2}
+.fix{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px}
+.fix a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>What do you actually keep per call: x402 or cards?</h1>
+<p class="lead">Cards charge 2.9% + $0.30 per transaction, which makes sub-cent agent pricing mathematically impossible. x402 settles on-chain for a fraction of a cent with no fixed fee and no chargebacks. Enter your price and monthly paid calls to see your real net on each rail. Free, nothing leaves your browser.</p>
+<form id="f">
+<div class="row">
+<input id="p" type="number" step="0.0001" min="0" placeholder="price per call, e.g. 0.005" required aria-label="Price per call in USD">
+<input id="v" type="number" step="1" min="0" placeholder="paid calls per month, e.g. 10000" required aria-label="Paid calls per month">
+</div>
+<button id="b" type="submit">Compare my rails</button>
+</form>
+<p class="hint">Card rate uses the standard 2.9% + $0.30 processing model. x402 network cost is modeled at $0.005 per settlement &mdash; a conservative figure for a USDC transfer on Base, which typically settles for well under one cent. Neither figure includes your own infrastructure costs.</p>
+<div id="result" role="region" aria-live="polite">
+<h2 id="headline"></h2>
+<div id="bands"></div>
+<div id="verdict" class="verdict"></div>
+<div class="fix" id="fix"></div>
+<p class="small">Priced for agents already? Two more free checks: <a href="/agent-price-check">is your per-call price inside the agent impulse band?</a> &middot; <a href="/x402-api-check">is your paid endpoint speaking x402 correctly?</a> &middot; <a href="/mcp-listing-check">can agents find your MCP server?</a> &middot; <a href="/storefront-check">is your checkout agent-ready?</a> &middot; <a href="/ai-discovery-check">can AI engines find your site?</a></p>
+</div>
+</main>
+<script>
+const f=document.getElementById('f'),p=document.getElementById('p'),v=document.getElementById('v'),b=document.getElementById('b'),res=document.getElementById('result');
+// All innerHTML payloads below are static template strings; user inputs are consumed as numbers, never interpolated.
+const usd=n=>{const x=Math.round(n*10000)/10000;return x>=1?('$'+x.toFixed(2)):('$'+x.toFixed(x<0.01?4:3));};
+f.addEventListener('submit',e=>{
+e.preventDefault();
+const price=parseFloat(p.value),vol=parseInt(v.value,10);
+if(!(price>0)||!(vol>=0)){return;}
+b.disabled=true;b.textContent='Comparing...';res.style.display='none';
+// Card model: standard 2.9% + $0.30 per transaction. x402: gas-only settlement on Base.
+const cardFee=0.30+0.029*price;
+const cardNet=price-cardFee;
+const gas=0.005; // conservative default for a Base USDC settlement; below is the editable total actually charged
+const x402Net=price-gas;
+const monthlyCards=cardNet*vol, monthlyX=x402Net*vol, diff=monthlyCards-monthlyX;
+const feeShare=Math.round(cardFee/price*100);
+const bands=[
+{range:'x402 (Base USDC)',ok:true,note:'gas-only settlement, no fixed fee, no chargebacks - your net is '+usd(x402Net)+' per call'},
+{range:'Cards at '+usd(price),ok:cardNet>0,note:cardNet>0?('fee '+usd(cardFee)+' = '+feeShare+'% of revenue, net '+usd(cardNet)+' per call'):('fixed $0.30 fee alone exceeds your price - net '+usd(cardNet)+', every call loses money')},
+{range:'Sub-cent band ($0.001-0.01)',ok:true,note:'where agent demand clusters - reachable only on x402, dead on cards'}
+];
+document.getElementById('headline').textContent=usd(price)+' per call, '+vol.toLocaleString()+' calls/month';
+document.getElementById('bands').innerHTML=bands.map(x=>'<div class="band"><span class="mark" style="color:'+(x.ok?'var(--ok)':'var(--bad)')+'">'+(x.ok?'\\u2713':'\\u2717')+'</span> <b>'+x.range+'</b>: '+x.note+'</div>').join('');
+let cls,label,text,fix;
+if(cardNet<=0&&price<0.31){
+cls='v-bad';label='Cards cannot serve this price at all';
+text='The fixed $0.30 transaction fee exceeds your '+usd(price)+' price before percentage fees even start. Every card sale is a loss. The entire sub-cent agent payment band is mathematically closed to cards - which is exactly why agents pay there: your competitors on cards cannot follow you.';
+fix='x402 keeps this price viable: net '+usd(x402Net)+' per call, '+usd(monthlyX)+' per month at your volume. Ship the paid endpoint with a machine-perfect 402 envelope and a free preview. The <b>x402 Listing Kit</b> covers envelope, preview and catalogs.';
+}else if(cardNet>0&&cardNet/price>0.25){
+cls='v-warn';label='Cards work, but they eat '+feeShare+'% of every call';
+text='At '+usd(price)+' the card fee is '+usd(cardFee)+' per sale. That is '+usd(diff)+' per month left on the table at your volume - plus chargeback exposure and payout holds.';
+fix='Levers: keep cards for humans, add an x402 rail for agents (net '+usd(x402Net)+'), or raise the human price and publish an agent tier in the impulse band. The <b>x402 Listing Kit</b> includes the two-tier pricing pattern.';
+}else{
+cls='v-ok';label='Cards are viable here, x402 still wins on economics';
+text='Net per call: cards '+usd(cardNet)+' vs x402 '+usd(x402Net)+'. x402 adds final settlement (no chargebacks, no dispute fees) and puts you where agents already pay.';
+fix='Levers: run both rails - x402 first for agents, cards as fallback for humans. Make sure agents can discover and preview you: the <b>x402 Listing Kit</b> covers listings and previews.';
+}
+const vd=document.getElementById('verdict');vd.className='verdict '+cls;vd.innerHTML='<b>'+label+'.</b> '+text;
+document.getElementById('fix').innerHTML=fix+' <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a>';
+res.style.display='block';
+b.disabled=false;b.textContent='Compare my rails';
+});
+</script>
+</body>
+</html>
