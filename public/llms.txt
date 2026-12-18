@@ -37,6 +37,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [Pricing manifest validator](https://sipiteno.com/pricing-manifest-validator): free entry-by-entry check for your pricing.json - base URL, ISO currency, positive per-endpoint prices and units
 - [Webhook signature checker](https://sipiteno.com/webhook-signature-checker): free client-side HMAC-SHA256 verification of webhook callbacks - plain hex, base64 and timestamped t=,v1= schemes
 - [Webhook test event generator](https://sipiteno.com/webhook-test-event-generator): free signed test payloads for webhook receivers - valid header, tampered negative-test variant, ready curl command
+- [Webhook retry schedule generator](https://sipiteno.com/webhook-retry-schedule-generator): free backoff policy builder for failed webhook deliveries - exact timetable, JSON policy and pseudocode with jitter
 - [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin
 - [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price
 - [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links
