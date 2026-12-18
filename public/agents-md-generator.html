@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AGENTS.md Generator: Free Template Builder for AI Coding Agents | Sipiteno</title>
+<meta name="description" content="Free AGENTS.md generator: pick your stack and the rules that matter - build, test, style, security, git - copy the markdown, drop it in your repo root so coding agents like Codex and Claude Code follow your conventions.">
+<link rel="canonical" href="https://sipiteno.com/agents-md-generator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"AGENTS.md Generator","url":"https://sipiteno.com/agents-md-generator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free generator for AGENTS.md, the instruction file coding agents (Codex, Claude Code, Cursor) read at your repo root: pick a stack preset, toggle rule blocks for build, test, style, security and git, copy the markdown."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"AGENTS.md is a plain markdown file at your repository root that AI coding agents read before they start work. OpenAI Codex, Claude Code, Cursor and other agents treat it as project instructions: how to build, how to test, code style, and what never to touch. It is the repo-level equivalent of llms.txt for websites."}},
+{"@type":"Question","name":"Where do I put the generated AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"Save it as AGENTS.md at the root of your repository and commit it. Coding agents read it automatically on every task. For a monorepo, you can add smaller AGENTS.md files in subdirectories - the closest file to the code being edited wins."}},
+{"@type":"Question","name":"What should go into AGENTS.md?","acceptedAnswer":{"@type":"Answer","text":"The rules an agent cannot guess: exact build and test commands, code style and naming conventions, files or directories it must not modify, commit message conventions, and how migration or deployment steps must be run. Keep it short - agents follow a focused checklist better than a long essay."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:860px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+.stack{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.stack button{padding:8px 14px;font-size:.88rem;background:#fff;border:1px solid var(--line);border-radius:20px;cursor:pointer}
+.stack button.on{border-color:var(--brand);background:#eef2ff;color:var(--brand);font-weight:600}
+.blocks{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.bl{display:flex;gap:8px;align-items:flex-start;font-size:.9rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.bl input{width:15px;height:15px;margin-top:3px}
+.bl b{font-weight:600}.bl span{color:var(--mut);font-size:.78rem;display:block}
+label.fl{font-size:.85rem;font-weight:600;display:block;margin-bottom:4px}
+textarea#extra{width:100%;min-height:70px;padding:10px 12px;font-size:.92rem;border:1px solid var(--line);border-radius:8px;font-family:inherit;resize:vertical}
+.gen{margin-top:14px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.bar b{font-size:.95rem}
+.copy{padding:6px 14px;font-size:.85rem;background:#fff;color:var(--brand);border:1px solid var(--brand);border-radius:6px}
+pre{background:#0b1020;color:#dbe4ff;padding:18px;border-radius:10px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre-wrap;margin:0}
+.hint{color:var(--mut);font-size:.82rem;margin-top:2px}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+@media(max-width:720px){.blocks{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<h1>AGENTS.md for your repo, built in one minute</h1>
+<p class="lead">Pick your stack, toggle the rule blocks that match your project, copy the markdown, commit it as AGENTS.md at your repo root. Coding agents will follow your conventions on every task. Nothing leaves your browser.</p>
+<label class="fl">Stack preset</label>
+<div class="stack" id="stack"></div>
+<label class="fl">Rule blocks</label>
+<div class="blocks" id="blocks"></div>
+<label class="fl">Extra rules (one per line, added under "Project rules")</label>
+<textarea id="extra" placeholder="Never run migrations against production&#10;Use pnpm, not npm"></textarea>
+<button class="gen" id="b" type="button">Generate AGENTS.md</button>
+<div id="out">
+<div class="bar"><b>AGENTS.md</b><button class="copy" id="c" type="button">Copy</button></div>
+<pre><code id="code"></code></pre>
+<div class="hint">Save as AGENTS.md at the repository root and commit. In a monorepo, closest-to-the-code file wins: a subdirectory AGENTS.md overrides the root one.</div>
+<div class="kitline">Making your <b>product</b> agent-ready, not just your repo? The <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">More free agent tools: <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/llms-txt-generator">llms.txt generator</a> &middot; <a href="/ai-robots-txt-generator">AI robots.txt generator</a> &middot; <a href="/schema-faq-generator">FAQ schema generator</a> &middot; <a href="/x402-paywall-generator">paywall code generator</a></p>
+</div>
+</main>
+<script>
+// User input echoed via textContent only; innerHTML below receives only static developer strings.
+const STACKS={
+ Python:{build:'pip install -e ".[dev]"',check:'python -m pytest -q',lint:'ruff check . && ruff format --check .'},
+ Node:{build:'npm ci && npm run build',check:'npm test -- --run',lint:'npx eslint . && npx prettier --check .'},
+ Go:{build:'go build ./...',check:'go test ./...',lint:'gofmt -l . && go vet ./...'},
+ Rust:{build:'cargo build',check:'cargo test',lint:'cargo fmt --check && cargo clippy -- -D warnings'}
+};
+const BLOCKS=[
+ ['Structure','Where code lives: keep changes inside the module you touch; no drive-by refactors'],
+ ['Testing','Run the full test suite before claiming done; add tests for bug fixes'],
+ ['Style','Match existing naming and formatting; no reformatting of untouched code'],
+ ['Security','Never commit secrets, keys or .env files; never log credentials'],
+ ['Git','Small focused commits; conventional messages (feat:, fix:, chore:); never force-push shared branches'],
+ ['Docs','Update README and docstrings when behavior changes'],
+ ['Migrations','Schema changes need a migration file; never edit an applied migration'],
+ ['Dependencies','No new dependencies without stating the reason; prefer stdlib for small utilities']
+];
+const DEFAULT_ON=new Set(['Testing','Style','Security','Git']);
+let stack='Node', on=new Set(DEFAULT_ON);
+const se=document.getElementById('stack');
+Object.keys(STACKS).forEach(k=>{
+ const b=document.createElement('button');b.textContent=k;b.dataset.k=k;
+ if(k===stack)b.classList.add('on');
+ b.addEventListener('click',()=>{stack=k;
+  se.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.k===k));});
+ se.appendChild(b);
+});
+const be=document.getElementById('blocks');
+BLOCKS.forEach(([t,d])=>{
+ const l=document.createElement('label');l.className='bl';
+ const i=document.createElement('input');i.type='checkbox';i.checked=DEFAULT_ON.has(t);
+ i.addEventListener('change',()=>{i.checked?on.add(t):on.delete(t);});
+ const box=document.createElement('div');
+ const b=document.createElement('b');b.textContent=t;
+ const s=document.createElement('span');s.textContent=d;
+ box.appendChild(b);box.appendChild(s);
+ l.appendChild(i);l.appendChild(box);be.appendChild(l);
+});
+document.getElementById('b').addEventListener('click',()=>{
+ const cfg=STACKS[stack];
+ const L=['# AGENTS.md','','## Build',''];
+ if(on.has('Structure'))L.push('- Keep changes inside the module or file you were asked to touch. No drive-by refactors, renames or reformatting of untouched code.');
+ L.push('- Build: `'+cfg.build+'`','');
+ L.push('## Verify','');
+ L.push('- Tests: `'+cfg.check+'` - run them before claiming the work is done.');
+ if(on.has('Dependencies'))L.push('- No new dependencies without stating why; prefer the standard library for small utilities.');
+ L.push('- Lint: `'+cfg.lint+'`','');
+ L.push('## Style','');
+ if(on.has('Style'))L.push('- Match the existing code style and naming conventions exactly.');
+ if(on.has('Docs'))L.push('- Update README and docstrings when behavior changes. Comment only non-obvious code.');
+ L.push('','## Git','');
+ if(on.has('Git'))L.push('- Small, focused commits with conventional messages (feat:, fix:, chore:). Never force-push shared branches.','');
+ if(on.has('Security')){L.push('## Security','');L.push('- Never commit secrets, API keys or .env files. Never log credentials or tokens.','');}
+ if(on.has('Migrations')){L.push('## Migrations','');L.push('- Schema changes always ship with a migration file. Never edit a migration that has been applied.','');}
+ const extra=document.getElementById('extra').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(extra.length){L.push('## Project rules','');extra.forEach(x=>L.push('- '+x));L.push('');}
+ document.getElementById('code').textContent=L.join('\n').replace(/\n{3,}/g,'\n\n');
+ document.getElementById('out').style.display='block';
+});
+document.getElementById('c').addEventListener('click',()=>{
+ navigator.clipboard.writeText(document.getElementById('code').textContent);
+ document.getElementById('c').textContent='Copied';
+ setTimeout(()=>{document.getElementById('c').textContent='Copy';},1500);
+});
+</script>
+</body>
+</html>
