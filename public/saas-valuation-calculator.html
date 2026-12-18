@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaaS Valuation Calculator: Free Exit Value Estimate | Sipiteno</title>
+<meta name="description" content="Free SaaS valuation calculator for micro-SaaS and subscription products: enter yearly profit (SDE) or ARR, growth rate and churn, and see the typical multiple range buyers pay and the estimated exit value range in USD or EUR, with churn and growth adjustments shown.">
+<link rel="canonical" href="https://sipiteno.com/saas-valuation-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SaaS Valuation Calculator","url":"https://sipiteno.com/saas-valuation-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free exit-value estimate for micro-SaaS sellers: yearly profit (SDE) or annual recurring revenue against growth rate and monthly churn gives the multiple range small SaaS buyers typically pay and the valuation range in USD or EUR. Growth lifts the multiple, churn above the seven percent monthly line cuts it. Runs entirely in the browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How much is a small SaaS worth?","acceptedAnswer":{"@type":"Answer","text":"Micro-SaaS products under roughly a million in revenue typically sell for 2.5 to 4 times yearly profit (SDE), so a product earning 100,000 USD a year often prices in the 300,000 to 400,000 USD band. Larger subscription products are priced on ARR at roughly 3 to 5 times. Growth is the premium: a flat product sits at the bottom of its band, one growing over 30% a year sits at the top or above."}},
+{"@type":"Question","name":"What is SDE and when do buyers use it?","acceptedAnswer":{"@type":"Answer","text":"Seller's discretionary earnings: revenue minus all costs, adjusted to show what one owner actually takes home - it adds back a founder salary paid through the business. Buyers of micro-SaaS use SDE because the product usually cannot run without the founder yet. Products with documented processes, support staff or revenue concentrated in recurring subscriptions move toward ARR multiples, which are higher because the business is more replaceable."}},
+{"@type":"Question","name":"How does churn change a SaaS valuation?","acceptedAnswer":{"@type":"Answer","text":"Strongly. Monthly churn above the 7% warning line signals a leaky bucket: buyers discount the multiple by about half a turn because the revenue they are buying shrinks every month they own it. Low churn products sell at the top of the band and close faster. The same math that sets your MRR ceiling sets your exit price - retention is the cheapest valuation lift there is."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:160px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+tr.tot td{font-weight:700;background:#eef2ff}
+.verdict{margin-top:12px;font-weight:700}
+.verdict.warn{color:var(--warn)}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>What could your SaaS sell for?</h1>
+<p class="lead">Profit or ARR times a multiple: enter the three numbers buyers actually look at and see the typical exit band.</p>
+<div class="row">
+<div><label for="mode">Base metric</label><select id="mode"><option value="sde">Yearly profit (SDE)</option><option value="arr">Annual recurring revenue (ARR)</option></select></div>
+<div><label for="v">Value *</label><input type="text" id="v" placeholder="100000"></div>
+<div><label for="g">Yearly growth % *</label><input type="text" id="g" placeholder="20"></div>
+<div><label for="ch">Monthly churn %</label><input type="text" id="ch" placeholder="5"></div>
+<div><label for="cu">Currency</label><select id="cu"><option>USD</option><option>EUR</option></select></div>
+</div>
+<div class="hint">SDE mode: revenue minus all costs, founder salary added back. ARR mode: use for products over about 1M in annual recurring revenue.</div>
+<button class="gen" id="b" type="button">Estimate valuation</button>
+<div class="sec" id="out"><table><tbody id="tb"></tbody></table><div class="verdict" id="vd"></div></div>
+<div class="kitline">A multiple only exists if the product sells on its own terms. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/cac-payback-calculator">CAC payback and LTV ratio</a> &middot; <a href="/mrr-churn-calculator">MRR churn calculator</a> &middot; <a href="/annual-vs-monthly-calculator">annual vs monthly pricing</a> &middot; <a href="/api-break-even-calculator">API break-even calculator</a> &middot; <a href="/agent-price-check">what should you charge per call?</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+function num(id){const v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)&&v>=0?v:NaN;}
+document.getElementById('b').addEventListener('click',()=>{
+ const mode=document.getElementById('mode').value;
+ const v=num('v'),g=num('g'),chRaw=document.getElementById('ch').value.trim();
+ const ch=chRaw===''?NaN:num('ch');
+ const cur=document.getElementById('cu').value;
+ if(!(v>0)||!Number.isFinite(g)||g<-100){return;}
+ if(chRaw!==''&&!Number.isFinite(ch)){return;}
+ let lo,hi;
+ if(mode==='arr'){lo=3;hi=5;}else{lo=2.5;hi=4;}
+ if(g<0){lo=lo-0.5;}else if(g<=10){}else if(g<=30){lo=lo+0.5;}else{lo=lo+1;}
+ let churnNote='';
+ if(chRaw!==''&&ch>7){lo-=0.5;hi-=0.5;churnNote='Churn at '+ch+'% a month cuts the band by half a turn - leaky-bucket discount.';}
+ if(lo<=0){return;}
+ const vlo=lo*v,vhi=hi*v;
+ const tb=document.getElementById('tb');tb.textContent='';
+ [['Base multiple for '+(mode==='arr'?'ARR':'SDE')+' products',(mode==='arr'?'3.0-5.0x':'2.5-4.0x')],
+  ['Final multiple band (growth '+g+'%/year'+(chRaw!==''&&ch>7?', churn '+ch+'%':'')+')',lo.toFixed(1)+'-'+hi.toFixed(1)+'x'],
+  ['Estimated exit value',cur+' '+Math.round(vlo).toLocaleString()+' - '+cur+' '+Math.round(vhi).toLocaleString()]].forEach(([l,t],i)=>{
+  const tr=document.createElement('tr');if(i===2)tr.className='tot';
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=t;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ const vd=document.getElementById('vd');
+ vd.className='verdict warn';
+ vd.textContent=churnNote||'Estimate only: real offers depend on owner dependence, tech quality and revenue concentration.';
+ document.getElementById('out').style.display='block';
+});
+</script>
+</body>
+</html>
