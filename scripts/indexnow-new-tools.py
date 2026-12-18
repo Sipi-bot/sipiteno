@@ -4,10 +4,10 @@ import json, urllib.request
 
 KEY = "36c569de4e73c7f56a67fa365be2f95f"
 urls = [
-    "https://sipiteno.com/x402-tools/x402-settlement-survival",
-    "https://sipiteno.com/x402-tools/x402-shibarium-rail-fit",
-    "https://sipiteno.com/x402-tools/x402-catalog-shortlist",
-    "https://sipiteno.com/agentic-economy-news-2026-12",
+    "https://sipiteno.com/storefront-check",
+    "https://sipiteno.com/x402-tools/x402-storefront-buyable-audit",
+    "https://sipiteno.com/x402-tools/x402-staq-wallet-fit",
+    "https://sipiteno.com/x402-tools/x402-sui-vault-fit",
 ]
 body = json.dumps({
     "host": "sipiteno.com",
