@@ -1,0 +1,7 @@
+# Smithery configuration - Sipiteno agent pre-checks (x402)
+# Remote streamable-http MCP server. 624+ pay-per-call tools, USDC on Base.
+startCommand:
+  type: http
+  configSchema:
+    type: object
+  url: https://sipiteno.com/mcp
