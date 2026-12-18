@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiered Pricing Calculator: Free Tiered API Cost Math | Sipiteno</title>
+<meta name="description" content="Free tiered pricing calculator for usage-based APIs: enter up to three price tiers with their call limits and a monthly usage number, and see the exact cost per tier and total, the blended price per call, and how much the volume discount saves versus a flat rate.">
+<link rel="canonical" href="https://sipiteno.com/tiered-pricing-calculator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tiered Pricing Calculator","url":"https://sipiteno.com/tiered-pricing-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free tiered pricing math for usage-based APIs: up to three tiers with call limits and per-call prices, a monthly usage input, cost broken down per tier with the exact total, the blended price per call at that volume, and the saving versus charging the first-tier flat rate everywhere. Runs entirely in the browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How does tiered pricing work for an API?","acceptedAnswer":{"@type":"Answer","text":"Tiers price slices of usage, not the whole bill. With tiers like 1,000 calls at 0.002 USD, the next 9,000 at 0.001 USD and everything beyond at 0.0005 USD, a 25,000-call month costs 2 + 9 + 7.5 = 18.50 USD. The blended price is that total divided by 25,000 - about 0.00074 per call. This differs from volume pricing, where one rate applies to every call once you cross a threshold: tiered pricing rewards only the extra calls, so light users never subsidize heavy ones."}},
+{"@type":"Question","name":"How many tiers should a usage-based API have?","acceptedAnswer":{"@type":"Answer","text":"Two or three. One tier is a flat rate; two tiers create a visible volume reward; three cover light, steady and heavy use. Past three tiers the pricing page needs a calculator to explain itself, which is a sign the model is too clever - buyers, human or agent, price your API by the blended rate they can compute in one step."}},
+{"@type":"Question","name":"Do agents prefer tiered or flat pricing?","acceptedAnswer":{"@type":"Answer","text":"Flat or gently tiered. An agent choosing between APIs compares predictable per-call costs and may skip a tiered schedule it cannot resolve to one number. Publish the blended rate at common volumes - 1k, 10k, 100k calls - next to the tier table, so both the agent and its human owner can compare you at a glance. A pricing.json manifest does the same job for machine readers."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--warn:#d97706;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+label{display:block;font-size:.85rem;font-weight:600;margin:12px 0 4px}
+input[type=text],select{width:100%;padding:10px 12px;font-size:.95rem;border:1px solid var(--line);border-radius:8px}
+.hint{color:var(--mut);font-size:.8rem;margin-top:2px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.row>div{flex:1;min-width:150px}
+h2.sub{font-size:1.05rem;margin:26px 0 6px;border-top:1px solid var(--line);padding-top:18px}
+.gen{margin-top:18px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+.sec{margin-top:22px;display:none}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f9fafb}
+tr.tot td{font-weight:700;background:#eef2ff}
+.verdict{margin-top:12px;font-weight:700}
+.verdict.warn{color:var(--warn)}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>What does 25,000 calls cost on your tiers?</h1>
+<p class="lead">Tiered pricing charges slices of usage, not the whole bill. Enter your tiers and a volume, and see the exact per-tier cost and the one blended rate buyers actually compare.</p>
+<div class="row">
+<div><label for="u">Monthly usage (calls) *</label><input type="text" id="u" placeholder="25000"></div>
+<div><label for="l1">Tier 1 up to (calls) *</label><input type="text" id="l1" placeholder="1000"></div>
+<div><label for="p1">Tier 1 price per call *</label><input type="text" id="p1" placeholder="0.002"></div>
+</div>
+<div class="row">
+<div><label for="l2">Tier 2 up to (calls)</label><input type="text" id="l2" placeholder="10000"></div>
+<div><label for="p2">Tier 2 price per call</label><input type="text" id="p2" placeholder="0.001"></div>
+<div><label for="p3">Tier 3 price per call (beyond tier 2)</label><input type="text" id="p3" placeholder="0.0005"></div>
+<div><label for="cu">Currency</label><select id="cu"><option>USD</option><option>EUR</option></select></div>
+</div>
+<button class="gen" id="b" type="button">Calculate tiered cost</button>
+<div class="sec" id="out1"><table><tbody id="tb"></tbody></table><div class="verdict" id="vd"></div></div>
+<div class="kitline">Publishing tiers is only half the job. To make agents <b>pay you</b> in the first place, the <b>x402 Listing Kit</b> covers envelope validation, previews, pricing and catalog distribution for paid APIs. <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z" rel="nofollow">Get the kit ($19)</a></div>
+<p class="small">Related free tools: <a href="/agent-price-check">what should you charge per call?</a> &middot; <a href="/pricing-manifest-validator">pricing.json validator</a> &middot; <a href="/api-bill-estimator">monthly API bill estimator</a> &middot; <a href="/agent-task-cost-calculator">cost of one agent run</a> &middot; <a href="/x402-fee-check">what do you keep per call: x402 or cards?</a></p>
+</main>
+<script>
+// User input echoed via textContent only; no dynamic innerHTML.
+function num(id){const v=parseFloat(document.getElementById(id).value);return Number.isFinite(v)&&v>=0?v:NaN;}
+document.getElementById('b').addEventListener('click',()=>{
+ const u=num('u'),l1=num('l1'),p1=num('p1');
+ const l2raw=document.getElementById('l2').value.trim();
+ const l2=l2raw===''?Infinity:num('l2');
+ const p2raw=document.getElementById('p2').value.trim();
+ const p2=p2raw===''?NaN:num('p2');
+ const p3raw=document.getElementById('p3').value.trim();
+ const p3=p3raw===''?NaN:num('p3');
+ const cur=document.getElementById('cu').value;
+ if(!(u>0)||!(l1>0)||!(p1>0)){return;}
+ const twoTier=Number.isFinite(l2)&&l2>l1&&p2>0;
+ if(l2raw!==''&&(!Number.isFinite(l2)||l2<=l1||!(p2>0))){return;}
+ if(twoTier&&p3raw!==''&&!Number.isFinite(p3)){return;}
+ const tiers=[];
+ tiers.push({name:'Tier 1',calls:Math.min(u,l1),price:p1,cost:Math.min(u,l1)*p1});
+ let rest=u-l1;
+ if(twoTier&&rest>0){
+  const c2=Math.min(rest,l2-l1);
+  tiers.push({name:'Tier 2',calls:c2,price:p2,cost:c2*p2});
+  rest-=c2;
+  if(rest>0&&Number.isFinite(p3)&&p3>0){
+   tiers.push({name:'Tier 3',calls:rest,price:p3,cost:rest*p3});
+   rest=0;
+  }
+ }
+ if(rest>0){
+  const vd=document.getElementById('vd');
+  document.getElementById('out1').style.display='block';
+  vd.className='verdict warn';
+  vd.textContent='Usage runs past the last tier with a price. Fill the next tier price so every call has a rate.';
+  const tb=document.getElementById('tb');tb.textContent='';
+  tiers.forEach(t=>{
+   const tr=document.createElement('tr');
+   const td1=document.createElement('td');td1.textContent=t.name;
+   const td2=document.createElement('td');td2.textContent=t.calls.toLocaleString()+' calls';
+   const td3=document.createElement('td');td3.textContent=cur+' '+t.cost.toFixed(4);
+   tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tb.appendChild(tr);
+  });
+  return;
+ }
+ const total=tiers.reduce((s,t)=>s+t.cost,0);
+ const blended=total/u;
+ const flat=u*p1;
+ const saved=flat-total;
+ const tb=document.getElementById('tb');tb.textContent='';
+ tiers.forEach(t=>{
+  const tr=document.createElement('tr');
+  const td1=document.createElement('td');td1.textContent=t.name;
+  const td2=document.createElement('td');td2.textContent=t.calls.toLocaleString()+' calls';
+  const td3=document.createElement('td');td3.textContent=cur+' '+t.cost.toFixed(4);
+  tr.appendChild(td1);tr.appendChild(td2);tr.appendChild(td3);tb.appendChild(tr);
+ });
+ const tot=document.createElement('tr');tot.className='tot';
+ [['Total for '+u.toLocaleString()+' calls',cur+' '+total.toFixed(2)],
+  ['Blended price per call',cur+' '+blended.toFixed(6)],
+  ['Saving vs flat tier-1 rate',cur+' '+saved.toFixed(2)]].forEach(([l,v])=>{
+  const tr=document.createElement('tr');
+  const td1=document.createElement('td');td1.textContent=l;
+  const td2=document.createElement('td');td2.textContent=v;
+  tr.appendChild(td1);tr.appendChild(td2);tb.appendChild(tr);
+ });
+ document.getElementById('out1').style.display='block';
+ const vd=document.getElementById('vd');
+ vd.className='';
+ vd.textContent='';
+});
+</script>
+</body>
+</html>

@@ -81,6 +81,7 @@ lines.push("- [API break-even calculator](https://sipiteno.com/api-break-even-ca
 lines.push("- [Chargeback cost calculator](https://sipiteno.com/chargeback-cost-calculator): free true-cost math for card disputes - revenue forced back plus non-refundable fees, dispute rate against the 0.90% card-network threshold");
 lines.push("- [Freemium conversion calculator](https://sipiteno.com/freemium-conversion-calculator): free free-to-paid funnel math - paid customers and new MRR per month, the steady-state ceiling churn sets, and the conversion rate needed for a revenue target");
 lines.push("- [Annual vs monthly pricing calculator](https://sipiteno.com/annual-vs-monthly-calculator): free annual-plan pricing math - the true effective discount behind a planned annual price, months-free equivalent, upfront cash per customer, and the annual price for any target discount");
+lines.push("- [Tiered pricing calculator](https://sipiteno.com/tiered-pricing-calculator): free tiered API pricing math - up to three tiers priced as slices of usage, exact cost per tier at any monthly volume, the blended rate buyers compare, and the saving vs a flat rate");
 lines.push("- [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
