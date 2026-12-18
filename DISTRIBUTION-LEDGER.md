@@ -701,3 +701,4 @@
 - 2026-12-18 02:10 EEST Devpost OAW challenge: official Stage 1 conformance PASS after 3 fixes (link_slots, real MCP tool names, allowed_peers, page driver semantics); commits 83084f9+5134e74+CHECKLOG pushed, live on Vercel
 - 2026-12-18 02:45 EEST Devpost FAQ: site must stay live Jan 11-18 (Vercel OK). TensorBlock: #10250 MERGED (live listing), update issue #10562 opened (269->624). mcpHQ PR #1677 still open. mcp.so still 336/nofollow (no reply yet). agents-sipiteno validator files-only: all pass after manifest sync commit b9fa9ff.
 - 2026-12-18 02:50 EEST mcpHQ awesome-mcp-servers PR #1677 CONFIRMED MERGED. Two awesome-lists live: mcpHQ + TensorBlock (#10250).
+- 2026-12-18 03:05 EEST APIs.guru: add-API issue #5377 filed (openapi.json 623 paths, payments). TensorBlock #10562 awaiting triage bot. mcp.so unchanged (336/nofollow). o11/mcpbay/claude-dir: no email replies yet.

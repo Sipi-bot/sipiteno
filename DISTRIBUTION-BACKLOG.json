@@ -1659,6 +1659,9 @@
     },
     "awesome_mcp_hq": {
       "status": "MERGED 18 Dec: mcpHQ/awesome-mcp-servers PR #1677 merged (Sipiteno entry in data/servers.json)."
+    },
+    "apis_guru": {
+      "status": "SUBMITTED 18 Dec: APIs-guru/openapi-directory issue #5377 (add API, openapi spec https://sipiteno.com/openapi.json, category payments, official=true). Their bot validates spec and opens PR. Wait: was NOT in list.json before (2529 APIs, no sipiteno)."
     }
   },
   "suprsonic_47_2026_12_17": {
