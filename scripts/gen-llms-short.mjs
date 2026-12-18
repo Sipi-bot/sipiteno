@@ -60,6 +60,7 @@ lines.push("- [Tool schema generator](https://sipiteno.com/tool-schema-generator
 lines.push("- [llms.txt validator](https://sipiteno.com/llms-txt-validator): free format check for your llms.txt against the llmstxt.org spec, line by line");
 lines.push("- [MCP server.json validator](https://sipiteno.com/mcp-server-json-validator): free paste-and-check for your server.json against the official MCP Registry 2025-12-11 schema");
 lines.push("- [robots.txt validator](https://sipiteno.com/robots-txt-validator): free syntax check plus AI crawler coverage report for your robots.txt");
+lines.push("- [FAQ schema validator](https://sipiteno.com/faq-schema-validator): free paste-and-check for JSON-LD FAQPage markup against the schema.org rich-result format");
 lines.push("- [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
