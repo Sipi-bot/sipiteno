@@ -67,6 +67,7 @@ lines.push("- [MCP config validator](https://sipiteno.com/mcp-config-validator):
 lines.push("- [A2A agent card validator](https://sipiteno.com/a2a-agent-card-validator): free check for your A2A agent-card.json against the official a2aproject spec v1.0.0 - interfaces, capabilities, MIME modes, skills, provider");
 lines.push("- [A2A agent card generator](https://sipiteno.com/a2a-agent-card-generator): free builder for a valid A2A agent-card.json - skills with tags, capabilities, MIME modes, ready for /.well-known/agent-card.json");
 lines.push("- [Agent pricing manifest](https://sipiteno.com/agent-pricing-manifest): free generator for a machine-readable pricing.json that AI agents can parse - per-endpoint prices, currency, units, plus a discovery link tag");
+lines.push("- [Pricing manifest validator](https://sipiteno.com/pricing-manifest-validator): free entry-by-entry check for your pricing.json - base URL, ISO currency, positive per-endpoint prices and units");
 lines.push("- [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
