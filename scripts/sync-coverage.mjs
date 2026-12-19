@@ -26,7 +26,7 @@ const shortDesc = (t) => {
   return d.trim();
 };
 
-let addedOa = 0, addedLlms = 0, missingPage = [], missingMani = [];
+let addedOa = 0, updatedOa = 0, addedLlms = 0, missingPage = [], missingMani = [];
 const llmsLines = { root: [], pub: [] };
 
 for (const f of files) {
@@ -73,6 +73,27 @@ for (const f of files) {
     }
     oa.paths[apiPath] = { get: op };
     addedOa++;
+  } else if (tool.priceAtomic !== undefined) {
+    // Price/description drift: tool modules are the source of truth. Update the
+    // existing openapi entry when the module price or description changed.
+    const op0 = oa.paths[apiPath].get || oa.paths[apiPath].post;
+    if (op0) {
+      let changed = false;
+      const xpi = op0["x-payment-info"];
+      const newAtomic = String(tool.priceAtomic);
+      const newUsd = (tool.priceAtomic / 1e6).toString();
+      if (xpi) {
+        if (Array.isArray(xpi.offers) && xpi.offers[0] && xpi.offers[0].amount !== newAtomic) {
+          xpi.offers[0].amount = newAtomic; changed = true;
+        }
+        if (xpi.price && xpi.price.amount !== newUsd) { xpi.price.amount = newUsd; changed = true; }
+        if (!Array.isArray(xpi.offers) && xpi.amount !== undefined && xpi.amount !== newAtomic) {
+          xpi.amount = newAtomic; changed = true;
+        }
+      }
+      if (op0.description !== tool.description) { op0.description = tool.description; changed = true; }
+      if (changed) updatedOa++;
+    }
   }
 
   // llms.txt (bullet format, consistent with premium entries)
@@ -99,7 +120,7 @@ for (const [key, file] of [["root", "llms.txt"], ["pub", "public/llms.txt"]]) {
   }
 }
 
-console.log("openapi paths added:", addedOa);
+console.log("openapi paths added:", addedOa, "| prices/descriptions updated:", updatedOa);
 console.log("llms lines added: root", llmsLines.root.length, "pub", llmsLines.pub.length);
 console.log("pages missing (gen after):", missingPage.length, missingPage.slice(0, 12).join(","));
 console.log("manifest missing:", missingMani.join(",") || "none");
