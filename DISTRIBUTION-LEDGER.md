@@ -960,3 +960,6 @@
 ## 2026-12-20 ~05:1x EET | FLEET PULSE PASS (playbook) + IndexNow manual ping
 - Health probe: 631/631 tools healthy. Paid walls 402 verified live (agent-job-audit, dependency-trust-verdict). Free previews 200 charged:false (agent-job-audit, x402-gas-verdict, x402-receipt-verdict). No new on-chain payer rows (0xeda6 excluded per revenue rule; no external payments since last check).
 - IndexNow manual run (200 URLs from sitemap incl. x402-preflight-tools-compared + agent-fleet-digest with LAUNCH50 first screen): response 200, key file live. Daily 07:00 cron continues.
+
+## 2026-12-20 ~05:3x EET | KIT CROSS-LINK: comparison page on kit.sipi.bot
+- Added "how your endpoint vetting stacks up" data item linking to /x402-preflight-tools-compared (free read) in the kit's weekly-data block, next to the agent-job-audit item. Deploy READY, live grep confirms link on kit.sipi.bot (200). Commit 954eaba pushed (73a7097..954eaba). Same owned-asset funnel pattern as prior kit mentions.
