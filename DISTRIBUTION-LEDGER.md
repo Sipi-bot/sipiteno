@@ -950,3 +950,6 @@
 
 ## 2026-12-20 ~03:5x EET | X reply posted+verified (agent-job-audit distribution lane)
 - Reply to @0rdlibrary PQ x402 thread (parent x.com/0rdlibrary/status/2133996879369167253) from @sipiteno: seller-side value comment - "no new headers, PaymentRequirements untouched... 2,136 endpoints we index weekly (54% single-listing devs)... fail-closed + recipient-verifiable receipts; Groth16 PQ risk flagged early." 270 chars, ASCII. Comet lane: nav via omnibox, inline detail-page composer single-click + Cmd+V, OCR-verified text verbatim before Cmd+Return; search from:sipiteno "PQ risk early" returned the reply fresh (~55s) - posted+verified. No buy link (funnel via bio), per lane rules.
+
+## 2026-12-20 ~04:2x EET | AEO comparison page: x402 preflight tools (competitor lane)
+- /x402-preflight-tools-compared live on prod (200, sitemap, FAQPage JSON-LD, canonical): Sipiteno vs x402 Router vs Tanod vs Boternity. All facts dated 19-20 Dec 2026 with source links (router llms.txt crawl 42,445/39,902; Boternity index score 96/100 Tanod; vendor pricing tables). Honest multi-option framing: different layers answer different questions; no paid placement claim. Fresh recon via web_search verified pre-write. Positioning: Sipi = verdict layer (evidence-based, unverifiable labeled) vs registries/live-checks.
