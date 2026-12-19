@@ -74,6 +74,12 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [EU VAT Check (VIES)](https://sipiteno.com/x402-tools/vat-check): $0.01 per call. Validate an EU VAT number before invoicing or onboarding a B2B customer.
 - [Domain Trust Check](https://sipiteno.com/x402-tools/domain-trust): $0.01 per call. Check a domain before an agent emails it, pays it or trusts its content.
 
+## Market data
+
+- [What x402 APIs actually charge](https://sipiteno.com/x402-price-benchmarks): real price distribution from 752 priced listings - median $0.005, p25 $0.002, p90 $0.06, price bands per category
+- [Which x402 categories are saturated](https://sipiteno.com/x402-category-saturation): per-category listing counts across 2,136 sellers, crowded vs wide-open categories
+- [Listing compliance checklist](https://sipiteno.com/x402-listing-compliance): 10-point checklist of what x402 directory reviewers reject, with the 54% single-listing stat
+
 ## Machine-readable discovery
 
 - MCP server (MCP Registry name): com.sipiteno/agent-prechecks, streamable HTTP at https://sipiteno.com/mcp
