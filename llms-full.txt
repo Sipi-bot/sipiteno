@@ -882,10 +882,11 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (632 paid tools)
+## x402 tools: full list (633 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
+- [Agent Job Audit](https://sipiteno.com/x402-tools): $0.05 per call
 - [Base Tx Check](https://sipiteno.com/x402-tools/base-tx): $0.002 per call
 - [Bridge Quote](https://sipiteno.com/x402-tools/bridge-quote): $0.005 per call
 - [Tool Catalog](https://sipiteno.com/x402-catalog): $0.005 per call
