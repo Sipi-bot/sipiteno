@@ -882,7 +882,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (630 paid tools)
+## x402 tools: full list (631 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -1333,7 +1333,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [x402 Plist JSON](https://sipiteno.com/x402-tools/x402-plist-json): $0.002 per call
 - [Podcast Sponsor ROI](https://sipiteno.com/x402-tools/x402-podcast-sponsor-roi): $0.002 per call
 - [Poll Interval](https://sipiteno.com/x402-tools/x402-poll-interval): $0.002 per call
-- [Position Sizing](https://sipiteno.com/x402-tools/x402-position-sizing): $0.002 per call
+- [Position Sizing](https://sipiteno.com/x402-tools/x402-position-sizing): $0.05 per call
 - [Price Anchor](https://sipiteno.com/x402-tools/x402-price-anchor): $0.002 per call
 - [Price Band Fit](https://sipiteno.com/x402-tools/x402-price-band-fit): $0.002 per call
 - [x402 Price Bench](https://sipiteno.com/x402-tools/x402-price-bench): $0.005 per call
@@ -1366,6 +1366,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [x402 Real Volume Audit](https://sipiteno.com/x402-tools/x402-real-volume-audit): $0.002 per call
 - [Realtime Connections Cost](https://sipiteno.com/x402-tools/x402-realtime-connections-cost): $0.002 per call
 - [Receipt Check](https://sipiteno.com/x402-tools/x402-receipt-check): $0.003 per call
+- [Receipt Verdict](https://sipiteno.com/x402-tools/x402-receipt-verdict): $0.05 per call
 - [Reconciliation Cost](https://sipiteno.com/x402-tools/x402-reconciliation-cost): $0.002 per call
 - [Referral Loop](https://sipiteno.com/x402-tools/x402-referral-loop): $0.002 per call
 - [Referral Program Fit](https://sipiteno.com/x402-tools/x402-referral-program-fit): $0.002 per call
@@ -1470,7 +1471,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Tool Reputation](https://sipiteno.com/x402-tools/x402-tool-reputation): $0.002 per call
 - [Tool Response Cost](https://sipiteno.com/x402-tools/x402-tool-response-cost): $0.002 per call
 - [Tool Schema Cost](https://sipiteno.com/x402-tools/x402-tool-schema-cost): $0.002 per call
-- [Trade Verdict](https://sipiteno.com/x402-tools): $0.05 per call
+- [Trade Verdict](https://sipiteno.com/x402-tools/x402-trade-verdict): $0.05 per call
 - [Translate](https://sipiteno.com/x402-tools/x402-translate): $0.002 per call
 - [Trial Conversion](https://sipiteno.com/x402-tools/x402-trial-conversion): $0.002 per call
 - [Trial Length Fit](https://sipiteno.com/x402-tools/x402-trial-length-fit): $0.002 per call
