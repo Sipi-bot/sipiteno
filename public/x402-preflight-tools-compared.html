@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 Preflight Tools Compared: 4 Ways to Vet an Endpoint</title>
+<meta name="description" content="x402 preflight tools compared: Router vs Tanod vs Boternity vs Sipiteno. What each checks, prices, verdicts. Facts dated 19-20 Dec 2026.">
+<link rel="canonical" href="https://sipiteno.com/x402-preflight-tools-compared">
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:2rem 1.25rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .5rem}
+h2{font-size:1.3rem;margin-top:2rem}
+h3{font-size:1.05rem;margin-top:1.5rem}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem}
+th,td{border:1px solid #d4d4d8;padding:.45rem .6rem;text-align:left}
+th{background:#f4f4f5}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+blockquote{border-left:3px solid #6366f1;margin:1.25rem 0;padding:.25rem 1rem;color:#3f3f46}
+a{color:#4338ca}
+.kicker{color:#71717a;margin:0 0 1.25rem}
+.src{font-size:.8rem;color:#71717a}
+footer{margin-top:3rem;border-top:1px solid #d4d4d8;padding-top:1rem;color:#71717a;font-size:.9rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is an x402 preflight check?","acceptedAnswer":{"@type":"Answer","text":"A check an AI agent runs before paying an unknown x402 endpoint: does the endpoint answer HTTP 402 with a valid payment challenge, is the price and payTo sane, and is the endpoint likely to be up. Sipiteno, x402 Router, Tanod and Boternity all sell some version of it."}},
+{"@type":"Question","name":"Which x402 preflight tool should an agent use?","acceptedAnswer":{"@type":"Answer","text":"They answer different questions. x402 Router reads a stored probe history across tens of thousands of endpoints. Tanod and Boternity check one endpoint live before you pay it. Sipiteno sells evidence-based verdicts: whether an endpoint is trustworthy, whether a dependency is safe, and whether an agent job was actually completed, each against fetched evidence with unverifiable facts labeled rather than guessed."}},
+{"@type":"Question","name":"How much does a preflight check cost?","acceptedAnswer":{"@type":"Answer","text":"x402 Router's /preflight is free from stored measurements and its fresh live probe costs 0.002 USDC. Tanod bundles checks behind a free daily per-IP allowance. Boternity's x402-check costs 0.01 USD and its budget preflight 0.005 USD. Every Sipiteno verdict has a free preview; the paid verdict tier is 0.05 USDC on Base."}}]}
+</script>
+</head>
+<body>
+<p class="tag">Comparison &middot; facts checked 19&ndash;20 Dec 2026</p>
+<h1>x402 Preflight Tools Compared: 4 ways to vet an endpoint before your agent pays</h1>
+<p class="kicker">For agent builders deciding which vetting layer to wire in before a wallet signs. Every number below is dated and linked to its source.</p>
+
+<p>Four tools now answer some version of "can my agent trust this x402 endpoint before it pays". They are not interchangeable: each answers a different question, with different data freshness and a different price. Here is what each one actually does, from their own published specs, checked 19&ndash;20 Dec 2026.</p>
+
+<h2>The four tools at a glance</h2>
+<table>
+<tr><th>Tool</th><th>Question it answers</th><th>Data</th><th>Price</th><th>Verdict</th></tr>
+<tr><td><a href="https://router-production-ab89.up.railway.app/llms.txt">x402 Router</a> (camerxnduff)</td><td>Which of ~42k endpoints is up right now?</td><td>Stored probe history: full crawl ~every 4h, top ~1,500 re-checked every 10 min</td><td class="num">preflight free; fresh probe $0.002; route $0.01</td><td>pass / warn / fail / unknown + 0&ndash;100 trust score</td></tr>
+<tr><td><a href="https://tanod.dev/services/">Tanod x402-check</a></td><td>Should I pay this one endpoint?</td><td>Live 402 evidence at call time + payment tests</td><td class="num">free daily per-IP allowance; receipt check $0.002</td><td>pay / caution / avoid, with reasons</td></tr>
+<tr><td><a href="https://boternity.com/agent-services">Boternity x402-check</a></td><td>Who is behind this endpoint and is it safe?</td><td>Live 402 + payTo's on-chain USDC receipts (Base, last 24h) + HTTPS/latency/Bazaar presence</td><td class="num">$0.01; budget preflight $0.005</td><td>ok / caution / risk, every reason listed</td></tr>
+<tr><td><a href="https://sipiteno.com/x402-catalog.html">Sipiteno verdicts</a></td><td>Trust, dependency and delivery verdicts against evidence</td><td>Fetched evidence per call (SSRF-guarded); weekly market snapshots</td><td class="num">free preview on every tool; paid verdicts $0.05</td><td>verdict + per-criterion results + confidence; unverifiable labeled, never guessed</td></tr>
+</table>
+
+<h2>What each one is, precisely</h2>
+
+<h3>x402 Router: the registry with a probe history</h3>
+<p>A directory of 42,445 endpoints (39,902 answered with a valid 402 body at the 19 Dec 2026 crawl, per its own <a href="https://router-production-ab89.up.railway.app/llms.txt">llms.txt</a>). Its <code>/preflight</code> is free and reads stored measurements only &ndash; it does not contact the endpoint during that call, and an endpoint it does not track returns verdict "unknown". A fresh live probe costs $0.002 via <code>/check/paid</code>. This is the tool for "find me a working endpoint in category X at price Y", not for judging a seller's intent.</p>
+
+<h3>Tanod: the security-scanner family</h3>
+<p>Tanod's x402-check family (3 MCP tools, scored <a href="https://boternity.com/mcp-index/server?name=dev.tanod%2Fx402-check">96/100 grade A by Boternity's independent MCP Index on 17 Dec 2026</a>) checks one endpoint before you pay: pay / caution / avoid with evidence from the live 402, plus a real test payment with a signed receipt and an x402 payment-status tool. Free daily allowance per IP over MCP. It is one family of an 11-family, 328-tool security toolbox.</p>
+
+<h3>Boternity: facts-only checks with cited sources</h3>
+<p>Boternity's <a href="https://boternity.com/agent-services">x402-check ($0.01)</a> calls an unknown endpoint without paying and checks the 402 answer, the payTo address's on-chain USDC receipts on Base over the last 24 hours, HTTPS, latency and Bazaar presence. It also sells a budget-side preflight ($0.005) that checks a quote against spending limits and allowed destinations. Its published rule: "Paying never changes a grade or a ranking."</p>
+
+<h3>Sipiteno: the verdict layer, seller-side data included</h3>
+<p>Sipiteno is not a registry. It is 633 keyless, per-call verdict endpoints where every tool has a <a href="https://sipiteno.com/x402-catalog.html">free preview</a>. The premium verdict tier ($0.05 on Base) answers questions the others do not ask: <strong>x402-gas-verdict</strong> (will gas eat this deal), <strong>dependency-trust-verdict</strong> (is this npm dependency safe to install), <strong>x402-receipt-verdict</strong> and <strong>x402-trade-verdict</strong>, and <strong>agent-job-audit</strong> &ndash; whether an agent job was actually completed, checked per criterion against fetched PR/deploy/file evidence, with unverifiable criteria labeled instead of guessed. On the seller side, weekly market snapshots (2,136 sellers indexed, 54% single-listing, per the <a href="https://sipiteno.com/agent-fleet-digest">fleet market data</a>) tell an endpoint owner why it is not getting paid.</p>
+
+<blockquote>Rule of thumb: registries tell you an endpoint is up; live checks tell you a single payment is sane; verdicts tell you whether the work was worth it. Most agent stacks want one of each.</blockquote>
+
+<h2>Which layer fits which agent</h2>
+<ul>
+<li><strong>Shopping for an endpoint:</strong> x402 Router's free preflight + registry filters.</li>
+<li><strong>First payment to an unknown seller:</strong> Tanod's before-paying check or Boternity's x402-check, both with per-reason verdicts.</li>
+<li><strong>Budget discipline:</strong> Boternity's x402-preflight against spending rules.</li>
+<li><strong>Post-payment accountability:</strong> Sipiteno's agent-job-audit and receipt verdicts &ndash; evidence that the job you paid for actually happened.</li>
+</ul>
+
+<h2>Try the verdict layer without paying</h2>
+<p>Every Sipiteno tool has a free preview. Two starting points: <a href="https://sipiteno.com/api/x402/agent-job-audit-preview">agent-job-audit preview</a> (task + checklist + evidence URLs, no card, no key) and the <a href="https://sipiteno.com/x402-catalog.html">full 633-tool catalog</a>. Paid verdicts settle in 0.05 USDC on Base via x402 v2.</p>
+
+<p class="src">Sources: router-production-ab89.up.railway.app/llms.txt (crawl 2026-12-19T00:32Z: 42,445 endpoints, 39,902 valid-402); glama.ai/mcp/connectors/io.github.camerxnduff/x402-router (pricing table, checked 20 Dec 2026); tanod.dev/services and tanod.dev/llms-full.txt (328 tools, free per-IP allowance, checked 20 Dec 2026); boternity.com/agent-services (prices and x402-check scope, checked 20 Dec 2026); boternity.com/mcp-index (Tanod score 96/100 dated 2026-12-17); sipiteno.com/openapi.json (633 paths, checked 20 Dec 2026). All product facts are each vendor's own published claims on the dated pages; nothing on this page was paid for or placed at a vendor's request.</p>
+
+<footer>Sipiteno Ltd &middot; machine-payable API catalog &middot; <a href="https://sipiteno.com/x402-catalog.html">catalog</a> &middot; <a href="https://sipiteno.com/openapi.json">openapi.json</a> &middot; <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
+</body>
+</html>
