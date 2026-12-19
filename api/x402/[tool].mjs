@@ -33,6 +33,7 @@ import { fundingRatesTool } from "../_lib/x402tools/funding-rates.mjs";
 import { polymarketOddsTool } from "../_lib/x402tools/polymarket-odds.mjs";
 import { stockQuoteTool } from "../_lib/x402tools/stock-quote.mjs";
 import { gasFeesTool } from "../_lib/x402tools/gas-fees.mjs";
+import { gasVerdictTool } from "../_lib/x402tools/x402-gas-verdict.mjs";
 import { trendingCoinsTool } from "../_lib/x402tools/trending-coins.mjs";
 import { cryptoNewsTool } from "../_lib/x402tools/crypto-news.mjs";
 import { swapQuoteTool } from "../_lib/x402tools/swap-quote.mjs";
@@ -667,6 +668,7 @@ export const TOOLS = {
   "polymarket-odds": polymarketOddsTool,
   "stock-quote": stockQuoteTool,
   "gas-fees": gasFeesTool,
+  "x402-gas-verdict": gasVerdictTool,
   "trending-coins": trendingCoinsTool,
   "crypto-news": cryptoNewsTool,
   "swap-quote": swapQuoteTool,
