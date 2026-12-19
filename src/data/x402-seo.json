@@ -1,5 +1,5 @@
 {
- "count": 632,
+ "count": 633,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -1442,6 +1442,14 @@
    "price": "$0.05",
    "priceAtomic": 50000,
    "path": "/api/x402/dependency-trust-verdict"
+  },
+  {
+   "slug": "agent-job-audit",
+   "page": "agent-job-audit",
+   "name": "Agent Job Audit",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/agent-job-audit"
   },
   {
    "slug": "x402-trade-verdict",
