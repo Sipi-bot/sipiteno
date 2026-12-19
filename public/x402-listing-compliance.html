@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 Listing Compliance: What Agents and Directories Check</title>
+<meta name="description" content="Checklist from hundreds of real directory submissions: 402 challenge shape, manifest, previews, descriptions - and the free tools that verify each item.">
+<meta name="keywords" content="x402 listing compliance, x402 listing requirements, x402 manifest checklist, x402 listing rejected, agent ready api checklist">
+<link rel="canonical" href="https://sipiteno.com/x402-listing-compliance">
+<meta property="og:title" content="x402 Listing Compliance: What Agents and Directories Check">
+<meta property="og:description" content="Checklist from hundreds of real directory submissions: 402 challenge shape, manifest, previews, descriptions - and the free tools that verify each item.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-listing-compliance">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600}
+.free{background:var(--okbg);color:var(--ok)}
+.paid{background:#fef3c7;color:#92400e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+.cta{background:#0f172a;color:#fff;border:none}.cta a{color:#93c5fd}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why was my x402 directory listing rejected?","acceptedAnswer":{"@type":"Answer","text":"Usually a malformed 402 challenge, a missing or unparseable manifest, or a thin description without parameter hints. Directories probe at intake; paid lanes charge per attempt even on rejection."}},{"@type":"Question","name":"Do I need all ten compliance items before submitting?","acceptedAnswer":{"@type":"Answer","text":"Items 1-5 (402 v2 challenge, manifest, preview, description with params, methods array) are mandatory nearly everywhere; 6-10 decide whether the listing keeps getting found."}},{"@type":"Question","name":"What is a preview route?","acceptedAnswer":{"@type":"Answer","text":"A GET route returning a useful reduced response without payment, so crawlers and agents can verify your endpoint at zero risk. The cheapest trust signal you can add."}}]}
+</script>
+</head>
+<body>
+<main>
+
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno first-hand · from hundreds of real directory submissions · updated 19 December 2026</p>
+<h1>x402 listing compliance: the 10 things that get you listed - or rejected</h1>
+<p class="lead">We register endpoints in every x402 and agent directory for a living. Almost every rejection we have seen (ours early on, and patterns visible across the catalogs) traces back to the same ten items. Each one below is checkable before you submit - most for free.</p>
+
+<h2>The checklist</h2>
+<table>
+<tr><th>#</th><th>Requirement</th><th>Why it fails listings</th><th>Free check</th></tr>
+<tr><td>1</td><td>Paid route answers HTTP 402 with an x402 v2 challenge (scheme, network, asset, amount, payTo)</td><td>Directories probe on intake; a malformed challenge fails the auto-approval</td><td><a href="https://sipiteno.com/api/x402/x402-preflight-preview?url=https%3A%2F%2Fyour-domain.example">preflight</a></td></tr>
+<tr><td>2</td><td>Machine-readable manifest: <code>/.well-known/x402</code> (or openapi.json)</td><td>Crawler-indexed directories (agent402, x402scan, aggregators) list you from this file alone</td><td>preflight reads it</td></tr>
+<tr><td>3</td><td>A free preview route that returns useful output without payment</td><td>Crawlers verify without paying; previews also give agents a zero-risk first touch</td><td>preflight</td></tr>
+<tr><td>4</td><td>Description with <code>param=</code> syntax and real input hints</td><td>Thin descriptions fail human review and score badly in catalog search rank</td><td><a href="https://sipiteno.com/api/x402/x402-description-quality-preview?url=https%3A%2F%2Fyour-domain.example">description-quality</a></td></tr>
+<tr><td>5</td><td>methods array on every manifest entry (GET/POST)</td><td>Probes that GET a POST-only tool see a 405, not a 402, and log you broken</td><td>preflight</td></tr>
+<tr><td>6</td><td>Sane <code>maxTimeoutSeconds</code> on quotes</td><td>Multi-day quote lifetimes read as a trust risk to buyers; minutes is the market norm</td><td><a href="https://sipiteno.com/api/x402/x402-quote-timeout-check-preview?url=https%3A%2F%2Fyour-domain.example">quote-timeout-check</a></td></tr>
+<tr><td>7</td><td>Stable payTo address and stable price</td><td>Buyer-side graders watch for payTo and price drift; changes read as rug signals</td><td><a href="https://sipiteno.com/api/x402/x402-payto-stability-preview?url=https%3A%2F%2Fyour-domain.example">payto-stability</a></td></tr>
+<tr><td>8</td><td>Uptime you can survive a probe every 5-15 minutes on</td><td>x402 List records uptime 24h/30d; 30 days offline moves you to the delisted bucket</td><td><a href="https://sipiteno.com/api/x402/x402-delist-risk-preview?url=https%3A%2F%2Fyour-domain.example">delist-risk</a></td></tr>
+<tr><td>9</td><td>Category/tags on every listing submission</td><td>Uncategorized listings lose directory search rank; tag formats differ per API (list vs string)</td><td>manual, per directory</td></tr>
+<tr><td>10</td><td>Discovery files: agent.json, ai-plugin.json, llms.txt, agent-card.json</td><td>Agents that do not speak x402 natively still look for these; they cost minutes to add</td><td><a href="https://sipiteno.com/api/x402/x402-discovery-files-preview?url=https%3A%2F%2Fyour-domain.example">discovery-files</a></td></tr>
+</table>
+
+<h2>The two failures we see most</h2>
+<ul>
+<li><strong>Broken 402 shape.</strong> The challenge must be a parseable x402 v2 envelope that matches what your manifest promises. A 403, a 500, or an HTML error page where the 402 should be kills the listing at intake - and on some directories it costs a paid submission fee anyway.</li>
+<li><strong>Description without parameters.</strong> "Gets weather data" lists nowhere useful. "Send url=, returns verdict + per-check evidence" gets indexed, matched, and bought. Run the description-quality check before every submission.</li>
+</ul>
+
+<div class="card cta">
+<h2 style="margin-top:0;color:#fff">Run the whole gate in one sitting</h2>
+<p>Free preflight (no payment): <a href="https://sipiteno.com/api/x402/x402-preflight-preview?url=https%3A%2F%2Fyour-domain.example">x402-preflight-preview</a> - route, challenge shape, discovery files, fix list. Listing draft scorer: <a href="https://sipiteno.com/api/x402/x402-listing-quality-preview?url=https%3A%2F%2Fyour-domain.example">x402-listing-quality</a>. Done-for-you: the <a href="https://kit.sipi.bot">x402 Listing Kit</a> ships the manifest, catalog copy and submission checklist we use ourselves ($19).</p>
+</div>
+
+<h2>FAQ</h2>
+<h3>Why was my x402 directory listing rejected?</h3>
+<p>Almost always item 1, 2 or 4 on the checklist above: the 402 challenge is malformed or the description is thin. Some directories probe your endpoint at submission time, so a broken challenge fails instantly - and paid lanes charge per attempt.</p>
+<h3>Do I need all ten items before submitting anywhere?</h3>
+<p>Items 1-5 are mandatory for nearly every directory. Items 6-10 separate listings that get found and re-verified from listings that quietly decay. All ten are checkable free with the tools linked above.</p>
+<h3>What is a preview route?</h3>
+<p>A GET endpoint that returns a genuinely useful reduced response without payment (rate-limited or field-truncated). Crawlers verify your endpoint works without paying, and agents get a zero-risk first touch - the single cheapest trust signal you can add.</p>
+<footer>
+<p>Sipiteno runs 631 paid x402 endpoints on sipiteno.com and registers in every major directory - the numbers on this page come from our own catalog scrapes, not scraped marketing. Related: <a href="https://sipiteno.com/x402-price-benchmarks">what x402 APIs actually charge</a> · <a href="https://sipiteno.com/x402-category-saturation">crowded vs open categories</a> · <a href="https://sipiteno.com/x402-listing-compliance">listing compliance checklist</a> · <a href="https://sipiteno.com/x402-stand-out">how sellers get found</a> · <a href="https://sipiteno.com/x402-where-to-list">where to list</a> · <a href="https://kit.sipi.bot">x402 Listing Kit</a>.</p>
+</footer>
+</main>
+</body>
+</html>

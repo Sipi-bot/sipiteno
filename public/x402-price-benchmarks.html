@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What x402 APIs Charge: Real Prices From 752 Listings</title>
+<meta name="description" content="Median $$0.005, p75 $$0.02, p90 $$0.06 per call: what sellers actually charge for x402 APIs, by category, from live market listings.">
+<meta name="keywords" content="x402 api pricing, how much charge x402 api, x402 price per call, x402 pricing benchmarks, agent api price per call">
+<link rel="canonical" href="https://sipiteno.com/x402-price-benchmarks">
+<meta property="og:title" content="What x402 APIs Charge: Real Prices From 752 Listings">
+<meta property="og:description" content="Median $$0.005, p75 $$0.02, p90 $$0.06 per call: what sellers actually charge for x402 APIs, by category, from live market listings.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-price-benchmarks">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600}
+.free{background:var(--okbg);color:var(--ok)}
+.paid{background:#fef3c7;color:#92400e}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+.cta{background:#0f172a;color:#fff;border:none}.cta a{color:#93c5fd}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the median price for an x402 API call?","acceptedAnswer":{"@type":"Answer","text":"$0.005 per call across 752 priced market listings (December 2026 snapshot). p25 is $0.002, p75 is $0.02, p90 is $0.06."}},{"@type":"Question","name":"Is $0.002 too cheap to make money?","acceptedAnswer":{"@type":"Answer","text":"It is the market p25. 56% of listings charge $0.005 or less; floor pricing wins on volume and repeat agent calls, not per-call margin."}},{"@type":"Question","name":"Can I charge more than a cent per call?","acceptedAnswer":{"@type":"Answer","text":"About a quarter of the market does and 16% ask $0.05 or more. Exclusive data and expensive compute clear the premium bands; commodity lookups do not."}}]}
+</script>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "WebApplication", "name": "Sipiteno Price Band Fit", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "url": "https://sipiteno.com/x402-price-benchmarks", "offers": {"@type": "Offer", "price": "0.002", "priceCurrency": "USD"}, "description": "Compares your per-call price against live x402 band averages and returns raise_band, hold, or premium_watch with the dollar math."}
+</script>
+</head>
+<body>
+<main>
+
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno market data · snapshot 19 December 2026 · seller-side prices, not vibes</p>
+<h1>What x402 APIs actually charge: the real price distribution</h1>
+<p class="lead">You launched an x402 endpoint and now the pricing page is staring back. This is not pricing theory: it is the actual per-call price distribution of 752 priced market listings in the 402directory catalog on 19 December 2026 (our own listings excluded, so the numbers describe the market, not us).</p>
+
+<h2>The distribution</h2>
+<table>
+<tr><th>Percentile</th><th>Price per call</th><th>Read</th></tr>
+<tr><td>p25</td><td>$0.002</td><td>A quarter of the market charges this or less</td></tr>
+<tr><td>Median</td><td><strong>$0.005</strong></td><td>The middle of the market</td></tr>
+<tr><td>p75</td><td>$0.02</td><td>Premium territory starts around here</td></tr>
+<tr><td>p90</td><td>$0.06</td><td>Only specialized data earns this or more</td></tr>
+<tr><td>Max</td><td>$29.00</td><td>The ceiling exists, but it is rare</td></tr>
+</table>
+<p>Where the mass sits: <strong>56% of listings charge $0.005 or less per call</strong>, 73% charge $0.01 or less, and only 16% ask $0.05 or more.</p>
+
+<h2>Median price by category</h2>
+<table>
+<tr><th>Category</th><th>Listings</th><th>Median price</th></tr>
+<tr><td>general</td><td>207</td><td>$0.002</td></tr><tr><td>data</td><td>196</td><td>$0.0075</td></tr><tr><td>finance</td><td>134</td><td>$0.01</td></tr><tr><td>ai</td><td>96</td><td>$0.0075</td></tr><tr><td>research</td><td>46</td><td>$0.0175</td></tr><tr><td>security</td><td>9</td><td>$0.005</td></tr><tr><td>search</td><td>7</td><td>$0.003</td></tr><tr><td>dev</td><td>7</td><td>$0.001</td></tr><tr><td>developer-tools</td><td>5</td><td>$0.001</td></tr><tr><td>news</td><td>4</td><td>$0.004</td></tr><tr><td>directory</td><td>4</td><td>$0.0075</td></tr><tr><td>weather</td><td>4</td><td>$0.01</td></tr><tr><td>crypto</td><td>4</td><td>$0.003</td></tr><tr><td>utilities</td><td>4</td><td>$0.001</td></tr>
+</table>
+<p>Two things fall out of the table. First, generic categories (<em>general</em>) cluster at the floor - commodity utilities have nowhere to go but $0.002. Second, categories where the data is hard to replace (<em>finance</em> at $0.01, <em>research</em> at $0.0175) clear multiples of the floor without losing listings.</p>
+
+<h2>What this means for your price</h2>
+<ul>
+<li>If your endpoint answers something a model already knows or another $0.002 listing covers, the market has priced you: you are at the floor, and volume is the only lever.</li>
+<li>If your data is exclusive or your computation is genuinely expensive to serve, the p75-p90 band is not fantasy - a seventh of the market lives at $0.05+ with buyers.</li>
+<li>Every band gets paid. The question is not "can I charge more" but "does my data justify the band above mine".</li>
+</ul>
+
+<div class="card cta">
+<h2 style="margin-top:0;color:#fff">Price your endpoint against the bands</h2>
+<p>Free check: <a href="https://sipiteno.com/x402-price-band-fit">the price band fit page</a> compares your current price against live band averages and names the verdict: raise_band, hold, or premium_watch. Paid verdict as an API ($0.002/call): <a href="https://sipiteno.com/api/x402/x402-price-band-fit-preview?current_price_usd=0.01&amp;calls_per_day=100">x402-price-band-fit</a>. Want the full launch economics packaged? The <a href="https://kit.sipi.bot">x402 Listing Kit</a> ($19) includes the pricing worksheet.</p>
+</div>
+
+<h2>FAQ</h2>
+<h3>What is the median price for an x402 API call?</h3>
+<p>$0.005 per call, across 752 priced market listings in the 402directory catalog (19 December 2026 snapshot). A quarter of listings charge $0.002 or less; the top decile starts at $0.06.</p>
+<h3>Is $0.002 too cheap to make money?</h3>
+<p>It is the p25, not a mistake: 55.58510638297872 of listings charge $0.005 or less. Sellers at the floor win on volume and agent retention, not margin per call. If your cost per call is above a fraction of a cent, price higher or batch.</p>
+<h3>Can I charge more than a cent per call?</h3>
+<p>Yes - roughly a quarter of the market does, and 16% ask $0.05 or more. What earns it is data an agent cannot get elsewhere: proprietary indices, verification results, expensive compute. Generic lookups do not clear p75.</p>
+<footer>
+<p>Sipiteno runs 631 paid x402 endpoints on sipiteno.com and registers in every major directory - the numbers on this page come from our own catalog scrapes, not scraped marketing. Related: <a href="https://sipiteno.com/x402-price-benchmarks">what x402 APIs actually charge</a> · <a href="https://sipiteno.com/x402-category-saturation">crowded vs open categories</a> · <a href="https://sipiteno.com/x402-listing-compliance">listing compliance checklist</a> · <a href="https://sipiteno.com/x402-stand-out">how sellers get found</a> · <a href="https://sipiteno.com/x402-where-to-list">where to list</a> · <a href="https://kit.sipi.bot">x402 Listing Kit</a>.</p>
+</footer>
+</main>
+</body>
+</html>
