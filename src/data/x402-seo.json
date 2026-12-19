@@ -1,5 +1,5 @@
 {
- "count": 629,
+ "count": 630,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -1434,6 +1434,14 @@
    "price": "$0.05",
    "priceAtomic": 50000,
    "path": "/api/x402/x402-gas-verdict"
+  },
+  {
+   "slug": "x402-trade-verdict",
+   "page": "x402-trade-verdict",
+   "name": "Trade Verdict",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/x402-trade-verdict"
   },
   {
    "slug": "x402-scout-snapshot",
