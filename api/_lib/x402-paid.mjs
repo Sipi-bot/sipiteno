@@ -40,6 +40,13 @@ export function x402Track(event, props) {
 export const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
 export const BASE_CHAIN = "eip155:8453";
 export const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+// BSC rail (19 Dec 2026, TermiX buyer network): Binance-Peg USDC on eip155:56 has
+// 18 decimals (Base USDC is 6) and no EIP-3009, so it settles via Permit2. CDP does
+// not list eip155:56; the PayAI facilitator does (verified docs + on-chain
+// symbol()/decimals() 2026-12-19). Same payTo address works on every EVM chain.
+export const BSC_CHAIN = "eip155:56";
+export const USDC_BSC = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d";
+export const PAYAI_FACILITATOR = "https://facilitator.payai.network";
 export const PUBLIC_URL = "https://sipiteno.com";
 
 function b64url(buf) {
@@ -131,7 +138,18 @@ export function challengeFor(tool, payTo, opts = {}) {
   // default 402 advertises a single wallet; X-RPPL-TX verification stays active
   // on every challenge regardless.
   const xrplEntry = opts.xrpl ? xrplAcceptFor(tool, process.env) : null;
-  const accepts = xrplEntry ? [requirements, xrplEntry] : [requirements];
+  // BSC accept is always advertised (TermiX buyers are BSC-native): Binance-Peg
+  // USDC is 18-decimal, so the atomic amount is the 6-decimal Base price x 1e12.
+  const bscEntry = {
+    scheme: "exact",
+    network: BSC_CHAIN,
+    amount: String(BigInt(tool.priceAtomic) * 1000000000000n),
+    asset: USDC_BSC,
+    payTo,
+    maxTimeoutSeconds: 300,
+    extra: { assetTransferMethod: "permit2" },
+  };
+  const accepts = [requirements, bscEntry, ...(xrplEntry ? [xrplEntry] : [])];
   const resource = {
     url: PUBLIC_URL + tool.path,
     description: disc.description,
@@ -143,9 +161,9 @@ export function challengeFor(tool, payTo, opts = {}) {
   const bazaar = { ...bazaarFor(tool), ...(disc.category ? { category: disc.category } : {}), ...(disc.tags ? { tags: disc.tags } : {}) };
   const extra = typeof tool.extraExtensions === "function" ? tool.extraExtensions() : {};
   const facilitators = { default: "https://api.cdp.coinbase.com/platform/v2/x402", cdp: "https://api.cdp.coinbase.com/platform/v2/x402" };
-  const howto = "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: MPP Tempo (tempo:4217)."
+  const howto = "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header. Rail 3: MPP Tempo (tempo:4217)."
     + (xrplEntry
-      ? " Rail 3: XRPL payment of accepts[1].amount drops to accepts[1].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash."
+      ? " Rail 4: XRPL payment of accepts[2].amount drops to accepts[2].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash."
       : " Rail 3 (XRPL, opt-in): append ?rail=xrpl to this URL (or send Accept: application/x402+xrpl) to receive XRPL terms (drops to the XRPL wallet, memo MemoType=sipiteno MemoData=<slug> utf-8 hex), pay, then retry with X-RPPL-TX header = tx hash.")
     + " Free preview: <slug>-preview. Feedback: free GET /api/x402-feedback?tool=<slug>&verdict=good|bad|idea&message=<text>&want=<new endpoint>&would_pay=<amount>.";
   const extensions = { bazaar, facilitators, ...(xrplEntry ? {} : { xrpl_opt_in: { how: "append ?rail=xrpl or send Accept: application/x402+xrpl", note: "XRPL rail available on request; X-RPPL-TX verification is always active" } }), ...extra };
@@ -451,6 +469,12 @@ export async function servePaid(tool, req, res, deps = {}) {
     return paymentRequired("invalid_payment_signature");
   }
   if (!payload || typeof payload !== "object") return paymentRequired("invalid_payment_signature");
+  // Rail selection (19 Dec): the buyer echoes the accepted requirements back
+  // (payload.accepted.network per x402 v2). Verify/settle against THAT network's
+  // entry: Base -> CDP facilitator, BSC -> PayAI facilitator (CDP lacks eip155:56).
+  const payerAccepted = payload.accepted && typeof payload.accepted === "object" ? payload.accepted : null;
+  const payerNetwork = String((payerAccepted && payerAccepted.network) || payload.network || BASE_CHAIN);
+  const payRequirements = (Array.isArray(challenge.accepts) ? challenge.accepts : [requirements]).find((a) => a && a.network === payerNetwork) || requirements;
   if ((payload.x402Version || 2) >= 2) {
     if (!payload.resource) payload.resource = resource;
     payload.extensions = { ...(payload.extensions || {}) };
@@ -465,17 +489,20 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
 
   let lastExtensionResponses = null;
-  async function facilitator(endpoint) {
+  async function facilitator(endpoint, reqs) {
+    const railReqs = reqs || requirements;
+    const isBscRail = railReqs.network === BSC_CHAIN;
+    const facUrl = isBscRail ? PAYAI_FACILITATOR : FACILITATOR;
     try {
       const headers = { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/2.2" };
-      if (USE_CDP) {
-        const u = new URL(FACILITATOR + "/" + endpoint);
+      if (USE_CDP && !isBscRail) {
+        const u = new URL(facUrl + "/" + endpoint);
         headers.Authorization = "Bearer " + cdpJwt(CDP_KEY_ID, CDP_KEY_SECRET, "POST", u.host, u.pathname);
       }
-      const r = await fetchImpl(FACILITATOR + "/" + endpoint, {
+      const r = await fetchImpl(facUrl + "/" + endpoint, {
         method: "POST",
         headers,
-        body: JSON.stringify({ x402Version: payload.x402Version || 2, paymentPayload: payload, paymentRequirements: requirements }),
+        body: JSON.stringify({ x402Version: payload.x402Version || 2, paymentPayload: payload, paymentRequirements: railReqs }),
         signal: AbortSignal.timeout(25000),
       });
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
@@ -487,7 +514,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     }
   }
 
-  const verified = await facilitator("verify");
+  const verified = await facilitator("verify", payRequirements);
   if (!verified.isValid) {
     return paymentRequired(verified.invalidReason || verified.transportError || "payment_verification_failed", {
       detail: verified.invalidMessage || verified.detail || undefined,
@@ -513,7 +540,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     });
   }
 
-  const settled = await facilitator("settle");
+  const settled = await facilitator("settle", payRequirements);
   await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: Boolean(settled.success), error: settled.success ? null : "settle_failed" });
   x402Track(settled.success ? "x402_settled" : "x402_settle_failed", {
     tool: tool.slug,
