@@ -13,6 +13,12 @@ const PAY_TO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
 function catalogEntry(p) {
   const t = p.tool;
   const path = t.path || "/api/x402";
+  // 19 Dec: two rails - Base USDC (6 decimals, CDP) + Binance-Peg USDC on BSC
+  // (18 decimals, Permit2, PayAI facilitator) for the TermiX buyer network.
+  const accepts = [
+    { scheme: "exact", network: "eip155:8453", amount: String(t.priceAtomic), asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAY_TO, maxTimeoutSeconds: 60, extra: { name: "USD Coin", version: "2" } },
+    { scheme: "exact", network: "eip155:56", amount: String(BigInt(t.priceAtomic) * 1000000000000n), asset: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", payTo: PAY_TO, maxTimeoutSeconds: 300, extra: { assetTransferMethod: "permit2" } },
+  ];
   return {
     url: `https://sipiteno.com${path}`,
     description: String(t.description || ""),
@@ -21,7 +27,7 @@ function catalogEntry(p) {
     path,
     method: p.method || t.method || "GET",
     priceUsdc: Number(t.priceAtomic) / 1e6,
-    accepts: [{ scheme: "exact", network: "eip155:8453", amount: String(t.priceAtomic), asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAY_TO, maxTimeoutSeconds: 60, extra: { name: "USD Coin", version: "2" } }],
+    accepts,
     output: "application/json",
     network: "eip155:8453",
     x402Version: 2,
