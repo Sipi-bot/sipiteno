@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-19T15:02:24.726Z :: the402 sent 5, 200 5, total submitted 229 | payapi sent 5, 200 2, total tracked 267 | 402index sent 5, ok 5, total 501",
+  "updated": "catalog-sweep-trio 2026-12-19T16:01:36.636Z :: the402 sent 5, 200 5, total submitted 234 | payapi sent 1, 200 1, total tracked 268 | 402index sent 5, ok 5, total 506",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1136,7 +1136,8 @@
     "x402-seller-dashboard submitted",
     "x402-seller-health already-live",
     "x402-seller-score already-live",
-    "x402-sentences submitted"
+    "x402-sentences submitted",
+    "x402-session-growth-cost submitted"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -1639,7 +1640,12 @@
     "x402-agent-egress-cost",
     "x402-agent-secrets-cost",
     "x402-agent-form-builder-cost",
-    "x402-agent-kb-cost"
+    "x402-agent-kb-cost",
+    "x402-agent-helpdesk-cost",
+    "x402-agent-backup-cost",
+    "x402-agent-status-page-cost",
+    "x402-agent-sms-cost",
+    "x402-agent-transcription-cost"
   ],
   "pbb_covered": 621,
   "pbb_missing": 6,
@@ -2154,7 +2160,12 @@
     "x402-parse-name",
     "x402-password-strength",
     "x402-pay-decode",
-    "x402-pdf-text"
+    "x402-pdf-text",
+    "x402-percent",
+    "x402-phone",
+    "x402-phone-validate",
+    "x402-plan-churn-cost",
+    "x402-plist-json"
   ],
   "audit_20261216": {
     "manifest": 597,
