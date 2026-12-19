@@ -8,9 +8,11 @@
 import { tokenSafetyTool } from "./token-safety.mjs";
 import { gasVerdictTool } from "./x402-gas-verdict.mjs";
 
-export function combineTradeVerdict({ usd_amount }, token, gas) {
+export function combineTradeVerdict({ usd_amount }, tokenIn, gas) {
   const r4 = (x) => Math.round(x * 10000) / 10000;
   const r2 = (x) => Math.round(x * 100) / 100;
+  // token-safety exposes depth as liquidity.quote_side_usd; tests pass flat shape
+  const token = { ...tokenIn, liquidity_quote_side_usd: tokenIn.liquidity ? tokenIn.liquidity.quote_side_usd : tokenIn.liquidity_quote_side_usd };
   const flags = {
     avoid: [...((token.flags && token.flags.avoid) || [])],
     review: [...((token.flags && token.flags.review) || [])],
@@ -134,16 +136,23 @@ export const tradeVerdictTool = {
   },
   async run(q, { fetch: fetchImpl, env } = {}) {
     const opts = { fetch: fetchImpl, env };
-    const [tokenRes, gasRes] = await Promise.allSettled([
-      tokenSafetyTool.run({ address: q.address }, opts),
-      gasVerdictTool.run({ chain: "base", tx_kind: "usdc_swap", usd_amount: q.usd_amount }, opts),
-    ]);
-    if (tokenRes.status !== "fulfilled" || !tokenRes.value.ok) {
-      const bad = tokenRes.status === "fulfilled" ? tokenRes.value : tokenRes.reason;
-      return { ok: false, status: 502, error: "token_scan_unresolved", note: "no payment was taken", details: String(bad && (bad.error || bad.message) || "").slice(0, 120) };
+    // Sequential on purpose: token-safety fires two heavy RPC batches; running gas
+    // concurrently doubles pressure on public RPCs and can silently drop the second
+    // batch (depth -> null). Token first, gas after; one retry when depth is missing.
+    const depthOf = (r) => (r.ok && r.result && r.result.liquidity && r.result.liquidity.quote_side_usd) ?? null;
+    const depthMissing = (r) => r.ok && r.result && depthOf(r) === null;
+    let tokenRes = await tokenSafetyTool.run({ address: q.address }, opts);
+    if (depthMissing(tokenRes)) {
+      await new Promise((r) => setTimeout(r, 400));
+      const retry = await tokenSafetyTool.run({ address: q.address }, opts);
+      if (retry.ok && !depthMissing(retry)) tokenRes = retry;
     }
-    const gas = gasRes.status === "fulfilled" && gasRes.value.ok ? gasRes.value.result : null;
-    const combined = combineTradeVerdict({ usd_amount: q.usd_amount }, tokenRes.value.result, gas);
+    const gasRes = await gasVerdictTool.run({ chain: "base", tx_kind: "usdc_swap", usd_amount: q.usd_amount }, opts);
+    if (!tokenRes.ok) {
+      return { ok: false, status: 502, error: "token_scan_unresolved", note: "no payment was taken", details: String(tokenRes.error || "").slice(0, 120) };
+    }
+    const gas = gasRes.ok ? gasRes.result : null;
+    const combined = combineTradeVerdict({ usd_amount: q.usd_amount }, tokenRes.result, gas);
     return { ok: true, result: { ...combined, address: q.address, chain: "base", usd_amount: q.usd_amount, source: "token-safety on-chain scan + x402-gas-verdict + pool depth", formula_note: "avoid wins over everything (token safety flags). Otherwise trade_with_limits when gas says wait/wait_watch, size is over 2% of quote-side depth, depth is unknown, or the token scan itself says review. trade_now only when all three are clean. max_size_usd = 1% of quote-side liquidity. Charged only when both live checks resolve." } };
   },
 };
