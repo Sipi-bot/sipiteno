@@ -89,6 +89,9 @@ export default async function handler(req, res, deps = {}) {
   const RESOURCE_URL = PUBLIC_URL + "/api/x402-store-check";
   const BASE_CHAIN = "eip155:8453";
   const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
+  const BSC_CHAIN = "eip155:56";
+  const USDC_BSC = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d";
+  const PAYAI_FACILITATOR = "https://facilitator.payai.network";
 
   // Paid responses must never be cached by the CDN or a client.
   res.setHeader("Cache-Control", "no-store, max-age=0");
@@ -129,6 +132,20 @@ export default async function handler(req, res, deps = {}) {
     maxTimeoutSeconds: 60,
     extra: { name: "USD Coin", version: "2" },
   };
+
+  // BSC rail (19 Dec, TermiX buyers are BSC-native): Binance-Peg USDC is
+  // 18-decimal, so the atomic amount is the 6-decimal Base price x 1e12;
+  // paid via Permit2 through the PayAI facilitator (CDP lacks eip155:56).
+  const bscRequirements = {
+    scheme: "exact",
+    network: BSC_CHAIN,
+    amount: String(BigInt(PRICE_CENTS * 10000) * 1000000000000n),
+    asset: USDC_BSC,
+    payTo: PAY_TO,
+    maxTimeoutSeconds: 300,
+    extra: { assetTransferMethod: "permit2" },
+  };
+  const accepts = [requirements, bscRequirements];
 
   const resource = {
     url: RESOURCE_URL,
@@ -211,20 +228,21 @@ export default async function handler(req, res, deps = {}) {
   const challenge = {
     x402Version: 2,
     error: "Payment required",
+    description: resource.description,
     resource,
-    accepts: [requirements],
+    accepts,
     extensions: { bazaar },
     facilitator: CDP_FACILITATOR,
     facilitatorCdp: CDP_FACILITATOR,
     paymentHeader: "X-PAYMENT",
-    howto: "GET this URL unpaid -> 402 challenge. Retry with X-PAYMENT (EIP-3009 Base USDC -> payTo via CDP facilitator) to run the store check.",
+    howto: "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header.",
     payment_safety: "No charge on error: payment settles only after a real answer from the store.",
   };
 
   async function paymentRequired(error, extra = {}, ev = {}) {
     const body = { ...challenge, error, ...extra };
     // B1: slim base64 blob in the header; full terms stay in the JSON body.
-    const slim = { x402Version: 2, resource: { url: resource.url, mimeType: resource.mimeType || "application/json" }, accepts: [requirements] };
+    const slim = { x402Version: 2, resource: { url: resource.url, mimeType: resource.mimeType || "application/json" }, accepts };
     const slimB64 = Buffer.from(JSON.stringify(slim)).toString("base64");
     res.setHeader("PAYMENT-REQUIRED", slimB64);
     const waValues = [`Payment ${slimB64}`];
@@ -301,18 +319,28 @@ export default async function handler(req, res, deps = {}) {
     if (!payload.extensions.bazaar) payload.extensions.bazaar = bazaar;
   }
 
+  // Rail selection (19 Dec): the buyer echoes the accepted requirements back
+  // (payload.accepted.network per x402 v2). Verify/settle against THAT network's
+  // entry: Base -> CDP facilitator, BSC -> PayAI facilitator (CDP lacks eip155:56).
+  const payerAccepted = payload.accepted && typeof payload.accepted === "object" ? payload.accepted : null;
+  const payerNetwork = String((payerAccepted && payerAccepted.network) || payload.network || BASE_CHAIN);
+  const payRequirements = accepts.find((a) => a && a.network === payerNetwork) || requirements;
+
   let lastExtensionResponses = null;
-  async function facilitator(endpoint) {
+  async function facilitator(endpoint, reqs = payRequirements) {
+    const railReqs = reqs;
+    const isBscRail = railReqs.network === BSC_CHAIN;
+    const facUrl = isBscRail ? PAYAI_FACILITATOR : FACILITATOR;
     try {
       const headers = { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/2.1" };
-      if (USE_CDP) {
-        const u = new URL(FACILITATOR + "/" + endpoint);
+      if (USE_CDP && !isBscRail) {
+        const u = new URL(facUrl + "/" + endpoint);
         headers.Authorization = "Bearer " + cdpJwt(CDP_KEY_ID, CDP_KEY_SECRET, "POST", u.host, u.pathname);
       }
-      const r = await fetchImpl(FACILITATOR + "/" + endpoint, {
+      const r = await fetchImpl(facUrl + "/" + endpoint, {
         method: "POST",
         headers,
-        body: JSON.stringify({ x402Version: payload.x402Version || 2, paymentPayload: payload, paymentRequirements: requirements }),
+        body: JSON.stringify({ x402Version: payload.x402Version || 2, paymentPayload: payload, paymentRequirements: railReqs }),
         signal: AbortSignal.timeout(25000),
       });
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
@@ -324,7 +352,7 @@ export default async function handler(req, res, deps = {}) {
     }
   }
 
-  const verified = await facilitator("verify");
+  const verified = await facilitator("verify", payRequirements);
   if (!verified.isValid) {
     return paymentRequired(verified.invalidReason || verified.transportError || "payment_verification_failed", {
       detail: verified.invalidMessage || verified.detail || undefined,
@@ -357,7 +385,7 @@ export default async function handler(req, res, deps = {}) {
     });
   }
 
-  const settled = await facilitator("settle");
+  const settled = await facilitator("settle", payRequirements);
   if (!settled.success) {
     return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed", {
       detail: settled.errorMessage || settled.detail || undefined,
