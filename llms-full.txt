@@ -882,7 +882,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (631 paid tools)
+## x402 tools: full list (632 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -895,6 +895,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Crypto Price](https://sipiteno.com/x402-tools/crypto-price): $0.002 per call
 - [CSV Preflight (structural quality report)](https://sipiteno.com/x402-tools/csv-preflight): $0.005 per call
 - [DeFi Yields](https://sipiteno.com/x402-tools/defi-yields): $0.004 per call
+- [Dependency Trust Verdict](https://sipiteno.com/x402-tools/dependency-trust-verdict): $0.05 per call
 - [Domain Trust Check](https://sipiteno.com/x402-tools/domain-trust): $0.01 per call
 - [Email Check](https://sipiteno.com/x402-tools/email-check): $0.005 per call
 - [Email Send](https://sipiteno.com/x402-tools/email-send): $0.01 per call

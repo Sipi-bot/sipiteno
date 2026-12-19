@@ -50455,7 +50455,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 631 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 632 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
@@ -57653,6 +57653,60 @@
               "amount": "50000",
               "currency": "usdc",
               "description": "Sipiteno Receipt Verdict"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.05"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/dependency-trust-verdict": {
+      "get": {
+        "summary": "Dependency Trust Verdict",
+        "description": "Premium verdict before your agent installs an npm dependency: provenance (first publish, maintainers, repo), OSV advisories incl. malware, typosquat distance, install scripts, maintenance freshness, download anomalies, plus live GitHub enrichment (security policy, archived flag, last push). One trust / caution / distrust answer with confidence and a plain-English bottom line. $0.05 on Base. Free preview at /api/x402/dependency-trust-verdict-preview.",
+        "parameters": [
+          {
+            "name": "package",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "npm package name, e.g. express or @types/node. An owner/repo GitHub slug is resolved by searching npm for a package whose repo matches.",
+            "example": "express"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "50000",
+              "currency": "usdc",
+              "description": "Sipiteno Dependency Trust Verdict"
             }
           ],
           "price": {
