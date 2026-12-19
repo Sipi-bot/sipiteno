@@ -1,7 +1,7 @@
 {
   "name": "Sipiteno x402 Catalog",
   "url": "https://sipiteno.com",
-  "description": "628 paid API tools for AI agents via x402 v2 on Base. Every endpoint has a free -preview twin that returns a sample result without payment.",
+  "description": "629 paid API tools for AI agents via x402 v2 on Base. Every endpoint has a free -preview twin that returns a sample result without payment.",
   "capabilities": ["x402-paid-api", "free-previews", "per-call-usdc"],
   "catalog": {
     "machine": "https://sipiteno.com/.well-known/x402",

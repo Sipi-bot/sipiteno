@@ -1,5 +1,5 @@
 {
- "count": 626,
+ "count": 629,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -1426,6 +1426,14 @@
    "price": "$0.01",
    "priceAtomic": 10000,
    "path": "/api/x402/mydata-precheck"
+  },
+  {
+   "slug": "x402-gas-verdict",
+   "page": "x402-gas-verdict",
+   "name": "Gas Verdict",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/x402-gas-verdict"
   },
   {
    "slug": "x402-scout-snapshot",
@@ -4948,6 +4956,14 @@
    "path": "/api/x402/x402-sui-vault-fit"
   },
   {
+   "slug": "x402-agent-checkout-survival",
+   "page": "x402-agent-checkout-survival",
+   "name": "x402 Agent Checkout Survival",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-checkout-survival"
+  },
+  {
    "slug": "x402-catalog-shortlist",
    "page": "x402-catalog-shortlist",
    "name": "x402 Catalog Shortlist",
@@ -4962,6 +4978,14 @@
    "price": "$0.002",
    "priceAtomic": 2000,
    "path": "/api/x402/x402-card-vs-protocol-fit"
+  },
+  {
+   "slug": "x402-payout-threshold-timing",
+   "page": "x402-payout-threshold-timing",
+   "name": "x402 Payout Threshold Timing",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-payout-threshold-timing"
   },
   {
    "slug": "x402-wallet-fund-fit",

@@ -1,6 +1,6 @@
 # Sipiteno
 
-> Sipiteno sells 628 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. Payment is also possible with MPP (Tempo), and via XRPL by opt-in. No API key, no account, no subscription. Every tool has a free preview.
+> Sipiteno sells 629 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. Payment is also possible with MPP (Tempo), and via XRPL by opt-in. No API key, no account, no subscription. Every tool has a free preview.
 
 Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 
@@ -15,6 +15,43 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 ## Key pages
 
 - [All x402 tools](https://sipiteno.com/x402-tools): one page listing every tool
+- [AI discovery check](https://sipiteno.com/ai-discovery-check): free audit of a site's llms.txt, AI crawler rules in robots.txt and discovery links
+- [llms.txt generator](https://sipiteno.com/llms-txt-generator): free builder for an AI discovery llms.txt file
+- [AI robots.txt generator](https://sipiteno.com/ai-robots-txt-generator): free per-crawler allow/block rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot and more
+- [FAQ schema generator](https://sipiteno.com/schema-faq-generator): free FAQPage JSON-LD builder so AI assistants can quote your answers
+- [AGENTS.md generator](https://sipiteno.com/agents-md-generator): free AGENTS.md builder for AI coding agents working in your repository
+- [Agent skill generator](https://sipiteno.com/agent-skill-generator): free SKILL.md builder to package a workflow as a reusable agent skill
+- [MCP server.json generator](https://sipiteno.com/mcp-server-json-generator): free manifest builder for the official MCP Registry, matching the 2025-12-11 schema
+- [MCP config generator](https://sipiteno.com/mcp-config-generator): free ready-to-paste MCP install snippets for Claude Desktop, Cursor, Claude Code, Windsurf and VS Code
+- [Tool schema generator](https://sipiteno.com/tool-schema-generator): free JSON Schema builder for tool calling in OpenAI, Anthropic and MCP formats
+- [llms.txt validator](https://sipiteno.com/llms-txt-validator): free format check for your llms.txt against the llmstxt.org spec, line by line
+- [MCP server.json validator](https://sipiteno.com/mcp-server-json-validator): free paste-and-check for your server.json against the official MCP Registry 2025-12-11 schema
+- [robots.txt validator](https://sipiteno.com/robots-txt-validator): free syntax check plus AI crawler coverage report for your robots.txt
+- [FAQ schema validator](https://sipiteno.com/faq-schema-validator): free paste-and-check for JSON-LD FAQPage markup against the schema.org rich-result format
+- [SKILL.md validator](https://sipiteno.com/skill-md-validator): free check for agent skill files - frontmatter name pattern, description trigger quality, allowed-tools format
+- [AGENTS.md validator](https://sipiteno.com/agents-md-validator): free structure check plus secret leak scan for your agent instructions file
+- [MCP config validator](https://sipiteno.com/mcp-config-validator): free entry-by-entry check for your mcpServers JSON - stdio command vs remote url, args, env, headers
+- [A2A agent card validator](https://sipiteno.com/a2a-agent-card-validator): free check for your A2A agent-card.json against the official a2aproject spec v1.0.0 - interfaces, capabilities, MIME modes, skills, provider
+- [A2A agent card generator](https://sipiteno.com/a2a-agent-card-generator): free builder for a valid A2A agent-card.json - skills with tags, capabilities, MIME modes, ready for /.well-known/agent-card.json
+- [Agent pricing manifest](https://sipiteno.com/agent-pricing-manifest): free generator for a machine-readable pricing.json that AI agents can parse - per-endpoint prices, currency, units, plus a discovery link tag
+- [Pricing manifest validator](https://sipiteno.com/pricing-manifest-validator): free entry-by-entry check for your pricing.json - base URL, ISO currency, positive per-endpoint prices and units
+- [Webhook signature checker](https://sipiteno.com/webhook-signature-checker): free client-side HMAC-SHA256 verification of webhook callbacks - plain hex, base64 and timestamped t=,v1= schemes
+- [Webhook test event generator](https://sipiteno.com/webhook-test-event-generator): free signed test payloads for webhook receivers - valid header, tampered negative-test variant, ready curl command
+- [Webhook retry schedule generator](https://sipiteno.com/webhook-retry-schedule-generator): free backoff policy builder for failed webhook deliveries - exact timetable, JSON policy and pseudocode with jitter
+- [API bill estimator](https://sipiteno.com/api-bill-estimator): free monthly and yearly cost calculator for the paid APIs your agent calls - per provider breakdown, retry margin, one stack total
+- [API usage invoice generator](https://sipiteno.com/api-usage-invoice-generator): free invoice builder for per-call API sellers - usage lines, EU VAT with reverse-charge note, printable totals
+- [API status page generator](https://sipiteno.com/api-status-page-generator): free static statuspage.io alternative for API sellers - component status, incident history, self-contained HTML plus status JSON
+- [SLA uptime calculator](https://sipiteno.com/sla-uptime-calculator): free allowed-downtime calculator for any availability target and period, plus reverse mode to check real downtime against an SLA
+- [SLA credit calculator](https://sipiteno.com/sla-credit-calculator): free service-credit estimator - monthly spend and achieved availability against a typical cloud-style tier table, both sides can check
+- [MRR churn calculator](https://sipiteno.com/mrr-churn-calculator): free subscription loss math for API product sellers - gross churn rate, net new MRR, net revenue retention and a 12-month compounding warning
+- [API break-even calculator](https://sipiteno.com/api-break-even-calculator): free break-even math for paid APIs - calls needed per month to cover the fixed bill, per-day figure, and minimum price per call from realistic volume
+- [Chargeback cost calculator](https://sipiteno.com/chargeback-cost-calculator): free true-cost math for card disputes - revenue forced back plus non-refundable fees, dispute rate against the 0.90% card-network threshold
+- [Freemium conversion calculator](https://sipiteno.com/freemium-conversion-calculator): free free-to-paid funnel math - paid customers and new MRR per month, the steady-state ceiling churn sets, and the conversion rate needed for a revenue target
+- [Annual vs monthly pricing calculator](https://sipiteno.com/annual-vs-monthly-calculator): free annual-plan pricing math - the true effective discount behind a planned annual price, months-free equivalent, upfront cash per customer, and the annual price for any target discount
+- [Tiered pricing calculator](https://sipiteno.com/tiered-pricing-calculator): free tiered API pricing math - up to three tiers priced as slices of usage, exact cost per tier at any monthly volume, the blended rate buyers compare, and the saving vs a flat rate
+- [CAC payback calculator](https://sipiteno.com/cac-payback-calculator): free unit economics for subscriptions - customer lifetime value from price, margin and churn, months until a customer pays back acquisition cost, and the LTV to CAC ratio with healthy benchmarks
+- [SaaS valuation calculator](https://sipiteno.com/saas-valuation-calculator): free exit-value estimate for micro-SaaS - profit (SDE) or ARR against growth and churn gives the multiple range small SaaS buyers typically pay and the valuation band
+- [Agent task cost calculator](https://sipiteno.com/agent-task-cost-calculator): free calculator for the true cost of one agent run and the per-call price that keeps your margin
 - [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price
 - [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links
 - [Use Sipiteno tools inside Claude, ChatGPT and Cursor](https://sipiteno.com/connect): add the remote MCP server https://sipiteno.com/mcp
@@ -43,7 +80,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - x402 manifest: https://sipiteno.com/.well-known/x402
 - OpenAPI: https://sipiteno.com/openapi.json
 - Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json
-- Full tool list (628 tools with price): https://sipiteno.com/llms-full.txt
+- Full tool list (629 tools with price): https://sipiteno.com/llms-full.txt
 - Sitemap: https://sipiteno.com/sitemap.xml
 
 ## Other Sipiteno offers
