@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACP vs UCP vs AP2 vs x402: which agent payment protocol does what (Dec 2026)</title>
+<meta name="description" content="ACP vs UCP vs AP2 vs x402 compared: steward, scope, discovery file, status per official sources, all dated December 2026. What a seller of pay-per-call APIs should adopt first.">
+<link rel="canonical" href="https://sipiteno.com/agentic-commerce-protocols-compared">
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:2rem 1.25rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .5rem}
+h2{font-size:1.3rem;margin-top:2rem}
+h3{font-size:1.05rem;margin-top:1.5rem}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem}
+th,td{border:1px solid #d4d4d8;padding:.45rem .6rem;text-align:left}
+th{background:#f4f4f5}
+blockquote{border-left:3px solid #6366f1;margin:1.25rem 0;padding:.25rem 1rem;color:#3f3f46}
+a{color:#4338ca}
+.kicker{color:#71717a;margin:0 0 1.25rem}
+.src{font-size:.8rem;color:#71717a}
+footer{margin-top:3rem;border-top:1px solid #d4d4d8;padding-top:1rem;color:#71717a;font-size:.9rem}
+.kitline{margin:2rem 0;padding:1rem;border:1px solid #e4e4e7;border-radius:12px;background:#fafafa}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do ACP, UCP, AP2 and x402 compete with each other?","acceptedAnswer":{"@type":"Answer","text":"Mostly no. ACP (OpenAI and Stripe) and UCP (Google with retail partners) both standardise the conversation between an agent and a seller: catalogue, cart, checkout session and order, so they overlap. AP2 (Google, donated to the FIDO Alliance in April 2026) standardises something narrower: signed mandates proving the person authorised a checkout and a payment, and UCP lists AP2 as an integration. x402 is a different rail entirely: per-request micropayments over HTTP 402, typically in stablecoins, run under the Linux Foundation. MCP and A2A are transports any of these can run through."}},
+{"@type":"Question","name":"Which protocol should a seller of pay-per-call APIs adopt first?","acceptedAnswer":{"@type":"Answer","text":"If your product is a per-call API or tool, x402 is the rail that already works for you: it is live, settled on Base in USDC, and needs no merchant application. ACP and UCP checkout are aimed at retail merchants (UCP checkout access is gated to selected merchants in the United States, Canada and Australia per Google's Merchant Center help), and AP2 is a mandate layer under a checkout, not a way to price an API call. Publishing an x402 manifest at /.well-known/x402 plus clean descriptions is the practical first step for tool sellers."}},
+{"@type":"Question","name":"How big is agentic commerce right now?","acceptedAnswer":{"@type":"Answer","text":"Small but measurable. A Visa agentic payments report cited by OneSafe (8 Dec 2026) puts x402 at roughly 15.0 million USD in adjusted volume across 109.6 million transactions since launching in May 2025, and the Machine Payments Protocol (Stripe and Tempo) at about 25,000 USD across roughly 115,000 transactions in its first weeks after mid-March 2026. Fireblocks (3 Nov 2026) counted 196 million x402 transactions settling 42 million USD. CoinDesk (11 Dec 2026) notes most agent crypto spend remains micropayments, which favors per-call API pricing over large-ticket checkout today."}}]}
+</script>
+</head>
+<body>
+<p class="tag">Comparison &middot; facts checked 20 Dec 2026</p>
+<h1>ACP vs UCP vs AP2 vs x402: which agent payment protocol does what</h1>
+<p class="kicker">For sellers of pay-per-call APIs and tool endpoints deciding what to adopt. Every claim below is dated and linked to a published source.</p>
+
+<p>Four names now describe how AI agents pay for things. They do not compete for the same job: two standardise checkout conversations, one proves a person authorised a payment, and one is a per-request micropayment rail. Here is each one, from its own published specs, checked 20 Dec 2026.</p>
+
+<h2>The four protocols at a glance</h2>
+<table>
+<tr><th>Protocol</th><th>Steward</th><th>What it standardises</th><th>Discovery file</th><th>Status (checked 14&ndash;20 Dec 2026)</th></tr>
+<tr><td><a href="https://github.com/openai/agentic-commerce">ACP</a> &ndash; Agentic Commerce Protocol</td><td>OpenAI and Stripe (founding maintainers); Meta listed as lead maintainer</td><td>Agent-to-merchant checkout: product feed, cart, checkout sessions, orders, delegated payment tokens</td><td><code>/.well-known/acp.json</code></td><td>Open source (Apache 2.0), beta; latest release 2026-04-17</td></tr>
+<tr><td><a href="https://ucp.dev">UCP</a> &ndash; Universal Commerce Protocol</td><td>Google, co-developed with Shopify, Etsy, Wayfair, Target and Walmart (11 Jan 2026)</td><td>Business profile plus capabilities from catalogue to checkout to order updates; runs over REST, MCP, A2A</td><td><code>/.well-known/ucp</code></td><td>Open standard; latest release 2026-08-25; checkout access gated to selected merchants (US, Canada, Australia)</td></tr>
+<tr><td><a href="https://ap2-protocol.org">AP2</a> &ndash; Agent Payments Protocol</td><td>Created by Google; donated to the FIDO Alliance on 28 Apr 2026 (Mastercard contributed Verifiable Intent)</td><td>Signed checkout and payment mandates proving the person authorised the purchase; Human Not Present flows in v0.2</td><td>None of its own; extension for A2A and MCP, integrates with UCP</td><td>Open source (Apache 2.0); v0.2.0 released 28 Apr 2026; specs still under development in FIDO working groups</td></tr>
+<tr><td><a href="https://docs.x402.org/introduction">x402</a></td><td>Created by Coinbase; handed to the Linux Foundation (announced Apr 2026); x402 Foundation operational July 2026 with 40 members</td><td>Per-request micropayments over HTTP 402, settled by a facilitator (typically Base, USDC)</td><td><code>/.well-known/x402</code></td><td>Live. Roughly 196M transactions, $42M settled (Fireblocks, 3 Nov 2026); Visa-cited figure: ~$15.0M adjusted volume over 109.6M transactions since May 2025 (OneSafe, 8 Dec 2026)</td></tr>
+</table>
+
+<h2>What each one is, precisely</h2>
+
+<h3>ACP: the OpenAI and Stripe checkout conversation</h3>
+<p>OpenAI announced ACP with Instant Checkout in ChatGPT on 29 Sep 2025. The 2026-04-17 release added a cart, a product feed, native orders, a discovery document at <code>/.well-known/acp.json</code>, delegated 3-D Secure authentication and an MCP binding. Payment works through a delegated token usable only within a stated allowance: reason, maximum amount, currency and expiry. In March 2026 OpenAI told Digital Commerce 360 that Instant Checkout "is moving to Apps" while ACP stays as the merchant-connecting infrastructure. For a seller, ACP means maintaining a product feed and checkout-session endpoints that a ChatGPT-class agent can call.</p>
+
+<h3>UCP: Google's business profile plus capabilities</h3>
+<p>Google announced UCP on 11 Jan 2026 with Shopify and retail partners. A business publishes a JSON profile at <code>/.well-known/ucp</code> listing services, capabilities and payment handlers; the agent and business negotiate capabilities before starting. Cart, catalogue and identity linking were added as optional capabilities on 19 Mar 2026. Checkout access is gated: Google's Merchant Center help says it applies to selected merchants in the United States, Canada and Australia, with the buyer paying via Google Pay. When the business needs the person (for example a bank step-up check), checkout returns <code>requires_escalation</code> with a <code>continue_url</code> so the person can finish on the ordinary website.</p>
+
+<h3>AP2: signed proof that the person said yes</h3>
+<p>AP2, announced by Google Cloud on 16 Sep 2025 with more than 60 organizations including American Express, Mastercard, PayPal and Coinbase, does not define a catalogue or a cart. It defines signed mandates: a checkout mandate shared with the merchant and a payment mandate shareable with the network and issuer, chaining into an audit trail. Version 0.2, released when Google donated the protocol to the FIDO Alliance on 28 Apr 2026, added "Human Not Present" flows where the person signs an open mandate with conditions such as a price ceiling. UCP's own documentation describes AP2 as the trust layer for agent-led transactions.</p>
+
+<h3>x402: the micropayment rail tool sellers already use</h3>
+<p>x402 is an open protocol for paying for a resource over HTTP 402: the endpoint answers an unpaid request with a payment challenge, the agent signs, a facilitator verifies and settles (most often on Base in USDC). It was created by Coinbase, and the Linux Foundation announced it would take the protocol over in April 2026; the x402 Foundation became operational in July 2026 with 40 members. Scale is real but small per payment: Fireblocks counted 196M transactions settling $42M (3 Nov 2026), and CoinDesk reported on 11 Dec 2026 that agent crypto spend remains mostly micropayments, "which might not change in 2027". The first dedicated conference, x402 {payload} North America, runs 8&ndash;9 Feb 2027 in San Francisco. This is the rail behind the 633 pay-per-call tools on <a href="https://sipiteno.com/x402-catalog.html">Sipiteno's catalog</a>, and the Stripe and Tempo Machine Payments Protocol (~$25,000 settled across ~115,000 transactions in its first weeks, per OneSafe 8 Dec 2026) is the closest card-side analogue.</p>
+
+<blockquote>Rule of thumb: x402 prices a call, ACP and UCP run a checkout, AP2 proves who authorised it. A per-call API needs x402 first; a retail store needs UCP or ACP; any card-side checkout needs AP2 underneath. MCP and A2A are the pipes, not rivals.</blockquote>
+
+<h2>What a seller of pay-per-call APIs should do first</h2>
+<ul>
+<li><strong>Publish the x402 manifest</strong> at <code>/.well-known/x402</code> with every resource, price and payTo; the free <a href="https://sipiteno.com/x402-catalog.html">Sipiteno catalog</a> indexes endpoints that do this properly.</li>
+<li><strong>Write discovery files for machines</strong>: llms.txt and a per-tool description buyers' validators read. In our 633-tool snapshot (Dec 2026), listings earning nothing fail on description and discovery far more often than on price.</li>
+<li><strong>Watch ACP and UCP checkout</strong> only if you sell retail goods; for API calls the rail is x402 (and, on the card side, watch MPP's growth).</li>
+<li><strong>AP2 adoption follows the merchant side</strong>: it arrives through payment providers, not something a tool seller builds itself.</li>
+</ul>
+
+<div class="kitline"><strong>Selling x402 endpoints?</strong> The <a href="https://kit.sipi.bot">x402 Listing Kit</a> ($19) ships the description, llms.txt and manifest patterns that paid listings use, and <a href="https://sipiteno.com/agent-fleet-digest">Fleet Digest</a> ($29/mo) tracks what 2,100+ sellers list at which price each week.</div>
+
+<p class="src">Sources: agentexperience.tech/agentic-commerce-protocols (ACP/UCP/AP2 status table, checked 14 Dec 2026); inpay.com agentic payments 2026 review (timeline of UCP launch, AP2-to-FIDO donation, x402 Foundation, MPP volumes, checked 14 Dec 2026); fintegrationfs.com ACP vs AP2 vs x402 comparison (stewards and versions, Dec 2026); hal149.com UCP explainer (gated checkout access, 2026); onesafe.io (Visa-cited x402 volume and MPP first-weeks figures, 8 Dec 2026); fireblocks.com agent economy data (196M x402 transactions / $42M, 3 Nov 2026); coindesk.com (agent micropayment ceiling, 11 Dec 2026); events.linuxfoundation.org (x402 {payload} North America, 8-9 Feb 2027); paymentbots.org tracker (x402 Foundation 40 members, Jul 2026, checked 14 Dec 2026). All protocol facts are each steward's own published claims on the dated pages; nothing on this page was paid for or placed at a vendor's request.</p>
+
+<footer>Sipiteno Ltd &middot; machine-payable API catalog &middot; <a href="https://sipiteno.com/x402-catalog.html">catalog</a> &middot; <a href="https://sipiteno.com/openapi.json">openapi.json</a> &middot; <a href="https://sipiteno.com/llms.txt">llms.txt</a> &middot; related: <a href="https://sipiteno.com/x402-preflight-tools-compared">x402 preflight tools compared</a></footer>
+</body>
+</html>

@@ -49,6 +49,7 @@ lines.push("## Key pages");
 lines.push("");
 lines.push("- [All x402 tools](https://sipiteno.com/x402-tools): one page listing every tool");
 lines.push("- [x402 preflight tools compared](https://sipiteno.com/x402-preflight-tools-compared): how four endpoint-vetting tools differ (stored probes vs live checks vs on-chain receipts vs verdicts), with dated sources; free read");
+lines.push("- [ACP vs UCP vs AP2 vs x402 compared](https://sipiteno.com/agentic-commerce-protocols-compared): which agent payment protocol standardises what, stewards, discovery files and scale, all dated Dec 2026; free read");
 lines.push("- [AI discovery check](https://sipiteno.com/ai-discovery-check): free audit of a site's llms.txt, AI crawler rules in robots.txt and discovery links");
 lines.push("- [llms.txt generator](https://sipiteno.com/llms-txt-generator): free builder for an AI discovery llms.txt file");
 lines.push("- [AI robots.txt generator](https://sipiteno.com/ai-robots-txt-generator): free per-crawler allow/block rules for GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot and more");
