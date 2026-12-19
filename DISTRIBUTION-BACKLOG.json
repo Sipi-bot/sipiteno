@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-19T11:02:28.335Z :: the402 sent 1, 200 0, total submitted 218 | payapi sent 5, 200 5, total tracked 256 | 402index sent 5, ok 5, total 471",
+  "updated": "catalog-sweep-trio 2026-12-19T12:01:35.899Z :: the402 sent 4, 200 3, total submitted 221 | payapi sent 1, 200 1, total tracked 257 | 402index sent 5, ok 5, total 476",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1106,7 +1106,8 @@
     "x402-referral-loop submitted",
     "x402-retry-budget submitted",
     "x402-revenue-churn submitted",
-    "x402-revenue-scan submitted"
+    "x402-revenue-scan submitted",
+    "x402-roman-convert submitted"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -1579,7 +1580,12 @@
     "x402-invoice-late-fee-fit",
     "x402-csat-roi-fit",
     "x402-exit-intent-popup-fit",
-    "x402-email-segment-roi-fit"
+    "x402-email-segment-roi-fit",
+    "x402-referral-program-fit",
+    "x402-affiliate-commission-fit",
+    "x402-loyalty-points-fit",
+    "x402-free-shipping-threshold-fit",
+    "x402-embed-bill"
   ],
   "pbb_covered": 621,
   "pbb_missing": 6,
@@ -2083,7 +2089,10 @@
     "x402-model-swap-tradeoff",
     "x402-model-mix",
     "x402-nato-alphabet",
-    "x402-niche-audit"
+    "x402-niche-audit",
+    "x402-niche-scanner",
+    "x402-normalize-whitespace",
+    "x402-nps"
   ],
   "audit_20261216": {
     "manifest": 597,
