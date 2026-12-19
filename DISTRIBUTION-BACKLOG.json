@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-19T17:02:47.447Z :: the402 sent 3, 200 2, total submitted 236 | payapi sent 5, 200 4, total tracked 273 | 402index sent 5, ok 5, total 511",
+  "updated": "catalog-sweep-trio 2026-12-19T18:02:22.548Z :: the402 sent 5, 200 5, total submitted 241 | payapi sent 5, 200 4, total tracked 278 | 402index sent 5, ok 5, total 516",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1148,7 +1148,12 @@
     "x402-sla-probe already-live",
     "x402-slugify submitted",
     "x402-sort-lines submitted",
-    "x402-soundex submitted"
+    "x402-soundex submitted",
+    "x402-spend-forecast already-live",
+    "x402-spend-scan submitted",
+    "x402-srt-shift submitted",
+    "x402-startup-signal-lookup submitted",
+    "x402-strip-accents submitted"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -1661,7 +1666,12 @@
     "x402-agent-scraper-cost",
     "x402-agent-accounting-cost",
     "x402-agent-adspend-cost",
-    "x402-agent-crm-cost"
+    "x402-agent-crm-cost",
+    "x402-agent-time-tracking-cost",
+    "x402-agent-seo-tools-cost",
+    "x402-agent-support-resolution-cost",
+    "x402-agent-olap-cost",
+    "x402-agent-storage-cost"
   ],
   "pbb_covered": 621,
   "pbb_missing": 6,
@@ -2183,7 +2193,12 @@
     "x402-plan-churn-cost",
     "x402-plist-json",
     "x402-poll-interval",
-    "x402-price-anchor"
+    "x402-price-anchor",
+    "x402-price-bench",
+    "x402-price-check",
+    "x402-price-elasticity",
+    "x402-price-forge",
+    "x402-price-rank"
   ],
   "audit_20261216": {
     "manifest": 597,
