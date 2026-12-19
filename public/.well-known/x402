@@ -18813,6 +18813,34 @@
       "output": "application/json",
       "network": "eip155:8453",
       "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/agent-job-audit",
+      "description": "Premium verdict on whether an agent actually finished a job: send the task, a comma-separated checklist of completion criteria, and evidence URLs (PR, deploy, file, report). Each criterion is checked only against what the fetched evidence shows; unverifiable criteria are labeled unverifiable, never guessed. One complete / partial / failed answer with per-criterion results, gaps, confidence and a plain-English bottom line. $0.05 on Base. Free preview at /api/x402/agent-job-audit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/agent-job-audit",
+      "method": "GET",
+      "priceUsdc": 0.05,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -31180,6 +31208,31 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/dependency-trust-verdict-preview"
+    },
+    {
+      "id": "sipiteno.agent-job-audit",
+      "name": "agent-job-audit",
+      "description": "Premium verdict on whether an agent actually finished a job: send the task, a comma-separated checklist of completion criteria, and evidence URLs (PR, deploy, file, report). Each criterion is checked only against what the fetched evidence shows; unverifiable criteria are labeled unverifiable, never guessed. One complete / partial / failed answer with per-criterion results, gaps, confidence and a plain-English bottom line. $0.05 on Base. Free preview at /api/x402/agent-job-audit-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/agent-job-audit",
+      "method": "GET",
+      "price_atomic": 50000,
+      "price_usdc": "0.05",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "agents",
+      "tags": [
+        "agents",
+        "audit",
+        "task-completion",
+        "checklist",
+        "evidence",
+        "delivery",
+        "quality",
+        "verdict"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/agent-job-audit-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",

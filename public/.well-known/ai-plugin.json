@@ -2,7 +2,7 @@
   "schema_version": "v1",
   "name_for_model": "Sipiteno",
   "name_for_human": "Sipiteno Machine-Payable Tools",
-  "description_for_model": "632 deterministic machine-payable APIs for agents: x402 diagnostics, crypto data, text and dev utilities. Payment via x402 (USDC on Base). Manifest of all endpoints at https://sipiteno.com/.well-known/x402, agent-readable docs at https://sipiteno.com/llms.txt.",
+  "description_for_model": "633 deterministic machine-payable APIs for agents: x402 diagnostics, crypto data, text and dev utilities. Payment via x402 (USDC on Base). Manifest of all endpoints at https://sipiteno.com/.well-known/x402, agent-readable docs at https://sipiteno.com/llms.txt.",
   "description_for_human": "Machine-payable web tools for AI agents.",
   "auth": {
     "type": "none"
