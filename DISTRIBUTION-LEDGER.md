@@ -953,3 +953,6 @@
 
 ## 2026-12-20 ~04:2x EET | AEO comparison page: x402 preflight tools (competitor lane)
 - /x402-preflight-tools-compared live on prod (200, sitemap, FAQPage JSON-LD, canonical): Sipiteno vs x402 Router vs Tanod vs Boternity. All facts dated 19-20 Dec 2026 with source links (router llms.txt crawl 42,445/39,902; Boternity index score 96/100 Tanod; vendor pricing tables). Honest multi-option framing: different layers answer different questions; no paid placement claim. Fresh recon via web_search verified pre-write. Positioning: Sipi = verdict layer (evidence-based, unverifiable labeled) vs registries/live-checks.
+
+## 2026-12-20 ~04:4x EET | X post: comparison page announcement (@sipiteno)
+- Own post from @sipiteno announcing /x402-preflight-tools-compared: "Four tools answer... Router stored probes, Tanod live check, Boternity on-chain receipts, our verdict layer. Dated sources, no vendor spin." 271 chars ASCII, bare-domain link to the free page (allowed asset, no buy link). Home-composer paste route, OCR verbatim verify before Cmd+Return; search from:sipiteno "vendor spin" read-back fresh (~19s) - posted+verified.
