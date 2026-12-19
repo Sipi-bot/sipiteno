@@ -956,3 +956,7 @@
 
 ## 2026-12-20 ~04:4x EET | X post: comparison page announcement (@sipiteno)
 - Own post from @sipiteno announcing /x402-preflight-tools-compared: "Four tools answer... Router stored probes, Tanod live check, Boternity on-chain receipts, our verdict layer. Dated sources, no vendor spin." 271 chars ASCII, bare-domain link to the free page (allowed asset, no buy link). Home-composer paste route, OCR verbatim verify before Cmd+Return; search from:sipiteno "vendor spin" read-back fresh (~19s) - posted+verified.
+
+## 2026-12-20 ~05:1x EET | FLEET PULSE PASS (playbook) + IndexNow manual ping
+- Health probe: 631/631 tools healthy. Paid walls 402 verified live (agent-job-audit, dependency-trust-verdict). Free previews 200 charged:false (agent-job-audit, x402-gas-verdict, x402-receipt-verdict). No new on-chain payer rows (0xeda6 excluded per revenue rule; no external payments since last check).
+- IndexNow manual run (200 URLs from sitemap incl. x402-preflight-tools-compared + agent-fleet-digest with LAUNCH50 first screen): response 200, key file live. Daily 07:00 cron continues.
