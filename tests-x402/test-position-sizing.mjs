@@ -17,7 +17,7 @@ function check(name, fn) {
 
 // ---- module shape ----
 check("slug", () => assert.equal(positionSizingTool.slug, "x402-position-sizing"));
-check("price 2000", () => assert.equal(positionSizingTool.priceAtomic, 2000));
+check("price 50000", () => assert.equal(positionSizingTool.priceAtomic, 50000));
 check("description <= 500", () => assert.ok(positionSizingTool.description.length <= 500, `len ${positionSizingTool.description.length}`));
 check("slug in description", () => assert.ok(positionSizingTool.description.includes("x402-position-sizing")));
 check("exampleQuery all strings", () => {
@@ -141,7 +141,7 @@ check("run sized result fields", async () => {
   assert.equal(out.result.verdict, "capped");
   assert.ok(out.result.headline.includes("Position sizing"));
   assert.ok(out.result.action.length > 0);
-  assert.ok(out.result.money_note.includes("0.002"));
+  assert.ok(out.result.money_note.includes("$0.05"));
 });
 check("run blocked result fields", async () => {
   const val = positionSizingTool.validate({ mode: "kelly", equity: "100", stopPct: "5", winRate: "10", payoffRatio: "1" }).value;

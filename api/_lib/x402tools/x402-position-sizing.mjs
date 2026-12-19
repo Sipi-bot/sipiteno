@@ -10,7 +10,7 @@
 // maxLeverage (default 10). Funding caps leverage at
 // fundingBudgetApr / fundingApr: a 12% APR funding rate with a 5% budget
 // allows at most 0.42x leverage. Kelly with f* <= 0 blocks (no edge).
-// $0.002 on Base. Preview at /api/x402/x402-position-sizing-preview.
+// Premium sizing verdict, $0.05 on Base (upgraded from $0.002 per payer-first policy, Maryan ok 19 Dec). Preview at /api/x402/x402-position-sizing-preview.
 
 const HALF_KELLY_CAP = 0.25;
 
@@ -131,12 +131,12 @@ export const positionSizingTool = {
   slug: "x402-position-sizing",
   path: "/api/x402/x402-position-sizing",
   method: "GET",
-  priceAtomic: 2000,
-  priceLabel: "0.002",
+  priceAtomic: 50000,
+  priceLabel: "0.05",
   serviceName: "Sipiteno Position Sizing",
   tags: ["trading", "risk", "ai-agents"],
   description:
-    "x402-position-sizing: funding-aware position sizing for trading agents, pure math no keys. mode=kelly sizes from win rate and payoff (25% half-Kelly cap), mode=fixed_fraction risks a fixed % of equity, mode=vol_target scales by target/realized vol. All modes apply your stop distance, a leverage ceiling and a funding cap: leverage is capped at funding budget / funding APR, so high funding shrinks the trade or blocks it. Verdict sized, capped or blocked with full numbers. $0.002 on Base.",
+    "x402-position-sizing: funding-aware position sizing for trading agents, pure math no keys. mode=kelly sizes from win rate and payoff (25% half-Kelly cap), mode=fixed_fraction risks a fixed % of equity, mode=vol_target scales by target/realized vol. All modes apply your stop distance, a leverage ceiling and a funding cap, so high funding shrinks the trade or blocks it. Verdict sized, capped or blocked with full numbers and a fix list. Premium sizing verdict tier, $0.05 on Base.",
   params: {
     mode: { description: "kelly (default), fixed_fraction or vol_target" },
     equity: { description: "account equity in USD" },
@@ -199,7 +199,7 @@ export const positionSizingTool = {
       "action": "cap binds at 1.25x - max fundable position is 12500 USD",
       "source_note": "pure deterministic math (Kelly criterion, fixed-fraction and volatility-target sizing); no market data is fetched",
       "context_note": "funding cap = fundingBudgetApr / fundingApr, applied on top of maxLeverage",
-      "money_note": "one 0.002 USDC call sizes or blocks a trade before your agent sends it"
+      "money_note": "one $0.05 USDC call sizes or blocks a trade before your agent sends it"
     },
   validate(q) {
     const mode = String(q?.mode || "kelly").toLowerCase();
@@ -279,7 +279,7 @@ export const positionSizingTool = {
             : "funding cost alone breaks the budget - the trade is not fundable at your settings",
           source_note: "pure deterministic math (Kelly criterion, fixed-fraction and volatility-target sizing); no market data is fetched",
           context_note: "funding cap = fundingBudgetApr / fundingApr, applied on top of maxLeverage",
-          money_note: "one 0.002 USDC call sizes or blocks a trade before your agent sends it",
+          money_note: "one $0.05 USDC call sizes or blocks a trade before your agent sends it",
         },
       };
     }
@@ -300,7 +300,7 @@ export const positionSizingTool = {
           : `cap binds at ${n.leverage_cap}x - max fundable position is ${n.position_usd} USD`,
         source_note: "pure deterministic math (Kelly criterion, fixed-fraction and volatility-target sizing); no market data is fetched",
         context_note: "funding cap = fundingBudgetApr / fundingApr, applied on top of maxLeverage",
-        money_note: "one 0.002 USDC call sizes or blocks a trade before your agent sends it",
+        money_note: "one $0.05 USDC call sizes or blocks a trade before your agent sends it",
       },
     };
   },
