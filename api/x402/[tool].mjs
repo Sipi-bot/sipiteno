@@ -79,6 +79,7 @@ import { revenueScanTool } from "../_lib/x402tools/x402-revenue-scan.mjs";
 import { priceRankTool } from "../_lib/x402tools/x402-price-rank.mjs";
 import { marketPulseTool } from "../_lib/x402tools/x402-market-pulse.mjs";
 import { settleVerifyTool } from "../_lib/x402tools/x402-settle-verify.mjs";
+import { receiptVerdictTool } from "../_lib/x402tools/x402-receipt-verdict.mjs";
 import { sellerDashboardTool } from "../_lib/x402tools/x402-seller-dashboard.mjs";
 import { bulkProbeTool } from "../_lib/x402tools/x402-bulk-probe.mjs";
 import { tokenSnapshotTool } from "../_lib/x402tools/x402-token-snapshot.mjs";
@@ -715,6 +716,7 @@ export const TOOLS = {
   "x402-price-rank": priceRankTool,
   "x402-market-pulse": marketPulseTool,
   "x402-settle-verify": settleVerifyTool,
+  "x402-receipt-verdict": receiptVerdictTool,
   "x402-seller-dashboard": sellerDashboardTool,
   "x402-bulk-probe": bulkProbeTool,
   "x402-token-snapshot": tokenSnapshotTool,

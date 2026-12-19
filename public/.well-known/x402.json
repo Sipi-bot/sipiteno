@@ -12229,7 +12229,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-position-sizing",
-      "description": "x402-position-sizing: funding-aware position sizing for trading agents, pure math no keys. mode=kelly sizes from win rate and payoff (25% half-Kelly cap), mode=fixed_fraction risks a fixed % of equity, mode=vol_target scales by target/realized vol. All modes apply your stop distance, a leverage ceiling and a funding cap: leverage is capped at funding budget / funding APR, so high funding shrinks the trade or blocks it. Verdict sized, capped or blocked with full numbers. $0.002 on Base.",
+      "description": "x402-position-sizing: funding-aware position sizing for trading agents, pure math no keys. mode=kelly sizes from win rate and payoff (25% half-Kelly cap), mode=fixed_fraction risks a fixed % of equity, mode=vol_target scales by target/realized vol. All modes apply your stop distance, a leverage ceiling and a funding cap, so high funding shrinks the trade or blocks it. Verdict sized, capped or blocked with full numbers and a fix list. Premium sizing verdict tier, $0.05 on Base.",
       "methods": [
         "GET"
       ],
@@ -12238,7 +12238,7 @@
         {
           "scheme": "exact",
           "network": "eip155:8453",
-          "amount": "2000",
+          "amount": "50000",
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 60,
@@ -12248,7 +12248,7 @@
           }
         }
       ],
-      "priceUsdc": 0.002,
+      "priceUsdc": 0.05,
       "method": "GET",
       "x402Version": 2
     },
@@ -18713,6 +18713,34 @@
       ],
       "category": "Catalog",
       "path": "/api/x402/x402-trade-verdict",
+      "method": "GET",
+      "priceUsdc": 0.05,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-receipt-verdict",
+      "description": "Merchant-side dispute-defense verdict for agent payments: send a Base tx hash plus YOUR terms (payTo address, exact USDC amount, optional dispute window) and get receipt_valid / receipt_mismatch / receipt_reverted / receipt_stale with a filing-ready exhibit and a paste-ready dispute note for your PSP or chargeback case. Unlike buyer-side minimum checks, this asserts your exact charge. $0.05 USDC on Base. Charged only when the receipt resolves; unknown tx hashes cost nothing. Free preview at /api/x402/x402-receipt-verdict-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-receipt-verdict",
       "method": "GET",
       "priceUsdc": 0.05,
       "accepts": [
@@ -25934,11 +25962,11 @@
     {
       "id": "sipiteno.x402-position-sizing",
       "name": "x402-position-sizing",
-      "description": "x402-position-sizing: funding-aware position sizing for trading agents, pure math no keys. mode=kelly sizes from win rate and payoff (25% half-Kelly cap), mode=fixed_fraction risks a fixed % of equity, mode=vol_target scales by target/realized vol. All modes apply your stop distance, a leverage ceiling and a funding cap: leverage is capped at funding budget / funding APR, so high funding shrinks the trade or blocks it. Verdict sized, capped or blocked with full numbers. $0.002 on Base.",
+      "description": "x402-position-sizing: funding-aware position sizing for trading agents, pure math no keys. mode=kelly sizes from win rate and payoff (25% half-Kelly cap), mode=fixed_fraction risks a fixed % of equity, mode=vol_target scales by target/realized vol. All modes apply your stop distance, a leverage ceiling and a funding cap, so high funding shrinks the trade or blocks it. Verdict sized, capped or blocked with full numbers and a fix list. Premium sizing verdict tier, $0.05 on Base.",
       "endpoint": "https://sipiteno.com/api/x402/x402-position-sizing",
       "method": "GET",
-      "price_atomic": 2000,
-      "price_usdc": "0.002",
+      "price_atomic": 50000,
+      "price_usdc": "0.05",
       "network": "base",
       "network_id": "eip155:8453",
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -31049,6 +31077,31 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/x402-trade-verdict-preview"
+    },
+    {
+      "id": "sipiteno.x402-receipt-verdict",
+      "name": "x402-receipt-verdict",
+      "description": "Merchant-side dispute-defense verdict for agent payments: send a Base tx hash plus YOUR terms (payTo address, exact USDC amount, optional dispute window) and get receipt_valid / receipt_mismatch / receipt_reverted / receipt_stale with a filing-ready exhibit and a paste-ready dispute note for your PSP or chargeback case. Unlike buyer-side minimum checks, this asserts your exact charge. $0.05 USDC on Base. Charged only when the receipt resolves; unknown tx hashes cost nothing. Free preview at /api/x402/x402-receipt-verdict-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-receipt-verdict",
+      "method": "GET",
+      "price_atomic": 50000,
+      "price_usdc": "0.05",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "receipt",
+      "tags": [
+        "x402",
+        "receipt",
+        "dispute",
+        "chargeback",
+        "merchant",
+        "usdc",
+        "verdict",
+        "evidence"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-receipt-verdict-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
