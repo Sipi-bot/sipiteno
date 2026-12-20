@@ -611,6 +611,8 @@ import { x402PayerQualityClassifierTool } from "../_lib/x402tools/x402-payer-qua
 import { x402XdcRailFitTool } from "../_lib/x402tools/x402-xdc-rail-fit.mjs";
 import { x402SuiRailFitTool } from "../_lib/x402tools/x402-sui-rail-fit.mjs";
 import { x402AgenticCheckoutFitTool } from "../_lib/x402tools/x402-agentic-checkout-fit.mjs";
+import { x402PriceAnchorFitTool } from "../_lib/x402tools/x402-price-anchor-fit.mjs";
+import { x402AgentBudgetPlannerTool } from "../_lib/x402tools/x402-agent-budget-planner.mjs";
 import { x402PersonalAgentOptTool } from "../_lib/x402tools/x402-personal-agent-opt.mjs";
 import { x402TronUsdtFitTool } from "../_lib/x402tools/x402-tron-usdt-fit.mjs";
 import { x402RealVolumeAuditTool } from "../_lib/x402tools/x402-real-volume-audit.mjs";
@@ -1251,6 +1253,8 @@ export const TOOLS = {
   "x402-xdc-rail-fit": x402XdcRailFitTool,
   "x402-sui-rail-fit": x402SuiRailFitTool,
   "x402-agentic-checkout-fit": x402AgenticCheckoutFitTool,
+  "x402-price-anchor-fit": x402PriceAnchorFitTool,
+  "x402-agent-budget-planner": x402AgentBudgetPlannerTool,
   "x402-personal-agent-opt": x402PersonalAgentOptTool,
   "x402-tron-usdt-fit": x402TronUsdtFitTool,
   "x402-real-volume-audit": x402RealVolumeAuditTool,

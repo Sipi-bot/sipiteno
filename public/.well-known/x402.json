@@ -25896,6 +25896,84 @@
       "output": "application/json",
       "network": "eip155:8453",
       "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-price-anchor-fit",
+      "description": "Use when you need to decide what price per call to charge for your x402 API - anchored to a real catalog snapshot of 2026-12-20 (634 priced tools, median $0.002, p90 $0.005, 95.5% at or below $0.005) and the $0.26/month market median service. Send your_price_usd=, calls_expected_monthly= to x402-price-anchor-fit for raise, hold, premium-justify or distribute-first. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-price-anchor-fit",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agent-budget-planner",
+      "description": "Use when an AI agent operator needs to know what a monthly x402 budget actually buys - anchored to the real catalog band (snapshot 2026-12-20: 634 tools, median $0.002/call, p90 $0.005) and USDC settlement (99.6% of x402 value). Send monthly_budget_usd=, avg_calls_per_task=, tools_per_task= to x402-agent-budget-planner for tasks-per-day math and raise, lean or premium-mix verdicts. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-agent-budget-planner",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -38355,6 +38433,46 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/x402-agentic-checkout-fit-preview"
+    },
+    {
+      "id": "sipiteno.x402-price-anchor-fit",
+      "name": "x402-price-anchor-fit",
+      "description": "Use when you need to decide what price per call to charge for your x402 API - anchored to a real catalog snapshot of 2026-12-20 (634 priced tools, median $0.002, p90 $0.005, 95.5% at or below $0.005) and the $0.26/month market median service. Send your_price_usd=, calls_expected_monthly= to x402-price-anchor-fit for raise, hold, premium-justify or distribute-first. Deterministic math, no account, $0.002 on Base.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-price-anchor-fit",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "pricing",
+      "tags": [
+        "x402",
+        "pricing",
+        "apis"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-price-anchor-fit-preview"
+    },
+    {
+      "id": "sipiteno.x402-agent-budget-planner",
+      "name": "x402-agent-budget-planner",
+      "description": "Use when an AI agent operator needs to know what a monthly x402 budget actually buys - anchored to the real catalog band (snapshot 2026-12-20: 634 tools, median $0.002/call, p90 $0.005) and USDC settlement (99.6% of x402 value). Send monthly_budget_usd=, avg_calls_per_task=, tools_per_task= to x402-agent-budget-planner for tasks-per-day math and raise, lean or premium-mix verdicts. Deterministic math, no account, $0.002 on Base.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-agent-budget-planner",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "payments",
+      "tags": [
+        "x402",
+        "payments",
+        "apis"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-agent-budget-planner-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",

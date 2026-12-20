@@ -882,7 +882,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (636 paid tools)
+## x402 tools: full list (638 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -963,6 +963,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Agent Backup Cost](https://sipiteno.com/x402-tools/x402-agent-backup-cost): $0.002 per call
 - [Agent Booking NoShow Cost](https://sipiteno.com/x402-tools/x402-agent-booking-noshow-cost): $0.002 per call
 - [Agent Budget Pacing](https://sipiteno.com/x402-tools/x402-agent-budget-pacing): $0.002 per call
+- [x402 Agent Budget Planner](https://sipiteno.com/x402-tools/x402-agent-budget-planner): $0.002 per call
 - [Agent Bug Bounty Cost](https://sipiteno.com/x402-tools/x402-agent-bug-bounty-cost): $0.002 per call
 - [Agent Call Minutes Cost](https://sipiteno.com/x402-tools/x402-agent-call-minutes-cost): $0.002 per call
 - [Agent Captcha Cost](https://sipiteno.com/x402-tools/x402-agent-captcha-cost): $0.002 per call
@@ -1338,6 +1339,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Poll Interval](https://sipiteno.com/x402-tools/x402-poll-interval): $0.002 per call
 - [Position Sizing](https://sipiteno.com/x402-tools/x402-position-sizing): $0.05 per call
 - [Price Anchor](https://sipiteno.com/x402-tools/x402-price-anchor): $0.002 per call
+- [x402 Price Anchor Fit](https://sipiteno.com/x402-tools/x402-price-anchor-fit): $0.002 per call
 - [Price Band Fit](https://sipiteno.com/x402-tools/x402-price-band-fit): $0.002 per call
 - [x402 Price Bench](https://sipiteno.com/x402-tools/x402-price-bench): $0.005 per call
 - [x402 Price Benchmark](https://sipiteno.com/x402-tools/x402-price-benchmark): $0.003 per call

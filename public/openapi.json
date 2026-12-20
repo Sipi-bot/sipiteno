@@ -58029,6 +58029,144 @@
           ]
         }
       }
+    },
+    "/api/x402/x402-agent-budget-planner": {
+      "get": {
+        "summary": "x402 Agent Budget Planner",
+        "description": "Use when an AI agent operator needs to know what a monthly x402 budget actually buys - anchored to the real catalog band (snapshot 2026-12-20: 634 tools, median $0.002/call, p90 $0.005) and USDC settlement (99.6% of x402 value). Send monthly_budget_usd=, avg_calls_per_task=, tools_per_task= to x402-agent-budget-planner for tasks-per-day math and raise, lean or premium-mix verdicts. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "monthly_budget_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly budget for paid agent calls in USD, number, required",
+            "example": "10"
+          },
+          {
+            "name": "avg_calls_per_task",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid calls per completed task, integer, required",
+            "example": "40"
+          },
+          {
+            "name": "tools_per_task",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "number of distinct paid tools used per task, integer, required",
+            "example": "3"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Agent Budget Planner"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-price-anchor-fit": {
+      "get": {
+        "summary": "x402 Price Anchor Fit",
+        "description": "Use when you need to decide what price per call to charge for your x402 API - anchored to a real catalog snapshot of 2026-12-20 (634 priced tools, median $0.002, p90 $0.005, 95.5% at or below $0.005) and the $0.26/month market median service. Send your_price_usd=, calls_expected_monthly= to x402-price-anchor-fit for raise, hold, premium-justify or distribute-first. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "your_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your price per call in USD, number, required",
+            "example": "0.001"
+          },
+          {
+            "name": "calls_expected_monthly",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected paid calls per month, integer, required",
+            "example": "20000"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Price Anchor Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "x-service-info": {
