@@ -244,6 +244,7 @@ export const readinessVerdictTool = {
       url: { type: "string" }, final_url: { type: "string" }, http_status: { type: ["integer", "null"] },
       preview_checked: { type: "boolean" },
       headline: { type: "string" }, notes: { type: "string" }, positioning_note: { type: "string" },
+      method_note: { type: "string" },
       checked_at: { type: "string" },
     },
     required: ["verdict", "score", "confidence", "criteria", "headline", "notes", "checked_at"],

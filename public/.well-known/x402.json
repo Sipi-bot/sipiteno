@@ -25665,7 +25665,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-receipt-verdict",
-      "description": "Merchant-side dispute-defense verdict for agent payments: send a Base tx hash plus YOUR terms (payTo address, exact USDC amount, optional dispute window) and get receipt_valid / receipt_mismatch / receipt_reverted / receipt_stale with a filing-ready exhibit and a paste-ready dispute note for your PSP or chargeback case. Unlike buyer-side minimum checks, this asserts your exact charge. $0.05 USDC on Base. Charged only when the receipt resolves; unknown tx hashes cost nothing. Free preview at /api/x402/x402-receipt-verdict-preview.",
+      "description": "x402-receipt-verdict: merchant-side dispute-defense verdict for agent payments. Send a Base tx hash plus your terms (payTo, exact USDC amount, dispute window); get receipt_valid / receipt_mismatch / receipt_reverted / receipt_stale with a filing-ready exhibit and dispute note for your PSP. $0.05 USDC on Base. Charged only when the receipt resolves; unknown tx hashes cost nothing. Free preview at /api/x402/x402-receipt-verdict-preview.",
       "methods": [
         "GET"
       ],
@@ -38139,7 +38139,7 @@
     {
       "id": "sipiteno.x402-receipt-verdict",
       "name": "x402-receipt-verdict",
-      "description": "Merchant-side dispute-defense verdict for agent payments: send a Base tx hash plus YOUR terms (payTo address, exact USDC amount, optional dispute window) and get receipt_valid / receipt_mismatch / receipt_reverted / receipt_stale with a filing-ready exhibit and a paste-ready dispute note for your PSP or chargeback case. Unlike buyer-side minimum checks, this asserts your exact charge. $0.05 USDC on Base. Charged only when the receipt resolves; unknown tx hashes cost nothing. Free preview at /api/x402/x402-receipt-verdict-preview.",
+      "description": "x402-receipt-verdict: merchant-side dispute-defense verdict for agent payments. Send a Base tx hash plus your terms (payTo, exact USDC amount, dispute window); get receipt_valid / receipt_mismatch / receipt_reverted / receipt_stale with a filing-ready exhibit and dispute note for your PSP. $0.05 USDC on Base. Charged only when the receipt resolves; unknown tx hashes cost nothing. Free preview at /api/x402/x402-receipt-verdict-preview.",
       "endpoint": "https://sipiteno.com/api/x402/x402-receipt-verdict",
       "method": "GET",
       "price_atomic": 50000,

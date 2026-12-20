@@ -218,6 +218,8 @@ export const dependencyTrustVerdictTool = {
       confidence_note: { type: "string" },
       positioning_note: { type: "string" },
       sources: { type: "array", items: { type: "string" } },
+      upstream_guard_verdict: { type: "string" }, source: { type: "string" },
+      github_note: { type: "string" }, formula_note: { type: "string" },
       checked_at: { type: "string" },
     },
     required: ["verdict", "confidence", "package", "provenance", "supply_chain", "bottom_line", "headline", "checked_at"],

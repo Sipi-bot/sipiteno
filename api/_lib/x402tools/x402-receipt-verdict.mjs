@@ -96,6 +96,8 @@ export function receiptVerdict({ tx, pay_to, amount, max_age_hours }, live) {
 
   return {
     verdict,
+    reason,
+    action,
     checks: {
       settled,
       recipient_is_pay_to: recipientOk,
@@ -125,7 +127,7 @@ export const receiptVerdictTool = {
   serviceName: "Sipiteno Receipt Verdict",
   tags: ["x402", "receipt", "dispute", "chargeback", "merchant", "usdc", "verdict", "evidence"],
   description:
-    "Merchant-side dispute-defense verdict for agent payments: send a Base tx hash plus YOUR terms (payTo address, exact USDC amount, optional dispute window) and get receipt_valid / receipt_mismatch / receipt_reverted / receipt_stale with a filing-ready exhibit and a paste-ready dispute note for your PSP or chargeback case. Unlike buyer-side minimum checks, this asserts your exact charge. $0.05 USDC on Base. Charged only when the receipt resolves; unknown tx hashes cost nothing. Free preview at /api/x402/x402-receipt-verdict-preview.",
+    "x402-receipt-verdict: merchant-side dispute-defense verdict for agent payments. Send a Base tx hash plus your terms (payTo, exact USDC amount, dispute window); get receipt_valid / receipt_mismatch / receipt_reverted / receipt_stale with a filing-ready exhibit and dispute note for your PSP. $0.05 USDC on Base. Charged only when the receipt resolves; unknown tx hashes cost nothing. Free preview at /api/x402/x402-receipt-verdict-preview.",
   params: {
     tx: { type: "string", description: "Base transaction hash (0x, 64 hex) of the agent payment" },
     pay_to: { type: "string", description: "Your payTo address the payment should name" },
@@ -143,6 +145,8 @@ export const receiptVerdictTool = {
     type: "object",
     properties: {
       verdict: { type: "string" },
+      reason: { type: "string" },
+      action: { type: "string" },
       checks: {
         type: "object",
         properties: {

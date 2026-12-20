@@ -113,6 +113,8 @@ export const tradeVerdictTool = {
       verdict: { type: "string" }, reason: { type: "string" }, action: { type: "string" },
       limits: { type: "object" }, gas: { type: "object" }, token: { type: "object" },
       headline: { type: "string" }, checked_at: { type: "string" },
+      usd_amount: { type: "number" }, source: { type: "string" },
+      formula_note: { type: "string" }, chain: { type: "string" }, address: { type: "string" },
     },
     required: ["verdict", "reason", "action", "limits", "headline", "checked_at"],
   },
