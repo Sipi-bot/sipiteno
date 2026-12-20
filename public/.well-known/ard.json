@@ -1,0 +1,69 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:sipiteno.com:server:agent-prechecks",
+      "displayName": "Sipiteno agent-prechecks MCP server (633 machine-payable tools)",
+      "type": "application/mcp-server-card+json",
+      "url": "https://sipiteno.com/.well-known/mcp/server-card.json",
+      "capabilities": [
+        "agent-prechecks",
+        "gas-verdict",
+        "dependency-trust-verdict",
+        "agent-job-audit",
+        "token-safety",
+        "receipt-verdict",
+        "package-guard"
+      ],
+      "description": "MCP server (streamable HTTP) exposing 633 deterministic paid tools priced per call in USDC on Base via x402 v2. Pre-checks and verdicts for agents that move money or install dependencies: gas, dependency trust, task completion audit, transaction sign-or-stop.",
+      "tags": ["mcp", "x402", "payments", "agent-safety", "usdc", "base"],
+      "representativeQueries": [
+        "check if an npm package is safe to install",
+        "verify an agent finished a task before paying it",
+        "pre-sign check before an agent moves USDC on Base",
+        "find machine-payable APIs an agent can call without an account",
+        "what will gas cost right now on Base"
+      ]
+    },
+    {
+      "identifier": "urn:air:sipiteno.com:agent:sign-or-stop",
+      "displayName": "Sipiteno Sign-or-Stop (pre-sign verdict agent)",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://sipiteno.com/.well-known/agent-card.json",
+      "capabilities": ["sign-or-stop", "transaction-verdict", "eip712-check"],
+      "description": "A2A agent that returns an allow, warn or block verdict for a transaction or EIP-712 signature before an agent signs it. Paid per call over x402 (USDC on Base).",
+      "tags": ["a2a", "agent-payments", "safety", "x402"],
+      "representativeQueries": [
+        "should my agent sign this transaction",
+        "check a payment request before the agent signs it",
+        "is this EIP-712 signature safe to approve"
+      ]
+    },
+    {
+      "identifier": "urn:air:sipiteno.com:api:x402-catalog",
+      "displayName": "Sipiteno x402 API catalog (OpenAPI, 633 paid endpoints)",
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://sipiteno.com/openapi.json",
+      "capabilities": ["x402", "usdc-payments", "base", "diagnostics", "crypto-data"],
+      "description": "OpenAPI manifest of 633 machine-payable APIs on sipiteno.com. Agents pay per call in USDC on Base via x402 v2; no accounts, no API keys, no subscriptions.",
+      "tags": ["openapi", "x402", "pay-per-call", "agent-commerce"],
+      "representativeQueries": [
+        "machine-payable API with no signup",
+        "pay per call API in USDC",
+        "agent tool catalog on Base",
+        "x402 API for a one-off data check"
+      ]
+    },
+    {
+      "identifier": "urn:air:sipiteno.com:docs:llms",
+      "displayName": "Sipiteno agent-readable documentation (llms.txt)",
+      "type": "text/plain",
+      "url": "https://sipiteno.com/llms.txt",
+      "description": "Agent-readable index of all Sipiteno tools, pricing and payment protocol details.",
+      "tags": ["docs", "llms", "agents"],
+      "representativeQueries": [
+        "how do agents pay sipiteno tools",
+        "sipiteno tool list for agents"
+      ]
+    }
+  ]
+}
