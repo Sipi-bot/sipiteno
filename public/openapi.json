@@ -50455,7 +50455,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 548+ priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 640 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
@@ -58240,6 +58240,120 @@
               "amount": "2000",
               "currency": "usdc",
               "description": "Sipiteno x402 Price Test Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-directory-listing-roi": {
+      "get": {
+        "summary": "x402 Directory Listing ROI",
+        "description": "Use when you are deciding whether a paid x402 catalog listing is worth its fee: break-even conversions and calls/day, payback days for a one-off fee or yearly net gain for a monthly one, against your per-call price and rail overhead. Send listing_fee_usd=, fee_mode=, impressions_per_month=, ctr_pct=, conv_pct=, price_usd=, rail_fee_pct= to x402-directory-listing-roi. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "listing_fee_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "listing fee in USD, number, required",
+            "example": "25"
+          },
+          {
+            "name": "fee_mode",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "one_off or monthly, required",
+            "example": "one_off"
+          },
+          {
+            "name": "impressions_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "expected listing impressions per month, integer, required",
+            "example": "20000"
+          },
+          {
+            "name": "ctr_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "click-through rate percent, 0.01-20, required",
+            "example": "2"
+          },
+          {
+            "name": "conv_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of clicks that become paid calls, percent 0.1-90, required",
+            "example": "10"
+          },
+          {
+            "name": "price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "your per-call price in USD, number, required",
+            "example": "0.002"
+          },
+          {
+            "name": "rail_fee_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "rail overhead percent (facilitator + network), 0-50, optional, default 2",
+            "example": "2"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Directory Listing ROI"
             }
           ],
           "price": {

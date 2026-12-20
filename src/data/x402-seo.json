@@ -1,5 +1,5 @@
 {
- "count": 633,
+ "count": 640,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -1450,6 +1450,14 @@
    "price": "$0.05",
    "priceAtomic": 50000,
    "path": "/api/x402/agent-job-audit"
+  },
+  {
+   "slug": "x402-readiness-verdict",
+   "page": "x402-readiness-verdict",
+   "name": "x402 Readiness Verdict",
+   "price": "$0.10",
+   "priceAtomic": 100000,
+   "path": "/api/x402/x402-readiness-verdict"
   },
   {
    "slug": "x402-trade-verdict",
@@ -4858,6 +4866,54 @@
    "price": "$0.002",
    "priceAtomic": 2000,
    "path": "/api/x402/x402-xdc-rail-fit"
+  },
+  {
+   "slug": "x402-sui-rail-fit",
+   "page": "x402-sui-rail-fit",
+   "name": "x402 Sui Rail Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-sui-rail-fit"
+  },
+  {
+   "slug": "x402-agentic-checkout-fit",
+   "page": "x402-agentic-checkout-fit",
+   "name": "x402 Agentic Checkout Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agentic-checkout-fit"
+  },
+  {
+   "slug": "x402-price-anchor-fit",
+   "page": "x402-price-anchor-fit",
+   "name": "x402 Price Anchor Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-price-anchor-fit"
+  },
+  {
+   "slug": "x402-price-test-fit",
+   "page": "x402-price-test-fit",
+   "name": "x402 Price Test Fit",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-price-test-fit"
+  },
+  {
+   "slug": "x402-directory-listing-roi",
+   "page": "x402-directory-listing-roi",
+   "name": "x402 Directory Listing ROI",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-directory-listing-roi"
+  },
+  {
+   "slug": "x402-agent-budget-planner",
+   "page": "x402-agent-budget-planner",
+   "name": "x402 Agent Budget Planner",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-agent-budget-planner"
   },
   {
    "slug": "x402-personal-agent-opt",

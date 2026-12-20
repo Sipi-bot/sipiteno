@@ -613,6 +613,7 @@ import { x402SuiRailFitTool } from "../_lib/x402tools/x402-sui-rail-fit.mjs";
 import { x402AgenticCheckoutFitTool } from "../_lib/x402tools/x402-agentic-checkout-fit.mjs";
 import { x402PriceAnchorFitTool } from "../_lib/x402tools/x402-price-anchor-fit.mjs";
 import { x402PriceTestFitTool } from "../_lib/x402tools/x402-price-test-fit.mjs";
+import { x402DirectoryListingRoiTool } from "../_lib/x402tools/x402-directory-listing-roi.mjs";
 import { x402AgentBudgetPlannerTool } from "../_lib/x402tools/x402-agent-budget-planner.mjs";
 import { x402PersonalAgentOptTool } from "../_lib/x402tools/x402-personal-agent-opt.mjs";
 import { x402TronUsdtFitTool } from "../_lib/x402tools/x402-tron-usdt-fit.mjs";
@@ -1256,6 +1257,7 @@ export const TOOLS = {
   "x402-agentic-checkout-fit": x402AgenticCheckoutFitTool,
   "x402-price-anchor-fit": x402PriceAnchorFitTool,
   "x402-price-test-fit": x402PriceTestFitTool,
+  "x402-directory-listing-roi": x402DirectoryListingRoiTool,
   "x402-agent-budget-planner": x402AgentBudgetPlannerTool,
   "x402-personal-agent-opt": x402PersonalAgentOptTool,
   "x402-tron-usdt-fit": x402TronUsdtFitTool,

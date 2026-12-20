@@ -882,7 +882,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (639 paid tools)
+## x402 tools: full list (640 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -1137,6 +1137,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Description Quality](https://sipiteno.com/x402-tools/x402-description-quality): $0.002 per call
 - [Diff](https://sipiteno.com/x402-tools/x402-diff): $0.002 per call
 - [Directory Coverage](https://sipiteno.com/x402-tools/x402-directory-coverage): $0.002 per call
+- [x402 Directory Listing ROI](https://sipiteno.com/x402-tools/x402-directory-listing-roi): $0.002 per call
 - [Discovery Files](https://sipiteno.com/x402-tools/x402-discovery-files): $0.005 per call
 - [Dispute Log Spec](https://sipiteno.com/x402-tools/x402-dispute-log-spec): $0.002 per call
 - [Dispute Pack](https://sipiteno.com/x402-tools/x402-dispute-pack): $0.005 per call
@@ -1351,7 +1352,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Price Increase Fit](https://sipiteno.com/x402-tools/x402-price-increase-fit): $0.002 per call
 - [Price Intel](https://sipiteno.com/x402-tools/x402-price-intel): $0.002 per call
 - [x402 Price Rank](https://sipiteno.com/x402-tools/x402-price-rank): $0.005 per call
-- [x402 Price Test Fit](https://sipiteno.com/x402-tools): $0.002 per call
+- [x402 Price Test Fit](https://sipiteno.com/x402-tools/x402-price-test-fit): $0.002 per call
 - [Pricing Page Teardown Cost](https://sipiteno.com/x402-tools/x402-pricing-page-teardown-cost): $0.002 per call
 - [x402 Promo Agent Exposure](https://sipiteno.com/x402-tools/x402-promo-agent-exposure): $0.002 per call
 - [Promoted Placement Fit](https://sipiteno.com/x402-tools/x402-promoted-placement-fit): $0.002 per call
