@@ -882,7 +882,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (634 paid tools)
+## x402 tools: full list (636 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -1043,6 +1043,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Agent Webinar Cost](https://sipiteno.com/x402-tools/x402-agent-webinar-cost): $0.002 per call
 - [Agent Whiteboard Cost](https://sipiteno.com/x402-tools/x402-agent-whiteboard-cost): $0.002 per call
 - [Agent Workspace Cost](https://sipiteno.com/x402-tools/x402-agent-workspace-cost): $0.002 per call
+- [x402 Agentic Checkout Fit](https://sipiteno.com/x402-tools/x402-agentic-checkout-fit): $0.002 per call
 - [x402 AI Act Disclosure Fit](https://sipiteno.com/x402-tools/x402-ai-act-disclosure-fit): $0.002 per call
 - [x402 Alphabet Index](https://sipiteno.com/x402-tools/x402-alphabet-index): $0.002 per call
 - [Annual Discount Fit](https://sipiteno.com/x402-tools/x402-annual-discount-fit): $0.002 per call
@@ -1444,6 +1445,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Structured Output Tax](https://sipiteno.com/x402-tools/x402-structured-output-tax): $0.002 per call
 - [Subscription Health](https://sipiteno.com/x402-tools/x402-subscription-health): $0.002 per call
 - [Subscription Pause Fit](https://sipiteno.com/x402-tools/x402-subscription-pause-fit): $0.002 per call
+- [x402 Sui Rail Fit](https://sipiteno.com/x402-tools/x402-sui-rail-fit): $0.002 per call
 - [x402 Sui Vault Fit](https://sipiteno.com/x402-tools/x402-sui-vault-fit): $0.002 per call
 - [Support Deflection ROI](https://sipiteno.com/x402-tools/x402-support-deflection-roi): $0.002 per call
 - [x402 Support Reply](https://sipiteno.com/x402-tools/x402-support-reply): $0.002 per call

@@ -25818,6 +25818,84 @@
       "output": "application/json",
       "network": "eip155:8453",
       "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-sui-rail-fit",
+      "description": "Use when you need to decide whether to add the Sui rail - Sui Agent Payments shipped as a live public beta on 2026-12-17 with 50+ services at launch, but Sui is Move-based so no evidence a standard x402 client works unchanged. Send base_settlements_30d=, price_usd=, sui_audience=, multi_rail_already= to x402-sui-rail-fit for add, wait or skip. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-sui-rail-fit",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-agentic-checkout-fit",
+      "description": "Use when a business must decide whether to open an agent-facing checkout now - MoneyHash a-stream (Dec 14), Visa Agentic Ready CEMEA with 50+ partners (Dec 17), Wio Bank x Mastercard (Dec 18) and Kakao in-chat payments (Dec 17) made the rails live. Send monthly_orders=, avg_order_usd=, has_product_feed=, human_approval= to x402-agentic-checkout-fit for pilot, prepare or wait. Deterministic math, no account, $0.002 on Base.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-agentic-checkout-fit",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -38237,6 +38315,46 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/x402-readiness-verdict-preview"
+    },
+    {
+      "id": "sipiteno.x402-sui-rail-fit",
+      "name": "x402-sui-rail-fit",
+      "description": "Use when you need to decide whether to add the Sui rail - Sui Agent Payments shipped as a live public beta on 2026-12-17 with 50+ services at launch, but Sui is Move-based so no evidence a standard x402 client works unchanged. Send base_settlements_30d=, price_usd=, sui_audience=, multi_rail_already= to x402-sui-rail-fit for add, wait or skip. Deterministic math, no account, $0.002 on Base.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-sui-rail-fit",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "payments",
+      "tags": [
+        "x402",
+        "payments",
+        "apis"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-sui-rail-fit-preview"
+    },
+    {
+      "id": "sipiteno.x402-agentic-checkout-fit",
+      "name": "x402-agentic-checkout-fit",
+      "description": "Use when a business must decide whether to open an agent-facing checkout now - MoneyHash a-stream (Dec 14), Visa Agentic Ready CEMEA with 50+ partners (Dec 17), Wio Bank x Mastercard (Dec 18) and Kakao in-chat payments (Dec 17) made the rails live. Send monthly_orders=, avg_order_usd=, has_product_feed=, human_approval= to x402-agentic-checkout-fit for pilot, prepare or wait. Deterministic math, no account, $0.002 on Base.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-agentic-checkout-fit",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "payments",
+      "tags": [
+        "x402",
+        "payments",
+        "apis"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-agentic-checkout-fit-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
