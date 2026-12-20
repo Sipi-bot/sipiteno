@@ -882,7 +882,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (633 paid tools)
+## x402 tools: full list (634 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -1364,6 +1364,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Rate Limit Budget](https://sipiteno.com/x402-tools/x402-rate-limit-budget): $0.002 per call
 - [Rate Plan](https://sipiteno.com/x402-tools/x402-rate-plan): $0.002 per call
 - [Readability](https://sipiteno.com/x402-tools/x402-readability): $0.002 per call
+- [x402 Readiness Verdict](https://sipiteno.com/x402-tools/x402-readiness-verdict): $0.10 per call
 - [x402 Reading Time](https://sipiteno.com/x402-tools/x402-reading-time): $0.002 per call
 - [x402 Real Volume Audit](https://sipiteno.com/x402-tools/x402-real-volume-audit): $0.002 per call
 - [Realtime Connections Cost](https://sipiteno.com/x402-tools/x402-realtime-connections-cost): $0.002 per call
