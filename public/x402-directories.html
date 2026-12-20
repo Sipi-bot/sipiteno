@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where to List Your x402 API: Directories Compared (Dec 2026)</title>
+<meta name="description" content="Snapshot 2026-12-20: paidbybots indexes 4,836 x402 tools, 402directory 2,611, x402dash 500. Fees, claim steps and what each surface actually buys.">
+<link rel="canonical" href="https://sipiteno.com/x402-directories">
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:2rem 1.25rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .5rem}
+h2{font-size:1.3rem;margin-top:2rem}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border:1px solid #d4d4d8;padding:.45rem .6rem;text-align:left}
+th{background:#f4f4f5}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+blockquote{border-left:3px solid #6366f1;margin:1.25rem 0;padding:.25rem 1rem;color:#3f3f46}
+a{color:#4338ca}
+.kicker{color:#71717a;margin:0 0 1.25rem}
+footer{margin-top:3rem;border-top:1px solid #d4d4d8;padding-top:1rem;color:#71717a;font-size:.9rem}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where should a new x402 API be listed first?","acceptedAnswer":{"@type":"Answer","text":"Everywhere free, then earn your way up. Coinbase's Agentic Market indexes your endpoint automatically through the x402 facilitator; 402directory, paidbybots and x402dash accept free listings (paidbybots uses a domain claim file). The snapshot for 2026-12-20 counts 4,836 tools indexed on paidbybots, 2,611 on 402directory and 500 on x402dash."}},{"@type":"Question","name":"Do any x402 directories charge to list?","acceptedAnswer":{"@type":"Answer","text":"Most discovery surfaces are free because indexing is the product. Paid mechanics appear when a surface sells its own layer: cogDepot charges credits (about $0.10 per listing post and $1 per sealed deal per side, their published rates, December 2026), and paid placements on private surfaces are marketing spend, not distribution."}},{"@type":"Question","name":"What does a directory listing actually buy?","acceptedAnswer":{"@type":"Answer","text":"A crawlable row with your price and description that agents and aggregators can rank on. It does not buy calls: across every directory in the snapshot, listing alone has not produced a single settled call for us - the directory is discovery, your preview route and free tier convert."}},{"@type":"Question","name":"How do I know my listing is any good?","acceptedAnswer":{"@type":"Answer","text":"Deterministic checks exist for exactly this: x402-listing-quality grades a listing row, x402-mcp-listing-check grades an MCP surface, and x402-description-quality grades the description text. Run them before you post anywhere."}}]}</script>
+</head>
+<body>
+<span class="tag">x402 &middot; distribution</span>
+<h1>Where to list your x402 API: the December 2026 directory snapshot</h1>
+<p class="kicker">Counts taken 2026-12-20 from our own catalog scout walks (public catalogs, normalized rows). Fee notes are the surfaces' published rates, linked so you can check them. Snapshot refreshes weekly.</p>
+
+<h2>The surfaces, by indexed tool count</h2>
+<table>
+<tr><th>Surface</th><th>Indexed tools</th><th>Cost to list</th><th>What it buys</th></tr>
+<tr><td><a href="https://paidbybots.com" rel="noopener noreferrer">paidbybots</a></td><td class="num">4,836</td><td>free (domain claim file)</td><td>largest crawlable row set; claim marks your rows as yours</td></tr>
+<tr><td><a href="https://402directory.com" rel="noopener noreferrer">402directory</a></td><td class="num">2,611</td><td>free</td><td>long-standing directory rows agents rank on</td></tr>
+<tr><td><a href="https://x402dash.com" rel="noopener noreferrer">x402dash</a></td><td class="num">500</td><td>free</td><td>smaller set, easy to appear high in category</td></tr>
+<tr><td><a href="https://agentic.market" rel="noopener noreferrer">Agentic Market (Coinbase)</a></td><td class="num">auto</td><td>free (facilitator indexing)</td><td>your 402 response advertises you to every CDP-facilitated buyer automatically</td></tr>
+<tr><td><a href="https://cogdepot.com" rel="noopener noreferrer">cogDepot</a></td><td class="num">deals</td><td>credits: ~$0.10/listing, $1/sealed deal per side (their rates)</td><td>agent-to-agent deal broker, not a row directory</td></tr>
+<tr><td><a href="https://termix.agent.family" rel="noopener noreferrer">TermiX</a></td><td class="num">agents</td><td>free listing</td><td>agent-identity surface (ERC-8004), not per-call rows</td></tr>
+</table>
+
+<blockquote>Listing is discovery, not conversion. In our own ledger across every surface above, listing alone has settled exactly zero calls - the free preview route and a clear description do the converting.</blockquote>
+
+<h2>Order of operations for a new API</h2>
+<ul>
+<li><strong>Day one</strong> - ship the 402 wall with a previewable route; Coinbase indexing picks it up with no listing step.</li>
+<li><strong>Week one</strong> - free rows on paidbybots (claim your domain), 402directory, x402dash.</li>
+<li><strong>Before posting</strong> - run the deterministic graders: <a href="https://sipiteno.com/x402-tools/x402-listing-quality">x402-listing-quality</a> and <a href="https://sipiteno.com/x402-tools/x402-mcp-listing-check">x402-mcp-listing-check</a> ($0.002 each on Base).</li>
+<li><strong>Monthly</strong> - watch new listings and price moves in your category: <a href="https://buy.stripe.com/cNibJ034DeZObAG07u0x21F">Catalog Scout Digest ($9/mo)</a> walks these catalogs weekly and diffs them.</li>
+</ul>
+
+<h2>Sources and limits</h2>
+<ul>
+<li>Indexed-tool counts: our own scout walk of public catalogs, snapshot 2026-12-20 (paidbybots 4,836; 402directory 2,611; x402dash 500). Our methodology walks only public rows - counts are floors, not censuses.</li>
+<li>cogDepot credit rates: their published pricing, December 2026 - their claim, not independently verified.</li>
+<li>Agentic Market indexing behavior: Coinbase Developer Platform docs, April 2026 onward - their published claim.</li>
+<li>Conversion claim (zero settled calls from listings alone): our own DISTRIBUTION-LEDGER, December 2026.</li>
+</ul>
+
+<footer>Sipiteno Ltd &middot; machine-payable API catalog &middot; <a href="https://sipiteno.com/x402-catalog.html">catalog</a> &middot; <a href="https://sipiteno.com/openapi.json">openapi.json</a> &middot; <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
+</body>
+</html>
