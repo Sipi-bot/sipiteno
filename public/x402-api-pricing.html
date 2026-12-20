@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X402 API Pricing: 634 Real Prices, Median $0.002 | Sipiteno</title>
+<meta name="description" content="Real per-call price data for x402 APIs, snapshot 2026-12-20: median $0.002, p90 $0.005, 95.5% of 634 priced tools at or below $0.005.">
+<link rel="canonical" href="https://sipiteno.com/x402-api-pricing">
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:2rem 1.25rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .5rem}
+h2{font-size:1.3rem;margin-top:2rem}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.95rem}
+th,td{border:1px solid #d4d4d8;padding:.45rem .6rem;text-align:left}
+th{background:#f4f4f5}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+blockquote{border-left:3px solid #6366f1;margin:1.25rem 0;padding:.25rem 1rem;color:#3f3f46}
+a{color:#4338ca}
+.kicker{color:#71717a;margin:0 0 1.25rem}
+footer{margin-top:3rem;border-top:1px solid #d4d4d8;padding-top:1rem;color:#71717a;font-size:.9rem}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the average x402 API charge per call?","acceptedAnswer":{"@type":"Answer","text":"Snapshot of 2026-12-20 across 634 priced x402 tools: the median price is $0.002 per call, the 90th percentile is $0.005, and 95.5% of tools price at or below $0.005. The most expensive tool in the snapshot prices at $0.50 per call."}},{"@type":"Question","name":"What price should I set for my x402 API?","acceptedAnswer":{"@type":"Answer","text":"Inside the band: $0.002 to $0.005 covers the median through the 90th percentile. Under $0.002 you sell every call cheaper than most of the market; above $0.005 you need a premium claim (unique data, lower latency, stricter verification) to survive comparisons. Price after you have distribution: below about 50 expected calls a month, pricing is a second-order question."}},{"@type":"Question","name":"Is $0.001 per call too cheap?","acceptedAnswer":{"@type":"Answer","text":"Half the median. The cost is not the cents - it is the gap: at 20,000 calls a month, $0.001 projects $20 a month while the same volume at the $0.002 median projects $40. Keeping a free preview route costs the same, so underpricing usually buys nothing the preview would not have bought."}},{"@type":"Question","name":"How do buyers judge a fair x402 price?","acceptedAnswer":{"@type":"Answer","text":"Against the band. Because settlement is deterministic and previewable (most sellers expose a free preview route), an agent or operator can compare your quoted price to the $0.002-$0.005 band before the first paid call. A premium above $0.005 is only defensible with a claim a band-priced tool cannot make."}}]}</script>
+</head>
+<body>
+<span class="tag">x402 &middot; price data</span>
+<h1>X402 API pricing: what 634 real tools charge per call</h1>
+<p class="kicker">Snapshot taken 2026-12-20 from the sipiteno.com x402 catalog: 634 priced tools on Base. Numbers below are the catalog's own distribution, checked live on that date.</p>
+
+<h2>The band</h2>
+<table>
+<tr><th>Percentile</th><th>Price per call</th><th>Read</th></tr>
+<tr><td>median (p50)</td><td class="num">$0.002</td><td>where half the market sits at or below</td></tr>
+<tr><td>p75</td><td class="num">$0.002</td><td>the median holds up to the 75th percentile</td></tr>
+<tr><td>p90</td><td class="num">$0.005</td><td>the practical premium boundary</td></tr>
+<tr><td>p95</td><td class="num">$0.005</td><td>95% of tools price at or below this</td></tr>
+<tr><td>max</td><td class="num">$0.50</td><td>the single most expensive tool in the catalog</td></tr>
+</table>
+
+<h2>Where the 634 prices cluster</h2>
+<table>
+<tr><th>Band</th><th>Tools</th><th>Share</th></tr>
+<tr><td>at or below $0.005</td><td class="num">605</td><td class="num">95.5%</td></tr>
+<tr><td>$0.005 to $0.02</td><td class="num">21</td><td class="num">3.3%</td></tr>
+<tr><td>$0.02 to $0.10</td><td class="num">7</td><td class="num">1.1%</td></tr>
+<tr><td>above $0.10</td><td class="num">1</td><td class="num">0.2%</td></tr>
+</table>
+
+<blockquote>The market median service earns about $0.26 per month - per SettleGrid's own published state-of-MCP figures, December 2026. Underpricing is the dominant leak: the money is lost per call, before volume even matters.</blockquote>
+
+<h2>Which price fits which seller</h2>
+<ul>
+<li><strong>Just shipped, no distribution yet</strong> - price does not matter yet. Below roughly 50 expected calls a month, revenue is decided by discovery, not cents. List in free directories first.</li>
+<li><strong>In the band, volume measurable</strong> - hold $0.002-$0.005 and measure 30 days of settled calls. Reprice only on evidence: if preview-to-paid conversion is high, test +25%, never a halving.</li>
+<li><strong>Premium claim holder</strong> - above $0.005 only with something a band-priced tool cannot offer: unique data, lower latency, or stricter verification, stated on the listing itself.</li>
+</ul>
+
+<h2>Check your own price against the band</h2>
+<p>The deterministic check behind this page is live: <a href="https://sipiteno.com/x402-tools/x402-price-anchor-fit">x402-price-anchor-fit</a> grades your price and expected volume against this same snapshot and returns raise, hold, premium-justify or distribute-first, with the monthly gap math for your numbers. Free preview: <a href="https://sipiteno.com/api/x402/x402-price-anchor-fit-preview?your_price_usd=0.001&amp;calls_expected_monthly=20000&amp;text=sample">try it without paying</a>.</p>
+<p>Related data pages: <a href="https://sipiteno.com/agent-api-pricing-benchmarks">agent API pricing benchmarks (December sweep)</a> &middot; <a href="https://sipiteno.com/x402-tools/x402-agent-budget-planner">agent budget planner</a></p>
+
+<h2>Sources and limits</h2>
+<ul>
+<li>Price distribution: sipiteno.com x402 catalog manifest (public/.well-known/x402), snapshot checked 2026-12-20, 634 priced tools, dual-rail (Base and BSC) settlement. Our own catalog data - we publish it so buyers can audit the band, not as an industry census.</li>
+<li>$0.26/month median service earning: SettleGrid's own published state-of-MCP figures, December 2026 - their published claim, not independently verified by us.</li>
+<li>Settlement rail: USDC carries 99.6% of x402 settled value per Circle's published annual review, December 2026 - again their own published claim.</li>
+</ul>
+
+<footer>Sipiteno Ltd &middot; machine-payable API catalog &middot; <a href="https://sipiteno.com/x402-catalog.html">catalog</a> &middot; <a href="https://sipiteno.com/openapi.json">openapi.json</a> &middot; <a href="https://sipiteno.com/llms.txt">llms.txt</a></footer>
+</body>
+</html>
