@@ -50455,7 +50455,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 638 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 548+ priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
@@ -58146,6 +58146,100 @@
               "amount": "2000",
               "currency": "usdc",
               "description": "Sipiteno x402 Price Anchor Fit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-price-test-fit": {
+      "get": {
+        "summary": "x402 Price Test Fit",
+        "description": "Use when you want to A/B test two per-call prices on your x402 API and need the design, not vibes: sample size per arm at 80% power, test duration in days at your paid-call volume, revenue at stake, and the break-even completion rate where price B stops beating price A. Send price_a_usd=, price_b_usd=, calls_per_day=, baseline_conversion_pct= to x402-price-test-fit. Deterministic math, no account, $0.002 on Base.",
+        "parameters": [
+          {
+            "name": "price_a_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "arm A price per call in USD, number, required",
+            "example": "0.002"
+          },
+          {
+            "name": "price_b_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "arm B price per call in USD, number, required",
+            "example": "0.004"
+          },
+          {
+            "name": "calls_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid call attempts per day across both arms, integer, required",
+            "example": "15"
+          },
+          {
+            "name": "baseline_conversion_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of paid attempts that complete at price A, percent 1-99, required",
+            "example": "80"
+          },
+          {
+            "name": "drop_pct_to_detect",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "completion-rate drop to detect, percent, optional, default 20",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Price Test Fit"
             }
           ],
           "price": {

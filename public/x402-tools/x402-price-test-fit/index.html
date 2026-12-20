@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 Price Test Fit API, $0.002 per call | Sipiteno</title>
+<meta name="description" content="x402 Price Test Fit: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
+<link rel="canonical" href="https://sipiteno.com/x402-tools/x402-price-test-fit">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"x402 Price Test Fit","item":"https://sipiteno.com/x402-tools/x402-price-test-fit"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"x402 Price Test Fit","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-price-test-fit","description":"sample size per arm at 80% power, test duration in days at your paid-call volume, revenue at stake, and the break-even completion rate where price B stops beating price A. Send price_a_usd=, price_b_usd=, calls_per_day=, baseline_conversion_pct= to x402-price-test-fit. Deterministic math, no…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; background: #0b0f14; color: #e6edf3; }
+main { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+.crumbs { font-size: 13px; color: #8b949e; margin-bottom: 24px; }
+.crumbs a { color: #8b949e; }
+h1 { font-size: 30px; margin: 0 0 8px; }
+.badge { display: inline-block; font-size: 13px; background: #16202b; border: 1px solid #2d3d4d; border-radius: 20px; padding: 2px 12px; margin: 4px 6px 12px 0; color: #9fb3c8; }
+.price { color: #4ade80; font-weight: 600; }
+.cta { display: inline-block; background: #1d4ed8; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; padding: 10px 18px; margin: 12px 12px 0 0; }
+.cta.ghost { background: transparent; border: 1px solid #2d3d4d; color: #9fb3c8; }
+h2 { font-size: 20px; margin-top: 36px; }
+code { background: #16202b; border-radius: 4px; padding: 1px 6px; font-size: 14px; }
+a { color: #7dd3fc; }
+ul { padding-left: 20px; }
+footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; font-size: 14px; color: #8b949e; }
+</style>
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; x402 Price Test Fit</p>
+<h1>x402 Price Test Fit</h1>
+<p class="badge"><span class="price">$0.002 per call</span></p>
+<p class="badge">USDC on Base</p>
+<p class="badge">no API key</p>
+<p class="badge">x402 v2</p>
+<p>sample size per arm at 80% power, test duration in days at your paid-call volume, revenue at stake, and the break-even completion rate where price B stops beating price A. Send price_a_usd=, price_b_usd=, calls_per_day=, baseline_conversion_pct= to x402-price-test-fit. Deterministic math, no account, $0.002 on Base.</p>
+<p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
+<p><a class="cta" href="https://sipiteno.com/api/x402/x402-price-test-fit-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-price-test-fit">Endpoint docs (402 challenge)</a></p>
+<h2>Parameters</h2><ul><li><code>price_a_usd</code> (required) - arm A price per call in USD, number, required</li><li><code>price_b_usd</code> (required) - arm B price per call in USD, number, required</li><li><code>calls_per_day</code> (required) - paid call attempts per day across both arms, integer, required</li><li><code>baseline_conversion_pct</code> (required) - share of paid attempts that complete at price A, percent 1-99, required</li><li><code>drop_pct_to_detect</code> - completion-rate drop to detect, percent, optional, default 20</li></ul>
+<h2>Machine discovery</h2>
+<p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-workspace-mcp-quota-fit">Workspace MCP Quota Fit</a></li><li><a href="/x402-tools/x402-price-cap-fit">x402 Price Cap Fit</a></li><li><a href="/x402-tools/x402-settlement-survival">x402 Settlement Survival</a></li><li><a href="/x402-tools/x402-shibarium-rail-fit">x402 Shibarium Rail Fit</a></li><li><a href="/x402-tools/x402-catalog-shortlist">x402 Catalog Shortlist</a></li><li><a href="/x402-tools/x402-payer-quality-classifier">x402 Payer Quality Classifier</a></li><li><a href="/x402-tools/x402-xdc-rail-fit">x402 XDC Rail Fit</a></li><li><a href="/x402-tools/x402-personal-agent-opt">x402 Personal Agent Opt</a></li></ul>
+<footer>Sipiteno runs 639 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+</main>
+</body>
+</html>
