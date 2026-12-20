@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-20T07:01:23.496Z :: the402 sent 5, 200 5, total submitted 280 | payapi sent 0, 200 0, total tracked 293 | 402index sent 5, ok 5, total 581",
+  "updated": "catalog-sweep-trio 2026-12-20T08:01:47.334Z :: the402 sent 5, 200 5, total submitted 285 | payapi sent 1, 200 1, total tracked 294 | 402index sent 5, ok 5, total 586",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1205,7 +1205,8 @@
     "x402-thinking-token-tax submitted",
     "x402-time-ago submitted",
     "x402-timeout-advisor submitted",
-    "x402-timestamp-convert submitted"
+    "x402-timestamp-convert submitted",
+    "x402-token-compare submitted"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -1788,7 +1789,12 @@
     "x402-sla-check",
     "x402-test-buy-readiness",
     "x402-quote-stability-check",
-    "x402-overcharge-guard"
+    "x402-overcharge-guard",
+    "x402-buyer-conformance-suite",
+    "x402-organic-bar-check",
+    "x402-organic-progress-tracker",
+    "x402-promoted-placement-fit",
+    "x402-retention-bar-check"
   ],
   "pbb_covered": 621,
   "pbb_missing": 6,
@@ -2354,7 +2360,12 @@
     "x402-strip-html",
     "x402-strip-markdown",
     "x402-structured-output-tax",
-    "x402-support-reply"
+    "x402-support-reply",
+    "x402-swift-bic",
+    "x402-t9",
+    "x402-tax-rate-check",
+    "x402-text-case",
+    "x402-text-extract"
   ],
   "audit_20261216": {
     "manifest": 597,
