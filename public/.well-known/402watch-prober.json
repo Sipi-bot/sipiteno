@@ -1,5 +1,5 @@
 {
- "manifest_version": 1,
+ "manifest_version": 2,
  "prober": "402Watch",
  "operator": "Sipiteno Ltd (sipiteno.com)",
  "contact": "sales@sipiteno.com",
@@ -7,7 +7,7 @@
   "402Watch/0.1 +https://sipiteno.com"
  ],
  "wallets": [
-  "0x7875afC948336F767d5dcbB6824Bbf7D5d5B1145"
+  "0x4063daaE6aA35ee5C30299f16f11b58cb77f36F9"
  ],
  "behavior": {
   "previews": "GET preview routes, unpaid, expect 200 with charged:false",
@@ -22,17 +22,15 @@
   "timezone": "Europe/Athens"
  },
  "next_canary_runs": [
-  "2026-12-22T06:00:00+02:00",
-  "2026-12-22T12:00:00+02:00",
-  "2026-12-22T18:00:00+02:00"
+  "2026-12-22T07:49:33+02:00"
  ],
- "published_at": "2026-12-22T00:45:00+02:00",
+ "published_at": "2026-12-22T01:49:33+02:00",
  "manifest_url": "https://sipiteno.com/.well-known/402watch-prober.json",
- "sha256": "8415f1671d1950acfc2c2efe3f8a1b5d11a33ca3419c9529c013b8f87cb8b1f8",
+ "sha256": "6349ec6311f85c666d174b7fba74f1ea5bf8bd67659bee87bfb3a4036cf7005c",
  "signature": {
   "scheme": "eip191-personal-sign",
-  "signer": "0x7875afC948336F767d5dcbB6824Bbf7D5d5B1145",
-  "signature": "0xe8e4e5ffdb862f84491e0be9941628538cf1b650bbaf074bba47b313dc021291551670299002e370469ff5dd927af5962626ae138f9770bf1700f545431642121c",
-  "canonical_form": "JSON.stringify(manifest minus the signature object, top-level keys sorted, no whitespace). sha256 is part of the signed payload. sha256 itself = hash of the same canonical string with the sha256 field removed."
+  "signer": "0x4063daaE6aA35ee5C30299f16f11b58cb77f36F9",
+  "signature": "0x976e23e9812cb5f5960cbac033c6351274aa01908656a87fb7311a250b34aff2224ff7b2f596ec11b2cc481c7dd9dbfac9abe0ae4c2d5f283e86468d3063f6ea1b",
+  "canonical_form": "signature = EIP-191 personal_sign over canonical(manifest minus the signature object, recursive key sort, no whitespace) with the sha256 field INCLUDED; sha256 = sha256 of the same canonical string with the top-level sha256 field removed (signature object already gone)"
  }
 }
