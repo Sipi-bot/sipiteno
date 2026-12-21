@@ -661,6 +661,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/merchants</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/methodology</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>
@@ -1231,6 +1237,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/sellers</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/services</loc>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -1466,6 +1478,12 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-refund-policy</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402-refund-promise-checker</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -4471,6 +4489,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/x402-tools/x402-refund-promise-verdict</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sipiteno.com/x402-tools/x402-refund-sla</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
@@ -5354,6 +5378,18 @@
   </url>
   <url>
     <loc>https://sipiteno.com/x402-where-to-list</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402watch</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/x402watch-self-host</loc>
     <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
