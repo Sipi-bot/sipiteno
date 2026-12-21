@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 Seller Audit: why your paid API gets 0 agent payers (free audit) | Sipiteno</title>
+<meta name="description" content="Free x402 Seller Audit: we check your 402 wall, browser-agent readiness, refund promise, catalog presence and price drift, then send a scored report with the 3 fixes most likely to get you paid. Median x402 seller earns ~$0.01/30d (State of x402, 1 Dec 2026). Launch Sprint from $99.">
+<link rel="canonical" href="https://sipiteno.com/sellers">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the free Seller Audit check?","acceptedAnswer":{"@type":"Answer","text":"A bare GET against your paid endpoint scored on 402 correctness, x402 v2 shape, price sanity, browser-agent readability (CORS and PAYMENT-REQUIRED), refund promise publication, preview discipline, and catalog presence. You get a score and the 3 highest-impact fixes."}},{"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"The audit is free. The Launch Sprint that implements the fixes is $99 founding ($149 list) or a $499 done-for-you tier."}}]}</script>
+<style>
+:root{--ink:#151a21;--mut:#5b6472;--bg:#f6f7f9;--card:#fff;--line:#e3e6ea;--accent:#0f5fd7;--ok:#0d7a4d}
+*{box-sizing:border-box}body{font:16px/1.65 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+main{max-width:780px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:1.8rem;line-height:1.25;margin:.2em 0}h2{font-size:1.2rem;margin-top:1.8em}
+p.lead{font-size:1.06rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:22px 0}
+ol,ul{padding-left:22px}li{margin:6px 0}
+a{color:var(--accent)}
+.cta{display:inline-block;margin:10px 8px 0 0;padding:11px 18px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.cta.ghost{background:transparent;border:1px solid var(--accent)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.93rem}
+td,th{padding:9px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.muted{color:var(--mut);font-size:.9rem}
+.honesty{background:#fff8e1;border:1px solid #e6d27a;border-radius:8px;padding:12px 14px;font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="/">Sipiteno</a> &middot; for x402 and MCP sellers</p>
+<h1>Your paid API is listed. Nobody is paying. Here is where the leak is.</h1>
+<p class="lead">The median x402 seller earns about <strong>$0.01 per 30 days</strong> (State of x402, 1 Dec 2026), and a 21 Dec 2026 sweep of 260 live endpoints found <strong>57.3% failing full agent readiness</strong> despite a valid 402 wall. Listing is not distribution. We audit the leaks between listing and settlement.</p>
+
+<div class="card">
+<h2 style="margin-top:0">The free Seller Audit</h2>
+<p>We probe your endpoint exactly the way an agent buyer does and send you a scored report:</p>
+<ol>
+<li><strong>402 wall correctness</strong> - status, x402 v2 shape, one WWW-Authenticate challenge, sane amount, payTo format.</li>
+<li><strong>Browser-agent readability</strong> - can an agent running inside a browser page read your price at all? (CORS + PAYMENT-REQUIRED; the top leak in the Dec sweep: 118/260 endpoints fail CORS, 136/260 never expose the price header.)</li>
+<li><strong>Refund promise</strong> - do you publish a machine-readable refund and delivery promise buyers can verify before paying?</li>
+<li><strong>Preview discipline</strong> - does your free preview answer charged:false like buyers expect?</li>
+<li><strong>Catalog presence and price drift</strong> - are you listed where buyers look, and does the listed price match the wall? (Drift of 2-10x observed in wave probes.)</li>
+</ol>
+<p><strong>How to get it:</strong> email <a href="mailto:sales@sipiteno.com?subject=Free%20x402%20Seller%20Audit">sales@sipiteno.com</a> with your endpoint URL. No account, no card, report within 48h (27-28 Dec delivery for requests that land 23-26 Dec).</p>
+</div>
+
+<h2>The ladder: Findable &rarr; Trustworthy &rarr; Previewable &rarr; Payable</h2>
+<p>Fixes only convert when they run in this order. A perfect 402 wall behind a missing listing earns nothing; a great listing with an unreadable price header loses the buyer at the last step.</p>
+<table>
+<tr><th>Step</th><th>What we check</th><th>Tool you can run now</th></tr>
+<tr><td>Findable</td><td>llms.txt, catalog listings, MCP discovery</td><td><a href="/llms-txt-validator">llms-txt-validator (free)</a></td></tr>
+<tr><td>Trustworthy</td><td>refund promise, delivery SLA, paid-canary history</td><td><a href="/x402-tools/x402-refund-promise-verdict">x402-refund-promise-verdict ($0.10)</a></td></tr>
+<tr><td>Previewable</td><td>free preview answers 200, charged:false</td><td><a href="/x402-tools/x402-readiness-verdict">x402-readiness-verdict ($0.10, free preview)</a></td></tr>
+<tr><td>Payable</td><td>402 wall, price sanity, challenge shape</td><td><a href="/x402-tools/x402-readiness-verdict">readiness verdict</a> + <a href="/x402-price-benchmarks">price benchmarks</a></td></tr>
+</table>
+
+<h2>The Launch Sprint, when you want it fixed for you</h2>
+<p>The Sprint implements the audit findings: llms.txt and .well-known rewrite, MCP listing, catalog submissions, price benchmark against your category, re-audit, and a paid canary check.</p>
+<table>
+<tr><th>Offer</th><th>Price</th><th>What you get</th></tr>
+<tr><td>Seller Audit</td><td>Free</td><td>Scored report, 3 highest-impact fixes</td></tr>
+<tr><td>Launch Sprint</td><td><strong>$99 founding</strong> ($149 list)</td><td>Audit fixes implemented, re-audit, canary check</td></tr>
+<tr><td>Done-for-you</td><td>$499</td><td>Everything above + catalog ops + 30 days of monitoring</td></tr>
+</table>
+<p class="muted">Refund on the Sprint if your audit already scores 90+ with no material fix, or if the re-audit score does not improve. Ten founding slots, reviewed manually.</p>
+
+<div class="honesty"><strong>Honest baseline:</strong> Sipiteno operates 641 pay-per-call tools (llms.txt, verified 22 Dec 2026) and recorded 0 external x402 settlements in its own first 30 days - the problem this page describes is ours too, which is why the audit rubric is built from probe data, not theory. No traffic, ranking or revenue guarantees; market figures are dated snapshots with sources on the page.</div>
+
+<h2>Proof and data</h2>
+<ul>
+<li><a href="/agentic-economy-news-2026-12">December 2026 agentic-economy news and sweeps</a> - the 57.3% readiness sweep, trust-wave pricing, volume reality.</li>
+<li><a href="/state-of-x402-december-2026">State of x402, December 2026</a> - market concentration and median seller economics.</li>
+<li><a href="/x402-listing-compliance">x402 listing compliance</a> and <a href="/x402-category-saturation">category saturation</a>.</li>
+<li><a href="/x402-refund-promise-checker">Free refund-promise checker</a> - run one criterion yourself right now, no signup.</li>
+</ul>
+
+<p>
+<a class="cta" href="mailto:sales@sipiteno.com?subject=Free%20x402%20Seller%20Audit">Get the free audit</a>
+<a class="cta ghost" href="/x402-tools/x402-readiness-verdict">Run the readiness verdict ($0.10)</a>
+<a class="cta ghost" href="/x402-catalog">Browse the catalog</a>
+</p>
+
+<p class="muted">Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
+</main>
+</body>
+</html>

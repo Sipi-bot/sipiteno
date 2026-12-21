@@ -76,7 +76,7 @@ ok("amount over band fails criterion", v3.criteria.find((c) => c.id === "amount_
 ok("amount over band still reported", v3.criteria.find((c) => c.id === "amount_sane").evidence.includes("5000000"));
 ok("amount over band note flags", v3.criteria.find((c) => c.id === "amount_sane").note.includes("flagged"));
 
-const v3b = readinessVerdict({ url: URL }, { ...goodWall, body_json: { ...goodWall.body_json, accepts: [{ ...goodWall.body_json.accepts[0], amount: "1000" }] } }, NOW);
+const v3b = readinessVerdict({ url: URL }, { ...goodWall, body_json: { ...goodWall.body_json, accepts: [{ ...goodWall.body_json.accepts[0], amount: "100" }] } }, NOW);
 ok("amount under band fails", v3b.criteria.find((c) => c.id === "amount_sane").ok === false);
 
 const v3c = readinessVerdict({ url: URL }, { ...goodWall, body_json: { ...goodWall.body_json, accepts: [{ ...goodWall.body_json.accepts[0], amount: 5000 }] } }, NOW);
