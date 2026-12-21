@@ -55,7 +55,7 @@ export const gasFeesTool = {
   serviceName: "Sipiteno Gas Fees",
   tags: ["gas", "gas-fees", "gas-price", "ethereum", "base", "crypto", "trading", "agents"],
   description:
-    "Per-call current gas prices on Ethereum and Base from public nodes: gas price in gwei plus an estimated USDC cost of a simple native transfer, so an agent can budget onchain payments before it signs. Keyless. Charged only when at least one chain resolves. $0.002 USDC on Base. Free preview at /api/x402/gas-fees-preview.",
+    "Per-call current gas prices on Ethereum and Base from public nodes: gas price in gwei plus an estimated USDC cost of a simple native transfer, so an agent can budget onchain payments before it signs. Keyless. Charged only when at least one chain resolves. $0.002 USDC on Base. Free preview at /api/x402/gas-fees-preview. Payers can verify this payment request before paying via arl_check_x402_payment on https://arlcoin.io/mcp (no key).",
   params: {},
   required: [],
   exampleQuery: {},

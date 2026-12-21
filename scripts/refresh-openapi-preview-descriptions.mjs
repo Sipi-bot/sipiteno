@@ -4,7 +4,7 @@
 // schema never promises fields the endpoints do not return.
 import fs from "node:fs";
 import { pathToFileURL } from "node:url";
-const H = "/Users/sipi/sipiteno";
+const H = process.env.OPENAPI_HOME || "/Users/sipi/sipiteno";
 const p = H + "/public/openapi.json";
 const oa = JSON.parse(fs.readFileSync(p, "utf8"));
 
@@ -12,6 +12,7 @@ const mods = [
   ["api/_lib/x402tools/crypto-price.mjs", "cryptoPriceTool"],
   ["api/_lib/x402tools/x402-price-benchmark.mjs", "priceBenchmarkTool"],
   ["api/_lib/x402tools/x402-receipt-verdict.mjs", "receiptVerdictTool"],
+  ["api/_lib/x402tools/gas-fees.mjs", "gasFeesTool"],
 ];
 for (const [file, exp] of mods) {
   const m = await import(pathToFileURL(H + "/" + file).href);
