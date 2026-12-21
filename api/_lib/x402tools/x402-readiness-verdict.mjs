@@ -68,6 +68,15 @@ export async function fetchWall(rawUrl, fetchImpl) {
       rec.www_authenticate = wa.slice(0, 400);
       rec.www_authenticate_count = String(wa).split(/,\s*Payment\s+/).length;
     }
+    // Browser-agent readiness (upgrade, 22 Dec 2026): the 21 Dec 2026 public
+    // sweep of 260 live endpoints (dev.to/younanix) found the biggest readiness
+    // leak is browser agents not being able to read the challenge: 118/260
+    // missing Access-Control-Allow-Origin, 136 not exposing a PAYMENT-REQUIRED
+    // header. Capture both so the verdict can score them.
+    const pr = r.headers.get("payment-required") || r.headers.get("x-payment-required");
+    if (pr) rec.payment_required = pr.slice(0, 200);
+    const acao = r.headers.get("access-control-allow-origin");
+    if (acao) rec.access_control_allow_origin = acao.slice(0, 100);
     const buf = await r.arrayBuffer();
     rec.bytes = buf.byteLength;
     const text = new TextDecoder("utf-8", { fatal: false }).decode(buf.slice(0, MAX_BYTES));
@@ -188,6 +197,34 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
       : cnt > 1 ? `${cnt} WWW-Authenticate challenges found - exactly one is required; duplicates confuse agent payment logic` + (tempo ? "; method=tempo present" : "; method=\"tempo\" not found in the header")
       : tempo ? "exactly one WWW-Authenticate header with method=\"tempo\""
       : "exactly one WWW-Authenticate header, but it does not declare method=\"tempo\""));
+
+    if (is402) {
+      // 7. price readable by ANY agent class: a PAYMENT-REQUIRED (or
+      // X-PAYMENT-REQUIRED) response header, or the full challenge in the JSON
+      // body. Server-side agents read the body; browser-hosted agents may only
+      // see headers, and the 21 Dec 2026 sweep found 136/260 live endpoints do
+      // not expose the header. ok only when at least one channel carries the
+      // challenge.
+      const prHdr = Boolean(wall.payment_required);
+      const bodyChallenge = challengeShapeOk(body);
+      criteria.push(crit("payment_price_readable", prHdr || bodyChallenge,
+        `PAYMENT-REQUIRED header ${prHdr ? `present (${String(wall.payment_required).slice(0, 60)})` : "absent"}; body challenge ${bodyChallenge ? "readable JSON" : wall.body_json === null ? "not JSON" : "missing accepts array"}`,
+        prHdr || bodyChallenge
+          ? "the challenge price is readable through the PAYMENT-REQUIRED header or the JSON body"
+          : "no PAYMENT-REQUIRED header and no readable JSON challenge: header-only agents (and many browser-hosted agents) cannot see the price at all"));
+
+      // 8. CORS on the challenge: browser-hosted agent buyers (extensions,
+      // copilots, in-page agents) cannot read a cross-origin 402 body without
+      // Access-Control-Allow-Origin - the single biggest readiness leak in the
+      // 21 Dec 2026 sweep (118/260 live endpoints missing it). Server-side
+      // agents are unaffected, but browser buyers are a real segment.
+      const acao = Boolean(wall.access_control_allow_origin);
+      criteria.push(crit("cors_challenge_readable", acao,
+        `Access-Control-Allow-Origin ${acao ? `present (${String(wall.access_control_allow_origin).slice(0, 40)})` : "absent"} on the challenge response`,
+        acao
+          ? "browser-hosted agents can read the cross-origin challenge"
+          : "no Access-Control-Allow-Origin on the 402: browser-hosted agent buyers cannot read the challenge body - server-side agents still work, browser buyers bounce"));
+    }
   }
 
   const decided = criteria.filter((c) => c.ok === true || c.ok === false);
@@ -228,7 +265,7 @@ export const readinessVerdictTool = {
   serviceName: "Sipiteno x402 Readiness Verdict",
   tags: ["x402", "readiness", "launch", "audit", "402", "wall", "seller", "agents", "monetization", "verdict"],
   description:
-    "Lighthouse-style audit of an x402 seller endpoint: pass your paid endpoint's url and a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline. Checked only against the fetched response; unfetchable = verdict unverifiable, never guessed. For sellers who just launched a paid endpoint and get zero agent traffic. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
+    "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, plus browser-agent readiness: PAYMENT-REQUIRED/body challenge readable and Access-Control-Allow-Origin on the 402 (top leak in the 21 Dec sweep: 57.3% failed). Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
   params: {
     url: { type: "string", description: "Absolute https URL of the seller endpoint to audit, e.g. https://seller.com/api/x402/my-tool (append -preview to audit preview discipline instead)." },
   },
@@ -258,9 +295,11 @@ export const readinessVerdictTool = {
       { id: "pay_to_address", ok: true, evidence: "accepts[0].payTo=\"0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85\"" },
       { id: "www_authenticate_single_tempo", ok: true, evidence: "WWW-Authenticate header count=1, method=\"tempo\"" },
       { id: "challenge_body_json", ok: true, evidence: "body parses as JSON with accepts array length=1" },
+      { id: "payment_price_readable", ok: true, evidence: "PAYMENT-REQUIRED header absent; body challenge readable JSON" },
+      { id: "cors_challenge_readable", ok: true, evidence: "Access-Control-Allow-Origin present (*)" },
     ],
-    headline: "pass (high confidence, score 100/100): 6/6 wall criteria passed on a bare GET",
-    notes: "6/6 decided criteria pass with score 100/100: the wall looks machine-payable to a standard x402 v2 agent.",
+    headline: "pass (high confidence, score 100/100): 8/8 wall criteria passed on a bare GET",
+    notes: "8/8 decided criteria pass with score 100/100: the wall looks machine-payable to a standard x402 v2 agent.",
     checked_at: "2026-12-20T10:00:00.000Z",
   },
   validate(v) {

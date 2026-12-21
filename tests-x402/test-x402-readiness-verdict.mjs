@@ -35,14 +35,32 @@ const goodWall = {
     x402Version: 2, error: "Payment required",
     accepts: [{ scheme: "exact", network: "eip155:8453", amount: "100000", asset: "0xabc", payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", maxTimeoutSeconds: 60 }],
   },
+  payment_required: 'id="abc", method="tempo"',
+  access_control_allow_origin: "*",
   reason: null,
 };
 const v1 = readinessVerdict({ url: URL }, goodWall, NOW);
 ok("all-pass verdict", v1.verdict === "pass");
 ok("all-pass score 100", v1.score === 100);
 ok("all-pass confidence high", v1.confidence === "high");
-ok("6 criteria decided", v1.criteria.filter((c) => c.ok === true).length === 6);
+ok("8 criteria decided", v1.criteria.filter((c) => c.ok === true).length === 8);
 ok("headline shape", v1.headline.includes("pass") && v1.headline.includes("100/100"));
+
+// browser-agent readiness: no PAYMENT-REQUIRED header but body challenge readable -> still ok
+const v1b = readinessVerdict({ url: URL }, { ...goodWall, payment_required: undefined }, NOW);
+ok("price readable via body only", v1b.criteria.find((c) => c.id === "payment_price_readable").ok === true);
+ok("body-only evidence honest", v1b.criteria.find((c) => c.id === "payment_price_readable").evidence.includes("header absent"));
+// no header AND no readable challenge (non-JSON body) -> fails
+const v1c = readinessVerdict({ url: URL }, { ...goodWall, payment_required: undefined, content_type: "text/html", body_text: "<html>pay</html>", body_json: null }, NOW);
+ok("price unreadable fails", v1c.criteria.find((c) => c.id === "payment_price_readable").ok === false);
+// no CORS on the 402 -> fails (the 21 Dec sweep's biggest leak)
+const v1d = readinessVerdict({ url: URL }, { ...goodWall, access_control_allow_origin: undefined }, NOW);
+ok("missing ACAO fails cors criterion", v1d.criteria.find((c) => c.id === "cors_challenge_readable").ok === false);
+ok("missing ACAO blocks pass", v1d.verdict === "fail");
+// non-402: browser-agent criteria are not applicable (not pushed)
+const v1e = readinessVerdict({ url: URL }, { ...goodWall, status: 200, www_authenticate_count: 0, www_authenticate: null, body_json: { ok: true }, body_text: '{"ok":true}' }, NOW);
+ok("non-402 no browser criteria", !v1e.criteria.some((c) => c.id === "payment_price_readable" || c.id === "cors_challenge_readable"));
+ok("non-402 score 0", v1e.score === 0);
 
 // wrong version
 const v2 = readinessVerdict({ url: URL }, { ...goodWall, body_json: { ...goodWall.body_json, x402Version: 1 } }, NOW);

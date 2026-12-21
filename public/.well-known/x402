@@ -25807,7 +25807,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-readiness-verdict",
-      "description": "Lighthouse-style audit of an x402 seller endpoint: pass your paid endpoint's url and a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline. Checked only against the fetched response; unfetchable = verdict unverifiable, never guessed. For sellers who just launched a paid endpoint and get zero agent traffic. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
+      "description": "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, plus browser-agent readiness: PAYMENT-REQUIRED/body challenge readable and Access-Control-Allow-Origin on the 402 (top leak in the 21 Dec sweep: 57.3% failed). Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
       "methods": [
         "GET"
       ],
@@ -38473,7 +38473,7 @@
     {
       "id": "sipiteno.x402-readiness-verdict",
       "name": "x402-readiness-verdict",
-      "description": "Lighthouse-style audit of an x402 seller endpoint: pass your paid endpoint's url and a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline. Checked only against the fetched response; unfetchable = verdict unverifiable, never guessed. For sellers who just launched a paid endpoint and get zero agent traffic. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
+      "description": "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, plus browser-agent readiness: PAYMENT-REQUIRED/body challenge readable and Access-Control-Allow-Origin on the 402 (top leak in the 21 Dec sweep: 57.3% failed). Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
       "endpoint": "https://sipiteno.com/api/x402/x402-readiness-verdict",
       "method": "GET",
       "price_atomic": 100000,
