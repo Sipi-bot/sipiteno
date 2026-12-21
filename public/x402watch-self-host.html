@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>402Watch - self-host notes</title>
+<meta name="description" content="Self-host the 402Watch buyer-perspective canary: a stdlib Python script that probes x402 preview and 402 challenge validity on your own schedule.">
+<style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0d1b2a;line-height:1.6;margin:0}main{max-width:820px;margin:0 auto;padding:2.5rem 1.25rem 4rem}h1{font-size:1.6rem}h2{font-size:1.2rem;margin-top:2rem}code,pre{background:#f4f7fa;border-radius:6px;font-size:.85rem}pre{padding:1rem;overflow-x:auto;white-space:pre-wrap}a{color:#0b5cad}footer{border-top:1px solid #dde5ec;margin-top:2.5rem;padding-top:1rem;color:#5a6a7a;font-size:.85rem}</style>
+</head>
+<body>
+<main>
+<h1>402Watch: self-host notes</h1>
+<p>The canary is a deliberately small, dependency-free script: one Python file (stdlib only), one bash wrapper, one JSON report per run. If you would rather not pay for monitoring, run it yourself - a working buyer-perspective canary on your own catalog is worth more to the x402 ecosystem than another dashboard nobody trusts.</p>
+<h2>What it checks per endpoint pair</h2>
+<ul>
+<li>Preview: HTTP 200, JSON body, <code>charged: false</code>, latency inside your budget (one warm-up retry absorbs serverless cold starts).</li>
+<li>Paid route: HTTP 402 with a <code>PAYMENT-REQUIRED</code> header whose challenge decodes (plain JSON or base64url) and carries an amount (<code>amount</code> or <code>accepts[].maxAmountRequired</code>) plus at least one network in <code>accepts</code>.</li>
+</ul>
+<h2>Wire it into cron</h2>
+<pre>#!/bin/bash
+OUT=$(python3.11 x402watch_probe.py) || true
+echo "$OUT" | grep -q '"ok": 0' || [ $(echo "$OUT" | grep -c FAIL) -gt 0 ] || exit 0
+echo "$OUT"   # your alert channel: cron mail, Telegram bot, anything</pre>
+<p>Empty output on success, alert text on failure - the watchdog posture that never spams.</p>
+<h2>Or let us run it</h2>
+<p>The hosted plan is <a href="/x402watch">$30/month for up to 10 endpoint pairs</a>, probed every 6 hours from an outside network, with alerts on failure.</p>
+<footer>Sipiteno Ltd &middot; <a href="/x402watch">402Watch</a> &middot; <a href="/">sipiteno.com</a></footer>
+</main>
+</body>
+</html>

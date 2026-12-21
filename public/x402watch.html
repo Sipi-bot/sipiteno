@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>402Watch - buyer-perspective monitoring for x402 sellers</title>
+<meta name="description" content="402Watch probes your x402 paid endpoints the way a buyer agent sees them: free preview, 402 challenge validity, latency. Alerts on failure. $30/month.">
+<style>
+:root{--ink:#0d1b2a;--mut:#5a6a7a;--line:#dde5ec;--card:#f4f7fa;--ok:#1a7f37;--bad:#b02a37}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.6;margin:0}
+main{max-width:860px;margin:0 auto;padding:2.5rem 1.25rem 4rem}
+h1{font-size:1.9rem;margin:.3rem 0 .6rem}h2{font-size:1.25rem;margin-top:2.2rem}
+.lead{color:var(--mut);font-size:1.05rem}
+.eyebrow{color:var(--mut);font-size:.85rem;margin:.2rem 0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1.2rem 0}
+th,td{border:1px solid var(--line);padding:.45rem .6rem;text-align:left}
+th{background:var(--card)}
+.ok{color:var(--ok);font-weight:600}.bad{color:var(--bad);font-weight:600}
+.cta{display:inline-block;background:#0d1b2a;color:#fff;padding:.7rem 1.3rem;border-radius:8px;text-decoration:none;font-weight:600;margin:.5rem .5rem .5rem 0}
+.cta.ghost{background:#fff;color:#0d1b2a;border:1px solid var(--line)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:4px;font-size:.85rem}
+.paid{display:none;background:#eef7ee;border:1px solid var(--ok);border-radius:8px;padding:1rem 1.25rem;margin:1.5rem 0}
+code.pay-1{font-size:1.2rem;font-weight:700;background:#fff;padding:.4rem .8rem;display:inline-block;margin:.4rem 0}
+footer{border-top:1px solid var(--line);margin-top:2.5rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Sipiteno Ltd &middot; buyer-perspective x402 monitoring &middot; launched 22 December 2026</p>
+<h1>Your x402 endpoint breaks. You find out from a buyer agent's angry 1-star, not from an alert.</h1>
+<p class="lead">402Watch probes your paid endpoints the way a buyer agent experiences them - every 6 hours, from the outside: the free preview answers, the 402 challenge carries a real amount and network, the latency fits an agent's budget. If anything breaks, you get an alert the same hour.</p>
+
+<h2>What the canary checks</h2>
+<table>
+<tr><th>Check</th><th>What a buyer agent needs</th><th>Fail means</th></tr>
+<tr><td>Preview 200</td><td>Free preview answers <code>charged:false</code> with a verdict</td><td>Your preview is down or lying - the trial step of your funnel is dead</td></tr>
+<tr><td>Preview latency</td><td>Answer inside the agent's budget (5s, cold-start tolerant with one warm-up retry)</td><td>Agents time out and pick a competitor listing instead</td></tr>
+<tr><td>402 challenge</td><td>Valid <code>PAYMENT-REQUIRED</code>: decodable challenge, amount present, accepts network listed</td><td>Your 402 answers but no agent can pay it - revenue is silently zero</td></tr>
+<tr><td>Alert latency</td><td>Failure reaches you the same hour it is seen</td><td>(what you get: an alert, not a monthly PDF)</td></tr>
+</table>
+
+<h2>Live proof on our own catalog</h2>
+<p>This is the same probe running against 6 of our own paid endpoints right now. Our canary runs on our catalog first - the numbers below are the latest real report, not a mock:</p>
+<table>
+<tr><th>Endpoint</th><th>Preview</th><th>Latency</th><th>402 challenge</th><th>Amount</th><th>Networks</th></tr>
+<tr><td><code>iban-check</code></td><td><span class="ok">OK</span></td><td>300ms</td><td><span class="ok">valid</span></td><td>5000</td><td>eip155:8453, eip155:56</td></tr>
+<tr><td><code>vat-check</code></td><td><span class="ok">OK</span></td><td>616ms</td><td><span class="ok">valid</span></td><td>10000</td><td>eip155:8453, eip155:56</td></tr>
+<tr><td><code>domain-trust</code></td><td><span class="ok">OK</span></td><td>287ms</td><td><span class="ok">valid</span></td><td>10000</td><td>eip155:8453, eip155:56</td></tr>
+<tr><td><code>sanctions-screen</code></td><td><span class="ok">OK</span></td><td>289ms</td><td><span class="ok">valid</span></td><td>5000</td><td>eip155:8453, eip155:56</td></tr>
+<tr><td><code>tx-guard</code></td><td><span class="ok">OK</span></td><td>315ms</td><td><span class="ok">valid</span></td><td>10000</td><td>eip155:8453, eip155:56</td></tr>
+<tr><td><code>sign-or-stop</code></td><td><span class="ok">OK</span></td><td>294ms</td><td><span class="ok">valid</span></td><td>10000</td><td>eip155:8453, eip155:56</td></tr>
+</table>
+<p style="color:var(--mut);font-size:.85rem">Report generated 21 Dec 2026 23:57 UTC by the 402Watch canary (every 6h, buyer perspective).</p>
+
+<h2>Pricing</h2>
+<p><strong>$30/month per seller</strong>: up to 10 endpoint pairs (preview + paid URL), probe every 6 hours, alert on any FAIL, a one-page daily summary if anything changed. Cancel anytime.</p>
+<p>Launch: <strong>$15 for the first month</strong> with code <code>LAUNCH50</code> at checkout.</p>
+<a class="cta" href="https://buy.stripe.com/8x25kCgVteZOdIO9I40x21P">Start 402Watch - $30/mo (code LAUNCH50 = $15 first month)</a>
+<a class="cta ghost" href="mailto:sales@sipiteno.com?subject=402Watch%20question">Ask a question first</a>
+
+<div class="paid" id="paid">
+<h2 style="margin-top:0">You're in</h2>
+<p>Payment received. Send your endpoint list (up to 10 pairs of preview + paid URLs) to <a href="mailto:sales@sipiteno.com?subject=402Watch%20endpoints">sales@sipiteno.com</a> and the first canary run lands within the hour. Include the max latency budget per endpoint if an agent's budget differs from 5 seconds.</p>
+</div>
+<script>if (new URLSearchParams(location.search).get('paid') === '1') document.getElementById('paid').style.display = 'block';</script>
+
+<h2>For agents</h2>
+<p>Machine-readable listing: <a href="/llms.txt">llms.txt</a> &middot; the probe itself is open: a small stdlib Python script your team can self-host - <a href="/x402watch-self-host">self-host notes</a>.</p>
+
+<footer>Sipiteno Ltd &middot; x402 seller tools on Base &middot; <a href="/">sipiteno.com</a></footer>
+</main>
+</body>
+</html>
