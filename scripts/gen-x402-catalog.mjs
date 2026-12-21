@@ -12,6 +12,19 @@ const tools = wk.resources
 const n = tools.length;
 const links = tools.map(s =>
   `<a class="tool" href="/api/x402/${s}-preview?text=sample+text" target="_blank" rel="noopener"><span class="name">${s}</span><span class="hint">try free &rarr;</span></a>`).join("\n");
+// Third-party x402 services listed at seller request. Each probe-verified before entry; date = last probe.
+const THIRD_PARTY = [
+  {
+    name: "RADAR by Essaim-Agents",
+    url: "https://radar.essaim-agents.workers.dev/v1/verify",
+    desc: "Checks one factual claim against dated official sources and returns confirmed / contradicted / not found / insufficient evidence, with sources cited. $0.05 USDC per check on Base.",
+    price: "0.05 USDC on Base",
+    probed: "2026-12-21",
+  },
+];
+const thirdLinks = THIRD_PARTY.map(s =>
+  `<a class="tool" href="${s.url}" target="_blank" rel="noopener"><span class="name">${s.name}</span><span class="hint">${s.price} &middot; probed ${s.probed}</span></a>`
+).join("\n");
 const jsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Sipiteno x402 paid API catalog",
   numberOfItems: n,
   itemListElement: tools.map(s => {
@@ -48,6 +61,11 @@ ${style}
 ${links}
 </div>
 <p>Full machine-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; MCP endpoint at <code>/api/mcp-x402</code>.</p>
+<h2>Third-party x402 services</h2>
+<p>Live x402 endpoints from other sellers, listed at their request and re-probed before being added. Sipiteno earns nothing from these calls; each link goes to the seller's own paid route.</p>
+<div class="grid">
+${thirdLinks}
+</div>
 <h2>Frequently asked questions</h2>
 <h3>What is x402 and how do agents pay per call?</h3>
 <p>x402 is the HTTP 402 payment protocol on Base. An agent calls an endpoint, receives a 402 challenge with the $0.002 USDC price, pays from its x402 wallet in the retry header, and gets the JSON result. No signup, no API keys, no subscriptions.</p>
