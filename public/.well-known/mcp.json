@@ -1,0 +1,9 @@
+{
+  "name": "Sipiteno x402 tools",
+  "endpoint": "https://sipiteno.com/api/mcp-x402",
+  "transport": "streamable-http",
+  "websiteUrl": "https://sipiteno.com",
+  "description": "641 pay-per-call APIs for agents over MCP with x402 USDC settlement on Base. Free preview on every tool (charged:false) before paying.",
+  "tools": "641",
+  "auth": "x402 payment header (no API keys)"
+}
