@@ -338,5 +338,37 @@ a{color:#1a56db}
 <div class="money"><strong>Monetization:</strong> multi-token payment widens who can pay you, and scheme choice (exact, transaction-proof, clearing) is becoming a real seller decision. Grade it before the spec ships with <a href="/x402-tools/x402-clearing-fit">x402-clearing-fit</a> and <a href="/x402-tools/x402-clearing-readiness">x402-clearing-readiness</a> ($0.002 each).</div>
 </div>
 
+<h2>Sweep 4: December 21-22, 2026 (fresh)</h2>
+
+<div class="item">
+<h3>49. Independent sweep: 57.3% of live x402 endpoints fail full agent readiness despite a valid 402 wall <span class="tag">seller reality</span></h3>
+<p>A read-only sweep of 260 publicly listed x402 endpoints (21 Dec, dev.to/younanix) found 97.7% return a valid payment challenge, but only 42.7% pass full agent readiness. The biggest leak is browser-hosted agents: 118/260 endpoints send no <code>Access-Control-Allow-Origin</code> and 136/260 never expose a <code>PAYMENT-REQUIRED</code> header, so an agent running inside a browser page cannot read the price at all. Settlement works; discovery does not.</p>
+<div class="money"><strong>Monetization:</strong> this is exactly what the readiness verdict now scores. Sipiteno's <a href="/x402-tools/x402-readiness-verdict">x402-readiness-verdict</a> ($0.10, free preview) added two browser-agent criteria on 22 Dec: payment_price_readable (PAYMENT-REQUIRED header or readable JSON body challenge) and cors_challenge_readable (Access-Control-Allow-Origin on the 402). If your wall passes the old checks but fails these, that is where your zero agent traffic comes from.</div>
+</div>
+
+<div class="item">
+<h3>50. Stripe tests per-sale referral fees up to 50% for AI shopping agents <span class="tag">card rail</span></h3>
+<p>The Information reported 18 Dec (PYMNTS write-up) that Stripe is testing merchant-paid referral fees of up to 50% of purchase price for AI shopping agents, built on Shared Payment Tokens, in private preview: opt-in per merchant, billed monthly, not reversed by refunds or disputes during the preview. A companion dashboard report (21 Dec, unverified demo) shows an "Agentic transactions" filter with an Agent column naming ChatGPT, Perplexity and Manus.</p>
+<div class="money"><strong>Monetization:</strong> card-rail agents are becoming a distribution channel with a real revenue share model. For x402-first sellers the takeaway is pricing psychology: agents accept meaningful take rates when the buyer is delivered to them. Your per-call price is competing against "free discovery, 50% fee" alternatives - price the endpoint, not just the compute.</div>
+</div>
+
+<div class="item">
+<h3>51. NEAR Intents merges as the first cross-chain payment option in x402 <span class="tag">protocol</span></h3>
+<p>NEAR Intents announced 21 Dec (crypto.news) that its spec was merged into the official x402 repository: an agent pays from any chain it holds funds on, solvers deliver the seller's exact amount on the seller's chain, with an upfront quote and refund on failed settlement. SDK still to come. Sui Agent Payments (public beta, 17 Dec) already routes 50+ API services through x402 on Sui with self-custodied vault budget controls.</p>
+<div class="money"><strong>Monetization:</strong> rails are multiplying on the buyer side while your seller wall stays single-rail. Multi-chain acceptance is becoming a listing feature buyers check, like uptime. Rail-fit audits (Sui shipped, NEAR as a candidate) let you verify your endpoint supports what a cross-chain payer will demand before the buyer bounces.</div>
+</div>
+
+<div class="item">
+<h3>52. Trust-layer wave: Kertivo, Lumiere PayCheck, Settle Watch, Agora402 all shipped grading in one week <span class="tag">trust wave</span></h3>
+<p>Four independent trust/verification entrants went live or published fresh data in the 19-21 Dec window: Kertivo paid real Base USDC to 88 endpoints (79 delivered, 89.8% A-grade) and added repeat-delivery tracking; Lumiere PayCheck launched 20 Dec with 108k passing endpoints and $29/$99 tiers; Settle Watch tracks 63,510 endpoints with DNS-based payout proofs and flagged 1,531 for payment-term problems; Agora402 runs daily verifier test purchases (2,911 paid on 20 Dec) and measured 59,165 payments to sellers in 24h. GitHub issue #4731 (active through 21 Dec) documents that the x402 v1 spec has zero mentions of refund, dispute or escrow - settlement is final and buyers carry delivery risk.</p>
+<div class="money"><strong>Monetization:</strong> the market is pricing trust, not uptime: paid-test grading, delivery attestation, payout-proof DNS. Seller-side audits that check delivery and refund posture (not just the 402 wall) are the next tier above readiness - and the sellers who publish their grade win the buyers who read it.</div>
+</div>
+
+<div class="item">
+<h3>53. Volume reality check: aggregate x402 volume down, genuine seller revenue tiny and top-heavy <span class="tag">market data</span></h3>
+<p>Two independent trackers agree the raw numbers flatter the market: AgentIndex measured trailing-7-day on-chain payments down 70.9% vs its August baseline; x402stats.io (21 Dec) shows organic wash-filtered weekly volume down 46% week-over-week with 87 organic seller wallets vs 11.6k raw. hum.pub's 18 Dec analysis cites settled.tools: the week of 7-14 Dec paid $8,101 across 741 seller wallets (median ~$11/week) while the top wallet took ~$41k/30d. TRM Labs estimated 0.6-7.5% of x402 volume is genuine agent activity.</p>
+<div class="money"><strong>Monetization:</strong> "list an endpoint and wait" is a statistically losing strategy - the top 10 sellers capture 87%. What separates them is readiness (your wall passing every agent class), discoverable pricing, and trust signals. Audit-first selling is the cheapest way to join that top decile: grade the wall, fix the leaks, publish the score.</div>
+</div>
+
 </body>
 </html>
