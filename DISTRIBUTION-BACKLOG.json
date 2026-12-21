@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-21T13:01:48.883Z :: the402 sent 3, 200 2, total submitted 352 | payapi sent 3, 200 3, total tracked 362 | 402index sent 0, ok 0, total 658",
+  "updated": "catalog-sweep-trio 2026-12-21T14:01:24.338Z :: the402 sent 5, 200 5, total submitted 357 | payapi sent 1, 200 1, total tracked 363 | 402index sent 0, ok 0, total 658",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1378,7 +1378,8 @@
     "x402-seller-payer-stats submitted",
     "x402-chargeback-risk submitted",
     "x402-dispute-log-spec submitted",
-    "x402-liability-terms submitted"
+    "x402-liability-terms submitted",
+    "x402-payment-methods-manifest submitted"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -2676,7 +2677,12 @@
     "x402-proof-of-agency",
     "x402-payer-attestation",
     "x402-seller-identity",
-    "x402-conditional-settlement"
+    "x402-conditional-settlement",
+    "x402-payment-hold",
+    "x402-first-tx-flag",
+    "x402-review-feed",
+    "x402-audit-log-spec",
+    "x402-insurance-fit"
   ],
   "audit_20261216": {
     "manifest": 597,
