@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-21T04:00:57.273Z :: the402 sent 2, 200 1, total submitted 330 | payapi sent 0, 200 0, total tracked 347 | 402index sent 0, ok 0, total 658",
+  "updated": "catalog-sweep-trio 2026-12-21T05:01:07.777Z :: the402 sent 5, 200 5, total submitted 338 | payapi sent 0, 200 0, total tracked 347 | 402index sent 0, ok 0, total 658",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -981,7 +981,11 @@
     "x402-runway",
     "x402-secret-token",
     "x402-secure-random",
-    "x402-seller-compare"
+    "x402-seller-compare",
+    "x402-seller-dashboard",
+    "x402-seller-health",
+    "x402-seller-score",
+    "x402-sentences"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -2606,7 +2610,15 @@
     "x402-upto-fit",
     "x402-clearing-fit",
     "x402-batch-settle-fit",
-    "x402-escrow-session-fit"
+    "x402-escrow-session-fit",
+    "x402-settle-schedule-fit",
+    "x402-refund-buffer-fit",
+    "x402-mpp-fit",
+    "x402-payto-stability",
+    "x402-directory-coverage",
+    "x402-delist-risk",
+    "x402-price-drift",
+    "x402-seller-safety"
   ],
   "audit_20261216": {
     "manifest": 597,
