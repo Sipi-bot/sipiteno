@@ -14,6 +14,7 @@ const mods = [
   ["api/_lib/x402tools/x402-receipt-verdict.mjs", "receiptVerdictTool"],
   ["api/_lib/x402tools/gas-fees.mjs", "gasFeesTool"],
   ["api/_lib/x402tools/x402-readiness-verdict.mjs", "readinessVerdictTool"],
+  ["api/_lib/x402tools/x402-refund-promise-verdict.mjs", "refundPromiseVerdictTool"],
 ];
 for (const [file, exp] of mods) {
   const m = await import(pathToFileURL(H + "/" + file).href);

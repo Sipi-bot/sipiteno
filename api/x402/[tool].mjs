@@ -37,6 +37,7 @@ import { gasVerdictTool } from "../_lib/x402tools/x402-gas-verdict.mjs";
 import { dependencyTrustVerdictTool } from "../_lib/x402tools/dependency-trust-verdict.mjs";
 import { agentJobAuditTool } from "../_lib/x402tools/agent-job-audit.mjs";
 import { readinessVerdictTool } from "../_lib/x402tools/x402-readiness-verdict.mjs";
+import { refundPromiseVerdictTool } from "../_lib/x402tools/x402-refund-promise-verdict.mjs";
 import { tradeVerdictTool } from "../_lib/x402tools/x402-trade-verdict.mjs";
 import { trendingCoinsTool } from "../_lib/x402tools/trending-coins.mjs";
 import { cryptoNewsTool } from "../_lib/x402tools/crypto-news.mjs";
@@ -683,6 +684,7 @@ export const TOOLS = {
   "dependency-trust-verdict": dependencyTrustVerdictTool,
   "agent-job-audit": agentJobAuditTool,
   "x402-readiness-verdict": readinessVerdictTool,
+  "x402-refund-promise-verdict": refundPromiseVerdictTool,
   "x402-trade-verdict": tradeVerdictTool,
   "trending-coins": trendingCoinsTool,
   "crypto-news": cryptoNewsTool,

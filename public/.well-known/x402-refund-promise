@@ -1,0 +1,14 @@
+{
+  "version": "1.0",
+  "scope": "all-endpoints",
+  "operator": "Sipiteno Ltd",
+  "refund_window_hours": 72,
+  "delivery_sla_hours": 24,
+  "contact": {
+    "email": "sales@sipiteno.com",
+    "url": "https://sipiteno.com/x402-refund-promise-checker"
+  },
+  "terms": "If a paid call settles and the response is not delivered as documented (wrong result, HTTP 5xx after settlement, or no response within the delivery SLA), the buyer may claim a refund of the settled amount within 72 hours of settlement by emailing the payment reference (facilitator tx or x402 payment id) and the endpoint URL. Claims are reviewed against the settlement record; delivery proofs are kept per Kertivo-style paid-test history.",
+  "signature": "sipiteno-operator-attestation-2026-12-22",
+  "checked_by": "https://sipiteno.com/x402-tools/x402-refund-promise-verdict"
+}

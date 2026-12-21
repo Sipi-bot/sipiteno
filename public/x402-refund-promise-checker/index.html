@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free x402 Refund Promise Checker - can AI agent buyers trust your paid API? | Sipiteno</title>
+<meta name="description" content="Free check: does your x402 endpoint publish a machine-readable refund and delivery promise at /.well-known/x402-refund-promise? The x402 spec has zero refund conventions, so buyers carry all delivery risk. Check free, fix in 10 minutes, then verify the full promise with the $0.10 verdict.">
+<link rel="canonical" href="https://sipiteno.com/x402-refund-promise-checker">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Free x402 Refund Promise Checker","item":"https://sipiteno.com/x402-refund-promise-checker"}]}</script>
+<style>
+:root{--ink:#151a21;--mut:#5b6472;--bg:#f6f7f9;--card:#ffffff;--line:#e3e6ea;--ok:#0d7a4d;--bad:#b3261e;--warn:#8a6d1a;--accent:#0f5fd7}
+*{box-sizing:border-box}body{font:16px/1.6 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+main{max-width:760px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:1.7rem;line-height:1.25;margin:.2em 0}
+h2{font-size:1.15rem;margin-top:1.8em}
+p.lead{font-size:1.05rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin:20px 0}
+input[type=url]{width:100%;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:8px}
+button{margin-top:12px;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 22px;font-size:1rem;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+.verdict{font-size:1.3rem;font-weight:700;margin:0 0 4px}
+.verdict.pass{color:var(--ok)}.verdict.fail{color:var(--bad)}.verdict.unverifiable{color:var(--warn)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.92rem}
+td{padding:8px 6px;border-top:1px solid var(--line);vertical-align:top}
+td.mark{width:28px;font-weight:700}
+.mark.yes{color:var(--ok)}.mark.no{color:var(--bad)}.mark.na{color:var(--warn)}
+.muted{color:var(--mut);font-size:.9rem}
+.cta{display:inline-block;margin:10px 8px 0 0;padding:10px 16px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+.cta.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.sample{background:#f0f3f7;border:1px dashed var(--line);border-radius:8px;padding:14px;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto;white-space:pre}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="/">Sipiteno</a> &middot; <a href="/x402-catalog">x402 catalog</a> &middot; free tool</p>
+<h1>Can an AI agent buyer trust your paid API before it pays?</h1>
+<p class="lead">The x402 spec has <strong>zero</strong> refund, dispute or delivery conventions (open issue #4731, active since 14 Dec). Every buyer pays carrying all the delivery risk, and buyers know it. Sellers who publish a machine-readable refund promise give agent buyers a reason to pick them over the other 640 listings at the same price.</p>
+
+<div class="card">
+<h2 style="margin-top:0">Check your endpoint free</h2>
+<p class="muted">We look for a JSON document at <code>/.well-known/x402-refund-promise</code> on your endpoint's origin and grade seven criteria: published, versioned, covers this endpoint, refund window, delivery SLA, dispute contact, signature. No email, no account, no charge.</p>
+<form id="f">
+<input id="url" type="url" required placeholder="https://yourdomain.com/api/x402/your-tool" aria-label="Your x402 endpoint URL">
+<button id="go" type="submit">Check my refund promise</button>
+</form>
+<div id="out" hidden>
+<p class="verdict" id="v"></p>
+<p id="h" class="muted"></p>
+<table id="t"><tbody></tbody></table>
+</div>
+<p id="err" class="muted" hidden></p>
+</div>
+
+<h2>What a passing promise looks like</h2>
+<p>Publish this JSON (adjust the numbers to your real terms) at <code>/.well-known/x402-refund-promise</code> on the same domain as your paid endpoint:</p>
+<div class="sample">{
+  "version": "1.0",
+  "scope": "all-endpoints",
+  "refund_window_hours": 72,
+  "delivery_sla_hours": 24,
+  "contact": { "email": "refunds@yourdomain.com" },
+  "signature": "your-signature-or-attestation"
+}</div>
+<p class="muted">Seven fields, one file, ten minutes. The signature is optional today but the trust graders (Kertivo, Lumiere PayCheck, Settle Watch) already price delivery history - a signed promise is the seller-side half of that.</p>
+
+<h2>Why this matters now</h2>
+<p>December's trust wave is grading sellers after the fact: Kertivo paid 88 endpoints and found 89.8% delivered, Settle Watch tracks payout proofs in DNS, Agora402 only shows reviews backed by on-chain purchases. A promise the buyer can verify <em>before</em> paying is the missing half. Independent audits confirm the wall itself is the other blocker: a 21 Dec sweep of 260 live endpoints found 57.3% failing full agent readiness.</p>
+<p>When your check passes, lock it in with the paid audit buyers and agents can re-run any time: <a href="/x402-tools/x402-refund-promise-verdict">x402-refund-promise-verdict ($0.10 per call, free preview)</a>.</p>
+
+<p>
+<a class="cta" href="/x402-tools/x402-refund-promise-verdict">Run the paid verdict</a>
+<a class="cta ghost" href="/x402-tools/x402-readiness-verdict">Check the 402 wall too ($0.10)</a>
+<a class="cta ghost" href="/agentic-economy-news-2026-12">December market data</a>
+</p>
+
+<p class="muted">Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
+</main>
+<script>
+const f = document.getElementById('f'), out = document.getElementById('out'),
+      err = document.getElementById('err'), btn = document.getElementById('go');
+f.addEventListener('submit', async (e) => {
+  e.preventDefault(); err.hidden = true; out.hidden = true;
+  const url = document.getElementById('url').value.trim();
+  if (!/^https:\/\//i.test(url)) { err.textContent = 'Enter an absolute https:// URL of your paid endpoint.'; err.hidden = false; return; }
+  btn.disabled = true; btn.textContent = 'Checking...';
+  try {
+    const r = await fetch('/api/x402/x402-refund-promise-verdict-preview?url=' + encodeURIComponent(url), { headers: { Accept: 'application/json' } });
+    const j = await r.json();
+    const res = j.result || j;
+    const v = document.getElementById('v');
+    v.textContent = (res.verdict || 'unknown').toUpperCase() + ' - score ' + (res.score ?? '?') + '/100';
+    v.className = 'verdict ' + (res.verdict || 'unverifiable');
+    document.getElementById('h').textContent = res.headline || '';
+    const tb = document.querySelector('#t tbody'); tb.innerHTML = '';
+    for (const c of res.criteria || []) {
+      const tr = document.createElement('tr');
+      const tdMark = document.createElement('td'); tdMark.className = 'mark';
+      const span = document.createElement('span');
+      span.className = c.ok === true ? 'mark yes' : c.ok === false ? 'mark no' : 'mark na';
+      span.textContent = c.ok === true ? 'OK' : c.ok === false ? 'FIX' : 'n/a';
+      tdMark.appendChild(span);
+      const tdBody = document.createElement('td');
+      const strong = document.createElement('strong'); strong.textContent = c.id;
+      const br = document.createElement('br');
+      const ev = document.createElement('span'); ev.className = 'muted'; ev.textContent = c.evidence || '';
+      tdBody.append(strong, br, ev);
+      tr.append(tdMark, tdBody);
+      tb.appendChild(tr);
+    }
+    out.hidden = false;
+  } catch (ex) {
+    err.textContent = 'Check failed: ' + String(ex && ex.message ? ex.message : ex);
+    err.hidden = false;
+  }
+  btn.disabled = false; btn.textContent = 'Check my refund promise';
+});
+</script>
+</body>
+</html>

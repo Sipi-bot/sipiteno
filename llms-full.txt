@@ -882,7 +882,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (640 paid tools)
+## x402 tools: full list (641 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -1380,6 +1380,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Referral Program Fit](https://sipiteno.com/x402-tools/x402-referral-program-fit): $0.002 per call
 - [Referral Program ROI](https://sipiteno.com/x402-tools/x402-referral-program-roi): $0.002 per call
 - [Refund Buffer Fit](https://sipiteno.com/x402-tools/x402-refund-buffer-fit): $0.002 per call
+- [x402 Refund Promise Verdict](https://sipiteno.com/x402-tools/x402-refund-promise-verdict): $0.10 per call
 - [Refund SLA](https://sipiteno.com/x402-tools/x402-refund-sla): $0.002 per call
 - [x402 Regex Tester](https://sipiteno.com/x402-tools/x402-regex): $0.002 per call
 - [x402 Regional Rail Fit](https://sipiteno.com/x402-tools/x402-regional-rail-fit): $0.002 per call
