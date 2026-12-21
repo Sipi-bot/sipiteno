@@ -21,6 +21,13 @@ const THIRD_PARTY = [
     price: "0.05 USDC on Base",
     probed: "2026-12-21",
   },
+  {
+    name: "TokenLens AI",
+    url: "https://tokenlens-ai.igor-3d2.workers.dev/v1/extract",
+    desc: "Content extraction from a URL via POST - returns structured text from web pages for agent pipelines. $0.01 USDC per call; clean x402 v2 402 challenge, price matches the openapi x-payment-info, bazaar extension present.",
+    price: "0.01 USDC",
+    probed: "2026-12-21",
+  },
 ];
 const thirdLinks = THIRD_PARTY.map(s =>
   `<a class="tool" href="${s.url}" target="_blank" rel="noopener"><span class="name">${s.name}</span><span class="hint">${s.price} &middot; probed ${s.probed}</span></a>`
