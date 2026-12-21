@@ -37,6 +37,7 @@ export async function serveGenericPreview(tool, req, res) {
     ? Object.fromEntries(Object.entries(raw).filter(([k]) => keys.has(k)))
     : raw;
   const input = Object.keys(q).length ? q : { ...(tool.exampleQuery || {}) };
+  const inputSource = Object.keys(q).length ? "caller" : "example";
   const v = typeof tool.validate === "function" ? tool.validate(input) : { ok: true, value: input };
   if (!v.ok) {
     return res.status(400).json({ preview: true, charged: false, error: v.error, hint: v.hint, paid_endpoint: tool.path, example_query: tool.exampleQuery });
@@ -68,6 +69,10 @@ export async function serveGenericPreview(tool, req, res) {
     preview: true,
     charged: false,
     would_charge: ok,
+    input_source: inputSource,
+    input_source_note: inputSource === "example"
+      ? "no input supplied: this result grades the tool's own example, not your data; send your params for a real verdict"
+      : "result computed from your supplied input",
     decision: ok ? `paid call would settle $${tool.priceLabel}` : `paid call would NOT be charged: ${(out && out.error) || "error"}`,
     result: truncate(resultSource),
     feedback: `https://sipiteno.com/api/x402-feedback?tool=${tool.slug}`,

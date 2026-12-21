@@ -1337,6 +1337,29 @@ export default async function handler(req, res, deps = {}) {
   if (slug.endsWith("-preview")) {
     const base = slug.slice(0, -"-preview".length);
     const baseTool = TOOLS[base];
+    // Audit fix (22 Dec): POST previews must use the caller's body, not fall
+    // back to the canned example. Vercel Node functions do not parse bodies
+    // into req.query, so a POST to a -preview route previously returned the
+    // example verdict while the buyer thought it graded their own input.
+    if (String(req.method || "GET").toUpperCase() === "POST" && !req.query) {
+      req.query = {};
+    }
+    if (String(req.method || "GET").toUpperCase() === "POST") {
+      try {
+        const body = await new Promise((resolve) => {
+          let data = "";
+          req.on("data", (c) => { data += c; if (data.length > 100000) resolve(null); });
+          req.on("end", () => resolve(data || null));
+          req.on("error", () => resolve(null));
+          setTimeout(() => resolve(data || null), 3000);
+        });
+        if (body) {
+          let parsed;
+          try { parsed = JSON.parse(body); } catch { parsed = null; }
+          if (parsed && typeof parsed === "object") req.query = { ...(req.query || {}), ...parsed };
+        }
+      } catch {}
+    }
     if (baseTool && baseTool.slug !== "source-search") return serveGenericPreview(baseTool, req, res);
   }
   const tool = TOOLS[slug];
