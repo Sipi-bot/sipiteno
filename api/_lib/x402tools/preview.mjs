@@ -5,6 +5,11 @@
 // big enough to replace a paid call (especially page-read).
 const PREVIEW_LIMITS = { maxArr: 5, maxStr: 160 };
 const hits = new Map();
+// Audit fix #3 (22 Dec): preview response cache. Previews are the sales
+// surface; repeat probes of the same slug+input re-run every upstream stage
+// (~5s). TTL cache per serverless instance cuts warm repeat latency.
+const PCACHE_TTL = 600e3, PCACHE_MAX = 500;
+const pcache = new Map();
 const RATE = 30; // previews per hour per IP across all generic previews
 const WINDOW = 3600e3;
 
@@ -32,6 +37,14 @@ export async function serveGenericPreview(tool, req, res) {
   if (list.length >= RATE) return res.status(429).json({ error: "preview_limit", limit: `${RATE} previews per hour per IP`, paid: tool.path, charged: false });
   list.push(now); hits.set(ip, list);
   const raw = req.query || {};
+  const sortedKeys = Object.keys(raw).sort();
+  const pcacheKey = tool.slug + "?" + sortedKeys.map(k => k + "=" + String(raw[k])).sort().join("&");
+  const cached = pcache.get(pcacheKey);
+  if (cached && Date.now() - cached.at < PCACHE_TTL) {
+    res.setHeader("X-Preview-Cache", "hit");
+    return res.status(200).json(cached.body);
+  }
+  res.setHeader("X-Preview-Cache", "miss");
   const keys = new Set(tool.params ? Object.keys(tool.params) : []);
   const q = Object.keys(raw).length && keys.size
     ? Object.fromEntries(Object.entries(raw).filter(([k]) => keys.has(k)))
@@ -79,5 +92,9 @@ export async function serveGenericPreview(tool, req, res) {
     paid_endpoint: tool.path,
     full_call: tool.method === "POST" ? `POST ${tool.path} JSON ${JSON.stringify(tool.exampleQuery || {})}` : `GET ${tool.path}?${new URLSearchParams(tool.exampleQuery || {}).toString()}`,
   };
+  if (ok && !pcache.has(pcacheKey)) {
+    if (pcache.size >= PCACHE_MAX) { const firstKey = pcache.keys().next().value; pcache.delete(firstKey); }
+    pcache.set(pcacheKey, { at: Date.now(), body });
+  }
   return res.status(200).json(body);
 }

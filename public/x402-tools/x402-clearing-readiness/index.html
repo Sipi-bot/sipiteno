@@ -39,6 +39,28 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-clearing-readiness-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-clearing-readiness">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>calls_per_day</code> (required) - paid API calls per day, integer, required</li><li><code>price_per_call_usd</code> (required) - price per paid call in USD, e</li><li><code>delivery_proof</code> (required) - how a buyer verifies delivery: hash_receipt, webhook, or none, required</li><li><code>payout_delay_hours</code> (required) - hours between payment and your payout, number, required</li><li><code>refund_share_pct</code> (required) - share of revenue refunded monthly, percent, required</li><li><code>annual_capital_cost_pct</code> (required) - your annual cost of capital, percent, e</li></ul>
+<h2>Run it with curl</h2>
+<p>Free preview first (charged:false, no wallet needed):</p>
+<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>curl -sS "https://sipiteno.com/api/x402/x402-clearing-readiness-preview?calls_per_day=YOUR_CALLS_PER_DAY&price_per_call_usd=YOUR_PRICE_PER_CALL_USD&delivery_proof=YOUR_DELIVERY_PROOF&payout_delay_hours=YOUR_PAYOUT_DELAY_HOURS&refund_share_pct=YOUR_REFUND_SHARE_PCT&annual_capital_cost_pct=YOUR_ANNUAL_CAPITAL_COST_PCT"</code></pre>
+<p>Example preview response shape:</p>
+<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>{
+  "preview": true,
+  "charged": false,
+  "would_charge": true,
+  "input_source": "caller",
+  "decision": "paid call would settle $0.002",
+  "result": { ... }
+}</code></pre>
+<p>Paid call: repeat the same request without <code>-preview</code>; the endpoint answers <code>402</code> with a <code>PAYMENT-REQUIRED</code> challenge, your agent pays the USDC amount from a Base wallet and sends <code>X-PAYMENT</code>, and the same call returns the full JSON answer plus <code>PAYMENT-RESPONSE</code> (settlement receipt).</p>
+<p>Large result arrays in previews may be truncated as <code>{"_note": "...", "first": [...]}</code> - the note says what was cut; the paid call returns the full array.</p>
+<h2>Responses</h2>
+<table style="border-collapse:collapse;font-size:14px">
+<tr><td style="padding:4px 12px 4px 0"><code>200</code> (preview)</td><td>charged:false, verdict/answer for your input, no wallet needed</td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>400</code></td><td>invalid input: body has <code>error</code>, <code>hint</code>, <code>example_query</code>, <code>paid_endpoint</code></td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>402</code></td><td>payment required: challenge in <code>PAYMENT-REQUIRED</code> header and body; pay and retry the same request with <code>X-PAYMENT</code></td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>429</code></td><td>preview rate limit reached; wait, or run the paid endpoint</td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>200</code> (paid)</td><td>full answer + <code>PAYMENT-RESPONSE</code> settlement receipt</td></tr>
+</table>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 <h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-agent-token-vault-fit">Agent Token Vault Fit</a></li><li><a href="/x402-tools/x402-instant-settlement-value">Instant Settlement Value</a></li><li><a href="/x402-tools/x402-agent-audit-trail-fit">Agent Audit Trail Fit</a></li><li><a href="/x402-tools/x402-net-terms-vs-instant-fit">Net Terms vs Instant Fit</a></li><li><a href="/x402-tools/x402-kya-tier-fit">x402 KYA Tier Fit</a></li><li><a href="/x402-tools/x402-card-vs-protocol-fit">x402 Card vs Protocol Fit</a></li><li><a href="/x402-tools/x402-wallet-fund-fit">x402 Wallet Fund Fit</a></li><li><a href="/x402-tools/x402-ai-act-disclosure-fit">x402 AI Act Disclosure Fit</a></li></ul>

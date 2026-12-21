@@ -128,6 +128,30 @@ for (const r of resources) {
   const paramRows = params.length
     ? `<h2>Parameters</h2><ul>${params.map(p => `<li><code>${esc(p.name)}</code>${p.required ? ' (required)' : ''}${p.desc ? ' - ' + esc(p.desc) : ''}</li>`).join('')}</ul>`
     : '';
+  const qs = params.map(p => `${esc(p.name)}=YOUR_${esc(p.name).toUpperCase()}`).join('&');
+  const previewUrl = `${esc(r.url)}-preview${qs ? '?' + qs : ''}`;
+  const curlBlock = `<h2>Run it with curl</h2>
+<p>Free preview first (charged:false, no wallet needed):</p>
+<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>curl -sS "${previewUrl}"</code></pre>
+<p>Example preview response shape:</p>
+<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>{
+  "preview": true,
+  "charged": false,
+  "would_charge": true,
+  "input_source": "caller",
+  "decision": "paid call would settle $${free ? '0' : price}",
+  "result": { ... }
+}</code></pre>
+<p>Paid call: repeat the same request without <code>-preview</code>; the endpoint answers <code>402</code> with a <code>PAYMENT-REQUIRED</code> challenge, your agent pays the USDC amount from a Base wallet and sends <code>X-PAYMENT</code>, and the same call returns the full JSON answer plus <code>PAYMENT-RESPONSE</code> (settlement receipt).</p>
+<p>Large result arrays in previews may be truncated as <code>{"_note": "...", "first": [...]}</code> - the note says what was cut; the paid call returns the full array.</p>
+<h2>Responses</h2>
+<table style="border-collapse:collapse;font-size:14px">
+<tr><td style="padding:4px 12px 4px 0"><code>200</code> (preview)</td><td>charged:false, verdict/answer for your input, no wallet needed</td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>400</code></td><td>invalid input: body has <code>error</code>, <code>hint</code>, <code>example_query</code>, <code>paid_endpoint</code></td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>402</code></td><td>payment required: challenge in <code>PAYMENT-REQUIRED</code> header and body; pay and retry the same request with <code>X-PAYMENT</code></td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>429</code></td><td>preview rate limit reached; wait, or run the paid endpoint</td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>200</code> (paid)</td><td>full answer + <code>PAYMENT-RESPONSE</code> settlement receipt</td></tr>
+</table>`;
   const relLinks = `<h2>More x402 tools</h2><ul>${rel.map(x => {
     const s = pageSlug(x.url);
     return `<li><a href="/x402-tools/${s}">${esc(toolName(x))}</a></li>`;
@@ -174,6 +198,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p>${free ? 'Agents call this API free: no account, no API key, no monthly plan. Send a GET request, get the full JSON answer.' : 'Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.'}</p>
 <p><a class="cta" href="${esc(r.url)}-preview">Try the free preview</a><a class="cta ghost" href="${esc(r.url)}">Endpoint docs (402 challenge)</a></p>
 ${paramRows}
+${curlBlock}
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 ${relLinks}

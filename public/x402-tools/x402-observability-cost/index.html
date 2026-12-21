@@ -39,6 +39,28 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-observability-cost-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-observability-cost">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>hosts</code> (required) - number of monitored hosts, required</li><li><code>host_plan_cost_usd</code> (required) - per-host plan cost per month, required</li><li><code>log_gb</code> (required) - log ingest per month in GB, required</li><li><code>log_price_per_gb_usd</code> (required) - log ingest price per GB, required</li><li><code>custom_metrics_count</code> - active custom metrics count, default 0</li><li><code>metric_price_per_100_usd</code> - price per 100 custom metrics per month, default 0</li><li><code>idle_hosts_pct</code> - percent of hosts idle 0-90, default 0</li></ul>
+<h2>Run it with curl</h2>
+<p>Free preview first (charged:false, no wallet needed):</p>
+<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>curl -sS "https://sipiteno.com/api/x402/x402-observability-cost-preview?hosts=YOUR_HOSTS&host_plan_cost_usd=YOUR_HOST_PLAN_COST_USD&log_gb=YOUR_LOG_GB&log_price_per_gb_usd=YOUR_LOG_PRICE_PER_GB_USD&custom_metrics_count=YOUR_CUSTOM_METRICS_COUNT&metric_price_per_100_usd=YOUR_METRIC_PRICE_PER_100_USD&idle_hosts_pct=YOUR_IDLE_HOSTS_PCT"</code></pre>
+<p>Example preview response shape:</p>
+<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>{
+  "preview": true,
+  "charged": false,
+  "would_charge": true,
+  "input_source": "caller",
+  "decision": "paid call would settle $0.002",
+  "result": { ... }
+}</code></pre>
+<p>Paid call: repeat the same request without <code>-preview</code>; the endpoint answers <code>402</code> with a <code>PAYMENT-REQUIRED</code> challenge, your agent pays the USDC amount from a Base wallet and sends <code>X-PAYMENT</code>, and the same call returns the full JSON answer plus <code>PAYMENT-RESPONSE</code> (settlement receipt).</p>
+<p>Large result arrays in previews may be truncated as <code>{"_note": "...", "first": [...]}</code> - the note says what was cut; the paid call returns the full array.</p>
+<h2>Responses</h2>
+<table style="border-collapse:collapse;font-size:14px">
+<tr><td style="padding:4px 12px 4px 0"><code>200</code> (preview)</td><td>charged:false, verdict/answer for your input, no wallet needed</td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>400</code></td><td>invalid input: body has <code>error</code>, <code>hint</code>, <code>example_query</code>, <code>paid_endpoint</code></td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>402</code></td><td>payment required: challenge in <code>PAYMENT-REQUIRED</code> header and body; pay and retry the same request with <code>X-PAYMENT</code></td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>429</code></td><td>preview rate limit reached; wait, or run the paid endpoint</td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>200</code> (paid)</td><td>full answer + <code>PAYMENT-RESPONSE</code> settlement receipt</td></tr>
+</table>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 <h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-support-deflection-roi">Support Deflection ROI</a></li><li><a href="/x402-tools/x402-cart-abandonment-recovery">Cart Abandonment Recovery Math</a></li><li><a href="/x402-tools/x402-docs-decay-cost">Docs Decay Cost</a></li><li><a href="/x402-tools/x402-incident-oncall-cost">Incident On-Call Cost</a></li><li><a href="/x402-tools/x402-abtest-runtime-cost">A/B Test Runtime Cost</a></li><li><a href="/x402-tools/x402-reconciliation-cost">Reconciliation Cost</a></li><li><a href="/x402-tools/x402-contractor-vs-hire">Contractor vs Hire Math</a></li><li><a href="/x402-tools/x402-email-blast-roi">Email Blast ROI</a></li></ul>
