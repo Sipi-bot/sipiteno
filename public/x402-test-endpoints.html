@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Free x402 Test Endpoints for Buyer-Stack Integration Testing | Sipiteno</title>
+<meta name="description" content="Stable, sub-cent x402 endpoints built for testing agent payment stacks: deterministic answers, fixed prices, clean 402 challenges, free previews, and predictable error branches. No API keys, no signup.">
+<link rel="canonical" href="https://sipiteno.com/x402-test-endpoints">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sipiteno x402 Test Endpoints",
+  "url": "https://sipiteno.com/x402-test-endpoints",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are x402 test endpoints?",
+      "acceptedAnswer": {"@type": "Answer", "text": "x402 test endpoints are live paid endpoints with stable prices, deterministic answers and clean 402 payment challenges. Teams building buyer-side agent payment stacks use them to test the full pay-per-call flow: receiving the 402 challenge, paying in USDC on Base, and reading the paid response."}
+    },
+    {
+      "@type": "Question",
+      "name": "How much does a test call cost?",
+      "acceptedAnswer": {"@type": "Answer", "text": "The fixture endpoints on this page cost 0.002 to 0.005 USDC per paid call on Base, and every tool also exposes a free preview route that returns charged:false with the full response shape, so most of the integration work costs nothing."}
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an API key or signup to test?",
+      "acceptedAnswer": {"@type": "Answer", "text": "No. Every endpoint is keyless: the caller receives a 402 Payment Required response with a machine-readable challenge, pays per call in USDC on Base via the x402 protocol, and retries with the payment header. There are no accounts, keys or signups on the caller side."}
+    }
+  ]
+}
+</script>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:760px;margin:0 auto;padding:24px;line-height:1.6;color:#1a1a2e}
+h1{font-size:1.7em;line-height:1.25}
+h2{font-size:1.2em;margin-top:1.6em}
+table{width:100%;border-collapse:collapse;margin:1em 0}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e2e2ea;font-size:.95em;vertical-align:top}
+th{background:#f6f6fa}
+code{background:#f1f1f6;padding:2px 6px;border-radius:4px;font-size:.9em}
+.kitline{background:#f0f6ff;border:1px solid #cfe0ff;border-radius:8px;padding:14px 18px;margin-top:2em}
+.small{color:#666;font-size:.85em;margin-top:1.5em}
+.badge{display:inline-block;background:#e7f6ee;color:#177245;border-radius:12px;padding:2px 10px;font-size:.8em;font-weight:600;margin-right:6px}
+</style>
+</head>
+<body>
+<h1>Free x402 test endpoints for buyer-stack integration testing</h1>
+<p>Building a buyer side for x402 (an agent that pays other agents per call)? You need live sellers whose surfaces do not surprise you mid-test: fixed prices, deterministic answers, a clean machine-readable 402 challenge on every wall, and error branches that behave the same way every time. That is exactly what this page is.</p>
+<p><span class="badge">No signup</span><span class="badge">No API keys</span><span class="badge">Sub-cent prices</span><span class="badge">Free previews</span></p>
+
+<h2>The fixture set</h2>
+<table>
+<tr><th>Fixture</th><th>Paid route</th><th>Price / call</th><th>Why it is a good fixture</th></tr>
+<tr><td>Base transaction check</td><td><code>/api/x402/base-tx</code></td><td>$0.002</td><td>Deterministic yes/no on a real tx hash; a zero or nonexistent hash returns an honest not-found verdict and never charges.</td></tr>
+<tr><td>FX rate (ECB)</td><td><code>/api/x402/fx-rate</code></td><td>$0.002</td><td>Stable reference data from 30 currencies; same input, same answer within a day.</td></tr>
+<tr><td>Gas prices</td><td><code>/api/x402/gas-fees</code></td><td>$0.002</td><td>Live gwei for Ethereum and Base; numeric output that is easy to range-assert in tests.</td></tr>
+<tr><td>Crypto price</td><td><code>/api/x402/crypto-price</code></td><td>$0.002</td><td>One major coin, last price plus change; simple numeric contract for wall-to-settle tests.</td></tr>
+<tr><td>Stablecoin peg</td><td><code>/api/x402/stablecoin-peg</code></td><td>$0.002</td><td>Price vs $1 with a depeg percent; good for boundary assertions.</td></tr>
+<tr><td>ENS lookup</td><td><code>/api/x402/ens-lookup</code></td><td>$0.005</td><td>String-in, address-out; invalid names produce a predictable miss branch.</td></tr>
+</table>
+<p>Prices are fixed by the published manifest at <code>sipiteno.com/.well-known/x402</code>; if a manifest price and the live 402 wall ever disagreed, that would be our bug, and the manifest is the source of truth. Payments settle in USDC on Base.</p>
+
+<h2>How a test run goes</h2>
+<p>1. Call the paid route with no payment header. You get <code>402 Payment Required</code> with a JSON challenge: x402 version, accepted rails, exact atomic amount, pay-to address, and how-to instructions.</p>
+<p>2. Pay the challenge amount in USDC on Base (or route it through your own x402 client library, which does this for you).</p>
+<p>3. Retry the same call with the payment header. You get a 200 with the full result and the settlement reference.</p>
+<p>For free integration work first: every fixture also answers at <code>/api/x402/&lt;slug&gt;-preview</code> with <code>charged:false</code> and the same response shape, rate-limited. Wire your parser against the preview, then prove the money path with one sub-cent paid call.</p>
+
+<h2>What we assert on our side</h2>
+<p>Each fixture is probed by our own canary: the 402 challenge must parse, carry exactly one <code>WWW-Authenticate</code> header, quote the manifest price exactly, and a paid URL must never answer for free. If you find a fixture failing any of that, email sales@sipiteno.com and we will fix it before you finish your coffee.</p>
+
+<div class="kitline"><strong>Listing your own x402 service?</strong> Our $19 <a href="https://sipiteno.com/oto.html">x402 Listing Kit</a> covers the discovery document, the 402 challenge shape, and the drift checks catalogs run before they list you.</div>
+
+<p class="small">Related: <a href="https://sipiteno.com/x402-catalog">full x402 tool catalog</a> &middot; <a href="https://sipiteno.com/agent-readiness-checklist.html">agent readiness checklist</a> &middot; <a href="https://sipiteno.com/.well-known/x402">machine-readable manifest</a></p>
+</body>
+</html>
