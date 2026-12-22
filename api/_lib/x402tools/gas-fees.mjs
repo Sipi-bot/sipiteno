@@ -49,6 +49,7 @@ async function chainGas(chain, urls, fetchImpl, ethUsd) {
 
 export const gasFeesTool = {
   slug: "gas-fees",
+  fullPreview: true,
   path: "/api/x402/gas-fees",
   priceAtomic: 2000,
   priceLabel: "0.002",

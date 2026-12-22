@@ -55,6 +55,7 @@ async function geckoTerminalPrice(address, vs, fetchImpl) {
 
 export const cryptoPriceTool = {
   slug: "crypto-price",
+  fullPreview: true,
   path: "/api/x402/crypto-price",
   priceAtomic: 2000,
   priceLabel: "0.002",
@@ -81,7 +82,7 @@ export const cryptoPriceTool = {
       "volume_24h": 18797927739,
       "source": "CoinGecko",
       "updated_at": "2026-12-14T12:16:53.000Z",
-      "note": "Aggregated spot price from CoinGecko. Charged on resolution."
+      "note": "Aggregated spot price from CoinGecko."
     },
   validate(q) {
     const symbol = String(q.symbol ?? "").trim();
@@ -100,9 +101,9 @@ export const cryptoPriceTool = {
     const { symbol, vs } = v;
     if (EVM_RE.test(symbol)) {
       const p = await geckoTerminalPrice(symbol, vs, fetchImpl);
-      return { ok: true, result: { symbol, ...p, note: "On-chain token price from GeckoTerminal, base network. Charged on resolution." } };
+      return { ok: true, result: { symbol, ...p, note: "On-chain token price from GeckoTerminal, base network." } };
     }
     const p = await coingeckoPrice(symbol, vs, fetchImpl);
-    return { ok: true, result: { symbol, ...p, note: "Aggregated spot price from CoinGecko. Charged on resolution." } };
+    return { ok: true, result: { symbol, ...p, note: "Aggregated spot price from CoinGecko." } };
   },
 };

@@ -88,6 +88,7 @@ function sellerTractionBenchmark(v) {
 
 export const sellerTractionBenchmarkTool = {
   slug: "x402-seller-traction-benchmark",
+  fullPreview: true,
   path: "/api/x402/x402-seller-traction-benchmark",
   method: "GET",
   priceAtomic: 2000,

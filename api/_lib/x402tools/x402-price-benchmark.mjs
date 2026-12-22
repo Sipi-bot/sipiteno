@@ -26,6 +26,7 @@ function pctVs(price, median) {
 
 export const priceBenchmarkTool = {
   slug: "x402-price-benchmark",
+  fullPreview: true,
   path: "/api/x402/x402-price-benchmark",
   method: "GET",
   priceAtomic: 3000,
@@ -42,7 +43,7 @@ export const priceBenchmarkTool = {
   exampleQuery: { price: "0.003", tag: "Security" },
   outputSchema: {
     type: "object",
-    properties: { price: { type: "number" }, overall: { type: "object" }, position: { type: "string" }, pct_vs_median: { type: "number" }, mode_price: { type: "number" }, mode_count: { type: "number" }, tag: { type: ["object", "null"] }, suggestion: { type: "array" }, generated_at: { type: "string" } },
+    properties: { price: { type: "number" }, overall: { type: "object" }, position: { type: "string" }, pct_vs_median: { type: "number" }, percentile: { type: ["number", "null"] }, mode_price: { type: "number" }, mode_count: { type: "number" }, tag: { type: ["object", "null"] }, suggestion: { type: "array" }, generated_at: { type: ["string", "null"] } },
     required: ["price", "overall", "position", "pct_vs_median", "mode_price", "mode_count", "tag", "suggestion", "generated_at"],
   },
   outputExample: {
@@ -138,6 +139,21 @@ export const priceBenchmarkTool = {
       suggestion.push("No listings carry the \"" + v.tag + "\" tag yet - you would be first; the overall market stats above apply.");
     }
 
+    // Percentile rank from the by_price bucket counts (share of catalog
+    // listings priced at or below the caller's price), o11 review 23 Dec.
+    let percentile = null;
+    try {
+      const buckets = data.by_price || {};
+      let total = 0, cum = 0;
+      for (const k of Object.keys(buckets)) {
+        const c = Number(buckets[k]);
+        if (!Number.isFinite(c)) continue;
+        total += c;
+        if (Number(k) <= v.price) cum += c;
+      }
+      if (total > 0) percentile = Math.round((100 * cum) / total);
+    } catch {}
+
     return {
       ok: true,
       result: {
@@ -145,6 +161,7 @@ export const priceBenchmarkTool = {
         overall: { median, p25: o.p25, p75: o.p75, count: o.count },
         position,
         pct_vs_median: pct,
+        percentile,
         mode_price: modePrice,
         mode_count: modeCount,
         tag: tagOut,
