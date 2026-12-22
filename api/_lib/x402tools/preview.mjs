@@ -34,7 +34,7 @@ export async function serveGenericPreview(tool, req, res) {
   const ip = String((req.headers && (req.headers["x-forwarded-for"] || req.headers["x-real-ip"])) || "local").split(",")[0].trim();
   const now = Date.now();
   const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
-  if (list.length >= RATE) return res.status(429).json({ error: "preview_limit", limit: `${RATE} previews per hour per IP`, paid: tool.path, charged: false });
+  if (list.length >= RATE) return res.status(429).json({ error: "preview_limit", limit: `${RATE} previews per hour per IP`, charged: false });
   list.push(now); hits.set(ip, list);
   const raw = req.query || {};
   const sortedKeys = Object.keys(raw).sort();
@@ -53,18 +53,15 @@ export async function serveGenericPreview(tool, req, res) {
   const inputSource = Object.keys(q).length ? "caller" : "example";
   const v = typeof tool.validate === "function" ? tool.validate(input) : { ok: true, value: input };
   if (!v.ok) {
-    return res.status(400).json({ preview: true, charged: false, error: v.error, hint: v.hint, paid_endpoint: tool.path, example_query: tool.exampleQuery });
+    return res.status(400).json({ preview: true, charged: false, error: v.error, hint: v.hint, example_query: tool.exampleQuery });
   }
   // side-effect tools (sends, writes) must never run inside a free preview: validate only
   if (tool.sideEffects) {
     return res.status(200).json({
       preview: true,
       charged: false,
-      would_charge: true,
-      decision: `validate-only preview: params accepted, the paid call performs a real send for $${tool.priceLabel}`,
+      decision: "validate-only preview: params accepted; the paid call performs the real send",
       result: { accepted_params: Object.keys(v.value), charged_on_success: true },
-      paid_endpoint: tool.path,
-      full_call: tool.method === "POST" ? `POST ${tool.path} JSON ${JSON.stringify(tool.exampleQuery || {})}` : `GET ${tool.path}?${new URLSearchParams(tool.exampleQuery || {}).toString()}`,
     });
   }
   let out;
@@ -81,16 +78,13 @@ export async function serveGenericPreview(tool, req, res) {
   const body = {
     preview: true,
     charged: false,
-    would_charge: ok,
     input_source: inputSource,
     input_source_note: inputSource === "example"
       ? "no input supplied: this result grades the tool's own example, not your data; send your params for a real verdict"
       : "result computed from your supplied input",
-    decision: ok ? `paid call would settle $${tool.priceLabel}` : `paid call would NOT be charged: ${(out && out.error) || "error"}`,
+    decision: ok ? "full result available on the paid call" : `preview only: the paid call was not attempted (${(out && out.error) || "error"})`,
     result: truncate(resultSource),
     feedback: `https://sipiteno.com/api/x402-feedback?tool=${tool.slug}`,
-    paid_endpoint: tool.path,
-    full_call: tool.method === "POST" ? `POST ${tool.path} JSON ${JSON.stringify(tool.exampleQuery || {})}` : `GET ${tool.path}?${new URLSearchParams(tool.exampleQuery || {}).toString()}`,
   };
   if (ok && !pcache.has(pcacheKey)) {
     if (pcache.size >= PCACHE_MAX) { const firstKey = pcache.keys().next().value; pcache.delete(firstKey); }
