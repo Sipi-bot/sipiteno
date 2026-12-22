@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-22T02:01:03.319Z :: the402 sent 5, 200 5, total submitted 396 | payapi sent 0, 200 0, total tracked 398 | 402index sent 0, ok 0, total 659",
+  "updated": "catalog-sweep-trio 2026-12-22T03:02:15.327Z :: the402 sent 5, 200 5, total submitted 401 | payapi sent 5, 200 5, total tracked 403 | 402index sent 0, ok 0, total 659",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1050,7 +1050,11 @@
     "x402-rail-fit",
     "x402-upto-fit",
     "x402-clearing-fit",
-    "x402-batch-settle-fit"
+    "x402-batch-settle-fit",
+    "x402-escrow-session-fit",
+    "x402-settle-schedule-fit",
+    "x402-refund-buffer-fit",
+    "x402-mpp-fit"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -1450,7 +1454,12 @@
     "x402-xrpl-trustline-cost already-live",
     "x402-upto-plan submitted",
     "x402-buyer-concentration submitted",
-    "x402-category-fit submitted"
+    "x402-category-fit submitted",
+    "x402-seller-qualification submitted",
+    "x402-volume-hygiene submitted",
+    "x402-support-deflection-roi submitted",
+    "x402-cart-abandonment-recovery submitted",
+    "x402-docs-decay-cost submitted"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -2793,7 +2802,12 @@
     "x402-xrpl-address-verify",
     "x402-xrpl-rail-choice",
     "x402-xrpl-dispute-pack",
-    "x402-xrpl-micropay-fit"
+    "x402-xrpl-micropay-fit",
+    "x402-xrpl-trustline-cost",
+    "x402-upto-plan",
+    "x402-buyer-concentration",
+    "x402-category-fit",
+    "x402-seller-qualification"
   ],
   "audit_20261216": {
     "manifest": 597,
