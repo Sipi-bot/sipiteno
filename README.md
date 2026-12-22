@@ -2,7 +2,7 @@
 
 Homepage: https://sipiteno.com (tool catalog and prices: https://sipiteno.com/x402-catalog)
 
-624 pay-per-call x402 tools on Base (USDC): agent pre-checks, compliance, economics and data APIs. No API keys, no signup for callers - each call is paid per use via the x402 protocol.
+Sipiteno Agent Pre-checks: 624 pay-per-call x402 tools on Base (USDC) - agent pre-checks, compliance, economics and data APIs under one catalog. No API keys, no signup for callers - each call is paid per use via the x402 protocol.
 
 ## Endpoints
 
