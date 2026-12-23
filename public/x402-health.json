@@ -1,6 +1,6 @@
 {
  "service": "Sipiteno x402 Health Feed",
- "updated": "2026-12-22T05:30:42Z",
+ "updated": "2026-12-23T05:30:38Z",
  "catalog_size": 639,
  "healthy": 639,
  "unhealthy": 0,
@@ -706,7 +706,7 @@
    "slug": "x402-deadline-check",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -714,7 +714,7 @@
    "slug": "x402-define",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -722,7 +722,7 @@
    "slug": "x402-diff",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -730,7 +730,7 @@
    "slug": "x402-dns-lookup",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -738,7 +738,7 @@
    "slug": "x402-duplicate-work-tax",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -746,7 +746,7 @@
    "slug": "x402-duration",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -754,7 +754,7 @@
    "slug": "x402-duration-format",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -786,7 +786,7 @@
    "slug": "x402-extract-acronyms",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -834,7 +834,7 @@
    "slug": "x402-extract-coordinates",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -850,7 +850,7 @@
    "slug": "x402-extract-dimensions",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -874,7 +874,7 @@
    "slug": "x402-extract-elevations",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -882,7 +882,7 @@
    "slug": "x402-extract-emails",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -906,7 +906,7 @@
    "slug": "x402-extract-fractions",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -914,7 +914,7 @@
    "slug": "x402-extract-geohashes",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -922,7 +922,7 @@
    "slug": "x402-extract-handles",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -930,7 +930,7 @@
    "slug": "x402-extract-hashtags",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -938,7 +938,7 @@
    "slug": "x402-extract-hex-colors",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -954,7 +954,7 @@
    "slug": "x402-extract-isbns",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -962,7 +962,7 @@
    "slug": "x402-extract-macs",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -970,7 +970,7 @@
    "slug": "x402-extract-md-links",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -986,7 +986,7 @@
    "slug": "x402-extract-money",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1050,7 +1050,7 @@
    "slug": "x402-extract-roman-numerals",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1066,7 +1066,7 @@
    "slug": "x402-extract-temperatures",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1074,7 +1074,7 @@
    "slug": "x402-extract-times",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1082,7 +1082,7 @@
    "slug": "x402-extract-timezones",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1098,7 +1098,7 @@
    "slug": "x402-extract-versions",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1114,7 +1114,7 @@
    "slug": "x402-facilitator-check",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1130,7 +1130,7 @@
    "slug": "x402-fee-erosion",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1186,7 +1186,7 @@
    "slug": "x402-grammar-count",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1194,7 +1194,7 @@
    "slug": "x402-guarantee-economics",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1202,7 +1202,7 @@
    "slug": "x402-handoff-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1218,7 +1218,7 @@
    "slug": "x402-header-check",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1234,7 +1234,7 @@
    "slug": "x402-holidays",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1242,7 +1242,7 @@
    "slug": "x402-html-escape",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1282,7 +1282,7 @@
    "slug": "x402-idle-run-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1322,7 +1322,7 @@
    "slug": "x402-iso-week",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1330,7 +1330,7 @@
    "slug": "x402-jokes",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1346,7 +1346,7 @@
    "slug": "x402-jwt-decode",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1354,7 +1354,7 @@
    "slug": "x402-language",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1362,7 +1362,7 @@
    "slug": "x402-latency-probe",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1378,7 +1378,7 @@
    "slug": "x402-list-format",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1386,7 +1386,7 @@
    "slug": "x402-listing-quality",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1394,7 +1394,7 @@
    "slug": "x402-loan-payment",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1410,7 +1410,7 @@
    "slug": "x402-lottery",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1418,7 +1418,7 @@
    "slug": "x402-ltv-cac",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1466,7 +1466,7 @@
    "slug": "x402-md-table",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1474,7 +1474,7 @@
    "slug": "x402-memory-bloat-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1490,7 +1490,7 @@
    "slug": "x402-model-escalation-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1506,7 +1506,7 @@
    "slug": "x402-agent-trust-ladder",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1514,7 +1514,7 @@
    "slug": "x402-auth-split-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1562,7 +1562,7 @@
    "slug": "x402-dispute-pack",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1586,7 +1586,7 @@
    "slug": "x402-agent-budget-pacing",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1602,7 +1602,7 @@
    "slug": "x402-agent-position-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1610,7 +1610,7 @@
    "slug": "x402-model-swap-tradeoff",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1618,7 +1618,7 @@
    "slug": "x402-model-mix",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1626,7 +1626,7 @@
    "slug": "x402-nato-alphabet",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1642,7 +1642,7 @@
    "slug": "x402-niche-scanner",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1674,7 +1674,7 @@
    "slug": "x402-num-abbreviate",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1682,7 +1682,7 @@
    "slug": "x402-number-words",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1706,7 +1706,7 @@
    "slug": "x402-password-strength",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1746,7 +1746,7 @@
    "slug": "x402-phone-validate",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1762,7 +1762,7 @@
    "slug": "x402-plist-json",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1770,7 +1770,7 @@
    "slug": "x402-poll-interval",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1794,7 +1794,7 @@
    "slug": "x402-price-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1802,7 +1802,7 @@
    "slug": "x402-price-elasticity",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1810,7 +1810,7 @@
    "slug": "x402-price-forge",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1818,7 +1818,7 @@
    "slug": "x402-price-rank",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1826,7 +1826,7 @@
    "slug": "x402-prompt-budget",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1834,7 +1834,7 @@
    "slug": "x402-prompt-cache-economics",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1850,7 +1850,7 @@
    "slug": "x402-quotes",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1858,7 +1858,7 @@
    "slug": "x402-rate-limit-budget",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1866,7 +1866,7 @@
    "slug": "x402-rate-plan",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1874,7 +1874,7 @@
    "slug": "x402-readability",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1890,7 +1890,7 @@
    "slug": "x402-receipt-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1914,7 +1914,7 @@
    "slug": "x402-revenue-churn",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -1930,7 +1930,7 @@
    "slug": "x402-roman-convert",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -1994,7 +1994,7 @@
    "slug": "x402-seller-health",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2002,7 +2002,7 @@
    "slug": "x402-seller-score",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -2010,7 +2010,7 @@
    "slug": "x402-sentences",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2018,7 +2018,7 @@
    "slug": "x402-session-growth-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2026,7 +2026,7 @@
    "slug": "x402-settle-verify",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2034,7 +2034,7 @@
    "slug": "x402-sla-probe",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2050,7 +2050,7 @@
    "slug": "x402-sort-lines",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2058,7 +2058,7 @@
    "slug": "x402-soundex",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2066,7 +2066,7 @@
    "slug": "x402-spend-forecast",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2074,7 +2074,7 @@
    "slug": "x402-spend-scan",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2082,7 +2082,7 @@
    "slug": "x402-srt-shift",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2090,7 +2090,7 @@
    "slug": "x402-startup-signal-lookup",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2114,7 +2114,7 @@
    "slug": "x402-strip-markdown",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2122,7 +2122,7 @@
    "slug": "x402-structured-output-tax",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2130,7 +2130,7 @@
    "slug": "x402-support-reply",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2138,7 +2138,7 @@
    "slug": "x402-swift-bic",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2146,7 +2146,7 @@
    "slug": "x402-t9",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2154,7 +2154,7 @@
    "slug": "x402-tax-rate-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2162,7 +2162,7 @@
    "slug": "x402-text-case",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2170,7 +2170,7 @@
    "slug": "x402-text-extract",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2178,7 +2178,7 @@
    "slug": "x402-text-stats",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2186,7 +2186,7 @@
    "slug": "x402-text-wrap",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2194,7 +2194,7 @@
    "slug": "x402-thinking-token-tax",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2202,7 +2202,7 @@
    "slug": "x402-time-ago",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2210,7 +2210,7 @@
    "slug": "x402-timeout-advisor",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2218,7 +2218,7 @@
    "slug": "x402-timestamp-convert",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2226,7 +2226,7 @@
    "slug": "x402-token-compare",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2234,7 +2234,7 @@
    "slug": "x402-token-estimator",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2242,7 +2242,7 @@
    "slug": "x402-token-latency-budget",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2250,7 +2250,7 @@
    "slug": "x402-token-range",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2258,7 +2258,7 @@
    "slug": "x402-token-snapshot",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2266,7 +2266,7 @@
    "slug": "x402-token-volatility",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2274,7 +2274,7 @@
    "slug": "x402-toml-json",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2282,7 +2282,7 @@
    "slug": "x402-tool-finder",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2290,7 +2290,7 @@
    "slug": "x402-tool-registry-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2298,7 +2298,7 @@
    "slug": "x402-tool-response-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2306,7 +2306,7 @@
    "slug": "x402-tool-schema-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2314,7 +2314,7 @@
    "slug": "x402-translate",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2322,7 +2322,7 @@
    "slug": "x402-trial-conversion",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2330,7 +2330,7 @@
    "slug": "x402-tx-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2338,7 +2338,7 @@
    "slug": "x402-ua-parse",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2346,7 +2346,7 @@
    "slug": "x402-units",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2354,7 +2354,7 @@
    "slug": "x402-uptime-sla-calculator",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2362,7 +2362,7 @@
    "slug": "x402-url-encode",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2370,7 +2370,7 @@
    "slug": "x402-url-normalize",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2378,7 +2378,7 @@
    "slug": "x402-url-parse",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2402,7 +2402,7 @@
    "slug": "x402-uuid-gen",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2426,7 +2426,7 @@
    "slug": "x402-vision-token-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2458,7 +2458,7 @@
    "slug": "x402-webhook-health-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2466,7 +2466,7 @@
    "slug": "x402-webhook-verify",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2482,7 +2482,7 @@
    "slug": "x402-word-frequency",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2490,7 +2490,7 @@
    "slug": "x402-description-quality",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2498,7 +2498,7 @@
    "slug": "x402-rail-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2514,7 +2514,7 @@
    "slug": "x402-clearing-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2522,7 +2522,7 @@
    "slug": "x402-batch-settle-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2530,7 +2530,7 @@
    "slug": "x402-escrow-session-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2546,7 +2546,7 @@
    "slug": "x402-refund-buffer-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2562,7 +2562,7 @@
    "slug": "x402-payto-stability",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2570,7 +2570,7 @@
    "slug": "x402-directory-coverage",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2586,7 +2586,7 @@
    "slug": "x402-price-drift",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2594,7 +2594,7 @@
    "slug": "x402-seller-safety",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2610,7 +2610,7 @@
    "slug": "x402-ontario-visibility",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2618,7 +2618,7 @@
    "slug": "x402-protocol-coverage",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2626,7 +2626,7 @@
    "slug": "x402-can-i-pay",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2642,7 +2642,7 @@
    "slug": "x402-bazaar-metadata",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2650,7 +2650,7 @@
    "slug": "x402-price-benchmark",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2666,7 +2666,7 @@
    "slug": "x402-agent-delegation-scope",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2682,7 +2682,7 @@
    "slug": "x402-proof-of-agency",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2690,7 +2690,7 @@
    "slug": "x402-payer-attestation",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2698,7 +2698,7 @@
    "slug": "x402-seller-identity",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2714,7 +2714,7 @@
    "slug": "x402-payment-hold",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2722,7 +2722,7 @@
    "slug": "x402-first-tx-flag",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2730,7 +2730,7 @@
    "slug": "x402-review-feed",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2738,7 +2738,7 @@
    "slug": "x402-audit-log-spec",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2746,7 +2746,7 @@
    "slug": "x402-insurance-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2770,7 +2770,7 @@
    "slug": "x402-chargeback-risk",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2778,7 +2778,7 @@
    "slug": "x402-dispute-log-spec",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2850,7 +2850,7 @@
    "slug": "x402-ucp-readiness",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2890,7 +2890,7 @@
    "slug": "x402-position-sizing",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2898,7 +2898,7 @@
    "slug": "x402-invoice-dispute",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2914,7 +2914,7 @@
    "slug": "x402-keyless-roi",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -2962,7 +2962,7 @@
    "slug": "x402-notification-priority",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -2994,7 +2994,7 @@
    "slug": "x402-subscription-health",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3018,7 +3018,7 @@
    "slug": "x402-action-log-chain",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3026,7 +3026,7 @@
    "slug": "x402-signature-sla",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3034,7 +3034,7 @@
    "slug": "x402-xrpl-address-verify",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3042,7 +3042,7 @@
    "slug": "x402-xrpl-rail-choice",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3074,7 +3074,7 @@
    "slug": "x402-upto-plan",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3122,7 +3122,7 @@
    "slug": "x402-cart-abandonment-recovery",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3130,7 +3130,7 @@
    "slug": "x402-docs-decay-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3138,7 +3138,7 @@
    "slug": "x402-incident-oncall-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3146,7 +3146,7 @@
    "slug": "x402-abtest-runtime-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3162,7 +3162,7 @@
    "slug": "x402-contractor-vs-hire",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3170,7 +3170,7 @@
    "slug": "x402-email-blast-roi",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3178,7 +3178,7 @@
    "slug": "x402-spend-guard-roi",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3194,7 +3194,7 @@
    "slug": "x402-payroll-run-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3202,7 +3202,7 @@
    "slug": "x402-copilot-dev-roi",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3210,7 +3210,7 @@
    "slug": "x402-canva-design-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3218,7 +3218,7 @@
    "slug": "x402-notify-channel-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3226,7 +3226,7 @@
    "slug": "x402-build-minute-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3242,7 +3242,7 @@
    "slug": "x402-referral-program-roi",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3250,7 +3250,7 @@
    "slug": "x402-loyalty-points-liability",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3258,7 +3258,7 @@
    "slug": "x402-shipping-sla-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3266,7 +3266,7 @@
    "slug": "x402-webinar-roi",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3282,7 +3282,7 @@
    "slug": "x402-dso-reduction-roi",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3290,7 +3290,7 @@
    "slug": "x402-uptime-sla-credit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3298,7 +3298,7 @@
    "slug": "x402-reorder-point-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3306,7 +3306,7 @@
    "slug": "x402-affiliate-payout-audit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3314,7 +3314,7 @@
    "slug": "x402-email-sequence-decay",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3322,7 +3322,7 @@
    "slug": "x402-ad-fatigue-rotate",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3330,7 +3330,7 @@
    "slug": "x402-fba-storage-fee",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3338,7 +3338,7 @@
    "slug": "x402-annual-discount-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3346,7 +3346,7 @@
    "slug": "x402-freemium-margin",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3354,7 +3354,7 @@
    "slug": "x402-cold-email-warmup",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3362,7 +3362,7 @@
    "slug": "x402-cancel-flow-save-rate",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3370,7 +3370,7 @@
    "slug": "x402-podcast-sponsor-roi",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3386,7 +3386,7 @@
    "slug": "x402-influencer-seeding-roi",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3394,7 +3394,7 @@
    "slug": "x402-sales-call-no-show-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3402,7 +3402,7 @@
    "slug": "x402-seo-content-decay-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3418,7 +3418,7 @@
    "slug": "x402-churn-prediction-payback",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3426,7 +3426,7 @@
    "slug": "x402-review-response-roi",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3434,7 +3434,7 @@
    "slug": "x402-email-deliverability-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3466,7 +3466,7 @@
    "slug": "x402-onboarding-ttv-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3474,7 +3474,7 @@
    "slug": "x402-landing-page-abandonment-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3482,7 +3482,7 @@
    "slug": "x402-review-incentive-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3490,7 +3490,7 @@
    "slug": "x402-pricing-page-teardown-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3498,7 +3498,7 @@
    "slug": "x402-support-sla-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3506,7 +3506,7 @@
    "slug": "x402-community-mrr-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3514,7 +3514,7 @@
    "slug": "x402-lead-response-time-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3530,7 +3530,7 @@
    "slug": "x402-invoice-late-fee-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3538,7 +3538,7 @@
    "slug": "x402-csat-roi-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3546,7 +3546,7 @@
    "slug": "x402-exit-intent-popup-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3554,7 +3554,7 @@
    "slug": "x402-email-segment-roi-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3562,7 +3562,7 @@
    "slug": "x402-referral-program-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3570,7 +3570,7 @@
    "slug": "x402-affiliate-commission-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -3674,7 +3674,7 @@
    "slug": "x402-agent-compliance-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4322,7 +4322,7 @@
    "slug": "x402-lifecycle-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4346,7 +4346,7 @@
    "slug": "x402-chain-price-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4378,7 +4378,7 @@
    "slug": "x402-foundation-readiness",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4394,7 +4394,7 @@
    "slug": "x402-mcp-listing-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4402,7 +4402,7 @@
    "slug": "x402-price-intel",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4410,7 +4410,7 @@
    "slug": "x402-sla-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4418,7 +4418,7 @@
    "slug": "x402-test-buy-readiness",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4426,7 +4426,7 @@
    "slug": "x402-quote-stability-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4450,7 +4450,7 @@
    "slug": "x402-organic-bar-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4466,7 +4466,7 @@
    "slug": "x402-promoted-placement-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4474,7 +4474,7 @@
    "slug": "x402-retention-bar-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4490,7 +4490,7 @@
    "slug": "x402-churn-sanity-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4498,7 +4498,7 @@
    "slug": "x402-sandbox-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4506,7 +4506,7 @@
    "slug": "x402-image-gen-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4514,7 +4514,7 @@
    "slug": "x402-tts-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4522,7 +4522,7 @@
    "slug": "x402-video-gen-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4530,7 +4530,7 @@
    "slug": "x402-lifetime-deal-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4538,7 +4538,7 @@
    "slug": "x402-bank-link-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4546,7 +4546,7 @@
    "slug": "x402-browser-agent-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4554,7 +4554,7 @@
    "slug": "x402-ocr-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4562,7 +4562,7 @@
    "slug": "x402-ssl-cert-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4570,7 +4570,7 @@
    "slug": "x402-cohort-mrr-forecast",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4578,7 +4578,7 @@
    "slug": "x402-machine-paywall-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4586,7 +4586,7 @@
    "slug": "x402-agent-autonomy-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4594,7 +4594,7 @@
    "slug": "x402-agent-permission-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4610,7 +4610,7 @@
    "slug": "x402-agent-spend-cap-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4618,7 +4618,7 @@
    "slug": "x402-agent-token-vault-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4634,7 +4634,7 @@
    "slug": "x402-agent-audit-trail-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4650,7 +4650,7 @@
    "slug": "x402-tool-paywall-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4674,7 +4674,7 @@
    "slug": "x402-agent-liability-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4682,7 +4682,7 @@
    "slug": "x402-agent-marketplace-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4690,7 +4690,7 @@
    "slug": "x402-net-terms-vs-instant-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4698,7 +4698,7 @@
    "slug": "x402-guided-onboarding-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4706,7 +4706,7 @@
    "slug": "x402-clearing-readiness",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4714,7 +4714,7 @@
    "slug": "x402-kya-tier-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4730,7 +4730,7 @@
    "slug": "x402-wallet-fund-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4754,7 +4754,7 @@
    "slug": "x402-agent-partner-conversion-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4762,7 +4762,7 @@
    "slug": "x402-split-payout-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4770,7 +4770,7 @@
    "slug": "x402-seller-traction-benchmark",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4778,7 +4778,7 @@
    "slug": "x402-regional-rail-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4810,7 +4810,7 @@
    "slug": "x402-workspace-mcp-quota-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4914,7 +4914,7 @@
    "slug": "x402-free-competitor-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
