@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facilitator Outage Cost API, $0.002 per call | Sipiteno</title>
+<meta name="description" content="Facilitator Outage Cost: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.002 USDC per call.">
+<link rel="canonical" href="https://sipiteno.com/x402-tools/x402-facilitator-outage-cost">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Facilitator Outage Cost","item":"https://sipiteno.com/x402-tools/x402-facilitator-outage-cost"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Facilitator Outage Cost","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-facilitator-outage-cost","description":"x402-facilitator-check probes whether the facilitator answers; x402-facilitator-outage-cost prices what an outage costs - downtime share x paid calls x avg price = gross at risk, retry recovery comes back, the rest is net lost vs a backup facilitator's monthly bill. Verdicts add_backup_facilitator…","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USD"}}</script>
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif; background: #0b0f14; color: #e6edf3; }
+main { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+.crumbs { font-size: 13px; color: #8b949e; margin-bottom: 24px; }
+.crumbs a { color: #8b949e; }
+h1 { font-size: 30px; margin: 0 0 8px; }
+.badge { display: inline-block; font-size: 13px; background: #16202b; border: 1px solid #2d3d4d; border-radius: 20px; padding: 2px 12px; margin: 4px 6px 12px 0; color: #9fb3c8; }
+.price { color: #4ade80; font-weight: 600; }
+.cta { display: inline-block; background: #1d4ed8; color: #fff; text-decoration: none; font-weight: 600; border-radius: 8px; padding: 10px 18px; margin: 12px 12px 0 0; }
+.cta.ghost { background: transparent; border: 1px solid #2d3d4d; color: #9fb3c8; }
+h2 { font-size: 20px; margin-top: 36px; }
+code { background: #16202b; border-radius: 4px; padding: 1px 6px; font-size: 14px; }
+a { color: #7dd3fc; }
+ul { padding-left: 20px; }
+footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; font-size: 14px; color: #8b949e; }
+</style>
+</head>
+<body>
+<main>
+<p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Facilitator Outage Cost</p>
+<h1>Facilitator Outage Cost</h1>
+<p class="badge"><span class="price">$0.002 per call</span></p>
+<p class="badge">USDC on Base</p>
+<p class="badge">no API key</p>
+<p class="badge">x402 v2</p>
+<p>x402-facilitator-check probes whether the facilitator answers; x402-facilitator-outage-cost prices what an outage costs - downtime share x paid calls x avg price = gross at risk, retry recovery comes back, the rest is net lost vs a backup facilitator's monthly bill. Verdicts add_backup_facilitator / add_retry_queue_first / single_facilitator_fine. Pure math. $0.002 on Base</p>
+<p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
+<p><a class="cta" href="https://sipiteno.com/api/x402/x402-facilitator-outage-cost-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-facilitator-outage-cost">Endpoint docs (402 challenge)</a></p>
+<h2>Parameters</h2><ul><li><code>calls_per_month</code> (required) - paid calls per month through the facilitator, required, integer &gt;= 1</li><li><code>avg_price_usd</code> (required) - average price per paid call in USD, required, number &gt; 0</li><li><code>facilitator_uptime_pct</code> (required) - facilitator uptime percentage, 0-100 exclusive, required, e</li><li><code>retry_success_pct</code> - share of failed calls that succeed on retry after recovery, 0-100, default 40</li><li><code>redundant_facilitator_cost_usd</code> - monthly cost of running a backup facilitator, USD &gt;= 0, default 30</li></ul>
+<h2>Run it with curl</h2>
+<p>Free preview first (charged:false, no wallet needed):</p>
+<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>curl -sS "https://sipiteno.com/api/x402/x402-facilitator-outage-cost-preview?calls_per_month=YOUR_CALLS_PER_MONTH&avg_price_usd=YOUR_AVG_PRICE_USD&facilitator_uptime_pct=YOUR_FACILITATOR_UPTIME_PCT&retry_success_pct=YOUR_RETRY_SUCCESS_PCT&redundant_facilitator_cost_usd=YOUR_REDUNDANT_FACILITATOR_COST_USD"</code></pre>
+<p>Example preview response shape:</p>
+<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>{
+  "preview": true,
+  "charged": false,
+  "would_charge": true,
+  "input_source": "caller",
+  "decision": "paid call would settle $0.002",
+  "result": { ... }
+}</code></pre>
+<p>Paid call: repeat the same request without <code>-preview</code>; the endpoint answers <code>402</code> with a <code>PAYMENT-REQUIRED</code> challenge, your agent pays the USDC amount from a Base wallet and sends <code>X-PAYMENT</code>, and the same call returns the full JSON answer plus <code>PAYMENT-RESPONSE</code> (settlement receipt).</p>
+<p>Large result arrays in previews may be truncated as <code>{"_note": "...", "first": [...]}</code> - the note says what was cut; the paid call returns the full array.</p>
+<h2>Responses</h2>
+<table style="border-collapse:collapse;font-size:14px">
+<tr><td style="padding:4px 12px 4px 0"><code>200</code> (preview)</td><td>charged:false, verdict/answer for your input, no wallet needed</td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>400</code></td><td>invalid input: body has <code>error</code>, <code>hint</code>, <code>example_query</code>, <code>paid_endpoint</code></td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>402</code></td><td>payment required: challenge in <code>PAYMENT-REQUIRED</code> header and body; pay and retry the same request with <code>X-PAYMENT</code></td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>429</code></td><td>preview rate limit reached; wait, or run the paid endpoint</td></tr>
+<tr><td style="padding:4px 12px 4px 0"><code>200</code> (paid)</td><td>full answer + <code>PAYMENT-RESPONSE</code> settlement receipt</td></tr>
+</table>
+<h2>Machine discovery</h2>
+<p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-workspace-mcp-quota-fit">Workspace MCP Quota Fit</a></li><li><a href="/x402-tools/x402-price-cap-fit">x402 Price Cap Fit</a></li><li><a href="/x402-tools/x402-settlement-survival">x402 Settlement Survival</a></li><li><a href="/x402-tools/x402-shibarium-rail-fit">x402 Shibarium Rail Fit</a></li><li><a href="/x402-tools/x402-catalog-shortlist">x402 Catalog Shortlist</a></li><li><a href="/x402-tools/x402-payer-quality-classifier">x402 Payer Quality Classifier</a></li><li><a href="/x402-tools/x402-xdc-rail-fit">x402 XDC Rail Fit</a></li><li><a href="/x402-tools/x402-personal-agent-opt">x402 Personal Agent Opt</a></li></ul>
+<footer>Sipiteno runs 643 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+</main>
+</body>
+</html>

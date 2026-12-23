@@ -50445,7 +50445,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 642 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 643 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
@@ -58465,6 +58465,100 @@
             "mode": "fixed",
             "currency": "USD",
             "amount": "0.05"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-facilitator-outage-cost": {
+      "get": {
+        "summary": "Facilitator Outage Cost",
+        "description": "x402 facilitator outage cost calculator: x402-facilitator-check probes whether the facilitator answers; x402-facilitator-outage-cost prices what an outage costs - downtime share x paid calls x avg price = gross at risk, retry recovery comes back, the rest is net lost vs a backup facilitator's monthly bill. Verdicts add_backup_facilitator / add_retry_queue_first / single_facilitator_fine. Pure math. $0.002 on Base",
+        "parameters": [
+          {
+            "name": "calls_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "paid calls per month through the facilitator, required, integer >= 1",
+            "example": "500000"
+          },
+          {
+            "name": "avg_price_usd",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average price per paid call in USD, required, number > 0",
+            "example": "0.15"
+          },
+          {
+            "name": "facilitator_uptime_pct",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "facilitator uptime percentage, 0-100 exclusive, required, e.g. 99.9",
+            "example": "99.2"
+          },
+          {
+            "name": "retry_success_pct",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "share of failed calls that succeed on retry after recovery, 0-100, default 40",
+            "example": "40"
+          },
+          {
+            "name": "redundant_facilitator_cost_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly cost of running a backup facilitator, USD >= 0, default 30",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Facilitator Outage Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
           },
           "protocols": [
             {
