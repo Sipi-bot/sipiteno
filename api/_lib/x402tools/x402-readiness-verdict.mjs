@@ -110,6 +110,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
   const preview = isPreviewUrl(url) || isPreviewUrl(wall.final_url || "");
   const criteria = [];
   const notes = [];
+  let flavor = null;
 
   if (!wall.reachable || wall.status === null) {
     return {
@@ -154,12 +155,59 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
       }
       notes.push("402 body is not valid JSON, so challenge-shape criteria are unverifiable - never guessed.");
     } else {
+      // flavor detection: AWS fiat walls (aws:* networks, sentinel payTo, iso4217 assets, quote tokens) vs crypto walls
+      const acc0 = body.accepts && body.accepts[0] ? body.accepts[0] : {};
+      const netStr = typeof acc0.network === "string" ? acc0.network : "";
+      const payToStr = typeof acc0.payTo === "string" ? acc0.payTo : "";
+      const assetStr = typeof acc0.asset === "string" ? acc0.asset : "";
+      const hasQuoteToken = Boolean(body.extra && typeof body.extra === "object" && typeof body.extra.quoteToken === "string" && body.extra.quoteToken.length > 0);
+      const isAwsFiat = netStr.startsWith("aws:") || payToStr === "urn:x402:agentic-commerce:see-quote" || assetStr.startsWith("iso4217:") || hasQuoteToken;
+      flavor = isAwsFiat ? "aws-fiat" : "crypto";
+      if (isAwsFiat) notes.push("aws-fiat flavor detected (aws:* network, sentinel payTo, iso4217 asset or quote token): scored against the AWS Marketplace agentic-commerce wall shape (fiat amount, iso4217 asset, sentinel payTo, decodable quote token) instead of crypto micro-USDC criteria.");
+
       // 2. x402Version present and === 2
       const ver = body.x402Version;
       criteria.push(crit("x402_version_2", ver === 2,
         `body x402Version=${JSON.stringify(ver)}`,
         ver === 2 ? "challenge declares x402 v2" : "x402Version must be present and equal to 2 for x402 v2 agents to recognise the wall"));
 
+      if (isAwsFiat) {
+        // 3-f. fiat amount: positive decimal + iso4217 currency asset (AWS agentic-commerce shape)
+        const amtRaw = acc0.amount;
+        const amtNum = amtRaw !== undefined && amtRaw !== null && amtRaw !== "" ? Number(amtRaw) : NaN;
+        const amtOk = Number.isFinite(amtNum) && amtNum > 0;
+        const curOk = /^iso4217:[A-Z]{3}$/.test(assetStr);
+        criteria.push(crit("fiat_amount", amtOk && curOk,
+          `accepts[0].amount=${JSON.stringify(amtRaw ?? null)}, accepts[0].asset=${JSON.stringify(assetStr)}`,
+          amtOk && curOk
+            ? `fiat price ${amtNum} ${assetStr.replace("iso4217:", "")} is well-formed for the AWS agentic-commerce scheme`
+            : "an AWS fiat wall must carry a positive decimal amount and an iso4217:<CURRENCY> asset in accepts[0] - without them agents cannot price the call in dollars"));
+        // 4-f. payTo sentinel (urn:x402:agentic-commerce:see-quote) or product reference - never a 0x address
+        const sentinelOk = typeof payToStr === "string" && payToStr.length > 0 && !/^0x[0-9a-fA-F]{40}$/.test(payToStr);
+        criteria.push(crit("fiat_pay_to", sentinelOk,
+          `accepts[0].payTo=${payToStr ? JSON.stringify(payToStr.slice(0, 60)) : "absent"}`,
+          sentinelOk
+            ? `fiat walls route settlement through a sentinel/product reference (${payToStr === "urn:x402:agentic-commerce:see-quote" ? "the documented sentinel URN" : "product reference"}), not a wallet address`
+            : "an AWS fiat wall needs a sentinel or product-reference payTo (urn:x402:agentic-commerce:see-quote); a 0x wallet address here means a crypto wall mislabelled as fiat"));
+        // extra: seller-signed quote token decodable (JWT, price present) - signed trust, not verified here
+        let qtPrice = null;
+        let qtCur = null;
+        let qtOk = false;
+        if (hasQuoteToken) {
+          const parts = body.extra.quoteToken.split(".");
+          if (parts.length === 3) {
+            try {
+              const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+              if (payload && payload.price && payload.price.amount !== undefined) { qtOk = true; qtPrice = payload.price.amount; qtCur = payload.price.currency; }
+            } catch { qtOk = false; }
+          }
+        }
+        criteria.push(crit("aws_quote_token", qtOk,
+          hasQuoteToken ? `extra.quoteToken present, decodable JWT, signed price=${JSON.stringify(qtPrice)} ${qtCur || ""}` : "extra.quoteToken absent",
+          qtOk
+            ? "seller-signed quote token is present and decodes with a price - AWS buyers read the price from the quote, not from accepts[0]"
+            : "no decodable quote token with a price in extra.quoteToken: AWS agentic buyers obtain the price from the seller-signed quote, so a missing or malformed quote breaks the fiat flow"));
+      } else {
       // 3. amount present and sane integer in the 5k-1M micro-USDC band
       const amtRaw = body.accepts && body.accepts[0] ? body.accepts[0].amount : undefined;
       const amt = Number(amtRaw);
@@ -180,6 +228,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
         typeof payTo === "string" && PAYTO_RE.test(payTo)
           ? "payTo is a well-formed 0x address (40 hex chars)"
           : "payTo must be present and a 0x address with exactly 40 hex chars - without it the payment has nowhere to settle"));
+      }
 
       // 6. response body is a valid JSON challenge shape
       criteria.push(crit("challenge_body_json", challengeShapeOk(body),
@@ -196,7 +245,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
       cnt === 0 ? "no WWW-Authenticate header" + (is402 ? " on a 402 - MPP/tempo agents cannot discover the challenge" : "")
       : cnt > 1 ? `${cnt} WWW-Authenticate challenges found - exactly one is required; duplicates confuse agent payment logic` + (tempo ? "; method=tempo present" : "; method=\"tempo\" not found in the header")
       : tempo ? "exactly one WWW-Authenticate header with method=\"tempo\""
-      : "exactly one WWW-Authenticate header, but it does not declare method=\"tempo\""));
+          : "exactly one WWW-Authenticate header, but it does not declare method=\"tempo\""));
 
     if (is402) {
       // 7. price readable by ANY agent class: a PAYMENT-REQUIRED (or
@@ -244,6 +293,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
   return {
     verdict,
     score,
+    flavor,
     criteria,
     confidence,
     url: wall.url,
@@ -265,7 +315,7 @@ export const readinessVerdictTool = {
   serviceName: "Sipiteno x402 Readiness Verdict",
   tags: ["x402", "readiness", "launch", "audit", "402", "wall", "seller", "agents", "monetization", "verdict"],
   description:
-    "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, plus browser-agent readiness: PAYMENT-REQUIRED/body challenge readable and Access-Control-Allow-Origin on the 402 (top leak in the 21 Dec sweep: 57.3% failed). Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
+    "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, browser-agent readiness (PAYMENT-REQUIRED/body challenge, CORS). Flavor-aware: crypto walls score micro-USDC criteria; AWS Marketplace fiat walls (aws:*) score fiat criteria. Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
   params: {
     url: { type: "string", description: "Absolute https URL of the seller endpoint to audit, e.g. https://seller.com/api/x402/my-tool (append -preview to audit preview discipline instead)." },
   },
@@ -276,6 +326,7 @@ export const readinessVerdictTool = {
     properties: {
       verdict: { type: "string", enum: ["pass", "fail", "unverifiable"] },
       score: { type: "integer" },
+      flavor: { type: "string", enum: ["crypto", "aws-fiat", null], description: "crypto = standard x402 crypto wall; aws-fiat = AWS Marketplace agentic-commerce fiat wall (aws:* network, sentinel payTo, quote token)" },
       confidence: { type: "string", enum: ["high", "medium", "low"] },
       criteria: { type: "array", items: { type: "object" } },
       url: { type: "string" }, final_url: { type: "string" }, http_status: { type: ["integer", "null"] },
