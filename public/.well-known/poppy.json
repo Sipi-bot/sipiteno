@@ -1,0 +1,17 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "Sipiteno",
+    "domain": "sipiteno.com"
+  },
+  "agent": {
+    "protocols": [
+      {
+        "type": "mcp",
+        "endpoint": "https://sipiteno.com/mcp",
+        "description": "Questions about Sipiteno's agent-commerce tooling: x402 listings, storefront and protocol readiness checks, validators, and how to buy or audit them"
+      }
+    ]
+  },
+  "web": {}
+}

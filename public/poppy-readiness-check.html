@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poppy Readiness Check - Free PAP 1.0 Scan | Sipiteno</title>
+<meta name="description" content="Free scan: does your store serve a valid Poppy (Personal Agent Protocol 1.0) file at /.well-known/poppy.json? Muse checks Poppy first on every site it visits. Check version, surfaces, agent protocols, APIs, HTTPS and web sessions.">
+<link rel="canonical" href="https://sipiteno.com/poppy-readiness-check">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Poppy Readiness Check","url":"https://sipiteno.com/poppy-readiness-check","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free scanner that checks whether a domain serves a spec-level valid Personal Agent Protocol (Poppy) 1.0 document at /.well-known/poppy.json: protocol_version, surface coverage, agent protocols, APIs, HTTPS-only URLs and web browsing terms."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Poppy (Personal Agent Protocol)?","acceptedAnswer":{"@type":"Answer","text":"Poppy is Sierra's open standard (version 1.0, November 13 2026) that defines how a personal agent acting for one user works with a company: discovery, identity, account access and interactions. Meta's AI agent Muse automatically looks for Poppy first on every site it visits, and Shopify enabled Poppy for every merchant on its platform, publishing the file automatically."}},{"@type":"Question","name":"What does the Poppy Readiness Check scan?","acceptedAnswer":{"@type":"Answer","text":"Six spec-level checks on the live /.well-known/poppy.json: the file exists and parses as JSON, protocol_version is present in major.minor form, at least one of agent/apis/web surfaces is advertised, agent.protocols entries carry type plus HTTPS endpoint plus description, every URL in the document is HTTPS as section 3 requires, and whether web.browser_session_endpoint is configured."}},{"@type":"Question","name":"I am a Shopify merchant - why scan at all?","acceptedAnswer":{"@type":"Answer","text":"Shopify publishes poppy.json for you since November 13 2026, so a 404 or an HTML shell on the well-known path means something in your theme, app or proxy layer is overriding the platform default. Shopify stores also commonly serve no agent surface: the scan shows exactly what a personal agent sees when it arrives."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:680px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 28px}
+form{display:flex;gap:10px;margin-bottom:8px}
+input{flex:1;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:8px}
+button{padding:12px 20px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:32px}
+#result{display:none;border:1px solid var(--line);border-radius:12px;padding:24px}
+#result h2{margin:0 0 6px;font-size:1.2rem}
+.check{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.mark{font-weight:700;min-width:44px}
+.pass .mark{color:var(--ok)}.warn .mark{color:var(--warn)}.fail .mark{color:var(--bad)}
+.why{color:var(--mut);font-size:.85rem}
+.kit{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px}
+.kit a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+h2.sec{font-size:1.3rem;margin:36px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Is your store visible to Poppy agents?</h1>
+<p class="lead">Muse, Meta's AI agent, automatically looks for Poppy first on every site it visits &mdash; and since November 13 every Shopify store publishes a Poppy file. This free scan reads <code>/.well-known/poppy.json</code> on your live domain and grades exactly what a personal agent sees.</p>
+<form id="f">
+<input id="d" type="text" placeholder="yourstore.com" autocomplete="off" required>
+<button type="submit" id="go">Scan my domain</button>
+</form>
+<p class="hint">Six spec-level checks: file, protocol_version, surfaces, agent protocols, HTTPS-only, web sessions. GET-only, nothing stored.</p>
+<div id="result">
+<h2 id="headline"></h2>
+<div id="score" class="hint"></div>
+<div id="checks"></div>
+<div class="kit" id="kitline"></div>
+</div>
+
+<h2 class="sec">What each check means</h2>
+<p><strong>poppy_file</strong> &mdash; the discovery document a company publishes at <code>/.well-known/poppy.json</code> so personal agents know how to start sessions and sign in. A 404 means Muse treats your site as a plain page; an HTML app shell on the well-known path is the most common silent failure.</p>
+<p><strong>protocol_version</strong> &mdash; PAP 1.0 section 3.1 requires <code>major.minor</code>. Agents reject a document without a compatible version, so a malformed version silently disables the whole file.</p>
+<p><strong>surface_coverage</strong> &mdash; at least one of <code>agent</code> (conversation), <code>apis</code> (machine tasks) or <code>web</code> (browsing) must be advertised. Without any of them the agent finds the file but no way to work with you.</p>
+<p><strong>agent_protocols</strong> &mdash; each conversation protocol needs a <code>type</code>, an HTTPS <code>endpoint</code> and a <code>description</code> so the personal agent picks the right way to talk to your company agent.</p>
+<p><strong>HTTPS-only</strong> &mdash; section 3 is a hard rule: personal agents must not use any non-HTTPS URL the document defines.</p>
+<p><strong>web_browsing</strong> &mdash; without <code>browser_session_endpoint</code> agents browse as ordinary signed-out visitors; with it, a scoped, signed-in Session works.</p>
+
+<h2 class="sec">Poppy handles identity. Who handles checkout?</h2>
+<p>Poppy covers what happens <em>before</em> shopping: the agent arrives, says who it is, learns what it may do. The shopping itself runs on <strong>UCP</strong> &mdash; and Google's UCP checkout surfaces read the merchant's UCP discovery doc first. Score both halves: run the free <a href="/agent-commerce-check">UCP readiness scanner</a> after this one.</p>
+
+<h2 class="sec">Fix it or monitor it</h2>
+<p>The scan is the free tier. A full <strong>Readiness Audit</strong> ($149 founding, $249 list) covers Poppy + UCP + ACP together with evidence for every finding (URL, timestamp, raw capture) and a fix list your developer can ship. If everything passes, weekly drift monitoring from $99/mo keeps the score honest &mdash; well-known files 404 silently when a theme, app or proxy change lands.</p>
+<p class="small">Questions or a fix quote: sales@sipiteno.com. The Listing Kit below ships discovery files and robot rules as copy-paste templates.</p>
+<div class="kit"><p style="margin:0 0 8px">Prefer DIY? The <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z">$19 x402 Listing Kit</a> ships copy-paste discovery files, robots rules and catalog templates for one-person shops.</p></div>
+<p class="small">Related: <a href="/agent-commerce-check">UCP Checkout Readiness Scanner</a> &middot; <a href="/ucp-validator">UCP Profile Validator</a> &middot; <a href="/storefront-check">Storefront AI-Buyability Check</a> &middot; <a href="/agent-ready-commerce-checklist">Agent-Ready Commerce Checklist</a></p>
+</main>
+<script>
+var f = document.getElementById('f');
+var go = document.getElementById('go');
+var res = document.getElementById('result');
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = document.getElementById('d').value.trim();
+  if (!d) return;
+  go.disabled = true;
+  res.style.display = 'none';
+  fetch('/api/poppy-readiness?domain=' + encodeURIComponent(d))
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      go.disabled = false;
+      res.style.display = 'block';
+      var h = document.getElementById('headline');
+      var s = document.getElementById('score');
+      var c = document.getElementById('checks');
+      var k = document.getElementById('kitline');
+      h.textContent = '';
+      s.textContent = '';
+      c.textContent = '';
+      k.textContent = '';
+      if (j.error) {
+        var pe = document.createElement('p');
+        pe.textContent = j.error;
+        h.appendChild(pe);
+        return;
+      }
+      var head = document.createElement('p');
+      head.style.fontWeight = '600';
+      head.textContent = j.headline;
+      h.appendChild(head);
+      if (typeof j.score === 'number') {
+        s.textContent = 'Score ' + j.score + '/100 - ' + j.verdict + (j.is_shopify ? ' - Shopify store detected' : '') + ' - checked ' + j.checked_at + ' (GET-only, nothing stored)';
+      } else {
+        s.textContent = j.checked_at || '';
+      }
+      (j.checks || []).forEach(function (chk) {
+        var row = document.createElement('div');
+        row.className = 'check ' + (chk.status || '').toLowerCase();
+        var mark = document.createElement('span');
+        mark.className = 'mark';
+        mark.textContent = chk.status || '';
+        var body = document.createElement('div');
+        var t = document.createElement('div');
+        t.textContent = chk.check + ': ' + chk.note;
+        body.appendChild(t);
+        if (chk.why) {
+          var w = document.createElement('div');
+          w.className = 'why';
+          w.textContent = chk.why;
+          body.appendChild(w);
+        }
+        row.appendChild(mark);
+        row.appendChild(body);
+        c.appendChild(row);
+      });
+      var kt = document.createElement('p');
+      kt.style.margin = '0';
+      kt.textContent = j.what_next || '';
+      k.appendChild(kt);
+      var kl = document.createElement('p');
+      kl.style.margin = '8px 0 0';
+      var a = document.createElement('a');
+      a.href = j.next_scan || '/agent-commerce-check';
+      a.textContent = 'Next: score the UCP checkout half (free scan)';
+      kl.appendChild(a);
+      k.appendChild(kl);
+    })
+    .catch(function () {
+      go.disabled = false;
+      res.style.display = 'block';
+      document.getElementById('headline').textContent = 'Scan failed to complete - try again in a minute.';
+    });
+});
+</script>
+</body>
+</html>

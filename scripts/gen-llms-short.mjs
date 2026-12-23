@@ -52,6 +52,7 @@ lines.push("- [x402 preflight tools compared](https://sipiteno.com/x402-prefligh
 lines.push("- [ACP vs UCP vs AP2 vs x402 compared](https://sipiteno.com/agentic-commerce-protocols-compared): what each payment protocol standardises, dated Dec 2026; free read");
 lines.push("- [AI discovery check](https://sipiteno.com/ai-discovery-check): free audit of llms.txt, AI crawler rules and discovery links");
 lines.push("- [Agent commerce protocol scanner](https://sipiteno.com/agent-commerce-check): free scan of a store's UCP discovery (both paths), assistant-agent robots policy, Product data, llms.txt and sitemap");
+lines.push("- [Poppy readiness check](https://sipiteno.com/poppy-readiness-check): free scan of a domain's Poppy (Personal Agent Protocol 1.0) file at /.well-known/poppy.json - version, surfaces, agent protocols, HTTPS-only, web sessions");
 lines.push("- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores and agencies ahead of Google's WooCommerce UCP onboarding; free scan");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
