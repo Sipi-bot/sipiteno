@@ -362,6 +362,29 @@ const SEO = toolFacts();
 const escHtml = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const HOME_X402_TITLE = `${SEO.count} x402 tools for AI agents on Base: pay per call in USDC | Sipiteno`;
 const HOME_X402_DESC = `${SEO.count} machine-payable tools your AI agent calls without an API key: pre-checks before it pays or signs, SaaS unit economics, crypto and data lookups. From ${SEO.minPrice} to ${SEO.maxPrice} per call in USDC on Base via x402, free preview on every tool. MCP server: com.sipiteno/agent-prechecks.`;
+// AEO pass (23 Dec 2026): facts only from toolFacts() and approved copy strings.
+const HOME_FAQS = [
+  ["What is Sipiteno?", `Sipiteno is a catalog of ${SEO.count} machine-payable API tools for AI agents: pre-checks an agent runs before it pays, signs or sends, plus SaaS unit economics, crypto and data lookups. Agents pay per call in USDC on Base via x402.`],
+  ["How much does a Sipiteno tool call cost?", `Paid calls cost ${SEO.minPrice} to ${SEO.maxPrice} per call in USDC on Base. There is no API key, no account and no monthly plan, and every tool has a free preview that returns the full answer format before any payment.`],
+  ["How does an AI agent pay for a Sipiteno tool?", `The agent calls the free preview to see the answer format, then calls the paid endpoint. The paid endpoint answers HTTP 402 with the exact price and payment details; the agent pays in USDC on Base through x402, and the same request with the payment proof returns the result.`],
+  ["Do MCP agents get the same tools?", `Yes. The same tools are available through the MCP server com.sipiteno/agent-prechecks, and every tool exposes machine-readable discovery through llms.txt and the x402 manifest.`],
+];
+const HOME_FAQ_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://sipiteno.com/#faq",
+  mainEntity: HOME_FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+const HOME_APP_SCHEMA = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Sipiteno",
+  url: "https://sipiteno.com",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Web",
+  description: HOME_X402_DESC,
+  offers: { "@type": "AggregateOffer", lowPrice: Number((SEO.minAtomic / 1000000).toFixed(4)), highPrice: Number((SEO.maxAtomic / 1000000).toFixed(4)), priceCurrency: "USD" },
+};
 const HOME_FEATURED = ["preflight", "package-guard", "vat-check", "iban-check", "sanctions-screen", "tx-guard", "token-safety", "sign-or-stop", "domain-trust", "email-check", "fx-rate", "source-search"];
 function buildAgentHomeBody() {
   const items = HOME_FEATURED.map(sl => SEO.tools.find(t => t.slug === sl)).filter(Boolean)
@@ -378,6 +401,10 @@ function buildAgentHomeBody() {
       <h2>How an agent pays</h2>
       <ol><li>Call the free preview to see the answer format. The preview is not charged.</li><li>Call the paid endpoint. It answers HTTP 402 with the price and payment details.</li><li>Pay in USDC on Base with the x402 protocol and repeat the call to get the full JSON answer.</li></ol>
       <p>Agents that speak MCP can use the same tools through the MCP server com.sipiteno/agent-prechecks. Machine-readable lists: <a href="https://sipiteno.com/.well-known/x402">/.well-known/x402</a>, <a href="https://sipiteno.com/openapi.json">openapi.json</a>, <a href="https://sipiteno.com/llms.txt">llms.txt</a>.</p>
+      <h2>Sipiteno vs the alternatives</h2>
+      <p>See how per-call x402 pricing compares with traditional agent-API pricing in the <a href="https://sipiteno.com/agent-api-pricing-benchmarks">agent API pricing benchmarks</a>, and how x402 compares with other agent commerce protocols in the <a href="https://sipiteno.com/agent-commerce-standards-comparison">agent commerce standards comparison</a>.</p>
+      <h2>Questions agents and developers ask</h2>
+      ${HOME_FAQS.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join("\n      ")}
       <h2>Other Sipiteno offers</h2>
       <p>Appointment-setting agencies: the <a href="https://sipiteno.com/monday-dial-sheet">Monday Dial Sheet</a> and <a href="https://sipiteno.com/research-list">raw research rows</a>.</p>`;
 }
@@ -828,7 +855,7 @@ const corePages = [
     title: HOME_X402_TITLE,
     description: HOME_X402_DESC,
     canonicalUrl: "https://sipiteno.com/",
-    schemas: [orgSchema, webSiteSchema],
+    schemas: [orgSchema, webSiteSchema, HOME_FAQ_SCHEMA, HOME_APP_SCHEMA],
     breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }],
     bodyContent: buildHomepageBody(),
   },
