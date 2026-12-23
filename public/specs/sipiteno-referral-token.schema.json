@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sipiteno.com/specs/sipiteno-referral-token.schema.json",
+  "title": "Sipiteno Referral Token (v1)",
+  "description": "Attribution token for the reciprocal referral arrangement: when a buyer agent discovers and pays an x402 seller surface that was verified through a Sipiteno referral channel, the seller settles 20% of net revenue from that buyer for 12 months. The token is a signed JWT (Ed25519, EdDSA) issued by Sipiteno at referral-registration time and bound to an exact seller identity; payments counted for attribution are external buyer payments on all rails, never the seller's own wallets or test transactions.",
+  "terms": {
+    "commission_rate": "0.20",
+    "attribution_window_months": 12,
+    "counting_rule": "All payment rails counted together; excluded: seller-owned wallets, documented test wallets, catalog verification probes. Real Athens date applies for window boundaries.",
+    "settlement": "Monthly, USDC on Base, itemized statement emitted with each settlement.",
+    "no_fees": "No setup fee, no subscription, no automatic commitment; commercial activation is mutually approved in writing before any obligation begins."
+  },
+  "type": "object",
+  "required": ["token_format", "claims", "verification"],
+  "properties": {
+    "token_format": {
+      "type": "object",
+      "required": ["compact", "alg", "typ"],
+      "properties": {
+        "compact": {"type": "string", "description": "Standard three-segment JWT (header.payload.signature), base64url."},
+        "alg": {"const": "EdDSA", "description": "Ed25519 per RFC 8032."},
+        "typ": {"const": "JWT"},
+        "kid": {"type": "string", "description": "Header claim: Sipiteno signing key id; public key at https://sipiteno.com/specs/keys/<kid>.json."}
+      }
+    },
+    "claims": {
+      "type": "object",
+      "required": ["iss", "sub", "seller", "iat", "nbf", "exp", "rate_bps", "window_months", "scope"],
+      "properties": {
+        "iss": {"const": "https://sipiteno.com"},
+        "sub": {"type": "string", "description": "Referral registration id, e.g. ref_2027_00042."},
+        "seller": {
+          "type": "object",
+          "required": ["domain"],
+          "description": "The exact seller identity the token is bound to. Payments only attribute when they come from this seller's verified surfaces.",
+          "properties": {
+            "domain": {"type": "string", "description": "Exact registrable domain, e.g. macaroonnetwork.com."},
+            "verified_surface_ids": {"type": "array", "items": {"type": "string"}, "description": "Surface ids from Sipiteno verification reports that qualify for attribution."},
+            "pay_to_allowlist": {"type": "array", "items": {"type": "string"}, "description": "Seller-controlled settlement addresses recognized for attribution matching."}
+          }
+        },
+        "channel": {"type": "string", "description": "Referral channel id that produced the buyer, e.g. paidbybots, partner-macaroon."},
+        "iat": {"type": "integer", "description": "Issued-at, epoch seconds."},
+        "nbf": {"type": "integer"},
+        "exp": {"type": "integer", "description": "Token expiry equals iat + 12 months (window boundary in real Athens time)."},
+        "rate_bps": {"const": 2000, "description": "Commission in basis points: 2000 = 20%."},
+        "window_months": {"const": 12},
+        "scope": {"const": "external-buyer-payments", "description": "Attribution scope: payments from buyers that are not the seller's own wallets or test transactions."}
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["steps"],
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {"type": "string"},
+          "example": ["Fetch public key for header kid from sipiteno.com/specs/keys/", "Verify EdDSA signature over header.payload", "Check nbf <= now < exp", "Match settlement address against claims.seller.pay_to_allowlist", "Reject payments originating from seller-owned or test wallets (never attributed)"]
+        },
+        "revocation": "Sipiteno may revoke by publishing kid to a revocation list under https://sipiteno.com/specs/keys/ (published at commercial activation); consumers check at settlement time. During the integration phase revocation is communicated in writing."
+      }
+    }
+  }
+}

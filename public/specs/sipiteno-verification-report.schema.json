@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sipiteno.com/specs/sipiteno-verification-report.schema.json",
+  "title": "Sipiteno Verification Report (signed)",
+  "description": "Signed counterparty verification result returned by Sipiteno and consumed by buyer-side authorization layers (e.g. AI Cost Guardian). The payload is canonical JSON (RFC 8785 JCS) signed with Ed25519; the signature is detached (not embedded) so the payload stays a pure JSON document. Fail-closed rule for consumers: absence of a pass decision, an invalid signature, an expired timestamp or an unverifiable payload MUST be treated as non-pass and payment authorization MUST NOT proceed.",
+  "type": "object",
+  "required": ["report_version", "generated_at", "verdict", "target", "checks", "issuer", "sig"],
+  "properties": {
+    "report_version": {"const": "1.0"},
+    "generated_at": {"type": "string", "format": "date-time", "description": "ISO 8601 UTC. Consumers reject reports older than max_age_s (default 300) as expired: verdicts are live-surface statements, not certificates."},
+    "max_age_s": {"type": "integer", "default": 300, "description": "Freshness window the issuer guarantees for this verdict."},
+    "verdict": {"enum": ["pass", "non-pass", "unverifiable"], "description": "Only 'pass' may allow payment authorization to proceed. 'unverifiable' and 'non-pass' both fail closed."},
+    "verdict_reason": {"type": "string", "description": "One-line human-readable reason for the verdict."},
+    "target": {
+      "type": "object",
+      "required": ["url"],
+      "properties": {
+        "url": {"type": "string", "format": "uri"},
+        "surface_kind": {"enum": ["x402-endpoint", "x402-discovery-doc", "catalog", "mcp-server", "agent-card"]}
+      }
+    },
+    "checks": {
+      "type": "array",
+      "description": "Individual probe results. All checks referenced by the verdict are included.",
+      "items": {
+        "type": "object",
+        "required": ["check", "result"],
+        "properties": {
+          "check": {"enum": ["discovery_doc_parse", "challenge_402_shape", "challenge_price_match", "payto_stability", "asset_network_match", "preview_free_match", "tls_validity", "challenge_freshness"]},
+          "result": {"enum": ["pass", "fail", "warn"]},
+          "detail": {"type": "string"},
+          "observed": {"type": ["object", "null"], "description": "Raw observed values, e.g. {\"amount\": \"2000\", \"network\": \"eip155:8453\"}."}
+        }
+      }
+    },
+    "payment_requirements": {
+      "type": ["object", "null"],
+      "description": "What an authorized payment would need, as observed in the live 402 challenge. Never an instruction to pay; authorization remains the consumer's decision layer.",
+      "properties": {
+        "scheme": {"type": "string"},
+        "network": {"type": "string"},
+        "asset": {"type": "string", "description": "Contract address of the settlement asset."},
+        "amount": {"type": "string", "description": "Decimal integer in asset base units (USDC: 6 decimals)."},
+        "pay_to": {"type": "string"},
+        "observed_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "issuer": {
+      "type": "object",
+      "required": ["id", "key_id"],
+      "properties": {
+        "id": {"const": "https://sipiteno.com"},
+        "key_id": {"type": "string", "description": "Signing key identifier. The public key registry (https://sipiteno.com/specs/keys/) is published at commercial activation together with rotation history; during the integration phase keys are exchanged out-of-band between the parties."},
+        "alg": {"const": "Ed25519"}
+      }
+    },
+    "sig": {
+      "type": "object",
+      "required": ["payload_digest", "signature"],
+      "properties": {
+        "payload_digest": {"type": "string", "description": "SHA-256 of the canonicalized (RFC 8785) report object excluding the 'sig' property, hex-encoded."},
+        "signature": {"type": "string", "description": "Ed25519 signature over the payload_digest bytes (not over the digest hex string), base64url, no padding."},
+        "timestamp": {"type": "string", "format": "date-time", "description": "Signing time; must be within 60s of generated_at."}
+      }
+    }
+  },
+  "fail_closed_consumption": {
+      "step_1": "Verify payload_digest matches SHA-256 of canonicalized payload (RFC 8785) excluding 'sig'.",
+      "step_2": "Verify Ed25519 signature over the digest bytes against the issuer's key for key_id; unknown key_id = unverifiable.",
+      "step_3": "Check generated_at freshness against max_age_s; stale = non-pass.",
+      "step_4": "Accept payment authorization only if verdict == 'pass' AND every check in the verdict-critical set is 'pass'. Any other state fails closed.",
+      "reference_implementation": "Node.js (node:crypto Ed25519) reference verifier ships with the integration draft this week."
+  }
+}
