@@ -7,7 +7,7 @@
 <meta name="description" content="x402 Readiness Verdict: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.10 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/x402-readiness-verdict">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"x402 Readiness Verdict","item":"https://sipiteno.com/x402-tools/x402-readiness-verdict"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"x402 Readiness Verdict","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-readiness-verdict","description":"a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, plus browser-agent readiness: PAYMENT-REQUIRED/body challenge readable and Access-Control-Allow-Origin on the 402 (top leak in the…","offers":{"@type":"Offer","price":"0.10","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"x402 Readiness Verdict","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/x402-readiness-verdict","description":"a bare GET is scored against the wall - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, browser-agent readiness (PAYMENT-REQUIRED/body challenge, CORS). Flavor-aware: crypto walls score micro-USDC criteria; AWS Marketplace fiat…","offers":{"@type":"Offer","price":"0.10","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -35,7 +35,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
-<p>a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, plus browser-agent readiness: PAYMENT-REQUIRED/body challenge readable and Access-Control-Allow-Origin on the 402 (top leak in the 21 Dec sweep: 57.3% failed). Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.</p>
+<p>a bare GET is scored against the wall - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, browser-agent readiness (PAYMENT-REQUIRED/body challenge, CORS). Flavor-aware: crypto walls score micro-USDC criteria; AWS Marketplace fiat walls (aws:*) score fiat criteria. Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-readiness-verdict-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-readiness-verdict">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>url</code> (required) - Absolute https URL of the seller endpoint to audit, e</li></ul>
@@ -64,7 +64,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
 <h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-workspace-mcp-quota-fit">Workspace MCP Quota Fit</a></li><li><a href="/x402-tools/x402-price-cap-fit">x402 Price Cap Fit</a></li><li><a href="/x402-tools/x402-settlement-survival">x402 Settlement Survival</a></li><li><a href="/x402-tools/x402-shibarium-rail-fit">x402 Shibarium Rail Fit</a></li><li><a href="/x402-tools/x402-catalog-shortlist">x402 Catalog Shortlist</a></li><li><a href="/x402-tools/x402-payer-quality-classifier">x402 Payer Quality Classifier</a></li><li><a href="/x402-tools/x402-xdc-rail-fit">x402 XDC Rail Fit</a></li><li><a href="/x402-tools/x402-personal-agent-opt">x402 Personal Agent Opt</a></li></ul>
-<footer>Sipiteno runs 644 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<footer>Sipiteno runs 654 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>

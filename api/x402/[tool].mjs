@@ -38,6 +38,16 @@ import { dependencyTrustVerdictTool } from "../_lib/x402tools/dependency-trust-v
 import { specDriftTool } from "../_lib/x402tools/x402-spec-drift.mjs";
 import { outageCostTool } from "../_lib/x402tools/x402-facilitator-outage-cost.mjs";
 import { identityBindingTool } from "../_lib/x402tools/x402-identity-binding.mjs";
+import { yamlJsonTool } from "../_lib/x402tools/x402-yaml-json.mjs";
+import { xmlJsonTool } from "../_lib/x402tools/x402-xml-json.mjs";
+import { jsonFlattenTool } from "../_lib/x402tools/x402-json-flatten.mjs";
+import { localeNumberTool } from "../_lib/x402tools/x402-locale-number.mjs";
+import { jsonPathTool } from "../_lib/x402tools/x402-jsonpath.mjs";
+import { githubRepoStatsTool } from "../_lib/x402tools/x402-github-repo-stats.mjs";
+import { awsFiatVerdictTool } from "../_lib/x402tools/x402-aws-fiat-verdict.mjs";
+import { emailDnsVerdictTool } from "../_lib/x402tools/x402-email-dns-verdict.mjs";
+import { sslExpiryVerdictTool } from "../_lib/x402tools/x402-ssl-expiry-verdict.mjs";
+import { llmsTxtVerdictTool } from "../_lib/x402tools/x402-llms-txt-verdict.mjs";
 import { agentJobAuditTool } from "../_lib/x402tools/agent-job-audit.mjs";
 import { readinessVerdictTool } from "../_lib/x402tools/x402-readiness-verdict.mjs";
 import { refundPromiseVerdictTool } from "../_lib/x402tools/x402-refund-promise-verdict.mjs";
@@ -687,6 +697,16 @@ export const TOOLS = {
   "x402-spec-drift": specDriftTool,
   "x402-facilitator-outage-cost": outageCostTool,
   "x402-identity-binding": identityBindingTool,
+  "x402-yaml-json": yamlJsonTool,
+  "x402-xml-json": xmlJsonTool,
+  "x402-json-flatten": jsonFlattenTool,
+  "x402-locale-number": localeNumberTool,
+  "x402-jsonpath": jsonPathTool,
+  "x402-github-repo-stats": githubRepoStatsTool,
+  "x402-aws-fiat-verdict": awsFiatVerdictTool,
+  "x402-email-dns-verdict": emailDnsVerdictTool,
+  "x402-ssl-expiry-verdict": sslExpiryVerdictTool,
+  "x402-llms-txt-verdict": llmsTxtVerdictTool,
   "dependency-trust-verdict": dependencyTrustVerdictTool,
   "agent-job-audit": agentJobAuditTool,
   "x402-readiness-verdict": readinessVerdictTool,

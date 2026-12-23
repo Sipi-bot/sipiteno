@@ -1,5 +1,5 @@
 {
- "count": 644,
+ "count": 654,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -1458,6 +1458,86 @@
    "price": "$0.01",
    "priceAtomic": 10000,
    "path": "/api/x402/x402-identity-binding"
+  },
+  {
+   "slug": "x402-yaml-json",
+   "page": "x402-yaml-json",
+   "name": "x402 YAML to JSON",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-yaml-json"
+  },
+  {
+   "slug": "x402-xml-json",
+   "page": "x402-xml-json",
+   "name": "x402 XML to JSON",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-xml-json"
+  },
+  {
+   "slug": "x402-json-flatten",
+   "page": "x402-json-flatten",
+   "name": "x402 JSON Flatten",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-json-flatten"
+  },
+  {
+   "slug": "x402-locale-number",
+   "page": "x402-locale-number",
+   "name": "x402 Locale Number",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-locale-number"
+  },
+  {
+   "slug": "x402-jsonpath",
+   "page": "x402-jsonpath",
+   "name": "x402 JSONPath",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-jsonpath"
+  },
+  {
+   "slug": "x402-github-repo-stats",
+   "page": "x402-github-repo-stats",
+   "name": "x402 GitHub Repo Stats",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-github-repo-stats"
+  },
+  {
+   "slug": "x402-aws-fiat-verdict",
+   "page": "x402-aws-fiat-verdict",
+   "name": "x402 AWS Fiat Verdict",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/x402-aws-fiat-verdict"
+  },
+  {
+   "slug": "x402-email-dns-verdict",
+   "page": "x402-email-dns-verdict",
+   "name": "x402 Email DNS Verdict",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/x402-email-dns-verdict"
+  },
+  {
+   "slug": "x402-ssl-expiry-verdict",
+   "page": "x402-ssl-expiry-verdict",
+   "name": "x402 SSL Expiry Verdict",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/x402-ssl-expiry-verdict"
+  },
+  {
+   "slug": "x402-llms-txt-verdict",
+   "page": "x402-llms-txt-verdict",
+   "name": "x402 llms.txt Verdict",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/x402-llms-txt-verdict"
   },
   {
    "slug": "dependency-trust-verdict",
