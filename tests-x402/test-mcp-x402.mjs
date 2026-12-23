@@ -12,7 +12,7 @@ const PRICES = { sign_or_stop: 10000, preflight: 5000, trust_check: 5000, packag
 // initialize
 let r = await rpc({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "1" } } });
 ok(r.code === 200 && r.body.result.protocolVersion === "2025-06-18", "initialize negotiates 2025-06-18");
-ok(r.body.result.capabilities.tools && r.body.result.serverInfo.name === "com.sipiteno/agent-prechecks", "initialize advertises tools + serverInfo");
+ok(r.body.result.capabilities.tools && r.body.result.capabilities.resources && r.body.result.capabilities.extensions && r.body.result.capabilities.extensions["io.modelcontextprotocol/skills"] && r.body.result.serverInfo.name === "com.sipiteno/agent-prechecks", "initialize advertises tools + skills extension + serverInfo");
 r = await rpc({ jsonrpc: "2.0", id: 2, method: "initialize", params: { protocolVersion: "1999-01-01" } });
 ok(r.body.result.protocolVersion === "2025-11-25", "unknown protocol version -> latest supported");
 r = await rpc({ jsonrpc: "2.0", method: "notifications/initialized" });
