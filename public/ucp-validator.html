@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCP Validator: Free Check of Your /.well-known/ucp Discovery Document | Sipiteno</title>
+<meta name="description" content="Free UCP validator: paste your /.well-known/ucp discovery profile and check it against the UCP spec - version field, services and payment_handlers registries, capability entries (version, spec, schema), extends references, checkout capability. Nothing leaves your browser.">
+<meta name="keywords" content="ucp validator, ucp discovery validator, universal commerce protocol validator, well-known ucp check, ucp manifest check, agentic commerce validation, google ucp onboarding">
+<link rel="canonical" href="https://sipiteno.com/ucp-validator">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"UCP Validator","url":"https://sipiteno.com/ucp-validator","applicationCategory":"DeveloperApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free validator for UCP discovery profiles (/.well-known/ucp) and feed/response documents: checks the required version field, services and payment_handlers registries, capability entries (version, spec, schema), extends references and checkout capability per the UCP spec. Runs entirely in the browser."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does a valid UCP discovery profile require?","acceptedAnswer":{"@type":"Answer","text":"Per the UCP spec, the business discovery document at /.well-known/ucp must be a JSON object with a version field in YYYY-MM-DD format, and the business schema requires both a services registry and a payment_handlers registry, each keyed by reverse-domain name with arrays as values. Capabilities are declared in an optional capabilities registry using the same shape; each capability entry requires a version and conventionally carries spec and schema URLs. A document missing services or payment_handlers does not satisfy the business discovery profile."}},
+{"@type":"Question","name":"How does the validator know whether my document is a discovery profile or a feed document?","acceptedAnswer":{"@type":"Answer","text":"The validator auto-detects the mode: a document with a top-level version field is checked as a discovery profile; a document with a top-level status field and no version is checked as a UCP response/feed document, which requires a status value and optional capability and payment handler registries with the same reverse-domain keys."}},
+{"@type":"Question","name":"Why does the validator warn when there is no checkout capability?","acceptedAnswer":{"@type":"Answer","text":"Discovery tells an agent what you support. If neither the registry keys nor the capability entries mention checkout (the standard capability is dev.ucp.shopping.checkout), an agent that reads your profile can browse but cannot buy - the merchant stays visible but unpurchasable in agentic surfaces like Google AI Mode and Gemini shopping."}},
+{"@type":"Question","name":"What does an extends warning mean?","acceptedAnswer":{"@type":"Answer","text":"Extensions compose onto base capabilities with an extends field. Per the spec, an extension whose parent capability is not in the negotiated intersection is automatically pruned - so declaring dev.ucp.shopping.discount with extends: dev.ucp.shopping.checkout while the checkout capability is missing means the extension never activates. The validator warns so you can add the parent or drop the orphan."}},
+{"@type":"Question","name":"Where do I run a full store-level agent-readiness scan?","acceptedAnswer":{"@type":"Answer","text":"This validator checks one pasted document. For the whole store - UCP discovery on both well-known paths, robots policy by agent type, product and offer data, llms.txt and sitemap - run the free agent-commerce-check scanner at sipiteno.com/agent-commerce-check; it reads the store from the agent's side and returns a 0-100 score."}}
+]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--brand:#4f46e5;--ok:#059669;--bad:#dc2626;--warn:#d97706}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:880px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 20px}
+textarea{width:100%;min-height:240px;padding:12px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:9px;resize:vertical}
+.gen{margin-top:12px;padding:12px 22px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+#out{display:none;margin-top:22px}
+.res{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:10px;font-size:.92rem}
+.res.ok{border-color:#a7f3d0;background:#f0fdf4}
+.res.bad{border-color:#fecaca;background:#fef2f2}
+.res.warn{border-color:#fde68a;background:#fffbeb}
+.res b{display:block;margin-bottom:2px}
+.stat{margin-bottom:12px;font-size:.95rem}
+.stat span{font-weight:700}
+.kitline{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px;font-size:.95rem}
+.kitline a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>Is your UCP discovery document valid?</h1>
+<p class="lead">Paste the JSON your store serves at <strong>/.well-known/ucp</strong> (or a UCP feed/response document). Get a spec-level check: version field, services and payment_handlers registries, capability entries, extends references, checkout capability. Nothing leaves your browser.</p>
+<textarea id="src" spellcheck="false" placeholder='{
+  "version": "2026-10-08",
+  "services": {
+    "dev.ucp.shopping": [
+      { "version": "2026-10-08", "spec": "https://ucp.dev/2026-10-08/specification/shopping", "schema": "https://ucp.dev/2026-10-08/schemas/shopping.json" }
+    ]
+  },
+  "payment_handlers": {
+    "com.google.pay": [
+      { "version": "2026-10-08", "spec": "https://ucp.dev/2026-10-08/payments/google-pay" }
+    ]
+  },
+  "capabilities": {
+    "dev.ucp.shopping.checkout": [
+      { "version": "2026-10-08", "spec": "https://ucp.dev/2026-10-08/specification/shopping/checkout", "schema": "https://ucp.dev/2026-10-08/schemas/shopping/checkout.json" }
+    ]
+  }
+}'></textarea>
+<button class="gen" id="b" type="button">Validate</button>
+<div id="out"></div>
+<div class="kitline">Want the whole store checked, not one document? The <b>agent-commerce-check</b> scans UCP discovery on both well-known paths, robots policy by agent type, product data, llms.txt and sitemap - free, from the agent's side. <a href="https://sipiteno.com/agent-commerce-check" rel="nofollow">Run the free scan</a></div>
+<p class="small">Related free tools: <a href="/ai-robots-txt-generator">AI robots.txt generator</a> &middot; <a href="/woocommerce-ucp-checklist">WooCommerce UCP checklist</a> &middot; <a href="/agentic-commerce-protocols-compared">UCP vs ACP vs AP2 vs x402</a> &middot; <a href="/ai-discovery-check">AI discovery check</a> &middot; <a href="/llms-txt-validator">llms.txt validator</a></p>
+</main>
+<script>
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const RDN_RE = /^[a-z](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9_-]*[a-z0-9_])?)+$/; // exact spec pattern from ucp.dev reverse_domain_name.json
+function isHttpsUrl(v){ return typeof v === "string" && /^https:\/\/.+/i.test(v); }
+function checkRegistry(obj, name, results, required) {
+  if (!(name in obj)) {
+    results.push(required ? { s: "bad", t: name + " registry missing", d: "The " + name + " registry is required for this document type. Agents reading your profile cannot resolve what you support." } : { s: "warn", t: name + " registry not present", d: "Optional for this document type, but without it the agent gets no " + name.replace("_", " ") + " information." });
+    return null;
+  }
+  if (obj[name] === null || typeof obj[name] !== "object" || Array.isArray(obj[name])) {
+    results.push({ s: "bad", t: name + " must be an object", d: "Spec: " + name + " is a registry keyed by reverse-domain name with arrays as values." });
+    return null;
+  }
+  const keys = Object.keys(obj[name]);
+  if (keys.length === 0) {
+    results.push({ s: required ? "bad" : "warn", t: name + " registry is empty", d: required ? "An empty " + name + " registry fails the business discovery profile requirement." : "Declared but empty - agents get no " + name.replace("_", " ") + " entries." });
+    return keys;
+  }
+  for (const k of keys) {
+    if (!RDN_RE.test(k)) results.push({ s: "bad", t: "Key \"" + k + "\" is not a valid reverse-domain name", d: "Registries are keyed by reverse-domain names per the spec pattern (e.g. dev.ucp.shopping.checkout, com.google.pay) - a non-conforming key fails schema validation." });
+    const arr = obj[name][k];
+    if (!Array.isArray(arr)) { results.push({ s: "bad", t: name + "[\"" + k + "\"] must be an array", d: "Spec: registry values are arrays of versioned entries." }); continue; }
+    arr.forEach((e, i) => {
+      if (e === null || typeof e !== "object" || Array.isArray(e)) { results.push({ s: "bad", t: name + "[\"" + k + "\"][" + i + "] must be an object", d: "Each entry declares one version of the capability, service or handler." }); return; }
+      if (!("version" in e) || !DATE_RE.test(String(e.version))) results.push({ s: "bad", t: name + "[\"" + k + "\"][" + i + "]: version missing or not YYYY-MM-DD", d: "The version field is required on every entry and uses the date-based format, e.g. 2026-10-08." });
+      if (!("spec" in e) || !isHttpsUrl(e.spec)) results.push({ s: "warn", t: name + "[\"" + k + "\"][" + i + "]: spec URL missing", d: "Carry the human-readable specification URL so agent developers can resolve the contract." });
+      if (name === "capabilities" && (!("schema" in e) || !isHttpsUrl(e.schema))) results.push({ s: "warn", t: "capabilities[\"" + k + "\"][" + i + "]: schema URL missing", d: "The schema URL is what a platform validates payloads against before it calls the capability." });
+    });
+  }
+  results.push({ s: "ok", t: name + " registry: " + keys.length + " key(s) checked", d: keys.join(", ") });
+  return keys;
+}
+function runChecks(src) {
+  const results = [];
+  let obj;
+  try { obj = JSON.parse(src); } catch (e) { results.push({ s: "bad", t: "Not valid JSON", d: String(e.message || e) }); return { results, mode: "parse-error", verdict: "FAIL" }; }
+  if (obj === null || typeof obj !== "object" || Array.isArray(obj)) { results.push({ s: "bad", t: "Document must be a JSON object", d: "UCP documents are objects, not arrays or scalars." }); return { results, mode: "shape", verdict: "FAIL" }; }
+  const hasVersion = "version" in obj;
+  const hasStatus = "status" in obj;
+  let mode, hardFail = 0, warn = 0, capKeys = null;
+  if (hasVersion) {
+    mode = "discovery profile (/.well-known/ucp)";
+    if (!DATE_RE.test(String(obj.version))) { results.push({ s: "bad", t: "version \"" + obj.version + "\" is not YYYY-MM-DD", d: "The version field uses the date-based protocol version format, e.g. 2026-10-08." }); hardFail++; } else results.push({ s: "ok", t: "version: " + obj.version, d: "Date-based protocol version present." });
+    const svc = checkRegistry(obj, "services", results, true); if (results[results.length - 1].s === "bad") hardFail++;
+    const ph = checkRegistry(obj, "payment_handlers", results, true); if (results[results.length - 1].s === "bad") hardFail++;
+    capKeys = checkRegistry(obj, "capabilities", results, false); if (results[results.length - 1].s === "warn") warn++;
+    if ("supported_versions" in obj) {
+      const sv = obj.supported_versions;
+      if (typeof sv === "object" && sv && !Array.isArray(sv)) {
+        for (const k of Object.keys(sv)) { if (!DATE_RE.test(k)) results.push({ s: "warn", t: "supported_versions key \"" + k + "\" is not YYYY-MM-DD", d: "Keys are protocol versions." }); else if (!isHttpsUrl(sv[k])) results.push({ s: "warn", t: "supported_versions[\"" + k + "\"] must be an https URL", d: "Each entry points to a complete self-contained profile for that version." }); }
+        results.push({ s: "ok", t: "supported_versions: " + Object.keys(sv).length + " older version(s) advertised", d: "Older protocol versions linked to their full profiles." });
+      } else { results.push({ s: "warn", t: "supported_versions must be an object keyed by version", d: "Omit it entirely if you support only the current version." }); warn++; }
+    }
+    if (capKeys) {
+      const allText = JSON.stringify(obj.capabilities || {}).toLowerCase();
+      const hasCheckout = capKeys.some(k => /checkout/i.test(k)) || /"checkout"/i.test(allText);
+      if (!hasCheckout) { results.push({ s: "warn", t: "No checkout capability declared", d: "An agent reading this profile can browse but cannot buy - the standard capability is dev.ucp.shopping.checkout." }); warn++; }
+      else results.push({ s: "ok", t: "Checkout capability declared", d: "Agents can resolve a purchase path from this profile." });
+      const hasCheckoutCap = capKeys.some(k => /checkout/i.test(k));
+      const phKeys = typeof obj.payment_handlers === "object" && obj.payment_handlers ? Object.keys(obj.payment_handlers) : [];
+      if (hasCheckoutCap && phKeys.length === 0) { results.push({ s: "warn", t: "Checkout declared but payment_handlers empty", d: "Without a payment handler the checkout capability has no settlement path." }); warn++; }
+      for (const k of capKeys) {
+        for (const e of (Array.isArray(obj.capabilities[k]) ? obj.capabilities[k] : [])) {
+          if (e && typeof e === "object" && "extends" in e && typeof e.extends === "string") {
+            if (!capKeys.includes(e.extends)) { results.push({ s: "warn", t: "Extension \"" + k + "\" extends \"" + e.extends + "\" which is not declared", d: "Per the spec the extension is automatically pruned - it never activates without its parent capability." }); warn++; }
+          }
+        }
+      }
+    } else { results.push({ s: "warn", t: "No capabilities declared", d: "Discovery without capabilities tells agents nothing actionable beyond services and handlers." }); warn++; }
+  } else if (hasStatus) {
+    mode = "response/feed document";
+    if (typeof obj.status !== "string" || !obj.status) { results.push({ s: "bad", t: "status must be a non-empty string", d: "Response and feed documents require a status field." }); hardFail++; } else results.push({ s: "ok", t: "status: " + obj.status, d: "Status field present." });
+    checkRegistry(obj, "capabilities", results, false);
+    checkRegistry(obj, "payment_handlers", results, false);
+    if ("version" in obj === false && !("ucp" in obj)) results.push({ s: "warn", t: "No version in a response document", d: "Responses usually confirm the negotiated protocol version so the platform knows the active feature set." }); warn++;
+  } else { mode = "unknown"; results.push({ s: "bad", t: "Neither version nor status at the top level", d: "Discovery profiles carry version; response/feed documents carry status. This document matches neither UCP shape." }); hardFail++; }
+  for (const r of results) { if (r.s === "bad") hardFail++; if (r.s === "warn") warn++; }
+  const verdict = hardFail > 0 ? "FAIL" : (warn > 0 ? "WARNINGS" : "PASS");
+  return { results, mode, verdict, hardFail, warn };
+}
+const out = document.getElementById("out");
+document.getElementById("b").addEventListener("click", () => {
+  const src = document.getElementById("src").value;
+  if (!src.trim()) { out.style.display = "block"; out.innerHTML = '<div class="res bad"><b>Paste a document first</b></div>'; return; }
+  const { results, mode, verdict, hardFail, warn } = runChecks(src);
+  const cls = verdict === "PASS" ? "ok" : (verdict === "FAIL" ? "bad" : "warn");
+  const cnt = (hardFail !== undefined) ? ' <span style="color:var(--bad)">FAIL: ' + hardFail + '</span> &middot; <span style="color:var(--warn)">warnings: ' + warn + '</span>' : '';
+  let html = '<div class="stat">Detected: <span>' + esc(mode || "-") + '</span> &middot; Verdict: <span style="color:var(--' + (cls === "ok" ? "ok" : cls === "bad" ? "bad" : "warn") + ')">' + esc(verdict) + '</span>' + cnt + '</div>';
+  html += results.map(r => '<div class="res ' + r.s + '"><b>' + esc(r.t) + '</b>' + (r.d ? esc(r.d) : "") + '</div>').join("");
+  out.innerHTML = html; out.style.display = "block";
+});
+</script>
+</body>
+</html>
