@@ -30,12 +30,23 @@ function svc(r) {
 }
 
 async function post(url, body, form) {
-  const r = await fetch(url, {
-    method: "POST",
-    headers: { "User-Agent": UA, "Content-Type": form ? "application/x-www-form-urlencoded" : "application/json" },
-    body: form ? new URLSearchParams(body).toString() : JSON.stringify(body),
-    signal: AbortSignal.timeout(20000),
-  });
+  // Fetch exceptions (DOMException TimeoutError) used to kill the whole pass and
+  // skip the end-of-run backlog persist; retry with backoff, return status 0 sentinel.
+  let r = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      r = await fetch(url, {
+        method: "POST",
+        headers: { "User-Agent": UA, "Content-Type": form ? "application/x-www-form-urlencoded" : "application/json" },
+        body: form ? new URLSearchParams(body).toString() : JSON.stringify(body),
+        signal: AbortSignal.timeout(20000),
+      });
+      break;
+    } catch (e) {
+      if (attempt === 3) return { s: 0, id: null, d: "fetch-failed: " + String(e && e.message || e).slice(0, 80) };
+      await new Promise((res) => setTimeout(res, 2000 * attempt));
+    }
+  }
   let j = null;
   try { j = await r.json(); } catch {}
   return { s: r.status, id: j && (j.id || j.endpoint_id), d: (j ? JSON.stringify(j) : "").slice(0, 100) };
