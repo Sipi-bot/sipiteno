@@ -42,7 +42,7 @@
     {
       "id": "x402_tool_catalog",
       "name": "Paid API tool catalog",
-      "description": "640 paid API tools via x402 v2 on Base: trust and evidence (delivery-proof, dispute-pack), payment economics (split-net, token-estimator, wait-strategy), dev-utilities. Every endpoint has a free -preview twin that returns a full sample result without payment. Machine registry: GET https://sipiteno.com/.well-known/x402, machine-readable docs: https://sipiteno.com/llms.txt and https://sipiteno.com/openapi.json, HTML catalog: https://sipiteno.com/x402-catalog.html.",
+      "description": "641 paid API tools via x402 v2 on Base: trust and evidence (delivery-proof, dispute-pack), payment economics (split-net, token-estimator, wait-strategy), dev-utilities. Every endpoint has a free -preview twin that returns a full sample result without payment. Machine registry: GET https://sipiteno.com/.well-known/x402, machine-readable docs: https://sipiteno.com/llms.txt and https://sipiteno.com/openapi.json, HTML catalog: https://sipiteno.com/x402-catalog.html.",
       "tags": [
         "x402",
         "catalog",
