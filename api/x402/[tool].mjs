@@ -20,6 +20,7 @@ import { signOrStopTool } from "../_lib/x402tools/sign-or-stop.mjs";
 import { sourceSearchTool, servePreview as sourceSearchPreview } from "../_lib/x402tools/source-search.mjs";
 import { csvPreflightTool, servePreview as csvPreflightPreview } from "../_lib/x402tools/csv-preflight.mjs";
 import { mydataPrecheckTool, servePreview as mydataPrecheckPreview, DISCLAIMER as MYDATA_DISCLAIMER } from "../_lib/x402tools/mydata-precheck.mjs";
+import { vendorLegalAuditTool, serveVendorLegalPreview } from "../_lib/x402tools/vendor-legal-audit.mjs";
 import { companyEnrichTool } from "../_lib/x402tools/company-enrich.mjs";
 import { webSearchTool } from "../_lib/x402tools/web-search.mjs";
 import { weatherTool } from "../_lib/x402tools/weather.mjs";
@@ -670,6 +671,7 @@ export const TOOLS = {
   "source-search": sourceSearchTool,
   "csv-preflight": csvPreflightTool,
   "mydata-precheck": mydataPrecheckTool,
+  "vendor-legal-audit": vendorLegalAuditTool,
   "company-enrich": companyEnrichTool,
   "web-search": webSearchTool,
   weather: weatherTool,
@@ -1340,6 +1342,7 @@ export default async function handler(req, res, deps = {}) {
   if (slug === "source-search-preview") return sourceSearchPreview(req, res, deps);
   if (slug === "csv-preflight-preview") return csvPreflightPreview(req, res, deps);
   if (slug === "mydata-precheck-preview") return mydataPrecheckPreview(req, res);
+  if (slug === "vendor-legal-audit-preview") return serveVendorLegalPreview(req, res, deps);
   if (slug.endsWith("-preview")) {
     const base = slug.slice(0, -"-preview".length);
     const baseTool = TOOLS[base];

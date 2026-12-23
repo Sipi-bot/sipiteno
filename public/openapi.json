@@ -58638,6 +58638,63 @@
           ]
         }
       }
+    },
+    "/api/x402/vendor-legal-audit": {
+      "get": {
+        "operationId": "vendorLegalAudit",
+        "summary": "Audit any vendor's Terms of Service, Privacy Policy, and DPA ($0.03 USDC/call)",
+        "description": "Auto-discovers and audits public Terms of Service, Privacy Policy, and DPA pages for 10 B2B legal risk clauses (AI model training, auto-renewal lock-in, unilateral changes, binding arbitration, liability cap, deletion rights, subprocessors, governing law, GDPR/SOC2/DPA signals, indemnification) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, and SHA-256 policy_fingerprint. Free preview at /api/x402/vendor-legal-audit-preview.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "stripe.com"
+            },
+            "description": "Public vendor domain to auto-discover legal pages"
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "uri"
+            },
+            "description": "Optional direct http(s) URL to a Terms, Privacy, or DPA page"
+          },
+          {
+            "name": "include_quotes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "default": "true"
+            },
+            "description": "Include quoted evidence snippets"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Structured 10-clause legal risk audit with risk_score, verdict, compliance_badges, and policy_fingerprint"
+          },
+          "400": {
+            "description": "Missing or invalid domain/url (no payment taken)"
+          },
+          "402": {
+            "description": "Payment Required (x402 v2 Base/BSC USDC $0.03 + MPP challenge)"
+          },
+          "424": {
+            "description": "No public policy page reachable or blocked by robots.txt/bot wall (no payment taken)"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
