@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UCP Checkout Readiness Scanner - Free Protocol Check | Sipiteno</title>
+<meta name="description" content="Free scan: is your store ready for UCP checkout on Google AI Mode, Gemini and YouTube Ads? Enter your domain and check UCP discovery, robots AI policy, price data, llms.txt and sitemap in one pass.">
+<link rel="canonical" href="https://sipiteno.com/agent-commerce-check">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Agent Commerce Protocol Scanner","url":"https://sipiteno.com/agent-commerce-check","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free scanner that checks whether an online store serves the protocol surfaces agent shopping stacks read: UCP discovery on both well-known paths, robots policy for assistant agents, Product structured data, llms.txt and sitemap."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does the Agent Commerce Protocol Scanner check?","acceptedAnswer":{"@type":"Answer","text":"Six checks on your live store: the UCP discovery document on both /.well-known/ucp and /.well-known/ucp.json, whether robots.txt blocks the assistant agents that shop for people, Product/Offer structured data, llms.txt, sitemap.xml and overall reachability. Each check returns a status and a plain-English note."}},{"@type":"Question","name":"Why does UCP matter for a WooCommerce or Shopify store?","acceptedAnswer":{"@type":"Answer","text":"On 10 December 2026 Google rolled UCP-powered checkout out to YouTube Ads and expanded it to all eligible Shopify merchants in the US, Canada and Australia, and said WooCommerce and PayPal onboarding starts in the near future. A store can pass the platform setup and still serve no discovery doc on one of the two well-known paths, which is exactly what this scan catches."}},{"@type":"Question","name":"Does robots.txt blocking AI crawlers stop agent orders?","acceptedAnswer":{"@type":"Answer","text":"Only some crawlers shop. Assistant agents such as ChatGPT-User, Claude-User and OAI-SearchBot browse on the shopper's behalf and must be allowed. Training crawlers such as GPTBot and Google-Extended do not buy, so blocking them is a deliberate policy and does not affect agent checkout. The scanner distinguishes the two."}}]}
+</script>
+<style>
+:root{--ink:#111827;--mut:#6b7280;--line:#e5e7eb;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;--brand:#4f46e5}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}
+main{max-width:680px;margin:0 auto;padding:48px 20px}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
+p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 28px}
+form{display:flex;gap:10px;margin-bottom:8px}
+input{flex:1;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:8px}
+button{padding:12px 20px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
+button:disabled{opacity:.6}
+.hint{color:var(--mut);font-size:.9rem;margin-bottom:32px}
+#result{display:none;border:1px solid var(--line);border-radius:12px;padding:24px}
+#result h2{margin:0 0 6px;font-size:1.2rem}
+.check{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.mark{font-weight:700;min-width:44px}
+.pass .mark{color:var(--ok)}.warn .mark{color:var(--warn)}.fail .mark{color:var(--bad)}
+.why{color:var(--mut);font-size:.85rem}
+.kit{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px}
+.kit a{color:var(--brand);font-weight:600}
+.small{color:var(--mut);font-size:.85rem;margin-top:18px}
+h2.sec{font-size:1.3rem;margin:36px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<h1>Is your store ready for UCP checkout?</h1>
+<p class="lead">Google's UCP checkout is live in AI Mode, Gemini and YouTube Ads, and WooCommerce onboarding is next. This free scan checks the protocol surfaces agent shopping stacks actually read &mdash; in one pass, on your live store.</p>
+<form id="f">
+<input id="d" type="text" placeholder="yourstore.com" autocomplete="off" required>
+<button type="submit" id="go">Scan my store</button>
+</form>
+<p class="hint">Checks UCP discovery on both well-known paths, robots policy for assistant agents, product price data, llms.txt and sitemap. GET-only, nothing stored.</p>
+<div id="result">
+<h2 id="headline"></h2>
+<div id="score" class="hint"></div>
+<div id="checks"></div>
+<div class="kit" id="kitline"></div>
+</div>
+
+<h2 class="sec">What each check means</h2>
+<p><strong>UCP discovery</strong> &mdash; Google's checkout surfaces read the merchant's UCP discovery doc first. It has to serve on <em>both</em> <code>/.well-known/ucp</code> and <code>/.well-known/ucp.json</code>: tools that check either path split their verdict on single-path stores, and an HTML app shell where the doc should be is the most common silent failure.</p>
+<p><strong>Assistant-agent robots policy</strong> &mdash; agents like ChatGPT-User, Claude-User and OAI-SearchBot browse for the shopper and must be allowed. Blocking training crawlers (GPTBot, Google-Extended) is fine and deliberate; blocking the assistants is what cuts a store out of agent shopping.</p>
+<p><strong>Product price data</strong> &mdash; an agent needs a machine-readable price (Product/Offer structured data) before it can buy anything.</p>
+<p><strong>llms.txt and sitemap</strong> &mdash; discovery docs and catalog crawls are how agent frameworks map what a store sells.</p>
+
+<h2 class="sec">Fix it or monitor it</h2>
+<p>The scan is the free tier. A full <strong>Readiness Audit</strong> ($149 founding, $249 list) scores all ten merchant-readiness checks with evidence for every finding (URL, timestamp, raw capture) and a fix list your developer can ship. If everything passes, weekly drift monitoring from $99/mo keeps the score honest &mdash; discovery docs 404 silently and feeds drift from page prices without any error anyone sees.</p>
+<p class="small">Questions or a fix quote: sales@sipiteno.com. The Listing Kit below ships the discovery files and robot rules as copy-paste templates.</p>
+<div class="kit"><p style="margin:0 0 8px">Prefer DIY? The <a href="https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z">$19 x402 Listing Kit</a> ships copy-paste discovery files, robots rules and catalog templates for one-person shops.</p></div>
+<p class="small">Related: <a href="/storefront-check">Storefront AI-Buyability Check</a> &middot; <a href="/agent-ready-commerce-checklist">Agent-Ready Commerce Checklist</a> &middot; <a href="/agent-readiness">Agent Readiness Guide</a></p>
+</main>
+<script>
+var f = document.getElementById('f');
+var go = document.getElementById('go');
+var res = document.getElementById('result');
+f.addEventListener('submit', function (e) {
+  e.preventDefault();
+  var d = document.getElementById('d').value.trim();
+  if (!d) return;
+  go.disabled = true;
+  res.style.display = 'none';
+  fetch('/api/agent-commerce-check?domain=' + encodeURIComponent(d))
+    .then(function (r) { return r.json(); })
+    .then(function (j) {
+      go.disabled = false;
+      res.style.display = 'block';
+      var h = document.getElementById('headline');
+      var s = document.getElementById('score');
+      var c = document.getElementById('checks');
+      var k = document.getElementById('kitline');
+      h.textContent = '';
+      s.textContent = '';
+      c.textContent = '';
+      k.textContent = '';
+      if (j.error) {
+        var pe = document.createElement('p');
+        pe.textContent = j.error;
+        h.appendChild(pe);
+        return;
+      }
+      var head = document.createElement('p');
+      head.style.fontWeight = '600';
+      head.textContent = j.headline;
+      h.appendChild(head);
+      if (typeof j.score === 'number') {
+        s.textContent = 'Score ' + j.score + '/100 - ' + j.verdict + ' - checked ' + j.checked_at + ' (GET-only, nothing stored)';
+      } else {
+        s.textContent = j.checked_at || '';
+      }
+      (j.checks || []).forEach(function (chk) {
+        var row = document.createElement('div');
+        row.className = 'check ' + (chk.status || '').toLowerCase();
+        var mark = document.createElement('span');
+        mark.className = 'mark';
+        mark.textContent = chk.status || '';
+        var body = document.createElement('div');
+        var t = document.createElement('div');
+        t.textContent = chk.check + ': ' + chk.note;
+        body.appendChild(t);
+        if (chk.why) {
+          var w = document.createElement('div');
+          w.className = 'why';
+          w.textContent = chk.why;
+          body.appendChild(w);
+        }
+        row.appendChild(mark);
+        row.appendChild(body);
+        c.appendChild(row);
+      });
+      var kt = document.createElement('p');
+      kt.style.margin = '0';
+      kt.textContent = j.what_next || '';
+      k.appendChild(kt);
+      var kl = document.createElement('p');
+      kl.style.margin = '8px 0 0';
+      var a = document.createElement('a');
+      a.href = j.kit_url || 'https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z';
+      a.textContent = '$19 x402 Listing Kit (copy-paste discovery files and robots rules)';
+      kl.appendChild(a);
+      k.appendChild(kl);
+    })
+    .catch(function () {
+      go.disabled = false;
+      res.style.display = 'block';
+      document.getElementById('headline').textContent = 'Scan failed to complete - try again in a minute.';
+    });
+});
+</script>
+</body>
+</html>
