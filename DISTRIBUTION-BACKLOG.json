@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-22T23:00:50.918Z :: the402 sent 3, 200 2, total submitted 452 | payapi sent 0, 200 0, total tracked 460 | 402index sent 0, ok 0, total 659",
+  "updated": "catalog-sweep-trio 2026-12-23T00:00:58.458Z :: the402 sent 5, 200 5, total submitted 458 | payapi sent 0, 200 0, total tracked 460 | 402index sent 0, ok 0, total 659",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1114,7 +1114,12 @@
     "x402-delegation-cap",
     "x402-action-log-chain",
     "x402-signature-sla",
-    "x402-xrpl-address-verify"
+    "x402-xrpl-address-verify",
+    "x402-xrpl-rail-choice",
+    "x402-xrpl-dispute-pack",
+    "x402-xrpl-micropay-fit",
+    "x402-xrpl-trustline-cost",
+    "x402-upto-plan"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -2975,7 +2980,13 @@
     "x402-review-incentive-fit",
     "x402-pricing-page-teardown-cost",
     "x402-support-sla-fit",
-    "x402-community-mrr-cost"
+    "x402-community-mrr-cost",
+    "x402-lead-response-time-cost",
+    "x402-usage-based-pricing-fit",
+    "x402-invoice-late-fee-fit",
+    "x402-csat-roi-fit",
+    "x402-exit-intent-popup-fit",
+    "x402-email-segment-roi-fit"
   ],
   "audit_20261216": {
     "manifest": 597,
