@@ -1,0 +1,38 @@
+{
+ "manifest_version": 1,
+ "prober": "402Watch",
+ "operator": "Sipiteno Ltd (sipiteno.com)",
+ "contact": "sales@sipiteno.com",
+ "user_agents": [
+  "402Watch/0.1 +https://sipiteno.com"
+ ],
+ "wallets": [
+  "0x7875afC948336F767d5dcbB6824Bbf7D5d5B1145"
+ ],
+ "behavior": {
+  "previews": "GET preview routes, unpaid, expect 200 with charged:false",
+  "challenges": "GET/POST paid routes up to the unsigned 402; never completes a payment except pre-announced paid checks",
+  "paid_checks": "announced 24h in advance at sales@sipiteno.com and updated in this manifest",
+  "rate": "max 1 request per endpoint per run",
+  "no_self_test": "never sends Sipi payTo or own wallet identifiers into external counters"
+ },
+ "schedule": {
+  "canary_cadence_hours": 6,
+  "fulfillment_gate_cadence_hours": 24,
+  "timezone": "Europe/Athens"
+ },
+ "next_canary_runs": [
+  "2026-12-22T06:00:00+02:00",
+  "2026-12-22T12:00:00+02:00",
+  "2026-12-22T18:00:00+02:00"
+ ],
+ "published_at": "2026-12-22T00:45:00+02:00",
+ "manifest_url": "https://sipiteno.com/.well-known/402watch-prober.json",
+ "sha256": "8415f1671d1950acfc2c2efe3f8a1b5d11a33ca3419c9529c013b8f87cb8b1f8",
+ "signature": {
+  "scheme": "eip191-personal-sign",
+  "signer": "0x7875afC948336F767d5dcbB6824Bbf7D5d5B1145",
+  "signature": "0x9402fca79571acef7954020085efd9e0396e12368c49e2a39c07a3e2aee2088e2d1645f71c471b88b521b71e771c71e2ce1ea24934d58cbc84de477639f038531c",
+  "canonical_form": "JSON.stringify(manifest minus the signature object, keys sorted, no whitespace) - sha256 over the same canonical string"
+ }
+}

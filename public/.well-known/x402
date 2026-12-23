@@ -25807,7 +25807,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-readiness-verdict",
-      "description": "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, plus browser-agent readiness: PAYMENT-REQUIRED/body challenge readable and Access-Control-Allow-Origin on the 402 (top leak in the 21 Dec sweep: 57.3% failed). Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
+      "description": "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, browser-agent readiness (PAYMENT-REQUIRED/body challenge, CORS). Flavor-aware: crypto walls score micro-USDC criteria; AWS Marketplace fiat walls (aws:*) score fiat criteria. Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
       "methods": [
         "GET"
       ],
@@ -26235,12 +26235,402 @@
       "x402Version": 2
     },
     {
-      "url": "https://sipiteno.com/api/x402/vendor-legal-audit",
-      "description": "Auto-discover and audit any SaaS or API vendor's public Terms of Service, Privacy Policy, and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI model training, auto-renewal lock-in, unilateral changes, binding arbitration, liability cap, deletion rights, subprocessors, governing law, GDPR/SOC2/DPA signals, indemnification) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, and SHA-256 policy_fingerprint for change monitoring. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched.",
+      "url": "https://sipiteno.com/api/x402/x402-yaml-json",
+      "description": "Convert YAML to JSON, offline. Send yaml= (string) - nested maps by indentation, '- ' lists (scalar, flow and map items), ints/floats/bools/null, quoted strings, inline [a, b] / {k: v} flow, # comments. Explicit unsupported-syntax errors for anchors and multi-line blocks, never a silent wrong parse. For CI workflows, compose files and k8s manifests. $0.002 USDC on Base. Preview at /api/x402/x402-yaml-json-preview.",
       "methods": [
         "GET"
       ],
       "category": "Catalog",
+      "path": "/api/x402/x402-yaml-json",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-xml-json",
+      "description": "Convert XML to JSON, offline. Send xml= (string) and get a JSON tree: each element is {tag, attrs, text, children}; text-only elements collapse into text. Supports nesting, attributes, self-closing tags, comments, CDATA, the XML declaration and the five standard entities. Explicit malformed-XML errors, never a silent wrong parse. For feeds, sitemaps and SOAP-ish payloads. $0.002 USDC on Base. Preview at /api/x402/x402-xml-json-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-xml-json",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-json-flatten",
+      "description": "Flatten nested JSON to dot-keys or rebuild it back, offline. Send json= (string) with mode=flatten (default) or unflatten, optional delimiter= (default '.'). Arrays become numeric keys (a.0.b); nulls, empty objects and empty arrays are preserved as explicit values; nothing is stringified. Collision errors on ambiguous unflatten keys instead of silent data loss. For spreadsheets and flat stores. $0.002 USDC on Base. Preview at /api/x402/x402-json-flatten-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-json-flatten",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-locale-number",
+      "description": "Parse locale-formatted numbers, offline. Send value= (string) and get {number, detected}: decimal/thousands separators and grouping auto-detected (US 1,234.56, EU 1.234,56, Swiss 1'234.56, spaces, currency symbols). Explicit ambiguity errors instead of an off-by-thousands guess. Or send number= with mode=format plus decimal= and thousands= to render a number in a locale style. $0.002 USDC on Base. Preview at /api/x402/x402-locale-number-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-locale-number",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-jsonpath",
+      "description": "Query JSON with a JSONPath subset, offline. Send json= and path= - $.a.b, $['key'], $[0], $[*], $..key recursive descent, [1:3] slices, [0,2] unions - and get the matched values array with a count. Filter expressions (?(...)) are explicitly rejected, never a silent wrong match. Pull single fields out of big API responses without bespoke walkers. $0.002 USDC on Base. Preview at /api/x402/x402-jsonpath-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-jsonpath",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-github-repo-stats",
+      "description": "Live GitHub repo facts in one call: stars, forks, open issues, primary language, last push date, archived flag and license. Send repo=owner/name (or a full github.com URL). Public repos, unauthenticated API; a rate-limited answer says so honestly instead of returning stale numbers. For popularity claims, library picks and maintenance checks. $0.002 USDC on Base. Preview at /api/x402/x402-github-repo-stats-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-github-repo-stats",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-aws-fiat-verdict",
+      "description": "Premium verdict before your agent calls an AWS Marketplace agentic-commerce (fiat-flavor x402) endpoint. Probes the wall: 402 challenge shape, accept block, quote/JWT token decode with exp check, JWKS fetch and kid match. One ready / caution / broken answer with evidence, confidence and a plain-English bottom line; upstream failures degrade to checked:false, never guessed. $0.05 USDC on Base. Preview at /api/x402/x402-aws-fiat-verdict-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-aws-fiat-verdict",
+      "method": "GET",
+      "priceUsdc": 0.05,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-email-dns-verdict",
+      "description": "Premium verdict before an agent sends mail as a domain: live DNS over HTTPS probes for SPF at the root, DMARC policy at _dmarc (p=none warns) and DKIM on common selectors. One pass / warn / fail answer with records, reasons and a plain-English bottom line; unverifiable checks degrade honestly instead of passing. Charged only when DNS answers. $0.05 USDC on Base. Preview at /api/x402/x402-email-dns-verdict-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-email-dns-verdict",
+      "method": "GET",
+      "priceUsdc": 0.05,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-ssl-expiry-verdict",
+      "description": "Premium verdict on whether a host's TLS certificate will break a running agent: opens a real TLS handshake to host:port (default 443), reads the peer certificate and answers ok / warn / expired with days left, issuer, subject CN, protocol and renewal urgency (under 14 days warns). Connection failures are explicit errors, never guessed. Charged only when the handshake completes. $0.05 USDC on Base. Preview at /api/x402/x402-ssl-expiry-verdict-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-ssl-expiry-verdict",
+      "method": "GET",
+      "priceUsdc": 0.05,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-llms-txt-verdict",
+      "description": "Premium verdict on how agent-readable a site is: live probe of /llms.txt (spec shape, 64KB budget, advertised links actually resolve) plus robots.txt AI-agent rules with the three-tier split - blocking shopper-assistant agents fails, blocking training-only crawlers passes with a nuance note. One ready / partial / missing answer with reasons. Charged only when the domain answers HTTP. $0.05 USDC on Base. Preview at /api/x402/x402-llms-txt-verdict-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/x402-llms-txt-verdict",
+      "method": "GET",
+      "priceUsdc": 0.05,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "50000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "50000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/vendor-legal-audit",
+      "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched",
+      "methods": [
+        "GET"
+      ],
+      "category": "security",
       "path": "/api/x402/vendor-legal-audit",
       "method": "GET",
       "priceUsdc": 0.03,
@@ -38668,7 +39058,7 @@
     {
       "id": "sipiteno.x402-readiness-verdict",
       "name": "x402-readiness-verdict",
-      "description": "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, plus browser-agent readiness: PAYMENT-REQUIRED/body challenge readable and Access-Control-Allow-Origin on the 402 (top leak in the 21 Dec sweep: 57.3% failed). Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
+      "description": "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, browser-agent readiness (PAYMENT-REQUIRED/body challenge, CORS). Flavor-aware: crypto walls score micro-USDC criteria; AWS Marketplace fiat walls (aws:*) score fiat criteria. Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
       "endpoint": "https://sipiteno.com/api/x402/x402-readiness-verdict",
       "method": "GET",
       "price_atomic": 100000,
@@ -38895,6 +39285,231 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/x402-identity-binding-preview"
+    },
+    {
+      "id": "sipiteno.x402-yaml-json",
+      "name": "x402-yaml-json",
+      "description": "Convert YAML to JSON, offline. Send yaml= (string) - nested maps by indentation, '- ' lists (scalar, flow and map items), ints/floats/bools/null, quoted strings, inline [a, b] / {k: v} flow, # comments. Explicit unsupported-syntax errors for anchors and multi-line blocks, never a silent wrong parse. For CI workflows, compose files and k8s manifests. $0.002 USDC on Base. Preview at /api/x402/x402-yaml-json-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-yaml-json",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "yaml",
+      "tags": [
+        "yaml",
+        "json",
+        "config",
+        "dev",
+        "agents"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-yaml-json-preview"
+    },
+    {
+      "id": "sipiteno.x402-xml-json",
+      "name": "x402-xml-json",
+      "description": "Convert XML to JSON, offline. Send xml= (string) and get a JSON tree: each element is {tag, attrs, text, children}; text-only elements collapse into text. Supports nesting, attributes, self-closing tags, comments, CDATA, the XML declaration and the five standard entities. Explicit malformed-XML errors, never a silent wrong parse. For feeds, sitemaps and SOAP-ish payloads. $0.002 USDC on Base. Preview at /api/x402/x402-xml-json-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-xml-json",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "xml",
+      "tags": [
+        "xml",
+        "json",
+        "feed",
+        "dev",
+        "agents"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-xml-json-preview"
+    },
+    {
+      "id": "sipiteno.x402-json-flatten",
+      "name": "x402-json-flatten",
+      "description": "Flatten nested JSON to dot-keys or rebuild it back, offline. Send json= (string) with mode=flatten (default) or unflatten, optional delimiter= (default '.'). Arrays become numeric keys (a.0.b); nulls, empty objects and empty arrays are preserved as explicit values; nothing is stringified. Collision errors on ambiguous unflatten keys instead of silent data loss. For spreadsheets and flat stores. $0.002 USDC on Base. Preview at /api/x402/x402-json-flatten-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-json-flatten",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "json",
+      "tags": [
+        "json",
+        "flatten",
+        "spreadsheet",
+        "dev",
+        "agents"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-json-flatten-preview"
+    },
+    {
+      "id": "sipiteno.x402-locale-number",
+      "name": "x402-locale-number",
+      "description": "Parse locale-formatted numbers, offline. Send value= (string) and get {number, detected}: decimal/thousands separators and grouping auto-detected (US 1,234.56, EU 1.234,56, Swiss 1'234.56, spaces, currency symbols). Explicit ambiguity errors instead of an off-by-thousands guess. Or send number= with mode=format plus decimal= and thousands= to render a number in a locale style. $0.002 USDC on Base. Preview at /api/x402/x402-locale-number-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-locale-number",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "numbers",
+      "tags": [
+        "numbers",
+        "locale",
+        "invoice",
+        "dev",
+        "agents"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-locale-number-preview"
+    },
+    {
+      "id": "sipiteno.x402-jsonpath",
+      "name": "x402-jsonpath",
+      "description": "Query JSON with a JSONPath subset, offline. Send json= and path= - $.a.b, $['key'], $[0], $[*], $..key recursive descent, [1:3] slices, [0,2] unions - and get the matched values array with a count. Filter expressions (?(...)) are explicitly rejected, never a silent wrong match. Pull single fields out of big API responses without bespoke walkers. $0.002 USDC on Base. Preview at /api/x402/x402-jsonpath-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-jsonpath",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "json",
+      "tags": [
+        "json",
+        "jsonpath",
+        "query",
+        "dev",
+        "agents"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-jsonpath-preview"
+    },
+    {
+      "id": "sipiteno.x402-github-repo-stats",
+      "name": "x402-github-repo-stats",
+      "description": "Live GitHub repo facts in one call: stars, forks, open issues, primary language, last push date, archived flag and license. Send repo=owner/name (or a full github.com URL). Public repos, unauthenticated API; a rate-limited answer says so honestly instead of returning stale numbers. For popularity claims, library picks and maintenance checks. $0.002 USDC on Base. Preview at /api/x402/x402-github-repo-stats-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-github-repo-stats",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "github",
+      "tags": [
+        "github",
+        "repo",
+        "live-data",
+        "dev",
+        "agents"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-github-repo-stats-preview"
+    },
+    {
+      "id": "sipiteno.x402-aws-fiat-verdict",
+      "name": "x402-aws-fiat-verdict",
+      "description": "Premium verdict before your agent calls an AWS Marketplace agentic-commerce (fiat-flavor x402) endpoint. Probes the wall: 402 challenge shape, accept block, quote/JWT token decode with exp check, JWKS fetch and kid match. One ready / caution / broken answer with evidence, confidence and a plain-English bottom line; upstream failures degrade to checked:false, never guessed. $0.05 USDC on Base. Preview at /api/x402/x402-aws-fiat-verdict-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-aws-fiat-verdict",
+      "method": "GET",
+      "price_atomic": 50000,
+      "price_usdc": "0.05",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "aws",
+      "tags": [
+        "aws",
+        "fiat",
+        "x402",
+        "verdict",
+        "agents",
+        "payments"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-aws-fiat-verdict-preview"
+    },
+    {
+      "id": "sipiteno.x402-email-dns-verdict",
+      "name": "x402-email-dns-verdict",
+      "description": "Premium verdict before an agent sends mail as a domain: live DNS over HTTPS probes for SPF at the root, DMARC policy at _dmarc (p=none warns) and DKIM on common selectors. One pass / warn / fail answer with records, reasons and a plain-English bottom line; unverifiable checks degrade honestly instead of passing. Charged only when DNS answers. $0.05 USDC on Base. Preview at /api/x402/x402-email-dns-verdict-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-email-dns-verdict",
+      "method": "GET",
+      "price_atomic": 50000,
+      "price_usdc": "0.05",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "email",
+      "tags": [
+        "email",
+        "dns",
+        "spf",
+        "dmarc",
+        "dkim",
+        "verdict",
+        "agents"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-email-dns-verdict-preview"
+    },
+    {
+      "id": "sipiteno.x402-ssl-expiry-verdict",
+      "name": "x402-ssl-expiry-verdict",
+      "description": "Premium verdict on whether a host's TLS certificate will break a running agent: opens a real TLS handshake to host:port (default 443), reads the peer certificate and answers ok / warn / expired with days left, issuer, subject CN, protocol and renewal urgency (under 14 days warns). Connection failures are explicit errors, never guessed. Charged only when the handshake completes. $0.05 USDC on Base. Preview at /api/x402/x402-ssl-expiry-verdict-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-ssl-expiry-verdict",
+      "method": "GET",
+      "price_atomic": 50000,
+      "price_usdc": "0.05",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "tls",
+      "tags": [
+        "tls",
+        "ssl",
+        "certificate",
+        "verdict",
+        "agents",
+        "uptime"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-ssl-expiry-verdict-preview"
+    },
+    {
+      "id": "sipiteno.x402-llms-txt-verdict",
+      "name": "x402-llms-txt-verdict",
+      "description": "Premium verdict on how agent-readable a site is: live probe of /llms.txt (spec shape, 64KB budget, advertised links actually resolve) plus robots.txt AI-agent rules with the three-tier split - blocking shopper-assistant agents fails, blocking training-only crawlers passes with a nuance note. One ready / partial / missing answer with reasons. Charged only when the domain answers HTTP. $0.05 USDC on Base. Preview at /api/x402/x402-llms-txt-verdict-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-llms-txt-verdict",
+      "method": "GET",
+      "price_atomic": 50000,
+      "price_usdc": "0.05",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "llms-txt",
+      "tags": [
+        "llms-txt",
+        "discovery",
+        "ai-visibility",
+        "verdict",
+        "agents",
+        "seo"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/x402-llms-txt-verdict-preview"
     },
     {
       "id": "sipiteno.vendor-legal-audit",

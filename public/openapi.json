@@ -50445,7 +50445,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 644 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 548+ priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
@@ -57801,7 +57801,7 @@
     "/api/x402/x402-readiness-verdict": {
       "get": {
         "summary": "x402-readiness-verdict",
-        "description": "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall it returns - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, plus browser-agent readiness: PAYMENT-REQUIRED/body challenge readable and Access-Control-Allow-Origin on the 402 (top leak in the 21 Dec sweep: 57.3% failed). Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
+        "description": "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, browser-agent readiness (PAYMENT-REQUIRED/body challenge, CORS). Flavor-aware: crypto walls score micro-USDC criteria; AWS Marketplace fiat walls (aws:*) score fiat criteria. Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
         "parameters": [
           {
             "name": "url",
@@ -58639,60 +58639,697 @@
         }
       }
     },
+    "/api/x402/x402-aws-fiat-verdict": {
+      "get": {
+        "summary": "x402 AWS Fiat Verdict",
+        "description": "Premium verdict before your agent calls an AWS Marketplace agentic-commerce (fiat-flavor x402) endpoint. Probes the wall: 402 challenge shape, accept block, quote/JWT token decode with exp check, JWKS fetch and kid match. One ready / caution / broken answer with evidence, confidence and a plain-English bottom line; upstream failures degrade to checked:false, never guessed. $0.05 USDC on Base. Preview at /api/x402/x402-aws-fiat-verdict-preview.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Paid endpoint URL to probe",
+            "example": "https://example.com/api/agent-task"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "50000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 AWS Fiat Verdict"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.05"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-email-dns-verdict": {
+      "get": {
+        "summary": "x402 Email DNS Verdict",
+        "description": "Premium verdict before an agent sends mail as a domain: live DNS over HTTPS probes for SPF at the root, DMARC policy at _dmarc (p=none warns) and DKIM on common selectors. One pass / warn / fail answer with records, reasons and a plain-English bottom line; unverifiable checks degrade honestly instead of passing. Charged only when DNS answers. $0.05 USDC on Base. Preview at /api/x402/x402-email-dns-verdict-preview.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Domain to check, e.g. acme.com",
+            "example": "gmail.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "50000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Email DNS Verdict"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.05"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-github-repo-stats": {
+      "get": {
+        "summary": "x402 GitHub Repo Stats",
+        "description": "Live GitHub repo facts in one call: stars, forks, open issues, primary language, last push date, archived flag and license. Send repo=owner/name (or a full github.com URL). Public repos, unauthenticated API; a rate-limited answer says so honestly instead of returning stale numbers. For popularity claims, library picks and maintenance checks. $0.002 USDC on Base. Preview at /api/x402/x402-github-repo-stats-preview.",
+        "parameters": [
+          {
+            "name": "repo",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "owner/name or a github.com repo URL",
+            "example": "vercel/next.js"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 GitHub Repo Stats"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-json-flatten": {
+      "get": {
+        "summary": "x402 JSON Flatten",
+        "description": "Flatten nested JSON to dot-keys or rebuild it back, offline. Send json= (string) with mode=flatten (default) or unflatten, optional delimiter= (default '.'). Arrays become numeric keys (a.0.b); nulls, empty objects and empty arrays are preserved as explicit values; nothing is stringified. Collision errors on ambiguous unflatten keys instead of silent data loss. For spreadsheets and flat stores. $0.002 USDC on Base. Preview at /api/x402/x402-json-flatten-preview.",
+        "parameters": [
+          {
+            "name": "json",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON string (object for flatten, flat object for unflatten)",
+            "example": "{\"a\":{\"b\":[1,{\"c\":2}]}}"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "flatten (default) or unflatten",
+            "example": ""
+          },
+          {
+            "name": "delimiter",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Key delimiter, default '.'",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 JSON Flatten"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-jsonpath": {
+      "get": {
+        "summary": "x402 JSONPath",
+        "description": "Query JSON with a JSONPath subset, offline. Send json= and path= - $.a.b, $['key'], $[0], $[*], $..key recursive descent, [1:3] slices, [0,2] unions - and get the matched values array with a count. Filter expressions (?(...)) are explicitly rejected, never a silent wrong match. Pull single fields out of big API responses without bespoke walkers. $0.002 USDC on Base. Preview at /api/x402/x402-jsonpath-preview.",
+        "parameters": [
+          {
+            "name": "json",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON string to query",
+            "example": "{\"store\":{\"book\":[{\"title\":\"A\"},{\"title\":\"B\"}]}}"
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSONPath expression starting with $",
+            "example": "$.store.book[*].title"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 JSONPath"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-llms-txt-verdict": {
+      "get": {
+        "summary": "x402 llms.txt Verdict",
+        "description": "Premium verdict on how agent-readable a site is: live probe of /llms.txt (spec shape, 64KB budget, advertised links actually resolve) plus robots.txt AI-agent rules with the three-tier split - blocking shopper-assistant agents fails, blocking training-only crawlers passes with a nuance note. One ready / partial / missing answer with reasons. Charged only when the domain answers HTTP. $0.05 USDC on Base. Preview at /api/x402/x402-llms-txt-verdict-preview.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Domain to check, e.g. seller.com",
+            "example": "example.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "50000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 llms.txt Verdict"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.05"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-locale-number": {
+      "get": {
+        "summary": "x402 Locale Number",
+        "description": "Parse locale-formatted numbers, offline. Send value= (string) and get {number, detected}: decimal/thousands separators and grouping auto-detected (US 1,234.56, EU 1.234,56, Swiss 1'234.56, spaces, currency symbols). Explicit ambiguity errors instead of an off-by-thousands guess. Or send number= with mode=format plus decimal= and thousands= to render a number in a locale style. $0.002 USDC on Base. Preview at /api/x402/x402-locale-number-preview.",
+        "parameters": [
+          {
+            "name": "value",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Locale number string to parse (use value OR number)",
+            "example": "1.234,56"
+          },
+          {
+            "name": "number",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Number to format (mode=format)",
+            "example": ""
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "parse (default) or format",
+            "example": ""
+          },
+          {
+            "name": "decimal",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Decimal separator for format mode, default ','",
+            "example": ""
+          },
+          {
+            "name": "thousands",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Thousands separator for format mode, default '.'",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Locale Number"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-ssl-expiry-verdict": {
+      "get": {
+        "summary": "x402 SSL Expiry Verdict",
+        "description": "Premium verdict on whether a host's TLS certificate will break a running agent: opens a real TLS handshake to host:port (default 443), reads the peer certificate and answers ok / warn / expired with days left, issuer, subject CN, protocol and renewal urgency (under 14 days warns). Connection failures are explicit errors, never guessed. Charged only when the handshake completes. $0.05 USDC on Base. Preview at /api/x402/x402-ssl-expiry-verdict-preview.",
+        "parameters": [
+          {
+            "name": "host",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Hostname to check (no scheme)",
+            "example": "sipiteno.com"
+          },
+          {
+            "name": "port",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "TLS port, default 443",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "50000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 SSL Expiry Verdict"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.05"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-xml-json": {
+      "get": {
+        "summary": "x402 XML to JSON",
+        "description": "Convert XML to JSON, offline. Send xml= (string) and get a JSON tree: each element is {tag, attrs, text, children}; text-only elements collapse into text. Supports nesting, attributes, self-closing tags, comments, CDATA, the XML declaration and the five standard entities. Explicit malformed-XML errors, never a silent wrong parse. For feeds, sitemaps and SOAP-ish payloads. $0.002 USDC on Base. Preview at /api/x402/x402-xml-json-preview.",
+        "parameters": [
+          {
+            "name": "xml",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "XML string to convert (URL-encoded)",
+            "example": "<rss><item id=\"1\"><title>Hello</title></item></rss>"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 XML to JSON"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/x402-yaml-json": {
+      "get": {
+        "summary": "x402 YAML to JSON",
+        "description": "Convert YAML to JSON, offline. Send yaml= (string) - nested maps by indentation, '- ' lists (scalar, flow and map items), ints/floats/bools/null, quoted strings, inline [a, b] / {k: v} flow, # comments. Explicit unsupported-syntax errors for anchors and multi-line blocks, never a silent wrong parse. For CI workflows, compose files and k8s manifests. $0.002 USDC on Base. Preview at /api/x402/x402-yaml-json-preview.",
+        "parameters": [
+          {
+            "name": "yaml",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "YAML string to convert (URL-encoded newlines)",
+            "example": "name: ci\nsteps:\n  - run: build\n  - run: test"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 YAML to JSON"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
     "/api/x402/vendor-legal-audit": {
       "get": {
-        "operationId": "vendorLegalAudit",
-        "summary": "Audit any vendor's Terms of Service, Privacy Policy, and DPA ($0.03 USDC/call)",
-        "description": "Auto-discovers and audits public Terms of Service, Privacy Policy, and DPA pages for 10 B2B legal risk clauses (AI model training, auto-renewal lock-in, unilateral changes, binding arbitration, liability cap, deletion rights, subprocessors, governing law, GDPR/SOC2/DPA signals, indemnification) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, and SHA-256 policy_fingerprint. Free preview at /api/x402/vendor-legal-audit-preview.",
+        "summary": "Vendor Legal & ToS Risk Audit",
+        "description": "Auto-discover and audit any SaaS or API vendor's public Terms of Service, Privacy Policy, and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI model training, auto-renewal lock-in, unilateral changes, binding arbitration, liability cap, deletion rights, subprocessors, governing law, GDPR/SOC2/DPA signals, indemnification) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, and SHA-256 policy_fingerprint for change monitoring. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched.",
         "parameters": [
           {
             "name": "domain",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string",
-              "example": "stripe.com"
+              "type": "string"
             },
-            "description": "Public vendor domain to auto-discover legal pages"
+            "description": "Public vendor domain to auto-discover Terms/Privacy/DPA pages, e.g. stripe.com",
+            "example": ""
           },
           {
             "name": "url",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string",
-              "format": "uri"
+              "type": "string"
             },
-            "description": "Optional direct http(s) URL to a Terms, Privacy, or DPA page"
+            "description": "Optional direct http(s) URL to a specific Terms, Privacy, or DPA page",
+            "example": ""
           },
           {
             "name": "include_quotes",
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string",
-              "enum": [
-                "true",
-                "false"
-              ],
-              "default": "true"
+              "type": "string"
             },
-            "description": "Include quoted evidence snippets"
+            "description": "Optional boolean ('true' or 'false', default 'true') to include short quoted evidence snippets",
+            "example": ""
           }
         ],
         "responses": {
           "200": {
-            "description": "Structured 10-clause legal risk audit with risk_score, verdict, compliance_badges, and policy_fingerprint"
-          },
-          "400": {
-            "description": "Missing or invalid domain/url (no payment taken)"
+            "description": "result"
           },
           "402": {
-            "description": "Payment Required (x402 v2 Base/BSC USDC $0.03 + MPP challenge)"
-          },
-          "424": {
-            "description": "No public policy page reachable or blocked by robots.txt/bot wall (no payment taken)"
+            "description": "x402 v2 payment challenge"
           }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "30000",
+              "currency": "usdc",
+              "description": "Sipiteno Vendor Legal & ToS Risk Audit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.03"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
         }
       }
     }

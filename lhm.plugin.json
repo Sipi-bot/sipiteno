@@ -1,0 +1,6 @@
+{
+  "identifier": "sipiteno-agent-prechecks",
+  "name": "Sipiteno Agent Pre-checks",
+  "version": "1.3.0",
+  "description": "624 pay-per-call agent pre-check tools (x402, USDC on Base): token safety, sanctions screen, gas fees, crypto price, email/domain checks and more. Remote MCP at https://sipiteno.com/mcp, MIT repo Sipi-bot/sipiteno."
+}
