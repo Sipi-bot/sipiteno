@@ -56,6 +56,8 @@ lines.push("- [Poppy readiness check](https://sipiteno.com/poppy-readiness-check
 lines.push("- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores and agencies ahead of Google's WooCommerce UCP onboarding; free scan");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
+lines.push("- [x402 catalog (HTML)](https://sipiteno.com/x402-catalog.html): the catalog as a browsable HTML page");
+lines.push("- [Agent Fleet Digest](https://sipiteno.com/agent-fleet-digest): weekly report on what 2,100+ sellers list at which price ($29/mo)");
 lines.push("- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers - preview, 402 challenge validity and latency monitored every 6h; $19/mo founding (list $29/mo)");
 lines.push("- [State of x402 sellers](https://sipiteno.com/x402-seller-scorecard): payment-conformance scorecard of 44 paid routes across 22 seller domains, probed 23 Dec 2026 - challenge body shape, header-only walls, reachability; free read");
 lines.push("- [Connect Claude, ChatGPT, Cursor](https://sipiteno.com/connect): remote MCP server https://sipiteno.com/mcp");
