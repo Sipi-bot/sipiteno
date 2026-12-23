@@ -1,5 +1,5 @@
 {
- "count": 643,
+ "count": 644,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -1450,6 +1450,14 @@
    "price": "$0.002",
    "priceAtomic": 2000,
    "path": "/api/x402/x402-facilitator-outage-cost"
+  },
+  {
+   "slug": "x402-identity-binding",
+   "page": "x402-identity-binding",
+   "name": "Identity Binding Check",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/x402-identity-binding"
   },
   {
    "slug": "dependency-trust-verdict",
