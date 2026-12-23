@@ -1,5 +1,5 @@
 {
- "count": 640,
+ "count": 642,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -1436,6 +1436,14 @@
    "path": "/api/x402/x402-gas-verdict"
   },
   {
+   "slug": "x402-spec-drift",
+   "page": "x402-spec-drift",
+   "name": "x402 Spec Drift Verdict",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/x402-spec-drift"
+  },
+  {
    "slug": "dependency-trust-verdict",
    "page": "dependency-trust-verdict",
    "name": "Dependency Trust Verdict",
@@ -1458,6 +1466,14 @@
    "price": "$0.10",
    "priceAtomic": 100000,
    "path": "/api/x402/x402-readiness-verdict"
+  },
+  {
+   "slug": "x402-refund-promise-verdict",
+   "page": "x402-refund-promise-verdict",
+   "name": "x402 Refund Promise Verdict",
+   "price": "$0.10",
+   "priceAtomic": 100000,
+   "path": "/api/x402/x402-refund-promise-verdict"
   },
   {
    "slug": "x402-trade-verdict",
