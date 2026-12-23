@@ -69,6 +69,6 @@
       "step_2": "Verify Ed25519 signature over the digest bytes against the issuer's key for key_id; unknown key_id = unverifiable.",
       "step_3": "Check generated_at freshness against max_age_s; stale = non-pass.",
       "step_4": "Accept payment authorization only if verdict == 'pass' AND every check in the verdict-critical set is 'pass'. Any other state fails closed.",
-      "reference_implementation": "Node.js (node:crypto Ed25519) reference verifier ships with the integration draft this week."
+      "reference_implementation": "https://sipiteno.com/specs/verify-report.mjs (Node.js, node:crypto Ed25519; self-test included: happy path, tampered payload, wrong signature, stale report, non-pass verdict, missing critical check - all fail closed)."
   }
 }
