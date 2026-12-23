@@ -52,6 +52,7 @@ lines.push("- [x402 preflight tools compared](https://sipiteno.com/x402-prefligh
 lines.push("- [ACP vs UCP vs AP2 vs x402 compared](https://sipiteno.com/agentic-commerce-protocols-compared): what each payment protocol standardises, dated Dec 2026; free read");
 lines.push("- [AI discovery check](https://sipiteno.com/ai-discovery-check): free audit of llms.txt, AI crawler rules and discovery links");
 lines.push("- [Agent commerce protocol scanner](https://sipiteno.com/agent-commerce-check): free scan of a store's UCP discovery (both paths), assistant-agent robots policy, Product data, llms.txt and sitemap");
+lines.push("- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores and agencies ahead of Google's WooCommerce UCP onboarding; free scan");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
 lines.push("- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers - preview, 402 challenge validity and latency monitored every 6h; $19/mo founding (list $29/mo)");
