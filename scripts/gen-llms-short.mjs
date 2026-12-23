@@ -9,10 +9,11 @@ import { toolFacts, pageSlugFor } from "./seo-facts.mjs";
 
 const F = toolFacts();
 const RANGE = `${F.minPrice} to ${F.maxPrice}`;
-const TOP = ["preflight", "trust-check", "package-guard", "token-safety", "tx-guard", "sign-or-stop", "sanctions-screen", "iban-check", "vat-check", "domain-trust"];
+const TOP = ["vendor-legal-audit", "preflight", "trust-check", "package-guard", "token-safety", "tx-guard", "sign-or-stop", "sanctions-screen", "iban-check", "vat-check", "domain-trust"];
 const pageExists = (p) => existsSync(`public/x402-tools/${p}/index.html`);
 const link = (t) => {
   if (t.slug === "catalog") return "https://sipiteno.com/x402-catalog";
+  if (t.slug === "vendor-legal-audit") return "https://sipiteno.com/vendor-legal-risk-api-for-ai-agents";
   const p = pageSlugFor(t);
   return pageExists(p) ? `https://sipiteno.com/x402-tools/${p}` : "https://sipiteno.com/x402-tools";
 };
@@ -64,7 +65,7 @@ lines.push("- [Connect Claude, ChatGPT, Cursor](https://sipiteno.com/connect): r
 lines.push("- Free builders (sipiteno.com/<slug>): llms-txt-generator, ai-robots-txt-generator, schema-faq-generator, agents-md-generator, agent-skill-generator, mcp-server-json-generator, mcp-config-generator, tool-schema-generator, agent-pricing-manifest, webhook-test-event-generator, api-status-page-generator, api-usage-invoice-generator");
 lines.push("- Free validators (sipiteno.com/<slug>): llms-txt-validator, mcp-server-json-validator, robots-txt-validator, faq-schema-validator, skill-md-validator, agents-md-validator, mcp-config-validator, a2a-agent-card-validator, pricing-manifest-validator, webhook-signature-checker, ucp-validator");
 lines.push("- Free calculators (sipiteno.com/<slug>): api-bill-estimator, sla-uptime-calculator, sla-credit-calculator, mrr-churn-calculator, api-break-even-calculator, chargeback-cost-calculator, freemium-conversion-calculator, annual-vs-monthly-calculator, tiered-pricing-calculator, cac-payback-calculator, saas-valuation-calculator, agent-task-cost-calculator");
-lines.push("- Flagship paid APIs (sipiteno.com/<slug>, free preview each): eu-vat-number-validation-api ($0.01/call), iban-validation-api ($0.005), sanctions-screening-api ($0.005), agent-payee-checks (VAT+IBAN+OFAC, $0.02/payee)");
+lines.push("- Flagship paid APIs (sipiteno.com/<slug>, free preview each): eu-vat-number-validation-api ($0.01/call), iban-validation-api ($0.005), sanctions-screening-api ($0.005), agent-payee-checks (VAT+IBAN+OFAC, $0.02/payee), vendor-legal-risk-api-for-ai-agents (ToS/Privacy/DPA audit, $0.03/call)");
 lines.push("");
 lines.push("## Core pre-check tools");
 lines.push("");

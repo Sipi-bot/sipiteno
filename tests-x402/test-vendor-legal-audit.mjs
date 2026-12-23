@@ -238,4 +238,62 @@ await test("All 3 Dream-Customer SEO pages exist, contain valid JSON-LD and cano
   }
 });
 
-console.log(`ALL ${passed}/10 TESTS PASSED`);
+
+await test("extractPolicyLinks rejects non-legal paths (how-tos, /auth, code-security) and supports redirected apex", async () => {
+  const noisyHtml = `
+    <html><body>
+      <a href="https://docs.example.com/en/copilot/how-tos/customize">Customize Copilot</a>
+      <a href="/auth">Auth security and compliance</a>
+      <a href="/security/advanced-security/code-security">Code Security</a>
+      <a href="/customer-stories/acme">Terms story</a>
+      <a href="https://www.example-brand.com/security">Security</a>
+      <a href="https://evil.other.org/terms">Evil Terms</a>
+    </body></html>
+  `;
+  const links = extractPolicyLinks(noisyHtml, "https://www.example-brand.com/", "example.so", "example-brand.com");
+  assert.equal(links.length, 1, "Only redirected brand /security should match");
+  assert.equal(links[0].kind, "security");
+  assert.equal(links[0].url, "https://www.example-brand.com/security");
+});
+
+await test("runVendorLegalAudit balances kinds (terms + privacy) instead of returning duplicate terms", async () => {
+  const mockFetch = makeMockFetch({
+    "https://dup.example/robots.txt": { status: 404, body: "" },
+    "https://dup.example/": {
+      status: 200,
+      body: `<html><body><h1>Dup Example B2B SaaS Platform</h1><p>Enterprise workflow automation and developer APIs for modern engineering teams around the world with SOC 2 compliance and uptime guarantees.</p><footer><a href="/terms">Terms of Service</a><a href="/legal/terms">Legal Terms</a><a href="/privacypolicy">Privacy Policy</a></footer></body></html>`,
+    },
+    "https://dup.example/terms": { status: 200, body: RISKY_TERMS_HTML },
+    "https://dup.example/legal/terms": { status: 200, body: RISKY_TERMS_HTML + "<p>Duplicate legal terms copy.</p>" },
+    "https://dup.example/privacypolicy": { status: 200, body: SAFE_PRIVACY_HTML },
+  });
+  _clearPreviewCache();
+  const req = { query: { domain: "dup.example" } };
+  const res = mockRes();
+  await serveVendorLegalPreview(req, res, { fetch: mockFetch, lookup: PUBLIC_LOOKUP });
+  assert.equal(res.statusCode, 200);
+  assert.equal(res._body.summary.policies_discovered, 2);
+  assert.ok(res._body.summary.policy_urls.some((u) => u.endsWith("/terms")), "Must include terms");
+  assert.ok(res._body.summary.policy_urls.some((u) => u.endsWith("/privacypolicy")), "Must include privacy");
+});
+
+await test("vercel.json exposes Access-Control-Allow-Origin: * on public discovery manifests after /(.*)", async () => {
+  const vj = JSON.parse(fs.readFileSync(path.resolve("vercel.json"), "utf8"));
+  const headers = vj.headers || [];
+  const catchAllIdx = headers.findIndex((h) => h.source === "/(.*)");
+  const wkIdx = headers.findIndex((h) => h.source === "/.well-known/(.*)");
+  const oaIdx = headers.findIndex((h) => h.source.includes("openapi\\.json") && h.source.includes("llms\\.txt"));
+  assert.ok(catchAllIdx >= 0 && wkIdx > catchAllIdx && oaIdx > catchAllIdx, "Discovery CORS rules must appear after /(.*)");
+  for (const i of [wkIdx, oaIdx]) {
+    const acao = headers[i].headers.find((x) => x.key === "Access-Control-Allow-Origin");
+    assert.equal(acao?.value, "*", `Expected ACAO * on ${headers[i].source}`);
+  }
+});
+
+await test("public/llms.txt features vendor-legal-audit and its Dream-Customer SEO landing page", async () => {
+  const llms = fs.readFileSync(path.resolve("public/llms.txt"), "utf8");
+  assert.ok(llms.includes("Vendor Legal"), "llms.txt must mention Vendor Legal tool");
+  assert.ok(llms.includes("vendor-legal-risk-api-for-ai-agents"), "llms.txt must mention vendor-legal-risk-api-for-ai-agents");
+});
+
+console.log(`ALL ${passed}/14 TESTS PASSED`);

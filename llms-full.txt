@@ -1010,7 +1010,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Tx Guard (pre-sign check, Base)](https://sipiteno.com/x402-tools/tx-guard): $0.01 per call
 - [UK Officers & PSC](https://sipiteno.com/x402-tools/uk-officers-psc): $0.02 per call
 - [EU VAT Check (VIES)](https://sipiteno.com/x402-tools/vat-check): $0.01 per call
-- [Vendor Legal & ToS Risk Audit](https://sipiteno.com/x402-tools): $0.03 per call
+- [Vendor Legal & ToS Risk Audit](https://sipiteno.com/vendor-legal-risk-api-for-ai-agents): $0.03 per call
 - [Wallet Balance](https://sipiteno.com/x402-tools/wallet-balance): $0.005 per call
 - [Wallet Multicall](https://sipiteno.com/x402-tools/wallet-multicall): $0.004 per call
 - [Weather](https://sipiteno.com/x402-tools/weather): $0.005 per call
