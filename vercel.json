@@ -3,6 +3,18 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/vendor-legal-risk-api-for-ai-agents",
+      "destination": "/vendor-legal-risk-api-for-ai-agents.html"
+    },
+    {
+      "source": "/termscout-alternative-for-ai-agents",
+      "destination": "/termscout-alternative-for-ai-agents.html"
+    },
+    {
+      "source": "/x402-vs-stripe-mpp-for-api-sellers",
+      "destination": "/x402-vs-stripe-mpp-for-api-sellers.html"
+    },
+    {
       "source": "/api/mcp-x402/.well-known/glama.json",
       "destination": "/glama-claim.json"
     },

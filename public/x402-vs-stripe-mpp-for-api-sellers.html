@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 v2 vs Stripe MPP for API Sellers (2026 Multi-Protocol Guide) | Sipiteno</title>
+<meta name="description" content="Should API sellers ship Coinbase x402 v2, Stripe MPP, or both? See how HTTP 402 dual-protocol responses work in production across 645 live Sipiteno endpoints, plus free conformance checking.">
+<meta name="keywords" content="x402 vs stripe mpp, machine payments protocol vs x402, dual protocol http 402 api, x402 seller conformance checker, monetize api for ai agents 2026">
+<link rel="canonical" href="https://sipiteno.com/x402-vs-stripe-mpp-for-api-sellers">
+<meta property="og:title" content="x402 v2 vs Stripe MPP for API Sellers (2026 Guide) | Sipiteno">
+<meta property="og:description" content="Why pick one agent payment rail? Learn how to emit x402 v2 PAYMENT-REQUIRED and MPP challenge headers on the same HTTP 402 response and verify your API free.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-vs-stripe-mpp-for-api-sellers">
+<style>:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--bad:#991b1b;--badbg:#fef2f2;--warn:#92400e;--warnbg:#fffbeb;--acc:#1d4ed8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+nav{font-size:.9rem;margin-bottom:1.5rem;color:var(--mut)}nav a{color:var(--acc);text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:1.95rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.3rem 0 .4rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.1rem .5rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.2rem 0}
+pre{background:#111827;color:#f9fafb;padding:1rem;border-radius:.5rem;overflow-x:auto;font-size:.86rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.cta{display:inline-block;background:var(--acc);color:#fff;padding:.65rem 1.15rem;border-radius:.45rem;text-decoration:none;font-weight:600;margin-right:.6rem;margin-top:.5rem}
+.cta.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--mut)}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can one HTTP 402 API support both x402 v2 and Stripe MPP?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Because x402 v2 uses the PAYMENT-REQUIRED header (and JSON accepts array) while MPP uses WWW-Authenticate / MPP challenge headers on the same HTTP 402 response, a single endpoint can serve both buyer ecosystems without duplicating business logic." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I test whether my x402 or MPP endpoint is discoverable by AI agents?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Run a free live conformance probe at https://paidbybots.com/check to verify your HTTP 402 headers, /.well-known/x402 manifest, CORS headers, and Bazaar discovery fields." }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<nav><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-tools">x402 Tools</a> &rsaquo; x402 v2 vs Stripe MPP</nav>
+<span class="badge">For API Sellers &amp; Founders</span>
+<h1>x402 v2 vs Stripe MPP: How API Sellers Support Both on One HTTP 402</h1>
+<p class="lead">API founders entering the agentic economy in late 2026 face a recurring question: build for Coinbase x402 v2 (USDC on Base, BSC, Solana) or Stripe's Machine Payments Protocol (MPP)? The practical answer is neither-or: emit both challenge headers on the same HTTP 402 response so every paying agent can settle on its preferred rail.</p>
+
+<h2>Protocol Comparison for Sellers</h2>
+<table>
+  <thead><tr><th>Feature</th><th>x402 v2 (Base / BSC / Solana USDC)</th><th>MPP (Tempo / Stripe Rails)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>HTTP status</strong></td><td><code>402 Payment Required</code></td><td><code>402 Payment Required</code></td></tr>
+    <tr><td><strong>Challenge header</strong></td><td><code>PAYMENT-REQUIRED</code> (base64 JSON) + body <code>accepts[]</code></td><td><code>WWW-Authenticate: Payment ...</code> / MPP challenge header</td></tr>
+    <tr><td><strong>Discovery</strong></td><td><code>/.well-known/x402</code>, Bazaar extension, PaidByBots, x402scan</td><td>OpenAPI, MCP <code>/.well-known/mcp.json</code>, MPP client directories</td></tr>
+    <tr><td><strong>Best buyer fit</strong></td><td>Crypto-native &amp; autonomous wallet agents (Base/BSC/Solana)</td><td>Fiat-backed &amp; Stripe-connected enterprise agents</td></tr>
+  </tbody>
+</table>
+
+<h2>3 Discovery Mistakes That Hide Live 402 APIs From Buyers</h2>
+<ol>
+  <li><strong>Missing <code>/.well-known/x402</code> <code>resources[]</code>:</strong> Crawlers and registries skip domains that return 404 or omit a valid <code>resources[]</code> array.</li>
+  <li><strong>Missing CORS headers on 402 &amp; discovery routes:</strong> Browser-based testers and web agent sandboxes fail to read <code>PAYMENT-REQUIRED</code> unless <code>Access-Control-Expose-Headers</code> exposes it.</li>
+  <li><strong>Charging on upstream failure:</strong> Settling payment before validating inputs or verifying upstream reachability triggers buyer blacklisting. Always verify &rarr; execute &rarr; settle only on a real answer.</li>
+</ol>
+
+<div class="card">
+  <strong>Check your live endpoint right now (free, instant):</strong>
+  <p>Run a live conformance check on <a href="https://paidbybots.com/check">paidbybots.com/check</a> or inspect a real dual-rail HTTP 402 response from our newest endpoint:</p>
+  <pre>curl -i "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.com"</pre>
+  <a class="cta" href="https://paidbybots.com/check">Check Your API Free on PaidByBots</a>
+  <a class="cta sec" href="/vendor-legal-risk-api-for-ai-agents">See Live Dual-Rail Endpoint</a>
+</div>
+
+<footer>
+  <p>Operated by Sipiteno Ltd, Larnaca, Cyprus. Need hands-on conformance &amp; directory distribution? Contact <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>.</p>
+</footer>
+</main>
+</body>
+</html>
