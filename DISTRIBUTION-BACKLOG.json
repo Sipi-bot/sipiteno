@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep 2026-12-23T14:02:26.419Z :: jaypay queue 0, sent 0, 201 0 | the402 sent 4, 200 3, total submitted 482 | dash sent 6, 201 1, 409 4, queue left 204 of 644 | payapi sent 5, 200 5, total tracked 488 | 402index sent 0, ok 0, total 662",
+  "updated": "catalog-sweep-trio 2026-12-23T15:03:26.907Z :: the402 sent 5, 200 5, total submitted 487 | payapi sent 5, 200 5, total tracked 493 | 402index sent 5, ok 5, total 667",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1662,7 +1662,12 @@
     "x402-agent-form-builder-cost submitted",
     "x402-agent-kb-cost submitted",
     "x402-agent-helpdesk-cost submitted",
-    "x402-agent-backup-cost submitted"
+    "x402-agent-backup-cost submitted",
+    "x402-agent-status-page-cost submitted",
+    "x402-agent-sms-cost submitted",
+    "x402-agent-transcription-cost submitted",
+    "x402-agent-maps-cost submitted",
+    "x402-agent-scraper-cost submitted"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -2326,7 +2331,12 @@
     "x402-refund-promise-verdict",
     "x402-spec-drift",
     "x402-facilitator-outage-cost",
-    "x402-identity-binding"
+    "x402-identity-binding",
+    "x402-yaml-json",
+    "x402-xml-json",
+    "x402-json-flatten",
+    "x402-locale-number",
+    "x402-jsonpath"
   ],
   "pbb_covered": 622,
   "pbb_missing": 18,
@@ -3094,7 +3104,12 @@
     "x402-agent-contract-cost",
     "x402-agent-data-labeling-cost",
     "x402-agent-call-minutes-cost",
-    "x402-agent-ci-minutes-cost"
+    "x402-agent-ci-minutes-cost",
+    "x402-agent-scheduling-cost",
+    "x402-agent-copyqa-cost",
+    "x402-agent-egress-cost",
+    "x402-agent-secrets-cost",
+    "x402-agent-form-builder-cost"
   ],
   "audit_20261216": {
     "manifest": 597,
