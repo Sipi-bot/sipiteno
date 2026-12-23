@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WooCommerce UCP Checklist: Is Your Store Ready for Google Agentic Checkout?</title>
+<meta name="description" content="Google's UCP checkout is live on Shopify and BigCommerce, with PayPal and WooCommerce onboarding in the near future. A free 9-point checklist for WooCommerce stores and agencies: UCP discovery paths, robots policy for assistant agents, product data, llms.txt - with a free scanner that grades your store from the agent's side.">
+<meta name="keywords" content="woocommerce ucp checklist, woocommerce agentic commerce, ucp checkout woocommerce, google ucp onboarding, ai shopping agent woocommerce, universal commerce protocol, agent-ready storefront, agentic checkout readiness">
+<link rel="canonical" href="https://sipiteno.com/woocommerce-ucp-checklist">
+<meta property="og:title" content="WooCommerce UCP Checklist: is your store ready for Google agentic checkout?">
+<meta property="og:description" content="Google's UCP checkout is expanding now and WooCommerce onboarding is next. Run a free 9-point readiness scan on any WooCommerce store before onboarding opens.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/woocommerce-ucp-checklist">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--warn:#92400e;--warnbg:#fffbeb;--fail:#991b1b;--failbg:#fef2f2}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.b-warn{background:var(--warnbg);color:var(--warn)}.b-fail{background:var(--failbg);color:var(--fail)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code{background:var(--card);padding:.1rem .35rem;border-radius:.3rem;font-size:.88em;white-space:pre-wrap;word-break:break-all}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is the UCP checkout and does it work with WooCommerce?","acceptedAnswer":{"@type":"Answer","text":"UCP (Universal Commerce Protocol) is Google's open protocol for agentic checkout: AI agents such as Google AI Mode and Gemini discover products, build carts and complete purchases through a machine-facing surface instead of clicking through a storefront. It is already rolled out on Shopify and BigCommerce merchants in the US, Canada and Australia, and Google has stated that PayPal and WooCommerce onboarding are coming in the near future. WooCommerce stores can prepare now, before onboarding opens, while the competition for agent-visible rankings is still low."}},
+{"@type":"Question","name":"How do I check if my WooCommerce store is agent-ready?","acceptedAnswer":{"@type":"Answer","text":"Run the free scanner at sipiteno.com/agent-commerce-check on your store domain. It grades the store from the agent's side in 9 checks: UCP discovery on both well-known paths, the robots.txt policy split by agent type (assistant agents vs training crawlers), product and offer structured data, llms.txt presence, and sitemap accessibility. No store login and no install - it reads your storefront exactly the way an outside AI agent does. The scan takes seconds and returns a 0-100 score with a verdict and evidence for each check."}},
+{"@type":"Question","name":"What breaks agent readiness most often on WooCommerce stores?","acceptedAnswer":{"@type":"Answer","text":"Three recurring failures: (1) robots.txt blocks assistant agents like ChatGPT-User and Claude-User because the owner intended to block only training crawlers such as GPTBot - so the store hides itself from the agents that would actually buy; (2) product data exists for humans but has no machine-readable offers the agent can compare; (3) UCP discovery docs serve on only one of the two well-known paths, so different tools get different answers about the same store."}},
+{"@type":"Question","name":"Why should a WooCommerce agency care before onboarding opens?","acceptedAnswer":{"@type":"Answer","text":"When onboarding opens, every Woo merchant will be able to join, and the stores that prepared early will already be agent-visible and indexed. Agencies that can offer an agent-readiness audit today have a new service line with almost no competition: most WooCommerce agencies have not looked at their clients' robots.txt policy for assistant agents, let alone UCP discovery. The free scanner gives a client-facing report in seconds, and a fixed-fee audit turns it into a sellable engagement."}},
+{"@type":"Question","name":"What is the difference between blocking training crawlers and assistant agents?","acceptedAnswer":{"@type":"Answer","text":"Training crawlers (GPTBot, Google-Extended, CCBot, Bytespider) collect content to improve models. Assistant agents (ChatGPT-User, Claude-User, OAI-SearchBot, PerplexityBot) act on behalf of a live user request - these are the agents that compare stores and present purchase options. Blocking the first group protects your content; blocking the second group removes you from the buying flow. WooCommerce stores that block all AI agents by one blanket rule usually block the buyers along with the scrapers without knowing it."}}
+]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sipiteno Agent Commerce Check","applicationCategory":"BusinessApplication","operatingSystem":"Any","url":"https://sipiteno.com/agent-commerce-check","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free 9-point agent-readiness scanner for WooCommerce and other storefronts: UCP discovery on both paths, robots policy by agent type, product data, llms.txt, sitemap; returns a 0-100 score with evidence."}
+</script>
+</head>
+<body>
+<main>
+<p style="color:var(--mut);font-size:.85rem;margin:.2rem 0">Sipiteno field notes · updated 23 December 2026 · sources live-checked 23 Dec</p>
+<h1>WooCommerce UCP checklist: is your store ready for Google agentic checkout?</h1>
+<p class="lead">Google's UCP checkout is already GA for YouTube Ads and rolled out to Shopify and BigCommerce merchants across the US, Canada and Australia - with <strong>PayPal and WooCommerce onboarding stated as "near future"</strong>. That window is the opportunity: Woo stores that fix their agent-facing surface now will be indexed and visible when onboarding opens, and agencies that can run this audit today will have the mandate when their clients start asking. Nine checks, one free scan, no store login.</p>
+
+<h2>The 9-point WooCommerce UCP checklist</h2>
+<table>
+<tr><th>#</th><th>Check</th><th>What the agent needs</th><th>Typical Woo failure</th></tr>
+<tr><td>1</td><td>UCP discovery, path 1</td><td><code>/.well-known/ucp</code> serves the manifest</td><td>Missing entirely; server returns the SPA shell or a 404 page</td></tr>
+<tr><td>2</td><td>UCP discovery, path 2</td><td><code>/.well-known/ucp.json</code> also works</td><td>One path works, the other 404s - tools split their verdict about the same store</td></tr>
+<tr><td>3</td><td>Assistant agents allowed</td><td>robots.txt permits ChatGPT-User, Claude-User, OAI-SearchBot, PerplexityBot</td><td>Blanket AI-agent block hides the store from the agents that buy</td></tr>
+<tr><td>4</td><td>Ambiguous agents decided</td><td>Explicit choice for Claude-Web, Claude-SearchBot, Amazonbot, Anthropic-ai</td><td>Not set at all - the store's intent is a guess</td></tr>
+<tr><td>5</td><td>Training crawlers policy</td><td>Conscious decision on GPTBot, ClaudeBot, Google-Extended, CCBot, Bytespider, Applebot-Extended, Meta-ExternalAgent</td><td>Default-allow with no owner decision</td></tr>
+<tr><td>6</td><td>Product structured data</td><td>Machine-readable product records on key pages</td><td>Theme renders products for humans only</td></tr>
+<tr><td>7</td><td>Offer data</td><td>Price and availability the agent can compare head-to-head</td><td>Prices only in JS-rendered UI the agent never sees</td></tr>
+<tr><td>8</td><td>llms.txt</td><td>A short machine-readable guide to the store's key pages</td><td>Missing - common even on professionally built Woo stores</td></tr>
+<tr><td>9</td><td>Sitemap accessible</td><td>Crawlable sitemap with product URLs</td><td>Present but stale, or blocked from agents</td></tr>
+</table>
+
+<h2>Run the free scan on your store</h2>
+<code>Open https://sipiteno.com/agent-commerce-check and enter your store domain
+API: GET https://sipiteno.com/api/agent-commerce-check?domain=yourstore.com   (free)</code>
+<p>The scanner reads your storefront the way an outside AI agent does - no plugin, no store login, no code on your side. You get a 0-100 score, a verdict (ready / not ready), and evidence for each of the 9 checks so you know exactly what to fix.</p>
+
+<div class="card">
+<p><strong>For WooCommerce agencies:</strong> run the free scan on every client store, put the scores in your next report, and offer the fixes as a fixed-fee agent-readiness engagement. When Woo onboarding opens, your clients will ask - and the agency that already has the scores and the fix list wins the mandate. If you want a done-for-you audit with prioritized fixes per store, <a href="mailto:sales@sipiteno.com?subject=WooCommerce%20UCP%20readiness%20audit">email us</a>.</p>
+</div>
+
+<h2>Why before onboarding beats after</h2>
+<ul>
+<li><strong>Indexing takes time.</strong> Agents discover stores through the machine surface; a store fixed the week onboarding opens competes with everyone else's fresh fix.</li>
+<li><strong>The robots mistake is invisible.</strong> Blocking assistant agents shows no error in Woo admin - you just silently disappear from agent comparisons while your traffic charts look normal.</li>
+<li><strong>Agencies get a new service line with no competition yet.</strong> Most Woo agencies have never audited robots policy by agent type; the first ones to offer it get the retainer.</li>
+</ul>
+
+<h2>Beyond the checklist</h2>
+<ul>
+<li><a href="https://sipiteno.com/agent-commerce-check">agent-commerce-check</a> - the free scanner this page is built around.</li>
+<li><a href="https://sipiteno.com/agentic-commerce-protocols-compared">agentic commerce protocols compared</a> - UCP vs ACP vs x402, what each one actually does.</li>
+<li><a href="https://sipiteno.com/shopify-agent-readiness">Shopify agent readiness</a> - the same readiness question for Shopify stores, via the live /api/mcp check.</li>
+</ul>
+
+<footer>Sipiteno runs the x402 tool catalog at sipiteno.com - hundreds of paid per-call APIs for agents and the sellers who serve them, every endpoint live-checked weekly. This page targets WooCommerce store owners and agencies preparing for Google's UCP onboarding; the free scanner is <a href="https://sipiteno.com/agent-commerce-check">agent-commerce-check</a>.</footer>
+</main>
+</body>
+</html>
