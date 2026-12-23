@@ -37,6 +37,7 @@ import { gasVerdictTool } from "../_lib/x402tools/x402-gas-verdict.mjs";
 import { dependencyTrustVerdictTool } from "../_lib/x402tools/dependency-trust-verdict.mjs";
 import { specDriftTool } from "../_lib/x402tools/x402-spec-drift.mjs";
 import { outageCostTool } from "../_lib/x402tools/x402-facilitator-outage-cost.mjs";
+import { identityBindingTool } from "../_lib/x402tools/x402-identity-binding.mjs";
 import { agentJobAuditTool } from "../_lib/x402tools/agent-job-audit.mjs";
 import { readinessVerdictTool } from "../_lib/x402tools/x402-readiness-verdict.mjs";
 import { refundPromiseVerdictTool } from "../_lib/x402tools/x402-refund-promise-verdict.mjs";
@@ -685,6 +686,7 @@ export const TOOLS = {
   "x402-gas-verdict": gasVerdictTool,
   "x402-spec-drift": specDriftTool,
   "x402-facilitator-outage-cost": outageCostTool,
+  "x402-identity-binding": identityBindingTool,
   "dependency-trust-verdict": dependencyTrustVerdictTool,
   "agent-job-audit": agentJobAuditTool,
   "x402-readiness-verdict": readinessVerdictTool,
