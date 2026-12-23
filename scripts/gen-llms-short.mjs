@@ -57,6 +57,7 @@ lines.push("- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-c
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
 lines.push("- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers - preview, 402 challenge validity and latency monitored every 6h; $19/mo founding (list $29/mo)");
+lines.push("- [State of x402 sellers](https://sipiteno.com/x402-seller-scorecard): payment-conformance scorecard of 44 paid routes across 22 seller domains, probed 23 Dec 2026 - challenge body shape, header-only walls, reachability; free read");
 lines.push("- [Connect Claude, ChatGPT, Cursor](https://sipiteno.com/connect): remote MCP server https://sipiteno.com/mcp");
 lines.push("- Free builders (sipiteno.com/<slug>): llms-txt-generator, ai-robots-txt-generator, schema-faq-generator, agents-md-generator, agent-skill-generator, mcp-server-json-generator, mcp-config-generator, tool-schema-generator, agent-pricing-manifest, webhook-test-event-generator, api-status-page-generator, api-usage-invoice-generator");
 lines.push("- Free validators (sipiteno.com/<slug>): llms-txt-validator, mcp-server-json-validator, robots-txt-validator, faq-schema-validator, skill-md-validator, agents-md-validator, mcp-config-validator, a2a-agent-card-validator, pricing-manifest-validator, webhook-signature-checker, ucp-validator");

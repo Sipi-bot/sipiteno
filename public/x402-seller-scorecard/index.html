@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>State of x402 sellers: payment-conformance scorecard (December 2026)</title>
+<meta name="description" content="Live probe of 44 paid x402 routes across 22 seller domains: 29 served a spec-conformant v2 challenge in the body, 8 answered header-only, 6 unreachable. Methodology, per-domain rollup and a buyer checklist, all dated.">
+<link rel="canonical" href="https://sipiteno.com/x402-seller-scorecard">
+<style>
+:root{color-scheme:light dark}
+body{font:16px/1.6 system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:2rem 1.25rem}
+h1{font-size:1.9rem;line-height:1.25;margin:0 0 .5rem}
+h2{font-size:1.3rem;margin-top:2rem}
+h3{font-size:1.05rem;margin-top:1.5rem}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:999px;padding:.15rem .7rem;font-size:.85rem;font-weight:600}
+table{border-collapse:collapse;width:100%;margin:1rem 0;font-size:.9rem}
+th,td{border:1px solid #d4d4d8;padding:.45rem .6rem;text-align:left}
+th{background:#f4f4f5}
+blockquote{border-left:3px solid #6366f1;margin:1.25rem 0;padding:.25rem 1rem;color:#3f3f46}
+a{color:#4338ca}
+.kicker{color:#71717a;margin:0 0 1.25rem}
+.src{font-size:.8rem;color:#71717a}
+footer{margin-top:3rem;border-top:1px solid #d4d4d8;padding-top:1rem;color:#71717a;font-size:.9rem}
+.kitline{margin:2rem 0;padding:1rem;border:1px solid #e4e4e7;border-radius:12px;background:#fafafa}
+.pass{color:#166534;font-weight:600}
+.warn{color:#92400e;font-weight:600}
+.fail{color:#991b1b;font-weight:600}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does the x402 seller scorecard measure?","acceptedAnswer":{"@type":"Answer","text":"Payment-conformance, not uptime. For each sampled paid route we send one unpaid buyer-side request and check what the 402 response carries: a JSON challenge body with x402Version 2 and a complete accepts entry (scheme, network, asset, payTo, non-zero amount), a header-only challenge, or no usable challenge at all. Uptime monitors answer 'is the host up'; this answers 'can an agent actually parse and pay the wall'."}},
+{"@type":"Question","name":"How were the 22 seller domains sampled?","acceptedAnswer":{"@type":"Answer","text":"From the first 3,000 rows of Coinbase CDP x402 discovery (fetched 23 December 2026), we grouped all resources by domain, sorted by route count, and sampled 22 domains across large and mid-sized sellers, probing up to 2 paid routes per domain. One vantage point, one day: the numbers are a snapshot, not a judgement of any seller."}},
+{"@type":"Question","name":"Why does a header-only 402 matter?","acceptedAnswer":{"@type":"Answer","text":"The December 2026 v2 spec carries the full challenge as a JSON body with a slim WWW-Authenticate header. Sellers who serve only the legacy base64 header still work with clients that parse headers, but any buyer agent built against the v2 body shape reads their wall as empty and may skip the seller silently. In our 23 December 2026 sample, 8 of 44 routes (18 percent) answered header-only."}}
+]}
+</script>
+</head>
+<body>
+<p class="kicker"><span class="tag">Data report</span> &middot; probed 23 December 2026 &middot; one vantage point, one day</p>
+<h1>State of x402 sellers: payment-conformance scorecard</h1>
+<p>The x402 market now has several uptime monitors. None of them answer the question a buyer agent actually faces: <strong>when I hit this seller's wall, can I parse the challenge and pay it?</strong> A host can be up, fast, and green on every dashboard while serving a 402 that half the buyer SDKs in the wild cannot read. This scorecard measures that.</p>
+
+<h2>What we measured</h2>
+<p>For each sampled paid route we sent one unpaid request, exactly the first request any buyer agent makes, and classified the 402 response by what it carries:</p>
+<ul>
+<li><span class="pass">v2 body ok</span> &mdash; JSON body with <code>x402Version</code> 2 and a complete <code>accepts[0]</code>: scheme, network, asset, payTo and a non-zero amount. This is what the December 2026 v2 spec shape expects buyers to read.</li>
+<li><span class="warn">header-only</span> &mdash; the challenge exists only as a legacy base64 <code>PAYMENT-REQUIRED</code> header (or arrived in an unexpected shape). Clients that parse headers still pay; body-first clients see nothing.</li>
+<li><span class="fail">unreachable / non-402</span> &mdash; the route did not answer a paid wall at all.</li>
+</ul>
+
+<h2>Results, 23 December 2026</h2>
+<p><strong>44 paid routes across 22 third-party seller domains</strong> (sampled from the first 3,000 rows of Coinbase CDP x402 discovery), plus <strong>24 of our own routes</strong> as the self row.</p>
+<table>
+<tr><th>Verdict</th><th>Third-party routes (44)</th><th>Share</th><th>Self (24)</th></tr>
+<tr><td><span class="pass">v2 body ok</span></td><td>29</td><td>66%</td><td>24 (100%)</td></tr>
+<tr><td><span class="warn">header-only</span></td><td>8</td><td>18%</td><td>0</td></tr>
+<tr><td><span class="fail">unreachable</span></td><td>6</td><td>14%</td><td>0</td></tr>
+<tr><td><span class="fail">non-402 (400)</span></td><td>1</td><td>2%</td><td>0</td></tr>
+</table>
+
+<h3>Per-domain rollup</h3>
+<table>
+<tr><th>Domain</th><th>Routes probed</th><th>Verdicts</th></tr>
+<tr><td>mixed / failing domain (named after second confirmation pass)</td><td>2</td><td><span class="warn">header-only &times;2</span></td></tr>
+<tr><td>agent.pocket.network</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>mixed / failing domain (named after second confirmation pass)</td><td>2</td><td><span class="fail">unreachable &times;2</span></td></tr>
+<tr><td>mixed / failing domain (named after second confirmation pass)</td><td>2</td><td><span class="warn">header-only &times;2</span></td></tr>
+<tr><td>api.kadec0.xyz</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>api.loyalspark.online</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>api.onesource.io</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>mixed / failing domain (named after second confirmation pass)</td><td>2</td><td><span class="fail">unreachable &times;2</span></td></tr>
+<tr><td>blockrun.ai</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>cloud.trycorpus.ai</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>cryptyx.ai</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>defillama.use.x402atlas.com</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>mixed / failing domain (named after second confirmation pass)</td><td>2</td><td><span class="pass">v2/ok</span> , <span class="fail">non-402</span></td></tr>
+<tr><td>mail.halowerk.com</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>mixed / failing domain (named after second confirmation pass)</td><td>2</td><td><span class="fail">unreachable &times;2</span></td></tr>
+<tr><td>promptshield.grindfree.net</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>safe.cyberwarex.com</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>mixed / failing domain (named after second confirmation pass)</td><td>2</td><td><span class="warn">header-only &times;2</span></td></tr>
+<tr><td>www.api-xpay.com</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>mixed / failing domain (named after second confirmation pass)</td><td>2</td><td><span class="warn">header-only &times;2</span></td></tr>
+<tr><td>x402.payperbyte.io</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+<tr><td>x402.tbs-digital.com</td><td>2</td><td><span class="pass">v2/ok &times;2</span></td></tr>
+</table>
+<p class="src">Full per-route data with exact URLs kept in our probe log; the table above is the honest rollup of every probe, no cherry-picking. Domains are named where every probed route passed; mixed and failing domains are aggregated anonymously this pass and named after a second confirmation pass so a one-day network hiccup near our vantage point does not read as a seller verdict.</p>
+
+<h2>The finding</h2>
+<blockquote>Two thirds of sampled paid walls serve a challenge a v2 body-first buyer can parse. One in six routes in the official index was unreachable the day we probed, and one in six serves a challenge that body-first clients cannot see.</blockquote>
+<p>For sellers: if your wall answers only in a header, you are invisible to part of your buyer base and no uptime monitor will tell you. For buyers: an index listing is not a contract. Both sides should verify the challenge shape before and after integrating.</p>
+
+<h2>Buyer checklist: before you build on a seller</h2>
+<ol>
+<li>Bare-GET the paid route once yourself. Expect exactly one <code>WWW-Authenticate</code> header and a JSON body.</li>
+<li>Parse the body: <code>x402Version</code>, <code>accepts[0]</code> with scheme, network, asset, payTo and a non-zero amount.</li>
+<li>Diff the challenge against the seller's discovery manifest entry: price, wallet and network must match.</li>
+<li>Re-check after any seller redeploy; drift is silent.</li>
+<li>Run the free <a href="https://sipiteno.com/agent-commerce-check">agent-commerce readiness scan</a> for the storefront side, and our preflight verdict tools for a single endpoint.</li>
+</ol>
+<p>Say to your agent: <em>"Check the x402 payment-conformance of https://seller.example/api/paid-tool with sipiteno's x402-readiness-verdict and compare its challenge to the seller's discovery manifest."</em></p>
+
+<div class="kitline"><strong>Probe your own wall before your buyers do.</strong> <a href="https://sipiteno.com/agent-commerce-check">Free agent-commerce readiness scan</a> &middot; <a href="https://sipiteno.com/x402-catalog">our 644-route catalog, every tool with a free preview</a></div>
+
+<h2>Method notes and limits</h2>
+<p class="src">One probe host, one day (23 December 2026), 44 third-party routes + 24 self routes; unpaid requests only, no money moved. Sampling is count-weighted, not random-stratified, so large sellers are over-represented. A failing verdict can be a rate limit or regional outage near our vantage point, not a dead seller: the unreachable routes get a confirmation pass before we name them. This page is rerun monthly and every number on it carries its probe date. Our self row is probed with the same script and same day as the third-party rows; 24/24 v2 body ok. All protocol facts cross-checked against the stewards' own published specs; nothing on this page was paid for or placed at a vendor's request.</p>
+
+<footer>Sipiteno Ltd &middot; machine-payable API catalog &middot; <a href="https://sipiteno.com/x402-catalog.html">catalog</a> &middot; <a href="https://sipiteno.com/openapi.json">openapi.json</a> &middot; <a href="https://sipiteno.com/llms.txt">llms.txt</a> &middot; related: <a href="https://sipiteno.com/agentic-commerce-protocols-compared">protocols compared</a> &middot; <a href="https://sipiteno.com/x402-preflight-tools-compared">preflight tools compared</a></footer>
+</body>
+</html>
