@@ -85,5 +85,22 @@ ev6.manifest.bytes = JSON.stringify(fatManifest).length;
 const v6 = specDrift({ endpoint: "https://seller.example/api/paid" }, ev6, new Date(NOW));
 ok("oversize manifest warned", v6.machine_checks[4].status === "warn" && v6.machine_checks[4].note.includes("64KB"));
 
+// composition: v2 (tempo-style) wall - amount + top-level resource.url, no per-accept resource
+const V2 = {
+  x402Version: 2, error: "Payment required",
+  resource: { url: "https://seller.example/api/paid", mimeType: "application/json" },
+  accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", payTo: "0x" + "a".repeat(40), asset: "0x" + "b".repeat(40), extra: { name: "USD Coin", version: "2" } }],
+};
+const evV2 = { wall: wall(402, JSON.stringify(V2), { "www-authenticate": "tempo" }), manifest: wall(200, JSON.stringify(manifestDoc), { "content-type": "application/json" }) };
+const vV2 = specDrift({ endpoint: "https://seller.example/api/paid" }, evV2, new Date(NOW));
+ok("v2 wall conformant (amount + top-level resource.url)", vV2.verdict === "conformant");
+ok("v2 resource_match reads resource.url", vV2.machine_checks[3].status === "pass");
+ok("v2 accept_shape reads amount/asset", vV2.machine_checks[2].status === "pass" && vV2.machine_checks[2].note.includes("v2 shape"));
+// v2 wall with broken amount -> fail
+const V2bad = JSON.parse(JSON.stringify(V2));
+V2bad.accepts[0].amount = "abc";
+const vV2bad = specDrift({ endpoint: "https://seller.example/api/paid" }, { wall: wall(402, JSON.stringify(V2bad), { "www-authenticate": "tempo" }), manifest: wall(404, "") }, new Date(NOW));
+ok("v2 bad amount fails accept_shape", vV2bad.machine_checks[2].status === "fail" && vV2bad.machine_checks[2].note.includes("amount"));
+
 console.log(`\nx402-spec-drift: ${pass} pass, ${fail} fail`);
 if (fail > 0) process.exit(1);

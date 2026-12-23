@@ -93,24 +93,48 @@ function checkChallengeBody(res) {
 function checkAcceptShape(doc) {
   const accepts = doc?.accepts;
   if (!Array.isArray(accepts) || accepts.length === 0) return { status: "unverifiable", note: "No accepts array to grade.", evidence: "no accepts" };
+  const isV2 = doc?.x402Version === 2;
   const issues = [];
+  const isAddr = (s) => typeof s === "string" && /^0x[a-fA-F0-9]{40}$/.test(s);
+  const isAmt = (s) => (typeof s === "string" && /^\d+$/.test(s) && Number(s) > 0) || Number.isInteger(s);
   for (const a of accepts) {
     const label = a?.scheme ? `scheme=${a.scheme}` : "unnamed accept";
     if (typeof a?.scheme !== "string" || !a.scheme) issues.push(`${label}: missing scheme`);
     if (typeof a?.network !== "string" || !a.network) issues.push(`${label}: missing network`);
-    const mar = a?.maxAmountRequired;
-    if (!(typeof mar === "string" && /^\d+$/.test(mar) && Number(mar) > 0) && !Number.isInteger(mar)) issues.push(`${label}: maxAmountRequired missing or not a positive amount`);
-    if (typeof a?.resource !== "string" || !/^https?:\/\//.test(a.resource)) issues.push(`${label}: resource missing or not a URL`);
-    if ((a?.scheme === "exact" || /exact/i.test(String(a?.scheme))) && (typeof a?.payTo !== "string" || !/^0x[a-fA-F0-9]{40}$/.test(a.payTo))) issues.push(`${label}: payTo missing or not a 40-hex address`);
+    // v1 walls carry the price in maxAmountRequired + the resource per accept;
+    // v2 (tempo-style) walls carry amount and name the resource once at the top level.
+    if (isV2) {
+      if (!isAmt(a?.amount)) issues.push(`${label}: amount missing or not a positive amount`);
+      if (!isAddr(a?.asset)) issues.push(`${label}: asset missing or not a 40-hex address`);
+      if (!isAddr(a?.payTo)) issues.push(`${label}: payTo missing or not a 40-hex address`);
+    } else {
+      if (!isAmt(a?.maxAmountRequired)) issues.push(`${label}: maxAmountRequired missing or not a positive amount`);
+      if (typeof a?.resource !== "string" || !/^https?:\/\//.test(a.resource)) issues.push(`${label}: resource missing or not a URL`);
+      if (/exact/i.test(String(a?.scheme)) && !isAddr(a?.payTo)) issues.push(`${label}: payTo missing or not a 40-hex address`);
+    }
+  }
+  if (isV2) {
+    const ru = doc?.resource?.url;
+    if (typeof ru !== "string" || !/^https?:\/\//.test(ru)) issues.push("v2: top-level resource.url missing or not a URL");
   }
   if (issues.length > 0) return { status: "fail", note: `Accept offer${accepts.length > 1 ? "s" : ""} malformed: ${issues.slice(0, 4).join("; ")}. Agents reject malformed offers without paying.`, evidence: issues.length + " issues" };
-  return { status: "pass", note: `All ${accepts.length} accept offer${accepts.length > 1 ? "s carry" : " carries"} scheme, network, positive maxAmountRequired, resource URL${accepts.some((a) => /exact/i.test(String(a?.scheme))) ? " and a valid payTo address" : ""}.`, evidence: `${accepts.length} accepts ok` };
+  return { status: "pass", note: `All ${accepts.length} accept offer${accepts.length > 1 ? "s carry" : " carries"} scheme, network, a positive amount, payTo${isV2 ? " and asset, with the resource named once at the top level (v2 shape)" : " and a resource URL (v1 shape)"}.`, evidence: `${accepts.length} accepts ok` };
 }
 
 function checkResourceMatch(doc, endpointUrl) {
-  const accepts = doc?.accepts;
-  if (!Array.isArray(accepts) || accepts.length === 0 || !endpointUrl) return { status: "unverifiable", note: "Resource match cannot be graded.", evidence: "no accepts or no endpoint" };
+  if (!endpointUrl) return { status: "unverifiable", note: "Resource match cannot be graded.", evidence: "no endpoint" };
   const host = new URL(endpointUrl).host;
+  const isV2 = doc?.x402Version === 2;
+  if (isV2) {
+    const ru = typeof doc?.resource?.url === "string" ? doc.resource.url : null;
+    if (!ru) return { status: "unverifiable", note: "No top-level resource.url to grade.", evidence: "no resource.url" };
+    try {
+      if (new URL(ru).host !== host) return { status: "warn", note: `The v2 resource.url names a different host (${new URL(ru).host}) than the endpoint called (${host}) - agents bind the payment to the resource they called.`, evidence: `resource host ${new URL(ru).host}` };
+      return { status: "pass", note: `The v2 resource.url matches ${host} - the offer matches the route the agent called.`, evidence: `host=${host}` };
+    } catch { return { status: "warn", note: "resource.url is not a parseable URL.", evidence: "bad resource.url" }; }
+  }
+  const accepts = doc?.accepts;
+  if (!Array.isArray(accepts) || accepts.length === 0) return { status: "unverifiable", note: "Resource match cannot be graded.", evidence: "no accepts" };
   const off = accepts.filter((a) => { try { return new URL(a.resource).host !== host; } catch { return true; } });
   if (off.length > 0) return { status: "warn", note: `${off.length} of ${accepts.length} accept offers name a resource on a different host (${off.slice(0, 2).map((a) => String(a.resource).slice(0, 40)).join(", ")}) - agents bind the payment to the resource they called; a mismatched host reads as a different product.`, evidence: "resource host mismatch" };
   return { status: "pass", note: `All accept resources point at ${host} - the offer matches the route the agent called.`, evidence: `host=${host}` };
