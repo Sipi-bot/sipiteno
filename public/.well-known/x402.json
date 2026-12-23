@@ -26598,6 +26598,45 @@
       "output": "application/json",
       "network": "eip155:8453",
       "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/vendor-legal-audit",
+      "description": "Auto-discover and audit any SaaS or API vendor's public Terms of Service, Privacy Policy, and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI model training, auto-renewal lock-in, unilateral changes, binding arbitration, liability cap, deletion rights, subprocessors, governing law, GDPR/SOC2/DPA signals, indemnification) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, and SHA-256 policy_fingerprint for change monitoring. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/vendor-legal-audit",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -39446,6 +39485,30 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/x402-llms-txt-verdict-preview"
+    },
+    {
+      "id": "sipiteno.vendor-legal-audit",
+      "name": "vendor-legal-audit",
+      "description": "Auto-discover and audit any SaaS or API vendor's public Terms of Service, Privacy Policy, and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI model training, auto-renewal lock-in, unilateral changes, binding arbitration, liability cap, deletion rights, subprocessors, governing law, GDPR/SOC2/DPA signals, indemnification) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, and SHA-256 policy_fingerprint for change monitoring. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched.",
+      "endpoint": "https://sipiteno.com/api/x402/vendor-legal-audit",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "legal",
+      "tags": [
+        "legal",
+        "compliance",
+        "tos",
+        "privacy",
+        "dpa",
+        "vendor-risk",
+        "procurement-agents"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/vendor-legal-audit-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",

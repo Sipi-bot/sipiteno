@@ -601,7 +601,7 @@ export const vendorLegalAuditTool = {
   serviceName: "Sipiteno Vendor Legal & ToS Risk Audit",
   tags: ["legal", "compliance", "tos", "privacy", "dpa", "vendor-risk", "procurement-agents"],
   description:
-    "Auto-discover and audit any SaaS or API vendor's public Terms of Service, Privacy Policy, and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI model training, auto-renewal lock-in, unilateral changes, binding arbitration, liability cap, deletion rights, subprocessors, governing law, GDPR/SOC2/DPA signals, indemnification) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, and SHA-256 policy_fingerprint for change monitoring. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched.",
+    "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched",
   params: {
     domain: { description: "Public vendor domain to auto-discover Terms/Privacy/DPA pages, e.g. stripe.com" },
     url: { description: "Optional direct http(s) URL to a specific Terms, Privacy, or DPA page" },

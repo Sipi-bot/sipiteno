@@ -1,6 +1,6 @@
 # Sipiteno
 
-> Sipiteno sells 654 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. The 402 challenge accepts list Base USDC (eip155:8453) and BSC USDC (eip155:56) rails; MPP (Tempo) arrives as a separate MPP-PROBLEM/MPP challenge header on the same 402, and XRPL is opt-in via ?rail=xrpl. No API key, no account, no subscription. Every tool has a free preview.
+> Sipiteno sells 655 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. The 402 challenge accepts list Base USDC (eip155:8453) and BSC USDC (eip155:56) rails; MPP (Tempo) arrives as a separate MPP-PROBLEM/MPP challenge header on the same 402, and XRPL is opt-in via ?rail=xrpl. No API key, no account, no subscription. Every tool has a free preview.
 
 Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 
@@ -58,10 +58,11 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - x402 manifest: https://sipiteno.com/.well-known/x402
 - OpenAPI: https://sipiteno.com/openapi.json
 - Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json
-- Full tool list (654 tools with price): https://sipiteno.com/llms-full.txt
+- Full tool list (655 tools with price): https://sipiteno.com/llms-full.txt
 - Sitemap: https://sipiteno.com/sitemap.xml
 
 ## Other Sipiteno offers
 
 - [Monday Dial Sheet](https://sipiteno.com/monday-dial-sheet): call sheets for appointment-setting agencies
 - [Research lists](https://sipiteno.com/research-list): raw rows of local businesses
+- [Vendor Legal & ToS Risk Audit](https://sipiteno.com/api/x402/vendor-legal-audit): vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. $0.03/call.
