@@ -65,4 +65,3 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 
 - [Monday Dial Sheet](https://sipiteno.com/monday-dial-sheet): call sheets for appointment-setting agencies
 - [Research lists](https://sipiteno.com/research-list): raw rows of local businesses
-- [Vendor Legal & ToS Risk Audit](https://sipiteno.com/api/x402/vendor-legal-audit): vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. $0.03/call.

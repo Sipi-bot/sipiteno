@@ -1,5 +1,5 @@
 {
- "count": 654,
+ "count": 655,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -1426,6 +1426,14 @@
    "price": "$0.01",
    "priceAtomic": 10000,
    "path": "/api/x402/mydata-precheck"
+  },
+  {
+   "slug": "vendor-legal-audit",
+   "page": "vendor-legal-audit",
+   "name": "Vendor Legal & ToS Risk Audit",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/vendor-legal-audit"
   },
   {
    "slug": "x402-gas-verdict",
