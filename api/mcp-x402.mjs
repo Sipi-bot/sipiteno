@@ -8,6 +8,13 @@
 //   settled     -> result._meta["x402/payment-response"] = SettlementResponse
 import toolHandler, { TOOLS as HTTP_TOOLS } from "./x402/[tool].mjs";
 import storeCheckHandler from "./x402-store-check.mjs";
+import {
+  getSkillResult,
+  listSkillsResult,
+  readSkillResource,
+  skillResource,
+  skillsCapability,
+} from "./_lib/mcp-skills.mjs";
 
 export const SERVER_INFO = { name: "com.sipiteno/agent-prechecks", title: "Sipiteno agent pre-checks (x402)", version: "1.0.0", websiteUrl: "https://sipiteno.com" };
 export const SUPPORTED_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
@@ -183,7 +190,7 @@ export async function handleRpc(msg, deps = {}, lite = false) {
       const protocolVersion = SUPPORTED_VERSIONS.includes(asked) ? asked : SUPPORTED_VERSIONS[0];
       return { jsonrpc: "2.0", id, result: {
         protocolVersion,
-        capabilities: { tools: { listChanged: false } },
+        capabilities: skillsCapability(),
         serverInfo: SERVER_INFO,
         instructions: "source_search is a citable search over Wikipedia, Crossref and OpenAlex: $0.005, charged only when enough results contain the query terms (min_useful); otherwise 404 and no charge. 20 free useful searches per wallet per UTC day via _meta[\"x402/sign-in-with-x\"] (shared with sign_or_stop). Start with sign_or_stop before signing any Base transaction or EIP-712 payload: allow/warn/block with reasons, $0.01, never charged without a verdict, 20 free per wallet per day via _meta[\"x402/sign-in-with-x\"]. Pay-per-call pre-checks an AI agent runs before it acts: x402 endpoint preflight and trust check, npm/PyPI package guard, Base token safety, transaction/signature guard, OFAC name screen, IBAN check, domain and email checks, EU VAT, ECB FX, page read, prompt-injection screen, Shopify store policy. Call list_tools_pricing (free) first. Paid tools use x402 (USDC on Base): an unpaid call returns PaymentRequired; retry with _meta[\"x402/payment\"]. Signals, not guarantees.",
       } };
@@ -203,7 +210,18 @@ export async function handleRpc(msg, deps = {}, lite = false) {
         return { jsonrpc: "2.0", id, result: textResult({ error: "tool_failed", charged: false, details: String((e && e.message) || e).slice(0, 200) }, true) };
       }
     }
-    case "resources/list": return { jsonrpc: "2.0", id, result: { resources: [] } };
+    case "resources/list": return { jsonrpc: "2.0", id, result: { resources: [skillResource()] } };
+    case "resources/read": {
+      const read = readSkillResource(params.uri);
+      if (!read) return rpcError(id, -32602, `Unknown resource: ${params.uri || ""}`);
+      return { jsonrpc: "2.0", id, result: read };
+    }
+    case "skills/list": return { jsonrpc: "2.0", id, result: listSkillsResult() };
+    case "skills/get": {
+      const skill = getSkillResult(params.uri);
+      if (!skill) return rpcError(id, -32602, `Unknown skill: ${params.uri || ""}`);
+      return { jsonrpc: "2.0", id, result: skill };
+    }
     case "prompts/list": return { jsonrpc: "2.0", id, result: { prompts: [] } };
     default: return rpcError(id, -32601, `Method not found: ${method}`);
   }

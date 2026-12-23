@@ -1,9 +1,35 @@
 {
   "name": "Sipiteno x402 tools",
   "endpoint": "https://sipiteno.com/api/mcp-x402",
+  "endpoints": [
+    "https://sipiteno.com/mcp",
+    "https://sipiteno.com/api/mcp-x402"
+  ],
   "transport": "streamable-http",
   "websiteUrl": "https://sipiteno.com",
-  "description": "641 pay-per-call APIs for agents over MCP with x402 USDC settlement on Base. Free preview on every tool (charged:false) before paying.",
-  "tools": "641",
-  "auth": "x402 payment header (no API keys)"
+  "description": "656 MCP tools (655 pay-per-call APIs plus free list_tools_pricing) for agents. Pay with x402 v2 USDC on Base or BSC, or MPP Tempo. Free preview on every paid tool before paying. Skill: https://sipiteno.com/SKILL.md",
+  "tools": "656",
+  "auth": "x402 v2 PAYMENT-SIGNATURE or MPP Payment credential (no API keys)",
+  "skill": "https://sipiteno.com/SKILL.md",
+  "paymentRails": [
+    {
+      "protocol": "x402",
+      "version": 2,
+      "asset": "USDC",
+      "network": "eip155:8453",
+      "chain": "Base"
+    },
+    {
+      "protocol": "x402",
+      "version": 2,
+      "asset": "USDC",
+      "network": "eip155:56",
+      "chain": "BSC"
+    },
+    {
+      "protocol": "MPP",
+      "method": "tempo",
+      "header": "WWW-Authenticate: Payment"
+    }
+  ]
 }
