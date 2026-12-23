@@ -9,6 +9,7 @@ import { UA } from "./common.mjs";
 import { decodeEntities, robotsAllows, botWall } from "./page-read.mjs";
 
 const MAX_BYTES = 260_000;
+const HOME_MAX_BYTES = 520_000;
 const MAX_POLICY_PAGES = 4;
 const PREVIEW_MAX_PAGES = 2;
 const FETCH_TIMEOUT_MS = 8_000;
@@ -22,19 +23,50 @@ export const DISCLAIMER =
 
 const CANDIDATE_PATHS = [
   { kind: "terms", path: "/terms" },
-  { kind: "terms", path: "/legal/terms" },
   { kind: "privacy", path: "/privacy" },
+  { kind: "terms", path: "/legal/terms" },
   { kind: "privacy", path: "/legal/privacy" },
-  { kind: "dpa", path: "/dpa" },
   { kind: "terms", path: "/tos" },
+  { kind: "privacy", path: "/privacypolicy" },
+  { kind: "terms", path: "/site/terms" },
+  { kind: "privacy", path: "/site/privacy" },
+  { kind: "terms", path: "/legal/tos" },
+  { kind: "privacy", path: "/privacy-policy" },
+  { kind: "terms", path: "/terms-of-service" },
+  { kind: "dpa", path: "/dpa" },
+  { kind: "dpa", path: "/legal/dpa" },
+  { kind: "security", path: "/security" },
 ];
 
+const NON_LEGAL_PATH_RE = /\/(how-tos?|blog|news|press|careers|jobs|pricing|features|customer-stories|case-studies|changelog|community|forum|events|webinars|copilot|auth|login|signup|register|download|advanced-security|code-security|secret-protection)(?:\/|$)/i;
+
 const LINK_PATTERNS = [
-  { kind: "dpa", re: /\b(dpa|data[-_\s]?processing|subprocessor)\b/i },
-  { kind: "terms", re: /\b(terms|tos|terms[-_\s]?of[-_\s]?(service|use)|ssa|msa|user[-_\s]?agreement)\b/i },
-  { kind: "privacy", re: /\b(privacy|privacy[-_\s]?policy|privacy[-_\s]?notice)\b/i },
-  { kind: "security", re: /\b(security|trust[-_\s]?center|compliance)\b/i },
+  {
+    kind: "dpa",
+    pathRe: /\/(dpa|data[-_]?processing|subprocessors?)(?:\/|$)/i,
+    labelRe: /\b(dpa|data[-_\s]?processing(\s+(addendum|agreement))?|subprocessors?)\b/i,
+  },
+  {
+    kind: "terms",
+    pathRe: /\/(terms|tos|legal\/terms|legal\/tos|terms[-_]?of[-_]?(service|use)|user[-_]?agreement|ssa|msa|site-policy\/github-terms)(?:\/|$)/i,
+    labelRe: /\b(terms\s+of\s+(service|use)|terms\s*&\s*privacy|terms\s+and\s+conditions|user\s+agreement|legal\s+terms|master\s+services\s+agreement)\b/i,
+  },
+  {
+    kind: "privacy",
+    pathRe: /\/(privacy|privacypolicy|privacy[-_]?policy|privacy[-_]?notice|legal\/privacy|site-policy\/privacy)(?:\/|$)/i,
+    labelRe: /\b(privacy\s+(policy|notice|statement)|your\s+privacy)\b/i,
+  },
+  {
+    kind: "security",
+    pathRe: /^\/(security|trust|trust-center|compliance|legal)(?:\/|$)/i,
+    labelRe: null,
+  },
 ];
+
+function apexDomain(host) {
+  const parts = String(host || "").toLowerCase().split(".").filter(Boolean);
+  return parts.length >= 2 ? parts.slice(-2).join(".") : parts.join(".");
+}
 
 export function normalizeDomain(raw) {
   const s = String(raw || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/\.$/, "");
@@ -90,9 +122,11 @@ export function htmlToPlainText(html) {
   return s;
 }
 
-export function extractPolicyLinks(html, baseUrl, targetDomain) {
+export function extractPolicyLinks(html, baseUrl, targetDomain, extraAllowedDomain = null) {
   const found = [];
   const seen = new Set();
+  const allowedDomains = [targetDomain];
+  if (extraAllowedDomain && extraAllowedDomain !== targetDomain) allowedDomains.push(extraAllowedDomain);
   const re = /<a\b[^>]*href=["']([^"'#]+)["'][^>]*>([\s\S]*?)<\/a>/gi;
   let m;
   while ((m = re.exec(html)) !== null) {
@@ -102,12 +136,14 @@ export function extractPolicyLinks(html, baseUrl, targetDomain) {
     try { abs = new URL(href, baseUrl); } catch { continue; }
     if (!/^https?:$/.test(abs.protocol)) continue;
     const host = abs.hostname.toLowerCase();
-    if (host !== targetDomain && !host.endsWith("." + targetDomain)) continue;
+    const hostOk = allowedDomains.some((d) => host === d || host.endsWith("." + d));
+    if (!hostOk) continue;
+    if (NON_LEGAL_PATH_RE.test(abs.pathname)) continue;
+    if (abs.pathname === "/" || abs.pathname === "") continue;
     const key = abs.origin + abs.pathname.replace(/\/+$/, "");
     if (seen.has(key)) continue;
-    const hay = `${abs.pathname} ${label}`;
     for (const lp of LINK_PATTERNS) {
-      if (lp.re.test(hay)) {
+      if (lp.pathRe.test(abs.pathname) || (lp.labelRe && lp.labelRe.test(label))) {
         seen.add(key);
         found.push({ kind: lp.kind, url: abs.toString() });
         break;
@@ -451,7 +487,7 @@ async function readBoundedText(response, maxBytes) {
   return out;
 }
 
-async function safeFetchPage(url, deps, robotsTxt) {
+async function safeFetchPage(url, deps, robotsTxt, maxBytes = MAX_BYTES) {
   const u = new URL(url);
   if (robotsTxt && !robotsAllows(robotsTxt, u.pathname + u.search)) {
     return { ok: false, error: "blocked_by_robots_txt" };
@@ -475,7 +511,7 @@ async function safeFetchPage(url, deps, robotsTxt) {
     if (ctype && !/^(text\/|application\/(xhtml\+xml|xml))/.test(ctype)) {
       return { ok: false, status: r.status, error: `unsupported_content_type:${ctype}` };
     }
-    const raw = await readBoundedText(r, MAX_BYTES);
+    const raw = await readBoundedText(r, maxBytes);
     const wall = botWall(r.status, raw, r.headers);
     if (wall.length) return { ok: false, status: r.status, error: "bot_wall_or_block_page", wall };
     const text = ctype === "text/plain" ? raw.trim() : htmlToPlainText(raw);
@@ -526,29 +562,73 @@ export async function runVendorLegalAudit(val, deps = {}, maxPages = MAX_POLICY_
     fetched.push({ kind: "specified_policy", ...page });
   } else {
     const candidates = [];
-    const home = await safeFetchPage(val.origin, deps, robotsTxt);
+    const addCandidate = (kind, url) => {
+      const norm = url.replace(/\/+$/, "");
+      if (!seenUrls.has(norm)) {
+        seenUrls.add(norm);
+        candidates.push({ kind, url });
+      }
+    };
+    const home = await safeFetchPage(val.origin, deps, robotsTxt, HOME_MAX_BYTES);
+    let effectiveOrigin = val.origin;
+    let extraDomain = null;
     if (home.ok) {
-      const links = extractPolicyLinks(home.raw, home.final_url, val.domain);
-      for (const l of links) {
-        if (!seenUrls.has(l.url)) {
-          seenUrls.add(l.url);
-          candidates.push(l);
+      try {
+        const finalU = new URL(home.final_url);
+        effectiveOrigin = finalU.origin;
+        const finalApex = apexDomain(finalU.hostname);
+        if (finalApex && finalApex !== val.domain) extraDomain = finalApex;
+      } catch {}
+      const links = extractPolicyLinks(home.raw, home.final_url, val.domain, extraDomain);
+      for (const l of links) addCandidate(l.kind, l.url);
+    }
+    for (const c of CANDIDATE_PATHS) {
+      addCandidate(c.kind, `${effectiveOrigin}${c.path}`);
+      if (effectiveOrigin !== val.origin && (c.kind === "terms" || c.kind === "privacy")) {
+        addCandidate(c.kind, `${val.origin}${c.path}`);
+      }
+    }
+    // Kind-balanced batch selection: interleave terms, privacy, dpa, then security fallback
+    const byKind = { terms: [], privacy: [], dpa: [], security: [] };
+    for (const c of candidates) (byKind[c.kind] || byKind.security).push(c);
+    const batchLimit = Math.max(8, maxPages * 3);
+    const batch = [];
+    const maxPerKind = { terms: 4, privacy: 4, dpa: 2, security: 2 };
+    const usedPerKind = { terms: 0, privacy: 0, dpa: 0, security: 0 };
+    for (let round = 0; round < 4 && batch.length < batchLimit; round++) {
+      for (const k of ["terms", "privacy", "dpa", "security"]) {
+        if (batch.length >= batchLimit) break;
+        if (round === 0 && k === "security" && byKind.terms.length + byKind.privacy.length > 0) continue;
+        if (usedPerKind[k] < maxPerKind[k] && byKind[k].length > 0) {
+          batch.push(byKind[k].shift());
+          usedPerKind[k] += 1;
         }
       }
     }
-    for (const c of CANDIDATE_PATHS) {
-      const u = `${val.origin}${c.path}`;
-      if (!seenUrls.has(u)) {
-        seenUrls.add(u);
-        candidates.push({ kind: c.kind, url: u });
-      }
-    }
-    const batch = candidates.slice(0, maxPages + 2);
     const results = await Promise.all(batch.map((c) => safeFetchPage(c.url, deps, robotsTxt).then((r) => ({ kind: c.kind, ...r }))));
     const seenFinal = new Set();
-    for (const r of results) {
-      if (r.ok && !seenFinal.has(r.final_url) && fetched.length < maxPages) {
-        seenFinal.add(r.final_url);
+    const okResults = results.filter((r) => {
+      if (!r.ok || seenFinal.has(r.final_url)) return false;
+      seenFinal.add(r.final_url);
+      return true;
+    });
+    // Pass 1: at most 1 page per core kind (terms, privacy, dpa) for maximum legal coverage
+    const pickedUrls = new Set();
+    for (const k of ["terms", "privacy", "dpa"]) {
+      if (fetched.length >= maxPages) break;
+      const match = okResults.find((r) => r.kind === k && !pickedUrls.has(r.final_url));
+      if (match) {
+        pickedUrls.add(match.final_url);
+        fetched.push(match);
+      }
+    }
+    // Pass 2: remaining core pages, then security fallback
+    for (const allowSecurity of [false, true]) {
+      for (const r of okResults) {
+        if (fetched.length >= maxPages) break;
+        if (pickedUrls.has(r.final_url)) continue;
+        if (!allowSecurity && r.kind === "security") continue;
+        pickedUrls.add(r.final_url);
         fetched.push(r);
       }
     }

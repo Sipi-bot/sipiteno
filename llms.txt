@@ -31,10 +31,11 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - Free builders (sipiteno.com/<slug>): llms-txt-generator, ai-robots-txt-generator, schema-faq-generator, agents-md-generator, agent-skill-generator, mcp-server-json-generator, mcp-config-generator, tool-schema-generator, agent-pricing-manifest, webhook-test-event-generator, api-status-page-generator, api-usage-invoice-generator
 - Free validators (sipiteno.com/<slug>): llms-txt-validator, mcp-server-json-validator, robots-txt-validator, faq-schema-validator, skill-md-validator, agents-md-validator, mcp-config-validator, a2a-agent-card-validator, pricing-manifest-validator, webhook-signature-checker, ucp-validator
 - Free calculators (sipiteno.com/<slug>): api-bill-estimator, sla-uptime-calculator, sla-credit-calculator, mrr-churn-calculator, api-break-even-calculator, chargeback-cost-calculator, freemium-conversion-calculator, annual-vs-monthly-calculator, tiered-pricing-calculator, cac-payback-calculator, saas-valuation-calculator, agent-task-cost-calculator
-- Flagship paid APIs (sipiteno.com/<slug>, free preview each): eu-vat-number-validation-api ($0.01/call), iban-validation-api ($0.005), sanctions-screening-api ($0.005), agent-payee-checks (VAT+IBAN+OFAC, $0.02/payee)
+- Flagship paid APIs (sipiteno.com/<slug>, free preview each): eu-vat-number-validation-api ($0.01/call), iban-validation-api ($0.005), sanctions-screening-api ($0.005), agent-payee-checks (VAT+IBAN+OFAC, $0.02/payee), vendor-legal-risk-api-for-ai-agents (ToS/Privacy/DPA audit, $0.03/call)
 
 ## Core pre-check tools
 
+- [Vendor Legal & ToS Risk Audit](https://sipiteno.com/vendor-legal-risk-api-for-ai-agents): $0.03 per call. Auto-discover and audit any SaaS or API vendor's public Terms of Service, Privacy Policy, and DPA before an AI agent signs up or sends company data.
 - [x402 Pay Preflight](https://sipiteno.com/x402-tools/preflight): $0.005 per call. Check an x402 endpoint before your agent pays it.
 - [x402 Trust Check](https://sipiteno.com/x402-tools/trust-check): $0.005 per call. Public-signal check of an x402 endpoint (never pays it): 402 challenge, Coinbase Bazaar 30-day payers and calls, PayAPI Market listed or settlement-verified flag.
 - [Package Guard](https://sipiteno.com/x402-tools/package-guard): $0.005 per call. Call before a coding agent installs an npm or PyPI package.
