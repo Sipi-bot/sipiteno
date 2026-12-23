@@ -21,6 +21,11 @@ import { sourceSearchTool, servePreview as sourceSearchPreview } from "../_lib/x
 import { csvPreflightTool, servePreview as csvPreflightPreview } from "../_lib/x402tools/csv-preflight.mjs";
 import { mydataPrecheckTool, servePreview as mydataPrecheckPreview, DISCLAIMER as MYDATA_DISCLAIMER } from "../_lib/x402tools/mydata-precheck.mjs";
 import { vendorLegalAuditTool, serveVendorLegalPreview } from "../_lib/x402tools/vendor-legal-audit.mjs";
+import { wcagPageAuditTool } from "../_lib/x402tools/wcag-page-audit.mjs";
+import { cookieConsentAuditTool } from "../_lib/x402tools/cookie-consent-audit.mjs";
+import { lookalikeDomainScanTool } from "../_lib/x402tools/lookalike-domain-scan.mjs";
+import { eoriCheckTool } from "../_lib/x402tools/eori-check.mjs";
+import { npmLicenseAuditTool } from "../_lib/x402tools/npm-license-audit.mjs";
 import { companyEnrichTool } from "../_lib/x402tools/company-enrich.mjs";
 import { webSearchTool } from "../_lib/x402tools/web-search.mjs";
 import { weatherTool } from "../_lib/x402tools/weather.mjs";
@@ -1315,6 +1320,11 @@ export const TOOLS = {
   "x402-agent-partner-conversion-fit": agentPartnerConversionFitTool,
   "x402-split-payout-fit": splitPayoutFitTool,
   "x402-seller-traction-benchmark": sellerTractionBenchmarkTool,
+  "wcag-page-audit": wcagPageAuditTool,
+  "cookie-consent-audit": cookieConsentAuditTool,
+  "lookalike-domain-scan": lookalikeDomainScanTool,
+  "eori-check": eoriCheckTool,
+  "npm-license-audit": npmLicenseAuditTool,
 };
 
 export default async function handler(req, res, deps = {}) {

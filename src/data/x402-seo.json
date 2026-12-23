@@ -1,5 +1,5 @@
 {
- "count": 655,
+ "count": 660,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -5242,6 +5242,46 @@
    "price": "$0.002",
    "priceAtomic": 2000,
    "path": "/api/x402/x402-seller-traction-benchmark"
+  },
+  {
+   "slug": "wcag-page-audit",
+   "page": "wcag-page-audit",
+   "name": "WCAG Page Audit",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/wcag-page-audit"
+  },
+  {
+   "slug": "cookie-consent-audit",
+   "page": "cookie-consent-audit",
+   "name": "Cookie Consent Audit",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/cookie-consent-audit"
+  },
+  {
+   "slug": "lookalike-domain-scan",
+   "page": "lookalike-domain-scan",
+   "name": "Lookalike Domain Scan",
+   "price": "$0.04",
+   "priceAtomic": 40000,
+   "path": "/api/x402/lookalike-domain-scan"
+  },
+  {
+   "slug": "eori-check",
+   "page": "eori-check",
+   "name": "EU EORI Check (EOS)",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/eori-check"
+  },
+  {
+   "slug": "npm-license-audit",
+   "page": "npm-license-audit",
+   "name": "npm License Audit",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/npm-license-audit"
   }
  ]
 }

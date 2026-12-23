@@ -31,6 +31,8 @@
 - [Agent Commerce Standards Comparison](https://sipiteno.com/agent-commerce-standards-comparison)
 - [Agent Fleet Digest](https://sipiteno.com/agent-fleet-digest)
 - [Agent Payee Checks](https://sipiteno.com/agent-payee-checks)
+- [MCP tools pay-per-call](https://sipiteno.com/mcp-tools-pay-per-call)
+- [Pay-per-call compliance audit API alternative](https://sipiteno.com/pay-per-call-compliance-audit-api-alternative)
 - [Agent Payment Audit Trail](https://sipiteno.com/agent-payment-audit-trail)
 - [Agent Payments Compared](https://sipiteno.com/agent-payments-compared)
 - [Agent Price Check](https://sipiteno.com/agent-price-check)
@@ -957,7 +959,7 @@ Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (655 paid tools)
+## x402 tools: full list (660 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -966,6 +968,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Bridge Quote](https://sipiteno.com/x402-tools/bridge-quote): $0.005 per call
 - [Tool Catalog](https://sipiteno.com/x402-catalog): $0.005 per call
 - [Company Enrich](https://sipiteno.com/x402-tools/company-enrich): $0.02 per call
+- [Cookie Consent Audit](https://sipiteno.com/x402-tools/cookie-consent-audit): $0.03 per call
 - [Crypto History](https://sipiteno.com/x402-tools/crypto-history): $0.005 per call
 - [Crypto News](https://sipiteno.com/x402-tools/crypto-news): $0.005 per call
 - [Crypto Price](https://sipiteno.com/x402-tools/crypto-price): $0.002 per call
@@ -976,6 +979,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Email Check](https://sipiteno.com/x402-tools/email-check): $0.005 per call
 - [Email Send](https://sipiteno.com/x402-tools/email-send): $0.01 per call
 - [ENS Lookup](https://sipiteno.com/x402-tools/ens-lookup): $0.005 per call
+- [EU EORI Check (EOS)](https://sipiteno.com/x402-tools/eori-check): $0.01 per call
 - [ERC20 Allowance](https://sipiteno.com/x402-tools/erc20-allowance): $0.002 per call
 - [Funding Rates](https://sipiteno.com/x402-tools/funding-rates): $0.005 per call
 - [FX Rate (ECB)](https://sipiteno.com/x402-tools/fx-rate): $0.002 per call
@@ -986,7 +990,9 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Prompt-Injection Screen](https://sipiteno.com/x402-tools/injection-screen): $0.005 per call
 - [Invoice USDC](https://sipiteno.com/x402-tools/invoice-usdc): $0.004 per call
 - [list402](https://sipiteno.com/x402-tools/list402): $0.50 per call
+- [Lookalike Domain Scan](https://sipiteno.com/x402-tools/lookalike-domain-scan): $0.04 per call
 - [myDATA Precheck (Greek e-invoice pre-submission check)](https://sipiteno.com/x402-tools/mydata-precheck): $0.01 per call
+- [npm License Audit](https://sipiteno.com/x402-tools/npm-license-audit): $0.03 per call
 - [Package Guard](https://sipiteno.com/x402-tools/package-guard): $0.005 per call
 - [Page Read](https://sipiteno.com/x402-tools/page-read): $0.01 per call
 - [Payment Proof](https://sipiteno.com/x402-tools/payment-proof): $0.004 per call
@@ -1010,9 +1016,10 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Tx Guard (pre-sign check, Base)](https://sipiteno.com/x402-tools/tx-guard): $0.01 per call
 - [UK Officers & PSC](https://sipiteno.com/x402-tools/uk-officers-psc): $0.02 per call
 - [EU VAT Check (VIES)](https://sipiteno.com/x402-tools/vat-check): $0.01 per call
-- [Vendor Legal & ToS Risk Audit](https://sipiteno.com/x402-tools/vendor-legal-audit): $0.03 per call
+- [Vendor Legal & ToS Risk Audit](https://sipiteno.com/vendor-legal-risk-api-for-ai-agents): $0.03 per call
 - [Wallet Balance](https://sipiteno.com/x402-tools/wallet-balance): $0.005 per call
 - [Wallet Multicall](https://sipiteno.com/x402-tools/wallet-multicall): $0.004 per call
+- [WCAG Page Audit](https://sipiteno.com/x402-tools/wcag-page-audit): $0.03 per call
 - [Weather](https://sipiteno.com/x402-tools/weather): $0.005 per call
 - [Weather Forecast](https://sipiteno.com/x402-tools/weather-forecast): $0.005 per call
 - [Web Search](https://sipiteno.com/x402-tools/web-search): $0.01 per call

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>661 live MCP tools with HTTP 402 pay-per-call pricing, no API keys | Sipiteno</title>
+<meta name="description" content="Connect to https://sipiteno.com/mcp for 661 tools: 660 paid x402/MPP APIs plus free list_tools_pricing. No API keys. Pay per call in USDC after a free preview.">
+<meta name="keywords" content="mcp tools pay per call, mcp server http 402, x402 mcp tools, no api key mcp, paid mcp tools for agents">
+<link rel="canonical" href="https://sipiteno.com/mcp-tools-pay-per-call">
+<meta property="og:title" content="661 live MCP tools with HTTP 402 pay-per-call pricing, no API keys | Sipiteno">
+<meta property="og:description" content="One Streamable HTTP MCP server, 661 tools, pay-per-call x402 v2 and MPP pricing, free list_tools_pricing.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/mcp-tools-pay-per-call">
+<style>:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--bad:#991b1b;--badbg:#fef2f2;--warn:#92400e;--warnbg:#fffbeb;--acc:#1d4ed8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+nav{font-size:.9rem;margin-bottom:1.5rem;color:var(--mut)}nav a{color:var(--acc);text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:1.95rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.3rem 0 .4rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.1rem .5rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.2rem 0}
+pre{background:#111827;color:#f9fafb;padding:1rem;border-radius:.5rem;overflow-x:auto;font-size:.86rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.cta{display:inline-block;background:var(--acc);color:#fff;padding:.65rem 1.15rem;border-radius:.45rem;text-decoration:none;font-weight:600;margin-right:.6rem;margin-top:.5rem}
+.cta.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--mut)}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Sipiteno MCP tools with pay-per-call pricing",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "MCP Streamable HTTP / x402 v2 / MPP",
+      "url": "https://sipiteno.com/mcp-tools-pay-per-call",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.001",
+        "priceCurrency": "USD",
+        "description": "660 paid tools from $0.001 to $0.50 USDC per call, plus free list_tools_pricing. No API keys."
+      },
+      "provider": { "@type": "Organization", "name": "Sipiteno Ltd", "url": "https://sipiteno.com" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How many MCP tools does Sipiteno expose?",
+          "acceptedAnswer": { "@type": "Answer", "text": "https://sipiteno.com/mcp lists 661 tools: 660 paid x402/MPP APIs and the free list_tools_pricing tool. The same paid catalog is also available at https://sipiteno.com/api/mcp-x402." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an API key to call the MCP server?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Unpaid paid-tool calls return an x402 v2 PaymentRequired payload. The agent pays USDC on Base or BSC, or uses MPP Tempo, then retries. list_tools_pricing is free." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I preview a tool before paying?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every paid HTTP route has a free -preview twin that returns a sample result with charged:false. Use that to confirm the output shape before the first paid MCP or HTTP call." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<nav><a href="/">Sipiteno</a> &rsaquo; <a href="/connect">Connect</a> &rsaquo; MCP tools pay-per-call</nav>
+<span class="badge">MCP &middot; x402 v2 &middot; MPP</span> <span class="badge warn">661 tools &middot; no API keys</span>
+<h1>661 live MCP tools with HTTP 402 pay-per-call pricing, no API keys</h1>
+<p class="lead">Point Claude, Cursor, or any Streamable HTTP MCP client at <code>https://sipiteno.com/mcp</code>. The server lists 661 tools: 660 paid x402/MPP APIs and free <code>list_tools_pricing</code>. Each paid call uses the same HTTP 402 flow as the matching <code>/api/x402/&lt;tool&gt;</code> route.</p>
+
+<div class="card">
+  <strong>Connection JSON</strong>
+  <pre>{
+  "mcpServers": {
+    "sipiteno": {
+      "url": "https://sipiteno.com/mcp"
+    }
+  }
+}</pre>
+</div>
+
+<h2>Call examples</h2>
+<pre>curl -s https://sipiteno.com/mcp \
+  -H "content-type: application/json" \
+  -H "accept: application/json, text/event-stream" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'</pre>
+<pre>const res = await fetch("https://sipiteno.com/mcp", {
+  method: "POST",
+  headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
+  body: JSON.stringify({ jsonrpc: "2.0", id: 2, method: "tools/call", params: { name: "list_tools_pricing", arguments: {} } })
+});
+const body = await res.json();</pre>
+<a class="cta" href="/connect">Connect Claude, ChatGPT, Cursor</a>
+<a class="cta sec" href="/x402-catalog">Browse the HTTP catalog</a>
+
+<h2>Tool categories</h2>
+<table>
+  <thead><tr><th>Category</th><th>Examples</th><th>Why an agent pays</th></tr></thead>
+  <tbody>
+    <tr><td>Trust and compliance</td><td>vat-check, iban-check, sanctions-screen, eori-check, vendor-legal-audit</td><td>Official or deterministic checks before invoicing, paying, or signing up</td></tr>
+    <tr><td>Page and policy audits</td><td>wcag-page-audit, cookie-consent-audit, page-read, store-policy</td><td>One public URL, evidence, score, fail-closed billing</td></tr>
+    <tr><td>Package and domain risk</td><td>package-guard, npm-license-audit, domain-trust, lookalike-domain-scan</td><td>Supply-chain and brand-protection pre-checks</td></tr>
+    <tr><td>Payments and chain reads</td><td>sign-or-stop, tx-guard, token-safety, wallet-balance</td><td>Pre-sign and settlement checks on Base</td></tr>
+    <tr><td>Seller economics</td><td>x402-price-bench, x402-tool-finder, x402-catalog-stats</td><td>Price and catalog facts from the live registry</td></tr>
+  </tbody>
+</table>
+
+<h2>When NOT to use Sipiteno</h2>
+<p>This MCP server sells discrete paid checks. It is not a general chatbot, a long-running browser agent, or a substitute for a vendor SDK that already returns the same official record for free inside your own infrastructure. If you need an unpaid internal tool with no payment rail, host that tool yourself. If a paid call cannot reach its upstream source, the tool fails closed and settlement does not happen.</p>
+
+<footer>
+  <p>Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>. Discovery: <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+</footer>
+</main>
+</body>
+</html>

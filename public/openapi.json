@@ -50445,7 +50445,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 655 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 660 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
@@ -59311,6 +59311,296 @@
               "amount": "30000",
               "currency": "usdc",
               "description": "Sipiteno Vendor Legal & ToS Risk Audit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.03"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/cookie-consent-audit": {
+      "get": {
+        "summary": "Cookie Consent Audit",
+        "description": "GDPR and ePrivacy pre-consent check of one public HTML page (max 4 MB, SSRF-guarded). Reports first-response cookies, CMPs (Cookiebot, OneTrust, CookieYes, Usercentrics, Sourcepoint, Didomi, Quantcast, Osano, Complianz, Termly), trackers, Consent Mode, IAB TCF, privacy link, issues, score, verdict. $0.03 USDC. Not charged if fetch fails or the body is not HTML.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Public http(s) URL of one HTML page",
+            "example": "https://example.com/"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "30000",
+              "currency": "usdc",
+              "description": "Sipiteno Cookie Consent Audit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.03"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/eori-check": {
+      "get": {
+        "summary": "EU EORI Check (EOS)",
+        "description": "Validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
+        "parameters": [
+          {
+            "name": "eori",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "One EORI or up to 10 comma-separated EORI numbers, e.g. DE123456789012345",
+            "example": "DE123456789012345"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "10000",
+              "currency": "usdc",
+              "description": "Sipiteno EU EORI Check (EOS)"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.01"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/lookalike-domain-scan": {
+      "get": {
+        "summary": "Lookalike Domain Scan",
+        "description": "Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type, nameservers, registration date, counts by fuzzer, and low/medium/high risk. $0.04 USDC. Not charged if DNS lookups fail.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Domain to scan, e.g. example.com",
+            "example": "example.com"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "How many permutations to resolve, 10-120 (default 40)",
+            "example": "20"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "40000",
+              "currency": "usdc",
+              "description": "Sipiteno Lookalike Domain Scan"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.04"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/npm-license-audit": {
+      "get": {
+        "summary": "npm License Audit",
+        "description": "Resolve the runtime dependency tree of an npm package from registry.npmjs.org (up to 150 packages, no install), classify each license (permissive, weak_copyleft, strong_copyleft, network_copyleft, proprietary, unknown), apply the requested policy (default permissive), and return verdict, violations with dependency paths, category counts, and deprecated packages. $0.03 USDC. Not charged when the package is not found or the registry is unavailable.",
+        "parameters": [
+          {
+            "name": "package",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "npm package name, optionally with @version, e.g. lodash or lodash@4.17.21",
+            "example": "lodash"
+          },
+          {
+            "name": "policy",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "permissive | no-strong-copyleft | allow-copyleft",
+            "example": "permissive"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "30000",
+              "currency": "usdc",
+              "description": "Sipiteno npm License Audit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.03"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/api/x402/wcag-page-audit": {
+      "get": {
+        "summary": "WCAG Page Audit",
+        "description": "Static WCAG 2.2 A/AA audit of one public HTML page (max 4 MB, SSRF-guarded). Checks 16 rules: lang, title, image alt, form labels, link and button names, iframe titles, duplicate ids, headings, zoom, tabindex, autoplay, meta refresh, table headers, skip link, main landmark. Returns evidence, SHA-256, 0-100 score, pass/review/fail. $0.03 USDC. Not charged if fetch fails or the body is not HTML.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Public http(s) URL of one HTML page",
+            "example": "https://example.com/"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "30000",
+              "currency": "usdc",
+              "description": "Sipiteno WCAG Page Audit"
             }
           ],
           "price": {

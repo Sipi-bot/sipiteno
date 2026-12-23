@@ -26662,6 +26662,523 @@
       "output": "application/json",
       "network": "eip155:8453",
       "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/wcag-page-audit",
+      "description": "Static WCAG 2.2 A/AA audit of one public HTML page (max 4 MB, SSRF-guarded). Checks 16 rules: lang, title, image alt, form labels, link and button names, iframe titles, duplicate ids, headings, zoom, tabindex, autoplay, meta refresh, table headers, skip link, main landmark. Returns evidence, SHA-256, 0-100 score, pass/review/fail. $0.03 USDC. Not charged if fetch fails or the body is not HTML.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/wcag-page-audit",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2,
+      "metadata": {
+        "exampleQuery": {
+          "url": "https://example.com/"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Public http(s) URL of one HTML page"
+            }
+          },
+          "required": [
+            "url"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "score": {
+              "type": "integer"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "review",
+                "fail"
+              ]
+            },
+            "html_sha256": {
+              "type": "string"
+            },
+            "rules": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "url",
+            "score",
+            "verdict",
+            "html_sha256",
+            "rules"
+          ]
+        },
+        "outputExample": {
+          "url": "https://example.com/",
+          "final_url": "https://example.com/",
+          "score": 81,
+          "verdict": "review",
+          "html_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "rules_checked": 16,
+          "failed": 3,
+          "rules": [
+            {
+              "id": "page_lang",
+              "wcag": "3.1.1",
+              "status": "pass",
+              "evidence": "<html lang=\"en\">",
+              "detail": "html lang=en"
+            }
+          ]
+        },
+        "description": "Static WCAG 2.2 A/AA audit of one public HTML page (max 4 MB, SSRF-guarded). Checks 16 rules: lang, title, image alt, form labels, link and button names, iframe titles, duplicate ids, headings, zoom, tabindex, autoplay, meta refresh, table headers, skip link, main landmark. Returns evidence, SHA-256, 0-100 score, pass/review/fail. $0.03 USDC. Not charged if fetch fails or the body is not HTML."
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/cookie-consent-audit",
+      "description": "GDPR and ePrivacy pre-consent check of one public HTML page (max 4 MB, SSRF-guarded). Reports first-response cookies, CMPs (Cookiebot, OneTrust, CookieYes, Usercentrics, Sourcepoint, Didomi, Quantcast, Osano, Complianz, Termly), trackers, Consent Mode, IAB TCF, privacy link, issues, score, verdict. $0.03 USDC. Not charged if fetch fails or the body is not HTML.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/cookie-consent-audit",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2,
+      "metadata": {
+        "exampleQuery": {
+          "url": "https://example.com/"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Public http(s) URL of one HTML page"
+            }
+          },
+          "required": [
+            "url"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "score": {
+              "type": "integer"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "review",
+                "fail"
+              ]
+            },
+            "cookies": {
+              "type": "array"
+            },
+            "cmps": {
+              "type": "array"
+            },
+            "trackers": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "url",
+            "score",
+            "verdict",
+            "cookies",
+            "cmps",
+            "trackers"
+          ]
+        },
+        "outputExample": {
+          "url": "https://example.com/",
+          "score": 100,
+          "verdict": "pass",
+          "cookies": [],
+          "cmps": [],
+          "trackers": [],
+          "google_consent_mode": false,
+          "iab_tcf": false,
+          "privacy_policy_url": null,
+          "issues": []
+        },
+        "description": "GDPR and ePrivacy pre-consent check of one public HTML page (max 4 MB, SSRF-guarded). Reports first-response cookies, CMPs (Cookiebot, OneTrust, CookieYes, Usercentrics, Sourcepoint, Didomi, Quantcast, Osano, Complianz, Termly), trackers, Consent Mode, IAB TCF, privacy link, issues, score, verdict. $0.03 USDC. Not charged if fetch fails or the body is not HTML."
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/lookalike-domain-scan",
+      "description": "Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type, nameservers, registration date, counts by fuzzer, and low/medium/high risk. $0.04 USDC. Not charged if DNS lookups fail.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/lookalike-domain-scan",
+      "method": "GET",
+      "priceUsdc": 0.04,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "40000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "40000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2,
+      "metadata": {
+        "exampleQuery": {
+          "domain": "example.com",
+          "limit": "20"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "domain": {
+              "type": "string",
+              "description": "Domain to scan, e.g. example.com"
+            },
+            "limit": {
+              "type": "string",
+              "description": "How many permutations to resolve, 10-120 (default 40)"
+            }
+          },
+          "required": [
+            "domain"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "risk": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high"
+              ]
+            },
+            "registered": {
+              "type": "array"
+            },
+            "counts_by_fuzzer": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "domain",
+            "risk",
+            "registered"
+          ]
+        },
+        "outputExample": {
+          "domain": "example.com",
+          "limit": 20,
+          "permutations_checked": 20,
+          "registered_count": 1,
+          "risk": "medium",
+          "registered": [
+            {
+              "domain": "example.net",
+              "fuzzer": "tld_swap",
+              "nameservers": [
+                "a.iana-servers.net"
+              ],
+              "registered": "1995-08-14T04:00:00Z"
+            }
+          ],
+          "counts_by_fuzzer": {
+            "tld_swap": 1
+          }
+        },
+        "description": "Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type, nameservers, registration date, counts by fuzzer, and low/medium/high risk. $0.04 USDC. Not charged if DNS lookups fail."
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/eori-check",
+      "description": "Validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/eori-check",
+      "method": "GET",
+      "priceUsdc": 0.01,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2,
+      "metadata": {
+        "exampleQuery": {
+          "eori": "DE123456789012345"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "eori": {
+              "type": "string",
+              "description": "One EORI or up to 10 comma-separated EORI numbers, e.g. DE123456789012345"
+            }
+          },
+          "required": [
+            "eori"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "results": {
+              "type": "array"
+            },
+            "checked_at": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "results",
+            "checked_at"
+          ]
+        },
+        "outputExample": {
+          "results": [
+            {
+              "eori": "DE123456789012345",
+              "country": "DE",
+              "scope": "EU",
+              "valid": false,
+              "name": null,
+              "address": null
+            }
+          ],
+          "checked_at": "2026-12-23T12:00:00.000Z",
+          "source": "European Commission EOS"
+        },
+        "description": "Validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault."
+      }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/npm-license-audit",
+      "description": "Resolve the runtime dependency tree of an npm package from registry.npmjs.org (up to 150 packages, no install), classify each license (permissive, weak_copyleft, strong_copyleft, network_copyleft, proprietary, unknown), apply the requested policy (default permissive), and return verdict, violations with dependency paths, category counts, and deprecated packages. $0.03 USDC. Not charged when the package is not found or the registry is unavailable.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/npm-license-audit",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2,
+      "metadata": {
+        "exampleQuery": {
+          "package": "lodash",
+          "policy": "permissive"
+        },
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "package": {
+              "type": "string",
+              "description": "npm package name, optionally with @version, e.g. lodash or lodash@4.17.21"
+            },
+            "policy": {
+              "type": "string",
+              "description": "permissive | no-strong-copyleft | allow-copyleft",
+              "enum": [
+                "permissive",
+                "no-strong-copyleft",
+                "allow-copyleft"
+              ]
+            }
+          },
+          "required": [
+            "package"
+          ]
+        },
+        "outputSchema": {
+          "type": "object",
+          "properties": {
+            "package": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string"
+            },
+            "violations": {
+              "type": "array"
+            },
+            "counts": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "package",
+            "verdict",
+            "violations",
+            "counts"
+          ]
+        },
+        "outputExample": {
+          "package": "lodash",
+          "version": "4.17.21",
+          "policy": "permissive",
+          "verdict": "pass",
+          "packages_resolved": 1,
+          "violations": [],
+          "counts": {
+            "permissive": 1,
+            "weak_copyleft": 0,
+            "strong_copyleft": 0,
+            "network_copyleft": 0,
+            "proprietary": 0,
+            "unknown": 0
+          },
+          "deprecated": []
+        },
+        "description": "Resolve the runtime dependency tree of an npm package from registry.npmjs.org (up to 150 packages, no install), classify each license (permissive, weak_copyleft, strong_copyleft, network_copyleft, proprietary, unknown), apply the requested policy (default permissive), and return verdict, violations with dependency paths, category counts, and deprecated packages. $0.03 USDC. Not charged when the package is not found or the registry is unavailable."
+      }
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -39534,6 +40051,121 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/vendor-legal-audit-preview"
+    },
+    {
+      "id": "sipiteno.wcag-page-audit",
+      "name": "wcag-page-audit",
+      "description": "Static WCAG 2.2 A/AA audit of one public HTML page (max 4 MB, SSRF-guarded). Checks 16 rules: lang, title, image alt, form labels, link and button names, iframe titles, duplicate ids, headings, zoom, tabindex, autoplay, meta refresh, table headers, skip link, main landmark. Returns evidence, SHA-256, 0-100 score, pass/review/fail. $0.03 USDC. Not charged if fetch fails or the body is not HTML.",
+      "endpoint": "https://sipiteno.com/api/x402/wcag-page-audit",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "wcag",
+      "tags": [
+        "wcag",
+        "accessibility",
+        "a11y",
+        "html",
+        "compliance",
+        "audit"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/wcag-page-audit-preview"
+    },
+    {
+      "id": "sipiteno.cookie-consent-audit",
+      "name": "cookie-consent-audit",
+      "description": "GDPR and ePrivacy pre-consent check of one public HTML page (max 4 MB, SSRF-guarded). Reports first-response cookies, CMPs (Cookiebot, OneTrust, CookieYes, Usercentrics, Sourcepoint, Didomi, Quantcast, Osano, Complianz, Termly), trackers, Consent Mode, IAB TCF, privacy link, issues, score, verdict. $0.03 USDC. Not charged if fetch fails or the body is not HTML.",
+      "endpoint": "https://sipiteno.com/api/x402/cookie-consent-audit",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "gdpr",
+      "tags": [
+        "gdpr",
+        "eprivacy",
+        "cookies",
+        "consent",
+        "cmp",
+        "compliance"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/cookie-consent-audit-preview"
+    },
+    {
+      "id": "sipiteno.lookalike-domain-scan",
+      "name": "lookalike-domain-scan",
+      "description": "Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type, nameservers, registration date, counts by fuzzer, and low/medium/high risk. $0.04 USDC. Not charged if DNS lookups fail.",
+      "endpoint": "https://sipiteno.com/api/x402/lookalike-domain-scan",
+      "method": "GET",
+      "price_atomic": 40000,
+      "price_usdc": "0.04",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "domain",
+      "tags": [
+        "domain",
+        "typosquat",
+        "lookalike",
+        "brand-protection",
+        "dns",
+        "rdap"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/lookalike-domain-scan-preview"
+    },
+    {
+      "id": "sipiteno.eori-check",
+      "name": "eori-check",
+      "description": "Validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
+      "endpoint": "https://sipiteno.com/api/x402/eori-check",
+      "method": "GET",
+      "price_atomic": 10000,
+      "price_usdc": "0.01",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "eori",
+      "tags": [
+        "eori",
+        "eu",
+        "customs",
+        "eos",
+        "kyb",
+        "compliance"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/eori-check-preview"
+    },
+    {
+      "id": "sipiteno.npm-license-audit",
+      "name": "npm-license-audit",
+      "description": "Resolve the runtime dependency tree of an npm package from registry.npmjs.org (up to 150 packages, no install), classify each license (permissive, weak_copyleft, strong_copyleft, network_copyleft, proprietary, unknown), apply the requested policy (default permissive), and return verdict, violations with dependency paths, category counts, and deprecated packages. $0.03 USDC. Not charged when the package is not found or the registry is unavailable.",
+      "endpoint": "https://sipiteno.com/api/x402/npm-license-audit",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "npm",
+      "tags": [
+        "npm",
+        "license",
+        "copyleft",
+        "compliance",
+        "dependencies",
+        "sbom"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/npm-license-audit-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",

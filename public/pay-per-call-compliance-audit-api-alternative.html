@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay-per-call compliance audit API alternative to cookie and accessibility subscriptions | Sipiteno</title>
+<meta name="description" content="Audit one public page for cookie consent and WCAG 2.2 issues at $0.03 USDC per call. No monthly accessibility or CMP subscription. Free preview, x402 v2, MPP, and MCP.">
+<meta name="keywords" content="pay per call compliance audit api, cookie consent audit api, wcag page audit api, accessibility api alternative, x402 compliance check">
+<link rel="canonical" href="https://sipiteno.com/pay-per-call-compliance-audit-api-alternative">
+<meta property="og:title" content="Pay-per-call compliance audit API alternative to cookie and accessibility subscriptions | Sipiteno">
+<meta property="og:description" content="Run cookie-consent-audit and wcag-page-audit on one public URL. $0.03 USDC per call, free preview, no API key.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/pay-per-call-compliance-audit-api-alternative">
+<style>:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--bad:#991b1b;--badbg:#fef2f2;--warn:#92400e;--warnbg:#fffbeb;--acc:#1d4ed8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+nav{font-size:.9rem;margin-bottom:1.5rem;color:var(--mut)}nav a{color:var(--acc);text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:1.95rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.3rem 0 .4rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.1rem .5rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.2rem 0}
+pre{background:#111827;color:#f9fafb;padding:1rem;border-radius:.5rem;overflow-x:auto;font-size:.86rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.cta{display:inline-block;background:var(--acc);color:#fff;padding:.65rem 1.15rem;border-radius:.45rem;text-decoration:none;font-weight:600;margin-right:.6rem;margin-top:.5rem}
+.cta.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--mut)}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Sipiteno pay-per-call compliance audit APIs",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "HTTP / x402 v2 / MPP / MCP",
+      "url": "https://sipiteno.com/pay-per-call-compliance-audit-api-alternative",
+      "offers": {
+        "@type": "Offer",
+        "price": "0.03",
+        "priceCurrency": "USD",
+        "description": "Pay-per-call USDC over x402 v2 (Base and BSC), MPP, or MCP. Free preview included. No API key or subscription."
+      },
+      "provider": { "@type": "Organization", "name": "Sipiteno Ltd", "url": "https://sipiteno.com" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the pay-per-call compliance audit cover?",
+          "acceptedAnswer": { "@type": "Answer", "text": "cookie-consent-audit checks first-response cookies, CMP scripts, known trackers, Google Consent Mode, IAB TCF, and a privacy policy link. wcag-page-audit runs 16 static WCAG 2.2 A/AA rules on one public HTML page and returns a 0-100 score with pass, review, or fail." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a monthly accessibility or cookie subscription?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Each audit is $0.03 USDC per call over x402 v2, MPP, or MCP. A free preview is available before payment. There is no API key and no seat license." }
+        },
+        {
+          "@type": "Question",
+          "name": "Am I charged if the page cannot be fetched?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Both endpoints fail closed with HTTP 424 when the page cannot be fetched and HTTP 415 when the response is not HTML. Payment is not settled in those cases." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<nav><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-tools">x402 Tools</a> &rsaquo; Pay-per-call compliance audit API</nav>
+<span class="badge">x402 v2 &middot; MPP &middot; MCP</span> <span class="badge warn">$0.03 USDC / call &middot; Free Preview</span>
+<h1>Pay-per-call compliance audit API alternative to cookie and accessibility subscriptions</h1>
+<p class="lead">When an AI agent is about to cite, embed, or send traffic to a public page, it can buy two deterministic checks: a GDPR and ePrivacy pre-consent scan, and a static WCAG 2.2 A/AA audit. Each call is $0.03 USDC. There is no monthly cookie-banner or accessibility platform fee.</p>
+
+<div class="card">
+  <strong>Hormozi value equation for this offer</strong>
+  <p>Dream outcome: know whether a public page sets non-essential cookies before consent and whether the HTML fails basic WCAG 2.2 A/AA rules. Perceived likelihood: both tools return quoted evidence, a 0-100 score, and a pass/review/fail verdict from the live HTML. Time delay: one HTTP call. Effort and sacrifice: no account, no SDK, no annual contract. Price is $0.03 per check.</p>
+</div>
+
+<h2>Two paid endpoints</h2>
+<table>
+  <thead><tr><th>Tool</th><th>Price</th><th>What the agent gets</th></tr></thead>
+  <tbody>
+    <tr><td><code>cookie-consent-audit</code></td><td>$0.03 USDC</td><td>First-response Set-Cookie classes, CMP detection, tracker list, Consent Mode and TCF signals, privacy policy link, severity-tagged issues, score, verdict</td></tr>
+    <tr><td><code>wcag-page-audit</code></td><td>$0.03 USDC</td><td>16 static WCAG 2.2 A/AA rules with evidence snippets, SHA-256 of the HTML, score, verdict</td></tr>
+  </tbody>
+</table>
+
+<h2>Subscription vs pay-per-call</h2>
+<table>
+  <thead><tr><th></th><th>Typical cookie or accessibility subscription</th><th>Sipiteno pay-per-call</th></tr></thead>
+  <tbody>
+    <tr><td>Buyer</td><td>Human compliance team on a monthly seat</td><td>Agent or backend that needs one URL checked now</td></tr>
+    <tr><td>Price shape</td><td>Monthly or annual plan</td><td>$0.03 USDC per successful call</td></tr>
+    <tr><td>Auth</td><td>Account, API key, or dashboard login</td><td>HTTP 402, then USDC on Base or BSC, or MPP Tempo</td></tr>
+    <tr><td>Failure billing</td><td>Plan still renews</td><td>424 or 415 with charged:false, no settlement</td></tr>
+    <tr><td>Best fit</td><td>Ongoing site-wide monitoring and remediation workflow</td><td>Pre-flight check of one public page before an agent acts</td></tr>
+  </tbody>
+</table>
+
+<h2>Call examples</h2>
+<pre>curl -s "https://sipiteno.com/api/x402/cookie-consent-audit-preview?url=https://example.com/"
+curl -s "https://sipiteno.com/api/x402/wcag-page-audit-preview?url=https://example.com/"
+curl -s "https://sipiteno.com/api/x402/cookie-consent-audit?url=https://example.com/"
+curl -s "https://sipiteno.com/api/x402/wcag-page-audit?url=https://example.com/"</pre>
+<pre>import { wrapFetchWithPayment } from "x402-fetch";
+const paidFetch = wrapFetchWithPayment(fetch, walletClient);
+const res = await paidFetch("https://sipiteno.com/api/x402/wcag-page-audit?url=https://example.com/");
+const report = await res.json();</pre>
+<a class="cta" href="/api/x402/wcag-page-audit-preview?url=https://example.com/">Run WCAG free preview</a>
+<a class="cta sec" href="/api/x402/cookie-consent-audit-preview?url=https://example.com/">Run cookie free preview</a>
+
+<h2>When NOT to use Sipiteno</h2>
+<p>These endpoints read static public HTML. They do not replace a full WCAG audit with keyboard and screen-reader testing, a CMP implementation project, or legal advice. If you need continuous monitoring of every URL on a large site, a dedicated accessibility or consent platform is the better fit. If the page is private, login-walled, or rendered only after JavaScript, the fetch fails closed and you are not charged.</p>
+
+<footer>
+  <p>Automated checks on public HTML for agent pre-screening; not legal advice. Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>.</p>
+</footer>
+</main>
+</body>
+</html>
