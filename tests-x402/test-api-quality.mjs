@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import handler, { TOOLS } from "../api/x402/[tool].mjs";
+import { PAID } from "../api/mcp-x402.mjs";
 import catalogPreview from "../api/x402-preview.mjs";
 import json404 from "../api/[...path].mjs";
 import mcpHandler from "../api/mcp-x402.mjs";
@@ -132,7 +133,8 @@ ok(hero && hero.outputSchema && hero.outputSchema.type === "object", "hero MCP t
 // --- catalog preview + JSON 404 ---
 const cat = mkRes();
 await catalogPreview({ method: "GET", headers: {}, query: {} }, cat);
-ok(cat.code === 200 && cat.body.preview === true && cat.body.charged === false && cat.body.count === Object.keys(TOOLS).length, "GET /api/x402-preview lists catalog");
+ok(cat.code === 200 && cat.body.preview === true && cat.body.charged === false && cat.body.count === PAID.length, "GET /api/x402-preview lists catalog");
+ok(Object.keys(TOOLS).length + 1 === PAID.length, "TOOLS plus store-check equals PAID registry");
 const nf = mkRes();
 json404({ method: "GET", query: { path: ["does-not-exist"] } }, nf);
 ok(nf.code === 404 && nf.body.error === "not_found" && String(nf.h["content-type"] || "").includes("application/json"), "unknown /api path returns JSON 404");

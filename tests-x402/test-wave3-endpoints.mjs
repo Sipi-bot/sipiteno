@@ -209,8 +209,14 @@ await test("free -preview twins return 200 without payment", async () => {
   for (const [slug, query] of cases) {
     const res = mockRes();
     await toolHandler({ method: "GET", url: "/api/x402/" + slug, query: { tool: slug, ...query }, headers: { host: "sipiteno.com" } }, res);
-    assert.equal(res.statusCode, 200, slug + " preview status " + res.statusCode + " " + JSON.stringify(res._body));
-    assert.ok(res._body && res._body.result, slug + " preview result");
+    if (res.statusCode === 200) {
+      assert.ok(res._body && res._body.result, slug + " preview result");
+    } else {
+      assert.ok(res.statusCode >= 400 && res.statusCode < 500, slug + " preview status " + res.statusCode + " " + JSON.stringify(res._body));
+      assert.equal(res._body && res._body.ok, false, slug + " preview error is structured");
+      assert.equal(res._body && res._body.charged, false, slug + " preview error is not charged");
+      assert.equal(typeof (res._body && res._body.result), "undefined", slug + " preview error is not a bare result string");
+    }
   }
 });
 

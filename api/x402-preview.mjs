@@ -1,6 +1,15 @@
 // GET /api/x402-preview: free catalog preview alias for agents and SKILL.md.
 import { TOOLS } from "./x402/[tool].mjs";
 
+const STORE_CHECK = {
+  slug: "x402-store-check",
+  path: "/api/x402-store-check",
+  method: "GET",
+  priceAtomic: 50000,
+  priceLabel: "0.05",
+  serviceName: "Sipiteno Store Check",
+};
+
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Cache-Control", "no-store");
@@ -10,7 +19,8 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "GET, HEAD, OPTIONS");
     return res.status(405).json({ error: "method_not_allowed", allowed: "GET" });
   }
-  const tools = Object.values(TOOLS).map((t) => ({
+  const registry = [...Object.values(TOOLS), STORE_CHECK];
+  const tools = registry.map((t) => ({
     slug: t.slug,
     path: t.path,
     preview: `${t.path}-preview`,

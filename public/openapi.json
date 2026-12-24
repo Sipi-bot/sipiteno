@@ -1288,8 +1288,10 @@
                   "type": "object",
                   "properties": {
                     "reason": {
-                      "type": "string",
-                      "nullable": true
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "vat": {
                       "type": "string"
@@ -2224,7 +2226,8 @@
                       "type": "string",
                       "enum": [
                         "potential_match",
-                        "no_match"
+                        "no_match",
+                        "inconclusive"
                       ]
                     },
                     "top_score": {
@@ -18397,19 +18400,25 @@
                   "type": "object",
                   "properties": {
                     "a": {
-                      "type": "string",
-                      "nullable": true
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "b": {
-                      "type": "string",
-                      "nullable": true
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "code_distance": {
                       "type": "number"
                     },
                     "verdict": {
-                      "type": "string",
-                      "nullable": true
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "code": {
                       "type": "string"
@@ -27430,12 +27439,16 @@
                   "type": "object",
                   "properties": {
                     "expected_digest": {
-                      "type": "string",
-                      "nullable": true
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "received": {
-                      "type": "string",
-                      "nullable": true
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "valid": {
                       "type": "boolean"
@@ -27725,8 +27738,8 @@
       }
     },
     "/api/x402/list402": {
-      "get": {
-        "operationId": "get_x402_list402",
+      "post": {
+        "operationId": "post_x402_list402",
         "summary": "One call that makes your x402 endpoint listable: we preflight your host (40...",
         "description": "One call that makes your x402 endpoint listable: we preflight your host (402 challenge, discoverable payload, discovery file), verify you own the host via a one-line token file, then submit your service to the free API-only catalogs that accept third-party registration. Fails without charging if preflight or ownership proof fails. Send url, name, description, category, contact, price_usdc; dry_run=true returns the plan without submitting. $0.50 USDC on Base.",
         "tags": [
@@ -28549,8 +28562,8 @@
       }
     },
     "/api/x402/x402-md-links": {
-      "get": {
-        "operationId": "get_x402_x402_md_links",
+      "post": {
+        "operationId": "post_x402_x402_md_links",
         "summary": "Extract links from markdown, offline: inline [text](url), images and refere...",
         "description": "Extract links from markdown, offline: inline [text](url), images and reference-style links, deduped, with optional internal/external split or domain filter. Send markdown= (or text=) in the JSON body. $0.002 USDC on Base. Preview at /api/x402/x402-md-links-preview.",
         "tags": [
@@ -29171,8 +29184,10 @@
                   "type": "object",
                   "properties": {
                     "error": {
-                      "type": "string",
-                      "nullable": true
+                      "type": [
+                        "string",
+                        "null"
+                      ]
                     },
                     "display_name": {
                       "type": "string"

@@ -1403,6 +1403,9 @@ export default async function handler(req, res, deps = {}) {
       req.query = {};
     }
     if (String(req.method || "GET").toUpperCase() === "POST") {
+      res.setHeader("Cache-Control", "no-store, max-age=0");
+      res.setHeader("CDN-Cache-Control", "no-store");
+      res.setHeader("Vercel-CDN-Cache-Control", "no-store");
       const parsedBody = await parseJsonObjectBody(req, { allowEmpty: true });
       if (!parsedBody.ok) return sendJsonError(res, parsedBody);
       if (!parsedBody.empty) req.query = { ...(req.query || {}), ...parsedBody.value };

@@ -23,11 +23,13 @@ export default async function handler(req, res, deps = {}) {
     res.setHeader("Content-Type", "application/json");
     return res.status(415).json(rpcError(null, -32000, "Unsupported Media Type. POST application/json."));
   }
-  let body = req.body;
   const parseFail = () => {
-    res.setHeader("Content-Type", "application/json");
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.setHeader("Cache-Control", "no-store, max-age=0");
     return res.status(400).json(rpcError(null, -32700, "Parse error"));
   };
+  let body;
+  try { body = req.body; } catch { return parseFail(); }
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { return parseFail(); } }
   if (Buffer.isBuffer && Buffer.isBuffer(body)) { try { body = JSON.parse(body.toString("utf-8")); } catch { return parseFail(); } }
   if (body == null) return parseFail();

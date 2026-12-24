@@ -7,6 +7,7 @@ import net from "node:net";
 import { guardedFetch, parsePublicUrl } from "./net.mjs";
 import { UA } from "./common.mjs";
 import { decodeEntities, robotsAllows, botWall } from "./page-read.mjs";
+import { toAsciiDomain } from "../idn.mjs";
 
 const MAX_BYTES = 260_000;
 const HOME_MAX_BYTES = 520_000;
@@ -69,7 +70,8 @@ function apexDomain(host) {
 }
 
 export function normalizeDomain(raw) {
-  const s = String(raw || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/\.$/, "");
+  const ascii = toAsciiDomain(raw);
+  const s = String(ascii || raw || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/\.$/, "");
   if (!s || s.length > 253 || !s.includes(".")) return null;
   if (/[:@\s]/.test(s) || net.isIP(s)) return null;
   const labels = s.split(".");

@@ -109,16 +109,24 @@ ok(forged.ok === false, "forged validated-shape private URL is rejected");
 
 for (const [slug, q] of [
   ["vat-check", {}],
-  ["vat-check", { vat: "" }],
   ["sanctions-screen", {}],
-  ["sanctions-screen", { name: "" }],
   ["vendor-legal-audit", {}],
+]) {
+  const unpaid = await call(slug, q, { fetchImpl: () => { throw new Error("no fetch"); } });
+  ok(unpaid.res.code === 402 && unpaid.calls.length === 0, `${slug} unpaid bare probe still returns 402 challenge`);
+  const paid = await call(slug, q, { headers: { "payment-signature": sig }, fetchImpl: () => { throw new Error("no fetch"); } });
+  ok(paid.res.code === 400 && !paid.calls.includes("verify") && !paid.calls.includes("settle"), `${slug} paid empty -> 400 before verify/settle`);
+}
+for (const [slug, q] of [
+  ["vat-check", { vat: "" }],
+  ["vat-check", { vat: "INVALID" }],
+  ["sanctions-screen", { name: "" }],
   ["vendor-legal-audit", { domain: "localhost" }],
 ]) {
   const unpaid = await call(slug, q, { fetchImpl: () => { throw new Error("no fetch"); } });
-  ok(unpaid.res.code === 402 && unpaid.calls.length === 0, `${slug} unpaid invalid/empty still returns 402 challenge`);
+  ok(unpaid.res.code === 400 && unpaid.res.body.ok === false && unpaid.res.body.charged === false && unpaid.calls.length === 0, `${slug} unpaid explicit invalid input -> 400 before 402`);
   const paid = await call(slug, q, { headers: { "payment-signature": sig }, fetchImpl: () => { throw new Error("no fetch"); } });
-  ok(paid.res.code === 400 && !paid.calls.includes("verify") && !paid.calls.includes("settle"), `${slug} paid invalid/empty -> 400 before verify/settle`);
+  ok(paid.res.code === 400 && !paid.calls.includes("verify") && !paid.calls.includes("settle"), `${slug} paid invalid -> 400 before verify/settle`);
 }
 
 const previewVat = mkRes();

@@ -27536,7 +27536,7 @@
   "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-13T06:52:26.551Z",
+  "generated_at": "2026-12-24T15:53:48.292Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -27670,7 +27670,7 @@
       "name": "csv-preflight",
       "description": "Structural preflight for a CSV an agent is about to ingest: delimiter and header detection, ragged rows, duplicate rows, empty rows, missing rates per column, column types, mixed-type and constant columns, untrimmed cells, BOM and encoding red flags. Deterministic parsing, no AI model, nothing stored. Returns a 0-100 quality score, pass/warn/fail verdict, issues list and column profiles. POST JSON {csv} (max 100,000 chars). $0.005 USDC on Base; charged only if the CSV parses to at least one row.",
       "endpoint": "https://sipiteno.com/api/x402/csv-preflight",
-      "method": "GET",
+      "method": "POST",
       "price_atomic": 5000,
       "price_usdc": "0.005",
       "network": "base",
@@ -27930,7 +27930,7 @@
       "name": "injection-screen",
       "description": "Use when your agent is about to read untrusted text (web page, email, tool output) and must not follow orders hidden in it. Detects embedded orders: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base.",
       "endpoint": "https://sipiteno.com/api/x402/injection-screen",
-      "method": "GET",
+      "method": "POST",
       "price_atomic": 5000,
       "price_usdc": "0.005",
       "network": "base",
@@ -27970,7 +27970,7 @@
       "name": "list402",
       "description": "One call that makes your x402 endpoint listable: we preflight your host (402 challenge, discoverable payload, discovery file), verify you own the host via a one-line token file, then submit your service to the free API-only catalogs that accept third-party registration. Fails without charging if preflight or ownership proof fails. Send url, name, description, category, contact, price_usdc; dry_run=true returns the plan without submitting. $0.50 USDC on Base.",
       "endpoint": "https://sipiteno.com/api/x402/list402",
-      "method": "GET",
+      "method": "POST",
       "price_atomic": 500000,
       "price_usdc": "0.5",
       "network": "base",
@@ -28190,7 +28190,7 @@
       "name": "sign-or-stop",
       "description": "Ask before your agent signs: send a Base transaction or EIP-712 payload, get allow, warn or block with reasons. Flags approvals to plain wallets, unlimited allowances, Permit2/Seaport drains, OFAC addresses, failing simulations. Never signs. $0.01 USDC, settled only after a verdict; RPC failure or unknown verdict = no charge. Free: 20/wallet/UTC day via Sign-In-With-X, global cap 1,000/day.",
       "endpoint": "https://sipiteno.com/api/x402/sign-or-stop",
-      "method": "GET",
+      "method": "POST",
       "price_atomic": 10000,
       "price_usdc": "0.01",
       "network": "base",
@@ -28370,7 +28370,7 @@
       "name": "tx-guard",
       "description": "Check a Base transaction or EIP-712 signature before your agent signs it. Decodes approve, setApprovalForAll, transfers, EIP-2612 and Permit2 permits, Seaport orders and multicall; flags unlimited approvals, approvals to plain wallets, unverified spenders, OFAC-listed addresses and failing simulations (eth_call). Returns allow, warn or block with reasons. Never signs or sends. POST JSON {to,data,value,from} or {typed_data}. $0.01 USDC on Base. Not charged if Base RPC is unreachable.",
       "endpoint": "https://sipiteno.com/api/x402/tx-guard",
-      "method": "GET",
+      "method": "POST",
       "price_atomic": 10000,
       "price_usdc": "0.01",
       "network": "base",
@@ -31170,7 +31170,7 @@
       "name": "x402-md-links",
       "description": "Extract links from markdown, offline: inline [text](url), images and reference-style links, deduped, with optional internal/external split or domain filter. Send markdown= (or text=) in the JSON body. $0.002 USDC on Base. Preview at /api/x402/x402-md-links-preview.",
       "endpoint": "https://sipiteno.com/api/x402/x402-md-links",
-      "method": "GET",
+      "method": "POST",
       "price_atomic": 2000,
       "price_usdc": "0.002",
       "network": "base",
@@ -40740,7 +40740,8 @@
   "homepage": "https://sipiteno.com",
   "site": "https://sipiteno.com",
   "payment_protocols": [
-    "x402_v2"
+    "x402_v2",
+    "mpp"
   ],
   "mcp": "https://sipiteno.com/api/mcp-x402",
   "openapi": "https://sipiteno.com/openapi.json",
@@ -40754,5 +40755,10 @@
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
     }
   ],
-  "repository": "github.com/Sipi-bot/sipiteno-x402"
+  "repository": "github.com/Sipi-bot/sipiteno-x402",
+  "mpp": {
+    "scheme": "Payment",
+    "method": "tempo",
+    "network": "tempo:4217"
+  }
 }

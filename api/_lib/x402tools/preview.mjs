@@ -56,7 +56,11 @@ export async function serveGenericPreview(tool, req, res) {
   const inputSource = Object.keys(q).length ? "caller" : "example";
   const v = typeof tool.validate === "function" ? tool.validate(input) : { ok: true, value: input };
   if (!v.ok) {
-    return res.status(v.status || 400).json({ error: v.error, hint: v.hint, example_query: tool.exampleQuery });
+    res.setHeader("Cache-Control", "no-store, max-age=0");
+    res.setHeader("CDN-Cache-Control", "no-store");
+    res.setHeader("Vercel-CDN-Cache-Control", "no-store");
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    return res.status(v.status || 400).json({ ok: false, error: v.error, hint: v.hint, charged: false, example_query: tool.exampleQuery });
   }
   // side-effect tools (sends, writes) must never run inside a free preview: validate only
   if (tool.sideEffects) {
@@ -75,19 +79,50 @@ export async function serveGenericPreview(tool, req, res) {
   // (legacy waves). A flat output with no error key is a successful run: the paid
   // route settles for both shapes, so the preview decision must say so.
   const ok = Boolean(out && (out.ok !== undefined ? out.ok : !(out && out.error)));
-  const resultSource = ok ? (out && out.result !== undefined ? out.result : out) : (out && (out.body || out.error)) || out;
+  if (!ok) {
+    const err = (out && out.error) || "preview_failed";
+    const status = previewErrorStatus(out, err);
+    res.setHeader("Cache-Control", "no-store, max-age=0");
+    res.setHeader("CDN-Cache-Control", "no-store");
+    res.setHeader("Vercel-CDN-Cache-Control", "no-store");
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    return res.status(status).json({
+      ok: false,
+      preview: true,
+      charged: false,
+      error: err,
+      hint: out && out.hint,
+      note: (out && out.note) || "preview failed; nothing was charged",
+      input_source: inputSource,
+      feedback: `https://sipiteno.com/api/x402-feedback?tool=${tool.slug}`,
+      ...(out && out.details ? { details: out.details } : {}),
+    });
+  }
+  const resultSource = out && out.result !== undefined ? out.result : out;
   const body = {
+    ok: true,
+    preview: true,
+    charged: false,
     input_source: inputSource,
     input_source_note: inputSource === "example"
       ? "no input supplied: this result grades the tool's own example, not your data; send your params for a real verdict"
       : "result computed from your supplied input",
-    decision: ok ? "free preview: computed by the same code path as the live endpoint" : `preview only: the call was not attempted (${(out && out.error) || "error"})`,
+    decision: "free preview: computed by the same code path as the live endpoint",
     result: tool.fullPreview ? resultSource : truncate(resultSource),
     feedback: `https://sipiteno.com/api/x402-feedback?tool=${tool.slug}`,
   };
-  if (ok && !pcache.has(pcacheKey)) {
+  if (!pcache.has(pcacheKey)) {
     if (pcache.size >= PCACHE_MAX) { const firstKey = pcache.keys().next().value; pcache.delete(firstKey); }
     pcache.set(pcacheKey, { at: Date.now(), body });
   }
   return res.status(200).json(body);
+}
+
+function previewErrorStatus(out, err) {
+  if (out && Number.isInteger(out.status) && out.status >= 400) return out.status;
+  const e = String(err || "");
+  if (/host_not_allowed|invalid_url|invalid_|missing_|only_http|credentials_in_url|non_default_port/.test(e)) return 400;
+  if (/not_found|company_not_found/.test(e)) return 404;
+  if (/unsupported/.test(e)) return 422;
+  return 424;
 }

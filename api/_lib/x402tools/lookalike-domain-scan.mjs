@@ -52,8 +52,25 @@ export function generateLookalikes(domain, limit = 50) {
   return out;
 }
 
+const LOOKUP_TIMEOUT_MS = 2500;
+const OVERALL_DEADLINE_MS = 8000;
+
+function withTimeout(promise, ms, label) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(label || "lookup_timeout")), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+}
+
 async function registered(fetchImpl, name) {
-  const [a, ns] = await Promise.all([doh(fetchImpl, name, "A"), doh(fetchImpl, name, "NS")]);
+  const [a, ns] = await withTimeout(
+    Promise.all([doh(fetchImpl, name, "A"), doh(fetchImpl, name, "NS")]),
+    LOOKUP_TIMEOUT_MS,
+    "dns_lookup_timeout",
+  );
   const nx = a.status === 3 && ns.status === 3;
   const hit = !nx && ((a.answers && a.answers.length) || (ns.answers && ns.answers.length) || a.status === 0 || ns.status === 0);
   return {
@@ -108,31 +125,53 @@ export const lookalikeDomainScanTool = {
   async run({ domain, limit }, { fetch: fetchImpl, lookup }) {
     const candidates = generateLookalikes(domain, limit);
     const registeredHits = [];
+    const started = Date.now();
+    let checked = 0;
+    let lookupErrors = 0;
+    let timedOut = false;
     try {
       const queue = [...candidates];
-      const workers = Array.from({ length: Math.min(8, queue.length) }, async () => {
+      const workers = Array.from({ length: Math.min(16, queue.length) }, async () => {
         while (queue.length) {
+          if (Date.now() - started >= OVERALL_DEADLINE_MS) { timedOut = true; return; }
           const item = queue.shift();
-          const dns = await registered(fetchImpl, item.domain);
-          if (dns.registered) registeredHits.push({ ...item, nameservers: dns.nameservers, registered_at: null });
+          if (!item) return;
+          try {
+            const dns = await registered(fetchImpl, item.domain);
+            checked++;
+            if (dns.registered) registeredHits.push({ ...item, nameservers: dns.nameservers, registered_at: null });
+          } catch {
+            lookupErrors++;
+          }
         }
       });
       await Promise.all(workers);
+      if (queue.length) timedOut = true;
     } catch (e) {
       return { ok: false, status: 424, error: "dns_lookup_failed", note: "DNS lookups failed, so no payment was taken", details: String(e.message || e).slice(0, 100) };
     }
+    if (!checked) {
+      return { ok: false, status: 424, error: "dns_lookup_failed", note: "DNS lookups failed, so no payment was taken", details: lookupErrors ? `${lookupErrors} lookups failed` : undefined };
+    }
     registeredHits.sort((a, b) => a.domain.localeCompare(b.domain));
-    for (const hit of registeredHits.slice(0, 25)) {
-      try {
-        const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(hit.domain), { timeout: 7000, headers: { Accept: "application/rdap+json, application/json" }, lookup });
-        if (r.status === 200) {
-          const s = rdapSummary(r.json);
-          if (s) {
-            hit.registered_at = s.registered;
-            if (s.nameservers && s.nameservers.length) hit.nameservers = s.nameservers;
+    const remaining = Math.max(0, OVERALL_DEADLINE_MS - (Date.now() - started));
+    if (remaining > 400) {
+      await Promise.all(registeredHits.slice(0, 25).map(async (hit) => {
+        try {
+          const r = await withTimeout(
+            fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(hit.domain), { timeout: Math.min(2500, remaining), headers: { Accept: "application/rdap+json, application/json" }, lookup }),
+            Math.min(2500, remaining),
+            "rdap_timeout",
+          );
+          if (r.status === 200) {
+            const s = rdapSummary(r.json);
+            if (s) {
+              hit.registered_at = s.registered;
+              if (s.nameservers && s.nameservers.length) hit.nameservers = s.nameservers;
+            }
           }
-        }
-      } catch { /* RDAP is optional enrichment */ }
+        } catch { /* RDAP is optional enrichment */ }
+      }));
     }
     const counts = {};
     for (const h of registeredHits) counts[h.fuzzer] = (counts[h.fuzzer] || 0) + 1;
@@ -143,7 +182,9 @@ export const lookalikeDomainScanTool = {
       result: {
         domain,
         limit,
-        permutations_checked: candidates.length,
+        permutations_checked: checked,
+        permutations_generated: candidates.length,
+        partial: timedOut,
         registered_count: n,
         risk,
         registered: registeredHits.map((h) => ({
@@ -154,7 +195,9 @@ export const lookalikeDomainScanTool = {
         })),
         counts_by_fuzzer: counts,
         checked_at: new Date().toISOString(),
-        note: "Registered lookalikes are a brand-protection signal, not proof of abuse.",
+        note: timedOut
+          ? "Partial result: DNS checks hit the 8s deadline. Registered lookalikes are a brand-protection signal, not proof of abuse."
+          : "Registered lookalikes are a brand-protection signal, not proof of abuse.",
       },
     };
   },

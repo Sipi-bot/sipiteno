@@ -240,6 +240,27 @@ oa.components.securitySchemes = {
   },
 };
 
+function convertNullable(node) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) { for (const item of node) convertNullable(item); return; }
+  if (node.nullable === true) {
+    const base = node.type;
+    if (typeof base === "string") node.type = [base, "null"];
+    else if (Array.isArray(base) && !base.includes("null")) node.type = [...base, "null"];
+    delete node.nullable;
+  }
+  for (const v of Object.values(node)) convertNullable(v);
+}
+
+for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
+  const tool = tools.get(apiPath);
+  if (tool && (tool.method || "GET") === "POST" && methods.get && !methods.post) {
+    methods.post = methods.get;
+    delete methods.get;
+    if (methods.post && methods.post.operationId) methods.post.operationId = String(methods.post.operationId).replace(/^get_/, "post_");
+  }
+}
+
 const seenIds = new Set();
 for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
   const tool = tools.get(apiPath) || tools.get(apiPath.replace(/-preview$/, ""));
@@ -315,5 +336,6 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
   }
 }
 
+convertNullable(oa);
 fs.writeFileSync(OA_PATH, JSON.stringify(oa, null, 2) + "\n");
 console.log("wrote", OA_PATH, "paths", Object.keys(oa.paths).length, "operationIds", seenIds.size);
