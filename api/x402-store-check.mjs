@@ -8,6 +8,7 @@
 import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
+import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -99,8 +100,8 @@ export default async function handler(req, res, deps = {}) {
   res.setHeader("Vercel-CDN-Cache-Control", "no-store");
   res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, Origin");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT");
-  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-Sipi-Referral,X-Referrer");
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-Sipi-Receipt-Sig");
   res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
   if (req.method === "OPTIONS") return res.status(204).end();
 
@@ -297,11 +298,18 @@ export default async function handler(req, res, deps = {}) {
     if (receiptB64) res.setHeader("RECEIPT-PROOF", receiptB64);
     res.setHeader("X-TEMPO-SETTLED", "tempo:4217");
     await record(200, { billed: "tempo-paid", payer: tempoPaid.payer, amount: "0.05", network: "tempo:4217", tx_hash: null });
-    return res.status(200).json({
-      ...result,
-      ...(domainDefaulted ? { domain_defaulted: true, note: "no ?domain= given, checked the example store mudwtr.com" } : {}),
-      x402: { paid: true, amount: "0.05", currency: "USDC", rail: "tempo:4217", service: "sipiteno store-check" },
+    const tempoBody = await attachPaidReceipt({
+      req, res, env: process.env, fetch: fetchImpl,
+      body: {
+        ...result,
+        ...(domainDefaulted ? { domain_defaulted: true, note: "no ?domain= given, checked the example store mudwtr.com" } : {}),
+        x402: { paid: true, amount: "0.05", currency: "USDC", rail: "tempo:4217", service: "sipiteno store-check" },
+      },
+      endpoint: "/api/x402-store-check", rail: "mpp-tempo", network: "tempo:4217", billed: "tempo-paid",
+      amountUsd: "0.05",
+      txHash: (tempoPaid.receipt && (tempoPaid.receipt.tx || tempoPaid.receipt.transaction)) || null,
     });
+    return res.status(200).json(tempoBody);
   }
 
   // Decode the payment payload (base64 JSON, or raw JSON for legacy clients).
@@ -406,9 +414,15 @@ export default async function handler(req, res, deps = {}) {
   res.setHeader("X-PAYMENT-RESPONSE", receipt);
   if (lastExtensionResponses) res.setHeader("EXTENSION-RESPONSES", lastExtensionResponses);
   await record(200, { billed: "paid", payer: settled.payer || verified.payer, amount: "0.05", network: settled.network || BASE_CHAIN, tx_hash: settled.transaction || null });
-  return res.status(200).json({
-    ...result,
-    ...(domainDefaulted ? { domain_defaulted: true, note: "no ?domain= given, checked the example store mudwtr.com" } : {}),
-    x402: { paid: true, amount: "0.05", currency: "USDC", network: BASE_CHAIN, service: "sipiteno store-check", transaction: settled.transaction || null },
+  const paidBody = await attachPaidReceipt({
+    req, res, env: process.env, fetch: fetchImpl,
+    body: {
+      ...result,
+      ...(domainDefaulted ? { domain_defaulted: true, note: "no ?domain= given, checked the example store mudwtr.com" } : {}),
+      x402: { paid: true, amount: "0.05", currency: "USDC", network: BASE_CHAIN, service: "sipiteno store-check", transaction: settled.transaction || null },
+    },
+    endpoint: "/api/x402-store-check", network: settled.network || BASE_CHAIN, billed: "paid",
+    amountUsd: "0.05", txHash: settled.transaction || null,
   });
+  return res.status(200).json(paidBody);
 }

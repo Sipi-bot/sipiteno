@@ -300,7 +300,7 @@ const urlEntries = sortedUrls.map(url => {
   } else if (url.includes('/learn/') || url.includes('/glossary/') || url.includes('/use-cases/')) {
     priority = '0.7';
     changefreq = 'monthly';
-  } else if (['/research-list', '/about', '/contact', '/pricing', '/methodology', '/case-studies', '/blog', '/glossary', '/alternatives', '/locations', '/industries'].includes(url.replace(BASE, ''))) {
+  } else if (['/research-list', '/about', '/contact', '/pricing', '/scoreboard', '/methodology', '/case-studies', '/blog', '/glossary', '/alternatives', '/locations', '/industries'].includes(url.replace(BASE, ''))) {
     priority = '0.8';
     changefreq = 'monthly';
   }
