@@ -145,3 +145,27 @@ if grep -rlnIE '50\+ (technology )?companies|50\+ (completed |real |B2B |market 
   exit 1
 fi
 echo "PREDEPLOY OK: no unconfirmed claim variants (50+/11-weeks/47-page/\$97/2009) in dist/"
+
+# --- MCP skill + discovery gate ---
+# /SKILL.md and /.well-known/mcp.json are public agent surfaces. A stale tool
+# count or a drifted skill file would ship silently because both are static.
+test -f dist/SKILL.md || fail "dist/SKILL.md missing"
+test -f dist/.well-known/mcp.json || fail "dist/.well-known/mcp.json missing"
+node --input-type=module -e '
+import { readFileSync } from "node:fs";
+import { SKILL_MD } from "./api/_lib/mcp-skills.mjs";
+import { toolList } from "./api/mcp-x402.mjs";
+const skill = readFileSync("dist/SKILL.md", "utf8");
+if (skill !== SKILL_MD) { console.error("dist/SKILL.md drifted from canonical skill bytes"); process.exit(1); }
+if (skill.includes("\u2014")) { console.error("dist/SKILL.md contains an em dash"); process.exit(1); }
+const doc = JSON.parse(readFileSync("dist/.well-known/mcp.json", "utf8"));
+const live = String(toolList().length);
+if (String(doc.tools) !== live) { console.error("mcp.json tools " + doc.tools + " != live " + live); process.exit(1); }
+if (String(doc.tools) === "641") { console.error("mcp.json still hardcodes 641"); process.exit(1); }
+const rails = JSON.stringify(doc.paymentRails || []);
+if (!/eip155:8453/.test(rails) || !/Base/.test(rails) || !/eip155:56/.test(rails) || !/BSC/.test(rails) || !/MPP/.test(rails) || !/tempo/i.test(rails)) {
+  console.error("mcp.json payment rails incomplete");
+  process.exit(1);
+}
+' || fail "MCP skill or discovery metadata is stale"
+echo "PREDEPLOY OK: SKILL.md and /.well-known/mcp.json match the live MCP catalog"

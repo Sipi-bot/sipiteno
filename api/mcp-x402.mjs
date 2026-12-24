@@ -213,8 +213,9 @@ export async function handleRpc(msg, deps = {}, lite = false) {
     }
     case "resources/list": return { jsonrpc: "2.0", id, result: { resources: [skillResource()] } };
     case "resources/read": {
-      const read = readSkillResource(params.uri);
-      if (!read) return rpcError(id, -32602, `Unknown resource: ${params.uri || ""}`);
+      const uri = typeof params.uri === "string" ? params.uri : "";
+      const read = readSkillResource(uri);
+      if (!read) return rpcError(id, -32602, `Unknown resource: ${uri}`);
       return { jsonrpc: "2.0", id, result: read };
     }
     case "skills/list": return { jsonrpc: "2.0", id, result: listSkillsResult() };
