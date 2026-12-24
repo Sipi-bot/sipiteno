@@ -1,6 +1,6 @@
 # Sipiteno
 
-> Sipiteno sells 665 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. The 402 challenge accepts list Base USDC (eip155:8453) and BSC USDC (eip155:56) rails; MPP (Tempo) arrives as a separate MPP-PROBLEM/MPP challenge header on the same 402, and XRPL is opt-in via ?rail=xrpl. No API key, no account, no subscription. Every tool has a free preview.
+> Sipiteno sells 669 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. The 402 challenge accepts list Base USDC (eip155:8453) and BSC USDC (eip155:56) rails; MPP (Tempo) arrives as a separate MPP-PROBLEM/MPP challenge header on the same 402, and XRPL is opt-in via ?rail=xrpl. No API key, no account, no subscription. Every tool has a free preview.
 
 Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 
@@ -19,8 +19,8 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [ACP vs UCP vs AP2 vs x402 compared](https://sipiteno.com/agentic-commerce-protocols-compared): what each payment protocol standardises, dated Dec 2026; free read
 - [AI discovery check](https://sipiteno.com/ai-discovery-check): free audit of llms.txt, AI crawler rules and discovery links
 - [Agent commerce protocol scanner](https://sipiteno.com/agent-commerce-check): free scan of a store's UCP discovery (both paths), assistant-agent robots policy, Product data, llms.txt and sitemap
-- [Poppy readiness check](https://sipiteno.com/poppy-readiness-check): free scan of a domain's Poppy (Personal Agent Protocol 1.0) file at /.well-known/poppy.json - version, surfaces, agent protocols, HTTPS-only, web sessions
-- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores and agencies ahead of Google's WooCommerce UCP onboarding; free scan
+- [Poppy readiness check](https://sipiteno.com/poppy-readiness-check): free scan of a domain's Poppy file at /.well-known/poppy.json
+- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores; free scan
 - [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price
 - [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links
 - [x402 catalog (HTML)](https://sipiteno.com/x402-catalog.html): the catalog as a browsable HTML page
@@ -29,14 +29,15 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [State of x402 sellers](https://sipiteno.com/x402-seller-scorecard): payment-conformance scorecard of 44 paid routes across 22 seller domains, probed 23 Dec 2026 - challenge body shape, header-only walls, reachability; free read
 - [Connect Claude, ChatGPT, Cursor](https://sipiteno.com/connect): remote MCP server https://sipiteno.com/mcp
 - [Pay-per-call compliance audit API](https://sipiteno.com/pay-per-call-compliance-audit-api-alternative): cookie-consent-audit and wcag-page-audit at $0.03 USDC per call
-- [666 live MCP tools with pay-per-call pricing](https://sipiteno.com/mcp-tools-pay-per-call): https://sipiteno.com/mcp, 665 paid tools plus free list_tools_pricing
+- [670 live MCP tools with pay-per-call pricing](https://sipiteno.com/mcp-tools-pay-per-call): https://sipiteno.com/mcp, 669 paid tools plus free list_tools_pricing
 - [Claude MCP Skills](https://sipiteno.com/claude-mcp-skills-for-paid-mcp-servers): SKILL.md over a paid MCP server
 - [WCAG page audit](https://sipiteno.com/api/x402/wcag-page-audit): static WCAG 2.2 A/AA audit of one public HTML page, $0.03/call
 - [Cookie consent audit](https://sipiteno.com/api/x402/cookie-consent-audit): GDPR and ePrivacy pre-consent check of one public HTML page, $0.03/call
 - [Lookalike domain scan](https://sipiteno.com/api/x402/lookalike-domain-scan): deterministic typosquat permutations resolved via DNS-over-HTTPS, $0.04/call
 - [EU EORI check](https://sipiteno.com/api/x402/eori-check): validate up to 10 EU EORI numbers against EOS, $0.01/call
 - [npm license audit](https://sipiteno.com/api/x402/npm-license-audit): runtime dependency license tree from registry.npmjs.org, $0.03/call
-- [Wave 2 audits](https://sipiteno.com/x402-tools): security-txt-audit $0.02; privacy-policy-gdpr-gap, saas-pricing-page-extract, pypi-license-audit, openapi-agent-readiness-audit $0.03
+- [Wave 2 audits](https://sipiteno.com/x402-tools): security-txt-audit, privacy-policy-gdpr-gap, saas-pricing-page-extract, pypi-license-audit, openapi-agent-readiness-audit
+- [Registry pre-checks](https://sipiteno.com/registry-and-adstxt-precheck-apis-for-agents): adstxt-audit, fatca-giin-check, mic-lookup, nonprofit-eligibility-check
 - Free builders (sipiteno.com/<slug>): llms-txt-generator, ai-robots-txt-generator, schema-faq-generator, agents-md-generator, agent-skill-generator, mcp-server-json-generator, mcp-config-generator, tool-schema-generator, agent-pricing-manifest, webhook-test-event-generator, api-status-page-generator, api-usage-invoice-generator
 - Free validators (sipiteno.com/<slug>): llms-txt-validator, mcp-server-json-validator, robots-txt-validator, faq-schema-validator, skill-md-validator, agents-md-validator, mcp-config-validator, a2a-agent-card-validator, pricing-manifest-validator, webhook-signature-checker, ucp-validator
 - Free calculators (sipiteno.com/<slug>): api-bill-estimator, sla-uptime-calculator, sla-credit-calculator, mrr-churn-calculator, api-break-even-calculator, chargeback-cost-calculator, freemium-conversion-calculator, annual-vs-monthly-calculator, tiered-pricing-calculator, cac-payback-calculator, saas-valuation-calculator, agent-task-cost-calculator
@@ -81,7 +82,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 - x402 manifest: https://sipiteno.com/.well-known/x402
 - OpenAPI: https://sipiteno.com/openapi.json
 - Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json
-- Full tool list (665 tools with price): https://sipiteno.com/llms-full.txt
+- Full tool list (669 tools with price): https://sipiteno.com/llms-full.txt
 - Sitemap: https://sipiteno.com/sitemap.xml
 
 ## Other Sipiteno offers

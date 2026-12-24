@@ -19611,7 +19611,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-price-intel",
-      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 665 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 548+ priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
       "methods": [
         "GET"
       ],
@@ -27338,6 +27338,162 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/adstxt-audit",
+      "description": "adstxt-audit: live-fetch a publisher domain ads.txt or app-ads.txt and audit it against the IAB spec. Parses records, flags syntax errors, missing OWNERDOMAIN/MANAGERDOMAIN, and duplicate or malformed lines. Optional sellers.json cross-check when sellers=1. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain is invalid or unreachable.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/adstxt-audit",
+      "method": "GET",
+      "priceUsdc": 0.02,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "20000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "20000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/fatca-giin-check",
+      "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/fatca-giin-check",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/mic-lookup",
+      "description": "mic-lookup: resolve an ISO 10383 Market Identifier Code to market name, operating MIC, LEI, country, city, and status from the published ISO MIC snapshot. Built for MiFID II / EMIR reporting and broker agents. $0.01 USDC per call on Base/BSC or MPP. Not charged when the MIC is invalid or unknown.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/mic-lookup",
+      "method": "GET",
+      "priceUsdc": 0.01,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/nonprofit-eligibility-check",
+      "description": "nonprofit-eligibility-check: confirm whether a US EIN is a 501(c)(3) organization with deductible contributions, using IRS Exempt Organizations data republished by ProPublica, and whether the EIN is on the IRS auto-revocation list. Returns org name, location, deductibility, and revocation status. Built for grant, donor-advised fund, and corporate giving agents. $0.02 USDC per call on Base/BSC or MPP. Not charged when the EIN is invalid or the upstream registry is unavailable.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/nonprofit-eligibility-check",
+      "method": "GET",
+      "priceUsdc": 0.02,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "20000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "20000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 300,
@@ -36339,7 +36495,7 @@
     {
       "id": "sipiteno.x402-price-intel",
       "name": "x402-price-intel",
-      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 665 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 548+ priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
       "endpoint": "https://sipiteno.com/api/x402/x402-price-intel",
       "method": "GET",
       "price_atomic": 2000,
@@ -40454,6 +40610,104 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/openapi-agent-readiness-audit-preview"
+    },
+    {
+      "id": "sipiteno.adstxt-audit",
+      "name": "adstxt-audit",
+      "description": "adstxt-audit: live-fetch a publisher domain ads.txt or app-ads.txt and audit it against the IAB spec. Parses records, flags syntax errors, missing OWNERDOMAIN/MANAGERDOMAIN, and duplicate or malformed lines. Optional sellers.json cross-check when sellers=1. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain is invalid or unreachable.",
+      "endpoint": "https://sipiteno.com/api/x402/adstxt-audit",
+      "method": "GET",
+      "price_atomic": 20000,
+      "price_usdc": "0.02",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "ads.txt",
+      "tags": [
+        "ads.txt",
+        "app-ads.txt",
+        "iab",
+        "adtech",
+        "brand-safety",
+        "sellers.json",
+        "programmatic"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/adstxt-audit-preview"
+    },
+    {
+      "id": "sipiteno.fatca-giin-check",
+      "name": "fatca-giin-check",
+      "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+      "endpoint": "https://sipiteno.com/api/x402/fatca-giin-check",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "fatca",
+      "tags": [
+        "fatca",
+        "giin",
+        "irs",
+        "ffi",
+        "kyc",
+        "kyb",
+        "onboarding",
+        "compliance"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/fatca-giin-check-preview"
+    },
+    {
+      "id": "sipiteno.mic-lookup",
+      "name": "mic-lookup",
+      "description": "mic-lookup: resolve an ISO 10383 Market Identifier Code to market name, operating MIC, LEI, country, city, and status from the published ISO MIC snapshot. Built for MiFID II / EMIR reporting and broker agents. $0.01 USDC per call on Base/BSC or MPP. Not charged when the MIC is invalid or unknown.",
+      "endpoint": "https://sipiteno.com/api/x402/mic-lookup",
+      "method": "GET",
+      "price_atomic": 10000,
+      "price_usdc": "0.01",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "mic",
+      "tags": [
+        "mic",
+        "iso10383",
+        "mifid",
+        "emir",
+        "trade-reporting",
+        "lei",
+        "market-data"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/mic-lookup-preview"
+    },
+    {
+      "id": "sipiteno.nonprofit-eligibility-check",
+      "name": "nonprofit-eligibility-check",
+      "description": "nonprofit-eligibility-check: confirm whether a US EIN is a 501(c)(3) organization with deductible contributions, using IRS Exempt Organizations data republished by ProPublica, and whether the EIN is on the IRS auto-revocation list. Returns org name, location, deductibility, and revocation status. Built for grant, donor-advised fund, and corporate giving agents. $0.02 USDC per call on Base/BSC or MPP. Not charged when the EIN is invalid or the upstream registry is unavailable.",
+      "endpoint": "https://sipiteno.com/api/x402/nonprofit-eligibility-check",
+      "method": "GET",
+      "price_atomic": 20000,
+      "price_usdc": "0.02",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "nonprofit",
+      "tags": [
+        "nonprofit",
+        "501c3",
+        "ein",
+        "irs",
+        "pub78",
+        "grants",
+        "donations",
+        "compliance"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/nonprofit-eligibility-check-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",

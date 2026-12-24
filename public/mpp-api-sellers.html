@@ -37,7 +37,7 @@ code{background:var(--card);padding:.1rem .3rem;border-radius:3px;font-size:.9em
 <p class="lead">The Stripe + Tempo Machine Payments Protocol went live in March 2026. By December the on-chain ledger shows <strong>1,876 unique payer addresses</strong> and <strong>48,700 channel events</strong> - against <strong>92 unique payees</strong>. On almost every marketplace in history, sellers outnumber buyers. On MPP it is twenty to one the other way. That is not a market problem. That is a supply shortage, and shortages are the cheapest thing in business to sell into.</p>
 
 <h2>Why sellers are missing</h2>
-<p>Three reasons, all boring: most API owners have never heard of MPP; the ones who have assume it needs a Stripe enterprise relationship; and the docs describe channel lifecycle instead of "here is the one block you add to your endpoint". The work is an afternoon: a 402 response with MPP-compatible terms, a Tempo wallet, and a listing on an MPP index such as MPPScan. If your endpoint already speaks x402, the MPP offer block rides on the same response - the dual setup this site runs on 665 endpoints.</p>
+<p>Three reasons, all boring: most API owners have never heard of MPP; the ones who have assume it needs a Stripe enterprise relationship; and the docs describe channel lifecycle instead of "here is the one block you add to your endpoint". The work is an afternoon: a 402 response with MPP-compatible terms, a Tempo wallet, and a listing on an MPP index such as MPPScan. If your endpoint already speaks x402, the MPP offer block rides on the same response - the dual setup this site runs on 669 endpoints.</p>
 
 <h2>The channel math agents actually run</h2>
 <p>MPP extends HTTP 402 into payment channels: open once, then charge per call with sub-cent settlement and half-second finality on Tempo. Agents and sellers both care about one number: at what monthly volume does a channel beat per-call percent? Run it before you launch: <a href="https://sipiteno.com/api/x402/x402-agent-mpp-channel-cost-preview?calls_monthly=10000&amp;per_call_price_usd=0.002">x402-agent-mpp-channel-cost</a> (free preview) grades use_channel / use_per_call / either_healthy from your volume and fee assumptions.</p>
@@ -63,7 +63,7 @@ code{background:var(--card);padding:.1rem .3rem;border-radius:3px;font-size:.9em
 <p>No. The 402 response carries both offer families; x402 settles on Base in USDC, MPP settles on Tempo. This site serves both from the same endpoints.</p>
 <h3>What volume justifies a channel?</h3>
 <p>Run your own numbers with the free preview above; the band usually opens around a hundred dollars of monthly settlement volume.</p>
-<p class="small">Part of the <a href="https://sipiteno.com/x402-catalog.html">Sipiteno x402 catalog</a> - 665 machine-payable tools, dual x402 + MPP, $0.002 per call on Base.</p>
+<p class="small">Part of the <a href="https://sipiteno.com/x402-catalog.html">Sipiteno x402 catalog</a> - 669 machine-payable tools, dual x402 + MPP, $0.002 per call on Base.</p>
 </main>
 </body>
 </html>

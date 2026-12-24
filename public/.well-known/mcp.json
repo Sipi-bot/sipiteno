@@ -9,33 +9,33 @@
     {
       "id": "osint",
       "url": "https://sipiteno.com/mcp/osint",
-      "tool_count": 26,
+      "tool_count": 28,
       "name": "sipiteno-osint-mcp"
     },
     {
       "id": "compliance",
       "url": "https://sipiteno.com/mcp/compliance",
-      "tool_count": 25,
+      "tool_count": 29,
       "name": "sipiteno-compliance-mcp"
     },
     {
       "id": "legal",
       "url": "https://sipiteno.com/mcp/legal",
-      "tool_count": 17,
+      "tool_count": 19,
       "name": "sipiteno-legal-mcp"
     },
     {
       "id": "security",
       "url": "https://sipiteno.com/mcp/security",
-      "tool_count": 27,
+      "tool_count": 28,
       "name": "sipiteno-security-mcp"
     }
   ],
   "slices_discovery": "https://sipiteno.com/api/mcp/slices",
   "transport": "streamable-http",
   "websiteUrl": "https://sipiteno.com",
-  "description": "666 MCP tools (665 pay-per-call APIs plus free list_tools_pricing) for agents. Pay with x402 v2 USDC on Base or BSC, or MPP Tempo. Free preview on every paid tool before paying. Skill: https://sipiteno.com/SKILL.md",
-  "tools": "666",
+  "description": "670 MCP tools (669 pay-per-call APIs plus free list_tools_pricing) for agents. Pay with x402 v2 USDC on Base or BSC, or MPP Tempo. Free preview on every paid tool before paying. Skill: https://sipiteno.com/SKILL.md",
+  "tools": "670",
   "auth": "x402 v2 PAYMENT-SIGNATURE or MPP Payment credential (no API keys)",
   "skill": "https://sipiteno.com/SKILL.md",
   "paymentRails": [

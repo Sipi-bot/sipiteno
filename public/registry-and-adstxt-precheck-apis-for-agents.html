@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registry and ads.txt pre-check APIs for agents | Sipiteno</title>
+<meta name="description" content="Pay-per-call ads.txt, FATCA GIIN, ISO 10383 MIC, and US nonprofit EIN checks for programmatic, banking, trade-reporting, and grant agents.">
+<meta name="keywords" content="ads.txt checker API for agents, GIIN validation API, MIC code lookup API, verify 501(c)(3) EIN API, x402, MCP">
+<link rel="canonical" href="https://sipiteno.com/registry-and-adstxt-precheck-apis-for-agents">
+<meta property="og:title" content="Registry and ads.txt pre-check APIs for agents | Sipiteno">
+<meta property="og:description" content="Four paid pre-checks with free previews: ads.txt audit, FATCA GIIN, ISO MIC lookup, and US nonprofit EIN eligibility.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/registry-and-adstxt-precheck-apis-for-agents">
+<style>:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--acc:#1d4ed8}
+*{box-sizing:border-box}html,body{max-width:100%;overflow-x:hidden}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+nav{font-size:.9rem;margin-bottom:1.5rem;color:var(--mut)}nav a{color:var(--acc);text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:1.85rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0;min-width:520px}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.1rem .5rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.2rem 0}
+pre{background:#111827;color:#f9fafb;padding:1rem;border-radius:.5rem;overflow-x:auto;font-size:.86rem;line-height:1.5;max-width:100%}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;word-break:break-word}
+.cta{display:inline-block;background:var(--acc);color:#fff;padding:.65rem 1.15rem;border-radius:.45rem;text-decoration:none;font-weight:600;margin-right:.6rem;margin-top:.5rem}
+.cta.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--mut)}
+@media (max-width:420px){h1{font-size:1.45rem}main{padding:1.25rem 1rem 3rem}}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Registry and ads.txt pre-check APIs for agents",
+      "description": "Pay-per-call ads.txt, FATCA GIIN, ISO 10383 MIC, and US nonprofit EIN checks for programmatic, banking, trade-reporting, and grant agents.",
+      "url": "https://sipiteno.com/registry-and-adstxt-precheck-apis-for-agents",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "publisher": { "@type": "Organization", "name": "Sipiteno Ltd", "url": "https://sipiteno.com" },
+      "author": { "@type": "Organization", "name": "Sipiteno Ltd", "url": "https://sipiteno.com" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why can an LLM not do these checks alone?",
+          "acceptedAnswer": { "@type": "Answer", "text": "ads.txt files, the IRS FFI list, the ISO MIC list, and IRS exempt-organization records change. The answer is a live or snapshot registry fact, not a guess." }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there a free preview before paying?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each paid route has a free -preview twin that runs the same code path and returns charged false." }
+        },
+        {
+          "@type": "Question",
+          "name": "When is a call not charged?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Invalid input, a private or unreachable host, or an unavailable registry returns an error and no payment is taken." }
+        }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "name": "Sipiteno Ltd",
+      "url": "https://sipiteno.com",
+      "email": "sales@sipiteno.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "Larnaca", "addressCountry": "CY" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<nav><a href="/">Sipiteno</a> &rsaquo; <a href="/mcp">MCP</a> &rsaquo; Registry and ads.txt pre-checks</nav>
+<span class="badge">x402 v2 &middot; Base + BSC &middot; MPP</span>
+<h1>Registry and ads.txt pre-check APIs for agents</h1>
+<p class="lead">Programmatic, banking, trade-reporting, and grant agents need today's registry facts before they bid, onboard, report, or release funds. These four pay-per-call APIs return those facts in one request.</p>
+
+<h2>Who these checks are for</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Dream Customer</th><th>Job</th><th>Tool</th></tr></thead>
+<tbody>
+<tr><td>Programmatic ad verification and brand safety agents</td><td>Confirm a publisher ads.txt / app-ads.txt before buying inventory</td><td><a href="/api/x402/adstxt-audit-preview?domain=cnn.com">adstxt-audit</a> $0.02</td></tr>
+<tr><td>Bank, fund admin, and cross-border payment onboarding agents</td><td>Validate a counterparty GIIN against the IRS FFI list</td><td><a href="/api/x402/fatca-giin-check-preview?giin=09XCEX.00000.LE.826">fatca-giin-check</a> $0.03</td></tr>
+<tr><td>MiFID II / EMIR reporting and broker agents</td><td>Resolve an ISO 10383 MIC to operating market and LEI</td><td><a href="/api/x402/mic-lookup-preview?mic=XNYS">mic-lookup</a> $0.01</td></tr>
+<tr><td>Donor advised fund, grant platform, and corporate giving agents</td><td>Confirm a US EIN is a deductible 501(c)(3) and not auto-revoked</td><td><a href="/api/x402/nonprofit-eligibility-check-preview?ein=53-0196605">nonprofit-eligibility-check</a> $0.02</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>Call the free previews first</h2>
+<ul>
+<li><a href="https://sipiteno.com/api/x402/adstxt-audit-preview?domain=cnn.com">adstxt-audit preview</a></li>
+<li><a href="https://sipiteno.com/api/x402/fatca-giin-check-preview?giin=09XCEX.00000.LE.826">fatca-giin-check preview</a></li>
+<li><a href="https://sipiteno.com/api/x402/mic-lookup-preview?mic=XNYS">mic-lookup preview</a></li>
+<li><a href="https://sipiteno.com/api/x402/nonprofit-eligibility-check-preview?ein=53-0196605">nonprofit-eligibility-check preview</a></li>
+</ul>
+<p>Unpaid paid URLs return HTTP 402 with x402 v2 accepts for USDC on Base (<code>eip155:8453</code>) and BSC (<code>eip155:56</code>), plus an MPP <code>WWW-Authenticate: Payment</code> challenge when the Tempo rail is enabled.</p>
+
+<div class="card">
+<strong>Connect</strong>
+<pre>{
+  "mcpServers": {
+    "sipiteno": {
+      "url": "https://sipiteno.com/mcp"
+    }
+  }
+}</pre>
+</div>
+
+<h2>MCP slices</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Slice</th><th>URL</th><th>Wave 3 tools</th></tr></thead>
+<tbody>
+<tr><td>Full catalog</td><td><a href="https://sipiteno.com/mcp">/mcp</a></td><td>all four paid tools plus free list_tools_pricing</td></tr>
+<tr><td>OSINT</td><td><a href="https://sipiteno.com/mcp/osint">/mcp/osint</a></td><td>adstxt-audit, mic-lookup</td></tr>
+<tr><td>Compliance</td><td><a href="https://sipiteno.com/mcp/compliance">/mcp/compliance</a></td><td>adstxt-audit, fatca-giin-check, mic-lookup, nonprofit-eligibility-check</td></tr>
+<tr><td>Legal</td><td><a href="https://sipiteno.com/mcp/legal">/mcp/legal</a></td><td>fatca-giin-check, nonprofit-eligibility-check</td></tr>
+<tr><td>Security</td><td><a href="https://sipiteno.com/mcp/security">/mcp/security</a></td><td>adstxt-audit</td></tr>
+</tbody>
+</table>
+</div>
+<p>Skill file: <a href="https://sipiteno.com/SKILL.md">https://sipiteno.com/SKILL.md</a>. Discovery: <a href="https://sipiteno.com/.well-known/mcp.json">/.well-known/mcp.json</a>, <a href="https://sipiteno.com/.well-known/x402">/.well-known/x402</a>, <a href="https://sipiteno.com/.well-known/agent-registration.json">/.well-known/agent-registration.json</a>.</p>
+
+<h2>FAQ</h2>
+<p><strong>Why can an LLM not do these checks alone?</strong> ads.txt files, the IRS FFI list, the ISO MIC list, and IRS exempt-organization records change. The answer is a live or snapshot registry fact, not a guess.</p>
+<p><strong>Is there a free preview before paying?</strong> Yes. Each paid route has a free -preview twin that runs the same code path and returns charged false.</p>
+<p><strong>When is a call not charged?</strong> Invalid input, a private or unreachable host, or an unavailable registry returns an error and no payment is taken.</p>
+
+<a class="cta" href="/SKILL.md">Read SKILL.md</a>
+<a class="cta sec" href="/mcp">Connect /mcp</a>
+<a class="cta sec" href="/.well-known/mcp.json">mcp.json</a>
+
+<footer>
+<p>Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>.</p>
+</footer>
+</main>
+</body>
+</html>

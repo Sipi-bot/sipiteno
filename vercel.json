@@ -27,6 +27,10 @@
       "destination": "/claude-mcp-skills-for-paid-mcp-servers.html"
     },
     {
+      "source": "/registry-and-adstxt-precheck-apis-for-agents",
+      "destination": "/registry-and-adstxt-precheck-apis-for-agents.html"
+    },
+    {
       "source": "/api/mcp-x402/.well-known/glama.json",
       "destination": "/glama-claim.json"
     },
@@ -1369,40 +1373,47 @@
   ],
   "functions": {
     "api/x402/[tool].mjs": {
-      "maxDuration": 30
+      "maxDuration": 30,
+      "includeFiles": "api/_lib/data/**"
     },
     "api/mcp-x402.mjs": {
       "maxDuration": 30,
+      "includeFiles": "api/_lib/data/**",
       "regions": [
         "fra1"
       ]
     },
     "api/mcp-osint.mjs": {
       "maxDuration": 30,
+      "includeFiles": "api/_lib/data/**",
       "regions": [
         "fra1"
       ]
     },
     "api/mcp-compliance.mjs": {
       "maxDuration": 30,
+      "includeFiles": "api/_lib/data/**",
       "regions": [
         "fra1"
       ]
     },
     "api/mcp-legal.mjs": {
       "maxDuration": 30,
+      "includeFiles": "api/_lib/data/**",
       "regions": [
         "fra1"
       ]
     },
     "api/mcp-security.mjs": {
       "maxDuration": 30,
+      "includeFiles": "api/_lib/data/**",
       "regions": [
         "fra1"
       ]
     },
     "api/mcp-slices.mjs": {
       "maxDuration": 30,
+      "includeFiles": "api/_lib/data/**",
       "regions": [
         "fra1"
       ]
