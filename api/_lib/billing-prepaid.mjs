@@ -3,6 +3,7 @@
 import { extractSipiKey, hashApiKey } from "./billing-keys.mjs";
 import { getBillingStore } from "./billing-store.mjs";
 import { isPrepaidRecord, priceMillicents, PUBLIC_ORIGIN } from "./billing-config.mjs";
+import { attachPaidReceipt } from "./paid-receipt.mjs";
 
 export function prepaidTopupHint() {
   return {
@@ -82,16 +83,22 @@ export async function tryPrepaidRail({ tool, req, res, env, deps, valid, runTool
   res.setHeader("X-Credits-Remaining-Millicents", String(after));
   await emit({ mode: "paid", payer: rec.key_id, verdict: out.result && out.result.verdict, settled: true, error: null, rail: "prepaid" });
   await record(200, { billed: "prepaid-paid", payer: rec.key_id, amount: null, network: "prepaid" });
-  return res.status(200).json({
-    ...out.result,
-    x402: {
-      paid: true,
-      rail: "prepaid",
-      plan: rec.plan,
-      credits_remaining_millicents: after,
-      credits_remaining_usd: after / 1000,
-      service: "sipiteno " + tool.slug,
-      feedback: "https://sipiteno.com/api/x402-feedback?tool=" + tool.slug,
+  const prepaidBody = await attachPaidReceipt({
+    req, res, env, fetch: (deps && deps.fetch) || fetch,
+    body: {
+      ...out.result,
+      x402: {
+        paid: true,
+        rail: "prepaid",
+        plan: rec.plan,
+        credits_remaining_millicents: after,
+        credits_remaining_usd: after / 1000,
+        service: "sipiteno " + tool.slug,
+        feedback: "https://sipiteno.com/api/x402-feedback?tool=" + tool.slug,
+      },
     },
+    endpoint: tool.path, rail: "prepaid", network: "prepaid", billed: "prepaid-paid",
+    amountLabel: tool.priceLabel, keyId: rec.key_id,
   });
+  return res.status(200).json(prepaidBody);
 }

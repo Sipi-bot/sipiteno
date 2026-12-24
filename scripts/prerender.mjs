@@ -944,6 +944,16 @@ const corePages = [
     <p><a href="https://sipiteno.com/api/billing/checkout?plan=starter">Pay by card — $29/month</a> · <a href="https://sipiteno.com/pricing">Pricing</a> · <a href="https://sipiteno.com/">Home</a></p>`,
   },
   {
+    path: ['scoreboard'],
+    title: "x402 Scoreboard: verified live 402s, organic sellers, wash-volume | Sipiteno",
+    description: "Public x402 market scoreboard with live PaidByBots and x402stats.io numbers. Unknowns stay labelled unknown.",
+    canonicalUrl: "https://sipiteno.com/scoreboard",
+    breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }, { name: "Scoreboard", url: "https://sipiteno.com/scoreboard" }],
+    bodyContent: `<h1>x402 scoreboard</h1>
+      <p>Live market health from paidbybots.com/stats and x402stats.io. Figures appear only when the source returns them. Anything missing is labelled unknown.</p>
+      <p><a href="https://sipiteno.com/scoreboard">Open the live scoreboard</a> | <a href="https://paidbybots.com/health">Free health check</a> | <a href="https://sipiteno.com/pricing">Pricing</a></p>`,
+  },
+  {
     path: ['services'],
     title: "Services | Sipiteno — AI Consulting, Product Development & Market Entry",
     description: "Sipiteno's six core services: AI consulting and implementation, business development, IT consulting, digital marketing, sales funnel setup, project management, and MicroSaaS MVP development across 28 emerging markets.",

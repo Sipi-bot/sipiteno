@@ -14,6 +14,7 @@ import { tryPrepaidRail } from "./billing-prepaid.mjs";
 import { extractSipiKey } from "./billing-keys.mjs";
 import { tryPartnerRail } from "./partner-paid.mjs";
 import { extractRapidApiSecret, extractBearer } from "./partner-auth.mjs";
+import { attachPaidReceipt } from "./paid-receipt.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -253,10 +254,10 @@ function setCommonHeaders(res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("CDN-Cache-Control", "no-store");
   res.setHeader("Vercel-CDN-Cache-Control", "no-store");
-  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Authorization, X-RapidAPI-Proxy-Secret, Origin");
+  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Authorization, X-RapidAPI-Proxy-Secret, Origin, X-Sipi-Referral, X-Referrer");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,SIGN-IN-WITH-X,X-RapidAPI-Proxy-Secret");
-  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-RateLimit-Remaining,X-Partner");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,SIGN-IN-WITH-X,X-RapidAPI-Proxy-Secret,X-Sipi-Referral,X-Referrer");
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-RateLimit-Remaining,X-Partner,X-Sipi-Receipt-Sig");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 }
 
@@ -507,7 +508,13 @@ export async function servePaid(tool, req, res, deps = {}) {
       res.setHeader("X-RPPL-SETTLED", "xrpl:0");
       await emit({ mode: "paid", payer: xrplPaid.payer, verdict: out.result && out.result.verdict, settled: true, error: null, rail: "xrpl" });
       await record(200, { billed: "xrpl-paid", payer: xrplPaid.payer, amount: xrplPaid.delivered_drops, network: "xrpl:0", tx_hash: xrplPaid.hash });
-      return res.status(200).json({ ...out.result, x402: { paid: true, rail: "xrpl:0", tx: xrplPaid.hash, service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } });
+      const xrplBody = await attachPaidReceipt({
+        req, res, env, fetch: fetchImpl,
+        body: { ...out.result, x402: { paid: true, rail: "xrpl:0", tx: xrplPaid.hash, service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } },
+        endpoint: tool.path, rail: "xrpl", network: "xrpl:0", billed: "xrpl-paid",
+        amountLabel: tool.priceLabel, txHash: xrplPaid.hash,
+      });
+      return res.status(200).json(xrplBody);
     }
     await emit({ mode: "paid", payer: xrplPaid.payer, verdict: null, settled: true, error: (out && out.error) || "xrpl_tool_error", rail: "xrpl" });
     await record((out && out.status) || 502, { billed: "xrpl-paid", payer: xrplPaid.payer });
@@ -543,7 +550,13 @@ export async function servePaid(tool, req, res, deps = {}) {
     res.setHeader("X-TEMPO-SETTLED", `tempo:${4217}`);
     await emit({ mode: "paid", payer: tempoPaid.payer, verdict: out.result && out.result.verdict, settled: true, error: null, rail: "tempo" });
     await record(200, { billed: "tempo-paid", payer: tempoPaid.payer });
-    return res.status(200).json({ ...out.result, x402: { paid: true, rail: "tempo:4217", service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } });
+    const tempoBody = await attachPaidReceipt({
+      req, res, env, fetch: fetchImpl,
+      body: { ...out.result, x402: { paid: true, rail: "tempo:4217", service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } },
+      endpoint: tool.path, rail: "mpp-tempo", network: "tempo:4217", billed: "tempo-paid",
+      amountLabel: tool.priceLabel, txHash: (tempoPaid.receipt && (tempoPaid.receipt.tx || tempoPaid.receipt.transaction)) || null,
+    });
+    return res.status(200).json(tempoBody);
   }
 
   let payload;
@@ -650,8 +663,14 @@ export async function servePaid(tool, req, res, deps = {}) {
   res.setHeader("X-PAYMENT-RESPONSE", receipt);
   if (lastExtensionResponses) res.setHeader("EXTENSION-RESPONSES", lastExtensionResponses);
   await record(200, { billed: "paid", payer: settled.payer || verified.payer, amount: tool.priceLabel, network: settled.network || BASE_CHAIN, tx_hash: settled.transaction || null });
-  return res.status(200).json({
-    ...out.result,
-    x402: { paid: true, amount: tool.priceLabel, currency: "USDC", network: BASE_CHAIN, service: "sipiteno " + tool.slug, transaction: settled.transaction || null, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug },
+  const paidBody = await attachPaidReceipt({
+    req, res, env, fetch: fetchImpl,
+    body: {
+      ...out.result,
+      x402: { paid: true, amount: tool.priceLabel, currency: "USDC", network: BASE_CHAIN, service: "sipiteno " + tool.slug, transaction: settled.transaction || null, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug },
+    },
+    endpoint: tool.path, network: settled.network || payerNetwork || BASE_CHAIN, billed: "paid",
+    amountLabel: tool.priceLabel, txHash: settled.transaction || null,
   });
+  return res.status(200).json(paidBody);
 }

@@ -1,6 +1,8 @@
 // Spec A price sync + Spec D prepaid credits and outcome bundles.
 // Run: node tests-x402/test-price-sync-credits-bundles.mjs
 import { readFileSync } from "node:fs";
+import crypto from "node:crypto";
+import { verifyReceipt } from "../api/_lib/receipts.mjs";
 import handler from "../api/x402/[tool].mjs";
 import checkout from "../api/billing/checkout.mjs";
 import webhook from "../api/billing/webhook.mjs";
@@ -93,12 +95,26 @@ const PREPAID_ENV = {
     { env: PREPAID_ENV, billingStore: store, fetch: async () => new Response("{}", { status: 200 }) },
   );
   ok(res.code === 200 && res.body && res.body.valid === true, "prepaid key pays iban-check");
+  ok(!res.body._receipt, "prepaid success omits receipt when RECEIPT_SIGNING_KEY unset");
   const after = await store.getByHash(hashApiKey(issued.api_key));
   ok(after.credits_remaining_millicents === 9995, `iban-check deducted 5 millicents (got ${after.credits_remaining_millicents})`);
 
   const bal = mkRes();
   await balance({ method: "GET", headers: { authorization: "Bearer " + issued.api_key }, query: {} }, bal, { env: PREPAID_ENV, billingStore: store });
   ok(bal.code === 200 && bal.body.credits_remaining_millicents === 9995, "GET /api/key/balance returns remaining millicents");
+
+  const pem = crypto.generateKeyPairSync("ed25519").privateKey.export({ type: "pkcs8", format: "pem" });
+  const signed = mkRes();
+  await handler(
+    { method: "GET", headers: { "x-api-key": issued.api_key, "x-sipi-referral": "macaroon-network" }, query: { tool: "iban-check", iban: "GB29NWBK60161331926819" } },
+    signed,
+    { env: { ...PREPAID_ENV, RECEIPT_SIGNING_KEY: pem }, billingStore: store, fetch: async () => new Response("{}", { status: 200 }) },
+  );
+  ok(signed.code === 200 && signed.body && signed.body._receipt && signed.body._receipt.rail === "prepaid", "prepaid success attaches a prepaid receipt");
+  ok(signed.body._receipt.referrer === "macaroon-network", "prepaid receipt keeps the referral");
+  ok(verifyReceipt(signed.body._receipt, { RECEIPT_SIGNING_KEY: pem }).ok === true, "prepaid receipt verifies");
+  const afterSigned = await store.getByHash(hashApiKey(issued.api_key));
+  ok(afterSigned.credits_remaining_millicents === 9990, `second prepaid call deducted 5 millicents (got ${afterSigned.credits_remaining_millicents})`);
 
   after.credits_remaining_millicents = 2;
   await store.upsertKey(after);

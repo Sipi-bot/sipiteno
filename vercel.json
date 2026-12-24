@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/.well-known/sipiteno-receipt-key.json",
+      "destination": "/api/receipt-key"
+    },
+    {
       "source": "/vendor-legal-risk-api-for-ai-agents",
       "destination": "/vendor-legal-risk-api-for-ai-agents.html"
     },
@@ -401,6 +405,14 @@
     {
       "source": "/api/:path*",
       "destination": "/api/[...path]?path=:path*"
+    },
+    {
+      "source": "/api/badge",
+      "destination": "/api/badge"
+    },
+    {
+      "source": "/badge/:file",
+      "destination": "/api/badge?file=:file"
     },
     {
       "source": "/(.*)",
