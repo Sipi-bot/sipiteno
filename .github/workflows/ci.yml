@@ -23,6 +23,8 @@ jobs:
         run: node scripts/check-discovery-counts.mjs
       - name: Audit regression tests
         run: node tests-x402/test-audit-2026-12-24.mjs
+      - name: Referral receipts and scoreboard tests
+        run: node tests-x402/test-referral-receipts-scoreboard.mjs
       - run: npm run build
       - name: Smoke-check build output
         run: bash scripts/predeploy-check.sh
