@@ -70,6 +70,8 @@ function inputSchemaFor(t) {
     const s = { type: p.type || "string" };
     if (p.description) s.description = p.description;
     if (p.enum) s.enum = p.enum;
+    if (p.example !== undefined) s.examples = [p.example];
+    if (p.pattern) s.pattern = p.pattern;
     properties[k] = s;
   }
   return { type: "object", properties, required: t.required || [], additionalProperties: false };

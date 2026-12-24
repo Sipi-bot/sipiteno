@@ -79,7 +79,27 @@ export function normalizeDomain(raw) {
   return s;
 }
 
+function isValidatedValue(q) {
+  return Boolean(
+    q &&
+    (q.mode === "domain" || q.mode === "url") &&
+    typeof q.origin === "string" &&
+    typeof q.domain === "string" &&
+    typeof q.url === "string" &&
+    typeof q.includeQuotes === "boolean"
+  );
+}
+
 export function validateQuery(q = {}) {
+  // servePaid / preview call run() with the already-validated object. Re-reading
+  // that object as a raw query would treat domain-mode `url=https://vendor` as a
+  // single policy page and skip Terms/Privacy/DPA discovery. Re-check domain/url
+  // from mode so a forged {mode,url,includeQuotes} object cannot skip SSRF.
+  if (isValidatedValue(q)) {
+    const include_quotes = q.includeQuotes ? "true" : "false";
+    if (q.mode === "url") return validateQuery({ url: q.url, include_quotes });
+    return validateQuery({ domain: q.domain, include_quotes });
+  }
   const rawUrl = String(q.url || "").trim();
   const rawDomain = String(q.domain || "").trim();
   if (!rawUrl && !rawDomain) {
@@ -683,9 +703,9 @@ export const vendorLegalAuditTool = {
   description:
     "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched",
   params: {
-    domain: { description: "Public vendor domain to auto-discover Terms/Privacy/DPA pages, e.g. stripe.com" },
-    url: { description: "Optional direct http(s) URL to a specific Terms, Privacy, or DPA page" },
-    include_quotes: { description: "Optional boolean ('true' or 'false', default 'true') to include short quoted evidence snippets" },
+    domain: { description: "Public vendor domain to auto-discover Terms/Privacy/DPA pages, e.g. stripe.com", example: "stripe.com" },
+    url: { description: "Optional direct http(s) URL to a specific Terms, Privacy, or DPA page", example: "https://stripe.com/legal/ssa" },
+    include_quotes: { description: "Optional boolean ('true' or 'false', default 'true') to include short quoted evidence snippets", example: "true" },
   },
   required: [],
   exampleQuery: { domain: "stripe.com" },

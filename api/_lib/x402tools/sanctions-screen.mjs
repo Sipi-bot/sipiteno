@@ -180,11 +180,11 @@ export const sanctionsScreenTool = {
   description:
     "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Not charged if OFAC is unreachable.",
   params: {
-    name: { description: "Name to screen, e.g. 'Viktor Bout' or 'Banco Nacional de Cuba' (2-120 chars)" },
-    type: { description: "Optional: individual, entity, vessel, aircraft or any (default any)", enum: TYPES },
-    country: { description: "Optional country name to rank hits, e.g. Russia" },
-    birth_year: { description: "Optional birth year for individuals, e.g. 1967", pattern: "^(19|20)\\d{2}$" },
-    min_score: { description: "Optional minimum score 0.80-0.99 for returned hits (default 0.88)", pattern: "^0\\.(8|9)\\d{0,2}$" },
+    name: { description: "Name to screen, e.g. 'Viktor Bout' or 'Banco Nacional de Cuba' (2-120 chars)", example: "Viktor Bout" },
+    type: { description: "Optional: individual, entity, vessel, aircraft or any (default any)", enum: TYPES, example: "individual" },
+    country: { description: "Optional country name to rank hits, e.g. Russia", example: "Russia" },
+    birth_year: { description: "Optional birth year for individuals, e.g. 1967", pattern: "^(19|20)\\d{2}$", example: "1967" },
+    min_score: { description: "Optional minimum score 0.80-0.99 for returned hits (default 0.88)", pattern: "^0\\.(8|9)\\d{0,2}$", example: "0.88" },
   },
   required: ["name"],
   exampleQuery: { name: "Viktor Bout", type: "individual" },
@@ -202,6 +202,9 @@ export const sanctionsScreenTool = {
     checked_at: "2026-12-05T08:00:00.000Z", note: "A fuzzy name match is a lead for human review, not a determination. Confirm with date of birth, address and ID before acting. EU, UN and UK lists are not included.",
   },
   validate(q) {
+    if (!q || q.name === undefined || q.name === null || String(q.name).trim() === "") {
+      return { ok: false, error: "missing_name", hint: "name=2-120 characters, e.g. name=Viktor%20Bout" };
+    }
     const name = String(q.name || "").replace(/\s+/g, " ").trim();
     if (name.length < 2 || name.length > 120) return { ok: false, error: "invalid_name", hint: "name=2-120 characters, e.g. name=Viktor%20Bout" };
     if (normName(name).replace(/\s/g, "").length < 2) return { ok: false, error: "invalid_name", hint: "name needs at least 2 letters or digits" };

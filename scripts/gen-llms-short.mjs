@@ -78,6 +78,19 @@ lines.push("## Core pre-check tools");
 lines.push("");
 for (const t of top) lines.push(`- [${t.name}](${link(t)}): ${t.price} per call. ${oneLine(t.description)}`);
 lines.push("");
+lines.push("## Compliance flagship examples");
+lines.push("");
+lines.push("Live slugs: vendor-legal-audit, vat-check (EU VAT / VIES), sanctions-screen. Preview is free. Unpaid paid URL returns HTTP 402. MCP: POST https://sipiteno.com/mcp or /mcp/compliance.");
+lines.push("curl -sS \"https://sipiteno.com/api/x402/vat-check-preview?vat=IE6388047V\"");
+lines.push("curl -sS -D - \"https://sipiteno.com/api/x402/vat-check?vat=IE6388047V\"");
+lines.push("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"vat_check\",\"arguments\":{\"vat\":\"IE6388047V\"}}}");
+lines.push("curl -sS \"https://sipiteno.com/api/x402/sanctions-screen-preview?name=Viktor%20Bout&type=individual\"");
+lines.push("curl -sS -D - \"https://sipiteno.com/api/x402/sanctions-screen?name=Viktor%20Bout&type=individual\"");
+lines.push("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"sanctions_screen\",\"arguments\":{\"name\":\"Viktor Bout\",\"type\":\"individual\"}}}");
+lines.push("curl -sS \"https://sipiteno.com/api/x402/vendor-legal-audit-preview?domain=stripe.com\"");
+lines.push("curl -sS -D - \"https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.com\"");
+lines.push("{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"vendor_legal_audit\",\"arguments\":{\"domain\":\"stripe.com\"}}}");
+lines.push("");
 lines.push("## Market data");
 lines.push("");
 lines.push("- [What x402 APIs actually charge](https://sipiteno.com/x402-price-benchmarks): real price distribution from 752 priced listings - median $0.005, p25 $0.002, p90 $0.06, price bands per category");
@@ -105,6 +118,51 @@ writeFileSync("public/llms.txt", short);
 // Full list appended to llms-full.txt (idempotent via markers).
 const START = "<!-- x402-full-tool-list:start -->";
 const END = "<!-- x402-full-tool-list:end -->";
+const EX_START = "<!-- compliance-flagship-examples:start -->";
+const EX_END = "<!-- compliance-flagship-examples:end -->";
+const exampleBlock = [
+  EX_START,
+  "",
+  "## Compliance flagship call examples",
+  "",
+  "Copy-paste HTTP and MCP calls for the live compliance endpoints. Preview is free and not charged. The paid URL returns HTTP 402 until the x402/MPP payment is attached. MCP unpaid tools/call returns PaymentRequired; retry with params._meta[\"x402/payment\"].",
+  "",
+  "### EU VAT (vat-check; marketing name eu-vat-number-validation-api)",
+  "",
+  "```",
+  "curl -sS \"https://sipiteno.com/api/x402/vat-check-preview?vat=IE6388047V\"",
+  "curl -sS -D - \"https://sipiteno.com/api/x402/vat-check?vat=IE6388047V\"",
+  "```",
+  "",
+  "```json",
+  "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"vat_check\",\"arguments\":{\"vat\":\"IE6388047V\"}}}",
+  "```",
+  "",
+  "### Sanctions name screen (sanctions-screen)",
+  "",
+  "```",
+  "curl -sS \"https://sipiteno.com/api/x402/sanctions-screen-preview?name=Viktor%20Bout&type=individual\"",
+  "curl -sS -D - \"https://sipiteno.com/api/x402/sanctions-screen?name=Viktor%20Bout&type=individual\"",
+  "```",
+  "",
+  "```json",
+  "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"sanctions_screen\",\"arguments\":{\"name\":\"Viktor Bout\",\"type\":\"individual\"}}}",
+  "```",
+  "",
+  "### Vendor legal audit (vendor-legal-audit)",
+  "",
+  "```",
+  "curl -sS \"https://sipiteno.com/api/x402/vendor-legal-audit-preview?domain=stripe.com\"",
+  "curl -sS -D - \"https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.com\"",
+  "```",
+  "",
+  "```json",
+  "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/call\",\"params\":{\"name\":\"vendor_legal_audit\",\"arguments\":{\"domain\":\"stripe.com\"}}}",
+  "```",
+  "",
+  EX_END,
+  "",
+].join("\n");
 const full = [START, "", `## x402 tools: full list (${F.count} paid tools)`, "", `Pay per call in USDC on Base, ${RANGE} per call. Each link is the tool's page with its free preview.`, ""];
 for (const t of [...F.tools].sort((a, b) => a.slug.localeCompare(b.slug))) {
   full.push(`- [${t.name}](${link(t)}): ${t.price} per call`);
@@ -115,7 +173,9 @@ for (const file of ["llms-full.txt", "public/llms-full.txt"]) {
   let s = readFileSync(file, "utf8");
   const i = s.indexOf(START), j = s.indexOf(END);
   if (i !== -1 && j !== -1) s = s.slice(0, i) + s.slice(j + END.length).replace(/^\n+/, "");
-  s = s.replace(/\s*$/, "\n\n") + full.join("\n");
+  const ei = s.indexOf(EX_START), ej = s.indexOf(EX_END);
+  if (ei !== -1 && ej !== -1) s = s.slice(0, ei) + s.slice(ej + EX_END.length).replace(/^\n+/, "");
+  s = s.replace(/\s*$/, "\n\n") + exampleBlock + full.join("\n");
   writeFileSync(file, s);
 }
 console.log(`llms: short ${Buffer.byteLength(short)} bytes, ${F.count} tools, ${top.length} core tools`);

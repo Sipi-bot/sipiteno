@@ -957,6 +957,46 @@
 
 Machine-readable URL list: https://sipiteno.com/sitemap.xml
 
+<!-- compliance-flagship-examples:start -->
+
+## Compliance flagship call examples
+
+Copy-paste HTTP and MCP calls for the live compliance endpoints. Preview is free and not charged. The paid URL returns HTTP 402 until the x402/MPP payment is attached. MCP unpaid tools/call returns PaymentRequired; retry with params._meta["x402/payment"].
+
+### EU VAT (vat-check; marketing name eu-vat-number-validation-api)
+
+```
+curl -sS "https://sipiteno.com/api/x402/vat-check-preview?vat=IE6388047V"
+curl -sS -D - "https://sipiteno.com/api/x402/vat-check?vat=IE6388047V"
+```
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"vat_check","arguments":{"vat":"IE6388047V"}}}
+```
+
+### Sanctions name screen (sanctions-screen)
+
+```
+curl -sS "https://sipiteno.com/api/x402/sanctions-screen-preview?name=Viktor%20Bout&type=individual"
+curl -sS -D - "https://sipiteno.com/api/x402/sanctions-screen?name=Viktor%20Bout&type=individual"
+```
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"sanctions_screen","arguments":{"name":"Viktor Bout","type":"individual"}}}
+```
+
+### Vendor legal audit (vendor-legal-audit)
+
+```
+curl -sS "https://sipiteno.com/api/x402/vendor-legal-audit-preview?domain=stripe.com"
+curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.com"
+```
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"vendor_legal_audit","arguments":{"domain":"stripe.com"}}}
+```
+
+<!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
 ## x402 tools: full list (660 paid tools)

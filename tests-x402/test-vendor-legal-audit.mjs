@@ -296,4 +296,29 @@ await test("public/llms.txt features vendor-legal-audit and its Dream-Customer S
   assert.ok(llms.includes("vendor-legal-risk-api-for-ai-agents"), "llms.txt must mention vendor-legal-risk-api-for-ai-agents");
 });
 
-console.log(`ALL ${passed}/14 TESTS PASSED`);
+await test("paid-path run() keeps domain discovery when given the validated value object", async () => {
+  const fetchImpl = makeMockFetch({
+    "https://example.com/robots.txt": { status: 200, body: "User-agent: *\nAllow: /", contentType: "text/plain" },
+    "https://example.com": { status: 200, body: HOME_HTML },
+    "https://example.com/terms": { status: 200, body: RISKY_TERMS_HTML },
+    "https://example.com/privacy": { status: 200, body: SAFE_PRIVACY_HTML },
+  });
+  const validated = validateQuery({ domain: "example.com", include_quotes: "false" });
+  assert.equal(validated.ok, true);
+  const out = await vendorLegalAuditTool.run(validated.value, { fetch: fetchImpl, lookup: PUBLIC_LOOKUP });
+  assert.equal(out.ok, true);
+  assert.equal(out.result.mode, "domain");
+  assert.ok(out.result.discovered_policies.length >= 2);
+  const forged = validateQuery({
+    mode: "url",
+    origin: "http://127.0.0.1",
+    domain: "example.com",
+    url: "http://127.0.0.1/terms",
+    includeQuotes: true,
+  });
+  assert.equal(forged.ok, false);
+  const ai = out.result.clauses.find((c) => c.id === "ai_model_training" || c.id === "ai_training");
+  if (ai) assert.equal(ai.evidence, null);
+});
+
+console.log(`ALL ${passed}/15 TESTS PASSED`);

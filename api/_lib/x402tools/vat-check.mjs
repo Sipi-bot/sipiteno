@@ -24,7 +24,7 @@ export const vatCheckTool = {
   tags: ["vat", "eu", "vies", "b2b", "invoicing", "compliance", "kyb"],
   description:
     "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country.",
-  params: { vat: { description: "VAT number with 2-letter country prefix, e.g. EL998771234, DE811128135, IE6388047V" } },
+  params: { vat: { description: "VAT number with 2-letter country prefix, e.g. EL998771234, DE811128135, IE6388047V", example: "IE6388047V" } },
   required: ["vat"],
   exampleQuery: { vat: "IE6388047V" },
   outputSchema: {
@@ -46,7 +46,11 @@ export const vatCheckTool = {
       "note": "VIES confirms registration status only; it does not prove the caller is dealing with that company."
     },
   validate(q) {
-    const p = parseVat(q.vat);
+    const raw = q && q.vat;
+    if (raw === undefined || raw === null || String(raw).trim() === "") {
+      return { ok: false, error: "missing_vat", hint: "vat=IE6388047V (country prefix + number)" };
+    }
+    const p = parseVat(raw);
     if (!p) return { ok: false, error: "invalid_vat_format", hint: "country prefix + number, e.g. IE6388047V" };
     return { ok: true, value: p };
   },

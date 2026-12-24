@@ -54,6 +54,19 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [EU VAT Check (VIES)](https://sipiteno.com/x402-tools/vat-check): $0.01 per call. Validate an EU VAT number before invoicing or onboarding a B2B customer.
 - [Domain Trust Check](https://sipiteno.com/x402-tools/domain-trust): $0.01 per call. Check a domain before an agent emails it, pays it or trusts its content.
 
+## Compliance flagship examples
+
+Live slugs: vendor-legal-audit, vat-check (EU VAT / VIES), sanctions-screen. Preview is free. Unpaid paid URL returns HTTP 402. MCP: POST https://sipiteno.com/mcp or /mcp/compliance.
+curl -sS "https://sipiteno.com/api/x402/vat-check-preview?vat=IE6388047V"
+curl -sS -D - "https://sipiteno.com/api/x402/vat-check?vat=IE6388047V"
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"vat_check","arguments":{"vat":"IE6388047V"}}}
+curl -sS "https://sipiteno.com/api/x402/sanctions-screen-preview?name=Viktor%20Bout&type=individual"
+curl -sS -D - "https://sipiteno.com/api/x402/sanctions-screen?name=Viktor%20Bout&type=individual"
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"sanctions_screen","arguments":{"name":"Viktor Bout","type":"individual"}}}
+curl -sS "https://sipiteno.com/api/x402/vendor-legal-audit-preview?domain=stripe.com"
+curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.com"
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"vendor_legal_audit","arguments":{"domain":"stripe.com"}}}
+
 ## Market data
 
 - [What x402 APIs actually charge](https://sipiteno.com/x402-price-benchmarks): real price distribution from 752 priced listings - median $0.005, p25 $0.002, p90 $0.06, price bands per category

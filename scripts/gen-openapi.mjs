@@ -129,6 +129,74 @@ function fillParamDescriptions(op, tool) {
   }
 }
 
+function exampleForParam(tool, name) {
+  const fromParam = tool && tool.params && tool.params[name] && tool.params[name].example;
+  if (fromParam !== undefined && fromParam !== "") return fromParam;
+  const fromQuery = tool && tool.exampleQuery && tool.exampleQuery[name];
+  if (fromQuery !== undefined && fromQuery !== "") return fromQuery;
+  return undefined;
+}
+
+function fillParamExamples(op, tool) {
+  if (!Array.isArray(op.parameters) || !tool) return;
+  for (const p of op.parameters) {
+    const fromTool = tool.params && tool.params[p.name];
+    p.schema = p.schema || { type: (fromTool && fromTool.type) || "string" };
+    if (fromTool && fromTool.enum && !p.schema.enum) p.schema.enum = fromTool.enum;
+    if (fromTool && fromTool.pattern && !p.schema.pattern) p.schema.pattern = fromTool.pattern;
+    const example = exampleForParam(tool, p.name);
+    if (example === undefined) continue;
+    if (p.example === undefined || p.example === "") p.example = example;
+    if (p.schema.example === undefined || p.schema.example === "") p.schema.example = example;
+    if (!p.description && fromTool && fromTool.description) p.description = fromTool.description;
+  }
+}
+
+const FLAGSHIP_CALL_EXAMPLES = {
+  "/api/x402/vat-check": {
+    slug: "vat-check",
+    mcp: "vat_check",
+    preview: "https://sipiteno.com/api/x402/vat-check-preview?vat=IE6388047V",
+    paid: "https://sipiteno.com/api/x402/vat-check?vat=IE6388047V",
+    arguments: { vat: "IE6388047V" },
+    note: "Live EU VAT / VIES check (HTTP slug vat-check, MCP tool vat_check).",
+  },
+  "/api/x402/sanctions-screen": {
+    slug: "sanctions-screen",
+    mcp: "sanctions_screen",
+    preview: "https://sipiteno.com/api/x402/sanctions-screen-preview?name=Viktor%20Bout&type=individual",
+    paid: "https://sipiteno.com/api/x402/sanctions-screen?name=Viktor%20Bout&type=individual",
+    arguments: { name: "Viktor Bout", type: "individual" },
+    note: "OFAC SDN + Consolidated name screen.",
+  },
+  "/api/x402/vendor-legal-audit": {
+    slug: "vendor-legal-audit",
+    mcp: "vendor_legal_audit",
+    preview: "https://sipiteno.com/api/x402/vendor-legal-audit-preview?domain=stripe.com",
+    paid: "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.com",
+    arguments: { domain: "stripe.com" },
+    note: "Vendor Terms / Privacy / DPA clause audit.",
+  },
+};
+
+function callExamplesFor(apiPath) {
+  const spec = FLAGSHIP_CALL_EXAMPLES[apiPath];
+  if (!spec) return null;
+  const mcp = {
+    jsonrpc: "2.0",
+    id: 1,
+    method: "tools/call",
+    params: { name: spec.mcp, arguments: spec.arguments },
+  };
+  return {
+    note: spec.note,
+    curl_preview: `curl -sS "${spec.preview}"`,
+    curl_paid_402: `curl -sS -D - "${spec.paid}"`,
+    mcp_tools_call: mcp,
+    mcp_http: `curl -sS https://sipiteno.com/mcp -H "content-type: application/json" -d '${JSON.stringify(mcp)}'`,
+  };
+}
+
 function isPreviewPath(apiPath) {
   return String(apiPath).endsWith("-preview") || apiPath === "/api/x402/source-search-preview";
 }
@@ -192,6 +260,9 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
         description: (p && p.description) || PARAM_DESCRIPTIONS[name] || `${name} parameter`,
       }));
     }
+    if (FLAGSHIP_CALL_EXAMPLES[apiPath]) fillParamExamples(op, tool);
+    const callExamples = callExamplesFor(apiPath);
+    if (callExamples) op["x-sipiteno-call-examples"] = callExamples;
 
     op.responses = op.responses || {};
     const preview = isPreviewPath(apiPath);
