@@ -29,6 +29,15 @@ jobs:
         run: node tests-x402/test-stripe-billing.mjs
       - name: Referral receipts and scoreboard tests
         run: node tests-x402/test-referral-receipts-scoreboard.mjs
+      - name: Embed package tests
+        run: |
+          npm install --prefix packages/preflight
+          npm test --prefix packages/preflight
+          npm install --prefix packages/n8n-nodes-sipiteno --legacy-peer-deps
+          npm test --prefix packages/n8n-nodes-sipiteno
+          python3 -m pip install pytest
+          python3 -m pytest packages/sipiteno-preflight
+          node tests-x402/test-embeds.mjs
       - run: npm run build
       - name: Smoke-check build output
         run: bash scripts/predeploy-check.sh
