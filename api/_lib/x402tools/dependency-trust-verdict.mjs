@@ -228,6 +228,8 @@ export const dependencyTrustVerdictTool = {
     verdict: "trust",
     confidence: "high",
     package: "express",
+    provenance: { version: "5.1.0", maintained: true },
+    supply_chain: { install_scripts: false, advisories: 0 },
     headline: "trust (high confidence): express@5.1.0 - no install scripts, last release 1 mo ago",
     bottom_line: '"express" passes provenance checks: established, maintained, no known malware or advisories on the latest version, widely used. This is a provenance and supply-chain risk verdict from live public data, not a formal verification or a code audit.',
     checked_at: "2026-12-19T16:00:00.000Z",

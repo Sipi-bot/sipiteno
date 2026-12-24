@@ -122,7 +122,8 @@ await test("wcag-page-audit.run returns SHA-256 and fails closed on non-HTML, fe
 
   const ssrf = await wcagPageAuditTool.run({ url: "https://example.com/" }, { fetch: htmlFetch(GOOD_HTML), lookup: PRIVATE_LOOKUP });
   assert.equal(ssrf.ok, false);
-  assert.equal(ssrf.status, 424);
+  assert.equal(ssrf.status, 400);
+  assert.equal(ssrf.error, "host_not_allowed");
 });
 
 await test("cookie-consent-audit classifies cookies, CMPs, trackers, and fails closed", async () => {
@@ -142,7 +143,8 @@ await test("cookie-consent-audit classifies cookies, CMPs, trackers, and fails c
   const notHtml = await cookieConsentAuditTool.run({ url: "https://example.com/" }, { fetch: htmlFetch("png", { contentType: "image/png" }), lookup: PUBLIC_LOOKUP });
   assert.equal(notHtml.status, 415);
   const ssrf = await cookieConsentAuditTool.run({ url: "https://example.com/" }, { fetch: htmlFetch(GOOD_HTML), lookup: PRIVATE_LOOKUP });
-  assert.equal(ssrf.status, 424);
+  assert.equal(ssrf.status, 400);
+  assert.equal(ssrf.error, "host_not_allowed");
 });
 
 await test("lookalike generator is deterministic and scan fails closed when DNS is down", async () => {

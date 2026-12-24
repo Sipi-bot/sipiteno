@@ -688,7 +688,39 @@ export const vendorLegalAuditTool = {
     include_quotes: { description: "Optional boolean ('true' or 'false', default 'true') to include short quoted evidence snippets" },
   },
   required: [],
+  exampleQuery: { domain: "stripe.com" },
   exampleInput: { domain: "stripe.com" },
+  outputSchema: {
+    type: "object",
+    properties: {
+      domain: { type: "string" },
+      mode: { type: "string" },
+      verdict: { type: "string" },
+      risk_score: { type: "number" },
+      safety_score: { type: "number" },
+      red_flags: { type: "array" },
+      compliance_badges: { type: "array" },
+      policy_fingerprint: { type: "string" },
+      discovered_policies: { type: "array" },
+      clauses: { type: "array" },
+    },
+    required: ["domain", "verdict", "risk_score", "policy_fingerprint", "clauses"],
+  },
+  outputExample: {
+    domain: "stripe.com",
+    mode: "domain",
+    verdict: "ALLOW_LOW_RISK",
+    risk_score: 12,
+    safety_score: 88,
+    red_flags: [],
+    compliance_badges: ["GDPR"],
+    policy_fingerprint: "a".repeat(64),
+    discovered_policies: [{ kind: "terms", url: "https://stripe.com/legal", final_url: "https://stripe.com/legal", http_status: 200, chars: 1200, sha256: "b".repeat(64) }],
+    clauses: [{ id: "ai_training", status: "pass" }],
+  },
+  validate(q) {
+    return validateQuery(q);
+  },
   async run(q, deps = {}) {
     const check = validateQuery(q);
     if (!check.ok) {

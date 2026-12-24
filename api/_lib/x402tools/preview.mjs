@@ -56,7 +56,7 @@ export async function serveGenericPreview(tool, req, res) {
   const inputSource = Object.keys(q).length ? "caller" : "example";
   const v = typeof tool.validate === "function" ? tool.validate(input) : { ok: true, value: input };
   if (!v.ok) {
-    return res.status(400).json({ error: v.error, hint: v.hint, example_query: tool.exampleQuery });
+    return res.status(v.status || 400).json({ error: v.error, hint: v.hint, example_query: tool.exampleQuery });
   }
   // side-effect tools (sends, writes) must never run inside a free preview: validate only
   if (tool.sideEffects) {

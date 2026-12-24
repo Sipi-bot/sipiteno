@@ -8,6 +8,7 @@
 import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor } from "./x402-discovery-meta.mjs";
+import { parseJsonObjectBody, sendJsonError } from "./json-body.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -90,10 +91,17 @@ export function bazaarFor(tool) {
     if (p.enum) s.enum = p.enum;
     props[name] = s;
   }
+  const example = {};
+  for (const [name, raw] of Object.entries(tool.exampleQuery || {})) {
+    const t = props[name]?.type;
+    if (t === "number" && typeof raw === "string" && raw !== "" && Number.isFinite(Number(raw))) example[name] = Number(raw);
+    else if (t === "boolean" && (raw === "true" || raw === "false")) example[name] = raw === "true";
+    else example[name] = raw;
+  }
   const isPost = tool.method === "POST";
   const inputInfo = isPost
-    ? { type: "http", method: "POST", bodyType: "json", body: tool.exampleQuery }
-    : { type: "http", method: "GET", queryParams: tool.exampleQuery };
+    ? { type: "http", method: "POST", bodyType: "json", body: example }
+    : { type: "http", method: "GET", queryParams: example };
   const paramsSchema = { type: "object", properties: props, required: tool.required || [], additionalProperties: false };
   const inputSchema = isPost
     ? { type: "object", properties: { type: { type: "string", const: "http" }, method: { type: "string", enum: ["POST"] }, bodyType: { type: "string", enum: ["json"] }, body: paramsSchema, headers: { type: "object", additionalProperties: { type: "string" } } }, required: ["type", "method", "body"], additionalProperties: false }
@@ -366,20 +374,24 @@ export async function servePaid(tool, req, res, deps = {}) {
 
   const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
   const siwxHeader = tool.freeTier ? req.headers["sign-in-with-x"] || "" : "";
+  let query = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+  if (allowedMethod === "POST") {
+    const parsedBody = await parseJsonObjectBody(req, { allowEmpty: true });
+    if (!parsedBody.ok) {
+      await record(parsedBody.status, { billed: "error" });
+      return sendJsonError(res, parsedBody);
+    }
+    if (!parsedBody.empty) query = { ...parsedBody.value };
+  }
   if (!paymentHeader && !siwxHeader && !tempoCred && !xrplPaid) return paymentRequired("Payment required");
   const t0 = Date.now();
   const emit = async (ev) => { if (typeof tool.onEvent === "function") { try { await tool.onEvent({ ...ev, latency_ms: Date.now() - t0 }, { env, fetch: fetchImpl }); } catch { /* metrics are best-effort */ } } };
 
-  let query = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
-  if (allowedMethod === "POST") {
-    let b = req.body;
-    if (typeof b === "string") { try { b = JSON.parse(b); } catch { b = null; } }
-    query = b && typeof b === "object" && !Array.isArray(b) ? { ...b } : {};
-  }
   const valid = tool.validate(query);
   if (!valid.ok) {
-    await record(400, { billed: "error" });
-    return res.status(400).json({ error: valid.error, hint: valid.hint, example: allowedMethod === "POST" ? tool.path + " " + JSON.stringify(tool.exampleQuery) : tool.path + "?" + new URLSearchParams(tool.exampleQuery), note: "no payment was taken" });
+    const status = valid.status || 400;
+    await record(status, { billed: "error" });
+    return res.status(status).json({ error: valid.error, hint: valid.hint, example: allowedMethod === "POST" ? tool.path + " " + JSON.stringify(tool.exampleQuery) : tool.path + "?" + new URLSearchParams(tool.exampleQuery), note: "no payment was taken" });
   }
 
   // Free tier: a valid Sign-In-With-X proof and quota left -> run without payment.

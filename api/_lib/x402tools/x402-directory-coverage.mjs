@@ -1,4 +1,5 @@
-import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
+import { assertPublicHttpUrl, mapGuardError, UPSTREAM_DEADLINE_MS } from "../ssrf-guard.mjs";
+import { parsePublicUrl } from "./net.mjs";
 // x402-directory-coverage: seller-side audit - which keyless x402/agent
 // directories actually carry your API right now? Directories are the main
 // way agents discover paid APIs (every seller guide says so), but sellers
@@ -37,7 +38,7 @@ export function gradeCoverage(flags) {
 }
 
 async function getJson(url) {
-  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(UPSTREAM_DEADLINE_MS) });
   if (!r.ok) throw new Error(`http_${r.status}`);
   return r.json();
 }
@@ -64,7 +65,7 @@ async function checkMppscan(host) {
     method: "POST",
     headers: { "User-Agent": UA, "Content-Type": "application/json" },
     body: JSON.stringify({ query: host }),
-    signal: AbortSignal.timeout(9000),
+    signal: AbortSignal.timeout(UPSTREAM_DEADLINE_MS),
   });
   if (!r.ok) throw new Error(`http_${r.status}`);
   const d = await r.json();
@@ -136,10 +137,21 @@ export const directoryCoverageTool = {
       return { ok: false, error: "url_must_be_origin_or_endpoint" };
     }
     if (!hostOf(url)) return { ok: false, error: "url_host_not_parseable" };
+    const normalized = /^https?:\/\//i.test(url) ? url : "https://" + url;
+    const parsed = parsePublicUrl(normalized);
+    if (!parsed.ok) return { ok: false, error: parsed.error === "invalid_url" ? "url_host_not_parseable" : "host_not_allowed" };
     out.url = url;
     return { ok: true, value: out };
   },
   async run(v) {
+    const normalized = /^https?:\/\//i.test(v.url) ? v.url : "https://" + v.url;
+    try {
+      await assertPublicHttpUrl(normalized);
+    } catch (e) {
+      const mapped = mapGuardError(e);
+      if (mapped) return mapped;
+      return { ok: false, status: 400, error: "host_not_allowed" };
+    }
     const host = hostOf(v.url);
     const checks = [
       { name: "x402-list.com", note: "monitored directory with uptime + on-chain traction", fn: checkX402List },

@@ -1,3 +1,5 @@
+import { rejectIfUnsafe } from "../regex-safety.mjs";
+
 // x402-regex: test a regex pattern against a text, offline. Agents
 // validating user input formats, extracting fields, or checking a
 // find-replace rule need match results before they commit. Send
@@ -56,6 +58,8 @@ export const regexTool = {
     } catch (e) {
       return { ok: false, error: "invalid_pattern" };
     }
+    const safe = rejectIfUnsafe(pattern);
+    if (!safe.ok) return safe;
     return { ok: true, value: { pattern, text, flags, replace } };
   },
   async run(v) {
@@ -65,26 +69,36 @@ export const regexTool = {
     } catch (e) {
       return { ok: false, status: 400, error: "invalid_pattern" };
     }
+    const started = Date.now();
+    const TIME_LIMIT_MS = 1000;
     const matches = [];
     let count = 0;
     const MAX_STEPS = 200000;
     let steps = 0;
-    if (v.flags.includes("g")) {
-      let m;
-      let lastStart = -1;
-      while ((m = re.exec(v.text)) !== null) {
-        steps++;
-        if (steps > MAX_STEPS) break;
-        if (m.index === lastStart && m[0] === "") break;
-        lastStart = m.index;
-        count++;
-        if (matches.length < 50) matches.push({ match: m[0].slice(0, 200), index: m.index });
-        if (m[0] === "") re.lastIndex++;
+    const timedOut = () => Date.now() - started > TIME_LIMIT_MS;
+    try {
+      if (v.flags.includes("g")) {
+        let m;
+        let lastStart = -1;
+        while ((m = re.exec(v.text)) !== null) {
+          steps++;
+          if (steps > MAX_STEPS || timedOut()) {
+            return { ok: false, status: 422, error: "pattern_too_complex", hint: "matching exceeded the 1s safety limit" };
+          }
+          if (m.index === lastStart && m[0] === "") break;
+          lastStart = m.index;
+          count++;
+          if (matches.length < 50) matches.push({ match: m[0].slice(0, 200), index: m.index });
+          if (m[0] === "") re.lastIndex++;
+        }
+      } else {
+        const m = re.exec(v.text);
+        if (timedOut()) return { ok: false, status: 422, error: "pattern_too_complex", hint: "matching exceeded the 1s safety limit" };
+        count = m ? 1 : 0;
+        if (m) matches.push({ match: m[0].slice(0, 200), index: m.index });
       }
-    } else {
-      const m = re.exec(v.text);
-      count = m ? 1 : 0;
-      if (m) matches.push({ match: m[0].slice(0, 200), index: m.index });
+    } catch (e) {
+      return { ok: false, status: 422, error: "pattern_too_complex", hint: "matching failed closed" };
     }
     const out = { matchCount: count, matches, flags: v.flags };
     if (v.replace !== null) out.replaced = v.text.replace(re, v.replace).slice(0, 5000);

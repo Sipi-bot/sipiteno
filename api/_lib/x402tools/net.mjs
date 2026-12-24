@@ -3,27 +3,9 @@
 // redirects followed manually (max 3) and re-checked at every hop.
 import dns from "node:dns";
 import net from "node:net";
+import { isPrivateIp, UPSTREAM_DEADLINE_MS } from "../ssrf-guard.mjs";
 
-const PRIVATE_V4 = [
-  ["0.0.0.0", 8], ["10.0.0.0", 8], ["100.64.0.0", 10], ["127.0.0.0", 8], ["169.254.0.0", 16],
-  ["172.16.0.0", 12], ["192.0.0.0", 24], ["192.168.0.0", 16], ["198.18.0.0", 15], ["224.0.0.0", 4], ["240.0.0.0", 4],
-];
-function v4ToInt(ip) {
-  return ip.split(".").reduce((a, o) => (a << 8) + Number(o), 0) >>> 0;
-}
-export function isPrivateIp(ip) {
-  if (net.isIPv4(ip)) {
-    const n = v4ToInt(ip);
-    return PRIVATE_V4.some(([base, bits]) => (n >>> (32 - bits)) === (v4ToInt(base) >>> (32 - bits)));
-  }
-  if (net.isIPv6(ip)) {
-    const l = ip.toLowerCase();
-    if (l === "::" || l === "::1") return true;
-    if (l.startsWith("::ffff:")) return isPrivateIp(l.slice(7));
-    return /^(fc|fd|fe8|fe9|fea|feb|ff)/.test(l);
-  }
-  return true;
-}
+export { isPrivateIp };
 
 export function parsePublicUrl(raw) {
   let u;
@@ -41,24 +23,41 @@ export function parsePublicUrl(raw) {
 }
 
 export async function assertPublicHost(hostname, lookup = dns.promises.lookup) {
-  const host = hostname.replace(/^\[|\]$/g, "");
+  const host = String(hostname || "").replace(/^\[|\]$/g, "");
   if (net.isIP(host)) return !isPrivateIp(host);
   const addrs = await lookup(host, { all: true, verbatim: true });
   return addrs.length > 0 && addrs.every((a) => !isPrivateIp(a.address));
+}
+
+function isTimeoutError(e) {
+  const name = String(e && e.name || "");
+  const msg = String(e && e.message || e || "");
+  return name === "TimeoutError" || name === "AbortError" || /aborted|timeout/i.test(msg);
 }
 
 // Returns { response, finalUrl, hops } or throws Error(code)
 export async function guardedFetch(rawUrl, init = {}, deps = {}) {
   const fetchImpl = deps.fetch || fetch;
   const lookup = deps.lookup || dns.promises.lookup;
+  const deadlineMs = deps.deadlineMs || UPSTREAM_DEADLINE_MS;
+  const started = Date.now();
   let current = rawUrl;
   for (let hop = 0; hop <= 3; hop++) {
+    const remaining = deadlineMs - (Date.now() - started);
+    if (remaining <= 0) throw new Error("upstream_timeout");
     const p = parsePublicUrl(current);
     if (!p.ok) throw new Error(p.error);
     let okHost;
     try { okHost = await assertPublicHost(p.url.hostname, lookup); } catch { throw new Error("dns_failed"); }
     if (!okHost) throw new Error("host_not_allowed");
-    const r = await fetchImpl(p.url.toString(), { ...init, redirect: "manual" });
+    let r;
+    try {
+      const signal = init.signal || AbortSignal.timeout(remaining);
+      r = await fetchImpl(p.url.toString(), { ...init, signal, redirect: "manual" });
+    } catch (e) {
+      if (isTimeoutError(e)) throw new Error("upstream_timeout");
+      throw e;
+    }
     if ([301, 302, 303, 307, 308].includes(r.status) && r.headers.get("location")) {
       current = new URL(r.headers.get("location"), p.url).toString();
       continue;

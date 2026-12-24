@@ -87,7 +87,7 @@ export const x402ThreeDCommerceFitTool = {
   priceLabel: "0.002",
   serviceName: "Sipiteno x402 3D Commerce Fit",
   tags: ["x402", "agent-commerce", "apis"],
-  description: "Use when you need to decide whether interactive 3D product placement pays off for your catalog - Threedium's Project MYLA (2026-12-03) puts 3D products inside AI shopping agents with voice and live product data, but agent purchases are still under 1% ecosystem-wide, so catalog scale, price band and audience decide if 3D converts. Send product_count=, avg_price_usd=, visual_product=, retail_agent_audience= to x402-3d-commerce-fit. $0.002 on Base.",
+  description: "Use when you need to decide whether interactive 3D product placement pays off for your catalog - Threedium's Project MYLA (2026-12-03) puts 3D products inside AI shopping agents with spoken prompts and live product data, but agent purchases are still under 1% ecosystem-wide, so catalog scale, price band and audience decide if 3D converts. Send product_count=, avg_price_usd=, visual_product=, retail_agent_audience= to x402-3d-commerce-fit. $0.002 on Base.",
   params: {
     product_count: { description: "number of products in your catalog, integer, required" },
     avg_price_usd: { description: "average product price in USD, number, required" },

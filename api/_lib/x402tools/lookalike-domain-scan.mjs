@@ -105,7 +105,7 @@ export const lookalikeDomainScanTool = {
     }
     return { ok: true, value: { domain: d, limit } };
   },
-  async run({ domain, limit }, { fetch: fetchImpl }) {
+  async run({ domain, limit }, { fetch: fetchImpl, lookup }) {
     const candidates = generateLookalikes(domain, limit);
     const registeredHits = [];
     try {
@@ -124,7 +124,7 @@ export const lookalikeDomainScanTool = {
     registeredHits.sort((a, b) => a.domain.localeCompare(b.domain));
     for (const hit of registeredHits.slice(0, 25)) {
       try {
-        const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(hit.domain), { timeout: 7000, headers: { Accept: "application/rdap+json, application/json" } });
+        const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(hit.domain), { timeout: 7000, headers: { Accept: "application/rdap+json, application/json" }, lookup });
         if (r.status === 200) {
           const s = rdapSummary(r.json);
           if (s) {

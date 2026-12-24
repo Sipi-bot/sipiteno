@@ -15,6 +15,14 @@
       "destination": "/x402-vs-stripe-mpp-for-api-sellers.html"
     },
     {
+      "source": "/pay-per-call-compliance-audit-api-alternative",
+      "destination": "/pay-per-call-compliance-audit-api-alternative.html"
+    },
+    {
+      "source": "/mcp-tools-pay-per-call",
+      "destination": "/mcp-tools-pay-per-call.html"
+    },
+    {
       "source": "/api/mcp-x402/.well-known/glama.json",
       "destination": "/glama-claim.json"
     },
@@ -153,6 +161,10 @@
     {
       "source": "/api/x402/:tool",
       "destination": "/api/x402/[tool]?tool=:tool"
+    },
+    {
+      "source": "/api/x402-preview",
+      "destination": "/api/x402-preview"
     },
     {
       "source": "/agent-hq",
@@ -341,6 +353,10 @@
     {
       "source": "/data/(.*)",
       "destination": "/data/$1/index.html"
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/[...path]?path=:path*"
     },
     {
       "source": "/(.*)",

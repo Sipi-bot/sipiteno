@@ -2,6 +2,7 @@ import { previewRateLimit } from "../_lib/preview-rate-limit.mjs";
 // One Vercel function serving several paid x402 tools: /api/x402/<tool>
 // Each tool follows the Store Check flow (verify -> run -> settle only on a real answer). See api/_lib/x402-paid.mjs.
 import { servePaid } from "../_lib/x402-paid.mjs";
+import { parseJsonObjectBody, sendJsonError } from "../_lib/json-body.mjs";
 import { preflightTool } from "../_lib/x402tools/preflight.mjs";
 import { packageGuardTool } from "../_lib/x402tools/package-guard.mjs";
 import { storePolicyTool } from "../_lib/x402tools/store-policy.mjs";
@@ -1384,20 +1385,9 @@ export default async function handler(req, res, deps = {}) {
       req.query = {};
     }
     if (String(req.method || "GET").toUpperCase() === "POST") {
-      try {
-        const body = await new Promise((resolve) => {
-          let data = "";
-          req.on("data", (c) => { data += c; if (data.length > 100000) resolve(null); });
-          req.on("end", () => resolve(data || null));
-          req.on("error", () => resolve(null));
-          setTimeout(() => resolve(data || null), 3000);
-        });
-        if (body) {
-          let parsed;
-          try { parsed = JSON.parse(body); } catch { parsed = null; }
-          if (parsed && typeof parsed === "object") req.query = { ...(req.query || {}), ...parsed };
-        }
-      } catch {}
+      const parsedBody = await parseJsonObjectBody(req, { allowEmpty: true });
+      if (!parsedBody.ok) return sendJsonError(res, parsedBody);
+      if (!parsedBody.empty) req.query = { ...(req.query || {}), ...parsedBody.value };
     }
     if (baseTool && baseTool.slug !== "source-search") return serveGenericPreview(baseTool, req, res);
   }

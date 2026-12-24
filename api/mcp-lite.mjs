@@ -18,13 +18,25 @@ export default async function handler(req, res, deps = {}) {
     res.setHeader("Allow", "POST, OPTIONS");
     return res.status(405).json(rpcError(null, -32000, "Method not allowed. POST JSON-RPC to https://sipiteno.com/mcp-lite (MCP streamable HTTP, lite tool surface)."));
   }
+  const ctype = String((req.headers && (req.headers["content-type"] || req.headers["Content-Type"])) || "").toLowerCase();
+  if (ctype && !ctype.includes("application/json")) {
+    res.setHeader("Content-Type", "application/json");
+    return res.status(415).json(rpcError(null, -32000, "Unsupported Media Type. POST application/json."));
+  }
   let body = req.body;
-  if (typeof body === "string") { try { body = JSON.parse(body); } catch { return res.status(400).json(rpcError(null, -32700, "Parse error")); } }
-  if (Buffer.isBuffer && Buffer.isBuffer(body)) { try { body = JSON.parse(body.toString("utf-8")); } catch { return res.status(400).json(rpcError(null, -32700, "Parse error")); } }
-  if (body == null) return res.status(400).json(rpcError(null, -32700, "Parse error"));
+  const parseFail = () => {
+    res.setHeader("Content-Type", "application/json");
+    return res.status(400).json(rpcError(null, -32700, "Parse error"));
+  };
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch { return parseFail(); } }
+  if (Buffer.isBuffer && Buffer.isBuffer(body)) { try { body = JSON.parse(body.toString("utf-8")); } catch { return parseFail(); } }
+  if (body == null) return parseFail();
   const batch = Array.isArray(body);
   const msgs = batch ? body : [body];
-  if (!msgs.length) return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
+  if (!msgs.length) {
+    res.setHeader("Content-Type", "application/json");
+    return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
+  }
   const out = [];
   for (const m of msgs) { const r = await handleRpc(m, deps, true); if (r) out.push(r); }
   if (!out.length) return res.status(202).end();

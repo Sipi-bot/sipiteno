@@ -5,53 +5,182 @@ import net from "node:net";
 import dns from "node:dns";
 
 const BLOCKED_HOSTNAMES = new Set(["localhost", "metadata.google.internal"]);
+export const UPSTREAM_DEADLINE_MS = 8000;
 
-function isPrivateIp(ip) {
-  if (net.isIPv4(ip)) {
-    const [a, b] = ip.split(".").map(Number);
-    if (a === 10 || a === 127 || a === 0) return true; // private, loopback, this-network
-    if (a === 169 && b === 254) return true; // link-local incl. cloud metadata
-    if (a === 172 && b >= 16 && b <= 31) return true; // private
-    if (a === 192 && b === 168) return true; // private
-    if (a === 100 && b >= 64 && b <= 127) return true; // CGNAT
-    if (a >= 224) return true; // multicast + reserved
-    return false;
+function ipv4ToInt(ip) {
+  return ip.split(".").reduce((a, o) => (a << 8) + Number(o), 0) >>> 0;
+}
+
+function isPrivateIpv4(ip) {
+  if (!net.isIPv4(ip)) return true;
+  const n = ipv4ToInt(ip);
+  const inCidr = (base, bits) => (n >>> (32 - bits)) === (ipv4ToInt(base) >>> (32 - bits));
+  return (
+    inCidr("0.0.0.0", 8) ||
+    inCidr("10.0.0.0", 8) ||
+    inCidr("100.64.0.0", 10) ||
+    inCidr("127.0.0.0", 8) ||
+    inCidr("169.254.0.0", 16) ||
+    inCidr("172.16.0.0", 12) ||
+    inCidr("192.0.0.0", 24) ||
+    inCidr("192.168.0.0", 16) ||
+    inCidr("198.18.0.0", 15) ||
+    inCidr("224.0.0.0", 4) ||
+    inCidr("240.0.0.0", 4)
+  );
+}
+
+function parseHextet(part) {
+  if (!/^[0-9a-f]{1,4}$/i.test(part)) return null;
+  return parseInt(part, 16);
+}
+
+// Expand any IPv6 textual form (including dotted IPv4 tails) to 8 hextets.
+export function expandIpv6(ip) {
+  let s = String(ip || "").toLowerCase().replace(/^\[|\]$/g, "");
+  if (!s) return null;
+  const dotted = s.match(/^(.*:)(\d{1,3}(?:\.\d{1,3}){3})$/);
+  if (dotted) {
+    if (!net.isIPv4(dotted[2])) return null;
+    const n = ipv4ToInt(dotted[2]);
+    s = dotted[1] + ((n >>> 16) & 0xffff).toString(16) + ":" + (n & 0xffff).toString(16);
   }
-  const s = ip.toLowerCase();
-  if (s === "::" || s === "::1") return true; // unspecified, loopback
-  if (s.startsWith("fe80") || s.startsWith("fc") || s.startsWith("fd")) return true; // link-local, unique-local
-  if (s.startsWith("::ffff:")) return isPrivateIp(s.slice(7)); // IPv4-mapped
-  if (s.startsWith("ff")) return true; // multicast
+  if ((s.match(/::/g) || []).length > 1) return null;
+  let head;
+  let tail;
+  if (s.includes("::")) {
+    const [a, b] = s.split("::");
+    head = a ? a.split(":") : [];
+    tail = b ? b.split(":") : [];
+  } else {
+    head = s.split(":");
+    tail = [];
+  }
+  if (head.some((p) => p === "") || tail.some((p) => p === "")) return null;
+  const fill = 8 - head.length - tail.length;
+  if (s.includes("::")) {
+    if (fill < 0) return null;
+  } else if (head.length !== 8) {
+    return null;
+  }
+  const parts = s.includes("::") ? [...head, ...Array(fill).fill("0"), ...tail] : head;
+  if (parts.length !== 8) return null;
+  const hextets = parts.map(parseHextet);
+  if (hextets.some((h) => h === null)) return null;
+  return hextets;
+}
+
+function ipv4FromHextets(hi, lo) {
+  return [(hi >>> 8) & 0xff, hi & 0xff, (lo >>> 8) & 0xff, lo & 0xff].join(".");
+}
+
+function isPrivateIpv6(ip) {
+  const h = expandIpv6(ip);
+  if (!h) return true; // fail closed on unknown / unparseable forms
+  const [a, b, c, d, e, f, g, i] = h;
+  if (h.every((x) => x === 0)) return true; // ::
+  if (a === 0 && b === 0 && c === 0 && d === 0 && e === 0 && f === 0 && g === 0 && i === 1) return true; // ::1
+  if ((a & 0xfe00) === 0xfc00) return true; // fc00::/7 unique local
+  if ((a & 0xffc0) === 0xfe80) return true; // fe80::/10 link local
+  if ((a & 0xff00) === 0xff00) return true; // multicast
+  // IPv4-mapped ::ffff:0:0/96 (dotted or hex)
+  if (a === 0 && b === 0 && c === 0 && d === 0 && e === 0 && f === 0xffff) {
+    return isPrivateIpv4(ipv4FromHextets(g, i));
+  }
+  // IPv4-translated / unknown mapped ::ffff:0:0:0/96 style
+  if (a === 0 && b === 0 && c === 0 && d === 0 && e === 0xffff && f === 0) {
+    return isPrivateIpv4(ipv4FromHextets(g, i));
+  }
+  // Deprecated IPv4-compatible ::/96 (except :: and ::1 already handled)
+  if (a === 0 && b === 0 && c === 0 && d === 0 && e === 0 && f === 0) {
+    return isPrivateIpv4(ipv4FromHextets(g, i));
+  }
+  // NAT64 well-known prefix 64:ff9b::/96
+  if (a === 0x64 && b === 0xff9b && c === 0 && d === 0 && e === 0 && f === 0) {
+    return isPrivateIpv4(ipv4FromHextets(g, i));
+  }
+  // NAT64 local-use 64:ff9b:1::/48
+  if (a === 0x64 && b === 0xff9b && c === 1) return true;
   return false;
 }
 
-export async function assertPublicHttpUrl(raw) {
+export function isPrivateIp(ip) {
+  const raw = String(ip || "").toLowerCase().replace(/^\[|\]$/g, "");
+  if (net.isIPv4(raw)) return isPrivateIpv4(raw);
+  if (net.isIPv6(raw) || raw.includes(":")) return isPrivateIpv6(raw);
+  return true;
+}
+
+export function hostNotAllowedError(code = "host_not_allowed") {
+  const err = new Error(code);
+  err.status = 400;
+  err.code = code;
+  return err;
+}
+
+export async function assertPublicHttpUrl(raw, lookup = dns.promises.lookup) {
   let u;
   try { u = new URL(String(raw)); } catch { throw new Error("invalid_url"); }
   if (u.protocol !== "http:" && u.protocol !== "https:") throw new Error("blocked_url_scheme");
   if (u.port && u.port !== "80" && u.port !== "443") throw new Error("blocked_url_port");
   if (u.username || u.password) throw new Error("blocked_url_credentials");
   const host = u.hostname.toLowerCase().replace(/^\[|\]$/g, "");
-  if (BLOCKED_HOSTNAMES.has(host)) throw new Error("blocked_url_host");
+  if (!host || BLOCKED_HOSTNAMES.has(host) || host.endsWith(".localhost") || host.endsWith(".internal") || host.endsWith(".local")) {
+    throw hostNotAllowedError("host_not_allowed");
+  }
+  if (net.isIP(host) && isPrivateIp(host)) throw hostNotAllowedError("host_not_allowed");
   let addrs;
   if (net.isIP(host)) addrs = [host];
   else {
-    addrs = await new Promise((resolve, reject) => {
-      dns.lookup(host, { all: true, verbatim: true }, (e, a) => (e ? reject(new Error("dns_failure")) : resolve(a.map(x => x.address))));
-    });
+    try {
+      const found = await lookup(host, { all: true, verbatim: true });
+      addrs = (found || []).map((x) => x.address || x);
+    } catch {
+      throw new Error("dns_failure");
+    }
     if (!addrs.length) throw new Error("dns_failure");
   }
   const bad = addrs.find(isPrivateIp);
-  if (bad) throw new Error("blocked_private_address");
+  if (bad) throw hostNotAllowedError("host_not_allowed");
   return u.toString();
 }
 
+function withDeadline(init = {}, deadlineMs = UPSTREAM_DEADLINE_MS) {
+  const timeout = AbortSignal.timeout(deadlineMs);
+  if (!init.signal) return { ...init, signal: timeout };
+  if (typeof AbortSignal.any === "function") return { ...init, signal: AbortSignal.any([init.signal, timeout]) };
+  return { ...init, signal: timeout };
+}
+
+function isTimeoutError(e) {
+  const name = String(e && e.name || "");
+  const msg = String(e && e.message || e || "");
+  return name === "TimeoutError" || name === "AbortError" || /aborted|timeout/i.test(msg);
+}
+
 // fetch with per-hop validation; redirect: "manual" so a 302 to localhost cannot slip through.
-export async function guardedFetch(rawUrl, init = {}, { maxRedirects = 4 } = {}) {
+export async function guardedFetch(rawUrl, init = {}, { maxRedirects = 4, deadlineMs = UPSTREAM_DEADLINE_MS, lookup } = {}) {
+  const started = Date.now();
   let current = String(rawUrl);
   for (let hop = 0; hop <= maxRedirects; hop++) {
-    const clean = await assertPublicHttpUrl(current);
-    const res = await fetch(clean, { ...init, redirect: "manual" });
+    const remaining = deadlineMs - (Date.now() - started);
+    if (remaining <= 0) {
+      const err = new Error("upstream_timeout");
+      err.status = 424;
+      throw err;
+    }
+    const clean = await assertPublicHttpUrl(current, lookup || dns.promises.lookup);
+    let res;
+    try {
+      res = await fetch(clean, { ...withDeadline(init, remaining), redirect: "manual" });
+    } catch (e) {
+      if (isTimeoutError(e)) {
+        const err = new Error("upstream_timeout");
+        err.status = 424;
+        throw err;
+      }
+      throw e;
+    }
     if (res.status >= 300 && res.status < 400) {
       const loc = res.headers.get("location");
       if (!loc) return res;
@@ -64,7 +193,16 @@ export async function guardedFetch(rawUrl, init = {}, { maxRedirects = 4 } = {})
   throw new Error("too_many_redirects");
 }
 
-// Returns a guarded fetch for production use; passes injected mocks through untouched (tests).
-export function wrapFetch(fetchImpl) {
-  return fetchImpl === globalThis.fetch ? guardedFetch : fetchImpl;
+export function wrapFetch(fetchImpl, opts = {}) {
+  if (fetchImpl !== globalThis.fetch) return fetchImpl;
+  return (url, init) => guardedFetch(url, init, opts);
+}
+
+export function mapGuardError(e) {
+  const msg = String((e && (e.code || e.message)) || e || "");
+  if (msg === "host_not_allowed" || msg === "blocked_private_address" || msg === "blocked_url_host") {
+    return { ok: false, status: 400, error: "host_not_allowed" };
+  }
+  if (msg === "upstream_timeout") return { ok: false, status: 424, error: "upstream_timeout" };
+  return null;
 }

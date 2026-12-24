@@ -4,7 +4,7 @@ import { guardedFetch, parsePublicUrl, assertPublicHost } from "./net.mjs";
 import { UA } from "./common.mjs";
 
 export const MAX_HTML_BYTES = 4 * 1024 * 1024;
-const FETCH_TIMEOUT_MS = 12_000;
+const FETCH_TIMEOUT_MS = 8_000;
 
 export function validateHttpsUrl(q = {}) {
   const raw = String(q.url || "").trim();
@@ -85,6 +85,13 @@ export async function fetchPublicHtml(url, deps = {}) {
     }
   } catch (e) {
     const msg = String(e && e.message || "fetch_failed");
+    const name = String(e && e.name || "");
+    if (msg === "host_not_allowed" || msg === "only_http_or_https" || msg === "invalid_url") {
+      return { ok: false, status: 400, error: msg === "host_not_allowed" ? "host_not_allowed" : msg, note: "the URL is not a public host, so no payment was taken" };
+    }
+    if (msg === "upstream_timeout" || name === "TimeoutError" || name === "AbortError" || /aborted|timeout/i.test(msg)) {
+      return { ok: false, status: 424, error: "upstream_timeout", note: "the page could not be fetched before the deadline, so no payment was taken" };
+    }
     return {
       ok: false,
       status: 424,

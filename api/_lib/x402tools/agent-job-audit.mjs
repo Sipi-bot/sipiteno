@@ -192,6 +192,10 @@ export const agentJobAuditTool = {
   outputExample: {
     verdict: "partial",
     confidence: "medium",
+    task: "Ship the pricing page and wire the contact form",
+    summary: { passed: 2, failed: 0, unverifiable: 1 },
+    criteria_results: [],
+    evidence: [],
     headline: "partial (medium confidence): 2/3 criteria evidenced, 1 unverifiable",
     bottom_line: "2 of 3 criteria passed and 1 could not be verified from the supplied evidence - no criterion failed outright, but completion is not fully demonstrated. This audit verifies only what the fetched evidence document(s) actually show - it is an independent task-completion audit, not formal verification and not a code audit.",
     checked_at: "2026-12-19T18:00:00.000Z",

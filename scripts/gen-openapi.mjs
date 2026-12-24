@@ -1,0 +1,248 @@
+#!/usr/bin/env node
+// Rebuild public/openapi.json into an agent-ready OpenAPI 3.1 document.
+// Source of truth: existing path metadata + tool modules (params, outputSchema, price).
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const OA_PATH = path.join(ROOT, "public/openapi.json");
+const TOOL_DIR = path.join(ROOT, "api/_lib/x402tools");
+
+const ERROR_RESPONSE = {
+  type: "object",
+  required: ["error"],
+  properties: {
+    error: { type: "string", description: "Machine-readable error code" },
+    hint: { type: "string", description: "How to fix the request" },
+    note: { type: "string" },
+    charged: { type: "boolean" },
+  },
+  additionalProperties: true,
+};
+
+const PARAM_DESCRIPTIONS = {
+  payment_tx: "On-chain payment transaction hash for the delivery evidence record",
+  response_sha256: "SHA-256 of the paid response body being attested",
+  endpoint: "Paid endpoint URL the evidence refers to",
+  endpoint_version: "Seller-declared endpoint or schema version",
+  ttl_hours: "Hours the delivery-proof receipt stays valid",
+  buyer_ref: "Buyer-side reference or order id for the dispute pack",
+  price_usdc: "Gross price in USDC before splits and fees",
+  payees: "Comma-separated payee addresses or JSON split list",
+  protocol_fee_bps: "Protocol fee in basis points",
+  gas_fee_usdc: "Estimated gas fee in USDC to subtract from the split",
+  site_url: "Public site origin, e.g. https://example.com",
+  name: "Site or service name",
+  description: "Short site or service description",
+  catalog_url: "Optional catalog URL advertised in discovery files",
+  openapi_url: "Optional OpenAPI URL advertised in discovery files",
+  contact_email: "Optional contact email advertised in discovery files",
+  max_timeout_seconds: "Quoted payment timeout in seconds",
+  quoted_amount_usd: "Quoted amount in USD",
+  signings_per_day: "Expected payment signings per day",
+  current_price_usd: "Current listed price in USD",
+  calls_per_day: "Expected paid calls per day",
+};
+
+function schemaFromExample(example) {
+  if (example === null || example === undefined) return { type: "object", additionalProperties: true };
+  if (Array.isArray(example)) return { type: "array", items: example.length ? schemaFromExample(example[0]) : { type: "object", additionalProperties: true } };
+  const t = typeof example;
+  if (t === "string") return { type: "string" };
+  if (t === "number") return { type: Number.isInteger(example) ? "integer" : "number" };
+  if (t === "boolean") return { type: "boolean" };
+  if (t === "object") {
+    const properties = {};
+    for (const [k, v] of Object.entries(example)) properties[k] = schemaFromExample(v);
+    return { type: "object", properties, additionalProperties: true };
+  }
+  return { type: "object", additionalProperties: true };
+}
+
+function isBareObjectSchema(schema) {
+  return !schema || (schema.type === "object" && !schema.properties && !schema.$ref && schema.additionalProperties === undefined);
+}
+
+function operationIdFor(method, apiPath) {
+  const slug = String(apiPath || "")
+    .replace(/^\/api\//, "")
+    .replace(/^\//, "")
+    .replace(/[^a-zA-Z0-9]+/g, "_")
+    .replace(/^_|_$/g, "")
+    .toLowerCase();
+  return `${String(method || "get").toLowerCase()}_${slug || "root"}`;
+}
+
+function paymentInfo(tool) {
+  const amount = String(tool.priceAtomic);
+  const usd = (Number(tool.priceAtomic) / 1e6).toString();
+  return {
+    offers: [{ intent: "charge", method: "x402", amount, currency: "usdc", description: tool.serviceName || tool.slug }],
+    price: { mode: "fixed", currency: "USD", amount: usd },
+    protocols: [{ x402: {} }, { mpp: { method: "tempo", intent: "charge", currency: "USDC" } }],
+  };
+}
+
+function jsonContent(schema) {
+  return { "application/json": { schema } };
+}
+
+function errorResponse(description) {
+  return { description, content: jsonContent({ $ref: "#/components/schemas/ErrorResponse" }) };
+}
+
+async function loadTools() {
+  const byPath = new Map();
+  const files = fs.readdirSync(TOOL_DIR).filter((f) => f.endsWith(".mjs"));
+  for (const f of files) {
+    const mod = await import(pathToFileURL(path.join(TOOL_DIR, f)).href);
+    for (const v of Object.values(mod)) {
+      if (v && typeof v === "object" && v.slug && (v.outputSchema || v.run || v.path)) {
+        const apiPath = (v.path || `/api/x402/${v.slug}`).replace(/^https:\/\/sipiteno\.com/, "");
+        byPath.set(apiPath, v);
+      }
+    }
+  }
+  return byPath;
+}
+
+function successSchema(tool, existing) {
+  if (tool && tool.outputSchema && !isBareObjectSchema(tool.outputSchema)) return tool.outputSchema;
+  if (tool && tool.outputExample) return schemaFromExample(tool.outputExample);
+  if (existing && !isBareObjectSchema(existing)) return existing;
+  return {
+    type: "object",
+    additionalProperties: true,
+    properties: {
+      result: { description: "Tool-specific JSON result" },
+    },
+  };
+}
+
+function fillParamDescriptions(op, tool) {
+  if (!Array.isArray(op.parameters)) return;
+  for (const p of op.parameters) {
+    if (p.description) continue;
+    const fromTool = tool && tool.params && tool.params[p.name] && tool.params[p.name].description;
+    p.description = fromTool || PARAM_DESCRIPTIONS[p.name] || `${p.name} parameter`;
+  }
+}
+
+function isPreviewPath(apiPath) {
+  return String(apiPath).endsWith("-preview") || apiPath === "/api/x402/source-search-preview";
+}
+
+function isPaidPath(apiPath, op) {
+  if (isPreviewPath(apiPath)) return false;
+  if (op && op["x-payment-info"]) return true;
+  return String(apiPath).startsWith("/api/x402/");
+}
+
+const tools = await loadTools();
+const oa = JSON.parse(fs.readFileSync(OA_PATH, "utf8"));
+
+oa.openapi = oa.openapi || "3.1.0";
+oa.components = oa.components || {};
+oa.components.schemas = {
+  ...(oa.components.schemas || {}),
+  ErrorResponse: ERROR_RESPONSE,
+  PreviewResponse: {
+    type: "object",
+    additionalProperties: true,
+    properties: {
+      preview: { type: "boolean" },
+      charged: { type: "boolean" },
+      result: { description: "Preview result payload" },
+    },
+  },
+};
+oa.components.securitySchemes = {
+  x402Payment: {
+    type: "apiKey",
+    in: "header",
+    name: "PAYMENT-SIGNATURE",
+    description: "x402 v2 payment payload. Retry the same request after HTTP 402 with this header (or X-PAYMENT).",
+  },
+  mppPayment: {
+    type: "apiKey",
+    in: "header",
+    name: "Authorization",
+    description: "MPP payment credential. HTTP 402 includes WWW-Authenticate: Payment; retry with Authorization: Payment <credential>.",
+  },
+};
+
+const seenIds = new Set();
+for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
+  const tool = tools.get(apiPath) || tools.get(apiPath.replace(/-preview$/, ""));
+  for (const [method, op] of Object.entries(methods)) {
+    if (!op || typeof op !== "object" || method.startsWith("x-")) continue;
+    let id = operationIdFor(method, apiPath);
+    if (seenIds.has(id)) id = `${id}_${seenIds.size}`;
+    seenIds.add(id);
+    op.operationId = id;
+    fillParamDescriptions(op, tool);
+
+    if (tool && tool.params && (!op.parameters || !op.parameters.length) && (tool.method || "GET") !== "POST") {
+      op.parameters = Object.entries(tool.params).map(([name, p]) => ({
+        name,
+        in: "query",
+        required: (tool.required || []).includes(name),
+        schema: { type: p.type || "string" },
+        description: (p && p.description) || PARAM_DESCRIPTIONS[name] || `${name} parameter`,
+      }));
+    }
+
+    op.responses = op.responses || {};
+    const preview = isPreviewPath(apiPath);
+    const paid = !preview && (Boolean(op["x-payment-info"]) || (tool && tool.priceAtomic !== undefined && String(apiPath).startsWith("/api/x402/") && !preview));
+
+    if (paid && tool && tool.priceAtomic !== undefined && !op["x-payment-info"]) {
+      op["x-payment-info"] = paymentInfo(tool);
+    }
+    if (paid) {
+      op.security = [{ x402Payment: [] }, { mppPayment: [] }];
+    } else {
+      delete op.security;
+    }
+
+    const existing200 = op.responses["200"] && op.responses["200"].content && op.responses["200"].content["application/json"]
+      ? op.responses["200"].content["application/json"].schema
+      : null;
+    const schema200 = preview
+      ? (existing200 && !isBareObjectSchema(existing200) ? existing200 : { $ref: "#/components/schemas/PreviewResponse" })
+      : successSchema(tool, existing200);
+    op.responses["200"] = {
+      description: (op.responses["200"] && op.responses["200"].description) || (preview ? "Free preview result. charged is always false." : "Successful paid result"),
+      content: jsonContent(schema200),
+    };
+
+    if (preview) delete op.responses["402"];
+    else if (paid || op.responses["402"]) {
+      op.responses["402"] = {
+        description: "Payment Required",
+        content: jsonContent({ $ref: "#/components/schemas/ErrorResponse" }),
+      };
+    }
+
+    op.responses["400"] = op.responses["400"] && op.responses["400"].content
+      ? { ...op.responses["400"], description: op.responses["400"].description || "Invalid input", content: jsonContent({ $ref: "#/components/schemas/ErrorResponse" }) }
+      : errorResponse("Invalid input");
+
+    for (const code of Object.keys(op.responses)) {
+      if (!/^4\d\d$/.test(code) && code !== "424") continue;
+      const current = op.responses[code] || {};
+      op.responses[code] = {
+        description: current.description || (code === "402" ? "Payment Required" : code === "424" ? "Upstream unavailable or timed out" : `HTTP ${code}`),
+        content: jsonContent({ $ref: "#/components/schemas/ErrorResponse" }),
+      };
+    }
+
+    if (paid) {
+      op.responses["424"] = errorResponse("Upstream unavailable or timed out");
+    }
+  }
+}
+
+fs.writeFileSync(OA_PATH, JSON.stringify(oa, null, 2) + "\n");
+console.log("wrote", OA_PATH, "paths", Object.keys(oa.paths).length, "operationIds", seenIds.size);

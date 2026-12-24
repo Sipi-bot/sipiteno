@@ -68,7 +68,7 @@ export const domainTrustTool = {
     if (!d) return { ok: false, error: "invalid_domain", hint: "domain=example.com" };
     return { ok: true, value: { domain: d } };
   },
-  async run({ domain }, { fetch: fetchImpl }) {
+  async run({ domain }, { fetch: fetchImpl, lookup }) {
     let A, MX, NS, TXT, DM, CAA;
     try {
       [A, MX, NS, TXT, DM, CAA] = await Promise.all([doh(fetchImpl, domain, "A"), doh(fetchImpl, domain, "MX"), doh(fetchImpl, domain, "NS"), doh(fetchImpl, domain, "TXT"), doh(fetchImpl, "_dmarc." + domain, "TXT"), doh(fetchImpl, domain, "CAA")]);
@@ -76,7 +76,7 @@ export const domainTrustTool = {
       return { ok: false, status: 502, error: "dns_unreachable", note: "DNS could not be reached, so no payment was taken", details: String(e.message || e).slice(0, 100) };
     }
     let rdap = null;
-    try { const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(domain), { timeout: 9000, headers: { Accept: "application/rdap+json, application/json" } }); if (r.status === 200) rdap = rdapSummary(r.json); } catch { /* optional */ }
+    try { const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(domain), { timeout: 9000, headers: { Accept: "application/rdap+json, application/json" }, lookup }); if (r.status === 200) rdap = rdapSummary(r.json); } catch { /* optional */ }
     const mxRecords = MX.answers.map((r) => { const [pri, ...h] = r.data.split(" "); return { priority: Number(pri), host: h.join(" ").replace(/\.$/, "") }; }).sort((a, b) => a.priority - b.priority);
     const nullMx = mxRecords.length === 1 && mxRecords[0].host === "";
     const f = {

@@ -6,9 +6,11 @@
 // the same five checks on any paid URL and returns pass/fail per step with
 // fixes. SaaS analog: onboarding verification / vendor risk scoring.
 // $0.002 USDC on Base.
+import { assertPublicHttpUrl, mapGuardError, UPSTREAM_DEADLINE_MS } from "../ssrf-guard.mjs";
+import { parsePublicUrl } from "./net.mjs";
 
 const PROBES = 3;
-const TIMEOUT_MS = 10000;
+const TIMEOUT_MS = UPSTREAM_DEADLINE_MS;
 
 export const testBuyReadinessTool = {
   slug: "x402-test-buy-readiness",
@@ -67,10 +69,39 @@ export const testBuyReadinessTool = {
     const url = typeof q?.url === "string" ? q.url.trim() : "";
     if (!/^https?:\/\/.+\..+/.test(url)) return { ok: false, error: "invalid_url", hint: "send url= with the full paid endpoint URL" };
     try { new URL(url); } catch { return { ok: false, error: "invalid_url", hint: "url must parse" }; }
+    const parsed = parsePublicUrl(url);
+    if (!parsed.ok) return { ok: false, error: parsed.error === "invalid_url" ? "invalid_url" : "host_not_allowed", hint: "url must be a public host" };
     return { ok: true, value: { url } };
   },
   async run(v, ctx) {
-    const _f = ctx?.fetch || fetch;
+    const fetchImpl = ctx?.fetch || fetch;
+    try {
+      await assertPublicHttpUrl(v.url, ctx?.lookup);
+    } catch (e) {
+      const mapped = mapGuardError(e);
+      if (mapped) return mapped;
+      if (String(e && e.message) === "dns_failure") return { ok: false, status: 424, error: "dns_failure" };
+      return { ok: false, status: 400, error: "host_not_allowed" };
+    }
+    const deadline = Date.now() + UPSTREAM_DEADLINE_MS;
+    const _f = async (url, init = {}) => {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) {
+        const err = new Error("upstream_timeout");
+        err.status = 424;
+        throw err;
+      }
+      try {
+        return await fetchImpl(url, { ...init, signal: AbortSignal.timeout(Math.min(TIMEOUT_MS, remaining)) });
+      } catch (e) {
+        if (e && (e.name === "TimeoutError" || e.name === "AbortError")) {
+          const err = new Error("upstream_timeout");
+          err.status = 424;
+          throw err;
+        }
+        throw e;
+      }
+    };
     const u = new URL(v.url);
     const origin = u.origin;
     const defs = [
@@ -94,7 +125,10 @@ export const testBuyReadinessTool = {
       ms402 = Date.now() - t0;
       fast = ms402 <= 3000;
       pass.answers_402_fast = status === 402 && fast;
-    } catch { pass.answers_402_fast = false; }
+    } catch (e) {
+      if (String(e && e.message) === "upstream_timeout") return { ok: false, status: 424, error: "upstream_timeout" };
+      pass.answers_402_fast = false;
+    }
 
     pass.payment_details_present = /paysrc|payto|pay_to|amount|usdc|payment-required|x-payment/i.test(body) || /x-payment/i.test(String(status ? "" : ""));
     pass.preview_available = /preview/i.test(body) || /preview/i.test(v.url);
@@ -104,7 +138,10 @@ export const testBuyReadinessTool = {
       const mr = await _f(origin + "/.well-known/x402", { signal: AbortSignal.timeout(TIMEOUT_MS) });
       const mtext = await mr.text();
       pass.manifest_listed = mr.status === 200 && mtext.includes(v.url);
-    } catch { pass.manifest_listed = false; }
+    } catch (e) {
+      if (String(e && e.message) === "upstream_timeout") return { ok: false, status: 424, error: "upstream_timeout" };
+      pass.manifest_listed = false;
+    }
 
     // latency: two more probes, median of all successful
     const lats = [];
@@ -115,7 +152,9 @@ export const testBuyReadinessTool = {
         const r2 = await _f(v.url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
         await r2.text();
         lats.push(Date.now() - t1);
-      } catch { /* failed probe skipped */ }
+      } catch (e) {
+        if (String(e && e.message) === "upstream_timeout") return { ok: false, status: 424, error: "upstream_timeout" };
+      }
       if (ctx?.probeDelay !== 0) await new Promise(r => setTimeout(r, 250));
     }
     const sorted = [...lats].sort((a, b) => a - b);

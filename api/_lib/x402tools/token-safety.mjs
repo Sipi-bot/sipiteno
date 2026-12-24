@@ -228,7 +228,7 @@ export const tokenSafetyTool = {
     if (!isAddr(a)) return { ok: false, error: "invalid_address", hint: "address=0x…(40 hex) token contract on Base" };
     return { ok: true, value: { address: a } };
   },
-  async run({ address }, { fetch: fetchImpl, env }) {
+  async run({ address }, { fetch: fetchImpl, env, lookup }) {
     const rpcs = env && env.BASE_RPC_URL ? [env.BASE_RPC_URL, ...RPCS] : RPCS;
     const t = address;
     const pools = []; const poolCalls = [];
@@ -297,7 +297,7 @@ export const tokenSafetyTool = {
     let explorer = { available: false };
     if (isContract && erc20Like) {
       try {
-        const sr = await fetchJson(fetchImpl, "https://sourcify.dev/server/v2/contract/8453/" + t, { timeout: 6000 });
+        const sr = await fetchJson(fetchImpl, "https://sourcify.dev/server/v2/contract/8453/" + t, { timeout: 6000, lookup });
         if (sr.status === 200 && sr.json) explorer = { available: true, is_verified: true, sourcify_match: sr.json.match || "match", holders_count: null, age_days: null };
         else if (sr.status === 404) explorer = { available: true, is_verified: false, sourcify_match: null, holders_count: null, age_days: null, note: "not verified on Sourcify; may still be verified on Basescan" };
       } catch { /* optional */ }

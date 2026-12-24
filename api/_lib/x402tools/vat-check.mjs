@@ -50,12 +50,12 @@ export const vatCheckTool = {
     if (!p) return { ok: false, error: "invalid_vat_format", hint: "country prefix + number, e.g. IE6388047V" };
     return { ok: true, value: p };
   },
-  async run({ cc, num, shape_ok }, { fetch: fetchImpl }) {
+  async run({ cc, num, shape_ok }, { fetch: fetchImpl, lookup }) {
     if (!shape_ok) {
       return { ok: true, result: { vat: cc + num, country: cc, valid: false, name: null, address: null, name_disclosed: false, reason: "format_invalid_for_country", checked_at: new Date().toISOString(), source: "format check only (VIES not queried)", note: "The number does not match the national format, so VIES was not asked." } };
     }
     let r;
-    try { r = await fetchJson(fetchImpl, `${VIES}/${cc}/vat/${encodeURIComponent(num)}`, { timeout: 15000 }); } catch (e) {
+    try { r = await fetchJson(fetchImpl, `${VIES}/${cc}/vat/${encodeURIComponent(num)}`, { timeout: 15000, lookup }); } catch (e) {
       return { ok: false, status: 502, error: "vies_unreachable", note: "VIES did not answer, so no payment was taken", details: String(e.message || e).slice(0, 100) };
     }
     const j = r.json;

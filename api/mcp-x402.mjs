@@ -90,6 +90,7 @@ export function toolList(lite = false) {
     title: p.tool.serviceName,
     description: `${p.tool.description} Paid tool: ${usd(p.tool.priceAtomic)} USDC on Base via x402. Without payment it returns the x402 PaymentRequired (isError) - pay and retry with _meta["x402/payment"].`,
     inputSchema: inputSchemaFor(p.tool),
+    ...(p.tool.outputSchema ? { outputSchema: p.tool.outputSchema } : {}),
     annotations: { title: p.tool.serviceName, readOnlyHint: true, openWorldHint: true, idempotentHint: true },
     _meta: { "x402/price": { amount: String(p.tool.priceAtomic), asset: "USDC", network: "eip155:8453", usd: usd(p.tool.priceAtomic) }, "x402/http": `${p.method} https://sipiteno.com${p.tool.path}` },
   }));
@@ -218,8 +219,9 @@ export async function handleRpc(msg, deps = {}, lite = false) {
     }
     case "skills/list": return { jsonrpc: "2.0", id, result: listSkillsResult() };
     case "skills/get": {
-      const skill = getSkillResult(params.uri);
-      if (!skill) return rpcError(id, -32602, `Unknown skill: ${params.uri || ""}`);
+      const requested = params.uri || (params.name ? `skill://${params.name}/SKILL.md` : "");
+      const skill = getSkillResult(requested) || (params.name === "sipiteno-prechecks" ? getSkillResult("skill://sipiteno-prechecks/SKILL.md") : null);
+      if (!skill) return rpcError(id, -32602, `Unknown skill: ${params.name || params.uri || ""}`);
       return { jsonrpc: "2.0", id, result: skill };
     }
     case "prompts/list": return { jsonrpc: "2.0", id, result: { prompts: [] } };
@@ -239,15 +241,33 @@ export default async function handler(req, res, deps = {}) {
   if (req.method !== "POST") {
     // Stateless server: no server-initiated SSE stream and no sessions to delete.
     res.setHeader("Allow", "POST, OPTIONS");
+    res.setHeader("Content-Type", "application/json");
     return res.status(405).json(rpcError(null, -32000, "Method not allowed. POST JSON-RPC to https://sipiteno.com/mcp (MCP streamable HTTP)."));
   }
+  const ctype = String((req.headers && (req.headers["content-type"] || req.headers["Content-Type"])) || "").toLowerCase();
+  if (ctype && !ctype.includes("application/json")) {
+    res.setHeader("Content-Type", "application/json");
+    return res.status(415).json(rpcError(null, -32000, "Unsupported Media Type. POST application/json."));
+  }
+  const proto = String((req.headers && (req.headers["mcp-protocol-version"] || req.headers["MCP-Protocol-Version"])) || "").trim();
+  if (proto && !SUPPORTED_VERSIONS.includes(proto)) {
+    res.setHeader("Content-Type", "application/json");
+    return res.status(400).json(rpcError(null, -32000, `Unsupported MCP-Protocol-Version: ${proto}`));
+  }
   let body = req.body;
-  if (typeof body === "string") { try { body = JSON.parse(body); } catch { return res.status(400).json(rpcError(null, -32700, "Parse error")); } }
-  if (Buffer.isBuffer && Buffer.isBuffer(body)) { try { body = JSON.parse(body.toString("utf-8")); } catch { return res.status(400).json(rpcError(null, -32700, "Parse error")); } }
-  if (body == null) return res.status(400).json(rpcError(null, -32700, "Parse error"));
+  const parseFail = () => {
+    res.setHeader("Content-Type", "application/json");
+    return res.status(400).json(rpcError(null, -32700, "Parse error"));
+  };
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch { return parseFail(); } }
+  if (Buffer.isBuffer && Buffer.isBuffer(body)) { try { body = JSON.parse(body.toString("utf-8")); } catch { return parseFail(); } }
+  if (body == null) return parseFail();
   const batch = Array.isArray(body);
   const msgs = batch ? body : [body];
-  if (!msgs.length) return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
+  if (!msgs.length) {
+    res.setHeader("Content-Type", "application/json");
+    return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
+  }
   const out = [];
   for (const m of msgs) { const r = await handleRpc(m, deps); if (r) out.push(r); }
   if (!out.length) return res.status(202).end();

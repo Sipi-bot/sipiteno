@@ -99,7 +99,21 @@ export default function handler(req, res) {
   }
 
   if (req.method === "POST") {
-    const { method, params, id } = req.body || {};
+    const ctype = String((req.headers && (req.headers["content-type"] || req.headers["Content-Type"])) || "").toLowerCase();
+    res.setHeader("Content-Type", "application/json");
+    if (ctype && !ctype.includes("application/json")) {
+      return res.status(415).json({ jsonrpc: "2.0", id: null, error: { code: -32000, message: "Unsupported Media Type. POST application/json." } });
+    }
+    let parsed = req.body;
+    if (typeof parsed === "string") {
+      try { parsed = JSON.parse(parsed); } catch {
+        return res.status(400).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
+      }
+    }
+    if (parsed == null || typeof parsed !== "object") {
+      return res.status(400).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
+    }
+    const { method, params, id } = parsed;
 
     if (method === "initialize") {
       return res.json({ jsonrpc: "2.0", id, result: { protocolVersion: "2024-11-05", serverInfo: { name: "sipiteno-mcp", version: "1.0.0" }, capabilities: { tools: {} } } });

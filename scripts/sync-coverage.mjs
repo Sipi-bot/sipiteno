@@ -124,3 +124,4 @@ console.log("openapi paths added:", addedOa, "| prices/descriptions updated:", u
 console.log("llms lines added: root", llmsLines.root.length, "pub", llmsLines.pub.length);
 console.log("pages missing (gen after):", missingPage.length, missingPage.slice(0, 12).join(","));
 console.log("manifest missing:", missingMani.join(",") || "none");
+await import("./gen-openapi.mjs");

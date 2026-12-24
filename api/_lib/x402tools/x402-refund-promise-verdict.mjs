@@ -256,7 +256,7 @@ export const refundPromiseVerdictTool = {
   priceLabel: "0.10",
   serviceName: "Sipiteno x402 Refund Promise Verdict",
   tags: ["x402", "payments", "apis"],
-  description: "Grades whether an x402 seller publishes a machine-readable refund and delivery promise a buyer agent can verify BEFORE paying: a JSON document at /.well-known/x402-refund-promise checked for versioning, endpoint scope, refund window, delivery SLA, dispute contact and signature. Anchor: the x402 v1 spec has zero refund conventions (foundation issue #4731) and buyers carry all delivery risk. Evidence-only, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-refund-promise-verdict-preview.",
+  description: "Grades whether an x402 seller publishes a machine-readable refund and delivery promise a buyer agent can verify BEFORE paying: a JSON document at /.well-known/x402-refund-promise checked for versioning, endpoint scope, refund window, delivery SLA, dispute contact and signature. Anchor: the x402 v1 spec has zero refund conventions (foundation issue #4731) and buyers carry all delivery risk. Evidence-only, never guessed. $0.10 USDC on Base. Preview: /api/x402/x402-refund-promise-verdict-preview.",
   params: {
     url: { description: "Absolute https URL of the seller endpoint to audit; its origin is checked for /.well-known/x402-refund-promise." },
     promise_url: { description: "Optional: absolute https URL of the promise document if it lives somewhere other than the origin's /.well-known/x402-refund-promise." },

@@ -67,10 +67,10 @@ export async function bazaarMerchant(payTo, url, fetchImpl) {
   }
 }
 
-export async function payapiLookup(host, fetchImpl) {
+export async function payapiLookup(host, fetchImpl, lookup) {
   try {
     const u = `${PAYAPI_SEARCH}?q=${encodeURIComponent(host)}&verified_only=false&limit=50`;
-    const r = await fetchJson(fetchImpl, u, { timeout: 8000, headers: { "User-Agent": UA } });
+    const r = await fetchJson(fetchImpl, u, { timeout: 8000, headers: { "User-Agent": UA }, lookup });
     if (r.status !== 200 || !r.json || !Array.isArray(r.json.results)) return { checked: false, reason: "payapi_http_" + r.status };
     const mine = r.json.results.filter((x) => { try { return new URL(x.base_url).hostname.toLowerCase() === host; } catch { return false; } });
     const verified = mine.filter((x) => x.payment_verified && !x.verification_paused);
@@ -86,10 +86,10 @@ export async function payapiLookup(host, fetchImpl) {
   }
 }
 
-export async function domainAge(host, fetchImpl, now = Date.now()) {
+export async function domainAge(host, fetchImpl, now = Date.now(), lookup) {
   const dom = registrableDomain(host);
   try {
-    const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(dom), { timeout: 8000, headers: { Accept: "application/rdap+json, application/json" } });
+    const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(dom), { timeout: 8000, headers: { Accept: "application/rdap+json, application/json" }, lookup });
     if (r.status !== 200 || !r.json) return { checked: false, domain: dom, reason: "rdap_http_" + r.status };
     const s = rdapSummary(r.json);
     const age = s && s.registered ? Math.floor((now - Date.parse(s.registered)) / 86400e3) : null;
@@ -319,8 +319,8 @@ export const endpointTrustTool = {
     const host = new URL(fetched.finalUrl).hostname.toLowerCase();
     const [bazaar, payapi, domain] = await Promise.all([
       a.accepts.length ? bazaarMerchant(payTo, fetched.finalUrl, fetchImpl) : Promise.resolve({ checked: false, reason: "no_challenge" }),
-      payapiLookup(host, fetchImpl),
-      domainAge(host, fetchImpl),
+      payapiLookup(host, fetchImpl, lookup),
+      domainAge(host, fetchImpl, Date.now(), lookup),
     ]);
     const sanctions = sanctionsCheck(payTo);
     const sc = score({ url: fetched.finalUrl, a, pre, bazaar, payapi, domain, sanctions, best });

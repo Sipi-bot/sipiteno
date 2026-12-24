@@ -1,3 +1,5 @@
+import { parseJsonObjectBody, sendJsonError } from "../json-body.mjs";
+
 // CSV Preflight: structural quality report for a CSV an agent is about to ingest.
 // Deterministic parsing only (no LLM, nothing stored). Charged only when the CSV
 // actually parses to at least one row (servePaid settles only on ok:true).
@@ -243,12 +245,10 @@ export const csvPreflightTool = {
   },
 };
 
-// Free preview for buyers and catalog probes: GET with ?csv= (URL-encoded) or the
-// built-in demo CSV. Capped input, truncated output, nothing charged or stored.
+// Free preview for buyers and catalog probes: GET with ?csv= (URL-encoded) or
+// POST JSON {csv}. Empty csv returns 400. Capped input, truncated output, nothing charged or stored.
 const PREVIEW_MAX = 2000; // preview csv cap (chars)
 const previewHits = new Map();
-const DEMO_CSV = "name,amount\nAlice,10\nBob,  \nAlice,12\n,not-a-number\n";
-
 export async function servePreview(req, res, deps = {}) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Cache-Control", "no-store");
@@ -256,11 +256,20 @@ export async function servePreview(req, res, deps = {}) {
   const now = Date.now(), win = 3600e3, list = (previewHits.get(ip) || []).filter((t) => now - t < win);
   if (list.length >= 120) return res.status(429).json({ error: "preview_limit", limit: "120 previews per hour per IP", paid: csvPreflightTool.path, charged: false });
   list.push(now); previewHits.set(ip, list);
-  const raw = typeof (req.query || {}).csv === "string" && (req.query || {}).csv.trim() ? req.query.csv : DEMO_CSV;
+  if (String(req.method || "GET").toUpperCase() === "POST") {
+    const parsedBody = await parseJsonObjectBody(req, { allowEmpty: false });
+    if (!parsedBody.ok) return sendJsonError(res, parsedBody);
+    req.query = { ...(req.query || {}), ...parsedBody.value };
+  }
+  const csvRaw = (req.query || {}).csv;
+  if (typeof csvRaw !== "string" || !csvRaw.trim()) {
+    return res.status(400).json({ error: "missing_csv", hint: 'POST JSON {"csv":"a,b\\n1,2"} or GET ?csv=', paid: csvPreflightTool.path, charged: false });
+  }
+  const raw = csvRaw;
   if (raw.length > PREVIEW_MAX) return res.status(400).json({ error: "csv_too_long_preview", hint: `preview accepts up to ${PREVIEW_MAX} chars; full ${MAX}-char analysis is the paid endpoint`, paid: csvPreflightTool.path, charged: false });
   const out = csvPreflight(raw);
   const src = out.ok ? out.result : {};
-  const r = { preview: true, charged: false, demo_csv_used: !(req.query || {}).csv };
+  const r = { preview: true, charged: false, demo_csv_used: false };
   if (out.ok) {
     r.would_charge = true;
     r.decision = "paid call would settle $0.005";

@@ -271,7 +271,7 @@ export const txGuardTool = {
 };
 
 // Full analysis with read-completeness meta (used by Sign-or-Stop to refuse to charge for an unknown verdict).
-export async function analyzeTx(v, { fetch: fetchImpl, env } = {}) {
+export async function analyzeTx(v, { fetch: fetchImpl, env, lookup } = {}) {
   const rpcs = env && env.BASE_RPC_URL ? [env.BASE_RPC_URL, ...RPCS] : RPCS;
   const action = v.kind === "signature" ? v.td : decodeCall(v.to, v.data);
   const target = v.kind === "transaction" ? v.to : null;
@@ -317,13 +317,13 @@ export async function analyzeTx(v, { fetch: fetchImpl, env } = {}) {
   const verified = {};
   const toVerify = [...new Set([spender, target].filter((a) => isAddr(a) && !KNOWN_SPENDERS[lc(a)] && typeof code[lc(a)] === "string" && code[lc(a)].length > 2 && !code[lc(a)].startsWith("0xef0100")).map(lc))].slice(0, 2);
   await Promise.all(toVerify.map(async (a) => {
-    try { const sr = await fetchJson(fetchImpl, "https://sourcify.dev/server/v2/contract/8453/" + a, { timeout: 5000 }); verified[a] = sr.status === 200 ? true : sr.status === 404 ? false : null; } catch { verified[a] = null; }
+    try { const sr = await fetchJson(fetchImpl, "https://sourcify.dev/server/v2/contract/8453/" + a, { timeout: 5000, lookup }); verified[a] = sr.status === 200 ? true : sr.status === 404 ? false : null; } catch { verified[a] = null; }
   }));
   // selector names for unknown functions (optional)
   const sigNames = {};
   const unknownSels = [...new Set([action, ...(action.inner || [])].filter((x) => x.fn === "unknown").map((x) => x.selector))].slice(0, 3);
   await Promise.all(unknownSels.map(async (s) => {
-    try { const r = await fetchJson(fetchImpl, "https://api.4byte.sourcify.dev/signature-database/v1/lookup?function=" + s + "&filter=true", { timeout: 4000 }); const n = r.json && r.json.result && r.json.result.function && r.json.result.function[s]; if (n && n[0]) sigNames[s] = n[0].name; } catch { /* optional */ }
+    try { const r = await fetchJson(fetchImpl, "https://api.4byte.sourcify.dev/signature-database/v1/lookup?function=" + s + "&filter=true", { timeout: 4000, lookup }); const n = r.json && r.json.result && r.json.result.function && r.json.result.function[s]; if (n && n[0]) sigNames[s] = n[0].name; } catch { /* optional */ }
   }));
   const flags = assessAction(action, { code, known: KNOWN_SPENDERS, sanctioned: OFAC_EVM, valueWei: v.kind === "transaction" ? v.value : 0n, sim, verified, sigNames, roles, kind: v.kind, target });
   const { verdict, risk_score } = verdictOf(flags);

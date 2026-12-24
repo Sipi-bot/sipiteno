@@ -1,4 +1,5 @@
-import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
+import { assertPublicHttpUrl, mapGuardError, UPSTREAM_DEADLINE_MS } from "../ssrf-guard.mjs";
+import { parsePublicUrl } from "./net.mjs";
 // x402-payto-stability: buyer-side check before an agent pays a new x402
 // seller - is this seller's payTo address and pricing stable, or does the
 // on-chain record show drift? Data source: x402-list.com public API (CC BY
@@ -49,7 +50,7 @@ export function gradeStability(s) {
 }
 
 async function getJson(url) {
-  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(UPSTREAM_DEADLINE_MS) });
   if (!r.ok) throw new Error(`x402_list_http_${r.status}`);
   return r.json();
 }
@@ -111,11 +112,26 @@ export const paytoStabilityTool = {
       return { ok: false, error: "url_must_be_origin_or_endpoint" };
     }
     if (slug && !/^[a-z0-9-]{2,80}$/i.test(slug)) return { ok: false, error: "slug_must_be_a_service_slug" };
+    if (url) {
+      const normalized = /^https?:\/\//i.test(url) ? url : "https://" + url;
+      const parsed = parsePublicUrl(normalized);
+      if (!parsed.ok) return { ok: false, error: parsed.error === "invalid_url" ? "url_must_be_origin_or_endpoint" : "host_not_allowed" };
+    }
     out.url = url || undefined;
     out.slug = slug || undefined;
     return { ok: true, value: out };
   },
   async run(v) {
+    if (v.url) {
+      const normalized = /^https?:\/\//i.test(v.url) ? v.url : "https://" + v.url;
+      try {
+        await assertPublicHttpUrl(normalized);
+      } catch (e) {
+        const mapped = mapGuardError(e);
+        if (mapped) return mapped;
+        return { ok: false, status: 400, error: "host_not_allowed" };
+      }
+    }
     const wantedSlug = v.slug || null;
     const host = v.url ? hostOf(v.url) : null;
 

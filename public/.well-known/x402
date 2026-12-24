@@ -25078,7 +25078,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-3d-commerce-fit",
-      "description": "Use when you need to decide whether interactive 3D product placement pays off for your catalog - Threedium's Project MYLA (2026-12-03) puts 3D products inside AI shopping agents with voice and live product data, but agent purchases are still under 1% ecosystem-wide, so catalog scale, price band and audience decide if 3D converts. Send product_count=, avg_price_usd=, visual_product=, retail_agent_audience= to x402-3d-commerce-fit. $0.002 on Base.",
+      "description": "Use when you need to decide whether interactive 3D product placement pays off for your catalog - Threedium's Project MYLA (2026-12-03) puts 3D products inside AI shopping agents with spoken prompts and live product data, but agent purchases are still under 1% ecosystem-wide, so catalog scale, price band and audience decide if 3D converts. Send product_count=, avg_price_usd=, visual_product=, retail_agent_audience= to x402-3d-commerce-fit. $0.002 on Base.",
       "methods": [
         "GET"
       ],
@@ -26080,7 +26080,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-refund-promise-verdict",
-      "description": "Grades whether an x402 seller publishes a machine-readable refund and delivery promise a buyer agent can verify BEFORE paying: a JSON document at /.well-known/x402-refund-promise checked for versioning, endpoint scope, refund window, delivery SLA, dispute contact and signature. Anchor: the x402 v1 spec has zero refund conventions (foundation issue #4731) and buyers carry all delivery risk. Evidence-only, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-refund-promise-verdict-preview.",
+      "description": "Grades whether an x402 seller publishes a machine-readable refund and delivery promise a buyer agent can verify BEFORE paying: a JSON document at /.well-known/x402-refund-promise checked for versioning, endpoint scope, refund window, delivery SLA, dispute contact and signature. Anchor: the x402 v1 spec has zero refund conventions (foundation issue #4731) and buyers carry all delivery risk. Evidence-only, never guessed. $0.10 USDC on Base. Preview: /api/x402/x402-refund-promise-verdict-preview.",
       "methods": [
         "GET"
       ],
@@ -39167,7 +39167,7 @@
     {
       "id": "sipiteno.x402-3d-commerce-fit",
       "name": "x402-3d-commerce-fit",
-      "description": "Use when you need to decide whether interactive 3D product placement pays off for your catalog - Threedium's Project MYLA (2026-12-03) puts 3D products inside AI shopping agents with voice and live product data, but agent purchases are still under 1% ecosystem-wide, so catalog scale, price band and audience decide if 3D converts. Send product_count=, avg_price_usd=, visual_product=, retail_agent_audience= to x402-3d-commerce-fit. $0.002 on Base.",
+      "description": "Use when you need to decide whether interactive 3D product placement pays off for your catalog - Threedium's Project MYLA (2026-12-03) puts 3D products inside AI shopping agents with spoken prompts and live product data, but agent purchases are still under 1% ecosystem-wide, so catalog scale, price band and audience decide if 3D converts. Send product_count=, avg_price_usd=, visual_product=, retail_agent_audience= to x402-3d-commerce-fit. $0.002 on Base.",
       "endpoint": "https://sipiteno.com/api/x402/x402-3d-commerce-fit",
       "method": "GET",
       "price_atomic": 2000,
@@ -39723,7 +39723,7 @@
     {
       "id": "sipiteno.x402-refund-promise-verdict",
       "name": "x402-refund-promise-verdict",
-      "description": "Grades whether an x402 seller publishes a machine-readable refund and delivery promise a buyer agent can verify BEFORE paying: a JSON document at /.well-known/x402-refund-promise checked for versioning, endpoint scope, refund window, delivery SLA, dispute contact and signature. Anchor: the x402 v1 spec has zero refund conventions (foundation issue #4731) and buyers carry all delivery risk. Evidence-only, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-refund-promise-verdict-preview.",
+      "description": "Grades whether an x402 seller publishes a machine-readable refund and delivery promise a buyer agent can verify BEFORE paying: a JSON document at /.well-known/x402-refund-promise checked for versioning, endpoint scope, refund window, delivery SLA, dispute contact and signature. Anchor: the x402 v1 spec has zero refund conventions (foundation issue #4731) and buyers carry all delivery risk. Evidence-only, never guessed. $0.10 USDC on Base. Preview: /api/x402/x402-refund-promise-verdict-preview.",
       "endpoint": "https://sipiteno.com/api/x402/x402-refund-promise-verdict",
       "method": "GET",
       "price_atomic": 100000,

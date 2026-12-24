@@ -10,7 +10,7 @@ Use this skill when a user or agent is about to sign a transaction, pay an invoi
 ## Steps
 
 1. Pick the tool. Call the free MCP tool `list_tools_pricing` on https://sipiteno.com/mcp to see tool names and prices.
-2. Preview first. Every paid endpoint has a free preview at `/api/x402/<slug>-preview`. Use it to confirm the input is valid before paying.
+2. Preview first. Every paid endpoint has a free preview at `/api/x402/<slug>-preview`. The catalog preview at `/api/x402-preview` lists those URLs. Use a preview to confirm the input is valid before paying.
 3. Call the paid tool. An unpaid call returns HTTP 402 with a `PAYMENT-REQUIRED` header (x402 v2, USDC on Base and BSC) and a `WWW-Authenticate: Payment` header (MPP, method tempo). Pay with whichever rail your wallet supports, then retry the same request with the payment.
 4. Read the verdict. Tools such as `sign_or_stop` return allow, warn or block with reasons. Do not act on a warn or block without telling the user.
 5. Retry safely. If a paid call times out, retry with the same payment proof instead of paying again.

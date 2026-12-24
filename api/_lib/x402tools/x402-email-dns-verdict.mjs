@@ -104,6 +104,9 @@ export const emailDnsVerdictTool = {
     headline: "pass (high confidence): gmail.com - SPF and DMARC in place",
     bottom_line: "SPF and DMARC are in place; mail from this domain starts from a trusted baseline.",
     reasons: ["SPF present with hard fail (-all)", "DMARC present with p=quarantine"],
+    spf: { present: true, policy: "-all" },
+    dmarc: { present: true, policy: "quarantine" },
+    dkim: { present: true },
     checked_at: "2026-12-23T00:00:00.000Z",
   },
   validate(q) {
