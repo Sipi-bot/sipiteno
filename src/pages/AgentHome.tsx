@@ -59,12 +59,15 @@ export default function AgentHome() {
               <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 hover:text-white" asChild>
                 <a href="/pricing">See prices per call</a>
               </Button>
+              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 hover:text-white" asChild>
+                <a href="/compliance-pack">Compliance Pack $29/mo</a>
+              </Button>
             </div>
             <ul className="mt-8 space-y-2 text-sm md:text-base">
               {[
                 "Free preview on every tool before you pay",
                 `Pay per call, ${seo.minPrice} to ${seo.maxPrice} in USDC on Base`,
-                "No API key, no account, no monthly plan",
+                "Pay-per-call needs no API key. Compliance Pack is $29/month.",
               ].map((b) => (
                 <li key={b} className="flex items-start gap-2">
                   <CheckCircle2 className="h-5 w-5 shrink-0 mt-0.5" />
@@ -121,6 +124,13 @@ export default function AgentHome() {
         <section className="py-16 md:py-20">
           <div className="container mx-auto px-4 md:px-6">
             <h2 className="text-2xl md:text-3xl font-bold">Other Sipiteno offers</h2>
+            <p className="mt-4 max-w-2xl text-muted-foreground">
+              Card plan for agents: the{" "}
+              <Link to="/compliance-pack" className="text-primary underline underline-offset-4">
+                Agent Compliance Pack
+              </Link>
+              {" "}($29/month, 2,500 requests, 10 compliance APIs).
+            </p>
             <p className="mt-4 max-w-2xl text-muted-foreground">
               Appointment-setting agencies: the{" "}
               <Link to="/monday-dial-sheet" className="text-primary underline underline-offset-4">

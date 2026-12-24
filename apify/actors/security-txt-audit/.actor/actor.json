@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sipiteno-security-txt-audit",
+  "title": "Sipiteno security.txt RFC 9116 Audit",
+  "description": "Check whether a domain publishes a valid RFC 9116 security.txt, including Contact, Expires, and Policy fields.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "DEVELOPER_TOOLS"
+  ]
+}

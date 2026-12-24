@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sipiteno-eori-check",
+  "title": "Sipiteno EU EORI Check (EOS)",
+  "description": "Validate up to 10 EU EORI numbers against the European Commission EOS service and return trader details when disclosed.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "BUSINESS"
+  ]
+}

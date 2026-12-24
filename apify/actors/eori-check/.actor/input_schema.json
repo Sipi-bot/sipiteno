@@ -1,0 +1,25 @@
+{
+  "title": "Sipiteno EU EORI Check (EOS) input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "items": {
+      "title": "Batch items",
+      "type": "array",
+      "description": "Optional batch. Each element is one request object with the same fields as a single call. When set, the single-call fields are ignored.",
+      "editor": "json",
+      "prefill": [
+        {
+          "eori": "DE123456789012345"
+        }
+      ]
+    },
+    "eori": {
+      "title": "eori",
+      "type": "string",
+      "description": "One EORI or up to 10 comma-separated EORI numbers, e.g. DE123456789012345",
+      "editor": "textfield",
+      "prefill": "DE123456789012345"
+    }
+  }
+}

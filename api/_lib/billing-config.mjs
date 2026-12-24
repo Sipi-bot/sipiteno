@@ -7,6 +7,10 @@ export const CARD_COMPLIANCE_SLUGS = [
   "iban-check",
   "injection-screen",
   "package-guard",
+  "eori-check",
+  "fatca-giin-check",
+  "security-txt-audit",
+  "domain-trust",
 ];
 
 export const CARD_PLANS = {
@@ -27,6 +31,15 @@ export const CARD_PLANS = {
     quota: 15000,
     audit_log_export: true,
     price_env: "STRIPE_PRICE_PRO",
+  },
+  partner: {
+    id: "partner",
+    name: "Partner",
+    price_usd: 0,
+    interval: "month",
+    quota: 1_000_000_000,
+    audit_log_export: false,
+    price_env: null,
   },
 };
 
@@ -68,7 +81,7 @@ export function stripeWebhookConfigured(env = process.env) {
 
 export function planById(plan) {
   const id = String(plan || "").toLowerCase();
-  if (id === "starter" || id === "pro") return CARD_PLANS[id];
+  if (id === "starter" || id === "pro" || id === "partner") return CARD_PLANS[id];
   return null;
 }
 

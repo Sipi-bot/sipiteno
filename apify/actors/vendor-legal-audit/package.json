@@ -1,0 +1,12 @@
+{
+  "name": "sipiteno-vendor-legal-audit",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Sipiteno vendor-legal-audit Actor",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

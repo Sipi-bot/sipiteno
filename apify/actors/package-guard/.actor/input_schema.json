@@ -1,0 +1,37 @@
+{
+  "title": "Sipiteno Package Guard input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "items": {
+      "title": "Batch items",
+      "type": "array",
+      "description": "Optional batch. Each element is one request object with the same fields as a single call. When set, the single-call fields are ignored.",
+      "editor": "json",
+      "prefill": [
+        {
+          "ecosystem": "npm",
+          "name": "unused-imports"
+        }
+      ]
+    },
+    "ecosystem": {
+      "title": "ecosystem",
+      "type": "string",
+      "description": "npm or pypi",
+      "editor": "textfield",
+      "prefill": "npm",
+      "enum": [
+        "npm",
+        "pypi"
+      ]
+    },
+    "name": {
+      "title": "name",
+      "type": "string",
+      "description": "Package name exactly as you would install it, e.g. express, @types/node, requests.",
+      "editor": "textfield",
+      "prefill": "unused-imports"
+    }
+  }
+}

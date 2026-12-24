@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sipiteno-vat-check",
+  "title": "Sipiteno EU VAT Check (VIES)",
+  "description": "Validate an EU VAT number against VIES and return the registered name and address when the member state discloses them.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "BUSINESS"
+  ]
+}

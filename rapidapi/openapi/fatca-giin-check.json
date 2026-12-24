@@ -1,0 +1,197 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sipiteno FATCA GIIN Check",
+    "version": "1.0.0",
+    "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+    "contact": {
+      "name": "Sipiteno",
+      "url": "https://sipiteno.com",
+      "email": "sales@sipiteno.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sipiteno.com"
+    }
+  ],
+  "paths": {
+    "/api/x402/fatca-giin-check": {
+      "get": {
+        "operationId": "fatca_giin_check",
+        "summary": "Sipiteno FATCA GIIN Check",
+        "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+        "responses": {
+          "200": {
+            "description": "Successful check. Marketplace calls are authenticated by the partner rail; the JSON body matches the live handler.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "giin": {
+                      "type": "string"
+                    },
+                    "format_valid": {
+                      "type": "boolean"
+                    },
+                    "registered": {
+                      "type": "boolean"
+                    },
+                    "ffi_name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "country": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "snapshot_date": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "giin",
+                    "format_valid",
+                    "registered",
+                    "snapshot_date"
+                  ]
+                },
+                "example": {
+                  "giin": "09XCEX.00000.LE.826",
+                  "format_valid": true,
+                  "registered": true,
+                  "ffi_name": "HSBC Bank plc",
+                  "country": "UNITED KINGDOM",
+                  "snapshot_date": "2026-12-18"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. No marketplace charge for a rejected payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Partner authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream registry unavailable. Retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Handler could not complete the check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "giin",
+            "in": "query",
+            "required": true,
+            "description": "FATCA GIIN, e.g. 09XCEX.00000.LE.826",
+            "schema": {
+              "type": "string",
+              "description": "FATCA GIIN, e.g. 09XCEX.00000.LE.826",
+              "example": "09XCEX.00000.LE.826"
+            },
+            "example": "09XCEX.00000.LE.826"
+          }
+        ]
+      }
+    }
+  }
+}

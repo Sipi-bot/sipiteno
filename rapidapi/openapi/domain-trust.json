@@ -1,0 +1,252 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sipiteno Domain Trust Check",
+    "version": "1.0.0",
+    "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.",
+    "contact": {
+      "name": "Sipiteno",
+      "url": "https://sipiteno.com",
+      "email": "sales@sipiteno.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sipiteno.com"
+    }
+  ],
+  "paths": {
+    "/api/x402/domain-trust": {
+      "get": {
+        "operationId": "domain_trust",
+        "summary": "Sipiteno Domain Trust Check",
+        "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.",
+        "responses": {
+          "200": {
+            "description": "Successful check. Marketplace calls are authenticated by the partner rail; the JSON body matches the live handler.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "allow",
+                        "review",
+                        "block"
+                      ]
+                    },
+                    "flags": {
+                      "type": "object"
+                    },
+                    "age_days": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    },
+                    "dns": {
+                      "type": "object"
+                    },
+                    "rdap": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    },
+                    "sources": {
+                      "type": "array"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "verdict",
+                    "flags"
+                  ]
+                },
+                "example": {
+                  "domain": "example.com",
+                  "checked_at": "2026-12-04T08:00:00.000Z",
+                  "verdict": "review",
+                  "flags": {
+                    "block": [],
+                    "review": [
+                      "no_spf_record"
+                    ],
+                    "info": [
+                      "dnssec_not_validated"
+                    ]
+                  },
+                  "age_days": 11100,
+                  "rdap": {
+                    "registered": "1995-08-14T04:00:00Z",
+                    "expires": "2026-08-13T04:00:00Z",
+                    "registrar": "RESERVED-Internet Assigned Numbers Authority",
+                    "status": [
+                      "client delete prohibited"
+                    ],
+                    "nameservers": [
+                      "a.iana-servers.net"
+                    ]
+                  },
+                  "dns": {
+                    "has_address": true,
+                    "nameservers": [
+                      "a.iana-servers.net"
+                    ],
+                    "mx": {
+                      "has_mx": false,
+                      "records": []
+                    },
+                    "spf": {
+                      "present": false
+                    },
+                    "dmarc": {
+                      "present": false
+                    },
+                    "caa": [],
+                    "dnssec_validated": false
+                  },
+                  "sources": [
+                    "RDAP via rdap.org",
+                    "DNS-over-HTTPS"
+                  ],
+                  "note": "Signals, not a guarantee of safety."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. No marketplace charge for a rejected payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Partner authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream registry unavailable. Retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Handler could not complete the check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "description": "Domain name, e.g. example.com",
+            "schema": {
+              "type": "string",
+              "description": "Domain name, e.g. example.com",
+              "pattern": "^[a-zA-Z0-9.-]+$",
+              "example": "example.com"
+            },
+            "example": "example.com"
+          }
+        ]
+      }
+    }
+  }
+}

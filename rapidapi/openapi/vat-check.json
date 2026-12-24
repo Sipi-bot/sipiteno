@@ -1,0 +1,229 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sipiteno EU VAT Check (VIES)",
+    "version": "1.0.0",
+    "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
+    "contact": {
+      "name": "Sipiteno",
+      "url": "https://sipiteno.com",
+      "email": "sales@sipiteno.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sipiteno.com"
+    }
+  ],
+  "paths": {
+    "/api/x402/vat-check": {
+      "get": {
+        "operationId": "vat_check",
+        "summary": "Sipiteno EU VAT Check (VIES)",
+        "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
+        "responses": {
+          "200": {
+            "description": "Successful check. Marketplace calls are authenticated by the partner rail; the JSON body matches the live handler.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "reason": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "vat": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "valid": {
+                      "type": "boolean"
+                    },
+                    "name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "address": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    },
+                    "name_disclosed": {
+                      "type": "boolean"
+                    },
+                    "vies_status": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string",
+                      "description": "present only when the check could not complete (vies_unreachable / vies_member_state_unavailable / invalid_vat_format); no payment is taken for these"
+                    },
+                    "details": {
+                      "type": "string",
+                      "description": "failure detail from the VIES gateway, present only with error"
+                    },
+                    "hint": {
+                      "type": "string",
+                      "description": "usage hint for invalid_vat_format"
+                    }
+                  },
+                  "required": [
+                    "vat",
+                    "country",
+                    "valid",
+                    "checked_at"
+                  ]
+                },
+                "example": {
+                  "vat": "IE6388047V",
+                  "country": "IE",
+                  "valid": true,
+                  "name": "GOOGLE IRELAND LIMITED",
+                  "address": "3RD FLOOR, GORDON HOUSE, BARROW STREET, DUBLIN 4",
+                  "name_disclosed": true,
+                  "vies_status": "VALID",
+                  "checked_at": "2026-12-14T12:49:19.713Z",
+                  "source": "European Commission VIES",
+                  "note": "VIES confirms registration status only; it does not prove the caller is dealing with that company."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. No marketplace charge for a rejected payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Partner authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream registry unavailable. Retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Handler could not complete the check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "vat",
+            "in": "query",
+            "required": true,
+            "description": "VAT number with 2-letter country prefix, e.g. EL998771234, DE811128135, IE6388047V",
+            "schema": {
+              "type": "string",
+              "description": "VAT number with 2-letter country prefix, e.g. EL998771234, DE811128135, IE6388047V",
+              "example": "IE6388047V"
+            },
+            "example": "IE6388047V"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Sipiteno EU VAT Check (VIES) input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "items": {
+      "title": "Batch items",
+      "type": "array",
+      "description": "Optional batch. Each element is one request object with the same fields as a single call. When set, the single-call fields are ignored.",
+      "editor": "json",
+      "prefill": [
+        {
+          "vat": "IE6388047V"
+        }
+      ]
+    },
+    "vat": {
+      "title": "vat",
+      "type": "string",
+      "description": "VAT number with 2-letter country prefix, e.g. EL998771234, DE811128135, IE6388047V",
+      "editor": "textfield",
+      "prefill": "IE6388047V"
+    }
+  }
+}

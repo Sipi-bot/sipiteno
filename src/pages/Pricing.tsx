@@ -69,7 +69,9 @@ const Pricing = () => {
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                 All {seo.count} tools cost {seo.minPrice} to {seo.maxPrice} per paid call, in USDC on Base via x402.
                 Try the free preview of any tool first. Pay-per-call needs no API key.
-                Compliance APIs also accept a monthly card plan.
+                Compliance APIs also accept a monthly card plan.{" "}
+                <Link to="/compliance-pack" className="text-primary underline underline-offset-4">Agent Compliance Pack</Link>
+                {" "}covers 10 endpoints for $29/month.
               </p>
             </div>
 
@@ -86,7 +88,7 @@ const Pricing = () => {
                 <CardContent className="flex flex-col gap-4">
                   <ul className="space-y-2.5 text-sm text-muted-foreground">
                     <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />2,500 requests per month</li>
-                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />sanctions-screen, vat-check, vendor-legal-audit, iban-check, injection-screen, package-guard</li>
+                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />10 compliance endpoints, including sanctions-screen, vat-check, iban-check, eori-check, fatca-giin-check</li>
                     <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />API key shown once after checkout</li>
                   </ul>
                   <Button asChild>
@@ -106,7 +108,7 @@ const Pricing = () => {
                 <CardContent className="flex flex-col gap-4">
                   <ul className="space-y-2.5 text-sm text-muted-foreground">
                     <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />15,000 requests per month</li>
-                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />Same six compliance endpoints</li>
+                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />Same 10 compliance endpoints</li>
                     <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />Audit-log export at /api/billing/audit-log</li>
                   </ul>
                   <Button asChild>

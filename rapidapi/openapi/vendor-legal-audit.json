@@ -1,0 +1,248 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sipiteno Vendor Legal & ToS Risk Audit",
+    "version": "1.0.0",
+    "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
+    "contact": {
+      "name": "Sipiteno",
+      "url": "https://sipiteno.com",
+      "email": "sales@sipiteno.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sipiteno.com"
+    }
+  ],
+  "paths": {
+    "/api/x402/vendor-legal-audit": {
+      "get": {
+        "operationId": "vendor_legal_audit",
+        "summary": "Sipiteno Vendor Legal & ToS Risk Audit",
+        "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
+        "responses": {
+          "200": {
+            "description": "Successful check. Marketplace calls are authenticated by the partner rail; the JSON body matches the live handler.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "mode": {
+                      "type": "string"
+                    },
+                    "verdict": {
+                      "type": "string"
+                    },
+                    "risk_score": {
+                      "type": "number"
+                    },
+                    "safety_score": {
+                      "type": "number"
+                    },
+                    "red_flags": {
+                      "type": "array"
+                    },
+                    "compliance_badges": {
+                      "type": "array"
+                    },
+                    "policy_fingerprint": {
+                      "type": "string"
+                    },
+                    "discovered_policies": {
+                      "type": "array"
+                    },
+                    "clauses": {
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "verdict",
+                    "risk_score",
+                    "policy_fingerprint",
+                    "clauses"
+                  ]
+                },
+                "example": {
+                  "domain": "stripe.com",
+                  "mode": "domain",
+                  "verdict": "ALLOW_LOW_RISK",
+                  "risk_score": 12,
+                  "safety_score": 88,
+                  "red_flags": [],
+                  "compliance_badges": [
+                    "GDPR"
+                  ],
+                  "policy_fingerprint": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "discovered_policies": [
+                    {
+                      "kind": "terms",
+                      "url": "https://stripe.com/legal",
+                      "final_url": "https://stripe.com/legal",
+                      "http_status": 200,
+                      "chars": 1200,
+                      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+                    }
+                  ],
+                  "clauses": [
+                    {
+                      "id": "ai_training",
+                      "status": "pass"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. No marketplace charge for a rejected payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Partner authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream registry unavailable. Retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Handler could not complete the check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "description": "Public vendor domain to auto-discover Terms/Privacy/DPA pages, e.g. stripe.com",
+            "schema": {
+              "type": "string",
+              "description": "Public vendor domain to auto-discover Terms/Privacy/DPA pages, e.g. stripe.com",
+              "example": "stripe.com"
+            },
+            "example": "stripe.com"
+          },
+          {
+            "name": "url",
+            "in": "query",
+            "required": false,
+            "description": "Optional direct http(s) URL to a specific Terms, Privacy, or DPA page",
+            "schema": {
+              "type": "string",
+              "description": "Optional direct http(s) URL to a specific Terms, Privacy, or DPA page",
+              "example": "https://stripe.com/legal/ssa"
+            },
+            "example": "https://stripe.com/legal/ssa"
+          },
+          {
+            "name": "include_quotes",
+            "in": "query",
+            "required": false,
+            "description": "Optional boolean ('true' or 'false', default 'true') to include short quoted evidence snippets",
+            "schema": {
+              "type": "string",
+              "description": "Optional boolean ('true' or 'false', default 'true') to include short quoted evidence snippets",
+              "example": "true"
+            },
+            "example": "true"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -117,6 +117,7 @@ const HUB_FILES = {
   'locations': 'src/pages/Locations.tsx',
   'methodology': 'src/pages/Methodology.tsx',
   'pricing': 'src/pages/Pricing.tsx',
+  'compliance-pack': 'src/pages/CompliancePack.tsx',
   'privacy': 'src/pages/Privacy.tsx',
   'services': 'src/pages/Locations.tsx', // no dedicated hub file found; closest sibling
   'terms': 'src/pages/Terms.tsx',
@@ -300,7 +301,7 @@ const urlEntries = sortedUrls.map(url => {
   } else if (url.includes('/learn/') || url.includes('/glossary/') || url.includes('/use-cases/')) {
     priority = '0.7';
     changefreq = 'monthly';
-  } else if (['/research-list', '/about', '/contact', '/pricing', '/methodology', '/case-studies', '/blog', '/glossary', '/alternatives', '/locations', '/industries'].includes(url.replace(BASE, ''))) {
+  } else if (['/research-list', '/about', '/contact', '/pricing', '/compliance-pack', '/methodology', '/case-studies', '/blog', '/glossary', '/alternatives', '/locations', '/industries'].includes(url.replace(BASE, ''))) {
     priority = '0.8';
     changefreq = 'monthly';
   }

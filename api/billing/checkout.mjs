@@ -18,7 +18,8 @@ export default async function handler(req, res, deps = {}) {
   const q = req.query || {};
   let plan = q.plan;
   if (!plan && req.body && typeof req.body === "object") plan = req.body.plan;
-  if (!planById(plan)) {
+  const paidPlan = planById(plan);
+  if (!paidPlan || paidPlan.id === "partner") {
     return res.status(400).json({ error: "invalid_plan", hint: "Use ?plan=starter or ?plan=pro" });
   }
 

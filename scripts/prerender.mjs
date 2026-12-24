@@ -365,7 +365,7 @@ const HOME_X402_DESC = `${SEO.count} machine-payable tools your AI agent calls w
 // AEO pass (23 Dec 2026): facts only from toolFacts() and approved copy strings.
 const HOME_FAQS = [
   ["What is Sipiteno?", `Sipiteno is a catalog of ${SEO.count} machine-payable API tools for AI agents: pre-checks an agent runs before it pays, signs or sends, plus SaaS unit economics, crypto and data lookups. Agents pay per call in USDC on Base via x402.`],
-  ["How much does a Sipiteno tool call cost?", `Paid calls cost ${SEO.minPrice} to ${SEO.maxPrice} per call in USDC on Base. There is no API key, no account and no monthly plan, and every tool has a free preview that returns the full answer format before any payment.`],
+  ["How much does a Sipiteno tool call cost?", `Paid calls cost ${SEO.minPrice} to ${SEO.maxPrice} per call in USDC on Base. Pay-per-call needs no API key and no account, and every tool has a free preview that returns the full answer format before any payment. The Agent Compliance Pack is $29/month for 2,500 requests across 10 compliance APIs.`],
   ["How does an AI agent pay for a Sipiteno tool?", `The agent calls the free preview to see the answer format, then calls the paid endpoint. The paid endpoint answers HTTP 402 with the exact price and payment details; the agent pays in USDC on Base through x402, and the same request with the payment proof returns the result.`],
   ["Do MCP agents get the same tools?", `Yes. The same tools are available through the MCP server com.sipiteno/agent-prechecks, and every tool exposes machine-readable discovery through llms.txt and the x402 manifest.`],
 ];
@@ -392,7 +392,8 @@ function buildAgentHomeBody() {
   return `<h1>${SEO.count} x402 tools for AI agents on Base</h1>
       <p>Pre-checks an agent runs before it pays, signs or sends, plus SaaS unit economics, crypto and data lookups. No API key and no account. Each tool has a free preview; the paid call costs ${SEO.minPrice} to ${SEO.maxPrice} in USDC.</p>
       <p><a href="https://sipiteno.com/x402-tools">Browse all ${SEO.count} tools</a> | <a href="https://sipiteno.com/pricing">See prices per call</a></p>
-      <ul><li>Free preview on every tool before you pay</li><li>Pay per call, ${SEO.minPrice} to ${SEO.maxPrice} in USDC on Base</li><li>No API key, no account, no monthly plan</li></ul>
+      <ul><li>Free preview on every tool before you pay</li><li>Pay per call, ${SEO.minPrice} to ${SEO.maxPrice} in USDC on Base</li><li>Pay-per-call needs no API key. Compliance Pack is $29/month.</li></ul>
+      <p><a href="https://sipiteno.com/compliance-pack">Agent Compliance Pack</a>: $29/month, 2,500 requests across 10 compliance APIs, card via Stripe.</p>
       <h2>Tools agents call before they act</h2>
       <ul>
         ${items}
@@ -414,7 +415,7 @@ function buildPricingBody() {
   const tiers = [...by.entries()].sort((a, b) => a[0] - b[0]);
   const rows = tiers.map(([, ts]) => `<tr><td>${ts[0].price} per call</td><td>${ts.length}</td><td>${[...ts].sort((a, b) => a.name.localeCompare(b.name)).map(t => t.slug === 'catalog' ? `<a href="https://sipiteno.com/x402-catalog">${escHtml(t.name)}</a>` : `<a href="https://sipiteno.com/x402-tools/${pageSlugFor(t)}">${escHtml(t.name)}</a>`).join(', ')}</td></tr>`).join('\n          ');
   return `<h1>x402 tool pricing: free preview, then pay per call</h1>
-      <p>All ${SEO.count} tools cost ${SEO.minPrice} to ${SEO.maxPrice} per paid call, in USDC on Base via x402. Try the free preview of any tool first. No API key, no account, no monthly plan.</p>
+      <p>All ${SEO.count} tools cost ${SEO.minPrice} to ${SEO.maxPrice} per paid call, in USDC on Base via x402. Try the free preview of any tool first. Pay-per-call needs no API key. The <a href="https://sipiteno.com/compliance-pack">Agent Compliance Pack</a> is $29/month for 2,500 requests across 10 compliance APIs, paid by card.</p>
       <table>
         <thead><tr><th>Price</th><th>Tools</th><th>Tool names</th></tr></thead>
         <tbody>
@@ -643,7 +644,7 @@ const DIAL_FALLBACK = `<section class="enriched-content" data-single-offer="dial
  <p><a href="https://sipiteno.com/monday-dial-sheet#order">Get 5 free rows for your trade and city</a> · <a href="https://sipiteno.com/research-list">100 raw rows, $50</a> · <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a></p>`;
 const PRICING_FALLBACK = `<section class="enriched-content" data-single-offer="dial-sheet">
  <h1>x402 tool pricing: free preview, then pay per call</h1>
- <p>Prices for all ${SEO.count} Sipiteno x402 tools: free preview first, then ${SEO.minPrice} to ${SEO.maxPrice} per paid call in USDC on Base. No API key, no account, no subscription.</p>
+ <p>Prices for all ${SEO.count} Sipiteno x402 tools: free preview first, then ${SEO.minPrice} to ${SEO.maxPrice} per paid call in USDC on Base. Pay-per-call needs no API key. Agent Compliance Pack: $29/month for 2,500 requests across 10 compliance APIs.</p>
  <p><a href="https://sipiteno.com/x402-tools">Browse all ${SEO.count} x402 tools</a> &middot; <a href="https://sipiteno.com/">Home</a> &middot; <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a></p>`;
 function pageFallback(routeKey, html) {
   const repl = routeKey === 'monday-dial-sheet' ? DIAL_FALLBACK : routeKey === 'pricing' ? PRICING_FALLBACK : null;
@@ -918,9 +919,21 @@ const corePages = [
   {
     path: ['pricing'],
     title: `x402 Tool Pricing: ${SEO.minPrice} to ${SEO.maxPrice} per Call, Free Preview | Sipiteno`,
-    description: `Prices for all ${SEO.count} Sipiteno x402 tools: free preview first, then ${SEO.minPrice} to ${SEO.maxPrice} per paid call in USDC on Base. No API key, no account, no subscription.`,
+    description: `Prices for all ${SEO.count} Sipiteno x402 tools: free preview first, then ${SEO.minPrice} to ${SEO.maxPrice} per paid call in USDC on Base. Compliance APIs also offer Starter $29 and Pro $99 monthly card plans.`,
     canonicalUrl: "https://sipiteno.com/pricing",
     bodyContent: buildPricingBody(),
+  },
+  {
+    path: ['compliance-pack'],
+    title: "Agent Compliance Pack: $29/month, 2,500 requests | Sipiteno",
+    description: "Agent Compliance Pack: $29 per month, 2,500 requests across 10 compliance APIs. Pay by card with Stripe and receive a sipi_ API key.",
+    canonicalUrl: "https://sipiteno.com/compliance-pack",
+    breadcrumbs: [{ name: "Home", url: "https://sipiteno.com/" }, { name: "Compliance Pack", url: "https://sipiteno.com/compliance-pack" }],
+    bodyContent: `
+    <h1>Agent Compliance Pack</h1>
+    <p>$29 per month. 2,500 requests shared across 10 compliance endpoints. Pay by card through Stripe Checkout for the Starter plan. After checkout you receive a sipi_ API key.</p>
+    <p>Endpoints: sanctions-screen, vat-check, vendor-legal-audit, iban-check, injection-screen, package-guard, eori-check, fatca-giin-check, security-txt-audit, domain-trust.</p>
+    <p><a href="https://sipiteno.com/api/billing/checkout?plan=starter">Pay by card — $29/month</a> · <a href="https://sipiteno.com/pricing">Pricing</a> · <a href="https://sipiteno.com/">Home</a></p>`,
   },
   {
     path: ['services'],
