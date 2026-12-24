@@ -30,6 +30,22 @@ function truncate(value, depth = 0) {
 // "return the complete values" - no …(truncated) notes or array-of-N stubs).
 // Paid tools keep the truncated taste so the preview never replaces the call.
 
+// Map declared aliases onto canonical param names before the params filter.
+// Canonical values win when both the alias and the canonical name are present.
+export function applyParamAliases(raw, aliases) {
+  if (!raw || typeof raw !== "object") return raw || {};
+  if (!aliases || typeof aliases !== "object") return raw;
+  const out = { ...raw };
+  for (const [alias, canonical] of Object.entries(aliases)) {
+    if (!canonical || alias === canonical) continue;
+    const aliasVal = out[alias];
+    if (aliasVal === undefined || aliasVal === "") continue;
+    const canonVal = out[canonical];
+    if (canonVal === undefined || canonVal === "") out[canonical] = aliasVal;
+  }
+  return out;
+}
+
 export async function serveGenericPreview(tool, req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Cache-Control", "no-store");
@@ -48,10 +64,11 @@ export async function serveGenericPreview(tool, req, res) {
     return res.status(200).json(cached.body);
   }
   res.setHeader("X-Preview-Cache", "miss");
+  const aliased = applyParamAliases(raw, tool.paramAliases);
   const keys = new Set(tool.params ? Object.keys(tool.params) : []);
-  const q = Object.keys(raw).length && keys.size
-    ? Object.fromEntries(Object.entries(raw).filter(([k]) => keys.has(k)))
-    : raw;
+  const q = Object.keys(aliased).length && keys.size
+    ? Object.fromEntries(Object.entries(aliased).filter(([k]) => keys.has(k)))
+    : aliased;
   const input = Object.keys(q).length ? q : { ...(tool.exampleQuery || {}) };
   const inputSource = Object.keys(q).length ? "caller" : "example";
   const v = typeof tool.validate === "function" ? tool.validate(input) : { ok: true, value: input };
