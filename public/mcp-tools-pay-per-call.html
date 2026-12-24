@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>661 live MCP tools with HTTP 402 pay-per-call pricing, no API keys | Sipiteno</title>
-<meta name="description" content="Connect to https://sipiteno.com/mcp for 661 tools: 660 paid x402/MPP APIs plus free list_tools_pricing. No API keys. Pay per call in USDC after a free preview.">
+<title>666 live MCP tools with HTTP 402 pay-per-call pricing, no API keys | Sipiteno</title>
+<meta name="description" content="Connect to https://sipiteno.com/mcp for 666 tools: 665 paid x402/MPP APIs plus free list_tools_pricing. No API keys. Pay per call in USDC after a free preview.">
 <meta name="keywords" content="mcp tools pay per call, mcp server http 402, x402 mcp tools, no api key mcp, paid mcp tools for agents">
 <link rel="canonical" href="https://sipiteno.com/mcp-tools-pay-per-call">
-<meta property="og:title" content="661 live MCP tools with HTTP 402 pay-per-call pricing, no API keys | Sipiteno">
-<meta property="og:description" content="One Streamable HTTP MCP server, 661 tools, pay-per-call x402 v2 and MPP pricing, free list_tools_pricing.">
+<meta property="og:title" content="666 live MCP tools with HTTP 402 pay-per-call pricing, no API keys | Sipiteno">
+<meta property="og:description" content="One Streamable HTTP MCP server, 666 tools, pay-per-call x402 v2 and MPP pricing, free list_tools_pricing.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sipiteno.com/mcp-tools-pay-per-call">
 <style>:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--bad:#991b1b;--badbg:#fef2f2;--warn:#92400e;--warnbg:#fffbeb;--acc:#1d4ed8}
@@ -42,7 +42,7 @@ footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font
         "@type": "Offer",
         "price": "0.001",
         "priceCurrency": "USD",
-        "description": "660 paid tools from $0.001 to $0.50 USDC per call, plus free list_tools_pricing. No API keys."
+        "description": "665 paid tools from $0.001 to $0.50 USDC per call, plus free list_tools_pricing. No API keys."
       },
       "provider": { "@type": "Organization", "name": "Sipiteno Ltd", "url": "https://sipiteno.com" }
     },
@@ -52,7 +52,7 @@ footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font
         {
           "@type": "Question",
           "name": "How many MCP tools does Sipiteno expose?",
-          "acceptedAnswer": { "@type": "Answer", "text": "https://sipiteno.com/mcp lists 661 tools: 660 paid x402/MPP APIs and the free list_tools_pricing tool. The same paid catalog is also available at https://sipiteno.com/api/mcp-x402." }
+          "acceptedAnswer": { "@type": "Answer", "text": "https://sipiteno.com/mcp lists 666 tools: 665 paid x402/MPP APIs and the free list_tools_pricing tool. The same paid catalog is also available at https://sipiteno.com/api/mcp-x402." }
         },
         {
           "@type": "Question",
@@ -73,9 +73,9 @@ footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font
 <body>
 <main>
 <nav><a href="/">Sipiteno</a> &rsaquo; <a href="/connect">Connect</a> &rsaquo; MCP tools pay-per-call</nav>
-<span class="badge">MCP &middot; x402 v2 &middot; MPP</span> <span class="badge warn">661 tools &middot; no API keys</span>
-<h1>661 live MCP tools with HTTP 402 pay-per-call pricing, no API keys</h1>
-<p class="lead">Point Claude, Cursor, or any Streamable HTTP MCP client at <code>https://sipiteno.com/mcp</code>. The server lists 661 tools: 660 paid x402/MPP APIs and free <code>list_tools_pricing</code>. Each paid call uses the same HTTP 402 flow as the matching <code>/api/x402/&lt;tool&gt;</code> route.</p>
+<span class="badge">MCP &middot; x402 v2 &middot; MPP</span> <span class="badge warn">666 tools &middot; no API keys</span>
+<h1>666 live MCP tools with HTTP 402 pay-per-call pricing, no API keys</h1>
+<p class="lead">Point Claude, Cursor, or any Streamable HTTP MCP client at <code>https://sipiteno.com/mcp</code>. The server lists 666 tools: 665 paid x402/MPP APIs and free <code>list_tools_pricing</code>. Each paid call uses the same HTTP 402 flow as the matching <code>/api/x402/&lt;tool&gt;</code> route.</p>
 
 <div class="card">
   <strong>Connection JSON</strong>
@@ -107,8 +107,9 @@ const body = await res.json();</pre>
   <thead><tr><th>Category</th><th>Examples</th><th>Why an agent pays</th></tr></thead>
   <tbody>
     <tr><td>Trust and compliance</td><td>vat-check, iban-check, sanctions-screen, eori-check, vendor-legal-audit</td><td>Official or deterministic checks before invoicing, paying, or signing up</td></tr>
-    <tr><td>Page and policy audits</td><td>wcag-page-audit, cookie-consent-audit, page-read, store-policy</td><td>One public URL, evidence, score, fail-closed billing</td></tr>
-    <tr><td>Package and domain risk</td><td>package-guard, npm-license-audit, domain-trust, lookalike-domain-scan</td><td>Supply-chain and brand-protection pre-checks</td></tr>
+    <tr><td>Page and policy audits</td><td>wcag-page-audit, cookie-consent-audit, privacy-policy-gdpr-gap, page-read, store-policy</td><td>One public URL, evidence, score, fail-closed billing</td></tr>
+    <tr><td>Package and domain risk</td><td>package-guard, npm-license-audit, pypi-license-audit, domain-trust, lookalike-domain-scan, security-txt-audit</td><td>Supply-chain and brand-protection pre-checks</td></tr>
+    <tr><td>API and pricing snapshots</td><td>openapi-agent-readiness-audit, saas-pricing-page-extract</td><td>Score an OpenAPI spec for agent callers, or extract published SaaS plans</td></tr>
     <tr><td>Payments and chain reads</td><td>sign-or-stop, tx-guard, token-safety, wallet-balance</td><td>Pre-sign and settlement checks on Base</td></tr>
     <tr><td>Seller economics</td><td>x402-price-bench, x402-tool-finder, x402-catalog-stats</td><td>Price and catalog facts from the live registry</td></tr>
   </tbody>

@@ -1,5 +1,5 @@
 {
- "count": 660,
+ "count": 665,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -5282,6 +5282,46 @@
    "price": "$0.03",
    "priceAtomic": 30000,
    "path": "/api/x402/npm-license-audit"
+  },
+  {
+   "slug": "security-txt-audit",
+   "page": "security-txt-audit",
+   "name": "security.txt RFC 9116 Audit",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/security-txt-audit"
+  },
+  {
+   "slug": "privacy-policy-gdpr-gap",
+   "page": "privacy-policy-gdpr-gap",
+   "name": "Privacy Policy GDPR/CCPA Gap Check",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/privacy-policy-gdpr-gap"
+  },
+  {
+   "slug": "saas-pricing-page-extract",
+   "page": "saas-pricing-page-extract",
+   "name": "SaaS Pricing Page Extract",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/saas-pricing-page-extract"
+  },
+  {
+   "slug": "pypi-license-audit",
+   "page": "pypi-license-audit",
+   "name": "PyPI License Compliance Audit",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/pypi-license-audit"
+  },
+  {
+   "slug": "openapi-agent-readiness-audit",
+   "page": "openapi-agent-readiness-audit",
+   "name": "OpenAPI Agent-Readiness Audit",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/openapi-agent-readiness-audit"
   }
  ]
 }

@@ -81,8 +81,8 @@ await test("five clone tools are registered in HTTP TOOLS and MCP PAID", () => {
     assert.ok(TOOLS[slug], slug + " in TOOLS");
     assert.ok(PAID.some((p) => p.slug === slug), slug + " in MCP PAID");
   }
-  assert.equal(PAID.length, 660);
-  assert.equal(toolList().length, 661);
+  assert.equal(PAID.length, 665);
+  assert.equal(toolList().length, 666);
 });
 
 await test("SSRF validation rejects private, credentialed, and non-default-port URLs", () => {
@@ -273,7 +273,7 @@ await test("SEO pages, sitemap, llms.txt, and vercel rewrites exist with no em d
   const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
   const pages = [
     ["public/pay-per-call-compliance-audit-api-alternative.html", "https://sipiteno.com/pay-per-call-compliance-audit-api-alternative", "Pay-per-call compliance audit API alternative to cookie and accessibility subscriptions | Sipiteno"],
-    ["public/mcp-tools-pay-per-call.html", "https://sipiteno.com/mcp-tools-pay-per-call", "661 live MCP tools with HTTP 402 pay-per-call pricing, no API keys | Sipiteno"],
+    ["public/mcp-tools-pay-per-call.html", "https://sipiteno.com/mcp-tools-pay-per-call", "666 live MCP tools with HTTP 402 pay-per-call pricing, no API keys | Sipiteno"],
   ];
   for (const [rel, canonical, title] of pages) {
     const html = fs.readFileSync(path.join(root, rel), "utf8");

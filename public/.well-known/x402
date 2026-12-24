@@ -22732,7 +22732,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-price-intel",
-      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 548+ priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 665 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
       "methods": [
         "GET"
       ],
@@ -27179,6 +27179,201 @@
         },
         "description": "Resolve the runtime dependency tree of an npm package from registry.npmjs.org (up to 150 packages, no install), classify each license (permissive, weak_copyleft, strong_copyleft, network_copyleft, proprietary, unknown), apply the requested policy (default permissive), and return verdict, violations with dependency paths, category counts, and deprecated packages. $0.03 USDC. Not charged when the package is not found or the registry is unavailable."
       }
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/security-txt-audit",
+      "description": "security-txt-audit: check whether a domain publishes a valid security.txt (RFC 9116) before an agent reports a vulnerability or scores vendor security hygiene. Probes /.well-known/security.txt then /security.txt and returns present, location, Contact entries, Expires with days left, expired flag, Policy, Encryption, Canonical match, PGP signature, content type, issues and a 0-100 score. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain does not answer.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/security-txt-audit",
+      "method": "GET",
+      "priceUsdc": 0.02,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "20000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "20000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/privacy-policy-gdpr-gap",
+      "description": "privacy-policy-gdpr-gap: disclosure-gap check of a published privacy policy. Give a policy URL or a site URL (the policy link is discovered) and get which GDPR Art. 13/14 and CCPA disclosures are present or missing, with quoted evidence and a 0-100 score. $0.03 USDC per call on Base/BSC or MPP. Not charged when no readable policy is found.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/privacy-policy-gdpr-gap",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/saas-pricing-page-extract",
+      "description": "saas-pricing-page-extract: pricing snapshot of a public SaaS pricing page. Returns structured plans with price, currency, billing period, JSON-LD offers, plus free-tier, trial, annual-discount and contact-sales signals. $0.03 USDC per call on Base/BSC or MPP. Not charged when the page cannot be read or no prices are in the static HTML.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/saas-pricing-page-extract",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/pypi-license-audit",
+      "description": "pypi-license-audit: license check of a PyPI package runtime tree from requires_dist (extras excluded, up to 120 packages, nothing installed). Classifies each license and applies policy permissive, no-strong-copyleft or allow-copyleft. Returns verdict, violations with dependency paths and category counts. $0.03 USDC per call on Base/BSC or MPP. Not charged when the package is not found or PyPI is unavailable.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/pypi-license-audit",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/openapi-agent-readiness-audit",
+      "description": "openapi-agent-readiness-audit: scores how well an OpenAPI 3.x or Swagger 2.0 spec (JSON or YAML) works for AI agent tool callers. Send url= of the spec or domain= to try common spec paths. Returns a 0-100 score, verdict, metrics for operationIds, descriptions, schemas, auth and errors, plus concrete fixes. $0.03 USDC per call on Base/BSC or MPP. Not charged when no parseable spec is found.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/openapi-agent-readiness-audit",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
@@ -36169,7 +36364,7 @@
     {
       "id": "sipiteno.x402-price-intel",
       "name": "x402-price-intel",
-      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 548+ priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+      "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 665 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
       "endpoint": "https://sipiteno.com/api/x402/x402-price-intel",
       "method": "GET",
       "price_atomic": 2000,
@@ -40166,6 +40361,124 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/npm-license-audit-preview"
+    },
+    {
+      "id": "sipiteno.security-txt-audit",
+      "name": "security-txt-audit",
+      "description": "security-txt-audit: check whether a domain publishes a valid security.txt (RFC 9116) before an agent reports a vulnerability or scores vendor security hygiene. Probes /.well-known/security.txt then /security.txt and returns present, location, Contact entries, Expires with days left, expired flag, Policy, Encryption, Canonical match, PGP signature, content type, issues and a 0-100 score. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain does not answer.",
+      "endpoint": "https://sipiteno.com/api/x402/security-txt-audit",
+      "method": "GET",
+      "price_atomic": 20000,
+      "price_usdc": "0.02",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "security",
+      "tags": [
+        "security",
+        "security.txt",
+        "rfc9116",
+        "vulnerability-disclosure",
+        "vendor-risk",
+        "compliance"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/security-txt-audit-preview"
+    },
+    {
+      "id": "sipiteno.privacy-policy-gdpr-gap",
+      "name": "privacy-policy-gdpr-gap",
+      "description": "privacy-policy-gdpr-gap: disclosure-gap check of a published privacy policy. Give a policy URL or a site URL (the policy link is discovered) and get which GDPR Art. 13/14 and CCPA disclosures are present or missing, with quoted evidence and a 0-100 score. $0.03 USDC per call on Base/BSC or MPP. Not charged when no readable policy is found.",
+      "endpoint": "https://sipiteno.com/api/x402/privacy-policy-gdpr-gap",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "privacy",
+      "tags": [
+        "privacy",
+        "gdpr",
+        "ccpa",
+        "compliance",
+        "policy",
+        "vendor-risk",
+        "data-protection"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/privacy-policy-gdpr-gap-preview"
+    },
+    {
+      "id": "sipiteno.saas-pricing-page-extract",
+      "name": "saas-pricing-page-extract",
+      "description": "saas-pricing-page-extract: pricing snapshot of a public SaaS pricing page. Returns structured plans with price, currency, billing period, JSON-LD offers, plus free-tier, trial, annual-discount and contact-sales signals. $0.03 USDC per call on Base/BSC or MPP. Not charged when the page cannot be read or no prices are in the static HTML.",
+      "endpoint": "https://sipiteno.com/api/x402/saas-pricing-page-extract",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "pricing",
+      "tags": [
+        "pricing",
+        "competitive-intelligence",
+        "saas",
+        "extraction",
+        "market-research",
+        "plans"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/saas-pricing-page-extract-preview"
+    },
+    {
+      "id": "sipiteno.pypi-license-audit",
+      "name": "pypi-license-audit",
+      "description": "pypi-license-audit: license check of a PyPI package runtime tree from requires_dist (extras excluded, up to 120 packages, nothing installed). Classifies each license and applies policy permissive, no-strong-copyleft or allow-copyleft. Returns verdict, violations with dependency paths and category counts. $0.03 USDC per call on Base/BSC or MPP. Not charged when the package is not found or PyPI is unavailable.",
+      "endpoint": "https://sipiteno.com/api/x402/pypi-license-audit",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "license",
+      "tags": [
+        "license",
+        "compliance",
+        "pypi",
+        "python",
+        "sbom",
+        "dependencies",
+        "coding-agents"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/pypi-license-audit-preview"
+    },
+    {
+      "id": "sipiteno.openapi-agent-readiness-audit",
+      "name": "openapi-agent-readiness-audit",
+      "description": "openapi-agent-readiness-audit: scores how well an OpenAPI 3.x or Swagger 2.0 spec (JSON or YAML) works for AI agent tool callers. Send url= of the spec or domain= to try common spec paths. Returns a 0-100 score, verdict, metrics for operationIds, descriptions, schemas, auth and errors, plus concrete fixes. $0.03 USDC per call on Base/BSC or MPP. Not charged when no parseable spec is found.",
+      "endpoint": "https://sipiteno.com/api/x402/openapi-agent-readiness-audit",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "openapi",
+      "tags": [
+        "openapi",
+        "swagger",
+        "api-governance",
+        "agents",
+        "mcp",
+        "developer-tools",
+        "lint"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/openapi-agent-readiness-audit-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",

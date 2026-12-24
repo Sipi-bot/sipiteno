@@ -23,6 +23,10 @@
       "destination": "/mcp-tools-pay-per-call.html"
     },
     {
+      "source": "/claude-mcp-skills-for-paid-mcp-servers",
+      "destination": "/claude-mcp-skills-for-paid-mcp-servers.html"
+    },
+    {
       "source": "/api/mcp-x402/.well-known/glama.json",
       "destination": "/glama-claim.json"
     },

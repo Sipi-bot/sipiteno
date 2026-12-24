@@ -65,6 +65,7 @@ export const SLICES = {
       "x402_og_meta",
       "x402_geocode",
       "token_safety",
+      "saas_pricing_page_extract",
     ]),
   },
   compliance: {
@@ -102,6 +103,9 @@ export const SLICES = {
       "dependency_trust_verdict",
       "x402_tax_rate_check",
       "x402_email_dns_verdict",
+      "privacy_policy_gdpr_gap",
+      "pypi_license_audit",
+      "security_txt_audit",
     ]),
   },
   legal: {
@@ -133,6 +137,7 @@ export const SLICES = {
       "uk_officers_psc",
       "company_enrich",
       "x402_tax_rate_check",
+      "privacy_policy_gdpr_gap",
     ]),
   },
   security: {
@@ -172,6 +177,9 @@ export const SLICES = {
       "x402_skill_supply_chain_audit",
       "x402_agent_credential_exposure",
       "x402_github_repo_stats",
+      "security_txt_audit",
+      "pypi_license_audit",
+      "openapi_agent_readiness_audit",
     ]),
   },
 };

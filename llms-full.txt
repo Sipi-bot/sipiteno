@@ -999,7 +999,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (660 paid tools)
+## x402 tools: full list (665 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
@@ -1033,6 +1033,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Lookalike Domain Scan](https://sipiteno.com/x402-tools/lookalike-domain-scan): $0.04 per call
 - [myDATA Precheck (Greek e-invoice pre-submission check)](https://sipiteno.com/x402-tools/mydata-precheck): $0.01 per call
 - [npm License Audit](https://sipiteno.com/x402-tools/npm-license-audit): $0.03 per call
+- [OpenAPI Agent-Readiness Audit](https://sipiteno.com/x402-tools/openapi-agent-readiness-audit): $0.03 per call
 - [Package Guard](https://sipiteno.com/x402-tools/package-guard): $0.005 per call
 - [Page Read](https://sipiteno.com/x402-tools/page-read): $0.01 per call
 - [Payment Proof](https://sipiteno.com/x402-tools/payment-proof): $0.004 per call
@@ -1040,8 +1041,12 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Polymarket Odds](https://sipiteno.com/x402-tools/polymarket-odds): $0.005 per call
 - [Portfolio Value](https://sipiteno.com/x402-tools/portfolio-value): $0.006 per call
 - [x402 Pay Preflight](https://sipiteno.com/x402-tools/preflight): $0.005 per call
+- [Privacy Policy GDPR/CCPA Gap Check](https://sipiteno.com/x402-tools/privacy-policy-gdpr-gap): $0.03 per call
+- [PyPI License Compliance Audit](https://sipiteno.com/x402-tools/pypi-license-audit): $0.03 per call
 - [RTL Fix](https://sipiteno.com/x402-tools/rtl-fix): $0.002 per call
+- [SaaS Pricing Page Extract](https://sipiteno.com/x402-tools/saas-pricing-page-extract): $0.03 per call
 - [Sanctions Name Screen (OFAC)](https://sipiteno.com/x402-tools/sanctions-screen): $0.005 per call
+- [security.txt RFC 9116 Audit](https://sipiteno.com/x402-tools/security-txt-audit): $0.02 per call
 - [Sig Verify](https://sipiteno.com/x402-tools/sig-verify): $0.005 per call
 - [Sign-or-Stop: pre-sign verdict for Base transactions](https://sipiteno.com/x402-tools/sign-or-stop): $0.01 per call
 - [Source Search (pay only for useful results)](https://sipiteno.com/x402-tools/source-search): $0.005 per call

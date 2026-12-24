@@ -27,6 +27,11 @@ import { cookieConsentAuditTool } from "../_lib/x402tools/cookie-consent-audit.m
 import { lookalikeDomainScanTool } from "../_lib/x402tools/lookalike-domain-scan.mjs";
 import { eoriCheckTool } from "../_lib/x402tools/eori-check.mjs";
 import { npmLicenseAuditTool } from "../_lib/x402tools/npm-license-audit.mjs";
+import { securityTxtAuditTool } from "../_lib/x402tools/security-txt-audit.mjs";
+import { privacyPolicyGdprGapTool } from "../_lib/x402tools/privacy-policy-gdpr-gap.mjs";
+import { saasPricingPageExtractTool } from "../_lib/x402tools/saas-pricing-page-extract.mjs";
+import { pypiLicenseAuditTool } from "../_lib/x402tools/pypi-license-audit.mjs";
+import { openapiAgentReadinessAuditTool } from "../_lib/x402tools/openapi-agent-readiness-audit.mjs";
 import { companyEnrichTool } from "../_lib/x402tools/company-enrich.mjs";
 import { webSearchTool } from "../_lib/x402tools/web-search.mjs";
 import { weatherTool } from "../_lib/x402tools/weather.mjs";
@@ -1326,6 +1331,11 @@ export const TOOLS = {
   "lookalike-domain-scan": lookalikeDomainScanTool,
   "eori-check": eoriCheckTool,
   "npm-license-audit": npmLicenseAuditTool,
+  "security-txt-audit": securityTxtAuditTool,
+  "privacy-policy-gdpr-gap": privacyPolicyGdprGapTool,
+  "saas-pricing-page-extract": saasPricingPageExtractTool,
+  "pypi-license-audit": pypiLicenseAuditTool,
+  "openapi-agent-readiness-audit": openapiAgentReadinessAuditTool,
 };
 
 export default async function handler(req, res, deps = {}) {
