@@ -87,6 +87,42 @@
       "destination": "/api/mcp-lite"
     },
     {
+      "source": "/mcp/osint",
+      "destination": "/api/mcp-osint"
+    },
+    {
+      "source": "/mcp/compliance",
+      "destination": "/api/mcp-compliance"
+    },
+    {
+      "source": "/mcp/legal",
+      "destination": "/api/mcp-legal"
+    },
+    {
+      "source": "/mcp/security",
+      "destination": "/api/mcp-security"
+    },
+    {
+      "source": "/api/mcp/osint",
+      "destination": "/api/mcp-osint"
+    },
+    {
+      "source": "/api/mcp/compliance",
+      "destination": "/api/mcp-compliance"
+    },
+    {
+      "source": "/api/mcp/legal",
+      "destination": "/api/mcp-legal"
+    },
+    {
+      "source": "/api/mcp/security",
+      "destination": "/api/mcp-security"
+    },
+    {
+      "source": "/api/mcp/slices",
+      "destination": "/api/mcp-slices"
+    },
+    {
       "source": "/api/store-check",
       "destination": "https://store-check.fly.dev/api/check"
     },
@@ -1332,6 +1368,36 @@
       "maxDuration": 30
     },
     "api/mcp-x402.mjs": {
+      "maxDuration": 30,
+      "regions": [
+        "fra1"
+      ]
+    },
+    "api/mcp-osint.mjs": {
+      "maxDuration": 30,
+      "regions": [
+        "fra1"
+      ]
+    },
+    "api/mcp-compliance.mjs": {
+      "maxDuration": 30,
+      "regions": [
+        "fra1"
+      ]
+    },
+    "api/mcp-legal.mjs": {
+      "maxDuration": 30,
+      "regions": [
+        "fra1"
+      ]
+    },
+    "api/mcp-security.mjs": {
+      "maxDuration": 30,
+      "regions": [
+        "fra1"
+      ]
+    },
+    "api/mcp-slices.mjs": {
       "maxDuration": 30,
       "regions": [
         "fra1"
