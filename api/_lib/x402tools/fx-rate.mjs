@@ -49,10 +49,10 @@ export const fxRateTool = {
   serviceName: "Sipiteno FX Rate (ECB)",
   tags: ["fx", "currency", "exchange-rate", "ecb", "invoicing", "finance"],
   description:
-    "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Optional date within the last 90 days returns the rate for that working day. Returns rate, inverse rate, converted amount and the ECB publication date. Reference rates, not tradable quotes. $0.002 USDC on Base. Not charged if the ECB feed cannot be read.",
+    "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Params: from, to (aliases: base/source, target/quote), optional amount (default 1) and date (YYYY-MM-DD within last 90 days). Returns rate, inverse rate, converted amount and ECB publication date. Reference rates, not tradable quotes. $0.002 USDC (Base, BSC, or MPP Tempo). Not charged if the ECB feed cannot be read.",
   params: {
-    from: { description: "3-letter currency code, e.g. USD", pattern: "^[A-Za-z]{3}$" },
-    to: { description: "3-letter currency code, e.g. EUR", pattern: "^[A-Za-z]{3}$" },
+    from: { description: "3-letter currency code, e.g. USD. Aliases: base, source.", pattern: "^[A-Za-z]{3}$" },
+    to: { description: "3-letter currency code, e.g. EUR. Aliases: target, quote.", pattern: "^[A-Za-z]{3}$" },
     amount: { description: "Amount to convert, default 1" },
     date: { description: "Optional YYYY-MM-DD within the last 90 days", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
   },
@@ -76,7 +76,8 @@ export const fxRateTool = {
       "note": "Reference rates published about 16:00 CET on working days; not tradable quotes."
     },
   validate(q) {
-    const from = String(q.from || "").toUpperCase(), to = String(q.to || "").toUpperCase();
+    const from = String(q.from || q.base || q.source || "").toUpperCase();
+    const to = String(q.to || q.target || q.quote || "").toUpperCase();
     if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to)) return { ok: false, error: "invalid_currency", hint: "from=USD&to=EUR" };
     const amount = q.amount === undefined || q.amount === "" ? 1 : Number(q.amount);
     if (!Number.isFinite(amount) || amount < 0 || amount > 1e15) return { ok: false, error: "invalid_amount", hint: "amount must be a non-negative number" };

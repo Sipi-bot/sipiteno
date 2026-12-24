@@ -9,7 +9,7 @@ import { toolFacts, pageSlugFor } from "./seo-facts.mjs";
 
 const F = toolFacts();
 const RANGE = `${F.minPrice} to ${F.maxPrice}`;
-const TOP = ["vendor-legal-audit", "preflight", "trust-check", "package-guard", "token-safety", "tx-guard", "sign-or-stop", "sanctions-screen", "iban-check", "vat-check", "domain-trust"];
+const TOP = ["vendor-legal-audit", "preflight", "fx-rate", "trust-check", "package-guard", "token-safety", "tx-guard", "sign-or-stop", "sanctions-screen", "iban-check", "vat-check", "domain-trust"];
 const pageExists = (p) => existsSync(`public/x402-tools/${p}/index.html`);
 const link = (t) => {
   if (t.slug === "catalog") return "https://sipiteno.com/x402-catalog";
@@ -52,15 +52,15 @@ lines.push("- [All x402 tools](https://sipiteno.com/x402-tools): one page listin
 lines.push("- [x402 preflight tools compared](https://sipiteno.com/x402-preflight-tools-compared): four endpoint-vetting approaches, dated sources; free read");
 lines.push("- [ACP vs UCP vs AP2 vs x402 compared](https://sipiteno.com/agentic-commerce-protocols-compared): what each payment protocol standardises, dated Dec 2026; free read");
 lines.push("- [AI discovery check](https://sipiteno.com/ai-discovery-check): free audit of llms.txt, AI crawler rules and discovery links");
-lines.push("- [Agent commerce protocol scanner](https://sipiteno.com/agent-commerce-check): free scan of a store's UCP discovery (both paths), assistant-agent robots policy, Product data, llms.txt and sitemap");
+lines.push("- [Agent commerce protocol scanner](https://sipiteno.com/agent-commerce-check): free scan of a store's UCP discovery, robots policy, Product data, llms.txt and sitemap");
 lines.push("- [Poppy readiness check](https://sipiteno.com/poppy-readiness-check): free scan of a domain's Poppy file at /.well-known/poppy.json");
 lines.push("- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores; free scan");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
 lines.push("- [x402 catalog (HTML)](https://sipiteno.com/x402-catalog.html): the catalog as a browsable HTML page");
 lines.push("- [Agent Fleet Digest](https://sipiteno.com/agent-fleet-digest): weekly report on what 2,100+ sellers list at which price ($29/mo)");
-lines.push("- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers - preview, 402 challenge validity and latency monitored every 6h; $19/mo founding (list $29/mo)");
-lines.push("- [State of x402 sellers](https://sipiteno.com/x402-seller-scorecard): payment-conformance scorecard of 44 paid routes across 22 seller domains, probed 23 Dec 2026 - challenge body shape, header-only walls, reachability; free read");
+lines.push("- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers; $19/mo founding (list $29/mo)");
+lines.push("- [State of x402 sellers](https://sipiteno.com/x402-seller-scorecard): payment-conformance scorecard of 44 paid routes, probed 23 Dec 2026; free read");
 lines.push("- [Connect Claude, ChatGPT, Cursor](https://sipiteno.com/connect): remote MCP server https://sipiteno.com/mcp");
 lines.push("- [Pay-per-call compliance audit API](https://sipiteno.com/pay-per-call-compliance-audit-api-alternative): cookie-consent-audit and wcag-page-audit at $0.03 USDC per call");
 lines.push(`- [${F.count + 1} live MCP tools with pay-per-call pricing](https://sipiteno.com/mcp-tools-pay-per-call): https://sipiteno.com/mcp, ${F.count} paid tools plus free list_tools_pricing`);
@@ -79,7 +79,10 @@ lines.push("- Flagship paid APIs (sipiteno.com/<slug>, free preview each): eu-va
 lines.push("");
 lines.push("## Core pre-check tools");
 lines.push("");
-for (const t of top) lines.push(`- [${t.name}](${link(t)}): ${t.price} per call. ${oneLine(t.description)}`);
+for (const t of top) {
+  const blurb = t.slug === "fx-rate" ? "ECB reference rates for 30 currencies." : oneLine(t.description);
+  lines.push(`- [${t.name}](${link(t)}): ${t.price} per call. ${blurb}`);
+}
 lines.push("");
 lines.push("## Compliance flagship examples");
 lines.push("");
