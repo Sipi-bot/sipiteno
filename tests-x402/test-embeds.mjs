@@ -55,8 +55,49 @@ ok(String(res.headers["content-type"]).includes("image/svg+xml"), "badge content
 ok(String(res.body).includes("x402 Verified"), "badge message includes x402 Verified");
 ok(String(res.headers["cache-control"]).includes("max-age=3600"), "badge is cached 1h");
 
-const vercel = readFileSync(join(root, "vercel.json"), "utf8");
-ok(vercel.includes('"/badge/:file"') && vercel.includes("/api/badge?file=:file"), "vercel.json rewrites /badge/:file to the SVG handler");
+const vercel = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8"));
+ok(
+  Array.isArray(vercel.rewrites) && vercel.rewrites.some((rule) => rule.source === "/badge/:file" && rule.destination === "/api/badge?file=:file"),
+  "vercel.json rewrites /badge/:file to the SVG handler",
+);
+
+function vercelSourceToRegExp(source) {
+  const parts = String(source).split("/").map((segment) => {
+    if (!segment) return "";
+    if (segment === "(.*)") return "(.*)";
+    const named = segment.match(/^:([A-Za-z0-9_]+)\((.+)\)$/);
+    if (named) return `(?:${named[2]})`;
+    if (segment.startsWith(":")) return segment.endsWith("*") ? "(.*)" : "([^/]+)";
+    return segment.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  });
+  return new RegExp(`^${parts.join("/")}$`);
+}
+
+function firstRewrite(pathname, host = "sipiteno.com") {
+  for (const rule of vercel.rewrites || []) {
+    const hostRule = Array.isArray(rule.has) ? rule.has.find((item) => item.type === "host") : null;
+    if (hostRule && hostRule.value !== host) continue;
+    const match = pathname.match(vercelSourceToRegExp(rule.source));
+    if (!match) continue;
+    let destination = rule.destination;
+    const names = [...String(rule.source).matchAll(/:([A-Za-z0-9_]+)/g)].map((item) => item[1]);
+    names.forEach((name, index) => {
+      destination = destination.replaceAll(`:${name}`, match[index + 1] ?? "");
+    });
+    return { source: rule.source, destination };
+  }
+  return null;
+}
+
+const badgeRewrite = firstRewrite("/badge/example.com.svg");
+ok(badgeRewrite && badgeRewrite.source === "/badge/:file", "/badge/example.com.svg matches /badge/:file before /:country/:service");
+ok(badgeRewrite && badgeRewrite.destination === "/api/badge?file=example.com.svg", "/badge/example.com.svg resolves to the badge handler");
+ok(
+  vercel.rewrites.findIndex((rule) => rule.source === "/badge/:file") <
+    vercel.rewrites.findIndex((rule) => rule.source === "/:country/:service"),
+  "/badge/:file is listed above the generic /:country/:service rewrite",
+);
+ok(statSync(join(root, "public/widget/preflight.js")).isFile(), "widget script is a static public file");
 
 const fixture = readFileSync(join(root, "public/widget/fixture.html"), "utf8");
 ok(fixture.includes("data-sipiteno-checker"), "fixture mounts the checker host");

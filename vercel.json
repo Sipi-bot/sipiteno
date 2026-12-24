@@ -167,6 +167,14 @@
       "destination": "/affiliates.html"
     },
     {
+      "source": "/api/badge",
+      "destination": "/api/badge"
+    },
+    {
+      "source": "/badge/:file",
+      "destination": "/api/badge?file=:file"
+    },
+    {
       "source": "/:country/:service",
       "destination": "/:country/:service/index.html"
     },
@@ -405,14 +413,6 @@
     {
       "source": "/api/:path*",
       "destination": "/api/[...path]?path=:path*"
-    },
-    {
-      "source": "/api/badge",
-      "destination": "/api/badge"
-    },
-    {
-      "source": "/badge/:file",
-      "destination": "/api/badge?file=:file"
     },
     {
       "source": "/(.*)",
