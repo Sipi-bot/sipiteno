@@ -407,6 +407,14 @@
       "destination": "/api/[...path]?path=:path*"
     },
     {
+      "source": "/api/badge",
+      "destination": "/api/badge"
+    },
+    {
+      "source": "/badge/:file",
+      "destination": "/api/badge?file=:file"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sipiteno-preflight"
+version = "0.1.0"
+description = "Zero-dependency Python client for Sipiteno x402 preflight and Ed25519 receipt verification."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Sipiteno", email = "sales@sipiteno.com" }]
+keywords = ["sipiteno", "x402", "preflight", "compliance"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = []
+
+[project.optional-dependencies]
+httpx = ["httpx>=0.27"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+sipiteno-preflight = "sipiteno_preflight.cli:main"
+
+[project.urls]
+Homepage = "https://sipiteno.com"
+Repository = "https://github.com/Sipi-bot/sipiteno"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

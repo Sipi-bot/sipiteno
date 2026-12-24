@@ -1,0 +1,50 @@
+{
+  "name": "@sipiteno/preflight",
+  "version": "0.1.0",
+  "description": "Zero-dependency TypeScript client for Sipiteno x402 preflight and Ed25519 receipt verification.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://sipiteno.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sipi-bot/sipiteno.git",
+    "directory": "packages/preflight"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "sipiteno-preflight": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "PUBLISH.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.16.5",
+    "typescript": "^5.8.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "sipiteno",
+    "x402",
+    "preflight",
+    "compliance"
+  ]
+}
