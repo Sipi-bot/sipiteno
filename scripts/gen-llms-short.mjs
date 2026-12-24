@@ -53,8 +53,8 @@ lines.push("- [x402 preflight tools compared](https://sipiteno.com/x402-prefligh
 lines.push("- [ACP vs UCP vs AP2 vs x402 compared](https://sipiteno.com/agentic-commerce-protocols-compared): what each payment protocol standardises, dated Dec 2026; free read");
 lines.push("- [AI discovery check](https://sipiteno.com/ai-discovery-check): free audit of llms.txt, AI crawler rules and discovery links");
 lines.push("- [Agent commerce protocol scanner](https://sipiteno.com/agent-commerce-check): free scan of a store's UCP discovery (both paths), assistant-agent robots policy, Product data, llms.txt and sitemap");
-lines.push("- [Poppy readiness check](https://sipiteno.com/poppy-readiness-check): free scan of a domain's Poppy (Personal Agent Protocol 1.0) file at /.well-known/poppy.json - version, surfaces, agent protocols, HTTPS-only, web sessions");
-lines.push("- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores and agencies ahead of Google's WooCommerce UCP onboarding; free scan");
+lines.push("- [Poppy readiness check](https://sipiteno.com/poppy-readiness-check): free scan of a domain's Poppy file at /.well-known/poppy.json");
+lines.push("- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores; free scan");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
 lines.push("- [x402 catalog (HTML)](https://sipiteno.com/x402-catalog.html): the catalog as a browsable HTML page");
@@ -70,7 +70,8 @@ lines.push("- [Cookie consent audit](https://sipiteno.com/api/x402/cookie-consen
 lines.push("- [Lookalike domain scan](https://sipiteno.com/api/x402/lookalike-domain-scan): deterministic typosquat permutations resolved via DNS-over-HTTPS, $0.04/call");
 lines.push("- [EU EORI check](https://sipiteno.com/api/x402/eori-check): validate up to 10 EU EORI numbers against EOS, $0.01/call");
 lines.push("- [npm license audit](https://sipiteno.com/api/x402/npm-license-audit): runtime dependency license tree from registry.npmjs.org, $0.03/call");
-lines.push("- [Wave 2 audits](https://sipiteno.com/x402-tools): security-txt-audit $0.02; privacy-policy-gdpr-gap, saas-pricing-page-extract, pypi-license-audit, openapi-agent-readiness-audit $0.03");
+lines.push("- [Wave 2 audits](https://sipiteno.com/x402-tools): security-txt-audit, privacy-policy-gdpr-gap, saas-pricing-page-extract, pypi-license-audit, openapi-agent-readiness-audit");
+lines.push("- [Registry pre-checks](https://sipiteno.com/registry-and-adstxt-precheck-apis-for-agents): adstxt-audit, fatca-giin-check, mic-lookup, nonprofit-eligibility-check");
 lines.push("- Free builders (sipiteno.com/<slug>): llms-txt-generator, ai-robots-txt-generator, schema-faq-generator, agents-md-generator, agent-skill-generator, mcp-server-json-generator, mcp-config-generator, tool-schema-generator, agent-pricing-manifest, webhook-test-event-generator, api-status-page-generator, api-usage-invoice-generator");
 lines.push("- Free validators (sipiteno.com/<slug>): llms-txt-validator, mcp-server-json-validator, robots-txt-validator, faq-schema-validator, skill-md-validator, agents-md-validator, mcp-config-validator, a2a-agent-card-validator, pricing-manifest-validator, webhook-signature-checker, ucp-validator");
 lines.push("- Free calculators (sipiteno.com/<slug>): api-bill-estimator, sla-uptime-calculator, sla-credit-calculator, mrr-churn-calculator, api-break-even-calculator, chargeback-cost-calculator, freemium-conversion-calculator, annual-vs-monthly-calculator, tiered-pricing-calculator, cac-payback-calculator, saas-valuation-calculator, agent-task-cost-calculator");

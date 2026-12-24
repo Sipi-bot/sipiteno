@@ -89509,7 +89509,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 665 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 669 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
@@ -100806,7 +100806,7 @@
     "/api/x402/x402-3d-commerce-fit": {
       "get": {
         "summary": "x402 3D Commerce Fit",
-        "description": "Use when you need to decide whether interactive 3D product placement pays off for your catalog - Threedium's Project MYLA (2026-12-03) puts 3D products inside AI shopping agents with voice and live product data, but agent purchases are still under 1% ecosystem-wide, so catalog scale, price band and audience decide if 3D converts. Send product_count=, avg_price_usd=, visual_product=, retail_agent_audience= to x402-3d-commerce-fit. $0.002 on Base.",
+        "description": "Use when you need to decide whether interactive 3D product placement pays off for your catalog - Threedium's Project MYLA (2026-12-03) puts 3D products inside AI shopping agents with spoken prompts and live product data, but agent purchases are still under 1% ecosystem-wide, so catalog scale, price band and audience decide if 3D converts. Send product_count=, avg_price_usd=, visual_product=, retail_agent_audience= to x402-3d-commerce-fit. $0.002 on Base.",
         "parameters": [
           {
             "name": "product_count",
@@ -105762,7 +105762,7 @@
     "/api/x402/x402-refund-promise-verdict": {
       "get": {
         "summary": "x402-refund-promise-verdict",
-        "description": "Grades whether an x402 seller publishes a machine-readable refund and delivery promise a buyer agent can verify BEFORE paying: a JSON document at /.well-known/x402-refund-promise checked for versioning, endpoint scope, refund window, delivery SLA, dispute contact and signature. Anchor: the x402 v1 spec has zero refund conventions (foundation issue #4731) and buyers carry all delivery risk. Evidence-only, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-refund-promise-verdict-preview.",
+        "description": "Grades whether an x402 seller publishes a machine-readable refund and delivery promise a buyer agent can verify BEFORE paying: a JSON document at /.well-known/x402-refund-promise checked for versioning, endpoint scope, refund window, delivery SLA, dispute contact and signature. Anchor: the x402 v1 spec has zero refund conventions (foundation issue #4731) and buyers carry all delivery risk. Evidence-only, never guessed. $0.10 USDC on Base. Preview: /api/x402/x402-refund-promise-verdict-preview.",
         "parameters": [
           {
             "name": "url",
@@ -108541,7 +108541,7 @@
     "/api/x402/security-txt-audit": {
       "get": {
         "summary": "security.txt RFC 9116 Audit",
-        "description": "Check whether a domain publishes a valid security.txt (RFC 9116). $0.02 USDC. Not charged when the domain does not answer.",
+        "description": "security-txt-audit: check whether a domain publishes a valid security.txt (RFC 9116) before an agent reports a vulnerability or scores vendor security hygiene. Probes /.well-known/security.txt then /security.txt and returns present, location, Contact entries, Expires with days left, expired flag, Policy, Encryption, Canonical match, PGP signature, content type, issues and a 0-100 score. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain does not answer.",
         "operationId": "get_x402_security_txt_audit",
         "parameters": [
           {
@@ -108671,7 +108671,7 @@
     "/api/x402/privacy-policy-gdpr-gap": {
       "get": {
         "summary": "Privacy Policy GDPR/CCPA Gap Check",
-        "description": "Disclosure-completeness check of a published privacy policy. $0.03 USDC. Not charged when no readable policy is found.",
+        "description": "privacy-policy-gdpr-gap: disclosure-gap check of a published privacy policy. Give a policy URL or a site URL (the policy link is discovered) and get which GDPR Art. 13/14 and CCPA disclosures are present or missing, with quoted evidence and a 0-100 score. $0.03 USDC per call on Base/BSC or MPP. Not charged when no readable policy is found.",
         "operationId": "get_x402_privacy_policy_gdpr_gap",
         "parameters": [
           {
@@ -108809,7 +108809,7 @@
     "/api/x402/saas-pricing-page-extract": {
       "get": {
         "summary": "SaaS Pricing Page Extract",
-        "description": "Extract structured plans and prices from a public SaaS pricing page. $0.03 USDC. Not charged when no prices are in the static HTML.",
+        "description": "saas-pricing-page-extract: pricing snapshot of a public SaaS pricing page. Returns structured plans with price, currency, billing period, JSON-LD offers, plus free-tier, trial, annual-discount and contact-sales signals. $0.03 USDC per call on Base/BSC or MPP. Not charged when the page cannot be read or no prices are in the static HTML.",
         "operationId": "get_x402_saas_pricing_page_extract",
         "parameters": [
           {
@@ -108924,7 +108924,7 @@
     "/api/x402/pypi-license-audit": {
       "get": {
         "summary": "PyPI License Compliance Audit",
-        "description": "License compliance check of a PyPI package runtime dependency tree. $0.03 USDC. Not charged when the package is not found or PyPI is unavailable.",
+        "description": "pypi-license-audit: license check of a PyPI package runtime tree from requires_dist (extras excluded, up to 120 packages, nothing installed). Classifies each license and applies policy permissive, no-strong-copyleft or allow-copyleft. Returns verdict, violations with dependency paths and category counts. $0.03 USDC per call on Base/BSC or MPP. Not charged when the package is not found or PyPI is unavailable.",
         "operationId": "get_x402_pypi_license_audit",
         "parameters": [
           {
@@ -109087,7 +109087,7 @@
     "/api/x402/openapi-agent-readiness-audit": {
       "get": {
         "summary": "OpenAPI Agent-Readiness Audit",
-        "description": "Score an OpenAPI 3.x or Swagger 2.0 spec for AI agent tool callers. $0.03 USDC. Not charged when no parseable spec is found.",
+        "description": "openapi-agent-readiness-audit: scores how well an OpenAPI 3.x or Swagger 2.0 spec (JSON or YAML) works for AI agent tool callers. Send url= of the spec or domain= to try common spec paths. Returns a 0-100 score, verdict, metrics for operationIds, descriptions, schemas, auth and errors, plus concrete fixes. $0.03 USDC per call on Base/BSC or MPP. Not charged when no parseable spec is found.",
         "operationId": "get_x402_openapi_agent_readiness_audit",
         "parameters": [
           {
@@ -109328,6 +109328,538 @@
           ]
         },
         "operationId": "get_x402_wcag_page_audit",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/adstxt-audit": {
+      "get": {
+        "summary": "ads.txt Audit",
+        "description": "adstxt-audit: live-fetch a publisher domain ads.txt or app-ads.txt and audit it against the IAB spec. Parses records, flags syntax errors, missing OWNERDOMAIN/MANAGERDOMAIN, and duplicate or malformed lines. Optional sellers.json cross-check when sellers=1. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain is invalid or unreachable.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Publisher domain, e.g. cnn.com",
+            "example": "cnn.com"
+          },
+          {
+            "name": "file",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ads.txt, app-ads.txt, or both",
+            "example": ""
+          },
+          {
+            "name": "sellers",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Set to 1 to cross-check up to 6 advertising-system sellers.json files",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "present": {
+                      "type": "boolean"
+                    },
+                    "verdict": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "integer"
+                    },
+                    "files": {
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "present",
+                    "verdict",
+                    "score",
+                    "files"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "20000",
+              "currency": "usdc",
+              "description": "Sipiteno ads.txt Audit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.02"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "operationId": "get_x402_adstxt_audit",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/fatca-giin-check": {
+      "get": {
+        "summary": "FATCA GIIN Check",
+        "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+        "parameters": [
+          {
+            "name": "giin",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "FATCA GIIN, e.g. 09XCEX.00000.LE.826",
+            "example": "09XCEX.00000.LE.826"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "giin": {
+                      "type": "string"
+                    },
+                    "format_valid": {
+                      "type": "boolean"
+                    },
+                    "registered": {
+                      "type": "boolean"
+                    },
+                    "ffi_name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "country": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "snapshot_date": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "giin",
+                    "format_valid",
+                    "registered",
+                    "snapshot_date"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "30000",
+              "currency": "usdc",
+              "description": "Sipiteno FATCA GIIN Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.03"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "operationId": "get_x402_fatca_giin_check",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/mic-lookup": {
+      "get": {
+        "summary": "ISO 10383 MIC Lookup",
+        "description": "mic-lookup: resolve an ISO 10383 Market Identifier Code to market name, operating MIC, LEI, country, city, and status from the published ISO MIC snapshot. Built for MiFID II / EMIR reporting and broker agents. $0.01 USDC per call on Base/BSC or MPP. Not charged when the MIC is invalid or unknown.",
+        "parameters": [
+          {
+            "name": "mic",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ISO 10383 MIC, 4 characters, e.g. XNYS",
+            "example": "XNYS"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "mic": {
+                      "type": "string"
+                    },
+                    "found": {
+                      "type": "boolean"
+                    },
+                    "market_name": {
+                      "type": "string"
+                    },
+                    "operating_mic": {
+                      "type": "string"
+                    },
+                    "lei": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "country": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "snapshot_date": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "mic",
+                    "found",
+                    "market_name",
+                    "operating_mic",
+                    "country",
+                    "status",
+                    "snapshot_date"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "10000",
+              "currency": "usdc",
+              "description": "Sipiteno ISO 10383 MIC Lookup"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.01"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "operationId": "get_x402_mic_lookup",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/nonprofit-eligibility-check": {
+      "get": {
+        "summary": "Nonprofit Eligibility Check",
+        "description": "nonprofit-eligibility-check: confirm whether a US EIN is a 501(c)(3) organization with deductible contributions, using IRS Exempt Organizations data republished by ProPublica, and whether the EIN is on the IRS auto-revocation list. Returns org name, location, deductibility, and revocation status. Built for grant, donor-advised fund, and corporate giving agents. $0.02 USDC per call on Base/BSC or MPP. Not charged when the EIN is invalid or the upstream registry is unavailable.",
+        "parameters": [
+          {
+            "name": "ein",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "US EIN, 9 digits, e.g. 53-0196605",
+            "example": "53-0196605"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ein": {
+                      "type": "string"
+                    },
+                    "found": {
+                      "type": "boolean"
+                    },
+                    "eligible_501c3": {
+                      "type": "boolean"
+                    },
+                    "deductible": {
+                      "type": "boolean"
+                    },
+                    "organization_name": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "revocation_status": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ein",
+                    "found",
+                    "eligible_501c3",
+                    "deductible",
+                    "revocation_status"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "20000",
+              "currency": "usdc",
+              "description": "Sipiteno Nonprofit Eligibility Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.02"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "operationId": "get_x402_nonprofit_eligibility_check",
         "security": [
           {
             "x402Payment": []

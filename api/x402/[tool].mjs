@@ -32,6 +32,10 @@ import { privacyPolicyGdprGapTool } from "../_lib/x402tools/privacy-policy-gdpr-
 import { saasPricingPageExtractTool } from "../_lib/x402tools/saas-pricing-page-extract.mjs";
 import { pypiLicenseAuditTool } from "../_lib/x402tools/pypi-license-audit.mjs";
 import { openapiAgentReadinessAuditTool } from "../_lib/x402tools/openapi-agent-readiness-audit.mjs";
+import { adstxtAuditTool } from "../_lib/x402tools/adstxt-audit.mjs";
+import { fatcaGiinCheckTool } from "../_lib/x402tools/fatca-giin-check.mjs";
+import { micLookupTool } from "../_lib/x402tools/mic-lookup.mjs";
+import { nonprofitEligibilityCheckTool } from "../_lib/x402tools/nonprofit-eligibility-check.mjs";
 import { companyEnrichTool } from "../_lib/x402tools/company-enrich.mjs";
 import { webSearchTool } from "../_lib/x402tools/web-search.mjs";
 import { weatherTool } from "../_lib/x402tools/weather.mjs";
@@ -1336,6 +1340,10 @@ export const TOOLS = {
   "saas-pricing-page-extract": saasPricingPageExtractTool,
   "pypi-license-audit": pypiLicenseAuditTool,
   "openapi-agent-readiness-audit": openapiAgentReadinessAuditTool,
+  "adstxt-audit": adstxtAuditTool,
+  "fatca-giin-check": fatcaGiinCheckTool,
+  "mic-lookup": micLookupTool,
+  "nonprofit-eligibility-check": nonprofitEligibilityCheckTool,
 };
 
 export default async function handler(req, res, deps = {}) {

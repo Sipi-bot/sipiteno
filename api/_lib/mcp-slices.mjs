@@ -66,6 +66,8 @@ export const SLICES = {
       "x402_geocode",
       "token_safety",
       "saas_pricing_page_extract",
+      "adstxt_audit",
+      "mic_lookup",
     ]),
   },
   compliance: {
@@ -106,6 +108,10 @@ export const SLICES = {
       "privacy_policy_gdpr_gap",
       "pypi_license_audit",
       "security_txt_audit",
+      "adstxt_audit",
+      "fatca_giin_check",
+      "mic_lookup",
+      "nonprofit_eligibility_check",
     ]),
   },
   legal: {
@@ -138,6 +144,8 @@ export const SLICES = {
       "company_enrich",
       "x402_tax_rate_check",
       "privacy_policy_gdpr_gap",
+      "fatca_giin_check",
+      "nonprofit_eligibility_check",
     ]),
   },
   security: {
@@ -180,6 +188,7 @@ export const SLICES = {
       "security_txt_audit",
       "pypi_license_audit",
       "openapi_agent_readiness_audit",
+      "adstxt_audit",
     ]),
   },
 };

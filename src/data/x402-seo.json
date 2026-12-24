@@ -1,5 +1,5 @@
 {
- "count": 665,
+ "count": 669,
  "minPrice": "$0.001",
  "maxPrice": "$0.50",
  "tools": [
@@ -5322,6 +5322,38 @@
    "price": "$0.03",
    "priceAtomic": 30000,
    "path": "/api/x402/openapi-agent-readiness-audit"
+  },
+  {
+   "slug": "adstxt-audit",
+   "page": "adstxt-audit",
+   "name": "ads.txt Audit",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/adstxt-audit"
+  },
+  {
+   "slug": "fatca-giin-check",
+   "page": "fatca-giin-check",
+   "name": "FATCA GIIN Check",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/fatca-giin-check"
+  },
+  {
+   "slug": "mic-lookup",
+   "page": "mic-lookup",
+   "name": "ISO 10383 MIC Lookup",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/mic-lookup"
+  },
+  {
+   "slug": "nonprofit-eligibility-check",
+   "page": "nonprofit-eligibility-check",
+   "name": "Nonprofit Eligibility Check",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/nonprofit-eligibility-check"
   }
  ]
 }

@@ -999,10 +999,11 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (665 paid tools)
+## x402 tools: full list (669 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
 
+- [ads.txt Audit](https://sipiteno.com/x402-tools/adstxt-audit): $0.02 per call
 - [Agent Job Audit](https://sipiteno.com/x402-tools/agent-job-audit): $0.05 per call
 - [Base Tx Check](https://sipiteno.com/x402-tools/base-tx): $0.002 per call
 - [Bridge Quote](https://sipiteno.com/x402-tools/bridge-quote): $0.005 per call
@@ -1021,6 +1022,7 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [ENS Lookup](https://sipiteno.com/x402-tools/ens-lookup): $0.005 per call
 - [EU EORI Check (EOS)](https://sipiteno.com/x402-tools/eori-check): $0.01 per call
 - [ERC20 Allowance](https://sipiteno.com/x402-tools/erc20-allowance): $0.002 per call
+- [FATCA GIIN Check](https://sipiteno.com/x402-tools/fatca-giin-check): $0.03 per call
 - [Funding Rates](https://sipiteno.com/x402-tools/funding-rates): $0.005 per call
 - [FX Rate (ECB)](https://sipiteno.com/x402-tools/fx-rate): $0.002 per call
 - [Gas Cost Estimate](https://sipiteno.com/x402-tools/gas-cost-estimate): $0.002 per call
@@ -1031,7 +1033,9 @@ Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's 
 - [Invoice USDC](https://sipiteno.com/x402-tools/invoice-usdc): $0.004 per call
 - [list402](https://sipiteno.com/x402-tools/list402): $0.50 per call
 - [Lookalike Domain Scan](https://sipiteno.com/x402-tools/lookalike-domain-scan): $0.04 per call
+- [ISO 10383 MIC Lookup](https://sipiteno.com/x402-tools/mic-lookup): $0.01 per call
 - [myDATA Precheck (Greek e-invoice pre-submission check)](https://sipiteno.com/x402-tools/mydata-precheck): $0.01 per call
+- [Nonprofit Eligibility Check](https://sipiteno.com/x402-tools/nonprofit-eligibility-check): $0.02 per call
 - [npm License Audit](https://sipiteno.com/x402-tools/npm-license-audit): $0.03 per call
 - [OpenAPI Agent-Readiness Audit](https://sipiteno.com/x402-tools/openapi-agent-readiness-audit): $0.03 per call
 - [Package Guard](https://sipiteno.com/x402-tools/package-guard): $0.005 per call
