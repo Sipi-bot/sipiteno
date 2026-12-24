@@ -4,6 +4,7 @@ import { stripeCheckoutConfigured, isCardComplianceSlug, cardHint } from "./bill
 import { extractSipiKey } from "./billing-keys.mjs";
 import { getBillingStore } from "./billing-store.mjs";
 import { authorizeCardKey } from "./billing-issue.mjs";
+import { attachPaidReceipt } from "./paid-receipt.mjs";
 
 export function advertiseCardOnChallenge(tool, env, challenge) {
   if (!stripeCheckoutConfigured(env) || !isCardComplianceSlug(tool && tool.slug)) return challenge;
@@ -59,15 +60,21 @@ export async function tryCardRail({ tool, req, res, env, deps, valid, runTool, r
   res.setHeader("X-RateLimit-Remaining", String(remaining));
   await emit({ mode: "paid", payer: auth.record.key_id, verdict: out.result && out.result.verdict, settled: true, error: null, rail: "card" });
   await record(200, { billed: "card-paid", payer: auth.record.key_id, amount: null, network: "card" });
-  return res.status(200).json({
-    ...out.result,
-    x402: {
-      paid: true,
-      rail: "card",
-      plan: auth.record.plan,
-      quota_remaining: remaining,
-      service: "sipiteno " + tool.slug,
-      feedback: "https://sipiteno.com/api/x402-feedback?tool=" + tool.slug,
+  const cardBody = await attachPaidReceipt({
+    req, res, env, fetch: (deps && deps.fetch) || fetch,
+    body: {
+      ...out.result,
+      x402: {
+        paid: true,
+        rail: "card",
+        plan: auth.record.plan,
+        quota_remaining: remaining,
+        service: "sipiteno " + tool.slug,
+        feedback: "https://sipiteno.com/api/x402-feedback?tool=" + tool.slug,
+      },
     },
+    endpoint: tool.path, rail: "stripe-key", network: "card", billed: "card-paid",
+    amountLabel: tool.priceLabel, keyId: auth.record.key_id,
   });
+  return res.status(200).json(cardBody);
 }

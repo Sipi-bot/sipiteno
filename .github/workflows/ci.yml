@@ -23,6 +23,8 @@ jobs:
         run: node scripts/check-discovery-counts.mjs
       - name: Audit regression tests
         run: node tests-x402/test-audit-2026-12-24.mjs
+      - name: Referral receipts and scoreboard tests
+        run: node tests-x402/test-referral-receipts-scoreboard.mjs
       - name: Embed package tests
         run: |
           npm install --prefix packages/preflight
