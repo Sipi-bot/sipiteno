@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sipiteno-sanctions-screen",
+  "title": "Sipiteno Sanctions Name Screen (OFAC)",
+  "description": "Screen a name against live U.S. Treasury OFAC SDN and Consolidated lists. Fuzzy match with optional type, country, and birth year. EU, UN, and UK lists are not included.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "BUSINESS"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Sipiteno Domain Trust Check input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "items": {
+      "title": "Batch items",
+      "type": "array",
+      "description": "Optional batch. Each element is one request object with the same fields as a single call. When set, the single-call fields are ignored.",
+      "editor": "json",
+      "prefill": [
+        {
+          "domain": "example.com"
+        }
+      ]
+    },
+    "domain": {
+      "title": "domain",
+      "type": "string",
+      "description": "Domain name, e.g. example.com",
+      "editor": "textfield",
+      "prefill": "example.com"
+    }
+  }
+}

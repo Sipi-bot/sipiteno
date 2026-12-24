@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sipiteno-fatca-giin-check",
+  "title": "Sipiteno FATCA GIIN Check",
+  "description": "Validate a FATCA GIIN and look it up on the IRS monthly FFI list snapshot. Returns legal name, country, and category.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "BUSINESS"
+  ]
+}

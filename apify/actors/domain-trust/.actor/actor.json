@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sipiteno-domain-trust",
+  "title": "Sipiteno Domain Trust Check",
+  "description": "Read RDAP and DNS for a domain (age, expiry, SPF, DMARC) and return allow, review, or block with reasons.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "DEVELOPER_TOOLS"
+  ]
+}

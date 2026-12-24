@@ -92,7 +92,7 @@ export async function stripeRequest(method, path, { env = process.env, fetch: fe
 
 export async function createCheckoutSession({ plan, env = process.env, fetch: fetchImpl = fetch, origin = PUBLIC_ORIGIN } = {}) {
   const p = planById(plan);
-  if (!p) return { ok: false, status: 400, error: "invalid_plan", hint: "plan must be starter or pro" };
+  if (!p || p.id === "partner") return { ok: false, status: 400, error: "invalid_plan", hint: "plan must be starter or pro" };
   const prices = stripeEnv(env);
   const price = p.id === "pro" ? prices.pro : prices.starter;
   if (!price) return { ok: false, status: 503, error: "billing_not_configured" };

@@ -23,6 +23,10 @@ jobs:
         run: node scripts/check-discovery-counts.mjs
       - name: Audit regression tests
         run: node tests-x402/test-audit-2026-12-24.mjs
+      - name: Partner marketplace auth tests
+        run: node tests-x402/test-partner-auth.mjs
+      - name: Stripe card billing tests
+        run: node tests-x402/test-stripe-billing.mjs
       - name: Referral receipts and scoreboard tests
         run: node tests-x402/test-referral-receipts-scoreboard.mjs
       - name: Embed package tests

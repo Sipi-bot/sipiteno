@@ -1,0 +1,58 @@
+{
+  "title": "Sipiteno Sanctions Name Screen (OFAC) input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "items": {
+      "title": "Batch items",
+      "type": "array",
+      "description": "Optional batch. Each element is one request object with the same fields as a single call. When set, the single-call fields are ignored.",
+      "editor": "json",
+      "prefill": [
+        {
+          "name": "Viktor Bout",
+          "type": "individual"
+        }
+      ]
+    },
+    "name": {
+      "title": "name",
+      "type": "string",
+      "description": "Name to screen, e.g. 'Viktor Bout' or 'Banco Nacional de Cuba' (2-120 chars)",
+      "editor": "textfield",
+      "prefill": "Viktor Bout"
+    },
+    "type": {
+      "title": "type",
+      "type": "string",
+      "description": "Optional: individual, entity, vessel, aircraft or any (default any)",
+      "editor": "textfield",
+      "prefill": "individual",
+      "enum": [
+        "individual",
+        "entity",
+        "vessel",
+        "aircraft",
+        "any"
+      ]
+    },
+    "country": {
+      "title": "country",
+      "type": "string",
+      "description": "Optional country name to rank hits, e.g. Russia",
+      "editor": "textfield"
+    },
+    "birth_year": {
+      "title": "birth_year",
+      "type": "string",
+      "description": "Optional birth year for individuals, e.g. 1967",
+      "editor": "textfield"
+    },
+    "min_score": {
+      "title": "min_score",
+      "type": "string",
+      "description": "Optional minimum score 0.80-0.99 for returned hits (default 0.88)",
+      "editor": "textfield"
+    }
+  }
+}

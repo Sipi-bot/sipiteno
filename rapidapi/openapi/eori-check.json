@@ -1,0 +1,186 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sipiteno EU EORI Check (EOS)",
+    "version": "1.0.0",
+    "description": "Validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
+    "contact": {
+      "name": "Sipiteno",
+      "url": "https://sipiteno.com",
+      "email": "sales@sipiteno.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sipiteno.com"
+    }
+  ],
+  "paths": {
+    "/api/x402/eori-check": {
+      "get": {
+        "operationId": "eori_check",
+        "summary": "Sipiteno EU EORI Check (EOS)",
+        "description": "Validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
+        "responses": {
+          "200": {
+            "description": "Successful check. Marketplace calls are authenticated by the partner rail; the JSON body matches the live handler.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    },
+                    "source": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "results",
+                    "checked_at"
+                  ]
+                },
+                "example": {
+                  "results": [
+                    {
+                      "eori": "DE123456789012345",
+                      "country": "DE",
+                      "scope": "EU",
+                      "valid": false,
+                      "name": null,
+                      "address": null
+                    }
+                  ],
+                  "checked_at": "2026-12-23T12:00:00.000Z",
+                  "source": "European Commission EOS"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. No marketplace charge for a rejected payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Partner authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream registry unavailable. Retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Handler could not complete the check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "eori",
+            "in": "query",
+            "required": true,
+            "description": "One EORI or up to 10 comma-separated EORI numbers, e.g. DE123456789012345",
+            "schema": {
+              "type": "string",
+              "description": "One EORI or up to 10 comma-separated EORI numbers, e.g. DE123456789012345",
+              "example": "DE123456789012345"
+            },
+            "example": "DE123456789012345"
+          }
+        ]
+      }
+    }
+  }
+}

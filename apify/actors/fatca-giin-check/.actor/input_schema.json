@@ -1,0 +1,25 @@
+{
+  "title": "Sipiteno FATCA GIIN Check input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "items": {
+      "title": "Batch items",
+      "type": "array",
+      "description": "Optional batch. Each element is one request object with the same fields as a single call. When set, the single-call fields are ignored.",
+      "editor": "json",
+      "prefill": [
+        {
+          "giin": "09XCEX.00000.LE.826"
+        }
+      ]
+    },
+    "giin": {
+      "title": "giin",
+      "type": "string",
+      "description": "FATCA GIIN, e.g. 09XCEX.00000.LE.826",
+      "editor": "textfield",
+      "prefill": "09XCEX.00000.LE.826"
+    }
+  }
+}

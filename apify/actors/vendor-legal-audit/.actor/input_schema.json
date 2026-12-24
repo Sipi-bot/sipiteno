@@ -1,0 +1,37 @@
+{
+  "title": "Sipiteno Vendor Legal & ToS Risk Audit input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "items": {
+      "title": "Batch items",
+      "type": "array",
+      "description": "Optional batch. Each element is one request object with the same fields as a single call. When set, the single-call fields are ignored.",
+      "editor": "json",
+      "prefill": [
+        {
+          "domain": "stripe.com"
+        }
+      ]
+    },
+    "domain": {
+      "title": "domain",
+      "type": "string",
+      "description": "Public vendor domain to auto-discover Terms/Privacy/DPA pages, e.g. stripe.com",
+      "editor": "textfield",
+      "prefill": "stripe.com"
+    },
+    "url": {
+      "title": "url",
+      "type": "string",
+      "description": "Optional direct http(s) URL to a specific Terms, Privacy, or DPA page",
+      "editor": "textfield"
+    },
+    "include_quotes": {
+      "title": "include_quotes",
+      "type": "string",
+      "description": "Optional boolean ('true' or 'false', default 'true') to include short quoted evidence snippets",
+      "editor": "textfield"
+    }
+  }
+}

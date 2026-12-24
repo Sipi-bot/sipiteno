@@ -11,6 +11,8 @@ import { discoveryFor } from "./x402-discovery-meta.mjs";
 import { parseJsonObjectBody, sendJsonError } from "./json-body.mjs";
 import { advertiseCardOnChallenge, tryCardRail } from "./billing-paid.mjs";
 import { extractSipiKey } from "./billing-keys.mjs";
+import { tryPartnerRail } from "./partner-paid.mjs";
+import { extractRapidApiSecret, extractBearer } from "./partner-auth.mjs";
 import { attachPaidReceipt } from "./paid-receipt.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
@@ -251,10 +253,10 @@ function setCommonHeaders(res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("CDN-Cache-Control", "no-store");
   res.setHeader("Vercel-CDN-Cache-Control", "no-store");
-  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Authorization, Origin, X-Sipi-Referral, X-Referrer");
+  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Authorization, X-RapidAPI-Proxy-Secret, Origin, X-Sipi-Referral, X-Referrer");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,SIGN-IN-WITH-X,X-Sipi-Referral,X-Referrer");
-  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-RateLimit-Remaining,X-Sipi-Receipt-Sig");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,SIGN-IN-WITH-X,X-RapidAPI-Proxy-Secret,X-Sipi-Referral,X-Referrer");
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-RateLimit-Remaining,X-Partner,X-Sipi-Receipt-Sig");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 }
 
@@ -426,6 +428,18 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   const t0 = Date.now();
   const emit = async (ev) => { if (typeof tool.onEvent === "function") { try { await tool.onEvent({ ...ev, latency_ms: Date.now() - t0 }, { env, fetch: fetchImpl }); } catch { /* metrics are best-effort */ } } };
+
+  // Partner rail (RapidAPI proxy secret, PARTNER_KEYS hashes, or a sipi_ key
+  // with plan partner). Missing env disables that path. Runs before the card
+  // rail and the 402 flow. Bare unpaid probes still 402.
+  if (extractRapidApiSecret(req) || extractBearer(req)) {
+    const partnerHandled = await tryPartnerRail({
+      tool, req, res, env, deps: { ...deps, fetch: fetchImpl, env }, query, failClosed,
+      runTool: async (value) => normalizeToolOut(await tool.run(value, { fetch: fetchImpl, lookup: deps.lookup, env })),
+      record, emit,
+    });
+    if (partnerHandled) return partnerHandled;
+  }
 
   // Card rail: a valid sipi_ key with remaining quota serves the compliance
   // endpoints. Missing, invalid, or exhausted keys fall through to the existing

@@ -1,0 +1,244 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sipiteno IBAN + BIC Check",
+    "version": "1.0.0",
+    "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base. Card plan: sipi_ key.",
+    "contact": {
+      "name": "Sipiteno",
+      "url": "https://sipiteno.com",
+      "email": "sales@sipiteno.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sipiteno.com"
+    }
+  ],
+  "paths": {
+    "/api/x402/iban-check": {
+      "get": {
+        "operationId": "iban_check",
+        "summary": "Sipiteno IBAN + BIC Check",
+        "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base. Card plan: sipi_ key.",
+        "responses": {
+          "200": {
+            "description": "Successful check. Marketplace calls are authenticated by the partner rail; the JSON body matches the live handler.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "valid": {
+                      "type": "boolean"
+                    },
+                    "iban": {
+                      "type": "object"
+                    },
+                    "bic": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "consistency": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "valid",
+                    "iban",
+                    "checked_at"
+                  ]
+                },
+                "example": {
+                  "valid": true,
+                  "iban": {
+                    "iban": "GB29NWBK60161331926819",
+                    "valid": true,
+                    "country": "GB",
+                    "problems": [],
+                    "expected_length": 22,
+                    "length": 22,
+                    "check_digits_ok": true,
+                    "bban": "NWBK60161331926819",
+                    "bank_code": "NWBK",
+                    "sepa": true,
+                    "eu_eea": false,
+                    "formatted": "GB29 NWBK 6016 1331 9268 19"
+                  },
+                  "bic": {
+                    "bic": "NWBKGB2L",
+                    "valid": true,
+                    "problems": [],
+                    "bank": "NWBK",
+                    "country": "GB",
+                    "location": "2L",
+                    "branch": "XXX"
+                  },
+                  "consistency": {
+                    "country_match": true,
+                    "bank_code_match": true
+                  },
+                  "checked_at": "2026-12-14T12:00:00.000Z",
+                  "note": "Format and check-digit validation only. It does not confirm the account exists, is open, or belongs to the named payee."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. No marketplace charge for a rejected payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Partner authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream registry unavailable. Retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Handler could not complete the check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "iban",
+            "in": "query",
+            "required": true,
+            "description": "IBAN with or without spaces, e.g. DE89 3704 0044 0532 0130 00",
+            "schema": {
+              "type": "string",
+              "description": "IBAN with or without spaces, e.g. DE89 3704 0044 0532 0130 00",
+              "example": "GB29NWBK60161331926819"
+            },
+            "example": "GB29NWBK60161331926819"
+          },
+          {
+            "name": "bic",
+            "in": "query",
+            "required": false,
+            "description": "Optional BIC/SWIFT code, 8 or 11 characters, e.g. COBADEFFXXX",
+            "schema": {
+              "type": "string",
+              "description": "Optional BIC/SWIFT code, 8 or 11 characters, e.g. COBADEFFXXX",
+              "example": "NWBKGB2L"
+            },
+            "example": "NWBKGB2L"
+          },
+          {
+            "name": "now",
+            "in": "query",
+            "required": false,
+            "description": "optional ISO timestamp recorded as checked_at (deterministic examples/tests); defaults to now",
+            "schema": {
+              "type": "string",
+              "description": "optional ISO timestamp recorded as checked_at (deterministic examples/tests); defaults to now",
+              "example": "2026-12-14T12:00:00.000Z"
+            },
+            "example": "2026-12-14T12:00:00.000Z"
+          }
+        ]
+      }
+    }
+  }
+}

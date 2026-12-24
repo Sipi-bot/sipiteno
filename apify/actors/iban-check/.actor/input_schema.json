@@ -1,0 +1,41 @@
+{
+  "title": "Sipiteno IBAN + BIC Check input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "items": {
+      "title": "Batch items",
+      "type": "array",
+      "description": "Optional batch. Each element is one request object with the same fields as a single call. When set, the single-call fields are ignored.",
+      "editor": "json",
+      "prefill": [
+        {
+          "iban": "GB29NWBK60161331926819",
+          "bic": "NWBKGB2L",
+          "now": "2026-12-14T12:00:00.000Z"
+        }
+      ]
+    },
+    "iban": {
+      "title": "iban",
+      "type": "string",
+      "description": "IBAN with or without spaces, e.g. DE89 3704 0044 0532 0130 00",
+      "editor": "textfield",
+      "prefill": "GB29NWBK60161331926819"
+    },
+    "bic": {
+      "title": "bic",
+      "type": "string",
+      "description": "Optional BIC/SWIFT code, 8 or 11 characters, e.g. COBADEFFXXX",
+      "editor": "textfield",
+      "prefill": "NWBKGB2L"
+    },
+    "now": {
+      "title": "now",
+      "type": "string",
+      "description": "optional ISO timestamp recorded as checked_at (deterministic examples/tests); defaults to now",
+      "editor": "textfield",
+      "prefill": "2026-12-14T12:00:00.000Z"
+    }
+  }
+}

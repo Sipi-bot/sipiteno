@@ -45,7 +45,7 @@ lines.push("");
 lines.push("1. Call the free preview of a tool to see the answer format. The preview is not charged.");
 lines.push("2. Call the paid endpoint. It answers HTTP 402 with the price and payment details.");
 lines.push("3. Pay in USDC on Base or BSC (accepts in the 402), or MPP Tempo via the MPP challenge header, or XRPL opt-in via ?rail=xrpl, and repeat the call to get the full JSON answer.");
-lines.push("4. Card plans: /pricing Starter $29 / Pro $99, sipi_ key.");
+lines.push("4. Card plans: /pricing Starter $29 / Pro $99, sipi_ key. Agent Compliance Pack: /compliance-pack.");
 lines.push("");
 lines.push("## Key pages");
 lines.push("");
@@ -57,6 +57,7 @@ lines.push("- [Agent commerce protocol scanner](https://sipiteno.com/agent-comme
 lines.push("- [Poppy readiness check](https://sipiteno.com/poppy-readiness-check): free scan of a domain's Poppy file at /.well-known/poppy.json");
 lines.push("- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores; free scan");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
+lines.push("- [Agent Compliance Pack](https://sipiteno.com/compliance-pack): $29/month, 2,500 requests across 10 compliance APIs, card via Stripe, sipi_ key");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
 lines.push("- [x402 catalog (HTML)](https://sipiteno.com/x402-catalog.html): the catalog as a browsable HTML page");
 lines.push("- [Agent Fleet Digest](https://sipiteno.com/agent-fleet-digest): weekly report on what 2,100+ sellers list at which price ($29/mo)");

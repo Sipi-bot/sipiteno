@@ -1,0 +1,25 @@
+{
+  "title": "Sipiteno security.txt RFC 9116 Audit input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "items": {
+      "title": "Batch items",
+      "type": "array",
+      "description": "Optional batch. Each element is one request object with the same fields as a single call. When set, the single-call fields are ignored.",
+      "editor": "json",
+      "prefill": [
+        {
+          "domain": "google.com"
+        }
+      ]
+    },
+    "domain": {
+      "title": "domain",
+      "type": "string",
+      "description": "Public domain to audit, e.g. google.com (a URL is also accepted)",
+      "editor": "textfield",
+      "prefill": "google.com"
+    }
+  }
+}

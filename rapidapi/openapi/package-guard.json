@@ -1,0 +1,275 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Sipiteno Package Guard",
+    "version": "1.0.0",
+    "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached. Card plan: sipi_ key.",
+    "contact": {
+      "name": "Sipiteno",
+      "url": "https://sipiteno.com",
+      "email": "sales@sipiteno.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://sipiteno.com"
+    }
+  ],
+  "paths": {
+    "/api/x402/package-guard": {
+      "get": {
+        "operationId": "package_guard",
+        "summary": "Sipiteno Package Guard",
+        "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached. Card plan: sipi_ key.",
+        "responses": {
+          "200": {
+            "description": "Successful check. Marketplace calls are authenticated by the partner rail; the JSON body matches the live handler.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ecosystem": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "install",
+                        "review",
+                        "block"
+                      ]
+                    },
+                    "reasons": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "summary": {
+                      "type": "string"
+                    },
+                    "facts": {
+                      "type": "object"
+                    },
+                    "advisories": {
+                      "type": "object"
+                    },
+                    "lookalike": {
+                      "type": "object"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    },
+                    "age_days": {
+                      "type": "number"
+                    },
+                    "sources": {
+                      "type": "array"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "ecosystem",
+                    "name",
+                    "verdict",
+                    "reasons",
+                    "summary"
+                  ]
+                },
+                "example": {
+                  "ecosystem": "npm",
+                  "name": "unused-imports",
+                  "checked_at": "2026-12-14T12:48:50.902Z",
+                  "verdict": "block",
+                  "reasons": [
+                    "npm_security_holding_package",
+                    "malware_advisory"
+                  ],
+                  "summary": "Do not install \"unused-imports\": an OSV malware advisory exists.",
+                  "age_days": 413,
+                  "facts": {
+                    "exists": true,
+                    "latest_version": "0.0.1-security",
+                    "description": "security holding package",
+                    "license": null,
+                    "repository": "npm/security-holder",
+                    "deprecated": false,
+                    "security_holding": true,
+                    "install_scripts": [],
+                    "maintainers": 0,
+                    "first_published": "2025-10-27T06:10:25Z",
+                    "latest_published": "2025-10-27T06:10:25Z",
+                    "version_count": 1,
+                    "weekly_downloads": 407
+                  },
+                  "advisories": {
+                    "checked": true,
+                    "total_advisories": 1,
+                    "malware_advisories": [
+                      {
+                        "id": "MAL-2025-48781",
+                        "summary": "Malicious code in unused-imports (npm)"
+                      }
+                    ],
+                    "advisories_listing_latest_version": [],
+                    "more_than_page": false
+                  },
+                  "lookalike": {
+                    "is_popular": false
+                  },
+                  "sources": [
+                    "registry",
+                    "downloads API",
+                    "api.osv.dev",
+                    "api.deps.dev"
+                  ],
+                  "note": "Signals, not a guarantee. A clean result does not prove a package is safe."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input. No marketplace charge for a rejected payload.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Partner authentication failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream registry unavailable. Retry later.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Handler could not complete the check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "error": {
+                      "type": "string",
+                      "example": "missing_input"
+                    },
+                    "hint": {
+                      "type": "string"
+                    },
+                    "charged": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "ecosystem",
+            "in": "query",
+            "required": true,
+            "description": "npm or pypi",
+            "schema": {
+              "type": "string",
+              "description": "npm or pypi",
+              "enum": [
+                "npm",
+                "pypi"
+              ],
+              "example": "npm"
+            },
+            "example": "npm"
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "description": "Package name exactly as you would install it, e.g. express, @types/node, requests.",
+            "schema": {
+              "type": "string",
+              "description": "Package name exactly as you would install it, e.g. express, @types/node, requests.",
+              "example": "unused-imports"
+            },
+            "example": "unused-imports"
+          }
+        ]
+      }
+    }
+  }
+}

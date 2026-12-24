@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sipiteno-package-guard",
+  "title": "Sipiteno Package Guard",
+  "description": "Check whether an npm or PyPI package exists, looks typosquatted, or has OSV malware advisories before an agent installs it.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "DEVELOPER_TOOLS"
+  ]
+}

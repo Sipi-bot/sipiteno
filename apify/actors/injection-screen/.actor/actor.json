@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sipiteno-injection-screen",
+  "title": "Sipiteno Prompt-Injection Screen",
+  "description": "Flag prompt-injection patterns in untrusted text with deterministic rules. No model is called. Returns clean, suspicious, or malicious.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "DEVELOPER_TOOLS"
+  ]
+}

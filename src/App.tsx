@@ -34,6 +34,7 @@ const CaseStudyDetail = lazy(() => import("./pages/CaseStudyDetail"));
 const Locations = lazy(() => import("./pages/Locations"));
 const LocationService = lazy(() => import("./pages/LocationService"));
 const Pricing = lazy(() => import("@/pages/Pricing"));
+const CompliancePack = lazy(() => import("@/pages/CompliancePack"));
 const Scoreboard = lazy(() => import("@/pages/Scoreboard"));
 const BillingSuccess = lazy(() => import("@/pages/BillingSuccess"));
 const DialSheet = lazy(() => import("@/pages/DialSheet"));
@@ -92,6 +93,7 @@ const App = () => (
               <Route path="contact" element={<Contact />} />
               <Route path="research-list" element={<ResearchList />} />
               <Route path="pricing" element={<Pricing />} />
+              <Route path="compliance-pack" element={<CompliancePack />} />
               <Route path="scoreboard" element={<Scoreboard />} />
               <Route path="billing/success" element={<BillingSuccess />} />
               <Route path="monday-dial-sheet" element={<DialSheet />} />
@@ -124,6 +126,7 @@ const App = () => (
             <Route path="/research-list" element={<ResearchList />} />
             <Route path="/thanks" element={<Thanks />} />
             <Route path="/pricing" element={<Pricing />} />
+            <Route path="/compliance-pack" element={<CompliancePack />} />
             <Route path="/scoreboard" element={<Scoreboard />} />
             <Route path="/billing/success" element={<BillingSuccess />} />
             <Route path="/monday-dial-sheet" element={<DialSheet />} />

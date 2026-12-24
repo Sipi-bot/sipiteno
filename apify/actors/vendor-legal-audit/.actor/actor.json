@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "sipiteno-vendor-legal-audit",
+  "title": "Sipiteno Vendor Legal & ToS Risk Audit",
+  "description": "Fetch a vendor's public Terms, Privacy, and DPA pages and score 10 B2B clauses with quoted evidence. Not legal advice.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "js-empty"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "categories": [
+    "BUSINESS"
+  ]
+}
