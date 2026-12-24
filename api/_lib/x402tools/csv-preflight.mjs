@@ -32,19 +32,18 @@ function parseLine(line, delim) {
 
 function detectDelimiter(csv, sampleLines) {
   const candidates = [",", ";", "\t", "|"];
+  const header = (sampleLines && sampleLines[0]) || "";
+  // Prefer the header row: ragged body rows must not make comma look "inconsistent"
+  // and lose to a 1-column semicolon parse.
   let best = ",";
   let bestScore = -1;
   for (const d of candidates) {
-    let score = 0;
-    let consistent = true;
-    let prev = -1;
+    const headerCols = header ? parseLine(header, d).length : 1;
+    let matches = 0;
     for (const l of sampleLines) {
-      const n = parseLine(l, d).length;
-      if (prev >= 0 && n !== prev) consistent = false;
-      prev = n;
-      score += n;
+      if (parseLine(l, d).length === headerCols) matches++;
     }
-    if (!consistent) score = -1;
+    const score = headerCols > 1 ? headerCols * 1000 + matches : matches;
     if (score > bestScore) { bestScore = score; best = d; }
   }
   return best;

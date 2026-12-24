@@ -2,6 +2,8 @@
 // SDN list and the OFAC Consolidated (non-SDN) list, downloaded live from OFAC's Sanctions List Service
 // (U.S. government work, public domain). Lists are cached in memory for 6 hours. Names are never stored or logged.
 // EU / UN / UK lists are NOT included yet (licence and format review pending).
+import { latinVariants, scriptProfile, transliterateToLatin } from "../transliterate.mjs";
+
 const BASE = "https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/";
 const FILES = { sdn: "SDN.CSV", alt: "ALT.CSV", add: "ADD.CSV", cprim: "CONS_PRIM.CSV", calt: "CONS_ALT.CSV", cadd: "CONS_ADD.CSV" };
 const TTL_MS = 6 * 3600e3;
@@ -37,9 +39,39 @@ export function normName(s) {
     .replace(/[''`´]/g, "").replace(/[^a-z0-9\u0400-\u04ff\u0600-\u06ff\u4e00-\u9fff]+/g, " ").trim();
 }
 export function tokens(s, { entity = false } = {}) {
-  const t = normName(s).split(" ").filter(Boolean).filter((w) => !STOP.has(w));
+  const folded = transliterateToLatin(s);
+  const t = normName(folded).split(" ").filter(Boolean).filter((w) => !STOP.has(w));
   const core = entity ? t.filter((w) => !ENTITY_SUFFIX.has(w)) : t;
   return core.length ? core : t;
+}
+
+function tokenSets(s, entity) {
+  const sets = [];
+  const seen = new Set();
+  for (const variant of latinVariants(s)) {
+    const t = tokens(variant, { entity });
+    const key = t.join(" ");
+    if (!t.length || seen.has(key)) continue;
+    seen.add(key);
+    sets.push(t);
+  }
+  const orig = normName(s).split(" ").filter(Boolean).filter((w) => !STOP.has(w));
+  const origCore = entity ? orig.filter((w) => !ENTITY_SUFFIX.has(w)) : orig;
+  const origTokens = origCore.length ? origCore : orig;
+  const origKey = origTokens.join(" ");
+  if (origTokens.length && !seen.has(origKey)) sets.push(origTokens);
+  return sets.length ? sets : [[]];
+}
+
+function bestNameScore(querySets, candidateSets) {
+  let best = 0;
+  for (const qt of querySets) {
+    for (const ct of candidateSets) {
+      const s = nameScore(qt, ct);
+      if (s > best) best = s;
+    }
+  }
+  return best;
 }
 export function jaroWinkler(a, b) {
   if (a === b) return 1;
@@ -102,13 +134,13 @@ export function buildIndex(files) {
       if (!/^\d+$/.test(r[0] || "")) continue;
       const key = list + ":" + r[0];
       const type = typeOf(r[2]);
-      entries.set(key, { list, uid: Number(r[0]), name: r[1], type, programs: (r[3] || "").split(/\]?\s*\[|;/).map((x) => x.replace(/[[\]]/g, "").trim()).filter(Boolean), remarks: r[11] || "", countries: new Set(), dob_years: dobYears(r[11]), names: [{ n: r[1], kind: "primary", t: tokens(r[1], { entity: type !== "individual" }) }] });
+      entries.set(key, { list, uid: Number(r[0]), name: r[1], type, programs: (r[3] || "").split(/\]?\s*\[|;/).map((x) => x.replace(/[[\]]/g, "").trim()).filter(Boolean), remarks: r[11] || "", countries: new Set(), dob_years: dobYears(r[11]), names: [{ n: r[1], kind: "primary", t: tokens(r[1], { entity: type !== "individual" }), tSets: tokenSets(r[1], type !== "individual") }] });
     }
   };
   const addAlt = (rows, list) => {
     for (const r of rows) {
       const e = entries.get(list + ":" + r[0]); if (!e || !r[3]) continue;
-      e.names.push({ n: r[3], kind: (r[2] || "aka").toLowerCase(), weak: /weak/i.test(r[4] || ""), t: tokens(r[3], { entity: e.type !== "individual" }) });
+      e.names.push({ n: r[3], kind: (r[2] || "aka").toLowerCase(), weak: /weak/i.test(r[4] || ""), t: tokens(r[3], { entity: e.type !== "individual" }), tSets: tokenSets(r[3], e.type !== "individual") });
     }
   };
   const addAdd = (rows, list) => {
@@ -122,14 +154,16 @@ export function buildIndex(files) {
 
 export function screenName(index, { name, type, country, dobYear, minScore }) {
   const isInd = type === "individual";
-  const qt = tokens(name, { entity: type ? !isInd : false });
-  const qtE = tokens(name, { entity: true });
+  const qtSets = tokenSets(name, type ? !isInd : false);
+  const qtESets = tokenSets(name, true);
   const hits = [];
   for (const e of index) {
     if (type && type !== "any" && e.type !== type) continue;
     let best = 0, bn = null;
+    const qSets = e.type === "individual" ? qtSets : qtESets;
     for (const nm of e.names) {
-      const s = nameScore(e.type === "individual" ? qt : qtE, nm.t) * (nm.weak ? 0.95 : 1);
+      const candSets = nm.tSets || [nm.t];
+      const s = bestNameScore(qSets, candSets) * (nm.weak ? 0.95 : 1);
       if (s > best) { best = s; bn = nm; }
     }
     if (best < minScore) continue;
@@ -144,6 +178,7 @@ export function screenName(index, { name, type, country, dobYear, minScore }) {
   return hits;
 }
 
+// Parsed OFAC lists live in module memory so warm invocations skip the 3-6s download+parse.
 let CACHE = null; // { at, index, lastModified, counts }
 export function _setCache(c) { CACHE = c; }
 async function getText(fetchImpl, file) {
@@ -191,7 +226,7 @@ export const sanctionsScreenTool = {
   outputSchema: {
     type: "object",
     properties: {
-      query: { type: "object" }, verdict: { type: "string", enum: ["potential_match", "no_match"] }, top_score: { type: "number" },
+      query: { type: "object" }, verdict: { type: "string", enum: ["potential_match", "no_match", "inconclusive"] }, top_score: { type: "number" },
       hits: { type: "array", items: { type: "object" } }, lists: { type: "object" }, checked_at: { type: "string" }, "hits_total": { "type": "number" }, "note": { "type": "string" } },
     required: ["query", "verdict", "top_score", "hits", "lists", "checked_at"],
   },
@@ -207,7 +242,7 @@ export const sanctionsScreenTool = {
     }
     const name = String(q.name || "").replace(/\s+/g, " ").trim();
     if (name.length < 2 || name.length > 120) return { ok: false, error: "invalid_name", hint: "name=2-120 characters, e.g. name=Viktor%20Bout" };
-    if (normName(name).replace(/\s/g, "").length < 2) return { ok: false, error: "invalid_name", hint: "name needs at least 2 letters or digits" };
+    if ([...name].filter((ch) => /\p{L}|\p{N}/u.test(ch)).length < 2) return { ok: false, error: "invalid_name", hint: "name needs at least 2 letters or digits" };
     const type = q.type ? String(q.type).toLowerCase() : "any";
     if (!TYPES.includes(type)) return { ok: false, error: "invalid_type", hint: "type=individual|entity|vessel|aircraft|any" };
     let birthYear = null;
@@ -231,16 +266,25 @@ export const sanctionsScreenTool = {
     const hits = screenName(L.index, { name, type: type === "any" ? null : type, country, dobYear: birthYear, minScore });
     const top = hits.length ? hits[0].score : 0;
     const POTENTIAL = 0.92;
+    const profile = scriptProfile(name);
+    const unsupported = profile.unsupported.length > 0;
+    let verdict = top >= POTENTIAL ? "potential_match" : "no_match";
+    let warning = null;
+    if (unsupported && verdict !== "potential_match") {
+      verdict = "inconclusive";
+      warning = "This name uses a script that cannot be transliterated or matched reliably (supported: Latin, Cyrillic, Greek). Do not treat this as a clean no_match.";
+    }
     return {
       ok: true,
       result: {
         query: { name, type, ...(country ? { country } : {}), ...(birthYear ? { birth_year: birthYear } : {}), min_score: minScore },
-        verdict: top >= POTENTIAL ? "potential_match" : "no_match",
+        verdict,
         top_score: top,
         hits: hits.slice(0, 10),
         hits_total: hits.length,
         lists: { source: "U.S. Treasury OFAC Sanctions List Service (SDN + Consolidated)", last_modified: L.lastModified, sdn_entries: L.counts.sdn, consolidated_entries: L.counts.consolidated, names_screened: L.counts.names, cache: L.cache, ...(L.staleReason ? { stale_reason: L.staleReason } : {}) },
         checked_at: new Date().toISOString(),
+        ...(warning ? { warning } : {}),
         note: "A fuzzy name match is a lead for human review, not a determination. Confirm with date of birth, address and ID before acting. potential_match means a hit scored 0.92 or more; hits between min_score and 0.92 are shown for review. EU, UN and UK lists are not included.",
       },
     };

@@ -14,7 +14,13 @@ export function validateQuery(q = {}) {
   if (!["ads.txt", "app-ads.txt", "both"].includes(file)) {
     return { ok: false, error: "invalid_file", hint: "file must be ads.txt, app-ads.txt, or both" };
   }
-  const sellers = ["1", "true", "yes"].includes(String(q.sellers || "").trim().toLowerCase());
+  let sellers = false;
+  if (q.sellers !== undefined && q.sellers !== null && String(q.sellers).trim() !== "") {
+    const rawSellers = String(q.sellers).trim().toLowerCase();
+    if (rawSellers === "1") sellers = true;
+    else if (rawSellers === "0") sellers = false;
+    else return { ok: false, error: "invalid_sellers", hint: "sellers must be 0 or 1" };
+  }
   return { ok: true, value: { domain: d, file, sellers } };
 }
 

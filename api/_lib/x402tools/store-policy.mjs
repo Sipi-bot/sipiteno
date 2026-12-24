@@ -186,7 +186,10 @@ export const storePolicyTool = {
   },
   outputExample: null, // set below from a real run
   validate(q) {
-    const d = String(q.domain || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    let d = String(q.domain || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    if (/[^\x00-\x7f]/.test(d)) {
+      try { d = new URL("http://" + d).hostname; } catch { d = ""; }
+    }
     if (!DOMAIN_RE.test(d)) return { ok: false, error: "invalid_domain", hint: "?domain=mudwtr.com" };
     return { ok: true, value: { domain: d } };
   },

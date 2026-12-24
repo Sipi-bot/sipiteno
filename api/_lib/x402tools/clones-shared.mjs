@@ -276,7 +276,7 @@ export function paymentRequiredHeaders(tool) {
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store, max-age=0",
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Expose-Headers": "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE",
+    "Access-Control-Expose-Headers": "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,WWW-Authenticate",
     "PAYMENT-REQUIRED": Buffer.from(JSON.stringify(slim)).toString("base64"),
   };
 }

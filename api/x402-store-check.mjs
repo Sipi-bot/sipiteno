@@ -100,7 +100,7 @@ export default async function handler(req, res, deps = {}) {
   res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, Origin");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT");
-  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES");
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate");
   res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
   if (req.method === "OPTIONS") return res.status(204).end();
 
@@ -261,12 +261,16 @@ export default async function handler(req, res, deps = {}) {
   const tempoCred = hasTempoCredential(req);
 
   const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
+  if (!domainDefaulted && !domainValid) {
+    await record(400, { billed: "error" });
+    return res.status(400).json({ ok: false, error: "invalid_domain", charged: false, example: "/api/x402-store-check?domain=mudwtr.com", note: "no payment was taken" });
+  }
   if (!paymentHeader && !tempoCred) return paymentRequired("Payment required");
 
   // Reject a bad domain before touching the payment, so nobody is charged for it.
   if (!domainValid) {
     await record(400, { billed: "error" });
-    return res.status(400).json({ error: "invalid_domain", example: "/api/x402-store-check?domain=mudwtr.com", note: "no payment was taken" });
+    return res.status(400).json({ ok: false, error: "invalid_domain", charged: false, example: "/api/x402-store-check?domain=mudwtr.com", note: "no payment was taken" });
   }
 
   // Tempo (MPP) paid path (B6 verify-then-settle): query the backend FIRST and

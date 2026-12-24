@@ -46,7 +46,7 @@ export default async function handler(req, res) {
   const cors = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Headers": "Authorization,Content-Type,PAYMENT-TOKEN",
-    "Access-Control-Expose-Headers": "PAYMENT-REQUIRED,PAYMENT-RESPONSE",
+    "Access-Control-Expose-Headers": "PAYMENT-REQUIRED,PAYMENT-RESPONSE,WWW-Authenticate",
   };
   if (req.method === "OPTIONS") { res.writeHead(204, cors); return res.end(); }
   if (req.method === "HEAD") { res.writeHead(405, { ...cors, Allow: "GET" }); return res.end(); }

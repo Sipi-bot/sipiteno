@@ -251,7 +251,7 @@ function setCommonHeaders(res) {
   res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Origin");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,SIGN-IN-WITH-X");
-  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES");
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 }
 
@@ -294,8 +294,17 @@ export async function servePaid(tool, req, res, deps = {}) {
     // method differs. Answer the protocol-standard 402 challenge (with Allow), never a
     // bare 405: a non-402 answer fails directory verification. Input is validated only
     // after payment settles, so challenging first is protocol-correct.
+    const probeQuery = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+    const probeExplicit = Object.keys(probeQuery).some((k) => k !== "tool" && k !== "rail");
+    if (probeExplicit) {
+      const pre = tool.validate(probeQuery);
+      if (!pre.ok) {
+        await earlyLog(pre.status || 400, "error");
+        return res.status(pre.status || 400).json({ ok: false, error: pre.error, hint: pre.hint, charged: false, note: "no payment was taken" });
+      }
+    }
     const { challenge: probeChallenge } = challengeFor(tool, PAY_TO, { xrpl: false });
-    const probeBody = { ...probeChallenge, error: "Payment required", note: `Use ${allowedMethod} on ${tool.path}; input is validated after settlement.` };
+    const probeBody = { ...probeChallenge, error: "Payment required", note: `Use ${allowedMethod} on ${tool.path}; invalid input is rejected before the 402 challenge.` };
     // B1: slim base64 blob in the header; full terms stay in the JSON body.
     const probeB64 = b64Slim(probeChallenge);
     res.setHeader("PAYMENT-REQUIRED", probeB64);
@@ -375,24 +384,44 @@ export async function servePaid(tool, req, res, deps = {}) {
   const paymentHeader = req.headers["payment-signature"] || req.headers["x-payment"] || "";
   const siwxHeader = tool.freeTier ? req.headers["sign-in-with-x"] || "" : "";
   let query = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+  let parsedBody = { ok: true, empty: true, value: {} };
   if (allowedMethod === "POST") {
-    const parsedBody = await parseJsonObjectBody(req, { allowEmpty: true });
+    parsedBody = await parseJsonObjectBody(req, { allowEmpty: true });
     if (!parsedBody.ok) {
       await record(parsedBody.status, { billed: "error" });
       return sendJsonError(res, parsedBody);
     }
     if (!parsedBody.empty) query = { ...parsedBody.value };
   }
+  // Directory probes (bare GET, POST {} / no body) still get HTTP 402.
+  // Explicit caller input is validated BEFORE the 402 so invalid VAT/IBAN/SSRF
+  // never looks like a payment challenge.
+  const routingKeys = new Set(["tool", "rail"]);
+  const bodyKeys = parsedBody.empty ? [] : Object.keys(parsedBody.value || {});
+  const explicitInput = (allowedMethod === "POST" && bodyKeys.length > 0)
+    || Object.keys(query).some((k) => !routingKeys.has(k));
+  const failClosed = async (valid) => {
+    const status = valid.status || 400;
+    await record(status, { billed: "error" });
+    return res.status(status).json({
+      ok: false,
+      error: valid.error,
+      hint: valid.hint,
+      charged: false,
+      example: allowedMethod === "POST" ? tool.path + " " + JSON.stringify(tool.exampleQuery) : tool.path + "?" + new URLSearchParams(tool.exampleQuery),
+      note: "no payment was taken",
+    });
+  };
+  if (explicitInput) {
+    const pre = tool.validate(query);
+    if (!pre.ok) return failClosed(pre);
+  }
   if (!paymentHeader && !siwxHeader && !tempoCred && !xrplPaid) return paymentRequired("Payment required");
   const t0 = Date.now();
   const emit = async (ev) => { if (typeof tool.onEvent === "function") { try { await tool.onEvent({ ...ev, latency_ms: Date.now() - t0 }, { env, fetch: fetchImpl }); } catch { /* metrics are best-effort */ } } };
 
   const valid = tool.validate(query);
-  if (!valid.ok) {
-    const status = valid.status || 400;
-    await record(status, { billed: "error" });
-    return res.status(status).json({ error: valid.error, hint: valid.hint, example: allowedMethod === "POST" ? tool.path + " " + JSON.stringify(tool.exampleQuery) : tool.path + "?" + new URLSearchParams(tool.exampleQuery), note: "no payment was taken" });
-  }
+  if (!valid.ok) return failClosed(valid);
 
   // Free tier: a valid Sign-In-With-X proof and quota left -> run without payment.
   if (!paymentHeader && siwxHeader) {

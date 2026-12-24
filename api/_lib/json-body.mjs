@@ -42,7 +42,14 @@ export async function parseJsonObjectBody(req, { maxBytes = MAX_JSON_BYTES, allo
     return { ok: false, status: 413, error: "payload_too_large", hint: `JSON body must be <= ${maxBytes} bytes` };
   }
 
-  let raw = req ? req.body : undefined;
+  let raw;
+  try {
+    raw = req ? req.body : undefined;
+  } catch {
+    // Vercel lazily parses JSON and throws on malformed bodies before the handler
+    // can return a structured 400. Catch that and answer with JSON, never an empty body.
+    return { ok: false, status: 400, error: "invalid_json", hint: "body must be valid JSON" };
+  }
   let fromStream = false;
   if (raw === undefined || raw === null || raw === "") {
     const streamed = await readStream(req, maxBytes);
@@ -84,5 +91,8 @@ export async function parseJsonObjectBody(req, { maxBytes = MAX_JSON_BYTES, allo
 
 export function sendJsonError(res, parsed) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
-  return res.status(parsed.status).json({ error: parsed.error, hint: parsed.hint, charged: false });
+  res.setHeader("Cache-Control", "no-store, max-age=0");
+  res.setHeader("CDN-Cache-Control", "no-store");
+  res.setHeader("Vercel-CDN-Cache-Control", "no-store");
+  return res.status(parsed.status).json({ ok: false, error: parsed.error, hint: parsed.hint, charged: false });
 }

@@ -41,6 +41,9 @@ const KEY_PAGES = ["/about", "/contact", "/pricing", "/careers", "/docs", "/blog
 function hostFromInput(raw) {
   let s = String(raw || "").trim().toLowerCase();
   s = s.replace(/^https?:\/\//, "").replace(/^www\./, "").split(/[/?#]/)[0].replace(/\.$/, "");
+  if (/[^\x00-\x7f]/.test(s)) {
+    try { s = new URL("http://" + s).hostname; } catch { return null; }
+  }
   return /^[a-z0-9][a-z0-9.\-]*\.[a-z]{2,}$/.test(s) ? s : null;
 }
 

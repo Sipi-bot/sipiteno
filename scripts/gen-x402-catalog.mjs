@@ -1,13 +1,15 @@
 // Regenerate /public/x402-catalog.html from the live x402 registry so the
 // crawlable catalog page can never go stale again.
 import fs from "fs";
-const H = "/Users/sipi/sipiteno";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+const H = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const wk = JSON.parse(fs.readFileSync(H + "/public/.well-known/x402", "utf8"));
 const old = fs.readFileSync(H + "/public/x402-catalog.html", "utf8");
 const style = old.match(/<style>[\s\S]*?<\/style>/)[0];
 const tools = wk.resources
-  .filter(r => r.url.includes("/api/x402/") && !r.url.endsWith("-preview"))
-  .map(r => r.url.split("/api/x402/")[1])
+  .filter(r => (r.url.includes("/api/x402/") || r.url.endsWith("/api/x402-store-check")) && !r.url.endsWith("-preview"))
+  .map(r => r.url.endsWith("/api/x402-store-check") ? "x402-store-check" : r.url.split("/api/x402/")[1])
   .sort();
 const n = tools.length;
 const links = tools.map(s =>

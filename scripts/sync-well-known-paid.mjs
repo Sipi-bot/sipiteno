@@ -78,7 +78,7 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
     const svcPath = (sv) => String(sv.endpoint || "").replace("https://sipiteno.com", "");
     const svcOut = [];
     const seen = new Set();
-    for (const sv of d.services) { const pth = svcPath(sv); if (paidSet.has(pth) && !seen.has(pth)) { const p = bySlug.get(pth); if (p) { sv.description = String(p.tool.description || ""); sv.price_atomic = Number(p.tool.priceAtomic); sv.price_usdc = (Number(p.tool.priceAtomic) / 1e6).toFixed(3).replace(/0+$/, "").replace(/\.$/, ""); } svcOut.push(sv); seen.add(pth); } }
+    for (const sv of d.services) { const pth = svcPath(sv); if (paidSet.has(pth) && !seen.has(pth)) { const p = bySlug.get(pth); if (p) { sv.description = String(p.tool.description || ""); sv.price_atomic = Number(p.tool.priceAtomic); sv.price_usdc = (Number(p.tool.priceAtomic) / 1e6).toFixed(3).replace(/0+$/, "").replace(/\.$/, ""); sv.method = p.method || p.tool.method || "GET"; } svcOut.push(sv); seen.add(pth); } }
     for (const pth of paidPaths) {
       if (seen.has(pth)) continue;
       const url = `https://sipiteno.com${pth}`;
@@ -109,6 +109,9 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
     d.services = svcOut;
     console.log(`well-known ${f}: services ${svcBefore} -> ${svcOut.length}`);
   }
+  d.generated_at = new Date().toISOString();
+  d.payment_protocols = ["x402_v2", "mpp"];
+  d.mpp = { scheme: "Payment", method: "tempo", network: "tempo:4217" };
   const next = JSON.stringify(d, null, 2) + (raw.endsWith("\n") ? "\n" : "");
   if (next !== raw) writeFileSync(f, next);
   const extra = out.filter((r) => !paidSet.has(r.path || r.url.replace("https://sipiteno.com", ""))).length;

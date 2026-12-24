@@ -79,7 +79,7 @@ export const fxRateTool = {
     const from = String(q.from || "").toUpperCase(), to = String(q.to || "").toUpperCase();
     if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(to)) return { ok: false, error: "invalid_currency", hint: "from=USD&to=EUR" };
     const amount = q.amount === undefined || q.amount === "" ? 1 : Number(q.amount);
-    if (!Number.isFinite(amount) || Math.abs(amount) > 1e15) return { ok: false, error: "invalid_amount" };
+    if (!Number.isFinite(amount) || amount < 0 || amount > 1e15) return { ok: false, error: "invalid_amount", hint: "amount must be a non-negative number" };
     const date = q.date ? String(q.date) : null;
     if (date && (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date)))) return { ok: false, error: "invalid_date", hint: "YYYY-MM-DD" };
     return { ok: true, value: { from, to, amount, date } };

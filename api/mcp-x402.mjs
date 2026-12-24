@@ -107,10 +107,23 @@ function pricing(env) {
     asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
     scheme: "exact",
     payTo,
-    how_to_pay: "Call a paid tool without payment to get the x402 PaymentRequired (isError result, structuredContent). Sign the exact-scheme USDC authorization with an x402 client (e.g. @x402/mcp, AgentCash) and retry the same call with params._meta[\"x402/payment\"]. You are charged only when the tool returns a real answer.",
-    tools: PAID.map((p) => ({ tool: p.name, price_usd: usd(p.tool.priceAtomic), amount_atomic: String(p.tool.priceAtomic), http: `${p.method} https://sipiteno.com${p.tool.path}`, summary: p.tool.serviceName })),
+    rails: [
+      { id: "base", network: "eip155:8453", asset: "USDC", contract: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", decimals: 6, scheme: "exact" },
+      { id: "bsc", network: "eip155:56", asset: "USDC", contract: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", decimals: 18, scheme: "exact", extra: { assetTransferMethod: "permit2" } },
+      { id: "mpp", network: "tempo:4217", scheme: "Payment", method: "tempo" },
+    ],
+    how_to_pay: "Call a paid tool without payment to get the x402 PaymentRequired (isError result, structuredContent). Sign the exact-scheme USDC authorization with an x402 client (e.g. @x402/mcp, AgentCash) and retry the same call with params._meta[\"x402/payment\"]. BSC Permit2 and MPP Tempo are also accepted. You are charged only when the tool returns a real answer.",
+    tools: PAID.map((p) => ({
+      tool: p.name,
+      price_usd: usd(p.tool.priceAtomic),
+      amount_atomic: String(p.tool.priceAtomic),
+      amount_atomic_bsc: String(BigInt(p.tool.priceAtomic) * 1000000000000n),
+      http: `${p.method} https://sipiteno.com${p.tool.path}`,
+      summary: p.tool.serviceName,
+    })),
     docs: ["https://sipiteno.com/openapi.json", "https://sipiteno.com/.well-known/x402"],
     contact: "sales@sipiteno.com",
+    generated_at: new Date().toISOString(),
   };
 }
 
@@ -257,11 +270,13 @@ export default async function handler(req, res, deps = {}) {
     res.setHeader("Content-Type", "application/json");
     return res.status(400).json(rpcError(null, -32000, `Unsupported MCP-Protocol-Version: ${proto}`));
   }
-  let body = req.body;
   const parseFail = () => {
-    res.setHeader("Content-Type", "application/json");
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    res.setHeader("Cache-Control", "no-store, max-age=0");
     return res.status(400).json(rpcError(null, -32700, "Parse error"));
   };
+  let body;
+  try { body = req.body; } catch { return parseFail(); }
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { return parseFail(); } }
   if (Buffer.isBuffer && Buffer.isBuffer(body)) { try { body = JSON.parse(body.toString("utf-8")); } catch { return parseFail(); } }
   if (body == null) return parseFail();
@@ -274,6 +289,6 @@ export default async function handler(req, res, deps = {}) {
   const out = [];
   for (const m of msgs) { const r = await handleRpc(m, deps); if (r) out.push(r); }
   if (!out.length) return res.status(202).end();
-  res.setHeader("Content-Type", "application/json");
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
   return res.status(200).json(batch ? out : out[0]);
 }
