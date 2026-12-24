@@ -57,6 +57,7 @@ export const fxRateTool = {
     date: { description: "Optional YYYY-MM-DD within the last 90 days", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
   },
   required: ["from", "to"],
+  paramAliases: { base: "from", source: "from", target: "to", quote: "to" },
   exampleQuery: { from: "USD", to: "EUR", amount: "100" },
   outputSchema: {
     type: "object",
