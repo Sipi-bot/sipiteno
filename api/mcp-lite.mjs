@@ -40,7 +40,8 @@ export default async function handler(req, res, deps = {}) {
     return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
   }
   const out = [];
-  for (const m of msgs) { const r = await handleRpc(m, deps, true); if (r) out.push(r); }
+  const rpcDeps = { ...deps, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
+  for (const m of msgs) { const r = await handleRpc(m, rpcDeps, true); if (r) out.push(r); }
   if (!out.length) return res.status(202).end();
   res.setHeader("Content-Type", "application/json");
   return res.status(200).json(batch ? out : out[0]);

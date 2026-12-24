@@ -23,7 +23,7 @@ export const vatCheckTool = {
   serviceName: "Sipiteno EU VAT Check (VIES)",
   tags: ["vat", "eu", "vies", "b2b", "invoicing", "compliance", "kyb"],
   description:
-    "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country.",
+    "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
   params: { vat: { description: "VAT number with 2-letter country prefix, e.g. EL998771234, DE811128135, IE6388047V", example: "IE6388047V" } },
   required: ["vat"],
   exampleQuery: { vat: "IE6388047V" },

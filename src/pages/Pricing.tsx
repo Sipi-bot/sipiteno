@@ -32,7 +32,7 @@ const modal = [...tiers].sort((a, b) => b.tools.length - a.tools.length)[0];
 const Pricing = () => {
   const title = `x402 Tool Pricing: ${seo.minPrice} to ${seo.maxPrice} per Call, Free Preview | Sipiteno`;
   const canonicalUrl = "https://sipiteno.com/pricing";
-  const description = `Prices for all ${seo.count} Sipiteno x402 tools: free preview first, then ${seo.minPrice} to ${seo.maxPrice} per paid call in USDC on Base. No API key, no account, no subscription.`;
+  const description = `Prices for all ${seo.count} Sipiteno x402 tools: free preview first, then ${seo.minPrice} to ${seo.maxPrice} per paid call in USDC on Base. Compliance APIs also offer Starter $29 and Pro $99 monthly card plans.`;
 
   return (
     <>
@@ -68,8 +68,52 @@ const Pricing = () => {
 
               <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
                 All {seo.count} tools cost {seo.minPrice} to {seo.maxPrice} per paid call, in USDC on Base via x402.
-                Try the free preview of any tool first. No API key, no account, no monthly plan.
+                Try the free preview of any tool first. Pay-per-call needs no API key.
+                Compliance APIs also accept a monthly card plan.
               </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
+              <Card className="border-2 border-border">
+                <CardHeader>
+                  <CardTitle className="text-xl">Starter card plan</CardTitle>
+                  <p className="text-sm text-muted-foreground">Compliance APIs, billed monthly</p>
+                  <div className="mt-4">
+                    <span className="text-2xl sm:text-3xl font-bold text-foreground">$29</span>
+                    <span className="text-sm text-muted-foreground ml-1">/ month</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <ul className="space-y-2.5 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />2,500 requests per month</li>
+                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />sanctions-screen, vat-check, vendor-legal-audit, iban-check, injection-screen, package-guard</li>
+                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />API key shown once after checkout</li>
+                  </ul>
+                  <Button asChild>
+                    <a href="/api/billing/checkout?plan=starter">Pay by card — Starter</a>
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-primary shadow-xl shadow-primary/10">
+                <CardHeader>
+                  <CardTitle className="text-xl">Pro card plan</CardTitle>
+                  <p className="text-sm text-muted-foreground">Compliance APIs plus audit-log export</p>
+                  <div className="mt-4">
+                    <span className="text-2xl sm:text-3xl font-bold text-foreground">$99</span>
+                    <span className="text-sm text-muted-foreground ml-1">/ month</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <ul className="space-y-2.5 text-sm text-muted-foreground">
+                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />15,000 requests per month</li>
+                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />Same six compliance endpoints</li>
+                    <li className="flex items-start gap-2"><CheckCircle className="w-4 h-4 text-primary mt-0.5 flex-shrink-0" />Audit-log export at /api/billing/audit-log</li>
+                  </ul>
+                  <Button asChild>
+                    <a href="/api/billing/checkout?plan=pro">Pay by card — Pro</a>
+                  </Button>
+                </CardContent>
+              </Card>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">

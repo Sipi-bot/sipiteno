@@ -9,6 +9,8 @@ import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor } from "./x402-discovery-meta.mjs";
 import { parseJsonObjectBody, sendJsonError } from "./json-body.mjs";
+import { advertiseCardOnChallenge, tryCardRail } from "./billing-paid.mjs";
+import { extractSipiKey } from "./billing-keys.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -248,10 +250,10 @@ function setCommonHeaders(res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("CDN-Cache-Control", "no-store");
   res.setHeader("Vercel-CDN-Cache-Control", "no-store");
-  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Origin");
+  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Authorization, Origin");
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,SIGN-IN-WITH-X");
-  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate");
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-RateLimit-Remaining");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 }
 
@@ -303,7 +305,8 @@ export async function servePaid(tool, req, res, deps = {}) {
         return res.status(pre.status || 400).json({ ok: false, error: pre.error, hint: pre.hint, charged: false, note: "no payment was taken" });
       }
     }
-    const { challenge: probeChallenge } = challengeFor(tool, PAY_TO, { xrpl: false });
+    const { challenge: probeChallengeRaw } = challengeFor(tool, PAY_TO, { xrpl: false });
+    const probeChallenge = advertiseCardOnChallenge(tool, env, probeChallengeRaw);
     const probeBody = { ...probeChallenge, error: "Payment required", note: `Use ${allowedMethod} on ${tool.path}; invalid input is rejected before the 402 challenge.` };
     // B1: slim base64 blob in the header; full terms stay in the JSON body.
     const probeB64 = b64Slim(probeChallenge);
@@ -329,7 +332,11 @@ export async function servePaid(tool, req, res, deps = {}) {
   const FACILITATOR = USE_CDP ? CDP_FACILITATOR : String(env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
 
   const wantsXrpl = /(?:\?|&)rail=xrpl/i.test(req.url || "") || String((req.headers && req.headers.accept) || "").toLowerCase().includes("xrpl");
-  const { requirements, resource, bazaar, challenge } = challengeFor(tool, PAY_TO, { xrpl: wantsXrpl });
+  const built = challengeFor(tool, PAY_TO, { xrpl: wantsXrpl });
+  const requirements = built.requirements;
+  const resource = built.resource;
+  const bazaar = built.bazaar;
+  const challenge = advertiseCardOnChallenge(tool, env, built.challenge);
   const health = isHealthProbe(req);
   async function record(status, ev = {}) {
     await logCall({
@@ -416,9 +423,25 @@ export async function servePaid(tool, req, res, deps = {}) {
     const pre = tool.validate(query);
     if (!pre.ok) return failClosed(pre);
   }
-  if (!paymentHeader && !siwxHeader && !tempoCred && !xrplPaid) return paymentRequired("Payment required");
   const t0 = Date.now();
   const emit = async (ev) => { if (typeof tool.onEvent === "function") { try { await tool.onEvent({ ...ev, latency_ms: Date.now() - t0 }, { env, fetch: fetchImpl }); } catch { /* metrics are best-effort */ } } };
+
+  // Card rail: a valid sipi_ key with remaining quota serves the compliance
+  // endpoints. Missing, invalid, or exhausted keys fall through to the existing
+  // 402 flow unchanged. Bare unpaid probes still 402 even when required params
+  // are absent.
+  if (extractSipiKey(req)) {
+    const cardValid = tool.validate(query);
+    if (!cardValid.ok) return failClosed(cardValid);
+    const cardHandled = await tryCardRail({
+      tool, req, res, env, deps: { ...deps, fetch: fetchImpl, env }, valid: cardValid,
+      runTool: async (value) => normalizeToolOut(await tool.run(value, { fetch: fetchImpl, lookup: deps.lookup, env })),
+      record, emit,
+    });
+    if (cardHandled) return cardHandled;
+  }
+
+  if (!paymentHeader && !siwxHeader && !tempoCred && !xrplPaid) return paymentRequired("Payment required");
 
   const valid = tool.validate(query);
   if (!valid.ok) return failClosed(valid);

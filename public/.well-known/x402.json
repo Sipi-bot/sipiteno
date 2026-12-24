@@ -740,7 +740,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/iban-check",
-      "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base.",
+      "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base. Card plan: sipi_ key.",
       "methods": [
         "GET"
       ],
@@ -779,7 +779,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/injection-screen",
-      "description": "Use when your agent is about to read untrusted text (web page, email, tool output) and must not follow orders hidden in it. Detects embedded orders: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base.",
+      "description": "Use when your agent is about to read untrusted text (web page, email, tool output) and must not follow orders hidden in it. Detects instruction override, role hijack, prompt-leak and exfiltration, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base. Card: sipi_ key.",
       "methods": [
         "POST"
       ],
@@ -896,7 +896,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/package-guard",
-      "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached.",
+      "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached. Card plan: sipi_ key.",
       "methods": [
         "GET"
       ],
@@ -1208,7 +1208,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/sanctions-screen",
-      "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Not charged if OFAC is unreachable.",
+      "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy matching over names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Card plan: sipi_ key.",
       "methods": [
         "GET"
       ],
@@ -1715,7 +1715,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/vat-check",
-      "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country.",
+      "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
       "methods": [
         "GET"
       ],
@@ -26601,7 +26601,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/vendor-legal-audit",
-      "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched",
+      "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
       "methods": [
         "GET"
       ],
@@ -27511,7 +27511,7 @@
   "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-24T20:37:22.297Z",
+  "generated_at": "2026-12-24T21:00:30.086Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -27883,7 +27883,7 @@
     {
       "id": "sipiteno.iban-check",
       "name": "iban-check",
-      "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base.",
+      "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base. Card plan: sipi_ key.",
       "endpoint": "https://sipiteno.com/api/x402/iban-check",
       "method": "GET",
       "price_atomic": 5000,
@@ -27903,7 +27903,7 @@
     {
       "id": "sipiteno.injection-screen",
       "name": "injection-screen",
-      "description": "Use when your agent is about to read untrusted text (web page, email, tool output) and must not follow orders hidden in it. Detects embedded orders: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base.",
+      "description": "Use when your agent is about to read untrusted text (web page, email, tool output) and must not follow orders hidden in it. Detects instruction override, role hijack, prompt-leak and exfiltration, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base. Card: sipi_ key.",
       "endpoint": "https://sipiteno.com/api/x402/injection-screen",
       "method": "POST",
       "price_atomic": 5000,
@@ -27963,7 +27963,7 @@
     {
       "id": "sipiteno.package-guard",
       "name": "package-guard",
-      "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached.",
+      "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached. Card plan: sipi_ key.",
       "endpoint": "https://sipiteno.com/api/x402/package-guard",
       "method": "GET",
       "price_atomic": 5000,
@@ -28123,7 +28123,7 @@
     {
       "id": "sipiteno.sanctions-screen",
       "name": "sanctions-screen",
-      "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Not charged if OFAC is unreachable.",
+      "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy matching over names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Card plan: sipi_ key.",
       "endpoint": "https://sipiteno.com/api/x402/sanctions-screen",
       "method": "GET",
       "price_atomic": 5000,
@@ -28383,7 +28383,7 @@
     {
       "id": "sipiteno.vat-check",
       "name": "vat-check",
-      "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country.",
+      "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
       "endpoint": "https://sipiteno.com/api/x402/vat-check",
       "method": "GET",
       "price_atomic": 10000,
@@ -40357,7 +40357,7 @@
     {
       "id": "sipiteno.vendor-legal-audit",
       "name": "vendor-legal-audit",
-      "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched",
+      "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
       "endpoint": "https://sipiteno.com/api/x402/vendor-legal-audit",
       "method": "GET",
       "price_atomic": 30000,

@@ -156,6 +156,7 @@ export async function callPaidTool(name, args, meta, deps = {}) {
   args = args && typeof args === "object" && !Array.isArray(args) ? args : {};
   const payment = meta && typeof meta === "object" ? meta[PAYMENT_META_KEY] : undefined;
   const headers = {};
+  if (deps.authorization) headers.authorization = deps.authorization;
   const enc = encodePayment(payment);
   if (enc) headers["payment-signature"] = enc;
   const siwx = meta && typeof meta === "object" ? meta[SIWX_META_KEY] || meta["sign-in-with-x"] : undefined;
@@ -287,7 +288,8 @@ export default async function handler(req, res, deps = {}) {
     return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
   }
   const out = [];
-  for (const m of msgs) { const r = await handleRpc(m, deps); if (r) out.push(r); }
+  const rpcDeps = { ...deps, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
+  for (const m of msgs) { const r = await handleRpc(m, rpcDeps); if (r) out.push(r); }
   if (!out.length) return res.status(202).end();
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   return res.status(200).json(batch ? out : out[0]);

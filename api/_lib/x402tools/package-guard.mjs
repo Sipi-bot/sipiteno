@@ -180,7 +180,7 @@ export const packageGuardTool = {
   serviceName: "Sipiteno Package Guard",
   tags: ["npm", "pypi", "supply-chain", "coding-agents", "security", "slopsquatting"],
   description:
-    "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached.",
+    "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached. Card plan: sipi_ key.",
   params: {
     ecosystem: { description: "npm or pypi", enum: ["npm", "pypi"] },
     name: { description: "Package name exactly as you would install it, e.g. express, @types/node, requests." },
