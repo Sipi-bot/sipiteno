@@ -200,7 +200,7 @@
       "get": {
         "operationId": "get_x402_preflight",
         "summary": "Sipiteno x402 Pay Preflight",
-        "description": "Check an x402 endpoint before your agent pays it. Reads the endpoint's unpaid 402 (never pays it), decodes v1/v2 challenges, confirms the asset is real USDC, gives the price in USD, payTo and network, and looks it up in the Coinbase x402 Bazaar for 30-day payers and calls. Returns allow, warn or block with reasons. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
+        "description": "Check an x402/MPP endpoint before your agent pays it. Reads the unpaid 402 (never pays it), decodes x402 v1/v2 and MPP Tempo challenges, confirms real USDC (Base, BSC, Ethereum, Polygon, Arbitrum, Optimism, Avalanche, Solana), gives price in USD, payTo, network, and Coinbase x402 Bazaar 30-day usage. Returns allow, warn or block with reasons. $0.005 USDC (Base, BSC, or MPP Tempo). Not charged if the URL cannot be reached.",
         "tags": [
           "x402"
         ],
@@ -1435,7 +1435,7 @@
       "get": {
         "operationId": "get_x402_fx_rate",
         "summary": "Convert an amount between any two of 30 currencies using the European Centr...",
-        "description": "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Optional date within the last 90 days returns the rate for that working day. Returns rate, inverse rate, converted amount and the ECB publication date. Reference rates, not tradable quotes. $0.002 USDC on Base. Not charged if the ECB feed cannot be read.",
+        "description": "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Params: from, to (aliases: base/source, target/quote), optional amount (default 1) and date (YYYY-MM-DD within last 90 days). Returns rate, inverse rate, converted amount and ECB publication date. Reference rates, not tradable quotes. $0.002 USDC (Base, BSC, or MPP Tempo). Not charged if the ECB feed cannot be read.",
         "tags": [
           "x402"
         ],
@@ -1559,7 +1559,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "3-letter currency code, e.g. USD"
+            "description": "3-letter currency code, e.g. USD. Aliases: base, source."
           },
           {
             "name": "to",
@@ -1568,7 +1568,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "3-letter currency code, e.g. EUR"
+            "description": "3-letter currency code, e.g. EUR. Aliases: target, quote."
           },
           {
             "name": "amount",

@@ -584,7 +584,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/fx-rate",
-      "description": "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Optional date within the last 90 days returns the rate for that working day. Returns rate, inverse rate, converted amount and the ECB publication date. Reference rates, not tradable quotes. $0.002 USDC on Base. Not charged if the ECB feed cannot be read.",
+      "description": "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Params: from, to (aliases: base/source, target/quote), optional amount (default 1) and date (YYYY-MM-DD within last 90 days). Returns rate, inverse rate, converted amount and ECB publication date. Reference rates, not tradable quotes. $0.002 USDC (Base, BSC, or MPP Tempo). Not charged if the ECB feed cannot be read.",
       "methods": [
         "GET"
       ],
@@ -1130,7 +1130,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/preflight",
-      "description": "Check an x402 endpoint before your agent pays it. Reads the endpoint's unpaid 402 (never pays it), decodes v1/v2 challenges, confirms the asset is real USDC, gives the price in USD, payTo and network, and looks it up in the Coinbase x402 Bazaar for 30-day payers and calls. Returns allow, warn or block with reasons. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
+      "description": "Check an x402/MPP endpoint before your agent pays it. Reads the unpaid 402 (never pays it), decodes x402 v1/v2 and MPP Tempo challenges, confirms real USDC (Base, BSC, Ethereum, Polygon, Arbitrum, Optimism, Avalanche, Solana), gives price in USD, payTo, network, and Coinbase x402 Bazaar 30-day usage. Returns allow, warn or block with reasons. $0.005 USDC (Base, BSC, or MPP Tempo). Not charged if the URL cannot be reached.",
       "methods": [
         "GET"
       ],
@@ -27536,7 +27536,7 @@
   "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-24T15:53:48.292Z",
+  "generated_at": "2026-12-24T20:37:22.245Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -27828,7 +27828,7 @@
     {
       "id": "sipiteno.fx-rate",
       "name": "fx-rate",
-      "description": "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Optional date within the last 90 days returns the rate for that working day. Returns rate, inverse rate, converted amount and the ECB publication date. Reference rates, not tradable quotes. $0.002 USDC on Base. Not charged if the ECB feed cannot be read.",
+      "description": "Convert an amount between any two of 30 currencies using the European Central Bank's official euro reference rates (cross rate via EUR). Params: from, to (aliases: base/source, target/quote), optional amount (default 1) and date (YYYY-MM-DD within last 90 days). Returns rate, inverse rate, converted amount and ECB publication date. Reference rates, not tradable quotes. $0.002 USDC (Base, BSC, or MPP Tempo). Not charged if the ECB feed cannot be read.",
       "endpoint": "https://sipiteno.com/api/x402/fx-rate",
       "method": "GET",
       "price_atomic": 2000,
@@ -28108,7 +28108,7 @@
     {
       "id": "sipiteno.preflight",
       "name": "preflight",
-      "description": "Check an x402 endpoint before your agent pays it. Reads the endpoint's unpaid 402 (never pays it), decodes v1/v2 challenges, confirms the asset is real USDC, gives the price in USD, payTo and network, and looks it up in the Coinbase x402 Bazaar for 30-day payers and calls. Returns allow, warn or block with reasons. $0.005 USDC on Base. Not charged if the URL cannot be reached.",
+      "description": "Check an x402/MPP endpoint before your agent pays it. Reads the unpaid 402 (never pays it), decodes x402 v1/v2 and MPP Tempo challenges, confirms real USDC (Base, BSC, Ethereum, Polygon, Arbitrum, Optimism, Avalanche, Solana), gives price in USD, payTo, network, and Coinbase x402 Bazaar 30-day usage. Returns allow, warn or block with reasons. $0.005 USDC (Base, BSC, or MPP Tempo). Not charged if the URL cannot be reached.",
       "endpoint": "https://sipiteno.com/api/x402/preflight",
       "method": "GET",
       "price_atomic": 5000,
