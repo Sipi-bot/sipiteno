@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude MCP Skills for paid MCP servers | Sipiteno</title>
+<meta name="description" content="How to expose SKILL.md and io.modelcontextprotocol/skills on a paid MCP server, with a live Sipiteno reference: /mcp, SKILL.md, x402 v2, and MPP.">
+<meta name="keywords" content="mcp skills, skills over mcp, io.modelcontextprotocol/skills, skill.md mcp server, claude skills from connectors, paid mcp server, mcp server http 402">
+<link rel="canonical" href="https://sipiteno.com/claude-mcp-skills-for-paid-mcp-servers">
+<meta property="og:title" content="Claude MCP Skills for paid MCP servers | Sipiteno">
+<meta property="og:description" content="Serve SKILL.md over MCP so Claude knows when to call paid tools. Live reference: sipiteno.com/mcp, SKILL.md, x402 v2 and MPP.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/claude-mcp-skills-for-paid-mcp-servers">
+<style>:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--bad:#991b1b;--badbg:#fef2f2;--warn:#92400e;--warnbg:#fffbeb;--acc:#1d4ed8}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+nav{font-size:.9rem;margin-bottom:1.5rem;color:var(--mut)}nav a{color:var(--acc);text-decoration:none}nav a:hover{text-decoration:underline}
+h1{font-size:1.95rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.3rem 0 .4rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.1rem .5rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.badge.warn{background:var(--warnbg);color:var(--warn)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.15rem 1.3rem;margin:1.2rem 0}
+pre{background:#111827;color:#f9fafb;padding:1rem;border-radius:.5rem;overflow-x:auto;font-size:.86rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+.cta{display:inline-block;background:var(--acc);color:#fff;padding:.65rem 1.15rem;border-radius:.45rem;text-decoration:none;font-weight:600;margin-right:.6rem;margin-top:.5rem}
+.cta.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--mut)}</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "headline": "Claude MCP Skills for paid MCP servers: serve SKILL.md and io.modelcontextprotocol/skills",
+      "description": "How to expose SKILL.md and the io.modelcontextprotocol/skills extension on a paid MCP server, with a live reference check of sipiteno.com/mcp.",
+      "url": "https://sipiteno.com/claude-mcp-skills-for-paid-mcp-servers",
+      "inLanguage": "en",
+      "dateModified": "2026-12-24",
+      "publisher": { "@type": "Organization", "name": "Sipiteno Ltd", "url": "https://sipiteno.com" },
+      "author": { "@type": "Organization", "name": "Sipiteno Ltd", "url": "https://sipiteno.com" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does a skill replace my tools?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Keep tools in tools/list; the skill explains when and how to use them." }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to host SKILL.md over HTTP?",
+          "acceptedAnswer": { "@type": "Answer", "text": "The MCP resources are what the extension reads. sipiteno.com also serves SKILL.md at /SKILL.md for humans and crawlers." }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a paid server use skills?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. The skill can explain the payment flow; payment still happens through the tool call." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<main>
+<nav><a href="/">Sipiteno</a> &rsaquo; <a href="/connect">Connect</a> &rsaquo; Claude MCP Skills</nav>
+<span class="badge">MCP skills</span> <span class="badge warn">paid MCP &middot; x402 v2 &middot; MPP</span>
+<h1>Claude MCP Skills for paid MCP servers: serve SKILL.md and io.modelcontextprotocol/skills</h1>
+<p class="lead">Your paid MCP tools can be listed everywhere and still be skipped, because the agent never learns when to call them. A skill tells it.</p>
+
+<h2>What Skills over MCP is</h2>
+<p>Claude's documentation says: "Skills over MCP lets your MCP server give Claude skills. It uses the MCP Skills extension." The extension identifier is <code>io.modelcontextprotocol/skills</code>, maintained in modelcontextprotocol/ext-skills (SEP-2640, Beta stage).</p>
+<p>Where skills load, per Claude's docs (read 23 Dec 2026):</p>
+<ul>
+<li>Claude Code, in supported setups. Skills from a connector added on claude.ai require v2.1.347 or later; skills from other servers require v2.1.331 or later.</li>
+<li>Chats in Claude from connectors, on Pro, Max, Ultra, Team and Enterprise plans, with listed exceptions (for example some compliance settings).</li>
+</ul>
+
+<h2>Implementation checklist</h2>
+<ol>
+<li>Declare the extension. Claude's docs say to serve MCP revision 2026-07-28 and add <code>capabilities.extensions["io.modelcontextprotocol/skills"] = {}</code> to the server/discover response, while still answering initialize for earlier revisions.</li>
+<li>Answer <code>skills/list</code> with one entry per skill: uri (for example <code>skill://pdf/SKILL.md</code>), frontmatter {name, description}, and resources listing every file with a sha256 digest and byte size.</li>
+<li>Answer <code>skills/get</code> for <code>params.uri</code>, and <code>resources/read</code> with the file text.</li>
+<li>Include <code>resultType: "complete"</code>, <code>ttlMs</code> and <code>cacheScope</code> in those results.</li>
+<li>Frontmatter rules: name is 1 to 64 lowercase letters, digits and single inner hyphens, matching the last folder in the uri. Do not use anthropic-skills.</li>
+<li>Limits: 100 skills and 512 KiB per server; SKILL.md up to 1 MB with 32 KiB of frontmatter as JSON.</li>
+<li>Keep the tools in tools/list. Claude's docs: "If a tool does the same job as a skill, keep the tool in tools/list."</li>
+</ol>
+<p>Source: <a href="https://claude.com/docs/connectors/building/skills">https://claude.com/docs/connectors/building/skills</a> (read 23 Dec 2026).</p>
+
+<h2>Reference implementation: sipiteno.com</h2>
+<ul>
+<li><a href="https://sipiteno.com/SKILL.md">https://sipiteno.com/SKILL.md</a> serves the <code>sipiteno-prechecks</code> skill as text/markdown.</li>
+<li>POST <a href="https://sipiteno.com/mcp">https://sipiteno.com/mcp</a> initialize returns capabilities for tools, resources, and <code>io.modelcontextprotocol/skills</code>.</li>
+<li><code>resources/list</code> on <code>/mcp</code> and <code>/api/mcp-x402</code> returns <code>skill://sipiteno-prechecks/SKILL.md</code>.</li>
+<li><code>skills/list</code> and <code>skills/get</code> return <code>resultType</code> complete, <code>ttlMs</code> 300000, <code>cacheScope</code> public, and a sha256 digest that matches the live SKILL.md.</li>
+<li>Current gap: <code>server/discover</code> is not implemented. The extension is declared on initialize instead. Whether Claude loads the skill from this server has not been tested in Claude.</li>
+<li><a href="https://sipiteno.com/.well-known/mcp.json">https://sipiteno.com/.well-known/mcp.json</a> lists the live MCP catalog, both endpoints, payment rails (x402 v2 USDC on Base and BSC, MPP Tempo) and the skill URL.</li>
+</ul>
+
+<div class="card">
+<strong>Connect</strong>
+<pre>{
+  "mcpServers": {
+    "sipiteno": {
+      "url": "https://sipiteno.com/mcp"
+    }
+  }
+}</pre>
+</div>
+
+<h2>What the Sipiteno skill teaches an agent</h2>
+<p>The skill covers picking the right paid tool with the free <code>list_tools_pricing</code> tool, using the free preview before paying, reading the x402 and MPP 402 challenge, and retrying with the same payment proof instead of paying twice.</p>
+<p>Focused slices for Dream Customers:</p>
+<table>
+<thead><tr><th>Slice</th><th>URL</th><th>Example paid tools</th></tr></thead>
+<tbody>
+<tr><td>Compliance</td><td><a href="https://sipiteno.com/mcp/compliance">/mcp/compliance</a></td><td>vendor-legal-audit, cookie-consent-audit, privacy-policy-gdpr-gap, npm-license-audit, pypi-license-audit</td></tr>
+<tr><td>Legal</td><td><a href="https://sipiteno.com/mcp/legal">/mcp/legal</a></td><td>vendor-legal-audit, privacy-policy-gdpr-gap, wcag-page-audit</td></tr>
+<tr><td>Security</td><td><a href="https://sipiteno.com/mcp/security">/mcp/security</a></td><td>security-txt-audit, lookalike-domain-scan, openapi-agent-readiness-audit</td></tr>
+<tr><td>OSINT</td><td><a href="https://sipiteno.com/mcp/osint">/mcp/osint</a></td><td>domain-trust, sanctions-screen, saas-pricing-page-extract</td></tr>
+</tbody>
+</table>
+<p>HTTP examples: <a href="https://sipiteno.com/api/x402/vendor-legal-audit-preview?domain=stripe.com">vendor-legal-audit preview</a>, <a href="https://sipiteno.com/api/x402/vat-check-preview?vat=IE6388047V">vat-check preview</a>, <a href="https://sipiteno.com/api/x402/sanctions-screen-preview?name=Viktor%20Bout&amp;type=individual">sanctions-screen preview</a>, <a href="https://sipiteno.com/api/x402/privacy-policy-gdpr-gap-preview?url=https://www.mozilla.org/en-US/privacy/">privacy-policy-gdpr-gap preview</a>.</p>
+
+<h2>Offer</h2>
+<ul>
+<li>Free: call <code>list_tools_pricing</code> on <a href="https://sipiteno.com/mcp">https://sipiteno.com/mcp</a>, or use the free preview at <code>/api/x402/&lt;slug&gt;-preview</code> before any paid call.</li>
+<li>Paid: pay-per-call tools, priced in each live 402 challenge. See <a href="/mcp-tools-pay-per-call">MCP tools pay-per-call</a> and <a href="/pay-per-call-compliance-audit-api-alternative">compliance audit APIs</a>.</li>
+</ul>
+<a class="cta" href="/SKILL.md">Read SKILL.md</a>
+<a class="cta sec" href="/mcp">Connect /mcp</a>
+<a class="cta sec" href="/.well-known/mcp.json">mcp.json</a>
+
+<h2>FAQ</h2>
+<p><strong>Does a skill replace my tools?</strong> No. Keep tools in tools/list; the skill explains when and how to use them.</p>
+<p><strong>Do I need to host SKILL.md over HTTP?</strong> The MCP resources are what the extension reads. sipiteno.com also serves SKILL.md at /SKILL.md for humans and crawlers.</p>
+<p><strong>Can a paid server use skills?</strong> Yes. The skill can explain the payment flow; payment still happens through the tool call.</p>
+
+<footer>
+<p>Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>. Discovery: <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
+</footer>
+</main>
+</body>
+</html>

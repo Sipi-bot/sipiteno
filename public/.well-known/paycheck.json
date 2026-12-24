@@ -1,0 +1,26 @@
+{
+  "payTo": [
+    "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+  ],
+  "requests": {
+    "/api/x402/vendor-legal-audit": {
+      "method": "GET",
+      "query": {
+        "domain": "stripe.com"
+      }
+    },
+    "/api/x402/vat-check": {
+      "method": "GET",
+      "query": {
+        "vat": "IE6388047V"
+      }
+    },
+    "/api/x402/sanctions-screen": {
+      "method": "GET",
+      "query": {
+        "name": "Viktor Bout",
+        "type": "individual"
+      }
+    }
+  }
+}
