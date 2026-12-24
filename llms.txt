@@ -1,6 +1,6 @@
 # Sipiteno
 
-> Sipiteno sells 669 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. The 402 challenge accepts list Base USDC (eip155:8453) and BSC USDC (eip155:56) rails; MPP (Tempo) arrives as a separate MPP-PROBLEM/MPP challenge header on the same 402, and XRPL is opt-in via ?rail=xrpl. No API key, no account, no subscription. Every tool has a free preview.
+> Sipiteno sells 669 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. The 402 challenge accepts list Base USDC (eip155:8453) and BSC USDC (eip155:56) rails; MPP (Tempo) arrives as a separate MPP-PROBLEM/MPP challenge header on the same 402, and XRPL is opt-in via ?rail=xrpl. No API key needed for pay-per-call. Every tool has a free preview.
 
 Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 
@@ -11,6 +11,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 1. Call the free preview of a tool to see the answer format. The preview is not charged.
 2. Call the paid endpoint. It answers HTTP 402 with the price and payment details.
 3. Pay in USDC on Base or BSC (accepts in the 402), or MPP Tempo via the MPP challenge header, or XRPL opt-in via ?rail=xrpl, and repeat the call to get the full JSON answer.
+4. Card plans: /pricing Starter $29 / Pro $99, sipi_ key.
 
 ## Key pages
 

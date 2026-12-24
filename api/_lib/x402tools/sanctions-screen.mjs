@@ -213,7 +213,7 @@ export const sanctionsScreenTool = {
   serviceName: "Sipiteno Sanctions Name Screen (OFAC)",
   tags: ["sanctions", "ofac", "sdn", "aml", "kyc", "kyb", "compliance", "screening"],
   description:
-    "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Not charged if OFAC is unreachable.",
+    "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy matching over names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Card plan: sipi_ key.",
   params: {
     name: { description: "Name to screen, e.g. 'Viktor Bout' or 'Banco Nacional de Cuba' (2-120 chars)", example: "Viktor Bout" },
     type: { description: "Optional: individual, entity, vessel, aircraft or any (default any)", enum: TYPES, example: "individual" },

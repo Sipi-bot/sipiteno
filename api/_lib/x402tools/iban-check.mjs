@@ -87,7 +87,7 @@ export const ibanCheckTool = {
   serviceName: "Sipiteno IBAN + BIC Check",
   tags: ["iban", "bic", "swift", "sepa", "payments", "invoicing", "bank", "validation"],
   description:
-    "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base.",
+    "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base. Card plan: sipi_ key.",
   params: {
     iban: { description: "IBAN with or without spaces, e.g. DE89 3704 0044 0532 0130 00" },
     bic: { description: "Optional BIC/SWIFT code, 8 or 11 characters, e.g. COBADEFFXXX" },
