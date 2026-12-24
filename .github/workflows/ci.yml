@@ -27,6 +27,8 @@ jobs:
         run: node tests-x402/test-partner-auth.mjs
       - name: Stripe card billing tests
         run: node tests-x402/test-stripe-billing.mjs
+      - name: Price sync, prepaid credits, and outcome bundles
+        run: node tests-x402/test-price-sync-credits-bundles.mjs
       - run: npm run build
       - name: Smoke-check build output
         run: bash scripts/predeploy-check.sh

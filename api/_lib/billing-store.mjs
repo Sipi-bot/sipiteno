@@ -33,9 +33,16 @@ async function ensureBillingSchema(sql) {
       stripe_customer_id text,
       stripe_subscription_id text UNIQUE,
       status text NOT NULL,
-      created_at timestamptz NOT NULL DEFAULT now()
+      created_at timestamptz NOT NULL DEFAULT now(),
+      plan_type text,
+      credits_remaining_millicents integer,
+      stripe_session_id text
     )`;
+  await sql`ALTER TABLE public.billing_api_keys ADD COLUMN IF NOT EXISTS plan_type text`;
+  await sql`ALTER TABLE public.billing_api_keys ADD COLUMN IF NOT EXISTS credits_remaining_millicents integer`;
+  await sql`ALTER TABLE public.billing_api_keys ADD COLUMN IF NOT EXISTS stripe_session_id text`;
   await sql`CREATE INDEX IF NOT EXISTS billing_api_keys_sub_idx ON public.billing_api_keys (stripe_subscription_id)`;
+  await sql`CREATE UNIQUE INDEX IF NOT EXISTS billing_api_keys_session_uidx ON public.billing_api_keys (stripe_session_id) WHERE stripe_session_id IS NOT NULL`;
   await sql`
     CREATE TABLE IF NOT EXISTS public.billing_key_claims (
       session_id text PRIMARY KEY,
@@ -72,7 +79,10 @@ function rowToRec(row) {
     period_end: row.period_end instanceof Date ? row.period_end.toISOString() : String(row.period_end),
     stripe_customer_id: row.stripe_customer_id || null,
     stripe_subscription_id: row.stripe_subscription_id || null,
+    stripe_session_id: row.stripe_session_id || null,
     status: row.status,
+    plan_type: row.plan_type || (row.plan === "prepaid_10" || row.plan === "prepaid_29" ? "prepaid" : "subscription"),
+    credits_remaining_millicents: row.credits_remaining_millicents == null ? null : Number(row.credits_remaining_millicents),
   };
 }
 
@@ -90,15 +100,21 @@ function createPostgresStore(env) {
       const rows = await raceTimeout(sql`SELECT * FROM public.billing_api_keys WHERE stripe_subscription_id = ${subId} LIMIT 1`, 4000, []);
       return rowToRec(Array.isArray(rows) ? rows[0] : null);
     },
+    async getBySession(sessionId) {
+      await ensureBillingSchema(sql);
+      const rows = await raceTimeout(sql`SELECT * FROM public.billing_api_keys WHERE stripe_session_id = ${sessionId} LIMIT 1`, 4000, []);
+      return rowToRec(Array.isArray(rows) ? rows[0] : null);
+    },
     async upsertKey(rec) {
       await ensureBillingSchema(sql);
       await sql`
         INSERT INTO public.billing_api_keys (
           key_hash, key_id, plan, quota_limit, quota_remaining, period_start, period_end,
-          stripe_customer_id, stripe_subscription_id, status
+          stripe_customer_id, stripe_subscription_id, status, plan_type, credits_remaining_millicents, stripe_session_id
         ) VALUES (
           ${rec.key_hash}, ${rec.key_id}, ${rec.plan}, ${rec.quota_limit}, ${rec.quota_remaining},
-          ${rec.period_start}, ${rec.period_end}, ${rec.stripe_customer_id}, ${rec.stripe_subscription_id}, ${rec.status}
+          ${rec.period_start}, ${rec.period_end}, ${rec.stripe_customer_id}, ${rec.stripe_subscription_id}, ${rec.status},
+          ${rec.plan_type || "subscription"}, ${rec.credits_remaining_millicents == null ? null : rec.credits_remaining_millicents}, ${rec.stripe_session_id || null}
         )
         ON CONFLICT (key_hash) DO UPDATE SET
           plan = EXCLUDED.plan,
@@ -108,7 +124,10 @@ function createPostgresStore(env) {
           period_end = EXCLUDED.period_end,
           stripe_customer_id = EXCLUDED.stripe_customer_id,
           stripe_subscription_id = EXCLUDED.stripe_subscription_id,
-          status = EXCLUDED.status`;
+          status = EXCLUDED.status,
+          plan_type = EXCLUDED.plan_type,
+          credits_remaining_millicents = EXCLUDED.credits_remaining_millicents,
+          stripe_session_id = COALESCE(EXCLUDED.stripe_session_id, public.billing_api_keys.stripe_session_id)`;
       return rec;
     },
     async renewSubscription({ subscription_id, plan, quota_limit, period_start, period_end, stripe_customer_id }) {
@@ -140,6 +159,18 @@ function createPostgresStore(env) {
         UPDATE public.billing_api_keys
         SET quota_remaining = quota_remaining - 1
         WHERE key_hash = ${hash} AND status = 'active' AND quota_remaining > 0 AND period_end > now()
+        RETURNING *`;
+      return rowToRec(rows && rows[0]);
+    },
+    async deductMillicents(hash, amount) {
+      await ensureBillingSchema(sql);
+      const n = Number(amount);
+      if (!Number.isFinite(n) || n <= 0) return null;
+      const rows = await sql`
+        UPDATE public.billing_api_keys
+        SET credits_remaining_millicents = credits_remaining_millicents - ${n}
+        WHERE key_hash = ${hash} AND status = 'active' AND plan_type = 'prepaid'
+          AND credits_remaining_millicents >= ${n} AND period_end > now()
         RETURNING *`;
       return rowToRec(rows && rows[0]);
     },
@@ -221,10 +252,18 @@ function createKvStore(env, fetchImpl = fetch) {
       if (!hash) return null;
       return parse(await kvCall(creds, fetchImpl, ["GET", k("key:" + hash)]));
     },
+    async getBySession(sessionId) {
+      const hash = await kvCall(creds, fetchImpl, ["GET", k("sess:" + sessionId)]);
+      if (!hash) return null;
+      return parse(await kvCall(creds, fetchImpl, ["GET", k("key:" + hash)]));
+    },
     async upsertKey(rec) {
       await kvCall(creds, fetchImpl, ["SET", k("key:" + rec.key_hash), JSON.stringify(rec)]);
       if (rec.stripe_subscription_id) {
         await kvCall(creds, fetchImpl, ["SET", k("sub:" + rec.stripe_subscription_id), rec.key_hash]);
+      }
+      if (rec.stripe_session_id) {
+        await kvCall(creds, fetchImpl, ["SET", k("sess:" + rec.stripe_session_id), rec.key_hash]);
       }
       return rec;
     },
@@ -254,6 +293,17 @@ function createKvStore(env, fetchImpl = fetch) {
       if (!rec || rec.status !== "active" || rec.quota_remaining <= 0) return null;
       if (Date.parse(rec.period_end) <= Date.now()) return null;
       rec.quota_remaining -= 1;
+      await this.upsertKey(rec);
+      return rec;
+    },
+    async deductMillicents(hash, amount) {
+      const rec = await this.getByHash(hash);
+      const n = Number(amount);
+      if (!rec || rec.status !== "active" || rec.plan_type !== "prepaid") return null;
+      if (Date.parse(rec.period_end) <= Date.now()) return null;
+      if (!Number.isFinite(n) || n <= 0) return null;
+      if (!(Number(rec.credits_remaining_millicents) >= n)) return null;
+      rec.credits_remaining_millicents = Number(rec.credits_remaining_millicents) - n;
       await this.upsertKey(rec);
       return rec;
     },
@@ -294,6 +344,7 @@ function createKvStore(env, fetchImpl = fetch) {
 export function createMemoryBillingStore() {
   const keys = new Map();
   const bySub = new Map();
+  const bySession = new Map();
   const claims = new Map();
   const audit = [];
   const events = new Set();
@@ -304,10 +355,15 @@ export function createMemoryBillingStore() {
       const hash = bySub.get(subId);
       return hash && keys.get(hash) ? { ...keys.get(hash) } : null;
     },
+    async getBySession(sessionId) {
+      const hash = bySession.get(sessionId);
+      return hash && keys.get(hash) ? { ...keys.get(hash) } : null;
+    },
     async upsertKey(rec) {
       const copy = { ...rec };
       keys.set(copy.key_hash, copy);
       if (copy.stripe_subscription_id) bySub.set(copy.stripe_subscription_id, copy.key_hash);
+      if (copy.stripe_session_id) bySession.set(copy.stripe_session_id, copy.key_hash);
       return { ...copy };
     },
     async renewSubscription({ subscription_id, plan, quota_limit, period_start, period_end, stripe_customer_id }) {
@@ -336,6 +392,16 @@ export function createMemoryBillingStore() {
       if (!rec || rec.status !== "active" || rec.quota_remaining <= 0) return null;
       if (Date.parse(rec.period_end) <= Date.now()) return null;
       rec.quota_remaining -= 1;
+      return { ...rec };
+    },
+    async deductMillicents(hash, amount) {
+      const rec = keys.get(hash);
+      const n = Number(amount);
+      if (!rec || rec.status !== "active" || rec.plan_type !== "prepaid") return null;
+      if (Date.parse(rec.period_end) <= Date.now()) return null;
+      if (!Number.isFinite(n) || n <= 0) return null;
+      if (!(Number(rec.credits_remaining_millicents) >= n)) return null;
+      rec.credits_remaining_millicents = Number(rec.credits_remaining_millicents) - n;
       return { ...rec };
     },
     async putClaim(session_id, api_key) {

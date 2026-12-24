@@ -58,7 +58,10 @@ export async function issueOrRenewKey(store, {
     period_end,
     stripe_customer_id: customer_id || null,
     stripe_subscription_id: subscription_id,
+    stripe_session_id: session_id || null,
     status: "active",
+    plan_type: "subscription",
+    credits_remaining_millicents: null,
   };
   await store.upsertKey(rec);
   if (session_id) await store.putClaim(session_id, api_key);
@@ -70,7 +73,40 @@ export async function authorizeCardKey(store, rawKey) {
   if (!store || !rawKey) return { ok: false };
   const rec = await store.getByHash(hashApiKey(rawKey));
   if (!rec || rec.status !== "active") return { ok: false };
+  if (rec.plan_type === "prepaid" || rec.plan === "prepaid_10" || rec.plan === "prepaid_29") return { ok: false };
   if (Date.parse(rec.period_end) <= Date.now()) return { ok: false };
   if (!(rec.quota_remaining > 0)) return { ok: false };
   return { ok: true, record: rec };
+}
+
+export async function issuePrepaidKey(store, {
+  session_id,
+  customer_id,
+  pack,
+}) {
+  if (!store || !session_id || !pack) return { ok: false, error: "missing_prepaid_session" };
+  if (typeof store.getBySession === "function") {
+    const existing = await store.getBySession(session_id);
+    if (existing) return { ok: true, created: false, record: existing, api_key: null };
+  }
+  const api_key = generateApiKey();
+  const now = Date.now();
+  const rec = {
+    key_hash: hashApiKey(api_key),
+    key_id: generateKeyId(),
+    plan: pack.id,
+    plan_type: "prepaid",
+    quota_limit: 0,
+    quota_remaining: 0,
+    credits_remaining_millicents: pack.millicents,
+    period_start: iso(now),
+    period_end: iso(now + pack.months_valid * 30.4375 * 86400 * 1000),
+    stripe_customer_id: customer_id || null,
+    stripe_subscription_id: null,
+    stripe_session_id: session_id,
+    status: "active",
+  };
+  await store.upsertKey(rec);
+  await store.putClaim(session_id, api_key);
+  return { ok: true, created: true, record: rec, api_key };
 }

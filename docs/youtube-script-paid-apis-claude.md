@@ -17,7 +17,7 @@ Length target: 5-7 min. On-screen demo: terminal + Claude with connector.
 - Why it matters: agents can't sign up for things. They can hold a wallet. Payment = login.
 
 ## Live demo (1:00-3:30)
-1. Add connector in Claude: Settings > Connectors > Add custom connector > paste https://sipiteno.com/mcp (601 tools).
+1. Add connector in Claude: Settings > Connectors > Add custom connector > paste https://sipiteno.com/mcp (674 tools).
 2. Ask: "Run a sanctions screen on Sipiteno Ltd and check this IBAN."
 3. Show Claude picking the tool, paying, returning structured result.
 4. Show the free preview variant: same tool, sample input, 200, $0.
@@ -44,7 +44,7 @@ Length target: 5-7 min. On-screen demo: terminal + Claude with connector.
 
 ## Description block (paste)
 Learn how AI agents pay for APIs without accounts or API keys. Full x402 walkthrough:
-connect Claude (or ChatGPT/Cursor) to 601 paid tools via MCP, see a real per-call USDC
+connect Claude (or ChatGPT/Cursor) to 673 paid tools via MCP, see a real per-call USDC
 settlement on Base, and learn how to make your own API machine-payable in an afternoon.
 Links: setup guide https://sipiteno.com/connect | catalog https://sipiteno.com/x402-tools |
 free listing kit https://kit.sipi.bot | x402 explainer https://sipiteno.com/what-is-x402

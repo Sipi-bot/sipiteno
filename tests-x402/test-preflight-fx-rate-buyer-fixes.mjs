@@ -184,8 +184,8 @@ const PAY_TO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
   ok(llms.includes("/x402-tools/fx-rate"), "llms.txt lists fx-rate");
   ok(llmsFull.includes("/x402-tools/fx-rate"), "llms-full.txt lists fx-rate");
   ok(Buffer.byteLength(llms) <= 10240, "llms.txt stays within 10 KB (" + Buffer.byteLength(llms) + ")");
-  ok(PAID.length === 669, `PAID registry stays 669 (got ${PAID.length})`);
-  ok(toolList().length === 670, `MCP tools stay 670 (got ${toolList().length})`);
+  ok(PAID.length === 673, `PAID registry stays 673 (got ${PAID.length})`);
+  ok(toolList().length === 674, `MCP tools stay 674 (got ${toolList().length})`);
 }
 
 console.log(`\n${passes} passed, ${fails} failed`);

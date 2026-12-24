@@ -14,13 +14,22 @@ export function generateKeyId() {
   return "kid_" + crypto.randomBytes(8).toString("hex");
 }
 
-export function extractSipiKey(req) {
-  const h = req && req.headers ? (req.headers.authorization || req.headers.Authorization || "") : "";
-  const m = String(h).match(/^Bearer\s+(\S+)/i);
-  if (!m) return null;
-  const key = m[1].trim();
+function normalizeSipiKey(raw) {
+  const key = String(raw || "").trim();
   if (!key.startsWith(KEY_PREFIX) || key.length < KEY_PREFIX.length + 16) return null;
   return key;
+}
+
+export function extractSipiKey(req) {
+  const headers = req && req.headers ? req.headers : {};
+  const h = headers.authorization || headers.Authorization || "";
+  const m = String(h).match(/^Bearer\s+(\S+)/i);
+  if (m) {
+    const fromBearer = normalizeSipiKey(m[1]);
+    if (fromBearer) return fromBearer;
+  }
+  const headerKey = headers["x-api-key"] || headers["X-API-Key"] || headers["X-Api-Key"];
+  return normalizeSipiKey(headerKey);
 }
 
 export function publicKeyRecord(rec) {
@@ -28,8 +37,10 @@ export function publicKeyRecord(rec) {
   return {
     key_id: rec.key_id,
     plan: rec.plan,
+    plan_type: rec.plan_type || (rec.plan === "prepaid_10" || rec.plan === "prepaid_29" ? "prepaid" : "subscription"),
     quota_limit: rec.quota_limit,
     quota_remaining: rec.quota_remaining,
+    credits_remaining_millicents: rec.credits_remaining_millicents == null ? null : Number(rec.credits_remaining_millicents),
     period_start: rec.period_start,
     period_end: rec.period_end,
     status: rec.status,

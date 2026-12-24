@@ -290,6 +290,9 @@
                     "challenge_in_header": {
                       "type": "boolean"
                     },
+                    "has_mpp_challenge": {
+                      "type": "boolean"
+                    },
                     "service_name": {
                       "type": "string"
                     },
@@ -592,7 +595,7 @@
       "get": {
         "operationId": "get_x402_package_guard",
         "summary": "Call before a coding agent installs an npm or PyPI package",
-        "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached.",
+        "description": "Call before a coding agent installs an npm or PyPI package. Says whether the package exists (catches hallucinated names), its age, weekly downloads, deprecation, install scripts, OSV advisories including MAL- malware reports, and the nearest popular name it may be imitating. Returns install, review or block with reasons. $0.005 USDC on Base. Not charged if the registry cannot be reached. Card plan: sipi_ key.",
         "tags": [
           "x402"
         ],
@@ -1247,7 +1250,7 @@
       "get": {
         "operationId": "get_x402_vat_check",
         "summary": "Validate an EU VAT number before invoicing or onboarding a B2B customer",
-        "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country.",
+        "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
         "tags": [
           "x402"
         ],
@@ -1946,7 +1949,7 @@
       "post": {
         "operationId": "post_x402_injection_screen",
         "summary": "Sipiteno Prompt-Injection Screen",
-        "description": "Use when your agent is about to read untrusted text (web page, email, tool output) and must not follow orders hidden in it. Detects embedded orders: instruction override, role hijack, prompt-leak and exfiltration requests, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base.",
+        "description": "Use when your agent is about to read untrusted text (web page, email, tool output) and must not follow orders hidden in it. Detects instruction override, role hijack, prompt-leak and exfiltration, shell or payment orders, fake system tags, hidden Unicode/HTML, encoded payloads, in 6 languages. Deterministic rules, no AI model, nothing stored. Returns clean, suspicious or malicious, a 0-100 score and excerpts. POST JSON {text}, max 20,000 chars. $0.005 USDC on Base. Card: sipi_ key.",
         "tags": [
           "x402"
         ],
@@ -2179,7 +2182,7 @@
       "get": {
         "operationId": "get_x402_sanctions_screen",
         "summary": "Screen a person, company, vessel or aircraft name against the U.S",
-        "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Not charged if OFAC is unreachable.",
+        "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy matching over names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Card plan: sipi_ key.",
         "tags": [
           "x402"
         ],
@@ -2571,7 +2574,7 @@
       "get": {
         "operationId": "get_x402_iban_check",
         "summary": "Validate an IBAN before an agent pays or saves bank details: country length...",
-        "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base.",
+        "description": "Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope. Optional BIC: ISO 9362 format, test BIC, and whether its country and bank code fit the IBAN (catches swapped details in GB, IE, NL). Offline, instant, nothing stored. It proves the number is well-formed, not that the account exists or who owns it. $0.005 USDC on Base. Card plan: sipi_ key.",
         "tags": [
           "x402"
         ],
@@ -89524,7 +89527,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 669 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 673 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
@@ -107880,7 +107883,7 @@
     "/api/x402/vendor-legal-audit": {
       "get": {
         "summary": "Vendor Legal & ToS Risk Audit",
-        "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC per call on Base/BSC or MPP. Not charged when no public policy page can be fetched",
+        "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
         "parameters": [
           {
             "name": "domain",
@@ -109883,6 +109886,903 @@
             "mppPayment": []
           }
         ]
+      }
+    },
+    "/api/x402/bundle-payee-clearance": {
+      "get": {
+        "summary": "Payee Clearance Bundle",
+        "description": "One call that screens a payee: EU VAT (VIES), IBAN/BIC format, OFAC sanctions name screen, and optional EORI. Returns APPROVED, REVIEW, or BLOCK plus a receipt hash. $0.15 USDC. Fail-closed: if sanctions or another critical check times out, the decision is REVIEW or BLOCK, never APPROVED.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Payee legal name to screen against OFAC, e.g. Example GmbH",
+            "example": "Google Ireland Limited"
+          },
+          {
+            "name": "iban",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Payee IBAN, e.g. DE89370400440532013000",
+            "example": "IE29AIBK93115212345678"
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional EU VAT number with country prefix, e.g. DE811128135",
+            "example": "IE6388047V"
+          },
+          {
+            "name": "bic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional BIC/SWIFT, e.g. COBADEFFXXX",
+            "example": ""
+          },
+          {
+            "name": "eori",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional EU EORI number",
+            "example": ""
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Sanctions entity type: individual|entity|vessel|aircraft|any",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "string",
+                      "enum": [
+                        "APPROVED",
+                        "REVIEW",
+                        "BLOCK"
+                      ]
+                    },
+                    "reasons": {
+                      "type": "array"
+                    },
+                    "checks": {
+                      "type": "object"
+                    },
+                    "receipt": {
+                      "type": "object"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "reasons",
+                    "checks",
+                    "receipt",
+                    "checked_at"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "150000",
+              "currency": "usdc",
+              "description": "Sipiteno Payee Clearance Bundle"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.15"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "operationId": "get_x402_bundle_payee_clearance",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/bundle-vendor-onboarding": {
+      "get": {
+        "summary": "Vendor Onboarding Bundle",
+        "description": "One call that scores a vendor domain: domain trust, security.txt, public Terms/Privacy/DPA audit, lookalike domains, cookie consent, and privacy-policy GDPR gaps. Returns a 0-100 risk score, verdict, and red flags. $0.35 USDC. Unavailable critical checks never produce an allow verdict.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Vendor domain, e.g. stripe.com",
+            "example": "stripe.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "risk_score": {
+                      "type": "integer"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "allow",
+                        "review",
+                        "hold"
+                      ]
+                    },
+                    "red_flags": {
+                      "type": "array"
+                    },
+                    "checks": {
+                      "type": "object"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "risk_score",
+                    "verdict",
+                    "red_flags",
+                    "checks",
+                    "checked_at"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "350000",
+              "currency": "usdc",
+              "description": "Sipiteno Vendor Onboarding Bundle"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.35"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "operationId": "get_x402_bundle_vendor_onboarding",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/bundle-x402-seller-audit": {
+      "get": {
+        "summary": "x402 Seller Audit Bundle",
+        "description": "One call that audits an x402 seller: unpaid preflight on Base/BSC/Tempo, llms.txt verdict, MCP listing check, well-known x402 manifest, and Bazaar listing signals from preflight. Returns a 0-100 readiness score. $0.50 USDC. Fail-closed if preflight times out.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Paid x402 endpoint URL, e.g. https://sipiteno.com/api/x402/fx-rate",
+            "example": "https://sipiteno.com/api/x402/fx-rate"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "integer"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "ready",
+                        "review",
+                        "not_ready"
+                      ]
+                    },
+                    "findings": {
+                      "type": "array"
+                    },
+                    "checks": {
+                      "type": "object"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "score",
+                    "verdict",
+                    "findings",
+                    "checks",
+                    "checked_at"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "500000",
+              "currency": "usdc",
+              "description": "Sipiteno x402 Seller Audit Bundle"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.5"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "operationId": "get_x402_bundle_x402_seller_audit",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/counterparty-dossier": {
+      "get": {
+        "summary": "Counterparty Dossier",
+        "description": "Full B2B counterparty dossier in one call: payee clearance, vendor onboarding score, OFAC sanctions screen, company site enrichment, and domain RDAP/DNS trust. Returns structured JSON plus a Markdown summary. $1.50 USDC. Fail-closed: a timed-out sanctions check returns REVIEW or FAIL, never APPROVED. Company data comes from the firm's own site and RDAP, not a paid OpenCorporates feed.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Legal name of the counterparty",
+            "example": "Stripe, Inc."
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Counterparty domain, e.g. stripe.com",
+            "example": "stripe.com"
+          },
+          {
+            "name": "iban",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Counterparty IBAN",
+            "example": "GB29NWBK60161331926819"
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional EU VAT number",
+            "example": ""
+          },
+          {
+            "name": "bic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional BIC",
+            "example": ""
+          },
+          {
+            "name": "eori",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional EORI",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "string",
+                      "enum": [
+                        "APPROVED",
+                        "REVIEW",
+                        "FAIL"
+                      ]
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "domain": {
+                      "type": "string"
+                    },
+                    "payee": {
+                      "type": "object"
+                    },
+                    "vendor": {
+                      "type": "object"
+                    },
+                    "sanctions": {
+                      "type": "object"
+                    },
+                    "company": {
+                      "type": "object"
+                    },
+                    "domain_trust": {
+                      "type": "object"
+                    },
+                    "markdown": {
+                      "type": "string"
+                    },
+                    "receipt": {
+                      "type": "object"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "name",
+                    "domain",
+                    "payee",
+                    "vendor",
+                    "markdown",
+                    "receipt",
+                    "checked_at"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "1500000",
+              "currency": "usdc",
+              "description": "Sipiteno Counterparty Dossier"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "1.5"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "x402",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "operationId": "get_x402_counterparty_dossier",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/bundle-payee-clearance-preview": {
+      "get": {
+        "summary": "Payee Clearance Bundle preview",
+        "description": "Free preview of the paid bundle. charged is always false. This route is not billed.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Payee legal name to screen against OFAC, e.g. Example GmbH",
+            "example": "Google Ireland Limited"
+          },
+          {
+            "name": "iban",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Payee IBAN, e.g. DE89370400440532013000",
+            "example": "IE29AIBK93115212345678"
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional EU VAT number with country prefix, e.g. DE811128135",
+            "example": "IE6388047V"
+          },
+          {
+            "name": "bic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional BIC/SWIFT, e.g. COBADEFFXXX",
+            "example": ""
+          },
+          {
+            "name": "eori",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional EU EORI number",
+            "example": ""
+          },
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Sanctions entity type: individual|entity|vessel|aircraft|any",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Free preview result. charged is always false.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get_x402_bundle_payee_clearance_preview"
+      }
+    },
+    "/api/x402/bundle-vendor-onboarding-preview": {
+      "get": {
+        "summary": "Vendor Onboarding Bundle preview",
+        "description": "Free preview of the paid bundle. charged is always false. This route is not billed.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Vendor domain, e.g. stripe.com",
+            "example": "stripe.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Free preview result. charged is always false.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get_x402_bundle_vendor_onboarding_preview"
+      }
+    },
+    "/api/x402/bundle-x402-seller-audit-preview": {
+      "get": {
+        "summary": "x402 Seller Audit Bundle preview",
+        "description": "Free preview of the paid bundle. charged is always false. This route is not billed.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Paid x402 endpoint URL, e.g. https://sipiteno.com/api/x402/fx-rate",
+            "example": "https://sipiteno.com/api/x402/fx-rate"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Free preview result. charged is always false.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get_x402_bundle_x402_seller_audit_preview"
+      }
+    },
+    "/api/x402/counterparty-dossier-preview": {
+      "get": {
+        "summary": "Counterparty Dossier preview",
+        "description": "Free preview of the paid bundle. charged is always false. This route is not billed.",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Legal name of the counterparty",
+            "example": "Stripe, Inc."
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Counterparty domain, e.g. stripe.com",
+            "example": "stripe.com"
+          },
+          {
+            "name": "iban",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Counterparty IBAN",
+            "example": "GB29NWBK60161331926819"
+          },
+          {
+            "name": "vat",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional EU VAT number",
+            "example": ""
+          },
+          {
+            "name": "bic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional BIC",
+            "example": ""
+          },
+          {
+            "name": "eori",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional EORI",
+            "example": ""
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Free preview result. charged is always false.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreviewResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "operationId": "get_x402_counterparty_dossier_preview"
       }
     }
   },

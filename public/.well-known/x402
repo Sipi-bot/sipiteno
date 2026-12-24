@@ -27530,13 +27530,169 @@
       "output": "application/json",
       "network": "eip155:8453",
       "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/bundle-payee-clearance",
+      "description": "One call that screens a payee: EU VAT (VIES), IBAN/BIC format, OFAC sanctions name screen, and optional EORI. Returns APPROVED, REVIEW, or BLOCK plus a receipt hash. $0.15 USDC. Fail-closed: if sanctions or another critical check times out, the decision is REVIEW or BLOCK, never APPROVED.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/bundle-payee-clearance",
+      "method": "GET",
+      "priceUsdc": 0.15,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "150000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "150000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/bundle-vendor-onboarding",
+      "description": "One call that scores a vendor domain: domain trust, security.txt, public Terms/Privacy/DPA audit, lookalike domains, cookie consent, and privacy-policy GDPR gaps. Returns a 0-100 risk score, verdict, and red flags. $0.35 USDC. Unavailable critical checks never produce an allow verdict.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/bundle-vendor-onboarding",
+      "method": "GET",
+      "priceUsdc": 0.35,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "350000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "350000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/bundle-x402-seller-audit",
+      "description": "One call that audits an x402 seller: unpaid preflight on Base/BSC/Tempo, llms.txt verdict, MCP listing check, well-known x402 manifest, Bazaar listing signals from preflight, and a PaidByBots catalog host check. Returns a 0-100 readiness score. $0.50 USDC. Fail-closed if preflight times out.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/bundle-x402-seller-audit",
+      "method": "GET",
+      "priceUsdc": 0.5,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "500000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "500000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/counterparty-dossier",
+      "description": "Full B2B counterparty dossier in one call: payee clearance, vendor onboarding score, OFAC sanctions screen, company site enrichment, and domain RDAP/DNS trust. Returns structured JSON plus a Markdown summary. $1.50 USDC. Fail-closed: a timed-out sanctions check returns REVIEW or FAIL, never APPROVED. Company data comes from the firm's own site and RDAP, not a paid OpenCorporates feed.",
+      "methods": [
+        "GET"
+      ],
+      "category": "Catalog",
+      "path": "/api/x402/counterparty-dossier",
+      "method": "GET",
+      "priceUsdc": 1.5,
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1500000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "1500000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "x402Version": 2
     }
   ],
   "name": "Sipiteno x402 paid API catalog",
   "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-24T21:00:30.013Z",
+  "generated_at": "2026-12-24T22:03:50.084Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -40733,6 +40889,101 @@
       ],
       "owner_url": "https://sipiteno.com",
       "preview": "https://sipiteno.com/api/x402/nonprofit-eligibility-check-preview"
+    },
+    {
+      "id": "sipiteno.bundle-payee-clearance",
+      "name": "bundle-payee-clearance",
+      "description": "One call that screens a payee: EU VAT (VIES), IBAN/BIC format, OFAC sanctions name screen, and optional EORI. Returns APPROVED, REVIEW, or BLOCK plus a receipt hash. $0.15 USDC. Fail-closed: if sanctions or another critical check times out, the decision is REVIEW or BLOCK, never APPROVED.",
+      "endpoint": "https://sipiteno.com/api/x402/bundle-payee-clearance",
+      "method": "GET",
+      "price_atomic": 150000,
+      "price_usdc": "0.15",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "bundle",
+      "tags": [
+        "bundle",
+        "payee",
+        "vat",
+        "iban",
+        "sanctions",
+        "eori",
+        "compliance"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/bundle-payee-clearance-preview"
+    },
+    {
+      "id": "sipiteno.bundle-vendor-onboarding",
+      "name": "bundle-vendor-onboarding",
+      "description": "One call that scores a vendor domain: domain trust, security.txt, public Terms/Privacy/DPA audit, lookalike domains, cookie consent, and privacy-policy GDPR gaps. Returns a 0-100 risk score, verdict, and red flags. $0.35 USDC. Unavailable critical checks never produce an allow verdict.",
+      "endpoint": "https://sipiteno.com/api/x402/bundle-vendor-onboarding",
+      "method": "GET",
+      "price_atomic": 350000,
+      "price_usdc": "0.35",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "bundle",
+      "tags": [
+        "bundle",
+        "vendor",
+        "domain",
+        "security.txt",
+        "gdpr",
+        "onboarding"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/bundle-vendor-onboarding-preview"
+    },
+    {
+      "id": "sipiteno.bundle-x402-seller-audit",
+      "name": "bundle-x402-seller-audit",
+      "description": "One call that audits an x402 seller: unpaid preflight on Base/BSC/Tempo, llms.txt verdict, MCP listing check, well-known x402 manifest, Bazaar listing signals from preflight, and a PaidByBots catalog host check. Returns a 0-100 readiness score. $0.50 USDC. Fail-closed if preflight times out.",
+      "endpoint": "https://sipiteno.com/api/x402/bundle-x402-seller-audit",
+      "method": "GET",
+      "price_atomic": 500000,
+      "price_usdc": "0.5",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "bundle",
+      "tags": [
+        "bundle",
+        "x402",
+        "seller",
+        "preflight",
+        "llms.txt",
+        "mcp",
+        "bazaar"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/bundle-x402-seller-audit-preview"
+    },
+    {
+      "id": "sipiteno.counterparty-dossier",
+      "name": "counterparty-dossier",
+      "description": "Full B2B counterparty dossier in one call: payee clearance, vendor onboarding score, OFAC sanctions screen, company site enrichment, and domain RDAP/DNS trust. Returns structured JSON plus a Markdown summary. $1.50 USDC. Fail-closed: a timed-out sanctions check returns REVIEW or FAIL, never APPROVED. Company data comes from the firm's own site and RDAP, not a paid OpenCorporates feed.",
+      "endpoint": "https://sipiteno.com/api/x402/counterparty-dossier",
+      "method": "GET",
+      "price_atomic": 1500000,
+      "price_usdc": "1.5",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "bundle",
+      "tags": [
+        "bundle",
+        "dossier",
+        "kyb",
+        "payee",
+        "vendor",
+        "sanctions",
+        "rdap"
+      ],
+      "owner_url": "https://sipiteno.com",
+      "preview": "https://sipiteno.com/api/x402/counterparty-dossier-preview"
     }
   ],
   "pay_to": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",

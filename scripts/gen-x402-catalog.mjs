@@ -37,7 +37,7 @@ const thirdLinks = THIRD_PARTY.map(s =>
 const jsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Sipiteno x402 paid API catalog",
   numberOfItems: n,
   itemListElement: tools.map(s => {
-    const res = wk.resources.find(r => r.url.endsWith(`/api/x402/${s}`));
+    const res = wk.resources.find(r => r.url.endsWith(`/api/x402/${s}`) || (s === "x402-store-check" && String(r.url).endsWith("/api/x402-store-check")));
     return { "@type": "SoftwareApplication", name: s, url: res.url,
       description: ((res.metadata || {}).description || "").slice(0, 150),
       applicationCategory: "API", offers: { "@type": "Offer", price: "0.002", priceCurrency: "USDC" } };

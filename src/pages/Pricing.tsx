@@ -75,6 +75,71 @@ const Pricing = () => {
               </p>
             </div>
 
+            <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-10">
+              <Card className="border-2 border-border">
+                <CardHeader>
+                  <CardTitle className="text-xl">Funded x402 teams</CardTitle>
+                  <p className="text-sm text-muted-foreground">Organic Payer Audit, one-time</p>
+                  <div className="mt-4">
+                    <span className="text-2xl sm:text-3xl font-bold text-foreground">$750</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <p className="text-sm text-muted-foreground">A written audit of how organic buyers actually pay your x402 endpoints. Custom multi-domain work is $1,500 by invoice.</p>
+                  <Button asChild>
+                    <a href="https://buy.stripe.com/00wdR8bB9dVK6gmg6s0x21Z">Buy Organic Payer Audit — $750</a>
+                  </Button>
+                  <a className="text-sm text-primary underline underline-offset-4" href="mailto:sales@sipiteno.com?subject=Custom%20Audit%20($1,500)">Request a $1,500 custom audit invoice</a>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-border">
+                <CardHeader>
+                  <CardTitle className="text-xl">Merchants</CardTitle>
+                  <p className="text-sm text-muted-foreground">Agent Launch, one-time</p>
+                  <div className="mt-4">
+                    <span className="text-2xl sm:text-3xl font-bold text-foreground">$499</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <p className="text-sm text-muted-foreground">Launch work so shopping and payment agents can find, quote, and pay a merchant store.</p>
+                  <Button asChild>
+                    <a href="https://buy.stripe.com/3cI4gy0WvdVKbAG07u0x220">Buy Agent Launch — $499</a>
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-border">
+                <CardHeader>
+                  <CardTitle className="text-xl">402Watch Monitoring</CardTitle>
+                  <p className="text-sm text-muted-foreground">Continuity for live x402 sellers</p>
+                  <div className="mt-4">
+                    <span className="text-2xl sm:text-3xl font-bold text-foreground">$29</span>
+                    <span className="text-sm text-muted-foreground ml-1">/ month</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <p className="text-sm text-muted-foreground">Buyer-perspective probes of up to 10 endpoint pairs every 6 hours, with an alert on failure.</p>
+                  <Button asChild>
+                    <a href="https://buy.stripe.com/28E3cu9t1eZO2065rO0x221">Subscribe to 402Watch — $29/month</a>
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-border">
+                <CardHeader>
+                  <CardTitle className="text-xl">Seller Fix Pack</CardTitle>
+                  <p className="text-sm text-muted-foreground">Downsell, one-time</p>
+                  <div className="mt-4">
+                    <span className="text-2xl sm:text-3xl font-bold text-foreground">$29</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <p className="text-sm text-muted-foreground">A focused fix pack. The $29 is credited toward Organic Payer Audit or Agent Launch if you upgrade within 30 days. Email to order; no public Payment Link is published for this pack yet.</p>
+                  <Button asChild>
+                    <a href="mailto:sales@sipiteno.com?subject=Seller%20Fix%20Pack%20($29)">Ask for the $29 Seller Fix Pack</a>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+
             <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
               <Card className="border-2 border-border">
                 <CardHeader>
@@ -113,6 +178,39 @@ const Pricing = () => {
                   </ul>
                   <Button asChild>
                     <a href="/api/billing/checkout?plan=pro">Pay by card — Pro</a>
+                  </Button>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">
+              <Card className="border-2 border-border">
+                <CardHeader>
+                  <CardTitle className="text-xl">Prepaid $10</CardTitle>
+                  <p className="text-sm text-muted-foreground">Pay-as-you-go credits, 12 months</p>
+                  <div className="mt-4">
+                    <span className="text-2xl sm:text-3xl font-bold text-foreground">$10</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <p className="text-sm text-muted-foreground">Credits $10.00 of API usage on every paid endpoint. At $0.02 per call that is 500 calls. Deducted in millicents from the live endpoint price.</p>
+                  <Button asChild>
+                    <a href="/api/billing/checkout?plan=prepaid_10">Buy prepaid $10</a>
+                  </Button>
+                </CardContent>
+              </Card>
+              <Card className="border-2 border-border">
+                <CardHeader>
+                  <CardTitle className="text-xl">Prepaid $29</CardTitle>
+                  <p className="text-sm text-muted-foreground">Pay-as-you-go credits, 12 months</p>
+                  <div className="mt-4">
+                    <span className="text-2xl sm:text-3xl font-bold text-foreground">$29</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <p className="text-sm text-muted-foreground">Credits $29.00 of API usage on every paid endpoint. Each call deducts that endpoint&apos;s live USD price. Valid for 12 months.</p>
+                  <Button asChild>
+                    <a href="/api/billing/checkout?plan=prepaid_29">Buy prepaid $29</a>
                   </Button>
                 </CardContent>
               </Card>

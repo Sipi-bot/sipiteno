@@ -261,6 +261,34 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
   }
 }
 
+// Outcome-bundle preview twins must be first-class OpenAPI paths (free, no 402).
+const BUNDLE_PREVIEW_SLUGS = [
+  "bundle-payee-clearance",
+  "bundle-vendor-onboarding",
+  "bundle-x402-seller-audit",
+  "counterparty-dossier",
+];
+for (const slug of BUNDLE_PREVIEW_SLUGS) {
+  const paidPath = `/api/x402/${slug}`;
+  const previewPath = `${paidPath}-preview`;
+  const paid = oa.paths[paidPath];
+  if (!paid) continue;
+  const method = paid.get ? "get" : paid.post ? "post" : null;
+  if (!method) continue;
+  const src = paid[method];
+  oa.paths[previewPath] = {
+    [method]: {
+      summary: `${src.summary || slug} preview`,
+      description: "Free preview of the paid bundle. charged is always false. This route is not billed.",
+      parameters: src.parameters,
+      responses: {
+        "200": { description: "Free preview result. charged is always false." },
+        "400": (src.responses && src.responses["400"]) || { description: "Invalid input" },
+      },
+    },
+  };
+}
+
 const seenIds = new Set();
 for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
   const tool = tools.get(apiPath) || tools.get(apiPath.replace(/-preview$/, ""));

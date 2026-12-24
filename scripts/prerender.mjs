@@ -416,6 +416,14 @@ function buildPricingBody() {
   const rows = tiers.map(([, ts]) => `<tr><td>${ts[0].price} per call</td><td>${ts.length}</td><td>${[...ts].sort((a, b) => a.name.localeCompare(b.name)).map(t => t.slug === 'catalog' ? `<a href="https://sipiteno.com/x402-catalog">${escHtml(t.name)}</a>` : `<a href="https://sipiteno.com/x402-tools/${pageSlugFor(t)}">${escHtml(t.name)}</a>`).join(', ')}</td></tr>`).join('\n          ');
   return `<h1>x402 tool pricing: free preview, then pay per call</h1>
       <p>All ${SEO.count} tools cost ${SEO.minPrice} to ${SEO.maxPrice} per paid call, in USDC on Base via x402. Try the free preview of any tool first. Pay-per-call needs no API key. The <a href="https://sipiteno.com/compliance-pack">Agent Compliance Pack</a> is $29/month for 2,500 requests across 10 compliance APIs, paid by card.</p>
+      <h2>Flagship offers</h2>
+      <ul>
+        <li>Funded x402 teams: <a href="https://buy.stripe.com/00wdR8bB9dVK6gmg6s0x21Z">Organic Payer Audit, $750 one-time</a>. Custom multi-domain audit: <a href="mailto:sales@sipiteno.com?subject=Custom%20Audit%20($1,500)">$1,500 by invoice</a>.</li>
+        <li>Merchants: <a href="https://buy.stripe.com/3cI4gy0WvdVKbAG07u0x220">Agent Launch, $499 one-time</a>.</li>
+        <li>Continuity: <a href="https://buy.stripe.com/28E3cu9t1eZO2065rO0x221">402Watch Monitoring, $29/month</a>.</li>
+        <li>Downsell: Seller Fix Pack, $29 one-time, credited toward a flagship within 30 days. Order by email at sales@sipiteno.com.</li>
+        <li>Prepaid credits: <a href="https://sipiteno.com/api/billing/checkout?plan=prepaid_10">$10 pack</a> or <a href="https://sipiteno.com/api/billing/checkout?plan=prepaid_29">$29 pack</a>, valid 12 months, sipi_ key on every paid endpoint.</li>
+      </ul>
       <table>
         <thead><tr><th>Price</th><th>Tools</th><th>Tool names</th></tr></thead>
         <tbody>

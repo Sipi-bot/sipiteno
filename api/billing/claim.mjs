@@ -1,9 +1,9 @@
 // GET /api/billing/claim?session_id=cs_...
 // Success page calls this once to reveal the API key. The plaintext is deleted after the first read.
-import { stripeCheckoutConfigured, planById } from "../_lib/billing-config.mjs";
+import { stripeEnv, planById, prepaidPackById } from "../_lib/billing-config.mjs";
 import { getBillingStore } from "../_lib/billing-store.mjs";
 import { retrieveCheckoutSession } from "../_lib/stripe-billing.mjs";
-import { issueOrRenewKey, periodFromSubscription, planFromStripeObject } from "../_lib/billing-issue.mjs";
+import { issueOrRenewKey, issuePrepaidKey, periodFromSubscription, planFromStripeObject } from "../_lib/billing-issue.mjs";
 import { setBillingCors, sendBillingUnconfigured } from "../_lib/billing-http.mjs";
 
 export default async function handler(req, res, deps = {}) {
@@ -15,7 +15,8 @@ export default async function handler(req, res, deps = {}) {
     res.setHeader("Allow", "GET, OPTIONS");
     return res.status(405).json({ error: "method_not_allowed" });
   }
-  if (!stripeCheckoutConfigured(env)) return sendBillingUnconfigured(res, env);
+
+  if (!stripeEnv(env).secret) return sendBillingUnconfigured(res, env);
 
   const store = getBillingStore(env, { ...deps, fetch: fetchImpl });
   if (!store) {
@@ -33,6 +34,36 @@ export default async function handler(req, res, deps = {}) {
   const session = sessionRes.data || {};
   const paid = session.payment_status === "paid" || session.status === "complete";
   if (!paid) return res.status(402).json({ error: "checkout_not_paid" });
+
+  const pack = prepaidPackById(session.metadata && session.metadata.plan);
+  if (pack || String(session.mode || "") === "payment") {
+    if (!pack) return res.status(502).json({ error: "prepaid_pack_missing" });
+    await issuePrepaidKey(store, {
+      session_id: session.id,
+      customer_id: typeof session.customer === "string" ? session.customer : null,
+      pack,
+    });
+    const apiKey = await store.takeClaim(session.id);
+    if (!apiKey) {
+      return res.status(200).json({
+        ok: true,
+        shown: false,
+        note: "This API key was already shown once. Use the key you saved, or email sales@sipiteno.com.",
+        plan: pack.id,
+        plan_type: "prepaid",
+      });
+    }
+    return res.status(200).json({
+      ok: true,
+      shown: true,
+      api_key: apiKey,
+      plan: pack.id,
+      plan_type: "prepaid",
+      credits: pack.credits,
+      credits_remaining_millicents: pack.millicents,
+      note: "Copy this key now. It is shown once and stored only as a hash. Prepaid credits work on every paid endpoint for 12 months.",
+    });
+  }
 
   const sub = session.subscription && typeof session.subscription === "object"
     ? session.subscription

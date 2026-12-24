@@ -1,7 +1,7 @@
 // GET/POST /api/billing/checkout?plan=starter|pro
 // Creates a Stripe Checkout Session (mode=subscription). 503 if Stripe env is missing.
-import { stripeCheckoutConfigured, planById } from "../_lib/billing-config.mjs";
-import { createCheckoutSession } from "../_lib/stripe-billing.mjs";
+import { stripeCheckoutConfigured, planById, prepaidPackById, prepaidCheckoutConfigured } from "../_lib/billing-config.mjs";
+import { createCheckoutSession, createPrepaidCheckoutSession } from "../_lib/stripe-billing.mjs";
 import { setBillingCors, sendBillingUnconfigured, requestOrigin } from "../_lib/billing-http.mjs";
 
 export default async function handler(req, res, deps = {}) {
@@ -13,22 +13,39 @@ export default async function handler(req, res, deps = {}) {
     res.setHeader("Allow", "GET, POST, OPTIONS");
     return res.status(405).json({ error: "method_not_allowed" });
   }
-  if (!stripeCheckoutConfigured(env)) return sendBillingUnconfigured(res, env);
-
   const q = req.query || {};
   let plan = q.plan;
   if (!plan && req.body && typeof req.body === "object") plan = req.body.plan;
+  const prepaid = prepaidPackById(plan);
   const paidPlan = planById(plan);
-  if (!paidPlan || paidPlan.id === "partner") {
-    return res.status(400).json({ error: "invalid_plan", hint: "Use ?plan=starter or ?plan=pro" });
+  if (prepaid) {
+    if (!prepaidCheckoutConfigured(prepaid, env)) {
+      return res.status(503).json({
+        error: "billing_not_configured",
+        missing: [prepaid.price_env, "STRIPE_SECRET_KEY"].filter((k) => !String(env[k] || "").trim()),
+        note: "Prepaid checkout stays off until the Stripe prepaid price IDs are set.",
+      });
+    }
+  } else {
+    if (!stripeCheckoutConfigured(env)) return sendBillingUnconfigured(res, env);
+    if (!paidPlan || paidPlan.id === "partner") {
+      return res.status(400).json({ error: "invalid_plan", hint: "Use ?plan=starter, pro, prepaid_10, or prepaid_29" });
+    }
   }
 
-  const created = await createCheckoutSession({
-    plan,
-    env,
-    fetch: fetchImpl,
-    origin: requestOrigin(req, env),
-  });
+  const created = prepaid
+    ? await createPrepaidCheckoutSession({
+      plan: prepaid.id,
+      env,
+      fetch: fetchImpl,
+      origin: requestOrigin(req, env),
+    })
+    : await createCheckoutSession({
+      plan,
+      env,
+      fetch: fetchImpl,
+      origin: requestOrigin(req, env),
+    });
   if (!created.ok) {
     const status = created.status === 503 ? 503 : created.status >= 400 && created.status < 500 ? created.status : 502;
     return res.status(status).json({ error: created.error || "checkout_failed" });
@@ -42,6 +59,6 @@ export default async function handler(req, res, deps = {}) {
   return res.status(200).json({
     id: session.id,
     url: session.url,
-    plan: String(plan).toLowerCase(),
+    plan: prepaid ? prepaid.id : String(plan).toLowerCase(),
   });
 }

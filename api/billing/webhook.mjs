@@ -1,8 +1,8 @@
 // POST /api/billing/webhook — Stripe subscription events. Verifies STRIPE_WEBHOOK_SECRET.
-import { stripeWebhookConfigured, planById } from "../_lib/billing-config.mjs";
+import { stripeWebhookConfigured, planById, prepaidPackById } from "../_lib/billing-config.mjs";
 import { getBillingStore } from "../_lib/billing-store.mjs";
 import { verifyStripeSignature, readRawBody, retrieveSubscription } from "../_lib/stripe-billing.mjs";
-import { issueOrRenewKey, periodFromSubscription, planFromStripeObject } from "../_lib/billing-issue.mjs";
+import { issueOrRenewKey, issuePrepaidKey, periodFromSubscription, planFromStripeObject } from "../_lib/billing-issue.mjs";
 import { setBillingCors, sendBillingUnconfigured } from "../_lib/billing-http.mjs";
 
 export const config = { api: { bodyParser: false } };
@@ -62,6 +62,19 @@ export default async function handler(req, res, deps = {}) {
 
   try {
     if (type === "checkout.session.completed") {
+      const pack = prepaidPackById(obj.metadata && obj.metadata.plan) || (obj.metadata && obj.metadata.plan_type === "prepaid" ? prepaidPackById(obj.client_reference_id) : null);
+      if (pack || String(obj.mode || "") === "payment") {
+        if (!pack) return res.status(200).json({ received: true, ignored: true });
+        if (String(obj.payment_status || "paid") !== "paid" && obj.payment_status) {
+          return res.status(200).json({ received: true, ignored: true });
+        }
+        await issuePrepaidKey(store, {
+          session_id: obj.id || null,
+          customer_id: typeof obj.customer === "string" ? obj.customer : (obj.customer && obj.customer.id) || null,
+          pack,
+        });
+        return res.status(200).json({ received: true, prepaid: true });
+      }
       if (String(obj.mode || "") !== "subscription" && obj.mode) {
         return res.status(200).json({ received: true, ignored: true });
       }

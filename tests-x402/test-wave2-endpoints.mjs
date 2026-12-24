@@ -72,8 +72,8 @@ await test("five Wave 2 tools are registered in HTTP TOOLS, MCP PAID, and the ri
     assert.ok(PAID.some((p) => p.slug === tool.slug || p.name === mcpName), tool.slug + " MCP PAID");
     assert.ok(toolList().some((t) => t.name === mcpName), tool.slug + " MCP tools/list");
   }
-  assert.equal(PAID.length, 669);
-  assert.equal(toolList().length, 670);
+  assert.equal(PAID.length, 673);
+  assert.equal(toolList().length, 674);
   assert.ok(SLICES.osint.tools.includes("saas_pricing_page_extract"));
   assert.ok(SLICES.compliance.tools.includes("privacy_policy_gdpr_gap"));
   assert.ok(SLICES.compliance.tools.includes("pypi_license_audit"));

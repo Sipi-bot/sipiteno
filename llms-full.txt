@@ -999,17 +999,21 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (669 paid tools)
+## x402 tools: full list (673 paid tools)
 
-Pay per call in USDC on Base, $0.001 to $0.50 per call. Each link is the tool's page with its free preview.
+Pay per call in USDC on Base, $0.001 to $1.50 per call. Each link is the tool's page with its free preview.
 
 - [ads.txt Audit](https://sipiteno.com/x402-tools/adstxt-audit): $0.02 per call
 - [Agent Job Audit](https://sipiteno.com/x402-tools/agent-job-audit): $0.05 per call
 - [Base Tx Check](https://sipiteno.com/x402-tools/base-tx): $0.002 per call
 - [Bridge Quote](https://sipiteno.com/x402-tools/bridge-quote): $0.005 per call
+- [Payee Clearance Bundle](https://sipiteno.com/x402-tools/bundle-payee-clearance): $0.15 per call
+- [Vendor Onboarding Bundle](https://sipiteno.com/x402-tools/bundle-vendor-onboarding): $0.35 per call
+- [x402 Seller Audit Bundle](https://sipiteno.com/x402-tools/bundle-x402-seller-audit): $0.50 per call
 - [Tool Catalog](https://sipiteno.com/x402-catalog): $0.005 per call
 - [Company Enrich](https://sipiteno.com/x402-tools/company-enrich): $0.02 per call
 - [Cookie Consent Audit](https://sipiteno.com/x402-tools/cookie-consent-audit): $0.03 per call
+- [Counterparty Dossier](https://sipiteno.com/x402-tools/counterparty-dossier): $1.50 per call
 - [Crypto History](https://sipiteno.com/x402-tools/crypto-history): $0.005 per call
 - [Crypto News](https://sipiteno.com/x402-tools/crypto-news): $0.005 per call
 - [Crypto Price](https://sipiteno.com/x402-tools/crypto-price): $0.002 per call
