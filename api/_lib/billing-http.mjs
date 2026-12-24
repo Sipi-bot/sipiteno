@@ -3,7 +3,7 @@ import { billingUnavailable, missingStripeVars } from "./billing-config.mjs";
 export function setBillingCors(res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,Stripe-Signature");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,Stripe-Signature,X-API-Key");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 }
 

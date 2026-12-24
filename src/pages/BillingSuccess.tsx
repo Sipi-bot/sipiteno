@@ -8,7 +8,10 @@ type Claim = {
   shown?: boolean;
   api_key?: string;
   plan?: string;
+  plan_type?: string;
   quota?: number;
+  credits?: number;
+  credits_remaining_millicents?: number;
   note?: string;
   error?: string;
 };
@@ -62,7 +65,9 @@ const BillingSuccess = () => {
             </p>
             <pre className="bg-muted rounded-lg p-4 overflow-x-auto text-sm mb-4">{claim.api_key}</pre>
             <p className="text-sm text-muted-foreground mb-6">
-              Plan: {claim.plan}. Monthly quota: {claim.quota} requests.
+              {claim.plan_type === "prepaid"
+                ? `Plan: ${claim.plan}. Prepaid balance: $${((claim.credits_remaining_millicents || 0) / 1000).toFixed(2)} (${claim.credits} credits at the pack's listed unit). Valid 12 months on every paid endpoint.`
+                : `Plan: ${claim.plan}. Monthly quota: ${claim.quota} requests.`}
             </p>
           </>
         )}

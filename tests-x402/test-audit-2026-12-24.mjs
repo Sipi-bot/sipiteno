@@ -165,8 +165,8 @@ const previewHost = await call("page-read-preview", { query: { url: "http://127.
 ok(previewHost.code === 400 && previewHost.body.ok === false && previewHost.body.error === "host_not_allowed", "page-read preview SSRF -> 400 structured JSON");
 
 // --- P1-8 discovery counts ---
-ok(PAID.length === 669, `PAID registry is 669 (got ${PAID.length})`);
-ok(toolList().length === 670, `MCP tools 670 (got ${toolList().length})`);
+ok(PAID.length === 673, `PAID registry is 673 (got ${PAID.length})`);
+ok(toolList().length === 674, `MCP tools 674 (got ${toolList().length})`);
 const cat = mkRes();
 await catalogPreview({ method: "GET", headers: {}, query: {} }, cat);
 ok(cat.body.count === PAID.length, "/api/x402-preview count matches PAID");

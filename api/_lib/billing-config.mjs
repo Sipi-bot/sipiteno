@@ -43,6 +43,27 @@ export const CARD_PLANS = {
   },
 };
 
+export const PREPAID_PACKS = {
+  prepaid_10: {
+    id: "prepaid_10",
+    name: "Prepaid $10",
+    price_usd: 10,
+    credits: 500,
+    millicents: 10000,
+    months_valid: 12,
+    price_env: "STRIPE_PRICE_PREPAID_10",
+  },
+  prepaid_29: {
+    id: "prepaid_29",
+    name: "Prepaid $29",
+    price_usd: 29,
+    credits: 2000,
+    millicents: 29000,
+    months_valid: 12,
+    price_env: "STRIPE_PRICE_PREPAID_29",
+  },
+};
+
 export const KEY_PREFIX = "sipi_";
 export const PUBLIC_ORIGIN = "https://sipiteno.com";
 
@@ -58,6 +79,8 @@ export function stripeEnv(env = process.env) {
     webhook: String(env.STRIPE_WEBHOOK_SECRET || "").trim(),
     starter: String(env.STRIPE_PRICE_STARTER || "").trim(),
     pro: String(env.STRIPE_PRICE_PRO || "").trim(),
+    prepaid_10: String(env.STRIPE_PRICE_PREPAID_10 || "").trim(),
+    prepaid_29: String(env.STRIPE_PRICE_PREPAID_29 || "").trim(),
   };
 }
 
@@ -83,6 +106,35 @@ export function planById(plan) {
   const id = String(plan || "").toLowerCase();
   if (id === "starter" || id === "pro" || id === "partner") return CARD_PLANS[id];
   return null;
+}
+
+export function prepaidPackById(plan) {
+  const id = String(plan || "").toLowerCase();
+  if (id === "prepaid_10" || id === "prepaid-10" || id === "10") return PREPAID_PACKS.prepaid_10;
+  if (id === "prepaid_29" || id === "prepaid-29" || id === "29") return PREPAID_PACKS.prepaid_29;
+  return null;
+}
+
+export function prepaidPriceId(pack, env = process.env) {
+  const s = stripeEnv(env);
+  if (!pack) return "";
+  return pack.id === "prepaid_29" ? s.prepaid_29 : s.prepaid_10;
+}
+
+export function prepaidCheckoutConfigured(pack, env = process.env) {
+  return Boolean(stripeEnv(env).secret && prepaidPriceId(pack, env));
+}
+
+export function priceMillicents(tool) {
+  const atomic = Number(tool && tool.priceAtomic);
+  if (!Number.isFinite(atomic) || atomic <= 0) return 0;
+  return Math.max(1, Math.round(atomic / 1000));
+}
+
+export function isPrepaidRecord(rec) {
+  if (!rec) return false;
+  if (rec.plan_type === "prepaid") return true;
+  return rec.plan === "prepaid_10" || rec.plan === "prepaid_29";
 }
 
 export function planFromPriceId(priceId, env = process.env) {

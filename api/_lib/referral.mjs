@@ -29,6 +29,7 @@ export function railFromNetwork(network, billed) {
   const n = String(network || "").toLowerCase();
   const b = String(billed || "").toLowerCase();
   if (b === "card-paid" || n === "card" || n === "stripe-key") return "stripe-key";
+  if (b === "prepaid-paid" || n === "prepaid") return "prepaid";
   if (n.includes("tempo") || n === "mpp-tempo" || b.startsWith("tempo")) return "mpp-tempo";
   if (n === "eip155:56" || n === "bsc-usdc") return "bsc-usdc";
   if (n === "xrpl:0" || n === "xrpl") return "xrpl";

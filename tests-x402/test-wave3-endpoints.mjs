@@ -55,8 +55,8 @@ await test("four Wave 3 tools are registered in HTTP TOOLS, MCP PAID, and the ri
     assert.ok(PAID.some((p) => p.slug === tool.slug || p.name === mcpName), tool.slug + " MCP PAID");
     assert.ok(toolList().some((t) => t.name === mcpName), tool.slug + " MCP tools/list");
   }
-  assert.equal(PAID.length, 669);
-  assert.equal(toolList().length, 670);
+  assert.equal(PAID.length, 673);
+  assert.equal(toolList().length, 674);
   assert.ok(SLICES.osint.tools.includes("adstxt_audit"));
   assert.ok(SLICES.osint.tools.includes("mic_lookup"));
   assert.ok(SLICES.compliance.tools.includes("adstxt_audit"));
@@ -248,7 +248,7 @@ await test("Dream-Customer SEO page, sitemap, llms.txt, vercel rewrite, and agen
   const oa = fs.readFileSync(path.join(ROOT, "public/openapi.json"), "utf8");
   assert.ok(oa.includes("/api/x402/adstxt-audit"));
   const mcp = fs.readFileSync(path.join(ROOT, "public/.well-known/mcp.json"), "utf8");
-  assert.ok(mcp.includes("670") || mcp.includes('"tools": "670"'));
+  assert.ok(mcp.includes("674") || mcp.includes('"tools": "674"'));
   const reg = JSON.parse(fs.readFileSync(path.join(ROOT, "public/.well-known/agent-registration.json"), "utf8"));
   assert.equal(reg.domain, "sipiteno.com");
   assert.equal(reg.payTo, "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85");

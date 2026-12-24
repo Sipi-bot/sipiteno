@@ -89,8 +89,8 @@ async function callTool(slug, query, { headers = {}, env = { SIPI_X402_PAY_TO_WA
 }
 
 // ---------- discovery counts stay put ----------
-ok(PAID.length === 669, `PAID registry is 669 (got ${PAID.length})`);
-ok(toolList().length === 670, `MCP tools 670 (got ${toolList().length})`);
+ok(PAID.length === 673, `PAID registry is 673 (got ${PAID.length})`);
+ok(toolList().length === 674, `MCP tools 674 (got ${toolList().length})`);
 
 // ---------- webhook signature ----------
 {

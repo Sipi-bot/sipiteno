@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>x402 Security &amp; Pricing Tools for AI Agent Sellers | Sipiteno</title>
-<meta name="description" content="Free-check and pay-per-call tools that audit x402 paid endpoints: payee binding (anti payee-swap), payment lifecycle security, Lightning/lnbtc readiness, and price benchmarking against the live seller market. Built on sipiteno.com, 669 pay-per-call APIs on Base.">
+<meta name="description" content="Free-check and pay-per-call tools that audit x402 paid endpoints: payee binding (anti payee-swap), payment lifecycle security, Lightning/lnbtc readiness, and price benchmarking against the live seller market. Built on sipiteno.com, 673 pay-per-call APIs on Base.">
 <link rel="canonical" href="https://sipiteno.com/x402-security/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"CollectionPage","name":"x402 Security & Pricing Tools","url":"https://sipiteno.com/x402-security/","isPartOf":{"@type":"WebSite","name":"Sipiteno","url":"https://sipiteno.com/"},"mainEntity":[{"@type":"SoftwareApplication","name":"x402 payee binding check","applicationCategory":"SecurityApplication","offers":{"@type":"Offer","price":"0.003","priceCurrency":"USDC"},"url":"https://sipiteno.com/api/x402/x402-payee-binding-check"},{"@type":"SoftwareApplication","name":"x402 lifecycle audit","applicationCategory":"SecurityApplication","offers":{"@type":"Offer","price":"0.003","priceCurrency":"USDC"},"url":"https://sipiteno.com/api/x402/x402-lifecycle-audit"},{"@type":"SoftwareApplication","name":"x402 lnbtc readiness","applicationCategory":"SecurityApplication","offers":{"@type":"Offer","price":"0.002","priceCurrency":"USDC"},"url":"https://sipiteno.com/api/x402/x402-lnbtc-readiness"},{"@type":"SoftwareApplication","name":"x402 price benchmark","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0.003","priceCurrency":"USDC"},"url":"https://sipiteno.com/api/x402/x402-price-benchmark"}]}
@@ -35,7 +35,7 @@ ul{padding-left:1.2rem}
 <p>The AgentPay402 channel lets Claude and Muse agents pay over Lightning. Three of seven seller services failed their first retrieval test. This check tells you if your endpoint would pass (manifest mentions, lnbtc/L402 accept, preimage flow docs) and lists the concrete steps to get ready.</p></div>
 
 <div class="card"><h3><a href="/api/x402/x402-price-benchmark">x402 price benchmark</a> &middot; <span class="price">$0.003</span></h3>
-<p>Where does your per-call price sit against the live market? We compare it with the sipiteno catalog distribution (669 priced tools: median, quartiles, most common price, category medians) and return a concrete pricing suggestion. Data from our own catalog &mdash; nobody else publishes this.</p></div>
+<p>Where does your per-call price sit against the live market? We compare it with the sipiteno catalog distribution (673 priced tools: median, quartiles, most common price, category medians) and return a concrete pricing suggestion. Data from our own catalog &mdash; nobody else publishes this.</p></div>
 
 <h2>Why these exist</h2>
 <ul>
@@ -46,6 +46,6 @@ ul{padding-left:1.2rem}
 </ul>
 
 <h2>How agents call these</h2>
-<p>Standard x402: GET the endpoint, receive a 402 challenge with a single Base USDC accept, pay, retry with the payment header, get JSON. No API keys, no signup. Free previews return the structure without the full verdict. Full catalog: <a href="/x402-tools/">669 pay-per-call APIs</a> &middot; machine-readable: <a href="/llms.txt">llms.txt</a>, <a href="/openapi.json">openapi.json</a>, <a href="/.well-known/x402">x402 manifest</a>.</p>
+<p>Standard x402: GET the endpoint, receive a 402 challenge with a single Base USDC accept, pay, retry with the payment header, get JSON. No API keys, no signup. Free previews return the structure without the full verdict. Full catalog: <a href="/x402-tools/">673 pay-per-call APIs</a> &middot; machine-readable: <a href="/llms.txt">llms.txt</a>, <a href="/openapi.json">openapi.json</a>, <a href="/.well-known/x402">x402 manifest</a>.</p>
 </body>
 </html>

@@ -61,7 +61,11 @@ lines.push("- [Agent Compliance Pack](https://sipiteno.com/compliance-pack): $29
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
 lines.push("- [x402 catalog (HTML)](https://sipiteno.com/x402-catalog.html): the catalog as a browsable HTML page");
 lines.push("- [Agent Fleet Digest](https://sipiteno.com/agent-fleet-digest): weekly report on what 2,100+ sellers list at which price ($29/mo)");
-lines.push("- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers; $19/mo founding (list $29/mo)");
+lines.push("- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers; $29/month");
+lines.push("- [Organic Payer Audit](https://sipiteno.com/pricing): $750 one-time for funded x402 teams; custom multi-domain $1,500 by invoice");
+lines.push("- [Agent Launch](https://sipiteno.com/pricing): $499 one-time merchant launch");
+lines.push("- [Prepaid credits](https://sipiteno.com/pricing): $10 or $29 one-time packs, 12-month validity, sipi_ key on every paid endpoint");
+lines.push("- Outcome bundles: [bundle-payee-clearance](https://sipiteno.com/api/x402/bundle-payee-clearance) ($0.15, preview [bundle-payee-clearance-preview](https://sipiteno.com/api/x402/bundle-payee-clearance-preview)), [bundle-vendor-onboarding](https://sipiteno.com/api/x402/bundle-vendor-onboarding) ($0.35, preview [bundle-vendor-onboarding-preview](https://sipiteno.com/api/x402/bundle-vendor-onboarding-preview)), [bundle-x402-seller-audit](https://sipiteno.com/api/x402/bundle-x402-seller-audit) ($0.50, preview [bundle-x402-seller-audit-preview](https://sipiteno.com/api/x402/bundle-x402-seller-audit-preview)), [counterparty-dossier](https://sipiteno.com/api/x402/counterparty-dossier) ($1.50, preview [counterparty-dossier-preview](https://sipiteno.com/api/x402/counterparty-dossier-preview))");
 lines.push("- [State of x402 sellers](https://sipiteno.com/x402-seller-scorecard): payment-conformance scorecard of 44 paid routes, probed 23 Dec 2026; free read");
 lines.push("- [Connect Claude, ChatGPT, Cursor](https://sipiteno.com/connect): remote MCP server https://sipiteno.com/mcp");
 lines.push("- [Pay-per-call compliance audit API](https://sipiteno.com/pay-per-call-compliance-audit-api-alternative): cookie-consent-audit and wcag-page-audit at $0.03 USDC per call");

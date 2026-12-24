@@ -2,8 +2,8 @@
   "schema_version": "v1",
   "name_for_model": "sipiteno_x402_catalog",
   "name_for_human": "Sipiteno x402 Catalog",
-  "description_for_model": "669 paid API tools for AI agents, priced per call in USDC via x402 on Base. Families: trust and evidence (delivery-proof, dispute-pack), payment economics (split-net, wait-strategy, token-estimator), dev-utilities. Every endpoint exposes a free -preview URL that returns a full sample result without payment, so you can validate the output shape before spending. Start from llms.txt or openapi.json.",
-  "description_for_human": "669 paid API tools for AI agents. Free previews on every endpoint. Paid via x402 in USDC on Base.",
+  "description_for_model": "673 paid API tools for AI agents, priced per call in USDC via x402 on Base. Families: trust and evidence (delivery-proof, dispute-pack), payment economics (split-net, wait-strategy, token-estimator), dev-utilities. Every endpoint exposes a free -preview URL that returns a full sample result without payment, so you can validate the output shape before spending. Start from llms.txt or openapi.json.",
+  "description_for_human": "673 paid API tools for AI agents. Free previews on every endpoint. Paid via x402 in USDC on Base.",
   "auth": {
     "type": "none"
   },

@@ -34,8 +34,8 @@
   "slices_discovery": "https://sipiteno.com/api/mcp/slices",
   "transport": "streamable-http",
   "websiteUrl": "https://sipiteno.com",
-  "description": "670 MCP tools (669 pay-per-call APIs plus free list_tools_pricing) for agents. Pay with x402 v2 USDC on Base or BSC, or MPP Tempo. Free preview on every paid tool before paying. Skill: https://sipiteno.com/SKILL.md",
-  "tools": "670",
+  "description": "674 MCP tools (673 pay-per-call APIs plus free list_tools_pricing) for agents. Pay with x402 v2 USDC on Base or BSC, or MPP Tempo. Free preview on every paid tool before paying. Skill: https://sipiteno.com/SKILL.md",
+  "tools": "674",
   "auth": "x402 v2 PAYMENT-SIGNATURE or MPP Payment credential (no API keys)",
   "skill": "https://sipiteno.com/SKILL.md",
   "paymentRails": [

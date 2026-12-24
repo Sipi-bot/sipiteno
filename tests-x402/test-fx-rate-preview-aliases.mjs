@@ -132,8 +132,8 @@ ok(!vatCheckTool.paramAliases && !urlResolveTool.paramAliases && !ibanCheckTool.
   ok(res.code === 200 && r && r.from === "USD" && r.to === "EUR" && r.amount === 100, "GET /api/x402/fx-rate-preview?base=USD&target=EUR&amount=100 succeeds");
 }
 
-ok(PAID.length === 669, `PAID registry stays 669 (got ${PAID.length})`);
-ok(toolList().length === 670, `MCP tools stay 670 (got ${toolList().length})`);
+ok(PAID.length === 673, `PAID registry stays 673 (got ${PAID.length})`);
+ok(toolList().length === 674, `MCP tools stay 674 (got ${toolList().length})`);
 
 globalThis.fetch = realFetch;
 console.log(`\n${passes} passed, ${fails} failed`);

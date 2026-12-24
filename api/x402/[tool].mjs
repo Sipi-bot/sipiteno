@@ -671,6 +671,10 @@ import { sellerProtectionFitTool } from "../_lib/x402tools/x402-seller-protectio
 import { agentPartnerConversionFitTool } from "../_lib/x402tools/x402-agent-partner-conversion-fit.mjs";
 import { splitPayoutFitTool } from "../_lib/x402tools/x402-split-payout-fit.mjs";
 import { sellerTractionBenchmarkTool } from "../_lib/x402tools/x402-seller-traction-benchmark.mjs";
+import { bundlePayeeClearanceTool } from "../_lib/x402tools/bundle-payee-clearance.mjs";
+import { bundleVendorOnboardingTool } from "../_lib/x402tools/bundle-vendor-onboarding.mjs";
+import { bundleX402SellerAuditTool } from "../_lib/x402tools/bundle-x402-seller-audit.mjs";
+import { counterpartyDossierTool } from "../_lib/x402tools/counterparty-dossier.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -1344,6 +1348,10 @@ export const TOOLS = {
   "fatca-giin-check": fatcaGiinCheckTool,
   "mic-lookup": micLookupTool,
   "nonprofit-eligibility-check": nonprofitEligibilityCheckTool,
+  "bundle-payee-clearance": bundlePayeeClearanceTool,
+  "bundle-vendor-onboarding": bundleVendorOnboardingTool,
+  "bundle-x402-seller-audit": bundleX402SellerAuditTool,
+  "counterparty-dossier": counterpartyDossierTool,
 };
 
 export default async function handler(req, res, deps = {}) {

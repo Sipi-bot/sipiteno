@@ -10,6 +10,7 @@ import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor } from "./x402-discovery-meta.mjs";
 import { parseJsonObjectBody, sendJsonError } from "./json-body.mjs";
 import { advertiseCardOnChallenge, tryCardRail } from "./billing-paid.mjs";
+import { tryPrepaidRail } from "./billing-prepaid.mjs";
 import { extractSipiKey } from "./billing-keys.mjs";
 import { tryPartnerRail } from "./partner-paid.mjs";
 import { extractRapidApiSecret, extractBearer } from "./partner-auth.mjs";
@@ -448,6 +449,12 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (extractSipiKey(req)) {
     const cardValid = tool.validate(query);
     if (!cardValid.ok) return failClosed(cardValid);
+    const prepaidHandled = await tryPrepaidRail({
+      tool, req, res, env, deps: { ...deps, fetch: fetchImpl, env }, valid: cardValid,
+      runTool: async (value) => normalizeToolOut(await tool.run(value, { fetch: fetchImpl, lookup: deps.lookup, env })),
+      record, emit,
+    });
+    if (prepaidHandled) return prepaidHandled;
     const cardHandled = await tryCardRail({
       tool, req, res, env, deps: { ...deps, fetch: fetchImpl, env }, valid: cardValid,
       runTool: async (value) => normalizeToolOut(await tool.run(value, { fetch: fetchImpl, lookup: deps.lookup, env })),

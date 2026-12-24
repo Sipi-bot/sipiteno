@@ -1,7 +1,7 @@
 // Stripe REST helpers for card subscriptions. No Stripe SDK: form-encoded fetch
 // keeps the serverless bundle small and lets tests mock fetch.
 import crypto from "node:crypto";
-import { stripeEnv, planById, PUBLIC_ORIGIN } from "./billing-config.mjs";
+import { stripeEnv, planById, prepaidPackById, prepaidPriceId, PUBLIC_ORIGIN } from "./billing-config.mjs";
 
 const STRIPE_API = "https://api.stripe.com/v1";
 
@@ -109,6 +109,27 @@ export async function createCheckoutSession({ plan, env = process.env, fetch: fe
       "line_items": [{ price, quantity: 1 }],
       metadata: { plan: p.id },
       subscription_data: { metadata: { plan: p.id } },
+    },
+  });
+}
+
+export async function createPrepaidCheckoutSession({ plan, env = process.env, fetch: fetchImpl = fetch, origin = PUBLIC_ORIGIN } = {}) {
+  const pack = prepaidPackById(plan);
+  if (!pack) return { ok: false, status: 400, error: "invalid_plan", hint: "plan must be prepaid_10 or prepaid_29" };
+  const price = prepaidPriceId(pack, env);
+  if (!stripeEnv(env).secret || !price) return { ok: false, status: 503, error: "billing_not_configured" };
+  const success = `${origin}/billing/success?session_id={CHECKOUT_SESSION_ID}`;
+  const cancel = `${origin}/pricing`;
+  return stripeRequest("POST", "/checkout/sessions", {
+    env,
+    fetch: fetchImpl,
+    body: {
+      mode: "payment",
+      success_url: success,
+      cancel_url: cancel,
+      client_reference_id: pack.id,
+      "line_items": [{ price, quantity: 1 }],
+      metadata: { plan: pack.id, plan_type: "prepaid" },
     },
   });
 }

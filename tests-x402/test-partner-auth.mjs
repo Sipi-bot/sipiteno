@@ -37,8 +37,8 @@ async function callTool(slug, query, { headers = {}, env = { SIPI_X402_PAY_TO_WA
   return res;
 }
 
-ok(PAID.length === 669, `PAID registry is 669 (got ${PAID.length})`);
-ok(toolList().length === 670, `MCP tools 670 (got ${toolList().length})`);
+ok(PAID.length === 673, `PAID registry is 673 (got ${PAID.length})`);
+ok(toolList().length === 674, `MCP tools 674 (got ${toolList().length})`);
 ok(CARD_COMPLIANCE_SLUGS.length === 10, `compliance pack has 10 slugs (got ${CARD_COMPLIANCE_SLUGS.length})`);
 ok(timingSafeEqualStr("abc", "abc") === true, "constant-time compare accepts equal secrets");
 ok(timingSafeEqualStr("abc", "abd") === false, "constant-time compare rejects different secrets");

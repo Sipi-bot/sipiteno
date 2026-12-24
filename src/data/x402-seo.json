@@ -1,7 +1,7 @@
 {
- "count": 669,
+ "count": 673,
  "minPrice": "$0.001",
- "maxPrice": "$0.50",
+ "maxPrice": "$1.50",
  "tools": [
   {
    "slug": "preflight",
@@ -5354,6 +5354,38 @@
    "price": "$0.02",
    "priceAtomic": 20000,
    "path": "/api/x402/nonprofit-eligibility-check"
+  },
+  {
+   "slug": "bundle-payee-clearance",
+   "page": "bundle-payee-clearance",
+   "name": "Payee Clearance Bundle",
+   "price": "$0.15",
+   "priceAtomic": 150000,
+   "path": "/api/x402/bundle-payee-clearance"
+  },
+  {
+   "slug": "bundle-vendor-onboarding",
+   "page": "bundle-vendor-onboarding",
+   "name": "Vendor Onboarding Bundle",
+   "price": "$0.35",
+   "priceAtomic": 350000,
+   "path": "/api/x402/bundle-vendor-onboarding"
+  },
+  {
+   "slug": "bundle-x402-seller-audit",
+   "page": "bundle-x402-seller-audit",
+   "name": "x402 Seller Audit Bundle",
+   "price": "$0.50",
+   "priceAtomic": 500000,
+   "path": "/api/x402/bundle-x402-seller-audit"
+  },
+  {
+   "slug": "counterparty-dossier",
+   "page": "counterparty-dossier",
+   "name": "Counterparty Dossier",
+   "price": "$1.50",
+   "priceAtomic": 1500000,
+   "path": "/api/x402/counterparty-dossier"
   }
  ]
 }

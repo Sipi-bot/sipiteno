@@ -1,6 +1,6 @@
 # Sipiteno
 
-> Sipiteno sells 669 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $0.50 per call in USDC with the x402 protocol, and gets a JSON answer. The 402 challenge accepts list Base USDC (eip155:8453) and BSC USDC (eip155:56) rails; MPP (Tempo) arrives as a separate MPP-PROBLEM/MPP challenge header on the same 402, and XRPL is opt-in via ?rail=xrpl. No API key needed for pay-per-call. Every tool has a free preview.
+> Sipiteno sells 673 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $1.50 per call in USDC with the x402 protocol, and gets a JSON answer. The 402 challenge accepts list Base USDC (eip155:8453) and BSC USDC (eip155:56) rails; MPP (Tempo) arrives as a separate MPP-PROBLEM/MPP challenge header on the same 402, and XRPL is opt-in via ?rail=xrpl. No API key needed for pay-per-call. Every tool has a free preview.
 
 Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 
@@ -27,11 +27,15 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links
 - [x402 catalog (HTML)](https://sipiteno.com/x402-catalog.html): the catalog as a browsable HTML page
 - [Agent Fleet Digest](https://sipiteno.com/agent-fleet-digest): weekly report on what 2,100+ sellers list at which price ($29/mo)
-- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers; $19/mo founding (list $29/mo)
+- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers; $29/month
+- [Organic Payer Audit](https://sipiteno.com/pricing): $750 one-time for funded x402 teams; custom multi-domain $1,500 by invoice
+- [Agent Launch](https://sipiteno.com/pricing): $499 one-time merchant launch
+- [Prepaid credits](https://sipiteno.com/pricing): $10 or $29 one-time packs, 12-month validity, sipi_ key on every paid endpoint
+- Outcome bundles: [bundle-payee-clearance](https://sipiteno.com/api/x402/bundle-payee-clearance) ($0.15, preview [bundle-payee-clearance-preview](https://sipiteno.com/api/x402/bundle-payee-clearance-preview)), [bundle-vendor-onboarding](https://sipiteno.com/api/x402/bundle-vendor-onboarding) ($0.35, preview [bundle-vendor-onboarding-preview](https://sipiteno.com/api/x402/bundle-vendor-onboarding-preview)), [bundle-x402-seller-audit](https://sipiteno.com/api/x402/bundle-x402-seller-audit) ($0.50, preview [bundle-x402-seller-audit-preview](https://sipiteno.com/api/x402/bundle-x402-seller-audit-preview)), [counterparty-dossier](https://sipiteno.com/api/x402/counterparty-dossier) ($1.50, preview [counterparty-dossier-preview](https://sipiteno.com/api/x402/counterparty-dossier-preview))
 - [State of x402 sellers](https://sipiteno.com/x402-seller-scorecard): payment-conformance scorecard of 44 paid routes, probed 23 Dec 2026; free read
 - [Connect Claude, ChatGPT, Cursor](https://sipiteno.com/connect): remote MCP server https://sipiteno.com/mcp
 - [Pay-per-call compliance audit API](https://sipiteno.com/pay-per-call-compliance-audit-api-alternative): cookie-consent-audit and wcag-page-audit at $0.03 USDC per call
-- [670 live MCP tools with pay-per-call pricing](https://sipiteno.com/mcp-tools-pay-per-call): https://sipiteno.com/mcp, 669 paid tools plus free list_tools_pricing
+- [674 live MCP tools with pay-per-call pricing](https://sipiteno.com/mcp-tools-pay-per-call): https://sipiteno.com/mcp, 673 paid tools plus free list_tools_pricing
 - [Claude MCP Skills](https://sipiteno.com/claude-mcp-skills-for-paid-mcp-servers): SKILL.md over a paid MCP server
 - [WCAG page audit](https://sipiteno.com/api/x402/wcag-page-audit): static WCAG 2.2 A/AA audit of one public HTML page, $0.03/call
 - [Cookie consent audit](https://sipiteno.com/api/x402/cookie-consent-audit): GDPR and ePrivacy pre-consent check of one public HTML page, $0.03/call
@@ -85,7 +89,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 - x402 manifest: https://sipiteno.com/.well-known/x402
 - OpenAPI: https://sipiteno.com/openapi.json
 - Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json
-- Full tool list (669 tools with price): https://sipiteno.com/llms-full.txt
+- Full tool list (673 tools with price): https://sipiteno.com/llms-full.txt
 - Sitemap: https://sipiteno.com/sitemap.xml
 
 ## Other Sipiteno offers

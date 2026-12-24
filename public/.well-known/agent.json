@@ -2,7 +2,7 @@
   "version": "1.3",
   "origin": "sipiteno.com",
   "display_name": "Sipiteno Agent Pre-checks",
-  "description": "669 pay-per-call x402 APIs for AI agents: x402 preflight, trust checks, OFAC sanctions screening, IBAN/BIC validation, EU VAT VIES checks, domain trust, Base token safety, and pre-sign tx guards. Free preview on every tool, no API keys.",
+  "description": "673 pay-per-call x402 APIs for AI agents: x402 preflight, trust checks, OFAC sanctions screening, IBAN/BIC validation, EU VAT VIES checks, domain trust, Base token safety, and pre-sign tx guards. Free preview on every tool, no API keys.",
   "contact": "sales@sipiteno.com",
   "documentation": "https://sipiteno.com/llms.txt",
   "discovery": {

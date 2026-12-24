@@ -38,6 +38,8 @@ jobs:
           python3 -m pip install pytest
           python3 -m pytest packages/sipiteno-preflight
           node tests-x402/test-embeds.mjs
+      - name: Price sync, prepaid credits, and outcome bundles
+        run: node tests-x402/test-price-sync-credits-bundles.mjs
       - run: npm run build
       - name: Smoke-check build output
         run: bash scripts/predeploy-check.sh

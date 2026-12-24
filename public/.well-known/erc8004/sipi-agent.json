@@ -1,7 +1,7 @@
 {
   "type": "https://eips.ethereum.org/EIPS/eip-8004",
   "name": "Sipiteno agent-prechecks",
-  "description": "Deterministic paid pre-checks and verdicts for AI agents that move money or install dependencies: pre-sign sign-or-stop, gas verdicts, dependency trust, agent job audits. 655 machine-payable tools priced per call in USDC on Base via x402 v2. No accounts, no API keys, no subscriptions.",
+  "description": "Deterministic paid pre-checks and verdicts for AI agents that move money or install dependencies: pre-sign sign-or-stop, gas verdicts, dependency trust, agent job audits. 673 machine-payable tools priced per call in USDC on Base via x402 v2. Pay-per-call needs no API key; optional sipi_ prepaid or subscription keys are also accepted.",
   "services": [
     {
       "name": "mcp",
