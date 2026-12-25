@@ -33,6 +33,8 @@ jobs:
         run: node tests-x402/test-all-access-billing.mjs
       - name: Bazaar compact header tests
         run: node tests-x402/test-bazaar-header.mjs
+      - name: Base PayAI facilitator tests
+        run: node tests-x402/test-base-facilitator.mjs
       - name: Referral receipts and scoreboard tests
         run: node tests-x402/test-referral-receipts-scoreboard.mjs
       - name: Embed package tests

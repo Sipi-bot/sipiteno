@@ -3,8 +3,9 @@
 // tool produced a real answer -> return the answer with PAYMENT-RESPONSE.
 // If input is invalid we answer 400 before touching the payment; if the upstream source cannot be reached
 // we answer 424/502 and never call settle, so the signed authorization expires unused and nobody is charged.
-// Facilitator: Coinbase CDP (Bazaar indexing) when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set, otherwise
-// AGENTMAIL_X402_FACILITATOR or facilitator.payai.network. payTo always comes from SIPI_X402_PAY_TO_WALLET.
+// Facilitator: Base verify/settle defaults to PayAI (same as BSC). Set X402_BASE_FACILITATOR=cdp to
+// route Base through Coinbase CDP when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set. payTo always
+// comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor } from "./x402-discovery-meta.mjs";
@@ -56,6 +57,42 @@ export const BSC_CHAIN = "eip155:56";
 export const USDC_BSC = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d";
 export const PAYAI_FACILITATOR = "https://facilitator.payai.network";
 export const PUBLIC_URL = "https://sipiteno.com";
+
+// Base (eip155:8453) defaults to PayAI. CDP is opt-in via X402_BASE_FACILITATOR=cdp
+// and still requires CDP API keys. tool.facilitator === "payai" always pins PayAI
+// (source-search: CDP rejected those payloads on 2026-12-08).
+export function resolveBaseFacilitator(env = {}, tool = {}) {
+  if (tool && tool.facilitator === "payai") return "payai";
+  const flag = String((env && env.X402_BASE_FACILITATOR) || "payai").trim().toLowerCase();
+  if (flag !== "cdp") return "payai";
+  const keyId = String((env && env.CDP_API_KEY_ID) || "").trim();
+  const keySecret = (env && env.CDP_API_KEY_SECRET) || "";
+  return keyId && keySecret ? "cdp" : "payai";
+}
+
+// x402 exact on Base is a signed EIP-3009 (or Permit2) authorization over the USDC
+// token domain. The facilitator URL is not part of the signed payload, so the same
+// X-PAYMENT blob can be verified and settled by CDP or PayAI. PayAI /supported lists
+// x402Version 2, scheme exact, network eip155:8453, plus the bazaar extension.
+export function exactBasePayloadFacilitatorAgnostic(payload, reqs) {
+  if (!payload || typeof payload !== "object") return false;
+  if (!reqs || reqs.scheme !== "exact") return false;
+  if (reqs.network !== BASE_CHAIN) return false;
+  if (String(reqs.asset || "").toLowerCase() !== USDC_BASE.toLowerCase()) return false;
+  return true;
+}
+
+// CDP billing failures surface as payment_settlement_failed (or a missing reason,
+// which this route already maps to that code) and as the portal payment-method
+// message. Buyer-side failures (insufficient funds, bad signature) stay on CDP.
+export function cdpSettleNeedsPayaiFallback(settled) {
+  if (!settled || settled.success) return false;
+  if (settled.transportError) return false;
+  const reason = String(settled.errorReason || settled.invalidReason || "").trim();
+  const blob = [reason, settled.errorMessage, settled.invalidMessage, settled.detail].filter(Boolean).join(" ");
+  if (!reason || reason === "payment_settlement_failed") return true;
+  return /valid payment method|add a payment method|portal\.cdp\.coinbase\.com/i.test(blob);
+}
 
 function b64url(buf) {
   return Buffer.from(buf).toString("base64url");
@@ -175,8 +212,11 @@ export function challengeFor(tool, payTo, opts = {}) {
   };
   const bazaar = { ...bazaarFor(tool), ...(disc.category ? { category: disc.category } : {}), ...(disc.tags ? { tags: disc.tags } : {}) };
   const extra = typeof tool.extraExtensions === "function" ? tool.extraExtensions() : {};
-  const facilitators = { default: "https://api.cdp.coinbase.com/platform/v2/x402", cdp: "https://api.cdp.coinbase.com/platform/v2/x402" };
-  const howto = "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header. Rail 3: MPP Tempo (tempo:4217)."
+  const baseFacilitator = resolveBaseFacilitator(opts.env || process.env, tool);
+  const defaultFacilitatorUrl = baseFacilitator === "cdp" ? CDP_FACILITATOR : PAYAI_FACILITATOR;
+  const facilitators = { default: defaultFacilitatorUrl, payai: PAYAI_FACILITATOR, cdp: CDP_FACILITATOR };
+  const baseFacilitatorLabel = baseFacilitator === "cdp" ? "CDP facilitator" : "PayAI facilitator";
+  const howto = "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via " + baseFacilitatorLabel + " (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header. Rail 3: MPP Tempo (tempo:4217)."
     + (xrplEntry
       ? " Rail 4: XRPL payment of accepts[2].amount drops to accepts[2].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash."
       : " Rail 3 (XRPL, opt-in): append ?rail=xrpl to this URL (or send Accept: application/x402+xrpl) to receive XRPL terms (drops to the XRPL wallet, memo MemoType=sipiteno MemoData=<slug> utf-8 hex), pay, then retry with X-RPPL-TX header = tx hash.")
@@ -387,7 +427,7 @@ export async function servePaid(tool, req, res, deps = {}) {
         return res.status(pre.status || 400).json({ ok: false, error: pre.error, hint: pre.hint, charged: false, note: "no payment was taken" });
       }
     }
-    const { challenge: probeChallengeRaw } = challengeFor(tool, PAY_TO, { xrpl: false });
+    const { challenge: probeChallengeRaw } = challengeFor(tool, PAY_TO, { xrpl: false, env });
     const probeChallenge = advertiseCardOnChallenge(tool, env, probeChallengeRaw);
     const probeBody = { ...probeChallenge, error: "Payment required", note: `Use ${allowedMethod} on ${tool.path}; invalid input is rejected before the 402 challenge.` };
     // B1: slim base64 blob in the header; full terms stay in the JSON body.
@@ -410,11 +450,10 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   const CDP_KEY_ID = String(env.CDP_API_KEY_ID || "").trim();
   const CDP_KEY_SECRET = env.CDP_API_KEY_SECRET || "";
-  const USE_CDP = Boolean(CDP_KEY_ID && CDP_KEY_SECRET) && tool.facilitator !== "payai";
-  const FACILITATOR = USE_CDP ? CDP_FACILITATOR : String(env.AGENTMAIL_X402_FACILITATOR || "https://facilitator.payai.network").replace(/\/$/, "");
+  const USE_CDP = resolveBaseFacilitator(env, tool) === "cdp";
 
   const wantsXrpl = /(?:\?|&)rail=xrpl/i.test(req.url || "") || String((req.headers && req.headers.accept) || "").toLowerCase().includes("xrpl");
-  const built = challengeFor(tool, PAY_TO, { xrpl: wantsXrpl });
+  const built = challengeFor(tool, PAY_TO, { xrpl: wantsXrpl, env });
   const requirements = built.requirements;
   const resource = built.resource;
   const bazaar = built.bazaar;
@@ -646,9 +685,10 @@ export async function servePaid(tool, req, res, deps = {}) {
     return paymentRequired("invalid_payment_signature");
   }
   if (!payload || typeof payload !== "object") return paymentRequired("invalid_payment_signature");
-  // Rail selection (19 Dec): the buyer echoes the accepted requirements back
-  // (payload.accepted.network per x402 v2). Verify/settle against THAT network's
-  // entry: Base -> CDP facilitator, BSC -> PayAI facilitator (CDP lacks eip155:56).
+  // Rail selection (19 Dec, Base default PayAI 25 Dec): the buyer echoes the
+  // accepted requirements back (payload.accepted.network per x402 v2). Verify/settle
+  // against THAT network's entry: Base -> PayAI by default (CDP if
+  // X402_BASE_FACILITATOR=cdp), BSC -> PayAI facilitator (CDP lacks eip155:56).
   const payerAccepted = payload.accepted && typeof payload.accepted === "object" ? payload.accepted : null;
   const payerNetwork = String((payerAccepted && payerAccepted.network) || payload.network || BASE_CHAIN);
   const payRequirements = (Array.isArray(challenge.accepts) ? challenge.accepts : [requirements]).find((a) => a && a.network === payerNetwork) || requirements;
@@ -666,13 +706,14 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
 
   let lastExtensionResponses = null;
-  async function facilitator(endpoint, reqs) {
+  async function facilitator(endpoint, reqs, { forcePayai = false } = {}) {
     const railReqs = reqs || requirements;
     const isBscRail = railReqs.network === BSC_CHAIN;
-    const facUrl = isBscRail ? PAYAI_FACILITATOR : FACILITATOR;
+    const useCdp = USE_CDP && !isBscRail && !forcePayai;
+    const facUrl = useCdp ? CDP_FACILITATOR : PAYAI_FACILITATOR;
     try {
       const headers = { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/2.2" };
-      if (USE_CDP && !isBscRail) {
+      if (useCdp) {
         const u = new URL(facUrl + "/" + endpoint);
         headers.Authorization = "Bearer " + cdpJwt(CDP_KEY_ID, CDP_KEY_SECRET, "POST", u.host, u.pathname);
       }
@@ -717,7 +758,20 @@ export async function servePaid(tool, req, res, deps = {}) {
     });
   }
 
-  const settled = await facilitator("settle", payRequirements);
+  let settled = await facilitator("settle", payRequirements);
+  // CDP settle can fail with payment_settlement_failed when the merchant CDP
+  // account has no payment method. The exact-scheme Base payload is facilitator-
+  // agnostic, and EIP-3009/Permit2 nonces are single-use, so a PayAI retry cannot
+  // double-charge. Skip fallback when the payload is not Base exact USDC.
+  if (
+    USE_CDP
+    && payRequirements.network === BASE_CHAIN
+    && exactBasePayloadFacilitatorAgnostic(payload, payRequirements)
+    && cdpSettleNeedsPayaiFallback(settled)
+  ) {
+    const fallback = await facilitator("settle", payRequirements, { forcePayai: true });
+    if (fallback && (fallback.success || fallback.errorReason || fallback.transportError)) settled = fallback;
+  }
   await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: Boolean(settled.success), error: settled.success ? null : "settle_failed" });
   x402Track(settled.success ? "x402_settled" : "x402_settle_failed", {
     tool: tool.slug,
