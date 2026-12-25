@@ -6,11 +6,12 @@ function iso(d) {
   return (d instanceof Date ? d : new Date(d)).toISOString();
 }
 
-export function periodFromSubscription(sub) {
+export function periodFromSubscription(sub, plan) {
   const start = sub && (sub.current_period_start || (sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].current_period_start));
   const end = sub && (sub.current_period_end || (sub.items && sub.items.data && sub.items.data[0] && sub.items.data[0].current_period_end));
   const startMs = start ? Number(start) * (Number(start) < 1e12 ? 1000 : 1) : Date.now();
-  const endMs = end ? Number(end) * (Number(end) < 1e12 ? 1000 : 1) : Date.now() + 32 * 86400 * 1000;
+  const fallbackDays = plan && plan.interval === "year" ? 365 : 32;
+  const endMs = end ? Number(end) * (Number(end) < 1e12 ? 1000 : 1) : Date.now() + fallbackDays * 86400 * 1000;
   return { period_start: iso(startMs), period_end: iso(endMs) };
 }
 
@@ -43,6 +44,7 @@ export async function issueOrRenewKey(store, {
       quota_limit: plan.quota,
       period_start,
       period_end,
+      quota_window_start: period_start,
       stripe_customer_id: customer_id || existing.stripe_customer_id,
     });
     return { ok: true, created: false, record: renewed || existing, api_key: null };
@@ -56,6 +58,7 @@ export async function issueOrRenewKey(store, {
     quota_remaining: plan.quota,
     period_start,
     period_end,
+    quota_window_start: period_start,
     stripe_customer_id: customer_id || null,
     stripe_subscription_id: subscription_id,
     stripe_session_id: session_id || null,
@@ -69,12 +72,27 @@ export async function issueOrRenewKey(store, {
   return { ok: true, created: true, record: rec, api_key };
 }
 
+const MONTH_MS = 30 * 86400 * 1000;
+
+export async function refreshAnnualMonthlyQuota(store, rec) {
+  if (!store || !rec || rec.plan !== "all_access_annual") return rec;
+  const windowStart = Date.parse(rec.quota_window_start || rec.period_start);
+  if (!Number.isFinite(windowStart) || Date.now() - windowStart < MONTH_MS) return rec;
+  if (typeof store.resetMonthlyQuota !== "function") return rec;
+  const reset = await store.resetMonthlyQuota(rec.key_hash, {
+    quota_remaining: rec.quota_limit,
+    quota_window_start: iso(Date.now()),
+  });
+  return reset || rec;
+}
+
 export async function authorizeCardKey(store, rawKey) {
   if (!store || !rawKey) return { ok: false };
-  const rec = await store.getByHash(hashApiKey(rawKey));
+  let rec = await store.getByHash(hashApiKey(rawKey));
   if (!rec || rec.status !== "active") return { ok: false };
   if (rec.plan_type === "prepaid" || rec.plan === "prepaid_10" || rec.plan === "prepaid_29") return { ok: false };
   if (Date.parse(rec.period_end) <= Date.now()) return { ok: false };
+  rec = await refreshAnnualMonthlyQuota(store, rec);
   if (!(rec.quota_remaining > 0)) return { ok: false };
   return { ok: true, record: rec };
 }

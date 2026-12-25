@@ -58,6 +58,7 @@ lines.push("- [Poppy readiness check](https://sipiteno.com/poppy-readiness-check
 lines.push("- [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores; free scan");
 lines.push("- [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price");
 lines.push("- [Agent Compliance Pack](https://sipiteno.com/compliance-pack): $29/month, 2,500 requests across 10 compliance APIs, card via Stripe, sipi_ key");
+lines.push("- [All-Access](https://sipiteno.com/pricing): $490/year bundle with Compliance API Pro, SanctionsAI Starter, 402Watch (up to 5 domains), PaidByBots Fast-Track and Launch Boost");
 lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links");
 lines.push("- [x402 catalog (HTML)](https://sipiteno.com/x402-catalog.html): the catalog as a browsable HTML page");
 lines.push("- [Agent Fleet Digest](https://sipiteno.com/agent-fleet-digest): weekly report on what 2,100+ sellers list at which price ($29/mo)");

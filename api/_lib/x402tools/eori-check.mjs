@@ -65,7 +65,7 @@ export const eoriCheckTool = {
   serviceName: "Sipiteno EU EORI Check (EOS)",
   tags: ["eori", "eu", "customs", "eos", "kyb", "compliance"],
   description:
-    "Validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
+    "EORI check by Sipiteno: validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
   params: { eori: { description: "One EORI or up to 10 comma-separated EORI numbers, e.g. DE123456789012345" } },
   required: ["eori"],
   exampleQuery: { eori: "DE123456789012345" },

@@ -32,6 +32,17 @@ export const CARD_PLANS = {
     audit_log_export: true,
     price_env: "STRIPE_PRICE_PRO",
   },
+  all_access_annual: {
+    id: "all_access_annual",
+    name: "All-Access",
+    price_usd: 490,
+    interval: "year",
+    quota: 15000,
+    audit_log_export: true,
+    price_env: "STRIPE_PRICE_ALL_ACCESS_ANNUAL",
+    price_fallback: "price_1UqSAPCwGoUDklRe2uoA5JUH",
+    payment_link: "https://buy.stripe.com/3cI8wOeNlg3SfQW07u0x222",
+  },
   partner: {
     id: "partner",
     name: "Partner",
@@ -66,6 +77,8 @@ export const PREPAID_PACKS = {
 
 export const KEY_PREFIX = "sipi_";
 export const PUBLIC_ORIGIN = "https://sipiteno.com";
+export const ALL_ACCESS_PRICE_FALLBACK = "price_1UqSAPCwGoUDklRe2uoA5JUH";
+export const ALL_ACCESS_PAYMENT_LINK = "https://buy.stripe.com/3cI8wOeNlg3SfQW07u0x222";
 
 const CARD_SLUG_SET = new Set(CARD_COMPLIANCE_SLUGS);
 
@@ -79,6 +92,7 @@ export function stripeEnv(env = process.env) {
     webhook: String(env.STRIPE_WEBHOOK_SECRET || "").trim(),
     starter: String(env.STRIPE_PRICE_STARTER || "").trim(),
     pro: String(env.STRIPE_PRICE_PRO || "").trim(),
+    all_access_annual: String(env.STRIPE_PRICE_ALL_ACCESS_ANNUAL || "").trim() || ALL_ACCESS_PRICE_FALLBACK,
     prepaid_10: String(env.STRIPE_PRICE_PREPAID_10 || "").trim(),
     prepaid_29: String(env.STRIPE_PRICE_PREPAID_29 || "").trim(),
   };
@@ -104,8 +118,18 @@ export function stripeWebhookConfigured(env = process.env) {
 
 export function planById(plan) {
   const id = String(plan || "").toLowerCase();
-  if (id === "starter" || id === "pro" || id === "partner") return CARD_PLANS[id];
+  if (id === "starter" || id === "pro" || id === "partner" || id === "all_access_annual") return CARD_PLANS[id];
   return null;
+}
+
+export function isProLevelPlan(planId) {
+  const id = String(planId || "");
+  return id === "pro" || id === "all_access_annual";
+}
+
+export function allAccessCheckoutConfigured(env = process.env) {
+  const s = stripeEnv(env);
+  return Boolean(s.secret && s.all_access_annual);
 }
 
 export function prepaidPackById(plan) {
@@ -142,6 +166,7 @@ export function planFromPriceId(priceId, env = process.env) {
   const id = String(priceId || "");
   if (id && id === s.starter) return CARD_PLANS.starter;
   if (id && id === s.pro) return CARD_PLANS.pro;
+  if (id && (id === s.all_access_annual || id === ALL_ACCESS_PRICE_FALLBACK)) return CARD_PLANS.all_access_annual;
   return null;
 }
 
@@ -163,6 +188,15 @@ export function cardHint(env = process.env) {
         quota: CARD_PLANS.pro.quota,
         audit_log_export: true,
         checkout_url: PUBLIC_ORIGIN + "/api/billing/checkout?plan=pro",
+      },
+      {
+        id: "all_access_annual",
+        price_usd: CARD_PLANS.all_access_annual.price_usd,
+        interval: "year",
+        quota: CARD_PLANS.all_access_annual.quota,
+        audit_log_export: true,
+        checkout_url: PUBLIC_ORIGIN + "/api/billing/checkout?plan=all_access_annual",
+        payment_link: ALL_ACCESS_PAYMENT_LINK,
       },
     ],
     auth: "Authorization: Bearer sipi_...",

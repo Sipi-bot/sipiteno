@@ -124,7 +124,7 @@ export const securityTxtAuditTool = {
   priceLabel: "0.02",
   serviceName: "Sipiteno security.txt RFC 9116 Audit",
   tags: ["security", "security.txt", "rfc9116", "vulnerability-disclosure", "vendor-risk", "compliance"],
-  description: "security-txt-audit: check whether a domain publishes a valid security.txt (RFC 9116) before an agent reports a vulnerability or scores vendor security hygiene. Probes /.well-known/security.txt then /security.txt and returns present, location, Contact entries, Expires with days left, expired flag, Policy, Encryption, Canonical match, PGP signature, content type, issues and a 0-100 score. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain does not answer.",
+  description: "security.txt audit by Sipiteno: check whether a domain publishes a valid security.txt (RFC 9116) before an agent reports a vulnerability or scores vendor security hygiene. Probes /.well-known/security.txt then /security.txt and returns present, location, Contact entries, Expires with days left, expired flag, Policy, Encryption, Canonical match, PGP signature, content type, issues and a 0-100 score. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain does not answer.",
   params: { domain: { description: "Public domain to audit, e.g. google.com (a URL is also accepted)" } },
   required: ["domain"],
   exampleInput: { domain: "google.com" },

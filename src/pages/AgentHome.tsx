@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
+import AllAccessCard from "@/components/AllAccessCard";
 import seo from "@/data/x402-seo.json";
 
 // Homepage = the x402 agent tools (SEO fixes 16 Dec 2026, approved by Maryan 16 Dec 22:08).
@@ -120,8 +121,25 @@ export default function AgentHome() {
           </div>
         </section>
 
+        {/* PRICING */}
+        <section id="pricing" className="py-16 md:py-20">
+          <div className="container mx-auto px-4 md:px-6">
+            <h2 className="text-2xl md:text-3xl font-bold">Pricing</h2>
+            <p className="mt-4 max-w-2xl text-muted-foreground">
+              Card plan for agents: the{" "}
+              <Link to="/compliance-pack" className="text-primary underline underline-offset-4">
+                Agent Compliance Pack
+              </Link>
+              {" "}($29/month, 2,500 requests, 10 compliance APIs). All-Access is the annual bundle.
+            </p>
+            <div className="mt-8 max-w-3xl">
+              <AllAccessCard />
+            </div>
+          </div>
+        </section>
+
         {/* OTHER OFFERS */}
-        <section className="py-16 md:py-20">
+        <section className="py-16 md:py-20 bg-muted">
           <div className="container mx-auto px-4 md:px-6">
             <h2 className="text-2xl md:text-3xl font-bold">Other Sipiteno offers</h2>
             <p className="mt-4 max-w-2xl text-muted-foreground">

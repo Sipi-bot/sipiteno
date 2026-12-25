@@ -4,6 +4,7 @@ import { CheckCircle, DollarSign, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import SEOHead from "@/components/SEOHead";
+import AllAccessCard from "@/components/AllAccessCard";
 import seo from "@/data/x402-seo.json";
 
 // /pricing = x402 pay-per-call prices (SEO fixes, 16 Dec 2026, approved by Maryan 16 Dec 22:08).
@@ -32,7 +33,7 @@ const modal = [...tiers].sort((a, b) => b.tools.length - a.tools.length)[0];
 const Pricing = () => {
   const title = `x402 Tool Pricing: ${seo.minPrice} to ${seo.maxPrice} per Call, Free Preview | Sipiteno`;
   const canonicalUrl = "https://sipiteno.com/pricing";
-  const description = `Prices for all ${seo.count} Sipiteno x402 tools: free preview first, then ${seo.minPrice} to ${seo.maxPrice} per paid call in USDC on Base. Compliance APIs also offer Starter $29 and Pro $99 monthly card plans.`;
+  const description = `Prices for all ${seo.count} Sipiteno x402 tools: free preview first, then ${seo.minPrice} to ${seo.maxPrice} per paid call in USDC on Base. Compliance APIs also offer Starter $29 and Pro $99 monthly card plans, plus All-Access at $490/year.`;
 
   return (
     <>
@@ -138,6 +139,10 @@ const Pricing = () => {
                   </Button>
                 </CardContent>
               </Card>
+            </div>
+
+            <div className="max-w-4xl mx-auto mb-16">
+              <AllAccessCard />
             </div>
 
             <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">

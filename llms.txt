@@ -24,6 +24,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [WooCommerce UCP checklist](https://sipiteno.com/woocommerce-ucp-checklist): 9-point agent-readiness checklist for Woo stores; free scan
 - [Pricing](https://sipiteno.com/pricing): price per call for every tool, grouped by price
 - [Agent Compliance Pack](https://sipiteno.com/compliance-pack): $29/month, 2,500 requests across 10 compliance APIs, card via Stripe, sipi_ key
+- [All-Access](https://sipiteno.com/pricing): $490/year bundle with Compliance API Pro, SanctionsAI Starter, 402Watch (up to 5 domains), PaidByBots Fast-Track and Launch Boost
 - [x402 catalog](https://sipiteno.com/x402-catalog): catalog with free preview links
 - [x402 catalog (HTML)](https://sipiteno.com/x402-catalog.html): the catalog as a browsable HTML page
 - [Agent Fleet Digest](https://sipiteno.com/agent-fleet-digest): weekly report on what 2,100+ sellers list at which price ($29/mo)
@@ -51,7 +52,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 
 ## Core pre-check tools
 
-- [Vendor Legal & ToS Risk Audit](https://sipiteno.com/vendor-legal-risk-api-for-ai-agents): $0.03 per call. vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data.
+- [Vendor Legal & ToS Risk Audit](https://sipiteno.com/vendor-legal-risk-api-for-ai-agents): $0.03 per call. Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data.
 - [x402 Pay Preflight](https://sipiteno.com/x402-tools/preflight): $0.005 per call. Check an x402/MPP endpoint before your agent pays it.
 - [FX Rate (ECB)](https://sipiteno.com/x402-tools/fx-rate): $0.002 per call. ECB reference rates for 30 currencies.
 - [x402 Trust Check](https://sipiteno.com/x402-tools/trust-check): $0.005 per call. Public-signal check of an x402 endpoint (never pays it): 402 challenge, Coinbase Bazaar 30-day payers and calls, PayAPI Market listed or settlement-verified flag.

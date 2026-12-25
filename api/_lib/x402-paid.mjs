@@ -269,14 +269,91 @@ import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./x40
 
 // B1 17 Dec: the PAYMENT-REQUIRED header must stay under 1.8 KB (large base64
 // blobs trip HEADERS_OVERFLOW in Node/edge proxies before the client signs).
-// The header carries protocol fields only; the full terms (description, schema,
-// extensions.bazaar) stay in the 402 JSON body.
-function slimChallengeHeader(challenge) {
+// Compact bazaar info is included when the base64 stays at or under 1750 bytes.
+// The full schema and untruncated examples stay in the 402 JSON body.
+export const HEADER_B64_MAX = 1750;
+
+function clipHeaderValue(value, max = 48) {
+  if (typeof value === "string") return value.length > max ? value.slice(0, max) : value;
+  return value;
+}
+
+function compactHeaderParams(obj, max = 48) {
+  const out = {};
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return out;
+  for (const [k, v] of Object.entries(obj)) {
+    if (k === "now" || v == null) continue;
+    if (typeof v === "string" || typeof v === "number" || typeof v === "boolean") out[k] = clipHeaderValue(v, max);
+    if (Object.keys(out).length >= 4) break;
+  }
+  return out;
+}
+
+function compactHeaderOutput(example) {
+  if (!example || typeof example !== "object" || Array.isArray(example)) return { ok: true };
+  const out = {};
+  for (const [k, v] of Object.entries(example)) {
+    if (v == null || typeof v === "string" || typeof v === "number" || typeof v === "boolean") {
+      out[k] = clipHeaderValue(v, 40);
+    }
+    if (Object.keys(out).length >= 3) break;
+  }
+  return Object.keys(out).length ? out : { ok: true };
+}
+
+export function compactBazaarInfo(info, { max = 48 } = {}) {
+  if (!info || !info.input) return null;
+  const input = { type: info.input.type || "http", method: info.input.method };
+  if (info.input.method === "POST") {
+    input.bodyType = info.input.bodyType || "json";
+    input.body = compactHeaderParams(info.input.body, max);
+  } else {
+    input.queryParams = compactHeaderParams(info.input.queryParams, max);
+  }
+  return {
+    input,
+    output: { type: "json", example: compactHeaderOutput(info.output && info.output.example) },
+  };
+}
+
+function headerFits(obj) {
+  return Buffer.from(JSON.stringify(obj)).toString("base64").length <= HEADER_B64_MAX;
+}
+
+function withBazaarInfo(slim, info) {
+  return { ...slim, extensions: { bazaar: { info } } };
+}
+
+function slimProtocolHeader(challenge) {
   return {
     x402Version: challenge.x402Version,
     resource: { url: challenge.resource.url, mimeType: challenge.resource.mimeType || "application/json" },
     accepts: challenge.accepts,
   };
+}
+
+export function slimChallengeHeader(challenge) {
+  const slim = slimProtocolHeader(challenge);
+  const info = challenge && challenge.extensions && challenge.extensions.bazaar && challenge.extensions.bazaar.info;
+  const compact = compactBazaarInfo(info);
+  if (!compact) return slim;
+  const candidates = [
+    compact,
+    { input: compact.input, output: { type: "json", example: { ok: true } } },
+    { input: compact.input },
+  ];
+  const tighter = compactBazaarInfo(info, { max: 24 });
+  if (tighter) {
+    candidates.push(
+      { input: tighter.input, output: { type: "json", example: { ok: true } } },
+      { input: tighter.input },
+    );
+  }
+  for (const candidate of candidates) {
+    const withExt = withBazaarInfo(slim, candidate);
+    if (headerFits(withExt)) return withExt;
+  }
+  return slim;
 }
 const b64Slim = (challenge) => Buffer.from(JSON.stringify(slimChallengeHeader(challenge))).toString("base64");
 

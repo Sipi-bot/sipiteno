@@ -1371,7 +1371,9 @@ export default async function handler(req, res, deps = {}) {
       try {
         const o = JSON.parse(Buffer.from(String(v), "base64").toString("utf8"));
         if (!o || typeof o !== "object" || Array.isArray(o) || o.disclaimer !== undefined) return v;
-        return Buffer.from(JSON.stringify(withDisclaimer(o))).toString("base64");
+        const next = Buffer.from(JSON.stringify(withDisclaimer(o))).toString("base64");
+        // B1: keep PAYMENT-REQUIRED under 1.8KB even after the mydata disclaimer is added.
+        return next.length < 1800 ? next : v;
       } catch { return v; }
     };
     if (typeof res.setHeader === "function") {
