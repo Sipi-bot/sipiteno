@@ -181,7 +181,7 @@ export const defiYieldsTool = {
     const { chain, project, minTvl, limit, stableOnly } = v;
     let data;
     try {
-      const res = await fetchImpl(API, { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
+      const res = await fetchImpl(API, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
       if (!res.ok) throw new Error("upstream " + res.status);
       const j = await res.json();
       data = j?.data;

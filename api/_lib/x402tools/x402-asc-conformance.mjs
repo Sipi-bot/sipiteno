@@ -236,7 +236,7 @@ export const ascConformanceTool = {
     if (v.url && !v.object) {
       const r = await fetch(await assertPublicHttpUrl(v.url), {
         headers: { "User-Agent": "sipiteno-x402-conformance/1.0 (portfolio tool; contact sales@sipiteno.com)" },
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(5000),
       });
       if (!r.ok) {
         return {

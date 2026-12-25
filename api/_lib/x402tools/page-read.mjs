@@ -123,7 +123,7 @@ export const pageReadTool = {
     if (robots === "disallowed") return { ok: false, status: 424, error: "blocked_by_robots_txt", note: "the site's robots.txt disallows this path for our fetcher, so we did not fetch it and no payment was taken" };
     let g;
     try {
-      g = await guardedFetch(url, { headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,text/plain;q=0.8,*/*;q=0.5", "Accept-Language": "en" }, signal: AbortSignal.timeout(12000) }, { fetch: fetchImpl, lookup });
+      g = await guardedFetch(url, { headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,text/plain;q=0.8,*/*;q=0.5", "Accept-Language": "en" }, signal: AbortSignal.timeout(5000) }, { fetch: fetchImpl, lookup });
     } catch (e) {
       return { ok: false, status: /host_not_allowed|dns_failed|invalid_url|only_http|non_default_port|credentials|too_many_redirects/.test(String(e.message)) ? 424 : 502, error: String(e.message || "fetch_failed").slice(0, 60), note: "the page could not be fetched, so no payment was taken" };
     }

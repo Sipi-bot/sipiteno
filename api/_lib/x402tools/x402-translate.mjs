@@ -40,7 +40,7 @@ export const translateTool = {
   async run(v) {
     let raw;
     try {
-      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(v.text)}&langpair=${v.langpair}`, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
+      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(v.text)}&langpair=${v.langpair}`, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
       if (!res.ok) return { ok: true, result: { error: "provider_http_" + res.status } };
       raw = await res.json();
     } catch (e) { return { ok: true, result: { error: "provider_unreachable" } }; }

@@ -215,7 +215,7 @@ export const polymarketOddsTool = {
     const emptyResult = () => ({ query: q, count: 0, markets: [], source: "Polymarket Gamma public API", note: "upstream unavailable at check time; no payment was taken" });
     let res;
     try {
-      res = await fetchImpl(`https://gamma-api.polymarket.com/public-search?q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(15000), headers: UA });
+      res = await fetchImpl(`https://gamma-api.polymarket.com/public-search?q=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(5000), headers: UA });
     } catch (e) {
       // never throw: upstream unreachable (DNS, TLS, timeout) -> structured free verdict with a valid result body
       return { ok: false, status: 503, error: "upstream_unreachable", note: "no payment was taken", hint: "Polymarket API unreachable right now; retry shortly", upstream: String((e && e.message) || e).slice(0, 120), result: emptyResult() };

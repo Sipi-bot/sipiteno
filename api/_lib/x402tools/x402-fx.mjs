@@ -45,12 +45,12 @@ export const fxTool = {
   async run(v) {
     try {
       if (v.mode === "list") {
-        const res = await fetch("https://api.frankfurter.app/currencies", { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
+        const res = await fetch("https://api.frankfurter.app/currencies", { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
         if (!res.ok) return { ok: true, result: { error: "frankfurter_http_" + res.status } };
         const cur = await res.json();
         return { ok: true, result: { currencies: cur, count: Object.keys(cur).length } };
       }
-      const res = await fetch(`https://api.frankfurter.app/latest?from=${v.from}&to=${v.to}`, { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
+      const res = await fetch(`https://api.frankfurter.app/latest?from=${v.from}&to=${v.to}`, { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
       if (!res.ok) return { ok: true, result: { error: "frankfurter_http_" + res.status } };
       const d = await res.json();
       const rate = d.rates?.[v.to];

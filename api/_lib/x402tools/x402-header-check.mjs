@@ -84,7 +84,7 @@ export const headerCheckTool = {
   },
   async run(v) {
     try {
-      const res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
+      const res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
       const headers = {};
       res.headers.forEach((val, key) => { headers[key] = val; });
       const present = SECURITY_HEADERS.filter(([k]) => headers[k]).map(([, label]) => label);

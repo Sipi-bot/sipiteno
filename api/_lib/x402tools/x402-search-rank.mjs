@@ -44,7 +44,7 @@ export function gradeRank(positions, cutoff) {
 }
 
 async function getJson(url) {
-  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error(`catalog_http_${r.status}`);
   return r.json();
 }

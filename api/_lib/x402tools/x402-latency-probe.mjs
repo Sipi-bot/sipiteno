@@ -70,7 +70,7 @@ export const latencyProbeTool = {
     for (let i = 0; i < 3; i++) {
       const t0 = Date.now();
       try {
-        const res = await _f(v.endpoint, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
+        const res = await _f(v.endpoint, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
         const ms = Date.now() - t0;
         ttfb.push(ms);
         statuses.push(res.status);

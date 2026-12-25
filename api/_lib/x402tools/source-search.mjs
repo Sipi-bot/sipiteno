@@ -14,7 +14,7 @@ import { siwxDeclaration, claimFree, releaseFree, logEvent, freeTierInfo, SIWX_K
 export const SEARCH_UA = "SipitenoSourceSearch/0.1 (https://sipiteno.com; sales@sipiteno.com) node-fetch";
 export const SOURCES = ["wikipedia", "crossref", "openalex"];
 const STOP = new Set("a an and are as at be by for from has have how in into is it its of on or that the this to was were what when where which who why will with about over under than vs versus de la le el en und der die das".split(" "));
-const TIMEOUT = 7000;
+const TIMEOUT = 5000;
 
 export function contentTerms(q) {
   const norm = String(q || "").toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}\s-]/gu, " ");

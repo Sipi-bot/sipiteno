@@ -103,12 +103,12 @@ export const weatherForecastTool = {
       v = c.value;
     }
     const { city, days } = v;
-    const gres = await fetchImpl(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`, { signal: AbortSignal.timeout(15000) });
+    const gres = await fetchImpl(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`, { signal: AbortSignal.timeout(5000) });
     if (!gres.ok) throw new Error(`geocoding_${gres.status}`);
     const gd = await gres.json();
     const hit = (gd.results || [])[0];
     if (!hit) return { ok: false, status: 404, error: "city_not_found", note: "no payment was taken", hint: "try a simpler city name" };
-    const fres = await fetchImpl(`https://api.open-meteo.com/v1/forecast?latitude=${hit.latitude}&longitude=${hit.longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&forecast_days=${days}&timezone=auto`, { signal: AbortSignal.timeout(15000) });
+    const fres = await fetchImpl(`https://api.open-meteo.com/v1/forecast?latitude=${hit.latitude}&longitude=${hit.longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&forecast_days=${days}&timezone=auto`, { signal: AbortSignal.timeout(5000) });
     if (!fres.ok) throw new Error(`openmeteo_${fres.status}`);
     const fd = await fres.json();
     const d = fd.daily || {};

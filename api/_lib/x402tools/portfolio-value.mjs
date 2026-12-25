@@ -22,7 +22,7 @@ async function rpc(urlOrUrls, method, params) {
   let last = null;
   for (const url of urls) {
     try {
-      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const r = await fetch(url, { signal: AbortSignal.timeout(5000), method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
       const d = await r.json();
       if (d.error) throw new Error(d.error.message || "rpc_error");
       return d.result;
@@ -184,7 +184,7 @@ export const portfolioValueTool = {
     }
     let prices = {};
     try {
-      const r = await _f("https://coins.llama.fi/prices/current/" + [...priceIds].join(","), { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
+      const r = await _f("https://coins.llama.fi/prices/current/" + [...priceIds].join(","), { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
       if (r.ok) prices = (await r.json()).coins || {};
     } catch { /* USD values stay null */ }
     const chainsOut = [];

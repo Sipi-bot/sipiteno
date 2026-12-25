@@ -93,7 +93,7 @@ export const payerQualityAuditTool = {
   async run(v, ctx) {
     const _f = ctx?.fetch || fetch;
     const hex = async (m, p) => {
-      const r = await _f("https://base-rpc.publicnode.com", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: m, params: p }) });
+      const r = await _f("https://base-rpc.publicnode.com", { signal: AbortSignal.timeout(5000), method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: m, params: p }) });
       const j = await r.json();
       if (!j || j.error) throw new Error(String(j && j.error && j.error.message || "rpc error"));
       return j.result;
@@ -127,7 +127,7 @@ export const payerQualityAuditTool = {
     let fails = 0;
     const tryWin = async (c, attempt) => {
       try {
-        const r = await _f("https://base-rpc.publicnode.com", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getLogs", params: [{ address: USDC, fromBlock: "0x" + c.from.toString(16), toBlock: "0x" + c.to.toString(16), topics: [TRANSFER, null, toTopic] }] }), signal: AbortSignal.timeout(12000) });
+        const r = await _f("https://base-rpc.publicnode.com", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_getLogs", params: [{ address: USDC, fromBlock: "0x" + c.from.toString(16), toBlock: "0x" + c.to.toString(16), topics: [TRANSFER, null, toTopic] }] }), signal: AbortSignal.timeout(5000) });
         const j = await r.json();
         if (!Array.isArray(j.result)) throw new Error("rpc");
         for (const l of j.result) if (!seen.has(l.transactionHash)) seen.set(l.transactionHash, l);

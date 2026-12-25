@@ -18,7 +18,7 @@ async function rpc(method, params, tries = 2) {
   let lastErr;
   for (let t = 0; t < tries; t++) {
     try {
-      const r = await fetch(RPC, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const r = await fetch(RPC, { signal: AbortSignal.timeout(5000), method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
       const d = await r.json();
       if (d.error) throw new Error(d.error.message || "rpc_error");
       if (d.result === undefined || d.result === null) throw new Error("rpc_bad_response");
@@ -127,12 +127,12 @@ export const walletMulticallTool = {
       return { symbol: t.symbol, address: t.address, balance: bal, price_usd: null, usd: null };
     });
     // USD values via DeFiLlama keyless prices, only for non-zero balances
-    const ethUsd = await _f("https://coins.llama.fi/prices/current/coingecko:ethereum", { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } })
+    const ethUsd = await _f("https://coins.llama.fi/prices/current/coingecko:ethereum", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } })
       .then((r) => (r.ok ? r.json() : {}))
       .then((d) => d.coins?.["coingecko:ethereum"]?.price ?? null)
       .catch(() => null);
     if (nonZeroIds.length) {
-      const prices = await _f("https://coins.llama.fi/prices/current/" + nonZeroIds.join(","), { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } })
+      const prices = await _f("https://coins.llama.fi/prices/current/" + nonZeroIds.join(","), { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } })
         .then((r) => (r.ok ? r.json() : {}))
         .then((d) => d.coins || {})
         .catch(() => ({}));

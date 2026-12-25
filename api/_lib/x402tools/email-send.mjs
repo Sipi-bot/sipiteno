@@ -107,7 +107,7 @@ export const emailSendTool = {
         method: "POST",
         headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(5000),
       });
     } catch (e) {
       return { ok: false, status: 502, error: "relay_unreachable", note: "the mail relay could not be reached, so no payment was taken", details: String(e.message || e).slice(0, 100) };

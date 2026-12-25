@@ -48,7 +48,7 @@ export const slaProbeTool = {
     for (let i = 0; i < v.probes; i++) {
       const t0 = Date.now();
       try {
-        const res = await _f(v.endpoint, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
+        const res = await _f(v.endpoint, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
         const dt = Date.now() - t0;
         if (res.status === 402) {
           okProbes++;

@@ -50,7 +50,7 @@ export const ogMetaTool = {
   },
   async run(v) {
     try {
-      const res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; SipiBot/1.0)" }, signal: AbortSignal.timeout(20000) });
+      const res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; SipiBot/1.0)" }, signal: AbortSignal.timeout(5000) });
       const ct = res.headers.get("content-type") || "";
       if (!ct.includes("html")) return { ok: true, result: { url: v.url, status: res.status, content_type: ct, title: null, note: "not_html" } };
       let html = await res.text();

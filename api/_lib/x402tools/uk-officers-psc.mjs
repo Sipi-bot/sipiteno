@@ -10,7 +10,7 @@ const authedFetch = (fetchImpl, key, path) =>
       Authorization: "Basic " + Buffer.from(key + ":").toString("base64"),
       "User-Agent": "Sipiteno x402 tools; sales@sipiteno.com",
     },
-    signal: AbortSignal.timeout(12000),
+    signal: AbortSignal.timeout(5000),
   });
 
 const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o?.[k] ?? null]));

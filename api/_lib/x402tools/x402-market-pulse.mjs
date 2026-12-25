@@ -91,13 +91,13 @@ export const marketPulseTool = {
       }
       return list.length;
     };
-    const firstRes = await _f(CATALOG + "?limit=200&offset=0", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } }).catch(() => null);
+    const firstRes = await _f(CATALOG + "?limit=200&offset=0", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } }).catch(() => null);
     const first = firstRes && firstRes.ok ? await firstRes.json().catch(() => null) : null;
     const firstLen = collect(first);
     if (firstLen >= 200) {
       const totalPages = Math.min(8, Math.ceil(Number(total || 1600) / 200));
       const rest = await Promise.all(Array.from({ length: totalPages - 1 }, (_, i) =>
-        _f(CATALOG + "?limit=200&offset=" + (i + 1) * 200, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } })
+        _f(CATALOG + "?limit=200&offset=" + (i + 1) * 200, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } })
           .then((res) => (res.ok ? res.json() : null))
           .catch(() => null)
       ));

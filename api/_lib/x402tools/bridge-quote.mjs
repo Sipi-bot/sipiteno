@@ -91,7 +91,7 @@ export const bridgeQuoteTool = {
     });
     let d;
     try {
-      const r = await fetchImpl(BASE + "?" + params.toString(), { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
+      const r = await fetchImpl(BASE + "?" + params.toString(), { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
       if (r.status === 429) return { ok: false, status: 502, error: "aggregator_rate_limited", note: "no payment was taken" };
       if (!r.ok) {
         const body = await r.json().catch(() => ({}));

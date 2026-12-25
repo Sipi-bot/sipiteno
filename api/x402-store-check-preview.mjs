@@ -35,7 +35,7 @@ export default async function handler(req, res, deps = {}) {
   let ok = false;
   let result = null;
   try {
-    const backend = await (deps.fetch || fetch)(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(30000) });
+    const backend = await (deps.fetch || fetch)(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(5000) });
     if (backend.ok) result = await backend.json().catch(() => null);
     ok = Boolean(result);
   } catch (e) {

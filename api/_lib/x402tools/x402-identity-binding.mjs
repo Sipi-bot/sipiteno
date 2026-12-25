@@ -159,7 +159,7 @@ export function copyFor(verdict, ctx = {}) {
 
 // --- network reads ---
 
-async function fetchJson(url, timeoutMs = 8000) {
+async function fetchJson(url, timeoutMs = 5000) {
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), timeoutMs);
   try {
@@ -173,7 +173,7 @@ async function fetchJson(url, timeoutMs = 8000) {
 async function rpcCall(rpcs, method, params) {
   for (const rpc of rpcs) {
     try {
-      const res = await fetch(rpc, {
+      const res = await fetch(rpc, { signal: AbortSignal.timeout(5000),
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),

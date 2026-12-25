@@ -7,7 +7,7 @@
 // Monitor. $0.002 USDC on Base.
 
 const PROBES = 3;
-const TIMEOUT_MS = 10000;
+const TIMEOUT_MS = 5000;
 
 export const slaCheckTool = {
   slug: "x402-sla-check",

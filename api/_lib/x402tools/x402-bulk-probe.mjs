@@ -75,7 +75,7 @@ export const bulkProbeTool = {
     for (const url of v.urls) {
       const row = { url, status: "unreachable" };
       try {
-        const res = await _f(url, { headers: { "User-Agent": "Mozilla/5.0" } });
+        const res = await _f(url, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0" } });
         row.http_status = res.status;
         if (res.status === 402) {
           let challenge = null;

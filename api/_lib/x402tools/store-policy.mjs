@@ -137,7 +137,7 @@ export async function askStore(fetchImpl, domain, call) {
         headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": UA },
         body,
         redirect: "follow",
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(5000),
       });
       if (!r.ok) return { items: [], error: `ERROR: store agent endpoint answered HTTP ${r.status}` };
       const data = await r.json();

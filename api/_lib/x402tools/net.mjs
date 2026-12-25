@@ -39,7 +39,7 @@ function isTimeoutError(e) {
 export async function guardedFetch(rawUrl, init = {}, deps = {}) {
   const fetchImpl = deps.fetch || fetch;
   const lookup = deps.lookup || dns.promises.lookup;
-  const deadlineMs = deps.deadlineMs || UPSTREAM_DEADLINE_MS;
+  const deadlineMs = Math.min(Number(deps.deadlineMs || deps.timeoutMs || UPSTREAM_DEADLINE_MS) || UPSTREAM_DEADLINE_MS, UPSTREAM_DEADLINE_MS);
   const started = Date.now();
   let current = rawUrl;
   for (let hop = 0; hop <= 3; hop++) {

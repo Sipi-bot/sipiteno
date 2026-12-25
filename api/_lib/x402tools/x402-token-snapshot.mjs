@@ -83,7 +83,7 @@ export const tokenSnapshotTool = {
       const row = { token: id, price: null };
       try {
         const url = LLAMA + "/chart/" + encodeURIComponent(id) + "?start=" + (now - span) + "&span=400";
-        const res = await _f(url, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+        const res = await _f(url, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
         if (res.ok) {
           const j = await res.json();
           const series = (j.coins && j.coins[id] && j.coins[id].prices) || [];

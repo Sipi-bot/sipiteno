@@ -48,7 +48,7 @@ export const ipGeoTool = {
   async run(v) {
     let raw;
     try {
-      const res = await fetch(`https://ipwho.is/${v.ip}`, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(20000) });
+      const res = await fetch(`https://ipwho.is/${v.ip}`, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
       if (!res.ok) return { ok: true, result: { ip: v.ip, error: "provider_http_" + res.status } };
       raw = await res.json();
     } catch (e) { return { ok: true, result: { ip: v.ip, error: "provider_unreachable" } }; }

@@ -1,8 +1,11 @@
+import { capFetchTimeout } from "./common.mjs";
+
 // Generic free preview for x402 tools: GET /api/x402/<tool>-preview?param=value
 // Runs the tool's own example (or caller-supplied GET params) through its real
 // run(), returns a truncated taste. No payment, nothing stored, rate limited.
 // Long strings are cut and arrays sliced so the preview shows shape, not value
 // big enough to replace a paid call (especially page-read).
+
 const PREVIEW_LIMITS = { maxArr: 5, maxStr: 160 };
 const hits = new Map();
 // Audit fix #3 (22 Dec): preview response cache. Previews are the sales
@@ -104,7 +107,7 @@ export async function serveGenericPreview(tool, req, res) {
   }
   let out;
   try {
-    out = await Promise.resolve(tool.run(v.value, { fetch: globalThis.fetch }));
+    out = await Promise.resolve(tool.run(v.value, { fetch: capFetchTimeout(globalThis.fetch) }));
   } catch (e) {
     out = { ok: false, error: String((e && e.message) || e).slice(0, 160) };
   }

@@ -69,7 +69,7 @@ export const webSearchTool = {
       try {
         const r = await fetchImpl("https://api.search.brave.com/res/v1/web/search?q=" + encodeURIComponent(q) + "&count=" + Math.min(max, 20), {
           headers: { "Accept": "application/json", "Accept-Encoding": "gzip", "X-Subscription-Token": braveKey },
-          signal: AbortSignal.timeout(15000),
+          signal: AbortSignal.timeout(5000),
         });
         if (r.ok) {
           const data = await r.json();
@@ -91,7 +91,7 @@ export const webSearchTool = {
           method: attempt === 0 ? "GET" : "POST",
           headers: { "User-Agent": UA, Accept: "text/html", "Content-Type": "application/x-www-form-urlencoded" },
           body: attempt === 0 ? undefined : "q=" + encodeURIComponent(q),
-          signal: AbortSignal.timeout(15000),
+          signal: AbortSignal.timeout(5000),
         });
         if (r.ok && !String(r.url || "").includes("/blocked")) { html = await r.text(); lastErr = null; break; }
         lastErr = "http_" + r.status;

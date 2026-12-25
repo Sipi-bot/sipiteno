@@ -110,7 +110,7 @@ export const trendingCoinsTool = {
     return { ok: true, value: {} };
   },
   async run(_q, { fetch: fetchImpl }) {
-    const res = await fetchImpl("https://api.coingecko.com/api/v3/search/trending", { signal: AbortSignal.timeout(15000), headers: UA });
+    const res = await fetchImpl("https://api.coingecko.com/api/v3/search/trending", { signal: AbortSignal.timeout(5000), headers: UA });
     if (!res.ok) throw new Error(`coingecko_${res.status}`);
     const d = await res.json();
     const items = (d?.coins || []).slice(0, 10);

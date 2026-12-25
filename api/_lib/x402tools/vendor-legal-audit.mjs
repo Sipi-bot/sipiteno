@@ -13,7 +13,7 @@ const MAX_BYTES = 260_000;
 const HOME_MAX_BYTES = 520_000;
 const MAX_POLICY_PAGES = 4;
 const PREVIEW_MAX_PAGES = 2;
-const FETCH_TIMEOUT_MS = 8_000;
+const FETCH_TIMEOUT_MS = 5_000;
 const DOMAIN_LABEL_RE = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
 const BLOCKED_TLDS = new Set([
   "localhost", "local", "internal", "localdomain", "home", "arpa", "lan", "intranet",

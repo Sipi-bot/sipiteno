@@ -18,7 +18,7 @@ async function rpc(method, params, fetchImpl) {
         method: "POST",
         headers: { ...UA, "Content-Type": "application/json" },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(5000),
       });
       if (!res.ok) { lastErr = `http_${res.status}`; continue; }
       const j = await res.json();

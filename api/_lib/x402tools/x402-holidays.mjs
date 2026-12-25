@@ -166,7 +166,7 @@ export const holidaysTool = {
   },
   async run(v) {
     try {
-      const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${v.year}/${v.country}`, { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
+      const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${v.year}/${v.country}`, { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
       if (res.status === 404) return { ok: true, result: { error: "country_or_year_unsupported", country: v.country, year: v.year } };
       if (!res.ok) return { ok: true, result: { error: "nager_http_" + res.status } };
       let arr = await res.json();

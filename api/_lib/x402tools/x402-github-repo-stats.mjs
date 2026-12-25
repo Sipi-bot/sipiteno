@@ -60,7 +60,7 @@ export const githubRepoStatsTool = {
     const f = fetchImpl || fetch;
     const full = v.owner + "/" + v.name;
     try {
-      const r = await f("https://api.github.com/repos/" + full, { headers: UA, signal: AbortSignal.timeout(8000) });
+      const r = await f("https://api.github.com/repos/" + full, { headers: UA, signal: AbortSignal.timeout(5000) });
       if (r.status === 404) {
         return { ok: false, status: 404, error: "repo_not_found_or_private", note: "no payment was taken", hint: "check the owner/name spelling" };
       }

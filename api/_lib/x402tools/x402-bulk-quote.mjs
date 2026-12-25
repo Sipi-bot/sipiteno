@@ -72,7 +72,7 @@ export const bulkQuoteTool = {
       const t0 = Date.now();
       let row = { endpoint: ep, ok: false, price: null, valid_challenge: false, latency_ms: null };
       try {
-        const res = await _f(ep, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
+        const res = await _f(ep, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
         row.latency_ms = Date.now() - t0;
         if (res.status === 402) {
           const text = await res.text();

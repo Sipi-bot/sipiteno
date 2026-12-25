@@ -69,7 +69,7 @@ function allowed(category, policy) {
 }
 
 async function getJson(fetchImpl, url) {
-  const r = await fetchImpl(url, { headers: { Accept: "application/json", "User-Agent": UA }, signal: AbortSignal.timeout(10000) });
+  const r = await fetchImpl(url, { headers: { Accept: "application/json", "User-Agent": UA }, signal: AbortSignal.timeout(5000) });
   if (r.status === 404) return { status: 404, data: null };
   if (!r.ok) throw new Error("registry_http_" + r.status);
   return { status: r.status, data: await r.json() };

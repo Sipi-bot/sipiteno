@@ -94,7 +94,7 @@ export const agentTrustLadderTool = {
     let payload = null;
     try {
       const res = await fetch(`${SOURCE}/${v.chain}/${v.agent_id}`, {
-        signal: AbortSignal.timeout(9000),
+        signal: AbortSignal.timeout(5000),
         headers: { "User-Agent": "sipiteno-x402-trust-ladder/1.0" },
       });
       if (res.ok) {

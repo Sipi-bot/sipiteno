@@ -18,7 +18,7 @@ async function coingeckoPrice(symbol, vs, fetchImpl) {
   const id = COIN_IDS[symbol.toLowerCase()];
   if (!id) throw new Error("unknown_symbol");
   const u = `https://api.coingecko.com/api/v3/simple/price?ids=${id}&vs_currencies=${vs}&include_24hr_change=true&include_24hr_vol=true&include_last_updated_at=true`;
-  const res = await fetchImpl(u, { signal: AbortSignal.timeout(15000), headers: { Accept: "application/json" } });
+  const res = await fetchImpl(u, { signal: AbortSignal.timeout(5000), headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error(`coingecko_${res.status}`);
   const d = await res.json();
   const row = d[id];
@@ -35,7 +35,7 @@ async function coingeckoPrice(symbol, vs, fetchImpl) {
 
 async function geckoTerminalPrice(address, vs, fetchImpl) {
   const u = `https://api.geckoterminal.com/api/v2/networks/base/tokens/${address}`;
-  const res = await fetchImpl(u, { signal: AbortSignal.timeout(15000), headers: { Accept: "application/json" } });
+  const res = await fetchImpl(u, { signal: AbortSignal.timeout(5000), headers: { Accept: "application/json" } });
   if (!res.ok) throw new Error(`geckoterminal_${res.status}`);
   const d = await res.json();
   const a = d?.data?.attributes || {};

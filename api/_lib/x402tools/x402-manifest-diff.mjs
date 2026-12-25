@@ -69,7 +69,7 @@ export const manifestDiffTool = {
   async run(v, { fetch: fetchImpl = fetch } = {}) {
     const _f = wrapFetch(fetchImpl);
     const fetchManifest = async (t) => {
-      const res = await _f(t.url, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+      const res = await _f(t.url, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
       if (!res.ok) throw new Error("HTTP " + res.status + " for " + t.domain);
       const j = await res.json();
       const rs = Array.isArray(j.resources) ? j.resources : [];

@@ -7,7 +7,7 @@
 // it against the category median from our own snapshot. Deterministic, no
 // payment needed. SaaS analog: price fairness auditing. $0.002 USDC on Base.
 
-const TIMEOUT_MS = 10000;
+const TIMEOUT_MS = 5000;
 
 function extractAmount(text) {
   const b64 = /x-payment-required:\s*([A-Za-z0-9+/=]+)/i.exec(text);
@@ -117,7 +117,7 @@ export const overchargeGuardTool = {
       } catch {
         snapErr = true;
         try {
-          const res = await _f("https://sipiteno.com/data/x402-price-snapshot.json", { signal: AbortSignal.timeout(10000) });
+          const res = await _f("https://sipiteno.com/data/x402-price-snapshot.json", { signal: AbortSignal.timeout(5000) });
           entries = (await res.json()).entries || [];
         } catch { /* no reference available */ }
       }

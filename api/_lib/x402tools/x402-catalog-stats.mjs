@@ -84,7 +84,7 @@ export const catalogStatsTool = {
     if (STATS_CACHE.data && Date.now() - STATS_CACHE.at < CACHE_TTL_MS) return { ok: true, result: STATS_CACHE.data };
     let d;
     try {
-      const res = await _f(CATALOG + "?limit=1000", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+      const res = await _f(CATALOG + "?limit=1000", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
       d = await res.json();
     } catch (e) {
       return { ok: false, status: 502, error: "catalog_unreachable", note: "no payment was taken", detail: String((e && e.message) || e).slice(0, 160) };

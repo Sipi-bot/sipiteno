@@ -102,7 +102,7 @@ export const agentReadinessTool = {
     const fixes = [];
     let score = 0;
     const results = await Promise.all(CHECKS.map((c) =>
-      _f(origin + c.fetchPath, { redirect: "follow", signal: AbortSignal.timeout(10000) })
+      _f(origin + c.fetchPath, { redirect: "follow", signal: AbortSignal.timeout(5000) })
         .then(async (res) => ({ c, res, body: res.ok ? await res.text().catch(() => "") : "" }))
         .catch(() => ({ c, res: null, body: "" }))
     ));

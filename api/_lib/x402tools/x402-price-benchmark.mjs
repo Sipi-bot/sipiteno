@@ -78,7 +78,7 @@ export const priceBenchmarkTool = {
     if (!data || now - cache.at > CACHE_MS) {
       let r;
       try {
-        r = await _f(DATA_URL, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, signal: AbortSignal.timeout(12000) });
+        r = await _f(DATA_URL, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, signal: AbortSignal.timeout(5000) });
       } catch {
         return { ok: false, status: 502, error: "benchmark_data_unavailable", note: "no payment was taken", detail: "benchmark data fetch failed" };
       }

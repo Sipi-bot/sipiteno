@@ -128,7 +128,7 @@ export function markerApplies(marker, env) {
 async function pypi(name, version, deps) {
   const f = deps.fetch || fetch;
   const url = "https://pypi.org/pypi/" + encodeURIComponent(name) + (version && version !== "latest" ? "/" + encodeURIComponent(version) : "") + "/json";
-  const r = await f(url, { headers: { Accept: "application/json", "User-Agent": UA } , signal: AbortSignal.timeout(9000) });
+  const r = await f(url, { headers: { Accept: "application/json", "User-Agent": UA } , signal: AbortSignal.timeout(5000) });
   if (r.status === 404) return { status: 404 };
   if (!r.ok) throw new Error("pypi_http_" + r.status);
   return { status: 200, json: await r.json() };

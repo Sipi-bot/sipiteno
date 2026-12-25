@@ -10,7 +10,7 @@ export async function runPayeeClearance(value, deps = {}) {
   const reasons = [];
   let decision = "APPROVED";
 
-  const sanctions = await runSub(sanctionsScreenTool, { name: value.name, type: value.type || "any" }, deps, { timeoutMs: 12000, critical: true });
+  const sanctions = await runSub(sanctionsScreenTool, { name: value.name, type: value.type || "any" }, deps, { timeoutMs: 5000, critical: true });
   checks.sanctions = sanctions;
   if (sanctions.status !== "ok") {
     decision = "REVIEW";
@@ -34,7 +34,7 @@ export async function runPayeeClearance(value, deps = {}) {
   }
 
   if (value.vat) {
-    const vat = await runSub(vatCheckTool, { vat: value.vat }, deps, { timeoutMs: 15000, critical: true });
+    const vat = await runSub(vatCheckTool, { vat: value.vat }, deps, { timeoutMs: 5000, critical: true });
     checks.vat = vat;
     if (vat.status !== "ok") {
       if (decision !== "BLOCK") decision = "REVIEW";
@@ -50,7 +50,7 @@ export async function runPayeeClearance(value, deps = {}) {
   }
 
   if (value.eori) {
-    const eori = await runSub(eoriCheckTool, { eori: value.eori }, deps, { timeoutMs: 15000, critical: false });
+    const eori = await runSub(eoriCheckTool, { eori: value.eori }, deps, { timeoutMs: 5000, critical: false });
     checks.eori = eori;
     if (eori.status !== "ok") {
       if (decision !== "BLOCK") decision = "REVIEW";

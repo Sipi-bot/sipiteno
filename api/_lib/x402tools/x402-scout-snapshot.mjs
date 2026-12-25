@@ -20,7 +20,7 @@ const num = (v) => {
 const pct = (arr, p) => arr[Math.min(arr.length - 1, Math.floor(arr.length * p))];
 
 async function getJSON(url, f) {
-  const r = await f(url, { headers: UA, signal: AbortSignal.timeout(20000) });
+  const r = await f(url, { headers: UA, signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error("HTTP " + r.status);
   return r.json();
 }

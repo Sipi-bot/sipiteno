@@ -51,7 +51,7 @@ export const facilitatorCheckTool = {
     const out = { facilitator: v.facilitator, reachable: false, verify_status: null, latency_ms: null, structured_json: false, verdict: "" };
     const t0 = Date.now();
     try {
-      const res = await _f(v.facilitator + "/verify", {
+      const res = await _f(v.facilitator + "/verify", { signal: AbortSignal.timeout(5000),
         method: "POST",
         headers: { "Content-Type": "application/json", "User-Agent": "Mozilla/5.0" },
         body: JSON.stringify({}),

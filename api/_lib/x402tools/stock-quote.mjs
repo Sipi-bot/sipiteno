@@ -56,7 +56,7 @@ export const stockQuoteTool = {
     return { ok: true, value: { symbol } };
   },
   async run({ symbol }, { fetch: fetchImpl }) {
-    const res = await fetchImpl(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=5d`, { signal: AbortSignal.timeout(15000), headers: UA });
+    const res = await fetchImpl(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?interval=1d&range=5d`, { signal: AbortSignal.timeout(5000), headers: UA });
     if (res.status === 404) return { ok: false, status: 404, error: "symbol_not_found", note: "no payment was taken", hint: "US ticker like AAPL" };
     if (!res.ok) throw new Error(`yahoo_${res.status}`);
     const d = await res.json();

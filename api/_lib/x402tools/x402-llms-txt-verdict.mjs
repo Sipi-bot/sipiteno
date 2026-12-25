@@ -16,7 +16,7 @@ const TRAINING_AGENTS = ["CCBot", "Google-Extended"];
 
 async function fetchText(f, url) {
   try {
-    const r = await f(url, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(10000) });
+    const r = await f(url, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(5000) });
     if (r.status !== 200) return { status: r.status, text: null };
     const text = await r.text();
     return { status: 200, text };
@@ -135,7 +135,7 @@ export const llmsTxtVerdictTool = {
       const links = (llms.text.match(/\]\((https?:\/\/[^)]+)\)/g) || []).map((s) => s.slice(2, -1)).slice(0, 5);
       const results = await Promise.all(links.map(async (url) => {
         try {
-          const r = await f(url, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(8000) });
+          const r = await f(url, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(5000) });
           return { url, ok: r.status < 400, status: r.status };
         } catch {
           return { url, ok: false, status: 0 };

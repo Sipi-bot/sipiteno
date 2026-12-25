@@ -76,7 +76,7 @@ export async function stripeRequest(method, path, { env = process.env, fetch: fe
       method,
       headers,
       body: payload,
-      signal: AbortSignal.timeout(15000),
+      signal: AbortSignal.timeout(5000),
     });
     const text = await res.text();
     let json = null;

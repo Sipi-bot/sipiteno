@@ -71,7 +71,7 @@ export const nicheScannerTool = {
       const counts = await Promise.all(
         [...DEFAULT_KEYWORDS].map(async (k) => {
           try {
-            const res = await _f(CATALOG + "?q=" + encodeURIComponent(k) + "&limit=100", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+            const res = await _f(CATALOG + "?q=" + encodeURIComponent(k) + "&limit=100", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
             const d = await res.json();
             const items = Array.isArray(d && d.results) ? d.results : [];
             const paid = items.filter((i) => num(i.price_amount) > 0 && i.endpoint_url).length;
@@ -87,7 +87,7 @@ export const nicheScannerTool = {
     for (const k of v.keywords) {
       if (base[k] != null) { rows.push({ keyword: k, paid_listings: base[k] }); continue; }
       try {
-        const res = await _f(CATALOG + "?q=" + encodeURIComponent(k) + "&limit=100", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+        const res = await _f(CATALOG + "?q=" + encodeURIComponent(k) + "&limit=100", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
         const d = await res.json();
         const items = Array.isArray(d && d.results) ? d.results : [];
         const paid = items.filter((i) => num(i.price_amount) > 0 && i.endpoint_url).length;

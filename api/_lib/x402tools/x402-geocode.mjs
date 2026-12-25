@@ -56,14 +56,14 @@ export const geocodeTool = {
     try {
       let raw, res;
       if (v.mode === "forward") {
-        res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(v.q)}&format=json&limit=1&addressdetails=1`, { headers: UA, signal: AbortSignal.timeout(25000) });
+        res = await fetch(`https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(v.q)}&format=json&limit=1&addressdetails=1`, { headers: UA, signal: AbortSignal.timeout(5000) });
         if (!res.ok) return { ok: true, result: { error: "nominatim_http_" + res.status } };
         const arr = await res.json();
         if (!arr.length) return { ok: true, result: { found: false, query: v.q } };
         raw = arr[0];
         return { ok: true, result: { found: true, mode: "forward", query: v.q, display_name: raw.display_name, lat: Number(raw.lat), lon: Number(raw.lon), type: raw.type || null, address: raw.address || null, importance: raw.importance ?? null } };
       }
-      res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${v.lat}&lon=${v.lon}&format=json&addressdetails=1`, { headers: UA, signal: AbortSignal.timeout(25000) });
+      res = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${v.lat}&lon=${v.lon}&format=json&addressdetails=1`, { headers: UA, signal: AbortSignal.timeout(5000) });
       if (!res.ok) return { ok: true, result: { error: "nominatim_http_" + res.status } };
       raw = await res.json();
       if (raw.error) return { ok: true, result: { found: false, lat: v.lat, lon: v.lon, note: String(raw.error).slice(0, 80) } };

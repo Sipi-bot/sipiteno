@@ -106,7 +106,7 @@ export async function guardedFetch(rawUrl, init = {}, deps = {}) {
   return repoGuardedFetch(rawUrl, init, {
     fetch: deps.fetch,
     lookup: deps.lookup,
-    deadlineMs: deps.deadlineMs || deps.timeoutMs,
+    deadlineMs: Math.min(Number(deps.deadlineMs || deps.timeoutMs || 5000) || 5000, 5000),
   });
 }
 
@@ -196,7 +196,7 @@ export async function doh(name, type, deps = {}) {
   let lastErr;
   for (const u of urls) {
     try {
-      const r = await fetchImpl(u, { headers: { Accept: "application/dns-json", "User-Agent": UA }, signal: AbortSignal.timeout(6000) });
+      const r = await fetchImpl(u, { headers: { Accept: "application/dns-json", "User-Agent": UA }, signal: AbortSignal.timeout(5000) });
       if (!r.ok) { lastErr = new Error("doh_http_" + r.status); continue; }
       const j = await r.json();
       if (typeof j.Status !== "number") { lastErr = new Error("doh_bad_json"); continue; }

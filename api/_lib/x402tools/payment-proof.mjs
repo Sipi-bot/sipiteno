@@ -11,7 +11,7 @@ async function rpc(method, params) {
   let last = null;
   for (const url of RPCS) {
     try {
-      const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+      const r = await fetch(url, { signal: AbortSignal.timeout(5000), method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
       const d = await r.json();
       if (d.error) throw new Error(d.error.message || "rpc_error");
       return d.result;

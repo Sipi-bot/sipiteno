@@ -17,6 +17,7 @@ import { tryPartnerRail } from "./partner-paid.mjs";
 import { extractRapidApiSecret, extractBearer } from "./partner-auth.mjs";
 import { attachPaidReceipt } from "./paid-receipt.mjs";
 import { applyParamAliases } from "./x402tools/preview.mjs";
+import { capFetchTimeout } from "./x402tools/common.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -293,7 +294,7 @@ export async function verifyXrplPayment(tool, txHash, fetchImpl = fetch, env = p
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: "sipiteno-settle", method: "tx", params: [{ transaction: clean, binary: false }] }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(5000),
     });
     const j = await res.json();
     rpc = j && j.result;
@@ -431,8 +432,22 @@ function normalizeToolOut(out) {
   return out;
 }
 
+export function unpaidChallengePayload(tool, env = process.env) {
+  const payTo = String((env && env.SIPI_X402_PAY_TO_WALLET) || "").trim();
+  if (!payTo) return null;
+  const built = challengeFor(tool, payTo, { xrpl: false, env });
+  const challenge = advertiseCardOnChallenge(tool, env, built.challenge);
+  const slimB64 = b64Slim(challenge);
+  return {
+    challenge,
+    slimB64,
+    body: { ...challenge, error: "Payment required" },
+  };
+}
+
 export async function servePaid(tool, req, res, deps = {}) {
   const fetchImpl = deps.fetch || fetch;
+  const toolFetch = capFetchTimeout(fetchImpl);
   const env = deps.env || process.env;
   setCommonHeaders(res);
   if (req.method === "OPTIONS") return res.status(204).end();
@@ -541,7 +556,8 @@ export async function servePaid(tool, req, res, deps = {}) {
   let query = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
   let parsedBody = { ok: true, empty: true, value: {} };
   if (allowedMethod === "POST") {
-    parsedBody = await parseJsonObjectBody(req, { allowEmpty: true });
+    const unpaidProbe = !(req.headers["payment-signature"] || req.headers["x-payment"] || req.headers["x-rppl-tx"] || req.headers["sign-in-with-x"] || req.headers.authorization);
+    parsedBody = await parseJsonObjectBody(req, { allowEmpty: true, waitMs: unpaidProbe ? 400 : 800 });
     if (!parsedBody.ok) {
       await record(parsedBody.status, { billed: "error" });
       return sendJsonError(res, parsedBody);
@@ -581,7 +597,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (extractRapidApiSecret(req) || extractBearer(req)) {
     const partnerHandled = await tryPartnerRail({
       tool, req, res, env, deps: { ...deps, fetch: fetchImpl, env }, query, failClosed,
-      runTool: async (value) => normalizeToolOut(await tool.run(value, { fetch: fetchImpl, lookup: deps.lookup, env })),
+      runTool: async (value) => normalizeToolOut(await tool.run(value, { fetch: toolFetch, lookup: deps.lookup, env })),
       record, emit,
     });
     if (partnerHandled) return partnerHandled;
@@ -596,13 +612,13 @@ export async function servePaid(tool, req, res, deps = {}) {
     if (!cardValid.ok) return failClosed(cardValid);
     const prepaidHandled = await tryPrepaidRail({
       tool, req, res, env, deps: { ...deps, fetch: fetchImpl, env }, valid: cardValid,
-      runTool: async (value) => normalizeToolOut(await tool.run(value, { fetch: fetchImpl, lookup: deps.lookup, env })),
+      runTool: async (value) => normalizeToolOut(await tool.run(value, { fetch: toolFetch, lookup: deps.lookup, env })),
       record, emit,
     });
     if (prepaidHandled) return prepaidHandled;
     const cardHandled = await tryCardRail({
       tool, req, res, env, deps: { ...deps, fetch: fetchImpl, env }, valid: cardValid,
-      runTool: async (value) => normalizeToolOut(await tool.run(value, { fetch: fetchImpl, lookup: deps.lookup, env })),
+      runTool: async (value) => normalizeToolOut(await tool.run(value, { fetch: toolFetch, lookup: deps.lookup, env })),
       record, emit,
     });
     if (cardHandled) return cardHandled;
@@ -619,7 +635,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     if (!claim.ok) { await emit({ mode: "free_denied", error: claim.reason }); return paymentRequired(claim.reason, {}, { billed: "free" }); }
     let fout;
     try {
-      fout = normalizeToolOut(await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env }));
+      fout = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
     } catch (e) {
       fout = { ok: false, status: 502, error: tool.slug + "_unavailable", details: String((e && e.message) || e).slice(0, 200) };
     }
@@ -644,7 +660,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (xrplPaid) {
     let out;
     try {
-      out = normalizeToolOut(await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env }));
+      out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
     } catch (e) {
       await record(502, { billed: "xrpl-paid", payer: xrplPaid.payer });
       return res.status(502).json({ error: "tool_execution_failed", detail: String((e && e.message) || e).slice(0, 200) });
@@ -674,7 +690,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (tempoCred && !paymentHeader && !xrplPaid) {
     let out;
     try {
-      out = normalizeToolOut(await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env }));
+      out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
     } catch (e) {
       await record(502, { billed: "tempo-unpaid", payer: null });
       return res.status(502).json({ error: tool.slug + "_unavailable", charged: false, note: "no payment was taken; please retry" });
@@ -768,7 +784,7 @@ export async function servePaid(tool, req, res, deps = {}) {
 
   let out;
   try {
-    out = normalizeToolOut(await tool.run(valid.value, { fetch: fetchImpl, lookup: deps.lookup, env }));
+    out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
   } catch (e) {
     out = { ok: false, status: 502, error: tool.slug + "_unavailable", details: String((e && e.message) || e).slice(0, 200) };
   }
