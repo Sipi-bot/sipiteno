@@ -62,7 +62,11 @@ for (const [slug, tool] of Object.entries(TOOLS)) {
   const hdr = JSON.parse(Buffer.from(res.h["payment-required"], "base64").toString());
   // B1 (17 Dec): the header is the SLIM challenge (protocol fields only, <1.8KB to
   // avoid HEADERS_OVERFLOW); the body carries the full challenge with extensions.
-  ok(hdr.x402Version === 2 && hdr.resource && typeof hdr.resource.url === "string" && Array.isArray(hdr.accepts) && hdr.accepts[0].amount === String(tool.priceAtomic) && !hdr.extensions, `${slug}: PAYMENT-REQUIRED header is slim challenge (x402Version, resource.url, accepts, no extensions)`);
+  ok(hdr.x402Version === 2 && hdr.resource && typeof hdr.resource.url === "string" && Array.isArray(hdr.accepts) && hdr.accepts[0].amount === String(tool.priceAtomic), `${slug}: PAYMENT-REQUIRED header is slim challenge (x402Version, resource.url, accepts)`);
+  ok(String(res.h["payment-required"] || "").length < 1800, `${slug}: PAYMENT-REQUIRED header stays under 1.8KB`);
+  if (hdr.extensions) {
+    ok(hdr.extensions.bazaar && hdr.extensions.bazaar.info && !hdr.extensions.bazaar.schema, `${slug}: header bazaar is compact info without schema`);
+  }
   ok(JSON.stringify(hdr.accepts) === JSON.stringify(b.accepts) && hdr.resource.url === (b.resource && b.resource.url), `${slug}: slim header accepts/resource match body`);
   const v = ajv.compile(b.extensions.bazaar.schema);
   ok(v(b.extensions.bazaar.info), `${slug}: bazaar info validates against its own schema ${JSON.stringify(v.errors || "")}`);

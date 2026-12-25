@@ -26601,7 +26601,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/vendor-legal-audit",
-      "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
+      "description": "Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
       "methods": [
         "GET"
       ],
@@ -26961,7 +26961,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/eori-check",
-      "description": "Validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
+      "description": "EORI check by Sipiteno: validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
       "methods": [
         "GET"
       ],
@@ -27157,7 +27157,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/security-txt-audit",
-      "description": "security-txt-audit: check whether a domain publishes a valid security.txt (RFC 9116) before an agent reports a vulnerability or scores vendor security hygiene. Probes /.well-known/security.txt then /security.txt and returns present, location, Contact entries, Expires with days left, expired flag, Policy, Encryption, Canonical match, PGP signature, content type, issues and a 0-100 score. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain does not answer.",
+      "description": "security.txt audit by Sipiteno: check whether a domain publishes a valid security.txt (RFC 9116) before an agent reports a vulnerability or scores vendor security hygiene. Probes /.well-known/security.txt then /security.txt and returns present, location, Contact entries, Expires with days left, expired flag, Policy, Encryption, Canonical match, PGP signature, content type, issues and a 0-100 score. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain does not answer.",
       "methods": [
         "GET"
       ],
@@ -27391,7 +27391,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/fatca-giin-check",
-      "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+      "description": "FATCA GIIN check by Sipiteno: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
       "methods": [
         "GET"
       ],
@@ -27667,7 +27667,7 @@
   "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-24T22:03:50.146Z",
+  "generated_at": "2026-12-25T06:51:19.574Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -40513,7 +40513,7 @@
     {
       "id": "sipiteno.vendor-legal-audit",
       "name": "vendor-legal-audit",
-      "description": "vendor-legal-audit: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
+      "description": "Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
       "endpoint": "https://sipiteno.com/api/x402/vendor-legal-audit",
       "method": "GET",
       "price_atomic": 30000,
@@ -40606,7 +40606,7 @@
     {
       "id": "sipiteno.eori-check",
       "name": "eori-check",
-      "description": "Validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
+      "description": "EORI check by Sipiteno: validate up to 10 EU EORI numbers against the official European Commission EOS SOAP service. Returns valid/invalid per number, country prefix, scope (EU, GB with a note to use HMRC, or non-EU), and trader name/address when EOS discloses them. $0.01 USDC. Not charged if EOS is unavailable or returns a fault.",
       "endpoint": "https://sipiteno.com/api/x402/eori-check",
       "method": "GET",
       "price_atomic": 10000,
@@ -40652,7 +40652,7 @@
     {
       "id": "sipiteno.security-txt-audit",
       "name": "security-txt-audit",
-      "description": "security-txt-audit: check whether a domain publishes a valid security.txt (RFC 9116) before an agent reports a vulnerability or scores vendor security hygiene. Probes /.well-known/security.txt then /security.txt and returns present, location, Contact entries, Expires with days left, expired flag, Policy, Encryption, Canonical match, PGP signature, content type, issues and a 0-100 score. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain does not answer.",
+      "description": "security.txt audit by Sipiteno: check whether a domain publishes a valid security.txt (RFC 9116) before an agent reports a vulnerability or scores vendor security hygiene. Probes /.well-known/security.txt then /security.txt and returns present, location, Contact entries, Expires with days left, expired flag, Policy, Encryption, Canonical match, PGP signature, content type, issues and a 0-100 score. $0.02 USDC per call on Base/BSC or MPP. Not charged when the domain does not answer.",
       "endpoint": "https://sipiteno.com/api/x402/security-txt-audit",
       "method": "GET",
       "price_atomic": 20000,
@@ -40794,7 +40794,7 @@
     {
       "id": "sipiteno.fatca-giin-check",
       "name": "fatca-giin-check",
-      "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+      "description": "FATCA GIIN check by Sipiteno: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
       "endpoint": "https://sipiteno.com/api/x402/fatca-giin-check",
       "method": "GET",
       "price_atomic": 30000,

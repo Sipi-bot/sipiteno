@@ -41,6 +41,7 @@ async function ensureBillingSchema(sql) {
   await sql`ALTER TABLE public.billing_api_keys ADD COLUMN IF NOT EXISTS plan_type text`;
   await sql`ALTER TABLE public.billing_api_keys ADD COLUMN IF NOT EXISTS credits_remaining_millicents integer`;
   await sql`ALTER TABLE public.billing_api_keys ADD COLUMN IF NOT EXISTS stripe_session_id text`;
+  await sql`ALTER TABLE public.billing_api_keys ADD COLUMN IF NOT EXISTS quota_window_start timestamptz`;
   await sql`CREATE INDEX IF NOT EXISTS billing_api_keys_sub_idx ON public.billing_api_keys (stripe_subscription_id)`;
   await sql`CREATE UNIQUE INDEX IF NOT EXISTS billing_api_keys_session_uidx ON public.billing_api_keys (stripe_session_id) WHERE stripe_session_id IS NOT NULL`;
   await sql`
@@ -83,6 +84,9 @@ function rowToRec(row) {
     status: row.status,
     plan_type: row.plan_type || (row.plan === "prepaid_10" || row.plan === "prepaid_29" ? "prepaid" : "subscription"),
     credits_remaining_millicents: row.credits_remaining_millicents == null ? null : Number(row.credits_remaining_millicents),
+    quota_window_start: row.quota_window_start
+      ? (row.quota_window_start instanceof Date ? row.quota_window_start.toISOString() : String(row.quota_window_start))
+      : (row.period_start instanceof Date ? row.period_start.toISOString() : String(row.period_start || "")),
   };
 }
 
@@ -110,11 +114,13 @@ function createPostgresStore(env) {
       await sql`
         INSERT INTO public.billing_api_keys (
           key_hash, key_id, plan, quota_limit, quota_remaining, period_start, period_end,
-          stripe_customer_id, stripe_subscription_id, status, plan_type, credits_remaining_millicents, stripe_session_id
+          stripe_customer_id, stripe_subscription_id, status, plan_type, credits_remaining_millicents, stripe_session_id,
+          quota_window_start
         ) VALUES (
           ${rec.key_hash}, ${rec.key_id}, ${rec.plan}, ${rec.quota_limit}, ${rec.quota_remaining},
           ${rec.period_start}, ${rec.period_end}, ${rec.stripe_customer_id}, ${rec.stripe_subscription_id}, ${rec.status},
-          ${rec.plan_type || "subscription"}, ${rec.credits_remaining_millicents == null ? null : rec.credits_remaining_millicents}, ${rec.stripe_session_id || null}
+          ${rec.plan_type || "subscription"}, ${rec.credits_remaining_millicents == null ? null : rec.credits_remaining_millicents}, ${rec.stripe_session_id || null},
+          ${rec.quota_window_start || rec.period_start}
         )
         ON CONFLICT (key_hash) DO UPDATE SET
           plan = EXCLUDED.plan,
@@ -122,6 +128,7 @@ function createPostgresStore(env) {
           quota_remaining = EXCLUDED.quota_remaining,
           period_start = EXCLUDED.period_start,
           period_end = EXCLUDED.period_end,
+          quota_window_start = COALESCE(EXCLUDED.quota_window_start, public.billing_api_keys.quota_window_start),
           stripe_customer_id = EXCLUDED.stripe_customer_id,
           stripe_subscription_id = EXCLUDED.stripe_subscription_id,
           status = EXCLUDED.status,
@@ -130,7 +137,7 @@ function createPostgresStore(env) {
           stripe_session_id = COALESCE(EXCLUDED.stripe_session_id, public.billing_api_keys.stripe_session_id)`;
       return rec;
     },
-    async renewSubscription({ subscription_id, plan, quota_limit, period_start, period_end, stripe_customer_id }) {
+    async renewSubscription({ subscription_id, plan, quota_limit, period_start, period_end, stripe_customer_id, quota_window_start }) {
       await ensureBillingSchema(sql);
       const rows = await sql`
         UPDATE public.billing_api_keys SET
@@ -139,9 +146,20 @@ function createPostgresStore(env) {
           quota_remaining = ${quota_limit},
           period_start = ${period_start},
           period_end = ${period_end},
+          quota_window_start = ${quota_window_start || period_start},
           stripe_customer_id = COALESCE(${stripe_customer_id}, stripe_customer_id),
           status = 'active'
         WHERE stripe_subscription_id = ${subscription_id}
+        RETURNING *`;
+      return rowToRec(rows && rows[0]);
+    },
+    async resetMonthlyQuota(hash, { quota_remaining, quota_window_start }) {
+      await ensureBillingSchema(sql);
+      const rows = await sql`
+        UPDATE public.billing_api_keys SET
+          quota_remaining = ${quota_remaining},
+          quota_window_start = ${quota_window_start}
+        WHERE key_hash = ${hash} AND status = 'active' AND period_end > now()
         RETURNING *`;
       return rowToRec(rows && rows[0]);
     },
@@ -267,7 +285,7 @@ function createKvStore(env, fetchImpl = fetch) {
       }
       return rec;
     },
-    async renewSubscription({ subscription_id, plan, quota_limit, period_start, period_end, stripe_customer_id }) {
+    async renewSubscription({ subscription_id, plan, quota_limit, period_start, period_end, stripe_customer_id, quota_window_start }) {
       const rec = await this.getBySubscription(subscription_id);
       if (!rec) return null;
       rec.plan = plan;
@@ -275,8 +293,18 @@ function createKvStore(env, fetchImpl = fetch) {
       rec.quota_remaining = quota_limit;
       rec.period_start = period_start;
       rec.period_end = period_end;
+      rec.quota_window_start = quota_window_start || period_start;
       rec.status = "active";
       if (stripe_customer_id) rec.stripe_customer_id = stripe_customer_id;
+      await this.upsertKey(rec);
+      return rec;
+    },
+    async resetMonthlyQuota(hash, { quota_remaining, quota_window_start }) {
+      const rec = await this.getByHash(hash);
+      if (!rec || rec.status !== "active") return null;
+      if (Date.parse(rec.period_end) <= Date.now()) return null;
+      rec.quota_remaining = quota_remaining;
+      rec.quota_window_start = quota_window_start;
       await this.upsertKey(rec);
       return rec;
     },
@@ -366,7 +394,7 @@ export function createMemoryBillingStore() {
       if (copy.stripe_session_id) bySession.set(copy.stripe_session_id, copy.key_hash);
       return { ...copy };
     },
-    async renewSubscription({ subscription_id, plan, quota_limit, period_start, period_end, stripe_customer_id }) {
+    async renewSubscription({ subscription_id, plan, quota_limit, period_start, period_end, stripe_customer_id, quota_window_start }) {
       const hash = bySub.get(subscription_id);
       if (!hash || !keys.has(hash)) return null;
       const rec = keys.get(hash);
@@ -375,8 +403,17 @@ export function createMemoryBillingStore() {
       rec.quota_remaining = quota_limit;
       rec.period_start = period_start;
       rec.period_end = period_end;
+      rec.quota_window_start = quota_window_start || period_start;
       rec.status = "active";
       if (stripe_customer_id) rec.stripe_customer_id = stripe_customer_id;
+      return { ...rec };
+    },
+    async resetMonthlyQuota(hash, { quota_remaining, quota_window_start }) {
+      const rec = keys.get(hash);
+      if (!rec || rec.status !== "active") return null;
+      if (Date.parse(rec.period_end) <= Date.now()) return null;
+      rec.quota_remaining = quota_remaining;
+      rec.quota_window_start = quota_window_start;
       return { ...rec };
     },
     async revokeSubscription(subscription_id) {

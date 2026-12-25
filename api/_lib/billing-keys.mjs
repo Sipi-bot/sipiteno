@@ -44,6 +44,6 @@ export function publicKeyRecord(rec) {
     period_start: rec.period_start,
     period_end: rec.period_end,
     status: rec.status,
-    audit_log_export: rec.plan === "pro",
+    audit_log_export: rec.plan === "pro" || rec.plan === "all_access_annual",
   };
 }

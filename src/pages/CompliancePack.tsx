@@ -4,6 +4,7 @@ import { CheckCircle, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import SEOHead from "@/components/SEOHead";
+import AllAccessCard from "@/components/AllAccessCard";
 
 const ENDPOINTS = [
   { slug: "sanctions-screen", text: "OFAC SDN and Consolidated name screen" },
@@ -73,6 +74,9 @@ const CompliancePack = () => {
                   </Button>
                 </CardContent>
               </Card>
+              <div className="mb-10">
+                <AllAccessCard />
+              </div>
               <h2 className="text-2xl font-bold mb-4">The 10 endpoints</h2>
               <ul className="space-y-3 mb-10">
                 {ENDPOINTS.map((e) => (

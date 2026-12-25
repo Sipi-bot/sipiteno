@@ -83,7 +83,7 @@ export default async function handler(req, res, deps = {}) {
       if (!plan || (!subIdOf(obj) && !(sub && sub.id))) {
         return res.status(200).json({ received: true, ignored: true });
       }
-      const period = periodFromSubscription(sub || {});
+      const period = periodFromSubscription(sub || {}, plan);
       await issueOrRenewKey(store, {
         subscription_id: (sub && sub.id) || subIdOf(obj),
         customer_id: typeof obj.customer === "string" ? obj.customer : (obj.customer && obj.customer.id) || null,
@@ -100,10 +100,34 @@ export default async function handler(req, res, deps = {}) {
       const plan = planFromStripeObject(sub, env) || planFromStripeObject(obj, env) || planById(obj.metadata && obj.metadata.plan);
       const subscription_id = (sub && sub.id) || subIdOf(obj);
       if (!plan || !subscription_id) return res.status(200).json({ received: true, ignored: true });
-      const period = periodFromSubscription(sub || {});
+      const period = periodFromSubscription(sub || {}, plan);
       await issueOrRenewKey(store, {
         subscription_id,
         customer_id: typeof obj.customer === "string" ? obj.customer : null,
+        plan,
+        period_start: period.period_start,
+        period_end: period.period_end,
+        session_id: null,
+      });
+      return res.status(200).json({ received: true });
+    }
+
+    if (type === "customer.subscription.created" || type === "customer.subscription.updated") {
+      const status = String(obj.status || "");
+      if (status && status !== "active" && status !== "trialing") {
+        return res.status(200).json({ received: true, ignored: true });
+      }
+      const plan = planFromStripeObject(obj, env) || planById(obj.metadata && obj.metadata.plan);
+      const subscription_id = subIdOf(obj) || obj.id;
+      if (!plan || !subscription_id) return res.status(200).json({ received: true, ignored: true });
+      const period = periodFromSubscription(obj, plan);
+      const existing = await store.getBySubscription(subscription_id);
+      if (existing && existing.period_end === period.period_end && existing.plan === plan.id) {
+        return res.status(200).json({ received: true });
+      }
+      await issueOrRenewKey(store, {
+        subscription_id,
+        customer_id: typeof obj.customer === "string" ? obj.customer : (obj.customer && obj.customer.id) || null,
         plan,
         period_start: period.period_start,
         period_end: period.period_end,

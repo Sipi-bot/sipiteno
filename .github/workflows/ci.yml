@@ -29,6 +29,10 @@ jobs:
         run: node tests-x402/test-partner-auth.mjs
       - name: Stripe card billing tests
         run: node tests-x402/test-stripe-billing.mjs
+      - name: All-Access annual billing and pricing tests
+        run: node tests-x402/test-all-access-billing.mjs
+      - name: Bazaar compact header tests
+        run: node tests-x402/test-bazaar-header.mjs
       - name: Referral receipts and scoreboard tests
         run: node tests-x402/test-referral-receipts-scoreboard.mjs
       - name: Embed package tests

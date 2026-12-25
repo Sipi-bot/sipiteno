@@ -11,6 +11,13 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { toolFacts, pageSlugFor } from './seo-facts.mjs';
+import { allAccessSaving, formatUsd, ALL_ACCESS_CHECKOUT_PATH, ALL_ACCESS_PAYMENT_LINK } from '../src/data/all-access-pricing.mjs';
+
+const ALL_ACCESS = allAccessSaving();
+const ALL_ACCESS_HTML = `<h2>All-Access, $490/year</h2>
+      <p>Includes Compliance API Pro, SanctionsAI Starter, 402Watch (up to 5 domains), and PaidByBots Fast-Track plus Launch Boost.</p>
+      <p>Bought separately for a year the list price is ${formatUsd(ALL_ACCESS.listAnnualUsd)} (${formatUsd(ALL_ACCESS.listMonthlyUsd)}/month). All-Access is ${formatUsd(ALL_ACCESS.bundleAnnualUsd)}/year (${formatUsd(ALL_ACCESS.bundleMonthlyUsd)}/month). You save ${formatUsd(ALL_ACCESS.saveAnnualUsd)}/year (${formatUsd(ALL_ACCESS.saveMonthlyUsd)}/month).</p>
+      <p><a href="https://sipiteno.com${ALL_ACCESS_CHECKOUT_PATH}">Pay by card — All-Access, $490/year</a> · <a href="${ALL_ACCESS_PAYMENT_LINK}">Stripe Payment Link</a></p>`;
 
 const DIST = join(process.cwd(), 'dist');
 const templatePath = join(DIST, 'index.html');
@@ -394,6 +401,7 @@ function buildAgentHomeBody() {
       <p><a href="https://sipiteno.com/x402-tools">Browse all ${SEO.count} tools</a> | <a href="https://sipiteno.com/pricing">See prices per call</a></p>
       <ul><li>Free preview on every tool before you pay</li><li>Pay per call, ${SEO.minPrice} to ${SEO.maxPrice} in USDC on Base</li><li>Pay-per-call needs no API key. Compliance Pack is $29/month.</li></ul>
       <p><a href="https://sipiteno.com/compliance-pack">Agent Compliance Pack</a>: $29/month, 2,500 requests across 10 compliance APIs, card via Stripe.</p>
+      ${ALL_ACCESS_HTML}
       <h2>Tools agents call before they act</h2>
       <ul>
         ${items}
@@ -423,6 +431,7 @@ function buildPricingBody() {
         <li>Continuity: <a href="https://buy.stripe.com/28E3cu9t1eZO2065rO0x221">402Watch Monitoring, $29/month</a>.</li>
         <li>Downsell: Seller Fix Pack, $29 one-time, credited toward a flagship within 30 days. Order by email at sales@sipiteno.com.</li>
         <li>Prepaid credits: <a href="https://sipiteno.com/api/billing/checkout?plan=prepaid_10">$10 pack</a> or <a href="https://sipiteno.com/api/billing/checkout?plan=prepaid_29">$29 pack</a>, valid 12 months, sipi_ key on every paid endpoint.</li>
+        <li>All-Access annual bundle: <a href="https://sipiteno.com${ALL_ACCESS_CHECKOUT_PATH}">$490/year</a>. List price ${formatUsd(ALL_ACCESS.listAnnualUsd)}/year vs ${formatUsd(ALL_ACCESS.bundleAnnualUsd)}; save ${formatUsd(ALL_ACCESS.saveAnnualUsd)}/year (${formatUsd(ALL_ACCESS.saveMonthlyUsd)}/month).</li>
       </ul>
       <table>
         <thead><tr><th>Price</th><th>Tools</th><th>Tool names</th></tr></thead>
@@ -927,7 +936,7 @@ const corePages = [
   {
     path: ['pricing'],
     title: `x402 Tool Pricing: ${SEO.minPrice} to ${SEO.maxPrice} per Call, Free Preview | Sipiteno`,
-    description: `Prices for all ${SEO.count} Sipiteno x402 tools: free preview first, then ${SEO.minPrice} to ${SEO.maxPrice} per paid call in USDC on Base. Compliance APIs also offer Starter $29 and Pro $99 monthly card plans.`,
+    description: `Prices for all ${SEO.count} Sipiteno x402 tools: free preview first, then ${SEO.minPrice} to ${SEO.maxPrice} per paid call in USDC on Base. Compliance APIs also offer Starter $29 and Pro $99 monthly card plans, plus All-Access at $490/year.`,
     canonicalUrl: "https://sipiteno.com/pricing",
     bodyContent: buildPricingBody(),
   },
@@ -941,7 +950,8 @@ const corePages = [
     <h1>Agent Compliance Pack</h1>
     <p>$29 per month. 2,500 requests shared across 10 compliance endpoints. Pay by card through Stripe Checkout for the Starter plan. After checkout you receive a sipi_ API key.</p>
     <p>Endpoints: sanctions-screen, vat-check, vendor-legal-audit, iban-check, injection-screen, package-guard, eori-check, fatca-giin-check, security-txt-audit, domain-trust.</p>
-    <p><a href="https://sipiteno.com/api/billing/checkout?plan=starter">Pay by card — $29/month</a> · <a href="https://sipiteno.com/pricing">Pricing</a> · <a href="https://sipiteno.com/">Home</a></p>`,
+    <p><a href="https://sipiteno.com/api/billing/checkout?plan=starter">Pay by card — $29/month</a> · <a href="https://sipiteno.com/pricing">Pricing</a> · <a href="https://sipiteno.com/">Home</a></p>
+    ${ALL_ACCESS_HTML}`,
   },
   {
     path: ['scoreboard'],

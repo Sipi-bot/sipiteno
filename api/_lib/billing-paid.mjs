@@ -1,6 +1,6 @@
 // Card-rail branch for servePaid. Returns a handled result or null to fall through
 // to the existing x402 / MPP 402 flow. Never logs the API key.
-import { stripeCheckoutConfigured, isCardComplianceSlug, cardHint } from "./billing-config.mjs";
+import { stripeCheckoutConfigured, isCardComplianceSlug, cardHint, isProLevelPlan } from "./billing-config.mjs";
 import { extractSipiKey } from "./billing-keys.mjs";
 import { getBillingStore } from "./billing-store.mjs";
 import { authorizeCardKey } from "./billing-issue.mjs";
@@ -51,7 +51,7 @@ export async function tryCardRail({ tool, req, res, env, deps, valid, runTool, r
     const dec = await store.decrement(auth.record.key_hash);
     if (!dec) return null;
     remaining = dec.quota_remaining;
-    if (auth.record.plan === "pro") {
+    if (isProLevelPlan(auth.record.plan)) {
       await store.addAudit({ key_id: auth.record.key_id, route: tool.path, remaining }).catch(() => {});
     }
   } catch {

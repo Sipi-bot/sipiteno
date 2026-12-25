@@ -31,7 +31,7 @@ export const DISCOVERY_META = {
       "kyc",
       "compliance"
     ],
-    "category": "data"
+    "category": "compliance"
   },
   "package-guard": {
     "serviceName": "Package Safety Check for npm and PyPI (hallucinated package detection)",
@@ -44,9 +44,9 @@ export const DISCOVERY_META = {
       "hallucinated-package",
       "supply-chain-security",
       "dependency-check",
-      "coding-agents"
+      "compliance"
     ],
-    "category": "data"
+    "category": "compliance"
   },
   "vat-check": {
     "serviceName": "EU VAT Number Validation (VIES)",
@@ -61,7 +61,7 @@ export const DISCOVERY_META = {
       "kyb",
       "compliance"
     ],
-    "category": "data"
+    "category": "compliance"
   },
   "web-search": {
     "serviceName": "Web Search API (clean JSON results)",
@@ -134,9 +134,9 @@ export const DISCOVERY_META = {
       "dns",
       "dmarc",
       "phishing",
-      "due-diligence"
+      "compliance"
     ],
-    "category": "data"
+    "category": "compliance"
   },
   "payment-proof": {
     "serviceName": "Verify Payment on Base (USDC transaction proof)",
@@ -155,7 +155,7 @@ export const DISCOVERY_META = {
   },
   "injection-screen": {
     "serviceName": "Prompt Injection Detection (screen untrusted text)",
-    "descriptionLead": "By Sipiteno. ",
+    "descriptionLead": "by Sipiteno. ",
     "tags": [
       "prompt-injection",
       "prompt-injection-detection",
@@ -164,9 +164,9 @@ export const DISCOVERY_META = {
       "agent-safety",
       "jailbreak-detection",
       "rag",
-      "content-screening"
+      "compliance"
     ],
-    "category": "data"
+    "category": "compliance"
   },
   "iban-check": {
     "serviceName": "IBAN Validation and BIC Check",
@@ -179,9 +179,9 @@ export const DISCOVERY_META = {
       "swift",
       "sepa",
       "payments",
-      "bank-details"
+      "compliance"
     ],
-    "category": "data"
+    "category": "compliance"
   },
   "gas-fees": {
     "serviceName": "Gas Fees Ethereum and Base (gas price in gwei)",
@@ -197,8 +197,80 @@ export const DISCOVERY_META = {
       "trading-agents"
     ],
     "category": "data"
+  },
+  "vendor-legal-audit": {
+    "serviceName": "Vendor Legal and ToS Risk Audit",
+    "descriptionLead": "Vendor legal audit by Sipiteno. ",
+    "tags": [
+      "vendor-legal-audit",
+      "tos-audit",
+      "privacy-policy",
+      "dpa",
+      "vendor-risk",
+      "legal",
+      "kyb",
+      "compliance"
+    ],
+    "category": "compliance"
+  },
+  "eori-check": {
+    "serviceName": "EU EORI Number Validation (EOS)",
+    "descriptionLead": "EORI check by Sipiteno. ",
+    "tags": [
+      "eori",
+      "eori-check",
+      "eu-customs",
+      "eos",
+      "kyb",
+      "import",
+      "export",
+      "compliance"
+    ],
+    "category": "compliance"
+  },
+  "fatca-giin-check": {
+    "serviceName": "FATCA GIIN Validation (IRS FFI list)",
+    "descriptionLead": "FATCA GIIN check by Sipiteno. ",
+    "tags": [
+      "fatca",
+      "giin",
+      "irs-ffi",
+      "kyc",
+      "kyb",
+      "onboarding",
+      "banking",
+      "compliance"
+    ],
+    "category": "compliance"
+  },
+  "security-txt-audit": {
+    "serviceName": "security.txt RFC 9116 Audit",
+    "descriptionLead": "security.txt audit by Sipiteno. ",
+    "tags": [
+      "security-txt",
+      "rfc9116",
+      "vulnerability-disclosure",
+      "vendor-risk",
+      "security",
+      "hygiene",
+      "audit",
+      "compliance"
+    ],
+    "category": "compliance"
   }
 };
+const COMPLIANCE_DISCOVERY_SLUGS = new Set([
+  "sanctions-screen",
+  "vat-check",
+  "vendor-legal-audit",
+  "iban-check",
+  "injection-screen",
+  "package-guard",
+  "eori-check",
+  "fatca-giin-check",
+  "security-txt-audit",
+  "domain-trust",
+]);
 export function discoveryFor(tool) {
   const m = DISCOVERY_META[tool.slug];
   let description = tool.description;
@@ -207,10 +279,16 @@ export function discoveryFor(tool) {
     const noPrice = m.descriptionLead + tool.description.replace(/\s*\$[0-9.]+ USDC on Base\./, "");
     description = full.length <= 500 ? full : noPrice.length <= 500 ? noPrice : tool.description;
   }
+  if (COMPLIANCE_DISCOVERY_SLUGS.has(tool.slug) && !/by Sipiteno/i.test(description)) {
+    description = ("by Sipiteno. " + description).slice(0, 500);
+  }
+  const tags = (m && m.tags) || tool.tags;
   return {
     serviceName: (m && m.serviceName) || tool.serviceName,
     description,
-    tags: (m && m.tags) || tool.tags,
-    category: (m && m.category) || undefined,
+    tags: COMPLIANCE_DISCOVERY_SLUGS.has(tool.slug) && Array.isArray(tags) && !tags.includes("compliance")
+      ? [...tags.slice(0, 7), "compliance"]
+      : tags,
+    category: COMPLIANCE_DISCOVERY_SLUGS.has(tool.slug) ? "compliance" : ((m && m.category) || undefined),
   };
 }

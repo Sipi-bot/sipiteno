@@ -71,7 +71,7 @@ export default async function handler(req, res, deps = {}) {
   const plan = planById(session.metadata && session.metadata.plan) || planFromStripeObject(sub, env);
   if (!plan || !sub.id) return res.status(502).json({ error: "subscription_missing" });
 
-  const period = periodFromSubscription(sub);
+  const period = periodFromSubscription(sub, plan);
   await issueOrRenewKey(store, {
     subscription_id: sub.id,
     customer_id: typeof session.customer === "string" ? session.customer : null,
