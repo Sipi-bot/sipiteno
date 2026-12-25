@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Agent Visibility Index for agencies | Sipiteno</title>
-<meta name="description" content="Agent Visibility Index for agencies. EUR 149 report. EUR 299 per month for 10 clients. White label available. Checkout appears only when a Stripe link is configured.">
+<meta name="description" content="White-label agent readiness benchmarks for Shopify and WooCommerce agencies. Category report EUR 149. Monthly index EUR 299 for up to 10 clients.">
 <link rel="canonical" href="https://sipiteno.com/agency-index">
 <meta property="og:title" content="Agent Visibility Index for agencies | Sipiteno">
 <meta property="og:url" content="https://sipiteno.com/agency-index">
@@ -26,6 +26,9 @@ ul{margin:0;padding-left:20px}
 li{margin-bottom:9px}
 .small{color:#94a3b8;font-size:.92rem}
 .cta{display:inline-block;margin-top:12px;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none}
+.cta.secondary{background:transparent;color:#2deec0;border:1px solid #2deec0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.cta-row .cta{margin-top:0}
 label{display:block;font-weight:600;margin:12px 0 6px}
 input[type=email]{width:100%;box-sizing:border-box;background:#0a1220;border:1px solid #334155;border-radius:10px;color:#e2e8f0;padding:12px 14px;font-size:1rem}
 button{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:14px 28px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
@@ -35,25 +38,39 @@ button{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#0
 </head>
 <body>
 <main>
-<p class="eyebrow">Placeholder offer page</p>
-<h1>Agent Visibility Index for agencies</h1>
-<p class="lead">A report and monthly index that agencies can use with clients. One report is EUR 149. The monthly plan is EUR 299 for 10 clients. White label is available. This page is a scaffold. It does not list sample scores, rankings, or client names.</p>
-
-<div class="card">
-<h2>Report: EUR 149</h2>
-<p>A written Agent Visibility Index report for one client property. The live report template will be attached when checkout is configured. Until then this is a placeholder.</p>
-<a class="cta" data-stripe="agencyReport" hidden>Order the EUR 149 report</a>
+<p class="eyebrow">White-label agent readiness benchmarks for Shopify and WooCommerce agencies</p>
+<h1>Show your clients where they lose AI shopping visibility against their top-3 category peers.</h1>
+<p class="lead">Turn the January 15 Shopify Knowledge Base deadline and the WooCommerce 11.4 UCP rollout into a repeatable client retainer. Start with a EUR 149 category report, then put up to 10 clients on monthly white-label monitoring for EUR 299/month.</p>
+<div class="cta-row">
+<a class="cta" data-stripe="agencyReport" hidden>Order Category Report, EUR 149</a>
+<a class="cta secondary" data-stripe="agencyMonthly" hidden>Claim Agency Retainer, EUR 299/month</a>
 </div>
 
 <div class="card">
-<h2>Monthly: EUR 299 for 10 clients</h2>
-<p>A monthly index covering up to 10 client properties. White label means the agency can present the report under its own name. Extra clients beyond 10 are not priced on this scaffold.</p>
-<a class="cta" data-stripe="agencyMonthly" hidden>Start agency monthly, EUR 299</a>
+<h2>What agencies receive</h2>
+<ul>
+<li>White-label PDF and CSV scorecard comparing each client against 3 category peers across Shopify Knowledge Base published facts, policy URLs, Product JSON-LD, llms.txt, WooCommerce UCP profile, and live agent replays.</li>
+<li>Ready-to-send client executive summary and a prioritized remediation backlog your team can bill on top of.</li>
+<li>Monthly drift alerts when Shopify, ChatGPT, or WooCommerce change eligibility rules.</li>
+</ul>
+<p class="small">Shopify Knowledge Base lives at Sales channels &gt; Agentic &gt; Knowledge base. The standalone Knowledge Base app is no longer available after January 15, 2027. WooCommerce 11.4 adds AI shopping through Universal Commerce Protocol at WooCommerce &gt; Settings &gt; AI tools &gt; AI shopping.</p>
 </div>
 
 <div class="card">
-<h2>White label</h2>
-<p>White label is part of the agency offer. Branding details are agreed by email before delivery. This page does not show a sample white-label PDF.</p>
+<h2>Category Report: EUR 149 one-time</h2>
+<p>One client vs top-3 category peers, white-label ready.</p>
+<a class="cta" data-stripe="agencyReport" hidden>Order Report EUR 149</a>
+</div>
+
+<div class="card">
+<h2>Agency Retainer: EUR 299/month, up to 10 clients</h2>
+<p>Monthly white-label index and drift alerts. White label means the agency can present the report under its own name. Branding details are agreed by email before delivery.</p>
+<a class="cta" data-stripe="agencyMonthly" hidden>Subscribe EUR 299/mo</a>
+</div>
+
+<div class="card">
+<h2>Guarantee</h2>
+<p>If a monthly benchmark does not surface a measurable visibility or eligibility gap against a client's top-3 category peers, the next month is free.</p>
 </div>
 
 <p class="small" data-stripe-missing="agencyReport,agencyMonthly">Checkout buttons stay hidden until the matching Stripe payment link env vars are set. Email <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a> to discuss an agency index before checkout is live.</p>

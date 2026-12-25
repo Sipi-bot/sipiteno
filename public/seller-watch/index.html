@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>x402 Seller Watch | Sipiteno</title>
-<meta name="description" content="x402 seller monitoring. Free Seller Audit first. Seller Watch $29 per month. Marketplace plan $99 per month. Checkout appears only when a Stripe link is configured.">
+<meta name="description" content="Catch broken 402 responses, price drift, and failed paid paths before buyer agents drop your x402 endpoint. Free Seller Audit first. Seller Watch $29 per month.">
 <link rel="canonical" href="https://sipiteno.com/seller-watch">
 <meta property="og:title" content="x402 Seller Watch | Sipiteno">
 <meta property="og:url" content="https://sipiteno.com/seller-watch">
@@ -26,6 +26,9 @@ ul{margin:0;padding-left:20px}
 li{margin-bottom:9px}
 .small{color:#94a3b8;font-size:.92rem}
 .cta{display:inline-block;margin-top:12px;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none}
+.cta.secondary{background:transparent;color:#2deec0;border:1px solid #2deec0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.cta-row .cta{margin-top:0}
 label{display:block;font-weight:600;margin:12px 0 6px}
 input[type=email]{width:100%;box-sizing:border-box;background:#0a1220;border:1px solid #334155;border-radius:10px;color:#e2e8f0;padding:12px 14px;font-size:1rem}
 button{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:14px 28px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
@@ -35,13 +38,29 @@ button{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#0
 </head>
 <body>
 <main>
-<p class="eyebrow">Placeholder offer page</p>
-<h1>x402 Seller Watch</h1>
-<p class="lead">Monitoring for x402 sellers. Start with a free Seller Audit. Paid plans are $29 per month for one seller surface, and $99 per month for the marketplace plan. This page is a scaffold. No uptime percentages or customer counts are claimed.</p>
+<p class="eyebrow">For x402 sellers who already earn or are funded</p>
+<h1>Catch broken 402 responses, price drift, and failed paid paths before buyer agents drop your endpoint.</h1>
+<p class="lead">Start with a free Seller Audit. When your endpoint is live, Seller Watch monitors 402 shape, discovery files, price drift, and real paid-path settlement around the clock.</p>
+<div class="cta-row">
+<a class="cta" data-stripe="sellerWatch" hidden>Start Seller Watch, $29/month</a>
+<a class="cta secondary" data-stripe="sellerWatchMarketplace" hidden>Seller Watch Marketplace, $99/month</a>
+</div>
 
 <div class="card">
-<h2>Free Seller Audit first</h2>
-<p>Run a free check before any paid watch:</p>
+<h2>What Seller Watch checks</h2>
+<p>PostHog, Sentry, and Checkly already sell parts of MCP and API uptime monitoring, including HTTP 200 pings, error traces, and latency. Seller Watch focuses on x402 payment-protocol semantics and the live paid-path test:</p>
+<ul>
+<li>HTTP 402 response shape and header validation, including PAYMENT-REQUIRED, CORS Access-Control-Expose-Headers, and v1 vs v2 mismatch.</li>
+<li>Price-drift detection between /.well-known/x402, Bazaar metadata, and live 402 responses.</li>
+<li>Discovery manifest integrity for /.well-known/x402, llms.txt, OpenAPI, and a PaidByBots listing.</li>
+<li>Real paid-path settlement verification, to catch facilitator rejections and broken settlement before buyer agents bounce.</li>
+<li>Alerts and a public reliability scorecard hosted on PaidByBots.</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Free Seller Audit</h2>
+<p>Hand-checked live probe of your endpoint, with a free PaidByBots listing. Optional 15% revshare applies only on verified external paid calls we originate.</p>
 <ul>
 <li><a href="/x402-seller-scorecard">x402 seller scorecard</a></li>
 <li><a href="/sprint#audit">Free Seller Audit on the sprint page</a></li>
@@ -50,15 +69,20 @@ button{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#0
 </div>
 
 <div class="card">
-<h2>Seller Watch: $29 per month</h2>
-<p>Ongoing monitoring of one x402 seller endpoint set. Exact check list will be published with the live checkout. Until then this is a placeholder description.</p>
-<a class="cta" data-stripe="sellerWatch" hidden>Start Seller Watch, $29/mo</a>
+<h2>Seller Watch: $29/month</h2>
+<p>Single seller endpoint monitoring, alerts, paid-path checks, and a public scorecard.</p>
+<a class="cta" data-stripe="sellerWatch" hidden>Subscribe $29/mo</a>
 </div>
 
 <div class="card">
-<h2>Marketplace plan: $99 per month</h2>
-<p>The marketplace tier is for sellers who list on more than one x402 marketplace and want the watch to cover those listings. Scope will be confirmed on checkout when the Stripe link is configured.</p>
-<a class="cta" data-stripe="sellerWatchMarketplace" hidden>Start marketplace watch, $99/mo</a>
+<h2>Seller Watch Marketplace: $99/month</h2>
+<p>Multi-endpoint catalog monitoring across your x402 and MCP routes.</p>
+<a class="cta" data-stripe="sellerWatchMarketplace" hidden>Subscribe $99/mo</a>
+</div>
+
+<div class="card">
+<h2>Guarantee</h2>
+<p>If we miss a buyer-blocking failure on a monitored endpoint, your next month is free.</p>
 </div>
 
 <p class="small" data-stripe-missing="sellerWatch,sellerWatchMarketplace">Checkout buttons stay hidden until the matching Stripe payment link env vars are set. Email <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a> to ask about a watch before checkout is live.</p>
