@@ -87,7 +87,7 @@ export function auditSecurityTxt(text, { domain, finalUrl, contentType, now = ne
 
 async function tryFetch(url, deps) {
   try {
-    const { response, finalUrl } = await guardedFetch(url, { headers: { "User-Agent": UA, Accept: "text/plain, */*" } }, { ...deps, timeoutMs: 8000 });
+    const { response, finalUrl } = await guardedFetch(url, { headers: { "User-Agent": UA, Accept: "text/plain, */*" } }, { ...deps, timeoutMs: 5000 });
     const body = await readCapped(response, MAX_BYTES);
     return { status: response.status, finalUrl, contentType: response.headers.get("content-type") || "", text: body.text, truncated: body.truncated };
   } catch (e) {

@@ -52,7 +52,7 @@ export const sellerHealthTool = {
     const _f = fetchImpl;
     let manifest;
     try {
-      const res = await _f("https://" + v.domain + "/.well-known/x402", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+      const res = await _f("https://" + v.domain + "/.well-known/x402", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
       if (!res.ok) return { ok: false, status: 502, error: "manifest_missing", note: "no payment was taken", detail: v.domain + "/.well-known/x402 returned HTTP " + res.status };
       manifest = await res.json();
     } catch (e) {
@@ -64,7 +64,7 @@ export const sellerHealthTool = {
     const healthy = [], unparsable = [], notPaid = [], down = [];
     const probe = async (u) => {
       try {
-        const res = await _f(u, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+        const res = await _f(u, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
         if (res.status !== 402) { notPaid.push({ url: u, http_status: res.status }); return; }
         const body = await res.json().catch(() => null);
         const accepts = (body && body.accepts) || (body && body.resource && body.resource.accepts) || [];

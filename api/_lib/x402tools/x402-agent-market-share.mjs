@@ -96,15 +96,15 @@ export const agentMarketShareTool = {
     const _f = fetchImpl;
     let stats = null, boards = null, pulse = null;
     try {
-      const r = await _f(STATS, { signal: AbortSignal.timeout(9000), headers: { "User-Agent": "sipiteno-x402-market-share/1.0" } });
+      const r = await _f(STATS, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "sipiteno-x402-market-share/1.0" } });
       if (r.ok) stats = await r.json();
     } catch { /* fall through */ }
     try {
-      const r = await _f(LEADERBOARDS + "?limit=50", { signal: AbortSignal.timeout(9000), headers: { "User-Agent": "sipiteno-x402-market-share/1.0" } });
+      const r = await _f(LEADERBOARDS + "?limit=50", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "sipiteno-x402-market-share/1.0" } });
       if (r.ok) boards = await r.json();
     } catch { /* fall through */ }
     try {
-      const r = await _f(PULSE, { signal: AbortSignal.timeout(9000), headers: { "User-Agent": "sipiteno-x402-market-share/1.0" } });
+      const r = await _f(PULSE, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "sipiteno-x402-market-share/1.0" } });
       if (r.ok) pulse = await r.json();
     } catch { /* fall through */ }
     const out = mapMarketShare({ stats, boards, pulse });

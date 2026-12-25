@@ -42,7 +42,7 @@ const bi = (hex) => (typeof hex === "string" && /^0x[0-9a-fA-F]+$/.test(hex) ? B
 
 async function batchOnce(fetchImpl, url, calls) {
   const body = calls.map((c, i) => ({ jsonrpc: "2.0", id: i, method: c[0], params: c[1] }));
-  const r = await fetchImpl(url, { method: "POST", headers: { "content-type": "application/json", "User-Agent": "SipitenoBot/1.0" }, body: JSON.stringify(body), signal: AbortSignal.timeout(12000) });
+  const r = await fetchImpl(url, { method: "POST", headers: { "content-type": "application/json", "User-Agent": "SipitenoBot/1.0" }, body: JSON.stringify(body), signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error("rpc_http_" + r.status);
   const j = await r.json();
   if (!Array.isArray(j)) throw new Error("rpc_bad_response");
@@ -297,7 +297,7 @@ export const tokenSafetyTool = {
     let explorer = { available: false };
     if (isContract && erc20Like) {
       try {
-        const sr = await fetchJson(fetchImpl, "https://sourcify.dev/server/v2/contract/8453/" + t, { timeout: 6000, lookup });
+        const sr = await fetchJson(fetchImpl, "https://sourcify.dev/server/v2/contract/8453/" + t, { timeout: 5000, lookup });
         if (sr.status === 200 && sr.json) explorer = { available: true, is_verified: true, sourcify_match: sr.json.match || "match", holders_count: null, age_days: null };
         else if (sr.status === 404) explorer = { available: true, is_verified: false, sourcify_match: null, holders_count: null, age_days: null, note: "not verified on Sourcify; may still be verified on Basescan" };
       } catch { /* optional */ }

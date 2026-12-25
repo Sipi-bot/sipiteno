@@ -1,12 +1,26 @@
 import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 // Shared helpers for sipiteno x402 tools: JSON fetch with timeout, DNS-over-HTTPS resolver, domain validation.
 export const UA = "SipitenoBot/1.0 (+https://sipiteno.com)";
+export const UPSTREAM_TIMEOUT_MS = 5000;
 
-export async function fetchJson(fetchImpl, url, { timeout = 10000, headers = {}, method = "GET", body, lookup } = {}) {
+export function capFetchTimeout(fetchImpl, ms = UPSTREAM_TIMEOUT_MS) {
+  const inner = fetchImpl || fetch;
+  return (url, init = {}) => {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ms);
+    const signal = init.signal && typeof AbortSignal.any === "function"
+      ? AbortSignal.any([init.signal, ctl.signal])
+      : ctl.signal;
+    return Promise.resolve(inner(url, { ...init, signal })).finally(() => clearTimeout(timer));
+  };
+}
+
+export async function fetchJson(fetchImpl, url, { timeout = UPSTREAM_TIMEOUT_MS, headers = {}, method = "GET", body, lookup } = {}) {
+  const capped = Math.min(Number(timeout) || UPSTREAM_TIMEOUT_MS, UPSTREAM_TIMEOUT_MS);
   let current = await assertPublicHttpUrl(url, lookup);
   let r;
   for (let hop = 0; ; hop++) {
-    r = await fetchImpl(current, { method, headers: { "User-Agent": UA, Accept: "application/json", ...headers }, body, signal: AbortSignal.timeout(timeout), redirect: "manual" });
+    r = await fetchImpl(current, { method, headers: { "User-Agent": UA, Accept: "application/json", ...headers }, body, signal: AbortSignal.timeout(capped), redirect: "manual" });
     if (r.status >= 300 && r.status < 400 && r.headers.get("location") && hop < 4) {
       current = await assertPublicHttpUrl(new URL(r.headers.get("location"), current).toString(), lookup);
       try { r.body?.cancel(); } catch {}
@@ -40,7 +54,7 @@ export async function doh(fetchImpl, name, type) {
   let lastErr;
   for (const u of urls) {
     try {
-      const r = await fetchImpl(u, { headers: { Accept: "application/dns-json", "User-Agent": UA }, signal: AbortSignal.timeout(6000) });
+      const r = await fetchImpl(u, { headers: { Accept: "application/dns-json", "User-Agent": UA }, signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) });
       if (!r.ok) { lastErr = new Error("doh_http_" + r.status); continue; }
       const j = await r.json();
       const answers = (j.Answer || []).filter((a) => a.type === TYPES[type]).map((a) => ({ type, data: String(a.data), ttl: a.TTL }));

@@ -182,7 +182,7 @@ export function screenName(index, { name, type, country, dobYear, minScore }) {
 let CACHE = null; // { at, index, lastModified, counts }
 export function _setCache(c) { CACHE = c; }
 async function getText(fetchImpl, file) {
-  const r = await fetchImpl(BASE + file, { headers: { "User-Agent": "SipitenoBot/1.0 (+https://sipiteno.com)" }, signal: AbortSignal.timeout(20000) });
+  const r = await fetchImpl(BASE + file, { headers: { "User-Agent": "SipitenoBot/1.0 (+https://sipiteno.com)" }, signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error(file + "_http_" + r.status);
   const lm = r.headers && r.headers.get ? r.headers.get("last-modified") : null;
   return { text: await r.text(), lm };

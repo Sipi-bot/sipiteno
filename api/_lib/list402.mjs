@@ -25,7 +25,7 @@ export const CATALOGS = [
         method: "POST",
         headers: { "User-Agent": UA, "Content-Type": "application/json" },
         body: JSON.stringify({ url: svc.url, name: svc.name, description: svc.description, category: svc.category || "data", tags: ["x402"] }),
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(5000),
       });
       const j = await safeJson(r);
       return { status: r.status, ok: r.status === 201 ? true : r.status === 429 ? "queued" : false, id: j && (j.id || j.endpoint_id), detail: snippet(j) };
@@ -45,7 +45,7 @@ export const CATALOGS = [
           category: svc.category || "Utilities", contact_email: svc.contact,
           price_usdc: svc.price_usdc ?? 0.002, chain: "base", protocol: "x402",
         }),
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(5000),
       });
       const j = await safeJson(r);
       return { status: r.status, ok: r.status === 201 ? true : r.status === 429 ? "queued" : false, id: j && j.id, detail: snippet(j) };
@@ -68,7 +68,7 @@ function normUrl(raw) {
 }
 
 async function fetchText(url) {
-  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(8000), redirect: "follow" });
+  const r = await fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000), redirect: "follow" });
   const text = await r.text().catch(() => "");
   return { status: r.status, text: String(text).slice(0, 100000), headers: r.headers };
 }

@@ -13,7 +13,7 @@ const pct = (cur, base) => (base > 0 ? Math.round(((cur / base) - 1) * 1000) / 1
 async function pricePath(id, fetchImpl) {
   const now = Math.floor(Date.now() / 1000);
   const url = LLAMA + "/chart/" + encodeURIComponent(id) + "?start=" + (now - 32 * 86400) + "&span=400";
-  const res = await fetchImpl(url, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+  const res = await fetchImpl(url, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
   if (!res.ok) return null;
   const j = await res.json();
   const series = (j.coins && j.coins[id] && j.coins[id].prices) || [];

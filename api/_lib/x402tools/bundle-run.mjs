@@ -10,7 +10,7 @@ export function withTimeout(promise, ms, label) {
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 }
 
-export async function runSub(tool, query, deps, { timeoutMs = 12000, critical = false } = {}) {
+export async function runSub(tool, query, deps, { timeoutMs = 5000, critical = false } = {}) {
   const valid = tool.validate(query);
   if (!valid.ok) return { status: "invalid", error: valid.error, hint: valid.hint, critical, result: null };
   try {

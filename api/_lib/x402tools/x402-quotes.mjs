@@ -27,7 +27,7 @@ export const quotesTool = {
   validate() { return { ok: true, value: {} }; },
   async run() {
     try {
-      const res = await fetch("https://zenquotes.io/api/random", { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
+      const res = await fetch("https://zenquotes.io/api/random", { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
       if (!res.ok) return { ok: true, result: { error: "zenquotes_http_" + res.status } };
       const d = await res.json();
       if (!Array.isArray(d) || !d.length) return { ok: true, result: { error: "empty_response" } };

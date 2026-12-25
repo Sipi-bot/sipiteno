@@ -9,7 +9,7 @@ const RPC = "https://base-rpc.publicnode.com";
 const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
 
 async function rpc(method, params) {
-  const res = await fetch(RPC, {
+  const res = await fetch(RPC, { signal: AbortSignal.timeout(5000),
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),

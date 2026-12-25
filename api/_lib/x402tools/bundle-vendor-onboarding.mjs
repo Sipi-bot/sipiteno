@@ -59,12 +59,12 @@ export async function runVendorOnboarding(value, deps = {}) {
   const domain = value.domain;
   const origin = "https://" + domain + "/";
   const [domain_trust, security_txt, vendor_legal, lookalike, cookie, privacy] = await Promise.all([
-    runSub(domainTrustTool, { domain }, deps, { timeoutMs: 12000, critical: true }),
-    runSub(securityTxtAuditTool, { domain }, deps, { timeoutMs: 10000, critical: false }),
-    runSub(vendorLegalAuditTool, { domain }, deps, { timeoutMs: 15000, critical: true }),
-    runSub(lookalikeDomainScanTool, { domain, limit: 20 }, deps, { timeoutMs: 15000, critical: false }),
-    runSub(cookieConsentAuditTool, { url: origin }, deps, { timeoutMs: 12000, critical: false }),
-    runSub(privacyPolicyGdprGapTool, { url: origin }, deps, { timeoutMs: 12000, critical: false }),
+    runSub(domainTrustTool, { domain }, deps, { timeoutMs: 5000, critical: true }),
+    runSub(securityTxtAuditTool, { domain }, deps, { timeoutMs: 5000, critical: false }),
+    runSub(vendorLegalAuditTool, { domain }, deps, { timeoutMs: 5000, critical: true }),
+    runSub(lookalikeDomainScanTool, { domain, limit: 20 }, deps, { timeoutMs: 5000, critical: false }),
+    runSub(cookieConsentAuditTool, { url: origin }, deps, { timeoutMs: 5000, critical: false }),
+    runSub(privacyPolicyGdprGapTool, { url: origin }, deps, { timeoutMs: 5000, critical: false }),
   ]);
   const checks = { domain_trust, security_txt, vendor_legal, lookalike, cookie, privacy };
   const scored = scoreFrom(checks);

@@ -66,7 +66,7 @@ function classifyChallenge(ch) {
 }
 
 async function fetchChallenges(url) {
-  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000), redirect: "manual" });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000), redirect: "manual" });
   if (r.status !== 402) return { status: r.status, challenges: null };
   const challenges = [];
   // dialect 1+2: payment-required header - base64 JSON (x402 v2 style) or raw JSON
@@ -115,7 +115,7 @@ async function fetchChallenges(url) {
 
 async function probe(url) {
   try {
-    const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(6000) });
+    const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000) });
     return r.status;
   } catch {
     return null;

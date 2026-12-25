@@ -76,7 +76,7 @@ export const domainTrustTool = {
       return { ok: false, status: 502, error: "dns_unreachable", note: "DNS could not be reached, so no payment was taken", details: String(e.message || e).slice(0, 100) };
     }
     let rdap = null;
-    try { const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(domain), { timeout: 9000, headers: { Accept: "application/rdap+json, application/json" }, lookup }); if (r.status === 200) rdap = rdapSummary(r.json); } catch { /* optional */ }
+    try { const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(domain), { timeout: 5000, headers: { Accept: "application/rdap+json, application/json" }, lookup }); if (r.status === 200) rdap = rdapSummary(r.json); } catch { /* optional */ }
     const mxRecords = MX.answers.map((r) => { const [pri, ...h] = r.data.split(" "); return { priority: Number(pri), host: h.join(" ").replace(/\.$/, "") }; }).sort((a, b) => a.priority - b.priority);
     const nullMx = mxRecords.length === 1 && mxRecords[0].host === "";
     const f = {

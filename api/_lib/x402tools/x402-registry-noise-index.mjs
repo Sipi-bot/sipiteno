@@ -58,7 +58,7 @@ export function verdictCopy(verdict, liveRatioPct, noisePct) {
 async function fetchPulse() {
   const res = await fetch(PULSE, {
     headers: { "User-Agent": "sipiteno-x402-registry-noise-index/1.0", Accept: "application/json" },
-    signal: AbortSignal.timeout(12000),
+    signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) return null;
   return res.json();
@@ -116,7 +116,7 @@ export const registryNoiseIndexTool = {
     try {
       const res = await fetchImpl(PULSE, {
         headers: { "User-Agent": "sipiteno-x402-registry-noise-index/1.0", Accept: "application/json" },
-        signal: AbortSignal.timeout(12000),
+        signal: AbortSignal.timeout(5000),
       });
       if (res.ok) pulse = await res.json();
     } catch { pulse = null; }

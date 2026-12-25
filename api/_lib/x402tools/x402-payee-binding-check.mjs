@@ -197,8 +197,8 @@ export const payeeBindingCheckTool = {
     let snaps = cacheGet(url);
     if (!snaps) {
       try {
-        const r1 = await _f(url, { method: "GET", headers, signal: AbortSignal.timeout(10000) });
-        const r2 = await _f(url, { method: "GET", headers, signal: AbortSignal.timeout(10000) });
+        const r1 = await _f(url, { method: "GET", headers, signal: AbortSignal.timeout(5000) });
+        const r2 = await _f(url, { method: "GET", headers, signal: AbortSignal.timeout(5000) });
         snaps = [await toSnap(r1), await toSnap(r2)];
         cacheSet(url, snaps);
       } catch (e) {

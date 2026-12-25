@@ -53,7 +53,7 @@ export const compatCheckTool = {
     const _f = wrapFetch(fetchImpl);
     let body = null;
     try {
-      const res = await _f(v.endpoint, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
+      const res = await _f(v.endpoint, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
       if (res.status !== 402) {
         return { ok: true, result: {
           endpoint: v.endpoint, challenge_ok: false, fields: {}, fixes: [],

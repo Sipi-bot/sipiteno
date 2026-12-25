@@ -36,7 +36,7 @@ function hostOf(rawUrl) {
 export async function getJson(url) {
   const r = await fetch(await assertPublicHttpUrl(url), {
     headers: { "user-agent": "sipiteno-x402-audit/1.0 (https://sipiteno.com; audit tool)", accept: "application/json" },
-    signal: AbortSignal.timeout(8000),
+    signal: AbortSignal.timeout(5000),
   });
   if (!r.ok) throw Object.assign(new Error(`HTTP ${r.status}`), { status: r.status });
   return r.json();

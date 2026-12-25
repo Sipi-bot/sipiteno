@@ -35,12 +35,12 @@ export const jokesTool = {
     const UA = { Accept: "application/json", "User-Agent": "SipiBot/1.0 (sales@sipiteno.com)" };
     try {
       if (!v.term) {
-        const res = await fetch("https://icanhazdadjoke.com/", { headers: UA, signal: AbortSignal.timeout(15000) });
+        const res = await fetch("https://icanhazdadjoke.com/", { headers: UA, signal: AbortSignal.timeout(5000) });
         if (!res.ok) return { ok: true, result: { error: "provider_http_" + res.status } };
         const j = await res.json();
         return { ok: true, result: { joke: j.joke, id: j.id, source: "icanhazdadjoke" } };
       }
-      const res = await fetch(`https://icanhazdadjoke.com/search?term=${encodeURIComponent(v.term)}&limit=10`, { headers: UA, signal: AbortSignal.timeout(15000) });
+      const res = await fetch(`https://icanhazdadjoke.com/search?term=${encodeURIComponent(v.term)}&limit=10`, { headers: UA, signal: AbortSignal.timeout(5000) });
       if (!res.ok) return { ok: true, result: { error: "provider_http_" + res.status } };
       const j = await res.json();
       return { ok: true, result: { term: v.term, total_jokes: j.total_jokes || 0, jokes: (j.results || []).map((r) => ({ joke: r.joke, id: r.id })) } };

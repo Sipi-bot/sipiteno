@@ -47,7 +47,7 @@ function headerGet(headers, name) {
 
 async function getText(f, url) {
   try {
-    const res = await f(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(10000) });
+    const res = await f(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
     const text = await res.text().catch(() => "");
     return { status: res.status, ok: res.ok, text: String(text || ""), headers: res.headers };
   } catch {

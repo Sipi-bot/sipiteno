@@ -22,7 +22,7 @@ const BASELINE_GWEI = { base: 0.01, ethereum: 10 };
 
 async function ethSpot(fetchImpl) {
   try {
-    const res = await fetchImpl("https://api.coinbase.com/v2/prices/ETH-USD/spot", { headers: UA, signal: AbortSignal.timeout(8000) });
+    const res = await fetchImpl("https://api.coinbase.com/v2/prices/ETH-USD/spot", { headers: UA, signal: AbortSignal.timeout(5000) });
     if (!res.ok) throw new Error(`http_${res.status}`);
     const d = await res.json();
     const p = Number(d?.data?.amount);
@@ -37,7 +37,7 @@ async function chainGas(chain, fetchImpl) {
   let lastErr = "no_rpc";
   for (const rpc of RPCS[chain]) {
     try {
-      const res = await fetchImpl(rpc, { method: "POST", headers: { ...UA, "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_gasPrice", params: [] }), signal: AbortSignal.timeout(12000) });
+      const res = await fetchImpl(rpc, { method: "POST", headers: { ...UA, "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "eth_gasPrice", params: [] }), signal: AbortSignal.timeout(5000) });
       if (!res.ok) { lastErr = `http_${res.status}`; continue; }
       const d = await res.json();
       const wei = d?.result;

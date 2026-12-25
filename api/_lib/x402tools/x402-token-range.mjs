@@ -57,7 +57,7 @@ export const tokenRangeTool = {
     const start = now - (v.days + 2) * 86400;
     const url = LLAMA + "/chart/" + encodeURIComponent(v.token) + "?start=" + start + "&span=400";
     try {
-      const res = await fetchImpl(url, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+      const res = await fetchImpl(url, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
       if (!res.ok) return { ok: true, result: { token: v.token, days: v.days, error: "price source HTTP " + res.status } };
       const j = await res.json();
       const series = (j.coins && (j.coins[v.token] || j.coins[decodeURIComponent(v.token)]) && (j.coins[v.token] || j.coins[decodeURIComponent(v.token)]).prices) || [];

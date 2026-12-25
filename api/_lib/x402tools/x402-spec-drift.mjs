@@ -8,7 +8,7 @@
 import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 
 const UA = { "User-Agent": "sipiteno-x402/2.2", Accept: "application/json,text/html;q=0.8" };
-const FETCH_TIMEOUT = 10000;
+const FETCH_TIMEOUT = 5000;
 const MAX_BYTES = 200000;
 const WELLKNOWN_MAX_BYTES = 65536; // .well-known manifests above 64KB are a known indexing cap
 

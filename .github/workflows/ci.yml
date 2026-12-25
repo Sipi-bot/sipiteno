@@ -23,6 +23,8 @@ jobs:
         run: node scripts/check-discovery-counts.mjs
       - name: Audit regression tests
         run: node tests-x402/test-audit-2026-12-24.mjs
+      - name: Unpaid POST 402 timing tests
+        run: node tests-x402/test-post-unpaid-402.mjs
       - name: Preview unknown params and alias tests
         run: node tests-x402/test-preview-unknown-params-aliases.mjs
       - name: Partner marketplace auth tests

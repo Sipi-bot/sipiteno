@@ -66,7 +66,7 @@ export function auditPolicyText(text, framework = "both") {
 
 async function fetchPage(url, deps) {
   try {
-    const { response, finalUrl } = await guardedFetch(url, { headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5" } }, { ...deps, timeoutMs: 10000 });
+    const { response, finalUrl } = await guardedFetch(url, { headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5" } }, { ...deps, timeoutMs: 5000 });
     const body = await readCapped(response, MAX_BYTES);
     return { status: response.status, finalUrl, contentType: response.headers.get("content-type") || "", html: body.text, truncated: body.truncated };
   } catch (e) { return { error: String(e && e.message || e) }; }

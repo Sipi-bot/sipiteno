@@ -77,7 +77,7 @@ export const foundationReadinessTool = {
     const origin = v.url;
     let body = "", status = 0;
     try {
-      const res = await _f(origin + "/.well-known/x402", { redirect: "follow", signal: AbortSignal.timeout(10000) });
+      const res = await _f(origin + "/.well-known/x402", { redirect: "follow", signal: AbortSignal.timeout(5000) });
       status = res.status;
       if (res.ok) body = await res.text();
     } catch { /* offline manifest */ }

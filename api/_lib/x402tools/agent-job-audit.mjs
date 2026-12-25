@@ -14,7 +14,7 @@ const UA = "SipitenoAgentJobAudit/1.0 (+https://sipiteno.com)";
 const MAX_EVIDENCE = 5;
 const MAX_CRITERIA = 12;
 const MAX_BYTES = 400000;
-const FETCH_TIMEOUT = 8000;
+const FETCH_TIMEOUT = 5000;
 
 // Stopwords excluded from criterion keyword matching.
 const STOP = new Set(("a,an,the,and,or,but,if,then,else,for,to,of,in,on,at,by,with,from,as,is,are,was,were,be,been,being,it,its,this,that,these,those,all,any,some,each,every,no,not,without,into,over,under,after,before,during,when,while,than,also,just,only,about,against,between,through,up,down,out,off,again,further,once,here,there,where,why,how,what,which,who,whom,can,could,should,would,will,shall,may,might,must,do,does,did,done,has,have,had,get,gets,got,make,makes,made,new".split(",")));

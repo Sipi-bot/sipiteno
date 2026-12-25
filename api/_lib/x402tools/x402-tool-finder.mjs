@@ -94,7 +94,7 @@ export const toolFinderTool = {
     const url = CATALOG + "?q=" + encodeURIComponent(v.q) + "&limit=100";
     let data;
     try {
-      const res = await _f(url, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+      const res = await _f(url, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
       data = await res.json();
     } catch (e) {
       return { ok: false, status: 502, error: "catalog_unreachable", note: "no payment was taken", detail: String((e && e.message) || e).slice(0, 160) };

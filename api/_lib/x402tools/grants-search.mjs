@@ -30,7 +30,7 @@ async function usaspendingFetch(keyword, limit, from, to, fetchImpl) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) {
     const t = await res.text().catch(() => "");
@@ -57,7 +57,7 @@ async function grantsGovOpportunities(keyword, limit, fetchImpl) {
     method: "POST",
     headers: { "Content-Type": "application/json", "X-Api-Key": key },
     body: JSON.stringify({ query: keyword, limit, statusFilters: ["posted"], fields: ["grantNumber", "title", "agencyName", "closeDate", "opportunityStatus"] }),
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(5000),
   });
   if (!res.ok) return { open_opportunities: [], note: `grants.gov lookup skipped (HTTP ${res.status})` };
   const d = await res.json();

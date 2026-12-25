@@ -1,5 +1,8 @@
 // Fail-closed JSON body parser for preview and paid POST endpoints.
 export const MAX_JSON_BYTES = 1_000_000;
+// Unpaid probes must see a 402 in about a second. A declared body that never
+// finishes used to sit until the 3s stream timer (or Vercel's 30s maxDuration).
+export const DEFAULT_BODY_WAIT_MS = 800;
 
 function byteLength(value) {
   if (value == null) return 0;
@@ -8,13 +11,27 @@ function byteLength(value) {
   try { return Buffer.byteLength(JSON.stringify(value)); } catch { return MAX_JSON_BYTES + 1; }
 }
 
+function headerValue(req, name) {
+  if (!req || !req.headers) return "";
+  const raw = req.headers[name] || req.headers[name.toLowerCase()] || req.headers[name.toUpperCase()];
+  return raw == null ? "" : String(raw);
+}
+
 function headerLength(req) {
-  const raw = req && req.headers && (req.headers["content-length"] || req.headers["Content-Length"]);
-  const n = Number(raw);
+  const n = Number(headerValue(req, "content-length"));
   return Number.isFinite(n) ? n : 0;
 }
 
-async function readStream(req, maxBytes) {
+function declaredBody(req) {
+  const te = headerValue(req, "transfer-encoding").toLowerCase();
+  if (te.includes("chunked")) return true;
+  const raw = headerValue(req, "content-length");
+  if (raw === "") return false;
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0;
+}
+
+async function readStream(req, maxBytes, waitMs) {
   if (!req || typeof req.on !== "function") return { empty: true, raw: "" };
   return await new Promise((resolve) => {
     let size = 0;
@@ -33,11 +50,11 @@ async function readStream(req, maxBytes) {
     });
     req.on("end", () => done({ raw: Buffer.concat(chunks).toString("utf8") }));
     req.on("error", () => done({ raw: "", error: true }));
-    setTimeout(() => done({ raw: Buffer.concat(chunks).toString("utf8") }), 3000);
+    setTimeout(() => done({ raw: Buffer.concat(chunks).toString("utf8"), timedOut: true }), waitMs);
   });
 }
 
-export async function parseJsonObjectBody(req, { maxBytes = MAX_JSON_BYTES, allowEmpty = true } = {}) {
+export async function parseJsonObjectBody(req, { maxBytes = MAX_JSON_BYTES, allowEmpty = true, waitMs = DEFAULT_BODY_WAIT_MS } = {}) {
   if (headerLength(req) > maxBytes) {
     return { ok: false, status: 413, error: "payload_too_large", hint: `JSON body must be <= ${maxBytes} bytes` };
   }
@@ -52,8 +69,18 @@ export async function parseJsonObjectBody(req, { maxBytes = MAX_JSON_BYTES, allo
   }
   let fromStream = false;
   if (raw === undefined || raw === null || raw === "") {
-    const streamed = await readStream(req, maxBytes);
+    if (!declaredBody(req) && !(req && typeof req.on === "function" && req.readable)) {
+      if (allowEmpty) return { ok: true, empty: true, value: {} };
+      return { ok: false, status: 400, error: "invalid_body", hint: "JSON object body required" };
+    }
+    const streamed = await readStream(req, maxBytes, waitMs);
     if (streamed.tooLarge) return { ok: false, status: 413, error: "payload_too_large", hint: `JSON body must be <= ${maxBytes} bytes` };
+    if (streamed.timedOut && !streamed.raw) {
+      // No bytes arrived: treat as an empty probe body so unpaid POSTs can 402
+      // instead of hanging. Paid calls then fail validation with charged:false.
+      if (allowEmpty) return { ok: true, empty: true, value: {}, timedOut: true };
+      return { ok: false, status: 400, error: "body_timeout", hint: "JSON body did not arrive in time; retry with a complete body" };
+    }
     if (streamed.raw) {
       raw = streamed.raw;
       fromStream = true;

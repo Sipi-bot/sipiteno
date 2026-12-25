@@ -64,7 +64,7 @@ export const nicheAuditTool = {
     const live = [];
     for (const s of searches) {
       try {
-        const res = await fetchImpl(NH + "?search=" + encodeURIComponent(s) + "&limit=200", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+        const res = await fetchImpl(NH + "?search=" + encodeURIComponent(s) + "&limit=200", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
         if (!res.ok) continue;
         const j = await res.json();
         for (const r of j.results || []) {

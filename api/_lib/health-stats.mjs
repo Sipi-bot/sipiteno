@@ -46,7 +46,7 @@ export async function handleHealth(req, res, deps = {}) {
         method: t.method,
         headers: { ...(t.headers || {}), [HEALTH_HEADER]: "1" },
         body: t.body !== undefined ? JSON.stringify(t.body) : undefined,
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(5000),
       });
       status = r.status;
       let payToOk = true;

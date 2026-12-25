@@ -85,7 +85,7 @@ export const priceIntelTool = {
     }
     if (!entries.length) {
       try {
-        const res = await _f("https://sipiteno.com/data/x402-price-snapshot.json", { signal: AbortSignal.timeout(10000) });
+        const res = await _f("https://sipiteno.com/data/x402-price-snapshot.json", { signal: AbortSignal.timeout(5000) });
         const j = await res.json();
         entries = j.entries || [];
       } catch { errors.push("snapshot fetch failed"); }

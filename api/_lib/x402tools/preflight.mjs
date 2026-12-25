@@ -224,8 +224,8 @@ export const preflightTool = {
     const t0 = Date.now();
     const headers0 = { Accept: "application/json", "User-Agent": "SipitenoX402Preflight/1.0 (+https://sipiteno.com; read-only, never pays)" };
     const attempt = (m) => guardedFetch(url, m === "POST"
-      ? { method: "POST", headers: { ...headers0, "Content-Type": "application/json" }, body: "{}", signal: AbortSignal.timeout(10000) }
-      : { method: "GET", headers: headers0, signal: AbortSignal.timeout(10000) }, { fetch: fetchImpl, lookup });
+      ? { method: "POST", headers: { ...headers0, "Content-Type": "application/json" }, body: "{}", signal: AbortSignal.timeout(5000) }
+      : { method: "GET", headers: headers0, signal: AbortSignal.timeout(5000) }, { fetch: fetchImpl, lookup });
     let fetched;
     let methodUsed = method || "GET";
     try {

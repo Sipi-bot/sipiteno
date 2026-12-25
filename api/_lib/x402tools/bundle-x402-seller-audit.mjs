@@ -9,7 +9,7 @@ async function fetchManifest(origin, deps) {
   const urls = [origin + "/.well-known/x402", origin + "/.well-known/x402.json"];
   for (const url of urls) {
     try {
-      const r = await fetchImpl(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(8000) });
+      const r = await fetchImpl(url, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(5000) });
       if (r.status !== 200) continue;
       const json = await r.json().catch(() => null);
       if (!json || typeof json !== "object") continue;
@@ -28,7 +28,7 @@ async function fetchPaidByBots(host, deps) {
     for (let offset = 0; offset < 10000; offset += 1000) {
       const r = await fetchImpl(`https://paidbybots.com/api/catalog?limit=1000&offset=${offset}`, {
         headers: { Accept: "application/json" },
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(5000),
       });
       if (r.status !== 200) return { status: "unavailable", listed: false, checked_listings: checked };
       const json = await r.json().catch(() => null);
@@ -49,9 +49,9 @@ export async function runSellerAudit(value, deps = {}) {
   const url = value.url;
   const host = hostFromUrl(url);
   const origin = host ? "https://" + host : null;
-  const preflight = await runSub(preflightTool, { url }, deps, { timeoutMs: 12000, critical: true });
-  const llms = host ? await runSub(llmsTxtVerdictTool, { domain: host }, deps, { timeoutMs: 10000, critical: false }) : { status: "invalid", error: "no_host" };
-  const mcp = origin ? await runSub(mcpListingCheckTool, { url: origin }, deps, { timeoutMs: 12000, critical: false }) : { status: "invalid", error: "no_host" };
+  const preflight = await runSub(preflightTool, { url }, deps, { timeoutMs: 5000, critical: true });
+  const llms = host ? await runSub(llmsTxtVerdictTool, { domain: host }, deps, { timeoutMs: 5000, critical: false }) : { status: "invalid", error: "no_host" };
+  const mcp = origin ? await runSub(mcpListingCheckTool, { url: origin }, deps, { timeoutMs: 5000, critical: false }) : { status: "invalid", error: "no_host" };
   const manifest = origin ? await fetchManifest(origin, deps) : { status: "missing", resources: 0 };
   const paidbybots = host ? await fetchPaidByBots(host, deps) : { status: "invalid", listed: false, checked_listings: 0 };
 

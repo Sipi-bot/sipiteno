@@ -78,7 +78,7 @@ export const priceRankTool = {
         // best-effort self-resolution: read the manifest
         try {
           const u = new URL(v.endpoint);
-          const mres = await _f(u.origin + "/.well-known/x402", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+          const mres = await _f(u.origin + "/.well-known/x402", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
           if (mres.ok) {
             const mj = await mres.json();
             for (const r of mj.resources || []) {
@@ -108,13 +108,13 @@ export const priceRankTool = {
       pages++;
       return list.length;
     };
-    const firstRes = await _f(CATALOG + "?limit=200&offset=0", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } }).catch(() => null);
+    const firstRes = await _f(CATALOG + "?limit=200&offset=0", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } }).catch(() => null);
     const first = firstRes && firstRes.ok ? await firstRes.json().catch(() => null) : null;
     const firstLen = collect(first);
     if (firstLen >= 200) {
       const totalPages = Math.min(8, Math.ceil(Number(total || 1600) / 200));
       const rest = await Promise.all(Array.from({ length: totalPages - 1 }, (_, i) =>
-        _f(CATALOG + "?limit=200&offset=" + (i + 1) * 200, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } })
+        _f(CATALOG + "?limit=200&offset=" + (i + 1) * 200, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } })
           .then((res) => (res.ok ? res.json() : null))
           .catch(() => null)
       ));

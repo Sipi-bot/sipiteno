@@ -6,7 +6,7 @@ import { einIsRevoked, loadRevocationMeta } from "./wave3-data.mjs";
 
 export const DISCLAIMER = "Eligibility signals from IRS Exempt Organizations data as republished by ProPublica Nonprofit Explorer, plus the IRS auto-revocation snapshot. Not tax or legal advice.";
 const PROPUBLICA = "https://projects.propublica.org/nonprofits/api/v2/organizations/";
-const TIMEOUT_MS = 8000;
+const TIMEOUT_MS = 5000;
 
 const DEDUCTIBILITY = {
   1: "contributions_deductible",

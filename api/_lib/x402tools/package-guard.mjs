@@ -48,7 +48,7 @@ export function nearestPopular(eco, name) {
 }
 
 async function getJson(fetchImpl, url, init = {}) {
-  const r = await fetchImpl(url, { ...init, headers: { Accept: "application/json", "User-Agent": UA, ...(init.headers || {}) }, signal: AbortSignal.timeout(8000) });
+  const r = await fetchImpl(url, { ...init, headers: { Accept: "application/json", "User-Agent": UA, ...(init.headers || {}) }, signal: AbortSignal.timeout(5000) });
   if (r.status === 404) return { status: 404, data: null };
   if (!r.ok) throw new Error("upstream_http_" + r.status);
   return { status: r.status, data: await r.json() };
@@ -60,7 +60,7 @@ async function osv(fetchImpl, eco, name, version) {
       method: "POST",
       headers: { "Content-Type": "application/json", "User-Agent": UA },
       body: JSON.stringify({ package: { name, ecosystem: eco === "pypi" ? "PyPI" : "npm" } }),
-      signal: AbortSignal.timeout(8000),
+      signal: AbortSignal.timeout(5000),
     });
     if (!r.ok) return { checked: false };
     const d = await r.json();

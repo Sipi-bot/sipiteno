@@ -20,7 +20,7 @@ function text(s) {
 }
 
 async function fetchFeed(feed, fetchImpl) {
-  const res = await fetchImpl(feed.url, { signal: AbortSignal.timeout(12000), headers: UA });
+  const res = await fetchImpl(feed.url, { signal: AbortSignal.timeout(5000), headers: UA });
   if (!res.ok) throw new Error(`${feed.source}_${res.status}`);
   const xml = await res.text();
   const items = [];

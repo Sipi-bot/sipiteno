@@ -73,6 +73,16 @@
       "destination": "/checks/openapi.json"
     },
     {
+      "source": "/openapi-index.json",
+      "has": [
+        {
+          "type": "host",
+          "value": "checks.sipiteno.com"
+        }
+      ],
+      "destination": "/checks/openapi-index.json"
+    },
+    {
       "source": "/.well-known/x402",
       "has": [
         {

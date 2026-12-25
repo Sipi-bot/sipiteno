@@ -149,7 +149,7 @@ export function gradeOntarioReadiness(input) {
   return { verdict, score, signals: S, passed, total, fixes, critical_miss: criticalMiss };
 }
 
-async function getText(url, timeoutMs = 9000) {
+async function getText(url, timeoutMs = 5000) {
   const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(timeoutMs), redirect: "follow" });
   if (!r.ok) throw new Error(`http_${r.status}`);
   return r.text();
@@ -246,7 +246,7 @@ export const ontarioReadinessTool = {
           }
         })
         .catch(() => {}),
-      fetch(endpoint, { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(12000), redirect: "follow" })
+      fetch(endpoint, { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(5000), redirect: "follow" })
         .then(async (r) => {
           const status = r.status;
           const pr = r.headers.get("payment-required") || r.headers.get("x-payment-required");

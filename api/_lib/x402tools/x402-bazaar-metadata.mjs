@@ -120,7 +120,7 @@ export function gradeBazaar(challenge, hadChallengeHeader) {
 }
 
 async function getText(url) {
-  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000), redirect: "follow" });
+  const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000), redirect: "follow" });
   if (!r.ok) throw new Error(`http_${r.status}`);
   return r.text();
 }
@@ -200,7 +200,7 @@ export const bazaarMetadataTool = {
     let headerRaw = null;
     let status = null;
 
-    await fetch(endpoint, { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(12000), redirect: "follow" })
+    await fetch(endpoint, { headers: { "User-Agent": UA, Accept: "application/json" }, signal: AbortSignal.timeout(5000), redirect: "follow" })
       .then(async (r) => {
         status = r.status;
         headerRaw = r.headers.get("payment-required") || r.headers.get("x-payment-required");

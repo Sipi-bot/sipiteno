@@ -6,7 +6,7 @@ const PERIODS = ["24h", "7d", "30d"];
 const SPAN_DAYS = { "24h": 2, "7d": 8, "30d": 32 };
 
 async function llamaPrice(fetchImpl, coinId) {
-  const r = await fetchImpl("https://coins.llama.fi/prices/current/" + coinId, { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
+  const r = await fetchImpl("https://coins.llama.fi/prices/current/" + coinId, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
   if (!r.ok) return null;
   const d = await r.json();
   return d.coins?.[coinId]?.price ?? null;
@@ -89,7 +89,7 @@ export const cryptoHistoryTool = {
     const start = now - SPAN_DAYS[v.period] * 86400;
     let chart, price;
     try {
-      const r = await fetchImpl(`https://coins.llama.fi/chart/${encodeURIComponent(v.coinId)}?start=${start}&span=${SPAN_DAYS[v.period]}&period=1d`, { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
+      const r = await fetchImpl(`https://coins.llama.fi/chart/${encodeURIComponent(v.coinId)}?start=${start}&span=${SPAN_DAYS[v.period]}&period=1d`, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
       if (!r.ok) return { ok: false, status: r.status === 400 ? 404 : 502, error: "token_not_found", note: "no payment was taken", hint: "use coingecko:ethereum or base:0x... ids" };
       chart = await r.json();
       price = await llamaPrice(fetchImpl, v.coinId);

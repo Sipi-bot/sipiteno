@@ -65,7 +65,7 @@ export const defineTool = {
   async run(v) {
     let raw;
     try {
-      const res = await fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(v.word)}`, { headers: { "User-Agent": "SipiBot/1.0 (https://sipiteno.com; sales@sipiteno.com)", Accept: "application/json" }, signal: AbortSignal.timeout(20000) });
+      const res = await fetch(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(v.word)}`, { headers: { "User-Agent": "SipiBot/1.0 (https://sipiteno.com; sales@sipiteno.com)", Accept: "application/json" }, signal: AbortSignal.timeout(5000) });
       if (res.status === 404) return { ok: true, result: { word: v.word, found: false } };
       if (!res.ok) return { ok: true, result: { word: v.word, error: "wiktionary_http_" + res.status } };
       raw = await res.json();

@@ -23,7 +23,7 @@ const r2 = (x) => (x === null || x === undefined ? null : Math.round(x * 100) / 
 
 async function geocode(fetchImpl, name) {
   const url = `${GEO}?name=${encodeURIComponent(name)}&count=1&language=en&format=json`;
-  const r = await fetchImpl(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(10000) });
+  const r = await fetchImpl(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error("geocode_http_" + r.status);
   const j = await r.json();
   const hit = j.results && j.results[0];
@@ -146,7 +146,7 @@ export const weatherTool = {
       `&forecast_days=${days}&timezone=auto`;
     let j;
     try {
-      const r = await fetchImpl(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(10000) });
+      const r = await fetchImpl(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000) });
       if (!r.ok) throw new Error("forecast_http_" + r.status);
       j = await r.json();
     } catch (e) {

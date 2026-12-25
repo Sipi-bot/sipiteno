@@ -14,7 +14,7 @@ const SELECTORS = ["google", "selector1", "selector2", "default", "k1", "mail"];
 
 async function dnsQuery(f, name, type) {
   try {
-    const r = await f(DOH + encodeURIComponent(name) + "&type=" + type, { headers: { Accept: "application/dns-json", "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0" }, signal: AbortSignal.timeout(8000) });
+    const r = await f(DOH + encodeURIComponent(name) + "&type=" + type, { headers: { Accept: "application/dns-json", "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/131.0" }, signal: AbortSignal.timeout(5000) });
     if (!r.ok) return { checked: false, reason: "doh_http_" + r.status };
     const d = await r.json();
     if (d.Status !== 0 && d.Status !== 3) return { checked: false, reason: "dns_status_" + d.Status };

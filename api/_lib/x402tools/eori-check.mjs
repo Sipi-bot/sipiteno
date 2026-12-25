@@ -105,7 +105,7 @@ export const eoriCheckTool = {
           method: "POST",
           headers: { "Content-Type": "text/xml; charset=utf-8", SOAPAction: '""', Accept: "text/xml" },
           body: soapEnvelope(euItems.map((i) => i.eori)),
-          signal: AbortSignal.timeout(15000),
+          signal: AbortSignal.timeout(5000),
         });
       } catch (e) {
         return { ok: false, status: 424, error: "eos_unreachable", note: "EOS did not answer, so no payment was taken", details: String(e.message || e).slice(0, 100) };

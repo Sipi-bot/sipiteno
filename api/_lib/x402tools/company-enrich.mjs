@@ -169,7 +169,7 @@ export const companyEnrichTool = {
     let html = null, headers = {}, finalUrl = null, lastErr = "unreachable";
     for (const url of ["https://" + domain + "/", "https://www." + domain + "/", "http://" + domain + "/"]) {
       try {
-        const r = await fetchImpl(url, { headers: { "User-Agent": UA, Accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(15000) });
+        const r = await fetchImpl(url, { headers: { "User-Agent": UA, Accept: "text/html" }, redirect: "follow", signal: AbortSignal.timeout(5000) });
         const h = {};
         for (const [k, v] of (r.headers || new Map())) h[String(k).toLowerCase()] = String(v).slice(0, 80);
         if (r.ok && String(h["content-type"] || "").includes("text/html")) {
@@ -183,7 +183,7 @@ export const companyEnrichTool = {
     const keyPages = {};
     await Promise.all(KEY_PAGES.map(async (p) => {
       try {
-        const r = await fetchImpl("https://" + domain + p, { method: "GET", headers: { "User-Agent": UA, Range: "bytes=0-2000" }, redirect: "follow", signal: AbortSignal.timeout(8000) });
+        const r = await fetchImpl("https://" + domain + p, { method: "GET", headers: { "User-Agent": UA, Range: "bytes=0-2000" }, redirect: "follow", signal: AbortSignal.timeout(5000) });
         keyPages[p] = r.status;
       } catch { keyPages[p] = 0; }
     }));

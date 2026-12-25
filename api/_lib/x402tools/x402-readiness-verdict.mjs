@@ -12,7 +12,7 @@
 import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 
 const UA = "SipitenoReadinessVerdict/1.0 (+https://sipiteno.com)";
-const FETCH_TIMEOUT = 10000;
+const FETCH_TIMEOUT = 5000;
 const MAX_BYTES = 400000;
 const MAX_HOPS = 4;
 // Sane micro-USDC band for a per-call x402 price (Maryan spec, 20 Dec 2026; floor widened 1000 micro-USDC by Maryan 22 Dec 2026 - sub-cent walls pass, market 71.5% charges <= $0.01).

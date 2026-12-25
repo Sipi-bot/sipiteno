@@ -60,7 +60,7 @@ export const checkEndpointTool = {
   async run(v) {
     let res, proto = { get: (n) => res.headers.get(n) };
     try {
-      res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(15000) });
+      res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
     } catch (e) {
       return { ok: true, result: { url: v.url, verdict: "unreachable", flags: ["network_error:" + String(e.message).slice(0, 40)] } };
     }

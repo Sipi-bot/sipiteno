@@ -40,7 +40,7 @@ export function registrableDomain(host) {
 export async function bazaarMerchant(payTo, url, fetchImpl) {
   if (!payTo || !/^0x[0-9a-fA-F]{40}$/.test(payTo)) return { checked: false, reason: "pay_to_not_evm" };
   try {
-    const r = await fetchImpl(`${DISCOVERY}?payTo=${payTo}&limit=100`, { signal: AbortSignal.timeout(8000), headers: { Accept: "application/json", "User-Agent": UA } });
+    const r = await fetchImpl(`${DISCOVERY}?payTo=${payTo}&limit=100`, { signal: AbortSignal.timeout(5000), headers: { Accept: "application/json", "User-Agent": UA } });
     if (!r.ok) return { checked: false, reason: "discovery_http_" + r.status };
     const d = await r.json();
     const list = Array.isArray(d.resources) ? d.resources : [];
@@ -70,7 +70,7 @@ export async function bazaarMerchant(payTo, url, fetchImpl) {
 export async function payapiLookup(host, fetchImpl, lookup) {
   try {
     const u = `${PAYAPI_SEARCH}?q=${encodeURIComponent(host)}&verified_only=false&limit=50`;
-    const r = await fetchJson(fetchImpl, u, { timeout: 8000, headers: { "User-Agent": UA }, lookup });
+    const r = await fetchJson(fetchImpl, u, { timeout: 5000, headers: { "User-Agent": UA }, lookup });
     if (r.status !== 200 || !r.json || !Array.isArray(r.json.results)) return { checked: false, reason: "payapi_http_" + r.status };
     const mine = r.json.results.filter((x) => { try { return new URL(x.base_url).hostname.toLowerCase() === host; } catch { return false; } });
     const verified = mine.filter((x) => x.payment_verified && !x.verification_paused);
@@ -89,7 +89,7 @@ export async function payapiLookup(host, fetchImpl, lookup) {
 export async function domainAge(host, fetchImpl, now = Date.now(), lookup) {
   const dom = registrableDomain(host);
   try {
-    const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(dom), { timeout: 8000, headers: { Accept: "application/rdap+json, application/json" }, lookup });
+    const r = await fetchJson(fetchImpl, "https://rdap.org/domain/" + encodeURIComponent(dom), { timeout: 5000, headers: { Accept: "application/rdap+json, application/json" }, lookup });
     if (r.status !== 200 || !r.json) return { checked: false, domain: dom, reason: "rdap_http_" + r.status };
     const s = rdapSummary(r.json);
     const age = s && s.registered ? Math.floor((now - Date.parse(s.registered)) / 86400e3) : null;
@@ -293,8 +293,8 @@ export const endpointTrustTool = {
     const t0 = Date.now();
     const headers0 = { Accept: "application/json", "User-Agent": UA };
     const attempt = (m) => guardedFetch(url, m === "POST"
-      ? { method: "POST", headers: { ...headers0, "Content-Type": "application/json" }, body: "{}", signal: AbortSignal.timeout(10000) }
-      : { method: "GET", headers: headers0, signal: AbortSignal.timeout(10000) }, { fetch: fetchImpl, lookup });
+      ? { method: "POST", headers: { ...headers0, "Content-Type": "application/json" }, body: "{}", signal: AbortSignal.timeout(5000) }
+      : { method: "GET", headers: headers0, signal: AbortSignal.timeout(5000) }, { fetch: fetchImpl, lookup });
     let fetched;
     let methodUsed = method || "GET";
     try {

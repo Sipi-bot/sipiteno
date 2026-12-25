@@ -81,7 +81,7 @@ export const stablecoinPegTool = {
     const headers = { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" };
     let list, price;
     try {
-      const r1 = await fetchImpl(STABLES_LIST, { headers });
+      const r1 = await fetchImpl(STABLES_LIST, { signal: AbortSignal.timeout(5000), headers });
       if (!r1.ok) throw new Error("stables " + r1.status);
       list = (await r1.json())?.peggedAssets || [];
     } catch (e) {
@@ -96,7 +96,7 @@ export const stablecoinPegTool = {
       return { ok: false, status: 404, error: "symbol_not_found", note: "no payment was taken", hint: "supported: usdc, usdt, dai, usds, pyusd" };
     }
     try {
-      const r2 = await fetchImpl(PRICE_FMT + v.gecko, { headers });
+      const r2 = await fetchImpl(PRICE_FMT + v.gecko, { signal: AbortSignal.timeout(5000), headers });
       if (!r2.ok) throw new Error("prices " + r2.status);
       const j = await r2.json();
       const entry = (j.coins || {})["coingecko:" + v.gecko];

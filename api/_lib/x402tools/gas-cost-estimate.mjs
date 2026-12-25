@@ -7,7 +7,7 @@
 const RPCS = ["https://base-pokt.nodies.app", "https://base.meowrpc.com", "https://base.drpc.org", "https://base-rpc.publicnode.com", "https://mainnet.base.org", "https://base-mainnet.public.blastapi.io"];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function rpcOnce(url, method, params) {
-  const r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
+  const r = await fetch(url, { signal: AbortSignal.timeout(5000), method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) });
   const d = await r.json();
   if (d.error) throw new Error(d.error.message || "rpc_error");
   return d.result;
@@ -111,7 +111,7 @@ export const gasCostEstimateTool = {
     const gasGwei = Number(gasPriceWei) / 1e9;
     let ethUsd = null;
     try {
-      const r = await _f("https://coins.llama.fi/prices/current/coingecko:ethereum", { headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
+      const r = await _f("https://coins.llama.fi/prices/current/coingecko:ethereum", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)" } });
       if (r.ok) ethUsd = (await r.json()).coins?.["coingecko:ethereum"]?.price ?? null;
     } catch { /* fee_usd stays null */ }
     const feeUsd = ethUsd !== null ? Math.round(feeEth * ethUsd * 1e6) / 1e6 : null;

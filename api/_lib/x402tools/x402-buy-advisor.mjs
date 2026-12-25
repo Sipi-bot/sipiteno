@@ -21,7 +21,7 @@ function hostOf(u) {
 }
 
 async function fetchCatalog(q, _f) {
-  const res = await _f(CATALOG + "?q=" + encodeURIComponent(q) + "&limit=100", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+  const res = await _f(CATALOG + "?q=" + encodeURIComponent(q) + "&limit=100", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
   const d = await res.json();
   return Array.isArray(d && d.results) ? d.results : [];
 }

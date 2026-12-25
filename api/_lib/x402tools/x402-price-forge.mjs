@@ -67,7 +67,7 @@ export const priceForgeTool = {
     const now = Date.now();
     let stats = cache.stats;
     if (!(stats && now - cache.at < 15 * 60 * 1000)) {
-      const d = await _f(CATALOG, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+      const d = await _f(CATALOG, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
       if (!d.ok) return { ok: false, status: 502, error: "catalog_unreachable", note: "no payment was taken", detail: "nohumans catalog HTTP " + d.status };
       const j = await d.json();
       const items = j.results || [];

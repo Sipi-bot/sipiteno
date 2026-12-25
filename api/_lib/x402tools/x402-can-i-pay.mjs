@@ -25,7 +25,7 @@ function hostOf(raw) {
 }
 
 function getJson(url) {
-  return fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) }).then((r) => {
+  return fetch(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000) }).then((r) => {
     if (!r.ok) throw new Error(`http_${r.status}`);
     return r.json();
   });
@@ -122,7 +122,7 @@ function validChallenge(ch) {
 
 async function probeEndpoint(url) {
   try {
-    const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(9000) });
+    const r = await fetch(await assertPublicHttpUrl(url), { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000) });
     if (r.status !== 402) return { is402: false, challenge: null, mpp: false };
     let challenge = null;
     try {
@@ -243,7 +243,7 @@ export const canIPayTool = {
     };
     try {
       const slug = `sipiteno-com-${paidUrl.replace(/^https?:\/\//, "").replace(/[^a-z0-9]+/gi, "-").replace(/-+$/, "").toLowerCase()}`;
-      const r = await fetch(`https://the402.dev/e/${slug}`, { signal: AbortSignal.timeout(6000) });
+      const r = await fetch(`https://the402.dev/e/${slug}`, { signal: AbortSignal.timeout(5000) });
       corr.the402_dev = r.status === 200;
     } catch {
       corr.the402_dev = null;

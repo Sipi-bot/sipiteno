@@ -5,7 +5,7 @@ import net from "node:net";
 import dns from "node:dns";
 
 const BLOCKED_HOSTNAMES = new Set(["localhost", "metadata.google.internal"]);
-export const UPSTREAM_DEADLINE_MS = 8000;
+export const UPSTREAM_DEADLINE_MS = 5000;
 
 function ipv4ToInt(ip) {
   return ip.split(".").reduce((a, o) => (a << 8) + Number(o), 0) >>> 0;
@@ -160,6 +160,7 @@ function isTimeoutError(e) {
 
 // fetch with per-hop validation; redirect: "manual" so a 302 to localhost cannot slip through.
 export async function guardedFetch(rawUrl, init = {}, { maxRedirects = 4, deadlineMs = UPSTREAM_DEADLINE_MS, lookup } = {}) {
+  deadlineMs = Math.min(Number(deadlineMs) || UPSTREAM_DEADLINE_MS, UPSTREAM_DEADLINE_MS);
   const started = Date.now();
   let current = String(rawUrl);
   for (let hop = 0; hop <= maxRedirects; hop++) {

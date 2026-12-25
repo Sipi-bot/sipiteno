@@ -8,7 +8,7 @@
 // SaaS analog: price consistency monitoring. $0.002 USDC on Base.
 
 const PROBES = 4;
-const TIMEOUT_MS = 10000;
+const TIMEOUT_MS = 5000;
 
 function extractQuote(text) {
   const out = { amount: null, payTo: null, raw: null };

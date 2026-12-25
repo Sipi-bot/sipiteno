@@ -60,7 +60,7 @@ export const billAuditTool = {
     let byUrl = cache.byUrl;
     if (!(byUrl && now - cache.at < 15 * 60 * 1000)) {
       try {
-        const d = await _f(CATALOG, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+        const d = await _f(CATALOG, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
         if (d.ok) {
           const j = await d.json();
           const map = new Map();
@@ -76,7 +76,7 @@ export const billAuditTool = {
     }
     let res;
     try {
-      res = await _f(v.endpoint, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
+      res = await _f(v.endpoint, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
     } catch (e) {
       return { ok: false, status: 502, error: "endpoint_unreachable", note: "no payment was taken", detail: String((e && e.message) || e).slice(0, 160) };
     }

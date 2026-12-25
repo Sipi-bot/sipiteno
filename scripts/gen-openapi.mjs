@@ -129,11 +129,39 @@ function fillParamDescriptions(op, tool) {
   }
 }
 
-function exampleForParam(tool, name) {
-  const fromParam = tool && tool.params && tool.params[name] && tool.params[name].example;
-  if (fromParam !== undefined && fromParam !== "") return fromParam;
+function exampleForParam(tool, name, openapiParam) {
+  const fromParam = tool && tool.params && tool.params[name];
+  if (fromParam && fromParam.example !== undefined && fromParam.example !== "") return fromParam.example;
   const fromQuery = tool && tool.exampleQuery && tool.exampleQuery[name];
   if (fromQuery !== undefined && fromQuery !== "") return fromQuery;
+  if (fromParam && fromParam.default !== undefined && fromParam.default !== "") return fromParam.default;
+  if (openapiParam && openapiParam.schema && openapiParam.schema.default !== undefined && openapiParam.schema.default !== "") return openapiParam.schema.default;
+  if (fromParam && Array.isArray(fromParam.enum) && fromParam.enum.length) return fromParam.enum[0];
+  if (openapiParam && openapiParam.schema && Array.isArray(openapiParam.schema.enum) && openapiParam.schema.enum.length) return openapiParam.schema.enum[0];
+  const desc = String((fromParam && fromParam.description) || (openapiParam && openapiParam.description) || "");
+  const eg = desc.match(/\be\.g\.\s*([^\s,)]+)/i);
+  if (eg) return eg[1];
+  const def = desc.match(/\bdefaults?\s*[:=]?\s*([A-Za-z0-9._+-]+)/i);
+  if (def && /^all$/i.test(def[1]) && name === "sources") return "wikipedia,crossref,openalex";
+  if (def && !/^all$/i.test(def[1])) return def[1].replace(/[.,;:]+$/, "");
+  const beforeDefault = desc.match(/\b([A-Za-z0-9._+-]+)\s*\(default\)/i);
+  if (beforeDefault) return beforeDefault[1];
+  const parenDefault = desc.match(/\(default\s+([^)]+)\)/i);
+  if (parenDefault) return parenDefault[1].trim().replace(/[.,;:]+$/, "");
+  const sendFlag = desc.match(/\bsend\s+[A-Za-z0-9_]+=([A-Za-z0-9._+-]+)/i);
+  if (sendFlag) return sendFlag[1];
+  const jsonHint = desc.match(/(\[[^\]]+\])/);
+  if (jsonHint) return jsonHint[1];
+  if (tool && (tool.slug === "x402-store-check" || tool.path === "/api/x402-store-check") && name === "domain") return "mudwtr.com";
+  if (/\btrue\b/i.test(desc) && /\b(optional|when true|true to|true =)\b/i.test(desc)) return "true";
+  if (name === "delimiter" && /,/.test(desc)) return ",";
+  if (name === "evidence_urls" && tool && tool.exampleQuery && tool.exampleQuery.evidence_url) return tool.exampleQuery.evidence_url;
+  if (name === "promise_url" && tool && tool.exampleQuery && tool.exampleQuery.url) {
+    try { return new URL(tool.exampleQuery.url).origin + "/.well-known/x402-refund-promise"; } catch { /* ignore */ }
+  }
+  if (name === "domain" && tool && tool.exampleQuery && tool.exampleQuery.url) {
+    try { return new URL(tool.exampleQuery.url).hostname; } catch { /* ignore */ }
+  }
   return undefined;
 }
 
@@ -144,12 +172,21 @@ function fillParamExamples(op, tool) {
     p.schema = p.schema || { type: (fromTool && fromTool.type) || "string" };
     if (fromTool && fromTool.enum && !p.schema.enum) p.schema.enum = fromTool.enum;
     if (fromTool && fromTool.pattern && !p.schema.pattern) p.schema.pattern = fromTool.pattern;
-    const example = exampleForParam(tool, p.name);
+    const example = exampleForParam(tool, p.name, p);
     if (example === undefined) continue;
     if (p.example === undefined || p.example === "") p.example = example;
     if (p.schema.example === undefined || p.schema.example === "") p.schema.example = example;
     if (!p.description && fromTool && fromTool.description) p.description = fromTool.description;
   }
+}
+
+function fillRequestBodyExample(op, tool) {
+  if (!op || !tool || !tool.exampleQuery) return;
+  const rb = op.requestBody && op.requestBody.content && op.requestBody.content["application/json"];
+  if (!rb) return;
+  if (rb.example === undefined) rb.example = tool.exampleQuery;
+  rb.schema = rb.schema || { type: "object" };
+  if (rb.schema.example === undefined) rb.schema.example = tool.exampleQuery;
 }
 
 const FLAGSHIP_CALL_EXAMPLES = {
@@ -309,7 +346,8 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
         description: (p && p.description) || PARAM_DESCRIPTIONS[name] || `${name} parameter`,
       }));
     }
-    if (FLAGSHIP_CALL_EXAMPLES[apiPath]) fillParamExamples(op, tool);
+    if (tool) fillParamExamples(op, tool);
+    if (tool) fillRequestBodyExample(op, tool);
     const callExamples = callExamplesFor(apiPath);
     if (callExamples) op["x-sipiteno-call-examples"] = callExamples;
 

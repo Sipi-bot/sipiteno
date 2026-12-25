@@ -75,7 +75,7 @@ export const pdfTextTool = {
   },
   async run(v) {
     try {
-      const res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(25000) });
+      const res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
       const ab = await res.arrayBuffer();
       const head = Buffer.from(ab.slice(0, 5)).toString("latin1");
       if (!head.startsWith("%PDF")) return { ok: true, result: { error: "not_pdf", url: v.url, status: res.status } };

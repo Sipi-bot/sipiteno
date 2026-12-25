@@ -65,7 +65,7 @@ export const tokenVolatilityTool = {
     const rows = [];
     try {
       const fetchOne = async (id) => {
-        const res = await fetchImpl(LLAMA + "/chart/" + encodeURIComponent(id) + "?start=" + (now - 32 * 86400) + "&span=400", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+        const res = await fetchImpl(LLAMA + "/chart/" + encodeURIComponent(id) + "?start=" + (now - 32 * 86400) + "&span=400", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       };

@@ -180,7 +180,7 @@ export function auditSpec(doc) {
 
 async function get(url, deps) {
   try {
-    const { response, finalUrl } = await guardedFetch(url, { headers: { "User-Agent": UA, Accept: "application/json, application/yaml, text/yaml, */*;q=0.5" } }, { ...deps, timeoutMs: 12000 });
+    const { response, finalUrl } = await guardedFetch(url, { headers: { "User-Agent": UA, Accept: "application/json, application/yaml, text/yaml, */*;q=0.5" } }, { ...deps, timeoutMs: 5000 });
     const body = await readCapped(response, MAX_BYTES);
     return { status: response.status, finalUrl, text: body.text, truncated: body.truncated, contentType: response.headers.get("content-type") || "" };
   } catch (e) { return { error: String(e && e.message || e) }; }

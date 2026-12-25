@@ -61,7 +61,7 @@ async function rpcCall(rpcs, method, params) {
         method: "POST",
         headers: { "Content-Type": "application/json", "User-Agent": "sipiteno-x402-agent-age-check/1.0" },
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(5000),
       });
       if (!res.ok) continue;
       const j = await res.json();

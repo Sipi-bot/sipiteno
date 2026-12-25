@@ -77,7 +77,7 @@ export const sellerCompareTool = {
       if (CMP_CACHE.byHost[host] && Date.now() - CMP_CACHE.byHost[host].at < 10 * 60 * 1000) return CMP_CACHE.byHost[host].data;
       let data = { listings: 0, verified: 0, avg_price: 0, verdict: "absent" };
       try {
-        const res = await _f(CATALOG + "?q=" + encodeURIComponent(host) + "&limit=100", { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+        const res = await _f(CATALOG + "?q=" + encodeURIComponent(host) + "&limit=100", { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
         const d = await res.json();
         const items = (Array.isArray(d && d.results) ? d.results : []).filter((i) => String(i.endpoint_url || "").includes(host));
         const prices = items.map((i) => num(i.price_amount)).filter((p) => p != null && p > 0);

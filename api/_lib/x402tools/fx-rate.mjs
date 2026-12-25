@@ -20,7 +20,7 @@ export function parseEcb(xml) {
 async function load(fetchImpl, url) {
   const hit = cache.get(url);
   if (hit && Date.now() - hit.t < 3600e3) return hit.days;
-  const r = await fetchImpl(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(10000) });
+  const r = await fetchImpl(url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error("ecb_http_" + r.status);
   const days = parseEcb(await r.text());
   if (!Object.keys(days).length) throw new Error("ecb_parse_failed");

@@ -16,7 +16,7 @@
 import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 
 const UA = "SipitenoRefundPromiseVerdict/1.0 (+https://sipiteno.com)";
-const FETCH_TIMEOUT = 10000;
+const FETCH_TIMEOUT = 5000;
 const MAX_BYTES = 200000;
 const MAX_HOPS = 4;
 

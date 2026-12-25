@@ -21,7 +21,7 @@ function parseRepoUrl(url) {
 }
 
 async function getJson(fetchImpl, url) {
-  const r = await fetchImpl(url, { headers: UA, signal: AbortSignal.timeout(8000) });
+  const r = await fetchImpl(url, { headers: UA, signal: AbortSignal.timeout(5000) });
   if (r.status === 404) return { status: 404, data: null };
   if (!r.ok) throw new Error("upstream_http_" + r.status);
   return { status: r.status, data: await r.json() };
@@ -248,7 +248,7 @@ export const dependencyTrustVerdictTool = {
     if (q.isRepoSlug) {
       // resolve owner/repo -> npm package via registry search, verify repo match
       try {
-        const r = await f(`https://registry.npmjs.org/-/v1/search?text=${encodeURIComponent(name)}&size=10`, { headers: { Accept: "application/json", "User-Agent": UA["User-Agent"] }, signal: AbortSignal.timeout(8000) });
+        const r = await f(`https://registry.npmjs.org/-/v1/search?text=${encodeURIComponent(name)}&size=10`, { headers: { Accept: "application/json", "User-Agent": UA["User-Agent"] }, signal: AbortSignal.timeout(5000) });
         const d = r.ok ? await r.json() : null;
         const hit = (d && d.objects || []).map((o) => o.package).find((p) => (p.links && p.links.repository && p.links.repository.toLowerCase().includes(name.toLowerCase())) || p.name.toLowerCase() === name.split("/")[1].toLowerCase());
         if (!hit) return { ok: false, status: 404, error: "npm_package_for_repo_not_found", note: "no payment was taken", hint: "use the npm package name directly, e.g. ?package=express" };

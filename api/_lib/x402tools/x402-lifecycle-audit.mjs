@@ -105,7 +105,7 @@ export const lifecycleAuditTool = {
     const hit = cache.byUrl instanceof Map ? cache.byUrl.get(v.url) : null;
     if (hit && now - hit.at < TTL_MS) return { ok: true, cached: true, result: hit.result };
 
-    const opts = { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, signal: AbortSignal.timeout(15000) };
+    const opts = { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, signal: AbortSignal.timeout(5000) };
     const checks = [];
     let challenge = null;
 

@@ -132,7 +132,7 @@ export function extractPlans(html) {
 
 export async function runPricingExtract(val, deps = {}) {
   let r;
-  try { r = await guardedFetch(val.url, { headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,*/*;q=0.5" } }, { ...deps, timeoutMs: 10000 }); }
+  try { r = await guardedFetch(val.url, { headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,*/*;q=0.5" } }, { ...deps, timeoutMs: 5000 }); }
   catch (e) {
     const msg = String(e && e.message || e);
     return { ok: false, status: msg === "host_not_allowed" ? 400 : 424, error: msg === "host_not_allowed" ? "host_not_allowed" : "target_unreachable", details: msg.slice(0, 160), note: "Could not fetch the page; no payment was taken." };

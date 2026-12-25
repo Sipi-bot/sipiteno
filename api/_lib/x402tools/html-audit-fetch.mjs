@@ -4,7 +4,7 @@ import { guardedFetch, parsePublicUrl, assertPublicHost } from "./net.mjs";
 import { UA } from "./common.mjs";
 
 export const MAX_HTML_BYTES = 4 * 1024 * 1024;
-const FETCH_TIMEOUT_MS = 8_000;
+const FETCH_TIMEOUT_MS = 5_000;
 
 export function validateHttpsUrl(q = {}) {
   const raw = String(q.url || "").trim();

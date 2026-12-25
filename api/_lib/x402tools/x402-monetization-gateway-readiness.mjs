@@ -83,7 +83,7 @@ export const mgReadinessTool = {
     let challenge = null;
     let style = "none";
     try {
-      const res = await _f(v.url, { redirect: "manual", signal: AbortSignal.timeout(12000) });
+      const res = await _f(v.url, { redirect: "manual", signal: AbortSignal.timeout(5000) });
       status = res.status;
       const header = res.headers?.get ? res.headers.get("payment-required") : null;
       if (status === 402) present.paid_402 = true;

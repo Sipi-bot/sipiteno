@@ -55,7 +55,7 @@ export const priceCheckTool = {
     let manifestPrice = null;
     let inManifest = false;
     try {
-      const mres = await _f(manifestUrl, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
+      const mres = await _f(manifestUrl, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
       if (mres.ok) {
         const mj = await mres.json();
         for (const r of mj.resources || []) {
@@ -70,7 +70,7 @@ export const priceCheckTool = {
     let challengePrice = null;
     let challengeOk = false;
     try {
-      const res = await _f(v.endpoint, { headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
+      const res = await _f(v.endpoint, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" }, redirect: "manual" });
       if (res.status === 402) {
         const j = await res.json();
         challengePrice = priceOf(j);

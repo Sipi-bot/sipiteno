@@ -92,9 +92,9 @@ export const counterpartyDossierTool = {
     const [payee, vendor, sanctions, company, domain_trust] = await Promise.all([
       runPayeeClearance(value, deps),
       runVendorOnboarding({ domain: value.domain }, deps),
-      runSub(sanctionsScreenTool, { name: value.name, type: "any" }, deps, { timeoutMs: 12000, critical: true }),
-      runSub(companyEnrichTool, { domain: value.domain }, deps, { timeoutMs: 12000, critical: false }),
-      runSub(domainTrustTool, { domain: value.domain }, deps, { timeoutMs: 12000, critical: true }),
+      runSub(sanctionsScreenTool, { name: value.name, type: "any" }, deps, { timeoutMs: 5000, critical: true }),
+      runSub(companyEnrichTool, { domain: value.domain }, deps, { timeoutMs: 5000, critical: false }),
+      runSub(domainTrustTool, { domain: value.domain }, deps, { timeoutMs: 5000, critical: true }),
     ]);
 
     let decision = "APPROVED";

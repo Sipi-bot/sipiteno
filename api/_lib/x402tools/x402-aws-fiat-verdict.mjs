@@ -163,7 +163,7 @@ export const awsFiatVerdictTool = {
     const now = Date.now();
     let probe = { error: null };
     try {
-      const r = await f(v.url, { headers: UA, redirect: "manual", signal: AbortSignal.timeout(10000) });
+      const r = await f(v.url, { headers: UA, redirect: "manual", signal: AbortSignal.timeout(5000) });
       const text = await r.text().catch(() => "");
       let body = null;
       try { body = JSON.parse(text); } catch { body = null; }
@@ -175,7 +175,7 @@ export const awsFiatVerdictTool = {
     const jwksUri = probe.body && (probe.body.jwks_uri || probe.body.jwksUri);
     if (jwksUri) {
       try {
-        const r = await f(jwksUri, { headers: UA, signal: AbortSignal.timeout(8000) });
+        const r = await f(jwksUri, { headers: UA, signal: AbortSignal.timeout(5000) });
         if (r.ok) { jwks = { checked: true, keys: (await r.json()).keys }; }
         else jwks = { checked: false, reason: "jwks_http_" + r.status };
       } catch (e) {
