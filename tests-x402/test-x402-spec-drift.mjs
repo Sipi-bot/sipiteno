@@ -36,6 +36,8 @@ ok("exampleQuery present", !!specDriftTool.exampleQuery.endpoint);
 ok("missing endpoint", specDriftTool.validate({}).ok === false);
 ok("non-https endpoint", specDriftTool.validate({ endpoint: "http://seller.example/api" }).ok === false);
 ok("valid endpoint", specDriftTool.validate({ endpoint: "https://seller.example/api/paid" }).ok === true);
+ok("url alias", specDriftTool.validate({ url: "https://seller.example/api/paid" }).ok === true);
+ok("exampleQuery live wall", specDriftTool.exampleQuery.endpoint === "https://sipiteno.com/api/x402/vat-check");
 
 // composition: fully conformant wall + listed manifest -> conformant, december items unverifiable
 const goodWall = wall(402, JSON.stringify(CHALLENGE), { "www-authenticate": "tempo realm=x402" });

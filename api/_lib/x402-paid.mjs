@@ -15,6 +15,7 @@ import { extractSipiKey } from "./billing-keys.mjs";
 import { tryPartnerRail } from "./partner-paid.mjs";
 import { extractRapidApiSecret, extractBearer } from "./partner-auth.mjs";
 import { attachPaidReceipt } from "./paid-receipt.mjs";
+import { applyParamAliases } from "./x402tools/preview.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -300,7 +301,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     // method differs. Answer the protocol-standard 402 challenge (with Allow), never a
     // bare 405: a non-402 answer fails directory verification. Input is validated only
     // after payment settles, so challenging first is protocol-correct.
-    const probeQuery = Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v]));
+    const probeQuery = applyParamAliases(Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v])), tool.paramAliases);
     const probeExplicit = Object.keys(probeQuery).some((k) => k !== "tool" && k !== "rail");
     if (probeExplicit) {
       const pre = tool.validate(probeQuery);
@@ -404,6 +405,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     }
     if (!parsedBody.empty) query = { ...parsedBody.value };
   }
+  query = applyParamAliases(query, tool.paramAliases);
   // Directory probes (bare GET, POST {} / no body) still get HTTP 402.
   // Explicit caller input is validated BEFORE the 402 so invalid VAT/IBAN/SSRF
   // never looks like a payment challenge.

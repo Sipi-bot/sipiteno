@@ -212,7 +212,8 @@ export const specDriftTool = {
     endpoint: { type: "string", description: "Public https URL of the seller's paid x402 endpoint, e.g. https://seller.example/api/paid-tool" },
   },
   required: ["endpoint"],
-  exampleQuery: { endpoint: "https://seller.example/api/paid-tool" },
+  paramAliases: { url: "endpoint" },
+  exampleQuery: { endpoint: "https://sipiteno.com/api/x402/vat-check" },
   outputSchema: {
     type: "object",
     properties: {
@@ -233,7 +234,8 @@ export const specDriftTool = {
     source: "Live 402 challenge + /.well-known/x402.json manifest (GET probes only)",
   },
   validate(v) {
-    const raw = typeof v?.endpoint === "string" ? v.endpoint.trim() : "";
+    const endpointRaw = v?.endpoint ?? v?.url;
+    const raw = typeof endpointRaw === "string" ? endpointRaw.trim() : "";
     if (!raw) return { ok: false, error: "ENDPOINT_REQUIRED (public https URL of the paid x402 endpoint)" };
     if (!/^https:\/\//i.test(raw)) return { ok: false, error: "ENDPOINT_MUST_BE_HTTPS" };
     return { ok: true, value: { endpoint: raw } };
