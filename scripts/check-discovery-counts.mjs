@@ -3,6 +3,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { PAID, toolList } from "../api/mcp-x402.mjs";
 import catalogPreview from "../api/x402-preview.mjs";
+import { baseFacilitatorDiscovery, discoveryHowto } from "../api/_lib/x402-paid.mjs";
 
 const paid = PAID.length;
 const mcp = toolList().length;
@@ -22,11 +23,17 @@ if (!String(wkAgent.description || "").includes(String(paid))) {
   errors.push(`public/.well-known/agent.json description does not mention ${paid} (got: ${wkAgent.description})`);
 }
 
+const expectedFacilitator = baseFacilitatorDiscovery(process.env);
+const expectedHowto = discoveryHowto(process.env);
 for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
   if (!existsSync(f)) continue;
   const d = readJson(f);
   if ((d.resources || []).length !== paid) errors.push(`${f} resources ${(d.resources || []).length} != ${paid}`);
   if (Array.isArray(d.services) && d.services.length !== paid) errors.push(`${f} services ${d.services.length} != ${paid}`);
+  if (!d.facilitator || d.facilitator.default !== expectedFacilitator.url) {
+    errors.push(`${f} facilitator.default ${d.facilitator && d.facilitator.default} != ${expectedFacilitator.url}`);
+  }
+  if (d.howto !== expectedHowto) errors.push(`${f} howto does not name ${expectedFacilitator.name}`);
 }
 
 const postman = readJson("public/postman_collection.json");

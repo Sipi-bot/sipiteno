@@ -10,7 +10,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 
 1. Call the free preview of a tool to see the answer format. The preview is not charged.
 2. Call the paid endpoint. It answers HTTP 402 with the price and payment details.
-3. Pay in USDC on Base or BSC (accepts in the 402), or MPP Tempo via the MPP challenge header, or XRPL opt-in via ?rail=xrpl, and repeat the call to get the full JSON answer.
+3. Pay in USDC on Base or BSC (accepts in the 402), or MPP Tempo via the MPP challenge header, or XRPL opt-in via ?rail=xrpl, and repeat the call to get the full JSON answer. Base settlement uses the PayAI facilitator (https://facilitator.payai.network).
 4. Card plans: /pricing Starter $29 / Pro $99, sipi_ key. Agent Compliance Pack: /compliance-pack.
 
 ## Key pages
@@ -87,7 +87,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 ## Machine-readable discovery
 
 - MCP server (MCP Registry name): com.sipiteno/agent-prechecks, streamable HTTP at https://sipiteno.com/mcp
-- x402 manifest: https://sipiteno.com/.well-known/x402
+- x402 manifest: https://sipiteno.com/.well-known/x402 (Base facilitator: https://facilitator.payai.network)
 - OpenAPI: https://sipiteno.com/openapi.json
 - Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json
 - Full tool list (673 tools with price): https://sipiteno.com/llms-full.txt
