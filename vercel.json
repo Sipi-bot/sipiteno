@@ -83,6 +83,10 @@
       "destination": "/checks/well-known-x402.json"
     },
     {
+      "source": "/billing/success",
+      "destination": "/index.html"
+    },
+    {
       "source": "/agent-store-checklist",
       "destination": "/agent-store-checklist.html"
     },
@@ -932,6 +936,21 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/x402",
+      "destination": "/pricing",
+      "statusCode": 301
+    },
+    {
+      "source": "/docs",
+      "destination": "/SKILL.md",
+      "statusCode": 301
+    },
+    {
+      "source": "/shopify-audit",
+      "destination": "/shopify-agent-ready",
+      "statusCode": 301
+    },
     {
       "source": "/agent-store-checklist",
       "destination": "/shopify-agent-ready",

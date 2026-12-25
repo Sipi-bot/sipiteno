@@ -255,9 +255,26 @@ export default async function handler(req, res, deps = {}) {
   res.setHeader("CDN-Cache-Control", "no-store");
   res.setHeader("Vercel-CDN-Cache-Control", "no-store");
   if (req.method === "OPTIONS") return res.status(204).end();
+  if (req.method === "GET") {
+    // Browser and directory clicks used to get a raw 405. POST JSON-RPC is unchanged.
+    res.setHeader("Allow", "GET, POST, OPTIONS");
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    return res.status(200).json({
+      ok: true,
+      server: SERVER_INFO,
+      transport: "mcp-streamable-http",
+      endpoint: "https://sipiteno.com/mcp",
+      method: "POST",
+      content_type: "application/json",
+      protocol_versions: SUPPORTED_VERSIONS,
+      how_to_connect: "POST JSON-RPC to https://sipiteno.com/mcp with Content-Type: application/json. Start with initialize, then tools/list. Paid tools return an x402 PaymentRequired until the client retries with payment.",
+      docs: ["https://sipiteno.com/SKILL.md", "https://sipiteno.com/.well-known/mcp/server-card.json", "https://sipiteno.com/openapi.json"],
+      contact: "sales@sipiteno.com",
+    });
+  }
   if (req.method !== "POST") {
     // Stateless server: no server-initiated SSE stream and no sessions to delete.
-    res.setHeader("Allow", "POST, OPTIONS");
+    res.setHeader("Allow", "GET, POST, OPTIONS");
     res.setHeader("Content-Type", "application/json");
     return res.status(405).json(rpcError(null, -32000, "Method not allowed. POST JSON-RPC to https://sipiteno.com/mcp (MCP streamable HTTP)."));
   }

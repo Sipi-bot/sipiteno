@@ -426,7 +426,7 @@ function buildPricingBody() {
       <p>All ${SEO.count} tools cost ${SEO.minPrice} to ${SEO.maxPrice} per paid call, in USDC on Base via x402. Try the free preview of any tool first. Pay-per-call needs no API key. The <a href="https://sipiteno.com/compliance-pack">Agent Compliance Pack</a> is $29/month for 2,500 requests across 10 compliance APIs, paid by card.</p>
       <h2>Flagship offers</h2>
       <ul>
-        <li>Funded x402 teams: <a href="https://buy.stripe.com/00wdR8bB9dVK6gmg6s0x21Z">Organic Payer Audit, $750 one-time</a>. Custom multi-domain audit: <a href="mailto:sales@sipiteno.com?subject=Custom%20Audit%20($1,500)">$1,500 by invoice</a>.</li>
+        <li>Funded x402 teams: <a href="https://buy.stripe.com/00wdR8bB9dVK6gmg6s0x21Z">Organic Payer Audit, $750 one-time</a>. Implementation: <a href="https://sipiteno.com/sprint">$1,500 Agent-Ready Checkout and MCP Sprint, $0 upfront, pay on proof</a>.</li>
         <li>Merchants: <a href="https://buy.stripe.com/3cI4gy0WvdVKbAG07u0x220">Agent Launch, $499 one-time</a>.</li>
         <li>Continuity: <a href="https://buy.stripe.com/28E3cu9t1eZO2065rO0x221">402Watch Monitoring, $29/month</a>.</li>
         <li>Downsell: Seller Fix Pack, $29 one-time, credited toward a flagship within 30 days. Order by email at sales@sipiteno.com.</li>
@@ -939,6 +939,15 @@ const corePages = [
     description: `Prices for all ${SEO.count} Sipiteno x402 tools: free preview first, then ${SEO.minPrice} to ${SEO.maxPrice} per paid call in USDC on Base. Compliance APIs also offer Starter $29 and Pro $99 monthly card plans, plus All-Access at $490/year.`,
     canonicalUrl: "https://sipiteno.com/pricing",
     bodyContent: buildPricingBody(),
+  },
+  {
+    path: ['billing', 'success'],
+    title: "Card plan API key | Sipiteno",
+    description: "Your Sipiteno compliance API key is shown once after card checkout.",
+    canonicalUrl: "https://sipiteno.com/billing/success",
+    noindex: true,
+    bodyContent: `<h1>Your compliance API key</h1>
+      <p>Confirming payment and issuing your key. If this page stays empty, return to <a href="https://sipiteno.com/pricing">pricing</a> or email sales@sipiteno.com with your checkout receipt.</p>`,
   },
   {
     path: ['compliance-pack'],

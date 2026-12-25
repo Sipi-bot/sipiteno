@@ -4,6 +4,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import AllAccessCard from "@/components/AllAccessCard";
+import ChecklistCapture from "@/components/ChecklistCapture";
 import seo from "@/data/x402-seo.json";
 
 // Homepage = the x402 agent tools (SEO fixes 16 Dec 2026, approved by Maryan 16 Dec 22:08).
@@ -63,6 +64,9 @@ export default function AgentHome() {
               <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 hover:text-white" asChild>
                 <a href="/compliance-pack">Compliance Pack $29/mo</a>
               </Button>
+              <Button size="lg" variant="outline" className="bg-transparent border-white text-white hover:bg-white/10 hover:text-white" asChild>
+                <a href="/sprint">Free audit, then $1,500 sprint</a>
+              </Button>
             </div>
             <ul className="mt-8 space-y-2 text-sm md:text-base">
               {[
@@ -76,6 +80,12 @@ export default function AgentHome() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className="py-12">
+          <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+            <ChecklistCapture />
           </div>
         </section>
 

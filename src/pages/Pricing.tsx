@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import SEOHead from "@/components/SEOHead";
 import AllAccessCard from "@/components/AllAccessCard";
+import ChecklistCapture from "@/components/ChecklistCapture";
 import seo from "@/data/x402-seo.json";
 
 // /pricing = x402 pay-per-call prices (SEO fixes, 16 Dec 2026, approved by Maryan 16 Dec 22:08).
@@ -86,11 +87,11 @@ const Pricing = () => {
                   </div>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
-                  <p className="text-sm text-muted-foreground">A written audit of how organic buyers actually pay your x402 endpoints. Custom multi-domain work is $1,500 by invoice.</p>
+                  <p className="text-sm text-muted-foreground">A written audit of how organic buyers actually pay your x402 endpoints. Implementation work is the $1,500 pay-on-proof Agent-Ready Checkout and MCP Sprint.</p>
                   <Button asChild>
                     <a href="https://buy.stripe.com/00wdR8bB9dVK6gmg6s0x21Z">Buy Organic Payer Audit — $750</a>
                   </Button>
-                  <a className="text-sm text-primary underline underline-offset-4" href="mailto:sales@sipiteno.com?subject=Custom%20Audit%20($1,500)">Request a $1,500 custom audit invoice</a>
+                  <a className="text-sm text-primary underline underline-offset-4" href="/sprint">Apply for the $1,500 sprint ($0 upfront)</a>
                 </CardContent>
               </Card>
               <Card className="border-2 border-border">
@@ -143,6 +144,10 @@ const Pricing = () => {
 
             <div className="max-w-4xl mx-auto mb-16">
               <AllAccessCard />
+            </div>
+
+            <div className="max-w-4xl mx-auto mb-16">
+              <ChecklistCapture />
             </div>
 
             <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-16">

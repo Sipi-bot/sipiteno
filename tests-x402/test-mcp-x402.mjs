@@ -92,7 +92,9 @@ ok(r.code === 400 && r.body.error.code === -32700, "parse error -> 400 -32700");
 r = await rpc([{ jsonrpc: "2.0", id: 1, method: "ping" }, { jsonrpc: "2.0", method: "notifications/initialized" }, { jsonrpc: "2.0", id: 2, method: "tools/list" }]);
 ok(Array.isArray(r.body) && r.body.length === 2, "batch: 2 responses, notification skipped");
 let res = mkRes(); await handler({ method: "GET", headers: {} }, res);
-ok(res.code === 405, "GET -> 405 (no SSE stream)");
+ok(res.code === 200 && res.body && res.body.ok === true && res.body.method === "POST" && res.body.endpoint === "https://sipiteno.com/mcp", "GET -> 200 JSON info (POST JSON-RPC unchanged)");
+res = mkRes(); await handler({ method: "DELETE", headers: {} }, res);
+ok(res.code === 405, "DELETE -> 405 (no sessions to delete)");
 res = mkRes(); await handler({ method: "OPTIONS", headers: {} }, res);
 ok(res.code === 204 && res.h["access-control-allow-origin"] === "*", "OPTIONS CORS");
 

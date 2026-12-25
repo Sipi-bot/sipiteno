@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Shopify AI Agent-Readiness Audit — Can Agents Answer for Your Store? | Sipiteno</title>
+<title>Shopify AI Agent-Readiness Audit: Can Agents Answer for Your Store? | Sipiteno</title>
 <link rel="stylesheet" href="/ux.css">
 <meta name="description" content="12-point audit of what AI shopping agents (ChatGPT, Gemini, Copilot) actually hear when they ask your Shopify store pre-purchase questions. Written report in 5 business days. EUR 149.">
 <link rel="canonical" href="https://sipiteno.com/shopify-agent-ready">
@@ -15,8 +15,10 @@
 <meta property="og:url" content="https://sipiteno.com/shopify-agent-ready">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
+<script src="/utm.js"></script>
+<script src="/posthog-static.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Shopify AI Agent-Readiness Audit","description":"12-point audit of what AI shopping agents hear when they ask your Shopify store pre-purchase questions. Written report in 5 business days.","offers":{"@type":"Offer","price":"149","priceCurrency":"EUR","url":"https://buy.stripe.com/bJebJ0cFd6tibAG3jG0x20W","availability":"https://schema.org/InStock"},"brand":{"@type":"Brand","name":"Sipiteno"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How fast is the report?","acceptedAnswer":{"@type":"Answer","text":"Written report in 5 business days from order."}},{"@type":"Question","name":"What do you check?","acceptedAnswer":{"@type":"Answer","text":"12 points including holiday order cutoff, return windows, shipping destinations and costs, payment options, gift services, warranty and contact facts, and agent-ready product titles - everything Shopify's Agentic knowledge base publishes to AI assistants."}},{"@type":"Question","name":"Can I fix it myself instead?","acceptedAnswer":{"@type":"Answer","text":"Yes. Run the free checker at sipiteno.com/free/ai-agent-store-checker and publish the missing facts in Shopify admin under Sales channels > Agentic > Knowledge base. The audit gives you the full 12-point picture plus a prioritized fix list."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How fast is the report?","acceptedAnswer":{"@type":"Answer","text":"Written report in 5 business days from order."}},{"@type":"Question","name":"What do you check?","acceptedAnswer":{"@type":"Answer","text":"12 points including shipping cutoff and processing time, return windows, shipping destinations and costs, payment options, gift services, warranty and contact facts, and agent-ready product titles - everything Shopify's Agentic knowledge base publishes to AI assistants."}},{"@type":"Question","name":"Can I fix it myself instead?","acceptedAnswer":{"@type":"Answer","text":"Yes. Run the free checker at sipiteno.com/free/ai-agent-store-checker and publish the missing facts in Shopify admin under Sales channels > Agentic > Knowledge base. The audit gives you the full 12-point picture plus a prioritized fix list."}}]}</script>
 <style>
 body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;background:#0a1220;color:#e2e8f0;line-height:1.6}
 main{max-width:760px;margin:0 auto;padding:48px 24px 96px}
@@ -41,12 +43,12 @@ b.g{color:#2deec0}
 <a class="ux-skip" href="#main">Skip to content</a>
 <main>
 <h1>Shopify <span>AI Agent-Readiness Audit</span></h1>
-<p class="lead">Millions of shoppers now ask ChatGPT, Gemini and Copilot what to buy. The answers are built from facts Shopify publishes about your store. This audit shows you exactly what agents hear when they ask your store the questions December buyers ask - and what to fix so agents can answer them.</p>
+<p class="lead">Millions of shoppers now ask ChatGPT, Gemini and Copilot what to buy. The answers are built from facts Shopify publishes about your store. This audit shows you exactly what agents hear when they ask your store about shipping cutoffs, return windows, and checkout facts, and what to fix so agents can answer them.</p>
 
 <div class="card">
 <h2>The two questions we check first</h2>
 <ul>
-<li><b class="g">"What is the last day to order for delivery before Christmas?"</b> - our checker reports <em>missing</em> when the shipping policy or FAQ text that the store's agent endpoint returns states no cutoff date. Then there is no exact date to quote.</li>
+<li><b class="g">"What is your standard and express shipping cutoff and processing time?"</b> - our checker reports <em>missing</em> when the shipping policy or FAQ text that the store's agent endpoint returns states no cutoff date. Then there is no exact date to quote.</li>
 <li><b class="g">"What is your return window?"</b> - the checker shows the return text the endpoint returns and whether it states a number of days. If the number is missing, an assistant has nothing exact to quote.</li>
 </ul>
 </div>
@@ -54,7 +56,7 @@ b.g{color:#2deec0}
 <div class="card">
 <h2>What the 12-point audit covers</h2>
 <ul>
-<li>Holiday order cutoff and processing times as agent-quotable facts</li>
+<li>Shipping cutoff and processing times as agent-quotable facts</li>
 <li>Return window, exchanges and restocking terms with real numbers</li>
 <li>Shipping destinations, costs and delivery estimates by zone</li>
 <li>Payment options, currency and Buy-now facts</li>
@@ -91,9 +93,25 @@ b.g{color:#2deec0}
 <h2>Try before you buy</h2>
 <p class="small">Run the free instant checker: enter your store domain and see the raw answers AI agents hear right now - <a class="free" href="/free/ai-agent-store-checker">AI Agent Store Checker</a>.</p>
 <p class="small">Fix-it-yourself path: in Shopify admin, open <strong>Sales channels → Agentic → Knowledge base</strong>, add the missing facts, approve and publish. Facts that Shopify generates from your storefront stay unpublished until you publish them. The audit covers everything the two free questions don't reach.</p>
+<p class="small">Need the fixes implemented on production? <a class="free" href="/sprint">Apply for the $1,500 pay-on-proof sprint</a>.</p>
+</div>
+
+<div class="card" id="checklist">
+<h2>Free 12-Point Agent-Ready Store and API Checklist (2027 Edition)</h2>
+<p class="small">The 12 live checks we run on Shopify stores and x402/MCP APIs, with copy-paste curl commands. After submit, the checklist opens immediately. Automated nurture email stays off.</p>
+<form data-lead-magnet>
+  <input type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <p><label>Work email<br><input name="email" type="email" required style="width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#0a1220;color:#e2e8f0"></label></p>
+  <p><label>Store or API URL (optional)<br><input name="site_url" type="text" style="width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#0a1220;color:#e2e8f0"></label></p>
+  <p class="small"><label><input type="checkbox" name="consent"> Send me the 12-point checklist and occasional agent-readiness notes. Unsubscribe anytime.</label></p>
+  <button class="cta" type="submit" style="border:0;cursor:pointer">Get the checklist</button>
+  <p class="small" data-lead-msg></p>
+</form>
+<p class="small" data-lead-done style="display:none">Checklist ready: <a class="free" href="/agent-ready-checklist">open the 12-point checklist</a>.</p>
 </div>
 
 <p class="small">By Sipiteno Ltd, Inomenon Ethnon 48, 6042 Larnaca, Cyprus. Questions: <a class="free" href="mailto:sales@sipiteno.com">sales@sipiteno.com</a></p>
 </main>
+<script src="/lead-magnet.js"></script>
 </body>
 </html>

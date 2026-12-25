@@ -55,6 +55,11 @@ done
 # cold-email short URL and must 308 to the free checker. Vercel forwards the
 # query string on redirects unless the destination sets its own.
 test -f dist/shopify-agent-ready/index.html || fail "dist/shopify-agent-ready/index.html missing — offer landing not in public/ (Vite will not emit it)"
+test -f dist/sprint/index.html || fail "dist/sprint/index.html missing — flagship sprint page not in public/"
+test -f dist/agent-ready-checklist/index.html || fail "dist/agent-ready-checklist/index.html missing"
+test -f dist/utm.js || fail "dist/utm.js missing"
+test -f dist/posthog-static.js || fail "dist/posthog-static.js missing"
+test -f dist/lead-magnet.js || fail "dist/lead-magnet.js missing"
 node --input-type=module -e '
 import { readFileSync } from "node:fs";
 const v = JSON.parse(readFileSync("vercel.json", "utf8"));
