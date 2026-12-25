@@ -69,6 +69,22 @@ export async function serveGenericPreview(tool, req, res) {
   const q = Object.keys(aliased).length && keys.size
     ? Object.fromEntries(Object.entries(aliased).filter(([k]) => keys.has(k)))
     : aliased;
+  // Vercel injects routing keys (tool, rail) into req.query; they are not caller params.
+  const callerSentParams = Object.keys(raw).some((k) => k !== "tool" && k !== "rail");
+  if (callerSentParams && keys.size > 0 && Object.keys(q).length === 0) {
+    res.setHeader("Cache-Control", "no-store, max-age=0");
+    res.setHeader("CDN-Cache-Control", "no-store");
+    res.setHeader("Vercel-CDN-Cache-Control", "no-store");
+    res.setHeader("Content-Type", "application/json; charset=utf-8");
+    return res.status(400).json({
+      ok: false,
+      preview: true,
+      charged: false,
+      error: "unknown_params",
+      accepted_params: [...keys],
+      example_query: tool.exampleQuery,
+    });
+  }
   const input = Object.keys(q).length ? q : { ...(tool.exampleQuery || {}) };
   const inputSource = Object.keys(q).length ? "caller" : "example";
   const v = typeof tool.validate === "function" ? tool.validate(input) : { ok: true, value: input };

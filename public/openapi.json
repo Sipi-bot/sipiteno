@@ -105951,7 +105951,7 @@
               "type": "string"
             },
             "description": "Public https URL of the seller's paid x402 endpoint, e.g. https://seller.example/api/paid-tool",
-            "example": "https://seller.example/api/paid-tool"
+            "example": "https://sipiteno.com/api/x402/vat-check"
           }
         ],
         "responses": {

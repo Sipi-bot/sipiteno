@@ -73,6 +73,7 @@ export const txAuditTool = {
     txs: { description: "Comma-separated Base tx hashes, max 10" },
   },
   required: ["txs"],
+  paramAliases: { tx: "txs" },
   exampleQuery: { txs: "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a,0xe496a3db05268a5b97e7b6e9f6bc4c7e15f2182ca9160a4071cd3050385ebc39" },
   outputSchema: {
     type: "object",
@@ -107,7 +108,7 @@ export const txAuditTool = {
       "verdict": "2/2 hashes decoded: total 60 USDC transferred"
     },
   validate(q) {
-    const parts = String(q?.txs || "").split(",").map((s) => s.trim()).filter(Boolean);
+    const parts = String(q?.txs || q?.tx || "").split(",").map((s) => s.trim()).filter(Boolean);
     if (parts.length === 0) return { ok: false, error: "missing_txs", hint: "comma-separated 0x tx hashes, max 10" };
     if (parts.length > 10) return { ok: false, error: "too_many_txs", hint: "max 10 per audit" };
     for (const p of parts) if (!parseTxHash(p)) return { ok: false, error: "invalid_tx_hash", hint: p.slice(0, 12) + "... not a 32-byte 0x hash" };

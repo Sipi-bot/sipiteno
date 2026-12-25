@@ -106,8 +106,7 @@ ok(!vatCheckTool.paramAliases && !urlResolveTool.paramAliases && !ibanCheckTool.
     run: (v) => ({ ok: true, result: v }),
   };
   const dropped = await preview(noAlias, { base: "USD", target: "EUR", amount: "100" });
-  const droppedResult = previewResult(dropped);
-  ok(dropped.code === 200 && dropped.body && dropped.body.input_source === "example" && droppedResult && droppedResult.from === "AAA" && droppedResult.to === "BBB", "tool without paramAliases still ignores base/target and does not treat them as from/to");
+  ok(dropped.code === 400 && dropped.body && dropped.body.error === "unknown_params" && dropped.body.charged === false, "tool without paramAliases fail-closes unknown-only params instead of silently using the example");
 
   const vat = await preview(vatCheckTool, { vat: "ZZ1", base: "USD", target: "EUR" });
   ok(vat.code === 400 && vat.body && /invalid/.test(String(vat.body.error || "")), "vat-check preview still validates vat and ignores fx aliases");
