@@ -164,8 +164,8 @@ export const sourceSearchTool = {
   slug: "source-search",
   path: "/api/x402/source-search",
   // CDP facilitator rejects this route's paid calls on prod (2026-12-08, no reason given),
-  // while payai verifies the same payload fine. Pin this tool to payai until the CDP
-  // rejection is understood; all other tools stay on CDP for Bazaar indexing.
+  // while payai verifies the same payload fine. Pin this tool to payai even if
+  // X402_BASE_FACILITATOR=cdp is set later.
   facilitator: "payai",
   priceAtomic: 5000,
   priceLabel: "0.005",
