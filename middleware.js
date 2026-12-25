@@ -1,51 +1,35 @@
-// Edge Routing Middleware. Default runtime is edge so unpaid POST challenges
-// can be answered from headers before the Node function buffers the body.
-// checks.sipiteno.com still serves its own OpenAPI through this matcher.
+// Matcher covers checks discovery files and paid x402 POSTs.
+// checks.sipiteno.com serves its own OpenAPI.
+// Vercel does not invoke this middleware, the Node function, or static files
+// until an HTTP/1.1 request body is complete. A POST with Content-Length: 20
+// that sends one byte hangs with 0 response bytes, including on /robots.txt.
+// Edge middleware was preview-tested on 25 Dec 2026 and showed the same hang.
+// The 400ms race below only runs after the declared body has arrived.
+import { unpaidChallengePayload } from "./api/_lib/x402-paid.mjs";
+import { injectionScreenTool } from "./api/_lib/x402tools/injection-screen.mjs";
+import { txGuardTool } from "./api/_lib/x402tools/tx-guard.mjs";
+import { signOrStopTool } from "./api/_lib/x402tools/sign-or-stop.mjs";
+import { csvPreflightTool } from "./api/_lib/x402tools/csv-preflight.mjs";
+import { mydataPrecheckTool, DISCLAIMER as MYDATA_DISCLAIMER } from "./api/_lib/x402tools/mydata-precheck.mjs";
+import { list402Tool } from "./api/_lib/x402tools/list402.mjs";
+import { mdLinksTool } from "./api/_lib/x402tools/x402-md-links.mjs";
+
 export const config = {
+  runtime: "nodejs",
   matcher: ["/openapi.json", "/openapi-index.json", "/.well-known/x402", "/api/x402/:slug"],
 };
 
-const POST_SLUGS = new Set([
-  "sign-or-stop",
-  "injection-screen",
-  "tx-guard",
-  "csv-preflight",
-  "list402",
-  "x402-md-links",
-  "mydata-precheck",
-]);
-
-// Fallback prices only. Live challenges come from the GET 402 on the same URL,
-// so payTo, amounts, and facilitator stay on the Node handler.
-const FALLBACK_PRICE = {
-  "sign-or-stop": 10000,
-  "injection-screen": 5000,
-  "tx-guard": 10000,
-  "csv-preflight": 5000,
-  list402: 500000,
-  "x402-md-links": 2000,
-  "mydata-precheck": 10000,
+const POST_TOOLS = {
+  "injection-screen": injectionScreenTool,
+  "tx-guard": txGuardTool,
+  "sign-or-stop": signOrStopTool,
+  "csv-preflight": csvPreflightTool,
+  "mydata-precheck": mydataPrecheckTool,
+  list402: list402Tool,
+  "x402-md-links": mdLinksTool,
 };
 
-const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
-const USDC_BSC = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d";
-const PAYAI_FACILITATOR = "https://facilitator.payai.network";
-const PUBLIC_URL = "https://sipiteno.com";
-const GET_CHALLENGE_MS = 4000;
-
-const CHALLENGE_HEADERS = [
-  "content-type",
-  "cache-control",
-  "cdn-cache-control",
-  "vercel-cdn-cache-control",
-  "access-control-allow-origin",
-  "access-control-allow-headers",
-  "access-control-expose-headers",
-  "access-control-allow-methods",
-  "payment-required",
-  "www-authenticate",
-  "vary",
-];
+const BODY_WAIT_MS = 400;
 
 function next() {
   return new Response(null, { headers: { "x-middleware-next": "1" } });
@@ -64,67 +48,40 @@ function hasPayment(request) {
   );
 }
 
-function slugFromPath(pathname) {
-  if (!pathname.startsWith("/api/x402/")) return "";
-  return pathname.slice("/api/x402/".length).toLowerCase();
+function declaresBody(request) {
+  const te = String(request.headers.get("transfer-encoding") || "").toLowerCase();
+  if (te.includes("chunked")) return true;
+  const raw = request.headers.get("content-length");
+  if (raw == null || raw === "") return false;
+  const n = Number(raw);
+  return Number.isFinite(n) && n > 0;
 }
 
-function toBase64(text) {
-  const bytes = new TextEncoder().encode(text);
-  let bin = "";
-  for (const b of bytes) bin += String.fromCharCode(b);
-  return btoa(bin);
-}
-
-function fallback402(slug, env) {
-  const payTo = String((env && env.SIPI_X402_PAY_TO_WALLET) || "").trim();
-  const price = FALLBACK_PRICE[slug];
-  if (!payTo || !price) {
-    return new Response(JSON.stringify({ error: "not_configured" }), {
-      status: 503,
-      headers: {
-        "content-type": "application/json; charset=utf-8",
-        "cache-control": "no-store, max-age=0",
-      },
-    });
+async function bodyArrived(request, waitMs) {
+  if (!request.body) return true;
+  let timer;
+  try {
+    const winner = await Promise.race([
+      request.clone().arrayBuffer().then(() => "ok"),
+      new Promise((resolve) => {
+        timer = setTimeout(() => resolve("timeout"), waitMs);
+      }),
+    ]);
+    return winner === "ok";
+  } catch {
+    return true;
+  } finally {
+    clearTimeout(timer);
   }
-  const challenge = {
-    x402Version: 2,
-    error: "Payment required",
-    resource: {
-      url: `${PUBLIC_URL}/api/x402/${slug}`,
-      mimeType: "application/json",
-    },
-    accepts: [
-      {
-        scheme: "exact",
-        network: "eip155:8453",
-        amount: String(price),
-        asset: USDC_BASE,
-        payTo,
-        maxTimeoutSeconds: 60,
-        extra: { name: "USD Coin", version: "2" },
-      },
-      {
-        scheme: "exact",
-        network: "eip155:56",
-        amount: String(BigInt(price) * 1000000000000n),
-        asset: USDC_BSC,
-        payTo,
-        maxTimeoutSeconds: 300,
-        extra: { assetTransferMethod: "permit2" },
-      },
-    ],
-    facilitator: PAYAI_FACILITATOR,
-    paymentHeader: "X-PAYMENT",
-  };
-  const slim = {
-    x402Version: 2,
-    resource: challenge.resource,
-    accepts: challenge.accepts,
-  };
-  const slimB64 = toBase64(JSON.stringify(slim));
-  return new Response(JSON.stringify(challenge), {
+}
+
+function unpaid402(tool) {
+  const payload = unpaidChallengePayload(tool, process.env);
+  if (!payload) return next();
+  const body = tool.slug === "mydata-precheck"
+    ? { ...payload.body, disclaimer: MYDATA_DISCLAIMER }
+    : payload.body;
+  return new Response(JSON.stringify(body), {
     status: 402,
     headers: {
       "content-type": "application/json; charset=utf-8",
@@ -133,39 +90,10 @@ function fallback402(slug, env) {
       "vercel-cdn-cache-control": "no-store",
       "access-control-allow-origin": "*",
       "access-control-expose-headers": "PAYMENT-REQUIRED,WWW-Authenticate",
-      "payment-required": slimB64,
-      "www-authenticate": `Payment ${slimB64}`,
+      "payment-required": payload.slimB64,
+      "www-authenticate": `Payment ${payload.slimB64}`,
     },
   });
-}
-
-async function challengeFromGet(request) {
-  const url = new URL(request.url);
-  const timer = new AbortController();
-  const timeout = setTimeout(() => timer.abort(), GET_CHALLENGE_MS);
-  try {
-    const upstream = await fetch(url, {
-      method: "GET",
-      headers: { accept: "application/json" },
-      redirect: "manual",
-      signal: timer.signal,
-    });
-    if (upstream.status !== 402) return null;
-    const body = await upstream.arrayBuffer();
-    const headers = new Headers();
-    for (const name of CHALLENGE_HEADERS) {
-      const value = upstream.headers.get(name);
-      if (value) headers.set(name, value);
-    }
-    headers.set("cache-control", "no-store, max-age=0");
-    headers.set("cdn-cache-control", "no-store");
-    headers.set("vercel-cdn-cache-control", "no-store");
-    return new Response(body, { status: 402, headers });
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timeout);
-  }
 }
 
 export default async function middleware(request) {
@@ -188,12 +116,12 @@ export default async function middleware(request) {
     });
   }
 
-  if (request.method === "POST") {
-    const slug = slugFromPath(url.pathname);
-    if (POST_SLUGS.has(slug) && !hasPayment(request)) {
-      const live = await challengeFromGet(request);
-      if (live) return live;
-      return fallback402(slug, typeof process !== "undefined" ? process.env : {});
+  if (request.method === "POST" && url.pathname.startsWith("/api/x402/")) {
+    const slug = url.pathname.slice("/api/x402/".length).toLowerCase();
+    const tool = POST_TOOLS[slug];
+    if (tool && !hasPayment(request) && declaresBody(request)) {
+      const arrived = await bodyArrived(request, BODY_WAIT_MS);
+      if (!arrived) return unpaid402(tool);
     }
   }
 
