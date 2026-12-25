@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jan 15 Agent Facts Rescue: Express Scan | Sipiteno</title>
-<meta name="description" content="Jan 15 Agent Facts Rescue. Express Scan EUR 49 in 24 hours, Full Audit EUR 149, Visibility Watch EUR 79 per month. Checkout appears only when a Stripe link is configured.">
+<meta name="description" content="Find out if ChatGPT can read your Shopify policies and buy from your store before the Knowledge Base app ends on January 15, 2027. Express Scan EUR 49 in 24 hours.">
 <link rel="canonical" href="https://sipiteno.com/express-scan">
 <meta property="og:title" content="Jan 15 Agent Facts Rescue | Sipiteno">
 <meta property="og:url" content="https://sipiteno.com/express-scan">
@@ -12,7 +12,7 @@
 <script src="/utm.js"></script>
 <script src="/posthog-static.js"></script>
 <script src="/stripe-links.js"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Jan 15 Agent Facts Rescue","provider":{"@type":"Organization","name":"Sipiteno","url":"https://sipiteno.com"},"url":"https://sipiteno.com/express-scan","description":"Express Scan, Full Audit, and Visibility Watch for Shopify agent facts around the 15 January 2027 Knowledge Base change."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Jan 15 Agent Facts Rescue","provider":{"@type":"Organization","name":"Sipiteno","url":"https://sipiteno.com"},"url":"https://sipiteno.com/express-scan","description":"Express Scan, Full Audit, and Agent Visibility Watch for Shopify agent facts around the 15 January 2027 Knowledge Base change."}</script>
 <style>
 body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;background:#0a1220;color:#e2e8f0;line-height:1.6}
 main{max-width:800px;margin:0 auto;padding:48px 24px 96px}
@@ -23,10 +23,13 @@ h1 span{background:linear-gradient(135deg,#00d4aa,#2deec0);-webkit-background-cl
 p.lead{color:#94a3b8;font-size:1.08rem;margin:0 0 28px}
 .card{background:#101b2e;border:1px solid #1e293b;border-radius:16px;padding:28px;margin-bottom:24px}
 .card h2{margin:0 0 14px;font-size:1.25rem}
-ul{margin:0;padding-left:20px}
+ul,ol{margin:0;padding-left:20px}
 li{margin-bottom:9px}
 .small{color:#94a3b8;font-size:.92rem}
 .cta{display:inline-block;margin-top:12px;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none}
+.cta.secondary{background:transparent;color:#2deec0;border:1px solid #2deec0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 20px}
+.cta-row .cta{margin-top:0}
 label{display:block;font-weight:600;margin:12px 0 6px}
 input[type=email]{width:100%;box-sizing:border-box;background:#0a1220;border:1px solid #334155;border-radius:10px;color:#e2e8f0;padding:12px 14px;font-size:1rem}
 button{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:14px 28px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
@@ -36,32 +39,57 @@ button{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#0
 </head>
 <body>
 <main>
-<p class="eyebrow">Placeholder offer page</p>
-<h1>Jan 15 Agent Facts Rescue. <span>Express Scan.</span></h1>
-<p class="lead">Shopify is scheduled to remove the Knowledge Base app on 15 January 2027. This page is a scaffold for the rescue offer. Copy here is a placeholder until the live checkout links are configured. No customer counts or testimonials are listed.</p>
+<p class="eyebrow">Shopify Knowledge Base App ends January 15, 2027</p>
+<h1>Find out if ChatGPT can read your policies and buy from your store <span>before January 15.</span></h1>
+<p class="lead">Shopify moved Knowledge Base into admin, left drafted facts unpublished, and did not migrate stores with more than 1,000 facts. ChatGPT agentic checkout went on by default on November 23, 2026, while eligibility gates silently exclude stores. Get a 24-hour Express Scan for EUR 49.</p>
+<div class="cta-row">
+<a class="cta" data-stripe="expressScan" hidden>Run Express Scan, EUR 49</a>
+<a class="cta secondary" data-stripe="fullAudit" hidden>Book Full Audit, EUR 149</a>
+</div>
 <p class="small" data-scarcity hidden></p>
 
 <div class="card">
-<h2>Express Scan: EUR 49, 24 hours</h2>
-<p>A same-day read of the agent facts your store currently publishes. Delivery target is 24 hours after payment. This is a scan, not a full written audit.</p>
-<a class="cta" data-stripe="expressScan" hidden>Pay EUR 49 for Express Scan</a>
+<h2>What the scan checks</h2>
+<ol>
+<li><strong>Shopify Knowledge Base (Jan 15 deadline):</strong> Published vs drafted facts at Sales channels &gt; Agentic &gt; Knowledge base, migration risk for stores with more than 1,000 facts, and whether AI agents can cite your shipping, return, and warranty policies. Nothing Shopify drafted reaches AI agents until you publish it.</li>
+<li><strong>Agentic checkout eligibility and buyability:</strong> Live policy pages for Terms of service, Privacy policy, and Return and refund policy in Settings &gt; Policies, Shopify Catalog eligibility, and live buyability checks on ChatGPT.</li>
+<li><strong>WooCommerce 11.4 AI shopping / UCP health:</strong> Checks WooCommerce &gt; Settings &gt; AI tools &gt; AI shopping, the UCP profile, llms.txt, HTTPS, policy pages, sitemap, structured data, and price, image, brand, and GTIN completeness. New installs have AI shopping on. Existing stores keep their current setting.</li>
+<li><strong>Stripe agentic-transactions filter:</strong> Stripe added a Dashboard filter at dashboard.stripe.com/payments?is_agent_transaction=true so you can see which agents buy from your business. The scan checks what still blocks agent checkout completion.</li>
+<li><strong>MCP remote server integrity (if applicable):</strong> The official MCP Registry verifies that you control the namespace in the server name. It does not verify that you control the remote URL. The scan checks whether your published remote endpoint matches that namespace.</li>
+</ol>
 </div>
 
 <div class="card">
-<h2>Full Audit: EUR 149</h2>
-<p>The written 12-point agent-readiness audit already sold on <a href="/shopify-agent-ready">/shopify-agent-ready</a>. This scaffold uses a separate env-configured Stripe link so checkout can be turned on without hardcoding a URL.</p>
-<a class="cta" data-stripe="fullAudit" hidden>Pay EUR 149 for Full Audit</a>
+<h2>Express Scan: EUR 49 one-time, 24h delivery</h2>
+<p>Live check of the five surfaces above, 3 live agent replays, and a prioritized fix list. Delivery target is 24 hours after payment.</p>
+<a class="cta" data-stripe="expressScan" hidden>Pay EUR 49</a>
 </div>
 
 <div class="card">
-<h2>Visibility Watch: EUR 79 per month</h2>
-<p>Ongoing watch of the same agent facts after the scan or audit. Cancel terms will be stated on the Stripe checkout page when the link is configured.</p>
-<a class="cta" data-stripe="visibilityWatch" hidden>Start Visibility Watch, EUR 79/mo</a>
+<h2>Full Audit: EUR 149 one-time</h2>
+<p>Deep store and catalog audit, policy rewrites for agent citability, and an exact implementation checklist. The written 12-point audit is also sold on <a href="/shopify-agent-ready">/shopify-agent-ready</a>.</p>
+<a class="cta" data-stripe="fullAudit" hidden>Pay EUR 149</a>
+</div>
+
+<div class="card">
+<h2>Agent Visibility Watch: EUR 79/month</h2>
+<p>Monthly monitoring of published vs drafted facts, policy citability, eligibility gates, and recurring agent replays.</p>
+<a class="cta" data-stripe="visibilityWatch" hidden>Subscribe EUR 79/mo</a>
+</div>
+
+<div class="card">
+<h2>Why now</h2>
+<ul>
+<li>Shopify Changelog, October 26, 2026: the standalone Knowledge Base app ends January 15, 2027. Stores with more than 1,000 facts do not auto-migrate. Drafted facts stay unpublished until you publish them. <a href="https://changelog.shopify.com/posts/knowledge-base-is-now-available-in-your-admin" rel="noopener">Read the changelog</a>.</li>
+<li>Triple Whale BFCM 2026, 35.1 million orders: AI-referred orders were 0.30% of volume (+552% year over year), with $201 average order value vs $108.36 overall (+85%). <a href="https://www.triplewhale.com/blog/agentic-commerce-black-friday-2026" rel="noopener">Read the dataset note</a>.</li>
+<li>WooCommerce 11.4, December 17-18, 2026: existing stores keep their current AI shopping setting. WooCommerce added an agentic health checklist. <a href="https://developer.woocommerce.com/2026/12/17/woocommerce-11-4-release-notes/" rel="noopener">Release notes</a>.</li>
+<li>Stripe, December 21, 2026: the is_agent_transaction=true filter is live in the Stripe Dashboard.</li>
+</ul>
 </div>
 
 <div class="card">
 <h2>Guarantee</h2>
-<p>If the scan or audit finds nothing material, you get a credit or a refund. "Material" means a missing or unusable fact an agent would need, not a stylistic preference.</p>
+<p>If we find nothing material to fix, we credit or refund your EUR 49 scan. On the EUR 149 Full Audit, you do not pay for fix work if nothing material is found. Material means a missing or unusable fact an agent would need, not a stylistic preference.</p>
 </div>
 
 <p class="small" data-stripe-missing="expressScan,fullAudit,visibilityWatch">Checkout buttons stay hidden until the matching Stripe payment link env vars are set. Email <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a> if you want to order before checkout is live.</p>
