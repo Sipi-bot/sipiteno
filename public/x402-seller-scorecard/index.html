@@ -47,6 +47,13 @@ footer{margin-top:3rem;border-top:1px solid #d4d4d8;padding-top:1rem;color:#7171
 <li><span class="fail">unreachable / non-402</span> &mdash; the route did not answer a paid wall at all.</li>
 </ul>
 
+<h2>How we classify the 402</h2>
+<ul>
+<li>The v2 readiness check (<a href="/x402-tools/x402-readiness-verdict">x402-readiness-verdict</a>) reads <code>accepts[0].amount</code>, matching the x402 v2 spec examples.</li>
+<li>The free browser checker (<a href="/x402-api-check">x402-api-check</a>) accepts <code>maxAmountRequired</code> or <code>amount</code>.</li>
+<li>The 22-domain sample was count-weighted by route count from the Coinbase CDP discovery index, so a host missing from the sample was not necessarily probed and failed.</li>
+</ul>
+
 <h2>Results, 23 December 2026</h2>
 <p><strong>44 paid routes across 22 third-party seller domains</strong> (sampled from the first 3,000 rows of Coinbase CDP x402 discovery), plus <strong>24 of our own routes</strong> as the self row.</p>
 <table>
