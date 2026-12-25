@@ -1,8 +1,10 @@
 // Matcher covers checks discovery files and paid x402 POSTs.
-// checks.sipiteno.com serves its own OpenAPI; unpaid POSTs that declare a body
-// must still get a 402 even when the client never finishes sending that body.
-// Vercel Node functions buffer Content-Type bodies before the handler runs, so
-// this middleware answers the unpaid challenge when the body stalls.
+// checks.sipiteno.com serves its own OpenAPI.
+// Vercel does not invoke this middleware, the Node function, or static files
+// until an HTTP/1.1 request body is complete. A POST with Content-Length: 20
+// that sends one byte hangs with 0 response bytes, including on /robots.txt.
+// Edge middleware was preview-tested on 25 Dec 2026 and showed the same hang.
+// The 400ms race below only runs after the declared body has arrived.
 import { unpaidChallengePayload } from "./api/_lib/x402-paid.mjs";
 import { injectionScreenTool } from "./api/_lib/x402tools/injection-screen.mjs";
 import { txGuardTool } from "./api/_lib/x402tools/tx-guard.mjs";
