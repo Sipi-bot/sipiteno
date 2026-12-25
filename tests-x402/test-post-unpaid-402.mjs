@@ -6,6 +6,12 @@ import middleware from "../middleware.js";
 import { servePaid } from "../api/_lib/x402-paid.mjs";
 import { capFetchTimeout } from "../api/_lib/x402tools/common.mjs";
 import { injectionScreenTool } from "../api/_lib/x402tools/injection-screen.mjs";
+import { txGuardTool } from "../api/_lib/x402tools/tx-guard.mjs";
+import { signOrStopTool } from "../api/_lib/x402tools/sign-or-stop.mjs";
+import { csvPreflightTool } from "../api/_lib/x402tools/csv-preflight.mjs";
+import { mydataPrecheckTool } from "../api/_lib/x402tools/mydata-precheck.mjs";
+import { list402Tool } from "../api/_lib/x402tools/list402.mjs";
+import { mdLinksTool } from "../api/_lib/x402tools/x402-md-links.mjs";
 import { parseJsonObjectBody } from "../api/_lib/json-body.mjs";
 import { readFileSync } from "node:fs";
 
@@ -176,19 +182,87 @@ for (const slug of POST_SLUGS) {
 }
 
 {
-  const stream = new ReadableStream({ start() { /* never enqueue or close */ } });
-  const req = new Request("https://sipiteno.com/api/x402/sign-or-stop", {
-    method: "POST",
-    headers: { "content-type": "application/json", "content-length": "20", host: "sipiteno.com" },
-    body: stream,
-    duplex: "half",
-  });
-  const t0 = Date.now();
-  const out = await middleware(req);
-  const ms = Date.now() - t0;
-  ok(out.status === 402, `middleware stalled POST -> 402 (got ${out.status})`);
-  ok(Boolean(out.headers.get("payment-required")), "middleware stalled POST has PAYMENT-REQUIRED");
-  ok(ms < LIMIT_MS, `middleware stalled POST in ${ms}ms < ${LIMIT_MS}ms`);
+  const tools = [signOrStopTool, injectionScreenTool, txGuardTool, csvPreflightTool, list402Tool, mdLinksTool, mydataPrecheckTool];
+  const src = readFileSync(new URL("../middleware.js", import.meta.url), "utf8");
+  ok(!src.includes("runtime: \"nodejs\""), "middleware stays on the default edge runtime");
+  ok(!src.includes("node:"), "middleware does not import Node builtins");
+  for (const tool of tools) {
+    ok(src.includes(`"${tool.slug}": ${tool.priceAtomic}`) || src.includes(`${tool.slug}: ${tool.priceAtomic}`), `${tool.slug} fallback price matches tool module`);
+  }
+}
+
+{
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = String(input);
+    const method = String(init.method || "GET").toUpperCase();
+    if (method === "GET" && url.includes("/api/x402/sign-or-stop")) {
+      return new Response(JSON.stringify({
+        x402Version: 2,
+        error: "Payment required",
+        accepts: [{ amount: "10000", payTo: PAYTO }],
+      }), {
+        status: 402,
+        headers: { "content-type": "application/json", "payment-required": "dGVzdA==", "www-authenticate": "Payment dGVzdA==" },
+      });
+    }
+    throw new Error("unexpected fetch " + method + " " + url);
+  };
+  try {
+    const stream = new ReadableStream({ start() { /* never enqueue or close */ } });
+    const req = new Request("https://sipiteno.com/api/x402/sign-or-stop", {
+      method: "POST",
+      headers: { "content-type": "application/json", "content-length": "20", host: "sipiteno.com" },
+      body: stream,
+      duplex: "half",
+    });
+    const t0 = Date.now();
+    const out = await middleware(req);
+    const ms = Date.now() - t0;
+    const body = await out.json();
+    ok(out.status === 402, `middleware stalled POST -> 402 (got ${out.status})`);
+    ok(Boolean(out.headers.get("payment-required")), "middleware stalled POST has PAYMENT-REQUIRED");
+    ok(body && body.x402Version === 2, "middleware stalled POST body is x402 v2");
+    ok(body.accepts && body.accepts[0].payTo === PAYTO, "middleware stalled POST keeps payTo");
+    ok(ms < LIMIT_MS, `middleware stalled POST in ${ms}ms < ${LIMIT_MS}ms`);
+
+    const paid = new Request("https://sipiteno.com/api/x402/sign-or-stop", {
+      method: "POST",
+      headers: { "content-type": "application/json", "payment-signature": "paid", host: "sipiteno.com" },
+      body: "{}",
+    });
+    const paidOut = await middleware(paid);
+    ok(paidOut.headers.get("x-middleware-next") === "1", "paid POST continues to the Node handler");
+
+    const getOut = await middleware(new Request("https://sipiteno.com/api/x402/sign-or-stop", { method: "GET" }));
+    ok(getOut.headers.get("x-middleware-next") === "1", "GET continues to the Node handler");
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+}
+
+{
+  const origFetch = globalThis.fetch;
+  globalThis.fetch = async () => { throw new Error("get challenge unavailable"); };
+  try {
+    const stream = new ReadableStream({ start() { /* never enqueue or close */ } });
+    const req = new Request("https://sipiteno.com/api/x402/tx-guard", {
+      method: "POST",
+      headers: { "content-type": "application/json", "content-length": "20", host: "sipiteno.com" },
+      body: stream,
+      duplex: "half",
+    });
+    const t0 = Date.now();
+    const out = await middleware(req);
+    const ms = Date.now() - t0;
+    const body = await out.json();
+    ok(out.status === 402, `middleware fallback stalled POST -> 402 (got ${out.status})`);
+    ok(body && body.accepts && body.accepts[0].amount === "10000", "fallback 402 keeps tx-guard price");
+    ok(body.accepts[0].payTo === PAYTO, "fallback 402 keeps payTo");
+    ok(ms < LIMIT_MS, `middleware fallback stalled POST in ${ms}ms < ${LIMIT_MS}ms`);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 }
 
 {
