@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import SEOHead from "@/components/SEOHead";
 import AllAccessCard from "@/components/AllAccessCard";
+import EmailCapture from "@/components/EmailCapture";
 
 const ENDPOINTS = [
   { slug: "sanctions-screen", text: "OFAC SDN and Consolidated name screen" },
@@ -76,6 +77,9 @@ const CompliancePack = () => {
               </Card>
               <div className="mb-10">
                 <AllAccessCard />
+              </div>
+              <div className="mb-10">
+                <EmailCapture source="compliance-pack" />
               </div>
               <h2 className="text-2xl font-bold mb-4">The 10 endpoints</h2>
               <ul className="space-y-3 mb-10">

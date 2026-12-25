@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12-Point Agent-Ready Store and API Checklist (2027) | Sipiteno</title>
+<meta name="description" content="Twelve live checks for Shopify stores and x402/MCP APIs, with copy-paste curl commands.">
+<link rel="canonical" href="https://sipiteno.com/agent-ready-checklist">
+<style>
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;background:#0a1220;color:#e2e8f0;line-height:1.6}
+main{max-width:800px;margin:0 auto;padding:48px 24px 96px}
+a{color:#38bdf8}
+h1{font-size:1.9rem;line-height:1.25}
+.card{background:#101b2e;border:1px solid #1e293b;border-radius:16px;padding:22px;margin:16px 0}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem}
+pre{background:#0a1220;border:1px solid #1e293b;border-radius:10px;padding:12px;overflow:auto}
+.small{color:#94a3b8}
+</style>
+<script src="/utm.js"></script>
+<script src="/posthog-static.js"></script>
+</head>
+<body>
+<main>
+<p class="small"><a href="/sprint">Back to the sprint</a></p>
+<h1>12-Point Agent-Ready Store and API Checklist (2027 Edition)</h1>
+<p>These are the live checks we run on Shopify Plus stores and x402/MCP APIs. Each item includes a command you can run yourself. Signals, not guarantees.</p>
+
+<div class="card"><h2>1. Shopify agent endpoint</h2><p>Confirm <code>/api/mcp</code> returns JSON, not a 404 or HTML redirect.</p><pre>curl -sI https://yourstore.com/api/mcp</pre></div>
+<div class="card"><h2>2. Shipping cutoff</h2><p>Ask the store agent for the standard and express shipping cutoff and processing time. The answer needs a date or a clear processing window.</p></div>
+<div class="card"><h2>3. Return window</h2><p>Ask for the return window in days. A generic policy sentence with no number is a miss.</p></div>
+<div class="card"><h2>4. Product and checkout schema</h2><p>Product pages should expose structured price, availability, and shipping facts an agent can quote.</p></div>
+<div class="card"><h2>5. llms.txt and discovery</h2><pre>curl -sI https://yourstore.com/llms.txt</pre></div>
+<div class="card"><h2>6. x402 discovery file</h2><pre>curl -s https://yourdomain.com/.well-known/x402</pre></div>
+<div class="card"><h2>7. Single WWW-Authenticate header</h2><p>On a paid route, the 402 response should carry one clean payment challenge header.</p><pre>curl -sI https://yourdomain.com/your-paid-route</pre></div>
+<div class="card"><h2>8. Catalog price matches live 402</h2><p>The amount in discovery or the catalog must match the live 402 challenge amount.</p></div>
+<div class="card"><h2>9. JSON challenge body</h2><p>x402 v2 buyers read a JSON body with scheme, network, asset, payTo, and a non-zero amount.</p></div>
+<div class="card"><h2>10. Idempotency on timeout</h2><p>A retry with the same payment proof should fetch the cached result, not issue a second charge.</p></div>
+<div class="card"><h2>11. Strict input errors before payment</h2><p>Invalid input should return a typed JSON error before the server asks for payment.</p></div>
+<div class="card"><h2>12. MCP initialize</h2><p>A scoped MCP server should answer initialize and tools/list over POST JSON-RPC.</p><pre>curl -s https://sipiteno.com/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"check","version":"1"}}}'</pre></div>
+
+<p>Want these items implemented and verified on production? <a href="/sprint?utm_source=checklist&utm_medium=referral&utm_campaign=flagship_sprint&utm_content=checklist_footer">Apply for the $1,500 pay-on-proof sprint</a>. $0 upfront.</p>
+</main>
+</body>
+</html>

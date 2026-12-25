@@ -92,6 +92,7 @@ export default async function handler(req, res) {
   const hearAboutUs = field("hearAboutUs");
   const niche = field("niche");
   const city = field("city");
+  const plan = field("plan");
   const utm_source = field("utm_source");
   const utm_medium = field("utm_medium");
   const utm_campaign = field("utm_campaign");
@@ -116,6 +117,7 @@ export default async function handler(req, res) {
       ${row("Phone", phone)}
       ${row("Country", country)}
       ${row("Service", service)}
+      ${row("Plan", plan)}
       ${row("Niche", niche)}
       ${row("City", city)}
       ${row("How did you hear about us?", hearAboutUs)}

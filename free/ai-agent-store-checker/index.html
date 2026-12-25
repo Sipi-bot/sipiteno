@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI Agent Store Checker — Can ChatGPT Answer for Your Store? | Sipiteno</title>
+<title>AI Agent Store Checker: Can ChatGPT Answer for Your Store? | Sipiteno</title>
 <link rel="stylesheet" href="/ux.css">
-<meta name="description" content="Free instant check: enter your Shopify store URL and see what AI shopping agents (ChatGPT, Gemini, Copilot) actually hear when shoppers ask about holiday order cutoffs and return windows. No signup.">
+<meta name="description" content="Free instant check: enter your Shopify store URL and see what AI shopping agents (ChatGPT, Gemini, Copilot) actually hear when shoppers ask about shipping cutoffs and return windows. No signup.">
 <link rel="canonical" href="https://sipiteno.com/free/ai-agent-store-checker">
 <link rel="alternate" hreflang="en" href="https://sipiteno.com/free/ai-agent-store-checker">
 <link rel="alternate" hreflang="en-US" href="https://sipiteno.com/free/ai-agent-store-checker">
 <link rel="alternate" hreflang="x-default" href="https://sipiteno.com/free/ai-agent-store-checker">
 <meta property="og:title" content="AI Agent Store Checker | Sipiteno">
-<meta property="og:description" content="Enter your Shopify store URL. Instantly see what AI shopping agents hear when shoppers ask about holiday cutoffs and return windows.">
+<meta property="og:description" content="Enter your Shopify store URL. Instantly see what AI shopping agents hear when shoppers ask about shipping cutoffs and return windows.">
 <meta property="og:url" content="https://sipiteno.com/free/ai-agent-store-checker">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
+<script src="/utm.js"></script>
+<script src="/posthog-static.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"AI Agent Store Checker","url":"https://sipiteno.com/free/ai-agent-store-checker","description":"Free instant check of what AI shopping agents hear when they ask your Shopify store pre-purchase questions.","isPartOf":{"@type":"WebSite","name":"Sipiteno","url":"https://sipiteno.com"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is this checker really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No signup, no credit card. It runs two live questions against your store's public agent endpoint, the same one ChatGPT, Gemini and Copilot query."}},{"@type":"Question","name":"What happens if my store is not ready?","acceptedAnswer":{"@type":"Answer","text":"You get the exact questions agents cannot answer. Most stores fix this in 20 minutes by publishing facts in Shopify's Knowledge Base (Sales channels > Agentic > Knowledge base). For the full 12-point picture, Sipiteno offers a written EUR 149 audit with a 5 business day report."}},{"@type":"Question","name":"Where do the answers come from?","acceptedAnswer":{"@type":"Answer","text":"Directly from your store's public Storefront MCP endpoint (store-domain/api/mcp) - the same source AI shopping assistants query. Nothing is invented; you see the raw answers."}}]}</script>
 <style>
@@ -27,7 +29,7 @@ p.lead{color:#94a3b8;font-size:1.08rem;margin:0 0 32px}
 .card{background:#101b2e;border:1px solid #1e293b;border-radius:16px;padding:28px;margin-bottom:24px}
 label{display:block;font-weight:600;margin-bottom:8px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
-input[type=text]{flex:1;min-width:240px;background:#0a1220;border:1px solid #334155;border-radius:10px;color:#e2e8f0;padding:14px 16px;font-size:1rem}
+input[type=text],input[type=email]{flex:1;min-width:240px;background:#0a1220;border:1px solid #334155;border-radius:10px;color:#e2e8f0;padding:14px 16px;font-size:1rem}
 button{background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;border:0;border-radius:10px;padding:14px 28px;font-weight:700;font-size:1rem;cursor:pointer}
 button:disabled{opacity:.55;cursor:wait}
 #result{margin-top:24px}
@@ -55,8 +57,8 @@ details summary{cursor:pointer;color:#38bdf8}
 <a class="ux-skip" href="#main">Skip to content</a>
 <main>
 <h1>Can <span>AI shopping agents</span> answer for your store?</h1>
-<p class="lead">Enter your Shopify store domain. We ask your store's public agent endpoint the two questions every December shopper asks, and show you the raw answers, exactly as ChatGPT, Gemini or Copilot would hear them. Free, instant, no signup.</p>
-<p class="muted" style="margin-top:-22px">Enter your store domain. The checker asks your store's public AI agent endpoint when the last day to order for Christmas is, and shows exactly what comes back.</p>
+<p class="lead">Enter your Shopify store domain. We ask your store's public agent endpoint for the standard and express shipping cutoff and the return window, and show you the raw answers, exactly as ChatGPT, Gemini or Copilot would hear them. Free, instant, no signup.</p>
+<p class="muted" style="margin-top:-22px">Enter your store domain. The checker asks your store's public AI agent endpoint for shipping cutoff and processing time, and shows exactly what comes back.</p>
 
 <div class="card">
 <label for="domain">Your store domain</label>
@@ -70,11 +72,27 @@ details summary{cursor:pointer;color:#38bdf8}
 
 <div class="card faq">
 <h2>What if answers are missing?</h2>
-<p>The fix is free: in Shopify admin, open <strong>Sales channels → Agentic → Knowledge base</strong>, add your holiday order cutoff and return window as explicit facts, review them and publish. Facts that Shopify generates from your storefront stay unpublished until you publish them (Shopify Help Center).</p>
-<p>For the full 12-point picture (pricing facts, gift services, shipping zones, agent-ready titles and more, with a written report in 5 business days), see the <a href="https://sipiteno.com/shopify-agent-ready" style="color:#38bdf8">Shopify AI Agent-Readiness Audit</a>.</p>
+<p>The fix is free: in Shopify admin, open <strong>Sales channels → Agentic → Knowledge base</strong>, add your shipping cutoff, processing time, and return window as explicit facts, review them and publish. Facts that Shopify generates from your storefront stay unpublished until you publish them (Shopify Help Center).</p>
+<p>For the full 12-point picture (pricing facts, gift services, shipping zones, agent-ready titles and more, with a written report in 5 business days), see the <a href="https://sipiteno.com/shopify-agent-ready" style="color:#38bdf8">Shopify AI Agent-Readiness Audit</a>. To have the fixes implemented on production, see the <a href="/sprint" style="color:#38bdf8">$1,500 pay-on-proof sprint</a>.</p>
 </div>
 
-<p class="muted">By Sipiteno — <a href="https://sipiteno.com" style="color:#38bdf8">sipiteno.com</a>. Check endpoint: <a href="https://store-check.fly.dev/api/check?domain=example.com" style="color:#38bdf8">public API</a>, open for other tools.</p>
+<div class="card" id="checklist">
+<h2>Free 12-Point Agent-Ready Store and API Checklist (2027 Edition)</h2>
+<p class="muted">After submit, the checklist opens immediately. Automated nurture email stays off.</p>
+<form data-lead-magnet>
+  <input type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <label for="lead-email">Work email</label>
+  <input type="email" id="lead-email" name="email" autocomplete="email" required>
+  <label for="lead-url" style="margin-top:12px">Store or API URL (optional)</label>
+  <input type="text" id="lead-url" name="site_url">
+  <p class="muted"><label><input type="checkbox" name="consent"> Send me the 12-point checklist and occasional agent-readiness notes. Unsubscribe anytime.</label></p>
+  <button type="submit">Get the checklist</button>
+  <p class="muted" data-lead-msg></p>
+</form>
+<p class="muted" data-lead-done style="display:none">Checklist ready: <a href="/agent-ready-checklist" style="color:#38bdf8">open the 12-point checklist</a>.</p>
+</div>
+
+<p class="muted">By Sipiteno. <a href="https://sipiteno.com" style="color:#38bdf8">sipiteno.com</a>. Check endpoint: <a href="https://store-check.fly.dev/api/check?domain=example.com" style="color:#38bdf8">public API</a>, open for other tools.</p>
 </main>
 <script>
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -82,7 +100,7 @@ const btn=document.getElementById('go'),inp=document.getElementById('domain'),ou
 btn.addEventListener('click',async()=>{
   let d=inp.value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/\/+$/,'');
   if(!/^[a-z0-9][a-z0-9.-]{1,120}\.[a-z]{2,}$/.test(d)){out.innerHTML='<p style="color:#f87171">Enter a valid domain like yourstore.com</p>';return;}
-  btn.disabled=true;btn.textContent='Checking...';out.innerHTML='<p style="color:#94a3b8">Asking '+esc(d)+' the holiday questions...</p>';
+  btn.disabled=true;btn.textContent='Checking...';out.innerHTML='<p style="color:#94a3b8">Asking '+esc(d)+' the shipping and return questions...</p>';
   try{
     const r=await fetch('/api/store-check?domain='+encodeURIComponent(d));
     const j=await r.json();
@@ -99,11 +117,12 @@ btn.addEventListener('click',async()=>{
         else if(q.verdict==='error')label='ENDPOINT ERROR';
         else if(q.verdict==='missing'){
           if(noText){label='NO ANSWER';}
-          else if(q.key==='cutoff'){label='NO CUTOFF DATE';note='Policy text was returned, but it has no Christmas order date.';}
+          else if(q.key==='cutoff'){label='NO CUTOFF DATE';note='Policy text was returned, but it has no shipping cutoff or processing time.';}
           else{label='NO CLEAR ANSWER';note='Policy text was returned, but it does not state the number.';}
         }
         else label='GENERIC - NO SPECIFICS';
-        html+='<div class="q"><strong>'+esc(q.question)+'</strong><span class="badge '+cls+'">'+label+'</span>'+(note?'<p class="muted" style="margin:6px 0 0">'+esc(note)+'</p>':'')+'<div class="ans">'+esc(q.answer||'(nothing)').slice(0,300)+'</div></div>';
+        var qtext=q.key==='cutoff'?'What is your standard and express shipping cutoff and processing time?':q.question;
+        html+='<div class="q"><strong>'+esc(qtext)+'</strong><span class="badge '+cls+'">'+label+'</span>'+(note?'<p class="muted" style="margin:6px 0 0">'+esc(note)+'</p>':'')+'<div class="ans">'+esc(q.answer||'(nothing)').slice(0,300)+'</div></div>';
       });
       html+='</div>';
       // share text goes to navigator.clipboard only, never into innerHTML; the HTML
@@ -123,5 +142,6 @@ btn.addEventListener('click',async()=>{
 });
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click();});
 </script>
+<script src="/lead-magnet.js"></script>
 </body>
 </html>

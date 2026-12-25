@@ -55,6 +55,19 @@ done
 # cold-email short URL and must 308 to the free checker. Vercel forwards the
 # query string on redirects unless the destination sets its own.
 test -f dist/shopify-agent-ready/index.html || fail "dist/shopify-agent-ready/index.html missing — offer landing not in public/ (Vite will not emit it)"
+test -f dist/sprint/index.html || fail "dist/sprint/index.html missing — flagship sprint page not in public/"
+test -f dist/agent-ready-checklist/index.html || fail "dist/agent-ready-checklist/index.html missing"
+test -f dist/utm.js || fail "dist/utm.js missing"
+test -f dist/posthog-static.js || fail "dist/posthog-static.js missing"
+test -f dist/lead-magnet.js || fail "dist/lead-magnet.js missing"
+test -f dist/email-capture.js || fail "dist/email-capture.js missing"
+test -f dist/stripe-links.js || fail "dist/stripe-links.js missing"
+test -f dist/offer-stripe.js || fail "dist/offer-stripe.js missing"
+test -f dist/shopify-ip-allowlist/index.html || fail "dist/shopify-ip-allowlist/index.html missing"
+test -f dist/express-scan/index.html || fail "dist/express-scan/index.html missing"
+test -f dist/seller-watch/index.html || fail "dist/seller-watch/index.html missing"
+test -f dist/agency-index/index.html || fail "dist/agency-index/index.html missing"
+test -f dist/deadline/shopify-knowledge-base-jan-15-2027/index.html || fail "dist/deadline/shopify-knowledge-base-jan-15-2027/index.html missing"
 node --input-type=module -e '
 import { readFileSync } from "node:fs";
 const v = JSON.parse(readFileSync("vercel.json", "utf8"));

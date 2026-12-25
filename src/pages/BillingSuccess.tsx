@@ -16,6 +16,10 @@ type Claim = {
   error?: string;
 };
 
+function claimText(value: unknown): string {
+  return typeof value === "string" ? value.trim() : "";
+}
+
 const BillingSuccess = () => {
   const [params] = useSearchParams();
   const sessionId = params.get("session_id") || "";
@@ -30,10 +34,12 @@ const BillingSuccess = () => {
     let cancelled = false;
     fetch(`/api/billing/claim?session_id=${encodeURIComponent(sessionId)}`, { headers: { Accept: "application/json" } })
       .then(async (r) => {
-        const body = await r.json().catch(() => ({} as Claim));
+        const parsed = await r.json().catch(() => ({} as Claim));
+        const body = parsed && typeof parsed === "object" ? parsed : ({} as Claim);
         if (cancelled) return;
-        if (!r.ok) setError(body.error || body.note || "Could not load the API key.");
-        else if (typeof body.shown !== "boolean") setError(body.error || body.note || "Could not load the API key.");
+        const message = claimText(body.error) || claimText(body.note) || "Could not load the API key.";
+        if (!r.ok) setError(message);
+        else if (typeof body.shown !== "boolean") setError(message);
         else setClaim(body);
       })
       .catch(() => {
@@ -57,13 +63,13 @@ const BillingSuccess = () => {
         <h1 className="text-3xl md:text-4xl font-bold mb-4">Your compliance API key</h1>
         {error && <p className="text-lg mb-4">{error}</p>}
         {!error && !claim && <p className="text-lg mb-4">Confirming payment and issuing your key…</p>}
-        {claim && claim.shown && claim.api_key && (
+        {claim && claim.shown && claimText(claim.api_key) && (
           <>
             <p className="text-lg mb-4">
               Copy this key now. It is shown once. Send it as <code>Authorization: Bearer sipi_…</code> on the
               compliance endpoints.
             </p>
-            <pre className="bg-muted rounded-lg p-4 overflow-x-auto text-sm mb-4">{claim.api_key}</pre>
+            <pre className="bg-muted rounded-lg p-4 overflow-x-auto text-sm mb-4">{claimText(claim.api_key)}</pre>
             <p className="text-sm text-muted-foreground mb-6">
               {claim.plan_type === "prepaid"
                 ? `Plan: ${claim.plan}. Prepaid balance: $${((claim.credits_remaining_millicents || 0) / 1000).toFixed(2)} (${claim.credits} credits at the pack's listed unit). Valid 12 months on every paid endpoint.`
@@ -72,7 +78,7 @@ const BillingSuccess = () => {
           </>
         )}
         {claim && !claim.shown && (
-          <p className="text-lg mb-4">{claim.note || "This API key was already shown once. Use the key you saved."}</p>
+          <p className="text-lg mb-4">{claimText(claim.note) || "This API key was already shown once. Use the key you saved."}</p>
         )}
         <p>
           <Link className="underline underline-offset-4" to="/pricing">

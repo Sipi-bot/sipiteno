@@ -6,6 +6,8 @@
 <title>State of x402 sellers: payment-conformance scorecard (December 2026)</title>
 <meta name="description" content="Live probe of 44 paid x402 routes across 22 seller domains: 29 served a spec-conformant v2 challenge in the body, 8 answered header-only, 6 unreachable. Methodology, per-domain rollup and a buyer checklist, all dated.">
 <link rel="canonical" href="https://sipiteno.com/x402-seller-scorecard">
+<script src="/utm.js"></script>
+<script src="/posthog-static.js"></script>
 <style>
 :root{color-scheme:light dark}
 body{font:16px/1.6 system-ui,-apple-system,sans-serif;max-width:860px;margin:0 auto;padding:2rem 1.25rem}
@@ -111,6 +113,22 @@ footer{margin-top:3rem;border-top:1px solid #d4d4d8;padding-top:1rem;color:#7171
 <h2>Method notes and limits</h2>
 <p class="src">One probe host, one day (23 December 2026), 44 third-party routes + 24 self routes; unpaid requests only, no money moved. Sampling is count-weighted, not random-stratified, so large sellers are over-represented. A failing verdict can be a rate limit or regional outage near our vantage point, not a dead seller: the unreachable routes get a confirmation pass before we name them. This page is rerun monthly and every number on it carries its probe date. Our self row is probed with the same script and same day as the third-party rows; 24/24 v2 body ok. All protocol facts cross-checked against the stewards' own published specs; nothing on this page was paid for or placed at a vendor's request.</p>
 
+<div class="kitline" id="checklist">
+<strong>Free 12-Point Agent-Ready Store and API Checklist (2027 Edition)</strong>
+<p>The 12 live checks we run on Shopify stores and x402/MCP APIs. After submit, the checklist opens immediately. Automated nurture email stays off.</p>
+<form data-lead-magnet>
+  <input type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <p><label>Work email<br><input name="email" type="email" required style="width:100%;max-width:420px;padding:10px;border-radius:8px;border:1px solid #94a3b8"></label></p>
+  <p><label>Store or API URL (optional)<br><input name="site_url" type="text" style="width:100%;max-width:420px;padding:10px;border-radius:8px;border:1px solid #94a3b8"></label></p>
+  <p><label><input type="checkbox" name="consent"> Send me the 12-point checklist and occasional agent-readiness notes. Unsubscribe anytime.</label></p>
+  <button type="submit" style="padding:10px 16px;border-radius:8px;border:0;background:#0f766e;color:#fff;font-weight:700;cursor:pointer">Get the checklist</button>
+  <p data-lead-msg></p>
+</form>
+<p data-lead-done style="display:none">Checklist ready: <a href="/agent-ready-checklist">open the 12-point checklist</a>.</p>
+<p>Need the endpoint fixed on production? <a href="/sprint">Apply for the $1,500 pay-on-proof sprint</a>.</p>
+</div>
+
 <footer>Sipiteno Ltd &middot; machine-payable API catalog &middot; <a href="https://sipiteno.com/x402-catalog.html">catalog</a> &middot; <a href="https://sipiteno.com/openapi.json">openapi.json</a> &middot; <a href="https://sipiteno.com/llms.txt">llms.txt</a> &middot; related: <a href="https://sipiteno.com/agentic-commerce-protocols-compared">protocols compared</a> &middot; <a href="https://sipiteno.com/x402-preflight-tools-compared">preflight tools compared</a></footer>
+<script src="/lead-magnet.js"></script>
 </body>
 </html>

@@ -12,6 +12,7 @@ import seo from "@/data/x402-seo.json";
 const LINKS = [
   { label: `All ${seo.count} tools`, href: "/x402-tools" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Sprint", href: "/sprint" },
   { label: "Connect to Claude, ChatGPT, Cursor", href: "/connect" },
   { label: "MCP server", href: "/x402-mcp-server" },
 ];
