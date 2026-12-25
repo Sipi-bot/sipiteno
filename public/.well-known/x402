@@ -27697,9 +27697,9 @@
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
   "facilitator": {
-    "default": "https://api.cdp.coinbase.com/platform/v2/x402"
+    "default": "https://facilitator.payai.network"
   },
-  "howto": "GET any resource URL unpaid -> 402 challenge (PAYMENT-REQUIRED header, x402 v2). Pay exact USDC amount on Base (eip155:8453) to payTo via CDP facilitator, retry with X-PAYMENT. Free previews at <slug>-preview.",
+  "howto": "GET any resource URL unpaid -> 402 challenge (PAYMENT-REQUIRED header, x402 v2). Pay exact USDC amount on Base (eip155:8453) to payTo via PayAI facilitator, retry with X-PAYMENT. Free previews at <slug>-preview.",
   "services": [
     {
       "id": "sipiteno.base-tx",

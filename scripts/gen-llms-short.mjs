@@ -6,9 +6,11 @@
 // The full tool list goes to /llms-full.txt (existing site index kept, list appended).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { toolFacts, pageSlugFor } from "./seo-facts.mjs";
+import { baseFacilitatorDiscovery } from "../api/_lib/x402-paid.mjs";
 
 const F = toolFacts();
 const RANGE = `${F.minPrice} to ${F.maxPrice}`;
+const BASE_FACILITATOR = baseFacilitatorDiscovery(process.env);
 const TOP = ["vendor-legal-audit", "preflight", "fx-rate", "trust-check", "package-guard", "token-safety", "tx-guard", "sign-or-stop", "sanctions-screen", "iban-check", "vat-check", "domain-trust"];
 const pageExists = (p) => existsSync(`public/x402-tools/${p}/index.html`);
 const link = (t) => {
@@ -44,7 +46,7 @@ lines.push("## How an agent pays");
 lines.push("");
 lines.push("1. Call the free preview of a tool to see the answer format. The preview is not charged.");
 lines.push("2. Call the paid endpoint. It answers HTTP 402 with the price and payment details.");
-lines.push("3. Pay in USDC on Base or BSC (accepts in the 402), or MPP Tempo via the MPP challenge header, or XRPL opt-in via ?rail=xrpl, and repeat the call to get the full JSON answer.");
+lines.push(`3. Pay in USDC on Base or BSC (accepts in the 402), or MPP Tempo via the MPP challenge header, or XRPL opt-in via ?rail=xrpl, and repeat the call to get the full JSON answer. Base settlement uses the ${BASE_FACILITATOR.name} (${BASE_FACILITATOR.url}).`);
 lines.push("4. Card plans: /pricing Starter $29 / Pro $99, sipi_ key. Agent Compliance Pack: /compliance-pack.");
 lines.push("");
 lines.push("## Key pages");
@@ -113,7 +115,7 @@ lines.push("");
 lines.push("## Machine-readable discovery");
 lines.push("");
 lines.push("- MCP server (MCP Registry name): com.sipiteno/agent-prechecks, streamable HTTP at https://sipiteno.com/mcp");
-lines.push("- x402 manifest: https://sipiteno.com/.well-known/x402");
+lines.push(`- x402 manifest: https://sipiteno.com/.well-known/x402 (Base facilitator: ${BASE_FACILITATOR.url})`);
 lines.push("- OpenAPI: https://sipiteno.com/openapi.json");
 lines.push("- Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json");
 lines.push(`- Full tool list (${F.count} tools with price): https://sipiteno.com/llms-full.txt`);

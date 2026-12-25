@@ -70,6 +70,33 @@ export function resolveBaseFacilitator(env = {}, tool = {}) {
   return keyId && keySecret ? "cdp" : "payai";
 }
 
+// Discovery manifests and llms.txt name the same Base facilitator that verify/settle uses.
+export function baseFacilitatorDiscovery(env = {}) {
+  const id = resolveBaseFacilitator(env);
+  if (id === "cdp") {
+    return { id, url: CDP_FACILITATOR, label: "CDP", name: "CDP facilitator" };
+  }
+  if (id === "payai") {
+    return { id, url: PAYAI_FACILITATOR, label: "PayAI", name: "PayAI facilitator" };
+  }
+  const _exhaustive = id;
+  throw new Error("unhandled Base facilitator: " + _exhaustive);
+}
+
+export function discoveryHowto(env = {}) {
+  const { name } = baseFacilitatorDiscovery(env);
+  return "GET any resource URL unpaid -> 402 challenge (PAYMENT-REQUIRED header, x402 v2). Pay exact USDC amount on Base (eip155:8453) to payTo via " + name + ", retry with X-PAYMENT. Free previews at <slug>-preview.";
+}
+
+export function applyDiscoveryFacilitator(doc, env = {}) {
+  if (!doc || typeof doc !== "object") return doc;
+  const info = baseFacilitatorDiscovery(env);
+  const prev = doc.facilitator && typeof doc.facilitator === "object" ? doc.facilitator : {};
+  doc.facilitator = { ...prev, default: info.url };
+  doc.howto = discoveryHowto(env);
+  return doc;
+}
+
 // x402 exact on Base is a signed EIP-3009 (or Permit2) authorization over the USDC
 // token domain. The facilitator URL is not part of the signed payload, so the same
 // X-PAYMENT blob can be verified and settled by CDP or PayAI. PayAI /supported lists

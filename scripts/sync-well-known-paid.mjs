@@ -4,6 +4,7 @@
 // Idempotent. Writes pretty JSON in the file's existing 2-space format.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { PAID } from "../api/mcp-x402.mjs";
+import { applyDiscoveryFacilitator } from "../api/_lib/x402-paid.mjs";
 
 const paidPaths = PAID.map((p) => p.tool.path || `/api/x402/${p.slug}`);
 const paidSet = new Set(paidPaths);
@@ -13,8 +14,9 @@ const PAY_TO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
 function catalogEntry(p) {
   const t = p.tool;
   const path = t.path || "/api/x402";
-  // 19 Dec: two rails - Base USDC (6 decimals, CDP) + Binance-Peg USDC on BSC
+  // 19 Dec: two rails - Base USDC (6 decimals) + Binance-Peg USDC on BSC
   // (18 decimals, Permit2, PayAI facilitator) for the TermiX buyer network.
+  // Base verify/settle defaults to PayAI; X402_BASE_FACILITATOR=cdp switches Base to CDP.
   const accepts = [
     { scheme: "exact", network: "eip155:8453", amount: String(t.priceAtomic), asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAY_TO, maxTimeoutSeconds: 60, extra: { name: "USD Coin", version: "2" } },
     { scheme: "exact", network: "eip155:56", amount: String(BigInt(t.priceAtomic) * 1000000000000n), asset: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", payTo: PAY_TO, maxTimeoutSeconds: 300, extra: { assetTransferMethod: "permit2" } },
@@ -112,6 +114,7 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
   d.generated_at = new Date().toISOString();
   d.payment_protocols = ["x402_v2", "mpp"];
   d.mpp = { scheme: "Payment", method: "tempo", network: "tempo:4217" };
+  applyDiscoveryFacilitator(d, process.env);
   const next = JSON.stringify(d, null, 2) + (raw.endsWith("\n") ? "\n" : "");
   if (next !== raw) writeFileSync(f, next);
   const extra = out.filter((r) => !paidSet.has(r.path || r.url.replace("https://sipiteno.com", ""))).length;
