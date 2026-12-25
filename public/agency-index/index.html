@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Visibility Index for agencies | Sipiteno</title>
+<meta name="description" content="Agent Visibility Index for agencies. EUR 149 report. EUR 299 per month for 10 clients. White label available. Checkout appears only when a Stripe link is configured.">
+<link rel="canonical" href="https://sipiteno.com/agency-index">
+<meta property="og:title" content="Agent Visibility Index for agencies | Sipiteno">
+<meta property="og:url" content="https://sipiteno.com/agency-index">
+<meta property="og:type" content="website">
+<script src="/utm.js"></script>
+<script src="/posthog-static.js"></script>
+<script src="/stripe-links.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Agent Visibility Index","provider":{"@type":"Organization","name":"Sipiteno","url":"https://sipiteno.com"},"url":"https://sipiteno.com/agency-index","description":"Agency report and monthly index for client agent visibility. White label available."}</script>
+<style>
+body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,sans-serif;background:#0a1220;color:#e2e8f0;line-height:1.6}
+main{max-width:800px;margin:0 auto;padding:48px 24px 96px}
+a{color:#38bdf8}
+h1{font-size:2.05rem;line-height:1.2;margin:0 0 12px}
+.eyebrow{color:#2deec0;font-weight:700;margin:0 0 10px}
+p.lead{color:#94a3b8;font-size:1.08rem;margin:0 0 28px}
+.card{background:#101b2e;border:1px solid #1e293b;border-radius:16px;padding:28px;margin-bottom:24px}
+.card h2{margin:0 0 14px;font-size:1.25rem}
+ul{margin:0;padding-left:20px}
+li{margin-bottom:9px}
+.small{color:#94a3b8;font-size:.92rem}
+.cta{display:inline-block;margin-top:12px;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:14px 28px;border-radius:12px;font-weight:700;text-decoration:none}
+label{display:block;font-weight:600;margin:12px 0 6px}
+input[type=email]{width:100%;box-sizing:border-box;background:#0a1220;border:1px solid #334155;border-radius:10px;color:#e2e8f0;padding:12px 14px;font-size:1rem}
+button{display:inline-block;margin-top:16px;background:linear-gradient(135deg,#00d4aa,#2deec0);color:#04130e;padding:14px 28px;border-radius:12px;font-weight:700;border:0;cursor:pointer}
+.hp{position:absolute;left:-9999px}
+[hidden]{display:none !important}
+</style>
+</head>
+<body>
+<main>
+<p class="eyebrow">Placeholder offer page</p>
+<h1>Agent Visibility Index for agencies</h1>
+<p class="lead">A report and monthly index that agencies can use with clients. One report is EUR 149. The monthly plan is EUR 299 for 10 clients. White label is available. This page is a scaffold. It does not list sample scores, rankings, or client names.</p>
+
+<div class="card">
+<h2>Report: EUR 149</h2>
+<p>A written Agent Visibility Index report for one client property. The live report template will be attached when checkout is configured. Until then this is a placeholder.</p>
+<a class="cta" data-stripe="agencyReport" hidden>Order the EUR 149 report</a>
+</div>
+
+<div class="card">
+<h2>Monthly: EUR 299 for 10 clients</h2>
+<p>A monthly index covering up to 10 client properties. White label means the agency can present the report under its own name. Extra clients beyond 10 are not priced on this scaffold.</p>
+<a class="cta" data-stripe="agencyMonthly" hidden>Start agency monthly, EUR 299</a>
+</div>
+
+<div class="card">
+<h2>White label</h2>
+<p>White label is part of the agency offer. Branding details are agreed by email before delivery. This page does not show a sample white-label PDF.</p>
+</div>
+
+<p class="small" data-stripe-missing="agencyReport,agencyMonthly">Checkout buttons stay hidden until the matching Stripe payment link env vars are set. Email <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a> to discuss an agency index before checkout is live.</p>
+
+<div class="card">
+<h2>Leave a work email</h2>
+<form data-email-capture="agency-index">
+  <input class="hp" type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label for="agency-email">Work email</label>
+  <input id="agency-email" name="email" type="email" required>
+  <label class="small" style="font-weight:500"><input type="checkbox" name="consent"> Send me occasional notes. Unsubscribe anytime.</label>
+  <button type="submit">Send my email</button>
+  <p class="small" data-email-msg></p>
+</form>
+</div>
+</main>
+<script src="/offer-stripe.js"></script>
+<script src="/email-capture.js"></script>
+</body>
+</html>

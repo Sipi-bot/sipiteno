@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import SEOHead from "@/components/SEOHead";
 import AllAccessCard from "@/components/AllAccessCard";
 import ChecklistCapture from "@/components/ChecklistCapture";
+import EmailCapture from "@/components/EmailCapture";
 import seo from "@/data/x402-seo.json";
 
 // /pricing = x402 pay-per-call prices (SEO fixes, 16 Dec 2026, approved by Maryan 16 Dec 22:08).
@@ -144,6 +145,10 @@ const Pricing = () => {
 
             <div className="max-w-4xl mx-auto mb-16">
               <AllAccessCard />
+            </div>
+
+            <div className="max-w-4xl mx-auto mb-16">
+              <EmailCapture source="pricing" />
             </div>
 
             <div className="max-w-4xl mx-auto mb-16">

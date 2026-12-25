@@ -52,6 +52,19 @@ button:disabled{opacity:.55;cursor:wait}
 </div>
 <p class="small">We do the engineering hands-on, max 2 concurrent sprints. The January 15 date is the application close for January delivery, not a countdown timer.</p>
 
+<div class="card">
+<h2>Leave a work email</h2>
+<p class="small">If you are not ready to apply, leave a work email. The form posts to /api/contact with the UTM tags from this visit. Automated follow-up email is off.</p>
+<form data-email-capture="sprint">
+  <input class="hp" type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <label for="sprint-email-capture">Work email</label>
+  <input id="sprint-email-capture" name="email" type="email" required>
+  <label class="small" style="font-weight:500"><input type="checkbox" name="consent"> Send me occasional notes. Unsubscribe anytime.</label>
+  <button type="submit">Send my email</button>
+  <p class="small" data-email-msg></p>
+</form>
+</div>
+
 <div class="card" id="audit">
 <h2>Start with a free Seller Audit</h2>
 <p>Run a free check first. You can hand the findings to your team. If you want us to implement and verify the fixes, apply for the sprint below.</p>
@@ -142,6 +155,7 @@ button:disabled{opacity:.55;cursor:wait}
 <p class="small">Sipiteno Ltd, Larnaca, Cyprus. Questions: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>. <a href="/pricing">Pricing</a> · <a href="/">Home</a></p>
 </main>
 <script src="/lead-magnet.js"></script>
+<script src="/email-capture.js"></script>
 <script>
 (function(){
   var form=document.getElementById("sprint-form");

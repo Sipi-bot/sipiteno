@@ -401,6 +401,7 @@ function buildAgentHomeBody() {
       <p><a href="https://sipiteno.com/x402-tools">Browse all ${SEO.count} tools</a> | <a href="https://sipiteno.com/pricing">See prices per call</a></p>
       <ul><li>Free preview on every tool before you pay</li><li>Pay per call, ${SEO.minPrice} to ${SEO.maxPrice} in USDC on Base</li><li>Pay-per-call needs no API key. Compliance Pack is $29/month.</li></ul>
       <p><a href="https://sipiteno.com/compliance-pack">Agent Compliance Pack</a>: $29/month, 2,500 requests across 10 compliance APIs, card via Stripe.</p>
+      <p>Leave a work email on this page. The form posts to /api/contact with UTM tags. Automated follow-up email is off.</p>
       ${ALL_ACCESS_HTML}
       <h2>Tools agents call before they act</h2>
       <ul>
@@ -441,6 +442,7 @@ function buildPricingBody() {
       </table>
       <h2>How payment works</h2>
       <ol><li>Call the free preview to see the answer format. The preview is not charged.</li><li>Call the paid endpoint. It answers HTTP 402 with the price and payment details.</li><li>Pay in USDC on Base with the x402 protocol and repeat the call to get the full JSON answer.</li></ol>
+      <p>Leave a work email on this page. The form posts to /api/contact with UTM tags. Automated follow-up email is off.</p>
       <p><a href="https://sipiteno.com/x402-tools">See all ${SEO.count} x402 tools</a> | <a href="https://sipiteno.com/">Home</a></p>`;
 }
 const DS_FAQS = [
@@ -960,6 +962,7 @@ const corePages = [
     <p>$29 per month. 2,500 requests shared across 10 compliance endpoints. Pay by card through Stripe Checkout for the Starter plan. After checkout you receive a sipi_ API key.</p>
     <p>Endpoints: sanctions-screen, vat-check, vendor-legal-audit, iban-check, injection-screen, package-guard, eori-check, fatca-giin-check, security-txt-audit, domain-trust.</p>
     <p><a href="https://sipiteno.com/api/billing/checkout?plan=starter">Pay by card — $29/month</a> · <a href="https://sipiteno.com/pricing">Pricing</a> · <a href="https://sipiteno.com/">Home</a></p>
+    <p>Leave a work email on this page. The form posts to /api/contact with UTM tags. Automated follow-up email is off.</p>
     ${ALL_ACCESS_HTML}`,
   },
   {

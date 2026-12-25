@@ -5,6 +5,7 @@ import SEOHead from "@/components/SEOHead";
 import { Button } from "@/components/ui/button";
 import AllAccessCard from "@/components/AllAccessCard";
 import ChecklistCapture from "@/components/ChecklistCapture";
+import EmailCapture from "@/components/EmailCapture";
 import seo from "@/data/x402-seo.json";
 
 // Homepage = the x402 agent tools (SEO fixes 16 Dec 2026, approved by Maryan 16 Dec 22:08).
@@ -80,6 +81,7 @@ export default function AgentHome() {
                 </li>
               ))}
             </ul>
+            <EmailCapture source="home-hero" tone="hero" heading="Leave a work email for offer notes" />
           </div>
         </section>
 
