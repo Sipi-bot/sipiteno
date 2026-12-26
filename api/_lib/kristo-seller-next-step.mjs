@@ -9,16 +9,21 @@ export const DEFAULT_KRISTO_VERIFY_SELLER_REFERRAL_URL =
   "https://paidbybots.com/r/" + KRISTO_VERIFY_SELLER_LISTING_ID;
 
 export const KRISTO_NEXT_STEP_LABEL = "third-party, not Sipiteno";
+export const KRISTO_NEXT_STEP_WHEN = "before deciding to pay this seller";
+export const KRISTO_VERIFY_SELLER_ANSWERS =
+  "whether this payTo address has been paid by anyone other than its own operator";
+export const KRISTO_NEXT_STEP_NAME =
+  "Kristo Intelligence: whether this payTo address has been paid by anyone other than its own operator";
 export const KRISTO_NEXT_STEP_DISCLOSURE =
-  "Third-party, not Sipiteno. Sipiteno earns a referral share if you call this PaidByBots route.";
+  "Third-party, not Sipiteno. Sipiteno earns a referral share if you call this PaidByBots route. This call reports whether this payTo address has been paid by anyone other than its own operator, from on-chain payment history. It is NOT a verdict on whether the seller is honest or safe.";
+export const KRISTO_NEXT_STEP_NOTE =
+  "Answers whether this payTo address has been paid by anyone other than its own operator, from on-chain payment history. This is NOT a verdict on whether the seller is honest or safe. Optional recommended next call, only before deciding to pay this seller. Sipiteno does not call or pay this endpoint.";
 
-// Buyer-side checks an agent runs immediately before paying an x402 seller
-// or payee. Vendor legal, IBAN-only, cookie, and seller-ops tools stay off
-// this list.
+// Pre-decision x402 seller/payee checks only. domain-trust, trust-check, and
+// counterparty_preclearance stay off this list: they also run for email,
+// content trust, and vendor onboarding.
 export const X402_SELLER_PREPAY_SLUGS = new Set([
   "preflight",
-  "trust-check",
-  "domain-trust",
   "x402-check-endpoint",
   "x402-payee-binding-check",
   "x402-payto-stability",
@@ -27,10 +32,10 @@ export const X402_SELLER_PREPAY_SLUGS = new Set([
   "x402-seller-standing",
   "x402-seller-qualification",
   "bundle-x402-seller-audit",
-  "counterparty-preclearance",
 ]);
 
 const ADDR_RE = /^0x[a-fA-F0-9]{40}$/;
+const SKIP_WALK_KEYS = new Set(["paid_upgrade", "next_steps", "feedback"]);
 
 export function kristoVerifySellerListingId(env = process.env) {
   const raw = String((env && env.PAIDBYBOTS_KRISTO_VERIFY_SELLER_LISTING_ID) || "").trim();
@@ -66,7 +71,8 @@ function walkPayTo(node, depth = 0) {
     const hit = asAddr(node[key]);
     if (hit) return hit;
   }
-  for (const v of Object.values(node)) {
+  for (const [key, v] of Object.entries(node)) {
+    if (SKIP_WALK_KEYS.has(key)) continue;
     if (v && typeof v === "object") {
       const hit = walkPayTo(v, depth + 1);
       if (hit) return hit;
@@ -87,21 +93,22 @@ export function extractSellerReceiver(body) {
   );
 }
 
-export function buildKristoSellerNextStep({ env = process.env, receiver = null } = {}) {
+export function buildKristoSellerNextStep({ env = process.env, receiver } = {}) {
+  const payTo = asAddr(receiver);
+  if (!payTo) return null;
   const url = kristoVerifySellerReferralUrl(env);
   const listingId = kristoVerifySellerListingId(env);
-  const params = {
-    receiver: receiver || "<seller Base payTo address>",
-    days: 7,
-  };
   return {
     label: KRISTO_NEXT_STEP_LABEL,
     kind: "recommended_next_call",
-    name: "Kristo Intelligence seller verification",
+    name: KRISTO_NEXT_STEP_NAME,
     provider: "Kristo Intelligence",
     third_party: true,
     not_sipiteno: true,
     auto_called: false,
+    when: KRISTO_NEXT_STEP_WHEN,
+    answers: KRISTO_VERIFY_SELLER_ANSWERS,
+    not_a_honesty_or_safety_verdict: true,
     price_usd: "0.05",
     asset: "USDC",
     network: "eip155:8453",
@@ -110,9 +117,9 @@ export function buildKristoSellerNextStep({ env = process.env, receiver = null }
     url,
     listing_id: listingId,
     target_url: KRISTO_VERIFY_SELLER_TARGET_URL,
-    params,
+    params: { receiver: payTo, days: 7 },
     disclosure: KRISTO_NEXT_STEP_DISCLOSURE,
-    note: "Optional recommended next call. Sipiteno does not call or pay this endpoint. Run it yourself with the seller Base receiver before you pay that seller.",
+    note: KRISTO_NEXT_STEP_NOTE,
   };
 }
 
@@ -124,6 +131,7 @@ export function attachSellerNextSteps(body, { slug, env = process.env } = {}) {
   }
   const receiver = extractSellerReceiver(body);
   const step = buildKristoSellerNextStep({ env, receiver });
+  if (!step) return body;
   const existing = Array.isArray(body.next_steps) ? body.next_steps : [];
   return { ...body, next_steps: existing.concat([step]) };
 }
