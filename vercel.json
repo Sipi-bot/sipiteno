@@ -133,6 +133,10 @@
       "destination": "/api/mcp-security"
     },
     {
+      "source": "/mcp/vendor-risk",
+      "destination": "/api/mcp-vendor-risk"
+    },
+    {
       "source": "/api/mcp/osint",
       "destination": "/api/mcp-osint"
     },
@@ -147,6 +151,10 @@
     {
       "source": "/api/mcp/security",
       "destination": "/api/mcp-security"
+    },
+    {
+      "source": "/api/mcp/vendor-risk",
+      "destination": "/api/mcp-vendor-risk"
     },
     {
       "source": "/api/mcp/slices",
@@ -1476,6 +1484,13 @@
       ]
     },
     "api/mcp-security.mjs": {
+      "maxDuration": 30,
+      "includeFiles": "api/_lib/data/**",
+      "regions": [
+        "fra1"
+      ]
+    },
+    "api/mcp-vendor-risk.mjs": {
       "maxDuration": 30,
       "includeFiles": "api/_lib/data/**",
       "regions": [

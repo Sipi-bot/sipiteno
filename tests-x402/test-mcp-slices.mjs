@@ -53,12 +53,12 @@ for (const id of SLICE_IDS) {
 }
 
 const discovery = sliceDiscovery();
-ok(discovery.catalog === "https://sipiteno.com/mcp" && discovery.slices.length === 4, "discovery lists 4 slices and the full catalog URL");
+ok(discovery.catalog === "https://sipiteno.com/mcp" && discovery.slices.length === 5, "discovery lists 5 slices and the full catalog URL");
 ok(discovery.slices.every((s) => s.tool_count === s.tools.length && s.url.startsWith("https://sipiteno.com/mcp/")), "discovery entries have URLs, counts, and tool names");
 
 let dres = mkRes();
 slicesHandler({ method: "GET", headers: {} }, dres);
-ok(dres.code === 200 && dres.body.slices.length === 4 && dres.body.slices[0].tools.length === SLICES.osint.tools.length, "GET /api/mcp/slices returns slice discovery");
+ok(dres.code === 200 && dres.body.slices.length === 5 && dres.body.slices[0].tools.length === SLICES.osint.tools.length, "GET /api/mcp/slices returns slice discovery");
 dres = mkRes();
 slicesHandler({ method: "POST", headers: {} }, dres);
 ok(dres.code === 405, "POST /api/mcp/slices -> 405");

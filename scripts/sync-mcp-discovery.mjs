@@ -12,7 +12,7 @@ const doc = {
   name: "Sipiteno x402 tools",
   endpoint: "https://sipiteno.com/api/mcp-x402",
   endpoints: ["https://sipiteno.com/mcp", "https://sipiteno.com/api/mcp-x402"],
-  slices: slices.slices.map((s) => ({ id: s.id, url: s.url, tool_count: s.tool_count, name: s.name })),
+  slices: slices.slices.map((s) => ({ id: s.id, url: s.url, tool_count: s.tool_count, name: s.name, ...(s.docs ? { docs: s.docs } : {}) })),
   slices_discovery: "https://sipiteno.com/api/mcp/slices",
   transport: "streamable-http",
   websiteUrl: "https://sipiteno.com",

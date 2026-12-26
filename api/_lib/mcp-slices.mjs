@@ -8,6 +8,7 @@ import {
   toolList,
 } from "../mcp-x402.mjs";
 import { skillsCapability } from "./mcp-skills.mjs";
+import { vendorRiskDiscovery } from "./mcp-vendor-risk.mjs";
 
 const BY_NAME = Object.fromEntries(PAID.map((p) => [p.name, p]));
 const FULL_TOOL_BY_NAME = Object.fromEntries(toolList(false).map((t) => [t.name, t]));
@@ -237,7 +238,7 @@ export function sliceDiscovery() {
         tool_count: slice.tools.length,
         tools: slice.tools.slice(),
       };
-    }),
+    }).concat([vendorRiskDiscovery()]),
   };
 }
 

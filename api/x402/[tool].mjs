@@ -1420,7 +1420,7 @@ export default async function handler(req, res, deps = {}) {
       if (!parsedBody.ok) return sendJsonError(res, parsedBody);
       if (!parsedBody.empty) req.query = { ...(req.query || {}), ...parsedBody.value };
     }
-    if (baseTool && baseTool.slug !== "source-search") return serveGenericPreview(baseTool, req, res);
+    if (baseTool && baseTool.slug !== "source-search") return serveGenericPreview(baseTool, req, res, deps);
   }
   const tool = TOOLS[slug];
   if (!tool) {
