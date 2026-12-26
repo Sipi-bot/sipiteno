@@ -18,6 +18,7 @@ import { extractRapidApiSecret, extractBearer } from "./partner-auth.mjs";
 import { attachPaidReceipt } from "./paid-receipt.mjs";
 import { applyParamAliases } from "./x402tools/preview.mjs";
 import { capFetchTimeout } from "./x402tools/common.mjs";
+import { wrapSuccessJson } from "./kristo-seller-next-step.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -449,6 +450,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   const fetchImpl = deps.fetch || fetch;
   const toolFetch = capFetchTimeout(fetchImpl);
   const env = deps.env || process.env;
+  wrapSuccessJson(res, tool, env);
   setCommonHeaders(res);
   if (req.method === "OPTIONS") return res.status(204).end();
   const allowedMethod = tool.method === "POST" ? "POST" : "GET";

@@ -8,6 +8,7 @@ import { sanctionsScreenTool } from "./x402tools/sanctions-screen.mjs";
 import { ibanCheckTool } from "./x402tools/iban-check.mjs";
 import { serveGenericPreview } from "./x402tools/preview.mjs";
 import { runSub } from "./x402tools/bundle-run.mjs";
+import { attachSellerNextSteps } from "./kristo-seller-next-step.mjs";
 
 export const DISCLAIMER =
   "Counterparty pre-clearance signals from public pages and registries; not legal, KYC, or sanctions advice. Confirm hits with a human reviewer before acting.";
@@ -206,7 +207,7 @@ export async function runCounterpartyPreclearance(value, deps = {}, { preview = 
 
   const checks = { vendor_legal, domain_trust, uk_officers_psc, sanctions: sanctionsCheck, iban };
   const scored = scoreFrom(checks);
-  return {
+  const result = {
     preview: Boolean(preview),
     charged: false,
     domain,
@@ -240,4 +241,8 @@ export async function runCounterpartyPreclearance(value, deps = {}, { preview = 
     checked_at: new Date().toISOString(),
     disclaimer: DISCLAIMER,
   };
+  return attachSellerNextSteps(result, {
+    slug: "counterparty-preclearance",
+    env: (deps && deps.env) || process.env,
+  });
 }

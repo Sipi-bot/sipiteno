@@ -1,4 +1,5 @@
 import { capFetchTimeout } from "./common.mjs";
+import { attachSellerNextSteps } from "../kristo-seller-next-step.mjs";
 
 // Generic free preview for x402 tools: GET /api/x402/<tool>-preview?param=value
 // Runs the tool's own example (or caller-supplied GET params) through its real
@@ -64,7 +65,7 @@ export async function serveGenericPreview(tool, req, res, deps = {}) {
   const cached = pcache.get(pcacheKey);
   if (cached && Date.now() - cached.at < PCACHE_TTL) {
     res.setHeader("X-Preview-Cache", "hit");
-    return res.status(200).json(cached.body);
+    return res.status(200).json(attachSellerNextSteps(cached.body, { slug: tool.slug, env: (deps && deps.env) || process.env }));
   }
   res.setHeader("X-Preview-Cache", "miss");
   const aliased = applyParamAliases(raw, tool.paramAliases);
@@ -149,11 +150,12 @@ export async function serveGenericPreview(tool, req, res, deps = {}) {
     result: tool.fullPreview ? resultSource : truncate(resultSource),
     feedback: `https://sipiteno.com/api/x402-feedback?tool=${tool.slug}`,
   };
+  const withNext = attachSellerNextSteps(body, { slug: tool.slug, env: (deps && deps.env) || process.env });
   if (!pcache.has(pcacheKey)) {
     if (pcache.size >= PCACHE_MAX) { const firstKey = pcache.keys().next().value; pcache.delete(firstKey); }
-    pcache.set(pcacheKey, { at: Date.now(), body });
+    pcache.set(pcacheKey, { at: Date.now(), body: withNext });
   }
-  return res.status(200).json(body);
+  return res.status(200).json(withNext);
 }
 
 function previewErrorStatus(out, err) {
