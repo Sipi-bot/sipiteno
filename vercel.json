@@ -197,6 +197,10 @@
       "destination": "/api/badge"
     },
     {
+      "source": "/api/preflight-check",
+      "destination": "/api/preflight-check"
+    },
+    {
       "source": "/badge/:file",
       "destination": "/api/badge?file=:file"
     },
