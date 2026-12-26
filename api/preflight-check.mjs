@@ -44,7 +44,7 @@ export default async function handler(req, res) {
     const checks = [];
     for (const [path, label] of [["/llms.txt", "llms.txt discovery"], ["/.well-known/x402.json", "x402.json discovery"]]) {
       try {
-        const r = await guardedFetch(origin + path, { method: "GET" });
+        const r = await fetch(origin + path, { method: "GET", redirect: "manual", signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Sipiteno-Preflight/1.0 (+https://sipiteno.com/preflight)" } });
         checks.push({ check: label, status: r.status, pass: r.status === 200 });
         if (r.status !== 200) score -= 5;
       } catch { checks.push({ check: label, status: null, pass: false, note: "not checked, fetch failed" }); }
