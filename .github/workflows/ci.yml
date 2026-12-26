@@ -23,6 +23,10 @@ jobs:
         run: node scripts/check-discovery-counts.mjs
       - name: Audit regression tests
         run: node tests-x402/test-audit-2026-12-24.mjs
+      - name: Vendor-risk MCP tests
+        run: node tests-x402/test-mcp-vendor-risk.mjs
+      - name: MCP slice regression tests
+        run: node tests-x402/test-mcp-slices.mjs
       - name: Unpaid POST 402 timing tests
         run: node tests-x402/test-post-unpaid-402.mjs
       - name: Preview unknown params and alias tests

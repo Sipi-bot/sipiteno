@@ -29,6 +29,13 @@
       "url": "https://sipiteno.com/mcp/security",
       "tool_count": 28,
       "name": "sipiteno-security-mcp"
+    },
+    {
+      "id": "vendor-risk",
+      "url": "https://sipiteno.com/mcp/vendor-risk",
+      "tool_count": 9,
+      "name": "sipiteno-vendor-risk-mcp",
+      "docs": "https://sipiteno.com/mcp/vendor-risk"
     }
   ],
   "slices_discovery": "https://sipiteno.com/api/mcp/slices",

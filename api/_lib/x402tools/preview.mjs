@@ -49,7 +49,7 @@ export function applyParamAliases(raw, aliases) {
   return out;
 }
 
-export async function serveGenericPreview(tool, req, res) {
+export async function serveGenericPreview(tool, req, res, deps = {}) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-API-Feedback", `https://sipiteno.com/api/x402-feedback?tool=${tool.slug}`);
@@ -107,7 +107,9 @@ export async function serveGenericPreview(tool, req, res) {
   }
   let out;
   try {
-    out = await Promise.resolve(tool.run(v.value, { fetch: capFetchTimeout(globalThis.fetch) }));
+    const runDeps = { fetch: capFetchTimeout((deps && deps.fetch) || globalThis.fetch) };
+    if (deps && deps.lookup) runDeps.lookup = deps.lookup;
+    out = await Promise.resolve(tool.run(v.value, runDeps));
   } catch (e) {
     out = { ok: false, error: String((e && e.message) || e).slice(0, 160) };
   }
