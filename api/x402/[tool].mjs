@@ -672,6 +672,7 @@ import { agentPartnerConversionFitTool } from "../_lib/x402tools/x402-agent-part
 import { splitPayoutFitTool } from "../_lib/x402tools/x402-split-payout-fit.mjs";
 import { sellerTractionBenchmarkTool } from "../_lib/x402tools/x402-seller-traction-benchmark.mjs";
 import { bundlePayeeClearanceTool } from "../_lib/x402tools/bundle-payee-clearance.mjs";
+import { agentPayeeChecksTool } from "../_lib/x402tools/agent-payee-checks.mjs";
 import { bundleVendorOnboardingTool } from "../_lib/x402tools/bundle-vendor-onboarding.mjs";
 import { bundleX402SellerAuditTool } from "../_lib/x402tools/bundle-x402-seller-audit.mjs";
 import { counterpartyDossierTool } from "../_lib/x402tools/counterparty-dossier.mjs";
@@ -1349,6 +1350,7 @@ export const TOOLS = {
   "mic-lookup": micLookupTool,
   "nonprofit-eligibility-check": nonprofitEligibilityCheckTool,
   "bundle-payee-clearance": bundlePayeeClearanceTool,
+  "agent-payee-checks": agentPayeeChecksTool,
   "bundle-vendor-onboarding": bundleVendorOnboardingTool,
   "bundle-x402-seller-audit": bundleX402SellerAuditTool,
   "counterparty-dossier": counterpartyDossierTool,
@@ -1433,6 +1435,15 @@ export default async function handler(req, res, deps = {}) {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Allow", want);
     return res.status(405).json({ error: "method_not_allowed", tool: slug, allowed: want, got });
+  }
+  if (slug === "agent-payee-checks" && got === "POST") {
+    const parsedBody = await parseJsonObjectBody(req, { allowEmpty: true });
+    if (!parsedBody.ok) return sendJsonError(res, parsedBody);
+    if (!parsedBody.empty) req.body = parsedBody.value;
+    const payees = parsedBody.value && Array.isArray(parsedBody.value.payees) ? parsedBody.value.payees : null;
+    const count = payees ? Math.min(Math.max(payees.length, 1), 10) : 1;
+    const scaled = { ...tool, priceAtomic: 20000 * count, priceLabel: (0.02 * count).toFixed(2) };
+    return servePaid(scaled, req, res, deps);
   }
   return servePaid(tool, req, res, deps);
 }
