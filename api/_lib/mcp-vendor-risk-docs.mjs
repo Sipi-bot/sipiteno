@@ -13,11 +13,13 @@ main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
 nav{font-size:.9rem;margin-bottom:1.5rem;color:var(--mut)}nav a{color:var(--acc);text-decoration:none}
 h1{font-size:1.85rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.25rem;margin:2rem 0 .7rem}
 p.lead{color:var(--mut)}
-table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
-th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+.table-wrap{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 th{background:var(--card)}
-pre{background:#111827;color:#f9fafb;padding:1rem;border-radius:.5rem;overflow-x:auto;font-size:.84rem;line-height:1.5}
-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em}
+th:first-child,td:first-child{width:34%}
+pre{background:#111827;color:#f9fafb;padding:1rem;border-radius:.5rem;overflow-x:auto;font-size:.84rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.9em;overflow-wrap:anywhere}
 footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--mut)}
 </style>
 </head>
@@ -38,7 +40,7 @@ footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font
 }</pre>
 
 <h2>Tools</h2>
-<table>
+<div class="table-wrap"><table>
 <thead><tr><th>Tool</th><th>What it returns</th></tr></thead>
 <tbody>
 <tr><td><code>vendor_legal_audit</code></td><td>10-clause ToS / Privacy / DPA risk from the vendor's public pages, with quoted evidence on the paid call.</td></tr>
@@ -51,7 +53,7 @@ footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font
 <tr><td><code>security_txt_audit</code></td><td>RFC 9116 security.txt presence, contacts, expiry, and score.</td></tr>
 <tr><td><code>mic_lookup</code></td><td>ISO 10383 MIC to market name, LEI, country, and status from the published ISO snapshot.</td></tr>
 </tbody>
-</table>
+</table></div>
 
 <h2>Example: initialize</h2>
 <pre>curl -sS https://sipiteno.com/mcp/vendor-risk \\
