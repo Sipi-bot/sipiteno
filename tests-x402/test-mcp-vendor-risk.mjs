@@ -150,8 +150,7 @@ const bundle = r.body.result && r.body.result.structuredContent;
 ok(bundle && bundle.verdict && bundle.checks && bundle.checks.vendor_legal && bundle.sources && bundle.sources.length >= 3, "bundle returns verdict, cited checks, and sources");
 ok(bundle && bundle.checks.iban && bundle.checks.iban.status !== undefined, "bundle includes IBAN check when IBAN is given");
 ok(bundle && bundle.paid_upgrade && bundle.paid_upgrade.payTo === PAYTO, "bundle names existing x402 payTo for component upgrades");
-ok(bundle && Array.isArray(bundle.next_steps) && bundle.next_steps[0] && bundle.next_steps[0].label === "third-party, not Sipiteno", "bundle suggests the labelled third-party Kristo seller check");
-ok(bundle && /referral share/i.test(String(bundle.next_steps[0].disclosure || "")), "bundle next step discloses the Sipiteno referral share");
+ok(bundle && !bundle.next_steps, "counterparty_preclearance does not suggest Kristo; it also runs for vendor onboarding");
 ok(bundle && !((bundle.red_flags || []).includes("vendor_legal_hold") && /preview_only/i.test(String(bundle.checks.vendor_legal.result && bundle.checks.vendor_legal.result.verdict || ""))), "preview-only legal summary does not force a hold verdict");
 
 r = await rpc({
