@@ -76,7 +76,21 @@ if (!r) { console.error("no /ai-agent-store-checker redirect"); process.exit(1);
 if (r.destination !== "/free/ai-agent-store-checker") { console.error("redirect destination is " + r.destination); process.exit(1); }
 if (r.permanent !== true) { console.error("redirect is not permanent"); process.exit(1); }
 ' || fail "vercel.json /ai-agent-store-checker redirect must be permanent to /free/ai-agent-store-checker"
+node --input-type=module -e '
+import { readFileSync } from "node:fs";
+const v = JSON.parse(readFileSync("vercel.json", "utf8"));
+for (const source of ["/free/ai-agent-store-checkeradm", "/free/ai-agent-store-checkeradm/"]) {
+  const r = (v.redirects || []).find((x) => x.source === source);
+  if (!r) { console.error("no " + source + " redirect"); process.exit(1); }
+  if (r.destination !== "/free/ai-agent-store-checker") { console.error(source + " destination is " + r.destination); process.exit(1); }
+  if (r.permanent !== true && r.statusCode !== 301 && r.statusCode !== 308) {
+    console.error(source + " is not a permanent redirect");
+    process.exit(1);
+  }
+}
+' || fail "vercel.json must permanently redirect /free/ai-agent-store-checkeradm (and trailing slash) to /free/ai-agent-store-checker"
 test -f dist/free/ai-agent-store-checker/index.html || fail "dist/free/ai-agent-store-checker/index.html missing"
+if grep -q 'ai-agent-store-checkeradm' dist/sitemap.xml public/sitemap.xml; then fail "typo URL ai-agent-store-checkeradm must not appear in the sitemap"; fi
 
 node scripts/check-growth-log.mjs || fail "growth experiment log failed content/source validation"
 test -f dist/research/organic-growth-experiment/index.html || fail "growth experiment page not copied"
