@@ -25,6 +25,8 @@ jobs:
         run: node tests-x402/test-audit-2026-12-24.mjs
       - name: Vendor-risk MCP tests
         run: node tests-x402/test-mcp-vendor-risk.mjs
+      - name: Kristo seller next-step tests
+        run: node tests-x402/test-kristo-seller-next-step.mjs
       - name: MCP slice regression tests
         run: node tests-x402/test-mcp-slices.mjs
       - name: Unpaid POST 402 timing tests
