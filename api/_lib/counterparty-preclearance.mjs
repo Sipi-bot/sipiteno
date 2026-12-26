@@ -94,9 +94,11 @@ function scoreFrom(checks) {
       score -= Math.min(30, flags * 8);
       red_flags.push("vendor_legal_red_flags");
     }
-    const verdict = String(summary.verdict || "");
-    if (/hold/i.test(verdict)) red_flags.push("vendor_legal_hold");
-    if (/review/i.test(verdict)) red_flags.push("vendor_legal_review");
+    const verdict = String(summary.verdict || "").trim();
+    // Preview summaries mention ALLOW/REVIEW/HOLD in an upgrade sentence.
+    // Only exact paid-tool verdict tokens count.
+    if (/^(hold|HIGH_RISK_HOLD)$/i.test(verdict)) red_flags.push("vendor_legal_hold");
+    if (/^(review|REVIEW_RECOMMENDED)$/i.test(verdict)) red_flags.push("vendor_legal_review");
   }
 
   const dt = checks.domain_trust;

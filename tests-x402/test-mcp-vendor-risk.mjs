@@ -150,6 +150,7 @@ const bundle = r.body.result && r.body.result.structuredContent;
 ok(bundle && bundle.verdict && bundle.checks && bundle.checks.vendor_legal && bundle.sources && bundle.sources.length >= 3, "bundle returns verdict, cited checks, and sources");
 ok(bundle && bundle.checks.iban && bundle.checks.iban.status !== undefined, "bundle includes IBAN check when IBAN is given");
 ok(bundle && bundle.paid_upgrade && bundle.paid_upgrade.payTo === PAYTO, "bundle names existing x402 payTo for component upgrades");
+ok(bundle && !((bundle.red_flags || []).includes("vendor_legal_hold") && /preview_only/i.test(String(bundle.checks.vendor_legal.result && bundle.checks.vendor_legal.result.verdict || ""))), "preview-only legal summary does not force a hold verdict");
 
 r = await rpc({
   jsonrpc: "2.0", id: 13, method: "tools/call",
