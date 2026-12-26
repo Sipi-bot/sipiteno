@@ -709,6 +709,18 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sipiteno.com/audit</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/preflight</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://sipiteno.com/demand-index</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
     <loc>https://sipiteno.com/methodology</loc>
     <lastmod>2026-11-25</lastmod>
     <changefreq>monthly</changefreq>

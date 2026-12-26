@@ -403,6 +403,8 @@ function buildAgentHomeBody() {
       <p><a href="https://sipiteno.com/compliance-pack">Agent Compliance Pack</a>: $29/month, 2,500 requests across 10 compliance APIs, card via Stripe.</p>
       <p>Leave a work email on this page. The form posts to /api/contact with UTM tags. Automated follow-up email is off.</p>
       ${ALL_ACCESS_HTML}
+      <h2>Find why agents do not pay you</h2>
+      <p>Free sample first. Paste one paid endpoint into <a href="https://sipiteno.com/preflight">402 Preflight</a> and get a 0 to 100 score with your top 3 leaks. Fix Pack $29, credited in full toward the next rung. <a href="https://sipiteno.com/audit">Organic Payer Audit $750</a> for funded x402 teams: labelled payer recount, discovery and 402 leaks, fix list in buyer order, re-probe after fixes. No material gap found, no charge. We do not promise traffic or revenue. Merchants: <a href="https://sipiteno.com/merchants">Merchant UCP Audit $149</a>.</p>
       <h2>Tools agents call before they act</h2>
       <ul>
         ${items}

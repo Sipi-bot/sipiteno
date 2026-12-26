@@ -91,6 +91,23 @@ export default function AgentHome() {
           </div>
         </section>
 
+        <section className="py-16 md:py-20">
+          <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+            <h2 className="text-2xl md:text-3xl font-bold">Find why agents do not pay you</h2>
+            <p className="mt-4 text-muted-foreground">
+              Free sample first. Paste one paid endpoint into 402 Preflight and get a 0 to 100 score with your top 3 leaks.
+              Fix Pack $29, credited in full toward the next rung. Organic Payer Audit $750 for funded x402 teams:
+              labelled payer recount, discovery and 402 leaks, fix list in buyer order, re-probe after fixes.
+              No material gap found, no charge. We do not promise traffic or revenue.
+            </p>
+            <div className="mt-6 flex flex-col sm:flex-row gap-4">
+              <Button size="lg" asChild><a href="/preflight">Run my free check</a></Button>
+              <Button size="lg" variant="outline" asChild><a href="/audit">Organic Payer Audit $750</a></Button>
+              <Button size="lg" variant="outline" asChild><a href="/merchants">Merchant UCP Audit $149</a></Button>
+            </div>
+          </div>
+        </section>
+
         {/* FEATURED TOOLS */}
         <section className="py-16 md:py-20">
           <div className="container mx-auto px-4 md:px-6">

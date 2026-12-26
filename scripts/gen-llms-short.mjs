@@ -65,7 +65,10 @@ lines.push("- [x402 catalog](https://sipiteno.com/x402-catalog): catalog with fr
 lines.push("- [x402 catalog (HTML)](https://sipiteno.com/x402-catalog.html): the catalog as a browsable HTML page");
 lines.push("- [Agent Fleet Digest](https://sipiteno.com/agent-fleet-digest): weekly report on what 2,100+ sellers list at which price ($29/mo)");
 lines.push("- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers; $29/month");
-lines.push("- [Organic Payer Audit](https://sipiteno.com/pricing): $750 one-time for funded x402 teams; custom multi-domain $1,500 by invoice");
+lines.push("- [Organic Payer Audit](https://sipiteno.com/audit): $750 one-time, free sample first, $29 Fix credited, no material gap no charge");
+lines.push("- [402 Preflight Checker](https://sipiteno.com/preflight): free 0 to 100 score, top 3 leaks, unpaid probes only");
+lines.push("- [x402 Demand Index](https://sipiteno.com/demand-index): weekly dated probe evidence, method published, no invented volume");
+lines.push("- [Merchant UCP Audit](https://sipiteno.com/merchants): free scan, audit $149, Launch Check $499");
 lines.push("- [Agent Launch](https://sipiteno.com/pricing): $499 one-time merchant launch");
 lines.push("- [Prepaid credits](https://sipiteno.com/pricing): $10 or $29 one-time packs, 12-month validity, sipi_ key on every paid endpoint");
 lines.push("- Outcome bundles: [bundle-payee-clearance](https://sipiteno.com/api/x402/bundle-payee-clearance) ($0.15, preview [bundle-payee-clearance-preview](https://sipiteno.com/api/x402/bundle-payee-clearance-preview)), [bundle-vendor-onboarding](https://sipiteno.com/api/x402/bundle-vendor-onboarding) ($0.35, preview [bundle-vendor-onboarding-preview](https://sipiteno.com/api/x402/bundle-vendor-onboarding-preview)), [bundle-x402-seller-audit](https://sipiteno.com/api/x402/bundle-x402-seller-audit) ($0.50, preview [bundle-x402-seller-audit-preview](https://sipiteno.com/api/x402/bundle-x402-seller-audit-preview)), [counterparty-dossier](https://sipiteno.com/api/x402/counterparty-dossier) ($1.50, preview [counterparty-dossier-preview](https://sipiteno.com/api/x402/counterparty-dossier-preview))");
@@ -84,7 +87,7 @@ lines.push("- [Registry pre-checks](https://sipiteno.com/registry-and-adstxt-pre
 lines.push("- Free builders (sipiteno.com/<slug>): llms-txt-generator, ai-robots-txt-generator, schema-faq-generator, agents-md-generator, agent-skill-generator, mcp-server-json-generator, mcp-config-generator, tool-schema-generator, agent-pricing-manifest, webhook-test-event-generator, api-status-page-generator, api-usage-invoice-generator");
 lines.push("- Free validators (sipiteno.com/<slug>): llms-txt-validator, mcp-server-json-validator, robots-txt-validator, faq-schema-validator, skill-md-validator, agents-md-validator, mcp-config-validator, a2a-agent-card-validator, pricing-manifest-validator, webhook-signature-checker, ucp-validator");
 lines.push("- Free calculators (sipiteno.com/<slug>): api-bill-estimator, sla-uptime-calculator, sla-credit-calculator, mrr-churn-calculator, api-break-even-calculator, chargeback-cost-calculator, freemium-conversion-calculator, annual-vs-monthly-calculator, tiered-pricing-calculator, cac-payback-calculator, saas-valuation-calculator, agent-task-cost-calculator");
-lines.push("- Flagship paid APIs (sipiteno.com/<slug>, free preview each): eu-vat-number-validation-api ($0.01/call), iban-validation-api ($0.005), sanctions-screening-api ($0.005), agent-payee-checks (VAT+IBAN+OFAC, $0.02/payee), vendor-legal-risk-api-for-ai-agents (ToS/Privacy/DPA audit, $0.03/call)");
+lines.push("- Flagship paid APIs (sipiteno.com/<slug>, free preview each): eu-vat-number-validation-api ($0.01/call), iban-validation-api ($0.005), sanctions-screening-api ($0.005), bundle-payee-clearance (VAT+IBAN+OFAC payee screen, $0.15/call, preview bundle-payee-clearance-preview), vendor-legal-risk-api-for-ai-agents (ToS/Privacy/DPA audit, $0.03/call)");
 lines.push("");
 lines.push("## Core pre-check tools");
 lines.push("");

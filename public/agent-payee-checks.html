@@ -48,7 +48,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <tr><td>IBAN</td><td>Is the IBAN well-formed for its country, and does the BIC fit it?</td><td>$0.005</td><td>Does not prove the account exists or who owns it. Runs offline, nothing stored.</td><td><a href="https://sipiteno.com/iban-validation-api">IBAN validation API</a></td></tr>
 <tr><td>Sanctions</td><td>Is this name a potential match on OFAC SDN or Consolidated?</td><td>$0.005</td><td>US OFAC lists only; EU, UN and UK lists are not included. A potential match is a lead for human review, not a legal finding.</td><td><a href="https://sipiteno.com/sanctions-screening-api">Sanctions screening API</a></td></tr>
 </table></div>
-<p>All three together cost $0.02 per payee.</p>
+<p>The three separate checks together cost $0.02 per payee: VAT $0.01, IBAN $0.005, sanctions $0.005. A single-call agent-payee-checks route is in deploy and will be linked here only after acceptance tests pass. Until then, bundle-payee-clearance is the one-call payee screen at $0.15/call with free preview.</p>
 <h2>How an agent calls them</h2>
 <ul>
 <li>Plain HTTP: call the route; it answers HTTP 402 with payment terms; the agent pays and retries. Rails: x402 in USDC on Base, MPP (Tempo), XRPL by opt-in.</li>
