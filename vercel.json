@@ -989,6 +989,16 @@
       "statusCode": 307
     },
     {
+      "source": "/free/ai-agent-store-checkeradm",
+      "destination": "/free/ai-agent-store-checker",
+      "permanent": true
+    },
+    {
+      "source": "/free/ai-agent-store-checkeradm/",
+      "destination": "/free/ai-agent-store-checker",
+      "permanent": true
+    },
+    {
       "source": "/readiness-checklist",
       "destination": "/agent-readiness-checklist",
       "permanent": true
