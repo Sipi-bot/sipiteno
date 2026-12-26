@@ -1431,6 +1431,7 @@ export default async function handler(req, res, deps = {}) {
   }
   const want = String(tool.method || "GET").toUpperCase();
   const got = String(req.method || "GET").toUpperCase();
+  if (got === "OPTIONS") return servePaid(tool, req, res, deps);
   if (got !== want && !(want === "POST" && got === "GET")) {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Allow", want);
