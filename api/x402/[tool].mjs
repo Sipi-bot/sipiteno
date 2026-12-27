@@ -680,6 +680,7 @@ import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
 import { SAAS1000_TOOLS } from "../_lib/x402tools/saas-1000.mjs";
+import { PROFITABLE_ANALOG_TOOLS } from "../_lib/x402tools/profitable-analogs.mjs";
 
 export const TOOLS = {
   preflight: preflightTool,
@@ -1356,6 +1357,7 @@ export const TOOLS = {
   "bundle-x402-seller-audit": bundleX402SellerAuditTool,
   "counterparty-dossier": counterpartyDossierTool,
   ...SAAS1000_TOOLS,
+  ...PROFITABLE_ANALOG_TOOLS,
 };
 
 export default async function handler(req, res, deps = {}) {
