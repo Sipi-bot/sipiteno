@@ -53648,37 +53648,34 @@
         "description": "x402-agent-delegation-scope: spending-authority scopes for sub-agents. mode=make builds a canonical ds.v1 delegation spec (per-sub per-call and daily caps, domain allowlists, principal reserve, revocation) from an orchestrator budget plus a sub-agent list; mode=check tests one sub-agent's payment request against it and returns allow or deny with exact reasons. The fencing layer for orchestrators that spawn many transacting sub-agents. Offline, deterministic. $0.002 on Base.",
         "parameters": [
           {
-            "name": "url",
+            "name": "mode",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
-              "example": "https://seller.example.com"
+              "example": "make"
             },
-            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
-            "example": "https://sipiteno.com"
+            "example": "make"
           },
           {
-            "name": "slug",
+            "name": "daily_budget_usdc",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "sipiteno-agent-pre-checks"
+              "example": "2"
             },
-            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
-            "example": "sipiteno-agent-pre-checks"
+            "example": "2"
           },
           {
-            "name": "days_back",
+            "name": "sub_agents",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "30"
+              "example": "[{\"id\":\"scraper\",\"role\":\"research\",\"max_per_call_usdc\":0.002,\"allowed_domains\":[\"sipiteno.com\"]}]"
             },
-            "description": "look-back window in days, 7-90, default 30",
-            "example": "30"
+            "example": "[{\"id\":\"scraper\",\"role\":\"research\",\"max_per_call_usdc\":0.002,\"allowed_domains\":[\"sipiteno.com\"]}]"
           }
         ],
         "responses": {
@@ -53946,37 +53943,54 @@
         "description": "x402-proof-of-agency: a portable 'this agent represents me' declaration. mode=make builds a canonical poa.v1 block (agent_id, principal_ref, scopes of action, expiry, signature placeholder) an agent presents to sellers; mode=check grades any poa block on 7 signals (present, version, agent_id, principal_ref, scopes, expiry, binding) with verdict poa_ready / poa_partial / poa_missing and the exact fix list. Offline, deterministic. $0.002 on Base.",
         "parameters": [
           {
-            "name": "url",
+            "name": "mode",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
-              "example": "https://seller.example.com"
+              "example": "make"
             },
-            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
-            "example": "https://sipiteno.com"
+            "example": "make"
           },
           {
-            "name": "slug",
+            "name": "agent_id",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "sipiteno-agent-pre-checks"
+              "example": "agent-1"
             },
-            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
-            "example": "sipiteno-agent-pre-checks"
+            "example": "agent-1"
           },
           {
-            "name": "days_back",
+            "name": "principal_ref",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "30"
+              "example": "maryan@example.com"
             },
-            "description": "look-back window in days, 7-90, default 30",
-            "example": "30"
+            "example": "maryan@example.com"
+          },
+          {
+            "name": "scopes",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "pay,read"
+            },
+            "example": "pay,read"
+          },
+          {
+            "name": "expiry",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "2027-01-01"
+            },
+            "example": "2027-01-01"
           }
         ],
         "responses": {
@@ -54095,37 +54109,44 @@
         "description": "x402-payer-attestation: a buyer agent's self-attestation for sellers. mode=make builds a canonical pa.v1 block (identity wallet, principal, spend envelope, contact); mode=check grades any pa block on 7 signals (present, version, wallet, principal, envelope, contact, self-attested) with verdict pa_ready / pa_partial / pa_missing and the exact fix list. Sellers see who is paying before the first 402. Offline, deterministic. $0.002 on Base.",
         "parameters": [
           {
-            "name": "url",
+            "name": "mode",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
-              "example": "https://seller.example.com"
+              "example": "make"
             },
-            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
-            "example": "https://sipiteno.com"
+            "example": "make"
           },
           {
-            "name": "slug",
+            "name": "identity_wallet",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "sipiteno-agent-pre-checks"
+              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
             },
-            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
-            "example": "sipiteno-agent-pre-checks"
+            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
           },
           {
-            "name": "days_back",
+            "name": "principal",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "30"
+              "example": "Example Ltd"
             },
-            "description": "look-back window in days, 7-90, default 30",
-            "example": "30"
+            "example": "Example Ltd"
+          },
+          {
+            "name": "contact",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "dev@example.com"
+            },
+            "example": "dev@example.com"
           }
         ],
         "responses": {
@@ -54244,37 +54265,64 @@
         "description": "x402-seller-identity: a human-verifiable identity card for a paid endpoint. mode=make builds a canonical si.v1 block (operator name, endpoint, contact, jurisdiction, since date); mode=check grades any si block on 7 signals (present, version, operator, endpoint, contact, jurisdiction, since) with verdict si_ready / si_partial / si_missing and the exact fix list. Show who stands behind the endpoint. Offline, deterministic. $0.002 on Base.",
         "parameters": [
           {
-            "name": "url",
+            "name": "mode",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
-              "example": "https://seller.example.com"
+              "example": "make"
             },
-            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
-            "example": "https://sipiteno.com"
+            "example": "make"
           },
           {
-            "name": "slug",
+            "name": "operator_name",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "sipiteno-agent-pre-checks"
+              "example": "Sipiteno Ltd"
             },
-            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
-            "example": "sipiteno-agent-pre-checks"
+            "example": "Sipiteno Ltd"
           },
           {
-            "name": "days_back",
+            "name": "endpoint",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "30"
+              "example": "https://sipiteno.com/api/x402/fx-rate"
             },
-            "description": "look-back window in days, 7-90, default 30",
-            "example": "30"
+            "example": "https://sipiteno.com/api/x402/fx-rate"
+          },
+          {
+            "name": "contact",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "sales@sipiteno.com"
+            },
+            "example": "sales@sipiteno.com"
+          },
+          {
+            "name": "jurisdiction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "CY"
+            },
+            "example": "CY"
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "2026-01-01"
+            },
+            "example": "2026-01-01"
           }
         ],
         "responses": {
@@ -54393,37 +54441,64 @@
         "description": "x402-conditional-settlement: build or grade a cs.v1 'pay only when Y' spec for x402 endpoints. mode=make builds the block (trigger condition, max_amount cap, verify_method, on_fail action, expiry); mode=check grades an existing spec and returns the verdict (cs_ready / cs_partial / cs_missing), all 7 signals and the exact fix list. Conditional settlement removes the blind-trust objection that keeps agent purchases small. Offline, deterministic. $0.002 on Base.",
         "parameters": [
           {
-            "name": "url",
+            "name": "mode",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
-              "example": "https://seller.example.com"
+              "example": "make"
             },
-            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
-            "example": "https://sipiteno.com"
+            "example": "make"
           },
           {
-            "name": "slug",
+            "name": "endpoint",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "sipiteno-agent-pre-checks"
+              "example": "https://seller.example/api/paid"
             },
-            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
-            "example": "sipiteno-agent-pre-checks"
+            "example": "https://seller.example/api/paid"
           },
           {
-            "name": "days_back",
+            "name": "trigger_condition",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "30"
+              "example": "HTTP 200 and result.items.length >= 3"
             },
-            "description": "look-back window in days, 7-90, default 30",
-            "example": "30"
+            "example": "HTTP 200 and result.items.length >= 3"
+          },
+          {
+            "name": "max_amount",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "5000"
+            },
+            "example": "5000"
+          },
+          {
+            "name": "verify_method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "response_hash_match"
+            },
+            "example": "response_hash_match"
+          },
+          {
+            "name": "on_fail",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "auto_refund"
+            },
+            "example": "auto_refund"
           }
         ],
         "responses": {
@@ -55690,37 +55765,34 @@
         "description": "x402-chargeback-risk: what does refund/chargeback exposure cost an x402 seller per year? Pure offline model: give price_usdc, refund_rate_pct and calls_per_day; get expected refund claims, annual dollar exposure, a worst-month tail proxy and a verdict (cb_negligible / cb_manageable / cb_serious / cb_critical) with every number rounded to 4 decimals and thresholds shown. No network, deterministic. $0.002 on Base.",
         "parameters": [
           {
-            "name": "url",
+            "name": "price_usdc",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "https://seller.example.com"
+              "example": "0.01"
             },
-            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
-            "example": "https://sipiteno.com"
+            "example": "0.01"
           },
           {
-            "name": "slug",
+            "name": "refund_rate_pct",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "sipiteno-agent-pre-checks"
+              "example": "2"
             },
-            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
-            "example": "sipiteno-agent-pre-checks"
+            "example": "2"
           },
           {
-            "name": "days_back",
+            "name": "calls_per_day",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "30"
+              "example": "100"
             },
-            "description": "look-back window in days, 7-90, default 30",
-            "example": "30"
+            "example": "100"
           }
         ],
         "responses": {
@@ -56602,37 +56674,74 @@
         "description": "x402-vendor-allowlist: checksummed vendor allowlist for x402 agent spending. mode=make builds a canonical va.v1 spec (registrable domains, per-day atomic cap, human-approval threshold, expiry, sha256 checksum, self-check proving off-list vendors are denied); mode=check evaluates one vendor call - allowed / human_approval_required / denied_not_listed / denied_expired. Agents spend only with pre-approved sellers. Offline, deterministic. $0.002 on Base.",
         "parameters": [
           {
-            "name": "url",
+            "name": "mode",
             "in": "query",
-            "required": false,
+            "required": true,
             "schema": {
               "type": "string",
-              "example": "https://seller.example.com"
+              "example": "make"
             },
-            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
-            "example": "https://sipiteno.com"
+            "example": "make"
           },
           {
-            "name": "slug",
+            "name": "owner",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "sipiteno-agent-pre-checks"
+              "example": "agent-owner.example"
             },
-            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
-            "example": "sipiteno-agent-pre-checks"
+            "example": "agent-owner.example"
           },
           {
-            "name": "days_back",
+            "name": "vendors",
             "in": "query",
             "required": false,
             "schema": {
               "type": "string",
-              "example": "30"
+              "example": "[{\"name\":\"Example Data\",\"domain\":\"https://shop.billing.example.com/checkout\",\"category\":\"data\",\"max_atomic_per_call\":500}]"
             },
-            "description": "look-back window in days, 7-90, default 30",
-            "example": "30"
+            "example": "[{\"name\":\"Example Data\",\"domain\":\"https://shop.billing.example.com/checkout\",\"category\":\"data\",\"max_atomic_per_call\":500}]"
+          },
+          {
+            "name": "max_total_spend_atomic_per_day",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "10000"
+            },
+            "example": "10000"
+          },
+          {
+            "name": "human_approval_above_atomic",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "500"
+            },
+            "example": "500"
+          },
+          {
+            "name": "expires_at",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "2027-01-01T00:00:00Z"
+            },
+            "example": "2027-01-01T00:00:00Z"
+          },
+          {
+            "name": "now",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "2026-12-14T12:00:00.000Z"
+            },
+            "example": "2026-12-14T12:00:00.000Z"
           }
         ],
         "responses": {
@@ -56751,39 +56860,6 @@
         "description": "Grade how much money-handling autonomy an AI agent has earned on the delegation arc: advisor, researcher, rule-bound, verified-autonomous, full-autonomy. mode=grade scores real actions (purchase/execute with had_rule, within_budget, vendor_listed, receipt_kept) into level 0-4 with risk flags; mode=plan builds promotion steps from current_level to target_level with promote/rollback criteria and daily spend caps. x402-delegation-arc is offline and deterministic. $0.002 USDC on Base.",
         "parameters": [
           {
-            "name": "url",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "https://seller.example.com"
-            },
-            "description": "seller origin or endpoint URL, e.g. https://seller.example.com",
-            "example": "https://sipiteno.com"
-          },
-          {
-            "name": "slug",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "sipiteno-agent-pre-checks"
-            },
-            "description": "x402-list.com service slug, e.g. sipiteno-agent-pre-checks",
-            "example": "sipiteno-agent-pre-checks"
-          },
-          {
-            "name": "days_back",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string",
-              "example": "30"
-            },
-            "description": "look-back window in days, 7-90, default 30",
-            "example": "30"
-          },
-          {
             "name": "mode",
             "in": "query",
             "required": true,
@@ -56791,8 +56867,17 @@
               "type": "string",
               "example": "grade"
             },
-            "description": "grade | plan",
             "example": "grade"
+          },
+          {
+            "name": "actions",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "[{\"type\":\"purchase\",\"had_rule\":true,\"within_budget\":true}]"
+            },
+            "example": "[{\"type\":\"purchase\",\"had_rule\":true,\"within_budget\":true}]"
           }
         ],
         "responses": {
