@@ -61,7 +61,7 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
       const p = bySlug.get(path);
       if (p) {
         const fresh = catalogEntry(p);
-        have = { ...have, description: fresh.description, accepts: fresh.accepts, priceUsdc: fresh.priceUsdc, methods: fresh.methods, method: fresh.method, x402Version: fresh.x402Version };
+        have = { ...have, description: fresh.description, accepts: fresh.accepts, priceUsdc: fresh.priceUsdc, methods: fresh.methods, method: fresh.method, x402Version: fresh.x402Version, category: (known.get(path) || {}).category || have.category || fresh.category };
       }
       out.push(have);
     } else if (bySlug.has(path)) out.push(catalogEntry(bySlug.get(path)));
@@ -111,6 +111,13 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
     d.services = svcOut;
     console.log(`well-known ${f}: services ${svcBefore} -> ${svcOut.length}`);
   }
+  // API quality audit 27 Dec 2026: both discovery files must carry the same
+  // top-level pointers; x402.json was missing mcp/openapi/x402/accepts/repository.
+  d.mcp = d.mcp || "https://sipiteno.com/api/mcp-x402";
+  d.openapi = d.openapi || "https://sipiteno.com/openapi.json";
+  d.x402 = d.x402 || "2";
+  d.accepts = d.accepts || [{ scheme: "exact", network: "eip155:8453", version: "2", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: PAY_TO }];
+  d.repository = d.repository || "github.com/Sipi-bot/sipiteno-x402";
   d.generated_at = new Date().toISOString();
   d.payment_protocols = ["x402_v2", "mpp"];
   d.mpp = { scheme: "Payment", method: "tempo", network: "tempo:4217" };
