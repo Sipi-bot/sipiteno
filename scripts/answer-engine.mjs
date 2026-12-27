@@ -48,7 +48,10 @@ function unescapeJson(s) {
 
 // Pull the Article schema description, trim to <=~55 words / 2 sentences.
 function extractAnswer(html) {
-  const m = html.match(/"@type":\s*"Article"[\s\S]*?"description":\s*"((?:[^"\\]|\\.)*)"/);
+  // Stay inside the Article script block: a page whose Article schema has no
+  // description must not borrow the next schema's description (for example the
+  // Organization disambiguation block injected before this step runs).
+  const m = html.match(/"@type":\s*"Article"(?:(?!<\/script>)[\s\S])*?"description":\s*"((?:[^"\\]|\\.)*)"/);
   if (!m) return null;
   let text = unescapeJson(m[1]);
   if (!text || text.length < 40) return null;
