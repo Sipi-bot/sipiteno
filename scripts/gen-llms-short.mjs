@@ -123,6 +123,7 @@ lines.push("- OpenAPI: https://sipiteno.com/openapi.json");
 lines.push("- Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json");
 lines.push(`- Full tool list (${F.count} tools with price): https://sipiteno.com/llms-full.txt`);
 lines.push("- Sitemap: https://sipiteno.com/sitemap.xml");
+lines.push("- Attribution supported: send X-PaidByBots-Ref and/or X-Sipi-Referral on paid calls; the unpaid 402 echoes sanitized values in response headers and body.attribution, and paid success logs the referrer and may return a signed receipt. Spec and signed receipt spec: https://paidbybots.com/attribution-spec");
 lines.push("");
 lines.push("## Other Sipiteno offers");
 lines.push("");

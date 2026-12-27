@@ -19,6 +19,7 @@ import { attachPaidReceipt } from "./paid-receipt.mjs";
 import { applyParamAliases } from "./x402tools/preview.mjs";
 import { capFetchTimeout } from "./x402tools/common.mjs";
 import { wrapSuccessJson } from "./kristo-seller-next-step.mjs";
+import { attributionEcho, attributionResponseHeaders } from "./referral.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -254,7 +255,7 @@ export function challengeFor(tool, payTo, opts = {}) {
   // Top-level + accepts[] description: x402 v2 carries it under resource, but
   // some buyer-side validators (e.g. PayAPI) still probe the v1-style fields.
   // Additive and harmless to v2 parsers; removes a whole class of listing 400s.
-  const challenge = { x402Version: 2, error: "Payment required", description: disc.description, resource, accepts, extensions, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", feedback: { url: PUBLIC_URL + "/api/x402-feedback", note: "free: rate this API or request a new endpoint, optionally with what you would pay for it (params: tool, verdict=good|bad|idea, message, want, would_pay, contact)" }, howto, payment_safety: "No charge on error: payment settles only after a successful response." };
+  const challenge = { x402Version: 2, error: "Payment required", description: disc.description, resource, accepts, extensions, facilitator: facilitators.default, facilitatorCdp: facilitators.cdp, paymentHeader: "X-PAYMENT", feedback: { url: PUBLIC_URL + "/api/x402-feedback", note: "free: rate this API or request a new endpoint, optionally with what you would pay for it (params: tool, verdict=good|bad|idea, message, want, would_pay, contact)" }, howto, payment_safety: "No charge on error: payment settles only after a successful response.", attribution: attributionEcho(null) };
   return { requirements, resource, bazaar, facilitators, challenge };
 }
 
@@ -324,10 +325,10 @@ function setCommonHeaders(res) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("CDN-Cache-Control", "no-store");
   res.setHeader("Vercel-CDN-Cache-Control", "no-store");
-  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Authorization, X-RapidAPI-Proxy-Secret, Origin, X-Sipi-Referral, X-Referrer");
+  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, X-RPPL-TX, Authorization, X-RapidAPI-Proxy-Secret, Origin, X-PaidByBots-Ref, X-Sipi-Referral, X-Referrer");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,SIGN-IN-WITH-X,X-RapidAPI-Proxy-Secret,X-Sipi-Referral,X-Referrer");
-  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-RateLimit-Remaining,X-Partner,X-Sipi-Receipt-Sig");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-RPPL-TX,SIGN-IN-WITH-X,X-RapidAPI-Proxy-Secret,X-PaidByBots-Ref,X-Sipi-Referral,X-Referrer");
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-RateLimit-Remaining,X-Partner,X-Sipi-Receipt-Sig,X-PaidByBots-Ref,X-Sipi-Referral,X-Attribution-Spec");
   res.setHeader("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 }
 
@@ -433,7 +434,7 @@ function normalizeToolOut(out) {
   return out;
 }
 
-export function unpaidChallengePayload(tool, env = process.env) {
+export function unpaidChallengePayload(tool, env = process.env, req = null) {
   const payTo = String((env && env.SIPI_X402_PAY_TO_WALLET) || "").trim();
   if (!payTo) return null;
   const built = challengeFor(tool, payTo, { xrpl: false, env });
@@ -442,7 +443,8 @@ export function unpaidChallengePayload(tool, env = process.env) {
   return {
     challenge,
     slimB64,
-    body: { ...challenge, error: "Payment required" },
+    body: { ...challenge, error: "Payment required", attribution: attributionEcho(req) },
+    attributionHeaders: attributionResponseHeaders(req),
   };
 }
 
@@ -452,6 +454,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   const env = deps.env || process.env;
   wrapSuccessJson(res, tool, env);
   setCommonHeaders(res);
+  for (const [k, v] of Object.entries(attributionResponseHeaders(req))) res.setHeader(k, v);
   if (req.method === "OPTIONS") return res.status(204).end();
   const allowedMethod = tool.method === "POST" ? "POST" : "GET";
   const earlyLog = (status, billed) => logCall({ route: tool.path, http_status: status, billed: isHealthProbe(req) ? "health" : billed }, { env, fetch: fetchImpl });
@@ -473,7 +476,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     }
     const { challenge: probeChallengeRaw } = challengeFor(tool, PAY_TO, { xrpl: false, env });
     const probeChallenge = advertiseCardOnChallenge(tool, env, probeChallengeRaw);
-    const probeBody = { ...probeChallenge, error: "Payment required", note: `Use ${allowedMethod} on ${tool.path}; invalid input is rejected before the 402 challenge.` };
+    const probeBody = { ...probeChallenge, error: "Payment required", attribution: attributionEcho(req), note: `Use ${allowedMethod} on ${tool.path}; invalid input is rejected before the 402 challenge.` };
     // B1: slim base64 blob in the header; full terms stay in the JSON body.
     const probeB64 = b64Slim(probeChallenge);
     res.setHeader("PAYMENT-REQUIRED", probeB64);
@@ -515,7 +518,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     }, { env, fetch: fetchImpl });
   }
   async function paymentRequired(error, extra = {}, ev = {}) {
-    const body = { ...challenge, error, ...(tool.freeTier ? { free_tier: tool.freeTier.info() } : {}), ...extra };
+    const body = { ...challenge, error, attribution: attributionEcho(req), ...(tool.freeTier ? { free_tier: tool.freeTier.info() } : {}), ...extra };
     // B1: slim base64 blob in the header; the body keeps the full challenge
     // (description, schema, extensions.bazaar) plus the error context.
     const slimB64 = b64Slim(challenge);

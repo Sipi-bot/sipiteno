@@ -114,6 +114,13 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
   d.generated_at = new Date().toISOString();
   d.payment_protocols = ["x402_v2", "mpp"];
   d.mpp = { scheme: "Payment", method: "tempo", network: "tempo:4217" };
+  d.attribution = {
+    supported: true,
+    headers: ["X-PaidByBots-Ref", "X-Sipi-Referral"],
+    spec: "https://paidbybots.com/attribution-spec",
+    signed_receipt_spec: "https://paidbybots.com/attribution-spec",
+    echo: "Unpaid 402 echoes sanitized values in response headers and body.attribution; paid success logs the referrer and may return a signed receipt.",
+  };
   applyDiscoveryFacilitator(d, process.env);
   const next = JSON.stringify(d, null, 2) + (raw.endsWith("\n") ? "\n" : "");
   if (next !== raw) writeFileSync(f, next);

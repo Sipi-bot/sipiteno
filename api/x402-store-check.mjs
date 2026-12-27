@@ -9,6 +9,7 @@ import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
+import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -98,11 +99,12 @@ export default async function handler(req, res, deps = {}) {
   res.setHeader("Cache-Control", "no-store, max-age=0");
   res.setHeader("CDN-Cache-Control", "no-store");
   res.setHeader("Vercel-CDN-Cache-Control", "no-store");
-  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, Origin");
+  res.setHeader("Vary", "PAYMENT-SIGNATURE, X-PAYMENT, Origin, X-PaidByBots-Ref, X-Sipi-Referral, X-Referrer");
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-Sipi-Referral,X-Referrer");
-  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-Sipi-Receipt-Sig");
+  res.setHeader("Access-Control-Allow-Headers", "Authorization,Content-Type,PAYMENT-SIGNATURE,X-PAYMENT,X-PaidByBots-Ref,X-Sipi-Referral,X-Referrer");
+  res.setHeader("Access-Control-Expose-Headers", "PAYMENT-REQUIRED,PAYMENT-RESPONSE,X-PAYMENT-RESPONSE,EXTENSION-RESPONSES,WWW-Authenticate,X-Sipi-Receipt-Sig,X-PaidByBots-Ref,X-Sipi-Referral,X-Attribution-Spec");
   res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
+  for (const [k, v] of Object.entries(attributionResponseHeaders(req))) res.setHeader(k, v);
   if (req.method === "OPTIONS") return res.status(204).end();
 
   const health = isHealthProbe(req);
@@ -238,6 +240,7 @@ export default async function handler(req, res, deps = {}) {
     paymentHeader: "X-PAYMENT",
     howto: "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header.",
     payment_safety: "No charge on error: payment settles only after a real answer from the store.",
+    attribution: attributionEcho(req),
   };
 
   async function paymentRequired(error, extra = {}, ev = {}) {

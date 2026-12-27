@@ -95,6 +95,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 - Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json
 - Full tool list (673 tools with price): https://sipiteno.com/llms-full.txt
 - Sitemap: https://sipiteno.com/sitemap.xml
+- Attribution supported: send X-PaidByBots-Ref and/or X-Sipi-Referral on paid calls; the unpaid 402 echoes sanitized values in response headers and body.attribution, and paid success logs the referrer and may return a signed receipt. Spec and signed receipt spec: https://paidbybots.com/attribution-spec
 
 ## Other Sipiteno offers
 

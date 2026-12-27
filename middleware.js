@@ -73,8 +73,8 @@ async function bodyArrived(request, waitMs) {
   }
 }
 
-function unpaid402(tool) {
-  const payload = unpaidChallengePayload(tool, process.env);
+function unpaid402(tool, request) {
+  const payload = unpaidChallengePayload(tool, process.env, request);
   if (!payload) return next();
   const body = tool.slug === "mydata-precheck"
     ? { ...payload.body, disclaimer: MYDATA_DISCLAIMER }
@@ -87,7 +87,8 @@ function unpaid402(tool) {
       "cdn-cache-control": "no-store",
       "vercel-cdn-cache-control": "no-store",
       "access-control-allow-origin": "*",
-      "access-control-expose-headers": "PAYMENT-REQUIRED,WWW-Authenticate",
+      "access-control-expose-headers": "PAYMENT-REQUIRED,WWW-Authenticate,X-PaidByBots-Ref,X-Sipi-Referral,X-Attribution-Spec",
+      ...Object.fromEntries(Object.entries(payload.attributionHeaders || {}).map(([k, v]) => [k.toLowerCase(), v])),
       "payment-required": payload.slimB64,
       "www-authenticate": `Payment ${payload.slimB64}`,
     },
@@ -119,7 +120,7 @@ export default async function middleware(request) {
     const tool = POST_TOOLS[slug];
     if (tool && !hasPayment(request) && declaresBody(request)) {
       const arrived = await bodyArrived(request, BODY_WAIT_MS);
-      if (!arrived) return unpaid402(tool);
+      if (!arrived) return unpaid402(tool, request);
     }
   }
 
