@@ -67,6 +67,7 @@ lines.push("- [Agent Fleet Digest](https://sipiteno.com/agent-fleet-digest): wee
 lines.push("- [402Watch](https://sipiteno.com/x402watch): buyer-perspective canary for x402 sellers; $29/month");
 lines.push("- [Organic Payer Audit](https://sipiteno.com/audit): $750 one-time, free sample first, $29 Fix credited, no material gap no charge");
 lines.push("- [402 Preflight Checker](https://sipiteno.com/preflight): free 0 to 100 score, top 3 leaks, unpaid probes only");
+lines.push("- [Agent Discovery Rank Tracker](https://sipiteno.com/rank-tracker): free 5-query PaidByBots rank sample, $29 per month Watch bundle for 25 queries with weekly rank history, $99 Category Rank Report, sponsored labelled and separate, rank never for sale, verified paid calls zero until tx hash");
 lines.push("- [x402 Demand Index](https://sipiteno.com/demand-index): weekly dated probe evidence, method published, no invented volume");
 lines.push("- [Merchant UCP Audit](https://sipiteno.com/merchants): free scan, audit $149, Launch Check $499");
 lines.push("- [Agent Launch](https://sipiteno.com/pricing): $499 one-time merchant launch");
