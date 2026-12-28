@@ -123,6 +123,10 @@ export default function AgentHome() {
                   <span className="mt-1 block text-sm text-muted-foreground">{t.price} per call</span>
                 </a>
               ))}
+              <a href="/agent-payee-checks" className="block border rounded-lg p-4 bg-background hover:border-primary/40 transition-colors">
+                <span className="font-medium">Agent Payee Checks</span>
+                <span className="mt-1 block text-sm text-muted-foreground">$0.02 per payee</span>
+              </a>
             </div>
             <p className="mt-6">
               <a href="/x402-tools" className="text-primary underline underline-offset-4">
