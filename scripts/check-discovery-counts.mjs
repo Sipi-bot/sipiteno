@@ -43,7 +43,7 @@ function countPaid(items) {
     if (it.item) n += countPaid(it.item);
     else if (it.request) {
       const raw = typeof it.request.url === "string" ? it.request.url : (it.request.url && it.request.url.raw) || "";
-      if (!String(raw).includes("-preview")) n++;
+      if (PAID.some((p) => String(raw).replace("https://sipiteno.com", "") === (p.tool.path || `/api/x402/${p.slug}`))) n++;
     }
   }
   return n;
@@ -74,13 +74,77 @@ let nullable = 0;
 })(oa);
 if (nullable) errors.push(`openapi.json still has ${nullable} nullable:true fields`);
 
+// Exact parity, not only counts. A same-count stale surface is still drift.
+const paidPaths = PAID.map((p) => p.tool.path || `/api/x402/${p.slug}`);
+const paidPathSet = new Set(paidPaths);
+if (paidPathSet.size !== paid) errors.push(`PAID registry has duplicate paths: ${paidPathSet.size} unique != ${paid}`);
+
+for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
+  if (!existsSync(f)) continue;
+  const d = readJson(f);
+  const resources = new Map((d.resources || []).map((r) => [r.path || String(r.url || "").replace("https://sipiteno.com", ""), r]));
+  const services = new Map((d.services || []).map((s) => [String(s.endpoint || "").replace("https://sipiteno.com", ""), s]));
+  for (const p of PAID) {
+    const path = p.tool.path || `/api/x402/${p.slug}`;
+    const method = p.method || p.tool.method || "GET";
+    const r = resources.get(path);
+    const s = services.get(path);
+    if (!r) { errors.push(`${f} resource missing ${path}`); continue; }
+    if (!s) { errors.push(`${f} service missing ${path}`); continue; }
+    if (r.method !== method || s.method !== method) errors.push(`${f} ${path} method resource=${r.method} service=${s.method} != ${method}`);
+    if (String(r.accepts?.[0]?.amount) !== String(p.tool.priceAtomic)) errors.push(`${f} ${path} resource amount ${r.accepts?.[0]?.amount} != ${p.tool.priceAtomic}`);
+    if (Number(s.price_atomic) !== Number(p.tool.priceAtomic)) errors.push(`${f} ${path} service price_atomic ${s.price_atomic} != ${p.tool.priceAtomic}`);
+    if (!r.category || r.category !== s.category) errors.push(`${f} ${path} category resource=${r.category} service=${s.category}`);
+    if (!r.preview || r.preview !== s.preview) errors.push(`${f} ${path} preview resource=${r.preview} service=${s.preview}`);
+    if (!r.path || !r.output || !r.network || !r.asset) errors.push(`${f} ${path} resource shape incomplete`);
+    if ((r.serviceName || "").length > 32 || (s.serviceName || "").length > 32) errors.push(`${f} ${path} serviceName over 32 chars`);
+    if ((r.tags || []).length > 5 || (r.tags || []).some((t) => String(t).length > 32)) errors.push(`${f} ${path} tags over Bazaar limits`);
+  }
+  for (const path of resources.keys()) if (!paidPathSet.has(path)) errors.push(`${f} stale resource ${path}`);
+  for (const path of services.keys()) if (!paidPathSet.has(path)) errors.push(`${f} stale service ${path}`);
+}
+
+function postmanPaths(items, out = []) {
+  for (const it of items || []) {
+    if (it.item) postmanPaths(it.item, out);
+    else if (it.request) {
+      const raw = typeof it.request.url === "string" ? it.request.url : (it.request.url && it.request.url.raw) || "";
+      out.push(String(raw).replace("https://sipiteno.com", ""));
+    }
+  }
+  return out;
+}
+const pmPaths = postmanPaths(postman.item);
+for (const path of paidPaths) if (!pmPaths.includes(path)) errors.push(`postman missing ${path}`);
+for (const path of pmPaths) if (!paidPathSet.has(path)) errors.push(`postman stale ${path}`);
+
 for (const p of PAID) {
-  if (p.method !== "POST") continue;
-  const path = p.tool.path;
-  const methods = oa.paths[path] || {};
-  if (!methods.post) errors.push(`openapi ${path} missing POST`);
-  const svc = ((readJson("public/.well-known/x402").services) || []).find((s) => String(s.endpoint || "").endsWith(path));
-  if (svc && String(svc.method).toUpperCase() !== "POST") errors.push(`well-known service ${path} method ${svc.method} != POST`);
+  const path = p.tool.path || `/api/x402/${p.slug}`;
+  const method = String(p.method || p.tool.method || "GET").toLowerCase();
+  const op = oa.paths[path] && oa.paths[path][method];
+  if (!op) { errors.push(`openapi ${path} missing ${method.toUpperCase()}`); continue; }
+  const amount = op["x-payment-info"]?.offers?.[0]?.amount;
+  if (String(amount) !== String(p.tool.priceAtomic)) errors.push(`openapi ${path} x-payment-info amount ${amount} != ${p.tool.priceAtomic}`);
+  const expectedParams = Object.keys(p.tool.params || {}).sort();
+  const actualParams = method === "post"
+    ? Object.keys(op.requestBody?.content?.["application/json"]?.schema?.properties || {}).sort()
+    : (op.parameters || []).map((x) => x.name).sort();
+  if (JSON.stringify(actualParams) !== JSON.stringify(expectedParams)) {
+    errors.push(`openapi ${path} params ${actualParams.join(",")} != ${expectedParams.join(",")}`);
+  }
+  const required = method === "post"
+    ? (op.requestBody?.content?.["application/json"]?.schema?.required || [])
+    : (op.parameters || []).filter((x) => x.required).map((x) => x.name);
+  if (JSON.stringify([...required].sort()) !== JSON.stringify([...(p.tool.required || [])].sort())) {
+    errors.push(`openapi ${path} required ${required.join(",")} != ${(p.tool.required || []).join(",")}`);
+  }
+  if (!op["x-sipiteno-preview"]) errors.push(`openapi ${path} missing preview link`);
+}
+for (const path of Object.keys(oa.paths || {})) {
+  if (path.endsWith("-preview") && !paidPathSet.has(path)) continue;
+  if ((path.startsWith("/api/x402/") || path === "/api/x402" || path === "/api/x402-store-check") && !paidPathSet.has(path)) {
+    errors.push(`openapi stale paid path ${path}`);
+  }
 }
 
 const res = {

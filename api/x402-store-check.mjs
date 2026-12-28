@@ -10,6 +10,7 @@ import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
+import { slimChallengeHeader } from "./_lib/x402-paid.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -246,8 +247,7 @@ export default async function handler(req, res, deps = {}) {
   async function paymentRequired(error, extra = {}, ev = {}) {
     const body = { ...challenge, error, ...extra };
     // B1: slim base64 blob in the header; full terms stay in the JSON body.
-    const slim = { x402Version: 2, resource: { url: resource.url, mimeType: resource.mimeType || "application/json" }, accepts };
-    const slimB64 = Buffer.from(JSON.stringify(slim)).toString("base64");
+    const slimB64 = Buffer.from(JSON.stringify(slimChallengeHeader(challenge))).toString("base64");
     res.setHeader("PAYMENT-REQUIRED", slimB64);
     const waValues = [`Payment ${slimB64}`];
     const tempoChallenge = await tempoChallengeFor({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);

@@ -1,9 +1,12 @@
 #!/usr/bin/env node
 // Rebuild public/openapi.json into an agent-ready OpenAPI 3.1 document.
-// Source of truth: existing path metadata + tool modules (params, outputSchema, price).
+// Source of truth: PAID registry (path, method, params, price) plus existing
+// curated summaries. Missing paid paths are added, stale paid paths removed,
+// and x-payment-info is refreshed on every run.
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { PAID } from "../api/mcp-x402.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const OA_PATH = path.join(ROOT, "public/openapi.json");
@@ -105,6 +108,60 @@ async function loadTools() {
     }
   }
   return byPath;
+}
+
+function paramSchema(tool, name, p) {
+  const example = tool.exampleQuery ? tool.exampleQuery[name] : undefined;
+  const type = p.type || (typeof example === "number" ? "number" : typeof example === "boolean" ? "boolean" : Array.isArray(example) ? "array" : "string");
+  const schema = { type };
+  if (p.enum) schema.enum = p.enum;
+  if (p.pattern) schema.pattern = p.pattern;
+  if (p.default !== undefined) schema.default = p.default;
+  if (example !== undefined && example !== "") schema.example = example;
+  return schema;
+}
+
+function canonicalParameters(tool) {
+  return Object.entries(tool.params || {}).map(([name, p]) => {
+    const param = {
+      name,
+      in: "query",
+      required: (tool.required || []).includes(name),
+      schema: paramSchema(tool, name, p || {}),
+      description: (p && p.description) || PARAM_DESCRIPTIONS[name] || `${name} parameter`,
+    };
+    const example = tool.exampleQuery ? tool.exampleQuery[name] : undefined;
+    if (example !== undefined && example !== "") param.example = example;
+    return param;
+  });
+}
+
+function canonicalRequestBody(tool) {
+  const properties = {};
+  for (const [name, p] of Object.entries(tool.params || {})) {
+    properties[name] = {
+      ...paramSchema(tool, name, p || {}),
+      description: (p && p.description) || PARAM_DESCRIPTIONS[name] || `${name} parameter`,
+    };
+  }
+  return {
+    required: (tool.required || []).length > 0,
+    content: {
+      "application/json": {
+        schema: {
+          type: "object",
+          properties,
+          required: tool.required || [],
+          additionalProperties: false,
+        },
+        example: tool.exampleQuery || {},
+      },
+    },
+  };
+}
+
+function previewPathFor(apiPath) {
+  return apiPath === "/api/x402" ? "/api/x402-preview" : `${apiPath}-preview`;
 }
 
 function successSchema(tool, existing) {
@@ -235,6 +292,8 @@ function callExamplesFor(apiPath) {
 }
 
 function isPreviewPath(apiPath) {
+  // One paid slug itself ends in -preview. Registry membership wins.
+  if (typeof paidByPath !== "undefined" && paidByPath.has(apiPath)) return false;
   return String(apiPath).endsWith("-preview") || apiPath === "/api/x402/source-search-preview";
 }
 
@@ -245,7 +304,53 @@ function isPaidPath(apiPath, op) {
 }
 
 const tools = await loadTools();
+// PAID registry is authoritative for path, method, params and price.
+const paidByPath = new Map();
+for (const p of PAID) {
+  const apiPath = p.tool.path || `/api/x402/${p.slug}`;
+  paidByPath.set(apiPath, p);
+  tools.set(apiPath, p.tool);
+}
 const oa = JSON.parse(fs.readFileSync(OA_PATH, "utf8"));
+oa.paths = oa.paths || {};
+
+// Remove stale paid paths that left the registry. Preview paths stay.
+for (const apiPath of Object.keys(oa.paths)) {
+  if (isPreviewPath(apiPath)) continue;
+  if ((apiPath.startsWith("/api/x402/") || apiPath === "/api/x402" || apiPath === "/api/x402-store-check") && !paidByPath.has(apiPath)) {
+    delete oa.paths[apiPath];
+  }
+}
+
+// Add every missing paid path and refresh canonical operation fields.
+for (const [apiPath, p] of paidByPath) {
+  const tool = p.tool;
+  const method = String(p.method || tool.method || "GET").toLowerCase();
+  oa.paths[apiPath] = oa.paths[apiPath] || {};
+  const methods = oa.paths[apiPath];
+  if (!methods[method]) {
+    const other = method === "post" ? methods.get : methods.post;
+    methods[method] = other || {
+      summary: tool.serviceName || p.slug,
+      description: tool.description || p.slug,
+      tags: (tool.tags || ["x402"]).slice(0, 5),
+      responses: {},
+    };
+    if (other) delete methods[method === "post" ? "get" : "post"];
+  }
+  const op = methods[method];
+  op.summary = op.summary || tool.serviceName || p.slug;
+  op.description = tool.description || op.description || p.slug;
+  op.tags = (tool.tags || op.tags || ["x402"]).slice(0, 5);
+  op["x-sipiteno-preview"] = `https://sipiteno.com${previewPathFor(apiPath)}`;
+  if (method === "post") {
+    op.requestBody = canonicalRequestBody(tool);
+    delete op.parameters;
+  } else {
+    op.parameters = canonicalParameters(tool);
+    delete op.requestBody;
+  }
+}
 
 oa.openapi = oa.openapi || "3.1.0";
 oa.components = oa.components || {};
@@ -353,10 +458,14 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
 
     op.responses = op.responses || {};
     const preview = isPreviewPath(apiPath);
-    const paid = !preview && (Boolean(op["x-payment-info"]) || (tool && tool.priceAtomic !== undefined && String(apiPath).startsWith("/api/x402/") && !preview));
+    const paid = !preview && paidByPath.has(apiPath);
 
-    if (paid && tool && tool.priceAtomic !== undefined && !op["x-payment-info"]) {
+    if (paid && tool && tool.priceAtomic !== undefined) {
+      // Always refresh: filling only when missing let a stale $0.15 bundle
+      // price survive on agent-payee-checks while live price was $0.02.
       op["x-payment-info"] = paymentInfo(tool);
+    } else if (preview) {
+      delete op["x-payment-info"];
     }
     if (paid) {
       op.security = [{ x402Payment: [] }, { mppPayment: [] }];
@@ -403,5 +512,6 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
 }
 
 convertNullable(oa);
+oa.paths = Object.fromEntries(Object.entries(oa.paths).sort(([a], [b]) => a.localeCompare(b)));
 fs.writeFileSync(OA_PATH, JSON.stringify(oa, null, 2) + "\n");
 console.log("wrote", OA_PATH, "paths", Object.keys(oa.paths).length, "operationIds", seenIds.size);

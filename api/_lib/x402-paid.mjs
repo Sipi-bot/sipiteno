@@ -339,7 +339,9 @@ import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./x40
 
 // B1 17 Dec: the PAYMENT-REQUIRED header must stay under 1.8 KB (large base64
 // blobs trip HEADERS_OVERFLOW in Node/edge proxies before the client signs).
-// Compact bazaar info is included when the base64 stays at or under 1750 bytes.
+// Compact bazaar info and a compact valid schema are included when the base64
+// stays at or under 1750 bytes. Schema has priority over output examples:
+// header-only validators read extensions.bazaar.schema from this header.
 // The full schema and untruncated examples stay in the 402 JSON body.
 export const HEADER_B64_MAX = 1750;
 
@@ -390,40 +392,108 @@ function headerFits(obj) {
   return Buffer.from(JSON.stringify(obj)).toString("base64").length <= HEADER_B64_MAX;
 }
 
-function withBazaarInfo(slim, info) {
-  return { ...slim, extensions: { bazaar: { info } } };
+export function compactBazaarSchema(info) {
+  const input = (info && info.input) || {};
+  // Parameter names and examples stay in info; the full body schema carries
+  // per-parameter types. Repeating them here crowded serviceName and tags
+  // out of the header cap.
+  const paramsSchema = { type: "object", additionalProperties: true };
+  const inputProps = {
+    type: { const: "http" },
+    method: { enum: [input.method || "GET"] },
+  };
+  if (input.method === "POST") {
+    inputProps.bodyType = { enum: ["json"] };
+    inputProps.body = paramsSchema;
+  } else {
+    inputProps.queryParams = paramsSchema;
+  }
+  return {
+    $schema: "https://json-schema.org/draft/2020-12/schema",
+    type: "object",
+    properties: {
+      input: {
+        type: "object",
+        properties: inputProps,
+        required: input.method === "POST" ? ["type", "method", "body"] : ["type", "method"],
+      },
+      output: { type: "object" },
+    },
+    required: ["input"],
+  };
 }
 
-function slimProtocolHeader(challenge) {
+function withBazaar(slim, info, bazaarMeta = {}) {
+  return {
+    ...slim,
+    extensions: {
+      bazaar: {
+        info,
+        schema: compactBazaarSchema(info),
+        ...(bazaarMeta.category ? { category: String(bazaarMeta.category).slice(0, 32) } : {}),
+        ...(Array.isArray(bazaarMeta.tags) && bazaarMeta.tags.length
+          ? { tags: bazaarMeta.tags.slice(0, 5).map((t) => String(t).slice(0, 32)) }
+          : {}),
+      },
+    },
+  };
+}
+
+function slimProtocolHeader(challenge, { rich = true } = {}) {
+  const resource = challenge.resource || {};
   return {
     x402Version: challenge.x402Version,
-    resource: { url: challenge.resource.url, mimeType: challenge.resource.mimeType || "application/json" },
-    accepts: challenge.accepts,
+    resource: {
+      url: resource.url,
+      mimeType: resource.mimeType || "application/json",
+      ...(rich && resource.serviceName ? { serviceName: String(resource.serviceName).slice(0, 32) } : {}),
+      ...(rich && Array.isArray(resource.tags) && resource.tags.length
+        ? { tags: resource.tags.slice(0, 5).map((t) => String(t).slice(0, 32)) }
+        : {}),
+    },
+    // Description lives in the body challenge. Repeating it in accepts[0]
+    // pushed every header over the cap and crowded out bazaar schema.
+    accepts: (challenge.accepts || []).map(({ description, ...accept }) => accept),
   };
 }
 
 export function slimChallengeHeader(challenge) {
-  const slim = slimProtocolHeader(challenge);
-  const info = challenge && challenge.extensions && challenge.extensions.bazaar && challenge.extensions.bazaar.info;
+  const bazaar = challenge && challenge.extensions && challenge.extensions.bazaar;
+  const info = bazaar && bazaar.info;
   const compact = compactBazaarInfo(info);
-  if (!compact) return slim;
-  const candidates = [
+  if (!compact) return slimProtocolHeader(challenge, { rich: false });
+  const tighter = compactBazaarInfo(info, { max: 24 });
+  const infos = [
     compact,
     { input: compact.input, output: { type: "json", example: { ok: true } } },
     { input: compact.input },
+    ...(tighter
+      ? [
+          { input: tighter.input, output: { type: "json", example: { ok: true } } },
+          { input: tighter.input },
+        ]
+      : []),
   ];
-  const tighter = compactBazaarInfo(info, { max: 24 });
-  if (tighter) {
-    candidates.push(
-      { input: tighter.input, output: { type: "json", example: { ok: true } } },
-      { input: tighter.input },
-    );
+  // Rich resource first, then bare resource. Every candidate keeps schema.
+  // Bazaar category/tags duplicate resource tags, so they yield first.
+  for (const rich of [true, false]) {
+    const slim = slimProtocolHeader(challenge, { rich });
+    for (const meta of [{}, bazaar]) {
+      for (const candidate of infos) {
+        const withExt = withBazaar(slim, candidate, meta);
+        if (headerFits(withExt)) return withExt;
+      }
+    }
   }
-  for (const candidate of candidates) {
-    const withExt = withBazaarInfo(slim, candidate);
-    if (headerFits(withExt)) return withExt;
-  }
-  return slim;
+  // Last resort still carries a valid schema with the smallest input shape.
+  const minimal = {
+    input: {
+      type: "http",
+      method: compact.input.method || "GET",
+      ...(compact.input.method === "POST" ? { bodyType: "json", body: {} } : { queryParams: {} }),
+    },
+  };
+  return withBazaar(slimProtocolHeader(challenge, { rich: false }), minimal, {});
 }
 const b64Slim = (challenge) => Buffer.from(JSON.stringify(slimChallengeHeader(challenge))).toString("base64");
 
