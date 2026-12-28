@@ -1,6 +1,6 @@
 // Attach referral attribution and an optional Ed25519 receipt to a successful
 // paid response. Never throws into the paid path.
-import { parseReferral, railFromNetwork, amountUsdFromLabel } from "./referral.mjs";
+import { parseReferral, parseAttributionHeaders, railFromNetwork, amountUsdFromLabel } from "./referral.mjs";
 import { signReceipt, payloadSha256, newReceiptId, receiptsConfigured } from "./receipts.mjs";
 import { logAttribution, logReceipt } from "./attribution.mjs";
 
@@ -22,6 +22,8 @@ export async function attachPaidReceipt({
   amountLabel,
   txHash,
   keyId,
+  payer,
+  destination,
   env = process.env,
   fetch: fetchImpl = fetch,
 } = {}) {
@@ -46,8 +48,13 @@ export async function attachPaidReceipt({
         payload_sha256: payloadSha256(original),
       }, env);
     }
+    const { captured } = parseAttributionHeaders(req);
     await logAttribution({
       referrer,
+      marker: captured.paidbybots_ref || captured.sipi_referral || referrer,
+      payer_wallet: payer || null,
+      network: network || null,
+      destination: destination || null,
       endpoint: endpoint || "",
       rail: resolvedRail,
       amount_usd: amount,

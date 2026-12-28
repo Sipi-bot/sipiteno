@@ -1,9 +1,40 @@
-// Append-only partner attribution + receipt log. Never stores payer wallets,
-// request bodies, API keys, or signing secrets. Persistence is best-effort.
+// Append-only partner attribution + receipt log. One row joins marker, tx hash,
+// endpoint, payer wallet, amount, timestamp and payer classification so a
+// settled call can be matched to who paid. Never stores request bodies, API
+// keys, or signing secrets. Persistence is best-effort.
 import { getSql, raceTimeout } from "./pg.mjs";
 import { revSharePct } from "./referral.mjs";
 
 const MEMORY = [];
+
+// Known payer registry. Catalog test wallets are published by their operators;
+// own canary is ours. Everything else stays unknown_external until repeat
+// named-buyer evidence exists. Never revenue on classification alone.
+export const PAYER_REGISTRY = {
+  "0x679ecda12e6a1f9fbe16dd91f73c43b86a1f54b2": "catalog_test", // BotsRated test wallet
+  "0xa1d1c0cf717402ff3651aa4873ccf96410b01978": "catalog_test", // SettledScout crawler
+  "0xa9b963f3c1d58d2ddfe127de631c6393e790248b": "own_test", // Sipiteno canary
+};
+
+export function classifyPayer(wallet) {
+  const w = String(wallet || "").trim().toLowerCase();
+  if (!w) return null;
+  return PAYER_REGISTRY[w] || "unknown_external";
+}
+
+// Coinbase deposit matching: only with amount, settlement-window timestamp,
+// destination equal to payTo or a known Coinbase deposit address, and tx hash.
+// Email-only deposits (amount + time) stay unmatched, never revenue.
+export function matchCoinbaseDeposit(deposit, row) {
+  if (!deposit || !row) return false;
+  if (!deposit.tx_hash || !row.tx_hash_or_key_id) return false;
+  if (String(deposit.tx_hash).toLowerCase() !== String(row.tx_hash_or_key_id).toLowerCase()) return false;
+  if (Number(deposit.amount_usd) !== Number(row.amount_usd)) return false;
+  if (!deposit.destination || !row.destination) return false;
+  if (String(deposit.destination).toLowerCase() !== String(row.destination).toLowerCase()) return false;
+  const dt = Math.abs(new Date(deposit.timestamp_utc).getTime() - new Date(row.timestamp_utc).getTime());
+  return Number.isFinite(dt) && dt <= 30 * 60 * 1000;
+}
 const RECEIPTS = [];
 
 export function memoryAttributionEvents() {
@@ -35,8 +66,19 @@ async function ensureAttributionSchema(sql) {
       rail text,
       amount_usd numeric,
       tx_hash_or_key_id text,
-      receipt_id text
+      receipt_id text,
+      payer_wallet text,
+      marker text,
+      payer_class text,
+      network text,
+      destination text
     )`;
+  await sql`ALTER TABLE public.partner_attribution_events
+    ADD COLUMN IF NOT EXISTS payer_wallet text,
+    ADD COLUMN IF NOT EXISTS marker text,
+    ADD COLUMN IF NOT EXISTS payer_class text,
+    ADD COLUMN IF NOT EXISTS network text,
+    ADD COLUMN IF NOT EXISTS destination text`;
   await sql`CREATE INDEX IF NOT EXISTS partner_attribution_referrer_at_idx
     ON public.partner_attribution_events (referrer, at)`;
   await sql`
@@ -108,6 +150,11 @@ export async function logAttribution(event, { env = process.env, fetch: fetchImp
     tx_hash_or_key_id: event.tx_hash_or_key_id || null,
     timestamp_utc: event.timestamp_utc || new Date().toISOString(),
     receipt_id: event.receipt_id || null,
+    payer_wallet: event.payer_wallet ? String(event.payer_wallet).toLowerCase() : null,
+    marker: event.marker || event.referrer || null,
+    payer_class: event.payer_class || classifyPayer(event.payer_wallet),
+    network: event.network || null,
+    destination: event.destination ? String(event.destination).toLowerCase() : null,
   };
   MEMORY.push(row);
   await posthogCapture(env, fetchImpl, "x402_paid_call_attributed", {
@@ -117,15 +164,23 @@ export async function logAttribution(event, { env = process.env, fetch: fetchImp
     amount_usd: row.amount_usd,
     tx_hash_or_key_id: row.tx_hash_or_key_id,
     timestamp_utc: row.timestamp_utc,
+    payer_wallet: row.payer_wallet,
+    marker: row.marker,
+    payer_class: row.payer_class,
+    network: row.network,
+    destination: row.destination,
   });
   const sql = getSql(env);
   if (sql) {
     const insert = (async () => {
       await ensureAttributionSchema(sql);
       await sql`INSERT INTO public.partner_attribution_events
-        (referrer, endpoint, rail, amount_usd, tx_hash_or_key_id, receipt_id)
+        (referrer, endpoint, rail, amount_usd, tx_hash_or_key_id, receipt_id,
+         payer_wallet, marker, payer_class, network, destination)
         VALUES (${row.referrer}, ${row.endpoint}, ${row.rail}, ${row.amount_usd},
-                ${row.tx_hash_or_key_id}, ${row.receipt_id})`;
+                ${row.tx_hash_or_key_id}, ${row.receipt_id},
+                ${row.payer_wallet}, ${row.marker}, ${row.payer_class},
+                ${row.network}, ${row.destination})`;
     })();
     await raceTimeout(insert.catch(() => {}), 1500);
   }
@@ -137,6 +192,11 @@ export async function logAttribution(event, { env = process.env, fetch: fetchImp
     tx_hash_or_key_id: row.tx_hash_or_key_id,
     receipt_id: row.receipt_id,
     timestamp_utc: row.timestamp_utc,
+    payer_wallet: row.payer_wallet,
+    marker: row.marker,
+    payer_class: row.payer_class,
+    network: row.network,
+    destination: row.destination,
   });
 }
 
