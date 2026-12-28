@@ -142,5 +142,21 @@ const nf = mkRes();
 json404({ method: "GET", query: { path: ["does-not-exist"] } }, nf);
 ok(nf.code === 404 && nf.body.error === "not_found" && String(nf.h["content-type"] || "").includes("application/json"), "unknown /api path returns JSON 404");
 
+// --- example validity regressions (2026-12-28 perfect audit) ---
+const paramExample = (path, name) => {
+  const op = Object.values(oa.paths[path] || {})[0] || {};
+  const par = (op.parameters || []).find((p) => p.name === name) || {};
+  return par.example;
+};
+ok(/^0x[0-9a-fA-F]{40}$/.test(String(paramExample("/api/x402/wallet-multicall", "tokens"))), "wallet-multicall tokens example is a contract address, not a symbol");
+ok(!Number.isNaN(Date.parse(String(paramExample("/api/x402/x402-deadline-check", "now")))), "deadline-check now example is ISO 8601, not 'server'");
+ok(String(paramExample("/api/x402/gas-cost-estimate", "value")) === "0", "gas-cost-estimate value example is 0 for the token-transfer example");
+ok(paramExample("/api/x402/x402-startup-signal-lookup", "sector") === "enterprise-saas", "startup-signal sector example matches the example org sector");
+ok(typeof paramExample("/api/x402/x402-gas-verdict", "usd_amount") === "number", "numeric parameter examples are numbers, not strings");
+ok(readFileSync("scripts/gen-llms-short.mjs", "utf8").includes("sipiteno.com/three-doors"), "llms generator keeps the Three doors line across builds");
+const nfIndex = mkRes();
+json404({ method: "GET", query: { path: ["nope", "index.html"] } }, nfIndex);
+ok(nfIndex.body.path === "/api/nope", "JSON 404 path does not leak /index.html");
+
 console.log(`\n${passes} passed, ${fails} failed`);
 process.exit(fails ? 1 : 0);

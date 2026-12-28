@@ -43,19 +43,33 @@ function exampleForParam(tool, name, openapiParam) {
   return undefined;
 }
 
+function coerceExample(example, schema) {
+  const type = schema && schema.type;
+  if (type === "integer" && typeof example === "string" && /^-?\d+$/.test(example)) return Number(example);
+  if (type === "number" && typeof example === "string" && example.trim() !== "" && Number.isFinite(Number(example))) return Number(example);
+  if (type === "boolean" && (example === "true" || example === "false")) return example === "true";
+  return example;
+}
+
 function fillOperation(op, tool) {
   if (!op) return 0;
   let filled = 0;
   if (Array.isArray(op.parameters)) {
     for (const p of op.parameters) {
-      const example = exampleForParam(tool, p.name, p);
-      if (example === undefined) continue;
       p.schema = p.schema || { type: "string" };
-      if (p.example === undefined || p.example === "" || p.example === "1.") {
+      const rawExample = exampleForParam(tool, p.name, p);
+      const example = rawExample === undefined ? undefined : coerceExample(rawExample, p.schema);
+      if (p.example !== undefined) {
+        const coerced = coerceExample(p.example, p.schema);
+        if (coerced !== p.example) { p.example = coerced; filled++; }
+      } else if (example !== undefined && example !== "") {
         p.example = example;
         filled++;
       }
-      if (p.schema.example === undefined || p.schema.example === "" || p.schema.example === "1.") {
+      if (p.schema.example !== undefined) {
+        const coerced = coerceExample(p.schema.example, p.schema);
+        if (coerced !== p.schema.example) { p.schema.example = coerced; filled++; }
+      } else if (example !== undefined && example !== "") {
         p.schema.example = example;
         filled++;
       }
