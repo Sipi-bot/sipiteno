@@ -37,16 +37,20 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
 }
 
 const postman = readJson("public/postman_collection.json");
-function countPaid(items) {
-  let n = 0;
+// Count distinct paid paths present. A substring "-preview" filter would
+// wrongly exclude paid tools with preview in their own name, e.g.
+// subject-line-length-preview and lookup-join-preview-calculator.
+const paidPaths = new Set(PAID.map((p) => p.tool.path || `/api/x402/${p.slug}`));
+function countPaid(items, seen = new Set()) {
   for (const it of items || []) {
-    if (it.item) n += countPaid(it.item);
+    if (it.item) countPaid(it.item, seen);
     else if (it.request) {
       const raw = typeof it.request.url === "string" ? it.request.url : (it.request.url && it.request.url.raw) || "";
-      if (!String(raw).includes("-preview")) n++;
+      const path = String(raw).replace("https://sipiteno.com", "");
+      if (paidPaths.has(path)) seen.add(path);
     }
   }
-  return n;
+  return seen.size;
 }
 const postmanPaid = countPaid(postman.item);
 if (postmanPaid !== paid) errors.push(`postman paid requests ${postmanPaid} != ${paid}`);
