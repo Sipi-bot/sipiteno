@@ -24,6 +24,7 @@ import { mydataPrecheckTool, servePreview as mydataPrecheckPreview, DISCLAIMER a
 import { vendorLegalAuditTool, serveVendorLegalPreview } from "../_lib/x402tools/vendor-legal-audit.mjs";
 import { wcagPageAuditTool } from "../_lib/x402tools/wcag-page-audit.mjs";
 import { cookieConsentAuditTool } from "../_lib/x402tools/cookie-consent-audit.mjs";
+import { storeSocialProofAuditTool } from "../_lib/x402tools/store-social-proof-audit.mjs";
 import { lookalikeDomainScanTool } from "../_lib/x402tools/lookalike-domain-scan.mjs";
 import { eoriCheckTool } from "../_lib/x402tools/eori-check.mjs";
 import { npmLicenseAuditTool } from "../_lib/x402tools/npm-license-audit.mjs";
@@ -1339,6 +1340,7 @@ export const TOOLS = {
   "x402-seller-traction-benchmark": sellerTractionBenchmarkTool,
   "wcag-page-audit": wcagPageAuditTool,
   "cookie-consent-audit": cookieConsentAuditTool,
+  "store-social-proof-audit": storeSocialProofAuditTool,
   "lookalike-domain-scan": lookalikeDomainScanTool,
   "eori-check": eoriCheckTool,
   "npm-license-audit": npmLicenseAuditTool,
