@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1010 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1011 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -998,7 +998,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1010 paid tools)
+## x402 tools: full list (1011 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -1158,6 +1158,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [First Response Time Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
 - [Font Size Scale Generator](https://sipiteno.com/x402-tools): $0.003 per call
 - [Form Completion Rate Projector](https://sipiteno.com/x402-tools): $0.01 per call
+- [Form Friction Audit](https://sipiteno.com/x402-tools): $0.02 per call
 - [Form Validation Coverage Score](https://sipiteno.com/x402-tools): $0.005 per call
 - [Form Spam Submission Score Checker](https://sipiteno.com/x402-tools): $0.008 per call
 - [Free Shipping Threshold Optimizer](https://sipiteno.com/x402-tools): $0.02 per call
