@@ -42,7 +42,7 @@ const tool = {
 };
 
 let fails = 0, passes = 0;
-const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) console.error(`::error::test-base-facilitator.mjs FAIL: ${m}`); c ? passes++ : fails++; };
 
 function mkRes() {
   return {

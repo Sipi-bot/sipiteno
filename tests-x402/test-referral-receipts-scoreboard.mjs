@@ -15,7 +15,7 @@ import { parseArgs, runBatch } from "../scripts/macaroon-validation-batch.mjs";
 
 const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
 let fails = 0, passes = 0;
-const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) console.error(`::error::test-referral-receipts-scoreboard.mjs FAIL: ${m}`); c ? passes++ : fails++; };
 
 function mkRes() {
   return {

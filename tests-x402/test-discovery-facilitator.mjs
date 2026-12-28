@@ -10,7 +10,7 @@ import {
 } from "../api/_lib/x402-paid.mjs";
 
 let fails = 0, passes = 0;
-const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) console.error(`::error::test-discovery-facilitator.mjs FAIL: ${m}`); c ? passes++ : fails++; };
 
 const CDP_ENV = {
   X402_BASE_FACILITATOR: "cdp",

@@ -9,7 +9,7 @@ import { timingSafeEqualStr } from "../api/_lib/partner-auth.mjs";
 
 const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
 let fails = 0, passes = 0;
-const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) console.error(`::error::test-partner-auth.mjs FAIL: ${m}`); c ? passes++ : fails++; };
 
 function mkRes() {
   return {
