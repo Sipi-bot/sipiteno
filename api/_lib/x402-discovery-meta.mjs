@@ -282,13 +282,18 @@ export function discoveryFor(tool) {
   if (COMPLIANCE_DISCOVERY_SLUGS.has(tool.slug) && !/by Sipiteno/i.test(description)) {
     description = ("by Sipiteno. " + description).slice(0, 500);
   }
-  const tags = (m && m.tags) || tool.tags;
+  const rawTags = (m && m.tags) || tool.tags || [];
+  const tags = [...new Set(rawTags.map((t) => String(t).slice(0, 32)).filter(Boolean))].slice(0, 5);
+  if (COMPLIANCE_DISCOVERY_SLUGS.has(tool.slug) && !tags.includes("compliance")) {
+    tags.splice(Math.min(4, tags.length), tags.length >= 5 ? 1 : 0, "compliance");
+  }
+  const category = COMPLIANCE_DISCOVERY_SLUGS.has(tool.slug)
+    ? "compliance"
+    : ((m && m.category) || tool.category || tags.find((t) => t !== "x402") || "x402");
   return {
-    serviceName: (m && m.serviceName) || tool.serviceName,
+    serviceName: String((m && m.serviceName) || tool.serviceName || tool.slug).slice(0, 32),
     description,
-    tags: COMPLIANCE_DISCOVERY_SLUGS.has(tool.slug) && Array.isArray(tags) && !tags.includes("compliance")
-      ? [...tags.slice(0, 7), "compliance"]
-      : tags,
-    category: COMPLIANCE_DISCOVERY_SLUGS.has(tool.slug) ? "compliance" : ((m && m.category) || undefined),
+    tags,
+    category: String(category).slice(0, 32),
   };
 }

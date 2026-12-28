@@ -57,7 +57,7 @@ export async function serveGenericPreview(tool, req, res, deps = {}) {
   const ip = String((req.headers && (req.headers["x-forwarded-for"] || req.headers["x-real-ip"])) || "local").split(",")[0].trim();
   const now = Date.now();
   const list = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
-  if (list.length >= RATE) return res.status(429).json({ error: "preview_limit", limit: `${RATE} previews per hour per IP` });
+  if (list.length >= RATE) return res.status(429).json({ ok: false, preview: true, charged: false, error: "preview_limit", limit: `${RATE} previews per hour per IP` });
   list.push(now); hits.set(ip, list);
   const raw = req.query || {};
   const sortedKeys = Object.keys(raw).sort();
@@ -97,20 +97,24 @@ export async function serveGenericPreview(tool, req, res, deps = {}) {
     res.setHeader("CDN-Cache-Control", "no-store");
     res.setHeader("Vercel-CDN-Cache-Control", "no-store");
     res.setHeader("Content-Type", "application/json; charset=utf-8");
-    return res.status(v.status || 400).json({ ok: false, error: v.error, hint: v.hint, charged: false, example_query: tool.exampleQuery });
+    return res.status(v.status || 400).json({ ok: false, preview: true, error: v.error, hint: v.hint, charged: false, example_query: tool.exampleQuery });
   }
   // side-effect tools (sends, writes) must never run inside a free preview: validate only
   if (tool.sideEffects) {
     return res.status(200).json({
-      decision: "validate-only preview: params accepted",
-      result: { accepted_params: Object.keys(v.value) },
+      ok: true,
+      preview: true,
+      charged: false,
+      input_source: inputSource,
+      decision: "validate-only preview: params accepted, side effect not run",
+      result: { accepted_params: Object.keys(v.value || input) },
     });
   }
   let out;
   try {
     const runDeps = { fetch: capFetchTimeout((deps && deps.fetch) || globalThis.fetch) };
     if (deps && deps.lookup) runDeps.lookup = deps.lookup;
-    out = await Promise.resolve(tool.run(v.value, runDeps));
+    out = await Promise.resolve(tool.run(v.value ?? input, runDeps));
   } catch (e) {
     out = { ok: false, error: String((e && e.message) || e).slice(0, 160) };
   }

@@ -61,13 +61,17 @@ for (const slug of ROUTES) {
   ok(hdr.extensions && hdr.extensions.bazaar && hdr.extensions.bazaar.info, `${slug}: header contains bazaar info`);
   if (hdr.extensions && hdr.extensions.bazaar && hdr.extensions.bazaar.info) {
     ok(hdr.extensions.bazaar.info.input, `${slug}: header bazaar info has input`);
-    ok(!hdr.extensions.bazaar.schema, `${slug}: header omits full bazaar schema`);
+    ok(Boolean(hdr.extensions.bazaar.schema), `${slug}: header contains compact bazaar schema`);
+    ok(hdr.extensions.bazaar.schema.type === "object" && hdr.extensions.bazaar.schema.required.includes("input"), `${slug}: compact schema requires input`);
+    ok((hdr.resource.serviceName || "").length <= 32, `${slug}: header serviceName within 32 chars`);
+    ok((hdr.resource.tags || []).length <= 5 && (hdr.resource.tags || []).every((t) => t.length <= 32), `${slug}: header tags within Bazaar limits`);
   }
   ok(res.body.extensions && res.body.extensions.bazaar && res.body.extensions.bazaar.schema, `${slug}: 402 JSON body keeps full bazaar schema`);
   ok(res.body.extensions.bazaar.info && res.body.extensions.bazaar.info.output && res.body.extensions.bazaar.info.output.example, `${slug}: body keeps full output example`);
   ok(Array.isArray(res.body.accepts) && res.body.accepts[0].network === "eip155:8453", `${slug}: accepts[0] stays Base`);
   ok(res.body.accepts[1] && res.body.accepts[1].network === "eip155:56", `${slug}: accepts[1] stays BSC`);
-  ok(JSON.stringify(hdr.accepts) === JSON.stringify(res.body.accepts), `${slug}: header accepts match body rails`);
+  const bodyAccepts = res.body.accepts.map(({ description, ...accept }) => accept);
+  ok(JSON.stringify(hdr.accepts) === JSON.stringify(bodyAccepts), `${slug}: header accepts match body rails without repeated description`);
 }
 
 console.log(`\n${passes} passed, ${fails} failed`);
