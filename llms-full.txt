@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1008 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1010 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -998,9 +998,9 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1008 paid tools)
+## x402 tools: full list (1010 paid tools)
 
-Pay per call in USDC on Base, $0.001 to $1.50 per call. Each link is the tool's page with its free preview.
+Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
 - [Ab Test Sample Size Calculator](https://sipiteno.com/x402-tools): $0.008 per call
 - [Account Lockout Attempts Remaining Simulator](https://sipiteno.com/x402-tools): $0.005 per call
@@ -1055,6 +1055,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Each link is the tool's 
 - [Tool Catalog](https://sipiteno.com/x402-catalog): $0.005 per call
 - [Release Change Weight Scorer](https://sipiteno.com/x402-tools): $0.003 per call
 - [Chat Transcript Summarizer Stats](https://sipiteno.com/x402-tools): $0.015 per call
+- [Checkout Trust Audit](https://sipiteno.com/x402-tools): $0.03 per call
 - [Churn Risk Usage Scorer](https://sipiteno.com/x402-tools): $0.01 per call
 - [Cohort Revenue Retention Table](https://sipiteno.com/x402-tools): $0.02 per call
 - [Color Blindness Simulator Values](https://sipiteno.com/x402-tools): $0.008 per call
@@ -1343,6 +1344,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Each link is the tool's 
 - [Stock Quote](https://sipiteno.com/x402-tools/stock-quote): $0.002 per call
 - [Store Check](https://sipiteno.com/x402-tools/x402-store-check): $0.05 per call
 - [Store Policy Card](https://sipiteno.com/x402-tools/store-policy): $0.02 per call
+- [Social Proof Audit](https://sipiteno.com/x402-tools): $0.03 per call
 - [Sprint Velocity Forecast Calculator](https://sipiteno.com/x402-tools): $0.008 per call
 - [Stripe Connect Split Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [Stripe Coupon Schedule Calculator](https://sipiteno.com/x402-tools): $0.005 per call
