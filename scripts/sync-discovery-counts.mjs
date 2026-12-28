@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Rewrite discovery artifacts from the PAID registry (single source of truth).
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { PAID } from "../api/mcp-x402.mjs";
 
 const paid = PAID.length;
@@ -72,5 +72,36 @@ html = html.replace(/\b\d+ paid-per-use APIs\b/, `${paid} paid-per-use APIs`);
 html = html.replace(/Browse all \d+ x402 tools/, `Browse all ${paid} x402 tools`);
 html = html.replace(/content="\d+ x402 tools/, `content="${paid} x402 tools`);
 writeFileSync(htmlPath, html);
+
+// MCP landing page: total MCP tools = paid + free list_tools_pricing.
+const mcpPagePath = "public/mcp-tools-pay-per-call.html";
+if (existsSync(mcpPagePath)) {
+  let page = readFileSync(mcpPagePath, "utf8");
+  page = page
+    .replace(/\b\d+ live MCP tools\b/g, `${mcp} live MCP tools`)
+    .replace(/\bfor \d+ tools: \d+ paid\b/g, `for ${mcp} tools: ${paid} paid`)
+    .replace(/\bserver, \d+ tools,/g, `server, ${mcp} tools,`)
+    .replace(/\b\d+ paid tools from\b/g, `${paid} paid tools from`)
+    .replace(/\blists \d+ tools: \d+ paid\b/g, `lists ${mcp} tools: ${paid} paid`)
+    .replace(/\b\d+ tools &middot;/g, `${mcp} tools &middot;`);
+  writeFileSync(mcpPagePath, page);
+}
+
+// llms-full header must not carry a stale page count or verification date.
+// The full paid list itself is appended by gen-llms-short.mjs at build time.
+for (const file of ["llms-full.txt", "public/llms-full.txt"]) {
+  if (!existsSync(file)) continue;
+  let s = readFileSync(file, "utf8");
+  s = s
+    .replace(
+      /^> This file indexes .*$/m,
+      `> This file indexes site pages and appends the full list of ${paid} paid x402 tools below.`,
+    )
+    .replace(/^> It is generated from sitemap\.xml.*\n> every URL below was verified.*$/m,
+      "> The paid tool list is regenerated from the live registry at build time.")
+    .replace(/^> The paid tool list is regenerated from the live registry at build time\.$/m,
+      "> The paid tool list is regenerated from the live registry at build time.");
+  writeFileSync(file, s);
+}
 
 console.log(`synced discovery artifacts to paid=${paid} mcp=${mcp}`);
