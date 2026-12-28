@@ -17,6 +17,7 @@ ol,ul{padding-left:22px}li{margin:6px 0}a{color:var(--accent)}
 .cta{display:inline-block;margin:10px 8px 0 0;padding:11px 18px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
 .cta.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
 .muted{color:var(--mut);font-size:.9rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}button.cta{border:0;cursor:pointer;font:inherit}.hp{position:absolute;left:-9999px}
 .ladder{font-weight:600}
 </style>
 </head>
@@ -82,6 +83,51 @@ ol,ul{padding-left:22px}li{margin:6px 0}a{color:var(--accent)}
 </ul>
 <p class="muted">Unable to check is stated as unable to check. It is never reported as clean or failing without evidence.</p>
 </div>
+
+<div class="card" id="capture">
+<h2>Get the free verdict for your door</h2>
+<p>One form, three doors. Tell us the door and the one object to check: a seller host, a store URL, or a funnel URL. The free verdict comes first. Paid work is offered only on a verified gap, with evidence you can retest.</p>
+<form id="door-capture" novalidate>
+<label for="door">Door</label>
+<select id="door" name="door" required>
+<option value="SELLER">Seller: free readiness sample</option>
+<option value="MERCHANT">Merchant: free scan</option>
+<option value="FUNNEL">Funnel: free snapshot</option>
+</select>
+<label for="target">Host or URL to check</label>
+<input id="target" name="target" type="text" placeholder="example.com or https://example.com/page" required>
+<label for="email">Email for the dated report</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<label for="name">Name (optional)</label>
+<input id="name" name="name" type="text" autocomplete="name">
+<input class="hp" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="cta" type="submit" data-metric="free_verdict_requested">Request the free verdict</button>
+<p class="muted" id="capture-status" role="status"></p>
+<p class="muted">Your email is used to send the report and follow up on that door only. It is not sold. Reply stop and we stop. Prefer email? Write to <a href="mailto:sales@sipiteno.com?subject=SELLER%20free%20verdict">sales@sipiteno.com</a> with SELLER, MERCHANT, or FUNNEL and your URL.</p>
+</form>
+</div>
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+var door=q.get("door");
+if(door&&["SELLER","MERCHANT","FUNNEL"].indexOf(door.toUpperCase())>-1){document.getElementById("door").value=door.toUpperCase();}
+document.getElementById("door-capture").addEventListener("submit",function(e){
+e.preventDefault();
+var f=e.target,status=document.getElementById("capture-status");
+var d=f.door.value,target=f.target.value.trim(),email=f.email.value.trim(),name=f.name.value.trim();
+if(!target||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent="Add the host or URL and a valid email, then send again.";return;}
+status.textContent="Sending...";
+fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+fullName:name||email.split("@")[0],email:email,service:d+" free verdict",
+message:d+" free verdict request. Object to check: "+target+". Source: three-doors capture form.",
+honeypot:f.honeypot.value,landing_path:"/three-doors",
+utm_source:q.get("utm_source")||"",utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||""
+})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+.then(function(){status.textContent="Received. The free verdict for "+target+" is queued; the dated report goes to "+email+".";f.reset();})
+.catch(function(){status.innerHTML='The form could not send. Email <a href="mailto:sales@sipiteno.com?subject='+d+'%20free%20verdict">sales@sipiteno.com</a> with '+d+' and your URL instead.';});
+});
+})();
+</script>
 
 <div class="card" id="lead-capture">
 <h2>How lead capture works</h2>
