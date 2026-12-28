@@ -136,9 +136,11 @@ export const receiptVerdictTool = {
   },
   required: ["tx", "pay_to", "amount"],
   exampleQuery: {
-    tx: "0x0000000000000000000000000000000000000000000000000000000000000000",
+    // Real settled canary payment to Sipiteno, 2026-12-27. The old all-zero
+    // example always returned tx_not_found in preview.
+    tx: "0xee10954c029da48ed669a684fe450acbc7fd802bbc8be11a12402de6da5c6d93",
     pay_to: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
-    amount: "0.05",
+    amount: "0.02",
     max_age_hours: "720",
   },
   outputSchema: {

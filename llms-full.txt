@@ -998,83 +998,417 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (673 paid tools)
+## x402 tools: full list (1008 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Each link is the tool's page with its free preview.
 
+- [Ab Test Sample Size Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Account Lockout Attempts Remaining Simulator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Accounts Receivable Aging Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
 - [ads.txt Audit](https://sipiteno.com/x402-tools/adstxt-audit): $0.02 per call
+- [Affiliate Commission Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Agent Call Profitability Guard](https://sipiteno.com/x402-tools): $0.005 per call
 - [Agent Job Audit](https://sipiteno.com/x402-tools/agent-job-audit): $0.05 per call
+- [Agent Payee Checks](https://sipiteno.com/x402-tools): $0.02 per call
+- [Agent Workload Balancer](https://sipiteno.com/x402-tools): $0.008 per call
+- [Airtable Formula Complexity Scorer](https://sipiteno.com/x402-tools): $0.008 per call
+- [Analytics Event Schema Checker](https://sipiteno.com/x402-tools): $0.015 per call
+- [Annual Vs Monthly Plan Mix Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [API Response Time Budget Checker](https://sipiteno.com/x402-tools): $0.008 per call
+- [Appointment Reminder Schedule](https://sipiteno.com/x402-tools): $0.003 per call
+- [ARPU ARPA Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Auto Renewal Risk Checker](https://sipiteno.com/x402-tools): $0.02 per call
+- [Availability Slot Generator](https://sipiteno.com/x402-tools): $0.01 per call
+- [Backlink Anchor Profile Classifier](https://sipiteno.com/x402-tools): $0.01 per call
+- [Bank Reconciliation Matcher](https://sipiteno.com/x402-tools): $0.02 per call
 - [Base Tx Check](https://sipiteno.com/x402-tools/base-tx): $0.002 per call
+- [Benchmark Percentile Placer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Best Time To Post Planner](https://sipiteno.com/x402-tools): $0.01 per call
+- [Booking Page Copy Checker](https://sipiteno.com/x402-tools): $0.005 per call
+- [Bot Traffic Filter Checker](https://sipiteno.com/x402-tools): $0.01 per call
+- [Bounce Deliverability Rate Analyzer](https://sipiteno.com/x402-tools): $0.005 per call
+- [Bounce Rate Session Checker](https://sipiteno.com/x402-tools): $0.01 per call
+- [Brand Color Palette Generator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Break Even Point Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [Bridge Quote](https://sipiteno.com/x402-tools/bridge-quote): $0.005 per call
+- [Broken Link Checker Batch](https://sipiteno.com/x402-tools): $0.03 per call
+- [Buffer Time Schedule Checker](https://sipiteno.com/x402-tools): $0.008 per call
+- [Bug Report Completeness Checker](https://sipiteno.com/x402-tools): $0.008 per call
+- [Bug Severity Triage Scorer](https://sipiteno.com/x402-tools): $0.008 per call
 - [Payee Clearance Bundle](https://sipiteno.com/x402-tools/bundle-payee-clearance): $0.15 per call
+- [Bundle Pricing Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Bundle Revenue Split Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [Vendor Onboarding Bundle](https://sipiteno.com/x402-tools/bundle-vendor-onboarding): $0.35 per call
 - [x402 Seller Audit Bundle](https://sipiteno.com/x402-tools/bundle-x402-seller-audit): $0.50 per call
+- [Burn Multiple Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Burndown Sprint Overrun Projector](https://sipiteno.com/x402-tools): $0.01 per call
+- [Business Days Between Dates](https://sipiteno.com/x402-tools): $0.005 per call
+- [Business Hours Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [CAC Payback Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Cache Lifetime Analyzer](https://sipiteno.com/x402-tools): $0.008 per call
+- [Calendar Invite ICS Generator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Canonical Tag Checker](https://sipiteno.com/x402-tools): $0.01 per call
+- [Caption Readability Checker](https://sipiteno.com/x402-tools): $0.005 per call
+- [Card BIN Network Detector](https://sipiteno.com/x402-tools): $0.003 per call
+- [Card Number Luhn Validator](https://sipiteno.com/x402-tools): $0.002 per call
+- [Cart Abandonment Recovery Math](https://sipiteno.com/x402-tools): $0.008 per call
 - [Tool Catalog](https://sipiteno.com/x402-catalog): $0.005 per call
+- [Release Change Weight Scorer](https://sipiteno.com/x402-tools): $0.003 per call
+- [Chat Transcript Summarizer Stats](https://sipiteno.com/x402-tools): $0.015 per call
+- [Churn Risk Usage Scorer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Cohort Revenue Retention Table](https://sipiteno.com/x402-tools): $0.02 per call
+- [Color Blindness Simulator Values](https://sipiteno.com/x402-tools): $0.008 per call
+- [Color Contrast Ratio Checker](https://sipiteno.com/x402-tools): $0.003 per call
+- [Company Domain Extractor](https://sipiteno.com/x402-tools): $0.002 per call
 - [Company Enrich](https://sipiteno.com/x402-tools/company-enrich): $0.02 per call
+- [Compound Interest Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Conditional Logic Path Health Tester](https://sipiteno.com/x402-tools): $0.015 per call
+- [Conditional Rule Evaluator](https://sipiteno.com/x402-tools): $0.01 per call
+- [Consent Checkbox Audit Score](https://sipiteno.com/x402-tools): $0.01 per call
+- [Contact Enrichment Format Checker](https://sipiteno.com/x402-tools): $0.005 per call
+- [Content Calendar Gap Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Contract Amount Extractor](https://sipiteno.com/x402-tools): $0.015 per call
+- [Contract Date Extractor](https://sipiteno.com/x402-tools): $0.02 per call
+- [Contract Obligation Date List](https://sipiteno.com/x402-tools): $0.02 per call
+- [Contract Party Extractor](https://sipiteno.com/x402-tools): $0.02 per call
+- [Conversion Rate Significance Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Conversion Window Attributor](https://sipiteno.com/x402-tools): $0.015 per call
 - [Cookie Consent Audit](https://sipiteno.com/x402-tools/cookie-consent-audit): $0.03 per call
+- [Core Web Vitals Budget Checker](https://sipiteno.com/x402-tools): $0.005 per call
+- [CORS Policy Risk Checker](https://sipiteno.com/x402-tools): $0.01 per call
 - [Counterparty Dossier](https://sipiteno.com/x402-tools/counterparty-dossier): $1.50 per call
+- [Course Launch Revenue Projector](https://sipiteno.com/x402-tools): $0.008 per call
+- [Creator Tax Estimate Planner](https://sipiteno.com/x402-tools): $0.015 per call
+- [CRM Duplicate Record Detector](https://sipiteno.com/x402-tools): $0.02 per call
+- [Cron Expression Explainer](https://sipiteno.com/x402-tools): $0.005 per call
+- [Cron Next Runs Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [Crypto History](https://sipiteno.com/x402-tools/crypto-history): $0.005 per call
 - [Crypto News](https://sipiteno.com/x402-tools/crypto-news): $0.005 per call
 - [Crypto Price](https://sipiteno.com/x402-tools/crypto-price): $0.002 per call
+- [CSAT Score Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [CSP Policy Strictness Scorer](https://sipiteno.com/x402-tools): $0.008 per call
+- [CSV Usable Cell Rate Profiler](https://sipiteno.com/x402-tools): $0.015 per call
 - [CSV Preflight (structural quality report)](https://sipiteno.com/x402-tools/csv-preflight): $0.005 per call
+- [CSV To JSON Converter](https://sipiteno.com/x402-tools): $0.008 per call
+- [Currency Conversion Fee Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Customer Churn Rate Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Cycle Time Above Target Analyzer](https://sipiteno.com/x402-tools): $0.015 per call
+- [Data Table Dedupe Retained Rows Analyzer](https://sipiteno.com/x402-tools): $0.02 per call
+- [Database Index Rows Avoided Estimator](https://sipiteno.com/x402-tools): $0.015 per call
+- [Database Schema Migration Risk Checker](https://sipiteno.com/x402-tools): $0.01 per call
+- [Date Format Converter](https://sipiteno.com/x402-tools): $0.003 per call
+- [Minimum Age Margin Validator](https://sipiteno.com/x402-tools): $0.003 per call
+- [DAU WAU MAU Calculator](https://sipiteno.com/x402-tools): $0.015 per call
+- [Deal Pipeline Weighted Forecast](https://sipiteno.com/x402-tools): $0.01 per call
 - [DeFi Yields](https://sipiteno.com/x402-tools/defi-yields): $0.004 per call
+- [Deflection Rate Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [Dependency Trust Verdict](https://sipiteno.com/x402-tools/dependency-trust-verdict): $0.05 per call
+- [Dependency Version Drift Checker](https://sipiteno.com/x402-tools): $0.01 per call
+- [Depreciation Schedule Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Design Token Export Converter](https://sipiteno.com/x402-tools): $0.01 per call
+- [Digital Product Price Ladder Planner](https://sipiteno.com/x402-tools): $0.008 per call
+- [Digital Purchase Margin Guard](https://sipiteno.com/x402-tools): $0.02 per call
+- [Dimensional Weight Calculator](https://sipiteno.com/x402-tools): $0.003 per call
+- [Discount Code Expiry Planner](https://sipiteno.com/x402-tools): $0.003 per call
+- [Discount Stack Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Disposable Email Risk Checker](https://sipiteno.com/x402-tools): $0.003 per call
+- [DKIM Record Checker](https://sipiteno.com/x402-tools): $0.01 per call
+- [DMARC Record Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
+- [DNS Propagation Consistency Gap Checker](https://sipiteno.com/x402-tools): $0.02 per call
+- [DNS Record Completeness Scorer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Document Reading Time Estimator](https://sipiteno.com/x402-tools): $0.003 per call
+- [Document Version Diff Stats](https://sipiteno.com/x402-tools): $0.01 per call
+- [Domain Age Lookup](https://sipiteno.com/x402-tools): $0.01 per call
 - [Domain Trust Check](https://sipiteno.com/x402-tools/domain-trust): $0.01 per call
+- [Dunning Recovery Rate Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Email Address Role Classifier](https://sipiteno.com/x402-tools): $0.003 per call
+- [Email Syntax Health Validator](https://sipiteno.com/x402-tools): $0.002 per call
+- [Email Authentication Auditor](https://sipiteno.com/x402-tools): $0.02 per call
 - [Email Check](https://sipiteno.com/x402-tools/email-check): $0.005 per call
+- [Email Engagement Segmenter](https://sipiteno.com/x402-tools): $0.015 per call
+- [Email Authentication Header Score Parser](https://sipiteno.com/x402-tools): $0.008 per call
+- [Email HTML Link Extractor](https://sipiteno.com/x402-tools): $0.01 per call
+- [Email List Hygiene Analyzer](https://sipiteno.com/x402-tools): $0.02 per call
 - [Email Send](https://sipiteno.com/x402-tools/email-send): $0.01 per call
+- [Email Send Rate Duration Planner](https://sipiteno.com/x402-tools): $0.005 per call
+- [Email Typo Domain Suggester](https://sipiteno.com/x402-tools): $0.003 per call
+- [Verification Token Validity Margin Checker](https://sipiteno.com/x402-tools): $0.002 per call
+- [Email Warmup Volume Planner](https://sipiteno.com/x402-tools): $0.008 per call
+- [Endpoint Demand Quality Score](https://sipiteno.com/x402-tools): $0.01 per call
+- [Enrichment Lead Quality Verdict](https://sipiteno.com/x402-tools): $0.01 per call
 - [ENS Lookup](https://sipiteno.com/x402-tools/ens-lookup): $0.005 per call
+- [Env File Validator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Environment Variable Mismatch Checker](https://sipiteno.com/x402-tools): $0.005 per call
+- [EOQ Order Quantity Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [EU EORI Check (EOS)](https://sipiteno.com/x402-tools/eori-check): $0.01 per call
 - [ERC20 Allowance](https://sipiteno.com/x402-tools/erc20-allowance): $0.002 per call
+- [Error Budget Burn Rate Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Error Fingerprint Generator](https://sipiteno.com/x402-tools): $0.003 per call
+- [PERT Estimation Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [EU VAT Number Validator](https://sipiteno.com/x402-tools): $0.003 per call
+- [EU VAT Rate Lookup](https://sipiteno.com/x402-tools): $0.005 per call
+- [Expansion Revenue Analyzer](https://sipiteno.com/x402-tools): $0.015 per call
+- [Expense Category Classifier Rules](https://sipiteno.com/x402-tools): $0.008 per call
+- [Experiment Result Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
 - [FATCA GIIN Check](https://sipiteno.com/x402-tools/fatca-giin-check): $0.03 per call
+- [Favicon Size Set Planner](https://sipiteno.com/x402-tools): $0.005 per call
+- [Feature Adoption Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Field Naming Health Checker](https://sipiteno.com/x402-tools): $0.005 per call
+- [First Response Time Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Font Size Scale Generator](https://sipiteno.com/x402-tools): $0.003 per call
+- [Form Completion Rate Projector](https://sipiteno.com/x402-tools): $0.01 per call
+- [Form Validation Coverage Score](https://sipiteno.com/x402-tools): $0.005 per call
+- [Form Spam Submission Score Checker](https://sipiteno.com/x402-tools): $0.008 per call
+- [Free Shipping Threshold Optimizer](https://sipiteno.com/x402-tools): $0.02 per call
 - [Funding Rates](https://sipiteno.com/x402-tools/funding-rates): $0.005 per call
+- [Funnel Conversion Analyzer](https://sipiteno.com/x402-tools): $0.02 per call
+- [Funnel Stage Dropoff Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
 - [FX Rate (ECB)](https://sipiteno.com/x402-tools/fx-rate): $0.002 per call
 - [Gas Cost Estimate](https://sipiteno.com/x402-tools/gas-cost-estimate): $0.002 per call
 - [Gas Fees](https://sipiteno.com/x402-tools/gas-fees): $0.002 per call
+- [Gift Card Liability Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Goal Completion Rate Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Governing Law Jurisdiction Extractor](https://sipiteno.com/x402-tools): $0.01 per call
 - [Grants Search](https://sipiteno.com/x402-tools/grants-search): $0.005 per call
+- [Gross Net Revenue Retention Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Gross Profit Margin Analyzer](https://sipiteno.com/x402-tools): $0.008 per call
+- [Gumroad Fee Net Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Hashtag Extractor Analyzer](https://sipiteno.com/x402-tools): $0.003 per call
+- [Heading Structure Extractor](https://sipiteno.com/x402-tools): $0.01 per call
+- [Help Center Article Auditor](https://sipiteno.com/x402-tools): $0.015 per call
+- [Hex Rgb Hsl Color Converter](https://sipiteno.com/x402-tools): $0.002 per call
+- [Hreflang Tag Validator](https://sipiteno.com/x402-tools): $0.01 per call
+- [Security Headers Score Auditor](https://sipiteno.com/x402-tools): $0.015 per call
+- [HTTP Status Code Explainer](https://sipiteno.com/x402-tools): $0.002 per call
 - [IBAN + BIC Check](https://sipiteno.com/x402-tools/iban-check): $0.005 per call
+- [IBAN Checksum Validator](https://sipiteno.com/x402-tools): $0.002 per call
+- [ICE Scoring Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [ICS File Parser](https://sipiteno.com/x402-tools): $0.008 per call
+- [Image Aspect Ratio Checker](https://sipiteno.com/x402-tools): $0.003 per call
+- [Image Dimension Resize Calculator](https://sipiteno.com/x402-tools): $0.002 per call
+- [Image Compression Savings Auditor](https://sipiteno.com/x402-tools): $0.02 per call
+- [Inbox Placement Signal Score Checker](https://sipiteno.com/x402-tools): $0.02 per call
+- [Inbox Volume Forecaster](https://sipiteno.com/x402-tools): $0.01 per call
+- [Incident Timeline Builder](https://sipiteno.com/x402-tools): $0.008 per call
+- [Inference Route Value Verdict](https://sipiteno.com/x402-tools): $0.01 per call
 - [Prompt-Injection Screen](https://sipiteno.com/x402-tools/injection-screen): $0.005 per call
+- [Intake Qualification Score Evaluator](https://sipiteno.com/x402-tools): $0.01 per call
+- [Internal Link Extractor](https://sipiteno.com/x402-tools): $0.02 per call
+- [Inventory Reorder Point Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Invoice Due Date Calculator](https://sipiteno.com/x402-tools): $0.003 per call
+- [Invoice Total Tax Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [Invoice USDC](https://sipiteno.com/x402-tools/invoice-usdc): $0.004 per call
+- [Issue Report Quality Checker](https://sipiteno.com/x402-tools): $0.008 per call
+- [JSON Path Extractor](https://sipiteno.com/x402-tools): $0.005 per call
+- [JSON Schema Validator Lite](https://sipiteno.com/x402-tools): $0.008 per call
+- [JSON To CSV Flattener](https://sipiteno.com/x402-tools): $0.008 per call
+- [JWT Expiry Margin Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Keyword Density Analyzer](https://sipiteno.com/x402-tools): $0.005 per call
+- [Landed Cost Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Landing Page Form Field Auditor](https://sipiteno.com/x402-tools): $0.01 per call
+- [Latency Percentile Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Lead Score Rule Calculator](https://sipiteno.com/x402-tools): $0.01 per call
+- [Lemon Squeezy Fee Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Liability Cap Extractor](https://sipiteno.com/x402-tools): $0.015 per call
+- [Likert Scale Mean Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Link In Bio Page Auditor](https://sipiteno.com/x402-tools): $0.02 per call
+- [List Dedupe Sort Transform](https://sipiteno.com/x402-tools): $0.003 per call
+- [List Growth Rate Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [list402](https://sipiteno.com/x402-tools/list402): $0.50 per call
+- [Loan Amortization Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Log Line Parser](https://sipiteno.com/x402-tools): $0.015 per call
+- [Logo Clearspace Calculator](https://sipiteno.com/x402-tools): $0.003 per call
 - [Lookalike Domain Scan](https://sipiteno.com/x402-tools/lookalike-domain-scan): $0.04 per call
+- [Lookup Join Match Rate Calculator](https://sipiteno.com/x402-tools): $0.02 per call
+- [LTV Calculator SaaS](https://sipiteno.com/x402-tools): $0.008 per call
+- [Magic Link Usable Window Planner](https://sipiteno.com/x402-tools): $0.003 per call
+- [Markdown Heading Density Gap Analyzer](https://sipiteno.com/x402-tools): $0.005 per call
+- [Markdown Table Size Planner](https://sipiteno.com/x402-tools): $0.003 per call
+- [Market Data Decision Score](https://sipiteno.com/x402-tools): $0.01 per call
+- [Meeting Followup Date Planner](https://sipiteno.com/x402-tools): $0.003 per call
+- [Meeting Timezone Overlap Finder](https://sipiteno.com/x402-tools): $0.01 per call
+- [Mention And Link Extractor](https://sipiteno.com/x402-tools): $0.002 per call
+- [Message ID Entropy Margin Validator](https://sipiteno.com/x402-tools): $0.002 per call
+- [Meta Description Generator Template](https://sipiteno.com/x402-tools): $0.005 per call
 - [ISO 10383 MIC Lookup](https://sipiteno.com/x402-tools/mic-lookup): $0.01 per call
+- [MoSCoW Capacity Remaining Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [MRR Movement Breakdown Calculator](https://sipiteno.com/x402-tools): $0.01 per call
+- [Multiple Choice Winning Margin Analyzer](https://sipiteno.com/x402-tools): $0.008 per call
+- [MX Record Lookup](https://sipiteno.com/x402-tools): $0.008 per call
 - [myDATA Precheck (Greek e-invoice pre-submission check)](https://sipiteno.com/x402-tools/mydata-precheck): $0.01 per call
+- [NDA Term Checklist Auditor](https://sipiteno.com/x402-tools): $0.02 per call
+- [No Show Rate Cost Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [Nonprofit Eligibility Check](https://sipiteno.com/x402-tools/nonprofit-eligibility-check): $0.02 per call
+- [North Star Metric Decomposer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Notice Period Deadline Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Notion Database Property Health Auditor](https://sipiteno.com/x402-tools): $0.01 per call
+- [Notion Page Structure Score Auditor](https://sipiteno.com/x402-tools): $0.01 per call
 - [npm License Audit](https://sipiteno.com/x402-tools/npm-license-audit): $0.03 per call
+- [NPS Score Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [OAuth Scope Exposure Analyzer](https://sipiteno.com/x402-tools): $0.008 per call
+- [Open Click Rate Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Open Graph Tag Auditor](https://sipiteno.com/x402-tools): $0.01 per call
+- [Open Text Theme Coverage Analyzer](https://sipiteno.com/x402-tools): $0.015 per call
 - [OpenAPI Agent-Readiness Audit](https://sipiteno.com/x402-tools/openapi-agent-readiness-audit): $0.03 per call
+- [OTP Guessing Chance Calculator](https://sipiteno.com/x402-tools): $0.002 per call
 - [Package Guard](https://sipiteno.com/x402-tools/package-guard): $0.005 per call
 - [Page Read](https://sipiteno.com/x402-tools/page-read): $0.01 per call
+- [Pageview Geo Aggregator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Paid Call Repeat Probability](https://sipiteno.com/x402-tools): $0.01 per call
+- [Password Policy Strength Scorer](https://sipiteno.com/x402-tools): $0.003 per call
+- [Pay What You Want Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
 - [Payment Proof](https://sipiteno.com/x402-tools/payment-proof): $0.004 per call
 - [Payment QR](https://sipiteno.com/x402-tools/payment-qr): $0.002 per call
+- [Payment Terms Parser](https://sipiteno.com/x402-tools): $0.005 per call
+- [Payroll Gross To Net Estimator](https://sipiteno.com/x402-tools): $0.015 per call
+- [PDF Metadata Extractor](https://sipiteno.com/x402-tools): $0.02 per call
+- [Phone Number E164 Normalizer](https://sipiteno.com/x402-tools): $0.003 per call
+- [Pivot Cell Average Value Calculator](https://sipiteno.com/x402-tools): $0.02 per call
 - [Polymarket Odds](https://sipiteno.com/x402-tools/polymarket-odds): $0.005 per call
 - [Portfolio Value](https://sipiteno.com/x402-tools/portfolio-value): $0.006 per call
+- [Postgres Explain Risk Analyzer](https://sipiteno.com/x402-tools): $0.02 per call
+- [Posting Cadence Consistency Scorer](https://sipiteno.com/x402-tools): $0.008 per call
 - [x402 Pay Preflight](https://sipiteno.com/x402-tools/preflight): $0.005 per call
+- [Price Ending Psychology Checker](https://sipiteno.com/x402-tools): $0.003 per call
+- [Pricing Tier Mix Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Print Size DPI Calculator](https://sipiteno.com/x402-tools): $0.003 per call
 - [Privacy Policy GDPR/CCPA Gap Check](https://sipiteno.com/x402-tools/privacy-policy-gdpr-gap): $0.03 per call
+- [Product File Delivery Checklist](https://sipiteno.com/x402-tools): $0.008 per call
+- [Product Margin Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Product Page Schema Extractor](https://sipiteno.com/x402-tools): $0.02 per call
 - [PyPI License Compliance Audit](https://sipiteno.com/x402-tools/pypi-license-audit): $0.03 per call
+- [Quiz Score Pass Margin Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Readability Score Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Record Completeness Scorer](https://sipiteno.com/x402-tools): $0.015 per call
+- [Recurring Event Expander](https://sipiteno.com/x402-tools): $0.008 per call
+- [Redirect Chain Tracer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Redirect URI Risk Validator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Refund Rate Impact Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Regex Pattern Tester](https://sipiteno.com/x402-tools): $0.003 per call
+- [Release Notes Effort Planner](https://sipiteno.com/x402-tools): $0.005 per call
+- [Reply Routing Rate Parser](https://sipiteno.com/x402-tools): $0.003 per call
+- [Retention Cohort Calculator](https://sipiteno.com/x402-tools): $0.02 per call
+- [Retry Backoff Schedule Calculator](https://sipiteno.com/x402-tools): $0.003 per call
+- [Return Rate Cost Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Revenue Churn Rate Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [RICE Prioritization Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Roadmap Quarter Load Imbalance Analyzer](https://sipiteno.com/x402-tools): $0.008 per call
+- [Robots Txt Rule Checker](https://sipiteno.com/x402-tools): $0.01 per call
+- [Role Permission Coverage Checker](https://sipiteno.com/x402-tools): $0.008 per call
+- [Round Robin Assignment Picker](https://sipiteno.com/x402-tools): $0.005 per call
 - [RTL Fix](https://sipiteno.com/x402-tools/rtl-fix): $0.002 per call
+- [Runway Cashflow Projector](https://sipiteno.com/x402-tools): $0.008 per call
+- [SaaS Magic Number Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [SaaS Pricing Page Extract](https://sipiteno.com/x402-tools/saas-pricing-page-extract): $0.03 per call
+- [SaaS Rule Of 40 Calculator](https://sipiteno.com/x402-tools): $0.003 per call
+- [Sales Cycle Length Analyzer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Sales Page Copy Structure Auditor](https://sipiteno.com/x402-tools): $0.015 per call
+- [Sales Tax Filing Deadline Planner](https://sipiteno.com/x402-tools): $0.01 per call
+- [Sales Tax Nexus Threshold Checker](https://sipiteno.com/x402-tools): $0.01 per call
 - [Sanctions Name Screen (OFAC)](https://sipiteno.com/x402-tools/sanctions-screen): $0.005 per call
+- [Scheduling Link Slug Checker](https://sipiteno.com/x402-tools): $0.002 per call
 - [security.txt RFC 9116 Audit](https://sipiteno.com/x402-tools/security-txt-audit): $0.02 per call
+- [Seller Wash Revenue Score](https://sipiteno.com/x402-tools): $0.02 per call
+- [SemVer Range Checker](https://sipiteno.com/x402-tools): $0.003 per call
+- [SemVer Version Comparator](https://sipiteno.com/x402-tools): $0.002 per call
+- [Send Time Timezone Planner](https://sipiteno.com/x402-tools): $0.01 per call
+- [SEO Title Meta Auditor](https://sipiteno.com/x402-tools): $0.02 per call
+- [SERP Title Pixel Width Estimator](https://sipiteno.com/x402-tools): $0.003 per call
+- [Serverless Function Cost Estimator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Session Duration Analyzer](https://sipiteno.com/x402-tools): $0.015 per call
+- [Session Timeout Policy Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Shipping Zone Rate Lookup](https://sipiteno.com/x402-tools): $0.01 per call
+- [Shopify Handle Slug Generator](https://sipiteno.com/x402-tools): $0.002 per call
+- [Shopify Plan Fee Comparator](https://sipiteno.com/x402-tools): $0.01 per call
+- [Shopify Product CSV Validator](https://sipiteno.com/x402-tools): $0.02 per call
+- [Shopify Storefront Public Checker](https://sipiteno.com/x402-tools): $0.02 per call
 - [Sig Verify](https://sipiteno.com/x402-tools/sig-verify): $0.005 per call
 - [Sign-or-Stop: pre-sign verdict for Base transactions](https://sipiteno.com/x402-tools/sign-or-stop): $0.01 per call
+- [Signature Block Generator](https://sipiteno.com/x402-tools): $0.003 per call
+- [Sitemap Url Extractor](https://sipiteno.com/x402-tools): $0.02 per call
+- [SKU Generator Checker](https://sipiteno.com/x402-tools): $0.003 per call
+- [SLA Response Deadline Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [SLA Uptime Budget Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [SMTP Retry Delay Classifier](https://sipiteno.com/x402-tools): $0.003 per call
+- [Social Engagement Rate Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Social Post Length Validator](https://sipiteno.com/x402-tools): $0.003 per call
 - [Source Search (pay only for useful results)](https://sipiteno.com/x402-tools/source-search): $0.005 per call
+- [Spacing Scale Generator](https://sipiteno.com/x402-tools): $0.003 per call
+- [SPF Record Validator](https://sipiteno.com/x402-tools): $0.01 per call
+- [Sprint Capacity Headroom Planner](https://sipiteno.com/x402-tools): $0.008 per call
+- [SQL Query Safety Risk Checker](https://sipiteno.com/x402-tools): $0.01 per call
+- [SSL Renewal Window Calculator](https://sipiteno.com/x402-tools): $0.01 per call
 - [Stablecoin Peg](https://sipiteno.com/x402-tools/stablecoin-peg): $0.002 per call
+- [Stack Trace Parser](https://sipiteno.com/x402-tools): $0.01 per call
 - [Stock Quote](https://sipiteno.com/x402-tools/stock-quote): $0.002 per call
 - [Store Check](https://sipiteno.com/x402-tools/x402-store-check): $0.05 per call
 - [Store Policy Card](https://sipiteno.com/x402-tools/store-policy): $0.02 per call
+- [Sprint Velocity Forecast Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Stripe Connect Split Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Stripe Coupon Schedule Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Stripe Dispute Deadline Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Stripe Dispute Evidence Checklist](https://sipiteno.com/x402-tools): $0.01 per call
+- [Stripe Dunning Retry Schedule](https://sipiteno.com/x402-tools): $0.005 per call
+- [Stripe Fee Gross Up Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Stripe Fee Net Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [Stripe Payout Date Estimator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Stripe Proration Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Stripe Refund Window Checker](https://sipiteno.com/x402-tools): $0.003 per call
+- [Stripe Tiered Usage Price Calculator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Stripe Trial End Scheduler](https://sipiteno.com/x402-tools): $0.003 per call
+- [Stripe Webhook Event Router](https://sipiteno.com/x402-tools): $0.003 per call
+- [Stripe Webhook Signature Verifier](https://sipiteno.com/x402-tools): $0.005 per call
+- [Structured Data Validator](https://sipiteno.com/x402-tools): $0.02 per call
+- [Subject Line Length Preview](https://sipiteno.com/x402-tools): $0.002 per call
+- [Subject Line Spam Word Checker](https://sipiteno.com/x402-tools): $0.005 per call
+- [Subscription Creator Revenue Projector](https://sipiteno.com/x402-tools): $0.008 per call
+- [Subscription MRR Normalizer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Database Plan Usage Estimator](https://sipiteno.com/x402-tools): $0.01 per call
+- [Support Email Thread Parser](https://sipiteno.com/x402-tools): $0.01 per call
+- [Support Macros Variable Checker](https://sipiteno.com/x402-tools): $0.003 per call
+- [Support Sentiment Keyword Analyzer](https://sipiteno.com/x402-tools): $0.005 per call
+- [Support Ticket Urgency Scorer](https://sipiteno.com/x402-tools): $0.01 per call
+- [Survey Clean Response Count](https://sipiteno.com/x402-tools): $0.02 per call
+- [Survey Margin Of Error Calculator](https://sipiteno.com/x402-tools): $0.005 per call
+- [SVG File Optimizer Checker](https://sipiteno.com/x402-tools): $0.01 per call
 - [Swap Quote](https://sipiteno.com/x402-tools/swap-quote): $0.004 per call
+- [Batch Slug Clean Rate Analyzer](https://sipiteno.com/x402-tools): $0.005 per call
+- [Text Template Renderer](https://sipiteno.com/x402-tools): $0.003 per call
+- [Ticket Category Classifier Rules](https://sipiteno.com/x402-tools): $0.008 per call
+- [Time Duration Humanizer](https://sipiteno.com/x402-tools): $0.002 per call
+- [Timezone Meeting Converter](https://sipiteno.com/x402-tools): $0.005 per call
 - [Base Token Safety](https://sipiteno.com/x402-tools/token-safety): $0.02 per call
+- [TOTP Secret Entropy Checker](https://sipiteno.com/x402-tools): $0.003 per call
+- [Traffic Source Classifier](https://sipiteno.com/x402-tools): $0.003 per call
+- [Transactional Template Health Checker](https://sipiteno.com/x402-tools): $0.01 per call
 - [Trending Coins](https://sipiteno.com/x402-tools/trending-coins): $0.002 per call
+- [Trial Conversion Funnel Calculator](https://sipiteno.com/x402-tools): $0.008 per call
 - [x402 Trust Check](https://sipiteno.com/x402-tools/trust-check): $0.005 per call
 - [Tx Guard (pre-sign check, Base)](https://sipiteno.com/x402-tools/tx-guard): $0.01 per call
 - [UK Officers & PSC](https://sipiteno.com/x402-tools/uk-officers-psc): $0.02 per call
+- [Unsubscribe Rate Alert Checker](https://sipiteno.com/x402-tools): $0.008 per call
+- [User Agent Parser](https://sipiteno.com/x402-tools): $0.003 per call
+- [Username Format Risk Checker](https://sipiteno.com/x402-tools): $0.003 per call
+- [UTM Campaign Url Builder](https://sipiteno.com/x402-tools): $0.002 per call
+- [UTM Parameter Validator](https://sipiteno.com/x402-tools): $0.003 per call
+- [UTM Social Campaign Planner](https://sipiteno.com/x402-tools): $0.005 per call
 - [EU VAT Check (VIES)](https://sipiteno.com/x402-tools/vat-check): $0.01 per call
+- [VAT MOSS Digital Sales Checker](https://sipiteno.com/x402-tools): $0.01 per call
 - [Vendor Legal & ToS Risk Audit](https://sipiteno.com/vendor-legal-risk-api-for-ai-agents): $0.03 per call
+- [Bandwidth Overage Cost Estimator](https://sipiteno.com/x402-tools): $0.008 per call
+- [Video Caption Duration Checker](https://sipiteno.com/x402-tools): $0.003 per call
 - [Wallet Balance](https://sipiteno.com/x402-tools/wallet-balance): $0.005 per call
 - [Wallet Multicall](https://sipiteno.com/x402-tools/wallet-multicall): $0.004 per call
 - [WCAG Page Audit](https://sipiteno.com/x402-tools/wcag-page-audit): $0.03 per call
 - [Weather](https://sipiteno.com/x402-tools/weather): $0.005 per call
 - [Weather Forecast](https://sipiteno.com/x402-tools/weather-forecast): $0.005 per call
 - [Web Search](https://sipiteno.com/x402-tools/web-search): $0.01 per call
+- [Webhook Dedupe Throughput Checker](https://sipiteno.com/x402-tools): $0.005 per call
+- [Webhook Payload Field Mapper](https://sipiteno.com/x402-tools): $0.01 per call
+- [Welcome Sequence Schedule Planner](https://sipiteno.com/x402-tools): $0.005 per call
+- [WIP Limit Utilization Checker](https://sipiteno.com/x402-tools): $0.005 per call
+- [Word Count Content Stats](https://sipiteno.com/x402-tools): $0.005 per call
+- [Working Days Deadline Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [x402 3D Commerce Fit](https://sipiteno.com/x402-tools/x402-3d-commerce-fit): $0.002 per call
 - [A2A Agent Card Audit](https://sipiteno.com/x402-tools/x402-a2a-agent-card-audit): $0.002 per call
 - [A/B Test Runtime Cost](https://sipiteno.com/x402-tools/x402-abtest-runtime-cost): $0.002 per call
@@ -1675,5 +2009,6 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Each link is the tool's 
 - [XRPL Rail Choice Desk](https://sipiteno.com/x402-tools/x402-xrpl-rail-choice): $0.002 per call
 - [XRPL Trustline Cost](https://sipiteno.com/x402-tools/x402-xrpl-trustline-cost): $0.002 per call
 - [x402 YAML to JSON](https://sipiteno.com/x402-tools/x402-yaml-json): $0.002 per call
+- [XML To JSON Converter](https://sipiteno.com/x402-tools): $0.008 per call
 
 <!-- x402-full-tool-list:end -->

@@ -50,9 +50,10 @@ for (const [p, methods] of Object.entries(oa.paths || {})) {
     if (!op.responses?.["200"]?.content) missing200++;
     else if (!sch || (sch.type === "object" && !sch.properties && !sch.$ref && sch.additionalProperties === undefined)) bare200++;
     for (const par of op.parameters || []) if (!par.description) missingDesc++;
-    const preview = p.endsWith("-preview") || p === "/api/x402/source-search-preview";
+    const paidPath = PAID.some((x) => (x.tool.path || `/api/x402/${x.slug}`) === p);
+    const preview = !paidPath && (p.endsWith("-preview") || p === "/api/x402/source-search-preview");
     if (preview && op.responses?.["402"]) preview402++;
-    if (!preview && p.startsWith("/api/x402/") && !op["x-payment-info"]) missingPay++;
+    if (paidPath && !op["x-payment-info"]) missingPay++;
     for (const [code, resp] of Object.entries(op.responses || {})) {
       if (!/^4/.test(code) && code !== "424") continue;
       if (resp?.content?.["application/json"]?.schema?.$ref !== "#/components/schemas/ErrorResponse") missingErr++;
@@ -68,6 +69,8 @@ ok(missingErr === 0, "4xx/424 responses use ErrorResponse JSON");
 ok(missingDesc === 0, "every parameter has a description");
 ok(preview402 === 0, "free preview operations have no 402");
 ok(missingPay === 0, "paid x402 operations carry x-payment-info");
+ok(PAID.every((x) => oa.paths[x.tool.path || `/api/x402/${x.slug}`]), `OpenAPI contains every PAID path (${PAID.length})`);
+ok(oa.paths["/api/x402/agent-payee-checks"]?.post?.["x-payment-info"]?.offers?.[0]?.amount === "20000", "agent-payee-checks OpenAPI price is live $0.02, not stale bundle $0.15");
 for (const slug of ["x402-storefront-buyable-audit", "x402-staq-wallet-fit", "x402-sui-vault-fit", "x402-agent-checkout-survival"]) {
   const op = Object.values(oa.paths[`/api/x402/${slug}`] || {})[0];
   ok(Boolean(op && op["x-payment-info"]), `${slug} has x-payment-info`);

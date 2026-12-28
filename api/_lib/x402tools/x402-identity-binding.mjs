@@ -316,7 +316,13 @@ export const identityBindingTool = {
     if (q?.expected_payto !== undefined && String(q.expected_payto).trim() !== "" && !/^0x[0-9a-fA-F]{40}$/.test(String(q.expected_payto).trim())) {
       return { ok: false, error: "EXPECTED_PAYTO_INVALID (0x + 40 HEX)" };
     }
-    return { ok: true };
+    return {
+      ok: true,
+      value: {
+        domain: String(q.domain).trim(),
+        ...(q?.expected_payto ? { expected_payto: String(q.expected_payto).trim() } : {}),
+      },
+    };
   },
   async run(q) {
     return runBindingCheck({

@@ -52,7 +52,9 @@ const paymentTerms = {
   resource: {
     url: 'https://sipiteno.com/api/x402/sign-or-stop',
     description: 'Pre-sign verdict (Base): allow, warn or block before signing. $0.01 USDC per verdict, settled only after a verdict.',
-    mimeType: 'application/json'
+    mimeType: 'application/json',
+    serviceName: 'Sipiteno Sign-or-Stop',
+    tags: ['pre-sign', 'approval', 'permit2', 'base', 'x402']
   },
   accepts: [
     {
@@ -73,7 +75,35 @@ const paymentTerms = {
       maxTimeoutSeconds: 300,
       extra: { assetTransferMethod: 'permit2' }
     }
-  ]
+  ],
+  extensions: {
+    bazaar: {
+      info: {
+        input: { type: 'http', method: 'POST', bodyType: 'json', body: {} },
+        output: { type: 'json', example: { ok: true } }
+      },
+      schema: {
+        $schema: 'https://json-schema.org/draft/2020-12/schema',
+        type: 'object',
+        properties: {
+          input: {
+            type: 'object',
+            properties: {
+              type: { const: 'http' },
+              method: { enum: ['POST'] },
+              bodyType: { enum: ['json'] },
+              body: { type: 'object', additionalProperties: true }
+            },
+            required: ['type', 'method', 'body']
+          },
+          output: { type: 'object' }
+        },
+        required: ['input']
+      },
+      category: 'security',
+      tags: ['pre-sign', 'approval', 'permit2', 'base', 'x402']
+    }
+  }
 };
 
 const faqs = [

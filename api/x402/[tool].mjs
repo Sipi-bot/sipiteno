@@ -1431,7 +1431,16 @@ export default async function handler(req, res, deps = {}) {
   const tool = TOOLS[slug];
   if (!tool) {
     res.setHeader("Access-Control-Allow-Origin", "*");
-    return res.status(404).json({ error: "unknown_tool", tools: Object.keys(TOOLS).map((k) => `/api/x402/${k}`) });
+    return res.status(404).json({
+      ok: false,
+      error: "unknown_tool",
+      charged: false,
+      tool: slug,
+      count: Object.keys(TOOLS).length + 1, // plus /api/x402-store-check
+      discovery: "https://sipiteno.com/.well-known/x402",
+      openapi: "https://sipiteno.com/openapi.json",
+      hint: "Use a paid route path from discovery or OpenAPI. Free preview is <slug>-preview.",
+    });
   }
   const want = String(tool.method || "GET").toUpperCase();
   const got = String(req.method || "GET").toUpperCase();
@@ -1439,7 +1448,15 @@ export default async function handler(req, res, deps = {}) {
   if (got !== want && !(want === "POST" && got === "GET")) {
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Allow", want);
-    return res.status(405).json({ error: "method_not_allowed", tool: slug, allowed: want, got });
+    return res.status(405).json({
+      ok: false,
+      error: "method_not_allowed",
+      charged: false,
+      tool: slug,
+      allowed: want,
+      got,
+      hint: `Retry with ${want}. Unpaid ${want} returns the 402 challenge; preview is /api/x402/${slug}-preview.`,
+    });
   }
   if (slug === "agent-payee-checks" && got === "POST") {
     const parsedBody = await parseJsonObjectBody(req, { allowEmpty: true });
