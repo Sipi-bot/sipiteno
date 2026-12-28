@@ -395,7 +395,7 @@ const HOME_APP_SCHEMA = {
 const HOME_FEATURED = ["preflight", "package-guard", "vat-check", "iban-check", "sanctions-screen", "tx-guard", "token-safety", "sign-or-stop", "domain-trust", "email-check", "fx-rate", "source-search"];
 function buildAgentHomeBody() {
   const items = HOME_FEATURED.map(sl => SEO.tools.find(t => t.slug === sl)).filter(Boolean)
-    .map(t => `<li><a href="https://sipiteno.com/x402-tools/${pageSlugFor(t)}">${escHtml(t.name)}</a>: ${t.price} per call</li>`).join('\n        ');
+    .map(t => `<li><a href="https://sipiteno.com/x402-tools/${pageSlugFor(t)}">${escHtml(t.name)}</a>: ${t.price} per call</li>`).join('\n        ') + '\n        <li><a href="https://sipiteno.com/agent-payee-checks">Agent Payee Checks</a>: $0.02 per payee</li>';
   return `<h1>${SEO.count} x402 tools for AI agents on Base</h1>
       <p>Pre-checks an agent runs before it pays, signs or sends, plus SaaS unit economics, crypto and data lookups. No API key and no account. Each tool has a free preview; the paid call costs ${SEO.minPrice} to ${SEO.maxPrice} in USDC.</p>
       <p><a href="https://sipiteno.com/x402-tools">Browse all ${SEO.count} tools</a> | <a href="https://sipiteno.com/pricing">See prices per call</a></p>

@@ -97,6 +97,7 @@ for (const t of top) {
   const blurb = t.slug === "fx-rate" ? "ECB reference rates for 30 currencies." : oneLine(t.description);
   lines.push(`- [${t.name}](${link(t)}): ${t.price} per call. ${blurb}`);
 }
+lines.push("- [Agent Payee Checks](https://sipiteno.com/api/x402/agent-payee-checks): $0.02 per payee. Screen a payee before an agent pays: EU VAT (VIES), IBAN/BIC format and checksum, OFAC sanctions name screen, optional EORI.");
 lines.push("");
 lines.push("## Compliance flagship examples");
 lines.push("");

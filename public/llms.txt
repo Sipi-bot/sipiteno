@@ -69,6 +69,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [IBAN + BIC Check](https://sipiteno.com/x402-tools/iban-check): $0.005 per call. Validate an IBAN before an agent pays or saves bank details: country length (89 IBAN countries), mod-97 check digits, bank code, SEPA scope.
 - [EU VAT Check (VIES)](https://sipiteno.com/x402-tools/vat-check): $0.01 per call. Validate an EU VAT number before invoicing or onboarding a B2B customer.
 - [Domain Trust Check](https://sipiteno.com/x402-tools/domain-trust): $0.01 per call. Check a domain before an agent emails it, pays it or trusts its content.
+- [Agent Payee Checks](https://sipiteno.com/api/x402/agent-payee-checks): $0.02 per payee. Screen a payee before an agent pays: EU VAT (VIES), IBAN/BIC format and checksum, OFAC sanctions name screen, optional EORI.
 
 ## Compliance flagship examples
 
