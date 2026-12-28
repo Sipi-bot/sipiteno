@@ -1,0 +1,20 @@
+{
+  "name": "Sipiteno",
+  "description": "Pre-action checks for AI agents, pay per call, no API key",
+  "url": "https://sipiteno.com",
+  "apis": [
+    {
+      "name": "Sipiteno x402 tools",
+      "description": "Pay-per-call checks your agent runs before it pays, signs, or ships.",
+      "humanURL": "https://sipiteno.com/three-doors",
+      "baseURL": "https://sipiteno.com",
+      "properties": [
+        {"type": "x-openapi", "url": "https://sipiteno.com/openapi.json"},
+        {"type": "x-llms-txt", "url": "https://sipiteno.com/llms.txt"},
+        {"type": "x-x402-manifest", "url": "https://sipiteno.com/.well-known/x402"},
+        {"type": "x-mcp-server", "url": "https://sipiteno.com/mcp"}
+      ],
+      "contact": [{"FN": "Maryan Kondratyuk", "email": "sales@sipiteno.com"}]
+    }
+  ]
+}
