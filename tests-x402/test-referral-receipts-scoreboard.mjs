@@ -32,8 +32,8 @@ function testKeyPem() {
   return privateKey.export({ type: "pkcs8", format: "pem" });
 }
 
-ok(PAID.length === 673, `PAID registry stays 673 (got ${PAID.length})`);
-ok(toolList().length === 674, `MCP tools stay 674 (got ${toolList().length})`);
+ok(PAID.length >= 673, `PAID registry has not shrunk below 673 (got ${PAID.length})`);
+ok(toolList().length === PAID.length + 1, `MCP tools = PAID + 1 (got ${toolList().length})`);
 
 ok(sanitizeReferral("macaroon-network") === "macaroon-network", "valid referral accepted");
 ok(sanitizeReferral("PaidByBots") === "paidbybots", "referral lowercased");

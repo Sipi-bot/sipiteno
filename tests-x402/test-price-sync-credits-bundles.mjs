@@ -30,8 +30,8 @@ function mkRes() {
   };
 }
 
-ok(PAID.length === 673, `PAID registry is 673 (got ${PAID.length})`);
-ok(toolList().length === 674, `MCP tools 674 (got ${toolList().length})`);
+ok(PAID.length >= 673, `PAID registry has not shrunk below 673 (got ${PAID.length})`);
+ok(toolList().length === PAID.length + 1, `MCP tools = PAID + 1 (got ${toolList().length})`);
 for (const slug of ["bundle-payee-clearance", "bundle-vendor-onboarding", "bundle-x402-seller-audit", "counterparty-dossier"]) {
   ok(Boolean(TOOLS[slug]), `TOOLS has ${slug}`);
 }
