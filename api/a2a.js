@@ -45,6 +45,37 @@ const agentCard = {
   ]
 };
 
+// x402 payment terms for the pre_sign_verdict skill, mirroring the live
+// /.well-known/x402 manifest entry for /api/x402/sign-or-stop ($0.01).
+const paymentTerms = {
+  x402Version: 2,
+  resource: {
+    url: 'https://sipiteno.com/api/x402/sign-or-stop',
+    description: 'Pre-sign verdict (Base): allow, warn or block before signing. $0.01 USDC per verdict, settled only after a verdict.',
+    mimeType: 'application/json'
+  },
+  accepts: [
+    {
+      scheme: 'exact',
+      network: 'eip155:8453',
+      amount: '10000',
+      asset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
+      payTo: '0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85',
+      maxTimeoutSeconds: 60,
+      extra: { name: 'USD Coin', version: '2' }
+    },
+    {
+      scheme: 'exact',
+      network: 'eip155:56',
+      amount: '10000000000000000',
+      asset: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
+      payTo: '0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85',
+      maxTimeoutSeconds: 300,
+      extra: { assetTransferMethod: 'permit2' }
+    }
+  ]
+};
+
 const faqs = [
   {
     "q": "What does a SaaS growth consultant do?",
@@ -64,7 +95,7 @@ export default function handler(req, res) {
   // CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, X-A2A-Extensions');
   
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -83,6 +114,38 @@ export default function handler(req, res) {
       return res.json({ jsonrpc: '2.0', id, result: agentCard });
     }
     
+    if (method === 'message/send' || method === 'message/stream') {
+      // A2A x402 extension: unpaid request returns a task in input-required
+      // state carrying the payment terms, so a protocol client can pay the
+      // quoted route and retry. No payment is taken on this endpoint.
+      const message = params?.message || {};
+      return res.json({
+        jsonrpc: '2.0',
+        id,
+        result: {
+          id: message.taskId || message.messageId || 'sipiteno-a2a-payment-required',
+          contextId: message.contextId || 'sipiteno-a2a',
+          kind: 'task',
+          status: {
+            state: 'input-required',
+            message: {
+              kind: 'message',
+              role: 'agent',
+              messageId: 'sipiteno-a2a-payment-required',
+              parts: [{
+                kind: 'text',
+                text: 'Payment required: pre_sign_verdict costs $0.01 USDC via x402. Pay POST https://sipiteno.com/api/x402/sign-or-stop with the terms in metadata, or use the free preview. Terms mirror /.well-known/x402.'
+              }]
+            }
+          },
+          metadata: {
+            'x402.payment.required': paymentTerms,
+            payment: paymentTerms
+          }
+        }
+      });
+    }
+
     if (method === 'faq.search') {
       const query = (params?.query || '').toLowerCase();
       const matches = faqs.filter(f => 
