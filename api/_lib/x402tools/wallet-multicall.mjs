@@ -42,7 +42,7 @@ export const walletMulticallTool = {
     "Per-call Base wallet snapshot in ONE call: ETH balance plus token balances (USDC, USDT, WETH, DAI by default, or your own token list) via Multicall3, each with USD value from DeFiLlama. Use it to check if an agent or user can afford something. Charged when the address resolves. $0.004 USDC on Base. Free preview at /api/x402/wallet-multicall-preview.",
   params: {
     address: { description: "0x wallet address on Base" },
-    tokens: { description: "Optional comma-separated 0x token contract list (max 20); default USDC, USDT, WETH, DAI" },
+    tokens: { description: "Optional comma-separated 0x token contract list (max 20); when omitted uses USDC, USDT, WETH, DAI", example: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" },
   },
   required: ["address"],
   exampleQuery: { address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },

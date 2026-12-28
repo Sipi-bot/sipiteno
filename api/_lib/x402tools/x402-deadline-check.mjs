@@ -18,7 +18,7 @@ export const deadlineCheckTool = {
     "Deadline feasibility check for agent tasks: given a deadline, work remaining and the real pace, get yes/no, slack seconds, the latest safe start and the catch-up speed needed. Offline arithmetic. Send deadline=, now=, remaining_s=, pace_s=. $0.002 USDC on Base. Preview at /api/x402/x402-deadline-check-preview.",
   params: {
     deadline: { description: "ISO 8601 deadline timestamp" },
-    now: { description: "ISO 8601 now, optional (default: server time)" },
+    now: { description: "ISO 8601 now, optional; when omitted uses server time", example: "2026-12-28T09:00:00Z" },
     remaining_s: { description: "seconds of work left" },
     pace_s: { description: "work-seconds per real second, default 1" },
   },

@@ -44,7 +44,7 @@ export const gasCostEstimateTool = {
     "Per-call cost check for YOUR action on Base: pass the target address, optional ETH value and optional calldata, and get the real fee for that exact transaction - gas units, gas price in gwei, fee in ETH and fee in USD at the live ETH price. Use it before an agent spends or to quote a job. Charged when the simulation resolves; a reverting call returns the revert reason free. $0.002 USDC on Base. Free preview at /api/x402/gas-cost-estimate-preview.",
   params: {
     to: { description: "0x address or contract the agent would send to" },
-    value: { description: "Optional ETH value to send, e.g. 0.5" },
+    value: { description: "Optional ETH value to send as a number; use 0 for a token transfer call", example: "0" },
     data: { description: "Optional calldata, e.g. the transfer/swap data" },
     from: { description: "Optional 0x sender address for the simulation (defaults to the zero address)" },
   },
@@ -100,7 +100,7 @@ export const gasCostEstimateTool = {
       const msg = String(e?.message || e);
       let conn = null;
       try { conn = await rpc("eth_getBalance", ["0x0000000000000000000000000000000000000000", "latest"]); } catch (e2) { conn = "conn_fail: " + String(e2?.message || e2).slice(0, 80); }
-      if (/revert|execution/i.test(msg)) return { ok: false, status: 400, error: "call_would_revert", note: "no payment was taken", detail: msg.slice(0, 200) };
+      if (/revert|execution|insufficient funds/i.test(msg)) return { ok: false, status: 400, error: "call_would_revert", note: "no payment was taken", detail: msg.slice(0, 200) };
       return { ok: false, status: 502, error: "rpc_unreachable", note: "no payment was taken", detail: msg.slice(0, 400), body: { estimate_gas_error: msg.slice(0, 400), conn_check: conn } };
     }
     const gasPriceHex = await rpc("eth_gasPrice", []);

@@ -74,7 +74,7 @@ export const startupSignalLookupTool = {
     "GitHub engineering signals for a tracked startup org (x402-startup-signal-lookup): 14-day commit velocity, velocity change, contributors, contributor growth, new repos, signal type (deceleration, deploy spike, hiring burst, framework migration), stage, geography and sector. 921 GitHub orgs across 20 sectors, quarterly snapshots. Agents use it for VC due diligence, lead gen and market maps before a call. $0.005 USDC on Base. Params: org= (required, GitHub org slug), sector= (optional filter).",
   params: {
     org: { description: "GitHub org slug, e.g. langchain-ai" },
-    sector: { description: "Optional sector slug filter, e.g. ai-ml" },
+    sector: { description: "Optional sector slug filter matching the org sector", example: "enterprise-saas" },
   },
   required: ["org"],
   exampleQuery: { org: "langchain-ai" },
