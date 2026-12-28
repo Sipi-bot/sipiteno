@@ -25,6 +25,7 @@ import { vendorLegalAuditTool, serveVendorLegalPreview } from "../_lib/x402tools
 import { wcagPageAuditTool } from "../_lib/x402tools/wcag-page-audit.mjs";
 import { cookieConsentAuditTool } from "../_lib/x402tools/cookie-consent-audit.mjs";
 import { storeSocialProofAuditTool } from "../_lib/x402tools/store-social-proof-audit.mjs";
+import { checkoutTrustAuditTool } from "../_lib/x402tools/checkout-trust-audit.mjs";
 import { lookalikeDomainScanTool } from "../_lib/x402tools/lookalike-domain-scan.mjs";
 import { eoriCheckTool } from "../_lib/x402tools/eori-check.mjs";
 import { npmLicenseAuditTool } from "../_lib/x402tools/npm-license-audit.mjs";
@@ -1341,6 +1342,7 @@ export const TOOLS = {
   "wcag-page-audit": wcagPageAuditTool,
   "cookie-consent-audit": cookieConsentAuditTool,
   "store-social-proof-audit": storeSocialProofAuditTool,
+  "checkout-trust-audit": checkoutTrustAuditTool,
   "lookalike-domain-scan": lookalikeDomainScanTool,
   "eori-check": eoriCheckTool,
   "npm-license-audit": npmLicenseAuditTool,
