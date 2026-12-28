@@ -95,6 +95,22 @@ const Pricing = () => {
                   <a className="text-sm text-primary underline underline-offset-4" href="/sprint">Apply for the $1,500 sprint ($0 upfront)</a>
                 </CardContent>
               </Card>
+              <Card className="border-2 border-primary shadow-xl shadow-primary/10">
+                <CardHeader>
+                  <CardTitle className="text-xl">x402 sellers</CardTitle>
+                  <p className="text-sm text-muted-foreground">Seller Fix Sprint, one-time</p>
+                  <div className="mt-4">
+                    <span className="text-2xl sm:text-3xl font-bold text-foreground">$149</span>
+                  </div>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-4">
+                  <p className="text-sm text-muted-foreground">One seller host. Fixes or exact patches for verified material gaps, retest evidence, listing and claim alignment, and a dated proof note. Credited toward the $750 Organic Payer Audit within 14 days. No material gap, no charge. Price before any tax that may apply.</p>
+                  <Button asChild>
+                    <a href="https://buy.stripe.com/8x2dR8cFdeZOeMS2fC0x22c">Buy Seller Fix Sprint - $149</a>
+                  </Button>
+                  <a className="text-sm text-primary underline underline-offset-4" href="/preflight">Run the free sample first</a>
+                </CardContent>
+              </Card>
               <Card className="border-2 border-border">
                 <CardHeader>
                   <CardTitle className="text-xl">Merchants</CardTitle>
@@ -135,9 +151,9 @@ const Pricing = () => {
                   </div>
                 </CardHeader>
                 <CardContent className="flex flex-col gap-4">
-                  <p className="text-sm text-muted-foreground">A focused fix pack. The $29 is credited toward Organic Payer Audit or Agent Launch if you upgrade within 30 days. Email to order; no public Payment Link is published for this pack yet.</p>
+                  <p className="text-sm text-muted-foreground">Written copy-paste fixes. The $29 is credited toward the $149 Seller Fix Sprint or the $750 Organic Payer Audit if you upgrade within 14 days.</p>
                   <Button asChild>
-                    <a href="mailto:sales@sipiteno.com?subject=Seller%20Fix%20Pack%20($29)">Ask for the $29 Seller Fix Pack</a>
+                    <a href="https://buy.stripe.com/5kQ9ASeNlg3S7kq5rO0x21L">Buy Seller Fix Pack - $29</a>
                   </Button>
                 </CardContent>
               </Card>

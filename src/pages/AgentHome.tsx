@@ -96,12 +96,13 @@ export default function AgentHome() {
             <h2 className="text-2xl md:text-3xl font-bold">Find why agents do not pay you</h2>
             <p className="mt-4 text-muted-foreground">
               Free sample first. Paste one paid endpoint into 402 Preflight and get a 0 to 100 score with your top 3 leaks.
-              Fix Pack $29, credited in full toward the next rung. Organic Payer Audit $750 for funded x402 teams:
+              Fix Pack $29, then Seller Fix Sprint $149 credited toward the Organic Payer Audit within 14 days. Organic Payer Audit $750 for funded x402 teams:
               labelled payer recount, discovery and 402 leaks, fix list in buyer order, re-probe after fixes.
               No material gap found, no charge. We do not promise traffic or revenue.
             </p>
             <div className="mt-6 flex flex-col sm:flex-row gap-4">
               <Button size="lg" asChild><a href="/preflight">Run my free check</a></Button>
+              <Button size="lg" variant="outline" asChild><a href="https://buy.stripe.com/8x2dR8cFdeZOeMS2fC0x22c">Seller Fix Sprint $149</a></Button>
               <Button size="lg" variant="outline" asChild><a href="/audit">Organic Payer Audit $750</a></Button>
               <Button size="lg" variant="outline" asChild><a href="/merchants">Merchant UCP Audit $149</a></Button>
             </div>

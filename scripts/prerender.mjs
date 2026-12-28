@@ -404,7 +404,7 @@ function buildAgentHomeBody() {
       <p>Leave a work email on this page. The form posts to /api/contact with UTM tags. Automated follow-up email is off.</p>
       ${ALL_ACCESS_HTML}
       <h2>Find why agents do not pay you</h2>
-      <p>Free sample first. Paste one paid endpoint into <a href="https://sipiteno.com/preflight">402 Preflight</a> and get a 0 to 100 score with your top 3 leaks. Fix Pack $29, credited in full toward the next rung. <a href="https://sipiteno.com/audit">Organic Payer Audit $750</a> for funded x402 teams: labelled payer recount, discovery and 402 leaks, fix list in buyer order, re-probe after fixes. No material gap found, no charge. We do not promise traffic or revenue. Merchants: <a href="https://sipiteno.com/merchants">Merchant UCP Audit $149</a>.</p>
+      <p>Free sample first. Paste one paid endpoint into <a href="https://sipiteno.com/preflight">402 Preflight</a> and get a 0 to 100 score with your top 3 leaks. Fix Pack $29, then <a href="https://sipiteno.com/audit">Seller Fix Sprint $149</a> credited toward the <a href="https://sipiteno.com/audit">Organic Payer Audit $750</a> within 14 days. for funded x402 teams: labelled payer recount, discovery and 402 leaks, fix list in buyer order, re-probe after fixes. No material gap found, no charge. We do not promise traffic or revenue. Merchants: <a href="https://sipiteno.com/merchants">Merchant UCP Audit $149</a>.</p>
       <h2>Tools agents call before they act</h2>
       <ul>
         ${items}
@@ -429,10 +429,11 @@ function buildPricingBody() {
       <p>All ${SEO.count} tools cost ${SEO.minPrice} to ${SEO.maxPrice} per paid call, in USDC on Base via x402. Try the free preview of any tool first. Pay-per-call needs no API key. The <a href="https://sipiteno.com/compliance-pack">Agent Compliance Pack</a> is $29/month for 2,500 requests across 10 compliance APIs, paid by card.</p>
       <h2>Flagship offers</h2>
       <ul>
+        <li>x402 sellers: <a href="https://buy.stripe.com/8x2dR8cFdeZOeMS2fC0x22c">Seller Fix Sprint, $149 one-time</a>, credited toward the Organic Payer Audit within 14 days. No material gap, no charge. Price before any tax that may apply.</li>
         <li>Funded x402 teams: <a href="https://buy.stripe.com/00wdR8bB9dVK6gmg6s0x21Z">Organic Payer Audit, $750 one-time</a>. Implementation: <a href="https://sipiteno.com/sprint">$1,500 Agent-Ready Checkout and MCP Sprint, $0 upfront, pay on proof</a>.</li>
         <li>Merchants: <a href="https://buy.stripe.com/3cI4gy0WvdVKbAG07u0x220">Agent Launch, $499 one-time</a>.</li>
         <li>Continuity: <a href="https://buy.stripe.com/28E3cu9t1eZO2065rO0x221">402Watch Monitoring, $29/month</a>.</li>
-        <li>Downsell: Seller Fix Pack, $29 one-time, credited toward a flagship within 30 days. Order by email at sales@sipiteno.com.</li>
+        <li>Downsell: <a href="https://buy.stripe.com/5kQ9ASeNlg3S7kq5rO0x21L">Seller Fix Pack, $29 one-time</a>, credited toward the Seller Fix Sprint or Organic Payer Audit within 14 days.</li>
         <li>Prepaid credits: <a href="https://sipiteno.com/api/billing/checkout?plan=prepaid_10">$10 pack</a> or <a href="https://sipiteno.com/api/billing/checkout?plan=prepaid_29">$29 pack</a>, valid 12 months, sipi_ key on every paid endpoint.</li>
         <li>All-Access annual bundle: <a href="https://sipiteno.com${ALL_ACCESS_CHECKOUT_PATH}">$490/year</a>. List price ${formatUsd(ALL_ACCESS.listAnnualUsd)}/year vs ${formatUsd(ALL_ACCESS.bundleAnnualUsd)}; save ${formatUsd(ALL_ACCESS.saveAnnualUsd)}/year (${formatUsd(ALL_ACCESS.saveMonthlyUsd)}/month).</li>
       </ul>
