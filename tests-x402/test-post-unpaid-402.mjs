@@ -24,7 +24,7 @@ const POST_SLUGS = [
 
 const LIMIT_MS = 1000;
 let passes = 0, fails = 0;
-const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) console.error(`::error::unpaid POST FAIL: ${m}`); c ? passes++ : fails++; };
 
 function mkRes() {
   return {
