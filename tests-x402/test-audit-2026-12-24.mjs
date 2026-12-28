@@ -20,7 +20,7 @@ const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
 process.env.SIPI_X402_PAY_TO_WALLET = PAYTO;
 
 let passes = 0, fails = 0;
-const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
+const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) console.error(`::error::audit regression FAIL: ${m}`); c ? passes++ : fails++; };
 
 function mkRes() {
   return {
