@@ -963,6 +963,16 @@
   ],
   "redirects": [
     {
+      "source": "/start",
+      "destination": "/three-doors",
+      "permanent": true
+    },
+    {
+      "source": "/start/",
+      "destination": "/three-doors",
+      "permanent": true
+    },
+    {
       "source": "/x402",
       "destination": "/pricing",
       "statusCode": 301
