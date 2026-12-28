@@ -78,6 +78,7 @@ const Pricing = () => {
               </p>
             </div>
 
+            <p className="text-center mb-8"><a className="text-primary underline underline-offset-4" href="/three-doors">Three doors: Seller, Merchant, Funnel. Free verdict first, then $149, then the deeper rung.</a></p>
             <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-10">
               <Card className="border-2 border-border">
                 <CardHeader>
