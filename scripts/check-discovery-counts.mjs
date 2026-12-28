@@ -97,7 +97,10 @@ if (mcp !== paid + 1) errors.push(`MCP tools ${mcp} != paid+1 (${paid + 1})`);
 
 if (errors.length) {
   console.error("discovery count drift:");
-  for (const e of errors) console.error(" -", e);
+  for (const e of errors) {
+    console.error(" -", e);
+    console.error(`::error::discovery count drift: ${e}`);
+  }
   process.exit(1);
 }
 console.log(`discovery counts ok: paid=${paid} mcp=${mcp}`);
