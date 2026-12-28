@@ -748,7 +748,7 @@ export async function servePaid(tool, req, res, deps = {}) {
         req, res, env, fetch: fetchImpl,
         body: { ...out.result, x402: { paid: true, rail: "xrpl:0", tx: xrplPaid.hash, service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } },
         endpoint: tool.path, rail: "xrpl", network: "xrpl:0", billed: "xrpl-paid",
-        amountLabel: tool.priceLabel, txHash: xrplPaid.hash,
+        amountLabel: tool.priceLabel, txHash: xrplPaid.hash, payer: xrplPaid.payer, destination: XRPL_PAY_TO,
       });
       return res.status(200).json(xrplBody);
     }
@@ -790,7 +790,7 @@ export async function servePaid(tool, req, res, deps = {}) {
       req, res, env, fetch: fetchImpl,
       body: { ...out.result, x402: { paid: true, rail: "tempo:4217", service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } },
       endpoint: tool.path, rail: "mpp-tempo", network: "tempo:4217", billed: "tempo-paid",
-      amountLabel: tool.priceLabel, txHash: (tempoPaid.receipt && (tempoPaid.receipt.tx || tempoPaid.receipt.transaction)) || null,
+      amountLabel: tool.priceLabel, txHash: (tempoPaid.receipt && (tempoPaid.receipt.tx || tempoPaid.receipt.transaction)) || null, payer: tempoPaid.payer, destination: (env && env.SIPI_X402_PAY_TO_WALLET) || null,
     });
     return res.status(200).json(tempoBody);
   }
@@ -921,7 +921,7 @@ export async function servePaid(tool, req, res, deps = {}) {
       x402: { paid: true, amount: tool.priceLabel, currency: "USDC", network: BASE_CHAIN, service: "sipiteno " + tool.slug, transaction: settled.transaction || null, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug },
     },
     endpoint: tool.path, network: settled.network || payerNetwork || BASE_CHAIN, billed: "paid",
-    amountLabel: tool.priceLabel, txHash: settled.transaction || null,
+    amountLabel: tool.priceLabel, txHash: settled.transaction || null, payer: settled.payer || verified.payer || null, destination: payRequirements.payTo || null,
   });
   return res.status(200).json(paidBody);
 }
