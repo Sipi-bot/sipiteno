@@ -352,6 +352,25 @@ for (const [apiPath, p] of paidByPath) {
   }
 }
 
+// Duplicate summaries mislead agents choosing between tools (found live
+// 2026-12-28: x402-seller-traction-benchmark carried the Split Payout Fit
+// summary). A stale summary preserved above can collide; when it does,
+// both colliding operations fall back to their registry serviceName.
+{
+  const bySummary = new Map();
+  for (const [apiPath, p] of paidByPath) {
+    const method = String(p.method || p.tool.method || "GET").toLowerCase();
+    const op = oa.paths[apiPath]?.[method];
+    if (!op?.summary) continue;
+    if (!bySummary.has(op.summary)) bySummary.set(op.summary, []);
+    bySummary.get(op.summary).push([op, p]);
+  }
+  for (const group of bySummary.values()) {
+    if (group.length < 2) continue;
+    for (const [op, p] of group) op.summary = p.tool.serviceName || p.slug;
+  }
+}
+
 oa.openapi = oa.openapi || "3.1.0";
 oa.components = oa.components || {};
 oa.components.schemas = {

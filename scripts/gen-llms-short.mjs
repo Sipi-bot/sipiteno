@@ -187,7 +187,7 @@ const exampleBlock = [
   EX_END,
   "",
 ].join("\n");
-const full = [START, "", `## x402 tools: full list (${F.count} paid tools)`, "", `Pay per call in USDC on Base, ${RANGE} per call. Each link is the tool's page with its free preview.`, ""];
+const full = [START, "", `## x402 tools: full list (${F.count} paid tools)`, "", `Pay per call in USDC on Base, ${RANGE} per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.`, ""];
 for (const t of [...F.tools].sort((a, b) => a.slug.localeCompare(b.slug))) {
   full.push(`- [${t.name}](${link(t)}): ${t.price} per call`);
 }
