@@ -38,11 +38,14 @@ async function callTool(slug, { method = "GET", query = {}, body, headers = {} }
 // --- OpenAPI ---
 const oa = JSON.parse(readFileSync("public/openapi.json", "utf8"));
 const ids = new Set();
-let ops = 0, missingOp = 0, dups = 0, bare200 = 0, missing200 = 0, missingDesc = 0, missingPay = 0, preview402 = 0, missingErr = 0;
+let ops = 0, missingOp = 0, dups = 0, dupSummaries = 0;
+const summaries = new Set(); bare200 = 0, missing200 = 0, missingDesc = 0, missingPay = 0, preview402 = 0, missingErr = 0;
 for (const [p, methods] of Object.entries(oa.paths || {})) {
   for (const [m, op] of Object.entries(methods)) {
     if (!op || typeof op !== "object" || m.startsWith("x-")) continue;
     ops++;
+    if (op.summary && summaries.has(op.summary)) dupSummaries++;
+    else if (op.summary) summaries.add(op.summary);
     if (!op.operationId) missingOp++;
     else if (ids.has(op.operationId)) dups++;
     else ids.add(op.operationId);
@@ -61,6 +64,7 @@ for (const [p, methods] of Object.entries(oa.paths || {})) {
   }
 }
 ok(ops >= 600 && missingOp === 0 && dups === 0 && ids.size === ops, `OpenAPI unique operationIds (${ids.size}/${ops})`);
+ok(dupSummaries === 0, `OpenAPI unique summaries (dups=${dupSummaries})`);
 ok(oa.paths["/api/x402/preflight"] && Object.values(oa.paths["/api/x402/preflight"])[0].operationId === "get_x402_preflight", "operationId get_x402_preflight");
 ok(missing200 === 0 && bare200 === 0, "every operation has a structured 200 JSON schema");
 ok(oa.components?.securitySchemes?.x402Payment && oa.components?.securitySchemes?.mppPayment, "securitySchemes document x402 and MPP");
