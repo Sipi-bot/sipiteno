@@ -963,6 +963,26 @@
   ],
   "redirects": [
     {
+      "source": "/seller",
+      "destination": "/three-doors?door=SELLER#seller",
+      "permanent": true
+    },
+    {
+      "source": "/merchant",
+      "destination": "/three-doors?door=MERCHANT#merchant",
+      "permanent": true
+    },
+    {
+      "source": "/funnel",
+      "destination": "/three-doors?door=FUNNEL#funnel",
+      "permanent": true
+    },
+    {
+      "source": "/funnel-check",
+      "destination": "/three-doors?door=FUNNEL#funnel",
+      "permanent": true
+    },
+    {
       "source": "/start",
       "destination": "/three-doors",
       "permanent": true
