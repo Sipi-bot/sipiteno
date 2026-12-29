@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-29T21:01:25.112Z :: the402 sent 1, 200 0, total submitted 516 | payapi sent 4, 200 0, total tracked 572 | 402index sent 5, ok 4, total 717",
+  "updated": "catalog-sweep-trio 2026-12-29T22:01:46.923Z :: the402 sent 1, 200 0, total submitted 521 | payapi sent 5, 200 0, total tracked 582 | 402index sent 5, ok 2, total 724",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -744,7 +744,8 @@
     "checkout-total-guard",
     "topup-buy-guard",
     "esim-buy-guard",
-    "invoice-status-guard"
+    "invoice-status-guard",
+    "x402-method-fit"
   ],
   "dash_submitted": [
     "x402-refund-sla (2026-12-13 201 verified)",
@@ -1249,7 +1250,11 @@
     "x402-xml-json",
     "x402-json-flatten",
     "x402-locale-number",
-    "x402-jsonpath"
+    "x402-jsonpath",
+    "x402-github-repo-stats",
+    "x402-aws-fiat-verdict",
+    "x402-email-dns-verdict",
+    "x402-ssl-expiry-verdict"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -1823,7 +1828,17 @@
     "x402-payee-binding-check needs-example-query",
     "x402-lifecycle-audit needs-example-query",
     "x402-lnbtc-readiness needs-example-query",
-    "x402-splits-validator needs-example-query"
+    "x402-splits-validator needs-example-query",
+    "x402-method-fit needs-example-query",
+    "x402-chain-price-fit needs-example-query",
+    "x402-pii-redact needs-example-query",
+    "x402-agent-readiness needs-example-query",
+    "x402-payer-quality-audit needs-example-query",
+    "x402-foundation-readiness needs-example-query",
+    "x402-monetization-gateway-readiness needs-example-query",
+    "x402-mcp-listing-check needs-example-query",
+    "x402-price-intel needs-example-query",
+    "x402-sla-check needs-example-query"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -2542,7 +2557,14 @@
     "stripe-dispute-deadline-calculator",
     "stripe-dispute-evidence-checklist",
     "stripe-refund-window-checker",
-    "stripe-payout-date-estimator"
+    "stripe-payout-date-estimator",
+    "x402-method-fit",
+    "stripe-connect-split-calculator",
+    "eu-vat-rate-lookup",
+    "eu-vat-number-validator",
+    "iban-checksum-validator",
+    "card-bin-network-detector",
+    "card-number-luhn-validator"
   ],
   "pbb_covered": 655,
   "pbb_missing": 0,
@@ -3344,7 +3366,12 @@
     "mydata-precheck",
     "vendor-legal-audit",
     "x402-gas-verdict",
-    "x402-spec-drift"
+    "x402-spec-drift",
+    "near-rail-fit",
+    "x402-method-fit",
+    "x402-facilitator-outage-cost",
+    "x402-identity-binding",
+    "x402-yaml-json"
   ],
   "audit_20261216": {
     "manifest": 597,
