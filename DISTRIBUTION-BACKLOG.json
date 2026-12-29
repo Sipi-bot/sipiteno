@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-29T08:01:00.671Z :: the402 sent 3, 200 2, total submitted 497 | payapi sent 5, 200 0, total tracked 503 | 402index sent 0, ok 0, total 673",
+  "updated": "catalog-sweep-trio 2026-12-29T09:01:03.353Z :: the402 sent 5, 200 5, total submitted 503 | payapi sent 5, 200 0, total tracked 508 | 402index sent 0, ok 0, total 673",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1187,7 +1187,14 @@
     "x402-review-incentive-fit",
     "x402-pricing-page-teardown-cost",
     "x402-support-sla-fit",
-    "x402-community-mrr-cost"
+    "x402-community-mrr-cost",
+    "x402-lead-response-time-cost",
+    "x402-usage-based-pricing-fit",
+    "x402-invoice-late-fee-fit",
+    "x402-csat-roi-fit",
+    "x402-exit-intent-popup-fit",
+    "x402-email-segment-roi-fit",
+    "x402-referral-program-fit"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -1692,7 +1699,12 @@
     "x402-agent-olap-cost needs-example-query",
     "x402-agent-storage-cost needs-example-query",
     "x402-agent-survey-cost needs-example-query",
-    "x402-agent-webinar-cost needs-example-query"
+    "x402-agent-webinar-cost needs-example-query",
+    "x402-agent-recruiting-cost needs-example-query",
+    "x402-agent-workspace-cost needs-example-query",
+    "x402-agent-translation-cost needs-example-query",
+    "x402-agent-standup-cost needs-example-query",
+    "x402-agent-kyc-cost needs-example-query"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -2369,8 +2381,8 @@
     "x402-llms-txt-verdict",
     "vendor-legal-audit"
   ],
-  "pbb_covered": 622,
-  "pbb_missing": 18,
+  "pbb_covered": 655,
+  "pbb_missing": 0,
   "catalog_total": 455,
   "jaypay_covered": 26,
   "payapi_wave6_pending": [
@@ -3150,7 +3162,13 @@
     "x402-agent-maps-cost",
     "x402-agent-scraper-cost",
     "x402-agent-accounting-cost",
-    "x402-agent-adspend-cost"
+    "x402-agent-adspend-cost",
+    "x402-agent-crm-cost",
+    "x402-agent-time-tracking-cost",
+    "x402-agent-seo-tools-cost",
+    "x402-agent-support-resolution-cost",
+    "x402-agent-olap-cost",
+    "x402-agent-storage-cost"
   ],
   "audit_20261216": {
     "manifest": 597,
