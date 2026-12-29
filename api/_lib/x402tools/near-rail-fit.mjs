@@ -33,19 +33,19 @@ function normNetwork(net) {
 // Extract the strongest available payment requirements from a 402 response.
 // Priority: challenge JSON body accepts[] -> PAYMENT-REQUIRED base64 blob -> WWW-Authenticate params.
 export function extractRequirements({ status, bodyText, contentType, payRequiredB64, wwwAuthenticate }) {
-  if (status !== 402) return { source: null };
+  if (status !== 402) return { status, source: null };
   // 1. challenge body (x402 v2: { x402Version, accepts: [...] })
   if (contentType && contentType.includes("json")) {
     try {
       const j = JSON.parse(bodyText);
-      if (Array.isArray(j.accepts) && j.accepts.length) return { source: "challenge_body", req: j.accepts[0], acceptsCount: j.accepts.length, x402Version: j.x402Version ?? null };
+      if (Array.isArray(j.accepts) && j.accepts.length) return { status, source: "challenge_body", req: j.accepts[0], acceptsCount: j.accepts.length, x402Version: j.x402Version ?? null };
     } catch {}
   }
   // 2. PAYMENT-REQUIRED slim base64 blob (B1 convention: base64 JSON with accepts)
   if (payRequiredB64) {
     try {
       const j = JSON.parse(Buffer.from(String(payRequiredB64).replace(/^Payment\s*/i, "").trim(), "base64").toString("utf8"));
-      if (Array.isArray(j.accepts) && j.accepts.length) return { source: "payment_required_header", req: j.accepts[0], acceptsCount: j.accepts.length, x402Version: j.x402Version ?? null };
+      if (Array.isArray(j.accepts) && j.accepts.length) return { status, source: "payment_required_header", req: j.accepts[0], acceptsCount: j.accepts.length, x402Version: j.x402Version ?? null };
     } catch {}
   }
   // 3. classic WWW-Authenticate with inline params
@@ -55,9 +55,9 @@ export function extractRequirements({ status, bodyText, contentType, payRequired
     const re = /([A-Za-z0-9_]+)=(?:"([^"]*)"|([^,\s]+))/g;
     let mm;
     while ((mm = re.exec(wa[1]))) out[mm[1].toLowerCase()] = (mm[2] ?? mm[3] ?? "").trim();
-    if (Object.keys(out).length) return { source: "www_authenticate", req: out, acceptsCount: 1, x402Version: null };
+    if (Object.keys(out).length) return { status, source: "www_authenticate", req: out, acceptsCount: 1, x402Version: null };
   }
-  return { source: null };
+  return { status, source: null };
 }
 
 // Pure verdict composition - unit-tested offline. evidence: null or {status, source, req, acceptsCount, x402Version}
