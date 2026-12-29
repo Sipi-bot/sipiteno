@@ -1207,6 +1207,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Top-Up Buy Guard](https://sipiteno.com/x402-tools): $0.02 per call
 - [eSIM Buy Guard](https://sipiteno.com/x402-tools): $0.02 per call
 - [Invoice Status Guard](https://sipiteno.com/x402-tools): $0.01 per call
+- [Subscription Recovery Readiness](https://sipiteno.com/x402-tools): $0.03 per call
 - [Invoice Total Tax Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [Invoice USDC](https://sipiteno.com/x402-tools/invoice-usdc): $0.004 per call
 - [Issue Report Quality Checker](https://sipiteno.com/x402-tools): $0.008 per call
