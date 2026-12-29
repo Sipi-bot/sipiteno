@@ -2646,7 +2646,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/x402-seller-score",
-      "description": "x402 seller score: Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established (5+ listings with verified probes), active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
+      "description": "x402 seller score: Can I trust this API seller? Send any domain and get its x402 footprint: nohumans catalog stats (listings, probe-verified count, categories, min/avg price) PLUS a live check of up to 2 listed walls - the 402 challenge is parsed from PAYMENT-REQUIRED header, WWW-Authenticate or body accepts[], so header-only walls count. Verdict: established, active, new, or absent. Charged when the score resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
       "methods": [
         "GET"
       ],
@@ -50641,7 +50641,7 @@
   "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-29T17:17:40.830Z",
+  "generated_at": "2026-12-29T20:17:17.274Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -51842,7 +51842,7 @@
       "id": "sipiteno.x402-seller-score",
       "name": "x402-seller-score",
       "serviceName": "Sipiteno x402 Seller Score",
-      "description": "x402 seller score: Can I trust this API seller? Send any domain and get its x402 market footprint from the nohumans catalog: how many tools it lists, how many are probe-verified, which categories, min/average price, and a plain verdict: established (5+ listings with verified probes), active, new, or absent. Use it when an agent picks between vendors or before wiring a new paid dependency. Charged when the score resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
+      "description": "x402 seller score: Can I trust this API seller? Send any domain and get its x402 footprint: nohumans catalog stats (listings, probe-verified count, categories, min/avg price) PLUS a live check of up to 2 listed walls - the 402 challenge is parsed from PAYMENT-REQUIRED header, WWW-Authenticate or body accepts[], so header-only walls count. Verdict: established, active, new, or absent. Charged when the score resolves. $0.005 USDC on Base. Free preview at /api/x402/x402-seller-score-preview.",
       "endpoint": "https://sipiteno.com/api/x402/x402-seller-score",
       "method": "GET",
       "price_atomic": 5000,
