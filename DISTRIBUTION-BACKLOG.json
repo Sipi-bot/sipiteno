@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-29T15:01:22.129Z :: the402 sent 5, 200 5, total submitted 516 | payapi sent 5, 200 0, total tracked 538 | 402index sent 3, ok 3, total 691",
+  "updated": "catalog-sweep-trio 2026-12-29T16:01:04.189Z :: the402 sent 5, 200 5, total submitted 516 | payapi sent 5, 200 0, total tracked 543 | 402index sent 0, ok 0, total 691",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1212,7 +1212,11 @@
     "x402-vector-search-cost",
     "x402-agent-contract-cost",
     "x402-agent-data-labeling-cost",
-    "x402-agent-call-minutes-cost"
+    "x402-agent-call-minutes-cost",
+    "x402-agent-ci-minutes-cost",
+    "x402-agent-scheduling-cost",
+    "x402-agent-copyqa-cost",
+    "x402-agent-egress-cost"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -1752,7 +1756,12 @@
     "x402-agent-notion-cost needs-example-query",
     "x402-agent-analytics-cost needs-example-query",
     "x402-agent-newsletter-cost needs-example-query",
-    "x402-agent-database-cost needs-example-query"
+    "x402-agent-database-cost needs-example-query",
+    "x402-agent-llm-spend-cost needs-example-query",
+    "x402-agent-mpp-channel-cost needs-example-query",
+    "x402-micropayments-price-floor needs-example-query",
+    "x402-chain-coverage-cost needs-example-query",
+    "x402-agent-approval-lag-cost needs-example-query"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
