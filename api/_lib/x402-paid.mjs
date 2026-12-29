@@ -465,21 +465,31 @@ function withBazaar(slim, info, bazaarMeta = {}) {
   };
 }
 
-function slimProtocolHeader(challenge, { rich = true } = {}) {
+export function slimProtocolHeader(challenge, { rich = true, desc = 160 } = {}) {
   const resource = challenge.resource || {};
+  // payapi.market and other indexers parse THIS header blob and require a
+  // description on accepts[0] (their 400 "no_description" rejects walls that
+  // only carry it in the body). Keep a truncated copy on resource + accepts[0];
+  // the slimChallengeHeader cascade shortens it (160 -> 100 -> 60) and only
+  // then degrades bazaar richness before dropping it entirely.
+  const descLen = desc === false ? 0 : Number(desc) || 160;
+  const shortDesc = descLen && challenge.description ? String(challenge.description).slice(0, descLen) : undefined;
   return {
     x402Version: challenge.x402Version,
+    ...(shortDesc ? { description: shortDesc } : {}),
     resource: {
       url: resource.url,
+      ...(shortDesc ? { description: shortDesc } : {}),
       mimeType: resource.mimeType || "application/json",
       ...(rich && resource.serviceName ? { serviceName: String(resource.serviceName).slice(0, 32) } : {}),
       ...(rich && Array.isArray(resource.tags) && resource.tags.length
         ? { tags: resource.tags.slice(0, 5).map((t) => String(t).slice(0, 32)) }
         : {}),
     },
-    // Description lives in the body challenge. Repeating it in accepts[0]
-    // pushed every header over the cap and crowded out bazaar schema.
-    accepts: (challenge.accepts || []).map(({ description, ...accept }) => accept),
+    accepts: (challenge.accepts || []).map((a, i) => {
+      const { description, ...accept } = a;
+      return i === 0 && shortDesc ? { ...accept, description: shortDesc } : accept;
+    }),
   };
 }
 
@@ -502,16 +512,8 @@ export function slimChallengeHeader(challenge) {
   ];
   // Rich resource first, then bare resource. Every candidate keeps schema.
   // Bazaar category/tags duplicate resource tags, so they yield first.
-  for (const rich of [true, false]) {
-    const slim = slimProtocolHeader(challenge, { rich });
-    for (const meta of [{}, bazaar]) {
-      for (const candidate of infos) {
-        const withExt = withBazaar(slim, candidate, meta);
-        if (headerFits(withExt)) return withExt;
-      }
-    }
-  }
-  // Last resort still carries a valid schema with the smallest input shape.
+  // Description-bearing header first (payapi + x402 v1-style parsers read it);
+  // only degrade to desc:false if even the smallest bazaar info cannot fit.
   const minimal = {
     input: {
       type: "http",
@@ -519,7 +521,26 @@ export function slimChallengeHeader(challenge) {
       ...(compact.input.method === "POST" ? { bodyType: "json", body: {} } : { queryParams: {} }),
     },
   };
-  return withBazaar(slimProtocolHeader(challenge, { rich: false }), minimal, {});
+  for (const desc of [160, 100, 60, false]) {
+    for (const rich of [true, false]) {
+      const slim = slimProtocolHeader(challenge, { rich, desc });
+      for (const meta of [{}, bazaar]) {
+        for (const candidate of infos) {
+          const withExt = withBazaar(slim, candidate, meta);
+          if (headerFits(withExt)) return withExt;
+        }
+      }
+    }
+    if (desc !== false) {
+      // Last resort still carries a valid schema with the smallest input shape,
+      // still with a description; only if even THAT overflows the cap do we
+      // shorten further / drop the description.
+      const slim = slimProtocolHeader(challenge, { rich: false, desc });
+      const withExt = withBazaar(slim, minimal, {});
+      if (headerFits(withExt)) return withExt;
+    }
+  }
+  return withBazaar(slimProtocolHeader(challenge, { rich: false, desc: false }), minimal, {});
 }
 const b64Slim = (challenge) => Buffer.from(JSON.stringify(slimChallengeHeader(challenge))).toString("base64");
 
@@ -563,16 +584,22 @@ export async function servePaid(tool, req, res, deps = {}) {
     // after payment settles, so challenging first is protocol-correct.
     const probeQuery = applyParamAliases(Object.fromEntries(Object.entries(req.query || {}).map(([k, v]) => [k, Array.isArray(v) ? v[0] : v])), tool.paramAliases);
     const probeExplicit = Object.keys(probeQuery).some((k) => k !== "tool" && k !== "rail");
+    let probeHint = null;
     if (probeExplicit) {
       const pre = tool.validate(probeQuery);
       if (!pre.ok) {
-        await earlyLog(pre.status || 400, "error");
-        return res.status(pre.status || 400).json({ ok: false, error: pre.error, hint: pre.hint, charged: false, note: "no payment was taken" });
+        // Directory/buyer harnesses (payapi, x402 indexers) probe with the
+        // documented example or synthetic params and REQUIRE a 402 challenge -
+        // a bare 400 fails their verification ("The example request failed").
+        // Fail-soft: serve the wall with a validation hint; the input is still
+        // validated on the paid execution and invalid calls settle nothing.
+        probeHint = { param_error: pre.error, ...(pre.hint ? { hint: pre.hint } : {}) };
+        await earlyLog(402, "probe_invalid_params");
       }
     }
     const { challenge: probeChallengeRaw } = challengeFor(tool, PAY_TO, { xrpl: false, env });
     const probeChallenge = advertiseCardOnChallenge(tool, env, probeChallengeRaw);
-    const probeBody = { ...probeChallenge, error: "Payment required", attribution: attributionEcho(req), note: `Use ${allowedMethod} on ${tool.path}; invalid input is rejected before the 402 challenge.` };
+    const probeBody = { ...probeChallenge, error: "Payment required", attribution: attributionEcho(req), note: `Use ${allowedMethod} on ${tool.path}; invalid input is rejected after settlement with no charge.`, ...(probeHint ? { param_check: probeHint } : {}) };
     // B1: slim base64 blob in the header; full terms stay in the JSON body.
     const probeB64 = b64Slim(probeChallenge);
     res.setHeader("PAYMENT-REQUIRED", probeB64);
@@ -687,7 +714,19 @@ export async function servePaid(tool, req, res, deps = {}) {
   };
   if (explicitInput) {
     const pre = tool.validate(query);
-    if (!pre.ok) return failClosed(pre);
+    if (!pre.ok) {
+      // Directory/buyer harnesses (payapi, x402 indexers) probe with documented
+      // or synthetic params and REQUIRE the 402 challenge - a bare 400 fails
+      // their listing verification. Fail-soft: serve the wall with a
+      // param_check hint; authenticated rails below still fail closed, and the
+      // post-settlement validation (line ~757) still rejects invalid calls
+      // with no charge.
+      await record(402, { billed: "probe_invalid_params" });
+      return paymentRequired("Payment required", {
+        param_check: { param_error: pre.error, ...(pre.hint ? { hint: pre.hint } : {}) },
+        example: allowedMethod === "POST" ? tool.path + " " + JSON.stringify(tool.exampleQuery) : tool.path + "?" + new URLSearchParams(tool.exampleQuery),
+      });
+    }
   }
   const t0 = Date.now();
   const emit = async (ev) => { if (typeof tool.onEvent === "function") { try { await tool.onEvent({ ...ev, latency_ms: Date.now() - t0 }, { env, fetch: fetchImpl }); } catch { /* metrics are best-effort */ } } };

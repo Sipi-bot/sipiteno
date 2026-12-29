@@ -71,7 +71,10 @@ for (const slug of ROUTES) {
   ok(Array.isArray(res.body.accepts) && res.body.accepts[0].network === "eip155:8453", `${slug}: accepts[0] stays Base`);
   ok(res.body.accepts[1] && res.body.accepts[1].network === "eip155:56", `${slug}: accepts[1] stays BSC`);
   const bodyAccepts = res.body.accepts.map(({ description, ...accept }) => accept);
-  ok(JSON.stringify(hdr.accepts) === JSON.stringify(bodyAccepts), `${slug}: header accepts match body rails without repeated description`);
+  ok(JSON.stringify(hdr.accepts.map(({ description, ...a }) => a)) === JSON.stringify(bodyAccepts), `${slug}: header accepts match body rails (description exempt)`);
+  ok(typeof hdr.description === "string" && hdr.description.length > 0, `${slug}: header carries description (payapi no_description fix)`);
+  ok(typeof hdr.accepts[0].description === "string" && hdr.accepts[0].description.length > 0, `${slug}: header accepts[0] carries description`);
+  ok(hdr.accepts.slice(1).every((a) => !("description" in a)), `${slug}: only accepts[0] repeats the description`);
 }
 
 console.log(`\n${passes} passed, ${fails} failed`);

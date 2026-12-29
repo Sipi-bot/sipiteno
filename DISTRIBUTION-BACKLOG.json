@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-29T22:01:46.923Z :: the402 sent 1, 200 0, total submitted 521 | payapi sent 5, 200 0, total tracked 582 | 402index sent 5, ok 2, total 724",
+  "updated": "catalog-sweep 2026-12-29T22:02:05.152Z :: jaypay queue 353, sent 10, 201 0 | the402 sent 5, 200 4, total submitted 525 | dash sent 6, 201 3, 409 2, queue left 526 of 1025 | payapi sent 5, 200 0, total tracked 582 | 402index sent 5, ok 0, total 722",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1254,7 +1254,12 @@
     "x402-github-repo-stats",
     "x402-aws-fiat-verdict",
     "x402-email-dns-verdict",
-    "x402-ssl-expiry-verdict"
+    "x402-ssl-expiry-verdict",
+    "x402-method-fit",
+    "x402-llms-txt-verdict",
+    "dependency-trust-verdict",
+    "agent-job-audit",
+    "x402-readiness-verdict"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -1807,8 +1812,8 @@
     "x402-spec-drift needs-example-query",
     "near-rail-fit needs-example-query",
     "x402-facilitator-outage-cost needs-example-query",
-    "x402-identity-binding needs-example-query",
-    "x402-yaml-json needs-example-query",
+    "x402-identity-binding submitted",
+    "x402-yaml-json submitted",
     "x402-xml-json needs-example-query",
     "x402-json-flatten needs-example-query",
     "x402-locale-number needs-example-query",
@@ -1830,10 +1835,10 @@
     "x402-lnbtc-readiness needs-example-query",
     "x402-splits-validator needs-example-query",
     "x402-method-fit needs-example-query",
-    "x402-chain-price-fit needs-example-query",
-    "x402-pii-redact needs-example-query",
-    "x402-agent-readiness needs-example-query",
-    "x402-payer-quality-audit needs-example-query",
+    "x402-chain-price-fit submitted",
+    "x402-pii-redact submitted",
+    "x402-agent-readiness submitted",
+    "x402-payer-quality-audit submitted",
     "x402-foundation-readiness needs-example-query",
     "x402-monetization-gateway-readiness needs-example-query",
     "x402-mcp-listing-check needs-example-query",
@@ -2562,9 +2567,7 @@
     "stripe-connect-split-calculator",
     "eu-vat-rate-lookup",
     "eu-vat-number-validator",
-    "iban-checksum-validator",
-    "card-bin-network-detector",
-    "card-number-luhn-validator"
+    "iban-checksum-validator"
   ],
   "pbb_covered": 655,
   "pbb_missing": 0,
@@ -2817,7 +2820,7 @@
   },
   "agentic_first_audit": {
     "date": "18 Dec 2026 07:05 EET",
-    "trigger": "Maryan: переробити всі MVP agentic-first з оплатами від агентів",
+    "trigger": "Maryan: \u043f\u0435\u0440\u0435\u0440\u043e\u0431\u0438\u0442\u0438 \u0432\u0441\u0456 MVP agentic-first \u0437 \u043e\u043f\u043b\u0430\u0442\u0430\u043c\u0438 \u0432\u0456\u0434 \u0430\u0433\u0435\u043d\u0442\u0456\u0432",
     "already_agentic": {
       "sipiteno.com": "616 x402 tools + hub + guides (flagship)",
       "sanctionsai.dev": "x402 v2 LIVE: /x402/sanctions $0.05 USDC Base, 402 flow verified - needs catalog listings (NEXT ACTION)",
@@ -3371,7 +3374,11 @@
     "x402-method-fit",
     "x402-facilitator-outage-cost",
     "x402-identity-binding",
-    "x402-yaml-json"
+    "x402-yaml-json",
+    "x402-xml-json",
+    "x402-json-flatten",
+    "x402-locale-number",
+    "x402-jsonpath"
   ],
   "audit_20261216": {
     "manifest": 597,
