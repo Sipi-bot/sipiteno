@@ -48,7 +48,30 @@ async function post(url, body, form) {
   return { s: r.status, d: j ? (j.message || j.id || JSON.stringify(j).slice(0, 120)) : "" };
 }
 
-const report = { the402: [], payapi: [], idx402: [], note: [] };
+// payapi requires sample_input (400 example_required otherwise). Built from
+// the OpenAPI spec: GET -> required-param query string; POST -> example pair.
+let _oas = null;
+function sampleInput(slug) {
+  try {
+    if (!_oas) _oas = JSON.parse(fs.readFileSync(ROOT + "/public/openapi.json", "utf8"));
+    const p = (_oas.paths || {})[`/api/x402/${slug}`];
+    if (!p) return "sample=1";
+    const meth = p.post ? "post" : "get";
+    const op = p[meth] || {};
+    if (meth === "get") {
+      const req = (op.parameters || []).filter((x) => x.required);
+      const pool = req.length ? req : (op.parameters || []).filter((x) => x.example != null);
+      const q = pool.map((x) => `${x.name}=${encodeURIComponent(String(x.example ?? ""))}`).join("&");
+      return q || "sample=1";
+    }
+    const props = (op.requestBody?.content?.["application/json"]?.schema?.properties) || {};
+    const pair = Object.entries(props).find(([, v]) => v.example != null);
+    if (pair) return `${pair[0]}=${encodeURIComponent(String(pair[1].example).slice(0, 180))}`;
+    return "sample=1";
+  } catch { return "sample=1"; }
+}
+
+const report = { note: [], the402: [], payapi: [], idx402: [] };
 
 // load fresh, in case the dash loop rewrote the file
 const bk = JSON.parse(fs.readFileSync(bkPath, "utf8"));
@@ -90,7 +113,7 @@ if (!bk.payapi_submitted) bk.payapi_submitted = [];
       const probe = await fetch(r.url, { headers: { "User-Agent": UA }, signal: AbortSignal.timeout(15000) });
       if (probe.status !== 402) { report.payapi.push(`${slug} skip: probe ${probe.status}, not 402`); continue; }
     } catch (e) { report.payapi.push(`${slug} skip: probe network error`); continue; }
-    const out = await post("https://payapi.market/api/agent/submit-listing", { url: r.url, email: CONTACT });
+    const out = await post("https://payapi.market/api/agent/submit-listing", { url: r.url, email: CONTACT, sample_input: sampleInput(slug) });
     report.payapi.push(`${slug} ${out.s} ${out.d}`);
     if (out.s === 200) { ok++; bk.payapi_submitted.push(`${slug} submitted`); }
     else if (out.s === 409) { bk.payapi_submitted.push(`${slug} already-live`); }
