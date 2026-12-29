@@ -374,6 +374,7 @@
 - [Email Address Role Classifier](https://sipiteno.com/x402-tools/email-address-role-classifier)
 - [Email Address Syntax Validator](https://sipiteno.com/x402-tools/email-address-syntax-validator)
 - [Email Authentication Auditor](https://sipiteno.com/x402-tools/email-authentication-auditor)
+- [Email Capture Audit](https://sipiteno.com/x402-tools/email-capture-audit)
 - [Email Check](https://sipiteno.com/x402-tools/email-check)
 - [Email Engagement Segmenter](https://sipiteno.com/x402-tools/email-engagement-segmenter)
 - [Email Header Parser](https://sipiteno.com/x402-tools/email-header-parser)
