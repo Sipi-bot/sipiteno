@@ -287,6 +287,32 @@ export function xrplAcceptFor(tool, env) {
     },
   };
 }
+// Agorean marketplace (29 Dec): report each sale so reviews accrue on their side (their how-to-sell:
+// recordPurchase(listing_id, tx_hash); buyer may call it too, first report wins). Opt-in per request:
+// only fires when the buyer declares the listing via x-agorean-listing header / agorean_listing query,
+// so sales from other rails are never attributed to an Agorean listing. Fire-and-forget, never blocks
+// or alters the paid response, and never runs without AGOREAN_API_KEY in env.
+export async function recordAgoreanPurchase(listingId, txHash, env = process.env, fetchImpl = fetch) {
+  const key = env.AGOREAN_API_KEY;
+  const id = String(listingId || "").trim();
+  const tx = String(txHash || "").trim();
+  if (!key || !id.startsWith("lst_") || !tx) return { skipped: true };
+  try {
+    const ac = new AbortController();
+    const timer = setTimeout(() => ac.abort(), 5000);
+    const r = await fetchImpl("https://agorean.com/api/v1/recordPurchase", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: "Bearer " + key },
+      body: JSON.stringify({ listing_id: id, tx_hash: tx }),
+      signal: ac.signal,
+    });
+    clearTimeout(timer);
+    return { ok: r.ok, status: r.status };
+  } catch (e) {
+    return { ok: false, error: String((e && e.message) || e).slice(0, 120) };
+  }
+}
+
 export async function verifyXrplPayment(tool, txHash, fetchImpl = fetch, env = process.env) {
   const clean = String(txHash || "").trim();
   if (!/^[A-Fa-f0-9]{64}$/.test(clean)) return { ok: false, error: "xrpl_tx_hash_invalid" };
@@ -900,9 +926,19 @@ export async function servePaid(tool, req, res, deps = {}) {
     latency_ms: Date.now() - t0,
   });
   if (!settled.success) {
-    return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed", {
-      detail: settled.errorMessage || settled.detail || undefined,
-    }, { billed: "paid", payer: settled.payer || verified.payer });
+    return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed",
+      { detail: settled.errorMessage || settled.detail || undefined },
+      { billed: "paid", payer: settled.payer || verified.payer });
+  }
+  // Agorean attribution (opt-in): report this sale only when the buyer declared an Agorean listing.
+  const agoreanListing = String(
+    (req.headers && (req.headers["x-agorean-listing"] || req.headers["x-agorean-ref"])) ||
+    (query && query.agorean_listing) ||
+    ""
+  ).trim();
+  if (agoreanListing && agoreanListing.startsWith("lst_")) {
+    const ag = await recordAgoreanPurchase(agoreanListing, settled.transaction, process.env);
+    x402Track("x402_agorean_reported", { tool: tool.slug, listing: agoreanListing, ok: Boolean(ag.ok), skipped: Boolean(ag.skipped) });
   }
   const receipt = Buffer.from(JSON.stringify({
     success: true,
