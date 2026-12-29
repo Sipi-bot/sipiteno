@@ -53,6 +53,7 @@ import { polymarketOddsTool } from "../_lib/x402tools/polymarket-odds.mjs";
 import { stockQuoteTool } from "../_lib/x402tools/stock-quote.mjs";
 import { gasFeesTool } from "../_lib/x402tools/gas-fees.mjs";
 import { gasVerdictTool } from "../_lib/x402tools/x402-gas-verdict.mjs";
+import { nearRailFitTool } from "../_lib/x402tools/near-rail-fit.mjs";
 import { dependencyTrustVerdictTool } from "../_lib/x402tools/dependency-trust-verdict.mjs";
 import { specDriftTool } from "../_lib/x402tools/x402-spec-drift.mjs";
 import { outageCostTool } from "../_lib/x402tools/x402-facilitator-outage-cost.mjs";
@@ -721,6 +722,7 @@ export const TOOLS = {
   "stock-quote": stockQuoteTool,
   "gas-fees": gasFeesTool,
   "x402-gas-verdict": gasVerdictTool,
+  "near-rail-fit": nearRailFitTool,
   "x402-spec-drift": specDriftTool,
   "x402-facilitator-outage-cost": outageCostTool,
   "x402-identity-binding": identityBindingTool,
