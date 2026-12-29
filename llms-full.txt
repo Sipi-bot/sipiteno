@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1014 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1021 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -998,7 +998,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1014 paid tools)
+## x402 tools: full list (1021 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -1200,6 +1200,13 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Invoice Due Date Calculator](https://sipiteno.com/x402-tools): $0.003 per call
 - [Invoice Pay Guard](https://sipiteno.com/x402-tools): $0.03 per call
 - [Affiliate Program Audit](https://sipiteno.com/x402-tools): $0.02 per call
+- [Gift Card Buy Guard](https://sipiteno.com/x402-tools): $0.02 per call
+- [Digital Product Detail Guard](https://sipiteno.com/x402-tools): $0.02 per call
+- [Invoice Create Guard](https://sipiteno.com/x402-tools): $0.02 per call
+- [Checkout Total Guard](https://sipiteno.com/x402-tools): $0.02 per call
+- [Top-Up Buy Guard](https://sipiteno.com/x402-tools): $0.02 per call
+- [eSIM Buy Guard](https://sipiteno.com/x402-tools): $0.02 per call
+- [Invoice Status Guard](https://sipiteno.com/x402-tools): $0.01 per call
 - [Invoice Total Tax Calculator](https://sipiteno.com/x402-tools): $0.005 per call
 - [Invoice USDC](https://sipiteno.com/x402-tools/invoice-usdc): $0.004 per call
 - [Issue Report Quality Checker](https://sipiteno.com/x402-tools): $0.008 per call
