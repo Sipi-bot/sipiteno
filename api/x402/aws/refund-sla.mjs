@@ -1,3 +1,4 @@
+import { withX402RequestLog } from "../../_lib/x402-request-log.mjs";
 // AWS Marketplace Agentic Commerce flavor of x402-refund-sla.
 // 402 carries a seller-signed quote (ES384, @aws/fiat-extension-for-x402);
 // paid retries present a PAYMENT_TOKEN minted by AWS Marketplace, verified
@@ -42,7 +43,7 @@ function productId() {
 // shared store (upstash) is the production hardening step.
 const seenPayments = new Set();
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const cors = {
     "Access-Control-Allow-Origin": "*",
     "Access-Control-Allow-Headers": "Authorization,Content-Type,PAYMENT-TOKEN",
@@ -127,3 +128,5 @@ export default async function handler(req, res) {
     quote_signer: { kid: KID, jwks: JWKS_URL, alg: "ES384" },
   }));
 }
+
+export default withX402RequestLog(handler);

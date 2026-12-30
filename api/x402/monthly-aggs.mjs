@@ -1,3 +1,4 @@
+import { withX402RequestLog } from "../_lib/x402-request-log.mjs";
 // 30-day per-route payment aggregates from sos.calls (service key, server-side
 // only). Auth: Bearer MONTHLY_AGGS_TOKEN (self-generated, stored in the vault).
 // Returns aggregate counts only: no payer hashes, no tx hashes, no raw rows.
@@ -7,7 +8,7 @@ import { getSql, ensureSchema } from "../_lib/pg.mjs";
 const SERVICE_URL = "https://sipiteno.com";
 const DAYS = 30;
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   const cors = { "Access-Control-Allow-Origin": "*", "Cache-Control": "no-store" };
   const auth = String((req.headers && (req.headers.authorization || req.headers.Authorization)) || "");
   const want = "Bearer " + String(process.env.MONTHLY_AGGS_TOKEN || "");
@@ -125,3 +126,5 @@ export default async function handler(req, res) {
     return res.end(JSON.stringify({ error: "db_error", detail: String((e && e.message) || e).slice(0, 120) }));
   }
 }
+
+export default withX402RequestLog(handler);

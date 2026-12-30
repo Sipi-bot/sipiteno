@@ -1,3 +1,4 @@
+import { withX402RequestLog } from "../../../_lib/x402-request-log.mjs";
 // GET /api/x402/list402/status/<run_id> (free)
 // Convenience lookup for a recent list402 run on this serverless
 // instance. The paid response carries the full receipt; if the
@@ -6,7 +7,7 @@
 
 import { getRun } from "../../../_lib/list402.mjs";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "OPTIONS") return res.status(204).end();
@@ -17,3 +18,5 @@ export default async function handler(req, res) {
   }
   return res.status(200).json(run);
 }
+
+export default withX402RequestLog(handler);

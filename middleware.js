@@ -1,3 +1,4 @@
+import { logX402Request } from "./api/_lib/x402-request-log.mjs";
 // Matcher covers checks discovery files and paid x402 POSTs.
 // checks.sipiteno.com serves its own OpenAPI; unpaid POSTs that declare a body
 // must still get a 402 even when the client never finishes sending that body.
@@ -120,7 +121,11 @@ export default async function middleware(request) {
     const tool = POST_TOOLS[slug];
     if (tool && !hasPayment(request) && declaresBody(request)) {
       const arrived = await bodyArrived(request, BODY_WAIT_MS);
-      if (!arrived) return unpaid402(tool, request);
+      if (!arrived) {
+        const response = unpaid402(tool, request);
+        try { if (response && !(response.headers && response.headers.get('x-middleware-next'))) logX402Request(request, response.status); } catch {}
+        return response;
+      }
     }
   }
 

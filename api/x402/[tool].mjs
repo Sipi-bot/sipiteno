@@ -1,3 +1,4 @@
+import { withX402RequestLog } from "../_lib/x402-request-log.mjs";
 import { previewRateLimit } from "../_lib/preview-rate-limit.mjs";
 // One Vercel function serving several paid x402 tools: /api/x402/<tool>
 // Each tool follows the Store Check flow (verify -> run -> settle only on a real answer). See api/_lib/x402-paid.mjs.
@@ -1389,7 +1390,7 @@ export const TOOLS = {
   ...PROFITABLE_ANALOG_TOOLS,
 };
 
-export default async function handler(req, res, deps = {}) {
+async function handler(req, res, deps = {}) {
   const slug = String((req.query && req.query.tool) || "").toLowerCase();
   // mydata-precheck only: the fixed disclaimer goes on this tool's shared-rate-limit 429 and on its
   // 402 JSON body as a top-level field (QA P2, 16 Dec 2026). Other tools are untouched.
@@ -1498,3 +1499,5 @@ export default async function handler(req, res, deps = {}) {
   }
   return servePaid(tool, req, res, deps);
 }
+
+export default withX402RequestLog(handler);

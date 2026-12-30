@@ -1,3 +1,4 @@
+import { withX402RequestLog } from "../_lib/x402-request-log.mjs";
 // Catalog gateway: GET /api/x402 with no tool slug. Agent scanners (and the
 // x402 discovery probes on /api) look for a real 402 x402 challenge here, and
 // a paid call gets the full tool catalog listing. Free previews stay at
@@ -60,6 +61,8 @@ export const catalogGatewayTool = {
   },
 };
 
-export default async function handler(req, res, deps = {}) {
+async function handler(req, res, deps = {}) {
   return servePaid(catalogGatewayTool, req, res, deps);
 }
+
+export default withX402RequestLog(handler);

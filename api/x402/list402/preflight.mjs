@@ -1,3 +1,4 @@
+import { withX402RequestLog } from "../../_lib/x402-request-log.mjs";
 // GET /api/x402/list402/preflight?url=... (free)
 // Checks a seller's x402 host: protocol 402, discoverable
 // challenge, no duplicate payload, discovery file, and returns
@@ -5,7 +6,7 @@
 
 import { preflight } from "../../_lib/list402.mjs";
 
-export default async function handler(req, res) {
+async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Cache-Control", "no-store");
   if (req.method === "OPTIONS") return res.status(204).end();
@@ -19,3 +20,5 @@ export default async function handler(req, res) {
     return res.status(502).json({ error: "preflight_unavailable", details: String(e && e.message || e).slice(0, 160) });
   }
 }
+
+export default withX402RequestLog(handler);
