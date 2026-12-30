@@ -574,7 +574,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   for (const [k, v] of Object.entries(attributionResponseHeaders(req))) res.setHeader(k, v);
   if (req.method === "OPTIONS") return res.status(204).end();
   const allowedMethod = tool.method === "POST" ? "POST" : "GET";
-  const earlyLog = (status, billed) => logCall({ route: tool.path, http_status: status, billed: isHealthProbe(req) ? "health" : billed }, { env, fetch: fetchImpl });
+  const earlyLog = (status, billed) => logCall({ route: tool.path, http_status: status, billed: isHealthProbe(req) ? "health" : billed }, { env, fetch: fetchImpl, req });
   const PAY_TO = String(env.SIPI_X402_PAY_TO_WALLET || "").trim();
   if (!PAY_TO) { await earlyLog(503, "error"); return res.status(503).json({ error: "not_configured" }); }
   if (req.method !== allowedMethod) {
@@ -638,7 +638,7 @@ export async function servePaid(tool, req, res, deps = {}) {
       network: ev.network || null,
       tx_hash: ev.tx_hash || null,
       payer: ev.payer || null,
-    }, { env, fetch: fetchImpl });
+    }, { env, fetch: fetchImpl, req });
   }
   async function paymentRequired(error, extra = {}, ev = {}) {
     const body = { ...challenge, error, attribution: attributionEcho(req), ...(tool.freeTier ? { free_tier: tool.freeTier.info() } : {}), ...extra };
