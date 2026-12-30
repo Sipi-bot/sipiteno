@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Server Documentation | Sipiteno</title>
+<meta name="description" content="Connect to the free, read-only Sipiteno MCP directory server to search tools, read inputs and check live prices.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sipiteno.com/docs/mcp">
+<meta property="og:title" content="MCP Server Documentation | Sipiteno">
+<meta property="og:description" content="Connect to the free, read-only Sipiteno MCP directory server to search tools, read inputs and check live prices.">
+<meta property="og:url" content="https://sipiteno.com/docs/mcp">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Sipiteno MCP server documentation", "description": "Connect to the free, read-only Sipiteno MCP directory server to search tools, read inputs and check live prices.", "url": "https://sipiteno.com/docs/mcp"}</script>
+<style>
+:root{--ink:#151a21;--mut:#5b6472;--bg:#f6f7f9;--card:#fff;--line:#e3e6ea;--accent:#0f5fd7}
+*{box-sizing:border-box}body{font:16px/1.65 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+main{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0}h2{font-size:1.25rem;margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:22px 0}
+ol,ul{padding-left:22px}li{margin:6px 0}a{color:var(--accent)}
+.muted{color:var(--mut);font-size:.9rem}
+p{margin:0 0 1em}
+.card>:last-child{margin-bottom:0}
+main{overflow-wrap:break-word}
+.contact-card a{font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.9rem}
+@media(max-width:520px){.card{padding:18px}h1{font-size:1.7rem}}
+.intro{margin-top:20px}
+@media(max-width:768px){
+nav[aria-label="Site navigation"]{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:16px}
+nav[aria-label="Site navigation"] a,footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 10px;font-size:16px !important}
+}
+code{font:.9em/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f0f2f4;border-radius:4px;padding:1px 4px;overflow-wrap:anywhere}
+pre{background:#f0f2f4;border:1px solid var(--line);border-radius:8px;padding:14px;overflow-x:auto;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+pre code{background:none;padding:0;font:inherit}
+dl{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;margin:16px 0 0}
+dt{font-weight:600}dd{margin:0;min-width:0}
+.tool{padding:16px 0;border-top:1px solid var(--line)}
+.tool:last-child{padding-bottom:0}
+h3{font-size:1rem;margin:0 0 6px}
+.tool p{margin-bottom:6px}
+.tool .muted{margin-bottom:0}
+[id]{scroll-margin-top:16px}
+a{overflow-wrap:anywhere}
+@media(max-width:520px){pre{font-size:11px;padding:10px 6px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}dd:last-child{margin-bottom:0}}
+</style>
+</head>
+<body>
+<main>
+<nav class="muted" aria-label="Site navigation"><a href="/">Sipiteno</a> &middot; <a href="/preflight">402 Preflight</a> &middot; <a href="/audit">Organic Payer Audit</a> &middot; <a href="/merchants">Merchants</a> &middot; <a href="/demand-index">Demand Index</a></nav>
+<h1>Sipiteno MCP server documentation</h1>
+<section class="intro">
+<p>Discover Sipiteno's x402 tools with a read-only MCP server. <a href="#directory">Go to directory server documentation</a>.</p>
+<p class="muted">The full paid server, which makes paid calls to Sipiteno tools, is <a href="https://sipiteno.com/mcp">https://sipiteno.com/mcp</a>.</p>
+</section>
+
+<section id="directory">
+<div class="card">
+<h2>Read-only directory server</h2>
+<p>The directory server uses Streamable HTTP and requires no authentication. It is free and read-only: it never pays, signs or sends a payment.</p>
+<dl>
+<dt>Endpoint</dt><dd><code>https://sipiteno.com/mcp/directory</code></dd>
+<dt>Transport</dt><dd>Streamable HTTP</dd>
+<dt>Authentication</dt><dd>None</dd>
+<dt>Access</dt><dd>Read-only; no payments</dd>
+</dl>
+</div>
+
+<div class="card">
+<h2>Directory tools</h2>
+<p class="muted">Tool names, descriptions and annotations from the server's <code>tools/list</code> response.</p>
+<div class="tool" data-tool="search_tools">
+<h3><code>search_tools</code></h3>
+<p>Searches the Sipiteno x402 tool catalog by keyword, category, network and maximum price. Returns up to 25 matching tools with name, title, summary, price, networks, HTTP route and free preview URL.</p>
+<p class="muted"><code>readOnlyHint: true</code> · <code>destructiveHint: false</code> · <code>idempotentHint: true</code> · <code>openWorldHint: false</code></p>
+</div>
+<div class="tool" data-tool="get_tool">
+<h3><code>get_tool</code></h3>
+<p>Returns one Sipiteno x402 tool by name: inputs, price, payment options per network, payTo address, HTTP route and free preview URL.</p>
+<p class="muted"><code>readOnlyHint: true</code> · <code>destructiveHint: false</code> · <code>idempotentHint: true</code> · <code>openWorldHint: false</code></p>
+</div>
+<div class="tool" data-tool="get_quote">
+<h3><code>get_quote</code></h3>
+<p>Sends one unpaid request to a Sipiteno route, by tool name or sipiteno.com URL, and returns the live HTTP 402 payment challenge: status, x402 version, and each accepted option with price, asset, network, payTo and scheme. Only sipiteno.com hosts are allowed. Never pays.</p>
+<p class="muted"><code>readOnlyHint: true</code> · <code>destructiveHint: false</code> · <code>idempotentHint: true</code> · <code>openWorldHint: true</code></p>
+</div>
+<div class="tool" data-tool="list_categories">
+<h3><code>list_categories</code></h3>
+<p>Lists the categories in the Sipiteno x402 tool catalog with the number of tools in each.</p>
+<p class="muted"><code>readOnlyHint: true</code> · <code>destructiveHint: false</code> · <code>idempotentHint: true</code> · <code>openWorldHint: false</code></p>
+</div>
+<div class="tool" data-tool="catalog_stats">
+<h3><code>catalog_stats</code></h3>
+<p>Returns live Sipiteno x402 catalog statistics: tool count, price range in USD, networks and payment rails, and when the catalog was generated.</p>
+<p class="muted"><code>readOnlyHint: true</code> · <code>destructiveHint: false</code> · <code>idempotentHint: true</code> · <code>openWorldHint: false</code></p>
+</div>
+</div>
+<p class="muted"><code>get_quote</code> sends one unpaid request to a sipiteno.com route to read its live HTTP 402 payment challenge. It doesn't make a payment.</p>
+
+<div class="card">
+<h2>Add the server to Claude</h2>
+<ol>
+<li>In Claude, open <strong>Customize &gt; Connectors</strong> and select <strong>Add custom connector</strong>. On Team and Enterprise plans, an organization owner can add it under <strong>Organization settings &gt; Connectors</strong>.</li>
+<li>Enter a name, such as <strong>Sipiteno Directory</strong>, and use the remote MCP server URL <code>https://sipiteno.com/mcp/directory</code>.</li>
+<li>Leave the OAuth settings empty, then select <strong>Add</strong>.</li>
+</ol>
+<p class="muted"><a href="https://claude.com/docs/connectors/custom/remote-mcp">Claude documentation: third-party connectors with remote MCP</a></p>
+</div>
+
+<div class="card">
+<h2>Other MCP clients</h2>
+<p>For a client that uses the <code>mcpServers</code> configuration format, add this entry to its JSON configuration. For other clients, add a remote server with the same URL and choose Streamable HTTP.</p>
+<pre><code>{
+  &quot;mcpServers&quot;: {
+    &quot;sipiteno-directory&quot;: {
+      &quot;type&quot;: &quot;http&quot;,
+      &quot;url&quot;: &quot;https://sipiteno.com/mcp/directory&quot;
+    }
+  }
+}</code></pre>
+</div>
+
+<div class="card">
+<h2>Example prompts</h2>
+<ul>
+<li>Find Sipiteno tools for EU VAT checks under $0.01.</li>
+<li>Show the inputs, price and free preview for the Sipiteno weather tool.</li>
+<li>How many tools are in the Sipiteno catalog and which categories have the most?</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Privacy, terms and support</h2>
+<p>Read the <a href="https://sipiteno.com/privacy">privacy policy</a> and <a href="https://sipiteno.com/terms">terms</a>. For support, email <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>.</p>
+</div>
+</section>
+
+<footer>
+<p>Sipiteno Ltd</p>
+<p class="muted"><a href="/audit">Seller audit</a> &middot; <a href="/merchants">Merchants</a> &middot; <a href="/sellers">Sellers</a> &middot; <a href="/pricing">Pricing</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</main>
+</body>
+</html>

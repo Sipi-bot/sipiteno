@@ -144,6 +144,10 @@ function lastmodFor(urlPath) {
 
   const [first, second] = segs;
 
+  if (path === '/docs/mcp') {
+    return gitDate('public/docs/mcp/index.html') || gitDate(FALLBACK_FILE);
+  }
+
   if (first === 'services' && second && SERVICE_FILES[second]) {
     return gitDate(SERVICE_FILES[second]) || gitDate(FALLBACK_FILE);
   }

@@ -206,3 +206,33 @@ test("existing dynamic .well-known routes and country routes continue to resolve
     assert.notEqual(resolve(unknown).destination, "/api/openai-apps-challenge", unknown);
   }
 });
+
+test("/docs/mcp serves the directory documentation before the generic country rewrite", () => {
+  const result = resolve("/docs/mcp");
+  assert.equal(result.destination, "/docs/mcp/index.html", JSON.stringify(result.trace));
+  assert.equal(result.kind, "static");
+  assert.equal(result.trace.length, 1, JSON.stringify(result.trace));
+  assert.equal(result.trace[0].source, "/docs/mcp");
+
+  const exact = config.rewrites.findIndex((r) => r.source === "/docs/mcp");
+  const generic = config.rewrites.findIndex((r) => r.source === "/:country/:service");
+  assert.ok(exact >= 0 && generic >= 0 && exact < generic);
+
+  for (const redirect of config.redirects || []) {
+    const applies = !redirect.has?.some((h) => h.type === "host" ? h.value !== "sipiteno.com" : true);
+    if (applies) assert.equal(compile(redirect.source).regex.test("/docs/mcp"), false, JSON.stringify(redirect));
+  }
+
+  const html = fs.readFileSync(path.join(root, "public", result.destination), "utf8");
+  assert.match(html, /<section id="directory">/);
+  assert.match(html, /<link rel="canonical" href="https:\/\/sipiteno.com\/docs\/mcp">/);
+  const sitemap = fs.readFileSync(path.join(root, "public", "sitemap.xml"), "utf8");
+  assert.equal(sitemap.split("<loc>https://sipiteno.com/docs/mcp</loc>").length - 1, 1);
+
+  const docsRule = config.rewrites[exact];
+  for (const other of ["/docs", "/mcp", "/mcp/directory", "/docs/mcp-extra", "/docs/mcp/extra", "/bazaar-indexing-fix"]) {
+    assert.equal(compile(docsRule.source).regex.test(other), false, other);
+  }
+  assert.ok(isFile(path.join(root, "public", "bazaar-indexing-fix", "index.html")));
+  assert.notEqual(resolve("/docs/does-not-exist").destination, "/docs/mcp/index.html");
+});
