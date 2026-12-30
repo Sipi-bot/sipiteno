@@ -1564,7 +1564,7 @@
     },
     "api/mcp-directory.mjs": {
       "maxDuration": 30,
-      "includeFiles": "{public/.well-known/x402,api/_lib/data/**}",
+      "includeFiles": "public/.well-known/x402",
       "regions": [
         "fra1"
       ]

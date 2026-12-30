@@ -21,11 +21,16 @@ jobs:
       - run: npx eslint .
       - name: Discovery counts match the paid registry
         run: node scripts/check-discovery-counts.mjs
+<<<<<<< HEAD
       - name: x402 readiness verdict tests
         run: |
           node tests-x402/test-x402-readiness-verdict.mjs
           node tests-x402/test-x402-readiness-verdict-aws.mjs
           node tests-x402/test-x402-readiness-verdict-header.mjs
+=======
+      - name: MCP directory discovery tests
+        run: node tests-x402/test-mcp-directory.mjs
+>>>>>>> 463c9e152 (Run MCP directory tests before the known-failing audit step; bundle only the x402 catalog)
       - name: Audit regression tests
         run: node tests-x402/test-audit-2026-12-24.mjs
       - name: Vendor-risk MCP tests
@@ -34,8 +39,6 @@ jobs:
         run: node tests-x402/test-kristo-seller-next-step.mjs
       - name: MCP slice regression tests
         run: node tests-x402/test-mcp-slices.mjs
-      - name: MCP directory discovery tests
-        run: node tests-x402/test-mcp-directory.mjs
       - name: Unpaid POST 402 timing tests
         run: node tests-x402/test-post-unpaid-402.mjs
       - name: Preview unknown params and alias tests
