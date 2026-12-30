@@ -96,5 +96,12 @@ ok("description <= 500", sellerScoreTool.description.length <= 500);
 ok("description mentions PAYMENT-REQUIRED", sellerScoreTool.description.includes("PAYMENT-REQUIRED"));
 ok("no other-wallet hardcode in description", !sellerScoreTool.description.includes("0xe30f"));
 
+
+// url= alias (30 Dec 2026, bug reported by repeat buyer Agorean: listing says url=, tool wanted domain=)
+ok("url alias accepted", sellerScoreTool.validate({ url: "seller.com" }).ok === true);
+ok("url alias full https URL normalizes", sellerScoreTool.validate({ url: "https://seller.com/api/x402/t" }).ok === true && sellerScoreTool.validate({ url: "https://seller.com/api/x402/t" }).value.domain === "seller.com");
+ok("domain still primary", sellerScoreTool.validate({ domain: "seller.com" }).value.domain === "seller.com");
+ok("domain wins over url when both set", sellerScoreTool.validate({ domain: "a.com", url: "b.com" }).value.domain === "a.com");
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

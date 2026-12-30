@@ -95,8 +95,11 @@ export const sellerScoreTool = {
       "source": "nohumans.directory public catalog (keyless, cached 15 min)"
     },
   validate(q) {
-    const d = String(q?.domain || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
-    if (!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(d) || d.length > 200) return { ok: false, error: "invalid_domain", hint: "a domain like seller.com" };
+    // Accept url= as an alias for domain= (buyers coming from url= tools like
+    // x402-readiness-verdict try url= first; a full https:// URL normalizes).
+    const raw = String(q?.domain || q?.url || "").trim();
+    const d = raw.toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+    if (!/^[a-z0-9][a-z0-9.-]*\.[a-z]{2,}$/.test(d) || d.length > 200) return { ok: false, error: "invalid_domain", hint: "a domain like seller.com (url= accepted and normalized)" };
     return { ok: true, value: { domain: d } };
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
