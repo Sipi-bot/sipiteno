@@ -14,6 +14,7 @@ import { pageReadTool } from "../_lib/x402tools/page-read.mjs";
 import { tokenSafetyTool } from "../_lib/x402tools/token-safety.mjs";
 import { vatCheckTool } from "../_lib/x402tools/vat-check.mjs";
 import { eudrScopeCheckTool } from "../_lib/x402tools/eudr-scope-check.mjs";
+import { shopifyTaxFilingCheckTool } from "../_lib/x402tools/shopify-tax-filing-check.mjs";
 import { fxRateTool } from "../_lib/x402tools/fx-rate.mjs";
 import { endpointTrustTool } from "../_lib/x402tools/endpoint-trust.mjs";
 import { sanctionsScreenTool } from "../_lib/x402tools/sanctions-screen.mjs";
@@ -702,6 +703,7 @@ export const TOOLS = {
   "token-safety": tokenSafetyTool,
   "vat-check": vatCheckTool,
   "eudr-scope-check": eudrScopeCheckTool,
+  "shopify-tax-filing-check": shopifyTaxFilingCheckTool,
   "fx-rate": fxRateTool,
   "x402-startup-signal-lookup": startupSignalLookupTool,
   "x402-churn-sanity-check": churnSanityCheckTool,

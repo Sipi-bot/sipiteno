@@ -174781,6 +174781,62 @@
           }
         ]
       }
+    },
+    "/api/x402/shopify-tax-filing-check": {
+      "get": {
+        "summary": "Sipiteno Shopify Tax Filing Check",
+        "description": "shopify-tax-filing-check: Shopify Tax automated filing ends for sales after 31 Dec 2026 - who files the next US state sales tax return? Per-state rule engine over 50 states: economic nexus thresholds, supported filing frequencies, first uncovered return and its 2027 due date (weekend adjusted). Send states=CA,TX or states=all, optional sales_by_state= JSON. $0.005 USDC on Base. Preview at /api/x402/shopify-tax-filing-check-preview.",
+        "parameters": [
+          {
+            "name": "states",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "comma-separated USPS state codes (CA,TX,NY) or all for all 50; defaults to keys of sales_by_state",
+            "example": "CA,TX,NY"
+          },
+          {
+            "name": "sales_by_state",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "JSON object with per-state sales to test nexus",
+            "example": "{\"CA\":120000,\"NY\":{\"sales\":600000,\"transactions\":150}}"
+          },
+          {
+            "name": "filing_frequency",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "monthly | quarterly | semiannual | annual | auto",
+            "example": "auto"
+          },
+          {
+            "name": "now",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ISO date for day-count math",
+            "example": "2026-12-30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "per-state filing verdicts"
+          },
+          "402": {
+            "description": "payment required"
+          }
+        }
+      }
     }
   },
   "x-service-info": {

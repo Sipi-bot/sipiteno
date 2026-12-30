@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify Sales Tax Filing Checker: Who Files After 31 Dec 2026? | Sipiteno</title>
+<meta name="description" content="Shopify Tax automated filing ends for sales after 31 December 2026. Check per state: economic nexus thresholds, the first return nobody files, and its 2027 due date. Machine-payable API, free preview.">
+<meta name="keywords" content="Shopify automated filing ends, Shopify Tax filing 2027, sales tax filing deadline by state, who files sales tax after Shopify, economic nexus thresholds">
+<link rel="canonical" href="https://sipiteno.com/shopify-tax-filing-checker">
+<meta property="og:title" content="Shopify Sales Tax Filing Checker: Who Files After 31 Dec 2026? | Sipiteno">
+<meta property="og:description" content="Shopify Tax automated filing ends for sales after 31 December 2026. Check per state: nexus thresholds, first uncovered return, 2027 due date. $0.005 per API call, free preview.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/shopify-tax-filing-checker">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--bad:#991b1b;--badbg:#fef2f2;--warn:#92400e;--warnbg:#fffbeb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}h3{font-size:1.05rem;margin:1.4rem 0 .5rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+th,td{border:1px solid var(--line);padding:.5rem .65rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+code{background:var(--card);padding:.1rem .35rem;border-radius:4px;font-size:.9em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.2rem;margin:1.2rem 0}
+label{display:block;font-size:.9rem;color:var(--mut);margin:.6rem 0 .2rem}
+input,select{width:100%;max-width:420px;padding:.5rem .6rem;border:1px solid var(--line);border-radius:8px;font-size:1rem}
+button{margin-top:.8rem;padding:.55rem 1.1rem;border-radius:8px;border:0;background:#111827;color:#fff;font-size:1rem;cursor:pointer}
+#out{margin-top:1rem;font-size:.95rem;white-space:pre-wrap}
+#out.ok{background:var(--okbg);color:var(--ok)}#out.bad{background:var(--badbg);color:var(--bad)}#out.warn{background:var(--warnbg);color:var(--warn)}
+footer{margin-top:3rem;color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Shopify Sales Tax Filing Checker: Who Files After 31 Dec 2026?</h1>
+<p class="lead">Shopify Tax files US state sales tax returns only for <strong>sales through 31 December 2026</strong> - then automated filing stops, and the service is closed to new enrollment. Checkout still calculates and <strong>collects</strong> the tax in 2027, so a store can look handled while nobody files or remits. Check your states below.</p>
+
+<div class="card">
+<h2 style="margin-top:0">Interactive check (free preview)</h2>
+<label for="states">State codes (comma-separated, or "all")</label>
+<input id="states" placeholder="e.g. CA,TX,NY">
+<label for="freq">Filing frequency</label>
+<select id="freq">
+  <option value="auto">Auto (quarterly if the state offers it)</option>
+  <option value="monthly">Monthly</option>
+  <option value="quarterly">Quarterly</option>
+  <option value="semiannual">Semiannual</option>
+  <option value="annual">Annual</option>
+</select>
+<label for="sales">Optional sales by state (JSON) to test economic nexus</label>
+<input id="sales" placeholder='e.g. {"CA":120000,"NY":{"sales":600000,"transactions":150}}'>
+<button id="go">Check</button>
+<div id="out" role="status"></div>
+</div>
+
+<h2>What ends and what stays</h2>
+<table>
+<tr><th></th><th>After 31 Dec 2026</th></tr>
+<tr><td>Tax calculation and collection at checkout</td><td><strong>stays on</strong> - Shopify still charges the tax</td></tr>
+<tr><td>Automated filing and remitting of state returns</td><td><strong>ends</strong> - last returns cover sales through 31 Dec 2026 (filed in Jan 2027)</td></tr>
+<tr><td>New enrollment into automated filing</td><td><strong>closed</strong></td></tr>
+<tr><td>New York exception</td><td>automated filing also covers the full <strong>Dec 2026 - Feb 2027</strong> quarterly return, which includes Jan-Feb 2027 sales</td></tr>
+</table>
+
+<h2>The first uncovered returns, by state rule</h2>
+<ul>
+<li><strong>Monthly filers:</strong> the December 2026 return is Shopify's last; the January 2027 return (usually due the 20th, weekend adjusted) is on you.</li>
+<li><strong>Quarterly filers (most states):</strong> Q4 2026 is the last automated return; the Q1 2027 return (usually due 20 April) is on you. New York and a few states use shifted quarters - the tool handles that.</li>
+<li><strong>Annual filers:</strong> the tax-year-2026 return is still within Shopify's final filing.</li>
+<li><strong>Ohio:</strong> semiannual filers; Delaware, Montana, New Hampshire and Oregon have no general statewide sales tax.</li>
+</ul>
+
+<h2>Economic nexus after the holiday season</h2>
+<p>2026 holiday sales may have pushed you over a state's <strong>economic nexus threshold</strong> - then you owe registration and returns there regardless of where you live. Most states: more than $100,000 in sales. California, New York and Texas: $500,000 (NY and CT add a transaction test). The checker tests your numbers per state when you paste sales.</p>
+
+<h2>The API</h2>
+<p>Every check above is also a machine-payable endpoint: <code>GET /api/x402/shopify-tax-filing-check?states=CA,TX,NY</code> returns per state the nexus thresholds, the supported filing frequencies, the first uncovered return with its 2027 due date and days remaining. Add <code>sales_by_state={"CA":120000}</code> to test nexus. $0.005 USDC on Base per call, free preview at <code>/api/x402/shopify-tax-filing-check-preview</code>, no API key - HTTP 402 payment is the authorisation. Same catalog as our <a href="/agent-payee-checks">payee checks</a> and <a href="/eudr-scope-checker">EUDR scope checker</a>.</p>
+
+<h2>FAQ</h2>
+<h3>Does this apply to stores that never enrolled?</h3>
+<p>If your store never used Shopify Tax automated filing, nothing changes for filing - but you were always responsible for filing. The checker still tells you the deadlines and nexus exposure.</p>
+<h3>What if I sell through a marketplace?</h3>
+<p>Marketplace facilitator laws make the marketplace (Amazon, Etsy, Walmart) file its own sales. Sales through your own Shopify checkout are yours to file. Channels differ; the tool covers your Shopify-collected tax.</p>
+<h3>Who should file now?</h3>
+<p>You, your bookkeeper, or a filing service (Avalara, TaxJar, TaxConnex and similar). Assign one per state before the first due date, and keep the collected funds reserved for remittance.</p>
+<h3>Is this legal advice?</h3>
+<p>No. It is a rule engine over Shopify's published end-of-filing notice and state DOR due-date rules. Confirm with your tax professional and the state DOR.</p>
+
+<footer>Sipiteno Ltd, Larnaca, Cyprus · EU VAT CY10395652Y · <a href="mailto:sales@sipiteno.com">Contact: sales@sipiteno.com</a></footer>
+</main>
+<script>
+document.getElementById('go').onclick = async () => {
+  const out = document.getElementById('out');
+  const q = new URLSearchParams();
+  const st = document.getElementById('states').value.trim();
+  const fr = document.getElementById('freq').value;
+  const sl = document.getElementById('sales').value.trim();
+  if (!st && !sl) { out.className='warn'; out.textContent='Enter state codes or a sales JSON.'; return; }
+  if (st) q.set('states', st);
+  if (fr !== 'auto') q.set('filing_frequency', fr);
+  if (sl) q.set('sales_by_state', sl);
+  out.className=''; out.textContent='Checking...';
+  try {
+    const r = await fetch('/api/x402/shopify-tax-filing-check-preview?' + q.toString());
+    const j = await r.json();
+    const res = j.result || j;
+    if (!res || !res.results) { out.className='warn'; out.textContent = 'No verdict returned: ' + JSON.stringify(res).slice(0,300); return; }
+    const lines = res.results.map(x => {
+      const nx = x.nexus && x.nexus.sales_threshold !== null ? ` nexus>$${x.nexus.sales_threshold.toLocaleString()}` : '';
+      const nr = x.next_return ? ` first uncovered return: ${x.next_return.period}, due ${x.next_return.due_date}` : '';
+      return `${x.state}: ${x.verdict.replace(/_/g,' ')}.${nx}${nr}`;
+    });
+    out.className = res.gaps ? 'bad' : 'ok';
+    out.textContent = `${res.gaps} filing gap(s) of ${res.states_checked} states.\n\n` + lines.join('\n') + `\n\n${res.action || ''}`;
+  } catch (e) { out.className='warn'; out.textContent = 'Preview error: ' + e; }
+};
+</script>
+</body>
+</html>
