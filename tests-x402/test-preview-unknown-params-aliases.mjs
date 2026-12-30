@@ -92,7 +92,7 @@ ok(txAuditTool.validate({ txs: TX }).ok === true, "tx-audit validate still accep
   ok(txAlias.code === 200 && txAlias.body && txAlias.body.ok === true && txAlias.body.input_source === "caller", "tx-audit preview accepts tx alias");
 }
 
-// --- aliases work on the paid path (validate before 402) ---
+// --- aliases work on the paid path (402 wall, param_check for invalid) ---
 {
   const dnsPaid = await call("x402-dns-lookup", { domain: "gmail.com" });
   ok(dnsPaid.code === 402, "paid dns-lookup accepts domain alias and returns 402, not 400");
@@ -103,8 +103,13 @@ ok(txAuditTool.validate({ txs: TX }).ok === true, "tx-audit validate still accep
   const txPaid = await call("x402-tx-audit", { tx: TX });
   ok(txPaid.code === 402, "paid tx-audit accepts tx alias and returns 402, not 400");
 
+  // Contract chosen 30 Dec 2026 (CI preview test 402, same as audit test):
+  // unpaid explicit invalid input returns the 402 wall with
+  // param_check.param_error, not a bare 400. No fetch runs before payment,
+  // and the invalid input is rejected after settlement. Preview
+  // unknown_params above stays 400: preview is free and fail-closed.
   const dnsBad = await call("x402-dns-lookup", { domain: "not a host" });
-  ok(dnsBad.code === 400 && dnsBad.body && dnsBad.body.charged === false, "paid dns-lookup alias still fail-closes a bad domain");
+  ok(dnsBad.code === 402 && dnsBad.body && dnsBad.body.error === "Payment required" && typeof dnsBad.body.param_check?.param_error === "string" && dnsBad.body.param_check.param_error.length > 0 && dnsBad.body.charged !== true, "paid dns-lookup alias bad domain returns 402 wall with param_check.param_error");
 }
 
 // --- spec-drift preview with no params uses the live example, not seller.example ---
