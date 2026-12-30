@@ -8677,6 +8677,57 @@
       "x402Version": 2
     },
     {
+      "url": "https://sipiteno.com/api/x402/eudr-scope-check",
+      "description": "eudr-scope-check: is a product in scope of the EU Deforestation Regulation, and which deadline applies: 30 Dec 2026 (medium/large, wood under EUTR) or 30 Jun 2027 (micro/small)? Offline rule engine: 7 commodities, HS chapter heuristic, production and transition cutoffs. Send commodity= and/or hs=, company_size=, placed_on=, produced_on=. $0.005 USDC on Base. Preview at /api/x402/eudr-scope-check-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "eudr",
+      "tags": [
+        "eudr",
+        "compliance",
+        "eu",
+        "customs",
+        "deforestation"
+      ],
+      "serviceName": "Sipiteno EUDR Scope Check",
+      "path": "/api/x402/eudr-scope-check",
+      "method": "GET",
+      "priceUsdc": 0.005,
+      "price_usdc": "0.005",
+      "preview": "https://sipiteno.com/api/x402/eudr-scope-check-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "5000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-startup-signal-lookup",
       "description": "GitHub engineering signals for a tracked startup org (x402-startup-signal-lookup): 14-day commit velocity, velocity change, contributors, contributor growth, new repos, signal type (deceleration, deploy spike, hiring burst, framework migration), stage, geography and sector. 921 GitHub orgs across 20 sectors, quarterly snapshots. Agents use it for VC due diligence, lead gen and market maps before a call. $0.005 USDC on Base. Params: org= (required, GitHub org slug), sector= (optional filter).",
       "methods": [
@@ -33022,6 +33073,57 @@
       "x402Version": 2
     },
     {
+      "url": "https://sipiteno.com/api/x402/seller-proof-claim-audit",
+      "description": "Seller proof claim audit of one public page (max 4 MB, SSRF-guarded): fetches the real page and verdicts whether seller proof claims a buyer agent can check carry evidence, customer or user counts, revenue or processed volume, uptime or SLA percentages, star ratings, trusted-by and testimonials, checked for dated evidence, methodology, proof or case-study links, a status page link, a named review source and testimonial attribution, plus unqualified superlatives, with issues, score and verdict. For x402 and SaaS sellers preparing listings or audits and partner due-diligence agents. Reads one served page only; it does not follow proof links or judge whether a claim is true. $0.03 USDC. Free preview at /api/x402/seller-proof-claim-audit-preview. Not charged if fetch fails or the body is not HTML.",
+      "methods": [
+        "GET"
+      ],
+      "category": "seller",
+      "tags": [
+        "seller",
+        "proof",
+        "claims",
+        "audit",
+        "conversion"
+      ],
+      "serviceName": "Sipiteno Seller Proof Check",
+      "path": "/api/x402/seller-proof-claim-audit",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "price_usdc": "0.03",
+      "preview": "https://sipiteno.com/api/x402/seller-proof-claim-audit-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
       "url": "https://sipiteno.com/api/x402/gift-card-buy-guard",
       "description": "Before your agent buys a gift card it cannot refund, check region lock, price above face value, expiry and delivery. One verdict: buy, do_not_buy, or review, with the safe max price. Inputs: brand required, country required, redeem_country required, denomination_usd required, price_usd required, expiry_days, delivery_method, refundable. For shopping agents and wallet operators buying digital gift cards for a recipient in a specific country. Checks supplied fields only; does not fetch a catalog or invoice, sell inventory, pay, or deliver a code. $0.02 USDC. Free preview at /api/x402/gift-card-buy-guard-preview.",
       "methods": [
@@ -50943,7 +51045,7 @@
   "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-30T12:48:45.184Z",
+  "generated_at": "2026-12-30T18:23:10.928Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -54726,6 +54828,29 @@
         "data"
       ],
       "preview": "https://sipiteno.com/api/x402/x402-rot-cipher-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.eudr-scope-check",
+      "name": "eudr-scope-check",
+      "serviceName": "Sipiteno EUDR Scope Check",
+      "description": "eudr-scope-check: is a product in scope of the EU Deforestation Regulation, and which deadline applies: 30 Dec 2026 (medium/large, wood under EUTR) or 30 Jun 2027 (micro/small)? Offline rule engine: 7 commodities, HS chapter heuristic, production and transition cutoffs. Send commodity= and/or hs=, company_size=, placed_on=, produced_on=. $0.005 USDC on Base. Preview at /api/x402/eudr-scope-check-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/eudr-scope-check",
+      "method": "GET",
+      "price_atomic": 5000,
+      "price_usdc": "0.005",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "eudr",
+      "tags": [
+        "eudr",
+        "compliance",
+        "eu",
+        "customs",
+        "deforestation"
+      ],
+      "preview": "https://sipiteno.com/api/x402/eudr-scope-check-preview",
       "owner_url": "https://sipiteno.com"
     },
     {
@@ -65155,6 +65280,29 @@
         "conversion"
       ],
       "preview": "https://sipiteno.com/api/x402/returns-shipping-clarity-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.seller-proof-claim-audit",
+      "name": "seller-proof-claim-audit",
+      "serviceName": "Sipiteno Seller Proof Check",
+      "description": "Seller proof claim audit of one public page (max 4 MB, SSRF-guarded): fetches the real page and verdicts whether seller proof claims a buyer agent can check carry evidence, customer or user counts, revenue or processed volume, uptime or SLA percentages, star ratings, trusted-by and testimonials, checked for dated evidence, methodology, proof or case-study links, a status page link, a named review source and testimonial attribution, plus unqualified superlatives, with issues, score and verdict. For x402 and SaaS sellers preparing listings or audits and partner due-diligence agents. Reads one served page only; it does not follow proof links or judge whether a claim is true. $0.03 USDC. Free preview at /api/x402/seller-proof-claim-audit-preview. Not charged if fetch fails or the body is not HTML.",
+      "endpoint": "https://sipiteno.com/api/x402/seller-proof-claim-audit",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "seller",
+      "tags": [
+        "seller",
+        "proof",
+        "claims",
+        "audit",
+        "conversion"
+      ],
+      "preview": "https://sipiteno.com/api/x402/seller-proof-claim-audit-preview",
       "owner_url": "https://sipiteno.com"
     },
     {

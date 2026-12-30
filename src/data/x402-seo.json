@@ -1,5 +1,5 @@
 {
- "count": 673,
+ "count": 1032,
  "minPrice": "$0.001",
  "maxPrice": "$1.50",
  "tools": [
@@ -1404,6 +1404,14 @@
    "path": "/api/x402/x402-rot-cipher"
   },
   {
+   "slug": "eudr-scope-check",
+   "page": "eudr-scope-check",
+   "name": "EUDR Scope Check",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/eudr-scope-check"
+  },
+  {
    "slug": "x402-startup-signal-lookup",
    "page": "x402-startup-signal-lookup",
    "name": "Startup Signal Lookup",
@@ -1442,6 +1450,22 @@
    "price": "$0.05",
    "priceAtomic": 50000,
    "path": "/api/x402/x402-gas-verdict"
+  },
+  {
+   "slug": "near-rail-fit",
+   "page": "near-rail-fit",
+   "name": "NEAR Rail Fit",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/near-rail-fit"
+  },
+  {
+   "slug": "x402-method-fit",
+   "page": "x402-method-fit",
+   "name": "x402 Method Fit",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/x402-method-fit"
   },
   {
    "slug": "x402-spec-drift",
@@ -2538,6 +2562,22 @@
    "price": "$0.002",
    "priceAtomic": 2000,
    "path": "/api/x402/x402-structured-output-tax"
+  },
+  {
+   "slug": "x402-audio-token-cost",
+   "page": "x402-audio-token-cost",
+   "name": "Audio Token Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-audio-token-cost"
+  },
+  {
+   "slug": "x402-video-token-cost",
+   "page": "x402-video-token-cost",
+   "name": "Video Token Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-video-token-cost"
   },
   {
    "slug": "x402-model-fallback-cost",
@@ -5260,6 +5300,158 @@
    "path": "/api/x402/cookie-consent-audit"
   },
   {
+   "slug": "store-social-proof-audit",
+   "page": "store-social-proof-audit",
+   "name": "Social Proof Audit",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/store-social-proof-audit"
+  },
+  {
+   "slug": "checkout-trust-audit",
+   "page": "checkout-trust-audit",
+   "name": "Checkout Trust Audit",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/checkout-trust-audit"
+  },
+  {
+   "slug": "form-friction-audit",
+   "page": "form-friction-audit",
+   "name": "Form Friction Audit",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/form-friction-audit"
+  },
+  {
+   "slug": "pricing-trust-audit",
+   "page": "pricing-trust-audit",
+   "name": "Pricing Trust Audit",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/pricing-trust-audit"
+  },
+  {
+   "slug": "invoice-pay-guard",
+   "page": "invoice-pay-guard",
+   "name": "Invoice Pay Guard",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/invoice-pay-guard"
+  },
+  {
+   "slug": "affiliate-program-audit",
+   "page": "affiliate-program-audit",
+   "name": "Affiliate Program Audit",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/affiliate-program-audit"
+  },
+  {
+   "slug": "subscription-recovery-readiness",
+   "page": "subscription-recovery-readiness",
+   "name": "Subscription Recovery",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/subscription-recovery-readiness"
+  },
+  {
+   "slug": "review-schema-mismatch",
+   "page": "review-schema-mismatch",
+   "name": "Review Schema Check",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/review-schema-mismatch"
+  },
+  {
+   "slug": "email-capture-audit",
+   "page": "email-capture-audit",
+   "name": "Email Capture Check",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/email-capture-audit"
+  },
+  {
+   "slug": "woo-ucp-readiness",
+   "page": "woo-ucp-readiness",
+   "name": "Woo UCP Check",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/woo-ucp-readiness"
+  },
+  {
+   "slug": "returns-shipping-clarity",
+   "page": "returns-shipping-clarity",
+   "name": "Returns Shipping Check",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/returns-shipping-clarity"
+  },
+  {
+   "slug": "seller-proof-claim-audit",
+   "page": "seller-proof-claim-audit",
+   "name": "Seller Proof Check",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/seller-proof-claim-audit"
+  },
+  {
+   "slug": "gift-card-buy-guard",
+   "page": "gift-card-buy-guard",
+   "name": "Gift Card Buy Guard",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/gift-card-buy-guard"
+  },
+  {
+   "slug": "digital-product-detail-guard",
+   "page": "digital-product-detail-guard",
+   "name": "Digital Product Detail Guard",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/digital-product-detail-guard"
+  },
+  {
+   "slug": "invoice-create-guard",
+   "page": "invoice-create-guard",
+   "name": "Invoice Create Guard",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/invoice-create-guard"
+  },
+  {
+   "slug": "checkout-total-guard",
+   "page": "checkout-total-guard",
+   "name": "Checkout Total Guard",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/checkout-total-guard"
+  },
+  {
+   "slug": "topup-buy-guard",
+   "page": "topup-buy-guard",
+   "name": "Top-Up Buy Guard",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/topup-buy-guard"
+  },
+  {
+   "slug": "esim-buy-guard",
+   "page": "esim-buy-guard",
+   "name": "eSIM Buy Guard",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/esim-buy-guard"
+  },
+  {
+   "slug": "invoice-status-guard",
+   "page": "invoice-status-guard",
+   "name": "Invoice Status Guard",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/invoice-status-guard"
+  },
+  {
    "slug": "lookalike-domain-scan",
    "page": "lookalike-domain-scan",
    "name": "Lookalike Domain Scan",
@@ -5364,6 +5556,14 @@
    "path": "/api/x402/bundle-payee-clearance"
   },
   {
+   "slug": "agent-payee-checks",
+   "page": "agent-payee-checks",
+   "name": "Agent Payee Checks",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/agent-payee-checks"
+  },
+  {
    "slug": "bundle-vendor-onboarding",
    "page": "bundle-vendor-onboarding",
    "name": "Vendor Onboarding Bundle",
@@ -5386,6 +5586,2678 @@
    "price": "$1.50",
    "priceAtomic": 1500000,
    "path": "/api/x402/counterparty-dossier"
+  },
+  {
+   "slug": "stripe-fee-net-calculator",
+   "page": "stripe-fee-net-calculator",
+   "name": "Stripe Fee Net Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/stripe-fee-net-calculator"
+  },
+  {
+   "slug": "stripe-fee-gross-up-calculator",
+   "page": "stripe-fee-gross-up-calculator",
+   "name": "Stripe Fee Gross Up Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/stripe-fee-gross-up-calculator"
+  },
+  {
+   "slug": "stripe-proration-calculator",
+   "page": "stripe-proration-calculator",
+   "name": "Stripe Proration Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/stripe-proration-calculator"
+  },
+  {
+   "slug": "stripe-trial-end-scheduler",
+   "page": "stripe-trial-end-scheduler",
+   "name": "Stripe Trial End Scheduler",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/stripe-trial-end-scheduler"
+  },
+  {
+   "slug": "stripe-dunning-retry-schedule",
+   "page": "stripe-dunning-retry-schedule",
+   "name": "Stripe Dunning Retry Schedule",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/stripe-dunning-retry-schedule"
+  },
+  {
+   "slug": "stripe-dispute-deadline-calculator",
+   "page": "stripe-dispute-deadline-calculator",
+   "name": "Stripe Dispute Deadline Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/stripe-dispute-deadline-calculator"
+  },
+  {
+   "slug": "stripe-dispute-evidence-checklist",
+   "page": "stripe-dispute-evidence-checklist",
+   "name": "Stripe Dispute Evidence Checklist",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/stripe-dispute-evidence-checklist"
+  },
+  {
+   "slug": "stripe-refund-window-checker",
+   "page": "stripe-refund-window-checker",
+   "name": "Stripe Refund Window Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/stripe-refund-window-checker"
+  },
+  {
+   "slug": "stripe-payout-date-estimator",
+   "page": "stripe-payout-date-estimator",
+   "name": "Stripe Payout Date Estimator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/stripe-payout-date-estimator"
+  },
+  {
+   "slug": "stripe-connect-split-calculator",
+   "page": "stripe-connect-split-calculator",
+   "name": "Stripe Connect Split Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/stripe-connect-split-calculator"
+  },
+  {
+   "slug": "eu-vat-rate-lookup",
+   "page": "eu-vat-rate-lookup",
+   "name": "EU VAT Rate Lookup",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/eu-vat-rate-lookup"
+  },
+  {
+   "slug": "eu-vat-number-validator",
+   "page": "eu-vat-number-validator",
+   "name": "EU VAT Number Validator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/eu-vat-number-validator"
+  },
+  {
+   "slug": "iban-checksum-validator",
+   "page": "iban-checksum-validator",
+   "name": "IBAN Checksum Validator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/iban-checksum-validator"
+  },
+  {
+   "slug": "card-bin-network-detector",
+   "page": "card-bin-network-detector",
+   "name": "Card BIN Network Detector",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/card-bin-network-detector"
+  },
+  {
+   "slug": "card-number-luhn-validator",
+   "page": "card-number-luhn-validator",
+   "name": "Card Number Luhn Validator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/card-number-luhn-validator"
+  },
+  {
+   "slug": "stripe-tiered-usage-price-calculator",
+   "page": "stripe-tiered-usage-price-calculator",
+   "name": "Stripe Tiered Usage Price Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/stripe-tiered-usage-price-calculator"
+  },
+  {
+   "slug": "stripe-coupon-schedule-calculator",
+   "page": "stripe-coupon-schedule-calculator",
+   "name": "Stripe Coupon Schedule Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/stripe-coupon-schedule-calculator"
+  },
+  {
+   "slug": "stripe-webhook-signature-verifier",
+   "page": "stripe-webhook-signature-verifier",
+   "name": "Stripe Webhook Signature Verifier",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/stripe-webhook-signature-verifier"
+  },
+  {
+   "slug": "stripe-webhook-event-router",
+   "page": "stripe-webhook-event-router",
+   "name": "Stripe Webhook Event Router",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/stripe-webhook-event-router"
+  },
+  {
+   "slug": "subscription-mrr-normalizer",
+   "page": "subscription-mrr-normalizer",
+   "name": "Subscription MRR Normalizer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/subscription-mrr-normalizer"
+  },
+  {
+   "slug": "shopify-plan-fee-comparator",
+   "page": "shopify-plan-fee-comparator",
+   "name": "Shopify Plan Fee Comparator",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/shopify-plan-fee-comparator"
+  },
+  {
+   "slug": "product-margin-calculator",
+   "page": "product-margin-calculator",
+   "name": "Product Margin Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/product-margin-calculator"
+  },
+  {
+   "slug": "discount-stack-calculator",
+   "page": "discount-stack-calculator",
+   "name": "Discount Stack Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/discount-stack-calculator"
+  },
+  {
+   "slug": "free-shipping-threshold-optimizer",
+   "page": "free-shipping-threshold-optimizer",
+   "name": "Free Shipping Threshold Optimizer",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/free-shipping-threshold-optimizer"
+  },
+  {
+   "slug": "shipping-zone-rate-lookup",
+   "page": "shipping-zone-rate-lookup",
+   "name": "Shipping Zone Rate Lookup",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/shipping-zone-rate-lookup"
+  },
+  {
+   "slug": "dimensional-weight-calculator",
+   "page": "dimensional-weight-calculator",
+   "name": "Dimensional Weight Calculator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/dimensional-weight-calculator"
+  },
+  {
+   "slug": "shopify-product-csv-validator",
+   "page": "shopify-product-csv-validator",
+   "name": "Shopify Product CSV Validator",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/shopify-product-csv-validator"
+  },
+  {
+   "slug": "shopify-handle-slug-generator",
+   "page": "shopify-handle-slug-generator",
+   "name": "Shopify Handle Slug Generator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/shopify-handle-slug-generator"
+  },
+  {
+   "slug": "sku-generator-checker",
+   "page": "sku-generator-checker",
+   "name": "SKU Generator Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/sku-generator-checker"
+  },
+  {
+   "slug": "inventory-reorder-point-calculator",
+   "page": "inventory-reorder-point-calculator",
+   "name": "Inventory Reorder Point Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/inventory-reorder-point-calculator"
+  },
+  {
+   "slug": "eoq-order-quantity-calculator",
+   "page": "eoq-order-quantity-calculator",
+   "name": "EOQ Order Quantity Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/eoq-order-quantity-calculator"
+  },
+  {
+   "slug": "return-rate-cost-calculator",
+   "page": "return-rate-cost-calculator",
+   "name": "Return Rate Cost Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/return-rate-cost-calculator"
+  },
+  {
+   "slug": "cart-abandonment-recovery-math",
+   "page": "cart-abandonment-recovery-math",
+   "name": "Cart Abandonment Recovery Math",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/cart-abandonment-recovery-math"
+  },
+  {
+   "slug": "shopify-storefront-public-checker",
+   "page": "shopify-storefront-public-checker",
+   "name": "Shopify Storefront Public Checker",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/shopify-storefront-public-checker"
+  },
+  {
+   "slug": "product-page-schema-extractor",
+   "page": "product-page-schema-extractor",
+   "name": "Product Page Schema Extractor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/product-page-schema-extractor"
+  },
+  {
+   "slug": "price-ending-psychology-checker",
+   "page": "price-ending-psychology-checker",
+   "name": "Price Ending Psychology Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/price-ending-psychology-checker"
+  },
+  {
+   "slug": "bundle-pricing-calculator",
+   "page": "bundle-pricing-calculator",
+   "name": "Bundle Pricing Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/bundle-pricing-calculator"
+  },
+  {
+   "slug": "gift-card-liability-calculator",
+   "page": "gift-card-liability-calculator",
+   "name": "Gift Card Liability Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/gift-card-liability-calculator"
+  },
+  {
+   "slug": "sales-tax-nexus-threshold-checker",
+   "page": "sales-tax-nexus-threshold-checker",
+   "name": "Sales Tax Nexus Threshold Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/sales-tax-nexus-threshold-checker"
+  },
+  {
+   "slug": "landed-cost-calculator",
+   "page": "landed-cost-calculator",
+   "name": "Landed Cost Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/landed-cost-calculator"
+  },
+  {
+   "slug": "lead-score-rule-calculator",
+   "page": "lead-score-rule-calculator",
+   "name": "Lead Score Rule Calculator",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/lead-score-rule-calculator"
+  },
+  {
+   "slug": "deal-pipeline-weighted-forecast",
+   "page": "deal-pipeline-weighted-forecast",
+   "name": "Deal Pipeline Weighted Forecast",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/deal-pipeline-weighted-forecast"
+  },
+  {
+   "slug": "sales-cycle-length-analyzer",
+   "page": "sales-cycle-length-analyzer",
+   "name": "Sales Cycle Length Analyzer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/sales-cycle-length-analyzer"
+  },
+  {
+   "slug": "crm-duplicate-record-detector",
+   "page": "crm-duplicate-record-detector",
+   "name": "CRM Duplicate Record Detector",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/crm-duplicate-record-detector"
+  },
+  {
+   "slug": "email-address-role-classifier",
+   "page": "email-address-role-classifier",
+   "name": "Email Address Role Classifier",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/email-address-role-classifier"
+  },
+  {
+   "slug": "company-domain-extractor",
+   "page": "company-domain-extractor",
+   "name": "Company Domain Extractor",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/company-domain-extractor"
+  },
+  {
+   "slug": "meeting-followup-date-planner",
+   "page": "meeting-followup-date-planner",
+   "name": "Meeting Followup Date Planner",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/meeting-followup-date-planner"
+  },
+  {
+   "slug": "utm-campaign-url-builder",
+   "page": "utm-campaign-url-builder",
+   "name": "UTM Campaign Url Builder",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/utm-campaign-url-builder"
+  },
+  {
+   "slug": "utm-parameter-validator",
+   "page": "utm-parameter-validator",
+   "name": "UTM Parameter Validator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/utm-parameter-validator"
+  },
+  {
+   "slug": "landing-page-form-field-auditor",
+   "page": "landing-page-form-field-auditor",
+   "name": "Landing Page Form Field Auditor",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/landing-page-form-field-auditor"
+  },
+  {
+   "slug": "conversion-rate-significance-calculator",
+   "page": "conversion-rate-significance-calculator",
+   "name": "Conversion Rate Significance Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/conversion-rate-significance-calculator"
+  },
+  {
+   "slug": "ab-test-sample-size-calculator",
+   "page": "ab-test-sample-size-calculator",
+   "name": "Ab Test Sample Size Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/ab-test-sample-size-calculator"
+  },
+  {
+   "slug": "funnel-stage-dropoff-analyzer",
+   "page": "funnel-stage-dropoff-analyzer",
+   "name": "Funnel Stage Dropoff Analyzer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/funnel-stage-dropoff-analyzer"
+  },
+  {
+   "slug": "contact-enrichment-format-checker",
+   "page": "contact-enrichment-format-checker",
+   "name": "Contact Enrichment Format Checker",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/contact-enrichment-format-checker"
+  },
+  {
+   "slug": "phone-number-e164-normalizer",
+   "page": "phone-number-e164-normalizer",
+   "name": "Phone Number E164 Normalizer",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/phone-number-e164-normalizer"
+  },
+  {
+   "slug": "business-days-between-dates",
+   "page": "business-days-between-dates",
+   "name": "Business Days Between Dates",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/business-days-between-dates"
+  },
+  {
+   "slug": "seo-title-meta-auditor",
+   "page": "seo-title-meta-auditor",
+   "name": "SEO Title Meta Auditor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/seo-title-meta-auditor"
+  },
+  {
+   "slug": "heading-structure-extractor",
+   "page": "heading-structure-extractor",
+   "name": "Heading Structure Extractor",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/heading-structure-extractor"
+  },
+  {
+   "slug": "canonical-tag-checker",
+   "page": "canonical-tag-checker",
+   "name": "Canonical Tag Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/canonical-tag-checker"
+  },
+  {
+   "slug": "robots-txt-rule-checker",
+   "page": "robots-txt-rule-checker",
+   "name": "Robots Txt Rule Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/robots-txt-rule-checker"
+  },
+  {
+   "slug": "sitemap-url-extractor",
+   "page": "sitemap-url-extractor",
+   "name": "Sitemap Url Extractor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/sitemap-url-extractor"
+  },
+  {
+   "slug": "internal-link-extractor",
+   "page": "internal-link-extractor",
+   "name": "Internal Link Extractor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/internal-link-extractor"
+  },
+  {
+   "slug": "broken-link-checker-batch",
+   "page": "broken-link-checker-batch",
+   "name": "Broken Link Checker Batch",
+   "price": "$0.03",
+   "priceAtomic": 30000,
+   "path": "/api/x402/broken-link-checker-batch"
+  },
+  {
+   "slug": "redirect-chain-tracer",
+   "page": "redirect-chain-tracer",
+   "name": "Redirect Chain Tracer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/redirect-chain-tracer"
+  },
+  {
+   "slug": "keyword-density-analyzer",
+   "page": "keyword-density-analyzer",
+   "name": "Keyword Density Analyzer",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/keyword-density-analyzer"
+  },
+  {
+   "slug": "readability-score-calculator",
+   "page": "readability-score-calculator",
+   "name": "Readability Score Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/readability-score-calculator"
+  },
+  {
+   "slug": "word-count-content-stats",
+   "page": "word-count-content-stats",
+   "name": "Word Count Content Stats",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/word-count-content-stats"
+  },
+  {
+   "slug": "serp-title-pixel-width-estimator",
+   "page": "serp-title-pixel-width-estimator",
+   "name": "SERP Title Pixel Width Estimator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/serp-title-pixel-width-estimator"
+  },
+  {
+   "slug": "meta-description-generator-template",
+   "page": "meta-description-generator-template",
+   "name": "Meta Description Generator Template",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/meta-description-generator-template"
+  },
+  {
+   "slug": "hreflang-tag-validator",
+   "page": "hreflang-tag-validator",
+   "name": "Hreflang Tag Validator",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/hreflang-tag-validator"
+  },
+  {
+   "slug": "open-graph-tag-auditor",
+   "page": "open-graph-tag-auditor",
+   "name": "Open Graph Tag Auditor",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/open-graph-tag-auditor"
+  },
+  {
+   "slug": "structured-data-validator",
+   "page": "structured-data-validator",
+   "name": "Structured Data Validator",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/structured-data-validator"
+  },
+  {
+   "slug": "domain-age-lookup",
+   "page": "domain-age-lookup",
+   "name": "Domain Age Lookup",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/domain-age-lookup"
+  },
+  {
+   "slug": "backlink-anchor-profile-classifier",
+   "page": "backlink-anchor-profile-classifier",
+   "name": "Backlink Anchor Profile Classifier",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/backlink-anchor-profile-classifier"
+  },
+  {
+   "slug": "json-path-extractor",
+   "page": "json-path-extractor",
+   "name": "JSON Path Extractor",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/json-path-extractor"
+  },
+  {
+   "slug": "json-schema-validator-lite",
+   "page": "json-schema-validator-lite",
+   "name": "JSON Schema Validator Lite",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/json-schema-validator-lite"
+  },
+  {
+   "slug": "csv-to-json-converter",
+   "page": "csv-to-json-converter",
+   "name": "CSV To JSON Converter",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/csv-to-json-converter"
+  },
+  {
+   "slug": "json-to-csv-flattener",
+   "page": "json-to-csv-flattener",
+   "name": "JSON To CSV Flattener",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/json-to-csv-flattener"
+  },
+  {
+   "slug": "xml-to-json-converter",
+   "page": "xml-to-json-converter",
+   "name": "XML To JSON Converter",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/xml-to-json-converter"
+  },
+  {
+   "slug": "cron-expression-explainer",
+   "page": "cron-expression-explainer",
+   "name": "Cron Expression Explainer",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/cron-expression-explainer"
+  },
+  {
+   "slug": "cron-next-runs-calculator",
+   "page": "cron-next-runs-calculator",
+   "name": "Cron Next Runs Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/cron-next-runs-calculator"
+  },
+  {
+   "slug": "webhook-payload-field-mapper",
+   "page": "webhook-payload-field-mapper",
+   "name": "Webhook Payload Field Mapper",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/webhook-payload-field-mapper"
+  },
+  {
+   "slug": "text-template-renderer",
+   "page": "text-template-renderer",
+   "name": "Text Template Renderer",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/text-template-renderer"
+  },
+  {
+   "slug": "regex-pattern-tester",
+   "page": "regex-pattern-tester",
+   "name": "Regex Pattern Tester",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/regex-pattern-tester"
+  },
+  {
+   "slug": "date-format-converter",
+   "page": "date-format-converter",
+   "name": "Date Format Converter",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/date-format-converter"
+  },
+  {
+   "slug": "timezone-meeting-converter",
+   "page": "timezone-meeting-converter",
+   "name": "Timezone Meeting Converter",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/timezone-meeting-converter"
+  },
+  {
+   "slug": "list-dedupe-sort-transform",
+   "page": "list-dedupe-sort-transform",
+   "name": "List Dedupe Sort Transform",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/list-dedupe-sort-transform"
+  },
+  {
+   "slug": "conditional-rule-evaluator",
+   "page": "conditional-rule-evaluator",
+   "name": "Conditional Rule Evaluator",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/conditional-rule-evaluator"
+  },
+  {
+   "slug": "availability-slot-generator",
+   "page": "availability-slot-generator",
+   "name": "Availability Slot Generator",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/availability-slot-generator"
+  },
+  {
+   "slug": "meeting-timezone-overlap-finder",
+   "page": "meeting-timezone-overlap-finder",
+   "name": "Meeting Timezone Overlap Finder",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/meeting-timezone-overlap-finder"
+  },
+  {
+   "slug": "buffer-time-schedule-checker",
+   "page": "buffer-time-schedule-checker",
+   "name": "Buffer Time Schedule Checker",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/buffer-time-schedule-checker"
+  },
+  {
+   "slug": "recurring-event-expander",
+   "page": "recurring-event-expander",
+   "name": "Recurring Event Expander",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/recurring-event-expander"
+  },
+  {
+   "slug": "business-hours-calculator",
+   "page": "business-hours-calculator",
+   "name": "Business Hours Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/business-hours-calculator"
+  },
+  {
+   "slug": "no-show-rate-cost-calculator",
+   "page": "no-show-rate-cost-calculator",
+   "name": "No Show Rate Cost Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/no-show-rate-cost-calculator"
+  },
+  {
+   "slug": "booking-page-copy-checker",
+   "page": "booking-page-copy-checker",
+   "name": "Booking Page Copy Checker",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/booking-page-copy-checker"
+  },
+  {
+   "slug": "calendar-invite-ics-generator",
+   "page": "calendar-invite-ics-generator",
+   "name": "Calendar Invite ICS Generator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/calendar-invite-ics-generator"
+  },
+  {
+   "slug": "ics-file-parser",
+   "page": "ics-file-parser",
+   "name": "ICS File Parser",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/ics-file-parser"
+  },
+  {
+   "slug": "round-robin-assignment-picker",
+   "page": "round-robin-assignment-picker",
+   "name": "Round Robin Assignment Picker",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/round-robin-assignment-picker"
+  },
+  {
+   "slug": "appointment-reminder-schedule",
+   "page": "appointment-reminder-schedule",
+   "name": "Appointment Reminder Schedule",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/appointment-reminder-schedule"
+  },
+  {
+   "slug": "working-days-deadline-calculator",
+   "page": "working-days-deadline-calculator",
+   "name": "Working Days Deadline Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/working-days-deadline-calculator"
+  },
+  {
+   "slug": "time-duration-humanizer",
+   "page": "time-duration-humanizer",
+   "name": "Time Duration Humanizer",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/time-duration-humanizer"
+  },
+  {
+   "slug": "scheduling-link-slug-checker",
+   "page": "scheduling-link-slug-checker",
+   "name": "Scheduling Link Slug Checker",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/scheduling-link-slug-checker"
+  },
+  {
+   "slug": "contract-date-extractor",
+   "page": "contract-date-extractor",
+   "name": "Contract Date Extractor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/contract-date-extractor"
+  },
+  {
+   "slug": "contract-party-extractor",
+   "page": "contract-party-extractor",
+   "name": "Contract Party Extractor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/contract-party-extractor"
+  },
+  {
+   "slug": "contract-amount-extractor",
+   "page": "contract-amount-extractor",
+   "name": "Contract Amount Extractor",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/contract-amount-extractor"
+  },
+  {
+   "slug": "notice-period-deadline-calculator",
+   "page": "notice-period-deadline-calculator",
+   "name": "Notice Period Deadline Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/notice-period-deadline-calculator"
+  },
+  {
+   "slug": "auto-renewal-risk-checker",
+   "page": "auto-renewal-risk-checker",
+   "name": "Auto Renewal Risk Checker",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/auto-renewal-risk-checker"
+  },
+  {
+   "slug": "nda-term-checklist-auditor",
+   "page": "nda-term-checklist-auditor",
+   "name": "NDA Term Checklist Auditor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/nda-term-checklist-auditor"
+  },
+  {
+   "slug": "signature-block-generator",
+   "page": "signature-block-generator",
+   "name": "Signature Block Generator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/signature-block-generator"
+  },
+  {
+   "slug": "document-version-diff-stats",
+   "page": "document-version-diff-stats",
+   "name": "Document Version Diff Stats",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/document-version-diff-stats"
+  },
+  {
+   "slug": "pdf-metadata-extractor",
+   "page": "pdf-metadata-extractor",
+   "name": "PDF Metadata Extractor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/pdf-metadata-extractor"
+  },
+  {
+   "slug": "contract-obligation-date-list",
+   "page": "contract-obligation-date-list",
+   "name": "Contract Obligation Date List",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/contract-obligation-date-list"
+  },
+  {
+   "slug": "governing-law-jurisdiction-extractor",
+   "page": "governing-law-jurisdiction-extractor",
+   "name": "Governing Law Jurisdiction Extractor",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/governing-law-jurisdiction-extractor"
+  },
+  {
+   "slug": "liability-cap-extractor",
+   "page": "liability-cap-extractor",
+   "name": "Liability Cap Extractor",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/liability-cap-extractor"
+  },
+  {
+   "slug": "payment-terms-parser",
+   "page": "payment-terms-parser",
+   "name": "Payment Terms Parser",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/payment-terms-parser"
+  },
+  {
+   "slug": "invoice-due-date-calculator",
+   "page": "invoice-due-date-calculator",
+   "name": "Invoice Due Date Calculator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/invoice-due-date-calculator"
+  },
+  {
+   "slug": "support-ticket-urgency-scorer",
+   "page": "support-ticket-urgency-scorer",
+   "name": "Support Ticket Urgency Scorer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/support-ticket-urgency-scorer"
+  },
+  {
+   "slug": "sla-response-deadline-calculator",
+   "page": "sla-response-deadline-calculator",
+   "name": "SLA Response Deadline Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/sla-response-deadline-calculator"
+  },
+  {
+   "slug": "support-sentiment-keyword-analyzer",
+   "page": "support-sentiment-keyword-analyzer",
+   "name": "Support Sentiment Keyword Analyzer",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/support-sentiment-keyword-analyzer"
+  },
+  {
+   "slug": "ticket-category-classifier-rules",
+   "page": "ticket-category-classifier-rules",
+   "name": "Ticket Category Classifier Rules",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/ticket-category-classifier-rules"
+  },
+  {
+   "slug": "first-response-time-analyzer",
+   "page": "first-response-time-analyzer",
+   "name": "First Response Time Analyzer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/first-response-time-analyzer"
+  },
+  {
+   "slug": "csat-score-calculator",
+   "page": "csat-score-calculator",
+   "name": "CSAT Score Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/csat-score-calculator"
+  },
+  {
+   "slug": "help-center-article-auditor",
+   "page": "help-center-article-auditor",
+   "name": "Help Center Article Auditor",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/help-center-article-auditor"
+  },
+  {
+   "slug": "chat-transcript-summarizer-stats",
+   "page": "chat-transcript-summarizer-stats",
+   "name": "Chat Transcript Summarizer Stats",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/chat-transcript-summarizer-stats"
+  },
+  {
+   "slug": "support-macros-variable-checker",
+   "page": "support-macros-variable-checker",
+   "name": "Support Macros Variable Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/support-macros-variable-checker"
+  },
+  {
+   "slug": "inbox-volume-forecaster",
+   "page": "inbox-volume-forecaster",
+   "name": "Inbox Volume Forecaster",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/inbox-volume-forecaster"
+  },
+  {
+   "slug": "agent-workload-balancer",
+   "page": "agent-workload-balancer",
+   "name": "Agent Workload Balancer",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/agent-workload-balancer"
+  },
+  {
+   "slug": "deflection-rate-calculator",
+   "page": "deflection-rate-calculator",
+   "name": "Deflection Rate Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/deflection-rate-calculator"
+  },
+  {
+   "slug": "support-email-thread-parser",
+   "page": "support-email-thread-parser",
+   "name": "Support Email Thread Parser",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/support-email-thread-parser"
+  },
+  {
+   "slug": "bug-report-completeness-checker",
+   "page": "bug-report-completeness-checker",
+   "name": "Bug Report Completeness Checker",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/bug-report-completeness-checker"
+  },
+  {
+   "slug": "stack-trace-parser",
+   "page": "stack-trace-parser",
+   "name": "Stack Trace Parser",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/stack-trace-parser"
+  },
+  {
+   "slug": "error-fingerprint-generator",
+   "page": "error-fingerprint-generator",
+   "name": "Error Fingerprint Generator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/error-fingerprint-generator"
+  },
+  {
+   "slug": "http-status-code-explainer",
+   "page": "http-status-code-explainer",
+   "name": "HTTP Status Code Explainer",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/http-status-code-explainer"
+  },
+  {
+   "slug": "error-budget-burn-rate-calculator",
+   "page": "error-budget-burn-rate-calculator",
+   "name": "Error Budget Burn Rate Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/error-budget-burn-rate-calculator"
+  },
+  {
+   "slug": "latency-percentile-calculator",
+   "page": "latency-percentile-calculator",
+   "name": "Latency Percentile Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/latency-percentile-calculator"
+  },
+  {
+   "slug": "log-line-parser",
+   "page": "log-line-parser",
+   "name": "Log Line Parser",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/log-line-parser"
+  },
+  {
+   "slug": "semver-version-comparator",
+   "page": "semver-version-comparator",
+   "name": "SemVer Version Comparator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/semver-version-comparator"
+  },
+  {
+   "slug": "semver-range-checker",
+   "page": "semver-range-checker",
+   "name": "SemVer Range Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/semver-range-checker"
+  },
+  {
+   "slug": "dependency-version-drift-checker",
+   "page": "dependency-version-drift-checker",
+   "name": "Dependency Version Drift Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/dependency-version-drift-checker"
+  },
+  {
+   "slug": "env-file-validator",
+   "page": "env-file-validator",
+   "name": "Env File Validator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/env-file-validator"
+  },
+  {
+   "slug": "api-response-time-budget-checker",
+   "page": "api-response-time-budget-checker",
+   "name": "API Response Time Budget Checker",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/api-response-time-budget-checker"
+  },
+  {
+   "slug": "incident-timeline-builder",
+   "page": "incident-timeline-builder",
+   "name": "Incident Timeline Builder",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/incident-timeline-builder"
+  },
+  {
+   "slug": "retry-backoff-schedule-calculator",
+   "page": "retry-backoff-schedule-calculator",
+   "name": "Retry Backoff Schedule Calculator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/retry-backoff-schedule-calculator"
+  },
+  {
+   "slug": "retention-cohort-calculator",
+   "page": "retention-cohort-calculator",
+   "name": "Retention Cohort Calculator",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/retention-cohort-calculator"
+  },
+  {
+   "slug": "funnel-conversion-analyzer",
+   "page": "funnel-conversion-analyzer",
+   "name": "Funnel Conversion Analyzer",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/funnel-conversion-analyzer"
+  },
+  {
+   "slug": "dau-wau-mau-calculator",
+   "page": "dau-wau-mau-calculator",
+   "name": "DAU WAU MAU Calculator",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/dau-wau-mau-calculator"
+  },
+  {
+   "slug": "session-duration-analyzer",
+   "page": "session-duration-analyzer",
+   "name": "Session Duration Analyzer",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/session-duration-analyzer"
+  },
+  {
+   "slug": "feature-adoption-calculator",
+   "page": "feature-adoption-calculator",
+   "name": "Feature Adoption Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/feature-adoption-calculator"
+  },
+  {
+   "slug": "experiment-result-analyzer",
+   "page": "experiment-result-analyzer",
+   "name": "Experiment Result Analyzer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/experiment-result-analyzer"
+  },
+  {
+   "slug": "bounce-rate-session-checker",
+   "page": "bounce-rate-session-checker",
+   "name": "Bounce Rate Session Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/bounce-rate-session-checker"
+  },
+  {
+   "slug": "traffic-source-classifier",
+   "page": "traffic-source-classifier",
+   "name": "Traffic Source Classifier",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/traffic-source-classifier"
+  },
+  {
+   "slug": "user-agent-parser",
+   "page": "user-agent-parser",
+   "name": "User Agent Parser",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/user-agent-parser"
+  },
+  {
+   "slug": "bot-traffic-filter-checker",
+   "page": "bot-traffic-filter-checker",
+   "name": "Bot Traffic Filter Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/bot-traffic-filter-checker"
+  },
+  {
+   "slug": "pageview-geo-aggregator",
+   "page": "pageview-geo-aggregator",
+   "name": "Pageview Geo Aggregator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/pageview-geo-aggregator"
+  },
+  {
+   "slug": "conversion-window-attributor",
+   "page": "conversion-window-attributor",
+   "name": "Conversion Window Attributor",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/conversion-window-attributor"
+  },
+  {
+   "slug": "goal-completion-rate-calculator",
+   "page": "goal-completion-rate-calculator",
+   "name": "Goal Completion Rate Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/goal-completion-rate-calculator"
+  },
+  {
+   "slug": "analytics-event-schema-checker",
+   "page": "analytics-event-schema-checker",
+   "name": "Analytics Event Schema Checker",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/analytics-event-schema-checker"
+  },
+  {
+   "slug": "churn-risk-usage-scorer",
+   "page": "churn-risk-usage-scorer",
+   "name": "Churn Risk Usage Scorer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/churn-risk-usage-scorer"
+  },
+  {
+   "slug": "north-star-metric-decomposer",
+   "page": "north-star-metric-decomposer",
+   "name": "North Star Metric Decomposer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/north-star-metric-decomposer"
+  },
+  {
+   "slug": "spf-record-validator",
+   "page": "spf-record-validator",
+   "name": "SPF Record Validator",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/spf-record-validator"
+  },
+  {
+   "slug": "dkim-record-checker",
+   "page": "dkim-record-checker",
+   "name": "DKIM Record Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/dkim-record-checker"
+  },
+  {
+   "slug": "dmarc-record-analyzer",
+   "page": "dmarc-record-analyzer",
+   "name": "DMARC Record Analyzer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/dmarc-record-analyzer"
+  },
+  {
+   "slug": "email-authentication-auditor",
+   "page": "email-authentication-auditor",
+   "name": "Email Authentication Auditor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/email-authentication-auditor"
+  },
+  {
+   "slug": "mx-record-lookup",
+   "page": "mx-record-lookup",
+   "name": "MX Record Lookup",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/mx-record-lookup"
+  },
+  {
+   "slug": "email-list-hygiene-analyzer",
+   "page": "email-list-hygiene-analyzer",
+   "name": "Email List Hygiene Analyzer",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/email-list-hygiene-analyzer"
+  },
+  {
+   "slug": "email-typo-domain-suggester",
+   "page": "email-typo-domain-suggester",
+   "name": "Email Typo Domain Suggester",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/email-typo-domain-suggester"
+  },
+  {
+   "slug": "subject-line-spam-word-checker",
+   "page": "subject-line-spam-word-checker",
+   "name": "Subject Line Spam Word Checker",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/subject-line-spam-word-checker"
+  },
+  {
+   "slug": "subject-line-length-preview",
+   "page": "subject-line-length-preview",
+   "name": "Subject Line Length Preview",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/subject-line-length-preview"
+  },
+  {
+   "slug": "open-click-rate-calculator",
+   "page": "open-click-rate-calculator",
+   "name": "Open Click Rate Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/open-click-rate-calculator"
+  },
+  {
+   "slug": "email-engagement-segmenter",
+   "page": "email-engagement-segmenter",
+   "name": "Email Engagement Segmenter",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/email-engagement-segmenter"
+  },
+  {
+   "slug": "send-time-timezone-planner",
+   "page": "send-time-timezone-planner",
+   "name": "Send Time Timezone Planner",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/send-time-timezone-planner"
+  },
+  {
+   "slug": "unsubscribe-rate-alert-checker",
+   "page": "unsubscribe-rate-alert-checker",
+   "name": "Unsubscribe Rate Alert Checker",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/unsubscribe-rate-alert-checker"
+  },
+  {
+   "slug": "welcome-sequence-schedule-planner",
+   "page": "welcome-sequence-schedule-planner",
+   "name": "Welcome Sequence Schedule Planner",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/welcome-sequence-schedule-planner"
+  },
+  {
+   "slug": "email-html-link-extractor",
+   "page": "email-html-link-extractor",
+   "name": "Email HTML Link Extractor",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/email-html-link-extractor"
+  },
+  {
+   "slug": "list-growth-rate-calculator",
+   "page": "list-growth-rate-calculator",
+   "name": "List Growth Rate Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/list-growth-rate-calculator"
+  },
+  {
+   "slug": "gumroad-fee-net-calculator",
+   "page": "gumroad-fee-net-calculator",
+   "name": "Gumroad Fee Net Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/gumroad-fee-net-calculator"
+  },
+  {
+   "slug": "lemon-squeezy-fee-calculator",
+   "page": "lemon-squeezy-fee-calculator",
+   "name": "Lemon Squeezy Fee Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/lemon-squeezy-fee-calculator"
+  },
+  {
+   "slug": "digital-product-price-ladder-planner",
+   "page": "digital-product-price-ladder-planner",
+   "name": "Digital Product Price Ladder Planner",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/digital-product-price-ladder-planner"
+  },
+  {
+   "slug": "pay-what-you-want-analyzer",
+   "page": "pay-what-you-want-analyzer",
+   "name": "Pay What You Want Analyzer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/pay-what-you-want-analyzer"
+  },
+  {
+   "slug": "course-launch-revenue-projector",
+   "page": "course-launch-revenue-projector",
+   "name": "Course Launch Revenue Projector",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/course-launch-revenue-projector"
+  },
+  {
+   "slug": "affiliate-commission-calculator",
+   "page": "affiliate-commission-calculator",
+   "name": "Affiliate Commission Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/affiliate-commission-calculator"
+  },
+  {
+   "slug": "product-file-delivery-checklist",
+   "page": "product-file-delivery-checklist",
+   "name": "Product File Delivery Checklist",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/product-file-delivery-checklist"
+  },
+  {
+   "slug": "sales-page-copy-structure-auditor",
+   "page": "sales-page-copy-structure-auditor",
+   "name": "Sales Page Copy Structure Auditor",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/sales-page-copy-structure-auditor"
+  },
+  {
+   "slug": "refund-rate-impact-calculator",
+   "page": "refund-rate-impact-calculator",
+   "name": "Refund Rate Impact Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/refund-rate-impact-calculator"
+  },
+  {
+   "slug": "subscription-creator-revenue-projector",
+   "page": "subscription-creator-revenue-projector",
+   "name": "Subscription Creator Revenue Projector",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/subscription-creator-revenue-projector"
+  },
+  {
+   "slug": "discount-code-expiry-planner",
+   "page": "discount-code-expiry-planner",
+   "name": "Discount Code Expiry Planner",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/discount-code-expiry-planner"
+  },
+  {
+   "slug": "vat-moss-digital-sales-checker",
+   "page": "vat-moss-digital-sales-checker",
+   "name": "VAT MOSS Digital Sales Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/vat-moss-digital-sales-checker"
+  },
+  {
+   "slug": "creator-tax-estimate-planner",
+   "page": "creator-tax-estimate-planner",
+   "name": "Creator Tax Estimate Planner",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/creator-tax-estimate-planner"
+  },
+  {
+   "slug": "bundle-revenue-split-calculator",
+   "page": "bundle-revenue-split-calculator",
+   "name": "Bundle Revenue Split Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/bundle-revenue-split-calculator"
+  },
+  {
+   "slug": "form-field-validation-rules-generator",
+   "page": "form-field-validation-rules-generator",
+   "name": "Form Validation Coverage Score",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/form-field-validation-rules-generator"
+  },
+  {
+   "slug": "survey-response-cleaner",
+   "page": "survey-response-cleaner",
+   "name": "Survey Clean Response Count",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/survey-response-cleaner"
+  },
+  {
+   "slug": "nps-score-calculator",
+   "page": "nps-score-calculator",
+   "name": "NPS Score Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/nps-score-calculator"
+  },
+  {
+   "slug": "likert-scale-analyzer",
+   "page": "likert-scale-analyzer",
+   "name": "Likert Scale Mean Analyzer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/likert-scale-analyzer"
+  },
+  {
+   "slug": "form-completion-rate-analyzer",
+   "page": "form-completion-rate-analyzer",
+   "name": "Form Completion Rate Projector",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/form-completion-rate-analyzer"
+  },
+  {
+   "slug": "quiz-score-calculator",
+   "page": "quiz-score-calculator",
+   "name": "Quiz Score Pass Margin Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/quiz-score-calculator"
+  },
+  {
+   "slug": "intake-qualifier-rule-evaluator",
+   "page": "intake-qualifier-rule-evaluator",
+   "name": "Intake Qualification Score Evaluator",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/intake-qualifier-rule-evaluator"
+  },
+  {
+   "slug": "survey-sample-margin-error",
+   "page": "survey-sample-margin-error",
+   "name": "Survey Margin Of Error Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/survey-sample-margin-error"
+  },
+  {
+   "slug": "multiple-choice-results-analyzer",
+   "page": "multiple-choice-results-analyzer",
+   "name": "Multiple Choice Winning Margin Analyzer",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/multiple-choice-results-analyzer"
+  },
+  {
+   "slug": "open-text-response-clusterer-keywords",
+   "page": "open-text-response-clusterer-keywords",
+   "name": "Open Text Theme Coverage Analyzer",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/open-text-response-clusterer-keywords"
+  },
+  {
+   "slug": "form-spam-submission-checker",
+   "page": "form-spam-submission-checker",
+   "name": "Form Spam Submission Score Checker",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/form-spam-submission-checker"
+  },
+  {
+   "slug": "conditional-logic-path-tester",
+   "page": "conditional-logic-path-tester",
+   "name": "Conditional Logic Path Health Tester",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/conditional-logic-path-tester"
+  },
+  {
+   "slug": "date-of-birth-age-validator",
+   "page": "date-of-birth-age-validator",
+   "name": "Minimum Age Margin Validator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/date-of-birth-age-validator"
+  },
+  {
+   "slug": "consent-checkbox-audit",
+   "page": "consent-checkbox-audit",
+   "name": "Consent Checkbox Audit Score",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/consent-checkbox-audit"
+  },
+  {
+   "slug": "airtable-formula-generator",
+   "page": "airtable-formula-generator",
+   "name": "Airtable Formula Complexity Scorer",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/airtable-formula-generator"
+  },
+  {
+   "slug": "notion-database-property-auditor",
+   "page": "notion-database-property-auditor",
+   "name": "Notion Database Property Health Auditor",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/notion-database-property-auditor"
+  },
+  {
+   "slug": "csv-column-type-profiler",
+   "page": "csv-column-type-profiler",
+   "name": "CSV Usable Cell Rate Profiler",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/csv-column-type-profiler"
+  },
+  {
+   "slug": "data-table-dedupe-analyzer",
+   "page": "data-table-dedupe-analyzer",
+   "name": "Data Table Dedupe Retained Rows Analyzer",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/data-table-dedupe-analyzer"
+  },
+  {
+   "slug": "markdown-outline-extractor",
+   "page": "markdown-outline-extractor",
+   "name": "Markdown Heading Density Gap Analyzer",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/markdown-outline-extractor"
+  },
+  {
+   "slug": "notion-page-structure-auditor",
+   "page": "notion-page-structure-auditor",
+   "name": "Notion Page Structure Score Auditor",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/notion-page-structure-auditor"
+  },
+  {
+   "slug": "database-schema-diff-checker",
+   "page": "database-schema-diff-checker",
+   "name": "Database Schema Migration Risk Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/database-schema-diff-checker"
+  },
+  {
+   "slug": "field-naming-convention-checker",
+   "page": "field-naming-convention-checker",
+   "name": "Field Naming Health Checker",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/field-naming-convention-checker"
+  },
+  {
+   "slug": "record-completeness-scorer",
+   "page": "record-completeness-scorer",
+   "name": "Record Completeness Scorer",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/record-completeness-scorer"
+  },
+  {
+   "slug": "lookup-join-preview-calculator",
+   "page": "lookup-join-preview-calculator",
+   "name": "Lookup Join Match Rate Calculator",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/lookup-join-preview-calculator"
+  },
+  {
+   "slug": "pivot-table-calculator",
+   "page": "pivot-table-calculator",
+   "name": "Pivot Cell Average Value Calculator",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/pivot-table-calculator"
+  },
+  {
+   "slug": "text-slug-url-generator-batch",
+   "page": "text-slug-url-generator-batch",
+   "name": "Batch Slug Clean Rate Analyzer",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/text-slug-url-generator-batch"
+  },
+  {
+   "slug": "document-reading-time-estimator",
+   "page": "document-reading-time-estimator",
+   "name": "Document Reading Time Estimator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/document-reading-time-estimator"
+  },
+  {
+   "slug": "story-point-velocity-calculator",
+   "page": "story-point-velocity-calculator",
+   "name": "Sprint Velocity Forecast Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/story-point-velocity-calculator"
+  },
+  {
+   "slug": "cycle-time-percentile-analyzer",
+   "page": "cycle-time-percentile-analyzer",
+   "name": "Cycle Time Above Target Analyzer",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/cycle-time-percentile-analyzer"
+  },
+  {
+   "slug": "rice-prioritization-calculator",
+   "page": "rice-prioritization-calculator",
+   "name": "RICE Prioritization Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/rice-prioritization-calculator"
+  },
+  {
+   "slug": "ice-scoring-calculator",
+   "page": "ice-scoring-calculator",
+   "name": "ICE Scoring Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/ice-scoring-calculator"
+  },
+  {
+   "slug": "moscow-priority-sorter",
+   "page": "moscow-priority-sorter",
+   "name": "MoSCoW Capacity Remaining Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/moscow-priority-sorter"
+  },
+  {
+   "slug": "sprint-capacity-planner",
+   "page": "sprint-capacity-planner",
+   "name": "Sprint Capacity Headroom Planner",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/sprint-capacity-planner"
+  },
+  {
+   "slug": "burndown-projection-calculator",
+   "page": "burndown-projection-calculator",
+   "name": "Burndown Sprint Overrun Projector",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/burndown-projection-calculator"
+  },
+  {
+   "slug": "bug-severity-triage-scorer",
+   "page": "bug-severity-triage-scorer",
+   "name": "Bug Severity Triage Scorer",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/bug-severity-triage-scorer"
+  },
+  {
+   "slug": "changelog-version-bump-decider",
+   "page": "changelog-version-bump-decider",
+   "name": "Release Change Weight Scorer",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/changelog-version-bump-decider"
+  },
+  {
+   "slug": "issue-title-quality-checker",
+   "page": "issue-title-quality-checker",
+   "name": "Issue Report Quality Checker",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/issue-title-quality-checker"
+  },
+  {
+   "slug": "estimation-pert-calculator",
+   "page": "estimation-pert-calculator",
+   "name": "PERT Estimation Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/estimation-pert-calculator"
+  },
+  {
+   "slug": "wip-limit-flow-checker",
+   "page": "wip-limit-flow-checker",
+   "name": "WIP Limit Utilization Checker",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/wip-limit-flow-checker"
+  },
+  {
+   "slug": "roadmap-quarter-date-mapper",
+   "page": "roadmap-quarter-date-mapper",
+   "name": "Roadmap Quarter Load Imbalance Analyzer",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/roadmap-quarter-date-mapper"
+  },
+  {
+   "slug": "vercel-bandwidth-cost-estimator",
+   "page": "vercel-bandwidth-cost-estimator",
+   "name": "Bandwidth Overage Cost Estimator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/vercel-bandwidth-cost-estimator"
+  },
+  {
+   "slug": "serverless-function-cost-estimator",
+   "page": "serverless-function-cost-estimator",
+   "name": "Serverless Function Cost Estimator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/serverless-function-cost-estimator"
+  },
+  {
+   "slug": "supabase-plan-usage-estimator",
+   "page": "supabase-plan-usage-estimator",
+   "name": "Database Plan Usage Estimator",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/supabase-plan-usage-estimator"
+  },
+  {
+   "slug": "postgres-query-explain-analyzer",
+   "page": "postgres-query-explain-analyzer",
+   "name": "Postgres Explain Risk Analyzer",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/postgres-query-explain-analyzer"
+  },
+  {
+   "slug": "sql-query-safety-checker",
+   "page": "sql-query-safety-checker",
+   "name": "SQL Query Safety Risk Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/sql-query-safety-checker"
+  },
+  {
+   "slug": "database-index-advisor-rules",
+   "page": "database-index-advisor-rules",
+   "name": "Database Index Rows Avoided Estimator",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/database-index-advisor-rules"
+  },
+  {
+   "slug": "dns-record-lookup-bundle",
+   "page": "dns-record-lookup-bundle",
+   "name": "DNS Record Completeness Scorer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/dns-record-lookup-bundle"
+  },
+  {
+   "slug": "dns-propagation-consistency-checker",
+   "page": "dns-propagation-consistency-checker",
+   "name": "DNS Propagation Consistency Gap Checker",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/dns-propagation-consistency-checker"
+  },
+  {
+   "slug": "ssl-certificate-expiry-checker",
+   "page": "ssl-certificate-expiry-checker",
+   "name": "SSL Renewal Window Calculator",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/ssl-certificate-expiry-checker"
+  },
+  {
+   "slug": "http-security-headers-auditor",
+   "page": "http-security-headers-auditor",
+   "name": "Security Headers Score Auditor",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/http-security-headers-auditor"
+  },
+  {
+   "slug": "csp-header-policy-builder",
+   "page": "csp-header-policy-builder",
+   "name": "CSP Policy Strictness Scorer",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/csp-header-policy-builder"
+  },
+  {
+   "slug": "cors-policy-checker",
+   "page": "cors-policy-checker",
+   "name": "CORS Policy Risk Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/cors-policy-checker"
+  },
+  {
+   "slug": "cache-control-header-analyzer",
+   "page": "cache-control-header-analyzer",
+   "name": "Cache Lifetime Analyzer",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/cache-control-header-analyzer"
+  },
+  {
+   "slug": "image-weight-page-auditor",
+   "page": "image-weight-page-auditor",
+   "name": "Image Compression Savings Auditor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/image-weight-page-auditor"
+  },
+  {
+   "slug": "core-web-vitals-budget-checker",
+   "page": "core-web-vitals-budget-checker",
+   "name": "Core Web Vitals Budget Checker",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/core-web-vitals-budget-checker"
+  },
+  {
+   "slug": "environment-variable-diff-checker",
+   "page": "environment-variable-diff-checker",
+   "name": "Environment Variable Mismatch Checker",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/environment-variable-diff-checker"
+  },
+  {
+   "slug": "password-strength-policy-checker",
+   "page": "password-strength-policy-checker",
+   "name": "Password Policy Strength Scorer",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/password-strength-policy-checker"
+  },
+  {
+   "slug": "jwt-token-decoder-validator",
+   "page": "jwt-token-decoder-validator",
+   "name": "JWT Expiry Margin Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/jwt-token-decoder-validator"
+  },
+  {
+   "slug": "session-timeout-policy-calculator",
+   "page": "session-timeout-policy-calculator",
+   "name": "Session Timeout Policy Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/session-timeout-policy-calculator"
+  },
+  {
+   "slug": "otp-code-format-validator",
+   "page": "otp-code-format-validator",
+   "name": "OTP Guessing Chance Calculator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/otp-code-format-validator"
+  },
+  {
+   "slug": "totp-secret-format-checker",
+   "page": "totp-secret-format-checker",
+   "name": "TOTP Secret Entropy Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/totp-secret-format-checker"
+  },
+  {
+   "slug": "username-availability-format-checker",
+   "page": "username-availability-format-checker",
+   "name": "Username Format Risk Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/username-availability-format-checker"
+  },
+  {
+   "slug": "oauth-scope-set-analyzer",
+   "page": "oauth-scope-set-analyzer",
+   "name": "OAuth Scope Exposure Analyzer",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/oauth-scope-set-analyzer"
+  },
+  {
+   "slug": "redirect-uri-validator",
+   "page": "redirect-uri-validator",
+   "name": "Redirect URI Risk Validator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/redirect-uri-validator"
+  },
+  {
+   "slug": "magic-link-expiry-planner",
+   "page": "magic-link-expiry-planner",
+   "name": "Magic Link Usable Window Planner",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/magic-link-expiry-planner"
+  },
+  {
+   "slug": "account-lockout-policy-simulator",
+   "page": "account-lockout-policy-simulator",
+   "name": "Account Lockout Attempts Remaining Simulator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/account-lockout-policy-simulator"
+  },
+  {
+   "slug": "email-verification-token-checker",
+   "page": "email-verification-token-checker",
+   "name": "Verification Token Validity Margin Checker",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/email-verification-token-checker"
+  },
+  {
+   "slug": "role-permission-matrix-checker",
+   "page": "role-permission-matrix-checker",
+   "name": "Role Permission Coverage Checker",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/role-permission-matrix-checker"
+  },
+  {
+   "slug": "transactional-email-template-checker",
+   "page": "transactional-email-template-checker",
+   "name": "Transactional Template Health Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/transactional-email-template-checker"
+  },
+  {
+   "slug": "bounce-rate-deliverability-analyzer",
+   "page": "bounce-rate-deliverability-analyzer",
+   "name": "Bounce Deliverability Rate Analyzer",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/bounce-rate-deliverability-analyzer"
+  },
+  {
+   "slug": "email-header-parser",
+   "page": "email-header-parser",
+   "name": "Email Authentication Header Score Parser",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/email-header-parser"
+  },
+  {
+   "slug": "message-id-generator-validator",
+   "page": "message-id-generator-validator",
+   "name": "Message ID Entropy Margin Validator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/message-id-generator-validator"
+  },
+  {
+   "slug": "email-address-syntax-validator",
+   "page": "email-address-syntax-validator",
+   "name": "Email Syntax Health Validator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/email-address-syntax-validator"
+  },
+  {
+   "slug": "disposable-email-domain-checker",
+   "page": "disposable-email-domain-checker",
+   "name": "Disposable Email Risk Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/disposable-email-domain-checker"
+  },
+  {
+   "slug": "smtp-error-code-classifier",
+   "page": "smtp-error-code-classifier",
+   "name": "SMTP Retry Delay Classifier",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/smtp-error-code-classifier"
+  },
+  {
+   "slug": "email-warmup-schedule-planner",
+   "page": "email-warmup-schedule-planner",
+   "name": "Email Warmup Volume Planner",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/email-warmup-schedule-planner"
+  },
+  {
+   "slug": "inbox-placement-signal-checker",
+   "page": "inbox-placement-signal-checker",
+   "name": "Inbox Placement Signal Score Checker",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/inbox-placement-signal-checker"
+  },
+  {
+   "slug": "webhook-event-dedupe-checker",
+   "page": "webhook-event-dedupe-checker",
+   "name": "Webhook Dedupe Throughput Checker",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/webhook-event-dedupe-checker"
+  },
+  {
+   "slug": "email-send-rate-limiter-planner",
+   "page": "email-send-rate-limiter-planner",
+   "name": "Email Send Rate Duration Planner",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/email-send-rate-limiter-planner"
+  },
+  {
+   "slug": "reply-to-routing-parser",
+   "page": "reply-to-routing-parser",
+   "name": "Reply Routing Rate Parser",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/reply-to-routing-parser"
+  },
+  {
+   "slug": "markdown-table-generator",
+   "page": "markdown-table-generator",
+   "name": "Markdown Table Size Planner",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/markdown-table-generator"
+  },
+  {
+   "slug": "release-notes-generator-template",
+   "page": "release-notes-generator-template",
+   "name": "Release Notes Effort Planner",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/release-notes-generator-template"
+  },
+  {
+   "slug": "mrr-movement-breakdown-calculator",
+   "page": "mrr-movement-breakdown-calculator",
+   "name": "MRR Movement Breakdown Calculator",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/mrr-movement-breakdown-calculator"
+  },
+  {
+   "slug": "gross-net-revenue-retention-calculator",
+   "page": "gross-net-revenue-retention-calculator",
+   "name": "Gross Net Revenue Retention Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/gross-net-revenue-retention-calculator"
+  },
+  {
+   "slug": "customer-churn-rate-calculator",
+   "page": "customer-churn-rate-calculator",
+   "name": "Customer Churn Rate Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/customer-churn-rate-calculator"
+  },
+  {
+   "slug": "revenue-churn-rate-calculator",
+   "page": "revenue-churn-rate-calculator",
+   "name": "Revenue Churn Rate Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/revenue-churn-rate-calculator"
+  },
+  {
+   "slug": "ltv-calculator-saas",
+   "page": "ltv-calculator-saas",
+   "name": "LTV Calculator SaaS",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/ltv-calculator-saas"
+  },
+  {
+   "slug": "cac-payback-calculator",
+   "page": "cac-payback-calculator",
+   "name": "CAC Payback Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/cac-payback-calculator"
+  },
+  {
+   "slug": "arpu-arpa-calculator",
+   "page": "arpu-arpa-calculator",
+   "name": "ARPU ARPA Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/arpu-arpa-calculator"
+  },
+  {
+   "slug": "saas-rule-of-40-calculator",
+   "page": "saas-rule-of-40-calculator",
+   "name": "SaaS Rule Of 40 Calculator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/saas-rule-of-40-calculator"
+  },
+  {
+   "slug": "burn-multiple-calculator",
+   "page": "burn-multiple-calculator",
+   "name": "Burn Multiple Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/burn-multiple-calculator"
+  },
+  {
+   "slug": "runway-cashflow-projector",
+   "page": "runway-cashflow-projector",
+   "name": "Runway Cashflow Projector",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/runway-cashflow-projector"
+  },
+  {
+   "slug": "cohort-revenue-retention-table",
+   "page": "cohort-revenue-retention-table",
+   "name": "Cohort Revenue Retention Table",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/cohort-revenue-retention-table"
+  },
+  {
+   "slug": "expansion-revenue-analyzer",
+   "page": "expansion-revenue-analyzer",
+   "name": "Expansion Revenue Analyzer",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/expansion-revenue-analyzer"
+  },
+  {
+   "slug": "trial-conversion-funnel-calculator",
+   "page": "trial-conversion-funnel-calculator",
+   "name": "Trial Conversion Funnel Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/trial-conversion-funnel-calculator"
+  },
+  {
+   "slug": "pricing-tier-mix-analyzer",
+   "page": "pricing-tier-mix-analyzer",
+   "name": "Pricing Tier Mix Analyzer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/pricing-tier-mix-analyzer"
+  },
+  {
+   "slug": "dunning-recovery-rate-calculator",
+   "page": "dunning-recovery-rate-calculator",
+   "name": "Dunning Recovery Rate Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/dunning-recovery-rate-calculator"
+  },
+  {
+   "slug": "annual-vs-monthly-plan-mix-calculator",
+   "page": "annual-vs-monthly-plan-mix-calculator",
+   "name": "Annual Vs Monthly Plan Mix Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/annual-vs-monthly-plan-mix-calculator"
+  },
+  {
+   "slug": "saas-magic-number-calculator",
+   "page": "saas-magic-number-calculator",
+   "name": "SaaS Magic Number Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/saas-magic-number-calculator"
+  },
+  {
+   "slug": "benchmark-percentile-placer",
+   "page": "benchmark-percentile-placer",
+   "name": "Benchmark Percentile Placer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/benchmark-percentile-placer"
+  },
+  {
+   "slug": "social-post-length-validator",
+   "page": "social-post-length-validator",
+   "name": "Social Post Length Validator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/social-post-length-validator"
+  },
+  {
+   "slug": "hashtag-extractor-analyzer",
+   "page": "hashtag-extractor-analyzer",
+   "name": "Hashtag Extractor Analyzer",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/hashtag-extractor-analyzer"
+  },
+  {
+   "slug": "best-time-to-post-planner",
+   "page": "best-time-to-post-planner",
+   "name": "Best Time To Post Planner",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/best-time-to-post-planner"
+  },
+  {
+   "slug": "content-calendar-gap-analyzer",
+   "page": "content-calendar-gap-analyzer",
+   "name": "Content Calendar Gap Analyzer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/content-calendar-gap-analyzer"
+  },
+  {
+   "slug": "link-in-bio-page-auditor",
+   "page": "link-in-bio-page-auditor",
+   "name": "Link In Bio Page Auditor",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/link-in-bio-page-auditor"
+  },
+  {
+   "slug": "social-engagement-rate-calculator",
+   "page": "social-engagement-rate-calculator",
+   "name": "Social Engagement Rate Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/social-engagement-rate-calculator"
+  },
+  {
+   "slug": "caption-readability-checker",
+   "page": "caption-readability-checker",
+   "name": "Caption Readability Checker",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/caption-readability-checker"
+  },
+  {
+   "slug": "utm-social-campaign-planner",
+   "page": "utm-social-campaign-planner",
+   "name": "UTM Social Campaign Planner",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/utm-social-campaign-planner"
+  },
+  {
+   "slug": "video-caption-duration-checker",
+   "page": "video-caption-duration-checker",
+   "name": "Video Caption Duration Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/video-caption-duration-checker"
+  },
+  {
+   "slug": "image-aspect-ratio-checker",
+   "page": "image-aspect-ratio-checker",
+   "name": "Image Aspect Ratio Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/image-aspect-ratio-checker"
+  },
+  {
+   "slug": "posting-cadence-consistency-scorer",
+   "page": "posting-cadence-consistency-scorer",
+   "name": "Posting Cadence Consistency Scorer",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/posting-cadence-consistency-scorer"
+  },
+  {
+   "slug": "mention-and-link-extractor",
+   "page": "mention-and-link-extractor",
+   "name": "Mention And Link Extractor",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/mention-and-link-extractor"
+  },
+  {
+   "slug": "color-contrast-ratio-checker",
+   "page": "color-contrast-ratio-checker",
+   "name": "Color Contrast Ratio Checker",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/color-contrast-ratio-checker"
+  },
+  {
+   "slug": "hex-rgb-hsl-color-converter",
+   "page": "hex-rgb-hsl-color-converter",
+   "name": "Hex Rgb Hsl Color Converter",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/hex-rgb-hsl-color-converter"
+  },
+  {
+   "slug": "brand-color-palette-generator",
+   "page": "brand-color-palette-generator",
+   "name": "Brand Color Palette Generator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/brand-color-palette-generator"
+  },
+  {
+   "slug": "color-blindness-simulator-values",
+   "page": "color-blindness-simulator-values",
+   "name": "Color Blindness Simulator Values",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/color-blindness-simulator-values"
+  },
+  {
+   "slug": "font-size-scale-generator",
+   "page": "font-size-scale-generator",
+   "name": "Font Size Scale Generator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/font-size-scale-generator"
+  },
+  {
+   "slug": "spacing-scale-generator",
+   "page": "spacing-scale-generator",
+   "name": "Spacing Scale Generator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/spacing-scale-generator"
+  },
+  {
+   "slug": "image-dimension-resize-calculator",
+   "page": "image-dimension-resize-calculator",
+   "name": "Image Dimension Resize Calculator",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/image-dimension-resize-calculator"
+  },
+  {
+   "slug": "favicon-size-set-planner",
+   "page": "favicon-size-set-planner",
+   "name": "Favicon Size Set Planner",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/favicon-size-set-planner"
+  },
+  {
+   "slug": "svg-file-optimizer-checker",
+   "page": "svg-file-optimizer-checker",
+   "name": "SVG File Optimizer Checker",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/svg-file-optimizer-checker"
+  },
+  {
+   "slug": "design-token-export-converter",
+   "page": "design-token-export-converter",
+   "name": "Design Token Export Converter",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/design-token-export-converter"
+  },
+  {
+   "slug": "logo-clearspace-calculator",
+   "page": "logo-clearspace-calculator",
+   "name": "Logo Clearspace Calculator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/logo-clearspace-calculator"
+  },
+  {
+   "slug": "print-size-dpi-calculator",
+   "page": "print-size-dpi-calculator",
+   "name": "Print Size DPI Calculator",
+   "price": "$0.003",
+   "priceAtomic": 3000,
+   "path": "/api/x402/print-size-dpi-calculator"
+  },
+  {
+   "slug": "invoice-total-tax-calculator",
+   "page": "invoice-total-tax-calculator",
+   "name": "Invoice Total Tax Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/invoice-total-tax-calculator"
+  },
+  {
+   "slug": "expense-category-classifier-rules",
+   "page": "expense-category-classifier-rules",
+   "name": "Expense Category Classifier Rules",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/expense-category-classifier-rules"
+  },
+  {
+   "slug": "bank-reconciliation-matcher",
+   "page": "bank-reconciliation-matcher",
+   "name": "Bank Reconciliation Matcher",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/bank-reconciliation-matcher"
+  },
+  {
+   "slug": "accounts-receivable-aging-analyzer",
+   "page": "accounts-receivable-aging-analyzer",
+   "name": "Accounts Receivable Aging Analyzer",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/accounts-receivable-aging-analyzer"
+  },
+  {
+   "slug": "depreciation-schedule-calculator",
+   "page": "depreciation-schedule-calculator",
+   "name": "Depreciation Schedule Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/depreciation-schedule-calculator"
+  },
+  {
+   "slug": "loan-amortization-calculator",
+   "page": "loan-amortization-calculator",
+   "name": "Loan Amortization Calculator",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/loan-amortization-calculator"
+  },
+  {
+   "slug": "compound-interest-calculator",
+   "page": "compound-interest-calculator",
+   "name": "Compound Interest Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/compound-interest-calculator"
+  },
+  {
+   "slug": "break-even-point-calculator",
+   "page": "break-even-point-calculator",
+   "name": "Break Even Point Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/break-even-point-calculator"
+  },
+  {
+   "slug": "gross-profit-margin-analyzer",
+   "page": "gross-profit-margin-analyzer",
+   "name": "Gross Profit Margin Analyzer",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/gross-profit-margin-analyzer"
+  },
+  {
+   "slug": "sales-tax-filing-deadline-planner",
+   "page": "sales-tax-filing-deadline-planner",
+   "name": "Sales Tax Filing Deadline Planner",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/sales-tax-filing-deadline-planner"
+  },
+  {
+   "slug": "payroll-gross-to-net-estimator",
+   "page": "payroll-gross-to-net-estimator",
+   "name": "Payroll Gross To Net Estimator",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/payroll-gross-to-net-estimator"
+  },
+  {
+   "slug": "currency-conversion-fee-calculator",
+   "page": "currency-conversion-fee-calculator",
+   "name": "Currency Conversion Fee Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/currency-conversion-fee-calculator"
+  },
+  {
+   "slug": "sla-uptime-budget-calculator",
+   "page": "sla-uptime-budget-calculator",
+   "name": "SLA Uptime Budget Calculator",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/sla-uptime-budget-calculator"
+  },
+  {
+   "slug": "inference-route-value-verdict",
+   "page": "inference-route-value-verdict",
+   "name": "Inference Route Value Verdict",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/inference-route-value-verdict"
+  },
+  {
+   "slug": "digital-purchase-margin-guard",
+   "page": "digital-purchase-margin-guard",
+   "name": "Digital Purchase Margin Guard",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/digital-purchase-margin-guard"
+  },
+  {
+   "slug": "seller-wash-revenue-score",
+   "page": "seller-wash-revenue-score",
+   "name": "Seller Wash Revenue Score",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/seller-wash-revenue-score"
+  },
+  {
+   "slug": "endpoint-demand-quality-score",
+   "page": "endpoint-demand-quality-score",
+   "name": "Endpoint Demand Quality Score",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/endpoint-demand-quality-score"
+  },
+  {
+   "slug": "agent-call-profitability-guard",
+   "page": "agent-call-profitability-guard",
+   "name": "Agent Call Profitability Guard",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/agent-call-profitability-guard"
+  },
+  {
+   "slug": "paid-call-repeat-probability",
+   "page": "paid-call-repeat-probability",
+   "name": "Paid Call Repeat Probability",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/paid-call-repeat-probability"
+  },
+  {
+   "slug": "market-data-decision-score",
+   "page": "market-data-decision-score",
+   "name": "Market Data Decision Score",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/market-data-decision-score"
+  },
+  {
+   "slug": "enrichment-lead-quality-verdict",
+   "page": "enrichment-lead-quality-verdict",
+   "name": "Enrichment Lead Quality Verdict",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/enrichment-lead-quality-verdict"
   }
  ]
 }

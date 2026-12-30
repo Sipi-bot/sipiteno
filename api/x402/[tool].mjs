@@ -13,6 +13,7 @@ import { injectionScreenTool } from "../_lib/x402tools/injection-screen.mjs";
 import { pageReadTool } from "../_lib/x402tools/page-read.mjs";
 import { tokenSafetyTool } from "../_lib/x402tools/token-safety.mjs";
 import { vatCheckTool } from "../_lib/x402tools/vat-check.mjs";
+import { eudrScopeCheckTool } from "../_lib/x402tools/eudr-scope-check.mjs";
 import { fxRateTool } from "../_lib/x402tools/fx-rate.mjs";
 import { endpointTrustTool } from "../_lib/x402tools/endpoint-trust.mjs";
 import { sanctionsScreenTool } from "../_lib/x402tools/sanctions-screen.mjs";
@@ -700,6 +701,7 @@ export const TOOLS = {
   "page-read": pageReadTool,
   "token-safety": tokenSafetyTool,
   "vat-check": vatCheckTool,
+  "eudr-scope-check": eudrScopeCheckTool,
   "fx-rate": fxRateTool,
   "x402-startup-signal-lookup": startupSignalLookupTool,
   "x402-churn-sanity-check": churnSanityCheckTool,

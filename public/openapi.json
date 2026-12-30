@@ -24386,6 +24386,219 @@
         ]
       }
     },
+    "/api/x402/eudr-scope-check": {
+      "get": {
+        "summary": "Sipiteno EUDR Scope Check",
+        "description": "eudr-scope-check: is a product in scope of the EU Deforestation Regulation, and which deadline applies: 30 Dec 2026 (medium/large, wood under EUTR) or 30 Jun 2027 (micro/small)? Offline rule engine: 7 commodities, HS chapter heuristic, production and transition cutoffs. Send commodity= and/or hs=, company_size=, placed_on=, produced_on=. $0.005 USDC on Base. Preview at /api/x402/eudr-scope-check-preview.",
+        "parameters": [
+          {
+            "name": "commodity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "coffee"
+            },
+            "description": "one of: cattle, cocoa, coffee, oil palm, rubber, soy, wood, or a common synonym (beef, chocolate, furniture, paper, palm oil...)",
+            "example": "coffee"
+          },
+          {
+            "name": "hs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "1806"
+            },
+            "description": "HS code prefix (2-4 digits), e.g. 1806 for chocolate, 4419 for wooden articles",
+            "example": "1806"
+          },
+          {
+            "name": "company_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "medium"
+            },
+            "description": "micro, small, medium or large (EU recommendation 2003/361/EC classes); optional",
+            "example": "medium"
+          },
+          {
+            "name": "placed_on",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "2027-01-15"
+            },
+            "description": "ISO date the product is placed on the EU market, default today",
+            "example": "2027-01-15"
+          },
+          {
+            "name": "produced_on",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "ISO date (or year) the commodity was produced/harvested; optional"
+          },
+          {
+            "name": "now",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "to"
+            },
+            "description": "ISO now for day-count math; optional, defaults to server time",
+            "example": "to"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "scope verdict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "in_scope": {
+                      "type": "boolean"
+                    },
+                    "scope_status": {
+                      "type": "string"
+                    },
+                    "commodity": {
+                      "type": "string"
+                    },
+                    "hs_chapter": {
+                      "type": "string"
+                    },
+                    "hs_note": {
+                      "type": "string"
+                    },
+                    "deadline": {
+                      "type": "string"
+                    },
+                    "days_to_deadline": {
+                      "type": "number"
+                    },
+                    "placed_on": {
+                      "type": "string"
+                    },
+                    "produced_on": {
+                      "type": "string"
+                    },
+                    "production_cutoff": {
+                      "type": "string"
+                    },
+                    "deforestation_cutoff": {
+                      "type": "string"
+                    },
+                    "eutr_transition": {
+                      "type": "boolean"
+                    },
+                    "requirements": {
+                      "type": "array"
+                    },
+                    "action": {
+                      "type": "string"
+                    },
+                    "verify_note": {
+                      "type": "string"
+                    },
+                    "disclaimer": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "in_scope",
+                    "scope_status"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "eudr",
+          "compliance",
+          "eu",
+          "customs",
+          "deforestation"
+        ],
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/eudr-scope-check-preview",
+        "operationId": "get_x402_eudr_scope_check",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "5000",
+              "currency": "usdc",
+              "description": "Sipiteno EUDR Scope Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/expansion-revenue-analyzer": {
       "get": {
         "summary": "Sipiteno Expansion Revenue Analyzer",
@@ -48275,6 +48488,142 @@
         ]
       }
     },
+    "/api/x402/returns-shipping-clarity": {
+      "get": {
+        "summary": "Sipiteno Returns Shipping Check",
+        "description": "Returns and shipping clarity audit of one public page (max 4 MB, SSRF-guarded): fetches the real page on any platform and verdicts whether a buyer can tell the return window in days, who pays return shipping, refund timing and method, exchanges and damaged-item handling, shipping cost or free-shipping threshold, delivery estimate, international and duties wording, and whether a policy link is discoverable, with issues, score and verdict. For WooCommerce, custom and other non-Shopify merchants and CRO agents; store-policy covers Shopify agent-endpoint extraction instead. Reads one served page only; it does not follow policy links or place an order. $0.02 USDC. Free preview at /api/x402/returns-shipping-clarity-preview. Not charged if fetch fails or the body is not HTML.",
+        "tags": [
+          "merchant",
+          "ecommerce",
+          "returns",
+          "shipping",
+          "conversion"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "integer"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "pass",
+                        "review",
+                        "fail"
+                      ]
+                    },
+                    "signals": {
+                      "type": "object"
+                    },
+                    "issues": {
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "score",
+                    "verdict",
+                    "signals",
+                    "issues"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/returns-shipping-clarity-preview",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^https?://",
+              "example": "https://example.com/"
+            },
+            "description": "Public http(s) URL of one store page",
+            "example": "https://example.com/"
+          }
+        ],
+        "operationId": "get_x402_returns_shipping_clarity",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "20000",
+              "currency": "usdc",
+              "description": "Sipiteno Returns Shipping Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.02"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/revenue-churn-rate-calculator": {
       "get": {
         "summary": "Sipiteno Revenue Churn Rate Calculator",
@@ -51259,6 +51608,142 @@
           "vendor-risk"
         ],
         "x-sipiteno-preview": "https://sipiteno.com/api/x402/security-txt-audit-preview"
+      }
+    },
+    "/api/x402/seller-proof-claim-audit": {
+      "get": {
+        "summary": "Sipiteno Seller Proof Check",
+        "description": "Seller proof claim audit of one public page (max 4 MB, SSRF-guarded): fetches the real page and verdicts whether seller proof claims a buyer agent can check carry evidence, customer or user counts, revenue or processed volume, uptime or SLA percentages, star ratings, trusted-by and testimonials, checked for dated evidence, methodology, proof or case-study links, a status page link, a named review source and testimonial attribution, plus unqualified superlatives, with issues, score and verdict. For x402 and SaaS sellers preparing listings or audits and partner due-diligence agents. Reads one served page only; it does not follow proof links or judge whether a claim is true. $0.03 USDC. Free preview at /api/x402/seller-proof-claim-audit-preview. Not charged if fetch fails or the body is not HTML.",
+        "tags": [
+          "seller",
+          "proof",
+          "claims",
+          "audit",
+          "conversion"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "integer"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "pass",
+                        "review",
+                        "fail"
+                      ]
+                    },
+                    "signals": {
+                      "type": "object"
+                    },
+                    "issues": {
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "score",
+                    "verdict",
+                    "signals",
+                    "issues"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/seller-proof-claim-audit-preview",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^https?://",
+              "example": "https://example.com/"
+            },
+            "description": "Public http(s) URL of one seller page",
+            "example": "https://example.com/"
+          }
+        ],
+        "operationId": "get_x402_seller_proof_claim_audit",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "30000",
+              "currency": "usdc",
+              "description": "Sipiteno Seller Proof Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.03"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
       }
     },
     "/api/x402/seller-wash-revenue-score": {
@@ -116881,10 +117366,10 @@
             "required": true,
             "schema": {
               "type": "number",
-              "example": "250"
+              "example": 250
             },
             "description": "Value of the tx in USD, e.g. 250",
-            "example": "250"
+            "example": 250
           }
         ],
         "responses": {
@@ -145642,10 +146127,10 @@
             "required": true,
             "schema": {
               "type": "number",
-              "example": "0.02"
+              "example": 0.02
             },
             "description": "Exact USDC amount you charged, e.g. 0.05",
-            "example": "0.02"
+            "example": 0.02
           },
           {
             "name": "max_age_hours",
@@ -145653,10 +146138,10 @@
             "required": false,
             "schema": {
               "type": "number",
-              "example": "720"
+              "example": 720
             },
             "description": "Optional dispute window in hours (default 720 = 30 days)",
-            "example": "720"
+            "example": 720
           }
         ],
         "responses": {
@@ -165175,10 +165660,10 @@
             "required": true,
             "schema": {
               "type": "number",
-              "example": "500"
+              "example": 500
             },
             "description": "Trade size in USD, e.g. 500",
-            "example": "500"
+            "example": 500
           }
         ],
         "responses": {
