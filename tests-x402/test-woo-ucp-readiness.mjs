@@ -7,7 +7,7 @@ const docs = {
 };
 const good = `<html><head><meta property="og:image" content="https://example.com/w.jpg">
 <script type="application/ld+json">{"@type":"Product","name":"Widget","brand":{"@type":"Brand","name":"Acme"},"gtin13":"4006381333931","image":"https://example.com/w.jpg","offers":{"@type":"Offer","price":"19.99","priceCurrency":"EUR"}}</script></head>
-<body class="single-product"><div class="woocommerce-product-gallery__image"></div>
+<body class="single-product"><link rel="stylesheet" href="/wp-content/plugins/woocommerce/assets/css/woocommerce.css"><div class="woocommerce-product-gallery__image"></div>
 <p>Pay with Visa or PayPal.</p>
 <a href="/refund-policy/">Returns</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a><a href="/shipping/">Shipping</a>
 </body></html>`;

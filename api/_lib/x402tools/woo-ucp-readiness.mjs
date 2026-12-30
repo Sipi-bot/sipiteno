@@ -83,7 +83,8 @@ export function auditWooUcpHtml(html, finalUrl = "", docs = {}) {
   const { nodes, invalid, count: ldCount } = jsonLdBlocks(src);
   const ldTypes = typesOf(nodes);
   const product = nodes.find((n) => (Array.isArray(n["@type"]) ? n["@type"] : [n["@type"]]).includes("Product")) || null;
-  const isProductPage = Boolean(product) || /single-product|product-type-(?:simple|variable|grouped|external)/i.test(src);
+  const bodyClass = (src.match(/<body[^>]*class\s*=\s*["']([^"']*)["']/i) || [])[1] || "";
+  const isProductPage = Boolean(product) || /\bsingle-product\b|\bproduct-type-(?:simple|variable|grouped|external)\b/i.test(bodyClass);
   const offers = product ? (Array.isArray(product.offers) ? product.offers[0] : product.offers) : null;
   const ldPrice = offers && (offers.price ?? offers.lowPrice);
   const priceMarkup = src.match(/woocommerce-Price-amount[^>]*>[\s\S]{0,120}?([\d][\d.,]*)/i);
@@ -102,7 +103,7 @@ export function auditWooUcpHtml(html, finalUrl = "", docs = {}) {
   };
   const paymentHit = text.match(/\b(?:visa|mastercard|amex|american express|paypal|stripe|apple pay|google pay|klarna|woocommerce payments)\b/i)
     || src.match(/(?:visa|mastercard|paypal|stripe|apple-pay|google-pay|klarna)[^"']*\.(?:png|svg|webp)/i);
-  const wooHit = src.match(/wp-content\/plugins\/woocommerce|woocommerce-[a-z-]+|wc-block|generator["'][^>]*WooCommerce/i);
+  const wooHit = src.match(/wp-content\/plugins\/woocommerce[^"'\s]*/i) || src.match(/generator["'][^>]*WooCommerce[^"']*/i) || src.match(/\bwc-block-[a-z-]+/i);
 
   const findings = [];
   const add = (id, status, severity, evidence, detail) => findings.push({ id, status, severity, evidence: evidence || null, detail });
