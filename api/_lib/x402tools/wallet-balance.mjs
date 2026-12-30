@@ -53,14 +53,14 @@ export const walletBalanceTool = {
     tokens: { description: "Comma-separated: usdc, eth, or 0x token addresses (default usdc,eth)" },
   },
   required: ["wallet"],
-  exampleQuery: { wallet: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
+  exampleQuery: { wallet: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" },
   outputSchema: {
     type: "object",
     properties: { balances: { type: "array" }, "wallet": { "type": "string" }, "network": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["balances"],
   },
   outputExample: {
-      "wallet": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "wallet": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
       "network": "Base",
       "balances": [
         {

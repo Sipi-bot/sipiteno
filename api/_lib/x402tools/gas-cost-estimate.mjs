@@ -49,7 +49,7 @@ export const gasCostEstimateTool = {
     from: { description: "Optional 0x sender address for the simulation (defaults to the zero address)" },
   },
   required: ["to"],
-  exampleQuery: { to: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", data: "0xa9059cbb000000000000000000000000e30f9cf88d8aa89b7265685318a7ab085d8e4b8500000000000000000000000000000000000000000000000000000000000f4240", from: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
+  exampleQuery: { to: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", data: "0xa9059cbb000000000000000000000000d9f5d6c343cd83e1b35d5ae4039a1213cb9c3ef200000000000000000000000000000000000000000000000000000000000f4240", from: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" },
   outputSchema: {
     type: "object",
     properties: { gas_units: { type: "number" }, fee_usd: { type: "number" }, "to": { "type": "string" }, "gas_price_gwei": { "type": "number" }, "fee_eth": { "type": "number" }, "eth_price_usd": { "type": "number" }, "note": { "type": "string" }, "source": { "type": "string" } },

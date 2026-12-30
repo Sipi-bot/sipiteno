@@ -39,7 +39,7 @@ export const paymentProofTool = {
     min_amount: { description: "Optional minimum USDC amount to assert, e.g. 25" },
   },
   required: ["tx_hash", "payee"],
-  exampleQuery: { tx_hash: "0x4d1660a82c2b24820b95c5f5b75d33fcad6ee268a80cd50f9a3db0116b532461", payee: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.002" },
+  exampleQuery: { tx_hash: "0x4d1660a82c2b24820b95c5f5b75d33fcad6ee268a80cd50f9a3db0116b532461", payee: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", min_amount: "0.002" },
   outputSchema: {
     type: "object",
     properties: { verified: { type: "boolean" }, amount: { type: "number" }, "tx_hash": { "type": "string" }, "tx_status": { "type": "string" }, "block": { "type": "number" }, "timestamp": { "type": "string" }, "payee_expected": { "type": "string" }, "min_amount": { "type": "number" }, "matched_transfer": { "type": "object" }, "usdc_transfers": { "type": "array" }, "note": { "type": "string" }, "source": { "type": "string" } },
@@ -51,17 +51,17 @@ export const paymentProofTool = {
       "tx_status": "success",
       "block": 69984269,
       "timestamp": "2026-12-13T18:40:29.000Z",
-      "payee_expected": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+      "payee_expected": "0xd9f5d6c343cd83e1b35d5ae4039a1213cb9c3ef2",
       "min_amount": 0.002,
       "matched_transfer": {
         "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
-        "to": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+        "to": "0xd9f5d6c343cd83e1b35d5ae4039a1213cb9c3ef2",
         "amount": 0.002
       },
       "usdc_transfers": [
         {
           "from": "0x171d8021b98c53dcbb3c9c30cbbbeb1b01850fca",
-          "to": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+          "to": "0xd9f5d6c343cd83e1b35d5ae4039a1213cb9c3ef2",
           "amount": 0.002
         }
       ],

@@ -28,7 +28,7 @@ export const payerQualityAuditTool = {
   },
   required: ["address"],
   exampleQuery: {
-    address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+    address: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
     days: "3",
   },
   outputSchema: {
@@ -59,7 +59,7 @@ export const payerQualityAuditTool = {
     required: ["address", "days", "payments", "payers", "real_buyers", "probe_share_pct", "verdict", "recommendations", "audited_at"],
   },
   outputExample: {
-    address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+    address: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
     days: 3,
     payments: 7,
     payers: [

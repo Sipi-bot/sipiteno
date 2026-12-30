@@ -37,7 +37,7 @@ export const settleVerifyTool = {
     min_amount: { description: "Minimum expected amount in USDC (e.g. 0.003)" },
   },
   required: ["tx", "payto", "min_amount"],
-  exampleQuery: { tx: "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a", payto: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.003" },
+  exampleQuery: { tx: "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a", payto: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", min_amount: "0.003" },
   outputSchema: {
     type: "object",
     properties: { verdict: { type: "string" }, amount: { type: "number" }, to: { type: "string" }, "tx": { "type": "string" }, "expected_payto": { "type": "string" }, "expected_min": { "type": "number" }, "from": { "type": "string" }, "block_time": { "type": "string" } },
@@ -45,13 +45,13 @@ export const settleVerifyTool = {
   },
   outputExample: {
       "tx": "0xbcf8671f2618ff5a2c2f7c5bc456c2e232094205211c252f73f7d18ccf2ed86a",
-      "expected_payto": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "expected_payto": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
       "expected_min": 0.003,
       "amount": 10,
       "to": "0x28aebe972f79e1e8ad7fc3ea9733f3bb9477c588",
       "from": "0x54f1da66584ecafe93ae0b8eb9f780cdc39773f4",
       "block_time": "2026-12-13T20:07:52Z",
-      "verdict": "wrong-recipient: 10 USDC went to 0x28aebe972f79e1e8ad7fc3ea9733f3bb9477c588 but you expected 0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+      "verdict": "wrong-recipient: 10 USDC went to 0x28aebe972f79e1e8ad7fc3ea9733f3bb9477c588 but you expected 0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
     },
   validate(q) {
     const tx = String(q?.tx || "").trim();

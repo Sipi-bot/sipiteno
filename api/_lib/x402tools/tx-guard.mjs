@@ -227,7 +227,7 @@ export const txGuardTool = {
     typed_data: { type: ["object", "string"], description: "Optional EIP-712 payload (eth_signTypedData_v4: domain, types, primaryType, message) instead of a transaction" },
   },
   required: [],
-  exampleQuery: { to: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", data: "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", from: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
+  exampleQuery: { to: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", data: "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff", from: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" },
   outputSchema: {
     type: "object",
     properties: {

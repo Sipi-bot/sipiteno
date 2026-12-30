@@ -139,7 +139,7 @@ export const receiptVerdictTool = {
     // Real settled canary payment to Sipiteno, 2026-12-27. The old all-zero
     // example always returned tx_not_found in preview.
     tx: "0xee10954c029da48ed669a684fe450acbc7fd802bbc8be11a12402de6da5c6d93",
-    pay_to: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+    pay_to: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
     amount: "0.02",
     max_age_hours: "720",
   },
@@ -190,11 +190,11 @@ export const receiptVerdictTool = {
     dispute_window_hours: 720,
     exhibit: {
       network: "base", tx: "0xabc...", block_number: 65500000, block_time: "2026-12-19T08:00:00Z",
-      payer: "0x54f1da66584ecafe93ae0b8eb9f780cdc39773f4", payee: "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+      payer: "0x54f1da66584ecafe93ae0b8eb9f780cdc39773f4", payee: "0xd9f5d6c343cd83e1b35d5ae4039a1213cb9c3ef2",
       amount_usdc: 0.05, token: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", token_symbol: "USDC",
       expected_amount_usdc: 0.05, verdict: "receipt_valid",
     },
-    dispute_note: "Agent-payment receipt check (Sipiteno x402-receipt-verdict). Base tx 0xabc... carries a USDC Transfer of 0.05 USDC to 0xe30f...85. Expected charge: 0.05 USDC. Verdict: receipt_valid.",
+    dispute_note: "Agent-payment receipt check (Sipiteno x402-receipt-verdict). Base tx 0xabc... carries a USDC Transfer of 0.05 USDC to 0xD9F5...f2. Expected charge: 0.05 USDC. Verdict: receipt_valid.",
     checked_at: "2026-12-19T10:30:00.000Z",
     headline: "receipt verdict: receipt_valid - 0.05 USDC vs 0.05 USDC expected on tx 0xabc...)",
     source: "Base JSON-RPC receipts (PublicNode, drpc, mainnet.base.org); native USDC contract",

@@ -34,14 +34,14 @@ export const revenueScanTool = {
     hours: { description: "Optional lookback 1-24 hours, default 24" },
   },
   required: ["wallet"],
-  exampleQuery: { wallet: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", hours: "24" },
+  exampleQuery: { wallet: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", hours: "24" },
   outputSchema: {
     type: "object",
     properties: { total_usdc: { type: "number" }, payments: { type: "number" }, top_payers: { type: "array" }, "wallet": { "type": "string" }, "hours": { "type": "number" }, "verdict": { "type": "string" } },
     required: ["total_usdc", "payments", "top_payers"],
   },
   outputExample: {
-      "wallet": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "wallet": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
       "hours": 24,
       "payments": 51,
       "total_usdc": 0.159,

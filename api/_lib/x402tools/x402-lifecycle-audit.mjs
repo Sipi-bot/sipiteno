@@ -82,7 +82,7 @@ export const lifecycleAuditTool = {
       "url": "https://sipiteno.com/api/x402/x402-hash",
       "checks": [
         { "id": "challenge_402", "ok": true, "detail": "HTTP 402 with a parsed challenge" },
-        { "id": "replay_stable_pricing", "ok": true, "detail": "replay-stable: amount 2000 to 0xe30f...4b85 on both consecutive GETs" },
+        { "id": "replay_stable_pricing", "ok": true, "detail": "replay-stable: amount 2000 to 0xD9F5...3ef2 on both consecutive GETs" },
         { "id": "preview_no_leak", "ok": true, "detail": "-preview returned 200 JSON with a preview key (teaser, not the paid output)" },
         { "id": "support_path", "ok": true, "detail": "challenge offers a feedback/refund path" },
         { "id": "challenge_declarations", "ok": true, "detail": "challenge declares paymentHeader and facilitator" }
