@@ -117,6 +117,40 @@ function crit(id, ok, evidence, note) {
 // strip control and bidirectional characters, neutralise angle brackets so raw
 // "<script>" is never echoed, and cap at MAX_EVIDENCE_CHARS.
 const UNSAFE_EVIDENCE_RE = /[\u0000-\u001f\u007f-\u009f\u061c\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g;
+function sanitizeEvidence(s) {
+  return s.replace(UNSAFE_EVIDENCE_RE, "").replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
+}
+
+// The cap includes the truncation suffix; never cut between the halves of a surrogate pair.
+function capEvidence(s, max = MAX_EVIDENCE_CHARS) {
+  if (s.length <= max) return s;
+  const suffix = "...(truncated)".slice(0, Math.max(0, max));
+  let end = Math.max(0, max - suffix.length);
+  if (end > 0) {
+    const code = s.charCodeAt(end - 1);
+    if (code >= 0xd800 && code <= 0xdbff) end--;
+  }
+  return s.slice(0, end) + suffix;
+}
+
+// Raw response-header echoes keep their unquoted form but get the same sanitizing.
+function evidenceText(v, max) {
+  if (typeof v !== "string") return "[non-string]";
+  return capEvidence(sanitizeEvidence(v.slice(0, max * 2)), max);
+}
+
+// Stable JSON: object keys sorted. Callers pass depth-checked values; the depth
+// limit here also protects evidence rendering from unvalidated input.
+function stableJson(v, depth = 0) {
+  if (v === null || typeof v !== "object") {
+    const out = JSON.stringify(v);
+    return out === undefined ? "null" : out;
+  }
+  if (depth > 32) return '"[too deep]"';
+  if (Array.isArray(v)) return "[" + v.map((x) => stableJson(x, depth + 1)).join(",") + "]";
+  return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + stableJson(v[k], depth + 1)).join(",") + "}";
+}
+
 export function evidenceValue(v, max = MAX_EVIDENCE_CHARS) {
   let s;
   if (v === undefined) s = "undefined";
@@ -126,8 +160,12 @@ export function evidenceValue(v, max = MAX_EVIDENCE_CHARS) {
   else if (Array.isArray(v)) s = "[array]";
   else if (typeof v === "object") s = "[object]";
   else s = "[" + typeof v + "]";
-  s = s.replace(UNSAFE_EVIDENCE_RE, "").replace(/</g, "\\u003c").replace(/>/g, "\\u003e");
-  return s.length > max ? s.slice(0, max) + "...(truncated)" : s;
+  return capEvidence(sanitizeEvidence(s), max);
+}
+
+function conflictValue(v) {
+  if (v && typeof v === "object") return capEvidence(sanitizeEvidence(stableJson(v)), 200);
+  return evidenceValue(v, 80);
 }
 
 function isScalar(v) {
@@ -220,61 +258,131 @@ export function decodePaymentRequiredHeader(raw, { overflow = null } = {}) {
 // client may pick by order, so options are compared index by index.
 // Case: asset and payTo are lowercased only when they are EVM 0x hex values;
 // Solana base58 (and any other non-0x string) stays case-sensitive.
-// Numbers: a numeric string and the same number compare equal ("10000" == 10000).
+// Numbers: a canonical decimal string and the same number compare equal ("10000" == 10000), compared exactly with BigInt for integers.
 const EVM_HEX_RE = /^0x[0-9a-fA-F]+$/;
 function normHex(v) {
   return typeof v === "string" && EVM_HEX_RE.test(v) ? v.toLowerCase() : v ?? null;
 }
-function normNum(v) {
-  if (typeof v === "number") return Number.isFinite(v) ? String(v) : v;
-  if (typeof v === "string" && /^\s*-?\d+(\.\d+)?\s*$/.test(v)) return String(Number(v));
-  return v ?? null;
+function isPlainObject(v) {
+  return Boolean(v) && typeof v === "object" && !Array.isArray(v);
 }
+
+// Canonical amounts only: integers as 0 or digits without a leading zero.
+// AWS fiat prices may also carry a decimal fraction. Noncanonical strings
+// (leading zeros, whitespace, exponents) are never equal to a canonical amount.
+function canonicalDecimal(v, allowFraction = false) {
+  let s;
+  if (typeof v === "number") {
+    if (!Number.isFinite(v)) return null;
+    if (Number.isInteger(v)) return BigInt(v).toString();
+    s = String(v);
+    if (/e/i.test(s)) {
+      // Expand small exponents such as 1e-7 into plain decimal notation.
+      const fixed = v.toFixed(100);
+      s = fixed.replace(/0+$/, "").replace(/\.$/, "");
+    }
+  } else if (typeof v === "string") {
+    s = v;
+  } else {
+    return null;
+  }
+  if (/^(0|[1-9][0-9]*)$/.test(s)) return BigInt(s).toString();
+  if (allowFraction && /^(0|[1-9][0-9]*)\.[0-9]+$/.test(s)) return s;
+  return null;
+}
+
 function normResource(r) {
   if (r === undefined || r === null) return null;
-  if (typeof r === "string") return { url: r };
-  if (typeof r === "object") return { url: r.url ?? null, description: r.description ?? null, mimeType: r.mimeType ?? null };
+  if (typeof r === "string") return { url: r, description: null, mimeType: null };
+  if (isPlainObject(r)) return { url: r.url ?? null, description: r.description ?? null, mimeType: r.mimeType ?? null };
   return r;
 }
-function termsOf(ch) {
-  const list = Array.isArray(ch.accepts) ? ch.accepts : [];
-  return {
-    x402Version: ch.x402Version ?? null,
-    resource: normResource(ch.resource),
-    accepts: list.map((a) => ({
-      scheme: a.scheme ?? null,
-      network: typeof a.network === "string" ? a.network.toLowerCase() : a.network ?? null,
-      amount: normNum(a.amount ?? a.maxAmountRequired),
-      maxAmountRequired: a.maxAmountRequired === undefined ? null : normNum(a.maxAmountRequired),
-      asset: normHex(a.asset),
-      payTo: normHex(a.payTo),
-      maxTimeoutSeconds: a.maxTimeoutSeconds === undefined ? null : normNum(a.maxTimeoutSeconds),
-      extra_name: a.extra && typeof a.extra === "object" ? a.extra.name ?? null : null,
-      extra_version: a.extra && typeof a.extra === "object" ? a.extra.version ?? null : null,
-    })),
-  };
-}
+
 function sameValue(a, b) {
-  if ((a && typeof a === "object") || (b && typeof b === "object")) return JSON.stringify(a) === JSON.stringify(b);
+  if ((a && typeof a === "object") || (b && typeof b === "object")) {
+    if (!jsonDepthWithin(a, MAX_JSON_DEPTH) || !jsonDepthWithin(b, MAX_JSON_DEPTH)) return false;
+    return stableJson(a ?? null) === stableJson(b ?? null) && a !== undefined && b !== undefined;
+  }
   return a === b;
 }
+
+function sameAmount(a, b, allowFraction = false) {
+  const x = a ?? null;
+  const y = b ?? null;
+  const cx = canonicalDecimal(x, allowFraction);
+  const cy = canonicalDecimal(y, allowFraction);
+  if (cx !== null || cy !== null) return cx !== null && cy !== null && cx === cy;
+  return sameValue(x, y);
+}
+
+function isFiatOption(ch, a) {
+  return (typeof a.network === "string" && a.network.startsWith("aws:")) ||
+    (typeof a.asset === "string" && a.asset.startsWith("iso4217:")) ||
+    a.payTo === "urn:x402:agentic-commerce:see-quote" ||
+    (isPlainObject(ch.extra) && typeof ch.extra.quoteToken === "string" && ch.extra.quoteToken.length > 0);
+}
+
 // Only the fields that differ, each with its option index.
 export function diffTerms(headerChallenge, bodyChallenge) {
-  const h = termsOf(headerChallenge);
-  const b = termsOf(bodyChallenge);
   const diffs = [];
-  const add = (field, hv, bv) => { if (!sameValue(hv, bv)) diffs.push({ field, header: hv, body: bv }); };
-  add("x402Version", h.x402Version, b.x402Version);
-  add("resource", h.resource, b.resource);
-  if (h.accepts.length !== b.accepts.length) diffs.push({ field: "accepts.length", header: h.accepts.length, body: b.accepts.length });
-  const n = Math.min(h.accepts.length, b.accepts.length);
-  for (let i = 0; i < n; i++) {
-    for (const k of ["scheme", "network", "amount", "maxAmountRequired", "asset", "payTo", "maxTimeoutSeconds", "extra_name", "extra_version"]) {
-      // a redundant maxAmountRequired is compared only when both sides carry it
-      if (k == "maxAmountRequired" && (h.accepts[i][k] === null || b.accepts[i][k] === null)) continue;
-      add("accepts[" + i + "]." + k.replace("_", "."), h.accepts[i][k], b.accepts[i][k]);
+  // Both channels must pass the same validation before any field is compared.
+  const headerError = validateChallengeFields(headerChallenge);
+  const bodyError = validateChallengeFields(bodyChallenge);
+  if (headerError) diffs.push({ field: "header", header: "invalid x402 challenge: " + headerError, body: bodyError ? "invalid x402 challenge: " + bodyError : "valid x402 challenge" });
+  else if (bodyError) diffs.push({ field: "body", header: "valid x402 challenge", body: "invalid x402 challenge: " + bodyError });
+  if (diffs.length) return diffs;
+
+  const h = headerChallenge;
+  const b = bodyChallenge;
+  const add = (field, hv, bv) => { if (!sameValue(hv, bv)) diffs.push({ field, header: hv ?? null, body: bv ?? null }); };
+  const addDiff = (field, hv, bv) => diffs.push({ field, header: hv ?? null, body: bv ?? null });
+  const addAmount = (field, hv, bv, allowFraction = false) => { if (!sameAmount(hv, bv, allowFraction)) addDiff(field, hv, bv); };
+  const addExtra = (prefix, he, be) => {
+    const a = isPlainObject(he) ? he : {};
+    const c = isPlainObject(be) ? be : {};
+    const keys = [...new Set([...Object.keys(a), ...Object.keys(c)])].sort();
+    for (const k of keys) {
+      const inA = Object.prototype.hasOwnProperty.call(a, k);
+      const inC = Object.prototype.hasOwnProperty.call(c, k);
+      const same = inA && inC ? sameValue(a[k], c[k]) : inA === inC;
+      // Preserve the earlier equivalence of a missing name/version and an explicit null.
+      const nullable = (k === "name" || k === "version") && (a[k] ?? null) === null && (c[k] ?? null) === null;
+      if (!same && !(nullable)) {
+        const label = /^[A-Za-z0-9_$-]{1,60}$/.test(k) ? "." + k : "[" + evidenceValue(k, 60) + "]";
+        addDiff(prefix + label, inA ? a[k] : null, inC ? c[k] : null);
+      }
     }
+  };
+
+  add("x402Version", h.x402Version, b.x402Version);
+  const hr = normResource(h.resource);
+  const br = normResource(b.resource);
+  if (!sameValue(hr, br)) diffs.push({ field: "resource", header: hr, body: br });
+
+  const ha = Array.isArray(h.accepts) ? h.accepts : [];
+  const ba = Array.isArray(b.accepts) ? b.accepts : [];
+  if (ha.length !== ba.length) diffs.push({ field: "accepts.length", header: ha.length, body: ba.length });
+  const n = Math.min(ha.length, ba.length);
+  for (let i = 0; i < n; i++) {
+    const x = ha[i];
+    const y = ba[i];
+    const pre = "accepts[" + i + "]";
+    add(pre + ".scheme", x.scheme, y.scheme);
+    add(pre + ".network",
+      typeof x.network === "string" ? x.network.toLowerCase() : x.network,
+      typeof y.network === "string" ? y.network.toLowerCase() : y.network);
+    const fiat = isFiatOption(h, x) && isFiatOption(b, y);
+    addAmount(pre + ".amount", x.amount ?? x.maxAmountRequired, y.amount ?? y.maxAmountRequired, fiat);
+    // a redundant maxAmountRequired is compared only when both sides carry it
+    if (x.maxAmountRequired != null && y.maxAmountRequired != null) {
+      addAmount(pre + ".maxAmountRequired", x.maxAmountRequired, y.maxAmountRequired, fiat);
+    }
+    add(pre + ".asset", normHex(x.asset), normHex(y.asset));
+    add(pre + ".payTo", normHex(x.payTo), normHex(y.payTo));
+    addAmount(pre + ".maxTimeoutSeconds", x.maxTimeoutSeconds, y.maxTimeoutSeconds);
+    addExtra(pre + ".extra", x.extra, y.extra);
   }
+  addExtra("extra", h.extra, b.extra);
   return diffs;
 }
 
@@ -372,9 +480,10 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
       // flavor detection: AWS fiat walls (aws:* networks, sentinel payTo, iso4217 assets, quote tokens) vs crypto walls
       // Challenge source is header-first: the decoded PAYMENT-REQUIRED header when
       // it carries a usable challenge, otherwise the JSON body.
-      const ch = resolved.challenge || body;
+      const selected = resolved.challenge || body;
+      const ch = selected && typeof selected === "object" ? selected : {};
       const src = resolved.headerChallenge ? "PAYMENT-REQUIRED header" : "body";
-      const acc0 = ch.accepts && ch.accepts[0] ? ch.accepts[0] : {};
+      const acc0 = Array.isArray(ch.accepts) && ch.accepts[0] && typeof ch.accepts[0] === "object" && !Array.isArray(ch.accepts[0]) ? ch.accepts[0] : {};
       const netStr = typeof acc0.network === "string" ? acc0.network : "";
       const payToStr = typeof acc0.payTo === "string" ? acc0.payTo : "";
       const assetStr = typeof acc0.asset === "string" ? acc0.asset : "";
@@ -416,18 +525,22 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
           if (parts.length === 3) {
             try {
               const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
-              if (payload && payload.price && payload.price.amount !== undefined) { qtOk = true; qtPrice = payload.price.amount; qtCur = payload.price.currency; }
+              if (payload && payload.price && payload.price.amount !== undefined &&
+                  isScalar(payload.price.amount) &&
+                  (payload.price.currency === undefined || isScalar(payload.price.currency))) {
+                qtOk = true; qtPrice = payload.price.amount; qtCur = payload.price.currency;
+              }
             } catch { qtOk = false; }
           }
         }
         criteria.push(crit("aws_quote_token", qtOk,
-          hasQuoteToken ? `extra.quoteToken present, decodable JWT, signed price=${JSON.stringify(qtPrice)} ${qtCur || ""}` : "extra.quoteToken absent",
+          hasQuoteToken ? `extra.quoteToken present, decodable JWT, signed price=${evidenceValue(qtPrice)} ${qtCur === undefined || qtCur === null || qtCur === "" ? "" : evidenceText(String(qtCur), MAX_EVIDENCE_CHARS)}` : "extra.quoteToken absent",
           qtOk
             ? "seller-signed quote token is present and decodes with a price - AWS buyers read the price from the quote, not from accepts[0]"
             : "no decodable quote token with a price in extra.quoteToken: AWS agentic buyers obtain the price from the seller-signed quote, so a missing or malformed quote breaks the fiat flow"));
       } else {
       // 3. amount present and sane integer in the 5k-1M micro-USDC band
-      const amtRaw = ch.accepts && ch.accepts[0] ? ch.accepts[0].amount : undefined;
+      const amtRaw = Array.isArray(ch.accepts) && ch.accepts[0] && typeof ch.accepts[0] === "object" ? ch.accepts[0].amount : undefined;
       const amt = isScalar(amtRaw) ? Number(amtRaw) : NaN;
       const amtPresent = amtRaw !== undefined && amtRaw !== null && amtRaw !== "";
       const amtInt = amtPresent && Number.isInteger(amt);
@@ -440,7 +553,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
         : `amount ${amt} micro-USDC ($${(amt / 1e6).toFixed(2)}) is inside the sane band`));
 
       // 4. payTo present, 0x + 40 hex chars
-      const payTo = ch.accepts && ch.accepts[0] ? ch.accepts[0].payTo : undefined;
+      const payTo = Array.isArray(ch.accepts) && ch.accepts[0] && typeof ch.accepts[0] === "object" ? ch.accepts[0].payTo : undefined;
       criteria.push(crit("pay_to_address", typeof payTo === "string" && PAYTO_RE.test(payTo),
         `accepts[0].payTo=${payTo === undefined ? "absent" : evidenceValue(typeof payTo === "string" ? payTo.slice(0, 44) : payTo)}`,
         typeof payTo === "string" && PAYTO_RE.test(payTo)
@@ -464,7 +577,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
         const cf = resolved.conflict;
         criteria.push(crit("challenge_header_body_consistent", !cf,
           cf
-            ? "PAYMENT-REQUIRED header and JSON body disagree on: " + cf.slice(0, 20).map((d) => `${d.field} header=${evidenceValue(d.header, 80)} body=${evidenceValue(d.body, 80)}`).join("; ") + (cf.length > 20 ? `; and ${cf.length - 20} more` : "")
+            ? "PAYMENT-REQUIRED header and JSON body disagree on: " + cf.slice(0, 20).map((d) => `${d.field} header=${d.field === "resource" || d.field.includes("extra") ? conflictValue(d.header) : evidenceValue(d.header, 80)} body=${d.field === "resource" || d.field.includes("extra") ? conflictValue(d.body) : evidenceValue(d.body, 80)}`).join("; ") + (cf.length > 20 ? `; and ${cf.length - 20} more` : "")
             : "PAYMENT-REQUIRED header and JSON body carry the same x402Version, resource and accepts terms (options compared in order)",
           cf
             ? "the PAYMENT-REQUIRED header and the JSON body advertise different payment terms - agents reading different channels would pay different amounts or payees; make them identical"
@@ -486,7 +599,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
     const wa = wall.www_authenticate || "";
     const tempo = wa.includes('method="tempo"') || /method=tempo/i.test(wa);
     criteria.push(crit("www_authenticate_single_tempo", cnt === 1 && tempo,
-      `WWW-Authenticate header count=${cnt}${cnt > 0 ? `, value starts "${wa.slice(0, 80)}"` : ""}`,
+      `WWW-Authenticate header count=${cnt}${cnt > 0 ? `, value starts "${evidenceText(wa, 80)}"` : ""}`,
       cnt === 0 ? "no WWW-Authenticate header" + (is402 ? " on a 402 - MPP/tempo agents cannot discover the challenge" : "")
       : cnt > 1 ? `${cnt} WWW-Authenticate challenges found - exactly one is required; duplicates confuse agent payment logic` + (tempo ? "; method=tempo present" : "; method=\"tempo\" not found in the header")
       : tempo ? "exactly one WWW-Authenticate header with method=\"tempo\""
@@ -502,7 +615,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
       const prHdr = Boolean(wall.payment_required);
       const bodyChallenge = challengeShapeOk(body);
       criteria.push(crit("payment_price_readable", prHdr || bodyChallenge,
-        `PAYMENT-REQUIRED header ${prHdr ? `present (${evidenceValue(String(wall.payment_required).slice(0, 60), 60)})` : wall.payment_required_overflow ? "present but over the size cap" : "absent"}; body challenge ${bodyChallenge ? "readable JSON" : wall.body_json === null ? "not JSON" : "missing accepts array"}`,
+        `PAYMENT-REQUIRED header ${prHdr ? `present (${evidenceValue(typeof wall.payment_required === "string" ? wall.payment_required.slice(0, 60) : wall.payment_required, 60)})` : wall.payment_required_overflow ? "present but over the size cap" : "absent"}; body challenge ${bodyChallenge ? "readable JSON" : wall.body_json === null ? "not JSON" : "missing accepts array"}`,
         prHdr || bodyChallenge
           ? "the challenge price is readable through the PAYMENT-REQUIRED header or the JSON body"
           : "no PAYMENT-REQUIRED header and no readable JSON challenge: header-only agents (and many browser-hosted agents) cannot see the price at all"));
@@ -514,7 +627,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
       // agents are unaffected, but browser buyers are a real segment.
       const acao = Boolean(wall.access_control_allow_origin);
       criteria.push(crit("cors_challenge_readable", acao,
-        `Access-Control-Allow-Origin ${acao ? `present (${String(wall.access_control_allow_origin).slice(0, 40)})` : "absent"} on the challenge response`,
+        `Access-Control-Allow-Origin ${acao ? `present (${evidenceText(wall.access_control_allow_origin, 40)})` : "absent"} on the challenge response`,
         acao
           ? "browser-hosted agents can read the cross-origin challenge"
           : "no Access-Control-Allow-Origin on the 402: browser-hosted agent buyers cannot read the challenge body - server-side agents still work, browser buyers bounce"));

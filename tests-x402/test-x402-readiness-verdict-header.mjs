@@ -1,5 +1,6 @@
 // tests-x402/test-x402-readiness-verdict-header.mjs — x402 v2 PAYMENT-REQUIRED header support
 // in x402-readiness-verdict (bug reported by @Agorean_ai, 30 Dec 2026: header-only walls scored 25/100).
+import { evidenceValue as evValue, diffTerms as compareTerms } from "../api/_lib/x402tools/x402-readiness-verdict.mjs";
 import { readinessVerdict, fetchWall, decodePaymentRequiredHeader, resolveChallenge } from "../api/_lib/x402tools/x402-readiness-verdict.mjs";
 
 let pass = 0, fail = 0;
@@ -216,6 +217,120 @@ ok("cap measured in bytes", decodePaymentRequiredHeader(multi).error.includes("c
 const rawJson = JSON.stringify({ ...challenge, accepts: [{ ...o1, scheme: "up to" }] });
 const dj = decodePaymentRequiredHeader(rawJson);
 ok("raw JSON keeps inner spaces", dj.ok === true && dj.value.accepts[0].scheme === "up to");
+
+// ---- QA follow-ups after re-review ----
+const nest = (n) => JSON.parse("[".repeat(n) + "1" + "]".repeat(n));
+const safeRun = (wall) => {
+  try { return readinessVerdict({ url: URL }, { ...base, ...wall }, NOW); }
+  catch (e) { console.log("unexpected throw:", e.message); return null; }
+};
+for (const [name, badBody, reason] of [
+  ["null option", { x402Version: 2, accepts: [null] }, "accepts[0] is not an object"],
+  ["second null option", { ...challenge, accepts: [challenge.accepts[0], null] }, "accepts[1] is not an object"],
+  ["deep extra.name", { ...challenge, accepts: [{ ...challenge.accepts[0], extra: { name: nest(5000) } }] }, "nesting"],
+  ["deep resource.url", { ...challenge, resource: { url: nest(5000) } }, "nesting"],
+  ["deep amount", { ...challenge, accepts: [{ ...challenge.accepts[0], amount: nest(5000) }] }, "nesting"],
+]) {
+  const bothBad = safeRun({ body_json: badBody, payment_required: b64(challenge) });
+  const cc = bothBad && crit(bothBad, "challenge_header_body_consistent");
+  ok(name + ": valid header + malformed body returns failed verdict", Boolean(bothBad) && bothBad.verdict === "fail");
+  ok(name + ": failed consistency criterion names the body error", Boolean(cc) && cc.ok === false && cc.evidence.includes(reason));
+  ok(name + ": header still scored", Boolean(bothBad) && crit(bothBad, "amount_sane").ok === true);
+  const onlyBody = safeRun({ body_json: badBody, payment_required: null });
+  ok(name + ": body-only returns a verdict", Boolean(onlyBody) && typeof onlyBody.score === "number");
+  const invalidHeader = safeRun({ body_json: badBody, payment_required: "%%%garbage%%%" });
+  ok(name + ": invalid header + malformed body returns a verdict", Boolean(invalidHeader) && invalidHeader.verdict === "fail");
+}
+{
+  const wall = await fetchWall("https://example.com/buy/x", async () => new Response(JSON.stringify({ x402Version: 2, accepts: [null] }), {
+    status: 402, headers: { "content-type": "application/json", "PAYMENT-REQUIRED": b64(challenge) },
+  }));
+  const v = safeRun(wall);
+  ok("fetchWall: null body option returns normal failed verdict", Boolean(v) && v.verdict === "fail");
+  const empty = await fetchWall("https://example.com/buy/x", async () => new Response('{"x402Version":2,"accepts":[{"amount":' + "[".repeat(5000) + "1" + "]".repeat(5000) + "}]}", {
+    status: 402, headers: { "content-type": "application/json", "PAYMENT-REQUIRED": b64(challenge) },
+  }));
+  const v2 = safeRun(empty);
+  ok("fetchWall: deeply nested body returns normal failed verdict", Boolean(v2) && v2.verdict === "fail");
+}
+
+const opt = (changes) => ({ ...challenge, accepts: [{ ...challenge.accepts[0], ...changes }] });
+ok("canonical integer string equals numeric amount", cons(opt({ amount: "10000" }), opt({ amount: 10000 })) === true);
+for (const badAmount of ["010000", " 10000", "10000 ", "10000.0", "1e4", "+10000"]) {
+  ok("noncanonical amount " + JSON.stringify(badAmount) + " differs from number", cons(opt({ amount: badAmount }), opt({ amount: 10000 })) === false);
+  ok("noncanonical amount " + JSON.stringify(badAmount) + " differs from canonical string", cons(opt({ amount: badAmount }), opt({ amount: "10000" })) === false);
+}
+ok("different huge integers are inconsistent", cons(opt({ amount: "9007199254740992" }), opt({ amount: "9007199254740993" })) === false);
+ok("same huge integers are consistent", cons(opt({ amount: "999999999999999999999" }), opt({ amount: "999999999999999999999" })) === true);
+ok("huge integer differs from imprecise number", cons(opt({ amount: "9007199254740993" }), opt({ amount: 9007199254740992 })) === false);
+const fiatOpt = (amount) => ({ x402Version: 2, accepts: [{ scheme: "exact", network: "aws:base", asset: "iso4217:USD", amount, payTo: "urn:x402:agentic-commerce:see-quote" }] });
+ok("AWS canonical decimal prices compare equal", cons(fiatOpt("0.01"), fiatOpt(0.01)) === true);
+ok("AWS different decimal prices are inconsistent", cons(fiatOpt("0.01"), fiatOpt("0.02")) === false);
+ok("AWS leading-zero decimal is not canonical", cons(fiatOpt("00.01"), fiatOpt("0.01")) === false);
+
+{
+  const v = readinessVerdict({ url: URL }, { ...base,
+    body_json: { ...challenge, resource: { url: "https://b.example/<script>", description: "body\u202e", mimeType: "text/plain" } },
+    payment_required: b64({ ...challenge, resource: { url: "https://a.example/x", mimeType: "application/json" } }) }, NOW);
+  const ev = crit(v, "challenge_header_body_consistent").evidence;
+  ok("resource conflict prints sorted JSON", ev.includes('{"description":null,"mimeType":"application/json","url":"https://a.example/x"}'));
+  ok("resource conflict does not print [object]", !ev.includes("[object]"));
+  ok("resource conflict sanitizes markup and bidi", !ev.includes("<script>") && !ev.includes("\u202e") && ev.includes("\\u003cscript\\u003e"));
+  ok("string and object resource with same URL are consistent", cons({ ...challenge, resource: "https://a.example/x" }, { ...challenge, resource: { url: "https://a.example/x" } }) === true);
+}
+
+for (const len of [199, 200, 201, 1000]) {
+  const out = evValue("a".repeat(len));
+  ok("evidence length capped including suffix: " + len, out.length <= 200);
+}
+ok("truncated evidence ends with suffix", evValue("a".repeat(1000)).endsWith("...(truncated)"));
+{
+  const emoji = evValue("😀".repeat(150));
+  let paired = true;
+  for (let i = 0; i < emoji.length; i++) {
+    const c = emoji.charCodeAt(i);
+    if (c >= 0xd800 && c <= 0xdbff) {
+      const d = emoji.charCodeAt(i + 1);
+      if (!(d >= 0xdc00 && d <= 0xdfff)) { paired = false; break; }
+      i++;
+    } else if (c >= 0xdc00 && c <= 0xdfff) { paired = false; break; }
+  }
+  ok("truncation keeps surrogate pairs and cap", paired && emoji.length <= 200);
+  const v = readinessVerdict({ url: URL }, { ...base, body_json: challenge,
+    www_authenticate: 'Payment <script>\u202e\u0007 method="tempo"',
+    access_control_allow_origin: "https://<script>\u202e" }, NOW);
+  const waEv = crit(v, "www_authenticate_single_tempo").evidence;
+  const corsEv = crit(v, "cors_challenge_readable").evidence;
+  ok("WWW-Authenticate echo sanitized", !/[<>\u202e\u0007]/.test(waEv) && waEv.includes("\\u003cscript\\u003e"));
+  ok("CORS echo sanitized", !/[<>\u202e]/.test(corsEv) && corsEv.includes("\\u003cscript\\u003e"));
+  ok("normal CORS echo unchanged", crit(readinessVerdict({ url: URL }, { ...base, body_json: challenge }, NOW), "cors_challenge_readable").evidence.includes("present (*)"));
+}
+
+ok("extra.assetTransferMethod differs -> inconsistent", cons(opt({ extra: { assetTransferMethod: "permit2" } }), opt({ extra: { assetTransferMethod: "eip3009" } })) === false);
+ok("extra key missing on one side -> inconsistent", cons(opt({ extra: { assetTransferMethod: "permit2" } }), opt({ extra: {} })) === false);
+ok("nested extra objects ignore key order", cons(opt({ extra: { nested: { a: 1, b: [1, 2] } } }), opt({ extra: { nested: { b: [1, 2], a: 1 } } })) === true);
+ok("nested extra arrays differ -> inconsistent", cons(opt({ extra: { nested: { a: 1, b: [1, 2] } } }), opt({ extra: { nested: { a: 1, b: [2, 1] } } })) === false);
+ok("top-level extra differs -> inconsistent", cons({ ...challenge, extra: { quoteToken: "a.b.c" } }, { ...challenge, extra: { quoteToken: "d.e.f" } }) === false);
+{
+  const extra = JSON.parse('{"__proto__": {"x": "<script>\\u202e"}}');
+  const key = "<script>\u202e";
+  const h = opt({ extra: { [key]: 1 } });
+  const v = readinessVerdict({ url: URL }, { ...base, body_json: opt({ extra: {} }), payment_required: b64(h) }, NOW);
+  const ev = crit(v, "challenge_header_body_consistent").evidence;
+  ok("unsafe extra key is reported and sanitized", crit(v, "challenge_header_body_consistent").ok === false && !ev.includes("<script>") && !ev.includes("\u202e"));
+  const proto = readinessVerdict({ url: URL }, { ...base, body_json: opt({ extra: {} }), payment_required: b64(opt({ extra })) }, NOW);
+  ok("__proto__ extra key detected without pollution", crit(proto, "challenge_header_body_consistent").ok === false && ({}).x === undefined);
+  ok("direct diffTerms handles malformed body", compareTerms(challenge, { x402Version: 2, accepts: [null] }).length === 1);
+}
+{
+  const token = (price) => "e30." + Buffer.from(JSON.stringify({ price })).toString("base64url") + ".sig";
+  const aws = (price) => ({ ...fiatOpt("0.01"), extra: { quoteToken: token(price) } });
+  const bad = safeRun({ body_json: null, body_text: "", payment_required: b64(aws({ amount: 1, currency: { toString: null } })) });
+  ok("AWS quote with non-scalar currency fails without throwing", Boolean(bad) && crit(bad, "aws_quote_token").ok === false);
+  const long = safeRun({ body_json: null, body_text: "", payment_required: b64(aws({ amount: "<script>" + "a".repeat(5000), currency: "USD" })) });
+  const ev = long && crit(long, "aws_quote_token").evidence;
+  ok("AWS quote evidence is capped and sanitized", Boolean(ev) && ev.length < 500 && !ev.includes("<script>"));
+}
 
 console.log(`\nheader tests: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
