@@ -93,7 +93,8 @@ export function toolList(lite = false) {
     description: `${p.tool.description} Paid tool: ${usd(p.tool.priceAtomic)} USDC on Base via x402. Without payment it returns the x402 PaymentRequired (isError) - pay and retry with _meta["x402/payment"].`,
     inputSchema: inputSchemaFor(p.tool),
     ...(p.tool.outputSchema ? { outputSchema: p.tool.outputSchema } : {}),
-    annotations: { title: p.tool.serviceName, readOnlyHint: true, openWorldHint: true, idempotentHint: true },
+    // email_send delivers an email, so it is not read-only. Every other paid tool only reads or computes.
+    annotations: { title: p.tool.serviceName, readOnlyHint: p.name !== "email_send", openWorldHint: true, idempotentHint: true },
     _meta: { "x402/price": { amount: String(p.tool.priceAtomic), asset: "USDC", network: "eip155:8453", usd: usd(p.tool.priceAtomic) }, "x402/http": `${p.method} https://sipiteno.com${p.tool.path}` },
   }));
   return [free, ...paid];
