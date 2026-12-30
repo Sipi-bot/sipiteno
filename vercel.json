@@ -3,6 +3,10 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/.well-known/openai-apps-challenge",
+      "destination": "/api/openai-apps-challenge"
+    },
+    {
       "source": "/.well-known/sipiteno-receipt-key.json",
       "destination": "/api/receipt-key"
     },
@@ -379,10 +383,6 @@
     {
       "source": "/agents.md",
       "destination": "/agents.md"
-    },
-    {
-      "source": "/.well-known/openai-apps-challenge",
-      "destination": "/api/openai-apps-challenge"
     },
     {
       "source": "/.well-known/(.*)",
