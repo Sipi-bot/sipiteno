@@ -38,10 +38,10 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p>a portable 'this agent represents me' declaration. mode=make builds a canonical poa.v1 block (agent_id, principal_ref, scopes of action, expiry, signature placeholder) an agent presents to sellers; mode=check grades any poa block on 7 signals (present, version, agent_id, principal_ref, scopes, expiry, binding) with verdict poa_ready / poa_partial / poa_missing and the exact fix list. Offline, deterministic. $0.002 on Base.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-proof-of-agency-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-proof-of-agency">Endpoint docs (402 challenge)</a></p>
-<h2>Parameters</h2><ul><li><code>url</code> - seller origin or endpoint URL, e</li><li><code>slug</code> - x402-list</li><li><code>days_back</code> - look-back window in days, 7-90, default 30</li></ul>
+<h2>Parameters</h2><ul><li><code>mode</code> - make (default) or check</li><li><code>agent_id</code> - mode=make: the agent's stable identifier</li><li><code>principal_ref</code> - mode=make: who the agent represents (wallet, org id, domain)</li><li><code>scopes</code> - mode=make: comma-separated scopes, e</li><li><code>expiry</code> - mode=make: expiry date (ISO), or set expiry_absent=true for explicit no-expiry</li><li><code>expiry_absent</code> - mode=make: true to declare no expiry explicitly</li><li><code>binding</code> - mode=make: principal_declared (default) or signature_backed</li><li><code>poa</code> - mode=check: the poa</li></ul>
 <h2>Run it with curl</h2>
 <p>Free preview first (charged:false, no wallet needed):</p>
-<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>curl -sS "https://sipiteno.com/api/x402/x402-proof-of-agency-preview?url=YOUR_URL&slug=YOUR_SLUG&days_back=YOUR_DAYS_BACK"</code></pre>
+<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>curl -sS "https://sipiteno.com/api/x402/x402-proof-of-agency-preview?mode=YOUR_MODE&agent_id=YOUR_AGENT_ID&principal_ref=YOUR_PRINCIPAL_REF&scopes=YOUR_SCOPES&expiry=YOUR_EXPIRY&expiry_absent=YOUR_EXPIRY_ABSENT&binding=YOUR_BINDING&poa=YOUR_POA"</code></pre>
 <p>Example preview response shape:</p>
 <pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>{
   "preview": true,
@@ -63,8 +63,8 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 </table>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
-<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-payment-policy">Payment Policy</a></li><li><a href="/x402-tools/x402-agent-delegation-scope">Delegation Scope</a></li><li><a href="/x402-tools/x402-refund-sla">Refund SLA</a></li><li><a href="/x402-tools/x402-payer-attestation">Payer Attestation</a></li><li><a href="/x402-tools/x402-seller-identity">Seller Identity</a></li><li><a href="/x402-tools/x402-conditional-settlement">Conditional Settlement</a></li><li><a href="/x402-tools/x402-payment-hold">Payment Hold</a></li><li><a href="/x402-tools/x402-first-tx-flag">First TX Flag</a></li></ul>
-<footer>Sipiteno runs 673 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-seller-score">x402 Seller Score</a></li><li><a href="/x402-tools/x402-ontario-readiness">Ontario Readiness</a></li><li><a href="/x402-tools/x402-bazaar-metadata">Bazaar Metadata</a></li><li><a href="/x402-tools/x402-payment-policy">Payment Policy</a></li><li><a href="/x402-tools/x402-agent-delegation-scope">Delegation Scope</a></li><li><a href="/x402-tools/x402-refund-sla">Refund SLA</a></li><li><a href="/x402-tools/x402-liability-terms">Liability Terms</a></li><li><a href="/x402-tools/x402-dispute-log-spec">Dispute Log Spec</a></li></ul>
+<footer>Sipiteno runs 1029 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>

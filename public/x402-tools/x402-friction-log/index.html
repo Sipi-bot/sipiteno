@@ -38,10 +38,10 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <p>machine-readable friction log for x402 agent purchases. mode=make builds a canonical fl.v1 template (steps with expected vs actual, blocker/major/minor severity, outcome, feedback contact) tied to a service URL and job ref; mode=check grades an existing log (fl_ready / fl_partial / fl_missing) with every signal and the exact fix list. Evidence of where a purchase broke gets fixed; complaints get ignored. Offline, deterministic. $0.002 on Base.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/x402-friction-log-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/x402-friction-log">Endpoint docs (402 challenge)</a></p>
-<h2>Parameters</h2><ul><li><code>url</code> - seller origin or endpoint URL, e</li><li><code>slug</code> - x402-list</li><li><code>days_back</code> - look-back window in days, 7-90, default 30</li></ul>
+<h2>Parameters</h2><ul><li><code>mode</code> - make (default) or check</li><li><code>service_url</code> - mode=make: https URL of the endpoint where friction happened</li><li><code>job_ref</code> - mode=make: session or job reference for the affected run</li><li><code>steps</code> - mode=make: JSON array of {step, expected, actual, severity, repro_hint}</li><li><code>outcome</code> - mode=make: success | failed | partial</li><li><code>feedback_contact</code> - mode=make: email the seller can respond to</li><li><code>fl</code> - mode=check: the fl</li></ul>
 <h2>Run it with curl</h2>
 <p>Free preview first (charged:false, no wallet needed):</p>
-<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>curl -sS "https://sipiteno.com/api/x402/x402-friction-log-preview?url=YOUR_URL&slug=YOUR_SLUG&days_back=YOUR_DAYS_BACK"</code></pre>
+<pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>curl -sS "https://sipiteno.com/api/x402/x402-friction-log-preview?mode=YOUR_MODE&service_url=YOUR_SERVICE_URL&job_ref=YOUR_JOB_REF&steps=YOUR_STEPS&outcome=YOUR_OUTCOME&feedback_contact=YOUR_FEEDBACK_CONTACT&fl=YOUR_FL"</code></pre>
 <p>Example preview response shape:</p>
 <pre style="background:#16202b;border-radius:8px;padding:14px;overflow-x:auto;font-size:13px;white-space:pre-wrap"><code>{
   "preview": true,
@@ -63,8 +63,8 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 </table>
 <h2>Machine discovery</h2>
 <p>Agent-readable listings: <a href="/.well-known/x402">/.well-known/x402</a> &middot; <a href="/openapi.json">openapi.json</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; MCP at <a href="/api/mcp-x402">/api/mcp-x402</a>.</p>
-<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-payment-policy">Payment Policy</a></li><li><a href="/x402-tools/x402-agent-delegation-scope">Delegation Scope</a></li><li><a href="/x402-tools/x402-refund-sla">Refund SLA</a></li><li><a href="/x402-tools/x402-proof-of-agency">Proof of Agency</a></li><li><a href="/x402-tools/x402-payer-attestation">Payer Attestation</a></li><li><a href="/x402-tools/x402-seller-identity">Seller Identity</a></li><li><a href="/x402-tools/x402-conditional-settlement">Conditional Settlement</a></li><li><a href="/x402-tools/x402-payment-hold">Payment Hold</a></li></ul>
-<footer>Sipiteno runs 673 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
+<h2>More x402 tools</h2><ul><li><a href="/x402-tools/x402-card-validate">x402 Card Validate</a></li><li><a href="/x402-tools/x402-refund-promise-verdict">x402 Refund Promise Verdict</a></li><li><a href="/x402-tools/x402-vendor-allowlist">Vendor Allowlist</a></li><li><a href="/x402-tools/x402-asc-conformance">ASC Conformance</a></li><li><a href="/x402-tools/x402-asc-policy-bundle">ASC Policy Bundle</a></li><li><a href="/x402-tools/x402-ucp-readiness">UCP Readiness</a></li><li><a href="/x402-tools/x402-cf-gateway-audit">CF Gateway Audit</a></li><li><a href="/x402-tools/x402-ap2-mandate-audit">AP2 Mandate Audit</a></li></ul>
+<footer>Sipiteno runs 1029 machine-payable APIs on Base. See the full <a href="/x402-catalog">x402 catalog</a>.</footer>
 </main>
 </body>
 </html>

@@ -20419,6 +20419,142 @@
         ]
       }
     },
+    "/api/x402/email-capture-audit": {
+      "get": {
+        "summary": "Email Capture Check",
+        "description": "Email capture audit of one public page (max 4 MB, SSRF-guarded): fetches the real page and verdicts the list-building offer itself, email input and form presence, type=email, incentive or value proposition, privacy and no-spam reassurance, extra fields beyond the address, label and autocomplete, captcha and submit wording, with issues, score and verdict. For Shopify and WooCommerce merchants, SaaS founders and CRO agents before traffic is spent on a page that cannot capture it. Reads one served page only; it never submits an address and does not open script-rendered popups. $0.02 USDC. Free preview at /api/x402/email-capture-audit-preview. Not charged if fetch fails or the body is not HTML.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^https?://",
+              "example": "https://example.com/"
+            },
+            "description": "Public http(s) URL of one page with an email capture offer",
+            "example": "https://example.com/"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "integer"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "pass",
+                        "review",
+                        "fail"
+                      ]
+                    },
+                    "signals": {
+                      "type": "object"
+                    },
+                    "issues": {
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "score",
+                    "verdict",
+                    "signals",
+                    "issues"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "20000",
+              "currency": "usdc",
+              "description": "Sipiteno Email Capture Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.02"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "tags": [
+          "funnel",
+          "email",
+          "newsletter",
+          "conversion",
+          "ecommerce"
+        ],
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/email-capture-audit-preview",
+        "operationId": "get_x402_email_capture_audit",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/email-check": {
       "get": {
         "operationId": "get_x402_email_check",
@@ -67510,6 +67646,142 @@
         ]
       }
     },
+    "/api/x402/woo-ucp-readiness": {
+      "get": {
+        "summary": "Woo UCP Check",
+        "description": "WooCommerce UCP readiness check for Woo merchants and the agencies serving them (max 4 MB page, SSRF-guarded): fetches one public store or product page plus the same-origin /.well-known/ucp profile and sitemap, and verdicts the WooCommerce 11.4 AI shopping readiness list, price, images, brand, GTIN, HTTPS, payments, policy pages, sitemap, structured data and the UCP profile, each finding with observed evidence or an explicit unable_to_check note. Admin settings, guest checkout and the full catalogue are not publicly observable and are never scored clean or failing. No cart or order is created. $0.03 USDC, price before any tax that may apply. Free preview at /api/x402/woo-ucp-readiness-preview. Not charged if the main page fetch fails or is not HTML.",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^https?://",
+              "example": "https://woocommerce.com/"
+            },
+            "description": "Public http(s) URL of a WooCommerce store or product page",
+            "example": "https://woocommerce.com/"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "integer"
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "pass",
+                        "review",
+                        "fail"
+                      ]
+                    },
+                    "findings": {
+                      "type": "array"
+                    },
+                    "issues": {
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "score",
+                    "verdict",
+                    "findings",
+                    "issues"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "30000",
+              "currency": "usdc",
+              "description": "Sipiteno Woo UCP Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.03"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "tags": [
+          "woocommerce",
+          "ucp",
+          "ecommerce",
+          "merchant",
+          "ai-shopping"
+        ],
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/woo-ucp-readiness-preview",
+        "operationId": "get_x402_woo_ucp_readiness",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/word-count-content-stats": {
       "get": {
         "summary": "Sipiteno Word Count Content Stats",
@@ -88740,6 +89012,237 @@
           "cost"
         ],
         "x-sipiteno-preview": "https://sipiteno.com/api/x402/x402-async-video-cost-preview"
+      }
+    },
+    "/api/x402/x402-audio-token-cost": {
+      "get": {
+        "summary": "Audio Token Cost",
+        "description": "x402-audio-token-cost Voice-agent audio bill economics: 100 tokens per second of audio input and 200 per second of output, so audio-out usually dominates a realtime voice bill. Prices the monthly bill from call volume and per-call seconds, compares a text-mode equivalent at speech density. Verdicts: noise / out-heavy / text-first / voice-core. Deterministic. Offline arithmetic. $0.002 on Base. Preview at /api/x402/x402-audio-token-cost-preview.",
+        "parameters": [
+          {
+            "name": "calls_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "200"
+            },
+            "description": "voice-agent calls per day, whole number",
+            "example": "200"
+          },
+          {
+            "name": "avg_in_seconds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "45"
+            },
+            "description": "average audio-input seconds per call",
+            "example": "45"
+          },
+          {
+            "name": "avg_out_seconds",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "60"
+            },
+            "description": "average audio-output seconds per call",
+            "example": "60"
+          },
+          {
+            "name": "audio_in_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "32"
+            },
+            "description": "audio input price per 1M tokens, USD",
+            "example": "32"
+          },
+          {
+            "name": "audio_out_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "64"
+            },
+            "description": "audio output price per 1M tokens, USD",
+            "example": "64"
+          },
+          {
+            "name": "text_in_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2.5"
+            },
+            "description": "text input price per 1M tokens, USD (text-mode compare)",
+            "example": "2.5"
+          },
+          {
+            "name": "text_out_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "10"
+            },
+            "description": "text output price per 1M tokens, USD (text-mode compare)",
+            "example": "10"
+          },
+          {
+            "name": "days_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "30"
+            },
+            "description": "calling days per month, whole number",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "calls_month": {
+                      "type": "number"
+                    },
+                    "in_tokens_per_call": {
+                      "type": "number"
+                    },
+                    "out_tokens_per_call": {
+                      "type": "number"
+                    },
+                    "in_tokens_month": {
+                      "type": "number"
+                    },
+                    "out_tokens_month": {
+                      "type": "number"
+                    },
+                    "voice_month_usd": {
+                      "type": "number"
+                    },
+                    "voice_in_usd": {
+                      "type": "number"
+                    },
+                    "voice_out_usd": {
+                      "type": "number"
+                    },
+                    "text_month_usd": {
+                      "type": "number"
+                    },
+                    "savings_usd": {
+                      "type": "number"
+                    },
+                    "savings_share_pct": {
+                      "type": "number"
+                    },
+                    "output_share_pct": {
+                      "type": "number"
+                    },
+                    "per_call_usd": {
+                      "type": "number"
+                    },
+                    "money_note": {
+                      "type": "string"
+                    },
+                    "headline": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Audio Token Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "tags": [
+          "apis",
+          "economics",
+          "ai-agents"
+        ],
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/x402-audio-token-cost-preview",
+        "operationId": "get_x402_x402_audio_token_cost",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
       }
     },
     "/api/x402/x402-audit-log-spec": {
@@ -116378,10 +116881,10 @@
             "required": true,
             "schema": {
               "type": "number",
-              "example": 250
+              "example": "250"
             },
             "description": "Value of the tx in USD, e.g. 250",
-            "example": 250
+            "example": "250"
           }
         ],
         "responses": {
@@ -145139,10 +145642,10 @@
             "required": true,
             "schema": {
               "type": "number",
-              "example": 0.02
+              "example": "0.02"
             },
             "description": "Exact USDC amount you charged, e.g. 0.05",
-            "example": 0.02
+            "example": "0.02"
           },
           {
             "name": "max_age_hours",
@@ -145150,10 +145653,10 @@
             "required": false,
             "schema": {
               "type": "number",
-              "example": 720
+              "example": "720"
             },
             "description": "Optional dispute window in hours (default 720 = 30 days)",
-            "example": 720
+            "example": "720"
           }
         ],
         "responses": {
@@ -164672,10 +165175,10 @@
             "required": true,
             "schema": {
               "type": "number",
-              "example": 500
+              "example": "500"
             },
             "description": "Trade size in USD, e.g. 500",
-            "example": 500
+            "example": "500"
           }
         ],
         "responses": {
@@ -169782,6 +170285,227 @@
           "cost"
         ],
         "x-sipiteno-preview": "https://sipiteno.com/api/x402/x402-video-gen-cost-preview"
+      }
+    },
+    "/api/x402/x402-video-token-cost": {
+      "get": {
+        "summary": "Video Token Cost",
+        "description": "x402-video-token-cost Video-input token bill economics: vision APIs bill video as sampled frames (about 283 tokens per frame at 1 fps), so long clips silently dominate a multimodal agent's input bill. Prices the monthly bill from watch minutes and sampling, prices the halve-the-fps cut, verdicts video_noise / downsample_fps / shorten_watch. Deterministic. Offline arithmetic. $0.002 on Base. Preview at /api/x402/x402-video-token-cost-preview.",
+        "parameters": [
+          {
+            "name": "video_minutes_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "120"
+            },
+            "description": "total video minutes watched per day",
+            "example": "120"
+          },
+          {
+            "name": "calls_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "30"
+            },
+            "description": "separate video-analysis calls per day, whole number",
+            "example": "30"
+          },
+          {
+            "name": "fps",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "1"
+            },
+            "description": "frames sampled per second (1 is the common default)",
+            "example": "1"
+          },
+          {
+            "name": "tokens_per_frame",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "283"
+            },
+            "description": "tokens billed per frame (283 is the low-detail default)",
+            "example": "283"
+          },
+          {
+            "name": "usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2.5"
+            },
+            "description": "input price per 1M tokens, USD",
+            "example": "2.5"
+          },
+          {
+            "name": "days_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "30"
+            },
+            "description": "watching days per month, whole number",
+            "example": "30"
+          },
+          {
+            "name": "prev_monthly_bill_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "optional: last monthly bill to add a delta line"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "calls_month": {
+                      "type": "number"
+                    },
+                    "seconds_per_video": {
+                      "type": "number"
+                    },
+                    "frames_per_video": {
+                      "type": "number"
+                    },
+                    "tokens_per_video": {
+                      "type": "number"
+                    },
+                    "tokens_per_month": {
+                      "type": "number"
+                    },
+                    "monthly_bill_usd": {
+                      "type": "number"
+                    },
+                    "suggested_fps": {
+                      "type": "number"
+                    },
+                    "savings_usd": {
+                      "type": "number"
+                    },
+                    "savings_share_pct": {
+                      "type": "number"
+                    },
+                    "per_call_usd": {
+                      "type": "number"
+                    },
+                    "prev_monthly_bill_usd": {
+                      "type": "number"
+                    },
+                    "delta_usd": {
+                      "type": "number"
+                    },
+                    "delta_pct": {
+                      "type": "number"
+                    },
+                    "trend": {
+                      "type": "string"
+                    },
+                    "money_note": {
+                      "type": "string"
+                    },
+                    "headline": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Video Token Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "tags": [
+          "apis",
+          "economics",
+          "ai-agents"
+        ],
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/x402-video-token-cost-preview",
+        "operationId": "get_x402_x402_video_token_cost",
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
       }
     },
     "/api/x402/x402-vision-token-cost": {

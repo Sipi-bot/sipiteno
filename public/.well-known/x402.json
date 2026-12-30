@@ -15762,6 +15762,104 @@
       "x402Version": 2
     },
     {
+      "url": "https://sipiteno.com/api/x402/x402-audio-token-cost",
+      "description": "x402-audio-token-cost Voice-agent audio bill economics: 100 tokens per second of audio input and 200 per second of output, so audio-out usually dominates a realtime voice bill. Prices the monthly bill from call volume and per-call seconds, compares a text-mode equivalent at speech density. Verdicts: noise / out-heavy / text-first / voice-core. Deterministic. Offline arithmetic. $0.002 on Base. Preview at /api/x402/x402-audio-token-cost-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "apis",
+      "tags": [
+        "apis",
+        "economics",
+        "ai-agents"
+      ],
+      "serviceName": "Sipiteno Audio Token Cost",
+      "path": "/api/x402/x402-audio-token-cost",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "price_usdc": "0.002",
+      "preview": "https://sipiteno.com/api/x402/x402-audio-token-cost-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-video-token-cost",
+      "description": "x402-video-token-cost Video-input token bill economics: vision APIs bill video as sampled frames (about 283 tokens per frame at 1 fps), so long clips silently dominate a multimodal agent's input bill. Prices the monthly bill from watch minutes and sampling, prices the halve-the-fps cut, verdicts video_noise / downsample_fps / shorten_watch. Deterministic. Offline arithmetic. $0.002 on Base. Preview at /api/x402/x402-video-token-cost-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "apis",
+      "tags": [
+        "apis",
+        "economics",
+        "ai-agents"
+      ],
+      "serviceName": "Sipiteno Video Token Cost",
+      "path": "/api/x402/x402-video-token-cost",
+      "method": "GET",
+      "priceUsdc": 0.002,
+      "price_usdc": "0.002",
+      "preview": "https://sipiteno.com/api/x402/x402-video-token-cost-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "2000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "2000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-model-fallback-cost",
       "description": "x402-model-fallback-cost Model fallback premium: what spilling rate-limited calls to a pricier fallback model really costs. Prices the monthly bill as keep-on-primary plus spill-to-fallback, the premium per call and its share of the bill; verdicts: fallback is the deal / noise / cheap insurance / cap the spill. Params: calls_per_day, input_tokens, output_tokens, primary and fallback USD per Mtok prices, spill_rate, days_per_month. $0.002 on Base. Preview at the -preview URL.",
       "methods": [
@@ -32756,6 +32854,108 @@
           "scheme": "exact",
           "network": "eip155:56",
           "amount": "20000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/email-capture-audit",
+      "description": "Email capture audit of one public page (max 4 MB, SSRF-guarded): fetches the real page and verdicts the list-building offer itself, email input and form presence, type=email, incentive or value proposition, privacy and no-spam reassurance, extra fields beyond the address, label and autocomplete, captcha and submit wording, with issues, score and verdict. For Shopify and WooCommerce merchants, SaaS founders and CRO agents before traffic is spent on a page that cannot capture it. Reads one served page only; it never submits an address and does not open script-rendered popups. $0.02 USDC. Free preview at /api/x402/email-capture-audit-preview. Not charged if fetch fails or the body is not HTML.",
+      "methods": [
+        "GET"
+      ],
+      "category": "funnel",
+      "tags": [
+        "funnel",
+        "email",
+        "newsletter",
+        "conversion",
+        "ecommerce"
+      ],
+      "serviceName": "Sipiteno Email Capture Check",
+      "path": "/api/x402/email-capture-audit",
+      "method": "GET",
+      "priceUsdc": 0.02,
+      "price_usdc": "0.02",
+      "preview": "https://sipiteno.com/api/x402/email-capture-audit-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "20000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "20000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/woo-ucp-readiness",
+      "description": "WooCommerce UCP readiness check for Woo merchants and the agencies serving them (max 4 MB page, SSRF-guarded): fetches one public store or product page plus the same-origin /.well-known/ucp profile and sitemap, and verdicts the WooCommerce 11.4 AI shopping readiness list, price, images, brand, GTIN, HTTPS, payments, policy pages, sitemap, structured data and the UCP profile, each finding with observed evidence or an explicit unable_to_check note. Admin settings, guest checkout and the full catalogue are not publicly observable and are never scored clean or failing. No cart or order is created. $0.03 USDC, price before any tax that may apply. Free preview at /api/x402/woo-ucp-readiness-preview. Not charged if the main page fetch fails or is not HTML.",
+      "methods": [
+        "GET"
+      ],
+      "category": "woocommerce",
+      "tags": [
+        "woocommerce",
+        "ucp",
+        "ecommerce",
+        "merchant",
+        "ai-shopping"
+      ],
+      "serviceName": "Sipiteno Woo UCP Check",
+      "path": "/api/x402/woo-ucp-readiness",
+      "method": "GET",
+      "priceUsdc": 0.03,
+      "price_usdc": "0.03",
+      "preview": "https://sipiteno.com/api/x402/woo-ucp-readiness-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "30000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "30000000000000000",
           "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
           "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
           "maxTimeoutSeconds": 300,
@@ -50692,7 +50892,7 @@
   "payTo": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-29T20:57:09.922Z",
+  "generated_at": "2026-12-30T07:08:12.694Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -57528,6 +57728,48 @@
         "ai-agents"
       ],
       "preview": "https://sipiteno.com/api/x402/x402-structured-output-tax-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.x402-audio-token-cost",
+      "name": "x402-audio-token-cost",
+      "serviceName": "Sipiteno Audio Token Cost",
+      "description": "x402-audio-token-cost Voice-agent audio bill economics: 100 tokens per second of audio input and 200 per second of output, so audio-out usually dominates a realtime voice bill. Prices the monthly bill from call volume and per-call seconds, compares a text-mode equivalent at speech density. Verdicts: noise / out-heavy / text-first / voice-core. Deterministic. Offline arithmetic. $0.002 on Base. Preview at /api/x402/x402-audio-token-cost-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-audio-token-cost",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "apis",
+      "tags": [
+        "apis",
+        "economics",
+        "ai-agents"
+      ],
+      "preview": "https://sipiteno.com/api/x402/x402-audio-token-cost-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.x402-video-token-cost",
+      "name": "x402-video-token-cost",
+      "serviceName": "Sipiteno Video Token Cost",
+      "description": "x402-video-token-cost Video-input token bill economics: vision APIs bill video as sampled frames (about 283 tokens per frame at 1 fps), so long clips silently dominate a multimodal agent's input bill. Prices the monthly bill from watch minutes and sampling, prices the halve-the-fps cut, verdicts video_noise / downsample_fps / shorten_watch. Deterministic. Offline arithmetic. $0.002 on Base. Preview at /api/x402/x402-video-token-cost-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/x402-video-token-cost",
+      "method": "GET",
+      "price_atomic": 2000,
+      "price_usdc": "0.002",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "apis",
+      "tags": [
+        "apis",
+        "economics",
+        "ai-agents"
+      ],
+      "preview": "https://sipiteno.com/api/x402/x402-video-token-cost-preview",
       "owner_url": "https://sipiteno.com"
     },
     {
@@ -64793,6 +65035,52 @@
         "ecommerce"
       ],
       "preview": "https://sipiteno.com/api/x402/review-schema-mismatch-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.email-capture-audit",
+      "name": "email-capture-audit",
+      "serviceName": "Sipiteno Email Capture Check",
+      "description": "Email capture audit of one public page (max 4 MB, SSRF-guarded): fetches the real page and verdicts the list-building offer itself, email input and form presence, type=email, incentive or value proposition, privacy and no-spam reassurance, extra fields beyond the address, label and autocomplete, captcha and submit wording, with issues, score and verdict. For Shopify and WooCommerce merchants, SaaS founders and CRO agents before traffic is spent on a page that cannot capture it. Reads one served page only; it never submits an address and does not open script-rendered popups. $0.02 USDC. Free preview at /api/x402/email-capture-audit-preview. Not charged if fetch fails or the body is not HTML.",
+      "endpoint": "https://sipiteno.com/api/x402/email-capture-audit",
+      "method": "GET",
+      "price_atomic": 20000,
+      "price_usdc": "0.02",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "funnel",
+      "tags": [
+        "funnel",
+        "email",
+        "newsletter",
+        "conversion",
+        "ecommerce"
+      ],
+      "preview": "https://sipiteno.com/api/x402/email-capture-audit-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.woo-ucp-readiness",
+      "name": "woo-ucp-readiness",
+      "serviceName": "Sipiteno Woo UCP Check",
+      "description": "WooCommerce UCP readiness check for Woo merchants and the agencies serving them (max 4 MB page, SSRF-guarded): fetches one public store or product page plus the same-origin /.well-known/ucp profile and sitemap, and verdicts the WooCommerce 11.4 AI shopping readiness list, price, images, brand, GTIN, HTTPS, payments, policy pages, sitemap, structured data and the UCP profile, each finding with observed evidence or an explicit unable_to_check note. Admin settings, guest checkout and the full catalogue are not publicly observable and are never scored clean or failing. No cart or order is created. $0.03 USDC, price before any tax that may apply. Free preview at /api/x402/woo-ucp-readiness-preview. Not charged if the main page fetch fails or is not HTML.",
+      "endpoint": "https://sipiteno.com/api/x402/woo-ucp-readiness",
+      "method": "GET",
+      "price_atomic": 30000,
+      "price_usdc": "0.03",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "woocommerce",
+      "tags": [
+        "woocommerce",
+        "ucp",
+        "ecommerce",
+        "merchant",
+        "ai-shopping"
+      ],
+      "preview": "https://sipiteno.com/api/x402/woo-ucp-readiness-preview",
       "owner_url": "https://sipiteno.com"
     },
     {

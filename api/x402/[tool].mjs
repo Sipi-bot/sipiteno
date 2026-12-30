@@ -336,6 +336,8 @@ import { secureRandomTool } from "../_lib/x402tools/x402-secure-random.mjs";
 import { coldStartTool } from "../_lib/x402tools/x402-cold-start-cost.mjs";
 import { visionTokenCostTool } from "../_lib/x402tools/x402-vision-token-cost.mjs";
 import { structuredOutputTaxTool } from "../_lib/x402tools/x402-structured-output-tax.mjs";
+import { audioTokenCostTool } from "../_lib/x402tools/x402-audio-token-cost.mjs";
+import { videoTokenCostTool } from "../_lib/x402tools/x402-video-token-cost.mjs";
 import { modelFallbackCostTool } from "../_lib/x402tools/x402-model-fallback-cost.mjs";
 import { tokenLatencyBudgetTool } from "../_lib/x402tools/x402-token-latency-budget.mjs";
 import { modelSwapTradeoffTool } from "../_lib/x402tools/x402-model-swap-tradeoff.mjs";
@@ -1006,6 +1008,8 @@ export const TOOLS = {
   "x402-cold-start-cost": coldStartTool,
   "x402-vision-token-cost": visionTokenCostTool,
   "x402-structured-output-tax": structuredOutputTaxTool,
+  "x402-audio-token-cost": audioTokenCostTool,
+  "x402-video-token-cost": videoTokenCostTool,
   "x402-model-fallback-cost": modelFallbackCostTool,
   "x402-token-latency-budget": tokenLatencyBudgetTool,
   "x402-model-swap-tradeoff": modelSwapTradeoffTool,
