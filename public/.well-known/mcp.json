@@ -3,7 +3,8 @@
   "endpoint": "https://sipiteno.com/api/mcp-x402",
   "endpoints": [
     "https://sipiteno.com/mcp",
-    "https://sipiteno.com/api/mcp-x402"
+    "https://sipiteno.com/api/mcp-x402",
+    "https://sipiteno.com/mcp/directory"
   ],
   "slices": [
     {
