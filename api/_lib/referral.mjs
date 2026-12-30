@@ -46,6 +46,21 @@ export function parseAttributionHeaders(req) {
   return { captured, referrer: parseReferral(req) };
 }
 
+// Presence-only request fields for the call log. The marker is the sanitized
+// referral value already echoed on 402s (never raw header bytes). For payment
+// headers we record only which header name was present, never its value: the
+// signed authorization must not land in logs. This lets an unpaid marker test
+// be matched in our own log (route, time, status, marker, payment absent).
+export function requestLogFields(req) {
+  if (!req || !req.headers) return { marker: null, payment_header_present: null, payment_header_name: null };
+  const name = headerValue(req, "payment-signature").trim()
+    ? "payment-signature"
+    : headerValue(req, "x-payment").trim()
+      ? "x-payment"
+      : null;
+  return { marker: parseReferral(req), payment_header_present: Boolean(name), payment_header_name: name };
+}
+
 // Body field for 402 challenges. Additive next to the x402 v2 fields; the
 // PAYMENT-REQUIRED header blob stays protocol-only and unchanged in shape.
 export function attributionEcho(req) {

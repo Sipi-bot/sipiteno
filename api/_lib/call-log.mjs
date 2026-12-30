@@ -4,6 +4,7 @@
 // No IP, no user-agent, no request/response bodies.
 import crypto from "node:crypto";
 import { getSql, ensureSchema, raceTimeout } from "./pg.mjs";
+import { requestLogFields } from "./referral.mjs";
 
 export const HEALTH_HEADER = "x-sipiteno-health";
 
@@ -34,16 +35,20 @@ export async function rpc(env, fetchImpl, fn, args, timeoutMs = 1500) {
   }
 }
 
-export async function logCall(ev, { env = process.env, fetch: fetchImpl = fetch } = {}) {
+export async function logCall(ev, { env = process.env, fetch: fetchImpl = fetch, req = null } = {}) {
+  const fields = requestLogFields(req);
+  const marker = ev.marker !== undefined ? ev.marker : fields.marker;
+  const paymentHeaderPresent = ev.payment_header_present !== undefined ? ev.payment_header_present : fields.payment_header_present;
+  const paymentHeaderName = ev.payment_header_name !== undefined ? ev.payment_header_name : fields.payment_header_name;
   const payerHash = ev.payer_hash || (ev.payer ? hmac(env.SOS_DB_KEY, ev.payer) : null);
   const sql = getSql(env);
   if (sql) {
     const insert = (async () => {
       await ensureSchema(sql);
-      await sql`INSERT INTO public.call_log (route, http_status, billed, amount, network, tx_hash, payer_hash)
+      await sql`INSERT INTO public.call_log (route, http_status, billed, amount, network, tx_hash, payer_hash, marker, payment_header_present, payment_header_name)
         VALUES (${ev.route || ""}, ${Number(ev.http_status) || 0}, ${ev.billed || "error"},
                 ${ev.amount == null ? null : String(ev.amount)}, ${ev.network || null},
-                ${ev.tx_hash || null}, ${payerHash})`;
+                ${ev.tx_hash || null}, ${payerHash}, ${marker}, ${paymentHeaderPresent}, ${paymentHeaderName})`;
       return { data: { ok: true } };
     })();
     await Promise.race([insert.catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);

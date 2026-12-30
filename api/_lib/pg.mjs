@@ -27,10 +27,18 @@ export async function ensureSchema(sql) {
       amount numeric,
       network text,
       tx_hash text,
-      payer_hash text
+      payer_hash text,
+      marker text,
+      payment_header_present boolean,
+      payment_header_name text
     )`;
+  await sql`ALTER TABLE public.call_log
+    ADD COLUMN IF NOT EXISTS marker text,
+    ADD COLUMN IF NOT EXISTS payment_header_present boolean,
+    ADD COLUMN IF NOT EXISTS payment_header_name text`;
   await sql`CREATE INDEX IF NOT EXISTS call_log_at_idx ON public.call_log (at)`;
   await sql`CREATE INDEX IF NOT EXISTS call_log_route_idx ON public.call_log (route)`;
+  await sql`CREATE INDEX IF NOT EXISTS call_log_marker_at_idx ON public.call_log (marker, at) WHERE marker IS NOT NULL`;
   ENSURED.add(sql);
   return true;
 }
