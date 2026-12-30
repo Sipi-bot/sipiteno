@@ -7,6 +7,10 @@
       "destination": "/api/openai-apps-challenge"
     },
     {
+      "source": "/docs/mcp",
+      "destination": "/docs/mcp/index.html"
+    },
+    {
       "source": "/.well-known/sipiteno-receipt-key.json",
       "destination": "/api/receipt-key"
     },
