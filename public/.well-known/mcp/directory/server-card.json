@@ -1,0 +1,515 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "com.sipiteno/agent-directory",
+    "title": "Sipiteno x402 tool directory",
+    "version": "1.0.0",
+    "websiteUrl": "https://sipiteno.com"
+  },
+  "description": "Free, read-only discovery of the Sipiteno x402 tool catalog: search tools, read one tool, read a live unpaid price quote, list categories and catalog stats. Never pays or signs.",
+  "iconUrl": "https://sipiteno.com/favicon.png",
+  "documentationUrl": "https://sipiteno.com/.well-known/mcp.json",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp/directory"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "instructions": "Discovery only. This server lists and describes the Sipiteno x402 tool catalog and reads live prices. It is free, never pays, never signs and never sends a payment. Paid calls are made directly against a tool's HTTP route or https://sipiteno.com/mcp, outside this server. Use search_tools or list_categories to browse, get_tool for one tool's inputs and price, and get_quote to read the live unpaid HTTP 402 challenge of a Sipiteno route.",
+  "tools": [
+    {
+      "name": "search_tools",
+      "title": "Search Sipiteno tools",
+      "description": "Searches the Sipiteno x402 tool catalog by keyword, category, network and maximum price. Returns up to 25 matching tools with name, title, summary, price, networks, HTTP route and free preview URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "Keywords matched against tool name, title, description and tags"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Category id from list_categories"
+          },
+          "network": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "CAIP-2 network id (eip155:8453, eip155:56) or name (base, bsc)"
+          },
+          "max_price_usd": {
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Maximum price in USD, e.g. 0.01"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 10,
+            "description": "Maximum results, 1-25 (default 10)"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "total_matches": {
+            "type": "integer"
+          },
+          "returned": {
+            "type": "integer"
+          },
+          "catalog_tool_count": {
+            "type": "integer"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "summary": {
+                  "type": "string"
+                },
+                "category": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "price_usd": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Price in USD as a decimal string"
+                },
+                "asset": {
+                  "type": "string"
+                },
+                "networks": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "CAIP-2 network ids"
+                },
+                "http_route": {
+                  "type": "string"
+                },
+                "preview_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "last_checked": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "total_matches",
+          "returned",
+          "results"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search Sipiteno tools",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_tool",
+      "title": "Get one Sipiteno tool",
+      "description": "Returns one Sipiteno x402 tool by name: inputs, price, payment options per network, payTo address, HTTP route and free preview URL.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tool name from search_tools, e.g. domain-trust"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price_usd": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Price in USD as a decimal string"
+          },
+          "asset": {
+            "type": "string"
+          },
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "CAIP-2 network ids"
+          },
+          "http_route": {
+            "type": "string"
+          },
+          "preview_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_checked": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "inputs": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "pay_to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_options": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "price_usd",
+          "networks"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Get one Sipiteno tool",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_quote",
+      "title": "Read live price quote",
+      "description": "Sends one unpaid request to a Sipiteno route, by tool name or sipiteno.com URL, and returns the live HTTP 402 payment challenge: status, x402 version, and each accepted option with price, asset, network, payTo and scheme. Only sipiteno.com hosts are allowed. Never pays.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "description": "Tool name from search_tools, e.g. domain-trust"
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048,
+            "description": "HTTPS URL of a Sipiteno route, e.g. https://sipiteno.com/api/x402/domain-trust"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "status": {
+            "type": "integer"
+          },
+          "x402_version": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "accepts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "scheme": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "network": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "asset": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "asset_symbol": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "amount_atomic": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "price": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "pay_to": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "max_timeout_seconds": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "payment_required_header": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checked_at": {
+            "type": "string"
+          },
+          "paid": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "url",
+          "status",
+          "accepts"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Read live price quote",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_categories",
+      "title": "List tool categories",
+      "description": "Lists the categories in the Sipiteno x402 tool catalog with the number of tools in each.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "category_count": {
+            "type": "integer"
+          },
+          "catalog_tool_count": {
+            "type": "integer"
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "tool_count": {
+                  "type": "integer"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "categories"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "List tool categories",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "catalog_stats",
+      "title": "Catalog statistics",
+      "description": "Returns live Sipiteno x402 catalog statistics: tool count, price range in USD, networks and payment rails, and when the catalog was generated.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "tool_count": {
+            "type": "integer"
+          },
+          "price_usd_min": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price_usd_max": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "category_count": {
+            "type": "integer"
+          },
+          "generated_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "tool_count"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Catalog statistics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

@@ -34,6 +34,8 @@ jobs:
         run: node tests-x402/test-kristo-seller-next-step.mjs
       - name: MCP slice regression tests
         run: node tests-x402/test-mcp-slices.mjs
+      - name: MCP directory discovery tests
+        run: node tests-x402/test-mcp-directory.mjs
       - name: Unpaid POST 402 timing tests
         run: node tests-x402/test-post-unpaid-402.mjs
       - name: Preview unknown params and alias tests

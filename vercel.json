@@ -117,6 +117,10 @@
       "destination": "/api/mcp-lite"
     },
     {
+      "source": "/mcp/directory",
+      "destination": "/api/mcp-directory"
+    },
+    {
       "source": "/mcp/osint",
       "destination": "/api/mcp-osint"
     },
@@ -375,6 +379,10 @@
     {
       "source": "/agents.md",
       "destination": "/agents.md"
+    },
+    {
+      "source": "/.well-known/openai-apps-challenge",
+      "destination": "/api/openai-apps-challenge"
     },
     {
       "source": "/.well-known/(.*)",
@@ -1553,6 +1561,13 @@
     },
     "api/x402/list402/status/[id].mjs": {
       "maxDuration": 30
+    },
+    "api/mcp-directory.mjs": {
+      "maxDuration": 30,
+      "includeFiles": "{public/.well-known/x402,api/_lib/data/**}",
+      "regions": [
+        "fra1"
+      ]
     }
   },
   "crons": [
