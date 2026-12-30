@@ -1,13 +1,13 @@
 {
  "service": "Sipiteno x402 Health Feed",
- "updated": "2026-12-23T05:30:38Z",
- "catalog_size": 639,
- "healthy": 639,
- "unhealthy": 0,
+ "updated": "2026-12-30T05:30:10Z",
+ "catalog_size": 1023,
+ "healthy": 673,
+ "unhealthy": 350,
  "method": "GET page expecting 200, GET paid endpoint expecting 402 with an x402 challenge header, no payments made",
  "tools": [
   {
-   "slug": "base-tx",
+   "slug": "preflight",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -15,7 +15,7 @@
    "challenge": true
   },
   {
-   "slug": "bridge-quote",
+   "slug": "trust-check",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -23,7 +23,7 @@
    "challenge": true
   },
   {
-   "slug": "company-enrich",
+   "slug": "package-guard",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -31,39 +31,7 @@
    "challenge": true
   },
   {
-   "slug": "crypto-history",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "crypto-news",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "crypto-price",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "csv-preflight",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "defi-yields",
+   "slug": "token-safety",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -87,31 +55,7 @@
    "challenge": true
   },
   {
-   "slug": "email-send",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "ens-lookup",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "erc20-allowance",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "funding-rates",
+   "slug": "vat-check",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -127,7 +71,7 @@
    "challenge": true
   },
   {
-   "slug": "gas-cost-estimate",
+   "slug": "page-read",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -135,23 +79,7 @@
    "challenge": true
   },
   {
-   "slug": "gas-fees",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "grants-search",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "iban-check",
+   "slug": "store-policy",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -167,86 +95,6 @@
    "challenge": true
   },
   {
-   "slug": "invoice-usdc",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "list402",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "package-guard",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "page-read",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "payment-proof",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "payment-qr",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "polymarket-odds",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "portfolio-value",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "preflight",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "rtl-fix",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
    "slug": "sanctions-screen",
    "page": 200,
    "paid": 402,
@@ -255,7 +103,15 @@
    "challenge": true
   },
   {
-   "slug": "sig-verify",
+   "slug": "tx-guard",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "iban-check",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -279,111 +135,15 @@
    "challenge": true
   },
   {
-   "slug": "stablecoin-peg",
+   "slug": "csv-preflight",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 400,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "stock-quote",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "store-policy",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "swap-quote",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "token-safety",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "trending-coins",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "trust-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "tx-guard",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "uk-officers-psc",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "vat-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "wallet-balance",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "wallet-multicall",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "weather",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "weather-forecast",
+   "slug": "company-enrich",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -399,7 +159,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-ad-breakeven",
+   "slug": "weather",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -407,7 +167,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-agent-overlap-cost",
+   "slug": "rtl-fix",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -415,7 +175,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-agent-retry-cost",
+   "slug": "uk-officers-psc",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -423,7 +183,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-agent-task-cost",
+   "slug": "email-send",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -431,7 +191,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-alphabet-index",
+   "slug": "grants-search",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -439,7 +199,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-annual-plan-pricer",
+   "slug": "crypto-price",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -447,1007 +207,15 @@
    "challenge": true
   },
   {
-   "slug": "x402-api-latency-credit",
+   "slug": "weather-forecast",
    "page": 200,
    "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-api-margin",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-barcode",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-batch-cost-compare",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-batch-planner",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-bill-audit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-break-even-units",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-bulk-probe",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-bulk-quote",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-burn-multiple",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-buy-advisor",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-byte-size",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-cac-payback",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-card-validate",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-case",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-catalog-stats",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-check-endpoint",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-circuit-breaker",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-cold-start-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-color-contrast",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-color-convert",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-compat-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-context-window-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-cooldown-jitter",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-country-codes",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-covid-stats",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-crash-redo-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-cron",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-cron-next-run",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-csv-transpose",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-csv2json",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-date-math",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-deadline-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-define",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-diff",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-dns-lookup",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-duplicate-work-tax",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-duration",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-duration-format",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-env-parse",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-eval-suite-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-exit-valuation",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-acronyms",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-ages",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-angles",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-bearings",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-cashtags",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-code-blocks",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-coordinates",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-dates",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-dimensions",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-distances",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-domains",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-elevations",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-emails",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-emojis",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-file-paths",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-fractions",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-geohashes",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-handles",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-hashtags",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-hex-colors",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-ips",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-isbns",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-macs",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-md-links",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-measurements",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-money",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-nums",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-palindromes",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-phones",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-ports",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-quotes",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-ratios",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-rgb-colors",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-roman-numerals",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-speeds",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-temperatures",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-times",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-timezones",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-uuids",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-versions",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-extract-volumes",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-facilitator-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-fanout-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-fee-erosion",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-filename-clean",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-fiscal-quarter",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-free-credit-breakeven",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-fx",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-geo-distance",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-geocode",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-grammar-count",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-guarantee-economics",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-handoff-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-hash",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-header-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-history-reread-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-holidays",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-html-escape",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-html-text",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-human-vs-agent-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-iban",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-idempotency-key",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-idle-run-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-ini-json",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-invoice-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-ip-geo",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-irresistible-offer",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-iso-week",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-jokes",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-json2csv",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-jwt-decode",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-language",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-latency-probe",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-line-numbers",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-list-format",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-listing-quality",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-loan-payment",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-loop-overrun-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-lottery",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-ltv-cac",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-mac-info",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-manifest-diff",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-manifest-forge",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
+   "preview": 424,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-market-pulse",
+   "slug": "funding-rates",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1455,7 +223,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-md-links",
+   "slug": "polymarket-odds",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1463,95 +231,15 @@
    "challenge": true
   },
   {
-   "slug": "x402-md-table",
+   "slug": "stock-quote",
    "page": 200,
    "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-memory-bloat-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-mercator",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-model-escalation-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-model-fallback-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-agent-trust-ladder",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-auth-split-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-agent-market-share",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-agent-accountant-loop",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-agent-age-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-registry-noise-index",
-   "page": 200,
-   "paid": 402,
    "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-delivery-proof",
+   "slug": "gas-fees",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1559,7 +247,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-dispute-pack",
+   "slug": "trending-coins",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1567,7 +255,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-split-net",
+   "slug": "crypto-news",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1575,7 +263,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-discovery-files",
+   "slug": "swap-quote",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1583,7 +271,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-agent-budget-pacing",
+   "slug": "ens-lookup",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1591,7 +279,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-agent-fleet-budget",
+   "slug": "defi-yields",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1599,7 +287,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-agent-position-check",
+   "slug": "wallet-balance",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1607,7 +295,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-model-swap-tradeoff",
+   "slug": "base-tx",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1615,95 +303,15 @@
    "challenge": true
   },
   {
-   "slug": "x402-model-mix",
+   "slug": "erc20-allowance",
    "page": 200,
    "paid": 402,
    "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-nato-alphabet",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-niche-audit",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-niche-scanner",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-normalize-whitespace",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-nps",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-nrr",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-num-abbreviate",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-number-words",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-og-meta",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-parse-name",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-password-strength",
+   "slug": "stablecoin-peg",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1711,7 +319,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-pay-decode",
+   "slug": "payment-qr",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1719,7 +327,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-pdf-text",
+   "slug": "sig-verify",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1727,7 +335,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-percent",
+   "slug": "bridge-quote",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1735,7 +343,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-phone",
+   "slug": "wallet-multicall",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1743,7 +351,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-phone-validate",
+   "slug": "crypto-history",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1751,7 +359,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-plan-churn-cost",
+   "slug": "invoice-usdc",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1759,7 +367,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-plist-json",
+   "slug": "portfolio-value",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1767,7 +375,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-poll-interval",
+   "slug": "payment-proof",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1775,7 +383,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-price-anchor",
+   "slug": "gas-cost-estimate",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1791,22 +399,6 @@
    "challenge": true
   },
   {
-   "slug": "x402-price-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-price-elasticity",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
    "slug": "x402-price-forge",
    "page": 200,
    "paid": 402,
@@ -1815,15 +407,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-price-rank",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-prompt-budget",
+   "slug": "x402-bill-audit",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1831,159 +415,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-prompt-cache-economics",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-queue-depth",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-quotes",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-rate-limit-budget",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-rate-plan",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-readability",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-reading-time",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-receipt-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-referral-loop",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-retry-budget",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-revenue-churn",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-revenue-scan",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-roman-convert",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-rot-cipher",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-rot-shift",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-runway",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-secret-token",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-secure-random",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-seller-compare",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-seller-dashboard",
+   "slug": "x402-seller-score",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -1999,15 +431,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-seller-score",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-sentences",
+   "slug": "x402-tool-finder",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2015,7 +439,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-session-growth-cost",
+   "slug": "x402-niche-scanner",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2023,7 +447,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-settle-verify",
+   "slug": "x402-buy-advisor",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2031,7 +455,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-sla-probe",
+   "slug": "x402-seller-compare",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2039,23 +463,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-slugify",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-sort-lines",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-soundex",
+   "slug": "x402-catalog-stats",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2071,7 +479,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-spend-scan",
+   "slug": "x402-latency-probe",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2079,7 +487,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-srt-shift",
+   "slug": "x402-bulk-quote",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2087,7 +495,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-startup-signal-lookup",
+   "slug": "x402-manifest-forge",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2095,7 +503,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-strip-accents",
+   "slug": "x402-facilitator-check",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2103,7 +511,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-strip-html",
+   "slug": "x402-sla-probe",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2111,7 +519,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-strip-markdown",
+   "slug": "x402-manifest-diff",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2119,207 +527,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-structured-output-tax",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-support-reply",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-swift-bic",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-t9",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-tax-rate-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-text-case",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-text-extract",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-text-stats",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-text-wrap",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-thinking-token-tax",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-time-ago",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-timeout-advisor",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-timestamp-convert",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-token-compare",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-token-estimator",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-token-latency-budget",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-token-range",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-token-snapshot",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-token-volatility",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-toml-json",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-tool-finder",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-tool-registry-audit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-tool-response-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-tool-schema-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-translate",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-trial-conversion",
+   "slug": "x402-compat-check",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2335,7 +543,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-ua-parse",
+   "slug": "x402-price-check",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2343,7 +551,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-units",
+   "slug": "x402-spend-scan",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2351,7 +559,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-uptime-sla-calculator",
+   "slug": "x402-revenue-scan",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2359,7 +567,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-url-encode",
+   "slug": "x402-price-rank",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2367,7 +575,247 @@
    "challenge": true
   },
   {
-   "slug": "x402-url-normalize",
+   "slug": "x402-market-pulse",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-settle-verify",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-seller-dashboard",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-bulk-probe",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-token-snapshot",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-token-compare",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-token-range",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-token-volatility",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-niche-audit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-listing-quality",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-color-contrast",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-utm-builder",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-pay-decode",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-md-table",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-html-escape",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-duration-format",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-mac-info",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-jwt-decode",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-filename-clean",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-percent",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-geo-distance",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-grammar-count",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-date-math",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-card-validate",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-toml-json",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-list-format",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-text-wrap",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-text-stats",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-rot-shift",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-text-extract",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-byte-size",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2383,7 +831,71 @@
    "challenge": true
   },
   {
-   "slug": "x402-url-resolve",
+   "slug": "x402-sentences",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-word-frequency",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-text-case",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-csv-transpose",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-strip-html",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-time-ago",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-num-abbreviate",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-sort-lines",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-line-numbers",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -2391,7 +903,831 @@
    "challenge": true
   },
   {
-   "slug": "x402-utm-builder",
+   "slug": "x402-url-encode",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-ini-json",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-plist-json",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-env-parse",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-timestamp-convert",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-soundex",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-reading-time",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-emails",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-color-convert",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-password-strength",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-phones",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-domains",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-parse-name",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-strip-accents",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-normalize-whitespace",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-alphabet-index",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-ips",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-country-codes",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-nums",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-strip-markdown",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-url-resolve",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-times",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-money",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-iso-week",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-macs",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-fiscal-quarter",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-cashtags",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-hex-colors",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-rgb-colors",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-timezones",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-ports",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-measurements",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-md-links",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-handles",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-emojis",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-code-blocks",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-uuids",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-roman-numerals",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-number-words",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-quotes",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-file-paths",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-temperatures",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-versions",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-palindromes",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-hashtags",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-acronyms",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-coordinates",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-distances",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-volumes",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-speeds",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-fractions",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-elevations",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-bearings",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-dimensions",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-ages",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-angles",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-geohashes",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-isbns",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-ratios",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-cron-next-run",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-url-normalize",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-rot-cipher",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-startup-signal-lookup",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-churn-sanity-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "mydata-precheck",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "vendor-legal-audit",
+   "page": 200,
+   "paid": 402,
+   "preview": 400,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-gas-verdict",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "near-rail-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-method-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-spec-drift",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-facilitator-outage-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-identity-binding",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-yaml-json",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-xml-json",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-json-flatten",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-locale-number",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-jsonpath",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-github-repo-stats",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-aws-fiat-verdict",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-email-dns-verdict",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-ssl-expiry-verdict",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-llms-txt-verdict",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "dependency-trust-verdict",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "agent-job-audit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-readiness-verdict",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-refund-promise-verdict",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-trade-verdict",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-scout-snapshot",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-receipt-verdict",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-roman-convert",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-extract-dates",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-swift-bic",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-nato-alphabet",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-t9",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-slugify",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-regex",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-base64",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-email-validate",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-srt-shift",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-support-reply",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-phone-validate",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-lottery",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-barcode",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-hash",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -2407,7 +1743,735 @@
    "challenge": true
   },
   {
+   "slug": "x402-webhook-verify",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-secret-token",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "list402",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-dns-lookup",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-mercator",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-check-endpoint",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-whois",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-translate",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-ip-geo",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-define",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-geocode",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-jokes",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-quotes",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-covid-stats",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-fx",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-holidays",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-header-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-units",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-og-meta",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-pdf-text",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-language",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-cron",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-ua-parse",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-diff",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-json2csv",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-readability",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-html-text",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-case",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-phone",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-csv2json",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-iban",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-duration",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-loan-payment",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-invoice-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-receipt-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-tax-rate-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-prompt-budget",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-rate-plan",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-circuit-breaker",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-queue-depth",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-deadline-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-batch-planner",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-cooldown-jitter",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-poll-interval",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-timeout-advisor",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-retry-budget",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-idempotency-key",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-token-estimator",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-context-window-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-batch-cost-compare",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-webhook-health-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-rate-limit-budget",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-api-latency-credit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-human-vs-agent-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-free-credit-breakeven",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-irresistible-offer",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
    "slug": "x402-value-ladder",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-cac-payback",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-annual-plan-pricer",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-guarantee-economics",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-price-anchor",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-referral-loop",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-trial-conversion",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-ad-breakeven",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-ltv-cac",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-nrr",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-exit-valuation",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-runway",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-break-even-units",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-burn-multiple",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-price-elasticity",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-nps",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-revenue-churn",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-task-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-api-margin",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-fee-erosion",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-model-mix",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-prompt-cache-economics",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-tool-response-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-tool-registry-audit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-retry-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-fanout-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-session-growth-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-duplicate-work-tax",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-plan-churn-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-loop-overrun-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-idle-run-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-handoff-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-crash-redo-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-memory-bloat-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-tool-schema-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-eval-suite-cost",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -2423,15 +2487,71 @@
    "challenge": true
   },
   {
+   "slug": "x402-agent-overlap-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-history-reread-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-model-escalation-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-thinking-token-tax",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-secure-random",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-cold-start-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
    "slug": "x402-vision-token-cost",
    "page": 200,
    "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-structured-output-tax",
+   "page": 200,
+   "paid": 402,
    "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-wait-strategy-cost",
+   "slug": "x402-model-fallback-cost",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -2439,7 +2559,15 @@
    "challenge": true
   },
   {
-   "slug": "x402-quote-timeout-check",
+   "slug": "x402-token-latency-budget",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-model-swap-tradeoff",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -2447,7 +2575,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-price-band-fit",
+   "slug": "x402-agent-position-check",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -2455,7 +2583,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-webhook-health-check",
+   "slug": "x402-agent-budget-pacing",
    "page": 200,
    "paid": 402,
    "preview": 200,
@@ -2463,15 +2591,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-webhook-verify",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-whois",
+   "slug": "x402-agent-fleet-budget",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -2479,79 +2599,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-word-frequency",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-description-quality",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-rail-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-upto-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-clearing-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-batch-settle-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-escrow-session-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-settle-schedule-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-refund-buffer-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-mpp-fit",
+   "slug": "x402-auth-split-fit",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -2562,7 +2610,7 @@
    "slug": "x402-payto-stability",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -2570,7 +2618,7 @@
    "slug": "x402-directory-coverage",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -2578,7 +2626,7 @@
    "slug": "x402-delist-risk",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2586,7 +2634,7 @@
    "slug": "x402-price-drift",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -2602,7 +2650,7 @@
    "slug": "x402-search-rank",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2610,23 +2658,7 @@
    "slug": "x402-ontario-visibility",
    "page": 200,
    "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-protocol-coverage",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-can-i-pay",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -2634,7 +2666,7 @@
    "slug": "x402-ontario-readiness",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2658,7 +2690,7 @@
    "slug": "x402-payment-policy",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2666,140 +2698,12 @@
    "slug": "x402-agent-delegation-scope",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
   {
    "slug": "x402-refund-sla",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-proof-of-agency",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-payer-attestation",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-seller-identity",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-conditional-settlement",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-payment-hold",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-first-tx-flag",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-review-feed",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-audit-log-spec",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-insurance-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-jurisdiction-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-seller-payer-stats",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-chargeback-risk",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-dispute-log-spec",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-liability-terms",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-metered-session",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-payment-methods-manifest",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -2818,7 +2722,7 @@
    "slug": "x402-vendor-allowlist",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2842,7 +2746,7 @@
    "slug": "x402-asc-policy-bundle",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2850,7 +2754,7 @@
    "slug": "x402-ucp-readiness",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -2866,7 +2770,7 @@
    "slug": "x402-ap2-mandate-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2882,7 +2786,7 @@
    "slug": "x402-a2a-agent-card-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -2898,7 +2802,7 @@
    "slug": "x402-invoice-dispute",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -2911,130 +2815,10 @@
    "challenge": true
   },
   {
-   "slug": "x402-keyless-roi",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-earn-readiness",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-tool-reputation",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-marginal-value",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-vendor-compare",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-meeting-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-notification-priority",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-workflow-pricing",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-task-queue-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-crm-followup-roi",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-subscription-health",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-agent-unit-economics",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-delegation-cap",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-action-log-chain",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-signature-sla",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
    "slug": "x402-xrpl-address-verify",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -3050,7 +2834,7 @@
    "slug": "x402-xrpl-dispute-pack",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -3058,7 +2842,7 @@
    "slug": "x402-xrpl-micropay-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -3082,7 +2866,7 @@
    "slug": "x402-buyer-concentration",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -3098,7 +2882,7 @@
    "slug": "x402-seller-qualification",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -3114,7 +2898,7 @@
    "slug": "x402-support-deflection-roi",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -3146,7 +2930,7 @@
    "slug": "x402-abtest-runtime-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -3450,7 +3234,7 @@
    "slug": "x402-price-increase-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -3466,7 +3250,7 @@
    "slug": "x402-onboarding-ttv-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -3562,7 +3346,7 @@
    "slug": "x402-referral-program-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -3591,6 +3375,630 @@
    "challenge": true
   },
   {
+   "slug": "x402-meeting-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-notification-priority",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-workflow-pricing",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-signature-sla",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-task-queue-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-crm-followup-roi",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-subscription-health",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-unit-economics",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-delegation-cap",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-action-log-chain",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-keyless-roi",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-earn-readiness",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-tool-reputation",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-marginal-value",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-vendor-compare",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-payment-methods-manifest",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-metered-session",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-liability-terms",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-dispute-log-spec",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-chargeback-risk",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-seller-payer-stats",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-jurisdiction-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-insurance-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-audit-log-spec",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-review-feed",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-first-tx-flag",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-payment-hold",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-conditional-settlement",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-seller-identity",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-payer-attestation",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-proof-of-agency",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-protocol-coverage",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-can-i-pay",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-trust-ladder",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-market-share",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-accountant-loop",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-age-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-registry-noise-index",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-payee-binding-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-lifecycle-audit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-lnbtc-readiness",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-splits-validator",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-chain-price-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-pii-redact",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-readiness",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-payer-quality-audit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-foundation-readiness",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-monetization-gateway-readiness",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-mcp-listing-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-price-intel",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-sla-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-test-buy-readiness",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-quote-stability-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-overcharge-guard",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-buyer-conformance-suite",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-organic-bar-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-organic-progress-tracker",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-promoted-placement-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-retention-bar-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-credential-exposure",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-delivery-proof",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-dispute-pack",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-split-net",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-discovery-files",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-wait-strategy-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-quote-timeout-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-price-band-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-description-quality",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-rail-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-upto-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-clearing-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-batch-settle-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-escrow-session-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-settle-schedule-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-refund-buffer-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-mpp-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-uptime-sla-calculator",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-md-links",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
    "slug": "x402-embed-bill",
    "page": 200,
    "paid": 402,
@@ -3599,63 +4007,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-regex",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-base64",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-email-validate",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
    "slug": "x402-observability-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-cdp-event-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-session-replay-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-async-video-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-rank-tracking-cost",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -3727,7 +4079,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-agent-data-labeling-cost",
+   "slug": "x402-agent-call-minutes-cost",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -3735,7 +4087,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-agent-call-minutes-cost",
+   "slug": "x402-agent-data-labeling-cost",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -3879,6 +4231,14 @@
    "challenge": true
   },
   {
+   "slug": "x402-agent-support-resolution-cost",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
    "slug": "x402-agent-time-tracking-cost",
    "page": 200,
    "paid": 402,
@@ -3888,14 +4248,6 @@
   },
   {
    "slug": "x402-agent-seo-tools-cost",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-agent-support-resolution-cost",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -3994,7 +4346,7 @@
    "slug": "x402-agent-render-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4090,7 +4442,7 @@
    "slug": "x402-agent-password-manager-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4114,7 +4466,7 @@
    "slug": "x402-agent-stripe-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4226,7 +4578,7 @@
    "slug": "x402-agent-mpp-channel-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4258,7 +4610,7 @@
    "slug": "x402-payer-risk-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4266,7 +4618,7 @@
    "slug": "x402-agent-web-bot-auth-cost",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4311,7 +4663,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-payee-binding-check",
+   "slug": "x402-cdp-event-cost",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -4319,15 +4671,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-lifecycle-audit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-lnbtc-readiness",
+   "slug": "x402-session-replay-cost",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -4335,7 +4679,7 @@
    "challenge": true
   },
   {
-   "slug": "x402-splits-validator",
+   "slug": "x402-async-video-cost",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -4343,154 +4687,10 @@
    "challenge": true
   },
   {
-   "slug": "x402-chain-price-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-pii-redact",
+   "slug": "x402-rank-tracking-cost",
    "page": 200,
    "paid": 402,
    "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-agent-readiness",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-payer-quality-audit",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-foundation-readiness",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-monetization-gateway-readiness",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-mcp-listing-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-price-intel",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-sla-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-test-buy-readiness",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-quote-stability-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-overcharge-guard",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-buyer-conformance-suite",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-organic-bar-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-organic-progress-tracker",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-promoted-placement-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-retention-bar-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-agent-credential-exposure",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-churn-sanity-check",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4498,7 +4698,7 @@
    "slug": "x402-sandbox-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4506,7 +4706,7 @@
    "slug": "x402-image-gen-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4514,7 +4714,7 @@
    "slug": "x402-tts-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4522,7 +4722,7 @@
    "slug": "x402-video-gen-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4530,7 +4730,7 @@
    "slug": "x402-lifetime-deal-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4538,7 +4738,7 @@
    "slug": "x402-bank-link-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4546,7 +4746,7 @@
    "slug": "x402-browser-agent-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4554,7 +4754,7 @@
    "slug": "x402-ocr-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4562,7 +4762,7 @@
    "slug": "x402-ssl-cert-cost",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4570,7 +4770,7 @@
    "slug": "x402-cohort-mrr-forecast",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4578,7 +4778,7 @@
    "slug": "x402-machine-paywall-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4586,7 +4786,7 @@
    "slug": "x402-agent-autonomy-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4594,7 +4794,7 @@
    "slug": "x402-agent-permission-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4610,7 +4810,7 @@
    "slug": "x402-agent-spend-cap-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4618,7 +4818,7 @@
    "slug": "x402-agent-token-vault-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4650,7 +4850,7 @@
    "slug": "x402-tool-paywall-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4682,7 +4882,7 @@
    "slug": "x402-agent-marketplace-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4698,7 +4898,7 @@
    "slug": "x402-guided-onboarding-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4706,7 +4906,7 @@
    "slug": "x402-clearing-readiness",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4719,66 +4919,10 @@
    "challenge": true
   },
   {
-   "slug": "x402-card-vs-protocol-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-wallet-fund-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-ai-act-disclosure-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-seller-protection-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-agent-partner-conversion-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-split-payout-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-seller-traction-benchmark",
-   "page": 200,
-   "paid": 402,
-   "preview": 200,
-   "healthy": true,
-   "challenge": true
-  },
-  {
    "slug": "x402-regional-rail-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4794,14 +4938,6 @@
    "slug": "x402-funnel-gap",
    "page": 200,
    "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "mydata-precheck",
-   "page": 200,
-   "paid": 402,
    "preview": 200,
    "healthy": true,
    "challenge": true
@@ -4810,7 +4946,7 @@
    "slug": "x402-workspace-mcp-quota-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4818,7 +4954,7 @@
    "slug": "x402-price-cap-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4832,14 +4968,6 @@
   },
   {
    "slug": "x402-shibarium-rail-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-catalog-shortlist",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -4863,6 +4991,54 @@
    "challenge": true
   },
   {
+   "slug": "x402-sui-rail-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agentic-checkout-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-price-anchor-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-price-test-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-directory-listing-roi",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-budget-planner",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
    "slug": "x402-personal-agent-opt",
    "page": 200,
    "paid": 402,
@@ -4874,7 +5050,7 @@
    "slug": "x402-tron-usdt-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4882,7 +5058,7 @@
    "slug": "x402-real-volume-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4890,7 +5066,7 @@
    "slug": "x402-shopping-agent-pricing",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4914,7 +5090,7 @@
    "slug": "x402-free-competitor-fit",
    "page": 200,
    "paid": 402,
-   "preview": 200,
+   "preview": 429,
    "healthy": true,
    "challenge": true
   },
@@ -4946,7 +5122,7 @@
    "slug": "x402-billing-semantics-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
@@ -4954,20 +5130,12 @@
    "slug": "x402-undercut-response-fit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
    "slug": "x402-storefront-vs-domain-fit",
-   "page": 200,
-   "paid": 402,
-   "preview": 429,
-   "healthy": true,
-   "challenge": true
-  },
-  {
-   "slug": "x402-scout-snapshot",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -5007,6 +5175,22 @@
    "challenge": true
   },
   {
+   "slug": "x402-catalog-shortlist",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-card-vs-protocol-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 429,
+   "healthy": true,
+   "challenge": true
+  },
+  {
    "slug": "x402-payout-threshold-timing",
    "page": 200,
    "paid": 402,
@@ -5015,7 +5199,55 @@
    "challenge": true
   },
   {
-   "slug": "x402-gas-verdict",
+   "slug": "x402-wallet-fund-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-ai-act-disclosure-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-seller-protection-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-agent-partner-conversion-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-split-payout-fit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "x402-seller-traction-benchmark",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "wcag-page-audit",
    "page": 200,
    "paid": 402,
    "preview": 429,
@@ -5023,99 +5255,2938 @@
    "challenge": true
   },
   {
-   "slug": "x402-trade-verdict",
+   "slug": "cookie-consent-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-receipt-verdict",
-   "page": 200,
+   "slug": "store-social-proof-audit",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "checkout-trust-audit",
+   "page": 404,
    "paid": 402,
    "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "form-friction-audit",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "pricing-trust-audit",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "invoice-pay-guard",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "affiliate-program-audit",
+   "page": 404,
+   "paid": 402,
+   "preview": 424,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "subscription-recovery-readiness",
+   "page": 404,
+   "paid": 402,
+   "preview": 424,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "review-schema-mismatch",
+   "page": 404,
+   "paid": 402,
+   "preview": 424,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "gift-card-buy-guard",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "digital-product-detail-guard",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "invoice-create-guard",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "checkout-total-guard",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "topup-buy-guard",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "esim-buy-guard",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "invoice-status-guard",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "lookalike-domain-scan",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "dependency-trust-verdict",
+   "slug": "eori-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "agent-job-audit",
+   "slug": "npm-license-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-readiness-verdict",
+   "slug": "security-txt-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-sui-rail-fit",
+   "slug": "privacy-policy-gdpr-gap",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-agentic-checkout-fit",
+   "slug": "saas-pricing-page-extract",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-price-anchor-fit",
+   "slug": "pypi-license-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-agent-budget-planner",
+   "slug": "openapi-agent-readiness-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-price-test-fit",
+   "slug": "adstxt-audit",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-directory-listing-roi",
+   "slug": "fatca-giin-check",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
    "challenge": true
   },
   {
-   "slug": "x402-refund-promise-verdict",
+   "slug": "mic-lookup",
    "page": 200,
    "paid": 402,
-   "preview": 429,
+   "preview": 200,
    "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "nonprofit-eligibility-check",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "bundle-payee-clearance",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "agent-payee-checks",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "bundle-vendor-onboarding",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "bundle-x402-seller-audit",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "counterparty-dossier",
+   "page": 200,
+   "paid": 402,
+   "preview": 200,
+   "healthy": true,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-fee-net-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-fee-gross-up-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-proration-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-trial-end-scheduler",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-dunning-retry-schedule",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-dispute-deadline-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-dispute-evidence-checklist",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-refund-window-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-payout-date-estimator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-connect-split-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "eu-vat-rate-lookup",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "eu-vat-number-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "iban-checksum-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "card-bin-network-detector",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "card-number-luhn-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-tiered-usage-price-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-coupon-schedule-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-webhook-signature-verifier",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stripe-webhook-event-router",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "subscription-mrr-normalizer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "shopify-plan-fee-comparator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "product-margin-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "discount-stack-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "free-shipping-threshold-optimizer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "shipping-zone-rate-lookup",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "dimensional-weight-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "shopify-product-csv-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "shopify-handle-slug-generator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "sku-generator-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "inventory-reorder-point-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "eoq-order-quantity-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "return-rate-cost-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "cart-abandonment-recovery-math",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "shopify-storefront-public-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "product-page-schema-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "price-ending-psychology-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "bundle-pricing-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "gift-card-liability-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "sales-tax-nexus-threshold-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "landed-cost-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "lead-score-rule-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "deal-pipeline-weighted-forecast",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "sales-cycle-length-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "crm-duplicate-record-detector",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-address-role-classifier",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "company-domain-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "meeting-followup-date-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "utm-campaign-url-builder",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "utm-parameter-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "landing-page-form-field-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "conversion-rate-significance-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "ab-test-sample-size-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "funnel-stage-dropoff-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "contact-enrichment-format-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "phone-number-e164-normalizer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "business-days-between-dates",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "seo-title-meta-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "heading-structure-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "canonical-tag-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "robots-txt-rule-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "sitemap-url-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "internal-link-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "broken-link-checker-batch",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "redirect-chain-tracer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "keyword-density-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "readability-score-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "word-count-content-stats",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "serp-title-pixel-width-estimator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "meta-description-generator-template",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "hreflang-tag-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "open-graph-tag-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "structured-data-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "domain-age-lookup",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "backlink-anchor-profile-classifier",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "json-path-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "json-schema-validator-lite",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "csv-to-json-converter",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "json-to-csv-flattener",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "xml-to-json-converter",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "cron-expression-explainer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "cron-next-runs-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "webhook-payload-field-mapper",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "text-template-renderer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "regex-pattern-tester",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "date-format-converter",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "timezone-meeting-converter",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "list-dedupe-sort-transform",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "conditional-rule-evaluator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "availability-slot-generator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "meeting-timezone-overlap-finder",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "buffer-time-schedule-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "recurring-event-expander",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "business-hours-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "no-show-rate-cost-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "booking-page-copy-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "calendar-invite-ics-generator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "ics-file-parser",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "round-robin-assignment-picker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "appointment-reminder-schedule",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "working-days-deadline-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "time-duration-humanizer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "scheduling-link-slug-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "contract-date-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "contract-party-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "contract-amount-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "notice-period-deadline-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "auto-renewal-risk-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "nda-term-checklist-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "signature-block-generator",
+   "page": 404,
+   "paid": null,
+   "preview": 200,
+   "healthy": false
+  },
+  {
+   "slug": "document-version-diff-stats",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "pdf-metadata-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "contract-obligation-date-list",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "governing-law-jurisdiction-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "liability-cap-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "payment-terms-parser",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "invoice-due-date-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "support-ticket-urgency-scorer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "sla-response-deadline-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "support-sentiment-keyword-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "ticket-category-classifier-rules",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "first-response-time-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "csat-score-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "help-center-article-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "chat-transcript-summarizer-stats",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "support-macros-variable-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "inbox-volume-forecaster",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "agent-workload-balancer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "deflection-rate-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "support-email-thread-parser",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "bug-report-completeness-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "stack-trace-parser",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "error-fingerprint-generator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "http-status-code-explainer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "error-budget-burn-rate-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "latency-percentile-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "log-line-parser",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "semver-version-comparator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "semver-range-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "dependency-version-drift-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "env-file-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "api-response-time-budget-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "incident-timeline-builder",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "retry-backoff-schedule-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "retention-cohort-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "funnel-conversion-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "dau-wau-mau-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "session-duration-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "feature-adoption-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "experiment-result-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "bounce-rate-session-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "traffic-source-classifier",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "user-agent-parser",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "bot-traffic-filter-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "pageview-geo-aggregator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "conversion-window-attributor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "goal-completion-rate-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "analytics-event-schema-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "churn-risk-usage-scorer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "north-star-metric-decomposer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "spf-record-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "dkim-record-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "dmarc-record-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-authentication-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "mx-record-lookup",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-list-hygiene-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-typo-domain-suggester",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "subject-line-spam-word-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "subject-line-length-preview",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "open-click-rate-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 200,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-engagement-segmenter",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "send-time-timezone-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "unsubscribe-rate-alert-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "welcome-sequence-schedule-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-html-link-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "list-growth-rate-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "gumroad-fee-net-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "lemon-squeezy-fee-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "digital-product-price-ladder-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "pay-what-you-want-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "course-launch-revenue-projector",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "affiliate-commission-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "product-file-delivery-checklist",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "sales-page-copy-structure-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "refund-rate-impact-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "subscription-creator-revenue-projector",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "discount-code-expiry-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "vat-moss-digital-sales-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "creator-tax-estimate-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "bundle-revenue-split-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "form-field-validation-rules-generator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "survey-response-cleaner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "nps-score-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "likert-scale-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "form-completion-rate-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "quiz-score-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "intake-qualifier-rule-evaluator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "survey-sample-margin-error",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "multiple-choice-results-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "open-text-response-clusterer-keywords",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "form-spam-submission-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "conditional-logic-path-tester",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "date-of-birth-age-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "consent-checkbox-audit",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "airtable-formula-generator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "notion-database-property-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "csv-column-type-profiler",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "data-table-dedupe-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "markdown-outline-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "notion-page-structure-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "database-schema-diff-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "field-naming-convention-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "record-completeness-scorer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "lookup-join-preview-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "pivot-table-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "text-slug-url-generator-batch",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "document-reading-time-estimator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "story-point-velocity-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "cycle-time-percentile-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "rice-prioritization-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "ice-scoring-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "moscow-priority-sorter",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "sprint-capacity-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "burndown-projection-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "bug-severity-triage-scorer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "changelog-version-bump-decider",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "issue-title-quality-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "estimation-pert-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "wip-limit-flow-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "roadmap-quarter-date-mapper",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "vercel-bandwidth-cost-estimator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "serverless-function-cost-estimator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "supabase-plan-usage-estimator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "postgres-query-explain-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "sql-query-safety-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "database-index-advisor-rules",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "dns-record-lookup-bundle",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "dns-propagation-consistency-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "ssl-certificate-expiry-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "http-security-headers-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "csp-header-policy-builder",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "cors-policy-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "cache-control-header-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "image-weight-page-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "core-web-vitals-budget-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "environment-variable-diff-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "password-strength-policy-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "jwt-token-decoder-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "session-timeout-policy-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "otp-code-format-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "totp-secret-format-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "username-availability-format-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "oauth-scope-set-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "redirect-uri-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "magic-link-expiry-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "account-lockout-policy-simulator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-verification-token-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "role-permission-matrix-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "transactional-email-template-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "bounce-rate-deliverability-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-header-parser",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "message-id-generator-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-address-syntax-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "disposable-email-domain-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "smtp-error-code-classifier",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-warmup-schedule-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "inbox-placement-signal-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "webhook-event-dedupe-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "email-send-rate-limiter-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "reply-to-routing-parser",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "markdown-table-generator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "release-notes-generator-template",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "mrr-movement-breakdown-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "gross-net-revenue-retention-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "customer-churn-rate-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "revenue-churn-rate-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "ltv-calculator-saas",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "cac-payback-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "arpu-arpa-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "saas-rule-of-40-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "burn-multiple-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "runway-cashflow-projector",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "cohort-revenue-retention-table",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "expansion-revenue-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "trial-conversion-funnel-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "pricing-tier-mix-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "dunning-recovery-rate-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "annual-vs-monthly-plan-mix-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "saas-magic-number-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "benchmark-percentile-placer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "social-post-length-validator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "hashtag-extractor-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "best-time-to-post-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "content-calendar-gap-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "link-in-bio-page-auditor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "social-engagement-rate-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "caption-readability-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "utm-social-campaign-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "video-caption-duration-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "image-aspect-ratio-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "posting-cadence-consistency-scorer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "mention-and-link-extractor",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "color-contrast-ratio-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "hex-rgb-hsl-color-converter",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "brand-color-palette-generator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "color-blindness-simulator-values",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "font-size-scale-generator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "spacing-scale-generator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "image-dimension-resize-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "favicon-size-set-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "svg-file-optimizer-checker",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "design-token-export-converter",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "logo-clearspace-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "print-size-dpi-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "invoice-total-tax-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "expense-category-classifier-rules",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "bank-reconciliation-matcher",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "accounts-receivable-aging-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "depreciation-schedule-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "loan-amortization-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "compound-interest-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "break-even-point-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "gross-profit-margin-analyzer",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "sales-tax-filing-deadline-planner",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "payroll-gross-to-net-estimator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "currency-conversion-fee-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "sla-uptime-budget-calculator",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "inference-route-value-verdict",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "digital-purchase-margin-guard",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "seller-wash-revenue-score",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "endpoint-demand-quality-score",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "agent-call-profitability-guard",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "paid-call-repeat-probability",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "market-data-decision-score",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
+   "challenge": true
+  },
+  {
+   "slug": "enrichment-lead-quality-verdict",
+   "page": 404,
+   "paid": 402,
+   "preview": 429,
+   "healthy": false,
    "challenge": true
   }
  ]
