@@ -70,6 +70,10 @@ export const sellerScoreTool = {
     domain: { description: "Seller domain to score, e.g. seller.com" },
   },
   required: ["domain"],
+  // url= alias (30 Dec 2026, repeat buyer Agorean hit this: listing page links
+  // use url=; preview/paid wrappers whitelist tool.params and apply these
+  // aliases before validate, so the alias must be declared here too).
+  paramAliases: { url: "domain" },
   exampleQuery: { domain: "sipiteno.com" },
   outputSchema: {
     type: "object",

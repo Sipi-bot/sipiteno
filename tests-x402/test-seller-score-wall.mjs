@@ -102,6 +102,7 @@ ok("url alias accepted", sellerScoreTool.validate({ url: "seller.com" }).ok === 
 ok("url alias full https URL normalizes", sellerScoreTool.validate({ url: "https://seller.com/api/x402/t" }).ok === true && sellerScoreTool.validate({ url: "https://seller.com/api/x402/t" }).value.domain === "seller.com");
 ok("domain still primary", sellerScoreTool.validate({ domain: "seller.com" }).value.domain === "seller.com");
 ok("domain wins over url when both set", sellerScoreTool.validate({ domain: "a.com", url: "b.com" }).value.domain === "a.com");
+ok("paramAliases maps url to domain for preview/paid wrappers", sellerScoreTool.paramAliases && sellerScoreTool.paramAliases.url === "domain");
 
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
