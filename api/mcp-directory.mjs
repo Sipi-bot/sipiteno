@@ -70,11 +70,11 @@ export const TOOLS = [
       tool: { type: ["string", "null"] }, url: { type: "string" }, method: { type: "string" }, status: { type: "integer" },
       x402_version: { type: ["integer", "null"] },
       accepts: { type: "array", items: obj({
-        scheme: { type: ["string", "null"] }, network: { type: ["string", "null"] }, asset: { type: ["string", "null"] },
+        scheme: { type: ["string", "null"] }, network: { type: ["string", "null"] }, network_name: { type: ["string", "null"] }, asset: { type: ["string", "null"] },
         asset_symbol: { type: ["string", "null"] }, amount_atomic: { type: ["string", "null"] }, price: { type: ["string", "null"] },
         pay_to: { type: ["string", "null"] }, max_timeout_seconds: { type: ["integer", "null"] },
       }) },
-      payment_required_header: { type: ["string", "null"] }, checked_at: { type: "string" }, paid: { type: "boolean" },
+      challenge_source: { type: "string" }, payment_required_header: { type: ["string", "null"] }, checked_at: { type: "string" }, paid: { type: "boolean" },
     }, ["url", "status", "accepts"]),
     annotations: { title: "Read live price quote", ...RO, openWorldHint: true },
   },

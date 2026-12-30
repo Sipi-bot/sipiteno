@@ -371,6 +371,12 @@
                     "integer",
                     "null"
                   ]
+                },
+                "network_name": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [],
@@ -388,6 +394,9 @@
           },
           "paid": {
             "type": "boolean"
+          },
+          "challenge_source": {
+            "type": "string"
           }
         },
         "required": [

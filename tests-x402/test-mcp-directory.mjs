@@ -207,6 +207,29 @@ ok(atomicToDecimal("10000000000000000", 18) === "0.01" && atomicToDecimal("5000"
   ok(full.length === 1032, "/mcp tools/list still returns 1032 tools, same as main after PR #88 (" + full.length + ")");
 }
 
+// Every successful result conforms to its declared top-level and nested output schema fields.
+{
+  const header = liveHeader;
+  const calls = [["search_tools", { query: "domain", limit: 2 }], ["get_tool", { name: "domain-trust" }], ["get_quote", { name: "domain-trust" }], ["list_categories", {}], ["catalog_stats", {}]];
+  const check = (schema, value, path, errs) => {
+    if (!schema || value == null) return;
+    if (Array.isArray(value)) { if (schema.items) value.forEach((v, i) => check(schema.items, v, path + "[" + i + "]", errs)); return; }
+    if (typeof value === "object" && schema.properties) {
+      for (const k of Object.keys(value)) {
+        if (!(k in schema.properties)) { if (schema.additionalProperties === false) errs.push(path + "." + k); }
+        else check(schema.properties[k], value[k], path + "." + k, errs);
+      }
+      for (const k of schema.required || []) if (!(k in value)) errs.push(path + "." + k + " missing");
+    }
+  };
+  for (const [name, args] of calls) {
+    const r = await call(tool(name, args), { fetch: mockFetch(402, { "payment-required": header }, "{}") });
+    const errs = [];
+    check(TOOLS.find((t) => t.name === name).outputSchema, r.body.result.structuredContent, name, errs);
+    ok(r.body.result.isError === false && errs.length === 0, name + " structuredContent matches outputSchema " + JSON.stringify(errs));
+  }
+}
+
 if (process.env.LIVE === "1") {
   const r = await call(tool("get_quote", { name: "domain-trust" }));
   const s = r.body.result.structuredContent;
