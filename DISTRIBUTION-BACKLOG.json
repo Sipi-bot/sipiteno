@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-30T16:01:22.657Z :: the402 sent 5, 200 5, total submitted 559 | payapi sent 0, 200 0, total tracked 626 | 402index sent 5, ok 5, total 825",
+  "updated": "catalog-sweep-trio 2026-12-30T17:01:19.397Z :: the402 sent 4, 200 3, total submitted 557 | payapi sent 0, 200 0, total tracked 626 | 402index sent 5, ok 5, total 830",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1322,7 +1322,12 @@
     "x402-agent-legal-cost",
     "x402-agent-lms-cost",
     "x402-agent-plagiarism-cost",
-    "x402-agent-whiteboard-cost"
+    "x402-agent-whiteboard-cost",
+    "x402-agent-password-manager-cost",
+    "x402-agent-webhosting-cost",
+    "x402-agent-slack-cost",
+    "x402-agent-stripe-cost",
+    "x402-agent-cloudflare-cost"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -2777,7 +2782,12 @@
     "contract-obligation-date-list",
     "governing-law-jurisdiction-extractor",
     "liability-cap-extractor",
-    "payment-terms-parser"
+    "payment-terms-parser",
+    "invoice-due-date-calculator",
+    "support-ticket-urgency-scorer",
+    "sla-response-deadline-calculator",
+    "support-sentiment-keyword-analyzer",
+    "ticket-category-classifier-rules"
   ],
   "pbb_covered": 655,
   "pbb_missing": 0,
@@ -3620,9 +3630,7 @@
     "x402-buyer-conformance-suite",
     "x402-organic-bar-check",
     "x402-organic-progress-tracker",
-    "x402-promoted-placement-fit",
-    "x402-retention-bar-check",
-    "x402-agent-credential-exposure"
+    "x402-promoted-placement-fit"
   ],
   "audit_20261216": {
     "manifest": 597,
