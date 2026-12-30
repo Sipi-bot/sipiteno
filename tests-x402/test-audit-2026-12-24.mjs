@@ -78,7 +78,11 @@ ok(thai.ok && thai.result.verdict === "inconclusive" && thai.result.verdict !== 
 const cached = await sanctionsScreenTool.run({ name: "Vladimir Putin", type: "individual", country: null, birthYear: null, minScore: 0.88 }, { fetch: async () => { throw new Error("should not download"); } });
 ok(cached.ok && cached.result.lists.cache === "fresh", "parsed OFAC lists served from module memory cache");
 
-// --- P1-1 fail-closed validation before 402 ---
+// --- P1-1 unpaid explicit invalid input: 402 wall with param_check ---
+// Contract chosen 30 Dec 2026 (CI fix test 402): directory and buyer harnesses
+// require a 402 challenge, so unpaid invalid input is not a bare 400. The wall
+// carries param_check.param_error, no fetch runs before payment, and invalid
+// input is still rejected after settlement with no charge.
 const bareVat = await call("vat-check");
 ok(bareVat.code === 402, "bare GET /api/x402/vat-check still returns 402");
 const barePage = await call("page-read");
@@ -89,17 +93,17 @@ const noBodyPost = await call("injection-screen", { method: "POST", headers: { "
 ok(noBodyPost.code === 402, "POST injection-screen with no body still returns 402");
 
 const badVat = await call("vat-check", { query: { vat: "INVALID" } });
-ok(badVat.code === 400 && badVat.body.ok === false && badVat.body.charged === false, "?vat=INVALID returns 400 before 402");
+ok(badVat.code === 402 && badVat.body.error === "Payment required" && typeof badVat.body.param_check?.param_error === "string" && badVat.body.param_check.param_error.length > 0, "?vat=INVALID returns 402 wall with param_check.param_error");
 const ssrf = await call("page-read", { query: { url: "http://127.0.0.1/" } });
-ok(ssrf.code === 400 && /host_not_allowed|invalid_url/.test(ssrf.body.error) && ssrf.body.charged === false, "?url=127.0.0.1 returns 400 before 402");
+ok(ssrf.code === 402 && ssrf.body.error === "Payment required" && /host_not_allowed|invalid_url/.test(ssrf.body.param_check?.param_error || ""), "?url=127.0.0.1 returns 402 wall with param_check host_not_allowed/invalid_url");
 const local = await call("page-read", { query: { domain: "localhost", url: "http://localhost/" } });
-ok(local.code === 400, "localhost URL returns 400 before 402");
+ok(local.code === 402 && typeof local.body.param_check?.param_error === "string" && local.body.param_check.param_error.length > 0, "localhost URL returns 402 wall with param_check.param_error");
 const meta = await call("page-read", { query: { url: "http://169.254.169.254/" } });
-ok(meta.code === 400 && meta.body.error === "host_not_allowed", "metadata IP returns 400 host_not_allowed");
+ok(meta.code === 402 && meta.body.param_check?.param_error === "host_not_allowed", "metadata IP returns 402 wall with param_check host_not_allowed");
 const fileUrl = await call("page-read", { query: { url: "file:///etc/passwd" } });
-ok(fileUrl.code === 400, "file:// URL returns 400 before 402");
+ok(fileUrl.code === 402 && typeof fileUrl.body.param_check?.param_error === "string" && fileUrl.body.param_check.param_error.length > 0, "file:// URL returns 402 wall with param_check.param_error");
 const mapped = await call("page-read", { query: { url: "http://[::ffff:7f00:1]/" } });
-ok(mapped.code === 400, "[::ffff:7f00:1] returns 400 before 402");
+ok(mapped.code === 402 && typeof mapped.body.param_check?.param_error === "string" && mapped.body.param_check.param_error.length > 0, "[::ffff:7f00:1] returns 402 wall with param_check.param_error");
 ok(String(bareVat.h["access-control-expose-headers"] || "").includes("WWW-Authenticate"), "CORS exposes WWW-Authenticate");
 
 // --- P1-2 csv delimiter + ragged_rows ---
