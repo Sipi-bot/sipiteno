@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-30T22:02:08.416Z :: the402 sent 1, 200 0, total submitted 566 | payapi sent 0, 200 0, total tracked 626 | 402index sent 5, ok 5, total 853",
+  "updated": "catalog-sweep-trio 2026-12-30T23:02:31.984Z :: the402 sent 1, 200 0, total submitted 571 | payapi sent 5, 200 5, total tracked 631 | 402index sent 5, ok 5, total 858",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1347,7 +1347,12 @@
     "x402-payer-risk-cost",
     "x402-agent-web-bot-auth-cost",
     "x402-figma-seat-cost",
-    "x402-search-api-cost"
+    "x402-search-api-cost",
+    "x402-image-cdn-cost",
+    "x402-realtime-connections-cost",
+    "x402-headless-cms-cost",
+    "x402-sandbox-fit",
+    "x402-image-gen-cost"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -1975,7 +1980,12 @@
     "x402-agent-marketplace-fit submitted",
     "x402-net-terms-vs-instant-fit submitted",
     "x402-guided-onboarding-fit submitted",
-    "x402-clearing-readiness submitted"
+    "x402-clearing-readiness submitted",
+    "x402-kya-tier-fit submitted",
+    "x402-regional-rail-fit submitted",
+    "x402-chain-fit submitted",
+    "x402-funnel-gap submitted",
+    "x402-workspace-mcp-quota-fit submitted"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -2830,7 +2840,12 @@
     "env-file-validator",
     "api-response-time-budget-checker",
     "incident-timeline-builder",
-    "retry-backoff-schedule-calculator"
+    "retry-backoff-schedule-calculator",
+    "retention-cohort-calculator",
+    "funnel-conversion-analyzer",
+    "dau-wau-mau-calculator",
+    "session-duration-analyzer",
+    "feature-adoption-calculator"
   ],
   "pbb_covered": 655,
   "pbb_missing": 0,
@@ -3682,7 +3697,12 @@
     "x402-agent-proxy-cost",
     "x402-agent-captcha-cost",
     "x402-agent-voip-cost",
-    "x402-agent-bug-bounty-cost"
+    "x402-agent-bug-bounty-cost",
+    "x402-agent-job-board-cost",
+    "x402-agent-conference-cost",
+    "x402-agent-ecommerce-cost",
+    "x402-agent-legal-cost",
+    "x402-agent-lms-cost"
   ],
   "audit_20261216": {
     "manifest": 597,
