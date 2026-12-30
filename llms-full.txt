@@ -551,6 +551,7 @@
 - [Retention Cohort Calculator](https://sipiteno.com/x402-tools/retention-cohort-calculator)
 - [Retry Backoff Schedule Calculator](https://sipiteno.com/x402-tools/retry-backoff-schedule-calculator)
 - [Return Rate Cost Calculator](https://sipiteno.com/x402-tools/return-rate-cost-calculator)
+- [Returns Shipping Clarity](https://sipiteno.com/x402-tools/returns-shipping-clarity)
 - [Revenue Churn Rate Calculator](https://sipiteno.com/x402-tools/revenue-churn-rate-calculator)
 - [Review Schema Mismatch](https://sipiteno.com/x402-tools/review-schema-mismatch)
 - [Rice Prioritization Calculator](https://sipiteno.com/x402-tools/rice-prioritization-calculator)
