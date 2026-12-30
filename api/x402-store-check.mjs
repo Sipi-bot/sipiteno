@@ -118,7 +118,7 @@ export default async function handler(req, res, deps = {}) {
       network: ev.network || null,
       tx_hash: ev.tx_hash || null,
       payer: ev.payer || null,
-    }, { env, fetch: fetchImpl });
+    }, { env, fetch: fetchImpl, req });
   }
   if (!PAY_TO) { await record(503, { billed: "error" }); return res.status(503).json({ error: "not_configured" }); }
 
