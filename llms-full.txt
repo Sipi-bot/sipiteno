@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1027 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1028 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -550,6 +550,7 @@
 - [Retention Cohort Calculator](https://sipiteno.com/x402-tools/retention-cohort-calculator)
 - [Retry Backoff Schedule Calculator](https://sipiteno.com/x402-tools/retry-backoff-schedule-calculator)
 - [Return Rate Cost Calculator](https://sipiteno.com/x402-tools/return-rate-cost-calculator)
+- [Returns Shipping Clarity](https://sipiteno.com/x402-tools/returns-shipping-clarity)
 - [Revenue Churn Rate Calculator](https://sipiteno.com/x402-tools/revenue-churn-rate-calculator)
 - [Review Schema Mismatch](https://sipiteno.com/x402-tools/review-schema-mismatch)
 - [Rice Prioritization Calculator](https://sipiteno.com/x402-tools/rice-prioritization-calculator)
@@ -1402,7 +1403,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1027 paid tools)
+## x402 tools: full list (1028 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -1706,6 +1707,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Retention Cohort Calculator](https://sipiteno.com/x402-tools/retention-cohort-calculator): $0.02 per call
 - [Retry Backoff Schedule Calculator](https://sipiteno.com/x402-tools/retry-backoff-schedule-calculator): $0.003 per call
 - [Return Rate Cost Calculator](https://sipiteno.com/x402-tools/return-rate-cost-calculator): $0.005 per call
+- [Returns Shipping Check](https://sipiteno.com/x402-tools/returns-shipping-clarity): $0.02 per call
 - [Revenue Churn Rate Calculator](https://sipiteno.com/x402-tools/revenue-churn-rate-calculator): $0.005 per call
 - [Review Schema Check](https://sipiteno.com/x402-tools/review-schema-mismatch): $0.02 per call
 - [RICE Prioritization Calculator](https://sipiteno.com/x402-tools/rice-prioritization-calculator): $0.008 per call
