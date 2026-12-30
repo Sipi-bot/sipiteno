@@ -45,6 +45,10 @@ h3{font-size:1rem;margin:0 0 6px}
 [id]{scroll-margin-top:16px}
 a{overflow-wrap:anywhere}
 @media(max-width:520px){pre{font-size:11px;padding:10px 6px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:10px}dd:last-child{margin-bottom:0}}
+@media(max-width:768px){
+code.endpoint-url,.tool .muted code{display:inline-block;max-width:100%;white-space:normal;overflow-wrap:break-word}
+code.endpoint-url{font-size:13px;letter-spacing:-.02em}
+}
 </style>
 </head>
 <body>
@@ -61,7 +65,7 @@ a{overflow-wrap:anywhere}
 <h2>Read-only directory server</h2>
 <p>The directory server uses Streamable HTTP and requires no authentication. It is free and read-only: it never pays, signs or sends a payment.</p>
 <dl>
-<dt>Endpoint</dt><dd><code>https://sipiteno.com/mcp/directory</code></dd>
+<dt>Endpoint</dt><dd><code class="endpoint-url">https://sipiteno.com/mcp/directory</code></dd>
 <dt>Transport</dt><dd>Streamable HTTP</dd>
 <dt>Authentication</dt><dd>None</dd>
 <dt>Access</dt><dd>Read-only; no payments</dd>
@@ -102,9 +106,9 @@ a{overflow-wrap:anywhere}
 <div class="card">
 <h2>Add the server to Claude</h2>
 <ol>
-<li>In Claude, open <strong>Customize &gt; Connectors</strong> and select <strong>Add custom connector</strong>. On Team and Enterprise plans, an organization owner can add it under <strong>Organization settings &gt; Connectors</strong>.</li>
-<li>Enter a name, such as <strong>Sipiteno Directory</strong>, and use the remote MCP server URL <code>https://sipiteno.com/mcp/directory</code>.</li>
-<li>Leave the OAuth settings empty, then select <strong>Add</strong>.</li>
+<li>Open the Claude Connectors directory (in the desktop app, <strong>Customize &gt; Connectors</strong>, or <strong>Plugins</strong>), select <strong>Add</strong>, then <strong>Add custom connector</strong>.</li>
+<li>Enter the URL <code class="endpoint-url">https://sipiteno.com/mcp/directory</code>, add a name if asked, and select <strong>Continue</strong>.</li>
+<li>Choose <strong>No sign-in</strong> if Claude asks for a sign-in method, then select <strong>Add</strong>.</li>
 </ol>
 <p class="muted"><a href="https://claude.com/docs/connectors/custom/remote-mcp">Claude documentation: third-party connectors with remote MCP</a></p>
 </div>
