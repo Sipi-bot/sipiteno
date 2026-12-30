@@ -21,13 +21,13 @@ jobs:
       - run: npx eslint .
       - name: Discovery counts match the paid registry
         run: node scripts/check-discovery-counts.mjs
+      - name: email_send annotation test
+        run: node tests-x402/test-mcp-email-send-annotation.mjs
       - name: x402 readiness verdict tests
         run: |
           node tests-x402/test-x402-readiness-verdict.mjs
           node tests-x402/test-x402-readiness-verdict-aws.mjs
           node tests-x402/test-x402-readiness-verdict-header.mjs
-      - name: email_send annotation test
-        run: node tests-x402/test-mcp-email-send-annotation.mjs
       - name: Audit regression tests
         run: node tests-x402/test-audit-2026-12-24.mjs
       - name: Vendor-risk MCP tests
