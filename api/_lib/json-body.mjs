@@ -1,7 +1,8 @@
 // Fail-closed JSON body parser for preview and paid POST endpoints.
 export const MAX_JSON_BYTES = 1_000_000;
-// Unpaid probes must see a 402 in about a second. A declared body that never
-// finishes used to sit until the 3s stream timer (or Vercel's 30s maxDuration).
+// Unpaid probes must see a 402 in about a second once the body is readable.
+// A declared HTTP/1.1 body that never finishes does not reach this parser on
+// Vercel: the platform waits for the body before middleware or the function.
 export const DEFAULT_BODY_WAIT_MS = 800;
 
 function byteLength(value) {

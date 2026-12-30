@@ -24,3 +24,4 @@ Use this skill when a user or agent is about to sign a transaction, pay an invoi
 
 - These are checks, not legal, tax or financial advice.
 - Prices come from the live 402 challenge. Trust the challenge, not this file.
+- Send the complete POST body. Vercel holds an HTTP/1.1 request until every declared byte or the last chunk arrives, before middleware, the paid function, or static files run. A stalled body gets no 402. Finish the body, then read the challenge. A stalled HTTP/2 POST fails with 500 instead of hanging.
