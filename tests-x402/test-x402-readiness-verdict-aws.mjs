@@ -1,5 +1,5 @@
 // tests for aws-fiat flavor detection in x402-readiness-verdict
-import { readinessVerdict } from "/Users/sipi/sipiteno/api/_lib/x402tools/x402-readiness-verdict.mjs";
+import { readinessVerdict } from "../api/_lib/x402tools/x402-readiness-verdict.mjs";
 
 let passed = 0;
 let failed = 0;

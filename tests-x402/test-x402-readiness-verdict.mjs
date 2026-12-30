@@ -35,7 +35,7 @@ const goodWall = {
     x402Version: 2, error: "Payment required",
     accepts: [{ scheme: "exact", network: "eip155:8453", amount: "100000", asset: "0xabc", payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", maxTimeoutSeconds: 60 }],
   },
-  payment_required: 'id="abc", method="tempo"',
+  payment_required: undefined,
   access_control_allow_origin: "*",
   reason: null,
 };
