@@ -1,3 +1,4 @@
+import { configuredPayTo } from "./pay-to.mjs";
 // Counterparty pre-clearance: one structured verdict from existing vendor-risk
 // implementations. Preview mode calls each tool's free preview path; paid mode
 // is not a single x402 resource (component paid tools already settle separately).
@@ -228,7 +229,7 @@ export async function runCounterpartyPreclearance(value, deps = {}, { preview = 
     ],
     paid_upgrade: {
       note: "This bundle preview is free. Full component results use the existing paid tools on https://sipiteno.com/mcp (vendor_legal_audit, domain_trust, uk_officers_psc, sanctions_screen, iban_check) over x402 USDC on Base or BSC.",
-      payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      payTo: configuredPayTo(),
       components: [
         { tool: "vendor_legal_audit", http: "https://sipiteno.com/api/x402/vendor-legal-audit" },
         { tool: "domain_trust", http: "https://sipiteno.com/api/x402/domain-trust" },

@@ -2,7 +2,7 @@
 import http from "node:http";
 import handler from "../api/x402/[tool].mjs";
 import { dohLookup } from "./doh-lookup.mjs";
-process.env.SIPI_X402_PAY_TO_WALLET ||= "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+process.env.SIPI_X402_PAY_TO_WALLET ||= "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 http.createServer(async (rq, rs) => {
   const u = new URL(rq.url, "http://x");
   const m = u.pathname.match(/^\/api\/x402\/([a-z-]+)$/);

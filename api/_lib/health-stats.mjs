@@ -1,8 +1,9 @@
+import { configuredPayTo } from "./pay-to.mjs";
 // Daily health cron + read-only weekly stats. Both are private (Vercel CRON_SECRET or SOS_DB_KEY).
 import { logCall, rpc, cronAuthorized, HEALTH_HEADER } from "./call-log.mjs";
 import { getSql, pgPing, pgPrune } from "./pg.mjs";
 
-export const PAY_TO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+export const PAY_TO = configuredPayTo();
 export const ORIGIN = "https://sipiteno.com";
 export const RETENTION_DAYS = 90;
 

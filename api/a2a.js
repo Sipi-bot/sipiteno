@@ -62,7 +62,7 @@ const paymentTerms = {
       network: 'eip155:8453',
       amount: '10000',
       asset: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913',
-      payTo: '0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85',
+      payTo: (String(process.env.SIPI_X402_PAY_TO_WALLET || "").trim() || "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"),
       maxTimeoutSeconds: 60,
       extra: { name: 'USD Coin', version: '2' }
     },
@@ -71,7 +71,7 @@ const paymentTerms = {
       network: 'eip155:56',
       amount: '10000000000000000',
       asset: '0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d',
-      payTo: '0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85',
+      payTo: (String(process.env.SIPI_X402_PAY_TO_WALLET || "").trim() || "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"),
       maxTimeoutSeconds: 300,
       extra: { assetTransferMethod: 'permit2' }
     }

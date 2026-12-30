@@ -1,3 +1,4 @@
+import { configuredPayTo } from "../pay-to.mjs";
 // Shared helpers for Wave 2 agentic clone tools.
 // SSRF fetch uses the repo guard in net.mjs (per-hop DNS, private ranges, redirects).
 import net from "node:net";
@@ -5,7 +6,7 @@ import dns from "node:dns";
 import { guardedFetch as repoGuardedFetch } from "./net.mjs";
 
 export const UA = "SipitenoBot/1.0 (+https://sipiteno.com)";
-export const PAY_TO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+export const PAY_TO = configuredPayTo();
 export const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const USDC_BSC = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d";
 

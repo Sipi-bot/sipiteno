@@ -1,3 +1,4 @@
+import { configuredPayTo } from "./pay-to.mjs";
 export const VENDOR_RISK_DOCS_HTML = `<!doctype html>
 <html lang="en">
 <head>
@@ -77,7 +78,7 @@ footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font
   -d '{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"fatca_giin_check","arguments":{"giin":"09XCEX.00000.LE.826"}}}'</pre>
 
 <h2>Paid upgrade</h2>
-<p>Unpaid calls never charge. To buy the full result for an existing paid tool, retry the same <code>tools/call</code> with <code>params._meta["x402/payment"]</code>. Payee: <code>0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85</code> (USDC on Base or BSC). <code>counterparty_preclearance</code> is preview-only on this endpoint; pay the component tools for full records.</p>
+<p>Unpaid calls never charge. To buy the full result for an existing paid tool, retry the same <code>tools/call</code> with <code>params._meta["x402/payment"]</code>. Payee: <code>${configuredPayTo()}</code> (USDC on Base or BSC). <code>counterparty_preclearance</code> is preview-only on this endpoint; pay the component tools for full records.</p>
 
 <h2>Errors</h2>
 <p>Bad input fails closed with a JSON-RPC error (<code>-32602</code>). Unknown tools are rejected. Discovery: <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>

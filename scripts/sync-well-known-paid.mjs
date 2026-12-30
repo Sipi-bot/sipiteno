@@ -1,3 +1,4 @@
+import { configuredPayTo } from "../api/_lib/pay-to.mjs";
 // Both well-known discovery files list exactly the PAID registry.
 // Canonical rewrite: resources and services are generated from the same tool
 // objects, so category, tags, preview, method and price cannot drift apart.
@@ -6,7 +7,7 @@ import { PAID } from "../api/mcp-x402.mjs";
 import { applyDiscoveryFacilitator } from "../api/_lib/x402-paid.mjs";
 import { discoveryFor } from "../api/_lib/x402-discovery-meta.mjs";
 
-const PAY_TO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAY_TO = configuredPayTo();
 const ASSET_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 const ASSET_BSC = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d";
 
@@ -121,6 +122,8 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
       payTo: PAY_TO,
     },
   ];
+  if ("payTo" in d) d.payTo = PAY_TO;
+  if ("pay_to" in d) d.pay_to = PAY_TO;
   d.repository = d.repository || "github.com/Sipi-bot/sipiteno-x402";
   d.generated_at = new Date().toISOString();
   d.payment_protocols = ["x402_v2", "mpp"];

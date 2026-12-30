@@ -1,3 +1,4 @@
+import { configuredPayTo } from "../api/_lib/pay-to.mjs";
 #!/usr/bin/env node
 // Wave 32 sync: add news-driven tools (splits-validator, chain-price-fit) to manifest, openapi, llms.txt (root+public).
 import fs from "fs";
@@ -46,7 +47,7 @@ for (const [t, category] of tools) {
 mani.mcp = "https://sipiteno.com/api/mcp-x402";
 mani.openapi = "https://sipiteno.com/openapi.json";
 mani.x402 = "2";
-mani.accepts = [{ scheme: "exact", network: "eip155:8453", version: "2", payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }];
+mani.accepts = [{ scheme: "exact", network: "eip155:8453", version: "2", payTo: configuredPayTo(), asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }];
 fs.writeFileSync(maniPath, JSON.stringify(mani, null, 2) + "\n");
 console.log("manifest resources:", mani.resources.length);
 

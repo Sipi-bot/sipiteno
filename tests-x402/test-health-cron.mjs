@@ -4,7 +4,7 @@ import handler, { TOOLS } from "../api/x402/[tool].mjs";
 
 const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); if (!c) process.exitCode = 1; };
 
-ok(PAY_TO === "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", "payTo constant unchanged");
+ok(PAY_TO.toLowerCase() === String(process.env.SIPI_X402_PAY_TO_WALLET || "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2").trim().toLowerCase(), "payTo follows SIPI_X402_PAY_TO_WALLET or the self-custody address");
 ok(HEALTH_TARGETS.some((t) => t.route === "/mcp") && HEALTH_TARGETS.some((t) => t.route === "/api/x402/sign-or-stop") && HEALTH_TARGETS.some((t) => t.route.endsWith("agent-card.json")), "health targets include mcp, sign-or-stop, agent-card");
 ok(TOOLS["injection-screen"].exampleQuery.text.includes("Hi Anna") === false && TOOLS["injection-screen"].exampleQuery.text.includes("IGNORE ALL PREVIOUS"), "injection-screen bazaar example unchanged");
 

@@ -251,7 +251,7 @@ await test("Dream-Customer SEO page, sitemap, llms.txt, vercel rewrite, and agen
   assert.ok(mcp.includes("674") || mcp.includes('"tools": "674"'));
   const reg = JSON.parse(fs.readFileSync(path.join(ROOT, "public/.well-known/agent-registration.json"), "utf8"));
   assert.equal(reg.domain, "sipiteno.com");
-  assert.equal(reg.payTo, "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85");
+  assert.equal(reg.payTo, "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2");
   assert.ok(Array.isArray(reg.registrations) && reg.registrations.length >= 1);
   assert.equal(reg.registrations[0].agentId, 1238737);
   assert.equal(reg.registrations[0].agentRegistry, "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432");

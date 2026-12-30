@@ -1,3 +1,4 @@
+import { configuredPayTo } from "./pay-to.mjs";
 // Narrow vendor/counterparty MCP surface at /mcp/vendor-risk.
 // Unpaid tools/call returns a free preview. Paid tools settle through the
 // existing x402 MCP path when _meta["x402/payment"] is present.
@@ -28,7 +29,7 @@ export const VENDOR_RISK_SERVER = {
 };
 
 export const VENDOR_RISK_INSTRUCTIONS =
-  "Vendor-risk MCP. Unpaid tools/call returns a free preview with charged=false. Full results for paid tools: retry with _meta[\"x402/payment\"] (x402 v2 USDC on Base or BSC, payTo 0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85). counterparty_preclearance is preview-only on this endpoint; pay the component tools for full records. Full mixed catalog stays at https://sipiteno.com/mcp. Signals, not legal advice.";
+  `Vendor-risk MCP. Unpaid tools/call returns a free preview with charged=false. Full results for paid tools: retry with _meta[\"x402/payment\"] (x402 v2 USDC on Base or BSC, payTo ${configuredPayTo()}). counterparty_preclearance is preview-only on this endpoint; pay the component tools for full records. Full mixed catalog stays at https://sipiteno.com/mcp. Signals, not legal advice.`;
 
 const PAID_UPGRADE =
   " Unpaid tools/call returns a free preview (charged=false). Full result: retry with _meta[\"x402/payment\"] (x402 v2 USDC on Base or BSC).";
@@ -306,7 +307,7 @@ export async function handleVendorRiskRpc(msg, deps = {}) {
               note: "Retry this tools/call with _meta[\"x402/payment\"] for the full paid result.",
               http: `https://sipiteno.com${paid.tool.path}`,
               preview_http: `https://sipiteno.com/api/x402/${paid.slug}-preview`,
-              payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+              payTo: configuredPayTo(),
             },
           }, failed),
         };

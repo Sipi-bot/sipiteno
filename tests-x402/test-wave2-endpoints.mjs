@@ -297,7 +297,7 @@ await test("Dream-Customer SEO page, sitemap, llms.txt, vercel rewrite, and payc
   const vercel = fs.readFileSync(path.join(root, "vercel.json"), "utf8");
   assert.ok(vercel.includes('"/claude-mcp-skills-for-paid-mcp-servers"'));
   const paycheck = JSON.parse(fs.readFileSync(path.join(root, "public/.well-known/paycheck.json"), "utf8"));
-  assert.deepEqual(paycheck.payTo, ["0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"]);
+  assert.deepEqual(paycheck.payTo, ["0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"]);
   assert.equal(paycheck.requests["/api/x402/vendor-legal-audit"].query.domain, "stripe.com");
   assert.equal(paycheck.requests["/api/x402/vat-check"].query.vat, "IE6388047V");
   assert.equal(paycheck.requests["/api/x402/sanctions-screen"].query.name, "Viktor Bout");

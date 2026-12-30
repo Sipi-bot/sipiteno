@@ -1,3 +1,4 @@
+import { configuredPayTo } from "../api/_lib/pay-to.mjs";
 // gen-api-catalog.mjs (dr eggbot, 19 Dec 2026): generate public/.well-known/api-catalog
 // per RFC 9727 (well-known URI) + RFC 9264 (linkset JSON). Source of truth = PAID in
 // api/mcp-x402.mjs (same as sync-well-known-paid.mjs), so every new paid tool lands here
@@ -26,7 +27,7 @@ for (const p of PAID) {
     method: p.method || t.method || "GET",
     price_usdc: Number(t.priceAtomic) / 1e6,
     network: "eip155:8453",
-    pay_to: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+    pay_to: configuredPayTo(),
   });
 }
 
