@@ -4,7 +4,9 @@
 // ONLY against the response that was actually fetched: 402 on bare GET, x402 v2,
 // sane amount, 0x payTo, exactly one WWW-Authenticate method=tempo challenge,
 // valid JSON challenge shape, and preview discipline (-preview urls must answer
-// 200 charged:false would_charge:true). Anything that cannot be fetched is
+// 200 charged:false would_charge:true). Challenge-shape criteria prefer the JSON
+// body and FALL BACK to the decoded PAYMENT-REQUIRED header (base64 JSON, may be
+// comma-joined blobs) so header-only walls are scored on their real terms. Anything that cannot be fetched is
 // reported as verdict "unverifiable" with low confidence - never guessed.
 // Positioning: a launch-readiness audit for sellers who just put a paid endpoint
 // up and get zero agent traffic because the wall is broken or undiscoverable.
@@ -19,6 +21,36 @@ const MAX_HOPS = 4;
 const MIN_AMOUNT_ATOMIC = 1000;
 const MAX_AMOUNT_ATOMIC = 1000000;
 const PAYTO_RE = /^0x[0-9a-fA-F]{40}$/;
+
+// x402 v2 style: the PAYMENT-REQUIRED header carries BASE64-encoded JSON, and
+// middleware may join SEVERAL blobs with ',' (the base64 alphabet never
+// contains commas, so the split is safe). Legacy sellers may send raw JSON.
+// Returns the first decodable non-array object, or null - never guesses.
+export function decodePaymentRequiredHeader(raw) {
+  try {
+    const whole = String(raw).trim();
+    // Legacy raw JSON may contain commas: try the WHOLE value first.
+    if (whole.startsWith("{")) {
+      try {
+        const obj = JSON.parse(whole);
+        if (obj && typeof obj === "object" && !Array.isArray(obj)) return obj;
+      } catch {}
+    }
+    for (const blob of whole.split(",")) {
+      const t = blob.trim();
+      if (!t || t.startsWith("{")) continue;
+      let json;
+      try {
+        json = Buffer.from(t.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8");
+      } catch { continue; }
+      try {
+        const obj = JSON.parse(json);
+        if (obj && typeof obj === "object" && !Array.isArray(obj)) return obj;
+      } catch {}
+    }
+  } catch {}
+  return null;
+}
 
 function isPreviewUrl(u) {
   return /-preview\/?(\?|$|#)/.test(String(u || ""));
@@ -74,7 +106,10 @@ export async function fetchWall(rawUrl, fetchImpl) {
     // missing Access-Control-Allow-Origin, 136 not exposing a PAYMENT-REQUIRED
     // header. Capture both so the verdict can score them.
     const pr = r.headers.get("payment-required") || r.headers.get("x-payment-required");
-    if (pr) rec.payment_required = pr.slice(0, 200);
+    if (pr) {
+      rec.payment_required = pr.slice(0, 200);
+      rec.payment_required_decoded = decodePaymentRequiredHeader(pr);
+    }
     const acao = r.headers.get("access-control-allow-origin");
     if (acao) rec.access_control_allow_origin = acao.slice(0, 100);
     const buf = await r.arrayBuffer();
@@ -146,27 +181,43 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
         : `bare GET answered HTTP ${wall.status}, not 402 - agents see no payment challenge and the endpoint is not machine-payable`));
 
     const body = wall.body_json;
+    // Challenge source ladder (upgrade for header-only walls): prefer the JSON
+    // body challenge; when the body is not a readable challenge, fall back to
+    // the decoded PAYMENT-REQUIRED header (base64 JSON) so header-only sellers
+    // are scored on their real terms instead of being marked unverifiable.
+    const hdrChallenge = challengeShapeOk(wall.payment_required_decoded)
+      ? wall.payment_required_decoded
+      : (wall.payment_required ? (challengeShapeOk(decodePaymentRequiredHeader(wall.payment_required)) ? decodePaymentRequiredHeader(wall.payment_required) : null) : null);
+    const src = challengeShapeOk(body) ? body : hdrChallenge;
+    const fromHeader = src && src !== body;
     const is402 = wall.status === 402;
     if (!is402) {
       notes.push(`response was HTTP ${wall.status}, not a 402 challenge: challenge-shape criteria (x402Version, amount, payTo, WWW-Authenticate, challenge body) were not checked - they are defined against a 402 response only.`);
-    } else if (wall.body_json === null) {
+    } else if (!src) {
+      const bodyDetail = wall.body_json === null
+        ? `the body is not valid JSON (${wall.content_type || "unknown content-type"}; ${(wall.body_text || "").slice(0, 60) || "empty body"})`
+        : "the body JSON has no accepts array";
+      const hdrDetail = wall.payment_required
+        ? "the PAYMENT-REQUIRED header is present but does not decode to a challenge object"
+        : "the PAYMENT-REQUIRED header is absent";
       for (const id of ["x402_version_2", "amount_sane", "pay_to_address", "challenge_body_json"]) {
-        criteria.push(crit(id, null, `HTTP 402 but the body is not valid JSON (${wall.content_type || "unknown content-type"}; ${(wall.body_text || "").slice(0, 60) || "empty body"})`, "challenge-shape criteria could not be checked without a JSON body"));
+        criteria.push(crit(id, null, `HTTP 402 but ${bodyDetail}; ${hdrDetail}`, "challenge-shape criteria could not be checked from either channel"));
       }
-      notes.push("402 body is not valid JSON, so challenge-shape criteria are unverifiable - never guessed.");
+      notes.push("402 carries no readable challenge in the body or the PAYMENT-REQUIRED header, so challenge-shape criteria are unverifiable - never guessed.");
     } else {
+      if (fromHeader) notes.push("challenge-shape criteria were read from the PAYMENT-REQUIRED header (base64 JSON challenge): the 402 body itself was not a readable JSON challenge, so header-only walls are now scored on their real terms.");
       // flavor detection: AWS fiat walls (aws:* networks, sentinel payTo, iso4217 assets, quote tokens) vs crypto walls
-      const acc0 = body.accepts && body.accepts[0] ? body.accepts[0] : {};
+      const acc0 = src.accepts && src.accepts[0] ? src.accepts[0] : {};
       const netStr = typeof acc0.network === "string" ? acc0.network : "";
       const payToStr = typeof acc0.payTo === "string" ? acc0.payTo : "";
       const assetStr = typeof acc0.asset === "string" ? acc0.asset : "";
-      const hasQuoteToken = Boolean(body.extra && typeof body.extra === "object" && typeof body.extra.quoteToken === "string" && body.extra.quoteToken.length > 0);
+      const hasQuoteToken = Boolean(src.extra && typeof src.extra === "object" && typeof src.extra.quoteToken === "string" && src.extra.quoteToken.length > 0);
       const isAwsFiat = netStr.startsWith("aws:") || payToStr === "urn:x402:agentic-commerce:see-quote" || assetStr.startsWith("iso4217:") || hasQuoteToken;
       flavor = isAwsFiat ? "aws-fiat" : "crypto";
       if (isAwsFiat) notes.push("aws-fiat flavor detected (aws:* network, sentinel payTo, iso4217 asset or quote token): scored against the AWS Marketplace agentic-commerce wall shape (fiat amount, iso4217 asset, sentinel payTo, decodable quote token) instead of crypto micro-USDC criteria.");
 
       // 2. x402Version present and === 2
-      const ver = body.x402Version;
+      const ver = src.x402Version;
       criteria.push(crit("x402_version_2", ver === 2,
         `body x402Version=${JSON.stringify(ver)}`,
         ver === 2 ? "challenge declares x402 v2" : "x402Version must be present and equal to 2 for x402 v2 agents to recognise the wall"));
@@ -194,7 +245,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
         let qtCur = null;
         let qtOk = false;
         if (hasQuoteToken) {
-          const parts = body.extra.quoteToken.split(".");
+          const parts = src.extra.quoteToken.split(".");
           if (parts.length === 3) {
             try {
               const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
@@ -209,7 +260,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
             : "no decodable quote token with a price in extra.quoteToken: AWS agentic buyers obtain the price from the seller-signed quote, so a missing or malformed quote breaks the fiat flow"));
       } else {
       // 3. amount present and sane integer in the 5k-1M micro-USDC band
-      const amtRaw = body.accepts && body.accepts[0] ? body.accepts[0].amount : undefined;
+      const amtRaw = src.accepts && src.accepts[0] ? src.accepts[0].amount : undefined;
       const amt = Number(amtRaw);
       const amtPresent = amtRaw !== undefined && amtRaw !== null && amtRaw !== "";
       const amtInt = amtPresent && Number.isInteger(amt);
@@ -222,7 +273,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
         : `amount ${amt} micro-USDC ($${(amt / 1e6).toFixed(2)}) is inside the sane band`));
 
       // 4. payTo present, 0x + 40 hex chars
-      const payTo = body.accepts && body.accepts[0] ? body.accepts[0].payTo : undefined;
+      const payTo = src.accepts && src.accepts[0] ? src.accepts[0].payTo : undefined;
       criteria.push(crit("pay_to_address", typeof payTo === "string" && PAYTO_RE.test(payTo),
         `accepts[0].payTo=${payTo === undefined ? "absent" : JSON.stringify(String(payTo).slice(0, 44))}`,
         typeof payTo === "string" && PAYTO_RE.test(payTo)
@@ -230,10 +281,12 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
           : "payTo must be present and a 0x address with exactly 40 hex chars - without it the payment has nowhere to settle"));
       }
 
-      // 6. response body is a valid JSON challenge shape
-      criteria.push(crit("challenge_body_json", challengeShapeOk(body),
-        `content-type=${wall.content_type || "unknown"}; body parses as JSON with x402Version=${JSON.stringify(body.x402Version ?? null)} and accepts array length=${Array.isArray(body.accepts) ? body.accepts.length : "none"}`,
-        challengeShapeOk(body) ? "402 body is valid JSON with an accepts array - a standard x402 v2 challenge" : "402 body must be valid JSON challenge shape (x402Version + non-empty accepts array)"));
+      // 6. a valid JSON challenge shape, from the body or the decoded header
+      criteria.push(crit("challenge_body_json", challengeShapeOk(src),
+        fromHeader
+          ? `PAYMENT-REQUIRED header decodes to a JSON challenge with x402Version=${JSON.stringify(src.x402Version ?? null)} and accepts array length=${Array.isArray(src.accepts) ? src.accepts.length : "none"}`
+          : `content-type=${wall.content_type || "unknown"}; body parses as JSON with x402Version=${JSON.stringify(src.x402Version ?? null)} and accepts array length=${Array.isArray(src.accepts) ? src.accepts.length : "none"}`,
+        challengeShapeOk(src) ? "402 carries a valid JSON challenge (x402Version + non-empty accepts array)" : "402 must carry a valid JSON challenge shape (x402Version + non-empty accepts array)"));
     }
 
     // 5. exactly one WWW-Authenticate header, method=tempo (decidable on any response)
@@ -253,12 +306,13 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
       // body. Server-side agents read the body; browser-hosted agents may only
       // see headers, and the 21 Dec 2026 sweep found 136/260 live endpoints do
       // not expose the header. ok only when at least one channel carries the
-      // challenge.
+      // challenge; a header that DECODES to a challenge object counts fully.
       const prHdr = Boolean(wall.payment_required);
+      const hdrOk = Boolean(hdrChallenge);
       const bodyChallenge = challengeShapeOk(body);
-      criteria.push(crit("payment_price_readable", prHdr || bodyChallenge,
-        `PAYMENT-REQUIRED header ${prHdr ? `present (${String(wall.payment_required).slice(0, 60)})` : "absent"}; body challenge ${bodyChallenge ? "readable JSON" : wall.body_json === null ? "not JSON" : "missing accepts array"}`,
-        prHdr || bodyChallenge
+      criteria.push(crit("payment_price_readable", hdrOk || bodyChallenge,
+        `PAYMENT-REQUIRED header ${prHdr ? hdrOk ? `decodable challenge (${String(wall.payment_required).slice(0, 60)})` : `present, does not decode to a challenge (${String(wall.payment_required).slice(0, 60)})` : "absent"}; body challenge ${bodyChallenge ? "readable JSON" : wall.body_json === null ? "not JSON" : "missing accepts array"}`,
+        hdrOk || bodyChallenge
           ? "the challenge price is readable through the PAYMENT-REQUIRED header or the JSON body"
           : "no PAYMENT-REQUIRED header and no readable JSON challenge: header-only agents (and many browser-hosted agents) cannot see the price at all"));
 
@@ -346,7 +400,7 @@ export const readinessVerdictTool = {
       { id: "pay_to_address", ok: true, evidence: "accepts[0].payTo=\"0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85\"" },
       { id: "www_authenticate_single_tempo", ok: true, evidence: "WWW-Authenticate header count=1, method=\"tempo\"" },
       { id: "challenge_body_json", ok: true, evidence: "body parses as JSON with accepts array length=1" },
-      { id: "payment_price_readable", ok: true, evidence: "PAYMENT-REQUIRED header absent; body challenge readable JSON" },
+      { id: "payment_price_readable", ok: true, evidence: "PAYMENT-REQUIRED header decodable challenge (eyJ4ND...); body challenge readable JSON" },
       { id: "cors_challenge_readable", ok: true, evidence: "Access-Control-Allow-Origin present (*)" },
     ],
     headline: "pass (high confidence, score 100/100): 8/8 wall criteria passed on a bare GET",

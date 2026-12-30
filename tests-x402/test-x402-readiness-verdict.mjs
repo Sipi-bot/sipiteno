@@ -159,5 +159,55 @@ ok("run ok:true (verdict is the answer)", run1.ok === true);
 ok("run unverifiable/low", run1.result.verdict === "unverifiable" && run1.result.confidence === "low");
 ok("run has method_note", run1.result.method_note.includes("never guessed"));
 
+
+// HEADER-ONLY WALLS (upgrade 30 Dec 2026, requested by repeat buyer Agorean):
+// 402 with a non-JSON body whose challenge lives in the PAYMENT-REQUIRED
+// header (base64 JSON) must be scored on its real terms, not unverifiable.
+import { decodePaymentRequiredHeader } from "../api/_lib/x402tools/x402-readiness-verdict.mjs";
+
+const CH = { x402Version: 2, accepts: [{ scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0xUSDC", payTo: "0xE781000000000000000000000000000000000cdf", maxTimeoutSeconds: 300 }] };
+const b64 = (o) => Buffer.from(JSON.stringify(o), "utf8").toString("base64");
+const b64url = (o) => Buffer.from(JSON.stringify(o), "utf8").toString("base64url");
+
+// decode unit: plain base64
+ok("decode plain base64", JSON.stringify(decodePaymentRequiredHeader(b64(CH))) === JSON.stringify(CH));
+// decode unit: base64url
+ok("decode base64url", JSON.stringify(decodePaymentRequiredHeader(b64url(CH))) === JSON.stringify(CH));
+// decode unit: comma-joined blobs - first decodable wins
+ok("decode comma-joined", JSON.stringify(decodePaymentRequiredHeader("!!," + b64(CH))) === JSON.stringify(CH));
+// decode unit: raw JSON fallback (legacy seller)
+ok("decode raw JSON fallback", JSON.stringify(decodePaymentRequiredHeader(JSON.stringify(CH))) === JSON.stringify(CH));
+// decode unit: garbage -> null, never guesses
+ok("decode garbage null", decodePaymentRequiredHeader("not-a-challenge") === null);
+ok("decode empty null", decodePaymentRequiredHeader("") === null);
+
+const headerWall = {
+  url: URL, reachable: true, status: 402, final_url: URL, content_type: "text/html",
+  bytes: 120, www_authenticate_count: 1,
+  www_authenticate: 'Payment id="abc", realm="seller.com", method="tempo", intent="charge", request="e30=", expires="2026-12-20T10:05:00.000Z", opaque="e30="',
+  body_text: "<html>pay</html>", body_json: null,
+  payment_required: b64(CH),
+  access_control_allow_origin: "*",
+  reason: null,
+};
+const vHdr = readinessVerdict({ url: URL }, headerWall, NOW);
+ok("header-only wall passes", vHdr.verdict === "pass");
+ok("header-only score 100", vHdr.score === 100);
+ok("header x402_version_2 ok", vHdr.criteria.find((c) => c.id === "x402_version_2").ok === true);
+ok("header amount_sane ok (10000 micro = $0.01)", vHdr.criteria.find((c) => c.id === "amount_sane").ok === true);
+ok("header pay_to ok", vHdr.criteria.find((c) => c.id === "pay_to_address").ok === true);
+ok("header challenge criterion notes source", vHdr.criteria.find((c) => c.id === "challenge_body_json").evidence.includes("PAYMENT-REQUIRED header decodes"));
+ok("header price readable evidence", vHdr.criteria.find((c) => c.id === "payment_price_readable").evidence.includes("decodable challenge"));
+ok("header note in notes", vHdr.notes.includes("PAYMENT-REQUIRED header (base64 JSON challenge)"));
+
+// header present but NOT decodable + body not JSON -> still unverifiable, honest evidence
+const vBad = readinessVerdict({ url: URL }, { ...headerWall, payment_required: "opaque-blob-not-base64-json" }, NOW);
+ok("non-decodable header stays ok:null", vBad.criteria.find((c) => c.id === "x402_version_2").ok === null);
+ok("non-decodable header verdict unverifiable-ish fail with undecided", vBad.verdict === "fail" && vBad.criteria.some((c) => c.ok === null));
+ok("non-decodable evidence mentions header", vBad.criteria.find((c) => c.id === "x402_version_2").evidence.includes("does not decode to a challenge object"));
+// body wins over header when both readable (body challenge preferred)
+const vBodyPref = readinessVerdict({ url: URL }, goodWall, NOW);
+ok("body challenge preferred over header", vBodyPref.criteria.find((c) => c.id === "challenge_body_json").evidence.includes("body parses as JSON"));
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
