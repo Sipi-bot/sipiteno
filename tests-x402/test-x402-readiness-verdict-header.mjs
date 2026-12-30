@@ -78,7 +78,7 @@ ok("both conflict: verdict fail", conf.verdict === "fail");
 
 // 4. malformed header
 const m1 = readinessVerdict({ url: URL }, { ...base, body_json: challenge, payment_required: "%%%garbage%%%" }, NOW);
-ok("malformed header + body challenge: body still scored, 100", m1.score === 100 && !crit(m1, "challenge_header_body_consistent"));
+ok("malformed header + body challenge: body scored, but unusable header fails verdict (QA P1)", m1.verdict === "fail" && crit(m1, "payment_required_header_valid").ok === false && crit(m1, "amount_sane").ok === true);
 const m2 = readinessVerdict({ url: URL }, { ...base, body_json: null, body_text: "<html>", content_type: "text/html", payment_required: "%%%garbage%%%" }, NOW);
 ok("malformed header + non-JSON body: shape criteria unverifiable", m2.criteria.filter((c) => c.ok === null).length === 4);
 const m3 = readinessVerdict({ url: URL }, { ...base, body_json: agoreanBody, payment_required: Buffer.from("not json").toString("base64") }, NOW);
@@ -108,6 +108,114 @@ ok("SSRF guard still blocks loopback before any fetch", blocked.reachable === fa
 let localFetched = false;
 const blocked2 = await fetchWall("https://localhost/x", async () => { localFetched = true; return new Response("x"); });
 ok("SSRF guard still blocks localhost before any fetch", blocked2.reachable === false && localFetched === false);
+
+
+// ---- QA fix round 1 ----
+const hv = (v) => crit(v, "payment_required_header_valid");
+// P1: present but unusable header -> exactly one failing criterion carrying the decoder error
+const p1cases = {
+  "garbage": "%%%garbage%%%",
+  "base64 of non-JSON": Buffer.from("not json").toString("base64"),
+  "base64 of array": b64([challenge]),
+  "base64 of null": b64(null),
+  "empty accepts": b64({ x402Version: 2, accepts: [] }),
+  "two comma-joined identical headers": b64(challenge) + ", " + b64(challenge),
+  "two comma-joined different headers": b64(challenge) + ", " + b64({ ...challenge, accepts: [{ ...challenge.accepts[0], amount: "20000" }] }),
+};
+for (const [name, hdr] of Object.entries(p1cases)) {
+  const v = readinessVerdict({ url: URL }, { ...base, body_json: challenge, payment_required: hdr }, NOW);
+  const failing = v.criteria.filter((c) => c.id === "payment_required_header_valid");
+  ok("P1 " + name + ": one failing header criterion", failing.length === 1 && failing[0].ok === false);
+  ok("P1 " + name + ": error in evidence", failing.length === 1 && /not a usable x402 challenge: ".+"/.test(failing[0].evidence));
+  ok("P1 " + name + ": verdict fail", v.verdict === "fail");
+  ok("P1 " + name + ": body still scored", crit(v, "amount_sane").ok === true && crit(v, "pay_to_address").ok === true);
+}
+ok("P1 comma-joined error names multiple headers", hv(readinessVerdict({ url: URL }, { ...base, body_json: challenge, payment_required: b64(challenge) + ", " + b64(challenge) }, NOW)).evidence.includes("comma-joined"));
+// body-only: criterion not added
+ok("body-only: no header-valid criterion", !hv(readinessVerdict({ url: URL }, { ...base, body_json: challenge, payment_required: null }, NOW)));
+ok("body-only: score 100 unchanged", readinessVerdict({ url: URL }, { ...base, body_json: challenge, payment_required: null }, NOW).score === 100);
+
+// P2-1: non-scalar fields and deep nesting never throw
+const badPayTo = b64({ ...challenge, accepts: [{ ...challenge.accepts[0], payTo: { toString: null } }] });
+let threw = null;
+try {
+  const v = readinessVerdict({ url: URL }, { ...base, body_json: null, body_text: "", payment_required: badPayTo }, NOW);
+  ok("payTo object: header flagged invalid", hv(v) && hv(v).ok === false && hv(v).evidence.includes("payTo is not a scalar"));
+  const vb = readinessVerdict({ url: URL }, { ...base, body_json: challenge, payment_required: badPayTo }, NOW);
+  ok("payTo object + body challenge: fail, no throw", vb.verdict === "fail" && hv(vb).ok === false);
+} catch (e) { threw = e; }
+ok("payTo object does not throw", threw === null);
+const deep = (n) => "[".repeat(n) + "1" + "]".repeat(n);
+const deepAmt = Buffer.from('{"x402Version":2,"accepts":[{"scheme":"exact","network":"eip155:8453","amount":' + deep(3500) + ',"payTo":"0xE781575F774ae8ec629249d44aeFd252b52b3CdF"}]}').toString("base64");
+const deepVer = Buffer.from('{"x402Version":' + deep(12000) + ',"accepts":[{"scheme":"exact","amount":"10000","payTo":"0xE781575F774ae8ec629249d44aeFd252b52b3CdF"}]}').toString("base64");
+for (const [name, hdr] of [["deep amount", deepAmt], ["deep x402Version", deepVer]]) {
+  let t = null; let v = null;
+  try { v = readinessVerdict({ url: URL }, { ...base, body_json: challenge, payment_required: hdr }, NOW); } catch (e) { t = e; }
+  ok(name + " does not throw", t === null);
+  ok(name + " flagged invalid", v && hv(v) && hv(v).ok === false && hv(v).evidence.includes("nesting"));
+}
+for (const bad of [{ toString: null }, 42, ["x"], Symbol.iterator]) {
+  let t = null; let d = null;
+  try { d = decodePaymentRequiredHeader(bad); } catch (e) { t = e; }
+  ok("decoder non-string does not throw", t === null && d && d.ok === false);
+}
+// body with hostile payTo object (base could throw) does not throw
+try { readinessVerdict({ url: URL }, { ...base, body_json: { ...challenge, accepts: [{ ...challenge.accepts[0], payTo: { toString: null } }] } }, NOW); ok("body payTo object does not throw", true); } catch { ok("body payTo object does not throw", false); }
+
+// P2-2: header-first label
+const both2 = readinessVerdict({ url: URL }, { ...base, body_json: challenge, payment_required: b64(challenge) }, NOW);
+ok("both forms: version evidence names header", crit(both2, "x402_version_2").evidence.startsWith("PAYMENT-REQUIRED header x402Version="));
+
+// P2-3: conflict lists only differing fields with option index
+const o1 = challenge.accepts[0];
+const two = { ...challenge, accepts: [o1, { ...o1, network: "eip155:56", payTo: "0x" + "c".repeat(40) }] };
+const twoB = { ...challenge, accepts: [o1, { ...o1, network: "eip155:56", payTo: "0x" + "d".repeat(40) }] };
+const c3 = readinessVerdict({ url: URL }, { ...base, body_json: twoB, payment_required: b64(two) }, NOW);
+const ev3 = crit(c3, "challenge_header_body_consistent").evidence;
+ok("conflict evidence names accepts[1].payTo", ev3.includes("accepts[1].payTo"));
+ok("conflict evidence omits unchanged fields", !ev3.includes("accepts[0].amount") && !ev3.includes("x402Version"));
+
+// P2-4: comparison rules
+const cons = (h, b) => crit(readinessVerdict({ url: URL }, { ...base, body_json: b, payment_required: b64(h) }, NOW), "challenge_header_body_consistent").ok;
+ok("numeric string equals number", cons({ ...challenge, accepts: [{ ...o1, amount: 10000 }] }, challenge) === true);
+const sol = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+ok("Solana asset case differs -> inconsistent", cons({ ...challenge, accepts: [{ ...o1, asset: sol }] }, { ...challenge, accepts: [{ ...o1, asset: sol.toLowerCase() }] }) === false);
+ok("Solana payTo case differs -> inconsistent", cons({ ...challenge, accepts: [{ ...o1, payTo: sol }] }, { ...challenge, accepts: [{ ...o1, payTo: sol.toLowerCase() }] }) === false);
+ok("EVM asset case differs -> consistent", cons({ ...challenge, accepts: [{ ...o1, asset: o1.asset.toLowerCase() }] }, challenge) === true);
+ok("extra.name differs -> inconsistent", cons({ ...challenge, accepts: [{ ...o1, extra: { name: "USD Coin", version: "2" } }] }, { ...challenge, accepts: [{ ...o1, extra: { name: "USDC", version: "2" } }] }) === false);
+ok("extra.version differs -> inconsistent", cons({ ...challenge, accepts: [{ ...o1, extra: { name: "USD Coin", version: "2" } }] }, { ...challenge, accepts: [{ ...o1, extra: { name: "USD Coin", version: "1" } }] }) === false);
+ok("maxTimeoutSeconds differs -> inconsistent", cons({ ...challenge, accepts: [{ ...o1, maxTimeoutSeconds: 60 }] }, challenge) === false);
+ok("resource differs -> inconsistent", cons({ ...challenge, resource: { url: "https://a.example/x" } }, { ...challenge, resource: { url: "https://b.example/x" } }) === false);
+const o2 = { ...o1, network: "eip155:56" };
+ok("accepts order differs -> inconsistent (order matters)", cons({ ...challenge, accepts: [o1, o2] }, { ...challenge, accepts: [o2, o1] }) === false);
+
+// P2-5: evidence capped and sanitised
+const bigAmt = b64({ ...challenge, accepts: [{ ...o1, amount: "9".repeat(5000) }] });
+const vb = readinessVerdict({ url: URL }, { ...base, body_json: agoreanBody, payment_required: bigAmt }, NOW);
+ok("huge amount evidence capped", crit(vb, "amount_sane").evidence.length < 400);
+const xss = b64({ ...challenge, x402Version: "<script>alert(1)<\/script>\u202e\u0007" });
+const vx = readinessVerdict({ url: URL }, { ...base, body_json: agoreanBody, payment_required: xss }, NOW);
+const allEv = JSON.stringify(vx);
+ok("no raw <script> in verdict", !allEv.includes("<script>"));
+ok("no bidi override in verdict", !allEv.includes("\\u202e"));
+ok("huge verdict bounded", JSON.stringify(vb).length < 6000);
+
+// P2-6: oversized header rejected and flagged, measured in bytes
+const pad = "x".repeat(70000);
+const over = b64({ ...challenge, pad });
+const recOver = await fetchWall("https://example.com/buy/x", async () => new Response("{}", { status: 402, headers: { "content-type": "application/json", "payment-required": over } }));
+ok("oversized header not stored", recOver.payment_required === null || recOver.payment_required === undefined);
+ok("oversized header flagged", recOver.payment_required_overflow && recOver.payment_required_overflow.bytes === over.length);
+const vOver = readinessVerdict({ url: URL }, { ...recOver, body_json: challenge }, NOW);
+ok("oversized header fails header criterion", hv(vOver) && hv(vOver).ok === false && hv(vOver).evidence.includes("cap"));
+ok("decoder rejects oversized direct input", decodePaymentRequiredHeader(over).ok === false);
+const multi = "\u20ac".repeat(30000); // 90000 bytes, 30000 chars
+ok("cap measured in bytes", decodePaymentRequiredHeader(multi).error.includes("cap"));
+
+// P2-7: raw JSON keeps whitespace inside strings
+const rawJson = JSON.stringify({ ...challenge, accepts: [{ ...o1, scheme: "up to" }] });
+const dj = decodePaymentRequiredHeader(rawJson);
+ok("raw JSON keeps inner spaces", dj.ok === true && dj.value.accepts[0].scheme === "up to");
 
 console.log(`\nheader tests: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

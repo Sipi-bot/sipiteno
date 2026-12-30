@@ -47,6 +47,11 @@ jobs:
         run: node tests-x402/test-discovery-facilitator.mjs
       - name: Referral receipts and scoreboard tests
         run: node tests-x402/test-referral-receipts-scoreboard.mjs
+      - name: x402 readiness verdict tests
+        run: |
+          node tests-x402/test-x402-readiness-verdict.mjs
+          node tests-x402/test-x402-readiness-verdict-aws.mjs
+          node tests-x402/test-x402-readiness-verdict-header.mjs
       - name: Embed package tests
         run: |
           npm install --prefix packages/preflight
