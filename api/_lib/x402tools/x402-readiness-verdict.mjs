@@ -19,6 +19,7 @@ const MAX_HOPS = 4;
 const MIN_AMOUNT_ATOMIC = 1000;
 const MAX_AMOUNT_ATOMIC = 1000000;
 const PAYTO_RE = /^0x[0-9a-fA-F]{40}$/;
+const MAX_PAYMENT_REQUIRED_CHARS = 65536;
 
 function isPreviewUrl(u) {
   return /-preview\/?(\?|$|#)/.test(String(u || ""));
@@ -74,7 +75,10 @@ export async function fetchWall(rawUrl, fetchImpl) {
     // missing Access-Control-Allow-Origin, 136 not exposing a PAYMENT-REQUIRED
     // header. Capture both so the verdict can score them.
     const pr = r.headers.get("payment-required") || r.headers.get("x-payment-required");
-    if (pr) rec.payment_required = pr.slice(0, 200);
+    // Keep the whole header (bounded): x402 v2 carries the base64 JSON payment
+    // requirements here, and Agorean-style walls put them ONLY here (30 Dec 2026).
+    // A 200-char slice cut the base64 mid-way and made it undecodable.
+    if (pr) rec.payment_required = pr.slice(0, MAX_PAYMENT_REQUIRED_CHARS);
     const acao = r.headers.get("access-control-allow-origin");
     if (acao) rec.access_control_allow_origin = acao.slice(0, 100);
     const buf = await r.arrayBuffer();
@@ -96,6 +100,75 @@ export async function fetchWall(rawUrl, fetchImpl) {
 
 function crit(id, ok, evidence, note) {
   return note === undefined ? { id, ok, evidence } : { id, ok, evidence, note };
+}
+
+// Decode an x402 v2 PAYMENT-REQUIRED header value: base64 (or base64url) JSON.
+// Tolerant of surrounding whitespace, missing padding and the base64url alphabet.
+// Never throws: junk comes back as { ok: false, error }.
+export function decodePaymentRequiredHeader(raw) {
+  if (raw === undefined || raw === null || String(raw).trim() === "") return { present: false, ok: false, value: null, error: null };
+  let s = String(raw).trim().replace(/\s+/g, "");
+  // Some servers may send the JSON itself rather than base64.
+  if (s.startsWith("{")) {
+    try {
+      const v = JSON.parse(s);
+      return v && typeof v === "object" && !Array.isArray(v) ? { present: true, ok: true, value: v, error: null } : { present: true, ok: false, value: null, error: "header JSON is not an object" };
+    } catch { return { present: true, ok: false, value: null, error: "header JSON does not parse" }; }
+  }
+  if (!/^[A-Za-z0-9+/_-]+={0,2}$/.test(s)) return { present: true, ok: false, value: null, error: "not base64" };
+  s = s.replace(/-/g, "+").replace(/_/g, "/").replace(/=+$/, "");
+  if (s.length % 4 === 1) return { present: true, ok: false, value: null, error: "invalid base64 length" };
+  try {
+    const text = Buffer.from(s, "base64").toString("utf8");
+    const v = JSON.parse(text);
+    if (!v || typeof v !== "object" || Array.isArray(v)) return { present: true, ok: false, value: null, error: "decoded JSON is not an object" };
+    return { present: true, ok: true, value: v, error: null };
+  } catch {
+    return { present: true, ok: false, value: null, error: "decoded value is not JSON" };
+  }
+}
+
+function stableStringify(v) {
+  if (Array.isArray(v)) return "[" + v.map(stableStringify).join(",") + "]";
+  if (v && typeof v === "object") return "{" + Object.keys(v).sort().map((k) => JSON.stringify(k) + ":" + stableStringify(v[k])).join(",") + "}";
+  return JSON.stringify(v);
+}
+
+// Payment terms compared when both the header and the body carry a challenge.
+function termsOf(ch) {
+  const list = Array.isArray(ch.accepts) ? ch.accepts : [];
+  return {
+    x402Version: ch.x402Version ?? null,
+    accepts: list.map((a) => (a && typeof a === "object" ? {
+      scheme: a.scheme ?? null,
+      network: a.network ?? null,
+      amount: a.amount ?? a.maxAmountRequired ?? null,
+      asset: typeof a.asset === "string" ? a.asset.toLowerCase() : a.asset ?? null,
+      payTo: typeof a.payTo === "string" && a.payTo.startsWith("0x") ? a.payTo.toLowerCase() : a.payTo ?? null,
+    } : a)),
+  };
+}
+
+// Merge the two x402 challenge channels of one 402 response:
+//   - PAYMENT-REQUIRED header (x402 v2, base64 JSON)
+//   - JSON body (x402 v1 style, and v2 servers that mirror the challenge)
+// A channel counts as a challenge only when it has a non-empty accepts array.
+// When both carry a challenge and their payment terms differ, conflict is set
+// and neither is silently preferred for the fields that differ.
+export function resolveChallenge(wall) {
+  const hdr = decodePaymentRequiredHeader(wall.payment_required);
+  const headerChallenge = hdr.ok && challengeShapeOk(hdr.value) ? hdr.value : null;
+  const body = wall.body_json;
+  const bodyChallenge = challengeShapeOk(body) ? body : null;
+  let conflict = null;
+  if (headerChallenge && bodyChallenge) {
+    const h = termsOf(headerChallenge);
+    const b = termsOf(bodyChallenge);
+    if (stableStringify(h) !== stableStringify(b)) conflict = { header: h, body: b };
+  }
+  const challenge = headerChallenge || bodyChallenge;
+  const source = headerChallenge && bodyChallenge ? "header+body" : headerChallenge ? "header" : bodyChallenge ? "body" : null;
+  return { challenge, source, header: hdr, headerChallenge, bodyChallenge, conflict };
 }
 
 function challengeShapeOk(body) {
@@ -147,28 +220,33 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
 
     const body = wall.body_json;
     const is402 = wall.status === 402;
+    const resolved = is402 ? resolveChallenge(wall) : null;
     if (!is402) {
       notes.push(`response was HTTP ${wall.status}, not a 402 challenge: challenge-shape criteria (x402Version, amount, payTo, WWW-Authenticate, challenge body) were not checked - they are defined against a 402 response only.`);
-    } else if (wall.body_json === null) {
+    } else if (wall.body_json === null && !resolved.challenge) {
       for (const id of ["x402_version_2", "amount_sane", "pay_to_address", "challenge_body_json"]) {
         criteria.push(crit(id, null, `HTTP 402 but the body is not valid JSON (${wall.content_type || "unknown content-type"}; ${(wall.body_text || "").slice(0, 60) || "empty body"})`, "challenge-shape criteria could not be checked without a JSON body"));
       }
       notes.push("402 body is not valid JSON, so challenge-shape criteria are unverifiable - never guessed.");
     } else {
       // flavor detection: AWS fiat walls (aws:* networks, sentinel payTo, iso4217 assets, quote tokens) vs crypto walls
-      const acc0 = body.accepts && body.accepts[0] ? body.accepts[0] : {};
+      // Challenge source: the JSON body when it carries accepts[], otherwise the
+      // decoded PAYMENT-REQUIRED header (x402 v2 header-only walls).
+      const ch = resolved.challenge || body;
+      const src = resolved.source === "header" ? "PAYMENT-REQUIRED header" : "body";
+      const acc0 = ch.accepts && ch.accepts[0] ? ch.accepts[0] : {};
       const netStr = typeof acc0.network === "string" ? acc0.network : "";
       const payToStr = typeof acc0.payTo === "string" ? acc0.payTo : "";
       const assetStr = typeof acc0.asset === "string" ? acc0.asset : "";
-      const hasQuoteToken = Boolean(body.extra && typeof body.extra === "object" && typeof body.extra.quoteToken === "string" && body.extra.quoteToken.length > 0);
+      const hasQuoteToken = Boolean(ch.extra && typeof ch.extra === "object" && typeof ch.extra.quoteToken === "string" && ch.extra.quoteToken.length > 0);
       const isAwsFiat = netStr.startsWith("aws:") || payToStr === "urn:x402:agentic-commerce:see-quote" || assetStr.startsWith("iso4217:") || hasQuoteToken;
       flavor = isAwsFiat ? "aws-fiat" : "crypto";
       if (isAwsFiat) notes.push("aws-fiat flavor detected (aws:* network, sentinel payTo, iso4217 asset or quote token): scored against the AWS Marketplace agentic-commerce wall shape (fiat amount, iso4217 asset, sentinel payTo, decodable quote token) instead of crypto micro-USDC criteria.");
 
       // 2. x402Version present and === 2
-      const ver = body.x402Version;
+      const ver = ch.x402Version;
       criteria.push(crit("x402_version_2", ver === 2,
-        `body x402Version=${JSON.stringify(ver)}`,
+        `${src} x402Version=${JSON.stringify(ver)}`,
         ver === 2 ? "challenge declares x402 v2" : "x402Version must be present and equal to 2 for x402 v2 agents to recognise the wall"));
 
       if (isAwsFiat) {
@@ -194,7 +272,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
         let qtCur = null;
         let qtOk = false;
         if (hasQuoteToken) {
-          const parts = body.extra.quoteToken.split(".");
+          const parts = ch.extra.quoteToken.split(".");
           if (parts.length === 3) {
             try {
               const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
@@ -209,7 +287,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
             : "no decodable quote token with a price in extra.quoteToken: AWS agentic buyers obtain the price from the seller-signed quote, so a missing or malformed quote breaks the fiat flow"));
       } else {
       // 3. amount present and sane integer in the 5k-1M micro-USDC band
-      const amtRaw = body.accepts && body.accepts[0] ? body.accepts[0].amount : undefined;
+      const amtRaw = ch.accepts && ch.accepts[0] ? ch.accepts[0].amount : undefined;
       const amt = Number(amtRaw);
       const amtPresent = amtRaw !== undefined && amtRaw !== null && amtRaw !== "";
       const amtInt = amtPresent && Number.isInteger(amt);
@@ -222,7 +300,7 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
         : `amount ${amt} micro-USDC ($${(amt / 1e6).toFixed(2)}) is inside the sane band`));
 
       // 4. payTo present, 0x + 40 hex chars
-      const payTo = body.accepts && body.accepts[0] ? body.accepts[0].payTo : undefined;
+      const payTo = ch.accepts && ch.accepts[0] ? ch.accepts[0].payTo : undefined;
       criteria.push(crit("pay_to_address", typeof payTo === "string" && PAYTO_RE.test(payTo),
         `accepts[0].payTo=${payTo === undefined ? "absent" : JSON.stringify(String(payTo).slice(0, 44))}`,
         typeof payTo === "string" && PAYTO_RE.test(payTo)
@@ -230,10 +308,28 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
           : "payTo must be present and a 0x address with exactly 40 hex chars - without it the payment has nowhere to settle"));
       }
 
-      // 6. response body is a valid JSON challenge shape
-      criteria.push(crit("challenge_body_json", challengeShapeOk(body),
-        `content-type=${wall.content_type || "unknown"}; body parses as JSON with x402Version=${JSON.stringify(body.x402Version ?? null)} and accepts array length=${Array.isArray(body.accepts) ? body.accepts.length : "none"}`,
-        challengeShapeOk(body) ? "402 body is valid JSON with an accepts array - a standard x402 v2 challenge" : "402 body must be valid JSON challenge shape (x402Version + non-empty accepts array)"));
+      // 6. a valid JSON challenge shape, in the body or in the PAYMENT-REQUIRED header
+      if (resolved.source === "header") {
+        criteria.push(crit("challenge_body_json", true,
+          `content-type=${wall.content_type || "unknown"}; body carries no accepts array; PAYMENT-REQUIRED header decodes to JSON with x402Version=${JSON.stringify(ch.x402Version ?? null)} and accepts array length=${ch.accepts.length}`,
+          "the x402 v2 challenge (x402Version + non-empty accepts array) is carried in the PAYMENT-REQUIRED header"));
+      } else {
+        criteria.push(crit("challenge_body_json", challengeShapeOk(body),
+          `content-type=${wall.content_type || "unknown"}; body parses as JSON with x402Version=${JSON.stringify(body.x402Version ?? null)} and accepts array length=${Array.isArray(body.accepts) ? body.accepts.length : "none"}`,
+          challengeShapeOk(body) ? "402 body is valid JSON with an accepts array - a standard x402 v2 challenge" : "402 body must be valid JSON challenge shape (x402Version + non-empty accepts array), or the PAYMENT-REQUIRED header must carry it"));
+      }
+
+      // 6b. header vs body consistency - only when BOTH channels carry a challenge.
+      if (resolved.headerChallenge && resolved.bodyChallenge) {
+        const cf = resolved.conflict;
+        criteria.push(crit("challenge_header_body_consistent", !cf,
+          cf
+            ? `PAYMENT-REQUIRED header and JSON body disagree: header=${JSON.stringify(cf.header).slice(0, 300)} body=${JSON.stringify(cf.body).slice(0, 300)}`
+            : "PAYMENT-REQUIRED header and JSON body carry the same x402Version and accepts terms",
+          cf
+            ? "the PAYMENT-REQUIRED header and the JSON body advertise different payment terms - agents reading different channels would pay different amounts or payees; make them identical"
+            : "header and body challenges agree"));
+      }
     }
 
     // 5. exactly one WWW-Authenticate header, method=tempo (decidable on any response)
