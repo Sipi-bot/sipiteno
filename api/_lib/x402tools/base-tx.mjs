@@ -45,7 +45,7 @@ export const baseTxTool = {
       "usdc_like_transfers": [
         {
           "from": "0xf0c793636277356dc2c12f215e770e415957edbf",
-          "to": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+          "to": "0xd9f5d6c343cd83e1b35d5ae4039a1213cb9c3ef2",
           "amount_raw": "5653541",
           "contract": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"
         }

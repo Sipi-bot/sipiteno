@@ -158,7 +158,7 @@ export const payeeBindingCheckTool = {
     checks: [
       { id: "status_402_present", ok: true, detail: "unpaid fetches returned HTTP 402 and 402 (both must be 402)" },
       { id: "single_pay_to_accept", ok: true, detail: "challenge has exactly one accept with a payTo wallet" },
-      { id: "pay_to_stable", ok: true, detail: "same wallet 0xe30f9cf8…8e4b85 on both fetches" },
+      { id: "pay_to_stable", ok: true, detail: "same wallet 0xD9F5d6c3…9c3ef2 on both fetches" },
       { id: "amount_stable_positive_int", ok: true, detail: "same amount 5000 (atomic units) on both fetches" },
       { id: "resource_url_matches", ok: true, detail: "challenge resource.url matches the requested URL" },
       { id: "x402_version_2", ok: true, detail: "challenge advertises x402Version 2" },

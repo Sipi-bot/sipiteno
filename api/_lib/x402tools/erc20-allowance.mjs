@@ -54,14 +54,14 @@ export const erc20AllowanceTool = {
     token: { description: "usdc, eth, or a 0x token address (default usdc)" },
   },
   required: ["wallet", "spender"],
-  exampleQuery: { wallet: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", spender: "0x54e163e9a58b8b7e7581f4e564f2c58a10a53a90" },
+  exampleQuery: { wallet: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", spender: "0x54e163e9a58b8b7e7581f4e564f2c58a10a53a90" },
   outputSchema: {
     type: "object",
     properties: { allowance: { type: "number" }, "wallet": { "type": "string" }, "spender": { "type": "string" }, "token": { "type": "string" }, "token_address": { "type": "string" }, "raw": { "type": "string" }, "decimals": { "type": "number" }, "unlimited": { "type": "boolean" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["allowance"],
   },
   outputExample: {
-      "wallet": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "wallet": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
       "spender": "0x54E163E9a58B8B7e7581F4e564F2C58A10A53A90",
       "token": "USDC",
       "token_address": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",

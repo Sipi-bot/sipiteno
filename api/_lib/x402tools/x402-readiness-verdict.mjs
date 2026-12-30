@@ -701,7 +701,7 @@ export const readinessVerdictTool = {
       { id: "http_status_402", ok: true, evidence: "bare GET answered HTTP 402" },
       { id: "x402_version_2", ok: true, evidence: "body x402Version=2" },
       { id: "amount_sane", ok: true, evidence: "accepts[0].amount=\"100000\" (100000 micro-USDC = $0.10)" },
-      { id: "pay_to_address", ok: true, evidence: "accepts[0].payTo=\"0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85\"" },
+      { id: "pay_to_address", ok: true, evidence: "accepts[0].payTo=\"0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2\"" },
       { id: "www_authenticate_single_tempo", ok: true, evidence: "WWW-Authenticate header count=1, method=\"tempo\"" },
       { id: "challenge_body_json", ok: true, evidence: "body parses as JSON with accepts array length=1" },
       { id: "payment_price_readable", ok: true, evidence: "PAYMENT-REQUIRED header absent; body challenge readable JSON" },

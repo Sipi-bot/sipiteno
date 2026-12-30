@@ -62,13 +62,13 @@
                 "example": {
                   "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                   "data": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-                  "from": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+                  "from": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
                 }
               },
               "example": {
                 "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "data": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-                "from": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+                "from": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
               }
             }
           }
@@ -335,13 +335,13 @@
                 "example": {
                   "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                   "data": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-                  "from": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+                  "from": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
                 }
               },
               "example": {
                 "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "data": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-                "from": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+                "from": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
               }
             }
           }
@@ -401,10 +401,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "0x address the payment should have gone to",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "min_amount",
@@ -729,10 +729,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "0x wallet address to check",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "tokens",

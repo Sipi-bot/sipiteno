@@ -45,14 +45,14 @@ export const walletMulticallTool = {
     tokens: { description: "Optional comma-separated 0x token contract list (max 20); when omitted uses USDC, USDT, WETH, DAI", example: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" },
   },
   required: ["address"],
-  exampleQuery: { address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
+  exampleQuery: { address: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" },
   outputSchema: {
     type: "object",
     properties: { eth_balance: { type: "number" }, tokens: { type: "array" }, "address": { "type": "string" }, "eth_price_usd": { "type": "number" }, "eth_usd": { "type": "number" }, "total_usd": { "type": "number" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["eth_balance", "tokens"],
   },
   outputExample: {
-      "address": "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85",
+      "address": "0xd9f5d6c343cd83e1b35d5ae4039a1213cb9c3ef2",
       "eth_balance": 0,
       "eth_price_usd": 1450.0416525,
       "eth_usd": 0,

@@ -4998,10 +4998,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "0x sending address",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           }
         ],
         "x-sipiteno-example-query": {
@@ -5009,7 +5009,7 @@
           "from_token": "USDC",
           "to_token": "USDC",
           "from_amount": "5",
-          "from_address": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+          "from_address": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
         },
         "x-sipiteno-params": {
           "from_chain": {
@@ -23337,10 +23337,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "0x owner wallet address",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "spender",
@@ -23366,7 +23366,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "wallet": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "wallet": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
           "spender": "0x54e163e9a58b8b7e7581f4e564f2c58a10a53a90"
         },
         "x-sipiteno-params": {
@@ -27270,10 +27270,10 @@
             "required": false,
             "schema": {
               "type": "string",
-              "example": "0xa9059cbb000000000000000000000000e30f9cf88d8aa89b7265685318a7ab085d8e4b8500000000000000000000000000000000000000000000000000000000000f4240"
+              "example": "0xa9059cbb000000000000000000000000d9f5d6c343cd83e1b35d5ae4039a1213cb9c3ef200000000000000000000000000000000000000000000000000000000000f4240"
             },
             "description": "Optional calldata, e.g. the transfer/swap data",
-            "example": "0xa9059cbb000000000000000000000000e30f9cf88d8aa89b7265685318a7ab085d8e4b8500000000000000000000000000000000000000000000000000000000000f4240"
+            "example": "0xa9059cbb000000000000000000000000d9f5d6c343cd83e1b35d5ae4039a1213cb9c3ef200000000000000000000000000000000000000000000000000000000000f4240"
           },
           {
             "name": "from",
@@ -27281,16 +27281,16 @@
             "required": false,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "Optional 0x sender address for the simulation (defaults to the zero address)",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           }
         ],
         "x-sipiteno-example-query": {
           "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "data": "0xa9059cbb000000000000000000000000e30f9cf88d8aa89b7265685318a7ab085d8e4b8500000000000000000000000000000000000000000000000000000000000f4240",
-          "from": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+          "data": "0xa9059cbb000000000000000000000000d9f5d6c343cd83e1b35d5ae4039a1213cb9c3ef200000000000000000000000000000000000000000000000000000000000f4240",
+          "from": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
         },
         "x-sipiteno-params": {
           "to": {
@@ -33283,10 +33283,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "0x wallet that receives the USDC (the seller's payTo)",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "seller_name",
@@ -33367,7 +33367,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "seller_address": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "seller_address": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
           "seller_name": "Sipi Agent Services",
           "payer_name": "ClientCo",
           "amount": "25",
@@ -43013,10 +43013,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "0x address the payment should have gone to",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "min_amount",
@@ -43032,7 +43032,7 @@
         ],
         "x-sipiteno-example-query": {
           "tx_hash": "0x4d1660a82c2b24820b95c5f5b75d33fcad6ee268a80cd50f9a3db0116b532461",
-          "payee": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "payee": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
           "min_amount": "0.004"
         },
         "x-sipiteno-params": {
@@ -43180,10 +43180,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "0x address to pay",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "amount",
@@ -43218,7 +43218,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "address": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "address": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
           "amount": "0.5"
         },
         "x-sipiteno-params": {
@@ -44252,14 +44252,14 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "0x wallet address (same address is checked on all five chains)",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           }
         ],
         "x-sipiteno-example-query": {
-          "address": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+          "address": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
         },
         "x-sipiteno-params": {
           "address": {
@@ -53934,7 +53934,7 @@
                   },
                   "from": {
                     "type": "string",
-                    "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+                    "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
                     "description": "Optional signer address, enables simulation as that wallet and current allowance"
                   },
                   "typed_data": {
@@ -53950,13 +53950,13 @@
                 "example": {
                   "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                   "data": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-                  "from": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+                  "from": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
                 }
               },
               "example": {
                 "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "data": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-                "from": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+                "from": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
               }
             }
           }
@@ -64100,7 +64100,7 @@
                   },
                   "from": {
                     "type": "string",
-                    "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+                    "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
                     "description": "Optional signer address, enables simulation as that wallet and current allowance"
                   },
                   "typed_data": {
@@ -64116,13 +64116,13 @@
                 "example": {
                   "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                   "data": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-                  "from": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+                  "from": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
                 }
               },
               "example": {
                 "to": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
                 "data": "0x095ea7b30000000000000000000000001111111111111111111111111111111111111111ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-                "from": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+                "from": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
               }
             }
           }
@@ -66199,10 +66199,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "0x wallet address to check",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "tokens",
@@ -66217,7 +66217,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "wallet": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+          "wallet": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
         },
         "x-sipiteno-params": {
           "wallet": {
@@ -66357,10 +66357,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "0x wallet address on Base",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "tokens",
@@ -66375,7 +66375,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "address": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+          "address": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
         },
         "x-sipiteno-params": {
           "address": {
@@ -119954,10 +119954,10 @@
             "required": false,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "payTo address the buyer expects, optional, compared against discovery when the on-chain metadata declares no payTo",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           }
         ],
         "responses": {
@@ -135643,10 +135643,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "payTo wallet that receives your x402 payments, e.g. 0xabc...def",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "days",
@@ -145631,10 +145631,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "Your payTo address the payment should name",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "amount",
@@ -148603,10 +148603,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "Wallet address to scan (use the seller's payTo)",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "hours",
@@ -148621,7 +148621,7 @@
           }
         ],
         "x-sipiteno-example-query": {
-          "wallet": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "wallet": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
           "hours": "24"
         },
         "x-sipiteno-params": {
@@ -154292,10 +154292,10 @@
             "required": true,
             "schema": {
               "type": "string",
-              "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+              "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
             },
             "description": "Address you expected to receive the payment",
-            "example": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85"
+            "example": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2"
           },
           {
             "name": "min_amount",
@@ -154311,7 +154311,7 @@
         ],
         "x-sipiteno-example-query": {
           "tx": "0x5b21c55f4da125a300a8365c07503b962b061492b6bbbaeb8cfefad42f30bd52",
-          "payto": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+          "payto": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
           "min_amount": "0.003"
         },
         "x-sipiteno-params": {

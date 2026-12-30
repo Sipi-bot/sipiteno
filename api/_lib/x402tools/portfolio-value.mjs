@@ -44,14 +44,14 @@ export const portfolioValueTool = {
     address: { description: "0x wallet address (same address is checked on all five chains)" },
   },
   required: ["address"],
-  exampleQuery: { address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
+  exampleQuery: { address: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" },
   outputSchema: {
     type: "object",
     properties: { chains: { type: "array" }, total_usd: { type: "number" }, "address": { "type": "string" }, "source": { "type": "string" }, "note": { "type": "string" } },
     required: ["chains", "total_usd"],
   },
   outputExample: {
-      "address": "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85",
+      "address": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
       "chains": [
         {
           "chain": "ethereum",

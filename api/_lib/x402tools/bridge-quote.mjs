@@ -27,7 +27,7 @@ export const bridgeQuoteTool = {
     from_address: { description: "0x sending address" },
   },
   required: ["to_chain", "from_token", "to_token", "from_amount", "from_address"],
-  exampleQuery: { to_chain: "ethereum", from_token: "USDC", to_token: "USDC", from_amount: "5", from_address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" },
+  exampleQuery: { to_chain: "ethereum", from_token: "USDC", to_token: "USDC", from_amount: "5", from_address: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" },
   outputSchema: {
     type: "object",
     properties: { to_amount: { type: "number" }, "from": { "type": "string" }, "to": { "type": "string" }, "route": { "type": "string" }, "to_amount_min": { "type": "number" }, "execution_seconds": { "type": "number" }, "fees_usd": { "type": "array" }, "gas_needed": { "type": ["string", "null"] }, "transaction_ready": { "type": "boolean" }, "recommended_slippage": { "type": "number" }, "source": { "type": "string" }, "note": { "type": "string" } },
