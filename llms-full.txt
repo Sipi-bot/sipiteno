@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1025 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1027 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -220,6 +220,7 @@
 - [What Is X402](https://sipiteno.com/what-is-x402)
 - [Fixture](https://sipiteno.com/widget/fixture)
 - [Woocommerce Ucp Checklist](https://sipiteno.com/woocommerce-ucp-checklist)
+- [Woo Ucp Readiness](https://sipiteno.com/x402-tools/woo-ucp-readiness)
 - [X402 Agent Spending Limits](https://sipiteno.com/x402-agent-spending-limits)
 - [X402 Agent Trust Checklist](https://sipiteno.com/x402-agent-trust-checklist)
 - [X402 Api Check](https://sipiteno.com/x402-api-check)
@@ -1401,7 +1402,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1025 paid tools)
+## x402 tools: full list (1027 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -2412,6 +2413,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Vision Token Cost](https://sipiteno.com/x402-tools/x402-vision-token-cost): $0.002 per call
 - [Volume Hygiene Check](https://sipiteno.com/x402-tools/x402-volume-hygiene): $0.002 per call
 - [Wait Strategy Cost](https://sipiteno.com/x402-tools/x402-wait-strategy-cost): $0.002 per call
+- [Woo UCP Check](https://sipiteno.com/x402-tools/woo-ucp-readiness): $0.03 per call
 - [x402 Wallet Fund Fit](https://sipiteno.com/x402-tools/x402-wallet-fund-fit): $0.002 per call
 - [Warehouse Scan Cost](https://sipiteno.com/x402-tools/x402-warehouse-scan-cost): $0.002 per call
 - [Webhook Health Check](https://sipiteno.com/x402-tools/x402-webhook-health-check): $0.002 per call
