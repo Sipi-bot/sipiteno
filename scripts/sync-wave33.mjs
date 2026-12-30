@@ -1,5 +1,5 @@
-import { configuredPayTo } from "../api/_lib/pay-to.mjs";
 #!/usr/bin/env node
+import { configuredPayTo } from "../api/_lib/pay-to.mjs";
 // Wave 33 sync: add x402-sandbox-fit to manifest, openapi, llms.txt (root+public).
 import fs from "fs";
 import { pathToFileURL } from "url";
