@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-30T04:02:01.660Z :: the402 sent 5, 200 5, total submitted 544 | payapi sent 5, 200 3, total tracked 595 | 402index sent 5, ok 5, total 755",
+  "updated": "catalog-sweep-trio 2026-12-30T04:42:37.884Z :: the402 sent 1, 200 0, total submitted 539 | payapi sent 1, 200 1, total tracked 596 | 402index sent 5, ok 5, total 760",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -1278,7 +1278,12 @@
     "x402-price-intel",
     "x402-test-buy-readiness",
     "x402-quote-stability-check",
-    "x402-overcharge-guard"
+    "x402-overcharge-guard",
+    "x402-sla-check",
+    "x402-buyer-conformance-suite",
+    "x402-organic-bar-check",
+    "x402-organic-progress-tracker",
+    "x402-promoted-placement-fit"
   ],
   "payapi_submitted": [
     "x402-payment-policy (3ec63213 pending_review)",
@@ -1871,11 +1876,12 @@
     "x402-organic-progress-tracker submitted",
     "x402-promoted-placement-fit submitted",
     "x402-retention-bar-check submitted",
-    "x402-agent-credential-exposure needs-example-query",
+    "x402-agent-credential-exposure submitted",
     "x402 submitted",
     "x402-payer-risk-cost submitted",
     "x402-agent-web-bot-auth-cost needs-example-query",
-    "x402-figma-seat-cost submitted"
+    "x402-figma-seat-cost submitted",
+    "x402-search-api-cost submitted"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -2632,7 +2638,12 @@
     "sales-cycle-length-analyzer",
     "crm-duplicate-record-detector",
     "email-address-role-classifier",
-    "company-domain-extractor"
+    "company-domain-extractor",
+    "meeting-followup-date-planner",
+    "utm-campaign-url-builder",
+    "utm-parameter-validator",
+    "landing-page-form-field-auditor",
+    "conversion-rate-significance-calculator"
   ],
   "pbb_covered": 655,
   "pbb_missing": 0,
@@ -2885,7 +2896,7 @@
   },
   "agentic_first_audit": {
     "date": "18 Dec 2026 07:05 EET",
-    "trigger": "Maryan: переробити всі MVP agentic-first з оплатами від агентів",
+    "trigger": "Maryan: \u043f\u0435\u0440\u0435\u0440\u043e\u0431\u0438\u0442\u0438 \u0432\u0441\u0456 MVP agentic-first \u0437 \u043e\u043f\u043b\u0430\u0442\u0430\u043c\u0438 \u0432\u0456\u0434 \u0430\u0433\u0435\u043d\u0442\u0456\u0432",
     "already_agentic": {
       "sipiteno.com": "616 x402 tools + hub + guides (flagship)",
       "sanctionsai.dev": "x402 v2 LIVE: /x402/sanctions $0.05 USDC Base, 402 flow verified - needs catalog listings (NEXT ACTION)",
@@ -3457,12 +3468,7 @@
     "x402-scout-snapshot",
     "x402-receipt-verdict",
     "x402-payee-binding-check",
-    "x402-lifecycle-audit",
-    "x402-lnbtc-readiness",
-    "x402-splits-validator",
-    "x402-chain-price-fit",
-    "x402-pii-redact",
-    "x402-agent-readiness"
+    "x402-lifecycle-audit"
   ],
   "audit_20261216": {
     "manifest": 597,
