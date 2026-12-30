@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bazaar Indexing Fix | Sipiteno</title>
+<meta name="description" content="Get your live x402 routes into Coinbase&#x27;s Bazaar. One fee of $49, paid only after every agreed route is visible. If any agreed route isn&#x27;t visible within 48 hours, you pay nothing.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://sipiteno.com/bazaar-indexing-fix">
+<meta property="og:title" content="Bazaar Indexing Fix | Sipiteno">
+<meta property="og:description" content="Get your live x402 routes into Coinbase&#x27;s Bazaar. One fee of $49, paid only after every agreed route is visible. If any agreed route isn&#x27;t visible within 48 hours, you pay nothing.">
+<meta property="og:url" content="https://sipiteno.com/bazaar-indexing-fix">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Bazaar Indexing Fix","provider":{"@type":"Organization","name":"Sipiteno","url":"https://sipiteno.com"},"offers":{"@type":"Offer","price":"49","priceCurrency":"USD","description":"One fee of $49, paid only after every agreed route is visible. If any agreed route isn't visible within 48 hours, you pay nothing."},"url":"https://sipiteno.com/bazaar-indexing-fix"}</script>
+<style>
+:root{--ink:#151a21;--mut:#5b6472;--bg:#f6f7f9;--card:#fff;--line:#e3e6ea;--accent:#0f5fd7}
+*{box-sizing:border-box}body{font:16px/1.65 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+main{max-width:860px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0}h2{font-size:1.25rem;margin-top:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:22px 0}
+ol,ul{padding-left:22px}li{margin:6px 0}a{color:var(--accent)}
+.muted{color:var(--mut);font-size:.9rem}
+p{margin:0 0 1em}
+.card>:last-child{margin-bottom:0}
+main{overflow-wrap:break-word}
+.contact-card a{font-weight:700}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.9rem}
+@media(max-width:520px){.card{padding:18px}h1{font-size:1.7rem}}
+.intro{margin-top:20px}
+</style>
+</head>
+<body>
+<main>
+<nav class="muted" aria-label="Site navigation"><a href="/">Sipiteno</a> &middot; <a href="/preflight">402 Preflight</a> &middot; <a href="/audit">Organic Payer Audit</a> &middot; <a href="/merchants">Merchants</a> &middot; <a href="/demand-index">Demand Index</a></nav>
+<h1>Bazaar Indexing Fix</h1>
+<section class="intro">
+<h2>Get your live x402 routes into Coinbase's Bazaar</h2>
+<p>A route can return a correct payment request and still be missing from Coinbase's Bazaar, which Coinbase's current documentation also calls Agentic Market.</p>
+<p>Sipiteno makes the first payment, at your route's price of $0.01 or less, through the CDP Facilitator, and checks that your routes appear. <strong>One fee of $49, paid only after every agreed route is visible. If any agreed route isn't visible within 48 hours, you pay nothing.</strong></p>
+</section>
+<div class="card">
+<h2>The result</h2>
+<p>Every route in the list we agree together appears in Coinbase's catalog, where agents can discover it. You receive the transaction reference for each payment and a record showing each route in the catalog.</p>
+</div>
+<div class="card">
+<h2>How Coinbase indexes a route</h2>
+<p>Coinbase writes: &quot;The first payment the CDP Facilitator settles for a route triggers indexing automatically. Routes that pass metadata screening can appear on Agentic Market.&quot; (<a href="https://docs.cdp.coinbase.com/x402/seller/get-discovered">Coinbase Developer Platform: Get discovered</a>)</p>
+<p>Coinbase also says: &quot;A successful payment is what triggers indexing, so the paid call in the checklist is required rather than recommended. Indexing completes within 10 to 15 minutes of that payment.&quot; (<a href="https://docs.cdp.coinbase.com/x402/support/faq">Coinbase x402 FAQ</a>) Coinbase's documentation notes that a payment can be accepted while the route still fails to appear, for example because of its metadata.</p>
+<p>In our checks on 30 December 2026, one x402 seller had 69 of 132 live routes missing from Bazaar, and another had 26 of 68. Those routes answered unpaid requests with HTTP 402. These checks show which routes were missing; they don't establish why each one was missing. Coinbase also removes routes after 30 days without a settlement.</p>
+</div>
+<div class="card">
+<h2>What we do, and what you need to do</h2>
+<ol>
+<li><strong>Agree the routes.</strong> Email us your discovery file or route list. We agree in writing which routes to include before any payment.</li>
+<li><strong>We check first, without paying.</strong> We check each route against the catalog and run Coinbase's validation. If a route needs different metadata, or your server doesn't use the CDP Facilitator, we tell you what needs to change. We don't pay for a route that fails these checks, and we don't change your server.</li>
+<li><strong>We make the first payments.</strong> We pay for each approved route once, at its listed price. Sipiteno covers these payments. We don't need access to your wallet or keys.</li>
+<li><strong>We verify the catalog.</strong> We check Bazaar and send you the results. The 48 hours start when we make the first payment for your agreed routes.</li>
+</ol>
+</div>
+<div class="card">
+<h2>Price: $49 only on the result</h2>
+<ul>
+<li><strong>$49 one time</strong> for the agreed list of routes, charged only after all of those routes are verified as visible within 48 hours.</li>
+<li><strong>$0</strong> if any agreed route is not visible within 48 hours.</li>
+<li>$49 is before any tax that may apply.</li>
+<li>This service adds no revenue share and no subscription.</li>
+<li>You can list a route yourself by following Coinbase's steps and making one paid call per route. You can also prepare your metadata and wait for a buyer to make that first payment.</li>
+<li>A listing doesn't include featured placement, a ranking position or any promise of buyers. Coinbase controls indexing and can remove a listing later, for example after 30 days without a settlement.</li>
+<li>The payments we make are indexing payments, not evidence of customer demand.</li>
+</ul>
+</div>
+<div class="card contact-card">
+<h2>Start by email</h2>
+<p>Email <a href="mailto:sales@sipiteno.com?subject=Bazaar%20Indexing%20Fix">sales@sipiteno.com</a> with your x402 discovery file or the routes you want checked.</p>
+</div>
+<footer>
+<p>Sipiteno Ltd</p>
+<p class="muted"><a href="/audit">Seller audit</a> &middot; <a href="/merchants">Merchants</a> &middot; <a href="/sellers">Sellers</a> &middot; <a href="/pricing">Pricing</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+</footer>
+</main>
+</body>
+</html>
