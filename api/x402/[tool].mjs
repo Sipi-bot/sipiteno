@@ -27,7 +27,7 @@ import { wcagPageAuditTool } from "../_lib/x402tools/wcag-page-audit.mjs";
 import { cookieConsentAuditTool } from "../_lib/x402tools/cookie-consent-audit.mjs";
 import { storeSocialProofAuditTool } from "../_lib/x402tools/store-social-proof-audit.mjs";
 import { checkoutTrustAuditTool } from "../_lib/x402tools/checkout-trust-audit.mjs";
-import { formFrictionAuditTool } from "../_lib/x402tools/form-friction-audit.mjs"; import { pricingTrustAuditTool } from "../_lib/x402tools/pricing-trust-audit.mjs"; import { invoicePayGuardTool } from "../_lib/x402tools/invoice-pay-guard.mjs"; import { affiliateProgramAuditTool } from "../_lib/x402tools/affiliate-program-audit.mjs"; import { subscriptionRecoveryReadinessTool } from "../_lib/x402tools/subscription-recovery-readiness.mjs"; import { reviewSchemaMismatchTool } from "../_lib/x402tools/review-schema-mismatch.mjs"; import { emailCaptureAuditTool } from "../_lib/x402tools/email-capture-audit.mjs"; import { wooUcpReadinessTool } from "../_lib/x402tools/woo-ucp-readiness.mjs"; import { returnsShippingClarityTool } from "../_lib/x402tools/returns-shipping-clarity.mjs"; import { giftCardBuyGuardTool, digitalProductDetailGuardTool, invoiceCreateGuardTool, checkoutTotalGuardTool, topupBuyGuardTool, esimBuyGuardTool, invoiceStatusGuardTool } from "../_lib/x402tools/commerce-invoice-guards.mjs";
+import { formFrictionAuditTool } from "../_lib/x402tools/form-friction-audit.mjs"; import { pricingTrustAuditTool } from "../_lib/x402tools/pricing-trust-audit.mjs"; import { invoicePayGuardTool } from "../_lib/x402tools/invoice-pay-guard.mjs"; import { affiliateProgramAuditTool } from "../_lib/x402tools/affiliate-program-audit.mjs"; import { subscriptionRecoveryReadinessTool } from "../_lib/x402tools/subscription-recovery-readiness.mjs"; import { reviewSchemaMismatchTool } from "../_lib/x402tools/review-schema-mismatch.mjs"; import { emailCaptureAuditTool } from "../_lib/x402tools/email-capture-audit.mjs"; import { wooUcpReadinessTool } from "../_lib/x402tools/woo-ucp-readiness.mjs"; import { returnsShippingClarityTool } from "../_lib/x402tools/returns-shipping-clarity.mjs"; import { sellerProofClaimAuditTool } from "../_lib/x402tools/seller-proof-claim-audit.mjs"; import { giftCardBuyGuardTool, digitalProductDetailGuardTool, invoiceCreateGuardTool, checkoutTotalGuardTool, topupBuyGuardTool, esimBuyGuardTool, invoiceStatusGuardTool } from "../_lib/x402tools/commerce-invoice-guards.mjs";
 import { lookalikeDomainScanTool } from "../_lib/x402tools/lookalike-domain-scan.mjs";
 import { eoriCheckTool } from "../_lib/x402tools/eori-check.mjs";
 import { npmLicenseAuditTool } from "../_lib/x402tools/npm-license-audit.mjs";
@@ -1362,6 +1362,7 @@ export const TOOLS = {
   "email-capture-audit": emailCaptureAuditTool,
   "woo-ucp-readiness": wooUcpReadinessTool,
   "returns-shipping-clarity": returnsShippingClarityTool,
+  "seller-proof-claim-audit": sellerProofClaimAuditTool,
   "gift-card-buy-guard": giftCardBuyGuardTool,
   "digital-product-detail-guard": digitalProductDetailGuardTool,
   "invoice-create-guard": invoiceCreateGuardTool,

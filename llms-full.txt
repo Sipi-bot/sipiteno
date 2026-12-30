@@ -571,6 +571,7 @@
 - [Sanctions Screen](https://sipiteno.com/x402-tools/sanctions-screen)
 - [Scheduling Link Slug Checker](https://sipiteno.com/x402-tools/scheduling-link-slug-checker)
 - [Security Txt Audit](https://sipiteno.com/x402-tools/security-txt-audit)
+- [Seller Proof Claim Audit](https://sipiteno.com/x402-tools/seller-proof-claim-audit)
 - [Seller Wash Revenue Score](https://sipiteno.com/x402-tools/seller-wash-revenue-score)
 - [Semver Range Checker](https://sipiteno.com/x402-tools/semver-range-checker)
 - [Semver Version Comparator](https://sipiteno.com/x402-tools/semver-version-comparator)
