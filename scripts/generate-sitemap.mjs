@@ -178,6 +178,13 @@ function lastmodFor(urlPath) {
     return gitDate(HUB_FILES[first]) || gitDate(FALLBACK_FILE);
   }
 
+  if (first === 'x402-tools' && segs.length === 2 && [
+    'email-capture-audit', 'woo-ucp-readiness',
+    'x402-audio-token-cost', 'x402-video-token-cost',
+  ].includes(second)) {
+    return gitDate('public/x402-tools/' + second + '/index.html') || gitDate(FALLBACK_FILE);
+  }
+
   // Unmapped clusters (vs/, for/, alternatives-to/, glossary/{term}, learn/,
   // dream100, expansion-system, free, affiliates, etc.)
   return gitDate(FALLBACK_FILE);
