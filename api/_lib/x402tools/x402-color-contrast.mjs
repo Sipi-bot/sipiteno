@@ -59,7 +59,7 @@ export const colorContrastTool = {
   async run(v) {
     const lf = LUM(v.fg);
     const lb = LUM(v.bg);
-    if (lf == null || lb == null) return { ok: true, result: { error: "invalid hex after expansion" } };
+    if (lf == null || lb == null) return { ok: false, status: 400, error: "invalid_hex_color" };
     const ratio = Math.round(((Math.max(lf, lb) + 0.05) / (Math.min(lf, lb) + 0.05)) * 100) / 100;
     const r1 = (x) => Math.round(x * 10) / 10;
     const res = {

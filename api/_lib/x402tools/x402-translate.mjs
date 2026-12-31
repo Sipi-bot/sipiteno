@@ -41,10 +41,10 @@ export const translateTool = {
     let raw;
     try {
       const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(v.text)}&langpair=${v.langpair}`, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
-      if (!res.ok) return { ok: true, result: { error: "provider_http_" + res.status } };
+      if (!res.ok) return { ok: false, status: 502, error: "provider_http_" + res.status };
       raw = await res.json();
-    } catch (e) { return { ok: true, result: { error: "provider_unreachable" } }; }
-    if (raw.responseStatus !== 200 || !raw.responseData) return { ok: true, result: { error: String(raw.responseDetails || "provider_error").slice(0, 80) } };
+    } catch (e) { return { ok: false, status: 502, error: "provider_unreachable" }; }
+    if (raw.responseStatus !== 200 || !raw.responseData) return { ok: false, status: 502, error: "provider_error", details: String(raw.responseDetails || "provider_error").slice(0, 80) };
     return {
       ok: true,
       result: {

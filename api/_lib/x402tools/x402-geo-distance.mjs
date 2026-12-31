@@ -94,7 +94,7 @@ export const geoDistanceTool = {
       if (Math.abs(lon.deg) > 180) warnings.push("longitude " + lon.deg + " outside +-180");
       return { input: p.trim(), lat: Number(lat.deg.toFixed(6)), lon: Number(lon.deg.toFixed(6)), format: lat.fmt === "dms" || lon.fmt === "dms" ? "dms" : "decimal" };
     });
-    if (parsed.some((p) => p.error)) return { ok: true, result: { error: "unparseable_point", points: parsed, warnings } };
+    if (parsed.some((p) => p.error)) return { ok: false, status: 400, error: "unparseable_point", body: { points: parsed } };
     const toDms = (deg, isLat) => {
       const hemi = isLat ? (deg < 0 ? "S" : "N") : (deg < 0 ? "W" : "E");
       const a = Math.abs(deg);

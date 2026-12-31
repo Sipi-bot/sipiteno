@@ -51,20 +51,20 @@ export const romanConvertTool = {
     const VAL = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
     // reject invalid subtractive/sub-repetition patterns
     if (/IIII|VVVV|XXXX|LLLL|CCCC|DDDD|MMMM|VX|VL|VC|VD|VM|LC|LD|LM|XD|XM|IL|IC|ID|IM/.test(r))
-      return { ok: true, result: { error: "roman_invalid", input: r } };
+      return { ok: false, status: 400, error: "roman_invalid", body: { input: r } };
     let total = 0, prev = 0, prevCount = 0;
     for (let i = r.length - 1; i >= 0; i--) {
       const val = VAL[r[i]];
-      if (val < prev) { total -= val; if (prevCount > 1) return { ok: true, result: { error: "roman_invalid", input: r } }; }
+      if (val < prev) { total -= val; if (prevCount > 1) return { ok: false, status: 400, error: "roman_invalid", body: { input: r } }; }
       else total += val;
       prevCount = val === prev ? prevCount + 1 : 1;
       prev = Math.max(prev, val);
     }
-    if (total < 1 || total > 3999) return { ok: true, result: { error: "roman_out_of_range", input: r } };
+    if (total < 1 || total > 3999) return { ok: false, status: 400, error: "roman_out_of_range", body: { input: r } };
     // roundtrip check: canonical form must match input (catches IIV, VV etc.)
     let n = total, canon = "";
     for (const [num, sym] of ROMAN) while (n >= num) { canon += sym; n -= num; }
-    if (canon !== r) return { ok: true, result: { error: "roman_invalid", input: r, canonical: canon } };
+    if (canon !== r) return { ok: false, status: 400, error: "roman_invalid", body: { input: r, canonical: canon } };
     return { ok: true, result: { value: total, roman: r } };
   },
 };

@@ -167,8 +167,8 @@ export const holidaysTool = {
   async run(v) {
     try {
       const res = await fetch(`https://date.nager.at/api/v3/PublicHolidays/${v.year}/${v.country}`, { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
-      if (res.status === 404) return { ok: true, result: { error: "country_or_year_unsupported", country: v.country, year: v.year } };
-      if (!res.ok) return { ok: true, result: { error: "nager_http_" + res.status } };
+      if (res.status === 404) return { ok: false, status: 404, error: "country_or_year_unsupported", body: { country: v.country, year: v.year } };
+      if (!res.ok) return { ok: false, status: 502, error: "nager_http_" + res.status };
       let arr = await res.json();
       if (v.upcoming) {
         const today = new Date().toISOString().slice(0, 10);
@@ -181,6 +181,6 @@ export const holidaysTool = {
           holidays: arr.map((h) => ({ date: h.date, name: h.name, local_name: h.localName, global: h.global, types: h.types })),
         },
       };
-    } catch (e) { return { ok: true, result: { error: "nager_unreachable" } }; }
+    } catch (e) { return { ok: false, status: 502, error: "nager_unreachable" }; }
   },
 };

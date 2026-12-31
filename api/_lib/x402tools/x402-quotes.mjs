@@ -28,10 +28,10 @@ export const quotesTool = {
   async run() {
     try {
       const res = await fetch("https://zenquotes.io/api/random", { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
-      if (!res.ok) return { ok: true, result: { error: "zenquotes_http_" + res.status } };
+      if (!res.ok) return { ok: false, status: 502, error: "zenquotes_http_" + res.status };
       const d = await res.json();
-      if (!Array.isArray(d) || !d.length) return { ok: true, result: { error: "empty_response" } };
+      if (!Array.isArray(d) || !d.length) return { ok: false, status: 502, error: "empty_response" };
       return { ok: true, result: { quote: d[0].q, author: d[0].a, source: "zenquotes" } };
-    } catch (e) { return { ok: true, result: { error: "zenquotes_unreachable" } }; }
+    } catch (e) { return { ok: false, status: 502, error: "zenquotes_unreachable" }; }
   },
 };

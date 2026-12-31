@@ -100,6 +100,6 @@ export const headerCheckTool = {
           security: { score: `${present.length}/6`, present, missing },
         },
       };
-    } catch (e) { return { ok: true, result: { error: "fetch_failed", url: v.url } }; }
+    } catch (e) { return { ok: false, status: 502, error: "fetch_failed", body: { url: v.url } }; }
   },
 };
