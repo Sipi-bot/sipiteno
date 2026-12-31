@@ -33,7 +33,24 @@ export function auditFormFrictionHtml(html, finalUrl = "") {
   const text = stripTags(src);
 
   const formBlocks = [...src.matchAll(/<form\b[\s\S]*?<\/form>/gi)].map((m) => m[0]);
-  const scope = formBlocks.length ? formBlocks.join("\n") : src;
+  // Score the main lead/signup form, not every form on the page merged:
+  // a site-search box (type search, name q/search) is not form friction,
+  // and merging it with the real form invents fields. Pick the form with
+  // the most visible non-search fields; ties keep document order.
+  const isSearchTag = (tag) =>
+    /type\s*=\s*["']search["']/i.test(tag) ||
+    /\b(?:name|id)\s*=\s*["'](?:q|search|query|keyword)["']/i.test(tag) ||
+    /role\s*=\s*["']searchbox["']/i.test(tag);
+  const visibleFieldCount = (block) =>
+    [...block.matchAll(/<(?:input|select|textarea)\b[^>]*>/gi)]
+      .map((m) => m[0])
+      .filter((t) => !/type\s*=\s*["'](?:hidden|submit|button|image|reset)["']/i.test(t) && !isSearchTag(t))
+      .length;
+  let mainForm = null;
+  for (const block of formBlocks) {
+    if (!mainForm || visibleFieldCount(block) > visibleFieldCount(mainForm)) mainForm = block;
+  }
+  const scope = mainForm || src;
 
   const labelFors = new Set(
     [...src.matchAll(/<label\b[^>]*\bfor\s*=\s*["']([^"']+)["']/gi)].map((m) => m[1])
@@ -54,7 +71,7 @@ export function auditFormFrictionHtml(html, finalUrl = "") {
         ariaLabel: attr(tag, "aria-label"),
       };
     })
-    .filter((f) => !["hidden", "submit", "button", "image", "reset"].includes(f.type));
+    .filter((f) => !["hidden", "submit", "button", "image", "reset", "search"].includes(f.type) && !isSearchTag(f.tag));
 
   const submitTags = [...scope.matchAll(/<(?:button|input)\b[^>]*>/gi)]
     .map((m) => m[0])
@@ -81,7 +98,8 @@ export function auditFormFrictionHtml(html, finalUrl = "") {
     field_count: fields.length,
     required_count: requiredCount,
     sensitive_ask_count: sensitive.length,
-    captcha_present: /recaptcha|hcaptcha|turnstile|g-recaptcha/i.test(src),
+    forms_in_served_html: formBlocks.length,
+    captcha_present: /recaptcha|hcaptcha|turnstile|g-recaptcha/i.test(scope),
     privacy_reassurance: /\b(no spam|we respect your privacy|privacy policy|unsubscribe anytime|your data is safe|we never share)\b/i.test(text),
     multi_step_hint: /\bstep\s*[12]\s*(?:of|\/)\s*\d\b/i.test(text),
     inline_validation_attrs: fields.some((f) => f.required || /\bpattern\s*=/.test(f.tag) || ["email", "tel", "url", "number"].includes(f.type)),

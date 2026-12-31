@@ -33,4 +33,10 @@ const fail = await reviewSchemaMismatchTool.run(
 assert.equal(fail.ok, false, "fetch fail returns ok:false");
 assert.ok(!("result" in fail) && !fail.verdict, "fetch fail has no verdict: unable is not clean or failing");
 
+r = auditReviewSchemaHtml(`<html><body><p>Over 60,000 Verified Five Star Reviews</p><footer>© 2026 Reviews</footer></body></html>`, "https://example.com/");
+assert.equal(r.signals.visible_review_count, 60000, "five-star verified count parses, year does not win");
+
+r = auditReviewSchemaHtml(`<html><body><footer>© 2026 Reviews</footer></body></html>`, "https://example.com/");
+assert.equal(r.signals.visible_review_count, null, "copyright year is not a review count");
+
 console.log("review-schema-mismatch tests pass");
