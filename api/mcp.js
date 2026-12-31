@@ -196,8 +196,17 @@ export default async function handler(req, res) {
       return res.json({ jsonrpc: "2.0", id, result: {} });
     }
     if (method === "tools/call") {
-      const result = handleTool(params.name, params.arguments);
-      return res.json({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(result, null, 2) }] } });
+      const callParams = params && typeof params === "object" ? params : {};
+      const result = handleTool(callParams.name, callParams.arguments || {});
+      const isError = Boolean(result && typeof result === "object" && result.error);
+      return res.json({
+        jsonrpc: "2.0",
+        id,
+        result: {
+          content: [{ type: "text", text: JSON.stringify(result, null, 2) }],
+          ...(isError ? { isError: true } : {}),
+        },
+      });
     }
     return res.json({ jsonrpc: "2.0", id, error: { code: -32601, message: `Method not found: ${method}` } });
   }

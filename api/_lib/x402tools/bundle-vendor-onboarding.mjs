@@ -5,7 +5,9 @@ import { vendorLegalAuditTool } from "./vendor-legal-audit.mjs";
 import { lookalikeDomainScanTool } from "./lookalike-domain-scan.mjs";
 import { cookieConsentAuditTool } from "./cookie-consent-audit.mjs";
 import { privacyPolicyGdprGapTool } from "./privacy-policy-gdpr-gap.mjs";
+import net from "node:net";
 import { runSub } from "./bundle-run.mjs";
+import { parsePublicUrl } from "./net.mjs";
 
 function scoreFrom(checks) {
   let score = 100;
@@ -123,8 +125,12 @@ export const bundleVendorOnboardingTool = {
   },
   validate(q) {
     const domain = String((q && q.domain) || "").trim().toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "");
-    if (!domain || !domain.includes(".")) return { ok: false, error: "invalid_domain", hint: "domain=stripe.com" };
-    return { ok: true, value: { domain } };
+    if (!domain || !domain.includes(".") || net.isIP(domain.replace(/^\[|\]$/g, ""))) {
+      return { ok: false, error: "invalid_domain", hint: "public domain required, e.g. domain=stripe.com" };
+    }
+    const parsed = parsePublicUrl("https://" + domain);
+    if (!parsed.ok) return { ok: false, error: "invalid_domain", hint: "public domain required, e.g. domain=stripe.com" };
+    return { ok: true, value: { domain: parsed.url.hostname.toLowerCase() } };
   },
   async run(value, deps) {
     return { ok: true, result: await runVendorOnboarding(value, deps) };

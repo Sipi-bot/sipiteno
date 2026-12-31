@@ -92,7 +92,7 @@ export const priceRankTool = {
       }
     }
     if (price == null || !Number.isFinite(price) || price <= 0) {
-      return { ok: true, result: { category, endpoint: v.endpoint || null, percentile: null, median: null, verdict: "no price given and no manifest price found - send ?price= to rank a specific amount" } };
+      return { ok: false, status: 400, error: "missing_price", hint: "no price given and no manifest price found - send ?price= to rank a specific amount" };
     }
     // sample the catalog: first page, then remaining pages in parallel
     const rows = [];
@@ -121,7 +121,7 @@ export const priceRankTool = {
       for (const j of rest) collect(j);
     }
     if (!rows.length) {
-      return { ok: true, result: { category, price, sample: 0, percentile: null, median: null, verdict: "catalog unavailable: could not sample the nohumans catalog - retry shortly" } };
+      return { ok: false, status: 502, error: "catalog_unavailable", hint: "could not sample the nohumans catalog - retry shortly; not charged" };
     }
     let pool = rows;
     if (category) {
