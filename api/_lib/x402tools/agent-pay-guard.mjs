@@ -73,8 +73,12 @@ export function decideGuard({ trust, domain, tls, challenge, wellKnown, maxUsd }
   if (wellKnown.status === "ok" && wellKnown.pay_tos.length && payTo) {
     payToMatches = wellKnown.pay_tos.includes(String(payTo).toLowerCase());
     if (!payToMatches) block.push("pay_to_differs_from_well_known_x402");
-  } else if (wellKnown.status !== "ok") {
+  } else {
     review.push("well_known_x402_missing");
+  }
+  if (wellKnown.status === "ok" && wellKnown.pay_tos.length && payToMatches &&
+      accepts.some((x) => /^0x[0-9a-fA-F]{40}$/.test(String(x.pay_to || "")) && !wellKnown.pay_tos.includes(String(x.pay_to).toLowerCase()))) {
+    block.push("another_payment_option_pay_to_differs_from_well_known_x402");
   }
 
   if (trust.status === "ok") {
@@ -170,6 +174,12 @@ export const agentPayGuardTool = {
       return { ok: false, status: 503, error: "domain_check_unavailable", charged: false, note: "domain-trust could not complete, so no payment was taken" };
     }
     const d = decideGuard({ trust, domain, tls: httpsTarget ? tls : { status: "ok", result: { verdict: "ok" } }, challenge, wellKnown, maxUsd });
+    if (!httpsTarget) {
+      d.reasons.review.push("target_does_not_use_https");
+      if (d.verdict === "allow") d.verdict = "review";
+      d.risk_score = Math.min(100, d.risk_score + 25);
+      d.tls_valid = false;
+    }
     const payload = {
       verdict: d.verdict,
       risk_score: d.risk_score,
