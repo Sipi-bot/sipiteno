@@ -1,23 +1,91 @@
-// Neon Postgres (Vercel Postgres) access for the call log. Replaces the dead
-// Supabase sos.calls path. Server-side only: the pooled connection string lives
-// in Vercel env, never in the repo or chat.
-// Schema is ensured lazily on first use per lambda instance (idempotent).
-import { neon } from "@neondatabase/serverless";
-
+// sipiteno.com persistence in the existing free Supabase project (private schema sipiteno_app).
+// Uses the existing server-side SOS_SUPABASE_URL, SOS_SUPABASE_KEY and SOS_DB_KEY.
+// The database accepts only the exact application queries registered by the migration.
 const ENSURED = new WeakSet();
+const CLIENTS = new Map();
 
-export function pgUrl(env = process.env) {
-  return String(env.DATABASE_URL_POSTGRES_URL || env.POSTGRES_URL || "") || null;
+function supabaseConfig(env) {
+  const url = String(env.SOS_SUPABASE_URL || "").replace(/\/$/, "");
+  const apikey = String(env.SOS_SUPABASE_KEY || "");
+  const key = String(env.SOS_DB_KEY || "");
+  return url && apikey && key ? { url, apikey, key } : null;
 }
 
-export function getSql(env = process.env) {
-  const url = pgUrl(env);
-  if (!url) return null;
-  return neon(url);
+export function pgUrl(env = process.env) {
+  const c = supabaseConfig(env);
+  return c ? c.url : null;
+}
+
+const TIMESTAMP_FIELDS = new Set(["at", "period_start", "period_end", "created_at", "processed_at", "quota_window_start", "first_at", "last_at", "first_paid_at", "last_paid_at"]);
+function normalizeRow(row) {
+  const out = { ...row };
+  for (const [k, v] of Object.entries(out)) {
+    if (TIMESTAMP_FIELDS.has(k) && typeof v === "string") {
+      const d = new Date(v);
+      if (!Number.isNaN(d.getTime())) out[k] = d;
+    }
+  }
+  return out;
+}
+
+function convertRows(rows, query) {
+  return rows.map((row) => {
+    const out = normalizeRow(row);
+    for (const k of Object.keys(out)) {
+      if (typeof out[k] !== "number") continue;
+      if (["amount", "amount_usd", "usdc", "payers", "paid_calls", "distinct_payers", "payer_count"].includes(k)) out[k] = String(out[k]);
+      if (k === "calls" && /COUNT\(\*\)\s+AS\s+calls/i.test(query) && !/count\(\*\)::int/i.test(query)) out[k] = String(out[k]);
+    }
+    return out;
+  });
+}
+
+export function getSql(env = process.env, fetchImpl) {
+  const c = supabaseConfig(env);
+  if (!c) return null;
+  const cacheKey = c.url + "\n" + c.apikey + "\n" + c.key;
+  if (!fetchImpl && CLIENTS.has(cacheKey)) return CLIENTS.get(cacheKey);
+  const sql = async (strings, ...values) => {
+    let query = strings[0];
+    for (let i = 0; i < values.length; i++) query += "$" + (i + 1) + strings[i + 1];
+    query = query.replace(/\s+/g, " ").trim();
+    // Schema is created by supabase/migrations/20261231_sipiteno_app.sql.
+    if (/^(CREATE|ALTER)\s/i.test(query)) return [];
+    const params = values.map((v) => {
+      if (v === undefined || v === null) return null;
+      if (v instanceof Date) return v.toISOString();
+      if (typeof v === "bigint") return String(v);
+      return v;
+    });
+    const f = fetchImpl || globalThis.fetch;
+    const r = await f(c.url + "/rest/v1/rpc/sos_sipiteno_pg", {
+      method: "POST",
+      headers: { apikey: c.apikey, Authorization: "Bearer " + c.apikey, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_key: c.key, p_query: query, p_params: params }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!r.ok) {
+      let code = "";
+      try { const j = await r.json(); code = String(j.code || "").replace(/[^A-Za-z0-9_]/g, "").slice(0, 20); } catch {}
+      const e = new Error("supabase_sql_failed HTTP " + r.status + (code ? " " + code : ""));
+      e.code = code || "SUPABASE_HTTP_" + r.status;
+      throw e;
+    }
+    const rows = await r.json();
+    if (!Array.isArray(rows)) throw new Error("supabase_sql_invalid_response");
+    return convertRows(rows, query);
+  };
+  sql.storage = "supabase";
+  if (!fetchImpl) {
+    if (CLIENTS.size >= 20) CLIENTS.clear();
+    CLIENTS.set(cacheKey, sql);
+  }
+  return sql;
 }
 
 export async function ensureSchema(sql) {
   if (!sql || ENSURED.has(sql)) return true;
+  if (sql.storage === "supabase") return true;
   await sql`
     CREATE TABLE IF NOT EXISTS public.call_log (
       at timestamptz NOT NULL DEFAULT now(),

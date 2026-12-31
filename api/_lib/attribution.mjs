@@ -58,6 +58,7 @@ function supabaseCreds(env) {
 }
 
 async function ensureAttributionSchema(sql) {
+  if (sql && sql.storage === "supabase") return true;
   await sql`
     CREATE TABLE IF NOT EXISTS public.partner_attribution_events (
       at timestamptz NOT NULL DEFAULT now(),

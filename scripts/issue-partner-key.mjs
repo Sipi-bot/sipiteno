@@ -9,7 +9,7 @@ import { getBillingStore } from "../api/_lib/billing-store.mjs";
 
 const store = getBillingStore(process.env);
 if (!store) {
-  console.error("No billing store configured. Set DATABASE_URL_POSTGRES_URL / POSTGRES_URL, or KV / Upstash REST env.");
+  console.error("No billing store configured. Set SOS_SUPABASE_URL / SOS_SUPABASE_KEY / SOS_DB_KEY, or KV / Upstash REST env.");
   process.exit(1);
 }
 

@@ -44,7 +44,7 @@ async function handler(req, res) {
     return res.end(JSON.stringify({ rpc_status: r.status, body_head: body, host_info: hostInfo }));
   }
 
-  // SQL aggregate over the Neon call_log (server-side env credentials only).
+  // SQL aggregate over the Supabase call_log (server-side env credentials only).
   const sql = getSql();
   if (!sql) {
     res.writeHead(503, { ...cors, "Content-Type": "application/json" });
