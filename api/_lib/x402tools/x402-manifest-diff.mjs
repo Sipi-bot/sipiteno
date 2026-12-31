@@ -58,7 +58,7 @@ export const manifestDiffTool = {
       let raw = String(q?.[k] || "").trim();
       if (!raw) return { ok: false, error: "missing_" + k, hint: "domain or manifest URL" };
       if (!/^https?:\/\//i.test(raw)) raw = "https://" + raw.replace(/^\/+/, "");
-      const host = new URL(raw);
+      let host; try { host = new URL(raw); } catch { return { ok: false, status: 400, error: "invalid_" + k, hint: "valid domain or manifest URL" }; }
       const url = /^\/\.well-known\/x402$/.test(host.pathname) ? raw : host.origin + "/.well-known/x402";
       const pr = parsePublicUrl(url);
       if (!pr.ok) return { ok: false, error: "invalid_" + k, hint: pr.error };

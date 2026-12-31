@@ -194,9 +194,32 @@ export async function guardedFetch(rawUrl, init = {}, { maxRedirects = 4, deadli
   throw new Error("too_many_redirects");
 }
 
+export const PROD_FETCH_SYM = Symbol.for("sipiteno.prod_fetch");
+
+export function assertNotLiteralPrivateHost(rawUrl) {
+  let u;
+  try { u = new URL(String(rawUrl)); } catch { throw hostNotAllowedError("host_not_allowed"); }
+  if (u.protocol !== "http:" && u.protocol !== "https:") throw hostNotAllowedError("host_not_allowed");
+  if (u.username || u.password) throw hostNotAllowedError("host_not_allowed");
+  if (u.port && !((u.protocol === "http:" && u.port === "80") || (u.protocol === "https:" && u.port === "443"))) {
+    throw hostNotAllowedError("host_not_allowed");
+  }
+  const host = u.hostname.toLowerCase().replace(/\.$/, "");
+  if (!host || BLOCKED_HOSTNAMES.has(host) || host.endsWith(".localhost") || host.endsWith(".internal") || host.endsWith(".local")) {
+    throw hostNotAllowedError("host_not_allowed");
+  }
+  const bare = host.replace(/^\[|\]$/g, "");
+  if (net.isIP(bare) && isPrivateIp(bare)) throw hostNotAllowedError("host_not_allowed");
+  return u.toString();
+}
+
 export function wrapFetch(fetchImpl, opts = {}) {
-  if (fetchImpl !== globalThis.fetch) return fetchImpl;
-  return (url, init) => guardedFetch(url, init, opts);
+  const isProd = fetchImpl === globalThis.fetch || Boolean(fetchImpl && fetchImpl[PROD_FETCH_SYM]);
+  if (isProd) return (url, init) => guardedFetch(url, init, opts);
+  return async (url, init) => {
+    assertNotLiteralPrivateHost(url);
+    return fetchImpl(url, init);
+  };
 }
 
 export function mapGuardError(e) {

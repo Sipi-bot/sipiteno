@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // x402-foundation-readiness: check any x402 seller manifest against the
 // conventions that matter after the Linux Foundation launched the x402
 // Foundation operationally (Dec 2026). Agents and enterprises now filter
@@ -73,7 +74,7 @@ export const foundationReadinessTool = {
     }
   },
   async run(v, ctx) {
-    const _f = ctx?.fetch || fetch;
+    const _f = wrapFetch(ctx?.fetch || fetch);
     const origin = v.url;
     let body = "", status = 0;
     try {

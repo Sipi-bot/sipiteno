@@ -69,6 +69,6 @@ export const ogMetaTool = {
         favicon: `https://${new URL(res.url).host}/favicon.ico`,
       };
       return { ok: true, result: out };
-    } catch (e) { return { ok: true, result: { error: "fetch_failed", url: v.url } }; }
+    } catch (e) { return { ok: false, status: 502, error: "fetch_failed", body: { url: v.url } }; }
   },
 };

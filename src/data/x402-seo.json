@@ -1,5 +1,5 @@
 {
- "count": 1033,
+ "count": 1039,
  "minPrice": "$0.001",
  "maxPrice": "$1.50",
  "tools": [
@@ -5594,6 +5594,54 @@
    "price": "$1.50",
    "priceAtomic": 1500000,
    "path": "/api/x402/counterparty-dossier"
+  },
+  {
+   "slug": "x402-extract-bloodtypes",
+   "page": "x402-extract-bloodtypes",
+   "name": "x402 Extract Blood Types",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-bloodtypes"
+  },
+  {
+   "slug": "x402-extract-imeis",
+   "page": "x402-extract-imeis",
+   "name": "x402 Extract IMEIs",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-imeis"
+  },
+  {
+   "slug": "x402-extract-pluscodes",
+   "page": "x402-extract-pluscodes",
+   "name": "x402 Extract Plus Codes",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-pluscodes"
+  },
+  {
+   "slug": "x402-extract-shoesizes",
+   "page": "x402-extract-shoesizes",
+   "name": "x402 Extract Shoe Sizes",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-shoesizes"
+  },
+  {
+   "slug": "x402-extract-vins",
+   "page": "x402-extract-vins",
+   "name": "x402 Extract VINs",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-extract-vins"
+  },
+  {
+   "slug": "x402-morse-code",
+   "page": "x402-morse-code",
+   "name": "x402 Morse Code",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-morse-code"
   },
   {
    "slug": "stripe-fee-net-calculator",

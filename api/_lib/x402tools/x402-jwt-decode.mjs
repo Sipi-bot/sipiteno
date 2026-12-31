@@ -65,11 +65,11 @@ export const jwtDecodeTool = {
   async run(v) {
     const b64u = (s) => JSON.parse(Buffer.from(s.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8"));
     const parts = v.jwt.split(".");
-    if (parts.length < 2) return { ok: true, result: { error: "invalid_jwt", hint: "expected header.payload[.signature]", warnings: ["found " + parts.length + " segment(s), need at least 2"] } };
+    if (parts.length < 2) return { ok: false, status: 400, error: "invalid_jwt", body: { hint: "expected header.payload[.signature]" } };
     let header, payload;
     const warnings = ["signature NOT verified: offline decode only, do not use for auth decisions"];
-    try { header = b64u(parts[0]); } catch { return { ok: true, result: { error: "invalid_header", warnings } }; }
-    try { payload = b64u(parts[1]); } catch { return { ok: true, result: { error: "invalid_payload", header, warnings } }; }
+    try { header = b64u(parts[0]); } catch { return { ok: false, status: 400, error: "invalid_header" }; }
+    try { payload = b64u(parts[1]); } catch { return { ok: false, status: 400, error: "invalid_payload" }; }
     const now = Math.floor(Date.now() / 1000);
     const humanLeft = (s) => {
       if (s <= 0) return "expired";

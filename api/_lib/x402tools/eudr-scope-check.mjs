@@ -125,7 +125,7 @@ export const eudrScopeCheckTool = {
   },
   required: [],
   exampleQuery: { commodity: "coffee", company_size: "medium", placed_on: "2027-01-15" },
-  outputSchema: { type: "object", properties: { in_scope: { type: "boolean" }, scope_status: { type: "string" }, commodity: { type: "string" }, hs_chapter: { type: "string" }, hs_note: { type: "string" }, deadline: { type: "string" }, days_to_deadline: { type: "number" }, placed_on: { type: "string" }, produced_on: { type: "string" }, production_cutoff: { type: "string" }, deforestation_cutoff: { type: "string" }, eutr_transition: { type: "boolean" }, requirements: { type: "array" }, action: { type: "string" }, verify_note: { type: "string" }, disclaimer: { type: "string" } }, required: ["in_scope", "scope_status"] },
+  outputSchema: { type: "object", properties: { in_scope: { type: "boolean" }, scope_status: { type: "string" }, commodity: { type: "string" }, hs_chapter: { type: ["string", "null"] }, hs_note: { type: ["string", "null"] }, deadline: { type: "string" }, days_to_deadline: { type: "number" }, placed_on: { type: "string" }, produced_on: { type: ["string", "null"] }, production_cutoff: { type: "string" }, deforestation_cutoff: { type: "string" }, eutr_transition: { type: "boolean" }, requirements: { type: "array" }, action: { type: "string" }, verify_note: { type: "string" }, disclaimer: { type: "string" } }, required: ["in_scope", "scope_status"] },
   outputExample: {
     in_scope: true,
     scope_status: "in_scope",

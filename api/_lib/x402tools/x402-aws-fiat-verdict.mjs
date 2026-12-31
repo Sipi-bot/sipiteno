@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // x402-aws-fiat-verdict: premium verdict on "will this AWS-fiat x402 wall
 // actually settle?" AWS Marketplace agentic-commerce serves x402-style 402s
 // where the USDC accept block is replaced by a fiat quote: a signed JWT
@@ -159,7 +160,7 @@ export const awsFiatVerdictTool = {
     return { ok: true, value: { url: u.toString() } };
   },
   async run(v, { fetch: fetchImpl } = {}) {
-    const f = fetchImpl || fetch;
+    const f = wrapFetch(fetchImpl || fetch);
     const now = Date.now();
     let probe = { error: null };
     try {

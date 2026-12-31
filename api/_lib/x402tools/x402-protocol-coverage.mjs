@@ -1,4 +1,4 @@
-import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
+import { assertPublicHttpUrl, mapGuardError } from "../ssrf-guard.mjs";
 // x402-protocol-coverage: seller-side multi-protocol readiness audit, built on
 // the December 2026 reality that ONE paid endpoint can speak several machine-pay
 // dialects at once (x402 v1, x402 v2, MPP - some middleware emits multiple 402
@@ -180,6 +180,7 @@ export const protocolCoverageTool = {
     return { ok: true, value: { url } };
   },
   async run(v) {
+    try { await assertPublicHttpUrl(v.url); } catch (e) { const ge = mapGuardError(e); if (ge) return ge; }
     const origin = originOf(v.url);
     const [res, agentStatus, manifestStatus, mcpStatus] = await Promise.all([
       fetchChallenges(v.url),

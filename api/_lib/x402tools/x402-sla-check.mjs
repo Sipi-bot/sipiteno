@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // x402-sla-check: probe a paid endpoint three times and grade its agent-facing
 // reliability. Dec 2026 signal: buyers run automated test-buys and publish
 // vendor trust lists (Lumi Trades), and SLA/uptime reports decide which LLM
@@ -76,7 +77,7 @@ export const slaCheckTool = {
     return { ok: true, value: { url } };
   },
   async run(v, ctx) {
-    const _f = ctx?.fetch || fetch;
+    const _f = wrapFetch(ctx?.fetch || fetch);
     const latencies = [];
     let answered = 0;
     const fixes = [];

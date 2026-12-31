@@ -50,7 +50,7 @@ export const morseCodeTool = {
         if (ch === " ") out.push("/");
         else {
           const code = TABLE[ch];
-          if (!code) return { ok: true, result: { error: "bad_input", character: ch } };
+          if (!code) return { ok: false, status: 400, error: "bad_input", body: { character: ch } };
           out.push(code);
         }
       }
@@ -65,7 +65,7 @@ export const morseCodeTool = {
         if (!ch) return { err: l };
         return ch;
       });
-      if (word.some((x) => typeof x === "object")) return { ok: true, result: { error: "bad_input", code: word.find((x) => typeof x === "object").err } };
+      if (word.some((x) => typeof x === "object")) return { ok: false, status: 400, error: "bad_input", body: { code: word.find((x) => typeof x === "object").err } };
       out.push(word.join(""));
     }
     return { ok: true, result: { result: out.join(" ") } };

@@ -78,13 +78,13 @@ export const pdfTextTool = {
       const res = await guardedFetch(v.url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
       const ab = await res.arrayBuffer();
       const head = Buffer.from(ab.slice(0, 5)).toString("latin1");
-      if (!head.startsWith("%PDF")) return { ok: true, result: { error: "not_pdf", url: v.url, status: res.status } };
+      if (!head.startsWith("%PDF")) return { ok: false, status: 400, error: "not_pdf", body: { url: v.url, status: res.status } };
       const buf = Buffer.from(ab);
       const s = buf.toString("latin1");
       const streams = decodeStreams(s);
       const text = streams.map(extractText).join("\n\n");
       if (!text) return { ok: true, result: { url: v.url, pages_est: (s.match(/\/Type\s*\/Page[^s]/g) || []).length, text: "", note: "no_text_layer_likely_scanned" } };
       return { ok: true, result: { url: v.url, size_bytes: buf.length, pages_est: (s.match(/\/Type\s*\/Page[^s]/g) || []).length, chars: Math.min(text.length, v.max_chars), text: text.slice(0, v.max_chars) } };
-    } catch (e) { return { ok: true, result: { error: "fetch_failed", url: v.url, detail: String(e?.message).slice(0, 80) } }; }
+    } catch (e) { return { ok: false, status: 502, error: "fetch_failed", body: { url: v.url }, details: String(e?.message).slice(0, 80) }; }
   },
 };

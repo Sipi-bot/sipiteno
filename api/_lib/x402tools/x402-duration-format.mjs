@@ -67,7 +67,7 @@ export const durationTool = {
           seconds = (Number(human[1] || 0)) * 86400 + (Number(human[2] || 0)) * 3600 + (Number(human[3] || 0)) * 60 + (Number(human[4] || 0));
         }
       }
-      if (seconds === null) return { ok: true, result: { error: "unparseable", hint: "use seconds, 2h 15m style, or ISO-8601 (PT2H15M30S)", warnings: ["could not parse duration string"] } };
+      if (seconds === null) return { ok: false, status: 400, error: "unparseable_duration", body: { hint: "use seconds, 2h 15m style, or ISO-8601 (PT2H15M30S)" } };
     } else {
       seconds = Number(v.value) * (v.ms ? 0.001 : 1);
     }

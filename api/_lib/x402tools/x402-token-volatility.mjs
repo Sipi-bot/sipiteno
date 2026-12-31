@@ -101,7 +101,7 @@ export const tokenVolatilityTool = {
         : "cannot rank: no token had enough price history";
       return { ok: true, result: { ranked: okRows, errors: rows.filter((r) => r.error), verdict } };
     } catch (e) {
-      return { ok: true, result: { error: String(e && e.message || e).slice(0, 60), ranked: [] } };
+      return { ok: false, status: 502, error: "upstream_error", details: String(e && e.message || e).slice(0, 60) };
     }
   },
 };

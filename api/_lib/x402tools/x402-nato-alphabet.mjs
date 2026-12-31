@@ -48,7 +48,7 @@ export const natoAlphabetTool = {
         if (ch === " ") out.push("(space)");
         else {
           const w = NATO[ch];
-          if (!w) return { ok: true, result: { error: "bad_input", character: ch } };
+          if (!w) return { ok: false, status: 400, error: "bad_input", body: { character: ch } };
           out.push(w);
         }
       }
@@ -60,7 +60,7 @@ export const natoAlphabetTool = {
       if (!ch) return { err: w };
       return ch;
     });
-    if (out.some((x) => typeof x === "object")) return { ok: true, result: { error: "bad_input", word: out.find((x) => typeof x === "object").err } };
+    if (out.some((x) => typeof x === "object")) return { ok: false, status: 400, error: "bad_input", body: { word: out.find((x) => typeof x === "object").err } };
     return { ok: true, result: { result: out.join("") } };
   },
 };

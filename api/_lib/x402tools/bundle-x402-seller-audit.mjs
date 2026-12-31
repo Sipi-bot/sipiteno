@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // Outcome bundle: preflight + llms.txt + MCP listing + well-known x402 manifest.
 import { preflightTool } from "./preflight.mjs";
 import { llmsTxtVerdictTool } from "./x402-llms-txt-verdict.mjs";
@@ -5,7 +6,7 @@ import { mcpListingCheckTool } from "./x402-mcp-listing-check.mjs";
 import { runSub, hostFromUrl } from "./bundle-run.mjs";
 
 async function fetchManifest(origin, deps) {
-  const fetchImpl = (deps && deps.fetch) || fetch;
+  const fetchImpl = wrapFetch((deps && deps.fetch) || fetch);
   const urls = [origin + "/.well-known/x402", origin + "/.well-known/x402.json"];
   for (const url of urls) {
     try {
@@ -22,7 +23,7 @@ async function fetchManifest(origin, deps) {
 
 async function fetchPaidByBots(host, deps) {
   if (!host) return { status: "invalid", listed: false, checked_listings: 0 };
-  const fetchImpl = (deps && deps.fetch) || fetch;
+  const fetchImpl = wrapFetch((deps && deps.fetch) || fetch);
   let checked = 0;
   try {
     for (let offset = 0; offset < 10000; offset += 1000) {
@@ -146,6 +147,7 @@ export const bundleX402SellerAuditTool = {
     }
   },
   async run(value, deps) {
-    return { ok: true, result: await runSellerAudit(value, deps) };
+    const safeDeps = { ...(deps || {}), fetch: wrapFetch((deps && deps.fetch) || fetch) };
+    return { ok: true, result: await runSellerAudit(value, safeDeps) };
   },
 };

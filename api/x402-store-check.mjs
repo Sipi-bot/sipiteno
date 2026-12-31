@@ -107,6 +107,11 @@ export default async function handler(req, res, deps = {}) {
   res.setHeader("Access-Control-Allow-Methods", "GET,OPTIONS");
   for (const [k, v] of Object.entries(attributionResponseHeaders(req))) res.setHeader(k, v);
   if (req.method === "OPTIONS") return res.status(204).end();
+  const _m = String(req.method || "GET").toUpperCase();
+  if (_m !== "GET" && _m !== "HEAD") {
+    res.setHeader("Allow", "GET, OPTIONS");
+    return res.status(405).json({ ok: false, error: "method_not_allowed", charged: false, allowed: "GET", got: _m });
+  }
 
   const health = isHealthProbe(req);
   async function record(status, ev = {}) {

@@ -51,7 +51,7 @@ export const t9Tool = {
         else if (/[2-9]/.test(ch)) out.push(ch);
         else {
           const d = KEYS[ch];
-          if (!d) return { ok: true, result: { error: "bad_input", character: ch } };
+          if (!d) return { ok: false, status: 400, error: "bad_input", body: { character: ch } };
           out.push(d);
         }
       }

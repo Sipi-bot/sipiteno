@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // x402-overcharge-guard: catch the overcharge flag before a buyer harness
 // does. paidfor.dev - the niche's independent audit - classifies any paid
 // call whose quote exceeds a reference price as `overcharge`, a headline
@@ -63,7 +64,7 @@ export const overchargeGuardTool = {
       reference_usd: { type: "number" },
       reference_basis: { type: "string" },
       multiple_of_reference: { type: "number" },
-      your_cap_usd: { type: "number" },
+      your_cap_usd: { type: ["number", "null"] },
       verdict: { type: "string" },
       flags: { type: "array", items: { type: "string" } },
       fixes: { type: "array", items: { type: "string" } },
@@ -104,7 +105,7 @@ export const overchargeGuardTool = {
     return { ok: true, value: { url, cap, category } };
   },
   async run(v, ctx) {
-    const _f = ctx?.fetch || fetch;
+    const _f = wrapFetch(ctx?.fetch || fetch);
     const fs = await import("node:fs");
     const path = await import("node:path");
     // reference prices from our own catalog snapshot (entries or remote)

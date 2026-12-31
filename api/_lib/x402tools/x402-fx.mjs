@@ -46,16 +46,16 @@ export const fxTool = {
     try {
       if (v.mode === "list") {
         const res = await fetch("https://api.frankfurter.app/currencies", { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
-        if (!res.ok) return { ok: true, result: { error: "frankfurter_http_" + res.status } };
+        if (!res.ok) return { ok: false, status: 502, error: "frankfurter_http_" + res.status };
         const cur = await res.json();
         return { ok: true, result: { currencies: cur, count: Object.keys(cur).length } };
       }
       const res = await fetch(`https://api.frankfurter.app/latest?from=${v.from}&to=${v.to}`, { headers: { Accept: "application/json", "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
-      if (!res.ok) return { ok: true, result: { error: "frankfurter_http_" + res.status } };
+      if (!res.ok) return { ok: false, status: 502, error: "frankfurter_http_" + res.status };
       const d = await res.json();
       const rate = d.rates?.[v.to];
-      if (rate === undefined) return { ok: true, result: { error: "unsupported_pair", from: v.from, to: v.to } };
+      if (rate === undefined) return { ok: false, status: 400, error: "unsupported_pair", body: { from: v.from, to: v.to } };
       return { ok: true, result: { from: v.from, to: v.to, amount: v.amount, rate, converted: Math.round(v.amount * rate * 1e6) / 1e6, date: d.date, source: "frankfurter-ecb" } };
-    } catch (e) { return { ok: true, result: { error: "frankfurter_unreachable" } }; }
+    } catch (e) { return { ok: false, status: 502, error: "frankfurter_unreachable" }; }
   },
 };

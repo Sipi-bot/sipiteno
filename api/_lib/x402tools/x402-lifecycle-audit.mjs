@@ -1,4 +1,4 @@
-import { guardedFetch } from "../ssrf-guard.mjs";
+import { guardedFetch, wrapFetch } from "../ssrf-guard.mjs";
 // x402-lifecycle-audit: seller-side self-audit of a paid x402 endpoint's
 // payment lifecycle, inspired by Dec 2026 lifecycle-security research (RelPay).
 // Five keyless bare GETs, no payment header sent:
@@ -100,7 +100,7 @@ export const lifecycleAuditTool = {
     return { ok: true, value: { url } };
   },
   async run(v, { fetch: fetchImpl } = {}) {
-    const _f = fetchImpl || guardedFetch;
+    const _f = wrapFetch(fetchImpl || fetch);
     const now = Date.now();
     const hit = cache.byUrl instanceof Map ? cache.byUrl.get(v.url) : null;
     if (hit && now - hit.at < TTL_MS) return { ok: true, cached: true, result: hit.result };
