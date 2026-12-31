@@ -19651,7 +19651,7 @@
             {
               "intent": "charge",
               "method": "x402",
-              "amount": "10000",
+              "amount": "50000",
               "currency": "usdc",
               "description": "Sipiteno Domain Trust Check"
             }
@@ -19659,7 +19659,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.01"
+            "amount": "0.05"
           },
           "protocols": [
             {
@@ -25170,7 +25170,7 @@
             {
               "intent": "charge",
               "method": "x402",
-              "amount": "30000",
+              "amount": "100000",
               "currency": "usdc",
               "description": "Sipiteno FATCA GIIN Check"
             }
@@ -25178,7 +25178,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.03"
+            "amount": "0.1"
           },
           "protocols": [
             {
@@ -36902,7 +36902,7 @@
             {
               "intent": "charge",
               "method": "x402",
-              "amount": "40000",
+              "amount": "250000",
               "currency": "usdc",
               "description": "Sipiteno Lookalike Domain Scan"
             }
@@ -36910,7 +36910,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.04"
+            "amount": "0.25"
           },
           "protocols": [
             {
@@ -51078,7 +51078,7 @@
             {
               "intent": "charge",
               "method": "x402",
-              "amount": "5000",
+              "amount": "100000",
               "currency": "usdc",
               "description": "Sipiteno Sanctions Name Screen (OFAC)"
             }
@@ -51086,7 +51086,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.005"
+            "amount": "0.1"
           },
           "protocols": [
             {
@@ -57523,7 +57523,7 @@
             {
               "intent": "charge",
               "method": "x402",
-              "amount": "20000",
+              "amount": "100000",
               "currency": "usdc",
               "description": "Sipiteno Store Policy Card"
             }
@@ -57531,7 +57531,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.02"
+            "amount": "0.1"
           },
           "protocols": [
             {
@@ -63302,7 +63302,7 @@
             {
               "intent": "charge",
               "method": "x402",
-              "amount": "20000",
+              "amount": "100000",
               "currency": "usdc",
               "description": "Sipiteno Base Token Safety"
             }
@@ -63310,7 +63310,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.02"
+            "amount": "0.1"
           },
           "protocols": [
             {
@@ -64816,7 +64816,7 @@
             {
               "intent": "charge",
               "method": "x402",
-              "amount": "20000",
+              "amount": "150000",
               "currency": "usdc",
               "description": "Sipiteno UK Officers & PSC"
             }
@@ -64824,7 +64824,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.02"
+            "amount": "0.15"
           },
           "protocols": [
             {
@@ -65936,7 +65936,7 @@
             {
               "intent": "charge",
               "method": "x402",
-              "amount": "10000",
+              "amount": "50000",
               "currency": "usdc",
               "description": "Sipiteno EU VAT Check (VIES)"
             }
@@ -65944,7 +65944,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.01"
+            "amount": "0.05"
           },
           "protocols": [
             {
@@ -66374,7 +66374,7 @@
             {
               "intent": "charge",
               "method": "x402",
-              "amount": "30000",
+              "amount": "500000",
               "currency": "usdc",
               "description": "Sipiteno Vendor Legal & ToS Risk Audit"
             }
@@ -66382,7 +66382,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.03"
+            "amount": "0.5"
           },
           "protocols": [
             {
@@ -146223,7 +146223,7 @@
             {
               "intent": "charge",
               "method": "x402",
-              "amount": "100000",
+              "amount": "250000",
               "currency": "usdc",
               "description": "Sipiteno x402 Readiness Verdict"
             }
@@ -146231,7 +146231,7 @@
           "price": {
             "mode": "fixed",
             "currency": "USD",
-            "amount": "0.1"
+            "amount": "0.25"
           },
           "protocols": [
             {

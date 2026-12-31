@@ -1,0 +1,215 @@
+// Stripe MPP (Machine Payments Protocol) rail for Flagship 10 endpoints.
+// Uses the official mppx SDK (stripe.charge) over Stripe PaymentIntents with
+// Shared Payment Tokens (SPTs), alongside x402 USDC on Base.
+//
+// Fail-closed (B6): hasStripeMppCredential() only detects a Stripe MPP credential
+// without charging. servePaid runs validation and tool.run() first, and calls
+// verifyStripeMppPayment() only after a successful tool response.
+//
+// Stripe enforces a $0.50 USD minimum on card charges (mppx Charge.js: usd = 50n).
+// For Flagship 10 endpoints priced under $0.50 via x402 USDC, the Stripe card MPP
+// challenge uses the $0.50 Stripe card minimum and discloses both prices transparently.
+
+import { Mppx, stripe, Store } from "mppx/server";
+import { createHmac } from "node:crypto";
+import { isFlagship10Slug } from "./flagship-10.mjs";
+
+export const STRIPE_CARD_MIN_ATOMIC = 500000; // $0.50 USD (6-decimal USDC atomic units)
+
+let cached = null; // { envKey, mppx, livemode, networkId }
+
+function canonicalUrl(req, fallbackPath) {
+  const raw = String((req && req.url) || fallbackPath || "/");
+  const u = new URL(raw.startsWith("http") ? raw : "https://sipiteno.com" + raw);
+  const origin = String(process.env.MPP_CANONICAL_ORIGIN || "https://sipiteno.com").replace(/\/$/, "");
+  return new URL(u.pathname + (u.search || ""), origin).toString();
+}
+
+function secretKeyFor(env) {
+  const dedicated = String((env && (env.STRIPE_MPP_SECRET_KEY || env.MPP_SECRET_KEY)) || "").trim();
+  if (dedicated) return dedicated;
+  return createHmac("sha256", String((env && env.STRIPE_SECRET_KEY) || ""))
+    .update("sipiteno-stripe-mpp-v1")
+    .digest("base64");
+}
+
+export function stripeMppAmount(tool) {
+  const atomic = Number(tool && tool.priceAtomic);
+  const effectiveAtomic = Number.isFinite(atomic) && atomic >= STRIPE_CARD_MIN_ATOMIC ? atomic : STRIPE_CARD_MIN_ATOMIC;
+  const cents = Math.ceil(effectiveAtomic / 10000); // 10000 atomic (6-dec) = 1 cent
+  const whole = Math.floor(cents / 100);
+  const frac = String(cents % 100).padStart(2, "0");
+  return {
+    amount: `${whole}.${frac}`,
+    cents,
+    cardMinimumApplied: !Number.isFinite(atomic) || atomic < STRIPE_CARD_MIN_ATOMIC,
+  };
+}
+
+function railFor(tool, env) {
+  if (!tool || !isFlagship10Slug(tool.slug)) return null;
+  if (String((env && env.STRIPE_MPP_RAIL) || "").trim().toLowerCase() === "off") return null;
+  const stripeKey = String((env && env.STRIPE_SECRET_KEY) || "").trim();
+  if (!stripeKey) return null;
+  const livemode = !stripeKey.includes("_test_");
+  const networkId = String((env && env.STRIPE_PROFILE_ID) || "internal").trim() || "internal";
+  const mppSecret = secretKeyFor(env);
+  const realm = String((env && env.MPP_REALM) || "sipiteno.com");
+  const envKey = [stripeKey, networkId, mppSecret, realm, String(livemode)].join("|");
+  if (!cached || cached.envKey !== envKey) {
+    cached = {
+      envKey,
+      livemode,
+      networkId,
+      mppx: Mppx.create({
+        secretKey: mppSecret,
+        realm,
+        store: Store.memory(),
+        methods: [
+          stripe.charge({
+            secretKey: stripeKey,
+            networkId,
+            livemode,
+            currency: "usd",
+            decimals: 2,
+            paymentMethodTypes: ["card"],
+          }),
+        ],
+      }),
+    };
+  }
+  return cached;
+}
+
+function allowedMethodOf(tool) {
+  return tool && tool.method === "POST" ? "POST" : "GET";
+}
+
+function rawPaymentHeader(req) {
+  if (!req || !req.headers) return "";
+  if (req.headers["payment-authorization"]) return String(req.headers["payment-authorization"]);
+  const auth = String(req.headers.authorization || "");
+  if (/^Payment\s+/i.test(auth)) return auth;
+  return "";
+}
+
+// Presence-only check (no charge). Returns true ONLY when the Payment credential
+// targets method="stripe", so Tempo MPP credentials continue routing to x402-tempo.mjs.
+export function hasStripeMppCredential(req, tool) {
+  if (tool && !isFlagship10Slug(tool.slug)) return false;
+  const header = rawPaymentHeader(req);
+  if (!header) return false;
+  const token = header.replace(/^Payment\s+/i, "").trim();
+  if (!token) return false;
+  try {
+    const normalized = token.replace(/-/g, "+").replace(/_/g, "/");
+    const decoded = JSON.parse(Buffer.from(normalized, "base64").toString("utf8"));
+    return Boolean(decoded && decoded.challenge && decoded.challenge.method === "stripe");
+  } catch {
+    return false;
+  }
+}
+
+export async function stripeMppChallengeFor(tool, req, env) {
+  try {
+    const rail = railFor(tool, env);
+    if (!rail) return null;
+    const pricing = stripeMppAmount(tool);
+    const description = pricing.cardMinimumApplied
+      ? `${tool.serviceName || tool.slug} (Stripe card minimum $${pricing.amount}; $${tool.priceLabel} via x402 USDC)`
+      : `${tool.serviceName || tool.slug} ($${pricing.amount} USD)`;
+    const charge = rail.mppx.charge({
+      amount: pricing.amount,
+      currency: "usd",
+      decimals: 2,
+      description,
+      metadata: {
+        tool: String(tool.slug),
+        x402_price_usd: String(tool.priceLabel || ""),
+        card_minimum_applied: String(pricing.cardMinimumApplied),
+      },
+    });
+    const url = canonicalUrl(req, tool.path);
+    const probeReq = new Request(url, { method: req && req.method === "POST" ? "POST" : "GET", headers: {} });
+    const result = await charge(probeReq);
+    if (result.status !== 402 || !result.challenge) return null;
+    const wa = result.challenge.headers.get("www-authenticate");
+    if (!wa) return null;
+    const waSingle = String(wa).split(", Payment ")[0];
+    return {
+      value: waSingle,
+      amount: pricing.amount,
+      currency: "usd",
+      cardMinimumApplied: pricing.cardMinimumApplied,
+      livemode: rail.livemode,
+      networkId: rail.networkId,
+    };
+  } catch {
+    return null; // Stripe MPP issues must never break the x402 path
+  }
+}
+
+export async function verifyStripeMppPayment(tool, req, env) {
+  try {
+    const rail = railFor(tool, env);
+    if (!rail) return null;
+    const cred = rawPaymentHeader(req);
+    if (!cred) return null;
+    const pricing = stripeMppAmount(tool);
+    const description = pricing.cardMinimumApplied
+      ? `${tool.serviceName || tool.slug} (Stripe card minimum $${pricing.amount}; $${tool.priceLabel} via x402 USDC)`
+      : `${tool.serviceName || tool.slug} ($${pricing.amount} USD)`;
+    const charge = rail.mppx.charge({
+      amount: pricing.amount,
+      currency: "usd",
+      decimals: 2,
+      description,
+      metadata: {
+        tool: String(tool.slug),
+        x402_price_usd: String(tool.priceLabel || ""),
+        card_minimum_applied: String(pricing.cardMinimumApplied),
+      },
+    });
+    const url = canonicalUrl(req, tool.path);
+    const headers = {};
+    if (req.headers["payment-authorization"]) headers["payment-authorization"] = String(req.headers["payment-authorization"]);
+    else headers.authorization = String(req.headers.authorization);
+    const result = await charge(new Request(url, { method: allowedMethodOf(tool), headers }));
+    if (result.status === 402) {
+      let detail = "";
+      try {
+        detail = typeof result.challenge?.text === "function"
+          ? await result.challenge.text()
+          : JSON.stringify(result.challenge ?? null)?.slice(0, 400) ?? "";
+      } catch {
+        detail = "stripe_mpp_challenge_read_failed";
+      }
+      return { ok: false, error: "stripe_mpp_payment_invalid", detail: detail.slice(0, 300) };
+    }
+    let receiptHeader = null;
+    try {
+      if (typeof result.withReceipt === "function") {
+        const wrapped = result.withReceipt(new Response("ok"));
+        receiptHeader = wrapped.headers.get("payment-receipt");
+      }
+    } catch { /* best-effort */ }
+    const receipt = typeof result.receipt === "object" && result.receipt ? result.receipt : null;
+    const reference = (receipt && (receipt.reference || receipt.id)) || null;
+    return {
+      ok: true,
+      payer: "stripe-mpp-card",
+      reference: reference ? String(reference) : null,
+      receipt,
+      receiptHeader,
+      amount: pricing.amount,
+      currency: "usd",
+      livemode: rail.livemode,
+    };
+  } catch (e) {
+    return {
+      ok: false,
+      error: "stripe_mpp_verify_error",
+      detail: String((e && e.message) || e).slice(0, 200),
+    };
+  }
+}

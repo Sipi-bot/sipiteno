@@ -165,8 +165,8 @@ export function label(score, total) {
 export const storePolicyTool = {
   slug: "store-policy",
   path: "/api/x402/store-policy",
-  priceAtomic: 20000,
-  priceLabel: "0.02",
+  priceAtomic: 100000,
+  priceLabel: "0.10",
   serviceName: "Sipiteno Store Policy Card",
   tags: ["shopify", "ecommerce", "shopping-agents", "returns", "shipping", "ai-agents"],
   description:

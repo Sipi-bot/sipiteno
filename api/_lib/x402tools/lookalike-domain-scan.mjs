@@ -82,8 +82,8 @@ async function registered(fetchImpl, name) {
 export const lookalikeDomainScanTool = {
   slug: "lookalike-domain-scan",
   path: "/api/x402/lookalike-domain-scan",
-  priceAtomic: 40000,
-  priceLabel: "0.04",
+  priceAtomic: 250000,
+  priceLabel: "0.25",
   serviceName: "Sipiteno Lookalike Domain Scan",
   tags: ["domain", "typosquat", "lookalike", "brand-protection", "dns", "rdap"],
   description:

@@ -368,6 +368,7 @@ function setCommonHeaders(res) {
 //          outputExample, outputSchema, validate(query) -> {ok, value} | {ok:false, error, hint},
 //          run(value, {fetch}) -> {ok:true, result} | {ok:false, status, error, note, details} }
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./x402-tempo.mjs";
+import { stripeMppChallengeFor, verifyStripeMppPayment, hasStripeMppCredential } from "./x402-stripe-mpp.mjs";
 
 // B1 17 Dec: the PAYMENT-REQUIRED header must stay under 1.8 KB (large base64
 // blobs trip HEADERS_OVERFLOW in Node/edge proxies before the client signs).
@@ -624,6 +625,21 @@ export async function servePaid(tool, req, res, deps = {}) {
       probeBody.mpp = { scheme: "Payment", www_authenticate: tempoProbe.value, network: "tempo:4217" };
       res.setHeader("MPP-PROBLEM", Buffer.from(tempoProbe.problem).toString("base64"));
     }
+    const stripeProbe = await stripeMppChallengeFor(tool, req, env);
+    if (stripeProbe && stripeProbe.value) {
+      waValues.push(stripeProbe.value);
+      probeBody.stripe_mpp = {
+        scheme: "Payment",
+        method: "stripe",
+        intent: "charge",
+        currency: stripeProbe.currency,
+        amount: stripeProbe.amount,
+        card_minimum_applied: stripeProbe.cardMinimumApplied,
+        x402_price_usd: tool.priceLabel,
+        livemode: stripeProbe.livemode,
+        www_authenticate: stripeProbe.value,
+      };
+    }
     res.setHeader("WWW-Authenticate", waValues);
     res.setHeader("Allow", `${allowedMethod}, OPTIONS`);
     await earlyLog(402, "unpaid");
@@ -664,6 +680,21 @@ export async function servePaid(tool, req, res, deps = {}) {
       body.mpp = { scheme: "Payment", www_authenticate: tempoChallenge.value, network: "tempo:4217" };
     }
     if (tempoChallenge && tempoChallenge.debug) body.tempoDebug = tempoChallenge.debug;
+    const stripeChallenge = await stripeMppChallengeFor(tool, req, env);
+    if (stripeChallenge && stripeChallenge.value) {
+      waValues.push(stripeChallenge.value);
+      body.stripe_mpp = {
+        scheme: "Payment",
+        method: "stripe",
+        intent: "charge",
+        currency: stripeChallenge.currency,
+        amount: stripeChallenge.amount,
+        card_minimum_applied: stripeChallenge.cardMinimumApplied,
+        x402_price_usd: tool.priceLabel,
+        livemode: stripeChallenge.livemode,
+        www_authenticate: stripeChallenge.value,
+      };
+    }
     res.setHeader("WWW-Authenticate", waValues);
     await record(402, { billed: ev.billed || "unpaid", payer: ev.payer });
     return res.status(402).json(body);
@@ -673,7 +704,8 @@ export async function servePaid(tool, req, res, deps = {}) {
   // (B6 17 Dec, verify-then-settle). Settlement runs only after the tool has
   // returned a successful result - see the tempo branch below. Failures never
   // charge: the credential is simply not settled.
-  const tempoCred = hasTempoCredential(req);
+  const stripeMppCred = hasStripeMppCredential(req, tool);
+  const tempoCred = !stripeMppCred && hasTempoCredential(req);
 
   // XRPL rail: agent sends an XRPL Payment (see accepts[1]) and retries with
   // X-RPPL-TX = tx hash. We verify against public XRPL RPC: validated ledger,
@@ -775,7 +807,7 @@ export async function servePaid(tool, req, res, deps = {}) {
     if (cardHandled) return cardHandled;
   }
 
-  if (!paymentHeader && !siwxHeader && !tempoCred && !xrplPaid) return paymentRequired("Payment required");
+  if (!stripeMppCred && !paymentHeader && !siwxHeader && !tempoCred && !xrplPaid) return paymentRequired("Payment required");
 
   const valid = tool.validate(query);
   if (!valid.ok) return failClosed(valid);
@@ -833,6 +865,42 @@ export async function servePaid(tool, req, res, deps = {}) {
     // B6 honesty: XRPL is an agent-initiated on-chain transfer, so the payment
     // already exists before the run. Say so instead of a bare error body.
     return res.status((out && out.status) || 502).json({ ...((out && out.body) || {}), error: (out && out.error) || "tool_execution_failed", charged: true, rail: "xrpl", note: "XRPL payment was received on-chain before this run and the run failed. Retry the same request with the same X-RPPL-TX header, or email sales@sipiteno.com for a credit." });
+  }
+
+  // Stripe MPP rail paid path (B6 verify-then-settle): run the tool FIRST and
+  // confirm the Stripe PaymentIntent only after a successful result. Failed runs
+  // never charge the card.
+  if (stripeMppCred && !paymentHeader && !xrplPaid) {
+    let out;
+    try {
+      out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
+    } catch (e) {
+      await record(502, { billed: "stripe-mpp-unpaid", payer: null });
+      return res.status(502).json({ error: tool.slug + "_unavailable", charged: false, note: "no payment was taken; please retry" });
+    }
+    if (!out || !out.ok) {
+      await emit({ mode: "paid", payer: null, verdict: null, settled: false, error: (out && out.error) || "stripe_mpp_tool_error", rail: "stripe-mpp" });
+      await record((out && out.status) || 502, { billed: "stripe-mpp-unpaid", payer: null });
+      return res.status((out && out.status) || 502).json({ ...((out && out.body) || {}), error: (out && out.error) || tool.slug + "_unavailable", charged: false, note: (out && out.note) || "no payment was taken; Stripe card settlement happens only after a successful response; please retry" });
+    }
+    const stripeResult = await verifyStripeMppPayment(tool, req, env);
+    if (!stripeResult || !stripeResult.ok) {
+      await record(402, { billed: "stripe-mpp-invalid", payer: null });
+      return paymentRequired((stripeResult && stripeResult.error) || "stripe_mpp_payment_invalid", {
+        detail: stripeResult && stripeResult.detail ? stripeResult.detail : undefined,
+      });
+    }
+    if (stripeResult.receiptHeader) res.setHeader("Payment-Receipt", stripeResult.receiptHeader);
+    res.setHeader("X-STRIPE-MPP-SETTLED", stripeResult.livemode ? "stripe:live" : "stripe:test");
+    await emit({ mode: "paid", payer: stripeResult.payer, verdict: out.result && out.result.verdict, settled: true, error: null, rail: "stripe-mpp" });
+    await record(200, { billed: "stripe-mpp-paid", payer: stripeResult.payer, amount: stripeResult.amount, network: "stripe:mpp", tx_hash: stripeResult.reference });
+    const stripeBody = await attachPaidReceipt({
+      req, res, env, fetch: fetchImpl,
+      body: { ...out.result, x402: { paid: true, rail: "stripe-mpp", livemode: stripeResult.livemode, amount_usd: stripeResult.amount, reference: stripeResult.reference, service: "sipiteno " + tool.slug, feedback: PUBLIC_URL + "/api/x402-feedback?tool=" + tool.slug } },
+      endpoint: tool.path, rail: "stripe-mpp", network: "stripe:usd", billed: "stripe-mpp-paid",
+      amountLabel: stripeResult.amount, txHash: stripeResult.reference, payer: stripeResult.payer, destination: "stripe:sipiteno",
+    });
+    return res.status(200).json(stripeBody);
   }
 
   // Tempo rail paid path (B6 verify-then-settle, 17 Dec): run the tool FIRST and
