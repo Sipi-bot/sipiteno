@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tech Stack Detection API for AI Agents: Pay-Per-Call BuiltWith Alternative | Sipiteno</title>
+<meta name="description" content="Detect live website tech stack, CMS, CDN, payment rails, email DNS and agentic readiness (llms.txt, x402, MCP) for $0.01/call via x402 or MCP. No $295/mo BuiltWith subscription or API key.">
+<meta name="keywords" content="tech stack detection api, builtwith api alternative pay per call, wappalyzer api ai agent, x402 tech stack lookup, mcp server website technology detector">
+<link rel="canonical" href="https://sipiteno.com/tech-stack-detection-api">
+<meta property="og:title" content="Tech Stack Detection API for AI Agents: Pay-Per-Call BuiltWith Alternative | Sipiteno">
+<meta property="og:description" content="Detect live website tech stack, DNS email providers, payments, and agentic readiness for $0.01/call via x402 or MCP. Free preview, no API key.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/tech-stack-detection-api">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--bad:#991b1b;--badbg:#fef2f2}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code,pre{background:var(--card);padding:.15rem .35rem;border-radius:.3rem;font-size:.88em}
+pre{padding:.9rem 1rem;overflow-x:auto;border:1px solid var(--line)}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Tech Stack Detection API for AI Agents","url":"https://sipiteno.com/tech-stack-detection-api","description":"Live website tech stack, DNS email stack, and agentic-readiness detection API at $0.01 per call over x402 and MCP.","publisher":{"@type":"Organization","name":"Sipiteno Ltd","url":"https://sipiteno.com"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is this different from BuiltWith or Wappalyzer?","acceptedAnswer":{"@type":"Answer","text":"BuiltWith starts at $295/month and Wappalyzer requires monthly API plans and API keys. Sipiteno charges $0.01 per live check via x402 (USDC on Base, BSC, Celo) or MPP/MCP with zero monthly commitment and fails closed (no charge) if a target is unreachable."}},{"@type":"Question","name":"What does the endpoint inspect live?","acceptedAnswer":{"@type":"Answer","text":"Live HTTP response headers, HTML/script/meta signatures across 50+ technologies, DNS TXT and MX records via Cloudflare DoH, plus /llms.txt and /.well-known/x402.json."}},{"@type":"Question","name":"Can I test it before paying?","acceptedAnswer":{"@type":"Answer","text":"Yes. Call GET https://sipiteno.com/api/x402/tech-stack-detect-preview?url=https://stripe.com for a free preview."}}]}
+</script>
+</head>
+<body>
+<main>
+<p><a href="https://sipiteno.com/">Sipiteno</a> / <a href="https://sipiteno.com/x402-tools">x402 tools</a></p>
+<h1>Tech Stack Detection API for AI Agents ($0.01/call)</h1>
+<p class="lead"><strong>Short answer:</strong> pass any public domain or URL to <code>/api/x402/tech-stack-detect</code> and get live HTTP header, HTML, DNS TXT/MX, and agentic-readiness (<code>llms.txt</code>, <code>/.well-known/x402.json</code>, MCP) detection in one JSON call. No $295/mo BuiltWith contract, no headless browser, no API key.</p>
+<div class="card">
+<p><span class="badge">$0.01 / call</span> &nbsp; <strong>Route:</strong> <code>GET https://sipiteno.com/api/x402/tech-stack-detect?url=https://stripe.com</code></p>
+<p><strong>Free preview:</strong> <code>GET https://sipiteno.com/api/x402/tech-stack-detect-preview?url=https://stripe.com</code></p>
+<p><strong>Protocols:</strong> x402 v2 (USDC on Base, BSC, Celo), MPP (Tempo), remote MCP at <code>https://sipiteno.com/mcp</code>.</p>
+</div>
+<h2>BuiltWith / Wappalyzer vs Pay-Per-Call Agent API</h2>
+<div class="table-scroll"><table>
+<tr><th>Option</th><th>Pricing</th><th>Auth</th><th>Live DNS + Agentic Readiness</th><th>Unreachable target</th></tr>
+<tr><td>BuiltWith API</td><td>From $295/mo</td><td>Account + API key</td><td>Crawled cache; no x402/llms.txt check</td><td>Consumes quota</td></tr>
+<tr><td>Wappalyzer API</td><td>From $15-$250/mo</td><td>Account + API key</td><td>HTTP/HTML only</td><td>Consumes credits</td></tr>
+<tr><td><strong>Sipiteno tech-stack-detect</strong></td><td><strong>$0.01 / call</strong></td><td><strong>None (HTTP 402 payment is auth)</strong></td><td><strong>Live HTTP + HTML + DNS TXT/MX + llms.txt + x402</strong></td><td><strong>HTTP 424, $0 charged</strong></td></tr>
+</table></div>
+<h2>Example request</h2>
+<pre>curl "https://sipiteno.com/api/x402/tech-stack-detect-preview?url=https://stripe.com"</pre>
+<h2>When to use it</h2>
+<ul>
+<li><strong>B2B sales &amp; prospecting agents:</strong> qualify leads by payment rail (Stripe, Paddle, Shopify), CRM (HubSpot, Intercom), and email stack before outreach.</li>
+<li><strong>Agency &amp; audit bots:</strong> check whether a prospect already publishes <code>/llms.txt</code> or <code>/.well-known/x402.json</code>.</li>
+<li><strong>Security &amp; vendor-risk agents:</strong> verify CDN, SPF/MX posture, and frontend frameworks live.</li>
+</ul>
+<p>Related: <a href="https://sipiteno.com/geo-ai-visibility-audit-api">GEO &amp; AI Visibility Audit API</a> &middot; <a href="https://sipiteno.com/sec-edgar-filings-api">SEC EDGAR Filings API</a> &middot; <a href="https://sipiteno.com/connect">Connect via MCP</a></p>
+<footer>Sipiteno Ltd &middot; Pay-per-call infrastructure for AI agents &middot; <a href="https://sipiteno.com/.well-known/x402.json">x402 manifest</a></footer>
+</main>
+</body>
+</html>
