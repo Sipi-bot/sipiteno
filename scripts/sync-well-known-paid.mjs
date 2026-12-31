@@ -4,7 +4,7 @@ import { configuredPayTo } from "../api/_lib/pay-to.mjs";
 // objects, so category, tags, preview, method and price cannot drift apart.
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { PAID } from "../api/mcp-x402.mjs";
-import { applyDiscoveryFacilitator } from "../api/_lib/x402-paid.mjs";
+import { applyDiscoveryFacilitator, CELO_CHAIN, USDC_CELO, celoRailEnabled } from "../api/_lib/x402-paid.mjs";
 import { discoveryFor } from "../api/_lib/x402-discovery-meta.mjs";
 
 const PAY_TO = configuredPayTo();
@@ -40,6 +40,22 @@ function acceptsFor(tool) {
       maxTimeoutSeconds: 300,
       extra: { assetTransferMethod: "permit2" },
     },
+    // Celo rail mirrors the middleware gating exactly: advertised only when
+    // X402_CELO_API_KEY is set at BUILD time, so manifest accepts == live 402
+    // accepts. Native USDC on eip155:42220, 6 decimals, EIP-3009.
+    ...(celoRailEnabled(process.env)
+      ? [
+          {
+            scheme: "exact",
+            network: CELO_CHAIN,
+            amount: String(tool.priceAtomic),
+            asset: USDC_CELO,
+            payTo: PAY_TO,
+            maxTimeoutSeconds: 300,
+            extra: { name: "USDC", version: "2" },
+          },
+        ]
+      : []),
   ];
 }
 
