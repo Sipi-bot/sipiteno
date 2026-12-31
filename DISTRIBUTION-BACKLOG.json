@@ -1,5 +1,5 @@
 {
-  "updated": "catalog-sweep-trio 2026-12-31T03:03:28.159Z :: the402 sent 1, 200 0, total submitted 578 | payapi sent 1, 200 1, total tracked 642 | 402index sent 5, ok 5, total 878",
+  "updated": "catalog-sweep-trio 2026-12-31T04:02:11.792Z :: the402 sent 5, 200 5, total submitted 583 | payapi sent 4, 200 4, total tracked 645 | 402index sent 5, ok 5, total 882",
   "note": "waves 16+17 jaypay DONE (1800-1804, 1805-1809 dupes harmless); dash pending 10 slugs in dash_pending - skip-if-registered patch APPLIED 19:2x EET 18 Dec (dash+jaypay skip + 201 recording); recurring hourly cron acd894f9867f live | HOLD 402directory resubmits (dupes 1598/601, delist risk - value pass t3590u) | bazaar CDP: priority-12 batch settled+validated 2026-12-17 | bazaar CDP batch2: 110 routes settled+validated 2026-12-17; total settled self | 18 Dec distribution close-out (autonomous, Maryan directive): paidbybots 622/622 manifest coverage VERIFIED LIVE (catalog 4800 listings, diff 0 missing) - owned lane complete; dash live check 50/622 = OK'd strategy (5/h quota reserved for new tools, rest covered on jaypay); the402 window 429, cron retries hourly (95 done); nohumans 385 listings parked on wallet top-up (spend gate) | 18 Dec: dash priority-5 confirmed via 409 conflict responses (window reset), recorded as registered",
   "dash_total": 305,
   "dash_covered": 50,
@@ -2006,7 +2006,10 @@
     "x402-price-anchor-fit submitted",
     "x402-price-test-fit submitted",
     "x402-directory-listing-roi submitted",
-    "x402-agent-budget-planner submitted"
+    "x402-agent-budget-planner submitted",
+    "x402-personal-agent-opt submitted",
+    "x402-tron-usdt-fit submitted",
+    "x402-real-volume-audit submitted"
   ],
   "idx402_submitted": [
     "x402-bazaar-metadata (46699bfb live)",
@@ -2886,7 +2889,11 @@
     "email-list-hygiene-analyzer",
     "email-typo-domain-suggester",
     "subject-line-spam-word-checker",
-    "subject-line-length-preview"
+    "subject-line-length-preview",
+    "open-click-rate-calculator",
+    "email-engagement-segmenter",
+    "send-time-timezone-planner",
+    "unsubscribe-rate-alert-checker"
   ],
   "pbb_covered": 655,
   "pbb_missing": 0,
@@ -3750,7 +3757,12 @@
     "x402-agent-webhosting-cost",
     "x402-agent-slack-cost",
     "x402-agent-stripe-cost",
-    "x402-agent-cloudflare-cost"
+    "x402-agent-cloudflare-cost",
+    "x402-agent-api-gateway-cost",
+    "x402-agent-lambda-cost",
+    "x402-agent-booking-noshow-cost",
+    "x402-agent-retool-cost",
+    "x402-agent-session-replay-cost"
   ],
   "audit_20261216": {
     "manifest": 597,
