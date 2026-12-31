@@ -74,7 +74,10 @@ export function auditEmailCaptureHtml(html, finalUrl = "") {
     incentive_or_value_prop: /\b(?:\d+\s*%\s*off|discount|free\s+(?:guide|ebook|checklist|trial|shipping|download|resource)|join\s+(?:\d|our|the)|newsletter|weekly|tips|get\s+(?:\d+\s*%|free|our|the))\b/i.test(text),
     privacy_reassurance: /\b(?:no spam|unsubscribe|privacy|we (?:never|won'?t) (?:share|sell)|opt[- ]?out)\b/i.test(text),
     double_opt_in_mentioned: /\b(?:confirm your (?:email|subscription)|double opt[- ]?in|check your inbox to confirm)\b/i.test(text),
-    captcha_in_form: /\b(?:captcha|hcaptcha|turnstile)\b/i.test(scope),
+    // Only a capture form can carry capture captcha: with no email input
+    // the scope is the whole page, and a captcha elsewhere (login, search)
+    // is not friction on a capture offer that does not exist.
+    captcha_in_form: Boolean(emailInput) && /\b(?:captcha|hcaptcha|turnstile)\b/i.test(scope),
     submit_text: submitText || null,
     specific_submit_wording: Boolean(submitText) && !/^(?:submit|send|ok|go|sign up)$/i.test(submitText.trim()),
     https_final_url: /^https:\/\//i.test(String(finalUrl || "")),

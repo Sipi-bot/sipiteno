@@ -27,4 +27,9 @@ const fail = await emailCaptureAuditTool.run(
 assert.equal(fail.ok, false, "fetch fail returns ok:false");
 assert.ok(!("result" in fail) && !fail.verdict, "fetch fail has no verdict: unable is not clean or failing");
 
+r = auditEmailCaptureHtml(`<html><body><form action="/login"><div class="captcha"></div><input type="submit" value="Log in"></form><p>Buy shoes</p></body></html>`, "https://example.com/");
+assert.equal(r.signals.captcha_in_form, false, "captcha elsewhere is not capture friction without an email input");
+assert.ok(!r.issues.some((i) => i.id === "captcha_on_capture"), "no captcha_on_capture without email capture");
+assert.ok(r.issues.some((i) => i.id === "no_email_capture"), "no_email_capture still present");
+
 console.log("email-capture-audit tests pass");

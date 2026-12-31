@@ -38,4 +38,9 @@ const fail = await formFrictionAuditTool.run(
 assert.equal(fail.ok, false, "fetch fail returns ok:false");
 assert.ok(!("result" in fail) && !fail.verdict, "fetch fail has no verdict: unable is not clean or failing");
 
+r = auditFormFrictionHtml(`<html><body><form action="/search"><input type="search" name="q" placeholder="Search"><button type="submit">Search</button></form><form action="/signup"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required><p>No spam.</p><button type="submit">Get my audit</button></form></body></html>`, "https://example.com/");
+assert.equal(r.signals.field_count, 1, "search box is not scored as the lead form");
+assert.equal(r.signals.forms_in_served_html, 2, "both forms counted in signals");
+assert.equal(r.verdict, "pass", "search form does not add friction to a clean signup form");
+
 console.log("form-friction-audit tests pass");

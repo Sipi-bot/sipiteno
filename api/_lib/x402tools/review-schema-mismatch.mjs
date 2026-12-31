@@ -66,12 +66,31 @@ export function auditReviewSchemaHtml(html, finalUrl = "") {
     text.match(/\b([0-5](?:\.\d)?)\s*(?:out of|\/)\s*5\b/i) ||
     text.match(/\brated\s+([0-5](?:\.\d)?)\b/i) ||
     src.match(/aria-label=["'][^"']*?([0-5](?:\.\d)?)\s*(?:out of|\/)\s*5/i);
-  const visibleCountMatch =
-    text.match(/\b([\d,]+)\s+(?:verified\s+)?(?:customer\s+)?reviews?\b/i) ||
-    text.match(/\bbased on\s+([\d,]+)\s+(?:reviews?|ratings?)\b/i);
+  // Collect every visible-count candidate. "60,000 Verified Five Star
+  // Reviews" must parse (five-star wording between verified and reviews),
+  // and a bare year-like number (2026, no comma) must not win over a real
+  // comma-formatted count elsewhere on the page, nor count at all when it
+  // sits in a copyright line.
+  const countCandidates = [];
+  for (const re of [
+    /\b([\d,]+)\+?\s+(?:verified\s+)?(?:customer\s+)?(?:five[-\s]?star\s+)?reviews?\b/gi,
+    /\bbased on\s+([\d,]+)\+?\s+(?:reviews?|ratings?)\b/gi,
+  ]) {
+    for (const m of text.matchAll(re)) {
+      const value = num(m[1]);
+      if (value === null) continue;
+      const before = text.slice(Math.max(0, m.index - 16), m.index);
+      const yearLike = !m[1].includes(",") && value >= 1900 && value <= 2099;
+      if (yearLike && /(?:©|\(c\)|copyright)\s*$/i.test(before)) continue;
+      countCandidates.push({ value, yearLike, index: m.index });
+    }
+  }
+  countCandidates.sort((a, b) => a.index - b.index);
+  const visibleCountCandidate =
+    countCandidates.find((c) => !c.yearLike) || countCandidates[0] || null;
 
   const visibleRating = visibleRatingMatch ? num(visibleRatingMatch[1]) : null;
-  const visibleCount = visibleCountMatch ? num(visibleCountMatch[1]) : null;
+  const visibleCount = visibleCountCandidate ? visibleCountCandidate.value : null;
 
   const signals = {
     json_ld_blocks: jsonLdBlocks,
