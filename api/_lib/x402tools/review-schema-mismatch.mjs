@@ -159,7 +159,7 @@ export const reviewSchemaMismatchTool = {
     "Review schema mismatch audit of one public product page (max 4 MB, SSRF-guarded): fetches the real page, parses JSON-LD and microdata aggregateRating and compares schema rating and review count with the rating and count shoppers can see, flagging visible reviews without schema, schema without visible reviews, rating or count mismatch, out-of-range ratings and invalid JSON-LD, with issues, score and verdict. For Shopify and WooCommerce merchants and SEO or CRO agents before rich results are lost. Reads one served page only; it does not follow review links or render client-side widgets. $0.02 USDC. Free preview at /api/x402/review-schema-mismatch-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of one product page", pattern: "^https?://" } },
   required: ["url"],
-  exampleQuery: { url: "https://example.com/products/widget" },
+  exampleQuery: { url: "https://sipiteno.com/" },
   outputSchema: {
     type: "object",
     properties: {

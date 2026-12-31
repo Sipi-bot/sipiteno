@@ -161,6 +161,7 @@ function canonicalRequestBody(tool) {
 }
 
 function previewPathFor(apiPath) {
+  if (apiPath === "/api/x402/subject-line-length-preview") return "/api/x402/subject-line-length-free-preview";
   return apiPath === "/api/x402" ? "/api/x402-preview" : `${apiPath}-preview`;
 }
 
