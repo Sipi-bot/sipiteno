@@ -191,7 +191,7 @@ await test("serveVendorLegalPreview returns HTTP 200 free preview with charged=f
   assert.equal(r1.statusCode, 200);
   assert.equal(r1._body.preview, true);
   assert.equal(r1._body.charged, false);
-  assert.equal(r1._body.price_usd, "0.03");
+  assert.equal(r1._body.price_usd, "0.50");
   const callsAfterFirst = calls;
 
   const r2 = mockRes();

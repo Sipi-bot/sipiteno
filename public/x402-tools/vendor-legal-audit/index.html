@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vendor Legal &amp; ToS Risk Audit API, $0.03 per call | Sipiteno</title>
-<meta name="description" content="Vendor Legal &amp; ToS Risk Audit: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.03 USDC per call.">
+<title>Vendor Legal &amp; ToS Risk Audit API, $0.50 per call | Sipiteno</title>
+<meta name="description" content="Vendor Legal &amp; ToS Risk Audit: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.50 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/vendor-legal-audit">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Vendor Legal & ToS Risk Audit","item":"https://sipiteno.com/x402-tools/vendor-legal-audit"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vendor Legal & ToS Risk Audit","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/vendor-legal-audit","description":"audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with…","offers":{"@type":"Offer","price":"0.03","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vendor Legal & ToS Risk Audit","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/vendor-legal-audit","description":"audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with…","offers":{"@type":"Offer","price":"0.50","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -31,11 +31,11 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <main>
 <p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Vendor Legal &amp; ToS Risk Audit</p>
 <h1>Vendor Legal &amp; ToS Risk Audit</h1>
-<p class="badge"><span class="price">$0.03 per call</span></p>
+<p class="badge"><span class="price">$0.50 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
-<p>audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.</p>
+<p>audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.50 USDC on Base/BSC or MPP. Card plan: sipi_ key.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/vendor-legal-audit-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/vendor-legal-audit">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>domain</code> - Public vendor domain to auto-discover Terms/Privacy/DPA pages, e</li><li><code>url</code> - Optional direct http(s) URL to a specific Terms, Privacy, or DPA page</li><li><code>include_quotes</code> - Optional boolean ('true' or 'false', default 'true') to include short quoted evidence snippets</li></ul>
@@ -48,7 +48,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
   "charged": false,
   "would_charge": true,
   "input_source": "caller",
-  "decision": "paid call would settle $0.03",
+  "decision": "paid call would settle $0.50",
   "result": { ... }
 }</code></pre>
 <p>Paid call: repeat the same request without <code>-preview</code>; the endpoint answers <code>402</code> with a <code>PAYMENT-REQUIRED</code> challenge, your agent pays the USDC amount from a Base wallet and sends <code>X-PAYMENT</code>, and the same call returns the full JSON answer plus <code>PAYMENT-RESPONSE</code> (settlement receipt).</p>

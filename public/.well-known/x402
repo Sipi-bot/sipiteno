@@ -8933,7 +8933,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/vendor-legal-audit",
-      "description": "Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
+      "description": "Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.50 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
       "methods": [
         "GET"
       ],
@@ -51384,7 +51384,7 @@
   "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-31T13:46:17.524Z",
+  "generated_at": "2026-12-31T15:14:39.548Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -55288,7 +55288,7 @@
       "id": "sipiteno.vendor-legal-audit",
       "name": "vendor-legal-audit",
       "serviceName": "Vendor Legal and ToS Risk Audit",
-      "description": "Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
+      "description": "Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.50 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
       "endpoint": "https://sipiteno.com/api/x402/vendor-legal-audit",
       "method": "GET",
       "price_atomic": 500000,

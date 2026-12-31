@@ -1,4 +1,4 @@
-// Vendor Legal Risk & ToS/Privacy/DPA Audit API ($0.03 USDC/call).
+// Vendor Legal Risk & ToS/Privacy/DPA Audit API ($0.50 USDC/call).
 // Pay-per-call agentic analog to TermScout / LegalOn vendor legal pre-screening.
 // Zero external paid APIs: SSRF-guarded live HTTP fetch, robots.txt check,
 // deterministic 10-clause B2B risk engine with quoted evidence, and SHA-256 policy fingerprint.
@@ -703,7 +703,7 @@ export const vendorLegalAuditTool = {
   serviceName: "Sipiteno Vendor Legal & ToS Risk Audit",
   tags: ["legal", "compliance", "tos", "privacy", "dpa", "vendor-risk", "procurement-agents"],
   description:
-    "Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.03 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
+    "Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.50 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
   params: {
     domain: { description: "Public vendor domain to auto-discover Terms/Privacy/DPA pages, e.g. stripe.com", example: "stripe.com" },
     url: { description: "Optional direct http(s) URL to a specific Terms, Privacy, or DPA page", example: "https://stripe.com/legal/ssa" },
@@ -794,10 +794,10 @@ export async function serveVendorLegalPreview(req, res, deps = {}) {
       top_red_flags: r.red_flags.slice(0, 2),
       compliance_badges: r.compliance_badges,
       policy_fingerprint: r.policy_fingerprint,
-      verdict: "preview_only — pay $0.03 USDC via x402/MPP for full 10-clause breakdown, quoted evidence snippets, risk_score and ALLOW/REVIEW/HOLD verdict",
+      verdict: "preview_only — pay $0.50 USDC via x402/MPP for full 10-clause breakdown, quoted evidence snippets, risk_score and ALLOW/REVIEW/HOLD verdict",
     },
     paid_endpoint: `https://sipiteno.com/api/x402/vendor-legal-audit?${qs}`,
-    price_usd: "0.03",
+    price_usd: "0.50",
     disclaimer: DISCLAIMER,
   });
 }
