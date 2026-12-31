@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEC EDGAR Filings API for AI Agents: Pay-Per-Call sec-api.io Alternative | Sipiteno</title>
+<meta name="description" content="Query official live U.S. SEC EDGAR 10-K, 10-Q, 8-K and Form 4 insider filings by ticker or CIK for $0.01/call via x402 or MCP. Direct sec.gov archive URLs, no $55/mo subscription.">
+<meta name="keywords" content="sec edgar api pay per call, sec-api.io alternative, 10-k 8-k filings api ai agent, mcp server sec edgar, x402 financial data api">
+<link rel="canonical" href="https://sipiteno.com/sec-edgar-filings-api">
+<meta property="og:title" content="SEC EDGAR Filings API for AI Agents: Pay-Per-Call sec-api.io Alternative | Sipiteno">
+<meta property="og:description" content="Official live U.S. SEC EDGAR 10-K, 10-Q, 8-K and Form 4 filings by ticker or CIK at $0.01/call over x402 and MCP. No API key.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/sec-edgar-filings-api">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb;--ok:#065f46;--okbg:#ecfdf5;--bad:#991b1b;--badbg:#fef2f2}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:1rem 0}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+th,td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--card)}
+.badge{display:inline-block;padding:.05rem .45rem;border-radius:.4rem;font-size:.78rem;font-weight:600;background:var(--okbg);color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+code,pre{background:var(--card);padding:.15rem .35rem;border-radius:.3rem;font-size:.88em}
+pre{padding:.9rem 1rem;overflow-x:auto;border:1px solid var(--line)}
+li{margin:.35rem 0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"SEC EDGAR Filings API for AI Agents","url":"https://sipiteno.com/sec-edgar-filings-api","description":"Official live U.S. SEC EDGAR filings and entity metadata by ticker or CIK at $0.01/call via x402 and MCP.","publisher":{"@type":"Organization","name":"Sipiteno Ltd","url":"https://sipiteno.com"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where does the SEC filing data come from?","acceptedAnswer":{"@type":"Answer","text":"Directly from the official U.S. SEC EDGAR JSON endpoints (sec.gov/files/company_tickers.json and data.sec.gov/submissions/CIK*.json), returning exact sec.gov/Archives/edgar/data URLs."}},{"@type":"Question","name":"What happens if a ticker does not exist or SEC EDGAR is down?","acceptedAnswer":{"@type":"Answer","text":"The route fails closed with HTTP 404 (unknown ticker/CIK) or HTTP 424 (SEC upstream unavailable) before settlement, so your agent is never charged."}},{"@type":"Question","name":"How much does it cost compared to sec-api.io?","acceptedAnswer":{"@type":"Answer","text":"sec-api.io starts at $49-$55/month. Sipiteno charges $0.01 per call with no subscription or API key, plus a free preview route."}}]}
+</script>
+</head>
+<body>
+<main>
+<p><a href="https://sipiteno.com/">Sipiteno</a> / <a href="https://sipiteno.com/x402-tools">x402 tools</a></p>
+<h1>SEC EDGAR Filings API for AI Agents ($0.01/call)</h1>
+<p class="lead"><strong>Short answer:</strong> pass a US stock ticker (<code>AAPL</code>, <code>NVDA</code>, <code>COIN</code>) or CIK plus an optional form filter (<code>10-K</code>, <code>10-Q</code>, <code>8-K</code>, <code>4</code>, <code>DEF 14A</code>) to <code>/api/x402/sec-edgar-filings</code>. Returns live official SEC EDGAR entity metadata and direct <code>sec.gov</code> archive links for $0.01/call, with no $55/mo subscription.</p>
+<div class="card">
+<p><span class="badge">$0.01 / call</span> &nbsp; <strong>Route:</strong> <code>GET https://sipiteno.com/api/x402/sec-edgar-filings?ticker=AAPL&amp;form=10-K&amp;limit=5</code></p>
+<p><strong>Free preview:</strong> <code>GET https://sipiteno.com/api/x402/sec-edgar-filings-preview?ticker=AAPL&amp;form=10-K&amp;limit=5</code></p>
+<p><strong>Protocols:</strong> x402 v2 (USDC on Base, BSC, Celo), MPP (Tempo), remote MCP at <code>https://sipiteno.com/mcp</code>.</p>
+</div>
+<h2>sec-api.io vs DIY EDGAR vs Pay-Per-Call Agent API</h2>
+<div class="table-scroll"><table>
+<tr><th>Option</th><th>Pricing</th><th>Auth / Setup</th><th>Ticker -&gt; CIK + Archive URLs</th><th>Upstream error</th></tr>
+<tr><td>sec-api.io</td><td>$49-$55/mo+</td><td>Account + API key</td><td>Yes</td><td>Monthly seat paid</td></tr>
+<tr><td>DIY SEC EDGAR</td><td>Free</td><td>Custom User-Agent, CIK padding, column-array zipping</td><td>Manual code</td><td>Build &amp; maintain yourself</td></tr>
+<tr><td><strong>Sipiteno sec-edgar-filings</strong></td><td><strong>$0.01 / call</strong></td><td><strong>None (HTTP 402 / MCP)</strong></td><td><strong>Live, normalized JSON + direct sec.gov URLs</strong></td><td><strong>HTTP 404/424, $0 charged</strong></td></tr>
+</table></div>
+<h2>Example request</h2>
+<pre>curl "https://sipiteno.com/api/x402/sec-edgar-filings-preview?ticker=AAPL&amp;form=10-K&amp;limit=3"</pre>
+<h2>When to use it</h2>
+<ul>
+<li><strong>Equity research &amp; trading agents:</strong> pull today's 8-K material events, latest 10-K/10-Q reports, and Form 4 insider trades on demand.</li>
+<li><strong>B2B vendor-risk &amp; credit agents:</strong> verify a public counterparty's CIK, SIC industry code, exchange, and recent filings before contracting.</li>
+</ul>
+<p>Related: <a href="https://sipiteno.com/tech-stack-detection-api">Tech Stack Detection API</a> &middot; <a href="https://sipiteno.com/geo-ai-visibility-audit-api">GEO &amp; AI Visibility Audit API</a> &middot; <a href="https://sipiteno.com/connect">Connect via MCP</a></p>
+<footer>Sipiteno Ltd &middot; Pay-per-call infrastructure for AI agents &middot; <a href="https://sipiteno.com/.well-known/x402.json">x402 manifest</a></footer>
+</main>
+</body>
+</html>

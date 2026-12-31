@@ -116,6 +116,9 @@ import { compatCheckTool } from "../_lib/x402tools/x402-compat-check.mjs";
 import { usdcDeliverabilityTool } from "../_lib/x402tools/usdc-deliverability-check.mjs";
 import { billIntegrityTool } from "../_lib/x402tools/bill-integrity-check.mjs";
 import { claimVerdictTool } from "../_lib/x402tools/claim-verdict.mjs";
+import { techStackDetectTool } from "../_lib/x402tools/tech-stack-detect.mjs";
+import { secEdgarFilingsTool } from "../_lib/x402tools/sec-edgar-filings.mjs";
+import { geoAiVisibilityAuditTool } from "../_lib/x402tools/geo-ai-visibility-audit.mjs";
 import { txAuditTool } from "../_lib/x402tools/x402-tx-audit.mjs";
 import { priceCheckTool } from "../_lib/x402tools/x402-price-check.mjs";
 import { spendScanTool } from "../_lib/x402tools/x402-spend-scan.mjs";
@@ -799,6 +802,9 @@ export const TOOLS = {
   "usdc-deliverability-check": usdcDeliverabilityTool,
   "bill-integrity-check": billIntegrityTool,
   "claim-verdict": claimVerdictTool,
+  "tech-stack-detect": techStackDetectTool,
+  "sec-edgar-filings": secEdgarFilingsTool,
+  "geo-ai-visibility-audit": geoAiVisibilityAuditTool,
   "x402-tx-audit": txAuditTool,
   "x402-price-check": priceCheckTool,
   "x402-spend-scan": spendScanTool,
