@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shopify script-tag checklist before 1 March 2027 | Sipiteno</title>
+<meta name="description" content="Free 10-minute check: find script tags Shopify stops injecting on 1 March 2027, classify app embed or web pixel replacements, and rank checkout risk.">
+<link rel="canonical" href="https://sipiteno.com/shopify-script-tag-checklist">
+<style>
+:root{--ink:#151a21;--mut:#5b6472;--bg:#f6f7f9;--card:#fff;--line:#e3e6ea;--accent:#0f5fd7}
+*{box-sizing:border-box}body{font:16px/1.65 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0}h2{font-size:1.25rem;margin-top:0}
+p.lead{font-size:1.06rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:22px 0}
+ol,ul{padding-left:22px}li{margin:6px 0}a{color:var(--accent)}
+.cta{display:inline-block;margin:10px 8px 0 0;padding:11px 18px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font:inherit}
+.cta.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.muted{color:var(--mut);font-size:.9rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=email],input[type=text]{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}.consent input{margin-top:5px}
+.hp{position:absolute;left:-9999px}
+#checklist[hidden]{display:none}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="/">Sipiteno</a> &middot; Merchant door &middot; free checklist</p>
+<h1>What stops on your Shopify store on 1 March 2027?</h1>
+<p class="lead">Shopify stops injecting script tags into storefronts on 1 March 2027. Reviews, chat, popups or tracking loaded that way can go silent while the app bill continues. This free 10-minute check finds them before your customers do.</p>
+
+<div class="card" id="capture">
+<h2>Get the checklist by email</h2>
+<p>Instant access on this page after you send, plus a copy by email so you can forward it to your developer or app vendor.</p>
+<form id="lead-form" novalidate>
+<label for="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<label for="store">Store URL (optional, for the $19 mini-audit sample format)</label>
+<input id="store" name="store" type="text" placeholder="https://your-store.com">
+<label class="consent" for="consent"><input id="consent" name="consent" type="checkbox">
+<span>Optional: also email me the next merchant checklist and deadline reminders. Unchecked means only this checklist, no list. Unsubscribe in one click any time.</span></label>
+<input class="hp" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="cta" type="submit" data-metric="shopify_checklist_requested">Send me the checklist</button>
+<p class="muted" id="lead-status" role="status"></p>
+<p class="muted">Your email is used to deliver this checklist and, only if you tick the box, the optional reminders. It is not sold. Prefer email? Write to <a href="mailto:sales@sipiteno.com?subject=Shopify%20script-tag%20checklist">sales@sipiteno.com</a>.</p>
+</form>
+</div>
+
+<div class="card" id="checklist" hidden>
+<h2>The 10-minute check</h2>
+<ol>
+<li>Open your homepage source. Find <code>asyncLoad</code>. List every script domain.</li>
+<li>Open one product page source. Repeat. Mark scripts that appear only there.</li>
+<li>In Shopify admin, open Online Store, Themes, Customize, App embeds. Mark each app: embed on, embed off, no embed found, unknown.</li>
+<li>Classify each script: visible feature to app embed, analytics only to web pixel, theme code, vendor action, remove, unknown.</li>
+<li>Check duplicate risk: old script plus replacement running together can double-count or render twice.</li>
+<li>On a phone, open your best seller. Check price, shipping, delivery, returns, sticky add to cart, express wallets, guest checkout, full total timing.</li>
+<li>Rank fixes by revenue risk and effort. Unknown owner is a finding, not a clean result.</li>
+</ol>
+<h2>Vendor message you can copy</h2>
+<p class="muted">Subject: Script tag replacement before 1 March 2027</p>
+<p>Hi, Shopify stops injecting script tags into storefronts on 1 March 2027. Our store still loads your feature by script tag. Is your app embed or web pixel replacement live, and what exact switch must we enable in our published theme? Please confirm when the old script tag will be deleted after the replacement is active.</p>
+<h2>Limits</h2>
+<p class="muted">Public pages only. Password stores, logged-in flows and action-only scripts can be missed. Presence in asyncLoad does not prove breakage. An empty result is not proof that nothing remains.</p>
+</div>
+
+<div class="card" id="paid">
+<h2>Want it done for your store?</h2>
+<p><strong>$19 Shopify Script-Tag and Checkout Mini-Audit.</strong> Manual, store-specific, first 5 stores. Refund if no material store-specific finding. Credited toward the $149 Merchant Launch Check within 14 days. Price before any tax that may apply.</p>
+<p><a class="cta" data-metric="shopify_mini_audit_checkout_click" href="https://buy.stripe.com/dRm8wOeNl4la7kqdYk0x22m">Get the $19 mini-audit</a>
+<a class="cta ghost" href="/three-doors?door=MERCHANT#merchant">Merchant door: free scan first</a></p>
+</div>
+
+<p class="muted"><a href="/merchants">Merchants</a> &middot; <a href="/three-doors">Three doors</a> &middot; <a href="/pricing">Pricing</a></p>
+</main>
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+document.getElementById("lead-form").addEventListener("submit",function(e){
+e.preventDefault();
+var f=e.target,status=document.getElementById("lead-status");
+var email=f.email.value.trim(),store=f.store.value.trim(),consent=f.consent.checked;
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent="Add a valid email, then send again.";return;}
+status.textContent="Sending...";
+fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+fullName:email.split("@")[0],email:email,service:"Shopify script-tag checklist",
+message:"Shopify script-tag checklist request. Store: "+(store||"not given")+". Marketing opt-in: "+(consent?"yes":"no")+". Source: shopify-script-tag-checklist lead magnet.",
+consent:consent,
+honeypot:f.honeypot.value,landing_path:"/shopify-script-tag-checklist",
+utm_source:q.get("utm_source")||"",utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||"",
+utm_content:q.get("utm_content")||"",utm_term:q.get("utm_term")||""
+})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+.then(function(){
+document.getElementById("checklist").hidden=false;
+status.textContent="Done. The checklist is open below and a copy is on its way to "+email+".";
+document.getElementById("checklist").scrollIntoView({behavior:"smooth"});
+})
+.catch(function(){status.innerHTML='The form could not send. Email <a href="mailto:sales@sipiteno.com?subject=Shopify%20script-tag%20checklist">sales@sipiteno.com</a> instead and we will reply with the checklist.';});
+});
+})();
+</script>
+</body>
+</html>
