@@ -48,10 +48,14 @@ export const queueDepthTool = {
       if (!Number.isFinite(n) || n < lo || n > hi) return d;
       return n;
     };
-    if (q?.arrival_rate === undefined && q?.service_rate === undefined) return { ok: false, error: "arrival_rate_and_service_rate_required" };
+    if (q?.arrival_rate === undefined || q?.service_rate === undefined) return { ok: false, status: 400, error: "arrival_rate_and_service_rate_required" };
+    const arrival = Number(q.arrival_rate);
+    const service = Number(q.service_rate);
+    if (!Number.isFinite(arrival) || arrival < 0 || arrival > 1000000) return { ok: false, status: 400, error: "invalid_arrival_rate" };
+    if (!Number.isFinite(service) || service < 0.0001 || service > 1000000) return { ok: false, status: 400, error: "invalid_service_rate" };
     return { ok: true, value: {
-      arrival: num(q?.arrival_rate, 0, 0, 1000000),
-      service: num(q?.service_rate, 0, 0.0001, 1000000),
+      arrival,
+      service,
       in_flight: Math.max(0, Math.floor(num(q?.in_flight, 0, 0, 100000000))),
       workers: Math.max(1, Math.floor(num(q?.workers, 1, 1, 10000))),
     } };

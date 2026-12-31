@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // x402-llms-txt-verdict: premium verdict on "how agent-readable is this
 // site?" Sellers spend on SEO while agents (the buyers of x402 APIs) read
 // llms.txt, llms-full.txt and robots.txt AI rules. Probes the domain:
@@ -80,7 +81,7 @@ export const llmsTxtVerdictTool = {
       domain: { type: "string" },
       links_found: { type: "number" },
       bytes: { type: "number" },
-      robots_blocked: { type: "array", items: { type: "string" } },
+      robots_blocked: { type: ["array", "null"], items: { type: "string" } },
       robots_checked: { type: "boolean" },
       reasons: { type: "array", items: { type: "string" } },
       reason: { type: "string" },

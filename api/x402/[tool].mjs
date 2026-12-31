@@ -689,6 +689,12 @@ import { counterpartyDossierTool } from "../_lib/x402tools/counterparty-dossier.
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
+import { extractBloodtypesTool } from "../_lib/x402tools/x402-extract-bloodtypes.mjs";
+import { extractImeisTool } from "../_lib/x402tools/x402-extract-imeis.mjs";
+import { extractPluscodesTool } from "../_lib/x402tools/x402-extract-pluscodes.mjs";
+import { extractShoesizesTool } from "../_lib/x402tools/x402-extract-shoesizes.mjs";
+import { extractVinsTool } from "../_lib/x402tools/x402-extract-vins.mjs";
+import { morseCodeTool } from "../_lib/x402tools/x402-morse-code.mjs";
 import { SAAS1000_TOOLS } from "../_lib/x402tools/saas-1000.mjs";
 import { PROFITABLE_ANALOG_TOOLS } from "../_lib/x402tools/profitable-analogs.mjs";
 
@@ -1391,6 +1397,12 @@ export const TOOLS = {
   "bundle-vendor-onboarding": bundleVendorOnboardingTool,
   "bundle-x402-seller-audit": bundleX402SellerAuditTool,
   "counterparty-dossier": counterpartyDossierTool,
+  "x402-extract-bloodtypes": extractBloodtypesTool,
+  "x402-extract-imeis": extractImeisTool,
+  "x402-extract-pluscodes": extractPluscodesTool,
+  "x402-extract-shoesizes": extractShoesizesTool,
+  "x402-extract-vins": extractVinsTool,
+  "x402-morse-code": morseCodeTool,
   ...SAAS1000_TOOLS,
   ...PROFITABLE_ANALOG_TOOLS,
 };

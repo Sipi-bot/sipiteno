@@ -64,7 +64,7 @@ export const overchargeGuardTool = {
       reference_usd: { type: "number" },
       reference_basis: { type: "string" },
       multiple_of_reference: { type: "number" },
-      your_cap_usd: { type: "number" },
+      your_cap_usd: { type: ["number", "null"] },
       verdict: { type: "string" },
       flags: { type: "array", items: { type: "string" } },
       fixes: { type: "array", items: { type: "string" } },

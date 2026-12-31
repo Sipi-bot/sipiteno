@@ -287,7 +287,7 @@ export const identityBindingTool = {
       metadata_payto_count: { type: "number" },
       payto_evidence: { type: "string" },
       payto_conflict: { type: "boolean" },
-      domain_match: { type: "boolean" },
+      domain_match: { type: ["boolean", "null"] },
       verdict: { type: "string" },
       money_note: { type: "string" },
       headline: { type: "string" },

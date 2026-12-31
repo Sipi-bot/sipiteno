@@ -687,7 +687,7 @@ export const readinessVerdictTool = {
       flavor: { type: "string", enum: ["crypto", "aws-fiat", null], description: "crypto = standard x402 crypto wall; aws-fiat = AWS Marketplace agentic-commerce fiat wall (aws:* network, sentinel payTo, quote token)" },
       confidence: { type: "string", enum: ["high", "medium", "low"] },
       criteria: { type: "array", items: { type: "object" } },
-      url: { type: "string" }, final_url: { type: "string" }, http_status: { type: ["integer", "null"] },
+      url: { type: "string" }, final_url: { type: ["string", "null"] }, http_status: { type: ["integer", "null"] },
       preview_checked: { type: "boolean" },
       headline: { type: "string" }, notes: { type: "string" }, positioning_note: { type: "string" },
       method_note: { type: "string" },

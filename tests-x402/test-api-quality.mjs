@@ -39,7 +39,7 @@ async function callTool(slug, { method = "GET", query = {}, body, headers = {} }
 const oa = JSON.parse(readFileSync("public/openapi.json", "utf8"));
 const ids = new Set();
 let ops = 0, missingOp = 0, dups = 0, dupSummaries = 0;
-const summaries = new Set(); bare200 = 0, missing200 = 0, missingDesc = 0, missingPay = 0, preview402 = 0, missingErr = 0;
+const summaries = new Set(); let bare200 = 0, missing200 = 0, missingDesc = 0, missingPay = 0, preview402 = 0, missingErr = 0;
 for (const [p, methods] of Object.entries(oa.paths || {})) {
   for (const [m, op] of Object.entries(methods)) {
     if (!op || typeof op !== "object" || m.startsWith("x-")) continue;

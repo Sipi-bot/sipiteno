@@ -147,6 +147,7 @@ export const bundleX402SellerAuditTool = {
     }
   },
   async run(value, deps) {
-    return { ok: true, result: await runSellerAudit(value, deps) };
+    const safeDeps = { ...(deps || {}), fetch: wrapFetch((deps && deps.fetch) || fetch) };
+    return { ok: true, result: await runSellerAudit(value, safeDeps) };
   },
 };

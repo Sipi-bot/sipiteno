@@ -165,7 +165,7 @@ export const priceBandFitTool = {
       headline,
       action,
       money_note: moneyNote,
-      market: MARKET,
+      market: { ...MARKET, bands: MARKET.bands.map((b) => ({ ...b, price_high: Number.isFinite(b.price_high) ? b.price_high : null })) },
     } };
   },
 };

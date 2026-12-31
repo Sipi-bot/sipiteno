@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1033 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1039 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -1408,7 +1408,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1033 paid tools)
+## x402 tools: full list (1039 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -2069,6 +2069,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [x402 Extract Ages](https://sipiteno.com/x402-tools/x402-extract-ages): $0.002 per call
 - [x402 Extract Angles](https://sipiteno.com/x402-tools/x402-extract-angles): $0.002 per call
 - [x402 Extract Bearings](https://sipiteno.com/x402-tools/x402-extract-bearings): $0.002 per call
+- [x402 Extract Blood Types](https://sipiteno.com/x402-tools): $0.002 per call
 - [x402 Extract Cashtags](https://sipiteno.com/x402-tools/x402-extract-cashtags): $0.002 per call
 - [x402 Extract Code Blocks](https://sipiteno.com/x402-tools/x402-extract-code-blocks): $0.002 per call
 - [x402 Extract Coordinates](https://sipiteno.com/x402-tools/x402-extract-coordinates): $0.002 per call
@@ -2085,6 +2086,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [x402 Extract Handles](https://sipiteno.com/x402-tools/x402-extract-handles): $0.002 per call
 - [x402 Extract Hashtags](https://sipiteno.com/x402-tools/x402-extract-hashtags): $0.002 per call
 - [x402 Extract Hex Colors](https://sipiteno.com/x402-tools/x402-extract-hex-colors): $0.002 per call
+- [x402 Extract IMEIs](https://sipiteno.com/x402-tools): $0.002 per call
 - [x402 Extract IPs](https://sipiteno.com/x402-tools/x402-extract-ips): $0.002 per call
 - [x402 Extract ISBNs](https://sipiteno.com/x402-tools/x402-extract-isbns): $0.002 per call
 - [x402 Extract MACs](https://sipiteno.com/x402-tools/x402-extract-macs): $0.002 per call
@@ -2094,17 +2096,20 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [x402 Extract Numbers](https://sipiteno.com/x402-tools/x402-extract-nums): $0.002 per call
 - [x402 Extract Palindromes](https://sipiteno.com/x402-tools/x402-extract-palindromes): $0.002 per call
 - [x402 Extract Phones](https://sipiteno.com/x402-tools/x402-extract-phones): $0.002 per call
+- [x402 Extract Plus Codes](https://sipiteno.com/x402-tools): $0.002 per call
 - [x402 Extract Ports](https://sipiteno.com/x402-tools/x402-extract-ports): $0.002 per call
 - [x402 Extract Quotes](https://sipiteno.com/x402-tools/x402-extract-quotes): $0.002 per call
 - [x402 Extract Ratios](https://sipiteno.com/x402-tools/x402-extract-ratios): $0.002 per call
 - [x402 Extract RGB Colors](https://sipiteno.com/x402-tools/x402-extract-rgb-colors): $0.002 per call
 - [x402 Extract Roman Numerals](https://sipiteno.com/x402-tools/x402-extract-roman-numerals): $0.002 per call
+- [x402 Extract Shoe Sizes](https://sipiteno.com/x402-tools): $0.002 per call
 - [x402 Extract Speeds](https://sipiteno.com/x402-tools/x402-extract-speeds): $0.002 per call
 - [x402 Extract Temperatures](https://sipiteno.com/x402-tools/x402-extract-temperatures): $0.002 per call
 - [x402 Extract Times](https://sipiteno.com/x402-tools/x402-extract-times): $0.002 per call
 - [x402 Extract Timezones](https://sipiteno.com/x402-tools/x402-extract-timezones): $0.002 per call
 - [x402 Extract UUIDs](https://sipiteno.com/x402-tools/x402-extract-uuids): $0.002 per call
 - [x402 Extract Versions](https://sipiteno.com/x402-tools/x402-extract-versions): $0.002 per call
+- [x402 Extract VINs](https://sipiteno.com/x402-tools): $0.002 per call
 - [x402 Extract Volumes](https://sipiteno.com/x402-tools/x402-extract-volumes): $0.002 per call
 - [x402 Facilitator Check](https://sipiteno.com/x402-tools/x402-facilitator-check): $0.005 per call
 - [Facilitator Outage Cost](https://sipiteno.com/x402-tools/x402-facilitator-outage-cost): $0.002 per call
@@ -2204,6 +2209,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Model Mix](https://sipiteno.com/x402-tools/x402-model-mix): $0.002 per call
 - [Model Swap Tradeoff](https://sipiteno.com/x402-tools/x402-model-swap-tradeoff): $0.002 per call
 - [Monetization Gateway Readiness](https://sipiteno.com/x402-tools/x402-monetization-gateway-readiness): $0.003 per call
+- [x402 Morse Code](https://sipiteno.com/x402-tools): $0.002 per call
 - [MPP Fit](https://sipiteno.com/x402-tools/x402-mpp-fit): $0.002 per call
 - [x402 NATO Alphabet](https://sipiteno.com/x402-tools/x402-nato-alphabet): $0.002 per call
 - [Net Terms vs Instant Fit](https://sipiteno.com/x402-tools/x402-net-terms-vs-instant-fit): $0.002 per call
