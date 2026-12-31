@@ -82,9 +82,9 @@ for (const v of SUPPORTED_VERSIONS) {
 {
   const r = await call(tool("get_tool", { name: "domain-trust" }));
   const s = r.body.result.structuredContent;
-  ok(r.body.result.isError === false && s.name === "domain-trust" && s.price_usd === "0.01", "get_tool domain-trust");
+  ok(r.body.result.isError === false && s.name === "domain-trust" && s.price_usd === "0.05", "get_tool domain-trust");
   ok(Array.isArray(s.inputs) && s.inputs.some((i) => i.name === "domain" && i.required), "get_tool returns inputs");
-  ok(s.pay_to === "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" && s.payment_options.length === 2 && s.payment_options[1].price === "0.01", "get_tool returns payTo and per-network prices (BSC 18 decimals -> 0.01)");
+  ok(s.pay_to === "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" && s.payment_options.length === 2 && s.payment_options[1].price === "0.05", "get_tool returns payTo and per-network prices (BSC 18 decimals -> 0.05)");
   const u = await call(tool("get_tool", { name: "domain_trust" }));
   ok(u.body.result.structuredContent.name === "domain-trust", "get_tool accepts underscore MCP name");
 }
@@ -204,7 +204,7 @@ ok(atomicToDecimal("10000000000000000", 18) === "0.01" && atomicToDecimal("5000"
 // existing /mcp unchanged
 {
   const full = toolList(false);
-  ok(full.length === 1032, "/mcp tools/list still returns 1032 tools, same as main after PR #88 (" + full.length + ")");
+  ok(full.length === 1048 && new Set(full.map((t) => t.name)).size === full.length, "/mcp tools/list still returns 1048 unique tools, same as main after PR #119 (" + full.length + ")");
 }
 
 // Every successful result conforms to its declared top-level and nested output schema fields.
@@ -233,7 +233,7 @@ ok(atomicToDecimal("10000000000000000", 18) === "0.01" && atomicToDecimal("5000"
 if (process.env.LIVE === "1") {
   const r = await call(tool("get_quote", { name: "domain-trust" }));
   const s = r.body.result.structuredContent;
-  ok(r.body.result.isError === false && s.accepts[0].price === "0.01" && s.accepts[0].network === "eip155:8453", "LIVE get_quote domain-trust 0.01 on eip155:8453");
+  ok(r.body.result.isError === false && s.accepts[0].price === "0.05" && s.accepts[0].network === "eip155:8453", "LIVE get_quote domain-trust 0.05 on eip155:8453");
 }
 
 console.log(passes + " passed, " + fails + " failed");

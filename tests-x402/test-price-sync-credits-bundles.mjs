@@ -45,13 +45,18 @@ ok(watch.includes("$29/month") || watch.includes("$29/mo"), "x402watch shows $29
 
 const pricingSrc = readFileSync("src/pages/Pricing.tsx", "utf8");
 const prerender = readFileSync("scripts/prerender.mjs", "utf8");
-for (const url of [
-  "https://buy.stripe.com/00wdR8bB9dVK6gmg6s0x21Z",
-  "https://buy.stripe.com/3cI4gy0WvdVKbAG07u0x220",
-  "https://buy.stripe.com/28E3cu9t1eZO2065rO0x221",
-]) {
-  ok(pricingSrc.includes(url), `Pricing.tsx has ${url}`);
-  ok(prerender.includes(url), `prerender has ${url}`);
+// Approved 3-tier pricing page (31 Dec 2026): $29 compliance subscription uses Stripe Checkout.
+for (const [name, src] of [["Pricing.tsx", pricingSrc], ["prerender", prerender]]) {
+  for (const value of [
+    "https://buy.stripe.com/3cI4gy0WvdVKbAG07u0x220",
+    "/api/billing/checkout?plan=starter",
+    "Agent Compliance Pack",
+    "$29",
+  ]) ok(src.includes(value), name + " has " + value);
+  for (const retired of [
+    "https://buy.stripe.com/00wdR8bB9dVK6gmg6s0x21Z",
+    "https://buy.stripe.com/28E3cu9t1eZO2065rO0x221",
+  ]) ok(!src.includes(retired), name + " does not show retired pricing link " + retired);
 }
 
 const llms = readFileSync("llms.txt", "utf8") + readFileSync("public/llms.txt", "utf8");
