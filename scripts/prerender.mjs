@@ -8,6 +8,7 @@
  * Run AFTER `vite build` — reads dist/index.html as template, writes per-route HTML.
  */
 
+import { FLAGSHIP_10 } from "../api/_lib/flagship-10.mjs";
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs';
 import { join, dirname } from 'path';
 import { toolFacts, pageSlugFor } from './seo-facts.mjs';
@@ -422,32 +423,25 @@ function buildAgentHomeBody() {
       <div style="text-align:center;margin:2rem 0"><a href="https://whatagentsbuy.com/s/sipiteno.com?utm_source=card"><img src="https://whatagentsbuy.com/card/sipiteno.com.svg" alt="Independently checked by What Agents Buy: grade A" width="440" height="132" style="max-width:100%;height:auto"></a></div>`;
 }
 function buildPricingBody() {
-  const by = new Map();
-  for (const t of SEO.tools) { if (!by.has(t.priceAtomic)) by.set(t.priceAtomic, []); by.get(t.priceAtomic).push(t); }
-  const tiers = [...by.entries()].sort((a, b) => a[0] - b[0]);
-  const rows = tiers.map(([, ts]) => `<tr><td>${ts[0].price} per call</td><td>${ts.length}</td><td>${[...ts].sort((a, b) => a.name.localeCompare(b.name)).map(t => t.slug === 'catalog' ? `<a href="https://sipiteno.com/x402-catalog">${escHtml(t.name)}</a>` : `<a href="https://sipiteno.com/x402-tools/${pageSlugFor(t)}">${escHtml(t.name)}</a>`).join(', ')}</td></tr>`).join('\n          ');
-  return `<h1>x402 tool pricing: free preview, then pay per call</h1>
-      <p>All ${SEO.count} tools cost ${SEO.minPrice} to ${SEO.maxPrice} per paid call, in USDC on Base via x402. Try the free preview of any tool first. Pay-per-call needs no API key. The <a href="https://sipiteno.com/compliance-pack">Agent Compliance Pack</a> is $29/month for 2,500 requests across 10 compliance APIs, paid by card.</p>
-      <h2>Flagship offers</h2>
+  const flagshipRows = FLAGSHIP_10.map(
+    (item) => `<tr><td><a href="https://sipiteno.com/x402-tools/${item.slug}">${escHtml(item.name)}</a></td><td>${escHtml(item.priceLabel)}</td><td>${escHtml(item.source)}</td><td>${escHtml(item.summary)}</td></tr>`
+  ).join("\n          ");
+  return `<h1>Live-data APIs for agents. Start free, pay only for what you use.</h1>
+      <p>Every endpoint includes a free preview. Pay per call with x402 USDC or Stripe MPP card, subscribe to the $29/month Agent Compliance Pack by card, or book a done-for-you Agent/MCP Sprint.</p>
+      <h2>Three pricing tiers</h2>
       <ul>
-        <li>x402 sellers: <a href="https://buy.stripe.com/8x2dR8cFdeZOeMS2fC0x22c">Seller Fix Sprint, $149 one-time</a>, credited toward the Organic Payer Audit within 14 days. No material gap, no charge. Price before any tax that may apply.</li>
-        <li>Funded x402 teams: <a href="https://buy.stripe.com/00wdR8bB9dVK6gmg6s0x21Z">Organic Payer Audit, $750 one-time</a>. Implementation: <a href="https://sipiteno.com/sprint">$1,500 Agent-Ready Checkout and MCP Sprint, $0 upfront, pay on proof</a>.</li>
-        <li>Merchants: <a href="https://buy.stripe.com/3cI4gy0WvdVKbAG07u0x220">Agent Launch, $499 one-time</a>.</li>
-        <li>Continuity: <a href="https://buy.stripe.com/28E3cu9t1eZO2065rO0x221">402Watch Monitoring, $29/month</a>.</li>
-        <li>Downsell: <a href="https://buy.stripe.com/5kQ9ASeNlg3S7kq5rO0x21L">Seller Fix Pack, $29 one-time</a>, credited toward the Seller Fix Sprint or Organic Payer Audit within 14 days.</li>
-        <li>Prepaid credits: <a href="https://sipiteno.com/api/billing/checkout?plan=prepaid_10">$10 pack</a> or <a href="https://sipiteno.com/api/billing/checkout?plan=prepaid_29">$29 pack</a>, valid 12 months, sipi_ key on every paid endpoint.</li>
-        <li>All-Access annual bundle: <a href="https://sipiteno.com${ALL_ACCESS_CHECKOUT_PATH}">$490/year</a>. List price ${formatUsd(ALL_ACCESS.listAnnualUsd)}/year vs ${formatUsd(ALL_ACCESS.bundleAnnualUsd)}; save ${formatUsd(ALL_ACCESS.saveAnnualUsd)}/year (${formatUsd(ALL_ACCESS.saveMonthlyUsd)}/month).</li>
+        <li><strong>Tier 1: Free Preview + Pay-Per-Call ($0.05 to $0.50 on Flagship 10):</strong> Free preview on every endpoint with no account, wallet, or API key. Flagship 10 live-data and compliance APIs accept x402 USDC on Base and Stripe MPP card payments ($0.50 Stripe card minimum). Fail-closed billing: failed upstream checks never charge. All ${SEO.count} live x402 endpoints (${SEO.minPrice} to ${SEO.maxPrice}/call) remain available.</li>
+        <li><strong>Tier 2: Agent Compliance Pack ($29/month, paid by card):</strong> 2,500 requests per month across 10 compliance endpoints with an instant sipi_ API key via <a href="https://sipiteno.com/api/billing/checkout?plan=starter">Stripe Checkout</a>. See <a href="https://sipiteno.com/compliance-pack">all 10 included endpoints</a>.</li>
+        <li><strong>Tier 3: Done-For-You Agent / MCP Sprint ($499 to $1,500):</strong> <a href="https://buy.stripe.com/3cI4gy0WvdVKbAG07u0x220">Agent Launch ($499 one-time)</a> for merchant stores, or <a href="https://sipiteno.com/sprint">Agent-Ready Checkout and MCP Sprint ($1,500, $0 upfront, pay on proof)</a> delivered in 7 business days.</li>
       </ul>
+      <h2>Flagship 10 live-data and compliance endpoints</h2>
       <table>
-        <thead><tr><th>Price</th><th>Tools</th><th>Tool names</th></tr></thead>
+        <thead><tr><th>Endpoint</th><th>Price / call</th><th>Live source</th><th>What it checks</th></tr></thead>
         <tbody>
-          ${rows}
+          ${flagshipRows}
         </tbody>
       </table>
-      <h2>How payment works</h2>
-      <ol><li>Call the free preview to see the answer format. The preview is not charged.</li><li>Call the paid endpoint. It answers HTTP 402 with the price and payment details.</li><li>Pay in USDC on Base with the x402 protocol and repeat the call to get the full JSON answer.</li></ol>
-      <p>Leave a work email on this page. The form posts to /api/contact with UTM tags. Automated follow-up email is off.</p>
-      <p><a href="https://sipiteno.com/x402-tools">See all ${SEO.count} x402 tools</a> | <a href="https://sipiteno.com/">Home</a></p>`;
+      <p><a href="https://sipiteno.com/x402-tools">See all ${SEO.count} endpoints</a> | <a href="https://sipiteno.com/">Home</a></p>`;
 }
 const DS_FAQS = [
   ["Lists are cheap. Why pay $97?", "Raw rows are cheap. A reason to call isn't. Every row here has a trigger, the page that proves it and an opener written for it."],
@@ -941,8 +935,8 @@ const corePages = [
   },
   {
     path: ['pricing'],
-    title: `x402 Tool Pricing: ${SEO.minPrice} to ${SEO.maxPrice} per Call, Free Preview | Sipiteno`,
-    description: `Prices for all ${SEO.count} Sipiteno x402 tools: free preview first, then ${SEO.minPrice} to ${SEO.maxPrice} per paid call in USDC on Base. Compliance APIs also offer Starter $29 and Pro $99 monthly card plans, plus All-Access at $490/year.`,
+    title: "Pricing: Pay-Per-Call APIs, $29/mo Compliance Pack & Agent Sprint | Sipiteno",
+    description: "Three ways to buy Sipiteno live-data and compliance APIs: free preview plus pay-per-call (Flagship 10 at $0.05-$0.50 via x402 USDC or Stripe MPP card), $29/month Agent Compliance Pack by card, or a $499-$1,500 done-for-you Agent/MCP Sprint.",
     canonicalUrl: "https://sipiteno.com/pricing",
     bodyContent: buildPricingBody(),
   },
