@@ -692,6 +692,7 @@ import { sellerTractionBenchmarkTool } from "../_lib/x402tools/x402-seller-tract
 import { bundlePayeeClearanceTool } from "../_lib/x402tools/bundle-payee-clearance.mjs";
 import { agentPayeeChecksTool } from "../_lib/x402tools/agent-payee-checks.mjs";
 import { bundleVendorOnboardingTool } from "../_lib/x402tools/bundle-vendor-onboarding.mjs";
+import { CRYPTO_BUNDLE_TOOLS } from "../_lib/x402tools/crypto-bundles.mjs";
 import { bundleX402SellerAuditTool } from "../_lib/x402tools/bundle-x402-seller-audit.mjs";
 import { counterpartyDossierTool } from "../_lib/x402tools/counterparty-dossier.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
@@ -1411,6 +1412,7 @@ export const TOOLS = {
   "bundle-payee-clearance": bundlePayeeClearanceTool,
   "agent-payee-checks": agentPayeeChecksTool,
   "bundle-vendor-onboarding": bundleVendorOnboardingTool,
+  ...CRYPTO_BUNDLE_TOOLS,
   "bundle-x402-seller-audit": bundleX402SellerAuditTool,
   "counterparty-dossier": counterpartyDossierTool,
   "x402-extract-bloodtypes": extractBloodtypesTool,
