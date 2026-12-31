@@ -1,6 +1,6 @@
 # Sipiteno
 
-> Sipiteno sells 1039 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $1.50 per call in USDC with the x402 protocol, and gets a JSON answer. The 402 challenge accepts list Base USDC (eip155:8453) and BSC USDC (eip155:56) rails; MPP (Tempo) arrives as a separate MPP-PROBLEM/MPP challenge header on the same 402, and XRPL is opt-in via ?rail=xrpl. No API key needed for pay-per-call. Every tool has a free preview.
+> Sipiteno sells 1042 pay-per-call x402 tools for AI agents on Base. An agent calls a tool over HTTP, pays $0.001 to $1.50 per call in USDC with the x402 protocol, and gets a JSON answer. The 402 challenge accepts list Base USDC (eip155:8453) and BSC USDC (eip155:56) rails; MPP (Tempo) arrives as a separate MPP-PROBLEM/MPP challenge header on the same 402, and XRPL is opt-in via ?rail=xrpl. No API key needed for pay-per-call. Every tool has a free preview.
 
 Operated by Sipiteno Ltd, Larnaca, Cyprus. Contact: sales@sipiteno.com
 
@@ -43,7 +43,7 @@ Independently checked by What Agents Buy: https://whatagentsbuy.com/s/sipiteno.c
 - [State of x402 sellers](https://sipiteno.com/x402-seller-scorecard): payment-conformance scorecard of 44 paid routes, probed 23 Dec 2026; free read
 - [Connect Claude, ChatGPT, Cursor](https://sipiteno.com/connect): remote MCP server https://sipiteno.com/mcp
 - [Pay-per-call compliance audit API](https://sipiteno.com/pay-per-call-compliance-audit-api-alternative): cookie-consent-audit and wcag-page-audit at $0.03 USDC per call
-- [1040 live MCP tools with pay-per-call pricing](https://sipiteno.com/mcp-tools-pay-per-call): https://sipiteno.com/mcp, 1039 paid tools plus free list_tools_pricing
+- [1043 live MCP tools with pay-per-call pricing](https://sipiteno.com/mcp-tools-pay-per-call): https://sipiteno.com/mcp, 1042 paid tools plus free list_tools_pricing
 - [Claude MCP Skills](https://sipiteno.com/claude-mcp-skills-for-paid-mcp-servers): SKILL.md over a paid MCP server
 - [WCAG page audit](https://sipiteno.com/api/x402/wcag-page-audit): static WCAG 2.2 A/AA audit of one public HTML page, $0.03/call
 - [Cookie consent audit](https://sipiteno.com/api/x402/cookie-consent-audit): GDPR and ePrivacy pre-consent check of one public HTML page, $0.03/call
@@ -98,7 +98,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 - x402 manifest: https://sipiteno.com/.well-known/x402 (Base facilitator: https://api.cdp.coinbase.com/platform/v2/x402)
 - OpenAPI: https://sipiteno.com/openapi.json
 - Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json
-- Full tool list (1039 tools with price): https://sipiteno.com/llms-full.txt
+- Full tool list (1042 tools with price): https://sipiteno.com/llms-full.txt
 - Sitemap: https://sipiteno.com/sitemap.xml
 - Attribution supported: send X-PaidByBots-Ref and/or X-Sipi-Referral on paid calls; the unpaid 402 echoes sanitized values in response headers and body.attribution, and paid success logs the referrer and may return a signed receipt. Spec and signed receipt spec: https://paidbybots.com/attribution-spec
 

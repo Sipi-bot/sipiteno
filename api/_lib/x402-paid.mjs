@@ -794,7 +794,8 @@ export async function servePaid(tool, req, res, deps = {}) {
   };
   if (explicitInput) {
     const pre = tool.validate(query);
-    if (!pre.ok) {
+    const authenticatedRail = extractRapidApiSecret(req) || extractBearer(req) || extractSipiKey(req);
+    if (!pre.ok && !authenticatedRail) {
       // Directory/buyer harnesses (payapi, x402 indexers) probe with documented
       // or synthetic params and REQUIRE the 402 challenge - a bare 400 fails
       // their listing verification. Fail-soft: serve the wall with a

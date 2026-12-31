@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1039 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1042 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -1408,7 +1408,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1039 paid tools)
+## x402 tools: full list (1042 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -1435,6 +1435,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Base Tx Check](https://sipiteno.com/x402-tools/base-tx): $0.002 per call
 - [Benchmark Percentile Placer](https://sipiteno.com/x402-tools/benchmark-percentile-placer): $0.01 per call
 - [Best Time To Post Planner](https://sipiteno.com/x402-tools/best-time-to-post-planner): $0.01 per call
+- [Bill Integrity Check](https://sipiteno.com/x402-tools): $0.005 per call
 - [Booking Page Copy Checker](https://sipiteno.com/x402-tools/booking-page-copy-checker): $0.005 per call
 - [Bot Traffic Filter Checker](https://sipiteno.com/x402-tools/bot-traffic-filter-checker): $0.01 per call
 - [Bounce Deliverability Rate Analyzer](https://sipiteno.com/x402-tools/bounce-rate-deliverability-analyzer): $0.005 per call
@@ -1469,6 +1470,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Checkout Total Guard](https://sipiteno.com/x402-tools/checkout-total-guard): $0.02 per call
 - [Checkout Trust Audit](https://sipiteno.com/x402-tools/checkout-trust-audit): $0.03 per call
 - [Churn Risk Usage Scorer](https://sipiteno.com/x402-tools/churn-risk-usage-scorer): $0.01 per call
+- [Claim Verdict](https://sipiteno.com/x402-tools): $0.01 per call
 - [Cohort Revenue Retention Table](https://sipiteno.com/x402-tools/cohort-revenue-retention-table): $0.02 per call
 - [Color Blindness Simulator Values](https://sipiteno.com/x402-tools/color-blindness-simulator-values): $0.008 per call
 - [Color Contrast Ratio Checker](https://sipiteno.com/x402-tools/color-contrast-ratio-checker): $0.003 per call
@@ -1818,6 +1820,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Tx Guard (pre-sign check, Base)](https://sipiteno.com/x402-tools/tx-guard): $0.01 per call
 - [UK Officers & PSC](https://sipiteno.com/x402-tools/uk-officers-psc): $0.15 per call
 - [Unsubscribe Rate Alert Checker](https://sipiteno.com/x402-tools/unsubscribe-rate-alert-checker): $0.008 per call
+- [USDC Deliverability Check](https://sipiteno.com/x402-tools): $0.02 per call
 - [User Agent Parser](https://sipiteno.com/x402-tools/user-agent-parser): $0.003 per call
 - [Username Format Risk Checker](https://sipiteno.com/x402-tools/username-availability-format-checker): $0.003 per call
 - [UTM Campaign Url Builder](https://sipiteno.com/x402-tools/utm-campaign-url-builder): $0.002 per call
