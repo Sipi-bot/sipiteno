@@ -4,7 +4,8 @@
 // Schema is ensured lazily on first use per lambda instance (idempotent).
 import { neon } from "@neondatabase/serverless";
 
-const ENSURED = new WeakSet();
+const ENSURED = new WeakMap();
+const CLIENTS = new Map();
 
 export function pgUrl(env = process.env) {
   return String(env.DATABASE_URL_POSTGRES_URL || env.POSTGRES_URL || "") || null;
@@ -13,11 +14,17 @@ export function pgUrl(env = process.env) {
 export function getSql(env = process.env) {
   const url = pgUrl(env);
   if (!url) return null;
-  return neon(url);
+  // Cache one client per URL per lambda instance. A fresh neon() client on
+  // every call defeated the ensureSchema cache below, so every logCall ran
+  // five DDL statements against Neon and kept compute awake.
+  if (!CLIENTS.has(url)) CLIENTS.set(url, neon(url));
+  return CLIENTS.get(url);
 }
 
 export async function ensureSchema(sql) {
-  if (!sql || ENSURED.has(sql)) return true;
+  if (!sql) return true;
+  if (ENSURED.has(sql)) return ENSURED.get(sql);
+  const run = (async () => {
   await sql`
     CREATE TABLE IF NOT EXISTS public.call_log (
       at timestamptz NOT NULL DEFAULT now(),
@@ -39,8 +46,15 @@ export async function ensureSchema(sql) {
   await sql`CREATE INDEX IF NOT EXISTS call_log_at_idx ON public.call_log (at)`;
   await sql`CREATE INDEX IF NOT EXISTS call_log_route_idx ON public.call_log (route)`;
   await sql`CREATE INDEX IF NOT EXISTS call_log_marker_at_idx ON public.call_log (marker, at) WHERE marker IS NOT NULL`;
-  ENSURED.add(sql);
   return true;
+  })();
+  ENSURED.set(sql, run);
+  try {
+    return await run;
+  } catch (e) {
+    ENSURED.delete(sql);
+    throw e;
+  }
 }
 
 export function raceTimeout(promise, ms, fallback = { error: "timeout" }) {
