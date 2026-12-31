@@ -70,7 +70,7 @@ export const cartRecoveryTool = {
   method: "GET",
   priceAtomic: 2000,
   priceLabel: "0.002",
-  serviceName: "Sipiteno Cart Abandonment Recovery Math",
+  serviceName: "Sipiteno Cart Abandonment Recovery",
   tags: ["agent-tools", "microsaas-analog"],
   description:
     "x402 cart abandonment recovery calculator: Before a store launches a cart-abandonment recovery flow, x402-cart-abandonment-recovery prices the ROI: recovered carts (floored) times avg cart, minus incentive cost and per-cart flow cost. Use when sizing Shopify-style email/SMS recovery incentives. Returns recovered, net_usd, per_cart_net, run_recovery / margin_tight / kill_incentive. Pure math, no network. $0.002 on Base",

@@ -29,6 +29,8 @@ const STORE_CHECK = {
   priceAtomic: 50000,
   priceLabel: "0.05",
   serviceName: "Sipiteno Store Check",
+  tags: ["shopify", "ai-agents", "ecommerce", "store-check", "x402"],
+  category: "ecommerce",
   description: "Checks whether an AI shopping agent can get two answers from a Shopify store's /api/mcp endpoint: the last order date for delivery before Christmas, and the return window in days. Returns each answer with a verdict (present, missing or error), the policy page it came from, and a 0-2 readiness score. $0.05 USDC per call on Base. Not charged when the store cannot be reached.",
   params: { domain: { description: "Shopify store domain, e.g. mudwtr.com" } },
   required: ["domain"],

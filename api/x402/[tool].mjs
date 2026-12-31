@@ -1483,6 +1483,7 @@ async function handler(req, res, deps = {}) {
   if (slug === "csv-preflight-preview") return csvPreflightPreview(req, res, deps);
   if (slug === "mydata-precheck-preview") return mydataPrecheckPreview(req, res);
   if (slug === "vendor-legal-audit-preview") return serveVendorLegalPreview(req, res, deps);
+  if (slug === "subject-line-length-free-preview" && TOOLS["subject-line-length-preview"]) return serveGenericPreview(TOOLS["subject-line-length-preview"], req, res, deps);
   if (slug.endsWith("-preview")) {
     const base = slug.slice(0, -"-preview".length);
     const baseTool = TOOLS[base];
@@ -1530,7 +1531,7 @@ async function handler(req, res, deps = {}) {
       tool: slug,
       allowed: want,
       got,
-      hint: `Retry with ${want}. Unpaid ${want} returns the 402 challenge; preview is /api/x402/${slug}-preview.`,
+      hint: `Retry with ${want}. Unpaid ${want} returns the 402 challenge; preview is /api/x402/${slug === "subject-line-length-preview" ? "subject-line-length-free-preview" : slug + "-preview"}.`
     });
   }
   if (slug === "agent-payee-checks" && got === "POST") {

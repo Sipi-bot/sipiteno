@@ -106,7 +106,7 @@ export const subscriptionRecoveryReadinessTool = {
     "Subscription recovery readiness audit of one public merchant subscription, billing or help page (max 4 MB, SSRF-guarded): fetches the real page and checks whether a subscriber can tell what happens when a recurring payment fails, covering failed-payment handling, grace period, retry attempts, card update path, customer notification, pause or cancel terms and reactivation, with issues, score and verdict. For subscription merchants, Shopify and WooCommerce stores and retention or CRO agents before involuntary churn costs subscribers. Reads one served page only; it does not follow billing or account links, log in or update a card. $0.03 USDC. Free preview at /api/x402/subscription-recovery-readiness-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of one subscription, billing or help page", pattern: "^https?://" } },
   required: ["url"],
-  exampleQuery: { url: "https://example.com/subscription/billing" },
+  exampleQuery: { url: "https://sipiteno.com/three-doors" },
   outputSchema: {
     type: "object",
     properties: {
