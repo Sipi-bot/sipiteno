@@ -113,6 +113,9 @@ import { facilitatorCheckTool } from "../_lib/x402tools/x402-facilitator-check.m
 import { slaProbeTool } from "../_lib/x402tools/x402-sla-probe.mjs";
 import { manifestDiffTool } from "../_lib/x402tools/x402-manifest-diff.mjs";
 import { compatCheckTool } from "../_lib/x402tools/x402-compat-check.mjs";
+import { usdcDeliverabilityTool } from "../_lib/x402tools/usdc-deliverability-check.mjs";
+import { billIntegrityTool } from "../_lib/x402tools/bill-integrity-check.mjs";
+import { claimVerdictTool } from "../_lib/x402tools/claim-verdict.mjs";
 import { txAuditTool } from "../_lib/x402tools/x402-tx-audit.mjs";
 import { priceCheckTool } from "../_lib/x402tools/x402-price-check.mjs";
 import { spendScanTool } from "../_lib/x402tools/x402-spend-scan.mjs";
@@ -793,6 +796,9 @@ export const TOOLS = {
   "x402-sla-probe": slaProbeTool,
   "x402-manifest-diff": manifestDiffTool,
   "x402-compat-check": compatCheckTool,
+  "usdc-deliverability-check": usdcDeliverabilityTool,
+  "bill-integrity-check": billIntegrityTool,
+  "claim-verdict": claimVerdictTool,
   "x402-tx-audit": txAuditTool,
   "x402-price-check": priceCheckTool,
   "x402-spend-scan": spendScanTool,
