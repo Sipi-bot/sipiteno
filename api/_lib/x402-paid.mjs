@@ -74,9 +74,14 @@ export function resolveBaseFacilitator(env = {}, tool = {}) {
   return keyId && keySecret ? "cdp" : "payai";
 }
 
-// Discovery manifests and llms.txt name the same Base facilitator that verify/settle uses.
+// Discovery manifests and llms.txt advertise the Base facilitator used in production.
+// Discovery is public metadata and does not need CDP credentials at build time.
+// Local prebuilt builds and CI run without production env vars, so an unset flag
+// advertises CDP, matching production X402_BASE_FACILITATOR=cdp.
+// Runtime settlement remains controlled by resolveBaseFacilitator.
 export function baseFacilitatorDiscovery(env = {}) {
-  const id = resolveBaseFacilitator(env);
+  const flag = String((env && env.X402_BASE_FACILITATOR) || "").trim().toLowerCase() || "cdp";
+  const id = flag === "cdp" ? "cdp" : "payai";
   if (id === "cdp") {
     return { id, url: CDP_FACILITATOR, label: "CDP", name: "CDP facilitator" };
   }
