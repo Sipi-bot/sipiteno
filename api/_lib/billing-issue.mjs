@@ -1,6 +1,6 @@
 // Issue / renew / revoke card-rail keys from Stripe subscription state.
 import { generateApiKey, generateKeyId, hashApiKey } from "./billing-keys.mjs";
-import { planById, planFromPriceId } from "./billing-config.mjs";
+import { planById, planFromPriceId, isPrepaidRecord } from "./billing-config.mjs";
 
 function iso(d) {
   return (d instanceof Date ? d : new Date(d)).toISOString();
@@ -90,7 +90,7 @@ export async function authorizeCardKey(store, rawKey) {
   if (!store || !rawKey) return { ok: false };
   let rec = await store.getByHash(hashApiKey(rawKey));
   if (!rec || rec.status !== "active") return { ok: false };
-  if (rec.plan_type === "prepaid" || rec.plan === "prepaid_10" || rec.plan === "prepaid_29") return { ok: false };
+  if (isPrepaidRecord(rec)) return { ok: false };
   if (Date.parse(rec.period_end) <= Date.now()) return { ok: false };
   rec = await refreshAnnualMonthlyQuota(store, rec);
   if (!(rec.quota_remaining > 0)) return { ok: false };
@@ -109,14 +109,15 @@ export async function issuePrepaidKey(store, {
   }
   const api_key = generateApiKey();
   const now = Date.now();
+  const isCalls = pack.billing_mode === "calls";
   const rec = {
     key_hash: hashApiKey(api_key),
     key_id: generateKeyId(),
     plan: pack.id,
-    plan_type: "prepaid",
-    quota_limit: 0,
-    quota_remaining: 0,
-    credits_remaining_millicents: pack.millicents,
+    plan_type: isCalls ? "prepaid_calls" : "prepaid",
+    quota_limit: isCalls ? Number(pack.calls || pack.credits || 0) : 0,
+    quota_remaining: isCalls ? Number(pack.calls || pack.credits || 0) : 0,
+    credits_remaining_millicents: isCalls ? null : pack.millicents,
     period_start: iso(now),
     period_end: iso(now + pack.months_valid * 30.4375 * 86400 * 1000),
     stripe_customer_id: customer_id || null,

@@ -37,7 +37,7 @@ export default async function handler(req, res, deps = {}) {
   } else {
     if (!stripeCheckoutConfigured(env)) return sendBillingUnconfigured(res, env);
     if (!paidPlan || paidPlan.id === "partner") {
-      return res.status(400).json({ error: "invalid_plan", hint: "Use ?plan=starter, pro, all_access_annual, prepaid_10, or prepaid_29" });
+      return res.status(400).json({ error: "invalid_plan", hint: "Use ?plan=starter, pro, all_access_annual, prepaid_10, prepaid_29, or credits_49" });
     }
   }
 

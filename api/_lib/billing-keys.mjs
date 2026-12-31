@@ -37,7 +37,7 @@ export function publicKeyRecord(rec) {
   return {
     key_id: rec.key_id,
     plan: rec.plan,
-    plan_type: rec.plan_type || (rec.plan === "prepaid_10" || rec.plan === "prepaid_29" ? "prepaid" : "subscription"),
+    plan_type: rec.plan_type || (rec.plan === "credits_49" ? "prepaid_calls" : rec.plan === "prepaid_10" || rec.plan === "prepaid_29" ? "prepaid" : "subscription"),
     quota_limit: rec.quota_limit,
     quota_remaining: rec.quota_remaining,
     credits_remaining_millicents: rec.credits_remaining_millicents == null ? null : Number(rec.credits_remaining_millicents),
