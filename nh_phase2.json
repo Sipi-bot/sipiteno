@@ -33,7 +33,7 @@
  },
  {
   "name": "Sipiteno Token Safety",
-  "description": "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.02 USDC on Base. Not charged if the chain cannot be read.",
+  "description": "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.10 USDC on Base. Not charged if the chain cannot be read.",
   "endpoint_url": "https://sipiteno.com/api/x402/token-safety",
   "price_amount": 0.02,
   "category": "Finance",
@@ -41,7 +41,7 @@
  },
  {
   "name": "Sipiteno Domain Trust",
-  "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.",
+  "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.05 USDC on Base. Not charged if DNS cannot be reached.",
   "endpoint_url": "https://sipiteno.com/api/x402/domain-trust",
   "price_amount": 0.01,
   "category": "Finance",
@@ -57,7 +57,7 @@
  },
  {
   "name": "Sipiteno Vat Check",
-  "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country.",
+  "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.05 USDC on Base. Not charged if VIES is unavailable for that country.",
   "endpoint_url": "https://sipiteno.com/api/x402/vat-check",
   "price_amount": 0.01,
   "category": "Finance",
@@ -81,7 +81,7 @@
  },
  {
   "name": "Sipiteno Store Policy",
-  "description": "Six answers a shopping agent needs before checkout, read from a Shopify store's own Storefront MCP (/api/mcp): return window in days, exchanges, who pays return shipping, international shipping, free-shipping threshold and holiday order cutoff. Each answer quotes the store's sentence and policy URL, plus a 0-6 score. $0.02 USDC on Base. Not charged if the store cannot be reached.",
+  "description": "Six answers a shopping agent needs before checkout, read from a Shopify store's own Storefront MCP (/api/mcp): return window in days, exchanges, who pays return shipping, international shipping, free-shipping threshold and holiday order cutoff. Each answer quotes the store's sentence and policy URL, plus a 0-6 score. $0.10 USDC on Base. Not charged if the store cannot be reached.",
   "endpoint_url": "https://sipiteno.com/api/x402/store-policy",
   "price_amount": 0.02,
   "category": "Finance",
@@ -97,7 +97,7 @@
  },
  {
   "name": "Sipiteno Sanctions Screen",
-  "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Not charged if OFAC is unreachable.",
+  "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy, order-insensitive matching over primary names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.10 USDC on Base. Not charged if OFAC is unreachable.",
   "endpoint_url": "https://sipiteno.com/api/x402/sanctions-screen",
   "price_amount": 0.005,
   "category": "Finance",
@@ -153,7 +153,7 @@
  },
  {
   "name": "Sipiteno Uk Officers Psc",
-  "description": "Directors, secretaries and persons with significant control (PSC) for any UK company by its Companies House number, plus the company profile (name, status, type, incorporation date, registered address). Official Companies House public register. $0.02 USDC on Base. Not charged if the company number does not exist or the register cannot be read. Free preview at /api/x402/uk-officers-psc-preview.",
+  "description": "Directors, secretaries and persons with significant control (PSC) for any UK company by its Companies House number, plus the company profile (name, status, type, incorporation date, registered address). Official Companies House public register. $0.15 USDC on Base. Not charged if the company number does not exist or the register cannot be read. Free preview at /api/x402/uk-officers-psc-preview.",
   "endpoint_url": "https://sipiteno.com/api/x402/uk-officers-psc",
   "price_amount": 0.02,
   "category": "Finance",

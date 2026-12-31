@@ -673,7 +673,7 @@ export const readinessVerdictTool = {
   serviceName: "Sipiteno x402 Readiness Verdict",
   tags: ["x402", "readiness", "launch", "audit", "402", "wall", "seller", "agents", "monetization", "verdict"],
   description:
-    "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, browser-agent readiness (PAYMENT-REQUIRED/body challenge, CORS). Flavor-aware: crypto walls score micro-USDC criteria; AWS Marketplace fiat walls (aws:*) score fiat criteria. Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
+    "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, browser-agent readiness (PAYMENT-REQUIRED/body challenge, CORS). Flavor-aware: crypto walls score micro-USDC criteria; AWS Marketplace fiat walls (aws:*) score fiat criteria. Unfetchable = unverifiable, never guessed. $0.25 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
   params: {
     url: { type: "string", description: "Absolute https URL of the seller endpoint to audit, e.g. https://seller.com/api/x402/my-tool (append -preview to audit preview discipline instead)." },
   },

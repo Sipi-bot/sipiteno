@@ -3,7 +3,7 @@
   "info": {
     "title": "Sipiteno FATCA GIIN Check",
     "version": "1.0.0",
-    "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+    "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.10 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
     "contact": {
       "name": "Sipiteno",
       "url": "https://sipiteno.com",
@@ -20,7 +20,7 @@
       "get": {
         "operationId": "fatca_giin_check",
         "summary": "Sipiteno FATCA GIIN Check",
-        "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+        "description": "fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.10 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
         "responses": {
           "200": {
             "description": "Successful check. Marketplace calls are authenticated by the partner rail; the JSON body matches the live handler.",

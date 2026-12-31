@@ -1,6 +1,6 @@
 # Sipiteno Domain Trust Check
 
-Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.
+Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.05 USDC on Base. Not charged if DNS cannot be reached.
 
 This Actor calls `https://sipiteno.com/api/x402/domain-trust` with a Sipiteno partner key. Buyers pay through Apify pay-per-event. Suggested price: **$0.03 per result**.
 

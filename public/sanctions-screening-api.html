@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sanctions Screening API: OFAC SDN + Consolidated Name Check per Call</title>
-<meta name="description" content="Screen a name against OFAC SDN and Consolidated lists before onboarding, paying or shipping. Fuzzy alias matching, $0.005 per call, free preview.">
+<meta name="description" content="Screen a name against OFAC SDN and Consolidated lists before onboarding, paying or shipping. Fuzzy alias matching, $0.10 per call, free preview.">
 <meta name="keywords" content="sanctions screening api, sanctions check api, ofac api, ofac sdn search api, free sanctions screening api, sanctions screening for ai agents">
 <link rel="canonical" href="https://sipiteno.com/sanctions-screening-api">
 <meta property="og:title" content="Sanctions Screening API: OFAC SDN + Consolidated Name Check per Call">
-<meta property="og:description" content="Screen a name against OFAC SDN and Consolidated lists before onboarding, paying or shipping. Fuzzy alias matching, $0.005 per call, free preview.">
+<meta property="og:description" content="Screen a name against OFAC SDN and Consolidated lists before onboarding, paying or shipping. Fuzzy alias matching, $0.10 per call, free preview.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sipiteno.com/sanctions-screening-api">
 <style>
@@ -28,10 +28,10 @@ li{margin:.35rem 0}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sanctions screening API (Sipiteno sanctions-screen)","applicationCategory":"BusinessApplication","operatingSystem":"Any (HTTP API)","url":"https://sipiteno.com/sanctions-screening-api","offers":{"@type":"Offer","price":"0.005","priceCurrency":"USD","description":"$0.005 per call, paid in USDC on Base via x402"},"provider":{"@type":"Organization","name":"Sipiteno Ltd","url":"https://sipiteno.com"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sanctions screening API (Sipiteno sanctions-screen)","applicationCategory":"BusinessApplication","operatingSystem":"Any (HTTP API)","url":"https://sipiteno.com/sanctions-screening-api","offers":{"@type":"Offer","price":"0.10","priceCurrency":"USD","description":"$0.10 per call, paid in USDC on Base via x402"},"provider":{"@type":"Organization","name":"Sipiteno Ltd","url":"https://sipiteno.com"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which sanctions lists are covered?","acceptedAnswer":{"@type":"Answer","text":"The U.S. Treasury OFAC SDN list and the Consolidated (non-SDN) list. EU, UN and UK lists are not included."}},{"@type":"Question","name":"How fresh are the lists?","acceptedAnswer":{"@type":"Answer","text":"Pulled live from OFAC and cached for up to 6 hours; each answer shows the list's last-modified time."}},{"@type":"Question","name":"Is there a free sanctions screening API?","acceptedAnswer":{"@type":"Answer","text":"The preview route is free and returns the same verdict with charged:false. The paid route is $0.005 per call in USDC on Base via x402."}},{"@type":"Question","name":"Is a potential_match a confirmed hit?","acceptedAnswer":{"@type":"Answer","text":"No. It means the name scored above your threshold. A person should review it before you act."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which sanctions lists are covered?","acceptedAnswer":{"@type":"Answer","text":"The U.S. Treasury OFAC SDN list and the Consolidated (non-SDN) list. EU, UN and UK lists are not included."}},{"@type":"Question","name":"How fresh are the lists?","acceptedAnswer":{"@type":"Answer","text":"Pulled live from OFAC and cached for up to 6 hours; each answer shows the list's last-modified time."}},{"@type":"Question","name":"Is there a free sanctions screening API?","acceptedAnswer":{"@type":"Answer","text":"The preview route is free and returns the same verdict with charged:false. The paid route is $0.10 per call in USDC on Base via x402."}},{"@type":"Question","name":"Is a potential_match a confirmed hit?","acceptedAnswer":{"@type":"Answer","text":"No. It means the name scored above your threshold. A person should review it before you act."}}]}
 </script>
 </head>
 <body>
@@ -40,7 +40,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <h1>Sanctions screening API for agents that pay, onboard or ship</h1>
 <p class="lead">One call before money or goods move: is this name on the OFAC SDN or Consolidated list? Fuzzy, order-insensitive matching over names and aliases.</p>
 <div class="card">
-<p><strong>Price:</strong> $0.005 per call, USDC on Base via x402. No API key, no account. Also payable with MPP (Tempo), and via XRPL by opt-in (<code>?rail=xrpl</code>).<br>
+<p><strong>Price:</strong> $0.10 per call, USDC on Base via x402. No API key, no account. Also payable with MPP (Tempo), and via XRPL by opt-in (<code>?rail=xrpl</code>).<br>
 <strong>Paid route:</strong> <code>GET https://sipiteno.com/api/x402/sanctions-screen?name=Banco%20Nacional%20de%20Cuba&amp;type=entity</code><br>
 <strong>Free preview:</strong> <code>GET https://sipiteno.com/api/x402/sanctions-screen-preview?name=Banco%20Nacional%20de%20Cuba</code> (returns the result with <code>charged:false</code>)<br>
 <strong>Also on:</strong> <a href="https://sipiteno.com/connect">Claude, ChatGPT and Cursor setup</a> · <a href="https://sipiteno.com/api/mcp">MCP server</a> · <a href="https://sipiteno.com/openapi.json">OpenAPI</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></p>
@@ -58,7 +58,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <h3>How fresh are the lists?</h3>
 <p>Pulled live from OFAC and cached for up to 6 hours; each answer shows the list's last-modified time.</p>
 <h3>Is there a free sanctions screening API?</h3>
-<p>The preview route is free and returns the same verdict with charged:false. The paid route is $0.005 per call in USDC on Base via x402.</p>
+<p>The preview route is free and returns the same verdict with charged:false. The paid route is $0.10 per call in USDC on Base via x402.</p>
 <h3>Is a potential_match a confirmed hit?</h3>
 <p>No. It means the name scored above your threshold. A person should review it before you act.</p>
 <footer>Sipiteno Ltd, Larnaca, Cyprus · EU VAT CY10395652Y · <a href="https://sipiteno.com/contact">Contact</a></footer>

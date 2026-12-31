@@ -83,7 +83,7 @@ lines.push(`- [${F.count + 1} live MCP tools with pay-per-call pricing](https://
 lines.push("- [Claude MCP Skills](https://sipiteno.com/claude-mcp-skills-for-paid-mcp-servers): SKILL.md over a paid MCP server");
 lines.push("- [WCAG page audit](https://sipiteno.com/api/x402/wcag-page-audit): static WCAG 2.2 A/AA audit of one public HTML page, $0.03/call");
 lines.push("- [Cookie consent audit](https://sipiteno.com/api/x402/cookie-consent-audit): GDPR and ePrivacy pre-consent check of one public HTML page, $0.03/call");
-lines.push("- [Lookalike domain scan](https://sipiteno.com/api/x402/lookalike-domain-scan): deterministic typosquat permutations resolved via DNS-over-HTTPS, $0.04/call");
+lines.push("- [Lookalike domain scan](https://sipiteno.com/api/x402/lookalike-domain-scan): deterministic typosquat permutations resolved via DNS-over-HTTPS, $0.25/call");
 lines.push("- [EU EORI check](https://sipiteno.com/api/x402/eori-check): validate up to 10 EU EORI numbers against EOS, $0.01/call");
 lines.push("- [npm license audit](https://sipiteno.com/api/x402/npm-license-audit): runtime dependency license tree from registry.npmjs.org, $0.03/call");
 lines.push("- [Wave 2 audits](https://sipiteno.com/x402-tools): security-txt-audit, privacy-policy-gdpr-gap, saas-pricing-page-extract, pypi-license-audit, openapi-agent-readiness-audit");
@@ -91,7 +91,7 @@ lines.push("- [Registry pre-checks](https://sipiteno.com/registry-and-adstxt-pre
 lines.push("- Free builders (sipiteno.com/<slug>): llms-txt-generator, ai-robots-txt-generator, schema-faq-generator, agents-md-generator, agent-skill-generator, mcp-server-json-generator, mcp-config-generator, tool-schema-generator, agent-pricing-manifest, webhook-test-event-generator, api-status-page-generator, api-usage-invoice-generator");
 lines.push("- Free validators (sipiteno.com/<slug>): llms-txt-validator, mcp-server-json-validator, robots-txt-validator, faq-schema-validator, skill-md-validator, agents-md-validator, mcp-config-validator, a2a-agent-card-validator, pricing-manifest-validator, webhook-signature-checker, ucp-validator");
 lines.push("- Free calculators (sipiteno.com/<slug>): api-bill-estimator, sla-uptime-calculator, sla-credit-calculator, mrr-churn-calculator, api-break-even-calculator, chargeback-cost-calculator, freemium-conversion-calculator, annual-vs-monthly-calculator, tiered-pricing-calculator, cac-payback-calculator, saas-valuation-calculator, agent-task-cost-calculator");
-lines.push("- Flagship paid APIs (sipiteno.com/<slug>, free preview each): eu-vat-number-validation-api ($0.01/call), iban-validation-api ($0.005), sanctions-screening-api ($0.005), bundle-payee-clearance (VAT+IBAN+OFAC payee screen, $0.15/call, preview bundle-payee-clearance-preview), vendor-legal-risk-api-for-ai-agents (ToS/Privacy/DPA audit, $0.50/call)");
+lines.push("- Flagship paid APIs (sipiteno.com/<slug>, free preview each): eu-vat-number-validation-api ($0.05/call), iban-validation-api ($0.005), sanctions-screening-api ($0.10), bundle-payee-clearance (VAT+IBAN+OFAC payee screen, $0.15/call, preview bundle-payee-clearance-preview), vendor-legal-risk-api-for-ai-agents (ToS/Privacy/DPA audit, $0.50/call)");
 lines.push("");
 lines.push("## Core pre-check tools");
 lines.push("");

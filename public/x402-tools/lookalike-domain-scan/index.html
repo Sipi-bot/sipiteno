@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lookalike Domain Scan API, $0.04 per call | Sipiteno</title>
-<meta name="description" content="Lookalike Domain Scan: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.04 USDC per call.">
+<title>Lookalike Domain Scan API, $0.25 per call | Sipiteno</title>
+<meta name="description" content="Lookalike Domain Scan: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.25 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/lookalike-domain-scan">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Lookalike Domain Scan","item":"https://sipiteno.com/x402-tools/lookalike-domain-scan"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lookalike Domain Scan","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/lookalike-domain-scan","description":"Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type,…","offers":{"@type":"Offer","price":"0.04","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lookalike Domain Scan","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/lookalike-domain-scan","description":"Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type,…","offers":{"@type":"Offer","price":"0.25","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -31,11 +31,11 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <main>
 <p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Lookalike Domain Scan</p>
 <h1>Lookalike Domain Scan</h1>
-<p class="badge"><span class="price">$0.04 per call</span></p>
+<p class="badge"><span class="price">$0.25 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
-<p>Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type, nameservers, registration date, counts by fuzzer, and low/medium/high risk. $0.04 USDC. Not charged if DNS lookups fail.</p>
+<p>Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type, nameservers, registration date, counts by fuzzer, and low/medium/high risk. $0.25 USDC. Not charged if DNS lookups fail.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/lookalike-domain-scan-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/lookalike-domain-scan">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>domain</code> (required) - Domain to scan, e</li><li><code>limit</code> - How many permutations to resolve, 10-120 (default 40)</li></ul>
@@ -48,7 +48,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
   "charged": false,
   "would_charge": true,
   "input_source": "caller",
-  "decision": "paid call would settle $0.04",
+  "decision": "paid call would settle $0.25",
   "result": { ... }
 }</code></pre>
 <p>Paid call: repeat the same request without <code>-preview</code>; the endpoint answers <code>402</code> with a <code>PAYMENT-REQUIRED</code> challenge, your agent pays the USDC amount from a Base wallet and sends <code>X-PAYMENT</code>, and the same call returns the full JSON answer plus <code>PAYMENT-RESPONSE</code> (settlement receipt).</p>

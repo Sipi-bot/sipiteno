@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EU VAT Number Validation API: VIES Check per Call, No API Key</title>
-<meta name="description" content="Check an EU VAT number against VIES in one HTTP call: active or not, plus name and address where disclosed. $0.01 per call, free preview, no API key.">
+<meta name="description" content="Check an EU VAT number against VIES in one HTTP call: active or not, plus name and address where disclosed. $0.05 per call, free preview, no API key.">
 <meta name="keywords" content="eu vat number validation api, eu vat number check api, eu vat id validation api, vies api, validate european vat number, vat check api for ai agents">
 <link rel="canonical" href="https://sipiteno.com/eu-vat-number-validation-api">
 <meta property="og:title" content="EU VAT Number Validation API: VIES Check per Call, No API Key">
-<meta property="og:description" content="Check an EU VAT number against VIES in one HTTP call: active or not, plus name and address where disclosed. $0.01 per call, free preview, no API key.">
+<meta property="og:description" content="Check an EU VAT number against VIES in one HTTP call: active or not, plus name and address where disclosed. $0.05 per call, free preview, no API key.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sipiteno.com/eu-vat-number-validation-api">
 <style>
@@ -28,10 +28,10 @@ li{margin:.35rem 0}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EU VAT number validation API (Sipiteno vat-check)","applicationCategory":"BusinessApplication","operatingSystem":"Any (HTTP API)","url":"https://sipiteno.com/eu-vat-number-validation-api","offers":{"@type":"Offer","price":"0.01","priceCurrency":"USD","description":"$0.01 per call, paid in USDC on Base via x402"},"provider":{"@type":"Organization","name":"Sipiteno Ltd","url":"https://sipiteno.com"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EU VAT number validation API (Sipiteno vat-check)","applicationCategory":"BusinessApplication","operatingSystem":"Any (HTTP API)","url":"https://sipiteno.com/eu-vat-number-validation-api","offers":{"@type":"Offer","price":"0.05","priceCurrency":"USD","description":"$0.05 per call, paid in USDC on Base via x402"},"provider":{"@type":"Organization","name":"Sipiteno Ltd","url":"https://sipiteno.com"}}
 </script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a free EU VAT number check API?","acceptedAnswer":{"@type":"Answer","text":"Yes for testing: the preview route returns the same VIES result with charged:false. The paid route costs $0.01 per call in USDC on Base."}},{"@type":"Question","name":"Do I need an API key?","acceptedAnswer":{"@type":"Answer","text":"No. Payment is the authorisation (x402). Your agent receives HTTP 402 with the price, pays, and retries."}},{"@type":"Question","name":"What happens when VIES is unavailable?","acceptedAnswer":{"@type":"Answer","text":"The call returns an error and you are not charged."}},{"@type":"Question","name":"Which countries are covered?","acceptedAnswer":{"@type":"Answer","text":"All EU member states in VIES, with EL or GR for Greece and XI for Northern Ireland."}}]}
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a free EU VAT number check API?","acceptedAnswer":{"@type":"Answer","text":"Yes for testing: the preview route returns the same VIES result with charged:false. The paid route costs $0.05 per call in USDC on Base."}},{"@type":"Question","name":"Do I need an API key?","acceptedAnswer":{"@type":"Answer","text":"No. Payment is the authorisation (x402). Your agent receives HTTP 402 with the price, pays, and retries."}},{"@type":"Question","name":"What happens when VIES is unavailable?","acceptedAnswer":{"@type":"Answer","text":"The call returns an error and you are not charged."}},{"@type":"Question","name":"Which countries are covered?","acceptedAnswer":{"@type":"Answer","text":"All EU member states in VIES, with EL or GR for Greece and XI for Northern Ireland."}}]}
 </script>
 </head>
 <body>
@@ -40,7 +40,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <h1>EU VAT number validation API for agents and back offices</h1>
 <p class="lead">Before you invoice or onboard a B2B customer, check that their VAT number is active in VIES. One GET request, one answer, no account to open.</p>
 <div class="card">
-<p><strong>Price:</strong> $0.01 per call, USDC on Base via x402. No API key, no account. Also payable with MPP (Tempo), and via XRPL by opt-in (<code>?rail=xrpl</code>).<br>
+<p><strong>Price:</strong> $0.05 per call, USDC on Base via x402. No API key, no account. Also payable with MPP (Tempo), and via XRPL by opt-in (<code>?rail=xrpl</code>).<br>
 <strong>Paid route:</strong> <code>GET https://sipiteno.com/api/x402/vat-check?vat=CY10395652Y</code><br>
 <strong>Free preview:</strong> <code>GET https://sipiteno.com/api/x402/vat-check-preview?vat=CY10395652Y</code> (returns the result with <code>charged:false</code>)<br>
 <strong>Also on:</strong> <a href="https://sipiteno.com/connect">Claude, ChatGPT and Cursor setup</a> · <a href="https://sipiteno.com/api/mcp">MCP server</a> · <a href="https://sipiteno.com/openapi.json">OpenAPI</a> · <a href="https://sipiteno.com/llms.txt">llms.txt</a></p>
@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <p>Related: <a href="https://sipiteno.com/iban-validation-api">IBAN validation API</a> · <a href="https://sipiteno.com/sanctions-screening-api">Sanctions screening API</a></p>
 <h2>FAQ</h2>
 <h3>Is there a free EU VAT number check API?</h3>
-<p>Yes for testing: the preview route returns the same VIES result with charged:false. The paid route costs $0.01 per call in USDC on Base.</p>
+<p>Yes for testing: the preview route returns the same VIES result with charged:false. The paid route costs $0.05 per call in USDC on Base.</p>
 <h3>Do I need an API key?</h3>
 <p>No. Payment is the authorisation (x402). Your agent receives HTTP 402 with the price, pays, and retries.</p>
 <h3>What happens when VIES is unavailable?</h3>

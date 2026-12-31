@@ -31,7 +31,7 @@ export const list402Tool = {
     dry_run: { description: "true = plan only, no submissions", example: "false" },
   },
   required: ["url", "name", "description", "contact"],
-  exampleQuery: { url: "https://sipiteno.com/api/x402/x402-catalog-stats", name: "Sipi Catalog Stats", description: "Live x402 catalog market snapshot for agent research.", contact: "sales@sipiteno.com", price_usdc: "0.003", dry_run: "true" },
+  exampleQuery: { url: "https://sipiteno.com/api/x402/x402-catalog-stats", name: "Sipi Catalog Stats", description: "Live x402 catalog market snapshot for agent research.", contact: "sales@sipiteno.com", price_usdc: "0.005", dry_run: "true" },
   outputSchema: { type: "object", properties: { run_id: { type: "string" }, "ok": { "type": "boolean" }, "dry_run": { "type": "boolean" }, "host": { "type": "string" }, "ownership": { "type": "object" }, "plan": { "type": "array" } }, required: ["ok"] },
   outputExample: {
       "ok": true,

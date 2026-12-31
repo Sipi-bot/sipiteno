@@ -87,7 +87,7 @@ export const lookalikeDomainScanTool = {
   serviceName: "Sipiteno Lookalike Domain Scan",
   tags: ["domain", "typosquat", "lookalike", "brand-protection", "dns", "rdap"],
   description:
-    "Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type, nameservers, registration date, counts by fuzzer, and low/medium/high risk. $0.04 USDC. Not charged if DNS lookups fail.",
+    "Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type, nameservers, registration date, counts by fuzzer, and low/medium/high risk. $0.25 USDC. Not charged if DNS lookups fail.",
   params: {
     domain: { description: "Domain to scan, e.g. example.com" },
     limit: { description: "How many permutations to resolve, 10-120 (default 40)" },

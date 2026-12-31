@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Base Token Safety API, $0.02 per call | Sipiteno</title>
-<meta name="description" content="Base Token Safety: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.02 USDC per call.">
+<title>Base Token Safety API, $0.10 per call | Sipiteno</title>
+<meta name="description" content="Base Token Safety: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.10 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/token-safety">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"Base Token Safety","item":"https://sipiteno.com/x402-tools/token-safety"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Base Token Safety","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/token-safety","description":"contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify…","offers":{"@type":"Offer","price":"0.02","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Base Token Safety","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/token-safety","description":"contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify…","offers":{"@type":"Offer","price":"0.10","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -31,11 +31,11 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <main>
 <p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; Base Token Safety</p>
 <h1>Base Token Safety</h1>
-<p class="badge"><span class="price">$0.02 per call</span></p>
+<p class="badge"><span class="price">$0.10 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
-<p>contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.02 USDC on Base. Not charged if the chain cannot be read.</p>
+<p>contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.10 USDC on Base. Not charged if the chain cannot be read.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/token-safety-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/token-safety">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>address</code> (required) - Token contract address on Base (0x…40 hex)</li></ul>
@@ -48,7 +48,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
   "charged": false,
   "would_charge": true,
   "input_source": "caller",
-  "decision": "paid call would settle $0.02",
+  "decision": "paid call would settle $0.10",
   "result": { ... }
 }</code></pre>
 <p>Paid call: repeat the same request without <code>-preview</code>; the endpoint answers <code>402</code> with a <code>PAYMENT-REQUIRED</code> challenge, your agent pays the USDC amount from a Base wallet and sends <code>X-PAYMENT</code>, and the same call returns the full JSON answer plus <code>PAYMENT-RESPONSE</code> (settlement receipt).</p>

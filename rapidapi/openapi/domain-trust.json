@@ -3,7 +3,7 @@
   "info": {
     "title": "Sipiteno Domain Trust Check",
     "version": "1.0.0",
-    "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.",
+    "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.05 USDC on Base. Not charged if DNS cannot be reached.",
     "contact": {
       "name": "Sipiteno",
       "url": "https://sipiteno.com",
@@ -20,7 +20,7 @@
       "get": {
         "operationId": "domain_trust",
         "summary": "Sipiteno Domain Trust Check",
-        "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.",
+        "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.05 USDC on Base. Not charged if DNS cannot be reached.",
         "responses": {
           "200": {
             "description": "Successful check. Marketplace calls are authenticated by the partner rail; the JSON body matches the live handler.",

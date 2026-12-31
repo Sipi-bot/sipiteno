@@ -343,7 +343,7 @@ a{color:#1a56db}
 <div class="item">
 <h3>49. Independent sweep: 57.3% of live x402 endpoints fail full agent readiness despite a valid 402 wall <span class="tag">seller reality</span></h3>
 <p>A read-only sweep of 260 publicly listed x402 endpoints (21 Dec, dev.to/younanix) found 97.7% return a valid payment challenge, but only 42.7% pass full agent readiness. The biggest leak is browser-hosted agents: 118/260 endpoints send no <code>Access-Control-Allow-Origin</code> and 136/260 never expose a <code>PAYMENT-REQUIRED</code> header, so an agent running inside a browser page cannot read the price at all. Settlement works; discovery does not.</p>
-<div class="money"><strong>Monetization:</strong> this is exactly what the readiness verdict now scores. Sipiteno's <a href="/x402-tools/x402-readiness-verdict">x402-readiness-verdict</a> ($0.10, free preview) added two browser-agent criteria on 22 Dec: payment_price_readable (PAYMENT-REQUIRED header or readable JSON body challenge) and cors_challenge_readable (Access-Control-Allow-Origin on the 402). If your wall passes the old checks but fails these, that is where your zero agent traffic comes from.</div>
+<div class="money"><strong>Monetization:</strong> this is exactly what the readiness verdict now scores. Sipiteno's <a href="/x402-tools/x402-readiness-verdict">x402-readiness-verdict</a> ($0.25, free preview) added two browser-agent criteria on 22 Dec: payment_price_readable (PAYMENT-REQUIRED header or readable JSON body challenge) and cors_challenge_readable (Access-Control-Allow-Origin on the 402). If your wall passes the old checks but fails these, that is where your zero agent traffic comes from.</div>
 </div>
 
 <div class="item">

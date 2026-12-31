@@ -1,6 +1,6 @@
 # Sipiteno EU VAT Check (VIES)
 
-Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.
+Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.05 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.
 
 This Actor calls `https://sipiteno.com/api/x402/vat-check` with a Sipiteno partner key. Buyers pay through Apify pay-per-event. Suggested price: **$0.03 per result**.
 
