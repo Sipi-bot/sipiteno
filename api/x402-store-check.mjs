@@ -10,7 +10,7 @@ import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
-import { slimChallengeHeader } from "./_lib/x402-paid.mjs";
+import { slimChallengeHeader, CELO_CHAIN, USDC_CELO, CELO_FACILITATOR } from "./_lib/x402-paid.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -154,7 +154,18 @@ export default async function handler(req, res, deps = {}) {
     maxTimeoutSeconds: 300,
     extra: { assetTransferMethod: "permit2" },
   };
-  const accepts = [requirements, bscRequirements];
+  const celoRequirements = Boolean(env.X402_CELO_API_KEY)
+    ? {
+        scheme: "exact",
+        network: CELO_CHAIN,
+        amount: String(PRICE_CENTS * 10000),
+        asset: USDC_CELO,
+        payTo: PAY_TO,
+        maxTimeoutSeconds: 60,
+        extra: { name: "USDC", version: "2" },
+      }
+    : null;
+  const accepts = celoRequirements ? [requirements, bscRequirements, celoRequirements] : [requirements, bscRequirements];
 
   const resource = {
     url: RESOURCE_URL,
@@ -240,11 +251,13 @@ export default async function handler(req, res, deps = {}) {
     description: resource.description,
     resource,
     accepts,
-    extensions: { bazaar },
+    extensions: { bazaar, ...(celoRequirements ? { facilitators: { base: CDP_FACILITATOR, bsc: PAYAI_FACILITATOR, celo: CELO_FACILITATOR } } : {}) },
     facilitator: CDP_FACILITATOR,
     facilitatorCdp: CDP_FACILITATOR,
     paymentHeader: "X-PAYMENT",
-    howto: "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header.",
+    howto:
+      "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via CDP facilitator (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header." +
+      (celoRequirements ? " Rail 3: pay accepts[2] (native USDC on Celo eip155:42220, 6 decimals, EIP-3009 -> payTo) via the Celo facilitator (api.x402.celo.org), retry with X-PAYMENT header." : ""),
     payment_safety: "No charge on error: payment settles only after a real answer from the store.",
     attribution: attributionEcho(req),
   };
@@ -350,10 +363,13 @@ export default async function handler(req, res, deps = {}) {
   async function facilitator(endpoint, reqs = payRequirements) {
     const railReqs = reqs;
     const isBscRail = railReqs.network === BSC_CHAIN;
-    const facUrl = isBscRail ? PAYAI_FACILITATOR : FACILITATOR;
+    const isCeloRail = railReqs.network === CELO_CHAIN;
+    const facUrl = isCeloRail ? CELO_FACILITATOR : isBscRail ? PAYAI_FACILITATOR : FACILITATOR;
     try {
       const headers = { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/2.1" };
-      if (USE_CDP && !isBscRail) {
+      if (isCeloRail) {
+        headers["X-API-Key"] = String(env.X402_CELO_API_KEY || "");
+      } else if (USE_CDP && !isBscRail) {
         const u = new URL(facUrl + "/" + endpoint);
         headers.Authorization = "Bearer " + cdpJwt(CDP_KEY_ID, CDP_KEY_SECRET, "POST", u.host, u.pathname);
       }
@@ -412,24 +428,25 @@ export default async function handler(req, res, deps = {}) {
     }, { billed: "paid", payer: settled.payer || verified.payer });
   }
 
+  const settledNetwork = settled.network || payRequirements.network || BASE_CHAIN;
   const receipt = Buffer.from(JSON.stringify({
     success: true,
     transaction: settled.transaction || null,
-    network: settled.network || BASE_CHAIN,
+    network: settledNetwork,
     payer: settled.payer || verified.payer || null,
   })).toString("base64");
   res.setHeader("PAYMENT-RESPONSE", receipt);
   res.setHeader("X-PAYMENT-RESPONSE", receipt);
   if (lastExtensionResponses) res.setHeader("EXTENSION-RESPONSES", lastExtensionResponses);
-  await record(200, { billed: "paid", payer: settled.payer || verified.payer, amount: "0.05", network: settled.network || BASE_CHAIN, tx_hash: settled.transaction || null });
+  await record(200, { billed: "paid", payer: settled.payer || verified.payer, amount: "0.05", network: settledNetwork, tx_hash: settled.transaction || null });
   const paidBody = await attachPaidReceipt({
     req, res, env: process.env, fetch: fetchImpl,
     body: {
       ...result,
       ...(domainDefaulted ? { domain_defaulted: true, note: "no ?domain= given, checked the example store mudwtr.com" } : {}),
-      x402: { paid: true, amount: "0.05", currency: "USDC", network: BASE_CHAIN, service: "sipiteno store-check", transaction: settled.transaction || null },
+      x402: { paid: true, amount: "0.05", currency: "USDC", network: settledNetwork, service: "sipiteno store-check", transaction: settled.transaction || null },
     },
-    endpoint: "/api/x402-store-check", network: settled.network || BASE_CHAIN, billed: "paid",
+    endpoint: "/api/x402-store-check", network: settledNetwork, billed: "paid",
     amountUsd: "0.05", txHash: settled.transaction || null,
   });
   return res.status(200).json(paidBody);

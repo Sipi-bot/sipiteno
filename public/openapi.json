@@ -1517,6 +1517,207 @@
         "x-sipiteno-preview": "https://sipiteno.com/api/x402/agent-job-audit-preview"
       }
     },
+    "/api/x402/agent-pay-guard": {
+      "get": {
+        "summary": "Sipiteno Agent Pay Guard",
+        "description": "Before an AI agent pays an x402 endpoint, get one allow / review / block verdict. Combines Sipiteno's trust check, domain-trust (domain age, DNS), TLS certificate check and 402 header validation (payTo compared with the seller's /.well-known/x402, price compared with your max_usd). The target is never paid. $0.01 USDC; fails closed with $0 charged if the target cannot be checked. Free preview: /api/x402/agent-pay-guard-preview (10 checks per day per IP).",
+        "tags": [
+          "x402",
+          "payments",
+          "ai-agents",
+          "preflight",
+          "trust"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "allow",
+                        "review",
+                        "block"
+                      ]
+                    },
+                    "risk_score": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "target_url": {
+                      "type": "string"
+                    },
+                    "requested_price_usd": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "max_usd": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "within_max_usd": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "pay_to": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "pay_to_matches_well_known": {
+                      "type": [
+                        "boolean",
+                        "null"
+                      ]
+                    },
+                    "checks": {
+                      "type": "object"
+                    },
+                    "reasons": {
+                      "type": "object"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    },
+                    "receipt": {
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "verdict",
+                    "risk_score",
+                    "target_url",
+                    "reasons",
+                    "checked_at"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/agent-pay-guard-preview",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^https?://",
+              "example": "https://sipiteno.com/api/x402/vat-check"
+            },
+            "description": "The x402 endpoint URL the agent wants to pay (public http or https).",
+            "example": "https://sipiteno.com/api/x402/vat-check"
+          },
+          {
+            "name": "max_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+(.[0-9]+)?$",
+              "example": "0.05"
+            },
+            "description": "Optional price ceiling in USD per call; a higher quoted price gives block.",
+            "example": "0.05"
+          },
+          {
+            "name": "method",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "GET",
+                "POST"
+              ],
+              "example": "GET"
+            },
+            "description": "Optional: GET or POST.",
+            "example": "GET"
+          }
+        ],
+        "operationId": "get_x402_agent_pay_guard",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "10000",
+              "currency": "usdc",
+              "description": "Sipiteno Agent Pay Guard"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.01"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/agent-payee-checks": {
       "post": {
         "summary": "Agent Payee Checks",
@@ -3438,6 +3639,119 @@
         ]
       }
     },
+    "/api/x402/base-token-verdict": {
+      "get": {
+        "summary": "Sipiteno Base Token Verdict",
+        "description": "Instant Base ERC-20 token verdict for trading agents: live Base RPC contract inspection (bytecode, proxy, owner, ERC-20 supply), Sourcify verification, and live DexScreener pool liquidity, 24h volume, buy/sell ratio, and FDV -> safe / caution / high_risk / critical verdict. $0.005 USDC; 400/424 fails closed with $0 charged.",
+        "tags": [
+          "crypto",
+          "base",
+          "erc20",
+          "token",
+          "verdict"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "result": {
+                      "description": "Tool-specific JSON result"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/base-token-verdict-preview",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^0x[0-9a-fA-F]{40}$",
+              "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+            },
+            "description": "Base ERC-20 token contract address (0x followed by 40 hex chars).",
+            "example": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913"
+          }
+        ],
+        "operationId": "get_x402_base_token_verdict",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "5000",
+              "currency": "usdc",
+              "description": "Sipiteno Base Token Verdict"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/base-tx": {
       "get": {
         "operationId": "get_x402_base_tx",
@@ -3865,6 +4179,186 @@
             "mode": "fixed",
             "currency": "USD",
             "amount": "0.01"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/bill-integrity-check": {
+      "get": {
+        "summary": "Sipiteno Bill Integrity Check",
+        "description": "Before your agent pays a bill from another agent, verify it. Sellers can sign a price so neither side can change it later - but only if you check. This check recovers the signer from the bill's signature, confirms it matches the seller you expect, compares the amounts in the bill with the amount you agreed, and flags bills past their validity date. Offline cryptography and text analysis, no chain calls. $0.005 USDC on Base. Free preview at /api/x402/bill-integrity-check-preview.",
+        "tags": [
+          "billing",
+          "signed-price",
+          "x402",
+          "agents",
+          "fraud"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "valid",
+                        "signer_mismatch",
+                        "amount_mismatch",
+                        "no_amount_found",
+                        "expired",
+                        "signature_invalid"
+                      ]
+                    },
+                    "signature_valid": {
+                      "type": "boolean"
+                    },
+                    "recovered_signer": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "amounts_in_bill": {
+                      "type": "array"
+                    },
+                    "dates_in_bill": {
+                      "type": "array"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "verdict"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/bill-integrity-check-preview",
+        "parameters": [
+          {
+            "name": "message",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "BIQ SOTO bill: 40 calls at $0.03 = $1.20, valid until 2027-01-31, bill_id BT-2027-0001"
+            },
+            "description": "The exact bill text that was signed",
+            "example": "BIQ SOTO bill: 40 calls at $0.03 = $1.20, valid until 2027-01-31, bill_id BT-2027-0001"
+          },
+          {
+            "name": "signature",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "0xf16ea9a3478698f695fd1401bfe27e9e4a7e8e3da94aa72b021125e31fa899cc573c48ea3fe1d4ab61a9db10c19032026e3ed2dbccba5a178235ac27f94504311c"
+            },
+            "description": "0x 65-byte personal_sign signature over that text",
+            "example": "0xf16ea9a3478698f695fd1401bfe27e9e4a7e8e3da94aa72b021125e31fa899cc573c48ea3fe1d4ab61a9db10c19032026e3ed2dbccba5a178235ac27f94504311c"
+          },
+          {
+            "name": "expected_signer",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+            },
+            "description": "The seller wallet address you expect the bill from",
+            "example": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+          },
+          {
+            "name": "expected_amount_usd",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional: the amount you agreed to pay, in USD (flag if the bill names another)"
+          },
+          {
+            "name": "bill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional: bill identifier you expect, checked verbatim in the text"
+          }
+        ],
+        "operationId": "get_x402_bill_integrity_check",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "5000",
+              "currency": "usdc",
+              "description": "Sipiteno Bill Integrity Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.005"
           },
           "protocols": [
             {
@@ -9395,6 +9889,155 @@
         ]
       }
     },
+    "/api/x402/claim-verdict": {
+      "get": {
+        "summary": "Sipiteno Claim Verdict",
+        "description": "Before an AI agent repeats a market claim, check it against live data. Answers supported, contradicted or unknown, shows the figure behind the answer, and says when the answer expires. v1 verifies price-level claims (BTC above $100k), rank claims (SOL in the top 3) and 24h change claims (ETH up 5%) for the top 100 coins by market cap, from the keyless CoinGecko markets endpoint. $0.01 USDC on Base. Free preview at /api/x402/claim-verdict-preview.",
+        "tags": [
+          "claims",
+          "verification",
+          "market-data",
+          "crypto",
+          "agents"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "supported",
+                        "contradicted",
+                        "unknown"
+                      ]
+                    },
+                    "claim": {
+                      "type": "string"
+                    },
+                    "coin": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "figure": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "live_values": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "type": "string"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "verdict"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/claim-verdict-preview",
+        "parameters": [
+          {
+            "name": "claim",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "BTC is above $100k"
+            },
+            "description": "The market claim to verify, e.g. 'BTC is above $100k' or 'SOL is a top 3 coin' or 'ETH is up 5% today'",
+            "example": "BTC is above $100k"
+          }
+        ],
+        "operationId": "get_x402_claim_verdict",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "10000",
+              "currency": "usdc",
+              "description": "Sipiteno Claim Verdict"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.01"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/cohort-revenue-retention-table": {
       "get": {
         "summary": "Sipiteno Cohort Revenue Retention Table",
@@ -9974,6 +10617,160 @@
             "mode": "fixed",
             "currency": "USD",
             "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/company-dossier": {
+      "get": {
+        "summary": "Sipiteno Live B2B Company Dossier API",
+        "description": "Use when an AI SDR, GTM, or research agent needs a live, zero-retainer, GDPR-safe B2B company qualification dossier from a single domain in one GET call: live site commercial signals (pricing, hiring, docs, enterprise motion, role emails), official GLEIF LEI legal entity, DNS/MX/SPF/DMARC email provider, RDAP domain age, tech stack, and agentic readiness. $0.015 USDC; fails closed ($0 charged) on unreachable or empty domains. Free preview at /api/x402/company-dossier-preview.",
+        "tags": [
+          "b2b",
+          "enrichment",
+          "company-data",
+          "lead-qualification",
+          "gleif"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "company_identity": {
+                      "type": "object"
+                    },
+                    "legal_entity": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "email_dns_infrastructure": {
+                      "type": "object"
+                    },
+                    "domain_registration": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "tech_stack": {
+                      "type": "array"
+                    },
+                    "agentic_readiness": {
+                      "type": "object"
+                    },
+                    "completeness_score": {
+                      "type": "number"
+                    },
+                    "signal_groups_verified": {
+                      "type": "number"
+                    },
+                    "gdpr_pii_excluded": {
+                      "type": "boolean"
+                    },
+                    "fetched_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "company_identity",
+                    "email_dns_infrastructure",
+                    "completeness_score",
+                    "gdpr_pii_excluded"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/company-dossier-preview",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "stripe.com"
+            },
+            "description": "Target B2B company domain or URL (e.g. stripe.com or https://cloudflare.com)",
+            "example": "stripe.com"
+          }
+        ],
+        "operationId": "get_x402_company_dossier",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "15000",
+              "currency": "usdc",
+              "description": "Sipiteno Live B2B Company Dossier API"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.015"
           },
           "protocols": [
             {
@@ -16370,6 +17167,145 @@
         ]
       }
     },
+    "/api/x402/defi-market-intel": {
+      "get": {
+        "summary": "Sipiteno DeFi Market Intel",
+        "description": "Live multi-chain DeFi intelligence without API keys: chain TVL + stablecoin supply + 24h DEX volume (mode=chain), protocol TVL & chain breakdown (mode=protocol), or live DEX liquidity pools for any token symbol or contract (mode=pools). Powered by public DeFiLlama & DexScreener data. $0.004 USDC; fails closed with $0 charged.",
+        "tags": [
+          "crypto",
+          "defi",
+          "tvl",
+          "dex",
+          "pools"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "result": {
+                      "description": "Tool-specific JSON result"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/defi-market-intel-preview",
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "chain",
+                "protocol",
+                "pools"
+              ],
+              "example": "chain"
+            },
+            "description": "Query mode: chain, protocol, or pools (default chain).",
+            "example": "chain"
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Base"
+            },
+            "description": "Chain name (e.g. Base), protocol slug (e.g. aave), or token symbol/0x address (e.g. USDC).",
+            "example": "Base"
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "base"
+            },
+            "description": "Optional chain filter when mode=pools (e.g. base, ethereum, solana).",
+            "example": "base"
+          }
+        ],
+        "operationId": "get_x402_defi_market_intel",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "4000",
+              "currency": "usdc",
+              "description": "Sipiteno DeFi Market Intel"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.004"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/defi-yields": {
       "get": {
         "operationId": "get_x402_defi_yields",
@@ -19610,6 +20546,118 @@
             "mode": "fixed",
             "currency": "USD",
             "amount": "0.01"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
+    "/api/x402/domain-intel-full": {
+      "get": {
+        "summary": "Sipiteno Domain Intelligence Full",
+        "description": "Full domain technical and security intelligence in one call: RDAP registration & age, multi-record DNS (A, AAAA, NS, MX, TXT, SPF, DMARC, CAA), HTTPS redirect chain, security headers audit & A-F grade, and CDN/framework fingerprints. $0.008 USDC (2.5x cheaper than $0.02 incumbents); fails closed with $0 charged.",
+        "tags": [
+          "domain",
+          "dns",
+          "whois",
+          "rdap",
+          "security"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "result": {
+                      "description": "Tool-specific JSON result"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/domain-intel-full-preview",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "stripe.com"
+            },
+            "description": "Public domain name or URL (e.g. stripe.com).",
+            "example": "stripe.com"
+          }
+        ],
+        "operationId": "get_x402_domain_intel_full",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "8000",
+              "currency": "usdc",
+              "description": "Sipiteno Domain Intelligence Full"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.008"
           },
           "protocols": [
             {
@@ -27659,6 +28707,170 @@
           }
         ],
         "x-sipiteno-preview": "https://sipiteno.com/api/x402/gas-fees-preview"
+      }
+    },
+    "/api/x402/geo-ai-visibility-audit": {
+      "get": {
+        "summary": "Sipiteno GEO & AI-Search Visibility Audit",
+        "description": "Use when an SEO, GEO, marketing, or growth agent needs to audit how visible and citable a website is to AI search engines (ChatGPT, Claude, Perplexity, Google AI Overviews). Checks live robots.txt rules for 9 AI crawlers, llms.txt presence, Schema.org JSON-LD types, sitemap.xml, canonical/OpenGraph/meta signals, and returns a 0-100 score plus concrete fixes. Replaces $295-$500/mo GEO SaaS tools. $0.015 USDC on Base. Free preview at /api/x402/geo-ai-visibility-audit-preview.",
+        "tags": [
+          "geo",
+          "seo",
+          "ai-visibility",
+          "llms-txt",
+          "robots-txt"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "number"
+                    },
+                    "grade": {
+                      "type": "string",
+                      "enum": [
+                        "A",
+                        "B",
+                        "C",
+                        "D",
+                        "F"
+                      ]
+                    },
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "ready",
+                        "partial",
+                        "blocked"
+                      ]
+                    },
+                    "breakdown": {
+                      "type": "object"
+                    },
+                    "ai_crawlers": {
+                      "type": "object"
+                    },
+                    "llms_txt": {
+                      "type": "object"
+                    },
+                    "structured_data": {
+                      "type": "object"
+                    },
+                    "sitemap": {
+                      "type": "object"
+                    },
+                    "citation_signals": {
+                      "type": "object"
+                    },
+                    "fixes": {
+                      "type": "array"
+                    },
+                    "fetched_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "url",
+                    "score",
+                    "grade",
+                    "verdict",
+                    "ai_crawlers",
+                    "fixes"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/geo-ai-visibility-audit-preview",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://sipiteno.com"
+            },
+            "description": "Target website URL or domain (e.g. https://sipiteno.com)",
+            "example": "https://sipiteno.com"
+          }
+        ],
+        "operationId": "get_x402_geo_ai_visibility_audit",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "15000",
+              "currency": "usdc",
+              "description": "Sipiteno GEO & AI-Search Visibility Audit"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.015"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
       }
     },
     "/api/x402/gift-card-buy-guard": {
@@ -36320,7 +37532,7 @@
                   },
                   "price_usdc": {
                     "type": "string",
-                    "example": "0.003",
+                    "example": "0.005",
                     "description": "Your endpoint price, 0.001-1"
                   },
                   "dry_run": {
@@ -51482,6 +52694,191 @@
         ]
       }
     },
+    "/api/x402/sec-edgar-filings": {
+      "get": {
+        "summary": "Sipiteno Live SEC EDGAR Filings API",
+        "description": "Use when a financial-research, equity-analyst, trading, or vendor-risk agent needs official live U.S. SEC EDGAR filings (10-K, 10-Q, 8-K, Form 4 insider trades, S-1, DEF 14A) and entity metadata for any public company by ticker or CIK, with direct sec.gov archive URLs. Replaces $55/mo SEC API subscriptions. $0.01 USDC on Base. Free preview at /api/x402/sec-edgar-filings-preview.",
+        "tags": [
+          "sec",
+          "edgar",
+          "filings",
+          "10-k",
+          "8-k"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "cik": {
+                      "type": "string"
+                    },
+                    "name": {
+                      "type": "string"
+                    },
+                    "tickers": {
+                      "type": "array"
+                    },
+                    "exchanges": {
+                      "type": "array"
+                    },
+                    "sic": {
+                      "type": "string"
+                    },
+                    "sic_description": {
+                      "type": "string"
+                    },
+                    "fiscal_year_end": {
+                      "type": "string"
+                    },
+                    "form_filter": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "filing_count": {
+                      "type": "number"
+                    },
+                    "filings": {
+                      "type": "array"
+                    },
+                    "source": {
+                      "type": "string"
+                    },
+                    "fetched_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "cik",
+                    "name",
+                    "filings"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/sec-edgar-filings-preview",
+        "parameters": [
+          {
+            "name": "ticker",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "AAPL"
+            },
+            "description": "US stock ticker symbol, e.g. AAPL, NVDA, COIN (provide ticker or cik)",
+            "example": "AAPL"
+          },
+          {
+            "name": "cik",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "0000320193;"
+            },
+            "description": "SEC Central Index Key (1-10 digits, e.g. 0000320193; optional if ticker given)",
+            "example": "0000320193;"
+          },
+          {
+            "name": "form",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "10-K"
+            },
+            "description": "Optional SEC form filter, e.g. 10-K, 10-Q, 8-K, 4, DEF 14A",
+            "example": "10-K"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "5"
+            },
+            "description": "Max filings to return (1-25, default 10)",
+            "example": "5"
+          }
+        ],
+        "operationId": "get_x402_sec_edgar_filings",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "10000",
+              "currency": "usdc",
+              "description": "Sipiteno Live SEC EDGAR Filings API"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.01"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/security-txt-audit": {
       "get": {
         "summary": "security.txt RFC 9116 Audit",
@@ -62534,6 +63931,146 @@
         "x-sipiteno-preview": "https://sipiteno.com/api/x402/swap-quote-preview"
       }
     },
+    "/api/x402/tech-stack-detect": {
+      "get": {
+        "summary": "Sipiteno Live Tech Stack & Agentic Readiness Detector",
+        "description": "Use when a sales, prospecting, security, or competitive-intelligence agent needs to detect the live tech stack, CMS, CDN, payment rails, analytics, auth, email DNS providers, and agentic-economy readiness (llms.txt, x402, MCP) of a website without a headless browser or $295/mo BuiltWith subscription. $0.01 USDC on Base. Free preview at /api/x402/tech-stack-detect-preview.",
+        "tags": [
+          "tech-stack",
+          "wappalyzer",
+          "builtwith",
+          "b2b",
+          "enrichment"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "domain": {
+                      "type": "string"
+                    },
+                    "final_url": {
+                      "type": "string"
+                    },
+                    "http_status": {
+                      "type": "number"
+                    },
+                    "technology_count": {
+                      "type": "number"
+                    },
+                    "technologies": {
+                      "type": "array"
+                    },
+                    "categories": {
+                      "type": "object"
+                    },
+                    "agentic_readiness": {
+                      "type": "object"
+                    },
+                    "dns_records_checked": {
+                      "type": "boolean"
+                    },
+                    "fetched_at": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "domain",
+                    "technologies",
+                    "agentic_readiness"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/tech-stack-detect-preview",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "https://stripe.com"
+            },
+            "description": "Target website URL or domain (e.g. stripe.com or https://sipiteno.com)",
+            "example": "https://stripe.com"
+          }
+        ],
+        "operationId": "get_x402_tech_stack_detect",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "10000",
+              "currency": "usdc",
+              "description": "Sipiteno Live Tech Stack & Agentic Readiness Detector"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.01"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/text-slug-url-generator-batch": {
       "get": {
         "summary": "Sipiteno Batch Slug Clean Rate Analyzer",
@@ -65113,6 +66650,137 @@
         ]
       }
     },
+    "/api/x402/usdc-deliverability-check": {
+      "get": {
+        "summary": "Sipiteno USDC Deliverability Check",
+        "description": "Before an agent sends USDC, check whether the payment can actually arrive. Circle freezes addresses one chain at a time, so the same address can be frozen on Ethereum and still open on Base. This check calls isBlacklisted() live on the native USDC contracts of Ethereum, Base, Arbitrum and Polygon, and screens the address against the OFAC SDN digital-currency list. Returns land, hold or stop with per-chain detail. $0.02 USDC on Base. Free preview at /api/x402/usdc-deliverability-check-preview.",
+        "tags": [
+          "usdc",
+          "stablecoin",
+          "sanctions",
+          "circle",
+          "freeze"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "verdict": {
+                      "type": "string",
+                      "enum": [
+                        "land",
+                        "hold",
+                        "stop"
+                      ]
+                    },
+                    "ofac_match": {
+                      "type": "boolean"
+                    },
+                    "chains": {
+                      "type": "array"
+                    },
+                    "sources": {
+                      "type": "array"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "verdict"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/usdc-deliverability-check-preview",
+        "parameters": [
+          {
+            "name": "address",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "0x0330070fd38ec3bb94f58fa55d40368271e9e54a"
+            },
+            "description": "Destination address: EVM 0x... (checked live) or Solana base58 (EVM chains checked only)",
+            "example": "0x0330070fd38ec3bb94f58fa55d40368271e9e54a"
+          }
+        ],
+        "operationId": "get_x402_usdc_deliverability_check",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "20000",
+              "currency": "usdc",
+              "description": "Sipiteno USDC Deliverability Check"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.02"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/user-agent-parser": {
       "get": {
         "summary": "Sipiteno User Agent Parser",
@@ -67528,6 +69196,146 @@
           }
         ],
         "x-sipiteno-preview": "https://sipiteno.com/api/x402/weather-forecast-preview"
+      }
+    },
+    "/api/x402/web-page-markdown": {
+      "get": {
+        "summary": "Sipiteno Web Page Markdown & Content Intel",
+        "description": "Fetch any public web page and return clean LLM-ready Markdown, plain text stats, title, meta description, canonical, OpenGraph, JSON-LD structured data, headings outline, and internal/external links. SSRF-guarded; 400/424/502 errors fail closed with $0 charged. $0.001 USDC per call.",
+        "tags": [
+          "scraping",
+          "extraction",
+          "markdown",
+          "web",
+          "rag"
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "result": {
+                      "description": "Tool-specific JSON result"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/web-page-markdown-preview",
+        "parameters": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^https?://",
+              "example": "https://example.com"
+            },
+            "description": "Public http:// or https:// URL to fetch and extract.",
+            "example": "https://example.com"
+          },
+          {
+            "name": "max_chars",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]+$",
+              "example": "15000"
+            },
+            "description": "Optional max markdown characters to return (500–50000, default 15000).",
+            "example": "15000"
+          },
+          {
+            "name": "include_links",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false"
+              ],
+              "example": "true"
+            },
+            "description": "Optional: true or false (default true).",
+            "example": "true"
+          }
+        ],
+        "operationId": "get_x402_web_page_markdown",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "1000",
+              "currency": "usdc",
+              "description": "Sipiteno Web Page Markdown & Content Intel"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.001"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
       }
     },
     "/api/x402/web-search": {

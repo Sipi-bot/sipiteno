@@ -119,6 +119,12 @@ import { claimVerdictTool } from "../_lib/x402tools/claim-verdict.mjs";
 import { techStackDetectTool } from "../_lib/x402tools/tech-stack-detect.mjs";
 import { secEdgarFilingsTool } from "../_lib/x402tools/sec-edgar-filings.mjs";
 import { geoAiVisibilityAuditTool } from "../_lib/x402tools/geo-ai-visibility-audit.mjs";
+import { companyDossierTool } from "../_lib/x402tools/company-dossier.mjs";
+import { agentPayGuardTool } from "../_lib/x402tools/agent-pay-guard.mjs";
+import { baseTokenVerdictTool } from "../_lib/x402tools/base-token-verdict.mjs";
+import { webPageMarkdownTool } from "../_lib/x402tools/web-page-markdown.mjs";
+import { defiMarketIntelTool } from "../_lib/x402tools/defi-market-intel.mjs";
+import { domainIntelFullTool } from "../_lib/x402tools/domain-intel-full.mjs";
 import { txAuditTool } from "../_lib/x402tools/x402-tx-audit.mjs";
 import { priceCheckTool } from "../_lib/x402tools/x402-price-check.mjs";
 import { spendScanTool } from "../_lib/x402tools/x402-spend-scan.mjs";
@@ -805,6 +811,12 @@ export const TOOLS = {
   "tech-stack-detect": techStackDetectTool,
   "sec-edgar-filings": secEdgarFilingsTool,
   "geo-ai-visibility-audit": geoAiVisibilityAuditTool,
+  "company-dossier": companyDossierTool,
+  "agent-pay-guard": agentPayGuardTool,
+  "base-token-verdict": baseTokenVerdictTool,
+  "web-page-markdown": webPageMarkdownTool,
+  "defi-market-intel": defiMarketIntelTool,
+  "domain-intel-full": domainIntelFullTool,
   "x402-tx-audit": txAuditTool,
   "x402-price-check": priceCheckTool,
   "x402-spend-scan": spendScanTool,
@@ -1463,6 +1475,10 @@ async function handler(req, res, deps = {}) {
   if (slug === "_health") return handleHealth(req, res, deps);
   if (slug === "_stats") return handleStats(req, res, deps);
   if (slug.endsWith("-preview") && !previewRateLimit(req, res)) return;
+  if (slug === "agent-pay-guard-preview") {
+    const { agentPayGuardDailyLimit } = await import("../_lib/agent-pay-guard-limit.mjs");
+    if (!(await agentPayGuardDailyLimit(req, res))) return;
+  }
   if (slug === "source-search-preview") return sourceSearchPreview(req, res, deps);
   if (slug === "csv-preflight-preview") return csvPreflightPreview(req, res, deps);
   if (slug === "mydata-precheck-preview") return mydataPrecheckPreview(req, res);
@@ -1529,5 +1545,6 @@ async function handler(req, res, deps = {}) {
   }
   return servePaid(tool, req, res, deps);
 }
+
 
 export default withX402RequestLog(handler);

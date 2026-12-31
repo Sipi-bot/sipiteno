@@ -41,7 +41,7 @@ export async function logCall(ev, { env = process.env, fetch: fetchImpl = fetch,
   const paymentHeaderPresent = ev.payment_header_present !== undefined ? ev.payment_header_present : fields.payment_header_present;
   const paymentHeaderName = ev.payment_header_name !== undefined ? ev.payment_header_name : fields.payment_header_name;
   const payerHash = ev.payer_hash || (ev.payer ? hmac(env.SOS_DB_KEY, ev.payer) : null);
-  const sql = getSql(env);
+  const sql = getSql(env, fetchImpl === fetch ? undefined : fetchImpl);
   if (sql) {
     const insert = (async () => {
       await ensureSchema(sql);

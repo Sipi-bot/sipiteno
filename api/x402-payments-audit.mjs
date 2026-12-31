@@ -1,5 +1,5 @@
 // Token-gated payments audit for the x402 API portfolio.
-// Reads public.call_log (Neon Postgres), returns aggregates per route/rail:
+// Reads sipiteno_app.call_log (Supabase Postgres), returns aggregates per route/rail:
 // settled payment counts, USDC totals, distinct payer HMACs, tx hashes with
 // route+amount+network. Token via env PAYMENTS_AUDIT_TOKEN (also in Fernet
 // vault as sipiteno:PAYMENTS_AUDIT_TOKEN). Wrong/missing token -> 401.

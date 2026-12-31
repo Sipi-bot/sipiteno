@@ -104,7 +104,7 @@ export const marketPulseTool = {
       for (const j of rest) collect(j);
     }
     if (!rows.length) {
-      return { ok: true, result: { total_catalog: total, sampled: 0, new_7d: 0, median_price: null, verdict: "catalog unavailable: could not sample the nohumans catalog - retry shortly" } };
+      return { ok: false, status: 502, error: "catalog_unavailable", hint: "could not sample the nohumans catalog - retry shortly; not charged" };
     }
     const now = Date.now();
     const new7d = rows.filter((r) => r.created && now - r.created < 7 * 86400000).length;
