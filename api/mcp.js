@@ -2,13 +2,6 @@
 // Deployed at /api/mcp — AI agents (Claude, ChatGPT) connect via HTTP.
 // Register on Smithery, MCPT, Open Tools for AI-driven distribution.
 // 2026-12-31: serves the same sipiteno-prechecks skill as /mcp (Claude "Skills from MCP servers" GA, 18 Dec 2026).
-import {
-  skillsCapability,
-  listSkillsResult,
-  getSkillResult,
-  skillResource,
-  readSkillResource,
-} from "./_lib/mcp-skills.mjs";
 
 const SERVICES = [
   { slug: "ai-consulting", name: "AI Consulting", cost_low: 25000, cost_high: 100000, timeline: "8-16 weeks" },
@@ -133,7 +126,7 @@ function handleTool(name, args) {
   }
 }
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   // CORS for AI agents
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
@@ -171,6 +164,9 @@ export default function handler(req, res) {
       return res.status(400).json({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } });
     }
     const { method, params, id } = parsed;
+    const needsSkills = ["initialize", "resources/list", "resources/read", "skills/list", "skills/get"].includes(method);
+    const { skillsCapability, listSkillsResult, getSkillResult, skillResource, readSkillResource } =
+      needsSkills ? await import("./_lib/mcp-skills.mjs") : {};
 
     if (method === "initialize") {
       return res.json({ jsonrpc: "2.0", id, result: { protocolVersion: "2024-11-05", serverInfo: { name: "sipiteno-mcp", version: "1.2.0" }, capabilities: skillsCapability() } });
