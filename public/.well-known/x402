@@ -10505,6 +10505,210 @@
       "x402Version": 2
     },
     {
+      "url": "https://sipiteno.com/api/x402/base-token-verdict",
+      "description": "Instant Base ERC-20 token verdict for trading agents: live Base RPC contract inspection (bytecode, proxy, owner, ERC-20 supply), Sourcify verification, and live DexScreener pool liquidity, 24h volume, buy/sell ratio, and FDV -> safe / caution / high_risk / critical verdict. $0.005 USDC; 400/424 fails closed with $0 charged.",
+      "methods": [
+        "GET"
+      ],
+      "category": "crypto",
+      "tags": [
+        "crypto",
+        "base",
+        "erc20",
+        "token",
+        "verdict"
+      ],
+      "serviceName": "Sipiteno Base Token Verdict",
+      "path": "/api/x402/base-token-verdict",
+      "method": "GET",
+      "priceUsdc": 0.005,
+      "price_usdc": "0.005",
+      "preview": "https://sipiteno.com/api/x402/base-token-verdict-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "5000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/web-page-markdown",
+      "description": "Fetch any public web page and return clean LLM-ready Markdown, plain text stats, title, meta description, canonical, OpenGraph, JSON-LD structured data, headings outline, and internal/external links. SSRF-guarded; 400/424/502 errors fail closed with $0 charged. $0.001 USDC per call.",
+      "methods": [
+        "GET"
+      ],
+      "category": "scraping",
+      "tags": [
+        "scraping",
+        "extraction",
+        "markdown",
+        "web",
+        "rag"
+      ],
+      "serviceName": "Sipiteno Web Page Markdown & Con",
+      "path": "/api/x402/web-page-markdown",
+      "method": "GET",
+      "priceUsdc": 0.001,
+      "price_usdc": "0.001",
+      "preview": "https://sipiteno.com/api/x402/web-page-markdown-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "1000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/defi-market-intel",
+      "description": "Live multi-chain DeFi intelligence without API keys: chain TVL + stablecoin supply + 24h DEX volume (mode=chain), protocol TVL & chain breakdown (mode=protocol), or live DEX liquidity pools for any token symbol or contract (mode=pools). Powered by public DeFiLlama & DexScreener data. $0.004 USDC; fails closed with $0 charged.",
+      "methods": [
+        "GET"
+      ],
+      "category": "crypto",
+      "tags": [
+        "crypto",
+        "defi",
+        "tvl",
+        "dex",
+        "pools"
+      ],
+      "serviceName": "Sipiteno DeFi Market Intel",
+      "path": "/api/x402/defi-market-intel",
+      "method": "GET",
+      "priceUsdc": 0.004,
+      "price_usdc": "0.004",
+      "preview": "https://sipiteno.com/api/x402/defi-market-intel-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "4000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "4000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/domain-intel-full",
+      "description": "Full domain technical and security intelligence in one call: RDAP registration & age, multi-record DNS (A, AAAA, NS, MX, TXT, SPF, DMARC, CAA), HTTPS redirect chain, security headers audit & A-F grade, and CDN/framework fingerprints. $0.008 USDC (2.5x cheaper than $0.02 incumbents); fails closed with $0 charged.",
+      "methods": [
+        "GET"
+      ],
+      "category": "domain",
+      "tags": [
+        "domain",
+        "dns",
+        "whois",
+        "rdap",
+        "security"
+      ],
+      "serviceName": "Sipiteno Domain Intelligence Ful",
+      "path": "/api/x402/domain-intel-full",
+      "method": "GET",
+      "priceUsdc": 0.008,
+      "price_usdc": "0.008",
+      "preview": "https://sipiteno.com/api/x402/domain-intel-full-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "8000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "8000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-receipt-verdict",
       "description": "x402-receipt-verdict: merchant-side dispute-defense verdict for agent payments. Send a Base tx hash plus your terms (payTo, exact USDC amount, dispute window); get receipt_valid / receipt_mismatch / receipt_reverted / receipt_stale with a filing-ready exhibit and dispute note for your PSP. $0.05 USDC on Base. Charged only when the receipt resolves; unknown tx hashes cost nothing. Free preview at /api/x402/x402-receipt-verdict-preview.",
       "methods": [
@@ -51792,7 +51996,7 @@
   "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-31T20:47:48.316Z",
+  "generated_at": "2026-12-31T22:43:13.318Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -56395,6 +56599,98 @@
         "trust"
       ],
       "preview": "https://sipiteno.com/api/x402/agent-pay-guard-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.base-token-verdict",
+      "name": "base-token-verdict",
+      "serviceName": "Sipiteno Base Token Verdict",
+      "description": "Instant Base ERC-20 token verdict for trading agents: live Base RPC contract inspection (bytecode, proxy, owner, ERC-20 supply), Sourcify verification, and live DexScreener pool liquidity, 24h volume, buy/sell ratio, and FDV -> safe / caution / high_risk / critical verdict. $0.005 USDC; 400/424 fails closed with $0 charged.",
+      "endpoint": "https://sipiteno.com/api/x402/base-token-verdict",
+      "method": "GET",
+      "price_atomic": 5000,
+      "price_usdc": "0.005",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "crypto",
+      "tags": [
+        "crypto",
+        "base",
+        "erc20",
+        "token",
+        "verdict"
+      ],
+      "preview": "https://sipiteno.com/api/x402/base-token-verdict-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.web-page-markdown",
+      "name": "web-page-markdown",
+      "serviceName": "Sipiteno Web Page Markdown & Con",
+      "description": "Fetch any public web page and return clean LLM-ready Markdown, plain text stats, title, meta description, canonical, OpenGraph, JSON-LD structured data, headings outline, and internal/external links. SSRF-guarded; 400/424/502 errors fail closed with $0 charged. $0.001 USDC per call.",
+      "endpoint": "https://sipiteno.com/api/x402/web-page-markdown",
+      "method": "GET",
+      "price_atomic": 1000,
+      "price_usdc": "0.001",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "scraping",
+      "tags": [
+        "scraping",
+        "extraction",
+        "markdown",
+        "web",
+        "rag"
+      ],
+      "preview": "https://sipiteno.com/api/x402/web-page-markdown-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.defi-market-intel",
+      "name": "defi-market-intel",
+      "serviceName": "Sipiteno DeFi Market Intel",
+      "description": "Live multi-chain DeFi intelligence without API keys: chain TVL + stablecoin supply + 24h DEX volume (mode=chain), protocol TVL & chain breakdown (mode=protocol), or live DEX liquidity pools for any token symbol or contract (mode=pools). Powered by public DeFiLlama & DexScreener data. $0.004 USDC; fails closed with $0 charged.",
+      "endpoint": "https://sipiteno.com/api/x402/defi-market-intel",
+      "method": "GET",
+      "price_atomic": 4000,
+      "price_usdc": "0.004",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "crypto",
+      "tags": [
+        "crypto",
+        "defi",
+        "tvl",
+        "dex",
+        "pools"
+      ],
+      "preview": "https://sipiteno.com/api/x402/defi-market-intel-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.domain-intel-full",
+      "name": "domain-intel-full",
+      "serviceName": "Sipiteno Domain Intelligence Ful",
+      "description": "Full domain technical and security intelligence in one call: RDAP registration & age, multi-record DNS (A, AAAA, NS, MX, TXT, SPF, DMARC, CAA), HTTPS redirect chain, security headers audit & A-F grade, and CDN/framework fingerprints. $0.008 USDC (2.5x cheaper than $0.02 incumbents); fails closed with $0 charged.",
+      "endpoint": "https://sipiteno.com/api/x402/domain-intel-full",
+      "method": "GET",
+      "price_atomic": 8000,
+      "price_usdc": "0.008",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "domain",
+      "tags": [
+        "domain",
+        "dns",
+        "whois",
+        "rdap",
+        "security"
+      ],
+      "preview": "https://sipiteno.com/api/x402/domain-intel-full-preview",
       "owner_url": "https://sipiteno.com"
     },
     {

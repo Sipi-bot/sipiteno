@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1047 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1051 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -1408,7 +1408,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1047 paid tools)
+## x402 tools: full list (1051 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -1433,6 +1433,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Availability Slot Generator](https://sipiteno.com/x402-tools/availability-slot-generator): $0.01 per call
 - [Backlink Anchor Profile Classifier](https://sipiteno.com/x402-tools/backlink-anchor-profile-classifier): $0.01 per call
 - [Bank Reconciliation Matcher](https://sipiteno.com/x402-tools/bank-reconciliation-matcher): $0.02 per call
+- [Base Token Verdict](https://sipiteno.com/x402-tools): $0.005 per call
 - [Base Tx Check](https://sipiteno.com/x402-tools/base-tx): $0.002 per call
 - [Benchmark Percentile Placer](https://sipiteno.com/x402-tools/benchmark-percentile-placer): $0.01 per call
 - [Best Time To Post Planner](https://sipiteno.com/x402-tools/best-time-to-post-planner): $0.01 per call
@@ -1517,6 +1518,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Minimum Age Margin Validator](https://sipiteno.com/x402-tools/date-of-birth-age-validator): $0.003 per call
 - [DAU WAU MAU Calculator](https://sipiteno.com/x402-tools/dau-wau-mau-calculator): $0.015 per call
 - [Deal Pipeline Weighted Forecast](https://sipiteno.com/x402-tools/deal-pipeline-weighted-forecast): $0.01 per call
+- [DeFi Market Intel](https://sipiteno.com/x402-tools): $0.004 per call
 - [DeFi Yields](https://sipiteno.com/x402-tools/defi-yields): $0.004 per call
 - [Deflection Rate Calculator](https://sipiteno.com/x402-tools/deflection-rate-calculator): $0.005 per call
 - [Dependency Trust Verdict](https://sipiteno.com/x402-tools/dependency-trust-verdict): $0.05 per call
@@ -1537,6 +1539,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Document Reading Time Estimator](https://sipiteno.com/x402-tools/document-reading-time-estimator): $0.003 per call
 - [Document Version Diff Stats](https://sipiteno.com/x402-tools/document-version-diff-stats): $0.01 per call
 - [Domain Age Lookup](https://sipiteno.com/x402-tools/domain-age-lookup): $0.01 per call
+- [Domain Intelligence Full](https://sipiteno.com/x402-tools): $0.008 per call
 - [Domain Trust Check](https://sipiteno.com/x402-tools/domain-trust): $0.05 per call
 - [Dunning Recovery Rate Calculator](https://sipiteno.com/x402-tools/dunning-recovery-rate-calculator): $0.008 per call
 - [Email Address Role Classifier](https://sipiteno.com/x402-tools/email-address-role-classifier): $0.003 per call
@@ -1841,6 +1844,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [WCAG Page Audit](https://sipiteno.com/x402-tools/wcag-page-audit): $0.03 per call
 - [Weather](https://sipiteno.com/x402-tools/weather): $0.005 per call
 - [Weather Forecast](https://sipiteno.com/x402-tools/weather-forecast): $0.005 per call
+- [Web Page Markdown & Content Intel](https://sipiteno.com/x402-tools): $0.001 per call
 - [Web Search](https://sipiteno.com/x402-tools/web-search): $0.01 per call
 - [Webhook Dedupe Throughput Checker](https://sipiteno.com/x402-tools/webhook-event-dedupe-checker): $0.005 per call
 - [Webhook Payload Field Mapper](https://sipiteno.com/x402-tools/webhook-payload-field-mapper): $0.01 per call
