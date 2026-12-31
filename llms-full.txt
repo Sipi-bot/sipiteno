@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1045 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1047 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -1408,7 +1408,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1045 paid tools)
+## x402 tools: full list (1047 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -1420,6 +1420,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Affiliate Program Audit](https://sipiteno.com/x402-tools/affiliate-program-audit): $0.02 per call
 - [Agent Call Profitability Guard](https://sipiteno.com/x402-tools/agent-call-profitability-guard): $0.005 per call
 - [Agent Job Audit](https://sipiteno.com/x402-tools/agent-job-audit): $0.05 per call
+- [Agent Pay Guard](https://sipiteno.com/x402-tools): $0.01 per call
 - [Agent Payee Checks](https://sipiteno.com/x402-tools/agent-payee-checks): $0.02 per call
 - [Agent Workload Balancer](https://sipiteno.com/x402-tools/agent-workload-balancer): $0.008 per call
 - [Airtable Formula Complexity Scorer](https://sipiteno.com/x402-tools/airtable-formula-generator): $0.008 per call
@@ -1475,6 +1476,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Color Blindness Simulator Values](https://sipiteno.com/x402-tools/color-blindness-simulator-values): $0.008 per call
 - [Color Contrast Ratio Checker](https://sipiteno.com/x402-tools/color-contrast-ratio-checker): $0.003 per call
 - [Company Domain Extractor](https://sipiteno.com/x402-tools/company-domain-extractor): $0.002 per call
+- [Live B2B Company Dossier API](https://sipiteno.com/x402-tools): $0.015 per call
 - [Company Enrich](https://sipiteno.com/x402-tools/company-enrich): $0.02 per call
 - [Compound Interest Calculator](https://sipiteno.com/x402-tools/compound-interest-calculator): $0.005 per call
 - [Conditional Logic Path Health Tester](https://sipiteno.com/x402-tools/conditional-logic-path-tester): $0.015 per call
