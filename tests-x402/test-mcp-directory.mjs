@@ -204,7 +204,7 @@ ok(atomicToDecimal("10000000000000000", 18) === "0.01" && atomicToDecimal("5000"
 // existing /mcp unchanged
 {
   const full = toolList(false);
-  ok(full.length === 1048 && new Set(full.map((t) => t.name)).size === full.length, "/mcp tools/list still returns 1048 unique tools, same as main after PR #119 (" + full.length + ")");
+  ok(full.length === 1051 && new Set(full.map((t) => t.name)).size === full.length, "/mcp tools/list still returns 1051 unique tools, main 1048 plus 3 draft crypto bundles (" + full.length + ")");
 }
 
 // Every successful result conforms to its declared top-level and nested output schema fields.
