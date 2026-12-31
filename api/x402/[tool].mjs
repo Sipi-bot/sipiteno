@@ -120,6 +120,7 @@ import { techStackDetectTool } from "../_lib/x402tools/tech-stack-detect.mjs";
 import { secEdgarFilingsTool } from "../_lib/x402tools/sec-edgar-filings.mjs";
 import { geoAiVisibilityAuditTool } from "../_lib/x402tools/geo-ai-visibility-audit.mjs";
 import { companyDossierTool } from "../_lib/x402tools/company-dossier.mjs";
+import { agentPayGuardTool } from "../_lib/x402tools/agent-pay-guard.mjs";
 import { txAuditTool } from "../_lib/x402tools/x402-tx-audit.mjs";
 import { priceCheckTool } from "../_lib/x402tools/x402-price-check.mjs";
 import { spendScanTool } from "../_lib/x402tools/x402-spend-scan.mjs";
@@ -807,6 +808,7 @@ export const TOOLS = {
   "sec-edgar-filings": secEdgarFilingsTool,
   "geo-ai-visibility-audit": geoAiVisibilityAuditTool,
   "company-dossier": companyDossierTool,
+  "agent-pay-guard": agentPayGuardTool,
   "x402-tx-audit": txAuditTool,
   "x402-price-check": priceCheckTool,
   "x402-spend-scan": spendScanTool,
@@ -1465,6 +1467,7 @@ async function handler(req, res, deps = {}) {
   if (slug === "_health") return handleHealth(req, res, deps);
   if (slug === "_stats") return handleStats(req, res, deps);
   if (slug.endsWith("-preview") && !previewRateLimit(req, res)) return;
+  if (slug === "agent-pay-guard-preview" && !agentPayGuardDailyLimit(req, res)) return;
   if (slug === "source-search-preview") return sourceSearchPreview(req, res, deps);
   if (slug === "csv-preflight-preview") return csvPreflightPreview(req, res, deps);
   if (slug === "mydata-precheck-preview") return mydataPrecheckPreview(req, res);
@@ -1529,6 +1532,29 @@ async function handler(req, res, deps = {}) {
     return servePaid(scaled, req, res, deps);
   }
   return servePaid(tool, req, res, deps);
+}
+
+
+// agent-pay-guard free preview: 10 checks per day per IP (in-memory per instance).
+const APG_DAY_MS = 24 * 60 * 60 * 1000;
+const APG_DAY_CAP = 10;
+const APG_HITS = new Map();
+function agentPayGuardDailyLimit(req, res) {
+  const ip = String((req.headers && req.headers["x-forwarded-for"]) || "").split(",")[0].trim() || "unknown";
+  const now = Date.now();
+  const arr = (APG_HITS.get(ip) || []).filter((t) => now - t < APG_DAY_MS);
+  if (arr.length >= APG_DAY_CAP) {
+    APG_HITS.set(ip, arr);
+    const retry = Math.ceil((APG_DAY_MS - (now - arr[0])) / 1000);
+    res.setHeader("Retry-After", String(retry));
+    res.status(429).json({ ok: false, preview: true, charged: false, error: "preview_daily_limit", limit: "10 free checks per day per IP", paid_endpoint: "/api/x402/agent-pay-guard", retry_after_s: retry });
+    return false;
+  }
+  arr.push(now);
+  APG_HITS.set(ip, arr);
+  res.setHeader("X-RateLimit-Limit", String(APG_DAY_CAP));
+  res.setHeader("X-RateLimit-Remaining", String(Math.max(0, APG_DAY_CAP - arr.length)));
+  return true;
 }
 
 export default withX402RequestLog(handler);
