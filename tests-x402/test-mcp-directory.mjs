@@ -84,7 +84,8 @@ for (const v of SUPPORTED_VERSIONS) {
   const s = r.body.result.structuredContent;
   ok(r.body.result.isError === false && s.name === "domain-trust" && s.price_usd === "0.05", "get_tool domain-trust");
   ok(Array.isArray(s.inputs) && s.inputs.some((i) => i.name === "domain" && i.required), "get_tool returns inputs");
-  ok(s.pay_to === "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" && s.payment_options.length === 2 && s.payment_options[1].price === "0.05", "get_tool returns payTo and per-network prices (BSC 18 decimals -> 0.05)");
+  const byNetwork = Object.fromEntries(s.payment_options.map((o) => [o.network, o]));
+  ok(s.pay_to === "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" && s.payment_options.length >= 2 && byNetwork["eip155:8453"]?.price === "0.05" && byNetwork["eip155:56"]?.price === "0.05" && (!byNetwork["eip155:42220"] || (byNetwork["eip155:42220"].price === "0.05" && byNetwork["eip155:42220"].network_name === "Celo")), "get_tool returns payTo and per-network prices (Base/Celo 6 decimals, BSC 18 decimals -> 0.05)");
   const u = await call(tool("get_tool", { name: "domain_trust" }));
   ok(u.body.result.structuredContent.name === "domain-trust", "get_tool accepts underscore MCP name");
 }
