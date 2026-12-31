@@ -107,7 +107,9 @@ ok(res402.body.stripe_mpp && res402.body.stripe_mpp.method === "stripe", "402 bo
 ok(res402.body.stripe_mpp.livemode === false, "Stripe MPP detects test mode from sk_test_");
 ok(res402.body.stripe_mpp.amount === "0.50" && res402.body.stripe_mpp.card_minimum_applied === false, "Exact $0.50 charge on vendor-legal-audit");
 const waArr = res402.headers["www-authenticate"];
-ok(Array.isArray(waArr) && waArr.some((w) => w.includes('method="stripe"') && w.includes('intent="charge"')), "WWW-Authenticate includes Stripe MPP challenge alongside x402");
+const waStr = Array.isArray(waArr) ? waArr.join(", ") : String(waArr || "");
+ok(waStr.includes('method="stripe"') && waStr.includes('intent="charge"'), "WWW-Authenticate includes Stripe MPP challenge alongside x402");
+ok(typeof waArr === "string", "WWW-Authenticate is one comma-joined string (Vercel keeps only the last value of an array header)");
 
 // Sub-$0.50 Flagship tool discloses Stripe $0.50 card minimum cleanly
 const subMinPricing = stripeMppAmount({ priceAtomic: 100000, priceLabel: "0.10" });
@@ -126,7 +128,7 @@ ok(resNon.statusCode === 402 && !resNon.body.stripe_mpp, "Non-Flagship tool keep
 ok(!isFlagship10Slug("x402-slugify"), "isFlagship10Slug returns false for non-Flagship");
 
 console.log("\n=== 4. Stripe MPP test-mode PaymentIntent settlement + fail-closed checks ===");
-const stripeChallengeHeader = waArr.find((w) => w.includes('method="stripe"'));
+const stripeChallengeHeader = String(waArr).split(/, (?=Payment )/).find((w) => w.includes('method="stripe"'));
 const deserializedChallenge = Challenge.deserialize(stripeChallengeHeader);
 function makeStripeCredential(spt) {
   return Credential.serialize(Credential.from({ challenge: deserializedChallenge, payload: { spt } }));

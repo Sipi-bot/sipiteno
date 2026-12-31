@@ -25,18 +25,18 @@ const COUNTRIES = [
 ];
 
 const TOOLS = [
-  { name: "search_services", description: "Search for consulting services matching a query. Returns matching services with cost ranges and timelines.", inputSchema: { type: "object", properties: { query: { type: "string", description: "Search query, e.g. 'AI', 'marketing', 'development'" } } } },
-  { name: "get_country_info", description: "Get detailed business climate information for a country including costs, talent, tax rates, and ease of doing business.", inputSchema: { type: "object", properties: { country: { type: "string", description: "Country name or slug, e.g. 'Poland', 'ukraine', 'georgia'" } } } },
-  { name: "estimate_expansion_costs", description: "Get an estimated budget range and timeline for expanding into a country with specific services.", inputSchema: { type: "object", properties: { country: { type: "string" }, services: { type: "array", items: { type: "string" } }, company_size: { type: "string", description: "startup, smb, or enterprise" } } } },
-  { name: "get_competitors", description: "Find competitors in a specific service category and country combination.", inputSchema: { type: "object", properties: { service: { type: "string" }, country: { type: "string" } } } },
-  { name: "request_strategy_call", description: "Submit a request for a free 30-minute strategy scoping call.", inputSchema: { type: "object", properties: { name: { type: "string" }, email: { type: "string" }, notes: { type: "string" } } } },
   { name: "sanctions_screen", description: "Returns the paid Sipiteno OFAC sanctions screen call for a name ($0.10 USDC on Base). Screens a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists with fuzzy matching. EU/UN/UK lists not included. A screening result is not a legal opinion.", inputSchema: { type: "object", properties: { name: { type: "string", description: "Name to screen, e.g. 'Viktor Bout'" }, type: { type: "string", description: "Optional: individual, entity, vessel, aircraft or any" }, country: { type: "string", description: "Optional country name to rank hits" } }, required: ["name"] } },
   { name: "vat_check", description: "Returns the paid Sipiteno EU VAT check call ($0.05 USDC on Base). Checks the VAT number format, then asks the European Commission VIES service whether the number is active, and returns the registered name and address where the member state discloses them.", inputSchema: { type: "object", properties: { vat: { type: "string", description: "VAT number with 2-letter country prefix, e.g. DE811128135" } }, required: ["vat"] } },
   { name: "vendor_legal_audit", description: "Returns the paid Sipiteno vendor legal audit call ($0.50 USDC on Base). Audits a vendor's public Terms, Privacy Policy and DPA for 10 B2B legal risk clauses, with quoted evidence, a 0-100 risk score and an allow/review/hold verdict.", inputSchema: { type: "object", properties: { domain: { type: "string", description: "Public vendor domain, e.g. stripe.com" }, url: { type: "string", description: "Optional direct URL to a specific Terms, Privacy or DPA page" } } } },
   { name: "domain_trust", description: "Returns the paid Sipiteno domain trust call ($0.05 USDC on Base). Checks registration age, registrar, expiry and status (RDAP), DNS, mail records, SPF, DMARC, CAA and DNSSEC, then returns an allow, review or block verdict with reasons.", inputSchema: { type: "object", properties: { domain: { type: "string", description: "Domain name, e.g. example.com" } }, required: ["domain"] } },
   { name: "x402_buyer_conformance_suite", description: "Returns the paid Sipiteno x402 buyer conformance suite call ($0.005 USDC on Base). Checks one x402 seller endpoint for quote stability, overcharge against our priced catalog and a 3-probe SLA, and returns one weighted score with a fix list.", inputSchema: { type: "object", properties: { url: { type: "string", description: "Paid x402 endpoint URL to audit" } }, required: ["url"] } },
-  { name: "list_x402_apis", description: "Free. Lists Sipiteno's live paid x402 data APIs: the full catalog URL, the remote MCP server that exposes the same paid tools, and payment details.", inputSchema: { type: "object", properties: {} } },
   { name: "x402_trust_check", description: "Returns the paid Sipiteno x402 Trust Check call for a URL ($0.005 USDC on Base). The check never pays the endpoint. It reads public signals (402 challenge, Coinbase Bazaar 30-day payers, PayAPI Market listed or settlement-verified flag, domain age, OFAC SDN ETH-address snapshot of payTo (123 addresses, 2026-12-04, 0xB10C list), price vs the market) and returns a 0-100 score with reasons. Signals, not guarantees: a high score does not prove the API returns correct data.", inputSchema: { type: "object", properties: { url: { type: "string", description: "The x402 endpoint URL to check" } }, required: ["url"] } },
+  { name: "list_x402_apis", description: "Free. Lists Sipiteno's live paid x402 data APIs: the full catalog URL, the remote MCP server that exposes the same paid tools, and payment details.", inputSchema: { type: "object", properties: {} } },
+  { name: "search_services", description: "Search for consulting services matching a query. Returns matching services with cost ranges and timelines.", inputSchema: { type: "object", properties: { query: { type: "string", description: "Search query, e.g. 'AI', 'marketing', 'development'" } } } },
+  { name: "get_country_info", description: "Get detailed business climate information for a country including costs, talent, tax rates, and ease of doing business.", inputSchema: { type: "object", properties: { country: { type: "string", description: "Country name or slug, e.g. 'Poland', 'ukraine', 'georgia'" } } } },
+  { name: "estimate_expansion_costs", description: "Get an estimated budget range and timeline for expanding into a country with specific services.", inputSchema: { type: "object", properties: { country: { type: "string" }, services: { type: "array", items: { type: "string" } }, company_size: { type: "string", description: "startup, smb, or enterprise" } } } },
+  { name: "get_competitors", description: "Find competitors in a specific service category and country combination.", inputSchema: { type: "object", properties: { service: { type: "string" }, country: { type: "string" } } } },
+  { name: "request_strategy_call", description: "Submit a request for a free 30-minute strategy scoping call.", inputSchema: { type: "object", properties: { name: { type: "string" }, email: { type: "string" }, notes: { type: "string" } } } },
 ];
 
 // Paid Sipiteno x402 data APIs. These MCP tools do not run or pay the check;
@@ -136,7 +136,7 @@ export default function handler(req, res) {
   if (req.method === "GET") {
     return res.json({
       server: "sipiteno-mcp",
-      version: "1.1.0",
+      version: "1.2.0",
       protocol: "MCP/2024-11-05",
       transport: "http",
       tools_endpoint: "POST /api/mcp",
@@ -165,7 +165,7 @@ export default function handler(req, res) {
     const { method, params, id } = parsed;
 
     if (method === "initialize") {
-      return res.json({ jsonrpc: "2.0", id, result: { protocolVersion: "2024-11-05", serverInfo: { name: "sipiteno-mcp", version: "1.0.0" }, capabilities: { tools: {} } } });
+      return res.json({ jsonrpc: "2.0", id, result: { protocolVersion: "2024-11-05", serverInfo: { name: "sipiteno-mcp", version: "1.2.0" }, capabilities: { tools: {} } } });
     }
     if (method === "tools/list") {
       return res.json({ jsonrpc: "2.0", id, result: { tools: TOOLS } });

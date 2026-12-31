@@ -640,7 +640,7 @@ export async function servePaid(tool, req, res, deps = {}) {
         www_authenticate: stripeProbe.value,
       };
     }
-    res.setHeader("WWW-Authenticate", waValues);
+    res.setHeader("WWW-Authenticate", waValues.join(", "));
     res.setHeader("Allow", `${allowedMethod}, OPTIONS`);
     await earlyLog(402, "unpaid");
     return res.status(402).json(probeBody);
@@ -695,7 +695,7 @@ export async function servePaid(tool, req, res, deps = {}) {
         www_authenticate: stripeChallenge.value,
       };
     }
-    res.setHeader("WWW-Authenticate", waValues);
+    res.setHeader("WWW-Authenticate", waValues.join(", "));
     await record(402, { billed: ev.billed || "unpaid", payer: ev.payer });
     return res.status(402).json(body);
   }

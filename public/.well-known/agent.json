@@ -134,7 +134,7 @@
       "endpoint": "/api/x402/vendor-legal-audit",
       "method": "GET",
       "price": {
-        "amount": 0.03,
+        "amount": 0.50,
         "currency": "USDC"
       }
     }
