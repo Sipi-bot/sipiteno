@@ -42,7 +42,7 @@ export const ukOfficersPscTool = {
   serviceName: "Sipiteno UK Officers & PSC",
   tags: ["uk", "companies-house", "officers", "directors", "psc", "kyb", "due-diligence", "agents"],
   description:
-    "Directors, secretaries and persons with significant control (PSC) for any UK company by its Companies House number, plus the company profile (name, status, type, incorporation date, registered address). Data from the official Companies House public register. Useful before B2B onboarding, invoicing, KYB checks or contract negotiations. $0.02 USDC on Base. Not charged if the company number does not exist or the register cannot be read.",
+    "Directors, secretaries and persons with significant control (PSC) for any UK company by its Companies House number, plus the company profile (name, status, type, incorporation date, registered address). Data from the official Companies House public register. Useful before B2B onboarding, invoicing, KYB checks or contract negotiations. $0.15 USDC on Base. Not charged if the company number does not exist or the register cannot be read.",
   params: {
     company_number: {
       description: "UK Companies House number, 8 chars, e.g. 00006400 (omit leading digits is allowed)",

@@ -113,7 +113,7 @@ export const tokenSafetyTool = {
   serviceName: "Sipiteno Base Token Safety",
   tags: ["base", "erc20", "token", "rug-check", "trading-agents", "onchain", "due-diligence"],
   description:
-    "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.02 USDC on Base. Not charged if the chain cannot be read.",
+    "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.10 USDC on Base. Not charged if the chain cannot be read.",
   params: { address: { description: "Token contract address on Base (0x…40 hex)", pattern: "^0x[0-9a-fA-F]{40}$" } },
   required: ["address"],
   exampleQuery: { address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" },

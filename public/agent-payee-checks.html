@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Payee Checks Before an AI Agent Pays an Invoice: VAT, IBAN, Sanctions | Sipiteno</title>
-<meta name="description" content="Three pay-per-call checks before an agent pays a supplier: EU VAT (VIES), IBAN and OFAC sanctions. $0.02 per payee, free previews, no API key, HTTP or MCP.">
+<meta name="description" content="Three pay-per-call checks before an agent pays a supplier: EU VAT (VIES), IBAN and OFAC sanctions. $0.155 per payee, free previews, no API key, HTTP or MCP.">
 <meta name="keywords" content="payee verification api, supplier verification api ai agent, check vat iban sanctions before payment, mcp server vat iban check">
 <link rel="canonical" href="https://sipiteno.com/agent-payee-checks">
 <meta property="og:title" content="Payee Checks Before an AI Agent Pays an Invoice: VAT, IBAN, Sanctions | Sipiteno">
-<meta property="og:description" content="Three pay-per-call checks before an agent pays a supplier: EU VAT (VIES), IBAN and OFAC sanctions. $0.02 per payee, free previews, no API key, HTTP or MCP.">
+<meta property="og:description" content="Three pay-per-call checks before an agent pays a supplier: EU VAT (VIES), IBAN and OFAC sanctions. $0.155 per payee, free previews, no API key, HTTP or MCP.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://sipiteno.com/agent-payee-checks">
 <style>
@@ -30,10 +30,10 @@ li{margin:.35rem 0}
 footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
 </style>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "WebPage", "name": "Payee Checks Before an AI Agent Pays an Invoice: VAT, IBAN, Sanctions", "url": "https://sipiteno.com/agent-payee-checks", "description": "Three pay-per-call checks before an agent pays a supplier: EU VAT (VIES), IBAN and OFAC sanctions. $0.02 per payee, free previews, no API key, HTTP or MCP.", "publisher": {"@type": "Organization", "name": "Sipiteno Ltd", "url": "https://sipiteno.com"}}
+{"@context": "https://schema.org", "@type": "WebPage", "name": "Payee Checks Before an AI Agent Pays an Invoice: VAT, IBAN, Sanctions", "url": "https://sipiteno.com/agent-payee-checks", "description": "Three pay-per-call checks before an agent pays a supplier: EU VAT (VIES), IBAN and OFAC sanctions. $0.155 per payee, free previews, no API key, HTTP or MCP.", "publisher": {"@type": "Organization", "name": "Sipiteno Ltd", "url": "https://sipiteno.com"}}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should an AI agent check before paying a supplier?", "acceptedAnswer": {"@type": "Answer", "text": "At minimum: that the supplier's VAT number is active, that the IBAN is well-formed and matches the BIC, and that the payee is not on a sanctions list. Account-holder verification needs the bank."}}, {"@type": "Question", "name": "How much do the three checks cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.01 for the VAT check and $0.005 each for IBAN and sanctions, so $0.02 per payee. Each has a free preview."}}, {"@type": "Question", "name": "Do I need an API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Payment is the authorisation: the route answers HTTP 402 with the price, the agent pays and retries."}}, {"@type": "Question", "name": "Which sanctions lists are covered?", "acceptedAnswer": {"@type": "Answer", "text": "The US Treasury OFAC SDN and Consolidated lists. EU, UN and UK lists are not included."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should an AI agent check before paying a supplier?", "acceptedAnswer": {"@type": "Answer", "text": "At minimum: that the supplier's VAT number is active, that the IBAN is well-formed and matches the BIC, and that the payee is not on a sanctions list. Account-holder verification needs the bank."}}, {"@type": "Question", "name": "How much do the three checks cost?", "acceptedAnswer": {"@type": "Answer", "text": "$0.05 for the VAT check, $0.005 for IBAN and $0.10 for sanctions, so $0.155 per payee. Each has a free preview."}}, {"@type": "Question", "name": "Do I need an API key?", "acceptedAnswer": {"@type": "Answer", "text": "No. Payment is the authorisation: the route answers HTTP 402 with the price, the agent pays and retries."}}, {"@type": "Question", "name": "Which sanctions lists are covered?", "acceptedAnswer": {"@type": "Answer", "text": "The US Treasury OFAC SDN and Consolidated lists. EU, UN and UK lists are not included."}}]}
 </script>
 </head>
 <body>
@@ -44,11 +44,11 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <h2>The three checks</h2>
 <div class="table-scroll"><table>
 <tr><th>Check</th><th>Question it answers</th><th>Price per call</th><th>Limits, stated plainly</th><th>Page</th></tr>
-<tr><td>EU VAT (VIES)</td><td>Is this VAT number active, and what name and address does VIES disclose?</td><td>$0.01</td><td>Registration status only; it does not prove you deal with that company. Not charged if VIES is down for that country.</td><td><a href="https://sipiteno.com/eu-vat-number-validation-api">EU VAT number validation API</a></td></tr>
+<tr><td>EU VAT (VIES)</td><td>Is this VAT number active, and what name and address does VIES disclose?</td><td>$0.05</td><td>Registration status only; it does not prove you deal with that company. Not charged if VIES is down for that country.</td><td><a href="https://sipiteno.com/eu-vat-number-validation-api">EU VAT number validation API</a></td></tr>
 <tr><td>IBAN</td><td>Is the IBAN well-formed for its country, and does the BIC fit it?</td><td>$0.005</td><td>Does not prove the account exists or who owns it. Runs offline, nothing stored.</td><td><a href="https://sipiteno.com/iban-validation-api">IBAN validation API</a></td></tr>
-<tr><td>Sanctions</td><td>Is this name a potential match on OFAC SDN or Consolidated?</td><td>$0.005</td><td>US OFAC lists only; EU, UN and UK lists are not included. A potential match is a lead for human review, not a legal finding.</td><td><a href="https://sipiteno.com/sanctions-screening-api">Sanctions screening API</a></td></tr>
+<tr><td>Sanctions</td><td>Is this name a potential match on OFAC SDN or Consolidated?</td><td>$0.10</td><td>US OFAC lists only; EU, UN and UK lists are not included. A potential match is a lead for human review, not a legal finding.</td><td><a href="https://sipiteno.com/sanctions-screening-api">Sanctions screening API</a></td></tr>
 </table></div>
-<p>The three separate checks together cost $0.02 per payee: VAT $0.01, IBAN $0.005, sanctions $0.005. A single-call agent-payee-checks route is in deploy and will be linked here only after acceptance tests pass. Until then, bundle-payee-clearance is the one-call payee screen at $0.15/call with free preview.</p>
+<p>The three separate checks together cost $0.155 per payee: VAT $0.05, IBAN $0.005, sanctions $0.10. A single-call agent-payee-checks route is in deploy and will be linked here only after acceptance tests pass. Until then, bundle-payee-clearance is the one-call payee screen at $0.15/call with free preview.</p>
 <h2>How an agent calls them</h2>
 <ul>
 <li>Plain HTTP: call the route; it answers HTTP 402 with payment terms; the agent pays and retries. Rails: x402 in USDC on Base, MPP (Tempo), XRPL by opt-in.</li>
@@ -63,7 +63,7 @@ footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:v
 <h3>What should an AI agent check before paying a supplier?</h3>
 <p>At minimum: that the supplier's VAT number is active, that the IBAN is well-formed and matches the BIC, and that the payee is not on a sanctions list. Account-holder verification needs the bank.</p>
 <h3>How much do the three checks cost?</h3>
-<p>$0.01 for the VAT check and $0.005 each for IBAN and sanctions, so $0.02 per payee. Each has a free preview.</p>
+<p>$0.05 for the VAT check, $0.005 for IBAN and $0.10 for sanctions, so $0.155 per payee. Each has a free preview.</p>
 <h3>Do I need an API key?</h3>
 <p>No. Payment is the authorisation: the route answers HTTP 402 with the price, the agent pays and retries.</p>
 <h3>Which sanctions lists are covered?</h3>

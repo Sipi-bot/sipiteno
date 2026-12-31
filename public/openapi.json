@@ -19638,7 +19638,7 @@
       "get": {
         "operationId": "get_x402_domain_trust",
         "summary": "Check a domain before an agent emails it, pays it or trusts its content",
-        "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.",
+        "description": "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.05 USDC on Base. Not charged if DNS cannot be reached.",
         "tags": [
           "domain",
           "rdap",
@@ -25077,7 +25077,7 @@
     "/api/x402/fatca-giin-check": {
       "get": {
         "summary": "FATCA GIIN Check",
-        "description": "FATCA GIIN check by Sipiteno: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+        "description": "FATCA GIIN check by Sipiteno: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.10 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
         "parameters": [
           {
             "name": "giin",
@@ -36253,7 +36253,7 @@
           "name": "Sipi Catalog Stats",
           "description": "Live x402 catalog market snapshot for agent research.",
           "contact": "sales@sipiteno.com",
-          "price_usdc": "0.003",
+          "price_usdc": "0.005",
           "dry_run": "true"
         },
         "x-sipiteno-params": {
@@ -36341,7 +36341,7 @@
                   "name": "Sipi Catalog Stats",
                   "description": "Live x402 catalog market snapshot for agent research.",
                   "contact": "sales@sipiteno.com",
-                  "price_usdc": "0.003",
+                  "price_usdc": "0.005",
                   "dry_run": "true"
                 }
               },
@@ -36350,7 +36350,7 @@
                 "name": "Sipi Catalog Stats",
                 "description": "Live x402 catalog market snapshot for agent research.",
                 "contact": "sales@sipiteno.com",
-                "price_usdc": "0.003",
+                "price_usdc": "0.005",
                 "dry_run": "true"
               }
             }
@@ -36806,7 +36806,7 @@
     "/api/x402/lookalike-domain-scan": {
       "get": {
         "summary": "Lookalike Domain Scan",
-        "description": "Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type, nameservers, registration date, counts by fuzzer, and low/medium/high risk. $0.04 USDC. Not charged if DNS lookups fail.",
+        "description": "Generate deterministic typosquat and lookalike permutations of a domain (omission, repetition, transposition, keyboard replacement, hyphenation, homoglyph, insertion, TLD swap), resolve them via DNS-over-HTTPS, and enrich registered hits via RDAP. Returns registered lookalikes with fuzzer type, nameservers, registration date, counts by fuzzer, and low/medium/high risk. $0.25 USDC. Not charged if DNS lookups fail.",
         "parameters": [
           {
             "name": "domain",
@@ -51065,7 +51065,7 @@
       "get": {
         "operationId": "get_x402_sanctions_screen",
         "summary": "Screen a person, company, vessel or aircraft name against the U.S",
-        "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy matching over names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.005 USDC on Base. Card plan: sipi_ key.",
+        "description": "Screen a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists before onboarding, paying or shipping. Fuzzy matching over names and aliases, with optional type, country and birth-year filters. Lists pulled live from OFAC, cached 6 h; names are not stored. Returns potential_match or no_match plus scored hits. EU/UN/UK lists not included. $0.10 USDC on Base. Card plan: sipi_ key.",
         "tags": [
           "sanctions",
           "ofac",
@@ -57510,7 +57510,7 @@
       "get": {
         "operationId": "get_x402_store_policy",
         "summary": "Sipiteno Store Policy Card",
-        "description": "Six answers a shopping agent needs before checkout, read from a Shopify store's own Storefront MCP (/api/mcp): return window in days, exchanges, who pays return shipping, international shipping, free-shipping threshold and holiday order cutoff. Each answer quotes the store's sentence and policy URL, plus a 0-6 score. $0.02 USDC on Base. Not charged if the store cannot be reached.",
+        "description": "Six answers a shopping agent needs before checkout, read from a Shopify store's own Storefront MCP (/api/mcp): return window in days, exchanges, who pays return shipping, international shipping, free-shipping threshold and holiday order cutoff. Each answer quotes the store's sentence and policy URL, plus a 0-6 score. $0.10 USDC on Base. Not charged if the store cannot be reached.",
         "tags": [
           "shopify",
           "ecommerce",
@@ -63289,7 +63289,7 @@
       "get": {
         "operationId": "get_x402_token_safety",
         "summary": "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and E...",
-        "description": "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.02 USDC on Base. Not charged if the chain cannot be read.",
+        "description": "Pre-trade check for a Base ERC-20 token from on-chain reads: contract and ERC-20 interface, supply, owner and renounced status, upgradeable proxy, privileged functions in bytecode (mint, blacklist, pause, fee/tax setters, trading switches), Uniswap v3 and Aerodrome v2 pools vs WETH/USDC with quote-side liquidity in USD, owner share of supply, Sourcify verification. Returns ok, review or avoid with reasons. Signals, not advice. $0.10 USDC on Base. Not charged if the chain cannot be read.",
         "tags": [
           "base",
           "erc20",
@@ -64803,7 +64803,7 @@
       "get": {
         "operationId": "get_x402_uk_officers_psc",
         "summary": "Directors, secretaries and persons with significant control (PSC) for any U...",
-        "description": "Directors, secretaries and persons with significant control (PSC) for any UK company by its Companies House number, plus the company profile (name, status, type, incorporation date, registered address). Data from the official Companies House public register. Useful before B2B onboarding, invoicing, KYB checks or contract negotiations. $0.02 USDC on Base. Not charged if the company number does not exist or the register cannot be read.",
+        "description": "Directors, secretaries and persons with significant control (PSC) for any UK company by its Companies House number, plus the company profile (name, status, type, incorporation date, registered address). Data from the official Companies House public register. Useful before B2B onboarding, invoicing, KYB checks or contract negotiations. $0.15 USDC on Base. Not charged if the company number does not exist or the register cannot be read.",
         "tags": [
           "uk",
           "companies-house",
@@ -65923,7 +65923,7 @@
       "get": {
         "operationId": "get_x402_vat_check",
         "summary": "Validate an EU VAT number before invoicing or onboarding a B2B customer",
-        "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
+        "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.05 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
         "tags": [
           "vat",
           "eu",
@@ -146084,7 +146084,7 @@
     "/api/x402/x402-readiness-verdict": {
       "get": {
         "summary": "x402-readiness-verdict",
-        "description": "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, browser-agent readiness (PAYMENT-REQUIRED/body challenge, CORS). Flavor-aware: crypto walls score micro-USDC criteria; AWS Marketplace fiat walls (aws:*) score fiat criteria. Unfetchable = unverifiable, never guessed. $0.10 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
+        "description": "Lighthouse-style audit of an x402 seller endpoint: a bare GET is scored against the wall - 402, x402Version 2, sane amount, 0x payTo, one WWW-Authenticate method=tempo, valid JSON shape, preview discipline, browser-agent readiness (PAYMENT-REQUIRED/body challenge, CORS). Flavor-aware: crypto walls score micro-USDC criteria; AWS Marketplace fiat walls (aws:*) score fiat criteria. Unfetchable = unverifiable, never guessed. $0.25 USDC on Base. Free preview: /api/x402/x402-readiness-verdict-preview.",
         "parameters": [
           {
             "name": "url",

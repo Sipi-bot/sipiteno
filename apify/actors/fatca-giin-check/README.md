@@ -1,6 +1,6 @@
 # Sipiteno FATCA GIIN Check
 
-fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.
+fatca-giin-check: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.10 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.
 
 This Actor calls `https://sipiteno.com/api/x402/fatca-giin-check` with a Sipiteno partner key. Buyers pay through Apify pay-per-event. Suggested price: **$0.05 per result**.
 

@@ -170,7 +170,7 @@ export const storePolicyTool = {
   serviceName: "Sipiteno Store Policy Card",
   tags: ["shopify", "ecommerce", "shopping-agents", "returns", "shipping", "ai-agents"],
   description:
-    "Six answers a shopping agent needs before checkout, read from a Shopify store's own Storefront MCP (/api/mcp): return window in days, exchanges, who pays return shipping, international shipping, free-shipping threshold and holiday order cutoff. Each answer quotes the store's sentence and policy URL, plus a 0-6 score. $0.02 USDC on Base. Not charged if the store cannot be reached.",
+    "Six answers a shopping agent needs before checkout, read from a Shopify store's own Storefront MCP (/api/mcp): return window in days, exchanges, who pays return shipping, international shipping, free-shipping threshold and holiday order cutoff. Each answer quotes the store's sentence and policy URL, plus a 0-6 score. $0.10 USDC on Base. Not charged if the store cannot be reached.",
   params: { domain: { description: "Shopify store domain, e.g. mudwtr.com", pattern: "^[a-z0-9.-]+\\.[a-z]{2,}$" } },
   required: ["domain"],
   exampleQuery: { domain: "mudwtr.com" },

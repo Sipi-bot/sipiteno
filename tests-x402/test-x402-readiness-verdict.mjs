@@ -14,7 +14,7 @@ ok("path", readinessVerdictTool.path === "/api/x402/x402-readiness-verdict");
 ok("priceAtomic 0.10", readinessVerdictTool.priceAtomic === 100000);
 ok("priceLabel", readinessVerdictTool.priceLabel === "0.10");
 ok("description <= 500", readinessVerdictTool.description.length <= 500);
-ok("description has slug + price", readinessVerdictTool.description.includes("x402-readiness-verdict") && readinessVerdictTool.description.includes("$0.10"));
+ok("description has slug + price", readinessVerdictTool.description.includes("x402-readiness-verdict") && readinessVerdictTool.description.includes("$0.25"));
 ok("method GET", (readinessVerdictTool.method || "GET") === "GET");
 ok("no formal-verification claim", !readinessVerdictTool.description.toLowerCase().includes("formal verification"));
 

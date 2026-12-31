@@ -53,7 +53,7 @@ export const domainTrustTool = {
   serviceName: "Sipiteno Domain Trust Check",
   tags: ["domain", "rdap", "whois", "dns", "dmarc", "spf", "phishing", "due-diligence"],
   description:
-    "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.01 USDC on Base. Not charged if DNS cannot be reached.",
+    "Check a domain before an agent emails it, pays it or trusts its content. Returns registration age, registrar, expiry and status (RDAP), nameservers, address and MX records, SPF and DMARC policy, CAA and DNSSEC validation, then an allow, review or block verdict with the reasons (new registration, on hold, expired, no mail auth). $0.05 USDC on Base. Not charged if DNS cannot be reached.",
   params: { domain: { description: "Domain name, e.g. example.com", pattern: "^[a-zA-Z0-9.-]+$" } },
   required: ["domain"],
   exampleQuery: { domain: "example.com" },

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FATCA GIIN Check API, $0.03 per call | Sipiteno</title>
-<meta name="description" content="FATCA GIIN Check: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.03 USDC per call.">
+<title>FATCA GIIN Check API, $0.10 per call | Sipiteno</title>
+<meta name="description" content="FATCA GIIN Check: pay-per-call x402 API on Base. No API key, no account. Free preview endpoint, charged:false, then pay $0.10 USDC per call.">
 <link rel="canonical" href="https://sipiteno.com/x402-tools/fatca-giin-check">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Sipiteno","item":"https://sipiteno.com"},{"@type":"ListItem","position":2,"name":"x402 catalog","item":"https://sipiteno.com/x402-catalog"},{"@type":"ListItem","position":3,"name":"FATCA GIIN Check","item":"https://sipiteno.com/x402-tools/fatca-giin-check"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FATCA GIIN Check","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/fatca-giin-check","description":"validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is…","offers":{"@type":"Offer","price":"0.03","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"FATCA GIIN Check","applicationCategory":"DeveloperApplication","url":"https://sipiteno.com/x402-tools/fatca-giin-check","description":"validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.10 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is…","offers":{"@type":"Offer","price":"0.10","priceCurrency":"USD"}}</script>
 <style>
 :root { color-scheme: dark; }
 * { box-sizing: border-box; }
@@ -31,11 +31,11 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
 <main>
 <p class="crumbs"><a href="/">Sipiteno</a> &rsaquo; <a href="/x402-catalog">x402 catalog</a> &rsaquo; FATCA GIIN Check</p>
 <h1>FATCA GIIN Check</h1>
-<p class="badge"><span class="price">$0.03 per call</span></p>
+<p class="badge"><span class="price">$0.10 per call</span></p>
 <p class="badge">USDC on Base</p>
 <p class="badge">no API key</p>
 <p class="badge">x402 v2</p>
-<p>validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.03 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.</p>
+<p>validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.10 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.</p>
 <p>Agents pay per call with the x402 protocol: the endpoint answers HTTP 402 with a payment challenge, your agent pays from a Base USDC wallet in one header, and the same call returns the full JSON answer. No account, no API key, no monthly plan.</p>
 <p><a class="cta" href="https://sipiteno.com/api/x402/fatca-giin-check-preview">Try the free preview</a><a class="cta ghost" href="https://sipiteno.com/api/x402/fatca-giin-check">Endpoint docs (402 challenge)</a></p>
 <h2>Parameters</h2><ul><li><code>giin</code> (required) - FATCA GIIN, e</li></ul>
@@ -48,7 +48,7 @@ footer { border-top: 1px solid #1e293b; margin-top: 48px; padding-top: 20px; fon
   "charged": false,
   "would_charge": true,
   "input_source": "caller",
-  "decision": "paid call would settle $0.03",
+  "decision": "paid call would settle $0.10",
   "result": { ... }
 }</code></pre>
 <p>Paid call: repeat the same request without <code>-preview</code>; the endpoint answers <code>402</code> with a <code>PAYMENT-REQUIRED</code> challenge, your agent pays the USDC amount from a Base wallet and sends <code>X-PAYMENT</code>, and the same call returns the full JSON answer plus <code>PAYMENT-RESPONSE</code> (settlement receipt).</p>

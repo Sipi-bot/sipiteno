@@ -3,7 +3,7 @@
   "info": {
     "title": "Sipiteno EU VAT Check (VIES)",
     "version": "1.0.0",
-    "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
+    "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.05 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
     "contact": {
       "name": "Sipiteno",
       "url": "https://sipiteno.com",
@@ -20,7 +20,7 @@
       "get": {
         "operationId": "vat_check",
         "summary": "Sipiteno EU VAT Check (VIES)",
-        "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.01 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
+        "description": "Validate an EU VAT number before invoicing or onboarding a B2B customer. Checks the format, then asks the European Commission VIES service whether the number is active and returns the registered name and address where the member state discloses them (Germany and some others do not). Accepts EL or GR for Greece and XI for Northern Ireland. $0.05 USDC on Base. Not charged if VIES is unavailable for that country. Card plan: sipi_ key.",
         "responses": {
           "200": {
             "description": "Successful check. Marketplace calls are authenticated by the partner rail; the JSON body matches the live handler.",
