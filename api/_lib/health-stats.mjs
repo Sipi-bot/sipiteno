@@ -32,7 +32,7 @@ export async function handleHealth(req, res, deps = {}) {
   if (!cronAuthorized(req, env)) return deny(res);
 
   const checks = [];
-  const sql = getSql(env);
+  const sql = getSql(env, deps.fetch);
   const ping = sql ? await pgPing(sql, 4000) : await rpc(env, fetchImpl, "sos_ping", {}, 4000);
   const dbUp = Boolean(ping.data && ping.data.ok);
   checks.push({ route: sql ? "db" : "supabase", up: dbUp, http_status: dbUp ? 200 : 0 });
