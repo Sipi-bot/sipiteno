@@ -12,7 +12,7 @@ const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : 
 function mkRes() { return { code: 0, h: {}, body: undefined, text: undefined, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, send(b) { this.text = b; return this; }, end() { return this; }, setHeader(k, v) { this.h[k.toLowerCase()] = v; } }; }
 async function call(body, deps = {}, method = "POST", headers = { "content-type": "application/json" }) {
   const res = mkRes();
-  await handler({ method, headers, body }, res, deps);
+  await handler({ method, headers, body }, res, { lookup: async () => [{ address: "76.76.21.21", family: 4 }], ...deps });
   return res;
 }
 const rpc = (method, params, id = 1) => ({ jsonrpc: "2.0", id, method, ...(params ? { params } : {}) });
@@ -204,7 +204,7 @@ ok(atomicToDecimal("10000000000000000", 18) === "0.01" && atomicToDecimal("5000"
 // existing /mcp unchanged
 {
   const full = toolList(false);
-  const declared = JSON.parse(fs.readFileSync("public/.well-known/mcp.json", "utf8")).tools;
+  const declared = Number(JSON.parse(fs.readFileSync("public/.well-known/mcp.json", "utf8")).tools);
   ok(full.length === declared, "/mcp tools/list returns declared " + declared + " tools (" + full.length + ")");
 }
 
