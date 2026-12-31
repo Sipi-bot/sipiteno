@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x402 Delivery Receipt and Payment Proof | Sipiteno</title>
+<meta name="description" content="Prove what was requested, what settled, what was delivered and whether retry is safe. Attribution marker plus settled tx hash, no invented revenue.">
+<link rel="canonical" href="https://sipiteno.com/x402-delivery-receipt">
+<meta property="og:title" content="x402 Delivery Receipt and Payment Proof | Sipiteno">
+<meta property="og:description" content="Prove what was requested, what settled, what was delivered and whether retry is safe. Attribution marker plus settled tx hash, no invented revenue.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://sipiteno.com/x402-delivery-receipt">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--bg:#fff;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:880px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.9rem;line-height:1.25;margin:.2rem 0 1rem}h2{font-size:1.3rem;margin:2.2rem 0 .8rem}
+p.lead{font-size:1.08rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.6rem;padding:1.1rem 1.25rem;margin:1.4rem 0}
+li{margin:.35rem 0}footer{border-top:1px solid var(--line);margin-top:3rem;padding-top:1rem;color:var(--mut);font-size:.85rem}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "x402 Delivery Receipt and Payment Proof", "url": "https://sipiteno.com/x402-delivery-receipt", "description": "Prove what was requested, what settled, what was delivered and whether retry is safe. Attribution marker plus settled tx hash, no invented revenue.", "provider": {"@type": "Organization", "name": "Sipiteno Ltd", "url": "https://sipiteno.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What counts as originated?", "acceptedAnswer": {"@type": "Answer", "text": "A marker in the seller log plus a settled hash to the seller payTo from an external buyer."}}, {"@type": "Question", "name": "Are test calls revenue?", "acceptedAnswer": {"@type": "Answer", "text": "No. Own-wallet calls, tests, canaries and probes are not revenue and not client proof."}}, {"@type": "Question", "name": "Is a signed receipt live today?", "acceptedAnswer": {"@type": "Answer", "text": "Signed receipts are spec only today. Attribution marker and matching are live; do not claim signed receipt availability until key and verifier are live."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Sipiteno", "item": "https://sipiteno.com/"}, {"@type": "ListItem", "position": 2, "name": "A payment hash is not a delivery receipt.", "item": "https://sipiteno.com/x402-delivery-receipt"}]}</script>
+</head>
+<body>
+<main>
+<p><a href="https://sipiteno.com/">Sipiteno</a> / <a href="https://sipiteno.com/three-doors#seller">For x402 sellers</a></p>
+<h1>A payment hash is not a delivery receipt.</h1>
+<p class="lead">Settlement proves money moved. It does not prove the buyer received a usable answer. A useful receipt connects marker, route, request hash, response hash, status, amount, payTo, transaction hash, timestamp and retry verdict.</p>
+<h2>What we check</h2>
+<ul>
+<li>Attribution marker is echoed on the unpaid 402 and logged on the paid call</li>
+<li>Route, request hash and response hash are recorded</li>
+<li>HTTP status and amount match the quote</li>
+<li>payTo and settled transaction hash match the seller wallet</li>
+<li>Timestamp orders quote, settlement and delivery</li>
+<li>Retry verdict says whether a second call is safe or would double-pay</li>
+</ul>
+<div class="card">
+<p><strong>Run a free receipt readiness sample.</strong> Send one route and we return dated evidence, not a score invented from a listing.</p>
+<p><a href="https://sipiteno.com/three-doors?utm_source=seo&amp;utm_medium=page&amp;utm_campaign=x402-delivery-receipt#seller">Run a free receipt readiness sample</a></p>
+<p>If the sample verifies a material gap, the $149 Seller Fix Sprint is credited toward the $750 Organic Payer Audit within 14 days. A 15% referral share applies only to originated verified external paid calls with marker plus settled transaction hash. Prices are before any tax that may apply.</p>
+</div>
+<h2>Questions</h2>
+<h3>What counts as originated?</h3>
+<p>A marker in the seller log plus a settled hash to the seller payTo from an external buyer.</p>
+<h3>Are test calls revenue?</h3>
+<p>No. Own-wallet calls, tests, canaries and probes are not revenue and not client proof.</p>
+<h3>Is a signed receipt live today?</h3>
+<p>Signed receipts are spec only today. Attribution marker and matching are live; do not claim signed receipt availability until key and verifier are live.</p>
+<p>Related: <a href="https://sipiteno.com/three-doors#seller">Seller door</a> / <a href="https://sipiteno.com/agent-paid-no-response">Agent paid but got no response</a> / <a href="https://sipiteno.com/x402-endpoint-not-getting-paid">x402 endpoint not getting paid</a></p>
+<footer>Sipiteno Ltd. Prices are before any tax that may apply. Signed receipts are spec only today.</footer>
+</main>
+</body>
+</html>
