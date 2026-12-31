@@ -108,8 +108,8 @@ export function assess(f) {
 export const tokenSafetyTool = {
   slug: "token-safety",
   path: "/api/x402/token-safety",
-  priceAtomic: 20000,
-  priceLabel: "0.02",
+  priceAtomic: 100000,
+  priceLabel: "0.10",
   serviceName: "Sipiteno Base Token Safety",
   tags: ["base", "erc20", "token", "rug-check", "trading-agents", "onchain", "due-diligence"],
   description:
@@ -225,7 +225,7 @@ export const tokenSafetyTool = {
     },
   validate(q) {
     const a = String(q.address || "").trim();
-    if (!isAddr(a)) return { ok: false, error: "invalid_address", hint: "address=0x…(40 hex) token contract on Base" };
+    if (!isAddr(a) || a.toLowerCase() === ZERO) return { ok: false, error: "invalid_address", hint: "address=0x…(40 hex, non-zero) token contract on Base" };
     return { ok: true, value: { address: a } };
   },
   async run({ address }, { fetch: fetchImpl, env, lookup }) {

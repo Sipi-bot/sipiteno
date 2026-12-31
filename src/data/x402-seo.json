@@ -31,16 +31,16 @@
    "slug": "token-safety",
    "page": "token-safety",
    "name": "Base Token Safety",
-   "price": "$0.02",
-   "priceAtomic": 20000,
+   "price": "$0.10",
+   "priceAtomic": 100000,
    "path": "/api/x402/token-safety"
   },
   {
    "slug": "domain-trust",
    "page": "domain-trust",
    "name": "Domain Trust Check",
-   "price": "$0.01",
-   "priceAtomic": 10000,
+   "price": "$0.05",
+   "priceAtomic": 50000,
    "path": "/api/x402/domain-trust"
   },
   {
@@ -55,8 +55,8 @@
    "slug": "vat-check",
    "page": "vat-check",
    "name": "EU VAT Check (VIES)",
-   "price": "$0.01",
-   "priceAtomic": 10000,
+   "price": "$0.05",
+   "priceAtomic": 50000,
    "path": "/api/x402/vat-check"
   },
   {
@@ -79,8 +79,8 @@
    "slug": "store-policy",
    "page": "store-policy",
    "name": "Store Policy Card",
-   "price": "$0.02",
-   "priceAtomic": 20000,
+   "price": "$0.10",
+   "priceAtomic": 100000,
    "path": "/api/x402/store-policy"
   },
   {
@@ -103,8 +103,8 @@
    "slug": "sanctions-screen",
    "page": "sanctions-screen",
    "name": "Sanctions Name Screen (OFAC)",
-   "price": "$0.005",
-   "priceAtomic": 5000,
+   "price": "$0.10",
+   "priceAtomic": 100000,
    "path": "/api/x402/sanctions-screen"
   },
   {
@@ -183,8 +183,8 @@
    "slug": "uk-officers-psc",
    "page": "uk-officers-psc",
    "name": "UK Officers & PSC",
-   "price": "$0.02",
-   "priceAtomic": 20000,
+   "price": "$0.15",
+   "priceAtomic": 150000,
    "path": "/api/x402/uk-officers-psc"
   },
   {
@@ -1447,8 +1447,8 @@
    "slug": "vendor-legal-audit",
    "page": "vendor-legal-audit",
    "name": "Vendor Legal & ToS Risk Audit",
-   "price": "$0.03",
-   "priceAtomic": 30000,
+   "price": "$0.50",
+   "priceAtomic": 500000,
    "path": "/api/x402/vendor-legal-audit"
   },
   {
@@ -1599,8 +1599,8 @@
    "slug": "x402-readiness-verdict",
    "page": "x402-readiness-verdict",
    "name": "x402 Readiness Verdict",
-   "price": "$0.10",
-   "priceAtomic": 100000,
+   "price": "$0.25",
+   "priceAtomic": 250000,
    "path": "/api/x402/x402-readiness-verdict"
   },
   {
@@ -5463,8 +5463,8 @@
    "slug": "lookalike-domain-scan",
    "page": "lookalike-domain-scan",
    "name": "Lookalike Domain Scan",
-   "price": "$0.04",
-   "priceAtomic": 40000,
+   "price": "$0.25",
+   "priceAtomic": 250000,
    "path": "/api/x402/lookalike-domain-scan"
   },
   {
@@ -5535,8 +5535,8 @@
    "slug": "fatca-giin-check",
    "page": "fatca-giin-check",
    "name": "FATCA GIIN Check",
-   "price": "$0.03",
-   "priceAtomic": 30000,
+   "price": "$0.10",
+   "priceAtomic": 100000,
    "path": "/api/x402/fatca-giin-check"
   },
   {

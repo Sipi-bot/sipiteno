@@ -668,8 +668,8 @@ export function readinessVerdict({ url }, wall, now = Date.now()) {
 export const readinessVerdictTool = {
   slug: "x402-readiness-verdict",
   path: "/api/x402/x402-readiness-verdict",
-  priceAtomic: 100000,
-  priceLabel: "0.10",
+  priceAtomic: 250000,
+  priceLabel: "0.25",
   serviceName: "Sipiteno x402 Readiness Verdict",
   tags: ["x402", "readiness", "launch", "audit", "402", "wall", "seller", "agents", "monetization", "verdict"],
   description:

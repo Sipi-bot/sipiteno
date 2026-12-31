@@ -37,8 +37,8 @@ const pscItem = (i) => ({
 export const ukOfficersPscTool = {
   slug: "uk-officers-psc",
   path: "/api/x402/uk-officers-psc",
-  priceAtomic: 20000,
-  priceLabel: "0.02",
+  priceAtomic: 150000,
+  priceLabel: "0.15",
   serviceName: "Sipiteno UK Officers & PSC",
   tags: ["uk", "companies-house", "officers", "directors", "psc", "kyb", "due-diligence", "agents"],
   description:

@@ -698,8 +698,8 @@ export const vendorLegalAuditTool = {
   slug: "vendor-legal-audit",
   path: "/api/x402/vendor-legal-audit",
   method: "GET",
-  priceAtomic: 30000,
-  priceLabel: "0.03",
+  priceAtomic: 500000,
+  priceLabel: "0.50",
   serviceName: "Sipiteno Vendor Legal & ToS Risk Audit",
   tags: ["legal", "compliance", "tos", "privacy", "dpa", "vendor-risk", "procurement-agents"],
   description:

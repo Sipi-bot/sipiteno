@@ -208,8 +208,8 @@ const TYPES = ["individual", "entity", "vessel", "aircraft", "any"];
 export const sanctionsScreenTool = {
   slug: "sanctions-screen",
   path: "/api/x402/sanctions-screen",
-  priceAtomic: 5000,
-  priceLabel: "0.005",
+  priceAtomic: 100000,
+  priceLabel: "0.10",
   serviceName: "Sipiteno Sanctions Name Screen (OFAC)",
   tags: ["sanctions", "ofac", "sdn", "aml", "kyc", "kyb", "compliance", "screening"],
   description:

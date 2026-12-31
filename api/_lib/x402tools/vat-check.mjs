@@ -18,8 +18,8 @@ const dis = (v) => (v && v !== "---" ? v : null);
 export const vatCheckTool = {
   slug: "vat-check",
   path: "/api/x402/vat-check",
-  priceAtomic: 10000,
-  priceLabel: "0.01",
+  priceAtomic: 50000,
+  priceLabel: "0.05",
   serviceName: "Sipiteno EU VAT Check (VIES)",
   tags: ["vat", "eu", "vies", "b2b", "invoicing", "compliance", "kyb"],
   description:

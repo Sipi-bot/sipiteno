@@ -48,8 +48,8 @@ export function decide(f, now = Date.now()) {
 export const domainTrustTool = {
   slug: "domain-trust",
   path: "/api/x402/domain-trust",
-  priceAtomic: 10000,
-  priceLabel: "0.01",
+  priceAtomic: 50000,
+  priceLabel: "0.05",
   serviceName: "Sipiteno Domain Trust Check",
   tags: ["domain", "rdap", "whois", "dns", "dmarc", "spf", "phishing", "due-diligence"],
   description:
