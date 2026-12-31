@@ -1,5 +1,5 @@
 {
- "count": 1045,
+ "count": 1047,
  "minPrice": "$0.001",
  "maxPrice": "$1.50",
  "tools": [
@@ -1674,6 +1674,22 @@
    "price": "$0.015",
    "priceAtomic": 15000,
    "path": "/api/x402/geo-ai-visibility-audit"
+  },
+  {
+   "slug": "company-dossier",
+   "page": "company-dossier",
+   "name": "Live B2B Company Dossier API",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/company-dossier"
+  },
+  {
+   "slug": "agent-pay-guard",
+   "page": "agent-pay-guard",
+   "name": "Agent Pay Guard",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/agent-pay-guard"
   },
   {
    "slug": "x402-receipt-verdict",
