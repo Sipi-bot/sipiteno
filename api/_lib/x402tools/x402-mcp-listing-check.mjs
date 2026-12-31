@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // x402-mcp-listing-check: grade any MCP server on agent discoverability.
 // Dec 2026 signal: Google launched an Agent Registry and buyers pre-check
 // remote MCP servers before connecting - a server that fails the JSON-RPC
@@ -96,7 +97,7 @@ export const mcpListingCheckTool = {
     return j;
   },
   async run(v, ctx) {
-    const _f = ctx?.fetch || fetch;
+    const _f = wrapFetch(ctx?.fetch || fetch);
     const defs = [
       { key: "server_reachable", weight: 25, fix: "Serve MCP at a standard path (/mcp or /api/mcp) so directories can find it." },
       { key: "initialize_handshake", weight: 25, fix: "Answer the JSON-RPC initialize method with a result containing protocolVersion - agents abort without it." },

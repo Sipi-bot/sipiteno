@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // x402-lnbtc-readiness: is this paid endpoint ready for the Lightning x402
 // channel that the AgentPay402 MCP alpha (x402 Inc., 13-14 Dec 2026) put in
 // front of Claude and Muse agents - L402 / lnbtc scheme extension over
@@ -144,7 +145,7 @@ export const lnbtcReadinessTool = {
     }
   },
   async run(v, { fetch: fetchImpl = fetch } = {}) {
-    const _f = fetchImpl;
+    const _f = wrapFetch(fetchImpl);
     const now = Date.now();
     const hit = cache.byUrl.get(v.url);
     if (hit && now - hit.at < TTL_MS) {

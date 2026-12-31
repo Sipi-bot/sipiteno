@@ -1,11 +1,11 @@
-import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
+import { assertPublicHttpUrl, PROD_FETCH_SYM } from "../ssrf-guard.mjs";
 // Shared helpers for sipiteno x402 tools: JSON fetch with timeout, DNS-over-HTTPS resolver, domain validation.
 export const UA = "SipitenoBot/1.0 (+https://sipiteno.com)";
 export const UPSTREAM_TIMEOUT_MS = 5000;
 
 export function capFetchTimeout(fetchImpl, ms = UPSTREAM_TIMEOUT_MS) {
   const inner = fetchImpl || fetch;
-  return (url, init = {}) => {
+  const wrapped = (url, init = {}) => {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), ms);
     const signal = init.signal && typeof AbortSignal.any === "function"
@@ -13,6 +13,8 @@ export function capFetchTimeout(fetchImpl, ms = UPSTREAM_TIMEOUT_MS) {
       : ctl.signal;
     return Promise.resolve(inner(url, { ...init, signal })).finally(() => clearTimeout(timer));
   };
+  if (inner === globalThis.fetch || inner?.[PROD_FETCH_SYM]) wrapped[PROD_FETCH_SYM] = true;
+  return wrapped;
 }
 
 export async function fetchJson(fetchImpl, url, { timeout = UPSTREAM_TIMEOUT_MS, headers = {}, method = "GET", body, lookup } = {}) {

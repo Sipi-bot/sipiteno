@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // x402-quote-stability-check: hit a paid endpoint's 402 several times and
 // verify the quote does not move. Dec 2026 signal: paidfor.dev's failure
 // taxonomy (the niche's independent audit) flags sellers for payto_changed,
@@ -94,7 +95,7 @@ export const quoteStabilityCheckTool = {
     return { ok: true, value: { url } };
   },
   async run(v, ctx) {
-    const _f = ctx?.fetch || fetch;
+    const _f = wrapFetch(ctx?.fetch || fetch);
     const amounts = [];
     const paytos = [];
     let answered = 0;

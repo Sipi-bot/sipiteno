@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // x402-monetization-gateway-readiness: check whether a paid endpoint is ready
 // for Cloudflare Monetization Gateway (GA docs, Dec 2026). MG settles x402 v2
 // via the PAYMENT-REQUIRED response header (Base64 JSON with accepts: CAIP-2
@@ -68,7 +69,7 @@ export const mgReadinessTool = {
     return { ok: true, value: { url } };
   },
   async run(v, ctx) {
-    const _f = ctx?.fetch || fetch;
+    const _f = wrapFetch(ctx?.fetch || fetch);
     const defs = [
       { key: "paid_402", weight: 20 },
       { key: "payment_required_header", weight: 30 },

@@ -18,6 +18,7 @@ import { extractRapidApiSecret, extractBearer } from "./partner-auth.mjs";
 import { attachPaidReceipt } from "./paid-receipt.mjs";
 import { applyParamAliases } from "./x402tools/preview.mjs";
 import { capFetchTimeout } from "./x402tools/common.mjs";
+import { wrapFetch } from "./ssrf-guard.mjs";
 import { wrapSuccessJson } from "./kristo-seller-next-step.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./referral.mjs";
 
@@ -567,13 +568,18 @@ export function unpaidChallengePayload(tool, env = process.env, req = null) {
 
 export async function servePaid(tool, req, res, deps = {}) {
   const fetchImpl = deps.fetch || fetch;
-  const toolFetch = capFetchTimeout(fetchImpl);
+  const toolFetch = wrapFetch(capFetchTimeout(fetchImpl));
   const env = deps.env || process.env;
   wrapSuccessJson(res, tool, env);
   setCommonHeaders(res);
   for (const [k, v] of Object.entries(attributionResponseHeaders(req))) res.setHeader(k, v);
   if (req.method === "OPTIONS") return res.status(204).end();
   const allowedMethod = tool.method === "POST" ? "POST" : "GET";
+  const reqMethod = String(req.method || "GET").toUpperCase();
+  if (reqMethod !== allowedMethod && reqMethod !== "HEAD" && !(allowedMethod === "POST" && reqMethod === "GET")) {
+    res.setHeader("Allow", `${allowedMethod}, OPTIONS`);
+    return res.status(405).json({ ok: false, error: "method_not_allowed", charged: false, tool: tool.slug, allowed: allowedMethod, got: reqMethod });
+  }
   const earlyLog = (status, billed) => logCall({ route: tool.path, http_status: status, billed: isHealthProbe(req) ? "health" : billed }, { env, fetch: fetchImpl, req });
   const PAY_TO = String(env.SIPI_X402_PAY_TO_WALLET || "").trim();
   if (!PAY_TO) { await earlyLog(503, "error"); return res.status(503).json({ error: "not_configured" }); }

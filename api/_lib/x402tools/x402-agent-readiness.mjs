@@ -1,3 +1,4 @@
+import { wrapFetch } from "../ssrf-guard.mjs";
 // x402-agent-readiness: grade how ready a domain is for agentic-economy traffic.
 // Dec 2026 market signal: ACI Worldwide launched "ACI Agentic Commerce" for
 // merchants (Dec 5-9) - merchants now need to SEE and serve agent traffic.
@@ -96,7 +97,7 @@ export const agentReadinessTool = {
     return "F";
   },
   async run(v, ctx) {
-    const _f = ctx?.fetch || fetch;
+    const _f = wrapFetch(ctx?.fetch || fetch);
     const origin = v.url;
     const checks = [];
     const fixes = [];
