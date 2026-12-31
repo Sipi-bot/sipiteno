@@ -8728,6 +8728,57 @@
       "x402Version": 2
     },
     {
+      "url": "https://sipiteno.com/api/x402/shopify-tax-filing-check",
+      "description": "shopify-tax-filing-check: Shopify Tax automated filing ends for sales after 31 Dec 2026 - who files the next US state sales tax return? Per-state rule engine over 50 states: economic nexus thresholds, supported filing frequencies, first uncovered return and its 2027 due date (weekend adjusted). Send states=CA,TX or states=all, optional sales_by_state= JSON. $0.005 USDC on Base. Preview at /api/x402/shopify-tax-filing-check-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "shopify",
+      "tags": [
+        "shopify",
+        "sales-tax",
+        "compliance",
+        "us",
+        "ecommerce"
+      ],
+      "serviceName": "Sipiteno Shopify Tax Filing Chec",
+      "path": "/api/x402/shopify-tax-filing-check",
+      "method": "GET",
+      "priceUsdc": 0.005,
+      "price_usdc": "0.005",
+      "preview": "https://sipiteno.com/api/x402/shopify-tax-filing-check-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "5000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-startup-signal-lookup",
       "description": "GitHub engineering signals for a tracked startup org (x402-startup-signal-lookup): 14-day commit velocity, velocity change, contributors, contributor growth, new repos, signal type (deceleration, deploy spike, hiring burst, framework migration), stage, geography and sector. 921 GitHub orgs across 20 sectors, quarterly snapshots. Agents use it for VC due diligence, lead gen and market maps before a call. $0.005 USDC on Base. Params: org= (required, GitHub org slug), sector= (optional filter).",
       "methods": [
@@ -51045,7 +51096,7 @@
   "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-30T18:23:10.961Z",
+  "generated_at": "2026-12-31T06:16:32.110Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -54851,6 +54902,29 @@
         "deforestation"
       ],
       "preview": "https://sipiteno.com/api/x402/eudr-scope-check-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.shopify-tax-filing-check",
+      "name": "shopify-tax-filing-check",
+      "serviceName": "Sipiteno Shopify Tax Filing Chec",
+      "description": "shopify-tax-filing-check: Shopify Tax automated filing ends for sales after 31 Dec 2026 - who files the next US state sales tax return? Per-state rule engine over 50 states: economic nexus thresholds, supported filing frequencies, first uncovered return and its 2027 due date (weekend adjusted). Send states=CA,TX or states=all, optional sales_by_state= JSON. $0.005 USDC on Base. Preview at /api/x402/shopify-tax-filing-check-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/shopify-tax-filing-check",
+      "method": "GET",
+      "price_atomic": 5000,
+      "price_usdc": "0.005",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "shopify",
+      "tags": [
+        "shopify",
+        "sales-tax",
+        "compliance",
+        "us",
+        "ecommerce"
+      ],
+      "preview": "https://sipiteno.com/api/x402/shopify-tax-filing-check-preview",
       "owner_url": "https://sipiteno.com"
     },
     {

@@ -1,5 +1,5 @@
 {
- "count": 1032,
+ "count": 1033,
  "minPrice": "$0.001",
  "maxPrice": "$1.50",
  "tools": [
@@ -1410,6 +1410,14 @@
    "price": "$0.005",
    "priceAtomic": 5000,
    "path": "/api/x402/eudr-scope-check"
+  },
+  {
+   "slug": "shopify-tax-filing-check",
+   "page": "shopify-tax-filing-check",
+   "name": "Shopify Tax Filing Check",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/shopify-tax-filing-check"
   },
   {
    "slug": "x402-startup-signal-lookup",
