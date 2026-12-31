@@ -1,6 +1,7 @@
 // Durable daily limit for the free agent-pay-guard preview, shared across serverless instances.
 // Stores only an HMAC of the client IP, never the raw IP. Rows older than 3 days are pruned.
 import crypto from "node:crypto";
+import * as defaultPg from "./pg.mjs";
 
 export const APG_DAY_CAP = 10;
 const memory = new Map();
@@ -24,7 +25,7 @@ export async function agentPayGuardDailyLimit(req, res, deps = {}) {
   const scope = environment === "production" ? "production" : environment + ":" + String(env.VERCEL_DEPLOYMENT_ID || env.VERCEL_URL || "local");
   let hits;
   try {
-    const pg = deps.pg || await import("./pg.mjs");
+    const pg = deps.pg || defaultPg;
     const sql = deps.sql || pg.getSql(env);
     if (sql) {
       const secret = String(env.RECEIPT_HMAC_SECRET || pg.pgUrl(env) || "agent-pay-guard-preview");
@@ -42,7 +43,7 @@ export async function agentPayGuardDailyLimit(req, res, deps = {}) {
                 hits integer NOT NULL,
                 PRIMARY KEY (scope, day, ip_hash)
               )`;
-              await sql`DELETE FROM public.agent_pay_guard_preview_usage WHERE day < CURRENT_DATE - 3`;
+              try { await sql`DELETE FROM public.agent_pay_guard_preview_usage WHERE day < CURRENT_DATE - 3`; } catch { /* pruning is best-effort */ }
             })().catch((e) => { schemaPromise = null; throw e; });
           }
           await schemaPromise;
@@ -54,7 +55,7 @@ export async function agentPayGuardDailyLimit(req, res, deps = {}) {
           WHERE public.agent_pay_guard_preview_usage.hits < ${APG_DAY_CAP}
           RETURNING hits`;
       })();
-      const rows = await pg.raceTimeout(work, 5000, null);
+      const rows = await pg.raceTimeout(work, 10000, null);
       if (!Array.isArray(rows)) throw new Error("limit_store_unavailable");
       hits = rows.length ? Number(rows[0].hits) : null;
     } else {
@@ -80,7 +81,10 @@ export async function agentPayGuardDailyLimit(req, res, deps = {}) {
         hits = memoryTake(scope + ":" + day + ":" + crypto.createHash("sha256").update(ip).digest("hex"));
       }
     }
-  } catch {
+  } catch (e) {
+    const code = String((e && (e.code || e.name)) || "unknown").replace(/[^a-zA-Z0-9_.-]/g, "").slice(0, 60);
+    const known = ["limit_store_unavailable", "limit_store_not_configured"].includes(e && e.message) ? e.message : "";
+    console.error("[agent-pay-guard-limit]", code, known);
     res.setHeader("Cache-Control", "no-store");
     res.status(503).json({ ok: false, preview: true, charged: false, error: "preview_limit_unavailable", paid_endpoint: "/api/x402/agent-pay-guard" });
     return false;
