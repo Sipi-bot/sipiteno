@@ -60,6 +60,7 @@ function acceptsFor(tool) {
 }
 
 function previewFor(path) {
+  if (path === "/api/x402/subject-line-length-preview") return "https://sipiteno.com/api/x402/subject-line-length-free-preview";
   return path === "/api/x402" ? "https://sipiteno.com/api/x402-preview" : `https://sipiteno.com${path}-preview`;
 }
 
@@ -149,7 +150,7 @@ for (const f of ["public/.well-known/x402", "public/.well-known/x402.json"]) {
     headers: ["X-PaidByBots-Ref", "X-Sipi-Referral"],
     spec: "https://paidbybots.com/attribution-spec",
     signed_receipt_spec: "https://paidbybots.com/attribution-spec",
-    echo: "Unpaid 402 echoes sanitized values in response headers and body.attribution; paid success logs the referrer and may return a signed receipt.",
+    echo: "Unpaid 402 echoes sanitized values in response headers and body.attribution; paid success logs the referrer. Signed receipts are spec only today and are not returned live.",
   };
   applyDiscoveryFacilitator(d, process.env);
   const next = JSON.stringify(d, null, 2) + "\n";

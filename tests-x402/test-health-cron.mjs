@@ -31,6 +31,11 @@ const env = { CRON_SECRET: "cron", SOS_SUPABASE_URL: "https://example.supabase.c
 const calls = [];
 const fetchMock = async (url, init) => {
   calls.push({ url, method: (init && init.method) || "GET", headers: (init && init.headers) || {} });
+  if (String(url).includes("/rest/v1/rpc/sos_sipiteno_pg")) {
+    const q = JSON.parse(init.body).p_query;
+    calls[calls.length - 1].query = q;
+    return { ok: true, json: async () => q === "SELECT 1 AS ok" ? [{ ok: 1 }] : [] };
+  }
   if (String(url).includes("/rest/v1/rpc/sos_ping")) return { ok: true, json: async () => ({ ok: true }) };
   if (String(url).includes("/rest/v1/rpc/sos_log_call")) return { ok: true, json: async () => ({ ok: true }) };
   if (String(url).includes("/rest/v1/rpc/sos_prune_calls")) return { ok: true, json: async () => ({ ok: true, deleted: 0, older_than_days: 90 }) };
@@ -49,8 +54,8 @@ res = mockRes();
 calls.length = 0;
 await handleHealth({ method: "GET", headers: { authorization: "Bearer cron" } }, res, { env, fetch: fetchMock, origin: ORIGIN });
 ok(res.statusCode === 200 && res.body && res.body.ok === true, "health with cron secret -> 200 ok");
-ok(calls.some((c) => c.url.includes("sos_ping")) && HEALTH_TARGETS.every((t) => calls.some((c) => c.url === ORIGIN + t.route)), "health pings supabase + every target");
-ok(calls.some((c) => c.url.includes("sos_prune_calls")) && res.body && res.body.retention_days === 90, "health prunes calls older than 90 days");
+ok(calls.some((c) => c.query === "SELECT 1 AS ok") && HEALTH_TARGETS.every((t) => calls.some((c) => c.url === ORIGIN + t.route)), "health pings supabase + every target");
+ok(calls.some((c) => c.query && c.query.startsWith("DELETE FROM public.call_log WHERE")) && res.body && res.body.retention_days === 90, "health prunes calls older than 90 days");
 ok(calls.filter((c) => c.url.startsWith(ORIGIN)).every((c) => c.headers["x-sipiteno-health"] === "1"), "health probes send the health header");
 
 res = mockRes();

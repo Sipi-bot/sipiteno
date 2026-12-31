@@ -128,7 +128,7 @@ lines.push("- OpenAPI: https://sipiteno.com/openapi.json");
 lines.push("- Postman collection (all ops, importable by URL): https://sipiteno.com/postman_collection.json");
 lines.push(`- Full tool list (${F.count} tools with price): https://sipiteno.com/llms-full.txt`);
 lines.push("- Sitemap: https://sipiteno.com/sitemap.xml");
-lines.push("- Attribution supported: send X-PaidByBots-Ref and/or X-Sipi-Referral on paid calls; the unpaid 402 echoes sanitized values in response headers and body.attribution, and paid success logs the referrer and may return a signed receipt. Spec and signed receipt spec: https://paidbybots.com/attribution-spec");
+lines.push("- Attribution supported: send X-PaidByBots-Ref and/or X-Sipi-Referral on paid calls; the unpaid 402 echoes sanitized values in response headers and body.attribution, and paid success logs the referrer. Signed receipts are spec only today and are not returned live. Attribution and signed receipt spec: https://paidbybots.com/attribution-spec");
 lines.push("");
 lines.push("## Other Sipiteno offers");
 lines.push("");
@@ -189,7 +189,7 @@ const exampleBlock = [
 ].join("\n");
 const full = [START, "", `## x402 tools: full list (${F.count} paid tools)`, "", `Pay per call in USDC on Base, ${RANGE} per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.`, ""];
 for (const t of [...F.tools].sort((a, b) => a.slug.localeCompare(b.slug))) {
-  full.push(`- [${t.name}](${link(t)}): ${t.price} per call`);
+  full.push(`- [${t.name}](${link(t)}) (${t.slug}): ${t.price} per call`);
 }
 full.push("", END, "");
 for (const file of ["llms-full.txt", "public/llms-full.txt"]) {

@@ -1,5 +1,5 @@
-// Persistence for card-rail API keys. Primary: Neon Postgres already used by
-// the call log (DATABASE_URL_POSTGRES_URL / POSTGRES_URL). Fallback: Upstash /
+// Persistence for card-rail API keys. Primary: Supabase Postgres already used by
+// the call log (SOS_SUPABASE_URL / SOS_SUPABASE_KEY / SOS_DB_KEY). Fallback: Upstash /
 // Vercel KV REST (KV_REST_API_URL + KV_REST_API_TOKEN, or UPSTASH_REDIS_REST_*).
 // Tests inject createMemoryBillingStore().
 import { getSql, raceTimeout } from "./pg.mjs";
@@ -20,6 +20,7 @@ export function billingStoreKind(env = process.env) {
 }
 
 async function ensureBillingSchema(sql) {
+  if (sql && sql.storage === "supabase") return true;
   if (!sql || ENSURED.has(sql)) return true;
   await sql`
     CREATE TABLE IF NOT EXISTS public.billing_api_keys (

@@ -10097,6 +10097,618 @@
       "x402Version": 2
     },
     {
+      "url": "https://sipiteno.com/api/x402/usdc-deliverability-check",
+      "description": "Before an agent sends USDC, check whether the payment can actually arrive. Circle freezes addresses one chain at a time, so the same address can be frozen on Ethereum and still open on Base. This check calls isBlacklisted() live on the native USDC contracts of Ethereum, Base, Arbitrum and Polygon, and screens the address against the OFAC SDN digital-currency list. Returns land, hold or stop with per-chain detail. $0.02 USDC on Base. Free preview at /api/x402/usdc-deliverability-check-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "usdc",
+      "tags": [
+        "usdc",
+        "stablecoin",
+        "sanctions",
+        "circle",
+        "freeze"
+      ],
+      "serviceName": "Sipiteno USDC Deliverability Che",
+      "path": "/api/x402/usdc-deliverability-check",
+      "method": "GET",
+      "priceUsdc": 0.02,
+      "price_usdc": "0.02",
+      "preview": "https://sipiteno.com/api/x402/usdc-deliverability-check-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "20000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "20000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/bill-integrity-check",
+      "description": "Before your agent pays a bill from another agent, verify it. Sellers can sign a price so neither side can change it later - but only if you check. This check recovers the signer from the bill's signature, confirms it matches the seller you expect, compares the amounts in the bill with the amount you agreed, and flags bills past their validity date. Offline cryptography and text analysis, no chain calls. $0.005 USDC on Base. Free preview at /api/x402/bill-integrity-check-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "billing",
+      "tags": [
+        "billing",
+        "signed-price",
+        "x402",
+        "agents",
+        "fraud"
+      ],
+      "serviceName": "Sipiteno Bill Integrity Check",
+      "path": "/api/x402/bill-integrity-check",
+      "method": "GET",
+      "priceUsdc": 0.005,
+      "price_usdc": "0.005",
+      "preview": "https://sipiteno.com/api/x402/bill-integrity-check-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "5000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/claim-verdict",
+      "description": "Before an AI agent repeats a market claim, check it against live data. Answers supported, contradicted or unknown, shows the figure behind the answer, and says when the answer expires. v1 verifies price-level claims (BTC above $100k), rank claims (SOL in the top 3) and 24h change claims (ETH up 5%) for the top 100 coins by market cap, from the keyless CoinGecko markets endpoint. $0.01 USDC on Base. Free preview at /api/x402/claim-verdict-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "claims",
+      "tags": [
+        "claims",
+        "verification",
+        "market-data",
+        "crypto",
+        "agents"
+      ],
+      "serviceName": "Sipiteno Claim Verdict",
+      "path": "/api/x402/claim-verdict",
+      "method": "GET",
+      "priceUsdc": 0.01,
+      "price_usdc": "0.01",
+      "preview": "https://sipiteno.com/api/x402/claim-verdict-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/tech-stack-detect",
+      "description": "Use when a sales, prospecting, security, or competitive-intelligence agent needs to detect the live tech stack, CMS, CDN, payment rails, analytics, auth, email DNS providers, and agentic-economy readiness (llms.txt, x402, MCP) of a website without a headless browser or $295/mo BuiltWith subscription. $0.01 USDC on Base. Free preview at /api/x402/tech-stack-detect-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "tech-stack",
+      "tags": [
+        "tech-stack",
+        "wappalyzer",
+        "builtwith",
+        "b2b",
+        "enrichment"
+      ],
+      "serviceName": "Sipiteno Live Tech Stack & Agent",
+      "path": "/api/x402/tech-stack-detect",
+      "method": "GET",
+      "priceUsdc": 0.01,
+      "price_usdc": "0.01",
+      "preview": "https://sipiteno.com/api/x402/tech-stack-detect-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/sec-edgar-filings",
+      "description": "Use when a financial-research, equity-analyst, trading, or vendor-risk agent needs official live U.S. SEC EDGAR filings (10-K, 10-Q, 8-K, Form 4 insider trades, S-1, DEF 14A) and entity metadata for any public company by ticker or CIK, with direct sec.gov archive URLs. Replaces $55/mo SEC API subscriptions. $0.01 USDC on Base. Free preview at /api/x402/sec-edgar-filings-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "sec",
+      "tags": [
+        "sec",
+        "edgar",
+        "filings",
+        "10-k",
+        "8-k"
+      ],
+      "serviceName": "Sipiteno Live SEC EDGAR Filings ",
+      "path": "/api/x402/sec-edgar-filings",
+      "method": "GET",
+      "priceUsdc": 0.01,
+      "price_usdc": "0.01",
+      "preview": "https://sipiteno.com/api/x402/sec-edgar-filings-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/geo-ai-visibility-audit",
+      "description": "Use when an SEO, GEO, marketing, or growth agent needs to audit how visible and citable a website is to AI search engines (ChatGPT, Claude, Perplexity, Google AI Overviews). Checks live robots.txt rules for 9 AI crawlers, llms.txt presence, Schema.org JSON-LD types, sitemap.xml, canonical/OpenGraph/meta signals, and returns a 0-100 score plus concrete fixes. Replaces $295-$500/mo GEO SaaS tools. $0.015 USDC on Base. Free preview at /api/x402/geo-ai-visibility-audit-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "geo",
+      "tags": [
+        "geo",
+        "seo",
+        "ai-visibility",
+        "llms-txt",
+        "robots-txt"
+      ],
+      "serviceName": "Sipiteno GEO & AI-Search Visibil",
+      "path": "/api/x402/geo-ai-visibility-audit",
+      "method": "GET",
+      "priceUsdc": 0.015,
+      "price_usdc": "0.015",
+      "preview": "https://sipiteno.com/api/x402/geo-ai-visibility-audit-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "15000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "15000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/company-dossier",
+      "description": "Use when an AI SDR, GTM, or research agent needs a live, zero-retainer, GDPR-safe B2B company qualification dossier from a single domain in one GET call: live site commercial signals (pricing, hiring, docs, enterprise motion, role emails), official GLEIF LEI legal entity, DNS/MX/SPF/DMARC email provider, RDAP domain age, tech stack, and agentic readiness. $0.015 USDC; fails closed ($0 charged) on unreachable or empty domains. Free preview at /api/x402/company-dossier-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "b2b",
+      "tags": [
+        "b2b",
+        "enrichment",
+        "company-data",
+        "lead-qualification",
+        "gleif"
+      ],
+      "serviceName": "Sipiteno Live B2B Company Dossie",
+      "path": "/api/x402/company-dossier",
+      "method": "GET",
+      "priceUsdc": 0.015,
+      "price_usdc": "0.015",
+      "preview": "https://sipiteno.com/api/x402/company-dossier-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "15000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "15000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/agent-pay-guard",
+      "description": "Before an AI agent pays an x402 endpoint, get one allow / review / block verdict. Combines Sipiteno's trust check, domain-trust (domain age, DNS), TLS certificate check and 402 header validation (payTo compared with the seller's /.well-known/x402, price compared with your max_usd). The target is never paid. $0.01 USDC; fails closed with $0 charged if the target cannot be checked. Free preview: /api/x402/agent-pay-guard-preview (10 checks per day per IP).",
+      "methods": [
+        "GET"
+      ],
+      "category": "payments",
+      "tags": [
+        "x402",
+        "payments",
+        "ai-agents",
+        "preflight",
+        "trust"
+      ],
+      "serviceName": "Sipiteno Agent Pay Guard",
+      "path": "/api/x402/agent-pay-guard",
+      "method": "GET",
+      "priceUsdc": 0.01,
+      "price_usdc": "0.01",
+      "preview": "https://sipiteno.com/api/x402/agent-pay-guard-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "10000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "10000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/base-token-verdict",
+      "description": "Instant Base ERC-20 token verdict for trading agents: live Base RPC contract inspection (bytecode, proxy, owner, ERC-20 supply), Sourcify verification, and live DexScreener pool liquidity, 24h volume, buy/sell ratio, and FDV -> safe / caution / high_risk / critical verdict. $0.005 USDC; 400/424 fails closed with $0 charged.",
+      "methods": [
+        "GET"
+      ],
+      "category": "crypto",
+      "tags": [
+        "crypto",
+        "base",
+        "erc20",
+        "token",
+        "verdict"
+      ],
+      "serviceName": "Sipiteno Base Token Verdict",
+      "path": "/api/x402/base-token-verdict",
+      "method": "GET",
+      "priceUsdc": 0.005,
+      "price_usdc": "0.005",
+      "preview": "https://sipiteno.com/api/x402/base-token-verdict-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "5000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "5000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/web-page-markdown",
+      "description": "Fetch any public web page and return clean LLM-ready Markdown, plain text stats, title, meta description, canonical, OpenGraph, JSON-LD structured data, headings outline, and internal/external links. SSRF-guarded; 400/424/502 errors fail closed with $0 charged. $0.001 USDC per call.",
+      "methods": [
+        "GET"
+      ],
+      "category": "scraping",
+      "tags": [
+        "scraping",
+        "extraction",
+        "markdown",
+        "web",
+        "rag"
+      ],
+      "serviceName": "Sipiteno Web Page Markdown & Con",
+      "path": "/api/x402/web-page-markdown",
+      "method": "GET",
+      "priceUsdc": 0.001,
+      "price_usdc": "0.001",
+      "preview": "https://sipiteno.com/api/x402/web-page-markdown-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "1000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "1000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/defi-market-intel",
+      "description": "Live multi-chain DeFi intelligence without API keys: chain TVL + stablecoin supply + 24h DEX volume (mode=chain), protocol TVL & chain breakdown (mode=protocol), or live DEX liquidity pools for any token symbol or contract (mode=pools). Powered by public DeFiLlama & DexScreener data. $0.004 USDC; fails closed with $0 charged.",
+      "methods": [
+        "GET"
+      ],
+      "category": "crypto",
+      "tags": [
+        "crypto",
+        "defi",
+        "tvl",
+        "dex",
+        "pools"
+      ],
+      "serviceName": "Sipiteno DeFi Market Intel",
+      "path": "/api/x402/defi-market-intel",
+      "method": "GET",
+      "priceUsdc": 0.004,
+      "price_usdc": "0.004",
+      "preview": "https://sipiteno.com/api/x402/defi-market-intel-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "4000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "4000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/domain-intel-full",
+      "description": "Full domain technical and security intelligence in one call: RDAP registration & age, multi-record DNS (A, AAAA, NS, MX, TXT, SPF, DMARC, CAA), HTTPS redirect chain, security headers audit & A-F grade, and CDN/framework fingerprints. $0.008 USDC (2.5x cheaper than $0.02 incumbents); fails closed with $0 charged.",
+      "methods": [
+        "GET"
+      ],
+      "category": "domain",
+      "tags": [
+        "domain",
+        "dns",
+        "whois",
+        "rdap",
+        "security"
+      ],
+      "serviceName": "Sipiteno Domain Intelligence Ful",
+      "path": "/api/x402/domain-intel-full",
+      "method": "GET",
+      "priceUsdc": 0.008,
+      "price_usdc": "0.008",
+      "preview": "https://sipiteno.com/api/x402/domain-intel-full-preview",
+      "accepts": [
+        {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "amount": "8000",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 60,
+          "extra": {
+            "name": "USD Coin",
+            "version": "2"
+          }
+        },
+        {
+          "scheme": "exact",
+          "network": "eip155:56",
+          "amount": "8000000000000000",
+          "asset": "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d",
+          "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
+          "maxTimeoutSeconds": 300,
+          "extra": {
+            "assetTransferMethod": "permit2"
+          }
+        }
+      ],
+      "output": "application/json",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "owner_url": "https://sipiteno.com",
+      "x402Version": 2
+    },
+    {
       "url": "https://sipiteno.com/api/x402/x402-receipt-verdict",
       "description": "x402-receipt-verdict: merchant-side dispute-defense verdict for agent payments. Send a Base tx hash plus your terms (payTo, exact USDC amount, dispute window); get receipt_valid / receipt_mismatch / receipt_reverted / receipt_stale with a filing-ready exhibit and dispute note for your PSP. $0.05 USDC on Base. Charged only when the receipt resolves; unknown tx hashes cost nothing. Free preview at /api/x402/x402-receipt-verdict-preview.",
       "methods": [
@@ -51384,7 +51996,7 @@
   "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2026-12-31T15:14:39.600Z",
+  "generated_at": "2026-12-31T22:43:13.371Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -55803,6 +56415,282 @@
         "catalog"
       ],
       "preview": "https://sipiteno.com/api/x402/x402-scout-snapshot-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.usdc-deliverability-check",
+      "name": "usdc-deliverability-check",
+      "serviceName": "Sipiteno USDC Deliverability Che",
+      "description": "Before an agent sends USDC, check whether the payment can actually arrive. Circle freezes addresses one chain at a time, so the same address can be frozen on Ethereum and still open on Base. This check calls isBlacklisted() live on the native USDC contracts of Ethereum, Base, Arbitrum and Polygon, and screens the address against the OFAC SDN digital-currency list. Returns land, hold or stop with per-chain detail. $0.02 USDC on Base. Free preview at /api/x402/usdc-deliverability-check-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/usdc-deliverability-check",
+      "method": "GET",
+      "price_atomic": 20000,
+      "price_usdc": "0.02",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "usdc",
+      "tags": [
+        "usdc",
+        "stablecoin",
+        "sanctions",
+        "circle",
+        "freeze"
+      ],
+      "preview": "https://sipiteno.com/api/x402/usdc-deliverability-check-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.bill-integrity-check",
+      "name": "bill-integrity-check",
+      "serviceName": "Sipiteno Bill Integrity Check",
+      "description": "Before your agent pays a bill from another agent, verify it. Sellers can sign a price so neither side can change it later - but only if you check. This check recovers the signer from the bill's signature, confirms it matches the seller you expect, compares the amounts in the bill with the amount you agreed, and flags bills past their validity date. Offline cryptography and text analysis, no chain calls. $0.005 USDC on Base. Free preview at /api/x402/bill-integrity-check-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/bill-integrity-check",
+      "method": "GET",
+      "price_atomic": 5000,
+      "price_usdc": "0.005",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "billing",
+      "tags": [
+        "billing",
+        "signed-price",
+        "x402",
+        "agents",
+        "fraud"
+      ],
+      "preview": "https://sipiteno.com/api/x402/bill-integrity-check-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.claim-verdict",
+      "name": "claim-verdict",
+      "serviceName": "Sipiteno Claim Verdict",
+      "description": "Before an AI agent repeats a market claim, check it against live data. Answers supported, contradicted or unknown, shows the figure behind the answer, and says when the answer expires. v1 verifies price-level claims (BTC above $100k), rank claims (SOL in the top 3) and 24h change claims (ETH up 5%) for the top 100 coins by market cap, from the keyless CoinGecko markets endpoint. $0.01 USDC on Base. Free preview at /api/x402/claim-verdict-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/claim-verdict",
+      "method": "GET",
+      "price_atomic": 10000,
+      "price_usdc": "0.01",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "claims",
+      "tags": [
+        "claims",
+        "verification",
+        "market-data",
+        "crypto",
+        "agents"
+      ],
+      "preview": "https://sipiteno.com/api/x402/claim-verdict-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.tech-stack-detect",
+      "name": "tech-stack-detect",
+      "serviceName": "Sipiteno Live Tech Stack & Agent",
+      "description": "Use when a sales, prospecting, security, or competitive-intelligence agent needs to detect the live tech stack, CMS, CDN, payment rails, analytics, auth, email DNS providers, and agentic-economy readiness (llms.txt, x402, MCP) of a website without a headless browser or $295/mo BuiltWith subscription. $0.01 USDC on Base. Free preview at /api/x402/tech-stack-detect-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/tech-stack-detect",
+      "method": "GET",
+      "price_atomic": 10000,
+      "price_usdc": "0.01",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "tech-stack",
+      "tags": [
+        "tech-stack",
+        "wappalyzer",
+        "builtwith",
+        "b2b",
+        "enrichment"
+      ],
+      "preview": "https://sipiteno.com/api/x402/tech-stack-detect-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.sec-edgar-filings",
+      "name": "sec-edgar-filings",
+      "serviceName": "Sipiteno Live SEC EDGAR Filings ",
+      "description": "Use when a financial-research, equity-analyst, trading, or vendor-risk agent needs official live U.S. SEC EDGAR filings (10-K, 10-Q, 8-K, Form 4 insider trades, S-1, DEF 14A) and entity metadata for any public company by ticker or CIK, with direct sec.gov archive URLs. Replaces $55/mo SEC API subscriptions. $0.01 USDC on Base. Free preview at /api/x402/sec-edgar-filings-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/sec-edgar-filings",
+      "method": "GET",
+      "price_atomic": 10000,
+      "price_usdc": "0.01",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "sec",
+      "tags": [
+        "sec",
+        "edgar",
+        "filings",
+        "10-k",
+        "8-k"
+      ],
+      "preview": "https://sipiteno.com/api/x402/sec-edgar-filings-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.geo-ai-visibility-audit",
+      "name": "geo-ai-visibility-audit",
+      "serviceName": "Sipiteno GEO & AI-Search Visibil",
+      "description": "Use when an SEO, GEO, marketing, or growth agent needs to audit how visible and citable a website is to AI search engines (ChatGPT, Claude, Perplexity, Google AI Overviews). Checks live robots.txt rules for 9 AI crawlers, llms.txt presence, Schema.org JSON-LD types, sitemap.xml, canonical/OpenGraph/meta signals, and returns a 0-100 score plus concrete fixes. Replaces $295-$500/mo GEO SaaS tools. $0.015 USDC on Base. Free preview at /api/x402/geo-ai-visibility-audit-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/geo-ai-visibility-audit",
+      "method": "GET",
+      "price_atomic": 15000,
+      "price_usdc": "0.015",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "geo",
+      "tags": [
+        "geo",
+        "seo",
+        "ai-visibility",
+        "llms-txt",
+        "robots-txt"
+      ],
+      "preview": "https://sipiteno.com/api/x402/geo-ai-visibility-audit-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.company-dossier",
+      "name": "company-dossier",
+      "serviceName": "Sipiteno Live B2B Company Dossie",
+      "description": "Use when an AI SDR, GTM, or research agent needs a live, zero-retainer, GDPR-safe B2B company qualification dossier from a single domain in one GET call: live site commercial signals (pricing, hiring, docs, enterprise motion, role emails), official GLEIF LEI legal entity, DNS/MX/SPF/DMARC email provider, RDAP domain age, tech stack, and agentic readiness. $0.015 USDC; fails closed ($0 charged) on unreachable or empty domains. Free preview at /api/x402/company-dossier-preview.",
+      "endpoint": "https://sipiteno.com/api/x402/company-dossier",
+      "method": "GET",
+      "price_atomic": 15000,
+      "price_usdc": "0.015",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "b2b",
+      "tags": [
+        "b2b",
+        "enrichment",
+        "company-data",
+        "lead-qualification",
+        "gleif"
+      ],
+      "preview": "https://sipiteno.com/api/x402/company-dossier-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.agent-pay-guard",
+      "name": "agent-pay-guard",
+      "serviceName": "Sipiteno Agent Pay Guard",
+      "description": "Before an AI agent pays an x402 endpoint, get one allow / review / block verdict. Combines Sipiteno's trust check, domain-trust (domain age, DNS), TLS certificate check and 402 header validation (payTo compared with the seller's /.well-known/x402, price compared with your max_usd). The target is never paid. $0.01 USDC; fails closed with $0 charged if the target cannot be checked. Free preview: /api/x402/agent-pay-guard-preview (10 checks per day per IP).",
+      "endpoint": "https://sipiteno.com/api/x402/agent-pay-guard",
+      "method": "GET",
+      "price_atomic": 10000,
+      "price_usdc": "0.01",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "payments",
+      "tags": [
+        "x402",
+        "payments",
+        "ai-agents",
+        "preflight",
+        "trust"
+      ],
+      "preview": "https://sipiteno.com/api/x402/agent-pay-guard-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.base-token-verdict",
+      "name": "base-token-verdict",
+      "serviceName": "Sipiteno Base Token Verdict",
+      "description": "Instant Base ERC-20 token verdict for trading agents: live Base RPC contract inspection (bytecode, proxy, owner, ERC-20 supply), Sourcify verification, and live DexScreener pool liquidity, 24h volume, buy/sell ratio, and FDV -> safe / caution / high_risk / critical verdict. $0.005 USDC; 400/424 fails closed with $0 charged.",
+      "endpoint": "https://sipiteno.com/api/x402/base-token-verdict",
+      "method": "GET",
+      "price_atomic": 5000,
+      "price_usdc": "0.005",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "crypto",
+      "tags": [
+        "crypto",
+        "base",
+        "erc20",
+        "token",
+        "verdict"
+      ],
+      "preview": "https://sipiteno.com/api/x402/base-token-verdict-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.web-page-markdown",
+      "name": "web-page-markdown",
+      "serviceName": "Sipiteno Web Page Markdown & Con",
+      "description": "Fetch any public web page and return clean LLM-ready Markdown, plain text stats, title, meta description, canonical, OpenGraph, JSON-LD structured data, headings outline, and internal/external links. SSRF-guarded; 400/424/502 errors fail closed with $0 charged. $0.001 USDC per call.",
+      "endpoint": "https://sipiteno.com/api/x402/web-page-markdown",
+      "method": "GET",
+      "price_atomic": 1000,
+      "price_usdc": "0.001",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "scraping",
+      "tags": [
+        "scraping",
+        "extraction",
+        "markdown",
+        "web",
+        "rag"
+      ],
+      "preview": "https://sipiteno.com/api/x402/web-page-markdown-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.defi-market-intel",
+      "name": "defi-market-intel",
+      "serviceName": "Sipiteno DeFi Market Intel",
+      "description": "Live multi-chain DeFi intelligence without API keys: chain TVL + stablecoin supply + 24h DEX volume (mode=chain), protocol TVL & chain breakdown (mode=protocol), or live DEX liquidity pools for any token symbol or contract (mode=pools). Powered by public DeFiLlama & DexScreener data. $0.004 USDC; fails closed with $0 charged.",
+      "endpoint": "https://sipiteno.com/api/x402/defi-market-intel",
+      "method": "GET",
+      "price_atomic": 4000,
+      "price_usdc": "0.004",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "crypto",
+      "tags": [
+        "crypto",
+        "defi",
+        "tvl",
+        "dex",
+        "pools"
+      ],
+      "preview": "https://sipiteno.com/api/x402/defi-market-intel-preview",
+      "owner_url": "https://sipiteno.com"
+    },
+    {
+      "id": "sipiteno.domain-intel-full",
+      "name": "domain-intel-full",
+      "serviceName": "Sipiteno Domain Intelligence Ful",
+      "description": "Full domain technical and security intelligence in one call: RDAP registration & age, multi-record DNS (A, AAAA, NS, MX, TXT, SPF, DMARC, CAA), HTTPS redirect chain, security headers audit & A-F grade, and CDN/framework fingerprints. $0.008 USDC (2.5x cheaper than $0.02 incumbents); fails closed with $0 charged.",
+      "endpoint": "https://sipiteno.com/api/x402/domain-intel-full",
+      "method": "GET",
+      "price_atomic": 8000,
+      "price_usdc": "0.008",
+      "network": "base",
+      "network_id": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "category": "domain",
+      "tags": [
+        "domain",
+        "dns",
+        "whois",
+        "rdap",
+        "security"
+      ],
+      "preview": "https://sipiteno.com/api/x402/domain-intel-full-preview",
       "owner_url": "https://sipiteno.com"
     },
     {

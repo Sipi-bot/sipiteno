@@ -58,10 +58,10 @@ export const tokenRangeTool = {
     const url = LLAMA + "/chart/" + encodeURIComponent(v.token) + "?start=" + start + "&span=400";
     try {
       const res = await fetchImpl(url, { signal: AbortSignal.timeout(5000), headers: { "User-Agent": "Mozilla/5.0", Accept: "application/json" } });
-      if (!res.ok) return { ok: true, result: { token: v.token, days: v.days, error: "price source HTTP " + res.status } };
+      if (!res.ok) return { ok: false, status: 502, error: "price_source_unavailable", hint: "upstream price source HTTP " + res.status + "; not charged" };
       const j = await res.json();
       const series = (j.coins && (j.coins[v.token] || j.coins[decodeURIComponent(v.token)]) && (j.coins[v.token] || j.coins[decodeURIComponent(v.token)]).prices) || [];
-      if (series.length < 3) return { ok: true, result: { token: v.token, days: v.days, error: "insufficient price history" } };
+      if (series.length < 3) return { ok: false, status: 404, error: "insufficient_price_history", hint: "fewer than 3 price points for " + v.token + "; not charged" };
       const cut = now - v.days * 86400;
       const win = series.filter((p) => p.timestamp >= cut);
       const use = win.length >= 3 ? win : series;
@@ -90,7 +90,7 @@ export const tokenRangeTool = {
         },
       };
     } catch (e) {
-      return { ok: true, result: { token: v.token, days: v.days, error: String(e && e.message || e).slice(0, 60) } };
+      return { ok: false, status: 502, error: "price_source_unavailable", hint: String(e && e.message || e).slice(0, 60) };
     }
   },
 };

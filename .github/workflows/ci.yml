@@ -69,6 +69,8 @@ jobs:
           node tests-x402/test-embeds.mjs
       - name: Price sync, prepaid credits, and outcome bundles
         run: node tests-x402/test-price-sync-credits-bundles.mjs
+      - name: Agentropolis analog endpoints tests
+        run: node tests-x402/test-agentropolis-analogs.mjs
       - run: npm run build
       - name: Smoke-check build output
         run: bash scripts/predeploy-check.sh

@@ -22,7 +22,7 @@ export default async function handler(req, res, deps = {}) {
   if (!store) {
     return res.status(503).json({
       error: "billing_store_not_configured",
-      note: "Set DATABASE_URL_POSTGRES_URL / POSTGRES_URL, or KV_REST_API_URL + KV_REST_API_TOKEN.",
+      note: "Set SOS_SUPABASE_URL / SOS_SUPABASE_KEY / SOS_DB_KEY, or KV_REST_API_URL + KV_REST_API_TOKEN.",
     });
   }
 

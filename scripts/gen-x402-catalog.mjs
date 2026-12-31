@@ -8,12 +8,16 @@ const wk = JSON.parse(fs.readFileSync(H + "/public/.well-known/x402", "utf8"));
 const old = fs.readFileSync(H + "/public/x402-catalog.html", "utf8");
 const style = old.match(/<style>[\s\S]*?<\/style>/)[0];
 const tools = wk.resources
-  .filter(r => (r.url.includes("/api/x402/") || r.url.endsWith("/api/x402-store-check")) && !r.url.endsWith("-preview"))
-  .map(r => r.url.endsWith("/api/x402-store-check") ? "x402-store-check" : r.url.split("/api/x402/")[1])
-  .sort();
+  .map(r => ({
+    slug: r.url.endsWith("/api/x402") ? "x402" : r.url.endsWith("/api/x402-store-check") ? "x402-store-check" : r.url.split("/api/x402/")[1],
+    url: r.url,
+    preview: r.preview || `${r.url}-preview`,
+    description: r.description || "",
+  }))
+  .sort((a, b) => a.slug.localeCompare(b.slug));
 const n = tools.length;
-const links = tools.map(s =>
-  `<a class="tool" href="/api/x402/${s}-preview?text=sample+text" target="_blank" rel="noopener"><span class="name">${s}</span><span class="hint">try free &rarr;</span></a>`).join("\n");
+const links = tools.map(t =>
+  `<a class="tool" href="${t.preview}?text=sample+text" target="_blank" rel="noopener"><span class="name">${t.slug}</span><span class="hint">try free &rarr;</span></a>`).join("\n");
 // Third-party x402 services listed at seller request. Each probe-verified before entry; date = last probe.
 const THIRD_PARTY = [
   {
@@ -36,10 +40,9 @@ const thirdLinks = THIRD_PARTY.map(s =>
 ).join("\n");
 const jsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Sipiteno x402 paid API catalog",
   numberOfItems: n,
-  itemListElement: tools.map(s => {
-    const res = wk.resources.find(r => r.url.endsWith(`/api/x402/${s}`) || (s === "x402-store-check" && String(r.url).endsWith("/api/x402-store-check")));
-    return { "@type": "SoftwareApplication", name: s, url: res.url,
-      description: ((res.metadata || {}).description || "").slice(0, 150),
+  itemListElement: tools.map(t => {
+    return { "@type": "SoftwareApplication", name: t.slug, url: t.url,
+      description: t.description.slice(0, 150),
       applicationCategory: "API", offers: { "@type": "Offer", price: "0.002", priceCurrency: "USDC" } };
   }) });
 const faqJsonld = JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [
