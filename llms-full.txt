@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1032 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1033 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -1408,7 +1408,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1032 paid tools)
+## x402 tools: full list (1033 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -1749,6 +1749,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Shopify Plan Fee Comparator](https://sipiteno.com/x402-tools/shopify-plan-fee-comparator): $0.01 per call
 - [Shopify Product CSV Validator](https://sipiteno.com/x402-tools/shopify-product-csv-validator): $0.02 per call
 - [Shopify Storefront Public Checker](https://sipiteno.com/x402-tools/shopify-storefront-public-checker): $0.02 per call
+- [Shopify Tax Filing Check](https://sipiteno.com/x402-tools): $0.005 per call
 - [Sig Verify](https://sipiteno.com/x402-tools/sig-verify): $0.005 per call
 - [Sign-or-Stop: pre-sign verdict for Base transactions](https://sipiteno.com/x402-tools/sign-or-stop): $0.01 per call
 - [Signature Block Generator](https://sipiteno.com/x402-tools/signature-block-generator): $0.003 per call
