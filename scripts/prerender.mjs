@@ -418,7 +418,8 @@ function buildAgentHomeBody() {
       <h2>Questions agents and developers ask</h2>
       ${HOME_FAQS.map(([q, a]) => `<h3>${q}</h3><p>${a}</p>`).join("\n      ")}
       <h2>Other Sipiteno offers</h2>
-      <p>Appointment-setting agencies: the <a href="https://sipiteno.com/monday-dial-sheet">Monday Dial Sheet</a> and <a href="https://sipiteno.com/research-list">raw research rows</a>.</p>`;
+      <p>Appointment-setting agencies: the <a href="https://sipiteno.com/monday-dial-sheet">Monday Dial Sheet</a> and <a href="https://sipiteno.com/research-list">raw research rows</a>.</p>
+      <div style="text-align:center;margin:2rem 0"><a href="https://whatagentsbuy.com/s/sipiteno.com?utm_source=card"><img src="https://whatagentsbuy.com/card/sipiteno.com.svg" alt="Independently checked by What Agents Buy: grade A" width="440" height="132" style="max-width:100%;height:auto"></a></div>`;
 }
 function buildPricingBody() {
   const by = new Map();

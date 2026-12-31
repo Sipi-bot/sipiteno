@@ -198,6 +198,12 @@ export default function AgentHome() {
         </section>
       </main>
 
+      <div className="bg-primary text-white">
+        <div className="container mx-auto px-4 md:px-6 pt-10 flex justify-center">
+          <a href="https://whatagentsbuy.com/s/sipiteno.com?utm_source=card"><img src="https://whatagentsbuy.com/card/sipiteno.com.svg" alt="Independently checked by What Agents Buy: grade A" width="440" height="132" style={{ maxWidth: "100%", height: "auto" }} /></a>
+        </div>
+      </div>
+
       <AgentFooter />
     </div>
   );
