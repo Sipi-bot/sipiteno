@@ -116,6 +116,31 @@ export default async function middleware(request) {
     });
   }
 
+  if (url.pathname === "/.well-known/x402" && host !== "checks.sipiteno.com" && (request.method === "GET" || request.method === "HEAD")) {
+    const ua = request.headers.get("user-agent") || "";
+    if (url.searchParams.get("compact") === "1" || ua.startsWith("x402-verified/")) {
+      let upstream = null;
+      let compactText = null;
+      try {
+        upstream = await fetch(new URL("/x402-compact.json", url.origin));
+        if (upstream.ok) compactText = await upstream.text();
+      } catch { upstream = null; }
+      if (upstream?.ok && compactText !== null) {
+        return new Response(request.method === "HEAD" ? null : compactText, {
+          status: 200,
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "cache-control": "private, no-store",
+            "cdn-cache-control": "no-store",
+            "vercel-cdn-cache-control": "no-store",
+            "vary": "User-Agent",
+            "access-control-allow-origin": "*",
+          },
+        });
+      }
+    }
+  }
+
   if (request.method === "POST" && url.pathname.startsWith("/api/x402/")) {
     const slug = url.pathname.slice("/api/x402/".length).toLowerCase();
     const tool = POST_TOOLS[slug];
