@@ -4,6 +4,7 @@ import { preflightTool } from "./preflight.mjs";
 import { llmsTxtVerdictTool } from "./x402-llms-txt-verdict.mjs";
 import { mcpListingCheckTool } from "./x402-mcp-listing-check.mjs";
 import { runSub, hostFromUrl } from "./bundle-run.mjs";
+import { parsePublicUrl } from "./net.mjs";
 
 async function fetchManifest(origin, deps) {
   const fetchImpl = wrapFetch((deps && deps.fetch) || fetch);
@@ -138,13 +139,12 @@ export const bundleX402SellerAuditTool = {
   validate(q) {
     const raw = String((q && q.url) || "").trim();
     if (!raw) return { ok: false, error: "missing_url", hint: "url=https://host/path" };
-    try {
-      const u = new URL(/^https?:\/\//i.test(raw) ? raw : "https://" + raw);
-      if (!u.hostname.includes(".")) return { ok: false, error: "invalid_url", hint: "hostname must contain a dot" };
-      return { ok: true, value: { url: u.toString() } };
-    } catch {
-      return { ok: false, error: "invalid_url", hint: "url must parse" };
+    const candidate = /^https?:\/\//i.test(raw) ? raw : "https://" + raw;
+    const parsed = parsePublicUrl(candidate);
+    if (!parsed.ok || !parsed.url.hostname.includes(".")) {
+      return { ok: false, error: parsed.ok ? "invalid_url" : parsed.error, hint: "public http(s) URL required, e.g. url=https://host/path" };
     }
+    return { ok: true, value: { url: parsed.url.toString() } };
   },
   async run(value, deps) {
     const safeDeps = { ...(deps || {}), fetch: wrapFetch((deps && deps.fetch) || fetch) };
