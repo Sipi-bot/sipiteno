@@ -15,6 +15,37 @@ function memoryTake(key) {
   return n + 1;
 }
 
+function safeDbError(e, env) {
+  let msg = String((e && e.message) || e || "unknown");
+  for (const [k, v] of Object.entries(env || {})) {
+    if (typeof v === "string" && v.length >= 4 && !/^(VERCEL_ENV|VERCEL_REGION|NODE_ENV|TZ|VERCEL)$/.test(k)) {
+      msg = msg.split(v).join("[redacted]");
+    }
+  }
+  msg = msg.replace(/[a-z][a-z0-9+.-]*:\/\/\S+/gi, "[url]")
+    .replace(/[a-zA-Z0-9_.-]+\.[a-zA-Z0-9_.-]+/g, "[host]")
+    .replace(/[a-fA-F0-9]{32,}/g, "[id]");
+  return { name: String((e && e.name) || "Error").slice(0, 60), code: String((e && e.code) || "").slice(0, 30), message: msg.slice(0, 350) };
+}
+
+async function diagnoseDb(env) {
+  if (env.VERCEL_ENV !== "preview") return;
+  const pg = defaultPg;
+  const seen = new Set();
+  for (const name of ["DATABASE_URL_POSTGRES_URL", "DATABASE_URL_UNPOOLED", "DATABASE_URL_DATABASE_URL", "DATABASE_URL_POSTGRES_PRISMA_URL"]) {
+    const url = env[name];
+    if (!url || seen.has(url)) continue;
+    seen.add(url);
+    try {
+      const sql = pg.getSql({ POSTGRES_URL: url });
+      const rows = await pg.raceTimeout(sql`SELECT 1 AS ok, current_setting('transaction_read_only') AS readonly, has_schema_privilege('public', 'CREATE') AS can_create, to_regclass('public.agent_pay_guard_preview_usage')::text AS limittable, to_regclass('public.call_log')::text AS calllog`, 5000, null);
+      console.error("[agent-pay-guard-diagnostic]", name, JSON.stringify(rows));
+    } catch (e) {
+      console.error("[agent-pay-guard-diagnostic]", name, JSON.stringify(safeDbError(e, env)));
+    }
+  }
+}
+
 export async function agentPayGuardDailyLimit(req, res, deps = {}) {
   const env = deps.env || process.env;
   const now = deps.now ? new Date(deps.now) : new Date();
@@ -85,6 +116,8 @@ export async function agentPayGuardDailyLimit(req, res, deps = {}) {
     const code = String((e && (e.code || e.name)) || "unknown").replace(/[^a-zA-Z0-9_.-]/g, "").slice(0, 60);
     const known = ["limit_store_unavailable", "limit_store_not_configured"].includes(e && e.message) ? e.message : "";
     console.error("[agent-pay-guard-limit]", code, known);
+    console.error("[agent-pay-guard-limit-detail]", JSON.stringify(safeDbError(e, env)));
+    try { await diagnoseDb(env); } catch { /* diagnostic only */ }
     res.setHeader("Cache-Control", "no-store");
     res.status(503).json({ ok: false, preview: true, charged: false, error: "preview_limit_unavailable", paid_endpoint: "/api/x402/agent-pay-guard" });
     return false;
