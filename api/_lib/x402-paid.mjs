@@ -795,6 +795,15 @@ export async function servePaid(tool, req, res, deps = {}) {
   if (explicitInput) {
     const pre = tool.validate(query);
     if (!pre.ok) {
+      // Authenticated partner requests reject invalid input; anonymous probes keep the 402 challenge.
+      if (extractRapidApiSecret(req) || extractBearer(req)) {
+        const partnerRejected = await tryPartnerRail({
+          tool, req, res, env, deps: { ...deps, fetch: fetchImpl, env }, query, failClosed,
+          runTool: async () => { throw new Error("invalid input must not run"); },
+          record, emit: async () => {},
+        });
+        if (partnerRejected) return partnerRejected;
+      }
       // Directory/buyer harnesses (payapi, x402 indexers) probe with documented
       // or synthetic params and REQUIRE the 402 challenge - a bare 400 fails
       // their listing verification. Fail-soft: serve the wall with a
