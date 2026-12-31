@@ -1,5 +1,5 @@
 {
- "count": 1039,
+ "count": 1042,
  "minPrice": "$0.001",
  "maxPrice": "$1.50",
  "tools": [
@@ -1626,6 +1626,30 @@
    "price": "$0.01",
    "priceAtomic": 10000,
    "path": "/api/x402/x402-scout-snapshot"
+  },
+  {
+   "slug": "usdc-deliverability-check",
+   "page": "usdc-deliverability-check",
+   "name": "USDC Deliverability Check",
+   "price": "$0.02",
+   "priceAtomic": 20000,
+   "path": "/api/x402/usdc-deliverability-check"
+  },
+  {
+   "slug": "bill-integrity-check",
+   "page": "bill-integrity-check",
+   "name": "Bill Integrity Check",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/bill-integrity-check"
+  },
+  {
+   "slug": "claim-verdict",
+   "page": "claim-verdict",
+   "name": "Claim Verdict",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/claim-verdict"
   },
   {
    "slug": "x402-receipt-verdict",

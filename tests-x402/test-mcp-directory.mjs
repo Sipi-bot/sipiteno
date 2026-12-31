@@ -82,9 +82,9 @@ for (const v of SUPPORTED_VERSIONS) {
 {
   const r = await call(tool("get_tool", { name: "domain-trust" }));
   const s = r.body.result.structuredContent;
-  ok(r.body.result.isError === false && s.name === "domain-trust" && s.price_usd === "0.01", "get_tool domain-trust");
+  ok(r.body.result.isError === false && s.name === "domain-trust" && s.price_usd === "0.05", "get_tool domain-trust");
   ok(Array.isArray(s.inputs) && s.inputs.some((i) => i.name === "domain" && i.required), "get_tool returns inputs");
-  ok(s.pay_to === "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" && s.payment_options.length === 2 && s.payment_options[1].price === "0.01", "get_tool returns payTo and per-network prices (BSC 18 decimals -> 0.01)");
+  ok(s.pay_to === "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" && s.payment_options.length === 2 && s.payment_options[1].price === "0.05", "get_tool returns payTo and per-network prices (BSC 18 decimals -> 0.05)");
   const u = await call(tool("get_tool", { name: "domain_trust" }));
   ok(u.body.result.structuredContent.name === "domain-trust", "get_tool accepts underscore MCP name");
 }
@@ -101,8 +101,8 @@ for (const v of SUPPORTED_VERSIONS) {
 // get_quote with mocked upstream
 const liveHeader = (() => {
   const challenge = { x402Version: 2, accepts: [
-    { scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" },
-    { scheme: "exact", network: "eip155:56", amount: "10000000000000000", asset: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" },
+    { scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" },
+    { scheme: "exact", network: "eip155:56", amount: "50000000000000000", asset: "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" },
   ] };
   return Buffer.from(JSON.stringify(challenge)).toString("base64");
 })();
@@ -117,15 +117,15 @@ function mockFetch(status, headers = {}, body = "", log = []) {
   const r = await call(tool("get_quote", { name: "domain-trust" }), { fetch: mockFetch(402, { "payment-required": liveHeader }, "{}", log) });
   const s = r.body.result.structuredContent;
   ok(r.body.result.isError === false && s.status === 402 && s.x402_version === 2, "get_quote decodes the 402 challenge");
-  ok(s.accepts[0].price === "0.01" && s.accepts[0].network === "eip155:8453" && s.accepts[0].pay_to === "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", "get_quote domain-trust: 0.01 USDC on eip155:8453, payTo matches");
-  ok(s.accepts[1].price === "0.01" && s.accepts[1].network === "eip155:56", "get_quote BSC amount converted with 18 decimals");
+  ok(s.accepts[0].price === "0.05" && s.accepts[0].network === "eip155:8453" && s.accepts[0].pay_to === "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", "get_quote domain-trust: 0.05 USDC on eip155:8453, payTo matches");
+  ok(s.accepts[1].price === "0.05" && s.accepts[1].network === "eip155:56", "get_quote BSC amount converted with 18 decimals");
   ok(s.payment_required_header === liveHeader && s.paid === false, "get_quote returns the raw PAYMENT-REQUIRED header");
   const h = log[0].init.headers;
   ok(log.length === 1 && log[0].url === "https://sipiteno.com/api/x402/domain-trust" && log[0].init.redirect === "manual", "get_quote makes ONE request, redirects manual");
   ok(!Object.keys(h).some((k) => /payment|authorization/i.test(k)), "get_quote never sends a payment or authorization header");
   const p = await call(tool("get_quote", { name: "injection-screen" }), { fetch: mockFetch(402, { "payment-required": liveHeader }, "{}", log) });
   ok(log[1].init.method === "POST" && p.body.result.isError === false, "get_quote uses POST for POST tools");
-  const b = await call(tool("get_quote", { url: "https://sipiteno.com/api/x402/domain-trust?domain=example.com" }), { fetch: mockFetch(402, {}, JSON.stringify({ x402Version: 2, accepts: [{ scheme: "exact", network: "eip155:8453", amount: "10000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" }] }), log) });
+  const b = await call(tool("get_quote", { url: "https://sipiteno.com/api/x402/domain-trust?domain=example.com" }), { fetch: mockFetch(402, {}, JSON.stringify({ x402Version: 2, accepts: [{ scheme: "exact", network: "eip155:8453", amount: "50000", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" }] }), log) });
   ok(b.body.result.isError === false && b.body.result.structuredContent.challenge_source === "body" && b.body.result.structuredContent.tool === "domain-trust", "get_quote falls back to a v1 JSON body challenge");
 }
 ok(atomicToDecimal("10000000000000000", 18) === "0.01" && atomicToDecimal("5000", 6) === "0.005" && atomicToDecimal("1", 6) === "0.000001", "atomicToDecimal exact conversion");
@@ -233,7 +233,7 @@ ok(atomicToDecimal("10000000000000000", 18) === "0.01" && atomicToDecimal("5000"
 if (process.env.LIVE === "1") {
   const r = await call(tool("get_quote", { name: "domain-trust" }));
   const s = r.body.result.structuredContent;
-  ok(r.body.result.isError === false && s.accepts[0].price === "0.01" && s.accepts[0].network === "eip155:8453", "LIVE get_quote domain-trust 0.01 on eip155:8453");
+  ok(r.body.result.isError === false && s.accepts[0].price === "0.05" && s.accepts[0].network === "eip155:8453", "LIVE get_quote domain-trust 0.05 on eip155:8453");
 }
 
 console.log(passes + " passed, " + fails + " failed");

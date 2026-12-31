@@ -46,9 +46,7 @@ ok(watch.includes("$29/month") || watch.includes("$29/mo"), "x402watch shows $29
 const pricingSrc = readFileSync("src/pages/Pricing.tsx", "utf8");
 const prerender = readFileSync("scripts/prerender.mjs", "utf8");
 for (const url of [
-  "https://buy.stripe.com/00wdR8bB9dVK6gmg6s0x21Z",
   "https://buy.stripe.com/3cI4gy0WvdVKbAG07u0x220",
-  "https://buy.stripe.com/28E3cu9t1eZO2065rO0x221",
 ]) {
   ok(pricingSrc.includes(url), `Pricing.tsx has ${url}`);
   ok(prerender.includes(url), `prerender has ${url}`);

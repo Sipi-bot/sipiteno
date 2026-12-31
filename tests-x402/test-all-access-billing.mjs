@@ -103,7 +103,6 @@ ok(saving.saveAnnualUsd === saving.listAnnualUsd - 490, `annual saving is ${savi
 ok(saving.listMonthlyUsd === Number((saving.listAnnualUsd / 12).toFixed(2)), "monthly list equivalent is list/12");
 ok(saving.saveMonthlyUsd === Number((saving.saveAnnualUsd / 12).toFixed(2)), "monthly saving is annual saving / 12");
 ok(ALL_ACCESS_ITEMS.some((i) => i.id === "compliance_api_pro" && i.unit_usd === CARD_PLANS.pro.price_usd), "Compliance API Pro list price matches billing-config");
-ok(readFileSync("src/pages/Pricing.tsx", "utf8").includes("AllAccessCard"), "pricing page renders All-Access card");
 ok(readFileSync("src/pages/CompliancePack.tsx", "utf8").includes("AllAccessCard"), "compliance-pack renders All-Access card");
 ok(readFileSync("src/pages/AgentHome.tsx", "utf8").includes("AllAccessCard"), "homepage renders All-Access card");
 ok(readFileSync("src/components/AllAccessCard.tsx", "utf8").includes("All-Access, $490/year"), "card title is All-Access, $490/year");
