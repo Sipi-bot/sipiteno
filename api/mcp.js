@@ -30,8 +30,42 @@ const TOOLS = [
   { name: "estimate_expansion_costs", description: "Get an estimated budget range and timeline for expanding into a country with specific services.", inputSchema: { type: "object", properties: { country: { type: "string" }, services: { type: "array", items: { type: "string" } }, company_size: { type: "string", description: "startup, smb, or enterprise" } } } },
   { name: "get_competitors", description: "Find competitors in a specific service category and country combination.", inputSchema: { type: "object", properties: { service: { type: "string" }, country: { type: "string" } } } },
   { name: "request_strategy_call", description: "Submit a request for a free 30-minute strategy scoping call.", inputSchema: { type: "object", properties: { name: { type: "string" }, email: { type: "string" }, notes: { type: "string" } } } },
+  { name: "sanctions_screen", description: "Returns the paid Sipiteno OFAC sanctions screen call for a name ($0.10 USDC on Base). Screens a person, company, vessel or aircraft name against the U.S. Treasury OFAC SDN and Consolidated (non-SDN) lists with fuzzy matching. EU/UN/UK lists not included. A screening result is not a legal opinion.", inputSchema: { type: "object", properties: { name: { type: "string", description: "Name to screen, e.g. 'Viktor Bout'" }, type: { type: "string", description: "Optional: individual, entity, vessel, aircraft or any" }, country: { type: "string", description: "Optional country name to rank hits" } }, required: ["name"] } },
+  { name: "vat_check", description: "Returns the paid Sipiteno EU VAT check call ($0.05 USDC on Base). Checks the VAT number format, then asks the European Commission VIES service whether the number is active, and returns the registered name and address where the member state discloses them.", inputSchema: { type: "object", properties: { vat: { type: "string", description: "VAT number with 2-letter country prefix, e.g. DE811128135" } }, required: ["vat"] } },
+  { name: "vendor_legal_audit", description: "Returns the paid Sipiteno vendor legal audit call ($0.50 USDC on Base). Audits a vendor's public Terms, Privacy Policy and DPA for 10 B2B legal risk clauses, with quoted evidence, a 0-100 risk score and an allow/review/hold verdict.", inputSchema: { type: "object", properties: { domain: { type: "string", description: "Public vendor domain, e.g. stripe.com" }, url: { type: "string", description: "Optional direct URL to a specific Terms, Privacy or DPA page" } } } },
+  { name: "domain_trust", description: "Returns the paid Sipiteno domain trust call ($0.05 USDC on Base). Checks registration age, registrar, expiry and status (RDAP), DNS, mail records, SPF, DMARC, CAA and DNSSEC, then returns an allow, review or block verdict with reasons.", inputSchema: { type: "object", properties: { domain: { type: "string", description: "Domain name, e.g. example.com" } }, required: ["domain"] } },
+  { name: "x402_buyer_conformance_suite", description: "Returns the paid Sipiteno x402 buyer conformance suite call ($0.005 USDC on Base). Checks one x402 seller endpoint for quote stability, overcharge against our priced catalog and a 3-probe SLA, and returns one weighted score with a fix list.", inputSchema: { type: "object", properties: { url: { type: "string", description: "Paid x402 endpoint URL to audit" } }, required: ["url"] } },
+  { name: "list_x402_apis", description: "Free. Lists Sipiteno's live paid x402 data APIs: the full catalog URL, the remote MCP server that exposes the same paid tools, and payment details.", inputSchema: { type: "object", properties: {} } },
   { name: "x402_trust_check", description: "Returns the paid Sipiteno x402 Trust Check call for a URL ($0.005 USDC on Base). The check never pays the endpoint. It reads public signals (402 challenge, Coinbase Bazaar 30-day payers, PayAPI Market listed or settlement-verified flag, domain age, OFAC SDN ETH-address snapshot of payTo (123 addresses, 2026-12-04, 0xB10C list), price vs the market) and returns a 0-100 score with reasons. Signals, not guarantees: a high score does not prove the API returns correct data.", inputSchema: { type: "object", properties: { url: { type: "string", description: "The x402 endpoint URL to check" } }, required: ["url"] } },
 ];
+
+// Paid Sipiteno x402 data APIs. These MCP tools do not run or pay the check;
+// they return the exact paid HTTP call, price and how to pay, like x402_trust_check.
+const PAID = {
+  sanctions_screen: { tool: "sanctions_screen", path: "/api/x402/sanctions-screen", price: "0.10 USDC on Base (x402, exact scheme)", params: ["name", "type", "country"], required: ["name"] },
+  vat_check: { tool: "vat_check", path: "/api/x402/vat-check", price: "0.05 USDC on Base (x402, exact scheme)", params: ["vat"], required: ["vat"] },
+  vendor_legal_audit: { tool: "vendor_legal_audit", path: "/api/x402/vendor-legal-audit", price: "0.50 USDC on Base (x402, exact scheme)", params: ["domain", "url"], required: [] },
+  domain_trust: { tool: "domain_trust", path: "/api/x402/domain-trust", price: "0.05 USDC on Base (x402, exact scheme)", params: ["domain"], required: ["domain"] },
+  x402_buyer_conformance_suite: { tool: "x402_buyer_conformance_suite", path: "/api/x402/x402-buyer-conformance-suite", price: "0.005 USDC on Base (x402, exact scheme)", params: ["url"], required: ["url"] },
+};
+
+function paidCall(name, args) {
+  const p = PAID[name];
+  for (const r of p.required) {
+    if (args[r] == null || String(args[r]).trim() === "") return { error: `pass ${r}` };
+  }
+  if (name === "vendor_legal_audit" && !args.domain && !args.url) return { error: "pass domain or url" };
+  const q = new URLSearchParams();
+  for (const k of p.params) if (args[k] != null && String(args[k]).trim() !== "") q.set(k, String(args[k]).trim());
+  const qs = q.toString();
+  return {
+    call: { method: "GET", url: "https://sipiteno.com" + p.path + (qs ? "?" + qs : "") },
+    price: p.price,
+    how_to_pay: "GET the URL with any x402 client (for example @x402/fetch or Coinbase AgentKit); the first response is HTTP 402 with the payment requirements; retry with a PAYMENT-SIGNATURE header.",
+    mcp_alternative: "The same paid tool can be called over MCP at https://sipiteno.com/mcp with payment in params._meta['x402/payment'].",
+    catalog: "https://sipiteno.com/.well-known/x402",
+  };
+}
 
 function handleTool(name, args) {
   args = args || {};
@@ -64,6 +98,21 @@ function handleTool(name, args) {
     case "request_strategy_call": {
       return { status: "received", message: `Thank you ${args.name || ""}. A Sipiteno specialist will reach out to ${args.email || "you"} within 1 business day.`, next_step: "Download the free Expansion Playbook at https://sipiteno.com" };
     }
+    case "sanctions_screen":
+    case "vat_check":
+    case "vendor_legal_audit":
+    case "domain_trust":
+    case "x402_buyer_conformance_suite":
+      return paidCall(name, args);
+    case "list_x402_apis": {
+      return {
+        catalog: "https://sipiteno.com/.well-known/x402",
+        openapi: "https://sipiteno.com/openapi.json",
+        mcp_server: "https://sipiteno.com/mcp",
+        payment: "x402, USDC on Base. Call the route; the first response is HTTP 402 with the payment requirements; retry with a payment signature.",
+        featured: Object.values(PAID).map(p => ({ tool: p.tool, url: "https://sipiteno.com" + p.path, price: p.price })),
+      };
+    }
     case "x402_trust_check": {
       let u = null;
       try { u = new URL(String(args.url || "")); } catch { /* invalid */ }
@@ -87,12 +136,12 @@ export default function handler(req, res) {
   if (req.method === "GET") {
     return res.json({
       server: "sipiteno-mcp",
-      version: "1.0.0",
+      version: "1.1.0",
       protocol: "MCP/2024-11-05",
       transport: "http",
       tools_endpoint: "POST /api/mcp",
       tools: TOOLS.map(t => t.name),
-      description: "Sipiteno consulting services — business expansion across 28 emerging markets. AI agents can search services, get country info, estimate costs, find competitors, and submit strategy call requests.",
+      description: "Sipiteno x402 data APIs for AI agents: paid checks for OFAC sanctions screening, EU VAT validation via VIES, vendor legal audits, domain trust, x402 endpoint trust and buyer conformance, plus every paid route in the live catalog at https://sipiteno.com/.well-known/x402. The same paid tools run over MCP at https://sipiteno.com/mcp. Legacy consulting tools (search_services, get_country_info, estimate_expansion_costs, get_competitors, request_strategy_call) remain available.",
       homepage: "https://sipiteno.com",
       contact: "hello@sipiteno.com",
     });
