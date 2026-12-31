@@ -1,19 +1,19 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
-  "version": "1.0",
-  "protocolVersion": "2025-06-18",
-  "serverInfo": {
-    "name": "com.sipiteno/agent-prechecks",
-    "title": "Sipiteno agent pre-checks (x402)",
-    "version": "1.0.0"
-  },
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "com.sipiteno/agent-prechecks",
+  "title": "Sipiteno agent pre-checks (x402)",
+  "version": "1.0.0",
+  "websiteUrl": "https://sipiteno.com",
   "description": "Pay-per-call pre-checks an AI agent runs before it acts (x402, USDC on Base). Free list_tools_pricing; paid tools return x402 PaymentRequired until paid.",
   "iconUrl": "https://sipiteno.com/favicon.png",
   "documentationUrl": "https://sipiteno.com/openapi.json",
-  "transport": {
-    "type": "streamable-http",
-    "endpoint": "/mcp"
-  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://sipiteno.com/api/mcp-x402",
+      "supportedProtocolVersions": ["2025-06-18"]
+    }
+  ],
   "capabilities": {
     "tools": {
       "listChanged": false
