@@ -1,5 +1,5 @@
 {
- "count": 1042,
+ "count": 1045,
  "minPrice": "$0.001",
  "maxPrice": "$1.50",
  "tools": [
@@ -1650,6 +1650,30 @@
    "price": "$0.01",
    "priceAtomic": 10000,
    "path": "/api/x402/claim-verdict"
+  },
+  {
+   "slug": "tech-stack-detect",
+   "page": "tech-stack-detect",
+   "name": "Live Tech Stack & Agentic Readiness Detector",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/tech-stack-detect"
+  },
+  {
+   "slug": "sec-edgar-filings",
+   "page": "sec-edgar-filings",
+   "name": "Live SEC EDGAR Filings API",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/sec-edgar-filings"
+  },
+  {
+   "slug": "geo-ai-visibility-audit",
+   "page": "geo-ai-visibility-audit",
+   "name": "GEO & AI-Search Visibility Audit",
+   "price": "$0.015",
+   "priceAtomic": 15000,
+   "path": "/api/x402/geo-ai-visibility-audit"
   },
   {
    "slug": "x402-receipt-verdict",

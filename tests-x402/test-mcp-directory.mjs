@@ -204,7 +204,8 @@ ok(atomicToDecimal("10000000000000000", 18) === "0.01" && atomicToDecimal("5000"
 // existing /mcp unchanged
 {
   const full = toolList(false);
-  ok(full.length === 1043, "/mcp tools/list returns 1043 tools (" + full.length + ")");
+  const declared = JSON.parse(fs.readFileSync("public/.well-known/mcp.json", "utf8")).tools;
+  ok(full.length === declared, "/mcp tools/list returns declared " + declared + " tools (" + full.length + ")");
 }
 
 // Every successful result conforms to its declared top-level and nested output schema fields.
