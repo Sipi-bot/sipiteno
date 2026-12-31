@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3-point passive scan notes: Analytics Legends (ai.analyticslegends/sap-analytics) | Sipiteno</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Three observations from public MCP metadata. Not a confirmed vulnerability report.">
+<link rel="canonical" href="https://sipiteno.com/mcp-audit/scan/analytics-legends">
+<style>:root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:820px;margin:0 auto;padding:2rem 1.25rem 4rem}
+h1{font-size:1.7rem;line-height:1.25} .muted{color:var(--mut)} li{margin:.55rem 0}
+.note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
+a{color:#0f766e}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="https://sipiteno.com/mcp-audit">MCP Security &amp; OWASP MCP Top 10 Audit</a></p>
+<h1>Three notes from public metadata: Analytics Legends (ai.analyticslegends/sap-analytics)</h1>
+<p class="muted">Endpoint https://analyticslegends.ai/mcp · published 28 Dec 2026 20:40 Athens · 25 tools</p>
+<p class="note">These notes come only from public metadata read on 31 Dec 2026: the registry entry, initialize, the public tool list and schemas, and public files such as OAuth discovery and security.txt. No tool was called, and no login was attempted. None of these notes is a confirmed vulnerability. Where a control may be enforced on the server and is not visible publicly, the note says so.</p>
+<ol>
+<li><strong>Paid write tools listed publicly (MCP07, informational).</strong> <code>submit_brief</code> and <code>request_introduction</code> are writes and say &quot;Paid: Legend or Business Pass key&quot;. tools/list is public; whether calls enforce the key was not tested.</li>
+<li><strong>Annotations incomplete (informational).</strong> Tools set readOnlyHint but not destructiveHint.</li>
+<li><strong>Positive.</strong> security.txt is published and lists contact@ and security@.</li>
+</ol>
+<p>If a closer written review would be useful, the <a href="https://sipiteno.com/mcp-audit">MCP audit page</a> describes Lite (within 3 business days after scope is confirmed) and Full.</p>
+<p class="muted">Prepared for the server maintainer. This page is not listed in the site index.</p>
+</main>
+</body>
+</html>
