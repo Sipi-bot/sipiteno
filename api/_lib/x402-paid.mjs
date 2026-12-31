@@ -60,6 +60,23 @@ export const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const BSC_CHAIN = "eip155:56";
 export const USDC_BSC = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d";
 export const PAYAI_FACILITATOR = "https://facilitator.payai.network";
+
+// Celo rail (31 Dec 2026, per Celo Core Co. facilitator): native USDC on
+// eip155:42220 is 6-decimal EIP-3009 (verified live via forno.celo.org
+// eth_call: symbol USDC, decimals 6, non-empty code - the docs carry a typo
+// address that has NO contract code, do not copy it). PayAI does not list
+// Celo, so verify/settle route to Celo's hosted facilitator (api.x402.celo.org,
+// x402-rs). /settle there is metered and needs an X-API-Key header ("401
+// Missing X-API-Key" without it; /verify is open), so the rail is advertised
+// ONLY when X402_CELO_API_KEY is configured - a manifest advertising an
+// unsettleable rail is a false promise to buyers. Enable = set
+// X402_CELO_API_KEY in Vercel env, then redeploy.
+export const CELO_CHAIN = "eip155:42220";
+export const USDC_CELO = "0xcebA9300f2b948710d2653dD7B07f33A8B32118C";
+export const CELO_FACILITATOR = "https://api.x402.celo.org";
+export function celoRailEnabled(env = process.env) {
+  return Boolean(env && env.X402_CELO_API_KEY);
+}
 export const PUBLIC_URL = "https://sipiteno.com";
 
 // Base (eip155:8453) defaults to PayAI. CDP is opt-in via X402_BASE_FACILITATOR=cdp
@@ -237,7 +254,21 @@ export function challengeFor(tool, payTo, opts = {}) {
     maxTimeoutSeconds: 300,
     extra: { assetTransferMethod: "permit2" },
   };
-  const accepts = [requirements, bscEntry, ...(xrplEntry ? [xrplEntry] : [])];
+  // Celo accept appears ONLY when the Celo facilitator settle key is
+  // configured (X402_CELO_API_KEY): native USDC, 6 decimals, EIP-3009, same
+  // atomic amount as Base. See the Celo rail comment at the constants.
+  const celoEntry = celoRailEnabled(opts.env || process.env)
+    ? {
+        scheme: "exact",
+        network: CELO_CHAIN,
+        amount: String(tool.priceAtomic),
+        asset: USDC_CELO,
+        payTo,
+        maxTimeoutSeconds: 300,
+        extra: { name: "USDC", version: "2" },
+      }
+    : null;
+  const accepts = [requirements, bscEntry, ...(celoEntry ? [celoEntry] : []), ...(xrplEntry ? [xrplEntry] : [])];
   const resource = {
     url: PUBLIC_URL + tool.path,
     description: disc.description,
@@ -252,12 +283,18 @@ export function challengeFor(tool, payTo, opts = {}) {
   const defaultFacilitatorUrl = baseFacilitator === "cdp" ? CDP_FACILITATOR : PAYAI_FACILITATOR;
   const facilitators = { default: defaultFacilitatorUrl, payai: PAYAI_FACILITATOR, cdp: CDP_FACILITATOR };
   const baseFacilitatorLabel = baseFacilitator === "cdp" ? "CDP facilitator" : "PayAI facilitator";
-  const howto = "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via " + baseFacilitatorLabel + " (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header. Rail 3: MPP Tempo (tempo:4217)."
+  const xrplIdx = celoEntry ? 3 : 2;
+  const mppNo = celoEntry ? 4 : 3;
+  const howto = "GET this URL unpaid -> 402 challenge. Rail 1: pay accepts[0] amount (Base USDC eip155:8453 -> payTo) via " + baseFacilitatorLabel + " (EIP-3009), retry with X-PAYMENT header. Rail 2: pay accepts[1] (Binance-Peg USDC eip155:56, 18 decimals, Permit2 -> payTo; approve Permit2 once with BNB gas) via the PayAI facilitator, retry with X-PAYMENT header."
+    + (celoEntry
+      ? " Rail 3: pay accepts[2] (native USDC on Celo eip155:42220, 6 decimals, EIP-3009 -> payTo) via the Celo facilitator (api.x402.celo.org), retry with X-PAYMENT header."
+      : "")
+    + " Rail " + mppNo + ": MPP Tempo (tempo:4217)."
     + (xrplEntry
-      ? " Rail 4: XRPL payment of accepts[2].amount drops to accepts[2].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash."
-      : " Rail 3 (XRPL, opt-in): append ?rail=xrpl to this URL (or send Accept: application/x402+xrpl) to receive XRPL terms (drops to the XRPL wallet, memo MemoType=sipiteno MemoData=<slug> utf-8 hex), pay, then retry with X-RPPL-TX header = tx hash.")
+      ? " Rail " + (mppNo + 1) + ": XRPL payment of accepts[" + xrplIdx + "].amount drops to accepts[" + xrplIdx + "].payTo with memo MemoType=sipiteno MemoData=<slug> (utf-8 hex), retry with X-RPPL-TX header = tx hash."
+      : " Rail " + (mppNo + 1) + " (XRPL, opt-in): append ?rail=xrpl to this URL (or send Accept: application/x402+xrpl) to receive XRPL terms (drops to the XRPL wallet, memo MemoType=sipiteno MemoData=<slug> utf-8 hex), pay, then retry with X-RPPL-TX header = tx hash.")
     + " Free preview: <slug>-preview. Feedback: free GET /api/x402-feedback?tool=<slug>&verdict=good|bad|idea&message=<text>&want=<new endpoint>&would_pay=<amount>.";
-  const extensions = { bazaar, facilitators, ...(xrplEntry ? {} : { xrpl_opt_in: { how: "append ?rail=xrpl or send Accept: application/x402+xrpl", note: "XRPL rail available on request; X-RPPL-TX verification is always active" } }), ...extra };
+  const extensions = { bazaar, facilitators: { ...facilitators, ...(celoEntry ? { celo: CELO_FACILITATOR } : {}) }, ...(xrplEntry ? {} : { xrpl_opt_in: { how: "append ?rail=xrpl or send Accept: application/x402+xrpl", note: "XRPL rail available on request; X-RPPL-TX verification is always active" } }), ...extra };
   // Top-level + accepts[] description: x402 v2 carries it under resource, but
   // some buyer-side validators (e.g. PayAPI) still probe the v1-style fields.
   // Additive and harmless to v2 parsers; removes a whole class of listing 400s.
@@ -971,13 +1008,19 @@ export async function servePaid(tool, req, res, deps = {}) {
   async function facilitator(endpoint, reqs, { forcePayai = false } = {}) {
     const railReqs = reqs || requirements;
     const isBscRail = railReqs.network === BSC_CHAIN;
-    const useCdp = USE_CDP && !isBscRail && !forcePayai;
-    const facUrl = useCdp ? CDP_FACILITATOR : PAYAI_FACILITATOR;
+    const isCeloRail = railReqs.network === CELO_CHAIN;
+    const useCdp = USE_CDP && !isBscRail && !isCeloRail && !forcePayai;
+    const facUrl = isCeloRail ? CELO_FACILITATOR : (useCdp ? CDP_FACILITATOR : PAYAI_FACILITATOR);
     try {
       const headers = { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/2.2" };
       if (useCdp) {
         const u = new URL(facUrl + "/" + endpoint);
         headers.Authorization = "Bearer " + cdpJwt(CDP_KEY_ID, CDP_KEY_SECRET, "POST", u.host, u.pathname);
+      }
+      if (isCeloRail) {
+        // Celo facilitator: /verify is open, /settle is metered and answers
+        // "401 Missing X-API-Key" without the key (docs.celo.org/build/agents/x402).
+        headers["X-API-Key"] = String(process.env.X402_CELO_API_KEY || "");
       }
       const r = await fetchImpl(facUrl + "/" + endpoint, {
         method: "POST",
