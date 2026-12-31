@@ -271,6 +271,26 @@ const COMPLIANCE_DISCOVERY_SLUGS = new Set([
   "security-txt-audit",
   "domain-trust",
 ]);
+export function shortServiceName(name) {
+  const s = String(name || "").trim().replace(/\s+/g, " ");
+  if (s.length <= 32) return s;
+  // Descriptive tail after "(" or ":" is dropped whole, never cut mid-word.
+  const head = s.split(/\s*[(::]/)[0].trim();
+  if (head && head !== s && head.length >= 8 && head.length <= 32) return head;
+  // Keep whole words plus initials of the dropped words, so near-identical
+  // names (Threshold Fit vs Threshold Optimizer) stay distinct within 32.
+  const words = s.split(" ");
+  for (let keep = words.length - 1; keep >= 1; keep--) {
+    const h = words.slice(0, keep).join(" ");
+    const initials = words.slice(keep).filter((w) => /^[A-Za-z0-9]/.test(w)).map((w) => w[0].toUpperCase()).join(" ");
+    const cand = (h + " " + initials).trim();
+    if (cand.length <= 32) return cand;
+  }
+  const cut = s.slice(0, 32);
+  const sp = cut.lastIndexOf(" ");
+  return sp > 0 ? cut.slice(0, sp) : cut;
+}
+
 export function discoveryFor(tool) {
   const m = DISCOVERY_META[tool.slug];
   let description = tool.description;
@@ -291,7 +311,7 @@ export function discoveryFor(tool) {
     ? "compliance"
     : ((m && m.category) || tool.category || tags.find((t) => t !== "x402") || "x402");
   return {
-    serviceName: String((m && m.serviceName) || tool.serviceName || tool.slug).slice(0, 32),
+    serviceName: shortServiceName((m && m.serviceName) || tool.serviceName || tool.slug),
     description,
     tags,
     category: String(category).slice(0, 32),

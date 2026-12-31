@@ -1,6 +1,6 @@
 // GET /api/billing/claim?session_id=cs_...
 // Success page calls this once to reveal the API key. The plaintext is deleted after the first read.
-import { stripeEnv, planById, prepaidPackById } from "../_lib/billing-config.mjs";
+import { stripeEnv, planById, prepaidPackFromStripeSession } from "../_lib/billing-config.mjs";
 import { getBillingStore } from "../_lib/billing-store.mjs";
 import { retrieveCheckoutSession } from "../_lib/stripe-billing.mjs";
 import { issueOrRenewKey, issuePrepaidKey, periodFromSubscription, planFromStripeObject } from "../_lib/billing-issue.mjs";
@@ -35,7 +35,7 @@ export default async function handler(req, res, deps = {}) {
   const paid = session.payment_status === "paid" || session.status === "complete";
   if (!paid) return res.status(402).json({ error: "checkout_not_paid" });
 
-  const pack = prepaidPackById(session.metadata && session.metadata.plan);
+  const pack = prepaidPackFromStripeSession(session, env);
   if (pack || String(session.mode || "") === "payment") {
     if (!pack) return res.status(502).json({ error: "prepaid_pack_missing" });
     await issuePrepaidKey(store, {
@@ -44,13 +44,15 @@ export default async function handler(req, res, deps = {}) {
       pack,
     });
     const apiKey = await store.takeClaim(session.id);
+    const isCalls = pack.billing_mode === "calls";
+    const planType = isCalls ? "prepaid_calls" : "prepaid";
     if (!apiKey) {
       return res.status(200).json({
         ok: true,
         shown: false,
         note: "This API key was already shown once. Use the key you saved, or email sales@sipiteno.com.",
         plan: pack.id,
-        plan_type: "prepaid",
+        plan_type: planType,
       });
     }
     return res.status(200).json({
@@ -58,10 +60,14 @@ export default async function handler(req, res, deps = {}) {
       shown: true,
       api_key: apiKey,
       plan: pack.id,
-      plan_type: "prepaid",
+      plan_type: planType,
       credits: pack.credits,
-      credits_remaining_millicents: pack.millicents,
-      note: "Copy this key now. It is shown once and stored only as a hash. Prepaid credits work on every paid endpoint for 12 months.",
+      calls_limit: isCalls ? pack.calls : null,
+      calls_remaining: isCalls ? pack.calls : null,
+      credits_remaining_millicents: isCalls ? null : pack.millicents,
+      note: isCalls
+        ? "Copy this key now. It is shown once and stored only as a hash. Your 5,000-call balance works on every paid endpoint for 12 months."
+        : "Copy this key now. It is shown once and stored only as a hash. Prepaid credits work on every paid endpoint for 12 months.",
     });
   }
 

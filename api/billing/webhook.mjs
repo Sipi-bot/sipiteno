@@ -1,5 +1,5 @@
 // POST /api/billing/webhook — Stripe subscription events. Verifies STRIPE_WEBHOOK_SECRET.
-import { stripeWebhookConfigured, planById, prepaidPackById } from "../_lib/billing-config.mjs";
+import { stripeWebhookConfigured, planById, prepaidPackFromStripeSession } from "../_lib/billing-config.mjs";
 import { getBillingStore } from "../_lib/billing-store.mjs";
 import { verifyStripeSignature, readRawBody, retrieveSubscription } from "../_lib/stripe-billing.mjs";
 import { issueOrRenewKey, issuePrepaidKey, periodFromSubscription, planFromStripeObject } from "../_lib/billing-issue.mjs";
@@ -62,7 +62,7 @@ export default async function handler(req, res, deps = {}) {
 
   try {
     if (type === "checkout.session.completed") {
-      const pack = prepaidPackById(obj.metadata && obj.metadata.plan) || (obj.metadata && obj.metadata.plan_type === "prepaid" ? prepaidPackById(obj.client_reference_id) : null);
+      const pack = prepaidPackFromStripeSession(obj, env);
       if (pack || String(obj.mode || "") === "payment") {
         if (!pack) return res.status(200).json({ received: true, ignored: true });
         if (String(obj.payment_status || "paid") !== "paid" && obj.payment_status) {

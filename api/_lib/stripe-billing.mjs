@@ -115,7 +115,7 @@ export async function createCheckoutSession({ plan, env = process.env, fetch: fe
 
 export async function createPrepaidCheckoutSession({ plan, env = process.env, fetch: fetchImpl = fetch, origin = PUBLIC_ORIGIN } = {}) {
   const pack = prepaidPackById(plan);
-  if (!pack) return { ok: false, status: 400, error: "invalid_plan", hint: "plan must be prepaid_10 or prepaid_29" };
+  if (!pack) return { ok: false, status: 400, error: "invalid_plan", hint: "plan must be prepaid_10, prepaid_29, or credits_49" };
   const price = prepaidPriceId(pack, env);
   if (!stripeEnv(env).secret || !price) return { ok: false, status: 503, error: "billing_not_configured" };
   const success = `${origin}/billing/success?session_id={CHECKOUT_SESSION_ID}`;
@@ -129,7 +129,7 @@ export async function createPrepaidCheckoutSession({ plan, env = process.env, fe
       cancel_url: cancel,
       client_reference_id: pack.id,
       "line_items": [{ price, quantity: 1 }],
-      metadata: { plan: pack.id, plan_type: "prepaid" },
+      metadata: { plan: pack.id, plan_type: pack.billing_mode === "calls" ? "prepaid_calls" : "prepaid" },
     },
   });
 }

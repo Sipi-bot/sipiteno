@@ -49,6 +49,25 @@ const PLAYBOOK_HTML = `<div style="font-family:Inter,Arial,sans-serif;background
 Business development and AI consulting for expansion across 28 emerging markets. You're getting this because you requested the Expansion Playbook at sipiteno.com. If you'd rather not hear from us again, <a href="https://sipiteno.com/api/unsubscribe?email={{EMAIL}}&amp;audience=20e999c8-10ce-443b-b96a-70761bbdb607&amp;from=Sipiteno" style="color:#38bdf8">unsubscribe in one click</a>.</p>
 </div></div>`;
 
+const CHECKLIST_HTML = `<div style="font-family:Inter,Arial,sans-serif;max-width:560px;margin:0 auto;color:#151a21;line-height:1.65">
+<h2>Shopify script-tag checklist: what stops on 1 March 2027</h2>
+<p>Shopify stops injecting script tags into storefronts on 1 March 2027. The 10-minute check:</p>
+<ol>
+<li>Open homepage source. Find asyncLoad. List every script domain.</li>
+<li>Open one product page source. Repeat. Mark scripts that appear only there.</li>
+<li>Shopify admin: Online Store, Themes, Customize, App embeds. Mark each app: embed on, embed off, no embed found, unknown.</li>
+<li>Classify each script: visible feature to app embed, analytics only to web pixel, theme code, vendor action, remove, unknown.</li>
+<li>Check duplicate risk: old script plus replacement can double-count or render twice.</li>
+<li>On a phone, open your best seller. Price, shipping, delivery, returns, sticky add to cart, express wallets, guest checkout, full total timing.</li>
+<li>Rank fixes by revenue risk and effort. Unknown owner is a finding, not a clean result.</li>
+</ol>
+<p><strong>Vendor message:</strong> Hi, Shopify stops injecting script tags into storefronts on 1 March 2027. Our store still loads your feature by script tag. Is your app embed or web pixel replacement live, and what exact switch must we enable in our published theme? Please confirm when the old script tag will be deleted after the replacement is active.</p>
+<p>Limits: public pages only. Presence in asyncLoad does not prove breakage. An empty result is not proof that nothing remains.</p>
+<p>Want it done for your store? $19 Shopify Script-Tag and Checkout Mini-Audit, first 5 stores, refund if no material store-specific finding, credited toward the $149 Merchant Launch Check within 14 days. Price before any tax that may apply.<br>
+<a href="https://buy.stripe.com/dRm8wOeNl4la7kqdYk0x22m">Get the $19 mini-audit</a></p>
+<hr><p style="color:#5b6472;font-size:0.85rem">Maryan, Sipiteno, <a href="https://sipiteno.com/shopify-script-tag-checklist">sipiteno.com/shopify-script-tag-checklist</a>. You are getting this because you requested the checklist. Marketing reminders only if you ticked the optional box. <a href="https://sipiteno.com/api/unsubscribe?email={{EMAIL}}&amp;audience=20e999c8-10ce-443b-b96a-70761bbdb607&amp;from=Sipiteno">Unsubscribe in one click</a>.</p>
+</div>`;
+
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
   if (req.method !== "POST") {
@@ -200,6 +219,41 @@ export default async function handler(req, res) {
         if (!subscribed) console.error("Audience add failed", r3.status);
       } catch (e) {
         console.error("Audience add threw", e.message);
+      }
+    }
+    // Shopify script-tag checklist lead magnet: transactional delivery to every
+    // requester; Resend audience only with explicit separate marketing consent.
+    if (!isSample && /shopify script-tag checklist/i.test(String(service || ""))) {
+      try {
+        const r2 = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            from: process.env.CONTACT_FROM || "Sipiteno <leads@gitdealflow.com>",
+            to: [email],
+            reply_to: "sales@sipiteno.com",
+            subject: "Your Shopify script-tag checklist (1 March 2027 deadline)",
+            html: CHECKLIST_HTML.replaceAll("{{EMAIL}}", encodeURIComponent(email)),
+          }),
+        });
+        requester_sent = r2.ok;
+        if (!r2.ok) console.error("Checklist send failed", r2.status);
+      } catch (e) {
+        console.error("Checklist send threw", e.message);
+      }
+      if (body.consent === true) {
+        try {
+          const audienceId = process.env.RESEND_SIPITENO_AUDIENCE_ID || "20e999c8-10ce-443b-b96a-70761bbdb607";
+          const r3 = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ email, first_name: fullName || undefined, unsubscribed: false }),
+          });
+          subscribed = r3.ok || r3.status === 422;
+          if (!subscribed) console.error("Audience add failed", r3.status);
+        } catch (e) {
+          console.error("Audience add threw", e.message);
+        }
       }
     }
     res.status(200).json({ ok: true, requester_sent, subscribed });

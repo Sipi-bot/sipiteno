@@ -39,7 +39,7 @@ function makeTool([slug,group,price,title,description,inputs,formula,outputLabel
     priceLabel:price.toFixed(3).replace(/0+$/,"").replace(/\.$/,".0"),
     serviceName:"Sipiteno "+title,category:"microsaas-analog",
     tags:["saas",group.toLowerCase().replace(/[^a-z0-9]+/g,"-"),"calculator","agents"],
-    description:description+" Inputs: "+inputs.map(i=>i[0]).join(", ")+". Formula: "+formula+". Returns "+outputLabel+" ("+outputUnit+") with the inputs echoed. $"+price+" USDC on Base. Preview at /api/x402/"+slug+"-preview.",
+    description:description+" Inputs: "+inputs.map(i=>i[0]).join(", ")+". Formula: "+formula+". Returns "+outputLabel+" ("+outputUnit+") with the inputs echoed. $"+price+" USDC on Base. Preview at /api/x402/"+(slug==="subject-line-length-preview"?"subject-line-length-free-preview":slug+"-preview")+".",
     params,required:inputs.map(i=>i[0]),exampleQuery,
     outputSchema:{type:"object",properties:{result:{type:"number"},output_label:{type:"string"},output_unit:{type:"string"},formula:{type:"string"},inputs:{type:"object"}},required:["result","output_label"]},
     outputExample:{result:exampleResult,output_label:outputLabel,output_unit:outputUnit,formula,inputs:Object.fromEntries(inputs.map(i=>[i[0],i[1]]))},
