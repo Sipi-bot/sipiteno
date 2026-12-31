@@ -73,12 +73,29 @@ export const PREPAID_PACKS = {
     months_valid: 12,
     price_env: "STRIPE_PRICE_PREPAID_29",
   },
+  credits_49: {
+    id: "credits_49",
+    name: "All-Tools Credits Pack (5,000 calls)",
+    price_usd: 49,
+    credits: 5000,
+    calls: 5000,
+    billing_mode: "calls",
+    millicents: null,
+    months_valid: 12,
+    price_env: "STRIPE_PRICE_CREDITS_49",
+    price_fallback: "price_1Uss2lCwGoUDklRe89f1Hi3U",
+    payment_link: "https://buy.stripe.com/00w9ASax5cRGfQW3jG0x22z",
+    payment_link_id: "plink_1Uss2oCwGoUDklReIHW00bUa",
+  },
 };
 
 export const KEY_PREFIX = "sipi_";
 export const PUBLIC_ORIGIN = "https://sipiteno.com";
 export const ALL_ACCESS_PRICE_FALLBACK = "price_1UqSAPCwGoUDklRe2uoA5JUH";
 export const ALL_ACCESS_PAYMENT_LINK = "https://buy.stripe.com/3cI8wOeNlg3SfQW07u0x222";
+export const CREDITS_49_PRICE_FALLBACK = "price_1Uss2lCwGoUDklRe89f1Hi3U";
+export const CREDITS_49_PAYMENT_LINK = "https://buy.stripe.com/00w9ASax5cRGfQW3jG0x22z";
+export const CREDITS_49_PAYMENT_LINK_ID = "plink_1Uss2oCwGoUDklReIHW00bUa";
 
 const CARD_SLUG_SET = new Set(CARD_COMPLIANCE_SLUGS);
 
@@ -95,6 +112,7 @@ export function stripeEnv(env = process.env) {
     all_access_annual: String(env.STRIPE_PRICE_ALL_ACCESS_ANNUAL || "").trim() || ALL_ACCESS_PRICE_FALLBACK,
     prepaid_10: String(env.STRIPE_PRICE_PREPAID_10 || "").trim(),
     prepaid_29: String(env.STRIPE_PRICE_PREPAID_29 || "").trim(),
+    credits_49: String(env.STRIPE_PRICE_CREDITS_49 || "").trim() || CREDITS_49_PRICE_FALLBACK,
   };
 }
 
@@ -136,12 +154,37 @@ export function prepaidPackById(plan) {
   const id = String(plan || "").toLowerCase();
   if (id === "prepaid_10" || id === "prepaid-10" || id === "10") return PREPAID_PACKS.prepaid_10;
   if (id === "prepaid_29" || id === "prepaid-29" || id === "29") return PREPAID_PACKS.prepaid_29;
+  if (id === "credits_49" || id === "credits-49" || id === "credits_5000" || id === "credits-5000" || id === "49" || id === "5000") return PREPAID_PACKS.credits_49;
+  return null;
+}
+
+export function prepaidPackFromStripeSession(session, env = process.env) {
+  if (!session || typeof session !== "object") return null;
+  const fromMeta = prepaidPackById(session.metadata && session.metadata.plan);
+  if (fromMeta) return fromMeta;
+  const fromRef = prepaidPackById(session.client_reference_id);
+  if (fromRef) return fromRef;
+  const plink = typeof session.payment_link === "string"
+    ? session.payment_link
+    : (session.payment_link && session.payment_link.id) || "";
+  if (plink && plink === CREDITS_49_PAYMENT_LINK_ID) return PREPAID_PACKS.credits_49;
+  const s = stripeEnv(env);
+  const priceId =
+    (session.metadata && session.metadata.price_id) ||
+    (session.line_items && session.line_items.data && session.line_items.data[0] && session.line_items.data[0].price && session.line_items.data[0].price.id) ||
+    "";
+  if (priceId) {
+    if (priceId === s.credits_49 || priceId === CREDITS_49_PRICE_FALLBACK) return PREPAID_PACKS.credits_49;
+    if (s.prepaid_29 && priceId === s.prepaid_29) return PREPAID_PACKS.prepaid_29;
+    if (s.prepaid_10 && priceId === s.prepaid_10) return PREPAID_PACKS.prepaid_10;
+  }
   return null;
 }
 
 export function prepaidPriceId(pack, env = process.env) {
   const s = stripeEnv(env);
   if (!pack) return "";
+  if (pack.id === "credits_49") return s.credits_49;
   return pack.id === "prepaid_29" ? s.prepaid_29 : s.prepaid_10;
 }
 
@@ -155,10 +198,15 @@ export function priceMillicents(tool) {
   return Math.max(1, Math.round(atomic / 1000));
 }
 
+export function isCallBalancePrepaidRecord(rec) {
+  if (!rec) return false;
+  return rec.plan_type === "prepaid_calls" || rec.plan === "credits_49";
+}
+
 export function isPrepaidRecord(rec) {
   if (!rec) return false;
-  if (rec.plan_type === "prepaid") return true;
-  return rec.plan === "prepaid_10" || rec.plan === "prepaid_29";
+  if (rec.plan_type === "prepaid" || rec.plan_type === "prepaid_calls") return true;
+  return rec.plan === "prepaid_10" || rec.plan === "prepaid_29" || rec.plan === "credits_49";
 }
 
 export function planFromPriceId(priceId, env = process.env) {
