@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buyer Spend Proof for one agent workflow, $49 | Sipiteno</title>
+<meta name="description" content="Your agent paid. Did it receive anything usable? For $49 we map one spending workflow: vendor allowlist, price cap, payee check, receipt store, fallback and audit export. Dated evidence, refund terms, credit toward the $499 setup pilot.">
+<link rel="canonical" href="https://sipiteno.com/buyer-spend-proof">
+<style>
+:root{--ink:#151a21;--mut:#5b6472;--bg:#f6f7f9;--card:#fff;--line:#e3e6ea;--accent:#0f5fd7}
+*{box-sizing:border-box}body{font:16px/1.65 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);margin:0}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:1.9rem;line-height:1.25;margin:.2em 0}h2{font-size:1.25rem;margin-top:0}
+p.lead{font-size:1.06rem;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;margin:22px 0}
+ol,ul{padding-left:22px}li{margin:6px 0}a{color:var(--accent)}
+.cta{display:inline-block;margin:10px 8px 0 0;padding:11px 18px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer;font:inherit}
+.cta.ghost{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.muted{color:var(--mut);font-size:.9rem}
+label{display:block;font-weight:600;margin:12px 0 4px}input[type=email],input[type=text]{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin-top:14px}.consent input{margin-top:5px}
+.hp{position:absolute;left:-9999px}
+code{background:#eef1f5;padding:1px 5px;border-radius:4px}
+.price{font-size:1.4rem;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<p class="muted"><a href="/">Sipiteno</a> &middot; Buyer operator &middot; paid proof, one workflow</p>
+<h1>Your agent paid. Did it receive anything usable?</h1>
+<p class="lead">A settled payment proves money moved. It does not prove the vendor was the one you approved, the price was inside your cap, the response was usable, or that finance can audit any of it later. Before your agent spends at volume, map one workflow end to end. That is the Buyer Spend Proof.</p>
+
+<div class="card">
+<h2>Why we built this</h2>
+<p>We run a per-call paid API catalog and the PaidByBots discovery listing, so we sit on the seller side of this problem every day: routes that are listed but not bought, prices that drift from the 402 challenge, payees that change, previews that do not match the paid response. A buyer agent that pays first and checks later inherits every one of those gaps.</p>
+<p>The fix is not trusting harder. It is a spend policy you can point to: who may be paid, up to what price, with what proof stored, and what happens when delivery fails. We map that policy for one of your workflows, with dated evidence.</p>
+</div>
+
+<div class="card" id="offer">
+<h2>The offer</h2>
+<p class="price">$49 for one workflow, delivered within 24 hours of payment and your workflow details.</p>
+<p>Price before any tax that may apply. Manual review, up to 10 proof reviews per week, because a person checks the evidence before it is sent.</p>
+<p>What we map:</p>
+<ul>
+<li><strong>Vendor allowlist:</strong> which sellers and hosts the workflow may pay, and how a new vendor gets added.</li>
+<li><strong>Price cap:</strong> the maximum per call and per run, and what the agent does when a 402 challenge exceeds it.</li>
+<li><strong>Payee check:</strong> how the agent verifies the payTo wallet matches the vendor it intended to pay, before paying.</li>
+<li><strong>Receipt store:</strong> what is kept for every paid call today, stated honestly. Signed receipts are a specification, not a live claim we make for your vendors.</li>
+<li><strong>Fallback:</strong> what happens on a silent settlement, an unusable response, or a missing receipt. Retry, substitute vendor, or stop and ask a human.</li>
+<li><strong>Audit export:</strong> the record finance or procurement gets: vendor, price, payee, transaction, response status, and the decision that approved the spend.</li>
+</ul>
+<p><strong>Guarantee:</strong> if we show you no spend risk and no delivery proof gap in the workflow, you get a refund.</p>
+<p><strong>Credit:</strong> the $49 is credited toward the $499 buyer setup pilot if you start the pilot within 14 days of the proof delivery. The pilot is offered only if the proof verifies a risk worth fixing.</p>
+<p class="muted">No savings, vendor quality or delivery guarantee. Unable to check is reported as unable to check, never as clean or failing without evidence. We never ask for your wallet keys or seed phrase.</p>
+<p><a class="cta" id="buy-cta" data-metric="buyer_spend_proof_checkout_click" href="https://buy.stripe.com/bJe14m6gP6ti6gm8E00x22y">Get the $49 Buyer Spend Proof</a>
+<a class="cta ghost" href="/three-doors">See the three doors first</a></p>
+</div>
+
+<div class="card" id="capture">
+<h2>Start with the workflow</h2>
+<p>Tell us the one workflow in a line: what the agent buys, from whom, roughly how often. No keys, no credentials, no customer data. Pay with the button above, then send the workflow here so we can match payment to workflow. The 24 hour clock starts when payment and the workflow details are both in. Prefer email? Write to <a href="mailto:sales@sipiteno.com?subject=Buyer%20Spend%20Proof%20%2449">sales@sipiteno.com</a>.</p>
+<form id="lead-form" novalidate>
+<label for="workflow">Workflow in one line</label>
+<input id="workflow" name="workflow" type="text" placeholder="Agent buys company data per lead, about 50 calls a day" required>
+<label for="email">Email</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<label class="consent" for="consent"><input id="consent" name="consent" type="checkbox">
+<span>Optional: also email me buyer spend proof notes and policy checklists. Unchecked means only this request, no list. Unsubscribe in one click any time.</span></label>
+<input class="hp" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="cta" type="submit" data-metric="buyer_spend_proof_requested">Request the $49 proof</button>
+<p class="muted" id="lead-status" role="status"></p>
+<p class="muted">Your email is used to deliver this proof and, only if you tick the box, the optional notes. It is not sold.</p>
+</form>
+</div>
+
+<div class="card">
+<h2>What happens next</h2>
+<ol>
+<li>You pay $49 and describe one workflow.</li>
+<li>Within 24 hours of payment, you get the dated spend map: allowlist, caps, payee check, receipt store, fallback, audit export, and the gaps in fix order.</li>
+<li>If a risk is verified, the $49 credits toward the $499 setup pilot within 14 days. If no risk is verified, you keep the map and we do not pitch the pilot.</li>
+</ol>
+<p class="muted">Selling a paid route instead? See <a href="/paid-call-proof">Paid-Call Proof $29</a> and the <a href="/three-doors#seller">Seller door</a>.</p>
+</div>
+
+<p class="muted"><a href="/three-doors">Three doors</a> &middot; <a href="/sellers">Sellers</a> &middot; <a href="/pricing">Pricing</a></p>
+</main>
+<script>
+(function(){
+var q=new URLSearchParams(location.search);
+document.getElementById("lead-form").addEventListener("submit",function(e){
+e.preventDefault();
+var f=e.target,status=document.getElementById("lead-status");
+var email=f.email.value.trim(),workflow=f.workflow.value.trim(),consent=f.consent.checked;
+if(!workflow||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent="Add the workflow in one line and a valid email, then send again.";return;}
+status.textContent="Sending...";
+fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+fullName:email.split("@")[0],email:email,service:"Buyer Spend Proof $49",
+message:"Buyer Spend Proof $49 request. Workflow: "+workflow+". Marketing opt-in: "+(consent?"yes":"no")+". Source: buyer-spend-proof page.",
+consent:consent,
+honeypot:f.honeypot.value,landing_path:"/buyer-spend-proof",
+utm_source:q.get("utm_source")||"",utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||"",
+utm_content:q.get("utm_content")||"",utm_term:q.get("utm_term")||""
+})}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+.then(function(){status.textContent="Received. Workflow saved for "+email+"; if you have not paid yet, use the $49 button above.";f.reset();})
+.catch(function(){status.innerHTML='The form could not send. Email <a href="mailto:sales@sipiteno.com?subject=Buyer%20Spend%20Proof%20%2449">sales@sipiteno.com</a> with your workflow in one line instead.';});
+});
+})();
+</script>
+</body>
+</html>
