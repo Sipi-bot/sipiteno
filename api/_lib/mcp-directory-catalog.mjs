@@ -15,8 +15,9 @@ let cache = null;
 export const ASSET_DECIMALS = {
   "eip155:8453:0x833589fcd6edb6e08f4c7c32d4f71b54bda02913": 6,
   "eip155:56:0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d": 18,
+  "eip155:42220:0xceba9300f2b948710d2653dd7b07f33a8b32118c": 6,
 };
-export const NETWORK_NAMES = { "eip155:8453": "Base", "eip155:56": "BSC", "tempo:4217": "Tempo" };
+export const NETWORK_NAMES = { "eip155:8453": "Base", "eip155:56": "BSC", "eip155:42220": "Celo", "tempo:4217": "Tempo" };
 
 function normalize(doc) {
   if (!doc || !Array.isArray(doc.resources)) throw new Error("catalog_invalid");

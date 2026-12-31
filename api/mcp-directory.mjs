@@ -36,7 +36,7 @@ export const TOOLS = [
     inputSchema: obj({
       query: { type: "string", maxLength: 200, description: "Keywords matched against tool name, title, description and tags" },
       category: { type: "string", maxLength: 64, description: "Category id from list_categories" },
-      network: { type: "string", maxLength: 64, description: "CAIP-2 network id (eip155:8453, eip155:56) or name (base, bsc)" },
+      network: { type: "string", maxLength: 64, description: "CAIP-2 network id (eip155:8453, eip155:56, eip155:42220) or name (base, bsc, celo)" },
       max_price_usd: { type: ["number", "string"], description: "Maximum price in USD, e.g. 0.01" },
       limit: { type: "integer", minimum: 1, maximum: 25, default: 10, description: "Maximum results, 1-25 (default 10)" },
     }),
@@ -154,6 +154,7 @@ function normNetwork(v) {
   const s = String(v).trim().toLowerCase();
   if (s === "base") return "eip155:8453";
   if (s === "bsc" || s === "bnb") return "eip155:56";
+  if (s === "celo") return "eip155:42220";
   if (s === "tempo") return "tempo:4217";
   return s;
 }
