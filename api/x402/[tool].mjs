@@ -352,6 +352,8 @@ import { coldStartTool } from "../_lib/x402tools/x402-cold-start-cost.mjs";
 import { visionTokenCostTool } from "../_lib/x402tools/x402-vision-token-cost.mjs";
 import { structuredOutputTaxTool } from "../_lib/x402tools/x402-structured-output-tax.mjs";
 import { audioTokenCostTool } from "../_lib/x402tools/x402-audio-token-cost.mjs";
+import { eudrDeadlineTool } from "../_lib/x402tools/eudr-deadline.mjs";
+import { gdprDsrClockTool } from "../_lib/x402tools/gdpr-dsr-clock.mjs";
 import { rerankCostTool } from "../_lib/x402tools/x402-rerank-cost.mjs";
 import { videoTokenCostTool } from "../_lib/x402tools/x402-video-token-cost.mjs";
 import { modelFallbackCostTool } from "../_lib/x402tools/x402-model-fallback-cost.mjs";
@@ -1045,6 +1047,8 @@ export const TOOLS = {
   "x402-vision-token-cost": visionTokenCostTool,
   "x402-structured-output-tax": structuredOutputTaxTool,
   "x402-audio-token-cost": audioTokenCostTool,
+  "eudr-deadline": eudrDeadlineTool,
+  "gdpr-dsr-clock": gdprDsrClockTool,
   "x402-rerank-cost": rerankCostTool,
   "x402-video-token-cost": videoTokenCostTool,
   "x402-model-fallback-cost": modelFallbackCostTool,
