@@ -1,5 +1,5 @@
 {
- "count": 1047,
+ "count": 1052,
  "minPrice": "$0.001",
  "maxPrice": "$1.50",
  "tools": [
@@ -1692,6 +1692,38 @@
    "path": "/api/x402/agent-pay-guard"
   },
   {
+   "slug": "base-token-verdict",
+   "page": "base-token-verdict",
+   "name": "Base Token Verdict",
+   "price": "$0.005",
+   "priceAtomic": 5000,
+   "path": "/api/x402/base-token-verdict"
+  },
+  {
+   "slug": "web-page-markdown",
+   "page": "web-page-markdown",
+   "name": "Web Page Markdown & Content Intel",
+   "price": "$0.001",
+   "priceAtomic": 1000,
+   "path": "/api/x402/web-page-markdown"
+  },
+  {
+   "slug": "defi-market-intel",
+   "page": "defi-market-intel",
+   "name": "DeFi Market Intel",
+   "price": "$0.004",
+   "priceAtomic": 4000,
+   "path": "/api/x402/defi-market-intel"
+  },
+  {
+   "slug": "domain-intel-full",
+   "page": "domain-intel-full",
+   "name": "Domain Intelligence Full",
+   "price": "$0.008",
+   "priceAtomic": 8000,
+   "path": "/api/x402/domain-intel-full"
+  },
+  {
    "slug": "x402-receipt-verdict",
    "page": "x402-receipt-verdict",
    "name": "Receipt Verdict",
@@ -2644,6 +2676,14 @@
    "path": "/api/x402/x402-audio-token-cost"
   },
   {
+   "slug": "x402-rerank-cost",
+   "page": "x402-rerank-cost",
+   "name": "Rerank Cost",
+   "price": "$0.002",
+   "priceAtomic": 2000,
+   "path": "/api/x402/x402-rerank-cost"
+  },
+  {
    "slug": "x402-video-token-cost",
    "page": "x402-video-token-cost",
    "name": "Video Token Cost",
@@ -3006,7 +3046,7 @@
   {
    "slug": "x402-cart-abandonment-recovery",
    "page": "x402-cart-abandonment-recovery",
-   "name": "Cart Abandonment Recovery Math",
+   "name": "Cart Abandonment Recovery",
    "price": "$0.002",
    "priceAtomic": 2000,
    "path": "/api/x402/x402-cart-abandonment-recovery"

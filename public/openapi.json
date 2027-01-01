@@ -125,6 +125,10 @@
         "summary": "Sipiteno Store Check",
         "description": "Checks whether an AI shopping agent can get two answers from a Shopify store's /api/mcp endpoint: the last order date for delivery before Christmas, and the return window in days. Returns each answer with a verdict (present, missing or error), the policy page it came from, and a 0-2 readiness score. $0.05 USDC per call on Base. Not charged when the store cannot be reached.",
         "tags": [
+          "shopify",
+          "ai-agents",
+          "ecommerce",
+          "store-check",
           "x402"
         ],
         "x-payment-info": {
@@ -1087,10 +1091,10 @@
             "schema": {
               "type": "string",
               "pattern": "^https?://",
-              "example": "https://example.com/affiliates"
+              "example": "https://sipiteno.com/sellers"
             },
             "description": "Public http(s) URL of one affiliate or partner program page",
-            "example": "https://example.com/affiliates"
+            "example": "https://sipiteno.com/sellers"
           }
         ],
         "operationId": "get_x402_affiliate_program_audit",
@@ -50098,10 +50102,10 @@
             "schema": {
               "type": "string",
               "pattern": "^https?://",
-              "example": "https://example.com/products/widget"
+              "example": "https://sipiteno.com/"
             },
             "description": "Public http(s) URL of one product page",
-            "example": "https://example.com/products/widget"
+            "example": "https://sipiteno.com/"
           }
         ],
         "operationId": "get_x402_review_schema_mismatch",
@@ -61700,7 +61704,7 @@
     "/api/x402/subject-line-length-preview": {
       "get": {
         "summary": "Sipiteno Subject Line Length Preview",
-        "description": "For an email marketing agent that supplies measured subject length and display limits, this scores desktop length fit after an emoji penalty. Inputs: subject_characters, desktop_limit_characters, emoji_count. Formula: min(100, max(0, 100 * min(subject_characters, desktop_limit_characters) / desktop_limit_characters - emoji_count * 2)). Returns Subject length fit score (percent) with the inputs echoed. $0.002 USDC on Base. Preview at /api/x402/subject-line-length-preview-preview.",
+        "description": "For an email marketing agent that supplies measured subject length and display limits, this scores desktop length fit after an emoji penalty. Inputs: subject_characters, desktop_limit_characters, emoji_count. Formula: min(100, max(0, 100 * min(subject_characters, desktop_limit_characters) / desktop_limit_characters - emoji_count * 2)). Returns Subject length fit score (percent) with the inputs echoed. $0.002 USDC on Base. Preview at /api/x402/subject-line-length-free-preview.",
         "tags": [
           "saas",
           "11-convertkit-mailchimp-email-marketing",
@@ -61770,7 +61774,7 @@
             }
           }
         },
-        "x-sipiteno-preview": "https://sipiteno.com/api/x402/subject-line-length-preview-preview",
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/subject-line-length-free-preview",
         "parameters": [
           {
             "name": "subject_characters",
@@ -62391,10 +62395,10 @@
             "schema": {
               "type": "string",
               "pattern": "^https?://",
-              "example": "https://example.com/subscription/billing"
+              "example": "https://sipiteno.com/three-doors"
             },
             "description": "Public http(s) URL of one subscription, billing or help page",
-            "example": "https://example.com/subscription/billing"
+            "example": "https://sipiteno.com/three-doors"
           }
         ],
         "operationId": "get_x402_subscription_recovery_readiness",
@@ -96911,7 +96915,7 @@
               "method": "x402",
               "amount": "2000",
               "currency": "usdc",
-              "description": "Sipiteno Cart Abandonment Recovery Math"
+              "description": "Sipiteno Cart Abandonment Recovery"
             }
           ],
           "price": {
@@ -151111,6 +151115,234 @@
         "x-sipiteno-preview": "https://sipiteno.com/api/x402/x402-reorder-point-cost-preview"
       }
     },
+    "/api/x402/x402-rerank-cost": {
+      "get": {
+        "summary": "x402-rerank-cost",
+        "description": "x402-rerank-cost RAG reranker bill economics: a cross-encoder reads the query plus every candidate chunk, so the bill scales with candidates x doc tokens while the payoff is a smaller top_n LLM context. Prices the monthly rerank bill, context-input bill with and without rerank, the net, and the halve-the-candidates cut. Verdicts: noise / prefilter-first / rerank-pays / rerank-costs-more. Deterministic. Offline arithmetic. $0.002 on Base. Preview at /api/x402/x402-rerank-cost-preview.",
+        "parameters": [
+          {
+            "name": "queries_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2000"
+            },
+            "description": "RAG queries per day, whole number",
+            "example": "2000"
+          },
+          {
+            "name": "candidates_per_query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "20"
+            },
+            "description": "candidate chunks the reranker reads per query",
+            "example": "20"
+          },
+          {
+            "name": "avg_doc_tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "400"
+            },
+            "description": "average tokens per candidate chunk",
+            "example": "400"
+          },
+          {
+            "name": "avg_query_tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "50"
+            },
+            "description": "average tokens per query",
+            "example": "50"
+          },
+          {
+            "name": "rerank_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "1"
+            },
+            "description": "reranker price per 1M tokens, USD",
+            "example": "1"
+          },
+          {
+            "name": "llm_in_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2.5"
+            },
+            "description": "LLM context-input price per 1M tokens, USD",
+            "example": "2.5"
+          },
+          {
+            "name": "top_n",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "5"
+            },
+            "description": "chunks fed to the LLM after reranking, whole number",
+            "example": "5"
+          },
+          {
+            "name": "days_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "30"
+            },
+            "description": "querying days per month, whole number",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "queries_month": {
+                      "type": "number"
+                    },
+                    "rerank_tokens_per_query": {
+                      "type": "number"
+                    },
+                    "rerank_tokens_month": {
+                      "type": "number"
+                    },
+                    "rerank_month_usd": {
+                      "type": "number"
+                    },
+                    "per_query_usd": {
+                      "type": "number"
+                    },
+                    "no_rerank_context_usd": {
+                      "type": "number"
+                    },
+                    "with_rerank_context_usd": {
+                      "type": "number"
+                    },
+                    "context_savings_usd": {
+                      "type": "number"
+                    },
+                    "rerank_net_usd": {
+                      "type": "number"
+                    },
+                    "rerank_share_pct": {
+                      "type": "number"
+                    },
+                    "context_tokens_saved_per_query": {
+                      "type": "number"
+                    },
+                    "half_k_rerank_usd": {
+                      "type": "number"
+                    },
+                    "money_note": {
+                      "type": "string"
+                    },
+                    "headline": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "apis",
+          "economics",
+          "ai-agents"
+        ],
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/x402-rerank-cost-preview",
+        "operationId": "get_x402_x402_rerank_cost",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "2000",
+              "currency": "usdc",
+              "description": "Sipiteno Rerank Cost"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.002"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/x402-retention-bar-check": {
       "get": {
         "summary": "Retention Bar Check",
@@ -177482,102 +177714,6 @@
             "mppPayment": []
           }
         ]
-      }
-    },
-    "/api/x402/x402-rerank-cost": {
-      "get": {
-        "summary": "x402-rerank-cost",
-        "description": "x402-rerank-cost RAG reranker bill economics: a cross-encoder reads the query plus every candidate chunk, so the bill scales with candidates x doc tokens while the payoff is a smaller top_n LLM context. Prices the monthly rerank bill, context-input bill with and without rerank, the net, and the halve-the-candidates cut. Verdicts: noise / prefilter-first / rerank-pays / rerank-costs-more. Deterministic. Offline arithmetic. $0.002 on Base. Preview at /api/x402/x402-rerank-cost-preview.",
-        "parameters": [
-          {
-            "name": "queries_per_day",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "RAG queries per day, whole number",
-            "example": "2000"
-          },
-          {
-            "name": "candidates_per_query",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "candidate chunks the reranker reads per query",
-            "example": "20"
-          },
-          {
-            "name": "avg_doc_tokens",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "average tokens per candidate chunk",
-            "example": "400"
-          },
-          {
-            "name": "avg_query_tokens",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "average tokens per query",
-            "example": "50"
-          },
-          {
-            "name": "rerank_usd_per_mtok",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "reranker price per 1M tokens, USD",
-            "example": "1"
-          },
-          {
-            "name": "llm_in_usd_per_mtok",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "LLM context-input price per 1M tokens, USD",
-            "example": "2.5"
-          },
-          {
-            "name": "top_n",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "chunks fed to the LLM after reranking, whole number",
-            "example": "5"
-          },
-          {
-            "name": "days_per_month",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "description": "querying days per month, whole number",
-            "example": "30"
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "paid result"
-          },
-          "402": {
-            "description": "x402 v2 payment challenge"
-          }
-        }
       }
     }
   },
