@@ -1,6 +1,6 @@
 // Verify Base x402 settlement against the transaction's USDC Transfer logs.
 import { configuredPayTo } from "./pay-to.mjs";
-import { getBillingStore, billingStoreKind } from "./billing-store.mjs";
+import { getBillingStore, billingStoreKind, pingBillingStore } from "./billing-store.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
 
 export const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
@@ -131,15 +131,31 @@ export function replayStoreRequired(env = process.env) {
   return vercel === "production" || vercel === "preview";
 }
 
-export function replayStoreMissing(env = process.env) {
-  return replayStoreRequired(env) && billingStoreKind(env) === null;
+const REPLAY_HEALTH_TIMEOUT_MS = 1500;
+
+// No cache: every paid request checks the store before the facilitator is called.
+// A cached success would let a payment settle after the store went down.
+export async function replayStoreUnavailable(env = process.env, fetchImpl = fetch) {
+  if (!replayStoreRequired(env)) return false;
+  if (billingStoreKind(env) === null) return true;
+  try {
+    const ok = await within(() => pingBillingStore(env, fetchImpl === globalThis.fetch ? undefined : fetchImpl), REPLAY_HEALTH_TIMEOUT_MS);
+    if (ok === true) return false;
+    console.error("[replay-store] health check failed: unexpected response");
+    return true;
+  } catch (error) {
+    const code = error && typeof error.code === "string" && /^[A-Za-z0-9_]{1,40}$/.test(error.code) ? error.code
+      : error && error.message === "settlement_timeout" ? "timeout" : "error";
+    console.error("[replay-store] health check failed: " + code);
+    return true;
+  }
 }
 
 export function sendReplayStoreUnavailable(res) {
   res.setHeader("Retry-After", "60");
   return res.status(503).json({
     x402Version: 2,
-    error: "Settlement replay store is not configured",
+    error: "Settlement replay store is unavailable",
     code: "replay_store_unavailable",
     charged: false,
     retry_after: 60,

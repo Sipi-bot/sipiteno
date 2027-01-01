@@ -3,7 +3,7 @@
 // This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
 // delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
 import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
-import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreMissing, sendReplayStoreUnavailable } from "./_lib/settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable } from "./_lib/settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
@@ -211,8 +211,8 @@ export default async function handler(req, res) {
     return { ...parsed, facilitatorHttpStatus: r.status };
   }
 
-  // Research List settles on Base only. Refuse before verify/settle when a deployment needs a replay store and none is complete.
-  if (replayStoreMissing(process.env)) {
+  // Research List settles on Base only. Refuse before verify/settle when a deployment needs a replay store and it is missing or unreachable.
+  if (await replayStoreUnavailable(process.env, fetch)) {
     return sendReplayStoreUnavailable(res);
   }
 
