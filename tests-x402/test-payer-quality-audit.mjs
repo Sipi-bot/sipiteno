@@ -16,8 +16,8 @@ ok(t.description.startsWith("x402-payer-quality-audit"), "desc opens with slug")
 ok(!t.validate({}).ok, "missing address rejected");
 ok(!t.validate({ address: "0x123" }).ok, "short address rejected");
 ok(!t.validate({ address: "0x" + "z".repeat(40) }).ok, "non-hex rejected");
-let w = t.validate({ address: "0xE30F9CF88D8AA89B7265685318A7AB085D8E4B85" });
-ok(w.ok && w.value.address === "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85", "address lowercased");
+let w = t.validate({ address: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" });
+ok(w.ok && w.value.address === "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", "address lowercased");
 ok(t.validate({ address: "0x" + "a".repeat(40), days: "99" }).value.days === 7, "days capped at 7");
 ok(t.validate({ address: "0x" + "a".repeat(40), days: "0" }).value.days === 1, "days floored at 1");
 ok(t.validate({ address: "0x" + "a".repeat(40) }).value.days === 3, "default days 3");
@@ -52,7 +52,7 @@ const rpcMock = async (url, opts) => {
   }
   return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: logs }), { status: 200 });
 };
-const r = await t.run({ address: "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85", days: 3 }, { fetch: rpcMock });
+const r = await t.run({ address: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", days: 3 }, { fetch: rpcMock });
 ok(r.ok === true, "run ok");
 ok(r.result.payments === 7, "all 7 payments seen, got " + r.result.payments);
 ok(r.result.real_buyers === 1, "one engaged buyer");
@@ -61,7 +61,7 @@ ok(byCls.engaged_buyer && byCls.likely_probe && byCls.one_shot, "three classes p
 ok(typeof r.result.probe_share_pct === "number", "probe share numeric");
 ok(Array.isArray(r.result.recommendations) && r.result.recommendations.length >= 1, "recommendations present");
 ok(r.result.verdict.length > 10, "verdict present");
-ok(r.result.address === "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85", "address echoed");
+ok(r.result.address === "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", "address echoed");
 
 // run: no payments -> zero state, honest verdict
 const emptyRpc = async (url, opts) => {

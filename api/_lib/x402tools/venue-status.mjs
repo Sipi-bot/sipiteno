@@ -1,6 +1,8 @@
 // venue-status: paid pre-check for agent actions (trade / cancel / deposit /
 // withdraw / payment) against venues with OFFICIAL status feeds only:
-// Coinbase, Coinbase Developer Platform (CDP), Kraken, Base, Stripe.
+// Coinbase, Coinbase Developer Platform (CDP), Kraken, Base, Stripe, plus the
+// x402 facilitator venues payai, roundhouse, cdp and x402.org (facilitator
+// /supported listing, PayAI free credits, Roundhouse relayer gas).
 // We never fetch caller-supplied URLs. A stale or unreachable source returns
 // decision "unknown" for that venue and the shared paid handler does not
 // settle (502, charged:false). Cache: 60s fresh, 120s hard expiry.
@@ -8,6 +10,11 @@
 // exactly one venue, no 10-minute preview cache).
 import { capFetchTimeout } from "./common.mjs";
 import { parseJsonObjectBody } from "../json-body.mjs";
+
+// PayAI free-tier credits probe (verified 2027-01-01): GET this URL and read
+// { status: "available", exhausted: false, ... }. payTo is the merchant
+// x402 payTo wallet; never change it here.
+export const PAYAI_FREE_CREDITS_URL = "https://facilitator.payai.network/free-credits?payTo=0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 
 export const VENUE_SOURCES = {
   coinbase: {
@@ -39,6 +46,43 @@ export const VENUE_SOURCES = {
     official: "https://www.stripestatus.com",
     feeds: [{ url: "https://www.stripestatus.com/api/v2/summary.json", kind: "statuspage", stripe: true }],
   },
+  // ---- x402 facilitator venues (1 Jan 2027, Base PayAI window t4442u) -------
+  // Health = the facilitator's own /supported listing (must advertise
+  // scheme=exact + network eip155:8453 for Base USDC settlement) plus
+  // venue-specific subchecks below. Fail-closed: unreachable or malformed
+  // sources are unknown, and unknown never settles.
+  payai: {
+    label: "PayAI facilitator",
+    official: "https://facilitator.payai.network",
+    facilitator: true,
+    feeds: [
+      { url: "https://facilitator.payai.network/supported", kind: "facilitator-supported" },
+      { url: PAYAI_FREE_CREDITS_URL, kind: "payai-credits" },
+    ],
+  },
+  roundhouse: {
+    label: "Roundhouse facilitator",
+    official: "https://x402.roundhouse.md",
+    facilitator: true,
+    feeds: [{ url: "https://x402.roundhouse.md/supported", kind: "facilitator-supported" }],
+    // Optional gas subcheck: Roundhouse settles Base with feePayer
+    // 0xFAC402...; if a public relayer balance is obtainable we compare it
+    // against an estimated gas reserve. Not obtainable => subcheck unknown,
+    // venue NOT failed.
+    relayer: { rpc: "https://mainnet.base.org", address: "0xFAC4024325d2960c0Fbb1c0F382296182C9620A7" },
+  },
+  cdp: {
+    label: "CDP facilitator",
+    official: "https://api.cdp.coinbase.com/platform/v2/x402",
+    facilitator: true,
+    feeds: [{ url: "https://api.cdp.coinbase.com/platform/v2/x402/supported", kind: "facilitator-supported" }],
+  },
+  "x402.org": {
+    label: "x402.org facilitator",
+    official: "https://x402.org/facilitator",
+    facilitator: true,
+    feeds: [{ url: "https://x402.org/facilitator/supported", kind: "facilitator-supported" }],
+  },
 };
 
 const ACTIONS = ["trade", "cancel", "deposit", "withdraw", "payment"];
@@ -54,7 +98,13 @@ const ALLOWED_FEED_HOSTS = new Set([
   "api.kraken.com",
   "status.base.org",
   "www.stripestatus.com",
+  "facilitator.payai.network",
+  "x402.roundhouse.md",
+  "api.cdp.coinbase.com",
+  "x402.org",
 ]);
+// Public JSON-RPC endpoints allowed for the Roundhouse relayer gas subcheck.
+const ALLOWED_RPC_HOSTS = new Set(["mainnet.base.org"]);
 const KNOWN_COMPONENT_STATUSES = new Set([
   "operational",
   "degraded_performance",
@@ -254,8 +304,128 @@ function krakenSysSeverity(status) {
   return { sev: 2, phase: "maintenance" }; // unknown SystemStatus value: fail closed
 }
 
+// Roundhouse relayer gas subcheck (optional): compare the feePayer's native
+// balance against a gas reserve estimate (estimateGas * gasPrice, 4x safety
+// margin because a Base exact settle is a USDC transferFrom, heavier than the
+// plain-transfer estimate used here). Any RPC failure means the subcheck is
+// unknown - it must never fail the venue on its own.
+async function fetchRelayerGas(f, spec) {
+  const u = new URL(spec.rpc);
+  if (u.protocol !== "https:" || !ALLOWED_RPC_HOSTS.has(u.hostname.toLowerCase())) {
+    return { ok: false, error: "rpc_host_not_allowed" };
+  }
+  const rpcCall = async (method, params) => {
+    const res = await f(spec.rpc, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "Mozilla/5.0 (compatible; sipiteno-venue-status/1.0)" },
+      body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+    });
+    if (res.status !== 200) throw new Error("rpc_http_" + res.status);
+    const j = JSON.parse(await res.text());
+    if (!j || typeof j.result !== "string") throw new Error("rpc_malformed");
+    return j.result;
+  };
+  try {
+    const [balanceHex, gasPriceHex, gasHex] = await Promise.all([
+      rpcCall("eth_getBalance", [spec.address, "latest"]),
+      rpcCall("eth_gasPrice", []),
+      rpcCall("eth_estimateGas", [{ from: spec.address, to: spec.address, value: "0x0" }]),
+    ]);
+    const balance = BigInt(balanceHex);
+    const gasPrice = BigInt(gasPriceHex);
+    const gas = BigInt(gasHex);
+    const reserve = gas * gasPrice * 4n;
+    return {
+      ok: true,
+      data: {
+        balance_wei: balance.toString(),
+        gas_price_wei: gasPrice.toString(),
+        gas_estimate: gas.toString(),
+        reserve_wei: reserve.toString(),
+        sufficient: balance >= reserve,
+        detail: "balance " + balance.toString() + " wei vs gas reserve " + reserve.toString() + " wei",
+      },
+    };
+  } catch (e) {
+    return { ok: false, error: String((e && e.message) || e).slice(0, 120) };
+  }
+}
+
+function facilitatorVenueResult(venue, decision, reasons, sources, phase) {
+  return { venue, can_act: decision !== "block", decision, phase, reasons, active_windows: [], next_maintenance: null, schedule_coverage: "facilitator", sources };
+}
+
+// Evaluate an x402 facilitator venue (payai / cdp / roundhouse / x402.org) from
+// its fetched sources. Fail-closed: anything unconfirmable is unknown.
+function evalFacilitatorVenue(venue, results) {
+  const reasons = [];
+  const warnings = [];
+  const sources = results.map((r) => ({ url: r.url, fetched_at: r.fetched_at, source_updated_at: r.source_updated_at ?? null, ok: Boolean(r.ok) }));
+
+  // Required: /supported reachable and advertising exact + eip155:8453.
+  const supported = results.find((r) => r.feed.kind === "facilitator-supported");
+  if (!supported || !supported.ok) {
+    reasons.push({ code: "source_unavailable", message: "required facilitator source failed (" + (supported ? supported.url : VENUE_SOURCES[venue].feeds[0].url) + "); venue status is unknown", source_url: supported ? supported.url : VENUE_SOURCES[venue].feeds[0].url });
+    return facilitatorVenueResult(venue, "unknown", reasons, sources, "unknown");
+  }
+  const rawList = supported.data;
+  const list = Array.isArray(rawList) ? rawList : (rawList && typeof rawList === "object" && Array.isArray(rawList.kinds) ? rawList.kinds : (rawList && typeof rawList === "object" && Array.isArray(rawList.items) ? rawList.items : null));
+  if (!list) {
+    reasons.push({ code: "facilitator_supported_malformed", message: "facilitator /supported response is not a recognizable kind list; venue status is unknown", source_url: supported.url });
+    return facilitatorVenueResult(venue, "unknown", reasons, sources, "unknown");
+  }
+  const hasBaseExact = list.some((e) => e && typeof e === "object"
+    && String(e.scheme || "") === "exact"
+    && String(e.network || "") === "eip155:8453"
+    && (e.x402Version === undefined || Number(e.x402Version) === 2));
+  if (!hasBaseExact) {
+    reasons.push({ code: "facilitator_missing_base_exact", message: "facilitator /supported does not advertise scheme=exact on eip155:8453; Base USDC settlement is not available", source_url: supported.url });
+    return facilitatorVenueResult(venue, "block", reasons, sources, "offline");
+  }
+
+  // PayAI free-credits subcheck (required feed): exhausted:true or any status
+  // other than "available" blocks.
+  const credits = results.find((r) => r.feed.kind === "payai-credits");
+  if (credits) {
+    if (!credits.ok) {
+      reasons.push({ code: "source_unavailable", message: "required facilitator source failed (" + credits.url + "); venue status is unknown", source_url: credits.url });
+      return facilitatorVenueResult(venue, "unknown", reasons, sources, "unknown");
+    }
+    const d = credits.data;
+    if (!d || typeof d !== "object" || Array.isArray(d)) {
+      reasons.push({ code: "payai_credits_malformed", message: "PayAI free-credits response is malformed; venue status is unknown", source_url: credits.url });
+      return facilitatorVenueResult(venue, "unknown", reasons, sources, "unknown");
+    }
+    if (d.exhausted === true || String(d.status || "").toLowerCase() !== "available") {
+      reasons.push({ code: "payai_credits_exhausted", message: "PayAI facilitator free credits are exhausted or unavailable (status: " + String(d.status || "unknown") + ", exhausted: " + String(d.exhausted === true) + "); settlements will fail", source_url: credits.url });
+      return facilitatorVenueResult(venue, "block", reasons, sources, "offline");
+    }
+  }
+
+  // Roundhouse relayer gas subcheck (optional): not obtainable => warn, never fail.
+  const relayer = results.find((r) => r.feed.kind === "roundhouse-relayer");
+  if (relayer) {
+    const d = relayer.ok ? relayer.data : null;
+    if (d && typeof d === "object" && d.sufficient === true) {
+      reasons.push({ code: "roundhouse_relayer_ok", message: "Roundhouse relayer native balance covers the estimated gas reserve (" + String(d.detail || "") + ")", source_url: relayer.url });
+    } else if (d && typeof d === "object" && d.sufficient === false) {
+      reasons.push({ code: "roundhouse_relayer_low_balance", message: "Roundhouse relayer native balance is below the estimated gas reserve (" + String(d.detail || "") + "); settlements may fail with facilitator insufficient balance", source_url: relayer.url });
+      return facilitatorVenueResult(venue, "block", reasons, sources, "offline");
+    } else {
+      warnings.push({ code: "roundhouse_relayer_unknown", message: "Roundhouse relayer balance could not be obtained from public RPC (" + String(relayer.error || "unknown") + "); subcheck unknown, venue not failed", source_url: relayer.url });
+    }
+  }
+
+  const decision = warnings.length ? "allow_with_warning" : "allow";
+  for (const w of warnings) reasons.push(w);
+  return facilitatorVenueResult(venue, decision, reasons, sources, decision === "allow" ? "normal" : "degraded");
+}
+
 // Evaluate one venue from its fetched sources.
 function evalVenue(venue, results, v, now) {
+  const spec = VENUE_SOURCES[venue];
+  if (spec && spec.facilitator) return evalFacilitatorVenue(venue, results);
   const reasons = [];
   const activeWindows = [];
   const nextMaintCandidates = [];
@@ -523,9 +693,9 @@ export const venueStatusTool = {
   serviceName: "Sipiteno Venue Status",
   tags: ["status", "maintenance", "exchange", "agents"],
   description:
-    "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
+    "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe, plus x402 facilitator venues payai, cdp, roundhouse and x402.org. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
   params: {
-    venues: { description: "Comma-separated venue list: coinbase, coinbase-cdp, kraken, base, stripe (max 10)" },
+    venues: { description: "Comma-separated venue list: coinbase, coinbase-cdp, kraken, base, stripe, payai, cdp, roundhouse, x402.org (max 10)" },
     action: { description: "trade (default) | cancel | deposit | withdraw | payment" },
     mode: { description: "all (default): every venue must allow; an unknown venue is not charged. any: charged when at least one venue is usable, and never charged when none is usable" },
     degraded_policy: { description: "block (default) degraded blocks the action | warn degraded becomes allow_with_warning" },
@@ -556,7 +726,7 @@ export const venueStatusTool = {
     mode: "all",
     checked_at: "2027-01-01T00:00:00.000Z",
     valid_until: "2027-01-01T00:02:00.000Z",
-    available_venues: ["coinbase", "coinbase-cdp", "kraken", "base", "stripe"],
+    available_venues: ["coinbase", "coinbase-cdp", "kraken", "base", "stripe", "payai", "roundhouse", "cdp", "x402.org"],
     next_maintenance: null,
     venues: [
       {
@@ -624,6 +794,12 @@ export const venueStatusTool = {
         const r = await fetchSource(f, feed.url, nowMs);
         return { feed, url: feed.url, ok: Boolean(r.ok), data: r.data, at: r.at, fetched_at: r.at ? new Date(r.at).toISOString() : null, source_updated_at: r.source_updated_at, error: r.error };
       }));
+      if (spec.relayer) {
+        // Optional subcheck: a failure here is recorded as an errored result and
+        // the evaluator treats it as unknown, never as a venue failure.
+        const rel = await fetchRelayerGas(f, spec.relayer);
+        results.push({ feed: { kind: "roundhouse-relayer", optional: true }, url: spec.relayer.rpc, ok: Boolean(rel.ok), data: rel.data, at: rel.ok ? nowMs() : null, fetched_at: rel.ok ? new Date(nowMs()).toISOString() : null, source_updated_at: null, error: rel.error });
+      }
       return { venue, results };
     }));
 

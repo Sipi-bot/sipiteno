@@ -4,7 +4,7 @@ import handler, { TOOLS } from "../api/x402/[tool].mjs";
 import { discoveryFor } from "../api/_lib/x402-discovery-meta.mjs";
 import { HEADER_B64_MAX } from "../api/_lib/x402-paid.mjs";
 
-const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 const ROUTES = [
   "sanctions-screen",
   "vat-check",

@@ -4,7 +4,7 @@ import handler from "../api/x402/[tool].mjs";
 import { contentTerms, usefulness, isGarbageTitle, dedupe, decideCharge, validateQuery, mapCrossref, mapWikipedia, mapOpenAlex, runSearch } from "../api/_lib/x402tools/source-search.mjs";
 import { createSIWxPayload, encodeSIWxHeader } from "@x402/extensions/sign-in-with-x";
 import { privateKeyToAccount, generatePrivateKey } from "viem/accounts";
-const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 const LIVE = process.env.live === "1";
 const realFetch = globalThis.fetch;
 let fails = 0, passes = 0;

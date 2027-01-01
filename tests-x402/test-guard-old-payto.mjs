@@ -8,7 +8,15 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // Exercises only the static guard in an isolated directory. No payment scripts run.
 const guard = fileURLToPath(new URL("../scripts/guard-old-payto.mjs", import.meta.url));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "guard-old-payto-"));
-const old = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+// The retired payTo is parsed from the guard script itself - the guard is the
+// single place that names the address it must flag. (A previous edit replaced
+// this constant with the current payTo 0xD9F5...d6c343cD83e1B35D5ae4039A1213cB9c3ef2,
+// which made every expectation below impossible: the guard correctly ignores
+// the current wallet.)
+const guardSource = fs.readFileSync(guard, "utf8");
+const retiredMatch = guardSource.match(/const OLD = "([0-9a-fA-F]{40})"/);
+if (!retiredMatch) throw new Error("could not parse retired payTo from guard-old-payto.mjs");
+const old = "0x" + retiredMatch[1];
 
 function put(name, content) {
   const full = path.join(root, name);

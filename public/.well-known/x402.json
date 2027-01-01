@@ -35162,7 +35162,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/venue-status",
-      "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
+      "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe, plus x402 facilitator venues payai, cdp, roundhouse and x402.org. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
       "methods": [
         "GET"
       ],
@@ -52356,7 +52356,7 @@
   "payTo": "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2",
   "version": "2026-12-13",
   "x402Version": 2,
-  "generated_at": "2027-01-01T14:26:17.999Z",
+  "generated_at": "2027-01-01T15:59:21.509Z",
   "owner_url": "https://sipiteno.com",
   "default_network": "base",
   "default_asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
@@ -67537,7 +67537,7 @@
       "id": "sipiteno.venue-status",
       "name": "venue-status",
       "serviceName": "Sipiteno Venue Status",
-      "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
+      "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe, plus x402 facilitator venues payai, cdp, roundhouse and x402.org. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
       "endpoint": "https://sipiteno.com/api/x402/venue-status",
       "method": "GET",
       "price_atomic": 10000,

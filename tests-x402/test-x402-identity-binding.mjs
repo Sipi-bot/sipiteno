@@ -22,7 +22,7 @@ ok(normalizeDomain(null) === null, "nd: null");
 ok(normalizeDomain(42) === null, "nd: number");
 
 // sameAddr
-const A = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const A = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 ok(sameAddr(A, A.toLowerCase()) === true, "addr: case-insensitive");
 ok(sameAddr(A, "0x" + "1".repeat(40)) === false, "addr: different");
 ok(sameAddr(A, "nope") === false, "addr: garbage");

@@ -1,6 +1,6 @@
 # ERC-8004 Registration on Base - ready-to-sign transaction (payout wallet 0xe30f)
 
-Status: WAITING FOR OWNER (Maryan). The key for 0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85
+Status: WAITING FOR OWNER (Maryan). The key for 0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2
 is NOT on this Mac (verified 21 Dec 2026: Keychain has only 0x7875 payer key; Fernet vault
 has 0xF0c7 + 0x9327 test keys). The tx must be signed by 0xe30f so the agent id belongs to it
 (register(string) mints to msg.sender - verified in Base IdentityRegistry ABI
@@ -9,7 +9,7 @@ implementation 0x7274e874ca62410a93bd8bf61c69d8045e399c02).
 ## Transaction parameters (paste into the wallet app that holds 0xe30f)
 
 - Network: Base (chainId 8453)
-- From: 0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85
+- From: 0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2
 - To (contract): 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432  (ERC-8004 IdentityRegistry, Base mainnet)
 - Value: 0 ETH
 - Gas limit: 800000 (ARL simulated 791,000; cost a few cents on Base)

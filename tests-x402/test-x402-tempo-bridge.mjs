@@ -10,7 +10,7 @@ function ok(cond, name) {
 }
 
 const tool = { path: "/api/x402/x402-refund-sla", priceAtomic: "2000", method: "GET" };
-const OFF = { TEMPO_RAIL: "off", SIPI_X402_PAY_TO_WALLET: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", MPP_SECRET_KEY: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" };
+const OFF = { TEMPO_RAIL: "off", SIPI_X402_PAY_TO_WALLET: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", MPP_SECRET_KEY: "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef" };
 const ON = { ...OFF, TEMPO_RAIL: "on" };
 const req = { method: "GET", url: "/api/x402/x402-refund-sla", headers: {} };
 

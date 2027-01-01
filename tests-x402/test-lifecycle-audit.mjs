@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { Buffer } from "node:buffer";
 import { lifecycleAuditTool, _setCache } from "../api/_lib/x402tools/x402-lifecycle-audit.mjs";
 
-const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 const URL = "https://seller.example.com/api/x402/paid-tool";
 const PREVIEW = "https://seller.example.com/api/x402/paid-tool-preview";
 

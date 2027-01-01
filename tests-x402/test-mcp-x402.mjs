@@ -1,6 +1,6 @@
 // Tests for api/mcp-x402.mjs (MCP streamable HTTP + x402 MCP transport). Run: node tests-x402/test-mcp-x402.mjs
 import handler, { handleRpc, toolList, PAID } from "../api/mcp-x402.mjs";
-const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 process.env.SIPI_X402_PAY_TO_WALLET = PAYTO;
 delete process.env.CDP_API_KEY_ID; delete process.env.CDP_API_KEY_SECRET;
 let passes = 0, fails = 0;

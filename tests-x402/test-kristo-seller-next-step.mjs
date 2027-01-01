@@ -23,7 +23,7 @@ import {
   X402_SELLER_PREPAY_SLUGS,
 } from "../api/_lib/kristo-seller-next-step.mjs";
 
-const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 process.env.SIPI_X402_PAY_TO_WALLET = PAYTO;
 delete process.env.PAIDBYBOTS_KRISTO_VERIFY_SELLER_URL;
 delete process.env.PAIDBYBOTS_KRISTO_VERIFY_SELLER_LISTING_ID;
@@ -154,7 +154,7 @@ const trustCheck = attachSellerNextSteps(
 );
 ok(!trustCheck.next_steps, "trust-check does not carry the Kristo suggestion");
 const preclear = attachSellerNextSteps(
-  { verdict: "allow", paid_upgrade: { payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" } },
+  { verdict: "allow", paid_upgrade: { payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" } },
   { slug: "counterparty-preclearance" },
 );
 ok(!preclear.next_steps, "counterparty-preclearance does not carry the Kristo suggestion");
@@ -162,7 +162,7 @@ ok(!preclear.next_steps, "counterparty-preclearance does not carry the Kristo su
 const noPayTo = attachSellerNextSteps({ verdict: "allow" }, { slug: "preflight" });
 ok(!noPayTo.next_steps, "preflight omits next_steps when no Base payTo was observed");
 const sipitenoUpgradeOnly = attachSellerNextSteps(
-  { verdict: "allow", paid_upgrade: { payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" } },
+  { verdict: "allow", paid_upgrade: { payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" } },
   { slug: "preflight" },
 );
 ok(!sipitenoUpgradeOnly.next_steps, "Sipiteno paid_upgrade payTo is not treated as the seller receiver");
