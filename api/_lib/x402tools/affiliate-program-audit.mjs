@@ -107,7 +107,7 @@ export const affiliateProgramAuditTool = {
   serviceName: "Sipiteno Affiliate Program Audit",
   tags: ["merchant", "affiliate", "partner", "cro", "ecommerce"],
   description:
-    "Affiliate program audit of one public merchant affiliate or partner program page (max 4 MB, SSRF-guarded): fetches the real page and checks whether a prospective affiliate can tell what they would earn and how they would get paid, covering commission rate, recurring versus one-time, cookie duration, payout threshold, method and frequency, signup path and program terms, with issues, score and verdict. For merchants, Shopify and WooCommerce stores and partner or CRO agents before recruiting affiliates. Reads one served page only; it does not follow terms or signup links or create an account. $0.02 USDC. Free preview at /api/x402/affiliate-program-audit-preview. Not charged if fetch fails or the body is not HTML.",
+    "Affiliate program audit of one public affiliate or partner program page (SSRF-guarded): can a prospective affiliate see what they would earn and how they get paid - rate, recurring vs one-time, cookie duration, payout threshold, method, signup path, program terms. Issues, score, verdict. For merchants and CRO agents before recruiting affiliates. $0.02 USDC. Free preview at /api/x402/affiliate-program-audit-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of one affiliate or partner program page", pattern: "^https?://" } },
   required: ["url"],
   exampleQuery: { url: "https://sipiteno.com/sellers" },

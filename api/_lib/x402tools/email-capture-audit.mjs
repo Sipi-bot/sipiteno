@@ -138,7 +138,7 @@ export const emailCaptureAuditTool = {
   serviceName: "Sipiteno Email Capture Check",
   tags: ["funnel", "email", "newsletter", "conversion", "ecommerce"],
   description:
-    "Email capture audit of one public page (max 4 MB, SSRF-guarded): fetches the real page and verdicts the list-building offer itself, email input and form presence, type=email, incentive or value proposition, privacy and no-spam reassurance, extra fields beyond the address, label and autocomplete, captcha and submit wording, with issues, score and verdict. For Shopify and WooCommerce merchants, SaaS founders and CRO agents before traffic is spent on a page that cannot capture it. Reads one served page only; it never submits an address and does not open script-rendered popups. $0.02 USDC. Free preview at /api/x402/email-capture-audit-preview. Not charged if fetch fails or the body is not HTML.",
+    "Email capture audit of one public page (SSRF-guarded): verdicts the list-building offer - email input and form, type=email, incentive, privacy and no-spam reassurance, extra fields, autocomplete, captcha, submit wording. Issues, score, verdict. For merchants, SaaS founders and CRO agents before traffic is spent. Never submits an address or opens popups. $0.02 USDC. Free preview at /api/x402/email-capture-audit-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of one page with an email capture offer", pattern: "^https?://" } },
   required: ["url"],
   exampleQuery: { url: "https://example.com/" },

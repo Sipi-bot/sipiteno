@@ -116,7 +116,7 @@ export const checkoutTrustAuditTool = {
   serviceName: "Sipiteno Checkout Trust Audit",
   tags: ["ecommerce", "checkout", "trust", "cro", "funnel"],
   description:
-    "Checkout trust audit of one public product, cart or checkout-adjacent page (max 4 MB, SSRF-guarded): named payment methods, secure-checkout wording, guarantee and returns clarity, shipping clarity, support contact, guest checkout, and subscription cancellation terms when a recurring offer is present, with issues, score and verdict. For merchants and funnel or CRO agents before paying for traffic or a teardown. Reads one served page only; it does not enter a hosted checkout or place an order. $0.03 USDC. Free preview at /api/x402/checkout-trust-audit-preview. Not charged if fetch fails or the body is not HTML.",
+    "Checkout trust audit of one public product, cart or checkout-adjacent page (SSRF-guarded): payment methods, secure-checkout wording, guarantees, returns and shipping clarity, support contact, guest checkout, subscription cancellation terms. Issues, score, verdict. For merchants and funnel or CRO agents before paying for traffic or a teardown. $0.03 USDC. Free preview at /api/x402/checkout-trust-audit-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of one product, cart or checkout-adjacent page", pattern: "^https?://" } },
   required: ["url"],
   exampleQuery: { url: "https://mudwtr.com/" },

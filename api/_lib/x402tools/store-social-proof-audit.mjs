@@ -154,7 +154,7 @@ export const storeSocialProofAuditTool = {
   serviceName: "Sipiteno Social Proof Audit",
   tags: ["ecommerce", "reviews", "social-proof", "cro", "shopify"],
   description:
-    "Social-proof audit of one public product or store page (max 4 MB, SSRF-guarded): visible rating, review count and testimonial section vs JSON-LD AggregateRating, rating/count mismatch, stale dated reviews, unparseable JSON-LD, review-app signals (Judge.me, Loox, Yotpo, Stamped, Okendo, Trustpilot and others), issues, score, verdict. For merchants and CRO agents before paying for traffic or a teardown. $0.03 USDC. Free preview at /api/x402/store-social-proof-audit-preview. Not charged if fetch fails or the body is not HTML.",
+    "Social-proof audit of one public product or store page (SSRF-guarded): visible rating and review count vs JSON-LD AggregateRating, mismatches, stale dated reviews, unparseable JSON-LD, review-app signals (Judge.me, Loox, Yotpo, Stamped, Okendo, Trustpilot). Issues, score, verdict. For merchants and CRO agents before paying for traffic or a teardown. $0.03 USDC. Free preview at /api/x402/store-social-proof-audit-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of one product or store page", pattern: "^https?://" } },
   required: ["url"],
   exampleQuery: { url: "https://mudwtr.com/" },
