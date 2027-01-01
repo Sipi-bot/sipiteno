@@ -1,5 +1,6 @@
 import "./fixtures/legacy-settlement-proof.mjs";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import crypto from "node:crypto";
 import { sourceSearchTool } from "../api/_lib/x402tools/source-search.mjs";
 import { servePaid, challengeFor, resolveBaseFacilitator, CDP_FACILITATOR, PAYAI_FACILITATOR, BASE_CHAIN, USDC_BASE, BASE_PAYAI_WINDOW_START } from "../api/_lib/x402-paid.mjs";
@@ -28,7 +29,7 @@ assert.equal(accepted.payTo, PAYTO);
 assert.equal(String(accepted.amount), "5000");
 
 let n = 1;
-async function call(useEnv = env, result = { ok: true, result: { candidates: [{ title: "test" }] } }, time = now) {
+async function call(useEnv = env, result = { ok: true, result: { candidates: [{ title: "test" }] } }, time = now, options = {}) {
   const hits = [];
   const tool = { ...sourceSearchTool, run: async () => result };
   const fetch = async (url, init = {}) => {
@@ -41,9 +42,9 @@ async function call(useEnv = env, result = { ok: true, result: { candidates: [{ 
   };
   const res = { code: 0, body: null, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, end() { return this; }, setHeader() {} };
   const payment = Buffer.from(JSON.stringify({
-    x402Version: 2,
+    x402Version: options.version ?? 2,
     accepted: { scheme: "exact", network: BASE_CHAIN, amount: "5000", asset: USDC_BASE, payTo: PAYTO },
-    extensions: { "sign-in-with-x": {}, facilitators: {}, xrpl_opt_in: {} },
+    extensions: options.extensions ?? { "sign-in-with-x": {}, facilitators: {}, xrpl_opt_in: {} },
     payload: { signature: "0x00", authorization: { from: "0xabc", to: PAYTO, value: "5000", nonce: "0x" + (n++).toString(16).padStart(64, "0") } },
   })).toString("base64");
   const q = { q: "solid state battery" };
@@ -56,6 +57,7 @@ assert.equal(good.res.code, 200, JSON.stringify(good.res.body));
 assert.deepEqual(good.hits.map(h => h.url), [CDP_FACILITATOR + "/verify", CDP_FACILITATOR + "/settle"]);
 for (const h of good.hits) {
   assert.equal(h.auth, true);
+  assert.deepEqual(h.body.paymentPayload.extensions, { bazaar: built.challenge.extensions.bazaar });
   assert.deepEqual(Object.keys(h.body.paymentPayload.extensions), ["bazaar"]);
   assert.equal(h.body.paymentRequirements.payTo, PAYTO);
 }
@@ -72,5 +74,26 @@ assert.equal(missing.hits.length, 0);
 const maintenance = await call(env, undefined, windowNow);
 assert.equal(maintenance.res.code, 200, JSON.stringify(maintenance.res.body));
 assert.deepEqual(maintenance.hits.map(h => h.url), [PAYAI_FACILITATOR + "/verify", PAYAI_FACILITATOR + "/settle"]);
+const forged = { bazaar: { info: { input: "buyer-controlled" } }, custom: { value: 1 } };
+for (const time of [now, windowNow]) {
+  const supplied = await call(env, undefined, time, { extensions: forged });
+  assert.equal(supplied.res.code, 200, JSON.stringify(supplied.res.body));
+  assert.equal(supplied.hits.length, 2);
+  for (const h of supplied.hits) {
+    assert.deepEqual(Object.keys(h.body.paymentPayload.extensions), ["bazaar"]);
+    assert.ok(!JSON.stringify(h.body.paymentPayload.extensions).includes("buyer-controlled"));
+    assert.deepEqual(h.body.paymentPayload.extensions.bazaar, challengeFor(sourceSearchTool, PAYTO, { env, now: time }).challenge.extensions.bazaar);
+  }
+}
+const legacy = await call(env, undefined, now, { version: 1, extensions: forged });
+assert.equal(legacy.hits.length, 2, JSON.stringify(legacy.res.body));
+for (const h of legacy.hits) assert.equal(Object.hasOwn(h.body.paymentPayload, "extensions"), false);
+
+const openapi = JSON.parse(fs.readFileSync(new URL("../public/openapi.json", import.meta.url), "utf8"));
+assert.ok(openapi.paths["/api/x402/source-search"].get.responses["503"]);
+const weatherPage = fs.readFileSync(new URL("../public/x402-tools/weather-forecast/index.html", import.meta.url), "utf8");
+assert.ok(!weatherPage.includes("charged only when a city resolves"));
+assert.equal(weatherPage.split("charged only when the city resolves and a complete forecast is returned").length - 1, 2);
+
 console.log("source-search CDP tests: passed");
 process.exit(0);

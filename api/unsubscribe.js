@@ -76,32 +76,43 @@ export default async function handler(req, res) {
 
   let ok = false;
   try {
-    const patchResp = await fetch(
-      `https://api.resend.com/audiences/${audienceId}/contacts/${encodeURIComponent(email)}`,
-      {
-        method: "PATCH",
-        headers: {
-          Authorization: `Bearer ${key}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ unsubscribed: true }),
+    const base = "https://api.resend.com/audiences/" + audienceId + "/contacts";
+    const contactUrl = base + "/" + encodeURIComponent(email);
+    const headers = { Authorization: "Bearer " + key, "Content-Type": "application/json" };
+    const patch = () => fetch(contactUrl, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ unsubscribed: true }),
+    });
+    const patchResp = await patch();
+    ok = patchResp.ok;
+    if (patchResp.status === 404) {
+      // Not in the audience (for example, a Stripe-only digest subscriber).
+      // Store the opt-out durably as an unsubscribed contact.
+      const created = await fetch(base, {
+        method: "POST",
+        headers,
+        body: JSON.stringify({ email, unsubscribed: true }),
+      });
+      ok = created.ok;
+      if (!ok && (created.status === 409 || created.status === 422)) {
+        // Another request may have created the contact in the meantime.
+        const retry = await patch();
+        ok = retry.ok;
       }
-    );
-    // 404 = not on this audience. Treat as success: the outcome asked for already
-    // holds, and saying so avoids confirming who is on which list.
-    ok = patchResp.ok || patchResp.status === 404;
-    if (!ok) {
-      const detail = await patchResp.text().catch(() => "");
-      console.error("Resend PATCH failed", patchResp.status, detail.slice(0, 300));
+      if (!ok) console.error("Resend unsubscribe contact creation failed", created.status);
+    } else if (!ok) {
+      // Do not log the provider's response body: it can contain the email address.
+      console.error("Resend PATCH failed", patchResp.status);
     }
   } catch (err) {
-    console.error("Unsubscribe PATCH failed", err);
+    console.error("Unsubscribe request failed", String((err && err.message) || err).replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, "[email]"));
   }
 
   return ok
     ? sendPage(res, "success", email, from)
     : sendPage(res, "error",
-        `We could not complete that just now. Email ${SUPPORT} and we will remove you by hand.`);
+        `We could not save your unsubscribe. Please reply to our email or email ${SUPPORT} and we will remove you by hand.`);
 }
 
 /** Explicit confirmation for unsigned GETs — still one click, but a human's. */

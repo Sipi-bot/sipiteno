@@ -54,6 +54,7 @@ globalThis.fetch = async (url, init = {}) => {
   if (method === "HEAD") return resp(405, null);
   return paid402();
 };
+(await import("../api/_lib/ssrf-pinned-fetch.mjs")).setPinnedFetchForTests((url, init) => globalThis.fetch(url, init));
 
 function mockRes() {
   const r = { statusCode: 200, headers: {}, body: null };
