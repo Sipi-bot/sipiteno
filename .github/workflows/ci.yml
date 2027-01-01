@@ -54,6 +54,10 @@ jobs:
           node tests-x402/test-weather-forecast-smoke.mjs
       - name: Venue status tests
         run: node tests-x402/test-venue-status.mjs
+      - name: Store Check Woo agentic health tests
+        run: |
+          node tests-x402/test-store-check-woo-health.mjs
+          node tests-x402/test-store-check-pr138-fixes.mjs
       - name: Stripe card billing tests
         run: node tests-x402/test-stripe-billing.mjs
       - name: All-Access annual billing and pricing tests

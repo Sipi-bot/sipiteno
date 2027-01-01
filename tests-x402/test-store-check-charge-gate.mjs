@@ -88,13 +88,33 @@ const rails = {
 };
 
 let seq = 0;
-async function call(rail, body, status = 200) {
+// Deterministic public DNS for the audit's SSRF guard, so the test does not depend
+// on the system resolver. Production DNS pinning and SSRF checks are untouched.
+const deterministicLookup = async () => [{ address: "93.184.216.34", family: 4 }];
+// fixture "woo": razor.com (and mudwtr.com) serve a real WooCommerce homepage.
+// fixture "down": the homepage is unreadable (fetch throws).
+async function call(rail, body, status = 200, fixture = "woo") {
   const settles = [];
   const logs = [];
   globalThis.__storeCheckTempo = settles;
   const domain = body && typeof body === "object" && body.domain ? body.domain : "razor.com";
   const mockFetch = async (url, init) => {
     const u = String(url);
+    if (/^https:\/\/(www\.)?(razor|mudwtr)\.com\//.test(u)) {
+      unexpected.push(u); // store reads are expected; recorded for the reads assertion
+      if (fixture === "down") throw new Error("mock: homepage unreadable");
+      const path = new URL(u).pathname + new URL(u).search;
+      if (path === "/") {
+        return new Response(
+          '<!doctype html><html><head><title>Razor - Electric Scooters, Bikes and Accessories</title>' +
+          '<meta name="generator" content="WooCommerce 11.4.1">' +
+          '<link rel="stylesheet" href="/wp-content/plugins/woocommerce/assets/css/woocommerce.css"></head>' +
+          '<body><h1>Razor electric scooters</h1><a href="/product/razor-c25/">Razor C25</a></body></html>',
+          { status: 200, headers: { "content-type": "text/html; charset=utf-8" } },
+        );
+      }
+      return new Response("nope", { status: 404, headers: { "content-type": "text/plain" } });
+    }
     if (u.startsWith("https://store-check.fly.dev/api/check")) {
       if (status === 0) throw new Error("mock network failure");
       return response(body, status);
@@ -136,6 +156,7 @@ async function call(rail, body, status = 200) {
       SOS_DB_KEY: "mock",
     },
     now: Date.parse(rail === "x402-payai-window" ? "2027-01-09T01:00:00Z" : "2027-01-01T12:00:00Z"),
+    lookup: deterministicLookup,
   };
   await (rail === "preview" ? preview : storeCheck)(req, res, deps);
   return { res, settles, logs };
@@ -158,7 +179,9 @@ if (process.argv.includes("--repro")) {
   }
 } else {
   const nonReal = [
-    ["razor.com two 404s", failed],
+    // Retained case: razor.com with two Shopify 404s AND an unreadable homepage is
+    // still not charged (424, no settle). The readable-Woo variant is tested below.
+    ["razor.com two 404s, unreadable homepage", failed],
     ["empty questions", { ...failed, questions: [] }],
     ["questions without verdicts", { ...failed, questions: [{ key: "cutoff", answer: "404" }, { key: "returns", answer: "404" }] }],
     ["malformed question entries", { ...failed, questions: [null, failed.questions[0]] }],
@@ -177,7 +200,7 @@ if (process.argv.includes("--repro")) {
   for (const rail of Object.keys(rails)) {
     for (const [name, body] of nonReal) {
       await test(rail + ": " + name + " -> 424, no settle", async () => {
-        const { res, settles, logs } = await call(rail, body);
+        const { res, settles, logs } = await call(rail, body, 200, "down");
         assert.equal(res.code, 424, JSON.stringify({ status: res.code, settlements: settles.length, body: res.body }));
         assert.equal(settles.length, 0);
         assert.equal(res.body.error, "store_unreachable");
@@ -201,7 +224,7 @@ if (process.argv.includes("--repro")) {
     }
     for (const [name, body, status] of unavailable) {
       await test(rail + ": " + name + " -> 502, no settle", async () => {
-        const { res, settles } = await call(rail, body);
+        const { res, settles } = await call(rail, body, status, "down");
         assert.equal(res.code, 502);
         assert.equal(settles.length, 0);
         assert.equal(res.body.charged, false);
@@ -212,7 +235,7 @@ if (process.argv.includes("--repro")) {
   for (const [name, body] of [...nonReal, ...unavailable.map(([n, b, s]) => [n, b, s])]) {
     const un = unavailable.find((u) => u[0] === name);
     await test("preview: " + name + " -> would_charge false", async () => {
-      const { res, settles } = await call("preview", body, un ? un[2] : 200);
+      const { res, settles } = await call("preview", body, un ? un[2] : 200, "down");
       assert.equal(res.code, 200);
       assert.equal(res.body.preview, true);
       assert.equal(res.body.charged, false);
@@ -231,7 +254,40 @@ if (process.argv.includes("--repro")) {
       assert.equal(settles.length, 0);
     });
   }
-  await test("no network access", async () => assert.deepEqual(unexpected, []));
+  // PR #138 QA round 3 (per Sipi): charging a reachable WooCommerce store, even when
+  // both Shopify endpoints (/api/mcp questions) return 404, is INTENDED. The fixture
+  // mocks a real WooCommerce homepage for razor.com, so these cases settle.
+  for (const rail of Object.keys(rails)) {
+    await test(rail + ": razor.com WooCommerce homepage with two Shopify 404s -> 200, one settlement", async () => {
+      const { res, settles } = await call(rail, failed);
+      assert.equal(res.code, 200, JSON.stringify(res.body));
+      assert.equal(settles.length, 1);
+      assert.equal(res.body.x402.paid, true);
+      assert.equal(res.body.x402.amount, "0.05");
+      assert.equal(res.body.agentic_health && res.body.agentic_health.store_evidence, true);
+    });
+  }
+  await test("preview: razor.com WooCommerce homepage with two Shopify 404s -> would_charge true", async () => {
+    const { res, settles } = await call("preview", failed);
+    assert.equal(res.code, 200);
+    assert.equal(res.body.charged, false);
+    assert.equal(res.body.would_charge, true);
+    assert.equal(settles.length, 0);
+  });
+  await test("preview: razor.com two 404s with unreadable homepage -> would_charge false", async () => {
+    const { res, settles } = await call("preview", failed, 200, "down");
+    assert.equal(res.code, 200);
+    assert.equal(res.body.would_charge, false);
+    assert.match(res.body.decision, /would NOT be charged/);
+    assert.equal(settles.length, 0);
+  });
+  // PR #138: Store Check also reads the store's own public pages (homepage and
+  // checklist documents) for the agentic health checklist. Those reads are expected;
+  // anything else is still an unexpected network call.
+  const storeReads = unexpected.filter((u) => /^https?:\/\/(www\.)?(razor\.com|mudwtr\.com)\//.test(u));
+  const otherUnexpected = unexpected.filter((u) => !storeReads.includes(u));
+  await test("homepage reads go only to the requested store", async () => assert.ok(storeReads.length > 0));
+  await test("no network access", async () => assert.deepEqual(otherUnexpected, []));
   console.log("\n" + passed + " passed, " + failedCount + " failed");
   process.exitCode = failedCount ? 1 : 0;
 }
