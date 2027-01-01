@@ -109,6 +109,7 @@ const HUB_FILES = {
   '': 'src/pages/Index.tsx',
   'about': 'src/pages/About.tsx',
   'bazaar-indexing-fix': 'public/bazaar-indexing-fix/index.html',
+  'mcp-audit': 'public/mcp-audit.html',
   'alternatives': 'src/pages/Alternatives.tsx',
   'blog': 'src/pages/Blog.tsx',
   'case-studies': 'src/pages/CaseStudies.tsx',
