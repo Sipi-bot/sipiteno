@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Fail the build if the retired Coinbase payTo 0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85
-// appears in served payment or discovery data.
+// appears in served payment or discovery data, scripts/, or repo-root scripts.
 // Sample/test text that is not payment terms is allowlisted by path.
 import fs from "node:fs";
 import path from "node:path";
@@ -11,11 +11,10 @@ const ROOT = process.cwd();
 const SCAN_DIRS = ["public", "dist", "api"];
 const SKIP_DIR_NAMES = new Set(["node_modules", ".git", ".vercel"]);
 
-// Not served as payment terms: tests, fixtures, historical notes, one-off scripts.
+// Not served as payment terms: tests, fixtures, historical notes.
 const ALLOW_PREFIXES = [
   "tests/",
   "tests-x402/",
-  "scripts/",
 ];
 const ALLOW_FILES = new Set([
   "settle-batch.json",
@@ -27,6 +26,38 @@ const TEXT_EXT = new Set([
   ".json", ".txt", ".html", ".xml", ".js", ".mjs", ".cjs", ".ts", ".tsx",
   ".md", ".yml", ".yaml", ".csv", ".svg", "",
 ]);
+
+// Separate, narrow exceptions for the script scan only. They never exempt
+// anything under public/, dist/ or api/.
+const SCRIPT_ALLOW_FILES = new Set([
+  "scripts/guard-old-payto.mjs", // Defines the address that this guard blocks.
+  "settle-batch.json",           // Historical settlement records.
+  "settle-results.json",
+  "settle-results6.json",
+]);
+
+const ROOT_SCRIPT_EXT = new Set([
+  ".js", ".mjs", ".cjs", ".jsx", ".ts", ".tsx", ".mts", ".cts",
+  ".py", ".sh", ".bash", ".zsh", ".rb", ".pl", ".ps1",
+]);
+
+function scriptAllowed(r) {
+  if (SCRIPT_ALLOW_FILES.has(r)) return true;
+  const parts = r.split("/");
+  const name = parts[parts.length - 1];
+  const ext = path.extname(name).toLowerCase();
+  // Documentation.
+  if (ext === ".md" || ext === ".mdx" || ext === ".rst") return true;
+  // Tests and fixtures.
+  if (/\.(test|spec)\.[^.]+$/.test(name)) return true;
+  if (/^(test_.+|.+_test)\.py$/.test(name)) return true;
+  const dirs = parts.slice(1, -1);
+  if (r.startsWith("scripts/") && dirs.some((d) =>
+    ["tests", "__tests__", "fixtures", "__fixtures__"].includes(d))) return true;
+  return false;
+}
+
+const isEnvFile = (name) => name === ".env" || name.startsWith(".env.");
 
 function rel(p) {
   return path.relative(ROOT, p).split(path.sep).join("/");
@@ -55,12 +86,36 @@ for (const d of SCAN_DIRS) {
   if (fs.existsSync(full)) walk(full, files);
 }
 
+const scriptFiles = [];
+if (fs.existsSync(path.join(ROOT, "scripts"))) {
+  walk(path.join(ROOT, "scripts"), scriptFiles);
+}
+for (const ent of fs.readdirSync(ROOT, { withFileTypes: true })) {
+  if (!ent.isFile() || isEnvFile(ent.name)) continue;
+  const full = path.join(ROOT, ent.name);
+  const ext = path.extname(ent.name).toLowerCase();
+  if (ROOT_SCRIPT_EXT.has(ext) || ent.name === "package.json") {
+    scriptFiles.push(full);
+  } else if (ext === "" && (fs.statSync(full).mode & 0o111)) {
+    scriptFiles.push(full);
+  }
+}
+
 const hits = [];
-for (const file of files) {
+const scans = [
+  ...files.map((file) => ({ file, script: false })),
+  ...scriptFiles.map((file) => ({ file, script: true })),
+];
+for (const { file, script } of scans) {
   const r = rel(file);
-  if (allowed(r)) continue;
+  if (r.split("/").some(isEnvFile)) continue;
   const ext = path.extname(file).toLowerCase();
-  if (!TEXT_EXT.has(ext) && ext !== "") continue;
+  if (script) {
+    if (scriptAllowed(r)) continue;
+  } else {
+    if (allowed(r)) continue;
+    if (!TEXT_EXT.has(ext) && ext !== "") continue;
+  }
   let text;
   try { text = fs.readFileSync(file, "utf8"); }
   catch { continue; }
@@ -73,8 +128,8 @@ for (const file of files) {
 }
 
 if (hits.length) {
-  console.error("FATAL: retired payTo 0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85 found in served payment/discovery data:");
+  console.error("FATAL: retired payTo 0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85 found in served payment/discovery data or scripts:");
   for (const h of hits) console.error("  " + h.count + "  " + h.file);
   process.exit(1);
 }
-console.log("old-payto guard: 0 retired-wallet occurrences in public/, dist/, and api/");
+console.log("old-payto guard: 0 retired-wallet occurrences in public/, dist/, api/, scripts/, and repo-root scripts");
