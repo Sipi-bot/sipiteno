@@ -37,6 +37,7 @@ th,td{padding:.45rem .4rem;overflow-wrap:break-word}
 
 <p class="lead">A written security review of your MCP server, mapped to the OWASP MCP Top 10 (2025 beta). You get a findings report with severity, evidence and a concrete fix for each item.</p>
 
+<p class="muted">We confirm scope by email before you pay.</p>
 <div class="cta">
 <a class="btn secondary" href="mailto:sales@sipiteno.com?subject=Free%203-point%20MCP%20passive%20scan">Get the free 3-point passive scan</a>
 <a class="btn primary" href="https://buy.stripe.com/28E4gyeNl8Bq8ou9I40x22A">Book Lite, $390</a>
@@ -105,13 +106,10 @@ th,td{padding:.45rem .4rem;overflow-wrap:break-word}
 <ul>
 <li>It is a security review mapped to a public checklist. It is not a penetration test certification, and it does not make a server "secure" or "compliant".</li>
 <li>Active testing happens only in the Full tier, only on systems you own or are authorized to test, and only after written permission.</li>
-<li>We do not publish your findings. Scan notes we prepare before any contact use only public metadata.</li>
+<li>Scan pages are unlisted, not indexed, and removed on request. Scan notes we prepare before any contact use only public metadata.</li>
 </ul>
 
-<h2 id="stripe-mcp">Will your Stripe agent stop working on 11 January?</h2>
-<p>From 11 January 2027, Stripe's hosted MCP server (mcp.stripe.com) rejects sk_ keys and regular rk_ keys with a 401 error. Agents that make refunds, reconcile transactions or check subscriptions using the old key will simply stop working. The @stripe/mcp and @stripe/agent-toolkit packages no longer receive security fixes.</p>
-<p>Both packages (Lite and Full) include finding every Stripe MCP connection and every dependency on outdated packages, telling you what to migrate to (OAuth for people or an agent key for bots), and checking the confirmation rules for refunds and payouts.</p>
-<p class="muted">Source: Stripe's documentation on MCP, via <a href="https://www.orchestriai.com/blog/stripe-mcp-api-key-cutoff-january-11-migration">Orchestri AI's article on the Stripe MCP API key cutoff</a>.</p>
+<h2 id="stripe-mcp"><a href="https://docs.stripe.com/mcp">Stripe MCP: from 11 Jan 2027 secret (sk_) and standard restricted (rk_) keys are rejected; move to OAuth or agent API keys</a></h2>
 
 <h2>Questions</h2>
 
@@ -123,6 +121,7 @@ th,td{padding:.45rem .4rem;overflow-wrap:break-word}
 
 <p><strong>How long does Lite take?</strong> Within 3 business days after we confirm scope.</p>
 
+<p class="muted">We confirm scope by email before you pay.</p>
 <div class="cta">
 <a class="btn secondary" href="mailto:sales@sipiteno.com?subject=Free%203-point%20MCP%20passive%20scan">Get the free 3-point passive scan</a>
 <a class="btn primary" href="https://buy.stripe.com/28E4gyeNl8Bq8ou9I40x22A">Book Lite, $390</a>
