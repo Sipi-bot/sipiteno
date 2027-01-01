@@ -6,7 +6,8 @@
 // the same five checks on any paid URL and returns pass/fail per step with
 // fixes. SaaS analog: onboarding verification / vendor risk scoring.
 // $0.002 USDC on Base.
-import { assertPublicHttpUrl, mapGuardError, UPSTREAM_DEADLINE_MS } from "../ssrf-guard.mjs";
+import { assertPublicHttpUrl, guardedFetch, mapGuardError, UPSTREAM_DEADLINE_MS } from "../ssrf-guard.mjs";
+import { bounded } from "./provider-retry.mjs";
 import { parsePublicUrl } from "./net.mjs";
 
 const PROBES = 3;
@@ -74,33 +75,44 @@ export const testBuyReadinessTool = {
     return { ok: true, value: { url } };
   },
   async run(v, ctx) {
-    const fetchImpl = ctx?.fetch || fetch;
+    const deadline = Date.now() + 15000;
+    const fetchImpl = ctx?.fetch || ((url, init) => guardedFetch(url, init, { lookup: ctx?.lookup }));
     try {
-      await assertPublicHttpUrl(v.url, ctx?.lookup);
+      await bounded(assertPublicHttpUrl(v.url, ctx?.lookup), Math.min(TIMEOUT_MS, deadline - Date.now()));
     } catch (e) {
+      if (e && (e.name === "TimeoutError" || e.name === "AbortError")) return { ok: false, status: 424, error: "upstream_timeout", charged: false, note: "no payment was taken" };
       const mapped = mapGuardError(e);
       if (mapped) return mapped;
       if (String(e && e.message) === "dns_failure") return { ok: false, status: 424, error: "dns_failure" };
       return { ok: false, status: 400, error: "host_not_allowed" };
     }
-    // The shared 5s upstream deadline was applied to the whole check: first probe,
-    // manifest, and two more probes plus 250ms gaps. Healthy sipiteno 402s take
-    // about 2s, so the budget expired and the paid call returned 424
-    // upstream_timeout (2027-01-01) without charging. Keep a 5s cap per request,
-    // and give the sequence enough time to finish. A timed-out probe is a failed
-    // check, not a tool failure, so a reachable seller still gets a scored 200.
-    const deadline = Date.now() + 15000;
-    const _f = async (url, init = {}) => {
+    // One 15s budget covers DNS, three endpoint probes and the manifest; each
+    // request is still capped at 5s. Partial results are scored only if at least
+    // one probe of the target endpoint returned a readable response.
+    let targetResponses = 0;
+    let sawTimeout = false;
+    let blocked = null;
+    const _f = async (url, _init = {}) => {
       const remaining = deadline - Date.now();
       if (remaining <= 0) {
         const err = new Error("upstream_timeout");
         err.status = 424;
+        sawTimeout = true;
         throw err;
       }
+      const ctl = new AbortController();
       try {
-        return await fetchImpl(url, { ...init, signal: AbortSignal.timeout(Math.min(TIMEOUT_MS, remaining)) });
+        return await bounded((async () => {
+          const res = await fetchImpl(url, { ..._init, signal: ctl.signal });
+          if (res.status >= 500) throw new Error("upstream_http_" + res.status);
+          const text = await res.text();
+          return { status: res.status, text: async () => text };
+        })(), Math.min(TIMEOUT_MS, remaining), () => ctl.abort());
       } catch (e) {
-        if (e && (e.name === "TimeoutError" || e.name === "AbortError")) {
+        const mapped = mapGuardError(e);
+        if (mapped && mapped.status === 400 && !blocked) blocked = mapped;
+        if (e && (e.name === "TimeoutError" || e.name === "AbortError" || e.message === "upstream_timeout")) {
+          sawTimeout = true;
           const err = new Error("upstream_timeout");
           err.status = 424;
           throw err;
@@ -128,6 +140,7 @@ export const testBuyReadinessTool = {
       const res = await _f(v.url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
       status = res.status;
       body = await res.text();
+      targetResponses++;
       ms402 = Date.now() - t0;
       fast = ms402 <= 3000;
       pass.answers_402_fast = status === 402 && fast;
@@ -155,12 +168,16 @@ export const testBuyReadinessTool = {
       try {
         const r2 = await _f(v.url, { signal: AbortSignal.timeout(TIMEOUT_MS) });
         await r2.text();
+        targetResponses++;
         lats.push(Date.now() - t1);
       } catch (e) {
         // A slow repeat probe is a latency miss, not a failed purchase check.
       }
-      if (ctx?.probeDelay !== 0) await new Promise(r => setTimeout(r, 250));
+      const pause = Math.min(250, deadline - Date.now());
+      if (i < PROBES - 2 && ctx?.probeDelay !== 0 && pause > 0) await new Promise(r => setTimeout(r, pause));
     }
+    if (blocked) return { ...blocked, charged: false, note: "no payment was taken" };
+    if (targetResponses === 0) return { ok: false, status: 424, error: sawTimeout ? "upstream_timeout" : "upstream_unavailable", charged: false, note: "no payment was taken" };
     const sorted = [...lats].sort((a, b) => a - b);
     const median = sorted.length ? sorted[Math.floor((sorted.length - 1) / 2)] : 0;
     pass.median_latency_ok = sorted.length >= 2 && median <= 1500;

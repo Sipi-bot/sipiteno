@@ -1,4 +1,5 @@
 import { capFetchTimeout } from "./common.mjs";
+import { wrapFetch } from "../ssrf-guard.mjs";
 import { attachSellerNextSteps } from "../kristo-seller-next-step.mjs";
 
 // Generic free preview for x402 tools: GET /api/x402/<tool>-preview?param=value
@@ -112,7 +113,9 @@ export async function serveGenericPreview(tool, req, res, deps = {}) {
   }
   let out;
   try {
-    const runDeps = { fetch: capFetchTimeout((deps && deps.fetch) || globalThis.fetch) };
+    const previewFetch = capFetchTimeout((deps && deps.fetch) || globalThis.fetch);
+    const guardPreview = ["x402-test-buy-readiness", "x402-translate", "weather-forecast"].includes(tool.slug);
+    const runDeps = { fetch: guardPreview ? wrapFetch(previewFetch, deps && deps.lookup ? { lookup: deps.lookup } : {}) : previewFetch };
     if (deps && deps.lookup) runDeps.lookup = deps.lookup;
     out = await Promise.resolve(tool.run(v.value ?? input, runDeps));
   } catch (e) {

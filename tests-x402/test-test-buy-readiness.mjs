@@ -40,15 +40,13 @@ const bare = (url) => {
 let r3 = await t.run({ url: "https://bare.com/api/x" }, { fetch: bare, lookup, probeDelay: 0 });
 ok(r3.result.score === 65 && r3.result.grade === "C", "bare 402 -> 65/C, got " + r3.result.score);
 
-// endpoint never answers (timeout), manifest ok -> 20/E with 4 fixes
+// endpoint never answers (network error), manifest ok -> uncharged failure
 const dead = async (url) => {
   if (url.includes("well-known")) return new Response(JSON.stringify({ resources: [{ url: "https://off.com/api/x" }] }), { status: 200 });
   throw new Error("timeout");
 };
 let r4 = await t.run({ url: "https://off.com/api/x" }, { fetch: dead, lookup, probeDelay: 0 });
-ok(r4.result.score === 20 && r4.result.grade === "E", "dead endpoint -> 20/E, got " + r4.result.score);
-ok(r4.result.fixes.length === 4, "4 fixes for dead endpoint");
-
+ok(r4.ok === false && r4.status === 424 && r4.charged === false, "dead endpoint -> uncharged 424");
 // 200 instead of 402 (no payment wall) -> answers_402_fast fails
 const open = (url) => {
   if (url.includes("well-known")) return new Response("{}", { status: 200 });
