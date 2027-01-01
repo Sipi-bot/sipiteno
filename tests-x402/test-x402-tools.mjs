@@ -1,4 +1,4 @@
-import { DETAILED_INPUT_HEADER_B64_MAX, DETAILED_INPUT_HEADER_ROUTES } from "../api/_lib/x402-paid.mjs";
+import { DETAILED_INPUT_HEADER_B64_MAX, DETAILED_INPUT_HEADER_ROUTES, PREFLIGHT_OUTPUT_HEADER_B64_MAX } from "../api/_lib/x402-paid.mjs";
 // Tests for api/x402/[tool].mjs: payment flow (mocked facilitator) + tool logic (mocked and live upstreams).
 // Run: node tests/test-x402-tools.mjs   (live=1 env runs the live-upstream cases too)
 import handler, { TOOLS } from "../api/x402/[tool].mjs";
@@ -64,7 +64,9 @@ for (const [slug, tool] of Object.entries(TOOLS)) {
   // B1 (17 Dec): the header is the SLIM challenge (protocol fields only, <1.8KB to
   // avoid HEADERS_OVERFLOW); the body carries the full challenge with extensions.
   ok(hdr.x402Version === 2 && hdr.resource && typeof hdr.resource.url === "string" && Array.isArray(hdr.accepts) && hdr.accepts[0].amount === String(tool.priceAtomic), `${slug}: PAYMENT-REQUIRED header is slim challenge (x402Version, resource.url, accepts)`);
-  if (DETAILED_INPUT_HEADER_ROUTES.has(slug)) {
+  if (slug === "preflight") {
+    ok(String(res.h["payment-required"] || "").length <= PREFLIGHT_OUTPUT_HEADER_B64_MAX, slug + ": PAYMENT-REQUIRED header with output example stays within its limit");
+  } else if (DETAILED_INPUT_HEADER_ROUTES.has(slug)) {
     ok(String(res.h["payment-required"] || "").length <= DETAILED_INPUT_HEADER_B64_MAX, slug + ": PAYMENT-REQUIRED header with detailed inputs stays within its limit");
   } else {
     ok(String(res.h["payment-required"] || "").length < 1800, `${slug}: PAYMENT-REQUIRED header stays under 1.8KB`);

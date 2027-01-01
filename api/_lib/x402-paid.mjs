@@ -8,7 +8,7 @@
 // comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./call-log.mjs";
-import { discoveryFor } from "./x402-discovery-meta.mjs";
+import { discoveryFor, shortServiceName } from "./x402-discovery-meta.mjs";
 import { parseJsonObjectBody, sendJsonError } from "./json-body.mjs";
 import { advertiseCardOnChallenge, tryCardRail } from "./billing-paid.mjs";
 import { tryPrepaidRail } from "./billing-prepaid.mjs";
@@ -318,6 +318,11 @@ export function bazaarFor(tool) {
     ? { type: "http", method: "POST", bodyType: "json", body: example }
     : { type: "http", method: "GET", queryParams: example };
   const paramsSchema = { type: "object", properties: props, required: tool.required || [], additionalProperties: false };
+  if (tool.inputRequiredAnyOf) {
+    const alternatives = tool.inputRequiredAnyOf;
+    paramsSchema.required = (tool.required || []).filter((name) => !alternatives.includes(name));
+    paramsSchema.anyOf = alternatives.map((name) => ({ required: [name] }));
+  }
   const inputSchema = isPost
     ? { type: "object", properties: { type: { type: "string", const: "http" }, method: { type: "string", enum: ["POST"] }, bodyType: { type: "string", enum: ["json"] }, body: paramsSchema, headers: { type: "object", additionalProperties: { type: "string" } } }, required: ["type", "method", "body"], additionalProperties: false }
     : { type: "object", properties: { type: { type: "string", const: "http" }, method: { type: "string", enum: ["GET"] }, queryParams: paramsSchema, headers: { type: "object", additionalProperties: { type: "string" } } }, required: ["type", "method"], additionalProperties: false };
@@ -643,7 +648,7 @@ export function slimProtocolHeader(challenge, { rich = true, desc = 160 } = {}) 
       url: resource.url,
       ...(shortDesc ? { description: shortDesc } : {}),
       mimeType: resource.mimeType || "application/json",
-      ...(rich && resource.serviceName ? { serviceName: String(resource.serviceName).slice(0, 32) } : {}),
+      ...(rich && resource.serviceName ? { serviceName: shortServiceName(resource.serviceName) } : {}),
       ...(rich && Array.isArray(resource.tags) && resource.tags.length
         ? { tags: resource.tags.slice(0, 5).map((t) => String(t).slice(0, 32)) }
         : {}),
@@ -660,7 +665,8 @@ export function slimProtocolHeader(challenge, { rich = true, desc = 160 } = {}) 
 // the service name. For these routes only, publish the handler's input schema and
 // allow a bounded larger header. The header is sent twice (PAYMENT-REQUIRED and
 // WWW-Authenticate), so the limit stays well below typical 16 KB proxy limits.
-export const DETAILED_INPUT_HEADER_B64_MAX = 3200;
+export const DETAILED_INPUT_HEADER_B64_MAX = 4800;
+export const PREFLIGHT_OUTPUT_HEADER_B64_MAX = 4800;
 export const DETAILED_INPUT_HEADER_ROUTES = new Set([
   "vendor-legal-audit",
   "list402",
@@ -782,8 +788,32 @@ function compactChallengeHeader(challenge) {
   }
   return withBazaar(slimProtocolHeader(challenge, { rich: false, desc: false }), minimal, {});
 }
+// PayAI Bazaar and other indexers read the header. Publish a complete current
+// preflight example so they replace previously stored output examples.
+function preflightOutputHeader(challenge) {
+  const url = String((challenge && challenge.resource && challenge.resource.url) || "");
+  if (url !== PUBLIC_URL + "/api/x402/preflight") return null;
+  const output = challenge.extensions && challenge.extensions.bazaar
+    && challenge.extensions.bazaar.info && challenge.extensions.bazaar.info.output;
+  if (!output || !output.example) return null;
+  const header = compactChallengeHeader(challenge);
+  const bazaar = header.extensions && header.extensions.bazaar;
+  if (!bazaar) return null;
+  const fullOutput = { type: "json", example: structuredClone(output.example) };
+  const input = compactBazaarInfo(challenge.extensions.bazaar.info).input;
+  for (const tags of [true, false]) {
+    const slim = slimProtocolHeader(challenge, { rich: true, desc: 60 });
+    if (!tags) delete slim.resource.tags;
+    const rich = withBazaar(slim, { input, output: fullOutput }, {});
+    if (encodedLength(rich) <= PREFLIGHT_OUTPUT_HEADER_B64_MAX) return rich;
+  }
+  return { ...header, extensions: { ...header.extensions, bazaar: {
+    ...bazaar, info: { ...bazaar.info, output: fullOutput },
+  } } };
+}
+
 export function slimChallengeHeader(challenge) {
-  return detailedInputHeader(challenge) || compactChallengeHeader(challenge);
+  return preflightOutputHeader(challenge) || detailedInputHeader(challenge) || compactChallengeHeader(challenge);
 }
 
 const b64Slim = (challenge) => Buffer.from(JSON.stringify(slimChallengeHeader(challenge))).toString("base64");

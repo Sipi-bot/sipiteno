@@ -6317,9 +6317,18 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "individual",
+                "entity",
+                "vessel",
+                "aircraft",
+                "any"
+              ],
+              "example": "individual"
             },
-            "description": "Sanctions entity type: individual|entity|vessel|aircraft|any"
+            "description": "Sanctions entity type: individual|entity|vessel|aircraft|any",
+            "example": "individual"
           }
         ],
         "responses": {
@@ -6503,9 +6512,18 @@
             "in": "query",
             "required": false,
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "individual",
+                "entity",
+                "vessel",
+                "aircraft",
+                "any"
+              ],
+              "example": "individual"
             },
-            "description": "Sanctions entity type: individual|entity|vessel|aircraft|any"
+            "description": "Sanctions entity type: individual|entity|vessel|aircraft|any",
+            "example": "individual"
           }
         ],
         "responses": {
@@ -26365,18 +26383,27 @@
     "/api/x402/fatca-giin-check": {
       "get": {
         "summary": "FATCA GIIN Check",
-        "description": "FATCA GIIN check by Sipiteno: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.10 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable.",
+        "description": "FATCA GIIN check by Sipiteno: validate a counterparty FATCA GIIN and look it up on the IRS monthly FFI list. Returns FFI legal name, country, category, and list snapshot date. Built for bank, fund admin, and cross-border payment onboarding agents. $0.10 USDC per call on Base/BSC or MPP. Not charged when the GIIN format is invalid or the registry snapshot is unavailable. Provide giin or id (at least one is required).",
         "parameters": [
           {
             "name": "giin",
             "in": "query",
-            "required": true,
+            "required": false,
             "schema": {
               "type": "string",
               "example": "09XCEX.00000.LE.826"
             },
-            "description": "FATCA GIIN, e.g. 09XCEX.00000.LE.826",
+            "description": "FATCA GIIN, e.g. 09XCEX.00000.LE.826. Provide giin or id (at least one is required).",
             "example": "09XCEX.00000.LE.826"
+          },
+          {
+            "name": "id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Alias for giin; used when giin is absent. Provide giin or id (at least one is required)."
           }
         ],
         "responses": {
@@ -26497,7 +26524,22 @@
           "ffi",
           "kyc"
         ],
-        "x-sipiteno-preview": "https://sipiteno.com/api/x402/fatca-giin-check-preview"
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/fatca-giin-check-preview",
+        "x-sipiteno-query-schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "giin"
+              ]
+            },
+            {
+              "required": [
+                "id"
+              ]
+            }
+          ]
+        }
       }
     },
     "/api/x402/favicon-size-set-planner": {
@@ -37919,6 +37961,12 @@
             "type": "string"
           },
           "dry_run": {
+            "type": [
+              "boolean",
+              "string"
+            ]
+          },
+          "provider": {
             "type": "string"
           }
         },
@@ -37967,9 +38015,16 @@
                     "description": "Your endpoint price, 0.001-1"
                   },
                   "dry_run": {
-                    "type": "string",
+                    "type": [
+                      "boolean",
+                      "string"
+                    ],
                     "example": "true",
                     "description": "true = plan only, no submissions"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "description": "Optional provider name (up to 60 chars); defaults to name"
                   }
                 },
                 "required": [
@@ -68794,7 +68849,7 @@
     "/api/x402/vendor-legal-audit": {
       "get": {
         "summary": "Vendor Legal & ToS Risk Audit",
-        "description": "Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.50 USDC on Base/BSC or MPP. Card plan: sipi_ key.",
+        "description": "Vendor legal audit by Sipiteno: audit any vendor's public Terms, Privacy Policy and DPA before an AI agent signs up or sends company data. Checks 10 B2B legal risk clauses (AI training, auto-renewal lock-in, unilateral changes, arbitration, liability cap, deletion, subprocessors, governing law, GDPR/SOC2/DPA, indemnity) with quoted evidence, 0-100 risk_score, allow/review/hold verdict, SHA-256 policy_fingerprint. $0.50 USDC on Base/BSC or MPP. Card plan: sipi_ key. Provide domain or url (at least one is required).",
         "parameters": [
           {
             "name": "domain",
@@ -68804,7 +68859,7 @@
               "type": "string",
               "example": "stripe.com"
             },
-            "description": "Public vendor domain to auto-discover Terms/Privacy/DPA pages, e.g. stripe.com",
+            "description": "Public vendor domain to auto-discover Terms/Privacy/DPA pages, e.g. stripe.com. Provide domain or url (at least one is required).",
             "example": "stripe.com"
           },
           {
@@ -68815,7 +68870,7 @@
               "type": "string",
               "example": "https://stripe.com/legal/ssa"
             },
-            "description": "Optional direct http(s) URL to a specific Terms, Privacy, or DPA page",
+            "description": "Optional direct http(s) URL to a specific Terms, Privacy, or DPA page. Provide domain or url (at least one is required).",
             "example": "https://stripe.com/legal/ssa"
           },
           {
@@ -68972,7 +69027,22 @@
           "privacy",
           "dpa"
         ],
-        "x-sipiteno-preview": "https://sipiteno.com/api/x402/vendor-legal-audit-preview"
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/vendor-legal-audit-preview",
+        "x-sipiteno-query-schema": {
+          "type": "object",
+          "anyOf": [
+            {
+              "required": [
+                "domain"
+              ]
+            },
+            {
+              "required": [
+                "url"
+              ]
+            }
+          ]
+        }
       }
     },
     "/api/x402/venue-status": {
