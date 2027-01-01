@@ -1,0 +1,34 @@
+{
+  "_comment": "Copy this file and fill in evidence for one call. Run: node scripts/paid-call-proof.mjs evidence.json --out report.md. Empty or unverified evidence gives 'Not proven'. See docs/paid-call-proof/report-template.md.",
+  "reviewerVerdict": "",
+  "identity": {
+    "wallet": "",
+    "type": "eip191",
+    "message": "",
+    "signature": "",
+    "reviewerVerified": false
+  },
+  "authority": {
+    "grantedCapUsd": "",
+    "amountUsd": "",
+    "route": "",
+    "reviewerVerified": false
+  },
+  "call": {
+    "payer": "",
+    "route": "",
+    "amountUsd": ""
+  },
+  "humanApproval": {
+    "recordReference": "",
+    "reviewerVerified": false
+  },
+  "checks": {
+    "discovery": "",
+    "priceAndPayTo": "",
+    "unpaid402": "",
+    "preview": "",
+    "receipt": "",
+    "marker": ""
+  }
+}
