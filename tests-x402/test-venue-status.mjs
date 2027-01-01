@@ -266,7 +266,8 @@ resetVenueStatusCache();
   ok("unpaid GET 402", res.code === 402 && res.body && res.body.x402Version === 2);
   ok("402 amount 10000", String(res.body.accepts && res.body.accepts[0] && res.body.accepts[0].amount) === "10000");
   ok("402 payTo new wallet", res.body.accepts && res.body.accepts[0] && res.body.accepts[0].payTo === PAYTO_EXACT);
-  ok("402 never old wallet", !JSON.stringify(res.body).includes(OLD_WALLET));
+  ok("402 payTo is the current x402 wallet", res.body.accepts && res.body.accepts[0] && res.body.accepts[0].payTo === PAYTO_EXACT);
+  ok("402 never old wallet", !JSON.stringify(res.body).toLowerCase().includes(OLD_WALLET.toLowerCase()));
 
   // paid call with failing venue source => 502 venue_status_unknown, charged:false
   const paidRes = mkRes();
