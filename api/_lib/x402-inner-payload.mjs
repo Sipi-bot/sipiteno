@@ -39,19 +39,20 @@ export function sanitizeInnerPaymentPayload(inner, scheme) {
   if (typeof inner.signature === "string" && inner.signature) out.signature = inner.signature;
   const auth = pickScalars(inner.authorization, ["from", "to", "value", "validAfter", "validBefore", "nonce"]);
   const p2raw = inner.permit2Authorization;
-  const p2 = p2raw && typeof p2raw === "object" && !Array.isArray(p2raw) ? p2raw : null;
+  // An object with no allowed scalar fields is treated as absent.
+  const p2 = p2raw && typeof p2raw === "object" && !Array.isArray(p2raw) ? buildPermit2(p2raw) : undefined;
   // Rail scheme whitelist: forward only the format the selected rail accepts.
   // "either" (Base) forwards whichever single format is present; if both are
   // present, forward neither (a buyer should never hold both for one payment).
   if (scheme === "eip3009") {
     if (auth) out.authorization = auth;
   } else if (scheme === "permit2") {
-    if (p2) out.permit2Authorization = buildPermit2(p2);
+    if (p2) out.permit2Authorization = p2;
   } else if (auth && p2) {
     // mixed formats: forward neither authorization
   } else {
     if (auth) out.authorization = auth;
-    if (p2) out.permit2Authorization = buildPermit2(p2);
+    if (p2) out.permit2Authorization = p2;
   }
   return Object.keys(out).length ? out : undefined;
 }

@@ -335,6 +335,40 @@ await test("shared handler: fallback facilitator settle also receives only the s
   }
 });
 
+for (const [name, empty] of [
+  ["empty object", {}],
+  ["only disallowed fields", { extra: "BUYER-unused" }],
+  ["no scalar fields", { from: ["array"], permitted: {}, witness: { to: { nested: true } } }],
+]) {
+  await test("research-list: EIP-3009 with permit2Authorization " + name + " keeps signed authorization", async () => {
+    const { res, bodies } = await researchPaid({ x402Version: 2, scheme: "exact", network: BASE_CHAIN, accepted: { scheme: "exact", network: BASE_CHAIN, amount: "50000000", asset: USDC_BASE }, payload: { ...EIP3009_INNER, permit2Authorization: empty } });
+    assert.equal(res.code, 200, JSON.stringify(res.body));
+    assert.equal(bodies.length, 2);
+    for (const b of bodies) assertInnerSanitized(b.paymentPayload, EIP3009_EXPECTED);
+  });
+
+  await test("store-check: EIP-3009 with permit2Authorization " + name + " keeps signed authorization", async () => {
+    const { res, bodies } = await storePaid({ x402Version: 2, accepted: { scheme: "exact", network: BASE_CHAIN, amount: "50000", asset: USDC_BASE }, payload: { ...EIP3009_INNER, permit2Authorization: empty } });
+    assert.equal(res.code, 200, JSON.stringify(res.body));
+    assert.equal(bodies.length, 2);
+    for (const b of bodies) assertInnerSanitized(b.paymentPayload, EIP3009_EXPECTED);
+  });
+
+  await test("shared handler: EIP-3009 with permit2Authorization " + name + " keeps signed authorization", async () => {
+    const { bodies, fetchImpl } = facilitatorRecorder();
+    const res = await servePaidCall({ x402Version: 2, accepted: { scheme: "exact", network: BASE_CHAIN, amount: "5000", asset: USDC_BASE }, payload: { ...EIP3009_INNER, permit2Authorization: empty } }, fetchImpl);
+    assert.equal(res.code, 200, JSON.stringify(res.body));
+    assert.equal(bodies.length, 2);
+    for (const b of bodies) assertInnerSanitized(b.paymentPayload, EIP3009_EXPECTED);
+  });
+}
+
+await test("sanitizer: empty authorization does not drop a valid Permit2 payment on Base", async () => {
+  const { sanitizeInnerPaymentPayload } = await load("api/_lib/x402-inner-payload.mjs");
+  const out = sanitizeInnerPaymentPayload({ ...PERMIT2_INNER, authorization: {} }, "either");
+  assert.deepEqual(out, PERMIT2_EXPECTED);
+});
+
 // ---- Sanitizer unit edge cases (arrays where a scalar is expected) ----------
 await test("sanitizer: objects and arrays where a scalar is expected are dropped, inner arrays never forwarded", async () => {
   const { sanitizeInnerPaymentPayload } = await load("api/_lib/x402-inner-payload.mjs");
