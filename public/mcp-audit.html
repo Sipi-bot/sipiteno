@@ -113,6 +113,12 @@ th,td{padding:.45rem .4rem;overflow-wrap:break-word}
 <p><a href="https://docs.stripe.com/mcp">Stripe MCP: from 11 Jan 2027 secret (sk_) and standard restricted (rk_) keys are rejected; move to OAuth or agent API keys</a></p>
 <p>Both packages (Lite and Full) include finding every connection to Stripe MCP, telling you what to migrate to (OAuth for people or an agent API key for bots), and checking the confirmation rules for refunds and payouts.</p>
 
+<h2>Stripe terms from 6 January 2027</h2>
+<p>Stripe's updated Stripe Services Agreement applies to existing users on 6 January 2027. Stripe's notice states: "we've introduced specific terms covering AI Agents that access Stripe Services, clarifying that users remain responsible for all actions initiated by or through an AI Agent operating on their account" (source: <a href="https://support.stripe.com/questions/stripe-user-terms-update-september-28-2026">support.stripe.com/questions/stripe-user-terms-update-september-28-2026</a>). Using Stripe after that date means you accept them.</p>
+<p>Combined with the 11 January change, the picture is simple: from January, what your agent does in Stripe is your liability, and the keys it holds decide how much damage it can do.</p>
+<p>Our MCP audit checks exactly that: which keys your agent holds, whether restricted keys block refunds and payouts, whether a human approval or amount limit exists, and whether agent actions are logged.</p>
+<p class="muted">Not legal advice.</p>
+
 <h2>Questions</h2>
 
 <p><strong>Do you need access to our production systems?</strong> Lite can be done from the public surface plus code or config you choose to share. Full needs test credentials that you create and can revoke.</p>
