@@ -5,7 +5,7 @@ import { createSIWxPayload, encodeSIWxHeader } from "@x402/extensions/sign-in-wi
 import { privateKeyToAccount, generatePrivateKey } from "viem/accounts";
 import crypto from "node:crypto";
 
-const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 let passes = 0, fails = 0;
 const ok = (c, m) => { console.log((c ? "PASS " : "FAIL ") + m); c ? passes++ : fails++; };
 function mkRes() { return { code: 0, h: {}, body: undefined, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, end() { return this; }, setHeader(k, v) { this.h[k.toLowerCase()] = v; } }; }

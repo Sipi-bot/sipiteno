@@ -25,7 +25,7 @@ const _req = createRequire(import.meta.url);
 let Ajv2020; try { Ajv2020 = _req("ajv/dist/2020.js"); } catch { Ajv2020 = _req(new URL("../node_modules/@x402/extensions/node_modules/ajv/dist/2020.js", import.meta.url).pathname); }
 Ajv2020 = Ajv2020.default || Ajv2020;
 
-const PAYTO = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 const LIVE = process.env.live === "1";
 const realFetch = globalThis.fetch;
 let fails = 0, passes = 0;
@@ -372,7 +372,7 @@ ok(!parsePublicUrl("http://user:pw@example.com/").ok && !parsePublicUrl("https:/
   const PERMIT2_A = "0x000000000022d473030f116ddee9f6b43ac78ba3";
   const OFAC_A = "0x0330070fd38ec3bb94f58fa55d40368271e9e54a";
   const NFT = "0x3333333333333333333333333333333333333333";
-  const ME = "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85";
+  const ME = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
   const MAXW = "f".repeat(64);
   const enc = (sel, ...ws) => "0x" + sel + ws.map((w) => (typeof w === "bigint" ? w.toString(16).padStart(64, "0") : w.replace(/^0x/, "").toLowerCase().padStart(64, "0"))).join("");
   const str32 = (s) => "0x" + (32n).toString(16).padStart(64, "0") + BigInt(s.length).toString(16).padStart(64, "0") + Buffer.from(s).toString("hex").padEnd(64, "0");
@@ -509,7 +509,7 @@ if (LIVE) {
   ok(r.res.code !== 200 && !r.calls.includes("settle"), "LIVE page-read dead host -> " + r.res.code + ", NOT settled");
   r = await call("token-safety", { address: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }, { headers: { "payment-signature": sig }, upstream: liveUp });
   ok(r.res.code === 200 && r.res.body.token.symbol === "USDC" && r.res.body.liquidity.pools.length > 0, "LIVE token-safety USDC -> " + r.res.body.verdict);
-  r = await call("token-safety", { address: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" }, { headers: { "payment-signature": sig }, upstream: liveUp });
+  r = await call("token-safety", { address: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" }, { headers: { "payment-signature": sig }, upstream: liveUp });
   ok(r.res.code === 200 && r.res.body.verdict === "avoid", "LIVE token-safety EOA -> avoid");
   // batch 3 live
   ssSetCache(null);
@@ -906,14 +906,14 @@ if (LIVE) {
   const T = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
   const receipt = { status: "0x1", blockNumber: "0x4107900", logs: [{ topics: [T, "0x" + "0".repeat(24) + "f0c793636277356dc2c12f215e770e415957edbf", "0x" + "0".repeat(24) + "e30f9cf88d8aa89b7265685318a7ab085d8e4b85"], data: "0xbb8" }] };
   const rpcOk = (u, o) => { const m = JSON.parse(o.body).method; if (m === "eth_getTransactionReceipt") return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: receipt }), { status: 200 }); if (m === "eth_getBlockByNumber") return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result: { timestamp: "0x69000000" } }), { status: 200 }); return new Response("{}", { status: 200 }); };
-  r = await call("x402-settle-verify", { tx: "0x" + "a".repeat(64), payto: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.003" }, { headers: { "payment-signature": sig }, upstream: rpcOk });
+  r = await call("x402-settle-verify", { tx: "0x" + "a".repeat(64), payto: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", min_amount: "0.003" }, { headers: { "payment-signature": sig }, upstream: rpcOk });
   ok(r.res.code === 200 && r.calls.includes("settle"), "settle-verify paid: settled-exactly case");
   ok(/settled-exactly: 0.003 USDC went to 0xe30f/.test(r.res.body.verdict), "settle-verify: settled-exactly verdict");
   r = await call("x402-settle-verify", { tx: "0x" + "a".repeat(64), payto: "0x" + "2".repeat(40), min_amount: "0.003" }, { headers: { "payment-signature": sig }, upstream: rpcOk });
   ok(/wrong-recipient: 0.003 USDC went to 0xe30f/.test(r.res.body.verdict), "settle-verify: wrong-recipient verdict");
-  r = await call("x402-settle-verify", { tx: "0x" + "a".repeat(64), payto: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.003" }, { headers: { "payment-signature": sig }, upstream: () => new Response("{}", { status: 500 }) });
+  r = await call("x402-settle-verify", { tx: "0x" + "a".repeat(64), payto: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", min_amount: "0.003" }, { headers: { "payment-signature": sig }, upstream: () => new Response("{}", { status: 500 }) });
   ok(/not-found/.test(r.res.body.verdict), "settle-verify: empty-receipt verdict, no crash");
-  r = await call("x402-settle-verify", { tx: "0x" + "a".repeat(64), payto: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85", min_amount: "0.003" }, { headers: { "payment-signature": sig }, upstream: () => { throw new TypeError("offline"); } });
+  r = await call("x402-settle-verify", { tx: "0x" + "a".repeat(64), payto: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2", min_amount: "0.003" }, { headers: { "payment-signature": sig }, upstream: () => { throw new TypeError("offline"); } });
   ok(/rpc error/.test(r.res.body.verdict), "settle-verify: rpc-failure verdict, no crash");
 }
 

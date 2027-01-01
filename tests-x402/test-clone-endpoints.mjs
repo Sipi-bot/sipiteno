@@ -240,7 +240,7 @@ await test("npm-license-audit classifies licenses, applies policy, and fails clo
 });
 
 await test("unpaid HTTP calls return x402 v2 402 with dual-rail prices", async () => {
-  process.env.SIPI_X402_PAY_TO_WALLET = process.env.SIPI_X402_PAY_TO_WALLET || "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
+  process.env.SIPI_X402_PAY_TO_WALLET = process.env.SIPI_X402_PAY_TO_WALLET || "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
   const cases = [
     ["wcag-page-audit", { url: "https://example.com/" }, "30000", "30000000000000000"],
     ["cookie-consent-audit", { url: "https://example.com/" }, "30000", "30000000000000000"],

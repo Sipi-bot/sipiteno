@@ -17,7 +17,7 @@ const clean = {
   name: "X", payto_changes_90d: 0, price_moves_30d: 0, distinct_price_count: 1,
   uptime_30d: 100, risk_level: "low", compliance_grade: "A",
 };
-const okChallenge = { accepts: [{ scheme: "exact", network: "eip155:8453", amount: "2000", payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" }] };
+const okChallenge = { accepts: [{ scheme: "exact", network: "eip155:8453", amount: "2000", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" }] };
 
 // ---- module shape
 check("shape: slug", () => assert.equal(t.slug, "x402-can-i-pay"));
@@ -86,7 +86,7 @@ check("grade: both sources dead = uncertain", () => {
   assert.equal(g.verdict, "uncertain");
 });
 check("grade: price above micro cap = limit condition", () => {
-  const g = gradeCanIPay(clean, { is402: true, challenge: { accepts: [{ scheme: "exact", network: "e", amount: "90000", payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" }] } }, { x402_list: true });
+  const g = gradeCanIPay(clean, { is402: true, challenge: { accepts: [{ scheme: "exact", network: "e", amount: "90000", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" }] } }, { x402_list: true });
   assert.equal(g.verdict, "pay_with_limits");
   assert.ok(g.conditions.some((c) => c.includes("not micro-payment")));
 });

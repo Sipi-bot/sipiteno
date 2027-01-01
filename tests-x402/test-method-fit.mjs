@@ -42,7 +42,7 @@ const vnull = methodFit({ url: "https://example.com/api/paid" }, null, NOW);
 ok("null unverifiable", vnull.verdict === "unverifiable" && vnull.confidence === "low");
 
 // 5. 402 with complete challenge -> method_fit high
-const goodReq = { scheme: "exact", network: "eip155:8453", amount: "50000", payTo: "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85" };
+const goodReq = { scheme: "exact", network: "eip155:8453", amount: "50000", payTo: "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2" };
 const vfit = methodFit({ url: "https://example.com/api/paid" }, { status: 402, source: "challenge_body", req: goodReq, acceptsCount: 1, x402Version: 2 }, NOW);
 ok("fit verdict", vfit.verdict === "method_fit" && vfit.confidence === "high");
 ok("wall criterion verified", vfit.criteria.some((c) => c.criterion === "wall_visible_to_get_buyers" && c.status === "verified"));

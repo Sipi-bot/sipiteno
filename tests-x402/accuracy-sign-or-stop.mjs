@@ -13,7 +13,7 @@ const INCH = "0x111111125421ca6dc452d289314280a0f8842a65", COW = "0xc92e8bdf79f0
 const CONDUIT = "0x1e0049783f008a0085193e00003d00cd54003c71", NPM = "0x03a520b32c04bf3beef7beb72e919cf822ed34f1", BASENAMES = "0x03c4738ee98ae44591e1a4a4f3cab6641d95dd9a";
 const OS_FEE = "0x0000a26b00c1f0df003000390027140000faa719";
 const OFAC = [...OFAC_EVM].slice(0, 4);
-const ME = "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85";
+const ME = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
 const EOA1 = "0x7a3c1e9b2d4f6a8c0e1b3d5f7a9c2e4b6d8f0a1c", EOA2 = "0x5e2d9c8b7a6f5e4d3c2b1a0f9e8d7c6b5a4f3e2d", EOA3 = "0x9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a";
 const MAX = "f".repeat(64), MAX160 = (1n << 160n) - 1n;
 const w = (x) => (typeof x === "bigint" ? x.toString(16) : typeof x === "boolean" ? (x ? "1" : "0") : x.replace(/^0x/, "").toLowerCase()).padStart(64, "0");
