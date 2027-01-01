@@ -1,6 +1,6 @@
 // Shared SSRF-guarded HTML fetch for paid page-audit tools.
 // Max 4 MB, default ports only, fail-closed 424/415 with no charge.
-import { guardedFetch, parsePublicUrl, assertPublicHost } from "./net.mjs";
+import { pinnedFetch, parsePublicUrl } from "./net.mjs";
 import { UA } from "./common.mjs";
 
 export const MAX_HTML_BYTES = 4 * 1024 * 1024;
@@ -55,8 +55,22 @@ function looksLikeHtml(ctype, text) {
   return /<!doctype html|<html[\s>]|<head[\s>]|<body[\s>]/.test(head);
 }
 
+function bareHost(h) {
+  return String(h || "").toLowerCase().replace(/\.+$/, "").replace(/^www\./, "");
+}
+
+export function sameSiteHost(a, b) {
+  return bareHost(a) === bareHost(b);
+}
+
+function remainingFor(deps, cap) {
+  if (!deps.deadlineAt) return cap;
+  return Math.min(cap, deps.deadlineAt - Date.now());
+}
+
+// options: deps.sameSiteOnly = true keeps every redirect on the requested host
+// or its www counterpart; deps.deadlineAt is an absolute ms deadline.
 export async function fetchPublicHtml(url, deps = {}) {
-  const fetchImpl = deps.fetch || globalThis.fetch;
   const lookup = deps.lookup;
   const headers = {
     "User-Agent": UA,
@@ -68,25 +82,39 @@ export async function fetchPublicHtml(url, deps = {}) {
   try {
     const parsed = parsePublicUrl(url);
     if (!parsed.ok) throw new Error(parsed.error);
-    let okHost;
-    try { okHost = await assertPublicHost(parsed.url.hostname, lookup); } catch { throw new Error("dns_failed"); }
-    if (!okHost) throw new Error("host_not_allowed");
-    const first = await fetchImpl(parsed.url.toString(), {
-      headers,
-      redirect: "manual",
-      signal: AbortSignal.timeout(deps.timeoutMs || FETCH_TIMEOUT_MS),
-    });
-    firstCookies = setCookies(first.headers);
-    if ([301, 302, 303, 307, 308].includes(first.status) && first.headers.get("location")) {
-      const next = new URL(first.headers.get("location"), parsed.url).toString();
-      g = await guardedFetch(next, { headers, signal: AbortSignal.timeout(deps.timeoutMs || FETCH_TIMEOUT_MS) }, { fetch: fetchImpl, lookup });
-    } else {
-      g = { response: first, finalUrl: parsed.url.toString(), hops: 0 };
+    const startHost = parsed.url.hostname;
+    let current = parsed.url;
+    let hops = 0;
+    const hopDeadline = Date.now() + (deps.timeoutMs || FETCH_TIMEOUT_MS);
+    for (;;) {
+      const cap = deps.timeoutMs || FETCH_TIMEOUT_MS;
+      const budget = remainingFor(deps, Math.min(cap, hopDeadline - Date.now()));
+      if (budget <= 0) throw new Error("upstream_timeout");
+      const r = await pinnedFetch(current.toString(), {
+        headers,
+        redirect: "manual",
+        signal: AbortSignal.timeout(budget),
+      }, { fetch: deps.fetch, lookup, dnsTimeoutMs: budget });
+      if (hops === 0) firstCookies = setCookies(r.headers);
+      const loc = r.headers.get("location");
+      if ([301, 302, 303, 307, 308].includes(r.status) && loc) {
+        hops += 1;
+        if (hops > 3) throw new Error("too_many_redirects");
+        const next = new URL(loc, current);
+        const np = parsePublicUrl(next.toString());
+        if (!np.ok) throw new Error(np.error);
+        if (current.protocol === "https:" && np.url.protocol === "http:") throw new Error("https_downgrade_redirect");
+        if (deps.sameSiteOnly && !sameSiteHost(np.url.hostname, startHost)) throw new Error("cross_origin_redirect");
+        current = np.url;
+        continue;
+      }
+      g = { response: r, finalUrl: current.toString(), hops };
+      break;
     }
   } catch (e) {
     const msg = String(e && e.message || "fetch_failed");
     const name = String(e && e.name || "");
-    if (msg === "host_not_allowed" || msg === "only_http_or_https" || msg === "invalid_url") {
+    if (msg === "host_not_allowed" || msg === "only_http_or_https" || msg === "invalid_url" || msg === "cross_origin_redirect" || msg === "https_downgrade_redirect") {
       return { ok: false, status: 400, error: msg === "host_not_allowed" ? "host_not_allowed" : msg, note: "the URL is not a public host, so no payment was taken" };
     }
     if (msg === "upstream_timeout" || name === "TimeoutError" || name === "AbortError" || /aborted|timeout/i.test(msg)) {
@@ -101,7 +129,7 @@ export async function fetchPublicHtml(url, deps = {}) {
   }
   const r = g.response;
   if (r.status >= 400) {
-    return { ok: false, status: 424, error: "origin_http_" + r.status, note: "the origin returned an error, so no payment was taken" };
+    return { ok: false, status: 424, error: "origin_http_" + r.status, http_status: r.status, note: "the origin returned an error, so no payment was taken" };
   }
   const ctype = String(r.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
   const len = Number(r.headers.get("content-length") || 0);
