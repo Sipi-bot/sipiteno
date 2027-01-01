@@ -6,12 +6,14 @@
 // The buyer is charged (settle) only when the store was actually reached; if the store endpoint is
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
+import { isRealResult, storeCheckWouldCharge } from "./_lib/store-check-result.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
 import { slimChallengeHeader, CELO_CHAIN, USDC_CELO, CELO_FACILITATOR, basePayaiWindowActive } from "./_lib/x402-paid.mjs";
+import { runAgenticHealth, isValidStoreDomain, AUDIT_DEADLINE_MS } from "./_lib/store-agentic-health.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -72,10 +74,63 @@ export function cdpJwt(keyId, keySecret, method, host, path) {
   return signingInput + "." + b64url(sig);
 }
 
-// A check counts as a real result only if the backend answered and reached the store for at least one question.
-export function isRealResult(result) {
-  if (!result || typeof result !== "object" || !Array.isArray(result.questions) || result.questions.length === 0) return false;
-  return result.questions.some((q) => q && typeof q === "object" && q.verdict && q.verdict !== "error");
+export { isRealResult };
+
+function unreachableBody(result, domain) {
+  const r = result && typeof result === "object" ? result : {};
+  const questions = Array.isArray(r.questions) ? r.questions : [];
+  return {
+    error: "store_unreachable",
+    charged: false,
+    note: "neither the store's Shopify agent endpoint nor real store content on its public homepage could be reached, so no payment was taken",
+    domain: r.domain || domain,
+    checked_at: r.checked_at || null,
+    details: questions.map((q) => ({ key: q?.key, answer: q?.answer })),
+  };
+}
+
+
+// Kept for existing callers/tests: delegates to the shared rule in store-check-result.mjs.
+export function storeReached(backend, agentic) {
+  return storeCheckWouldCharge(backend, agentic);
+}
+export { storeCheckWouldCharge };
+
+export function mergeStoreResult(domain, backend, agentic, backendMeta = null) {
+  const base = backend && typeof backend === "object" && Array.isArray(backend.questions)
+    ? { ...backend }
+    : { domain, checked_at: null, questions: [], score: null, verdict_label: "Shopify agent endpoint check unavailable" };
+  if (!isRealResult(backend) && Array.isArray(base.questions)) {
+    if (backendMeta && backendMeta.answered === false) {
+      base.shopify_agent_endpoint = "unavailable";
+      base.shopify_agent_endpoint_note = "the Shopify check backend did not answer, so the Shopify /api/mcp questions could not be checked; the agentic health checklist below is the result for this store";
+    } else {
+      base.shopify_agent_endpoint = "not_available";
+      base.shopify_agent_endpoint_note = "the store's Shopify /api/mcp endpoint did not answer; the agentic health checklist below is the result for this store";
+    }
+  }
+  if (agentic && agentic.reachable && agentic.report) base.agentic_health = agentic.report;
+  else base.agentic_health = { status: "unavailable", error: (agentic && agentic.error) || null, note: "the public homepage could not be read as store content, so the WooCommerce-style checklist was not scored" };
+  if (!(agentic && agentic.reachable && agentic.report)) base.partial = true;
+  else if (agentic.report.partial) base.partial = true;
+  return base;
+}
+
+async function loadChecks(fetchImpl, domain, deps) {
+  const deadlineAt = Date.now() + (deps.auditDeadlineMs || AUDIT_DEADLINE_MS);
+  let backend = null;
+  let backendStatus = 0;
+  const backendP = (async () => {
+    try {
+      const budget = Math.max(1, Math.min(5000, deadlineAt - Date.now()));
+      const r = await fetchImpl(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(budget) });
+      backendStatus = r.status;
+      if (r.ok) backend = await r.json().catch(() => null);
+    } catch { backend = null; }
+  })();
+  const healthP = runAgenticHealth(domain, { fetch: fetchImpl, lookup: deps.lookup, deadlineAt }).catch((e) => ({ reachable: false, error: String((e && e.message) || e).slice(0, 80) }));
+  const [, health] = await Promise.all([backendP, healthP]);
+  return { backend, backendStatus, health, backendAnswered: Boolean(backend && typeof backend === "object") };
 }
 
 export default async function handler(req, res, deps = {}) {
@@ -137,7 +192,7 @@ export default async function handler(req, res, deps = {}) {
   const rawDomain = String(req.query.domain || "").trim().toLowerCase();
   const domainDefaulted = !rawDomain;
   const domain = rawDomain || DEFAULT_DOMAIN;
-  const domainValid = /^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain);
+  const domainValid = isValidStoreDomain(domain);
 
   const requirements = {
     scheme: "exact",
@@ -177,10 +232,10 @@ export default async function handler(req, res, deps = {}) {
   const resource = {
     url: RESOURCE_URL,
     description:
-      "Checks whether an AI shopping agent can get two answers from a Shopify store's /api/mcp endpoint: the last order date for delivery before Christmas, and the return window in days. Returns each answer with a verdict (present, missing or error), the policy page it came from, and a 0-2 readiness score. $0.05 USDC per call on Base. Not charged when the store cannot be reached.",
+      "Read-only audit of public store pages for AI shopping readiness (WooCommerce, Shopify, others). Asks a Shopify store's /api/mcp two policy questions (holiday delivery cutoff, return window) and reads homepage, one product page, /.well-known/ucp, /llms.txt, sitemap and robots.txt for a checklist mirroring public WooCommerce 11.4 items, with prioritized fixes. $0.05 per call. Not charged when the store is unreachable or serves an empty, challenge, parked or maintenance page.",
     mimeType: "application/json",
     serviceName: "Sipiteno Store Check",
-    tags: ["shopify", "ai-agents", "ecommerce", "store-check", "x402"],
+    tags: ["shopify", "woocommerce", "ucp", "ai-agents", "ecommerce", "store-check", "x402"],
   };
 
   const bazaar = {
@@ -202,7 +257,7 @@ export default async function handler(req, res, deps = {}) {
               properties: {
                 domain: {
                   type: "string",
-                  description: "Shopify store domain to check, for example mudwtr.com. Defaults to mudwtr.com when omitted.",
+                  description: "Store domain to check (WooCommerce, Shopify or other), for example mudwtr.com. Defaults to mudwtr.com when omitted.",
                   pattern: "^[a-z0-9.-]+\\.[a-z]{2,}$",
                 },
               },
@@ -238,8 +293,24 @@ export default async function handler(req, res, deps = {}) {
                     required: ["key", "question", "answer", "verdict"],
                   },
                 },
-                score: { type: "integer", minimum: 0, maximum: 2 },
+                score: { type: ["integer", "null"], minimum: 0, maximum: 2 },
                 verdict_label: { type: "string" },
+                shopify_agent_endpoint: { type: "string", enum: ["not_available", "unavailable"] },
+                partial: { type: "boolean", description: "true when part of the checklist could not be checked, or the homepage checklist is unavailable" },
+                agentic_health: {
+                  type: "object",
+                  description: "Public agentic health checklist mirroring WooCommerce 11.4 items, or { status: \"unavailable\" } when the homepage was not readable store content.",
+                  properties: {
+                    status: { type: "string" },
+                    score: { type: ["integer", "null"], minimum: 0, maximum: 100 },
+                    partial: { type: "boolean" },
+                    platform_detected: { type: "string" },
+                    woocommerce_detected: { type: "boolean" },
+                    findings: { type: "array", items: { type: "object" } },
+                    prioritized_fixes: { type: "array", items: { type: "object" } },
+                  },
+                },
+                prioritized_fixes: { type: "array", items: { type: "object" } },
                 x402: { type: "object" },
               },
               required: ["domain", "questions", "score", "verdict_label"],
@@ -306,17 +377,17 @@ export default async function handler(req, res, deps = {}) {
   // settle the MPP credential only on a real answer. A backend failure never
   // charges - the credential is left unsettled and the agent can retry.
   if (tempoCred && !paymentHeader) {
-    let result = null;
-    let backendStatus = 0;
-    try {
-      const backend = await fetchImpl(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(5000) });
-      backendStatus = backend.status;
-      if (backend.ok) result = await backend.json().catch(() => null);
-    } catch { result = null; }
-    if (!result || typeof result !== "object" || !Array.isArray(result.questions)) {
+    const { backend, backendStatus, health: agentic, backendAnswered } = await loadChecks(fetchImpl, domain, deps);
+    const backendShaped = backend && typeof backend === "object" && Array.isArray(backend.questions);
+    if (!backendShaped && !(agentic && agentic.reachable)) {
       await record(502, { billed: "tempo-unpaid", payer: null });
       return res.status(502).json({ error: "store_check_unavailable", charged: false, rail: "tempo:4217", note: "no payment was taken: settlement happens only after a successful response; please retry", backend_status: backendStatus || null });
     }
+    if (!storeCheckWouldCharge(backend, agentic)) {
+      await record(424, { billed: "tempo-unpaid", payer: null });
+      return res.status(424).json({ ...unreachableBody(backend, domain), rail: "tempo:4217" });
+    }
+    const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
     const tempoPaid = await verifyTempoPayment({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
     if (!tempoPaid || !tempoPaid.ok) {
       await record(402, { billed: "tempo-invalid", payer: null });
@@ -426,28 +497,17 @@ export default async function handler(req, res, deps = {}) {
   // Run the check before settling. Settle only on a real result: if the backend fails, times out,
   // or could not reach the store's agent endpoint at all (every question "error"), return an error
   // and never call settle, so the signed payment is not used and the buyer is not charged.
-  let result = null;
-  let backendStatus = 0;
-  try {
-    const backend = await fetchImpl(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(5000) });
-    backendStatus = backend.status;
-    if (backend.ok) result = await backend.json().catch(() => null);
-  } catch { result = null; }
-  if (!result || typeof result !== "object" || !Array.isArray(result.questions)) {
+  const { backend, backendStatus, health: agentic, backendAnswered } = await loadChecks(fetchImpl, domain, deps);
+  const backendShaped = backend && typeof backend === "object" && Array.isArray(backend.questions);
+  if (!backendShaped && !(agentic && agentic.reachable)) {
     await record(502, { billed: "paid", payer: verified.payer });
     return res.status(502).json({ error: "store_check_unavailable", charged: false, note: "no payment was taken; please retry", backend_status: backendStatus || null });
   }
-  if (!isRealResult(result)) {
+  if (!storeCheckWouldCharge(backend, agentic)) {
     await record(424, { billed: "paid", payer: verified.payer });
-    return res.status(424).json({
-      error: "store_unreachable",
-      charged: false,
-      note: "the store's AI agent endpoint (/api/mcp) could not be reached, so no payment was taken",
-      domain: result.domain || domain,
-      checked_at: result.checked_at || null,
-      details: result.questions.map((q) => ({ key: q.key, answer: q.answer })),
-    });
+    return res.status(424).json(unreachableBody(backend, domain));
   }
+  const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
 
   const settled = await facilitator("settle", payRequirements);
   if (!settled.success) {
