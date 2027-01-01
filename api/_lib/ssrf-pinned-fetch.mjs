@@ -142,6 +142,13 @@ export function requestPinned(url, init = {}, address) {
   });
 }
 
+// Optional in-process fetch implementation for tests. Unset by default.
+// URL validation, DNS validation and redirect checks still run before it.
+let testFetch = null;
+export function setPinnedFetchForTests(fetchImpl) {
+  testFetch = typeof fetchImpl === "function" ? fetchImpl : null;
+}
+
 // Fetch one URL (no redirect following) pinned to the address validated for it.
 export async function pinnedFetch(url, init = {}, deps = {}) {
   const lookup = deps.lookup || dns.promises.lookup;
@@ -152,6 +159,7 @@ export async function pinnedFetch(url, init = {}, deps = {}) {
   const resolved = await resolvePublicAddress(p.url.hostname, lookup, budget);
   if (!resolved.ok) throw new Error(resolved.error === "dns_timeout" ? "upstream_timeout" : resolved.error);
   if (init.signal && init.signal.aborted) throw new Error("upstream_timeout");
+  if (testFetch) return testFetch(p.url.toString(), init);
   return requestPinned(p.url.toString(), init, resolved.address);
 }
 
