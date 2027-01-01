@@ -19,7 +19,10 @@ const ERROR_RESPONSE = {
     error: { type: "string", description: "Machine-readable error code" },
     hint: { type: "string", description: "How to fix the request" },
     note: { type: "string" },
-    charged: { type: "boolean" },
+    charged: {
+      description: "false: no payment was taken. \"unknown\": settlement was attempted but its outcome is uncertain (facilitator fault or timeout after the payment authorization was verified); retry after 60 seconds and do not re-sign the same payload.",
+      oneOf: [{ type: "boolean" }, { type: "string", enum: ["unknown"] }],
+    },
   },
   additionalProperties: true,
 };
@@ -151,7 +154,10 @@ function canonicalRequestBody(tool) {
         schema: {
           type: "object",
           properties,
-          required: tool.required || [],
+          required: tool.inputRequiredAnyOf
+            ? (tool.required || []).filter((name) => !tool.inputRequiredAnyOf.includes(name))
+            : tool.required || [],
+          ...(tool.inputRequiredAnyOf ? { anyOf: tool.inputRequiredAnyOf.map((name) => ({ required: [name] })) } : {}),
           additionalProperties: false,
         },
         example: tool.exampleQuery || {},
@@ -471,6 +477,61 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
         description: (p && p.description) || PARAM_DESCRIPTIONS[name] || `${name} parameter`,
       }));
     }
+    // Keep corrected input metadata in sync for tools whose published schema
+    // previously omitted accepted inputs or alternative requirements.
+    if (tool && ["vendor-legal-audit", "fatca-giin-check", "list402", "bundle-payee-clearance"].includes(tool.slug)) {
+      const alternatives = tool.inputRequiredAnyOf;
+      const isRequired = (name) => (tool.required || []).includes(name) && !(alternatives || []).includes(name);
+      if (Array.isArray(op.parameters) && (tool.method || "GET") !== "POST") {
+        op.parameters = structuredClone(op.parameters);
+        for (const canonical of canonicalParameters(tool)) {
+          const existing = op.parameters.find((p) => p.in === "query" && p.name === canonical.name);
+          if (!existing) {
+            op.parameters.push(canonical);
+            continue;
+          }
+          const p = tool.params[canonical.name];
+          existing.required = isRequired(canonical.name);
+          existing.schema = { ...(existing.schema || {}), type: canonical.schema.type };
+          if (p.enum) existing.schema.enum = p.enum;
+        }
+      }
+      if (tool.method === "POST") {
+        const media = op.requestBody && op.requestBody.content && op.requestBody.content["application/json"];
+        if (media && media.schema) {
+          const canonical = canonicalRequestBody(tool).content["application/json"].schema;
+          media.schema.properties = media.schema.properties || {};
+          for (const [name, p] of Object.entries(tool.params)) {
+            const existing = media.schema.properties[name];
+            if (!existing) media.schema.properties[name] = canonical.properties[name];
+            else {
+              existing.type = canonical.properties[name].type;
+              if (p.enum) existing.enum = p.enum;
+            }
+            if (op["x-sipiteno-params"]) {
+              op["x-sipiteno-params"][name] = { ...(op["x-sipiteno-params"][name] || {}), type: canonical.properties[name].type };
+              if (p.enum) op["x-sipiteno-params"][name].enum = p.enum;
+            }
+          }
+          media.schema.required = canonical.required;
+          if (canonical.anyOf) media.schema.anyOf = structuredClone(canonical.anyOf);
+        }
+      }
+      if (alternatives) {
+        // OpenAPI lists GET parameters separately, so describe the alternative
+        // requirement on each parameter and publish the combined query schema.
+        const sentence = "Provide " + alternatives.join(" or ") + " (at least one is required).";
+        for (const p of op.parameters || []) {
+          if (p.in !== "query" || !alternatives.includes(p.name)) continue;
+          const base = (tool.params[p.name] && tool.params[p.name].description) || p.description || p.name;
+          p.description = base.replace(/\.\s*$/, "") + ". " + sentence;
+        }
+        if (!String(op.description || "").includes(sentence)) {
+          op.description = (String(op.description || "").trim() + " " + sentence).trim();
+        }
+        op["x-sipiteno-query-schema"] = { type: "object", anyOf: alternatives.map((name) => ({ required: [name] })) };
+      }
+    }
     if (tool) fillParamExamples(op, tool);
     if (tool) fillRequestBodyExample(op, tool);
     const callExamples = callExamplesFor(apiPath);
@@ -528,6 +589,12 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
     if (paid) {
       op.responses["424"] = errorResponse("Upstream unavailable or timed out");
       const upstreamDocs = {
+  "source-search": {
+    "503": "Every upstream search source failed or timed out, or CDP credentials are missing (charged: false; no payment was taken), or payment settlement failed after verification (charged: \"unknown\"; retry after 60 seconds and do not re-sign). No result is returned."
+  },
+  "x402-store-check": {
+    "503": "Payment settlement failed after verification, or its outcome is uncertain (settlement pending, timeout or malformed facilitator response; charged: \"unknown\"; retry after 60 seconds and do not re-sign). No result is returned."
+  },
   "x402-translate": {
     "502": "Translation provider failed, timed out, reached its quota, or returned an incomplete translation. No payment was taken (charged: false).",
     "424": "Upstream unavailable or timed out. No payment was taken (charged: false)."
@@ -541,9 +608,10 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
     "424": "DNS lookup failed, or no probe of the target endpoint returned a readable response. No payment was taken (charged: false)."
   }
 };
-      const docSlug = apiPath.replace(/^\/api\/x402\//, "");
-      if (apiPath === "/api/x402/" + docSlug && Object.hasOwn(upstreamDocs, docSlug)) {
+      const docSlug = apiPath.replace(/^\/api\/x402(?:\/|-)/, "");
+      if ((apiPath === "/api/x402/" + docSlug || apiPath === "/api/x402-" + docSlug) && Object.hasOwn(upstreamDocs, docSlug)) {
         for (const [code, description] of Object.entries(upstreamDocs[docSlug])) op.responses[code] = errorResponse(description);
+        if (docSlug === "source-search") delete op.responses["502"]; // upstream search-provider failure is documented as 503
         if (docSlug === "x402-test-buy-readiness") op.responses["200"].description = "Paid readiness result. If at least one probe of the target endpoint returns a readable response, the result is scored and charged even when other probes fail.";
       }
     }
