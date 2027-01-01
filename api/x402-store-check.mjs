@@ -12,6 +12,7 @@ import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
+import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
 import { slimChallengeHeader, CELO_CHAIN, USDC_CELO, CELO_FACILITATOR, basePayaiWindowActive } from "./_lib/x402-paid.mjs";
 import { runAgenticHealth, isValidStoreDomain, AUDIT_DEADLINE_MS } from "./_lib/store-agentic-health.mjs";
 
@@ -421,14 +422,11 @@ export default async function handler(req, res, deps = {}) {
   }
   if (!payload || typeof payload !== "object") return paymentRequired("invalid_payment_signature");
 
-  // Bazaar indexing needs paymentPayload.resource and paymentPayload.extensions.bazaar on settle.
-  // Clients are meant to echo them; fill them in from our own 402 if a client left them out.
+  // Bazaar indexing needs paymentPayload.resource and paymentPayload.extensions.bazaar
+  // on verify/settle, but ONLY the server's own resource and bazaar metadata may
+  // reach the facilitator. facilitatorPayload() below builds that allowlist;
+  // buyer-supplied resource/extensions/discovery metadata is never forwarded.
   // (The signed authorization is untouched; these fields are not part of the signature.)
-  if ((payload.x402Version || 2) >= 2) {
-    if (!payload.resource) payload.resource = resource;
-    if (!payload.extensions || typeof payload.extensions !== "object") payload.extensions = {};
-    if (!payload.extensions.bazaar) payload.extensions.bazaar = bazaar;
-  }
 
   // Rail selection (19 Dec): the buyer echoes the accepted requirements back
   // (payload.accepted.network per x402 v2). Verify/settle against THAT network's
@@ -437,6 +435,26 @@ export default async function handler(req, res, deps = {}) {
   const payerNetwork = String((payerAccepted && payerAccepted.network) || payload.network || BASE_CHAIN);
   const payRequirements = accepts.find((a) => a && a.network === payerNetwork) || requirements;
 
+  // Allowlist: only the payment protocol fields needed to pay, plus the
+  // server's own resource and bazaar discovery metadata (v2 only; v1 sends no
+  // extensions). Buyer-supplied resource, description, mimeType, metadata,
+  // bazaar, extensions and arbitrary top-level fields never reach a
+  // facilitator; the signed inner payload is forwarded unchanged, and a
+  // buyer-echoed `accepted` is replaced with the server's selected payment
+  // requirements for the chosen rail.
+  function facilitatorPayload(buyerPayload) {
+    const v = Number(buyerPayload.x402Version || 2) === 1 ? 1 : 2;
+    const out = { x402Version: v };
+    if (typeof buyerPayload.scheme === "string" && buyerPayload.scheme) out.scheme = payRequirements.scheme;
+    if (typeof buyerPayload.network === "string" && buyerPayload.network) out.network = ["base", "bsc", "celo"].includes(buyerPayload.network) && v === 1 ? buyerPayload.network : payRequirements.network;
+    if (buyerPayload.payload && typeof buyerPayload.payload === "object") out.payload = buyerPayload.payload;
+    if (v >= 2) {
+      if (buyerPayload.accepted && typeof buyerPayload.accepted === "object") out.accepted = payRequirements;
+      out.resource = resource;
+      out.extensions = { bazaar };
+    }
+    return out;
+  }
   let lastExtensionResponses = null;
   async function facilitator(endpoint, reqs = payRequirements) {
     const railReqs = reqs;
@@ -454,13 +472,24 @@ export default async function handler(req, res, deps = {}) {
       const r = await fetchImpl(facUrl + "/" + endpoint, {
         method: "POST",
         headers,
-        body: JSON.stringify({ x402Version: payload.x402Version || 2, paymentPayload: payload, paymentRequirements: railReqs }),
+        body: JSON.stringify({
+          x402Version: Number(payload.x402Version || 2) === 1 ? 1 : 2,
+          paymentPayload: facilitatorPayload(payload),
+          paymentRequirements: railReqs,
+        }),
         signal: AbortSignal.timeout(25000),
       });
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
       if (ext) lastExtensionResponses = ext;
       const text = await r.text();
-      try { return JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+      let parsed;
+      try { parsed = JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+      if (endpoint !== "settle") return parsed;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return { transportError: "facilitator_http_" + r.status, detail: "malformed settlement response" };
+      }
+      // Record the actual HTTP status for settlement response classification.
+      return { ...parsed, facilitatorHttpStatus: r.status };
     } catch (e) {
       return { transportError: "facilitator_unavailable", detail: String((e && e.message) || e).slice(0, 200) };
     }
@@ -489,7 +518,24 @@ export default async function handler(req, res, deps = {}) {
   const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
 
   const settled = await facilitator("settle", payRequirements);
-  if (!settled.success) {
+  if (settled.success !== true) {
+    // Settlement already started: a facilitator fault/timeout here means the
+    // outcome is uncertain. Never invite a re-sign (single-use nonce would be
+    // burned); report charged:"unknown" and let the buyer retry later.
+    if (settleOutcomeUncertain(settled)) {
+      await record(503, { billed: "facilitator_fault", payer: settled.payer || verified.payer });
+      res.setHeader("Retry-After", "60");
+      return res.status(503).json({
+        x402Version: 2,
+        error: "Facilitator unavailable",
+        code: "facilitator_unavailable",
+        charged: "unknown",
+        retry_after: 60,
+        note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
+        ...(settlementTransaction(settled) ? { transaction: settlementTransaction(settled) } : {}),
+        detail: settled.errorReason || settled.transportError || "payment_settlement_failed",
+      });
+    }
     return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed", {
       detail: settled.errorMessage || settled.detail || undefined,
     }, { billed: "paid", payer: settled.payer || verified.payer });

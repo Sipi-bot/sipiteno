@@ -104,6 +104,9 @@ export async function verifyBaseSettlement({ settled, verified, payload, require
   return wrongChain ? invalid("wrong_chain") : { ok: false, state: "unknown", reason: "receipt_unavailable" };
 }
 
+// Fail closed after settlement has started: if the RPC or receipt check cannot
+// complete (or the receipt does not prove payment), return 503 charged:"unknown".
+// Deliver no paid content and never issue a new 402, which could cause a second payment.
 export function sendSettlementProofError(res, proof, settled) {
   res.setHeader("Retry-After", "60");
   return res.status(503).json({

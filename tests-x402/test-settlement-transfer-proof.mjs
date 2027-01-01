@@ -45,17 +45,23 @@ function logsFor(req, scenario = current.scenario || "correct") {
   }
 }
 
+let combinedSuccess = null;
 async function mockFetch(url, opts = {}) {
   const u = String(url);
   if (RPCS.includes(u.replace(/\/$/, "")) && opts.body) {
     const { method, params } = JSON.parse(opts.body);
     if (method === "eth_chainId") {
       if (current.scenario === "rpc-error") throw new Error("RPC offline");
+      if (current.scenario === "chain-missing") return json({ result: null });
       return json({ result: current.scenario === "wrong-chain" ? "0x1" : "0x2105" });
     }
     if (method === "eth_getTransactionReceipt") {
       if (current.scenario === "rpc-error") throw new Error("RPC offline");
       if (current.scenario === "empty") return json({ result: null });
+      if (current.scenario === "receipt-malformed") return json({ result: { status: "0x1" } });
+      if (current.scenario === "receipt-rpc-error") return json({ error: { code: -32000, message: "unavailable" } });
+      if (current.scenario === "receipt-invalid-json") return new Response("not json", { status: 200 });
+      if (current.scenario === "receipt-http-error") return new Response("unavailable", { status: 503 });
       assert.equal(params[0], TX);
       return json({
         result: {
@@ -75,7 +81,7 @@ async function mockFetch(url, opts = {}) {
     if (u.endsWith("/verify")) return json({ isValid: true, payer: PAYER });
     settlements++;
     return json({
-      success: true,
+      success: combinedSuccess ? combinedSuccess.value : true,
       transaction: TX,
       network: current.scenario === "facilitator-wrong-chain" ? "eip155:1" : body.paymentRequirements.network,
       payer: PAYER,
@@ -195,6 +201,11 @@ const scenarios = [
   ["reverted", false],
   ["rpc-error", false],
   ["empty", false],
+  ["chain-missing", false],
+  ["receipt-malformed", false],
+  ["receipt-rpc-error", false],
+  ["receipt-invalid-json", false],
+  ["receipt-http-error", false],
 ];
 
 for (const gate of ["http", "store", "research"]) {
@@ -213,7 +224,7 @@ for (const gate of ["http", "store", "research"]) {
         assert.equal(res.h["payment-required"], undefined);
         assert.equal(res.h["x-sipi-receipt-sig"], undefined);
         assert.ok(!JSON.stringify(res.body).includes("paid-content"));
-        if (scenario === "rpc-error" || scenario === "empty") assert.equal(res.body.code, "settlement_unknown");
+        if (["rpc-error", "empty", "chain-missing", "receipt-malformed", "receipt-rpc-error", "receipt-invalid-json", "receipt-http-error"].includes(scenario)) assert.equal(res.body.code, "settlement_unknown");
       }
     });
   }
@@ -255,7 +266,7 @@ await check("amounts larger than Number precision remain exact", async () => {
   assert.equal(bad.res.code, 503, JSON.stringify(bad.res.body));
 });
 
-for (const [scenario, accept] of scenarios.filter(([s]) => !["facilitator-wrong-chain", "wrong-payer"].includes(s))) {
+for (const [scenario, accept] of scenarios.filter(([s]) => !["facilitator-wrong-chain", "wrong-payer", "chain-missing", "receipt-malformed", "receipt-rpc-error", "receipt-invalid-json", "receipt-http-error"].includes(s))) {
   await check("public lookup tools: " + scenario, async () => {
     const req = { amount: "5000" };
     current = { scenario, requirements: req };
@@ -282,6 +293,33 @@ await check("receipt verdict does not combine separate transfers", async () => {
   );
   assert.equal(result.verdict, "receipt_mismatch");
 });
+
+for (const gate of ["http", "store", "research", "mcp"]) {
+  for (const value of ["true", 1, false, null]) {
+    await check(gate + ": facilitator success " + JSON.stringify(value) + " does not deliver paid content", async () => {
+      combinedSuccess = { value };
+      try {
+        const out = await call(gate, "correct");
+        if (gate === "mcp") {
+          assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
+          assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
+          assert.equal(out.mcp.structuredContent.charged, "unknown");
+          assert.equal(out.mcp._meta, undefined);
+        } else {
+          const { res } = out;
+          assert.equal(res.code, 503, JSON.stringify(res.body));
+          assert.equal(res.body.charged, "unknown");
+          assert.equal(res.h["payment-response"], undefined);
+          assert.equal(res.h["x-payment-response"], undefined);
+          assert.equal(res.h["payment-required"], undefined);
+          assert.ok(!JSON.stringify(res.body).includes("paid-content"));
+        }
+      } finally {
+        combinedSuccess = null;
+      }
+    });
+  }
+}
 
 console.log("settlement transfer proof: " + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

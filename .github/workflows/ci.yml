@@ -44,6 +44,8 @@ jobs:
         run: node tests-x402/test-post-unpaid-402.mjs
       - name: Preview unknown params and alias tests
         run: node tests-x402/test-preview-unknown-params-aliases.mjs
+      - name: Settle timeout charged unknown tests
+        run: node tests-x402/test-settle-timeout-charged-unknown.mjs
       - name: Partner marketplace auth tests
         run: node tests-x402/test-partner-auth.mjs
       - name: Upstream fail-closed regression tests
@@ -52,6 +54,8 @@ jobs:
           node tests-x402/test-test-buy-readiness.mjs
           node tests-x402/test-x402-translate-smoke.mjs
           node tests-x402/test-weather-forecast-smoke.mjs
+      - name: Paid-path metadata allowlist regression tests
+        run: node tests-x402/test-paid-metadata-allowlist.mjs
       - name: Venue status tests
         run: node tests-x402/test-venue-status.mjs
       - name: Store Check Woo agentic health tests
