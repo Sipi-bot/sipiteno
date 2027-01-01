@@ -76,7 +76,12 @@ function inputSchemaFor(t) {
     if (p.pattern) s.pattern = p.pattern;
     properties[k] = s;
   }
-  return { type: "object", properties, required: t.required || [], additionalProperties: false };
+  const schema = { type: "object", properties, required: t.required || [], additionalProperties: false };
+  if (t.inputRequiredAnyOf) {
+    schema.required = schema.required.filter((name) => !t.inputRequiredAnyOf.includes(name));
+    schema.anyOf = t.inputRequiredAnyOf.map((name) => ({ required: [name] }));
+  }
+  return schema;
 }
 
 export function usd(atomic) { return "$" + (Number(atomic) / 1e6).toFixed(3).replace(/0$/, ""); }

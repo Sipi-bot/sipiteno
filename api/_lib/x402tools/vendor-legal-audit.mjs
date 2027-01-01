@@ -710,6 +710,7 @@ export const vendorLegalAuditTool = {
     include_quotes: { description: "Optional boolean ('true' or 'false', default 'true') to include short quoted evidence snippets", example: "true" },
   },
   required: [],
+  inputRequiredAnyOf: ["domain", "url"],
   exampleQuery: { domain: "stripe.com" },
   exampleInput: { domain: "stripe.com" },
   outputSchema: {

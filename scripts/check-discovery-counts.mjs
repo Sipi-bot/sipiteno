@@ -135,8 +135,17 @@ for (const p of PAID) {
   const required = method === "post"
     ? (op.requestBody?.content?.["application/json"]?.schema?.required || [])
     : (op.parameters || []).filter((x) => x.required).map((x) => x.name);
-  if (JSON.stringify([...required].sort()) !== JSON.stringify([...(p.tool.required || [])].sort())) {
-    errors.push(`openapi ${path} required ${required.join(",")} != ${(p.tool.required || []).join(",")}`);
+  const alternatives = p.tool.inputRequiredAnyOf || [];
+  const expectedRequired = (p.tool.required || []).filter((name) => !alternatives.includes(name));
+  if (JSON.stringify([...required].sort()) !== JSON.stringify([...expectedRequired].sort())) {
+    errors.push("openapi " + path + " required " + required.join(",") + " != " + expectedRequired.join(","));
+  }
+  if (alternatives.length) {
+    const actual = method === "post"
+      ? op.requestBody?.content?.["application/json"]?.schema?.anyOf
+      : op["x-sipiteno-query-schema"]?.anyOf;
+    const expected = alternatives.map((name) => ({ required: [name] }));
+    if (JSON.stringify(actual) !== JSON.stringify(expected)) errors.push("openapi " + path + " alternative required inputs differ");
   }
   if (!op["x-sipiteno-preview"]) errors.push(`openapi ${path} missing preview link`);
 }
