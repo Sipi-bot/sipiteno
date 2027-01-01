@@ -9,7 +9,7 @@
  *  - id="main" on first <main>, else first <h1>
  */
 import { readdirSync, statSync, readFileSync, writeFileSync } from 'node:fs';
-import { join, extname, relative } from 'node:path';
+import { join, extname, relative, resolve } from 'node:path';
 
 const roots = process.argv.slice(2).length ? process.argv.slice(2) : ['.'];
 const SKIP_DIRS = new Set(['node_modules', '.git', '.hermes']);
@@ -73,11 +73,34 @@ function inject(html) {
   return { html, notes };
 }
 
+// Add the directory badge to every built page footer, including static and regenerated pSEO pages.
+const findesseBadge = '<a href="https://findesse.com/p/sipiteno"><img src="https://findesse.com/badge/sipiteno.svg" alt="Sipiteno on findesse" height="40"></a>';
+
+function injectFindesse(html) {
+  if (html.includes('https://findesse.com/p/sipiteno')) return html;
+  // Ignore footer-like text inside scripts, styles, templates and comments.
+  const masked = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+    (m) => ' '.repeat(m.length));
+  const footers = [...masked.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer\s*>/gi)];
+  const block = '<div style="margin-top:12px;text-align:center">' + findesseBadge + '</div>';
+  if (footers.length) {
+    const last = footers[footers.length - 1];
+    const close = /<\/footer\s*>$/i.exec(last[0]);
+    const at = last.index + close.index;
+    return html.slice(0, at) + block + html.slice(at);
+  }
+  // Some static pages have no footer. Skip client-rendered app shells and embeds.
+  return html;
+}
+
 for (const root of roots) {
   for (const file of walk(root)) {
     scanned++;
     const before = readFileSync(file, 'utf8');
-    const { html, notes } = inject(before);
+    const injected = inject(before);
+    const notes = injected.notes;
+    const html = resolve(root) === resolve('dist') && !relative(resolve(root), resolve(file)).startsWith('embed/')
+      ? injectFindesse(injected.html) : injected.html;
     if (html !== before) {
       writeFileSync(file, html);
       changed++;

@@ -168,7 +168,7 @@ ${indexed ? `  <div class="kv"><b>MCP tools</b><span>${Number(s.mcp_tool_count |
   <a href="${trustUrl}">Run the trust-ladder check</a>
   <a href="${toolsUrl}">Browse buyer tools</a>
 </div>
-<footer>Data: on-chain IdentityRegistry + public Onchain Agent Intel index. Sipi sells x402 buyer tools for ERC-8004 agents. Not affiliated with the agent's operator.</footer>
+<footer>Data: on-chain IdentityRegistry + public Onchain Agent Intel index. Sipi sells x402 buyer tools for ERC-8004 agents. Not affiliated with the agent's operator.<div style="margin-top:12px;text-align:center"><a href="https://findesse.com/p/sipiteno"><img src="https://findesse.com/badge/sipiteno.svg" alt="Sipiteno on findesse" height="40"></a></div></footer>
 </main>
 </body>
 </html>`;
