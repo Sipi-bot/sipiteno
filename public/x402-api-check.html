@@ -55,6 +55,7 @@ button:disabled{opacity:.6}
 <h2 id="headline"></h2>
 <div id="checks"></div>
 <div class="kit" id="kit"></div>
+<div id="checker-insights" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
 <div class="leadform">
 <form data-lead-magnet>
@@ -80,7 +81,7 @@ f.addEventListener('submit',async e=>{
 e.preventDefault();
 const url=u.value.trim();
 if(!url)return;
-b.disabled=true;b.textContent='Checking...';res.style.display='none';
+b.disabled=true;b.textContent='Checking...';res.style.display='none';window.clearCheckerInsights?.();
 try{
 const r=await fetch('/api/x402-api-check?url='+encodeURIComponent(url));
 const j=await r.json();
@@ -89,9 +90,76 @@ document.getElementById('headline').textContent=j.headline;
 document.getElementById('checks').innerHTML=j.checks.map(c=>'<div class="check '+(c.pass?'pass':'fail')+'"><span class="mark">'+(c.pass?'\u2713':'\u2717')+'</span><span><b>'+esc(c.check.replace(/_/g,' '))+'</b> - '+esc(c.note)+'</span></div>').join('');
 document.getElementById('kit').innerHTML='<b>What next:</b> '+esc(j.what_next)+'<br><a href="'+esc(j.kit_url)+'" rel="nofollow">Get the x402 Listing Kit ($19)</a>';
 res.style.display='block';
+window.renderCheckerInsights?.(j);
 }catch(err){document.getElementById('headline').textContent='Check failed - try again';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';res.style.display='block';}
 finally{b.disabled=false;b.textContent='Check my endpoint';}
 });
+</script>
+<script>
+// Renders the additional free checker results using the page's existing styles.
+(function(){
+const box=document.getElementById('checker-insights');
+if(!box)return;
+const style=document.createElement('style');
+style.textContent='#f input,#f button{min-width:0;max-width:100%}#f{flex-wrap:wrap}#result,#checker-insights,#checker-insights p{overflow-wrap:anywhere}#checker-insights section{margin-top:20px;border-top:1px solid var(--line);padding-top:18px;font-size:.95rem}#checker-insights h3{margin:12px 0 6px;font-size:1rem}#checker-insights section>h3:first-child{margin-top:0}#checker-insights p{margin:8px 0}#checker-insights ul{margin:6px 0 12px;padding-left:20px;overflow-wrap:anywhere}#checker-insights .kit{margin-top:12px}';
+document.head.appendChild(style);
+function el(tag,text,parent,cls){
+ const n=document.createElement(tag);
+ if(text!==undefined&&text!==null)n.textContent=String(text);
+ if(cls)n.className=cls;
+ if(parent)parent.appendChild(n);
+ return n;
+}
+function link(parent,href,text){const a=el('a',text,parent);a.href=href;return a;}
+const hint=document.querySelector('.hint');
+if(hint)hint.textContent=hint.textContent.replace(' Nothing else.','')+' If the 402 response names a pay-to address, we also query the public Coinbase Bazaar index for that address.';
+window.clearCheckerInsights=function(){box.replaceChildren();};
+window.renderCheckerInsights=function(j){
+ window.clearCheckerInsights();
+ const n=j&&j.payment_networks;
+ const s=el('section',null,box);s.id='payment-networks';
+ if(!n||n.status!=='known'){
+  el('h3','Networks that can pay you today',s);
+  el('p',"Unknown - the payment terms could not be read.",s);
+ }else{
+  el('h3','Networks that can pay you today',s);
+  const a=el('ul',null,s);
+  (n.payable||[]).forEach(x=>el('li',x.label,a));
+  el('h3',"Common agent funds that can't pay you directly",s);
+  if((n.cannot_pay||[]).length){
+   el('p',n.cannot_pay.join(', '),s);
+   const p=el('p',n.note,s);
+   if(n.note_source==='https://github.com/x402-foundation/x402/blob/main/specs/schemes/exact/scheme_exact_nearintents.md'){
+    p.appendChild(document.createTextNode(' '));
+    const l=link(p,n.note_source,'View the spec');l.rel='nofollow';l.style.color='var(--brand)';
+   }
+  }else{
+   el('p','Your endpoint accepts every network and asset in our comparison list.',s);
+  }
+  const k=el('div',null,s,'kit');
+  link(k,'https://sipiteno.com/paid-call-proof','Get Paid-Call Proof ($29)');
+ }
+ const b=j&&j.coinbase_bazaar;
+ const bs=el('section',null,box);bs.id='coinbase-bazaar';
+ if(!b||b.status!=='known'||typeof b.indexed!=='boolean'){
+   el('h3','Coinbase Bazaar',bs);
+  el('p',"We couldn't check Coinbase Bazaar for this endpoint.",bs);
+  return;
+ }
+ el('h3','Coinbase Bazaar sees '+b.total+' of your routes',bs);
+ if(b.multiple_wallets)el('p','This count is for the pay-to address of your first payment option. Your other payment options use different addresses.',bs);
+ if(b.indexed){
+  el('p','The checked URL is indexed in Coinbase Bazaar.',bs);
+  if(typeof b.l30DaysTotalCalls==='number')el('p','Calls to this URL in the last 30 days: '+b.l30DaysTotalCalls+'.',bs);
+ }else{
+  el('p',b.multiple_wallets?'The checked URL is not indexed in Coinbase Bazaar for this pay-to address.':'The checked URL is not indexed in Coinbase Bazaar.',bs);
+  el('p',"Coinbase lists a route only after its first real payment through the CDP facilitator; 'processing' is not an error.",bs);
+  const k=el('div',null,bs,'kit');
+  link(k,'https://sipiteno.com/bazaar-indexing-fix','Get Bazaar Indexing Fix ($49)');
+  el('p',"Full refund if your routes aren't visible in Bazaar within 48 hours.",k);
+ }
+}
+})();
 </script>
 </body>
 </html>

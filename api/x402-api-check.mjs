@@ -10,6 +10,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
+import { checkerInsights } from "./_lib/api-check-insights.mjs";
 const FETCH_TIMEOUT_MS = 6000;
 const MAX_TXT_BYTES = 60000;
 
@@ -56,7 +57,7 @@ async function fetchUrl(url) {
       }
       try { await reader.cancel(); } catch {}
     }
-    return { status: res.status, text, headers: res.headers };
+    return { status: res.status, text, headers: res.headers, url: res.url };
   } catch {
     return { status: 0, text: "", headers: new Headers() };
   } finally {
@@ -155,6 +156,7 @@ export default async function handler(req, res) {
   return res.status(200).json({
     target,
     status_probed: probe.status,
+    ...(await checkerInsights(probe, target)),
     signals_passed: passed,
     checks,
     verdict,
