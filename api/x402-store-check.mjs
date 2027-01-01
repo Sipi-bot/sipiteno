@@ -7,7 +7,7 @@
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
-import { sanitizeInnerPaymentPayload } from "./_lib/x402-inner-payload.mjs";
+import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
 import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_lib/x402-tempo.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
@@ -375,7 +375,7 @@ export default async function handler(req, res, deps = {}) {
     const out = { x402Version: v };
     if (typeof buyerPayload.scheme === "string" && buyerPayload.scheme) out.scheme = payRequirements.scheme;
     if (typeof buyerPayload.network === "string" && buyerPayload.network) out.network = ["base", "bsc", "celo"].includes(buyerPayload.network) && v === 1 ? buyerPayload.network : payRequirements.network;
-    if (buyerPayload.payload && typeof buyerPayload.payload === "object") out.payload = sanitizeInnerPaymentPayload(buyerPayload.payload);
+    if (buyerPayload.payload && typeof buyerPayload.payload === "object") out.payload = sanitizeInnerPaymentPayload(buyerPayload.payload, innerSchemeForRequirements(payRequirements));
     if (v >= 2) {
       if (buyerPayload.accepted && typeof buyerPayload.accepted === "object") out.accepted = payRequirements;
       out.resource = resource;

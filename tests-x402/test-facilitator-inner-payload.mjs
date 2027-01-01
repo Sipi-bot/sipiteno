@@ -154,11 +154,18 @@ await test("research-list: EIP-3009 v2, buyer extra inner fields dropped on veri
   }
 });
 
-await test("research-list: Permit2 BSC v2, buyer extra inner fields dropped on verify and settle, signed fields identical", async () => {
+await test("research-list: single Permit2 inner on Base (accepts either format) forwards permit2 only, never mixed", async () => {
   const { res, bodies } = await researchPaid({ x402Version: 2, scheme: "exact", network: BSC_CHAIN, payload: PERMIT2_INNER });
   assert.equal(res.code, 200, JSON.stringify(res.body));
   assert.equal(bodies.length, 2);
   for (const b of bodies) assertInnerSanitized(b.paymentPayload, PERMIT2_EXPECTED);
+});
+
+await test("research-list: mixed EIP-3009 + Permit2 inner on Base drops both authorizations, keeps signature", async () => {
+  const { res, bodies } = await researchPaid({ x402Version: 2, scheme: "exact", network: BASE_CHAIN, accepted: { scheme: "exact", network: BASE_CHAIN, amount: "50000000", asset: USDC_BASE }, payload: { ...EIP3009_INNER, permit2Authorization: { ...PERMIT2_INNER.permit2Authorization, from: "BUYER-unused" } } });
+  assert.equal(res.code, 200, JSON.stringify(res.body));
+  assert.equal(bodies.length, 2);
+  for (const b of bodies) assertInnerSanitized(b.paymentPayload, { signature: EIP3009_INNER.signature });
 });
 
 // ---- Store Check -----------------------------------------------------------
@@ -181,6 +188,27 @@ await test("store-check: Permit2 BSC v2, buyer extra inner fields dropped on ver
   assert.equal(res.code, 200, JSON.stringify(res.body));
   assert.equal(bodies.length, 2);
   for (const b of bodies) assertInnerSanitized(b.paymentPayload, PERMIT2_EXPECTED);
+});
+
+await test("store-check: wrong-rail EIP-3009 inner on BSC Permit2 rail drops authorization (verify + settle)", async () => {
+  const { res, bodies } = await storePaid({ x402Version: 2, accepted: { scheme: "exact", network: BSC_CHAIN, amount: "2500000000000000", asset: USDC_BSC }, payload: EIP3009_INNER });
+  assert.equal(res.code, 200, JSON.stringify(res.body));
+  assert.equal(bodies.length, 2);
+  for (const b of bodies) assertInnerSanitized(b.paymentPayload, { signature: EIP3009_INNER.signature });
+});
+
+await test("store-check: mixed EIP-3009 + Permit2 inner on BSC Permit2 rail drops authorization, forwards permit2 only", async () => {
+  const { res, bodies } = await storePaid({ x402Version: 2, accepted: { scheme: "exact", network: BSC_CHAIN, amount: "2500000000000000", asset: USDC_BSC }, payload: { ...PERMIT2_INNER, authorization: { ...SIGNED_AUTH, from: "BUYER-unused" } } });
+  assert.equal(res.code, 200, JSON.stringify(res.body));
+  assert.equal(bodies.length, 2);
+  for (const b of bodies) assertInnerSanitized(b.paymentPayload, PERMIT2_EXPECTED);
+});
+
+await test("store-check: mixed EIP-3009 + Permit2 inner on Base drops both authorizations, keeps signature", async () => {
+  const { res, bodies } = await storePaid({ x402Version: 2, accepted: { scheme: "exact", network: BASE_CHAIN, amount: "50000", asset: USDC_BASE }, payload: { ...EIP3009_INNER, permit2Authorization: { ...PERMIT2_INNER.permit2Authorization, from: "BUYER-unused" } } });
+  assert.equal(res.code, 200, JSON.stringify(res.body));
+  assert.equal(bodies.length, 2);
+  for (const b of bodies) assertInnerSanitized(b.paymentPayload, { signature: EIP3009_INNER.signature });
 });
 
 await test("store-check: v1 EIP-3009 header keeps v1 forwarding shape with a sanitized inner payload", async () => {
@@ -237,6 +265,30 @@ await test("shared handler: Permit2 BSC v2, buyer extra inner fields dropped on 
   assert.equal(res.code, 200, JSON.stringify(res.body));
   assert.equal(bodies.length, 2);
   for (const b of bodies) assertInnerSanitized(b.paymentPayload, PERMIT2_EXPECTED);
+});
+
+await test("shared handler: wrong-rail EIP-3009 inner on BSC Permit2 rail drops authorization (verify + settle)", async () => {
+  const { bodies, fetchImpl } = facilitatorRecorder();
+  const res = await servePaidCall({ x402Version: 2, accepted: { scheme: "exact", network: BSC_CHAIN, amount: "2500000000000000", asset: USDC_BSC }, payload: EIP3009_INNER }, fetchImpl);
+  assert.equal(res.code, 200, JSON.stringify(res.body));
+  assert.equal(bodies.length, 2);
+  for (const b of bodies) assertInnerSanitized(b.paymentPayload, { signature: EIP3009_INNER.signature });
+});
+
+await test("shared handler: wrong-rail Permit2 inner on Celo EIP-3009 rail drops permit2Authorization (verify + settle)", async () => {
+  const { bodies, fetchImpl } = facilitatorRecorder();
+  const res = await servePaidCall({ x402Version: 2, accepted: { scheme: "exact", network: "eip155:42220", amount: "5000", asset: "0x765DE816845861e75A25f9122768Fe8f5b4Ab31F" }, payload: PERMIT2_INNER }, fetchImpl, { SIPI_X402_PAY_TO_WALLET: PAYTO, X402_CELO_API_KEY: "test-celo-key" });
+  assert.equal(res.code, 200, JSON.stringify(res.body));
+  assert.equal(bodies.length, 2);
+  for (const b of bodies) assertInnerSanitized(b.paymentPayload, { signature: PERMIT2_INNER.signature });
+});
+
+await test("shared handler: mixed EIP-3009 + Permit2 inner on Base drops both authorizations, keeps signature", async () => {
+  const { bodies, fetchImpl } = facilitatorRecorder();
+  const res = await servePaidCall({ x402Version: 2, accepted: { scheme: "exact", network: BASE_CHAIN, amount: "5000", asset: USDC_BASE }, payload: { ...EIP3009_INNER, permit2Authorization: { ...PERMIT2_INNER.permit2Authorization, from: "BUYER-unused" } } }, fetchImpl);
+  assert.equal(res.code, 200, JSON.stringify(res.body));
+  assert.equal(bodies.length, 2);
+  for (const b of bodies) assertInnerSanitized(b.paymentPayload, { signature: EIP3009_INNER.signature });
 });
 
 await test("shared handler: v1 EIP-3009 header keeps v1 forwarding shape with a sanitized inner payload", async () => {
