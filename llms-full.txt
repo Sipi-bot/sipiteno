@@ -1420,7 +1420,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Affiliate Program Audit](https://sipiteno.com/x402-tools/affiliate-program-audit) (affiliate-program-audit): $0.02 per call
 - [Agent Call Profitability Guard](https://sipiteno.com/x402-tools/agent-call-profitability-guard) (agent-call-profitability-guard): $0.005 per call
 - [Agent Job Audit](https://sipiteno.com/x402-tools/agent-job-audit) (agent-job-audit): $0.05 per call
-- [Agent Pay Guard](https://sipiteno.com/x402-tools) (agent-pay-guard): $0.01 per call
+- [Agent Pay Guard](https://sipiteno.com/x402-tools/agent-pay-guard) (agent-pay-guard): $0.01 per call
 - [Agent Payee Checks](https://sipiteno.com/x402-tools/agent-payee-checks) (agent-payee-checks): $0.02 per call
 - [Agent Workload Balancer](https://sipiteno.com/x402-tools/agent-workload-balancer) (agent-workload-balancer): $0.008 per call
 - [Airtable Formula Complexity Scorer](https://sipiteno.com/x402-tools/airtable-formula-generator) (airtable-formula-generator): $0.008 per call
@@ -1433,11 +1433,11 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Availability Slot Generator](https://sipiteno.com/x402-tools/availability-slot-generator) (availability-slot-generator): $0.01 per call
 - [Backlink Anchor Profile Classifier](https://sipiteno.com/x402-tools/backlink-anchor-profile-classifier) (backlink-anchor-profile-classifier): $0.01 per call
 - [Bank Reconciliation Matcher](https://sipiteno.com/x402-tools/bank-reconciliation-matcher) (bank-reconciliation-matcher): $0.02 per call
-- [Base Token Verdict](https://sipiteno.com/x402-tools) (base-token-verdict): $0.005 per call
+- [Base Token Verdict](https://sipiteno.com/x402-tools/base-token-verdict) (base-token-verdict): $0.005 per call
 - [Base Tx Check](https://sipiteno.com/x402-tools/base-tx) (base-tx): $0.002 per call
 - [Benchmark Percentile Placer](https://sipiteno.com/x402-tools/benchmark-percentile-placer) (benchmark-percentile-placer): $0.01 per call
 - [Best Time To Post Planner](https://sipiteno.com/x402-tools/best-time-to-post-planner) (best-time-to-post-planner): $0.01 per call
-- [Bill Integrity Check](https://sipiteno.com/x402-tools) (bill-integrity-check): $0.005 per call
+- [Bill Integrity Check](https://sipiteno.com/x402-tools/bill-integrity-check) (bill-integrity-check): $0.005 per call
 - [Booking Page Copy Checker](https://sipiteno.com/x402-tools/booking-page-copy-checker) (booking-page-copy-checker): $0.005 per call
 - [Bot Traffic Filter Checker](https://sipiteno.com/x402-tools/bot-traffic-filter-checker) (bot-traffic-filter-checker): $0.01 per call
 - [Bounce Deliverability Rate Analyzer](https://sipiteno.com/x402-tools/bounce-rate-deliverability-analyzer) (bounce-rate-deliverability-analyzer): $0.005 per call
@@ -1472,12 +1472,12 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Checkout Total Guard](https://sipiteno.com/x402-tools/checkout-total-guard) (checkout-total-guard): $0.02 per call
 - [Checkout Trust Audit](https://sipiteno.com/x402-tools/checkout-trust-audit) (checkout-trust-audit): $0.03 per call
 - [Churn Risk Usage Scorer](https://sipiteno.com/x402-tools/churn-risk-usage-scorer) (churn-risk-usage-scorer): $0.01 per call
-- [Claim Verdict](https://sipiteno.com/x402-tools) (claim-verdict): $0.01 per call
+- [Claim Verdict](https://sipiteno.com/x402-tools/claim-verdict) (claim-verdict): $0.01 per call
 - [Cohort Revenue Retention Table](https://sipiteno.com/x402-tools/cohort-revenue-retention-table) (cohort-revenue-retention-table): $0.02 per call
 - [Color Blindness Simulator Values](https://sipiteno.com/x402-tools/color-blindness-simulator-values) (color-blindness-simulator-values): $0.008 per call
 - [Color Contrast Ratio Checker](https://sipiteno.com/x402-tools/color-contrast-ratio-checker) (color-contrast-ratio-checker): $0.003 per call
 - [Company Domain Extractor](https://sipiteno.com/x402-tools/company-domain-extractor) (company-domain-extractor): $0.002 per call
-- [Live B2B Company Dossier API](https://sipiteno.com/x402-tools) (company-dossier): $0.015 per call
+- [Live B2B Company Dossier API](https://sipiteno.com/x402-tools/company-dossier) (company-dossier): $0.015 per call
 - [Company Enrich](https://sipiteno.com/x402-tools/company-enrich) (company-enrich): $0.02 per call
 - [Compound Interest Calculator](https://sipiteno.com/x402-tools/compound-interest-calculator) (compound-interest-calculator): $0.005 per call
 - [Conditional Logic Path Health Tester](https://sipiteno.com/x402-tools/conditional-logic-path-tester) (conditional-logic-path-tester): $0.015 per call
@@ -1518,7 +1518,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Minimum Age Margin Validator](https://sipiteno.com/x402-tools/date-of-birth-age-validator) (date-of-birth-age-validator): $0.003 per call
 - [DAU WAU MAU Calculator](https://sipiteno.com/x402-tools/dau-wau-mau-calculator) (dau-wau-mau-calculator): $0.015 per call
 - [Deal Pipeline Weighted Forecast](https://sipiteno.com/x402-tools/deal-pipeline-weighted-forecast) (deal-pipeline-weighted-forecast): $0.01 per call
-- [DeFi Market Intel](https://sipiteno.com/x402-tools) (defi-market-intel): $0.004 per call
+- [DeFi Market Intel](https://sipiteno.com/x402-tools/defi-market-intel) (defi-market-intel): $0.004 per call
 - [DeFi Yields](https://sipiteno.com/x402-tools/defi-yields) (defi-yields): $0.004 per call
 - [Deflection Rate Calculator](https://sipiteno.com/x402-tools/deflection-rate-calculator) (deflection-rate-calculator): $0.005 per call
 - [Dependency Trust Verdict](https://sipiteno.com/x402-tools/dependency-trust-verdict) (dependency-trust-verdict): $0.05 per call
@@ -1539,7 +1539,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Document Reading Time Estimator](https://sipiteno.com/x402-tools/document-reading-time-estimator) (document-reading-time-estimator): $0.003 per call
 - [Document Version Diff Stats](https://sipiteno.com/x402-tools/document-version-diff-stats) (document-version-diff-stats): $0.01 per call
 - [Domain Age Lookup](https://sipiteno.com/x402-tools/domain-age-lookup) (domain-age-lookup): $0.01 per call
-- [Domain Intelligence Full](https://sipiteno.com/x402-tools) (domain-intel-full): $0.008 per call
+- [Domain Intelligence Full](https://sipiteno.com/x402-tools/domain-intel-full) (domain-intel-full): $0.008 per call
 - [Domain Trust Check](https://sipiteno.com/x402-tools/domain-trust) (domain-trust): $0.05 per call
 - [Dunning Recovery Rate Calculator](https://sipiteno.com/x402-tools/dunning-recovery-rate-calculator) (dunning-recovery-rate-calculator): $0.008 per call
 - [Email Address Role Classifier](https://sipiteno.com/x402-tools/email-address-role-classifier) (email-address-role-classifier): $0.003 per call
@@ -1570,7 +1570,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [PERT Estimation Calculator](https://sipiteno.com/x402-tools/estimation-pert-calculator) (estimation-pert-calculator): $0.005 per call
 - [EU VAT Number Validator](https://sipiteno.com/x402-tools/eu-vat-number-validator) (eu-vat-number-validator): $0.003 per call
 - [EU VAT Rate Lookup](https://sipiteno.com/x402-tools/eu-vat-rate-lookup) (eu-vat-rate-lookup): $0.005 per call
-- [EUDR Scope Check](https://sipiteno.com/x402-tools) (eudr-scope-check): $0.005 per call
+- [EUDR Scope Check](https://sipiteno.com/x402-tools/eudr-scope-check) (eudr-scope-check): $0.005 per call
 - [Expansion Revenue Analyzer](https://sipiteno.com/x402-tools/expansion-revenue-analyzer) (expansion-revenue-analyzer): $0.015 per call
 - [Expense Category Classifier Rules](https://sipiteno.com/x402-tools/expense-category-classifier-rules) (expense-category-classifier-rules): $0.008 per call
 - [Experiment Result Analyzer](https://sipiteno.com/x402-tools/experiment-result-analyzer) (experiment-result-analyzer): $0.01 per call
@@ -1591,7 +1591,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [FX Rate (ECB)](https://sipiteno.com/x402-tools/fx-rate) (fx-rate): $0.002 per call
 - [Gas Cost Estimate](https://sipiteno.com/x402-tools/gas-cost-estimate) (gas-cost-estimate): $0.002 per call
 - [Gas Fees](https://sipiteno.com/x402-tools/gas-fees) (gas-fees): $0.002 per call
-- [GEO & AI-Search Visibility Audit](https://sipiteno.com/x402-tools) (geo-ai-visibility-audit): $0.015 per call
+- [GEO & AI-Search Visibility Audit](https://sipiteno.com/x402-tools/geo-ai-visibility-audit) (geo-ai-visibility-audit): $0.015 per call
 - [Gift Card Buy Guard](https://sipiteno.com/x402-tools/gift-card-buy-guard) (gift-card-buy-guard): $0.02 per call
 - [Gift Card Liability Calculator](https://sipiteno.com/x402-tools/gift-card-liability-calculator) (gift-card-liability-calculator): $0.008 per call
 - [Goal Completion Rate Calculator](https://sipiteno.com/x402-tools/goal-completion-rate-calculator) (goal-completion-rate-calculator): $0.005 per call
@@ -1741,7 +1741,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Sales Tax Nexus Threshold Checker](https://sipiteno.com/x402-tools/sales-tax-nexus-threshold-checker) (sales-tax-nexus-threshold-checker): $0.01 per call
 - [Sanctions Name Screen (OFAC)](https://sipiteno.com/x402-tools/sanctions-screen) (sanctions-screen): $0.10 per call
 - [Scheduling Link Slug Checker](https://sipiteno.com/x402-tools/scheduling-link-slug-checker) (scheduling-link-slug-checker): $0.002 per call
-- [Live SEC EDGAR Filings API](https://sipiteno.com/x402-tools) (sec-edgar-filings): $0.01 per call
+- [Live SEC EDGAR Filings API](https://sipiteno.com/x402-tools/sec-edgar-filings) (sec-edgar-filings): $0.01 per call
 - [security.txt RFC 9116 Audit](https://sipiteno.com/x402-tools/security-txt-audit) (security-txt-audit): $0.02 per call
 - [Seller Proof Check](https://sipiteno.com/x402-tools/seller-proof-claim-audit) (seller-proof-claim-audit): $0.03 per call
 - [Seller Wash Revenue Score](https://sipiteno.com/x402-tools/seller-wash-revenue-score) (seller-wash-revenue-score): $0.02 per call
@@ -1758,7 +1758,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Shopify Plan Fee Comparator](https://sipiteno.com/x402-tools/shopify-plan-fee-comparator) (shopify-plan-fee-comparator): $0.01 per call
 - [Shopify Product CSV Validator](https://sipiteno.com/x402-tools/shopify-product-csv-validator) (shopify-product-csv-validator): $0.02 per call
 - [Shopify Storefront Public Checker](https://sipiteno.com/x402-tools/shopify-storefront-public-checker) (shopify-storefront-public-checker): $0.02 per call
-- [Shopify Tax Filing Check](https://sipiteno.com/x402-tools) (shopify-tax-filing-check): $0.005 per call
+- [Shopify Tax Filing Check](https://sipiteno.com/x402-tools/shopify-tax-filing-check) (shopify-tax-filing-check): $0.005 per call
 - [Sig Verify](https://sipiteno.com/x402-tools/sig-verify) (sig-verify): $0.005 per call
 - [Sign-or-Stop: pre-sign verdict for Base transactions](https://sipiteno.com/x402-tools/sign-or-stop) (sign-or-stop): $0.01 per call
 - [Signature Block Generator](https://sipiteno.com/x402-tools/signature-block-generator) (signature-block-generator): $0.003 per call
@@ -1811,7 +1811,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Survey Margin Of Error Calculator](https://sipiteno.com/x402-tools/survey-sample-margin-error) (survey-sample-margin-error): $0.005 per call
 - [SVG File Optimizer Checker](https://sipiteno.com/x402-tools/svg-file-optimizer-checker) (svg-file-optimizer-checker): $0.01 per call
 - [Swap Quote](https://sipiteno.com/x402-tools/swap-quote) (swap-quote): $0.004 per call
-- [Live Tech Stack & Agentic Readiness Detector](https://sipiteno.com/x402-tools) (tech-stack-detect): $0.01 per call
+- [Live Tech Stack & Agentic Readiness Detector](https://sipiteno.com/x402-tools/tech-stack-detect) (tech-stack-detect): $0.01 per call
 - [Batch Slug Clean Rate Analyzer](https://sipiteno.com/x402-tools/text-slug-url-generator-batch) (text-slug-url-generator-batch): $0.005 per call
 - [Text Template Renderer](https://sipiteno.com/x402-tools/text-template-renderer) (text-template-renderer): $0.003 per call
 - [Ticket Category Classifier Rules](https://sipiteno.com/x402-tools/ticket-category-classifier-rules) (ticket-category-classifier-rules): $0.008 per call
@@ -1828,7 +1828,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Tx Guard (pre-sign check, Base)](https://sipiteno.com/x402-tools/tx-guard) (tx-guard): $0.01 per call
 - [UK Officers & PSC](https://sipiteno.com/x402-tools/uk-officers-psc) (uk-officers-psc): $0.15 per call
 - [Unsubscribe Rate Alert Checker](https://sipiteno.com/x402-tools/unsubscribe-rate-alert-checker) (unsubscribe-rate-alert-checker): $0.008 per call
-- [USDC Deliverability Check](https://sipiteno.com/x402-tools) (usdc-deliverability-check): $0.02 per call
+- [USDC Deliverability Check](https://sipiteno.com/x402-tools/usdc-deliverability-check) (usdc-deliverability-check): $0.02 per call
 - [User Agent Parser](https://sipiteno.com/x402-tools/user-agent-parser) (user-agent-parser): $0.003 per call
 - [Username Format Risk Checker](https://sipiteno.com/x402-tools/username-availability-format-checker) (username-availability-format-checker): $0.003 per call
 - [UTM Campaign Url Builder](https://sipiteno.com/x402-tools/utm-campaign-url-builder) (utm-campaign-url-builder): $0.002 per call
@@ -1844,7 +1844,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [WCAG Page Audit](https://sipiteno.com/x402-tools/wcag-page-audit) (wcag-page-audit): $0.03 per call
 - [Weather](https://sipiteno.com/x402-tools/weather) (weather): $0.005 per call
 - [Weather Forecast](https://sipiteno.com/x402-tools/weather-forecast) (weather-forecast): $0.005 per call
-- [Web Page Markdown & Content Intel](https://sipiteno.com/x402-tools) (web-page-markdown): $0.001 per call
+- [Web Page Markdown & Content Intel](https://sipiteno.com/x402-tools/web-page-markdown) (web-page-markdown): $0.001 per call
 - [Web Search](https://sipiteno.com/x402-tools/web-search) (web-search): $0.01 per call
 - [Webhook Dedupe Throughput Checker](https://sipiteno.com/x402-tools/webhook-event-dedupe-checker) (webhook-event-dedupe-checker): $0.005 per call
 - [Webhook Payload Field Mapper](https://sipiteno.com/x402-tools/webhook-payload-field-mapper) (webhook-payload-field-mapper): $0.01 per call
@@ -2081,7 +2081,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [x402 Extract Ages](https://sipiteno.com/x402-tools/x402-extract-ages) (x402-extract-ages): $0.002 per call
 - [x402 Extract Angles](https://sipiteno.com/x402-tools/x402-extract-angles) (x402-extract-angles): $0.002 per call
 - [x402 Extract Bearings](https://sipiteno.com/x402-tools/x402-extract-bearings) (x402-extract-bearings): $0.002 per call
-- [x402 Extract Blood Types](https://sipiteno.com/x402-tools) (x402-extract-bloodtypes): $0.002 per call
+- [x402 Extract Blood Types](https://sipiteno.com/x402-tools/x402-extract-bloodtypes) (x402-extract-bloodtypes): $0.002 per call
 - [x402 Extract Cashtags](https://sipiteno.com/x402-tools/x402-extract-cashtags) (x402-extract-cashtags): $0.002 per call
 - [x402 Extract Code Blocks](https://sipiteno.com/x402-tools/x402-extract-code-blocks) (x402-extract-code-blocks): $0.002 per call
 - [x402 Extract Coordinates](https://sipiteno.com/x402-tools/x402-extract-coordinates) (x402-extract-coordinates): $0.002 per call
@@ -2098,7 +2098,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [x402 Extract Handles](https://sipiteno.com/x402-tools/x402-extract-handles) (x402-extract-handles): $0.002 per call
 - [x402 Extract Hashtags](https://sipiteno.com/x402-tools/x402-extract-hashtags) (x402-extract-hashtags): $0.002 per call
 - [x402 Extract Hex Colors](https://sipiteno.com/x402-tools/x402-extract-hex-colors) (x402-extract-hex-colors): $0.002 per call
-- [x402 Extract IMEIs](https://sipiteno.com/x402-tools) (x402-extract-imeis): $0.002 per call
+- [x402 Extract IMEIs](https://sipiteno.com/x402-tools/x402-extract-imeis) (x402-extract-imeis): $0.002 per call
 - [x402 Extract IPs](https://sipiteno.com/x402-tools/x402-extract-ips) (x402-extract-ips): $0.002 per call
 - [x402 Extract ISBNs](https://sipiteno.com/x402-tools/x402-extract-isbns) (x402-extract-isbns): $0.002 per call
 - [x402 Extract MACs](https://sipiteno.com/x402-tools/x402-extract-macs) (x402-extract-macs): $0.002 per call
@@ -2108,20 +2108,20 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [x402 Extract Numbers](https://sipiteno.com/x402-tools/x402-extract-nums) (x402-extract-nums): $0.002 per call
 - [x402 Extract Palindromes](https://sipiteno.com/x402-tools/x402-extract-palindromes) (x402-extract-palindromes): $0.002 per call
 - [x402 Extract Phones](https://sipiteno.com/x402-tools/x402-extract-phones) (x402-extract-phones): $0.002 per call
-- [x402 Extract Plus Codes](https://sipiteno.com/x402-tools) (x402-extract-pluscodes): $0.002 per call
+- [x402 Extract Plus Codes](https://sipiteno.com/x402-tools/x402-extract-pluscodes) (x402-extract-pluscodes): $0.002 per call
 - [x402 Extract Ports](https://sipiteno.com/x402-tools/x402-extract-ports) (x402-extract-ports): $0.002 per call
 - [x402 Extract Quotes](https://sipiteno.com/x402-tools/x402-extract-quotes) (x402-extract-quotes): $0.002 per call
 - [x402 Extract Ratios](https://sipiteno.com/x402-tools/x402-extract-ratios) (x402-extract-ratios): $0.002 per call
 - [x402 Extract RGB Colors](https://sipiteno.com/x402-tools/x402-extract-rgb-colors) (x402-extract-rgb-colors): $0.002 per call
 - [x402 Extract Roman Numerals](https://sipiteno.com/x402-tools/x402-extract-roman-numerals) (x402-extract-roman-numerals): $0.002 per call
-- [x402 Extract Shoe Sizes](https://sipiteno.com/x402-tools) (x402-extract-shoesizes): $0.002 per call
+- [x402 Extract Shoe Sizes](https://sipiteno.com/x402-tools/x402-extract-shoesizes) (x402-extract-shoesizes): $0.002 per call
 - [x402 Extract Speeds](https://sipiteno.com/x402-tools/x402-extract-speeds) (x402-extract-speeds): $0.002 per call
 - [x402 Extract Temperatures](https://sipiteno.com/x402-tools/x402-extract-temperatures) (x402-extract-temperatures): $0.002 per call
 - [x402 Extract Times](https://sipiteno.com/x402-tools/x402-extract-times) (x402-extract-times): $0.002 per call
 - [x402 Extract Timezones](https://sipiteno.com/x402-tools/x402-extract-timezones) (x402-extract-timezones): $0.002 per call
 - [x402 Extract UUIDs](https://sipiteno.com/x402-tools/x402-extract-uuids) (x402-extract-uuids): $0.002 per call
 - [x402 Extract Versions](https://sipiteno.com/x402-tools/x402-extract-versions) (x402-extract-versions): $0.002 per call
-- [x402 Extract VINs](https://sipiteno.com/x402-tools) (x402-extract-vins): $0.002 per call
+- [x402 Extract VINs](https://sipiteno.com/x402-tools/x402-extract-vins) (x402-extract-vins): $0.002 per call
 - [x402 Extract Volumes](https://sipiteno.com/x402-tools/x402-extract-volumes) (x402-extract-volumes): $0.002 per call
 - [x402 Facilitator Check](https://sipiteno.com/x402-tools/x402-facilitator-check) (x402-facilitator-check): $0.005 per call
 - [Facilitator Outage Cost](https://sipiteno.com/x402-tools/x402-facilitator-outage-cost) (x402-facilitator-outage-cost): $0.002 per call
@@ -2221,7 +2221,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Model Mix](https://sipiteno.com/x402-tools/x402-model-mix) (x402-model-mix): $0.002 per call
 - [Model Swap Tradeoff](https://sipiteno.com/x402-tools/x402-model-swap-tradeoff) (x402-model-swap-tradeoff): $0.002 per call
 - [Monetization Gateway Readiness](https://sipiteno.com/x402-tools/x402-monetization-gateway-readiness) (x402-monetization-gateway-readiness): $0.003 per call
-- [x402 Morse Code](https://sipiteno.com/x402-tools) (x402-morse-code): $0.002 per call
+- [x402 Morse Code](https://sipiteno.com/x402-tools/x402-morse-code) (x402-morse-code): $0.002 per call
 - [MPP Fit](https://sipiteno.com/x402-tools/x402-mpp-fit) (x402-mpp-fit): $0.002 per call
 - [x402 NATO Alphabet](https://sipiteno.com/x402-tools/x402-nato-alphabet) (x402-nato-alphabet): $0.002 per call
 - [Net Terms vs Instant Fit](https://sipiteno.com/x402-tools/x402-net-terms-vs-instant-fit) (x402-net-terms-vs-instant-fit): $0.002 per call
@@ -2316,7 +2316,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [x402 Regional Rail Fit](https://sipiteno.com/x402-tools/x402-regional-rail-fit) (x402-regional-rail-fit): $0.002 per call
 - [Registry Noise Index](https://sipiteno.com/x402-tools/x402-registry-noise-index) (x402-registry-noise-index): $0.002 per call
 - [Reorder Point Cost](https://sipiteno.com/x402-tools/x402-reorder-point-cost) (x402-reorder-point-cost): $0.002 per call
-- [Rerank Cost](https://sipiteno.com/x402-tools) (x402-rerank-cost): $0.002 per call
+- [Rerank Cost](https://sipiteno.com/x402-tools/x402-rerank-cost) (x402-rerank-cost): $0.002 per call
 - [Retention Bar Check](https://sipiteno.com/x402-tools/x402-retention-bar-check) (x402-retention-bar-check): $0.002 per call
 - [Retry Budget](https://sipiteno.com/x402-tools/x402-retry-budget) (x402-retry-budget): $0.002 per call
 - [Revenue Churn](https://sipiteno.com/x402-tools/x402-revenue-churn) (x402-revenue-churn): $0.002 per call
