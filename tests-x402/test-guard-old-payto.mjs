@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 // Exercises only the static guard in an isolated directory. No payment scripts run.
 const guard = fileURLToPath(new URL("../scripts/guard-old-payto.mjs", import.meta.url));
 const root = fs.mkdtempSync(path.join(os.tmpdir(), "guard-old-payto-"));
-const old = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
+const old = "0xe30f9cf88d8Aa89b7265685318a7ab085D8e4b85";
 
 function put(name, content) {
   const full = path.join(root, name);
