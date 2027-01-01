@@ -1,6 +1,8 @@
 // Free preview for the paid store-check route: GET /api/x402-store-check-preview?domain=
 // Runs the real backend check for the requested domain (or the demo domain), returns a
 // truncated taste. No payment, nothing stored, rate limited. Paid endpoint is untouched.
+import { runAgenticHealth } from "./_lib/store-agentic-health.mjs";
+
 const DEFAULT_DOMAIN = "mudwtr.com";
 const DOMAIN_RE = /^[a-z0-9.-]+\.[a-z]{2,}$/;
 const hits = new Map();
@@ -32,21 +34,28 @@ export default async function handler(req, res, deps = {}) {
   list.push(now); hits.set(ip, list);
   const domain = String(req.query.domain || DEFAULT_DOMAIN).trim().toLowerCase();
   if (!DOMAIN_RE.test(domain)) return res.status(400).json({ preview: true, charged: false, error: "invalid_domain", hint: "example: ?domain=example.com", paid_endpoint: "/api/x402-store-check" });
-  let ok = false;
+  const fetchImpl = deps.fetch || fetch;
   let result = null;
   try {
-    const backend = await (deps.fetch || fetch)(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(5000) });
+    const backend = await fetchImpl(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(5000) });
     if (backend.ok) result = await backend.json().catch(() => null);
-    ok = Boolean(result);
   } catch (e) {
     result = { error: String((e && e.message) || e).slice(0, 140) };
+  }
+  const health = await runAgenticHealth(domain, { fetch: fetchImpl, lookup: deps.lookup }).catch((e) => ({ reachable: false, error: String((e && e.message) || e).slice(0, 80) }));
+  const backendReal = Boolean(result && Array.isArray(result.questions) && result.questions.some((q) => q && q.verdict && q.verdict !== "error"));
+  const ok = backendReal || Boolean(health && health.reachable);
+  if (result && typeof result === "object") {
+    result = { ...result, agentic_health: health && health.reachable ? health.report : { status: "unavailable", error: (health && health.error) || null } };
+  } else if (health && health.reachable) {
+    result = { domain, questions: [], agentic_health: health.report };
   }
   const body = {
     preview: true,
     charged: false,
     domain,
     would_charge: ok,
-    decision: ok ? "paid call would settle $0.05 with the full 6-question report" : `paid call would NOT be charged: backend unavailable`,
+    decision: ok ? "paid call would settle $0.05 with the policy answers and the agentic health checklist" : `paid call would NOT be charged: backend unavailable`,
     result: ok ? truncate(result) : result,
     paid_endpoint: "/api/x402-store-check",
     full_call: `GET /api/x402-store-check?domain=${domain}`,

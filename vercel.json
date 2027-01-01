@@ -1507,6 +1507,12 @@
     }
   ],
   "functions": {
+    "api/x402-store-check.mjs": {
+      "maxDuration": 30
+    },
+    "api/x402-store-check-preview.mjs": {
+      "maxDuration": 30
+    },
     "api/x402/[tool].mjs": {
       "maxDuration": 30,
       "includeFiles": "api/_lib/data/**"
