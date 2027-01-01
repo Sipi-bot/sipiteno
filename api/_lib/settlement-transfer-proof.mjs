@@ -1,6 +1,6 @@
 // Verify Base x402 settlement against the transaction's USDC Transfer logs.
 import { configuredPayTo } from "./pay-to.mjs";
-import { getBillingStore, billingStoreKind, pingBillingStore, reserveBillingEvent, releaseBillingEvent, markBillingEventDelivered } from "./billing-store.mjs";
+import { getBillingStore, billingStoreKind, pingBillingStore, reserveBillingEvent, releaseBillingEvent, markBillingEventDelivered, retainBillingEvent } from "./billing-store.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
 import { recoverTypedDataAddress } from "viem";
 
@@ -226,9 +226,8 @@ function chainIdOf(network) {
   return m ? Number(m[1]) : null;
 }
 
-// Local signature check before any reservation write. Returns true only when the
-// recovered signer is the claimed payer. Contract-wallet signatures (EIP-1271)
-// cannot be recovered offline and are treated as invalid here.
+// Local ECDSA check before any reservation write. Returns true only when the
+// recovered signer is the claimed payer. Other signatures go to facilitator /verify.
 export async function localSignatureValid(payload, requirements) {
   try {
     const parts = signedParts(payload, requirements);
@@ -316,19 +315,38 @@ export async function localSignatureValid(payload, requirements) {
 // Reserve the signed payment before verify/settle. The insert is the lock.
 // A failed write returns unavailable and the caller must not settle.
 // An existing row is a replay.
-export async function reserveReplaySlot({ payload, requirements, env = process.env, fetch: fetchImpl = fetch }) {
+export async function reserveReplaySlot({ payload, requirements, env = process.env, fetch: fetchImpl = fetch, verify = null }) {
   const storeConfigured = billingStoreKind(env) !== null;
   if (!replayStoreRequired(env) && !storeConfigured) return { state: "skipped" };
   // Check the signature before any write, so an unsigned payload cannot reserve a victim's nonce.
-  if (!(await localSignatureValid(payload, requirements))) return { state: "invalid_signature" };
+  const initialParts = signedParts(payload, requirements);
+  const signature = initialParts && typeof initialParts.signature === "string" ? initialParts.signature : "";
+  let verified = null;
+  if (signature.length > 132 || !(await localSignatureValid(payload, requirements))) {
+    if (!reservationIdentity(payload, requirements) || !signature || typeof verify !== "function") return { state: "invalid_signature" };
+    // Facilitator /verify is the authority for EIP-1271 and EIP-6492 signatures.
+    // Forward the original signature, including any EIP-6492 wrapper.
+    // sos-free.mjs verifies Base SIWX messages, not cross-chain payment typed data.
+    try {
+      verified = await within(() => verify(), 25000);
+    } catch {
+      return { state: "invalid_signature" };
+    }
+    if (!verified || typeof verified !== "object" || Array.isArray(verified)
+        || verified.isValid !== true || verified.transportError
+        || (verified.payer != null && address(verified.payer) !== address(initialParts.signed.from))) {
+      return { state: "invalid_signature" };
+    }
+  }
   if (!storeConfigured) return { state: "unavailable" };
   const key = reservationIdentity(payload, requirements);
   if (!key) return { state: "invalid_signature", reason: "reservation_key_unavailable" };
   const parts = signedParts(payload, requirements);
   const payer = parts ? address(parts.signed.from) : null;
+  const progress = {};
   try {
-    const inserted = await within((signal) => reserveBillingEvent(env, key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RESERVE_TIMEOUT_MS);
-    if (inserted === true) return { state: "reserved", key, held: true, payer };
+    const inserted = await within((signal) => reserveBillingEvent(env, key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal, progress), RESERVE_TIMEOUT_MS);
+    if (inserted === true) return { state: "reserved", key, held: true, payer, ...(verified ? { verified } : {}) };
     if (inserted === false) return { state: "already_used", key };
     return { state: "unavailable" };
   } catch (error) {
@@ -336,16 +354,37 @@ export async function reserveReplaySlot({ payload, requirements, env = process.e
       : error && error.message === "settlement_timeout" ? "timeout" : "error";
     console.error("[replay-store] reserve failed: " + code);
     // The insert may have committed even though the response was lost. Delete it.
-    await releaseReplaySlot({ state: "reserved", key }, env, fetchImpl);
+    // A failed cleanup query means this request observed another reservation.
+    if (billingStoreKind(env) !== "postgres" || progress.mayHaveInserted) {
+      await releaseReplaySlot({ state: "reserved", key }, env, fetchImpl);
+    }
     return { state: "unavailable" };
+  }
+}
+
+// Mark the reservation as settling before any charge can occur.
+export async function beginReplaySettlement(reservation, env = process.env, fetchImpl = fetch) {
+  if (!reservation || reservation.state !== "reserved" || !reservation.key) return true;
+  reservation.retentionAttempted = true;
+  try {
+    const retained = await within((signal) => retainBillingEvent(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RESERVE_TIMEOUT_MS);
+    if (!retained) throw new Error("replay_retention_failed");
+    reservation.settlementStarted = true;
+    return true;
+  } catch {
+    console.error("[replay-store] settlement retention failed; no settlement sent");
+    await releaseReplaySlot(reservation, env, fetchImpl);
+    return false;
   }
 }
 
 export async function releaseReplaySlot(reservation, env = process.env, fetchImpl = fetch) {
   if (!reservation || reservation.state !== "reserved" || !reservation.key) return;
+  if (reservation.retained) return;
+  if (reservation.settlementStarted && !reservation.definiteFailure) return;
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      await within((signal) => releaseBillingEvent(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal), RELEASE_TIMEOUT_MS);
+      await within((signal) => releaseBillingEvent(env, reservation.key, abortingFetch(fetchImpl === globalThis.fetch ? undefined : fetchImpl, signal), signal, Boolean(reservation.retentionAttempted)), RELEASE_TIMEOUT_MS);
       reservation.state = "released";
       return;
     } catch {
@@ -578,6 +617,7 @@ export async function readBaseChainReceipt(urls, tx, fetchImpl = fetch, headers 
 // Uncertain settlement: keep the reservation and record it for reconciliation.
 export function keepReservationForReconciliation(reservation, settled, payer) {
   if (!reservation || reservation.state !== "reserved") return;
+  reservation.retained = true;
   console.error("[replay-store] uncertain settle; reservation kept for reconciliation " + JSON.stringify({
     key: reservation.key || null,
     tx: settlementTransaction(settled) || null,

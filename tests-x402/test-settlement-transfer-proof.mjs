@@ -64,6 +64,16 @@ function optionsRecorderEnabled(state) {
 
 async function mockFetch(url, opts = {}) {
   const u = String(url);
+  if (current.timeline) {
+    if (u === "https://kv.test" || u === "https://db.test/rest/v1/rpc/sos_sipiteno_pg") {
+      const b = JSON.parse(opts.body);
+      if (u === "https://kv.test" || !String(b.p_query).includes("public.call_log")) current.timeline.push({ type: "store", body: b });
+    } else if (u.endsWith("/verify") || u.endsWith("/settle")) {
+      const b = JSON.parse(opts.body);
+      current.timeline.push({ type: u.endsWith("/verify") ? "verify" : "settle", signature: b.paymentPayload.payload.signature,
+        rows: current.storage ? [...current.storage.used] : [] });
+    }
+  }
   if (current.storage && (u === "https://kv.test" || u === "https://db.test/rest/v1/rpc/sos_sipiteno_pg")) {
     const st = current.storage;
     const body = JSON.parse(opts.body);
@@ -118,6 +128,19 @@ async function mockFetch(url, opts = {}) {
       });
       return json([{ ok: 1 }]);
     }
+    if (body.p_query.startsWith("DELETE FROM public.billing_events") && body.p_query.includes("processed_at")) {
+      assert.match(body.p_query, /interval '5 minutes'/);
+      assert.equal(body.p_params.length, 3);
+      if (st.fail) return json({ code: "unavailable" }, 500);
+      const [pending, delivered, retained] = body.p_params;
+      const age = st.ages && st.ages.get(pending);
+      if (st.used.has(pending) && age > 300000 && !st.used.has(delivered) && !st.used.has(retained)) {
+        st.used.delete(pending);
+        st.ages.delete(pending);
+        return json([{ event_id: pending }]);
+      }
+      return json([]);
+    }
     if (body.p_query.startsWith("DELETE FROM public.billing_events")) {
       st.used.delete(body.p_params[0]);
       return json([]);
@@ -133,6 +156,11 @@ async function mockFetch(url, opts = {}) {
       });
     }
     if (st.fail) return json({ code: "unavailable" }, 500);
+    if (body.p_query.startsWith("INSERT INTO public.billing_events (event_id) SELECT")) {
+      assert.match(body.p_query, /WHERE NOT EXISTS/);
+      assert.equal(body.p_params.length, 3);
+      if (st.used.has(body.p_params[1]) || st.used.has(body.p_params[2])) return json([]);
+    }
     const key = body.p_params[0];
     if (st.used.has(key)) return json([]);
     st.used.add(key);
@@ -187,7 +215,13 @@ async function mockFetch(url, opts = {}) {
       current.forwarded.push(body.paymentPayload.payload);
     }
     current.requirements = body.paymentRequirements;
-    if (u.endsWith("/verify")) { verifications++; return json({ isValid: true, payer: PAYER }); }
+    if (u.endsWith("/verify")) {
+      verifications++;
+      if (current.options.verifyResponse !== undefined) return json(current.options.verifyResponse);
+      if (current.options.verifyThrow) throw new Error("facilitator offline");
+      if (current.options.unsigned) return json({ isValid: false, invalidReason: "invalid_signature" });
+      return json({ isValid: true, payer: PAYER });
+    }
     settlements++;
     if (current.options.settleTimeout) return json({ transportError: "facilitator_unavailable", success: false });
     clockOffset += current.options.elapsed || 0;
@@ -350,7 +384,7 @@ function storageEnv(st) {
 }
 
 async function call(gate, scenario, options = {}) {
-  current = { scenario, options, fast: options.fast !== false, waits: [], storage: options.storage };
+  current = { scenario, options, fast: options.fast !== false, waits: [], storage: options.storage, timeline: options.timeline };
   settlements = 0;
   verifications = 0;
   const res = response();
@@ -359,6 +393,9 @@ async function call(gate, scenario, options = {}) {
   if (options.extraInner) Object.assign(p.payload, options.extraInner);
   if (options.mutateInner) options.mutateInner(p.payload);
   if (!options.unsigned) await signPayment(p, network);
+  if (options.signature) {
+    p.payload.signature = typeof options.signature === "function" ? options.signature(p.payload.signature) : options.signature;
+  }
   const headers = { "payment-signature": Buffer.from(JSON.stringify(p)).toString("base64") };
   const deps = { fetch: mockFetch, env: { ...(options.env || env), ...storageEnv(options.storage) }, lookup };
   if (options.env) Object.assign(process.env, options.env);
@@ -636,11 +673,11 @@ for (const gate of ["http", "store", "research"]) {
       assertWithheld(invalidFirst.res);
       // The nonce is reserved before settle, so a settled payment whose receipt
       // does not prove the transfer keeps its reservation.
-      assert.equal(storage.used.size, 1);
+      assert.equal(storage.used.size, kind === "postgres" ? 2 : 1);
       storage.used.clear();
       const first = await call(gate, "correct", { storage });
       assert.equal(first.res.code, 200, JSON.stringify(first.res.body));
-      assert.equal(storage.used.size, kind === "postgres" ? 3 : 2);
+      assert.equal(storage.used.size, kind === "postgres" ? 4 : 2);
       const repeated = await call(gate, "correct", { storage });
       assert.equal(repeated.res.code, 503, JSON.stringify(repeated.res.body));
       assert.equal(repeated.res.body.charged, false);
@@ -1001,7 +1038,7 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
         assert.ok((storage.used.size >= 1), kind);
         assert.equal(verifications, 1, kind);
         assert.equal(settlements, 1, kind);
-        assert.equal(storage.used.size, kind === "postgres" ? 3 : 2, kind);
+        assert.equal(storage.used.size, kind === "postgres" ? 4 : 2, kind);
         if (isMcp) assert.equal(out.mcp.isError, undefined, JSON.stringify(out.mcp));
         else assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
       }
@@ -1054,8 +1091,8 @@ await check("local with a configured store does not add a health ping", async ()
 
 const { default: mcpLite } = await import("../api/mcp-lite.mjs");
 
-async function callLite(storage, envExtra = {}) {
-  current = { scenario: "correct", options: {}, fast: true, waits: [], storage };
+async function callLite(storage, envExtra = {}, options = {}) {
+  current = { scenario: "correct", options, fast: true, waits: [], storage, timeline: options.timeline };
   settlements = 0;
   verifications = 0;
   const saved = process.env.VERCEL_ENV;
@@ -1064,6 +1101,7 @@ async function callLite(storage, envExtra = {}) {
   const res = response();
   const litePayment = payment();
   await signPayment(litePayment, "eip155:8453");
+  if (options.signature) litePayment.payload.signature = options.signature;
   try {
     await mcpLite({
       method: "POST",
@@ -1105,7 +1143,7 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
     await check(gate + ": " + kind + " post-settle tx claim failure still delivers", async () => {
       await withVercel("production", async () => {
         const storage = newStorage(kind);
-        storage.failAfter = 1;
+        storage.failAfter = 2;
         const out = await call(gate, "correct", { storage, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" } });
         assert.equal(settlements, 1, JSON.stringify(out.res && out.res.body || out.mcp));
         if (gate === "mcp" || gate === "mcp-store") assert.equal(out.mcp.isError, undefined, JSON.stringify(out.mcp));
@@ -1211,11 +1249,13 @@ await check("invalid local signature is 402 and writes no reservation", async ()
   await withVercel("production", async () => {
     for (const kind of ["postgres", "kv"]) {
       const storage = newStorage(kind);
-      const out = await call("http", "correct", { unsigned: true, storage, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" } });
+      const timeline = [];
+      const out = await call("http", "correct", { unsigned: true, timeline, storage, env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" } });
       assert.equal(out.res.code, 402, JSON.stringify(out.res.body));
       assert.equal(storage.used.size, 0, kind);
       assert.equal(settlements, 0);
-      assert.equal(verifications, 0);
+      assert.equal(verifications, 1);
+      assert.deepEqual(timeline.map((e) => e.type), ["verify"]);
     }
   });
 });
@@ -1274,6 +1314,261 @@ for (const gate of ["http", "store", "research"]) {
     });
   }
 }
+
+
+const contractSignature = "0x" + "31".repeat(32) + "00".repeat(32) + "1b";
+const wrapped6492Signature = (() => {
+  const word = (n) => BigInt(n).toString(16).padStart(64, "0");
+  // abi.encode(factory, factoryCalldata, originalSignature) + EIP-6492 magic.
+  return "0x" + word("0x1111111111111111111111111111111111111111")
+    + word(96) + word(128)
+    + word(0)
+    + word(65) + "22".repeat(65) + "00".repeat(31)
+    + "6492".repeat(16);
+})();
+const productionEnv = { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production", X402_CELO_API_KEY: "test-celo" };
+const outputText = (out) => JSON.stringify(out.res ? out.res.body : out);
+
+for (const gate of ["http", "mcp", "store", "mcp-store", "research", "mcp-lite"]) {
+  for (const kind of ["postgres", "kv"]) {
+    const run = async (storage, options) => {
+      if (gate === "mcp-lite") {
+        const signature = typeof options.signature === "function" ? options.signature(contractSignature) : options.signature;
+        const res = await callLite(storage, {}, { ...options, signature });
+        return { res, lite: true };
+      }
+      return await call(gate, "correct", { ...options, storage, env: productionEnv });
+    };
+    for (const [label, signature] of [["1271", contractSignature], ["6492", wrapped6492Signature]]) {
+      await check(gate + ": " + kind + " EIP-" + label + " accepted via facilitator verify before reservation", async () => {
+        await withVercel("production", async () => {
+          const storage = newStorage(kind);
+          const timeline = [];
+          const out = await run(storage, { signature, timeline });
+          assert.equal(settlements, 1, outputText(out));
+          assert.equal(verifications, 1, outputText(out));
+          assert.equal(timeline[0].type, "verify", JSON.stringify(timeline));
+          assert.deepEqual(timeline[0].rows, []);
+          assert.equal(timeline[0].signature, signature);
+          assert.equal(timeline[1].type, "store", JSON.stringify(timeline));
+          const settle = timeline.find((e) => e.type === "settle");
+          assert.ok(settle && settle.rows.length > 0, JSON.stringify(timeline));
+          assert.equal(settle.signature, signature);
+          if (out.lite || out.mcp) {
+            const result = out.lite ? out.res.body && out.res.body.result : out.mcp;
+            assert.equal(result && result.isError, undefined, outputText(out));
+          } else assert.equal(out.res.code, 200, outputText(out));
+        });
+      });
+    }
+    await check(gate + ": " + kind + " bad EIP-1271 rejected with no write", async () => {
+      await withVercel("production", async () => {
+        const storage = newStorage(kind);
+        const timeline = [];
+        const out = await run(storage, { signature: contractSignature, timeline, verifyResponse: { isValid: false, invalidReason: "invalid_signature" } });
+        assert.equal(settlements, 0, outputText(out));
+        assert.deepEqual(timeline.map((e) => e.type), ["verify"], outputText(out));
+        assert.equal(storage.used.size, 0);
+        assert.ok(outputText(out).includes("invalid_payment_signature"), outputText(out));
+        if (!out.lite && out.res) assert.equal(out.res.code, 402, outputText(out));
+      });
+    });
+    await check(gate + ": " + kind + " valid EOA reserves locally before its single verify", async () => {
+      await withVercel("production", async () => {
+        const storage = newStorage(kind);
+        const timeline = [];
+        const out = await run(storage, { timeline });
+        assert.equal(settlements, 1, outputText(out));
+        assert.equal(verifications, 1);
+        const types = timeline.map((e) => e.type);
+        assert.equal(types[0], "store", JSON.stringify(timeline));
+        assert.ok(types.indexOf("verify") > 0 && types.indexOf("settle") > types.indexOf("verify"), JSON.stringify(timeline));
+        assert.ok(timeline.find((e) => e.type === "verify").rows.length > 0);
+      });
+    });
+  }
+}
+
+for (const gate of ["http", "mcp", "store", "mcp-store"]) {
+  await check(gate + ": BSC and Celo contract signatures use facilitator verify", async () => {
+    await withVercel("production", async () => {
+      for (const network of ["eip155:56", "eip155:42220"]) {
+        const storage = newStorage("postgres");
+        const timeline = [];
+        const out = await call(gate, "correct", { storage, network, permit2: network === "eip155:56", signature: contractSignature, timeline, env: productionEnv });
+        assert.equal(settlements, 1, outputText(out));
+        assert.equal(timeline[0].type, "verify", JSON.stringify(timeline));
+        assert.equal(verifications, 1);
+      }
+    });
+  });
+}
+
+await check("facilitator errors or a different verified payer do not reserve", async () => {
+  await withVercel("production", async () => {
+    for (const extra of [
+      { verifyThrow: true },
+      { verifyResponse: { transportError: "facilitator_unavailable" } },
+      { verifyResponse: { isValid: "true", payer: PAYER } },
+      { verifyResponse: { isValid: true, payer: OTHER } },
+      { verifyResponse: null },
+    ]) {
+      const storage = newStorage("postgres");
+      const timeline = [];
+      const out = await call("http", "correct", { storage, signature: wrapped6492Signature, timeline, env: productionEnv, ...extra });
+      assert.equal(out.res.code, 402, outputText(out));
+      assert.deepEqual(timeline.map((e) => e.type), ["verify"]);
+    }
+    const storage = newStorage("postgres");
+    const out = await call("http", "correct", { storage, signature: (sig) => sig + "00".repeat(40), timeline: [], env: productionEnv, verifyResponse: { isValid: false } });
+    assert.equal(out.res.code, 402);
+    assert.equal(verifications, 1);
+    assert.equal(storage.used.size, 0);
+  });
+});
+
+const testReservationKey = (scheme = "eip3009", network = "eip155:8453") =>
+  "x402:reserve:" + network + ":" + scheme + ":" + PAYER + ":0x" + "0".repeat(63) + "1";
+
+await check("postgres stale pending is deleted after five minutes and reserved again", async () => {
+  await withVercel("production", async () => {
+    const key = testReservationKey();
+    const storage = newStorage("postgres");
+    storage.used.add("pending:" + key);
+    storage.ages = new Map([["pending:" + key, 299000]]);
+    const fresh = await call("http", "correct", { storage, env: productionEnv });
+    assert.equal(fresh.res.code, 503, outputText(fresh));
+    assert.equal(fresh.res.body.detail, "transaction_already_used");
+    assert.equal(settlements, 0);
+    assert.ok(storage.used.has("pending:" + key));
+
+    storage.ages.set("pending:" + key, 301000);
+    const stale = await call("http", "correct", { storage, env: productionEnv });
+    assert.equal(stale.res.code, 200, outputText(stale));
+    assert.equal(settlements, 1);
+    assert.ok(storage.used.has("delivered:" + key));
+    assert.equal(storage.ages.has("pending:" + key), false);
+  });
+});
+
+await check("postgres delivered payment stays used without a pending row", async () => {
+  await withVercel("production", async () => {
+    const key = testReservationKey();
+    for (const withPending of [false, true]) {
+      const storage = newStorage("postgres");
+      storage.used.add("delivered:" + key);
+      if (withPending) {
+        storage.used.add("pending:" + key);
+        storage.ages = new Map([["pending:" + key, 600000]]);
+      }
+      const before = [...storage.used];
+      const out = await call("http", "correct", { storage, env: productionEnv });
+      assert.equal(out.res.code, 503, outputText(out));
+      assert.equal(out.res.body.detail, "transaction_already_used");
+      assert.equal(settlements, 0);
+      assert.deepEqual([...storage.used], before);
+    }
+  });
+});
+
+await check("postgres concurrent retries reclaim a stale reservation once", async () => {
+  const { reserveBillingEvent } = await import("../api/_lib/billing-store.mjs");
+  const storage = newStorage("postgres");
+  const key = testReservationKey();
+  storage.used.add("pending:" + key);
+  storage.ages = new Map([["pending:" + key, 301000]]);
+  current = { scenario: "correct", options: {}, storage };
+  const results = await Promise.all([
+    reserveBillingEvent(storageEnv(storage), key, mockFetch),
+    reserveBillingEvent(storageEnv(storage), key, mockFetch),
+  ]);
+  assert.deepEqual(results.sort(), [false, true]);
+});
+
+for (const gate of ["http", "store", "research"]) {
+  for (const kind of ["postgres", "kv"]) {
+    await check(gate + ": " + kind + " uncertain settlement remains retained after expiry time", async () => {
+      await withVercel("production", async () => {
+        const storage = newStorage(kind);
+        storage.commands = [];
+        const out = await call(gate, "correct", { storage, settleTimeout: true, env: productionEnv });
+        assert.equal(out.res.code, 503, outputText(out));
+        if (kind === "postgres") {
+          const key = testReservationKey();
+          assert.ok(storage.used.has("retained:" + key));
+          storage.ages = new Map([["pending:" + key, 3600000]]);
+        } else {
+          assert.ok(storage.commands.some((c) => c[0] === "SET" && c[2] === "settling" && c[3] === "XX" && c.length === 4), JSON.stringify(storage.commands));
+          assert.equal(storage.commands.some((c) => c[0] === "DEL"), false);
+        }
+        const retry = await call(gate, "correct", { storage, env: productionEnv });
+        assert.equal(retry.res.code, 503, outputText(retry));
+        assert.equal(retry.res.body.detail, "transaction_already_used");
+        assert.equal(settlements, 0);
+      });
+    });
+    await check(gate + ": " + kind + " retention failure before settlement does not charge", async () => {
+      await withVercel("production", async () => {
+        const storage = newStorage(kind);
+        storage.failAfter = 1;
+        const out = await call(gate, "correct", { storage, env: productionEnv });
+        assert.equal(out.res.code, 503, outputText(out));
+        assert.equal(out.res.body.charged, false);
+        assert.equal(settlements, 0);
+      });
+    });
+  }
+}
+
+await check("central release keeps uncertain settlements and still releases pre-settlement reservations", async () => {
+  const { reserveReplaySlot, beginReplaySettlement, releaseReplaySlot, keepReservationForReconciliation } = await import("../api/_lib/settlement-transfer-proof.mjs");
+  const { settleOutcomeUncertain } = await import("../api/_lib/x402-paid.mjs");
+  for (const kind of ["postgres", "kv"]) {
+    const storage = newStorage(kind);
+    current = { scenario: "correct", options: {}, storage };
+    const e = { ...productionEnv, ...storageEnv(storage) };
+    const payload = payment();
+    await signPayment(payload, "eip155:8453");
+    const args = { payload, requirements: { network: "eip155:8453", asset: USDC }, env: e, fetch: mockFetch };
+    const aborted = { transportError: "facilitator_unavailable", detail: "The operation was aborted due to timeout" };
+    assert.equal(settleOutcomeUncertain(aborted), true);
+
+    const before = await reserveReplaySlot(args);
+    await releaseReplaySlot(before, e, mockFetch);
+    assert.equal(before.state, "released");
+    assert.equal(storage.used.size, 0);
+
+    const during = await reserveReplaySlot(args);
+    assert.equal(await beginReplaySettlement(during, e, mockFetch), true);
+    await releaseReplaySlot(during, e, mockFetch);
+    assert.equal(during.state, "reserved");
+    keepReservationForReconciliation(during, aborted, PAYER);
+    during.definiteFailure = true;
+    await releaseReplaySlot(during, e, mockFetch);
+    assert.equal(during.state, "reserved");
+    assert.ok(storage.used.size > 0);
+  }
+});
+
+await check("new postgres reservation queries are registered by the migration", async () => {
+  const migration = readFileSync(new URL("../supabase/migrations/20270102_replay_reservation_queries.sql", import.meta.url), "utf8");
+  await withVercel("production", async () => {
+    const storage = newStorage("postgres");
+    const key = testReservationKey();
+    storage.used.add("pending:" + key);
+    storage.ages = new Map([["pending:" + key, 301000]]);
+    const timeline = [];
+    await call("http", "correct", { storage, timeline, env: productionEnv });
+    const queries = timeline.filter((e) => e.type === "store").map((e) => e.body);
+    const registered = queries.filter((b) => b.p_query.includes("NOT EXISTS"));
+    assert.equal(new Set(registered.map((b) => b.p_query)).size, 2);
+    for (const b of registered) {
+      const escaped = "'" + b.p_query.replaceAll("'", "''") + "'";
+      assert.ok(migration.includes(escaped), b.p_query);
+      assert.equal(b.p_params.length, 3);
+    }
+  });
+});
 
 console.log("settlement transfer proof: " + passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

@@ -480,22 +480,37 @@ export function getBillingStore(env = process.env, deps = {}) {
   return null;
 }
 
-// Replay reservation uses the queries already registered for billing_events.
-// KV: the value is "pending" with a short expiry, then "delivered" with the long replay lifetime.
-// Postgres: billing_events has no status or expiry column. The event_id prefix carries the state:
-//   pending:<key> is the reservation, delivered:<key> is written on delivery.
-//   A delivered pending row is kept, so a later reservation of the same key conflicts without a read.
+// Replay reservation uses the existing billing_events table; only query registrations are new.
+// KV: "pending" has a short expiry; before settlement it becomes "settling" without expiry.
+// Postgres: pending:<key> is the reservation, retained:<key> is written before settlement,
+// and delivered:<key> is written on delivery.
 export const PENDING_TTL_SECONDS = 120;
 export const DELIVERED_TTL_SECONDS = 604800;
 
-export async function reserveBillingEvent(env, event_id, fetchImpl, signal) {
+export async function reserveBillingEvent(env, event_id, fetchImpl, signal, progress = {}) {
   const sql = getSql(env, fetchImpl);
   if (sql) {
-    const rows = await sql`
-        INSERT INTO public.billing_events (event_id) VALUES (${"pending:" + event_id})
-        ON CONFLICT (event_id) DO NOTHING
-        RETURNING event_id`;
-    return Boolean(rows && rows[0]);
+    const pending = "pending:" + event_id;
+    const delivered = "delivered:" + event_id;
+    const retained = "retained:" + event_id;
+    const insert = async () => {
+      try {
+        const rows = await sql`INSERT INTO public.billing_events (event_id) SELECT ${pending} WHERE NOT EXISTS (SELECT 1 FROM public.billing_events WHERE event_id IN (${delivered}, ${retained})) ON CONFLICT (event_id) DO NOTHING RETURNING event_id`;
+        if (!Array.isArray(rows)) throw new Error("supabase_sql_invalid_response");
+        return Boolean(rows[0]);
+      } catch (e) {
+        if (e && typeof e === "object") e.replayInsertUncertain = true;
+        throw e;
+      }
+    };
+    progress.mayHaveInserted = true;
+    if (await insert()) return true;
+    progress.mayHaveInserted = false;
+    const removed = await sql`DELETE FROM public.billing_events WHERE event_id = ${pending} AND processed_at < now() - interval '5 minutes' AND NOT EXISTS (SELECT 1 FROM public.billing_events WHERE event_id IN (${delivered}, ${retained})) RETURNING event_id`;
+    if (!Array.isArray(removed)) throw new Error("supabase_sql_invalid_response");
+    if (!removed.length) return false;
+    progress.mayHaveInserted = true;
+    return await insert();
   }
   const creds = kvCreds(env);
   if (!creds) throw new Error("replay_store_unavailable");
@@ -505,10 +520,27 @@ export async function reserveBillingEvent(env, event_id, fetchImpl, signal) {
   return true;
 }
 
-export async function releaseBillingEvent(env, event_id, fetchImpl, signal) {
+// Persist before calling settle, so a crash or an unknown outcome cannot expire the reservation.
+export async function retainBillingEvent(env, event_id, fetchImpl, signal) {
+  const sql = getSql(env, fetchImpl);
+  if (sql) {
+    const rows = await sql`
+        INSERT INTO public.billing_events (event_id) VALUES (${"retained:" + event_id})
+        ON CONFLICT (event_id) DO NOTHING
+        RETURNING event_id`;
+    return Boolean(Array.isArray(rows) && rows[0]);
+  }
+  const creds = kvCreds(env);
+  if (!creds) throw new Error("replay_store_unavailable");
+  const r = await kvCall(creds, fetchImpl || fetch, ["SET", "sipi:bill:evt:" + event_id, "settling", "XX"], signal);
+  return r === "OK";
+}
+
+export async function releaseBillingEvent(env, event_id, fetchImpl, signal, retained = false) {
   const sql = getSql(env, fetchImpl);
   if (sql) {
     await sql`DELETE FROM public.billing_events WHERE event_id = ${"pending:" + event_id}`;
+    if (retained) await sql`DELETE FROM public.billing_events WHERE event_id = ${"retained:" + event_id}`;
     return;
   }
   const creds = kvCreds(env);

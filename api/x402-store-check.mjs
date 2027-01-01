@@ -6,7 +6,7 @@
 // The buyer is charged (settle) only when the store was actually reached; if the store endpoint is
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
-import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation } from "./_lib/settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation, beginReplaySettlement } from "./_lib/settlement-transfer-proof.mjs";
 import { isRealResult, storeCheckWouldCharge } from "./_lib/store-check-result.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
@@ -498,7 +498,7 @@ export default async function handler(req, res, deps = {}) {
   }
 
   // Reserve the signed payment before verify/settle on every facilitator rail.
-  const reservation = await reserveReplaySlot({ payload, requirements: payRequirements, env, fetch: fetchImpl });
+  const reservation = await reserveReplaySlot({ payload, requirements: payRequirements, env, fetch: fetchImpl, verify: () => facilitator("verify", payRequirements) });
   if (reservation.state === "unavailable") {
     await record(503, { billed: "replay_store_unavailable", payer: null });
     return sendReplayStoreUnavailable(res);
@@ -511,7 +511,7 @@ export default async function handler(req, res, deps = {}) {
     return paymentRequired("invalid_payment_signature", { detail: "local signature check failed" });
   }
 
-  const verified = await facilitator("verify", payRequirements);
+  const verified = reservation.verified || await facilitator("verify", payRequirements);
   if (!verified.isValid) {
     await releaseReplaySlot(reservation, env, fetchImpl);
     return paymentRequired(verified.invalidReason || verified.transportError || "payment_verification_failed", {
@@ -536,10 +536,11 @@ export default async function handler(req, res, deps = {}) {
   }
   const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
 
+  if (!(await beginReplaySettlement(reservation, env, fetchImpl))) return sendReplayStoreUnavailable(res);
   let settled = await facilitator("settle", payRequirements);
   if (settled.success !== true) {
     if (settleOutcomeUncertain(settled)) keepReservationForReconciliation(reservation, settled, settled.payer || verified.payer);
-    else await releaseReplaySlot(reservation, env, fetchImpl);
+    else { reservation.definiteFailure = true; await releaseReplaySlot(reservation, env, fetchImpl); }
     // Settlement already started: a facilitator fault/timeout here means the
     // outcome is uncertain. Never invite a re-sign (single-use nonce would be
     // burned); report charged:"unknown" and let the buyer retry later.
