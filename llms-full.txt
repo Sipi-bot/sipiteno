@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1055 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1058 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -1408,9 +1408,9 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1055 paid tools)
+## x402 tools: full list (1058 paid tools)
 
-Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
+Pay per call in USDC on Base, $0.001 to $2.99 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
 - [Ab Test Sample Size Calculator](https://sipiteno.com/x402-tools/ab-test-sample-size-calculator) (ab-test-sample-size-calculator): $0.008 per call
 - [Account Lockout Attempts Remaining Simulator](https://sipiteno.com/x402-tools/account-lockout-policy-simulator) (account-lockout-policy-simulator): $0.005 per call
@@ -1689,6 +1689,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Pageview Geo Aggregator](https://sipiteno.com/x402-tools/pageview-geo-aggregator) (pageview-geo-aggregator): $0.008 per call
 - [Paid Call Repeat Probability](https://sipiteno.com/x402-tools/paid-call-repeat-probability) (paid-call-repeat-probability): $0.01 per call
 - [Password Policy Strength Scorer](https://sipiteno.com/x402-tools/password-strength-policy-checker) (password-strength-policy-checker): $0.003 per call
+- [Pay Guard](https://sipiteno.com/x402-tools) (pay-guard): $1.99 per call
 - [Pay What You Want Analyzer](https://sipiteno.com/x402-tools/pay-what-you-want-analyzer) (pay-what-you-want-analyzer): $0.01 per call
 - [Payment Proof](https://sipiteno.com/x402-tools/payment-proof) (payment-proof): $0.004 per call
 - [Payment QR](https://sipiteno.com/x402-tools/payment-qr) (payment-qr): $0.002 per call
@@ -1745,6 +1746,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Scheduling Link Slug Checker](https://sipiteno.com/x402-tools/scheduling-link-slug-checker) (scheduling-link-slug-checker): $0.002 per call
 - [Live SEC EDGAR Filings API](https://sipiteno.com/x402-tools/sec-edgar-filings) (sec-edgar-filings): $0.01 per call
 - [security.txt RFC 9116 Audit](https://sipiteno.com/x402-tools/security-txt-audit) (security-txt-audit): $0.02 per call
+- [Seller Launch Check](https://sipiteno.com/x402-tools) (seller-launch-check): $2.49 per call
 - [Seller Proof Check](https://sipiteno.com/x402-tools/seller-proof-claim-audit) (seller-proof-claim-audit): $0.03 per call
 - [Seller Wash Revenue Score](https://sipiteno.com/x402-tools/seller-wash-revenue-score) (seller-wash-revenue-score): $0.02 per call
 - [SemVer Range Checker](https://sipiteno.com/x402-tools/semver-range-checker) (semver-range-checker): $0.003 per call
@@ -1780,6 +1782,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [Stablecoin Peg](https://sipiteno.com/x402-tools/stablecoin-peg) (stablecoin-peg): $0.002 per call
 - [Stack Trace Parser](https://sipiteno.com/x402-tools/stack-trace-parser) (stack-trace-parser): $0.01 per call
 - [Stock Quote](https://sipiteno.com/x402-tools/stock-quote) (stock-quote): $0.002 per call
+- [Store Buy Check](https://sipiteno.com/x402-tools) (store-buy-check): $2.99 per call
 - [Store Check](https://sipiteno.com/x402-tools/x402-store-check) (store-check): $0.05 per call
 - [Store Policy Card](https://sipiteno.com/x402-tools/store-policy) (store-policy): $0.10 per call
 - [Social Proof Audit](https://sipiteno.com/x402-tools/store-social-proof-audit) (store-social-proof-audit): $0.03 per call
