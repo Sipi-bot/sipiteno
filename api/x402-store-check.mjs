@@ -6,7 +6,7 @@
 // The buyer is charged (settle) only when the store was actually reached; if the store endpoint is
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
-import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure } from "./_lib/settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreMissing, sendReplayStoreUnavailable } from "./_lib/settlement-transfer-proof.mjs";
 import { isRealResult, storeCheckWouldCharge } from "./_lib/store-check-result.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
@@ -495,6 +495,12 @@ export default async function handler(req, res, deps = {}) {
     } catch (e) {
       return { transportError: "facilitator_unavailable", detail: String((e && e.message) || e).slice(0, 200) };
     }
+  }
+
+  // Refuse a Base payment before verify/settle when this deployment needs a replay store and none is complete.
+  if ((payRequirements.network === BASE_CHAIN || payRequirements.network === "base") && replayStoreMissing(env)) {
+    await record(503, { billed: "replay_store_unavailable", payer: null });
+    return sendReplayStoreUnavailable(res);
   }
 
   const verified = await facilitator("verify", payRequirements);

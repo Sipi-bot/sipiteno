@@ -27,6 +27,7 @@ const topic = (a) => "0x" + a.slice(2).toLowerCase().padStart(64, "0");
 
 let current = {};
 let settlements = 0;
+let verifications = 0;
 globalThis.fetch = (...args) => mockFetch(...args);
 
 function transfer(req, overrides = {}) {
@@ -144,7 +145,7 @@ async function mockFetch(url, opts = {}) {
       current.forwarded.push(body.paymentPayload.payload);
     }
     current.requirements = body.paymentRequirements;
-    if (u.endsWith("/verify")) return json({ isValid: true, payer: PAYER });
+    if (u.endsWith("/verify")) { verifications++; return json({ isValid: true, payer: PAYER }); }
     settlements++;
     clockOffset += current.options.elapsed || 0;
     const result = {
@@ -248,6 +249,7 @@ function storageEnv(st) {
 async function call(gate, scenario, options = {}) {
   current = { scenario, options, fast: options.fast !== false, waits: [], storage: options.storage };
   settlements = 0;
+  verifications = 0;
   const res = response();
   const network = options.network || "eip155:8453";
   const p = payment(gate === "store" || gate === "mcp-store" ? "50000" : gate === "research" ? "50000000" : "5000", network, options.permit2);
@@ -764,33 +766,72 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
 }
 
 
+function assertNotCharged(out, gate) {
+  if (gate === "mcp" || gate === "mcp-store") {
+    assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
+    assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
+    assert.equal(out.mcp.structuredContent.charged, false, JSON.stringify(out.mcp));
+    assert.equal(out.mcp.structuredContent.detail, "replay_store_unavailable");
+    assert.equal(out.mcp._meta, undefined);
+  } else {
+    assert.equal(out.res.code, 503, JSON.stringify(out.res.body));
+    assert.equal(out.res.body.charged, false, JSON.stringify(out.res.body));
+    assert.equal(out.res.body.detail, "replay_store_unavailable", JSON.stringify(out.res.body));
+    assert.equal(out.res.h["payment-response"], undefined);
+    assert.equal(out.res.h["x-payment-response"], undefined);
+    assert.ok(!JSON.stringify(out.res.body).includes("paid-content"));
+  }
+  assert.equal(settlements, 0, "settle must not run");
+  assert.equal(verifications, 0, "verify must not run");
+}
+
+const partialSos = { SOS_SUPABASE_URL: "https://db.test", SOS_SUPABASE_KEY: "test-key" };
+
 for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
-  await check(gate + ": production without a replay store fails closed", async () => {
-    const saved = process.env.VERCEL_ENV;
-    process.env.VERCEL_ENV = "production";
-    try {
-      const out = await call(gate, "correct", { env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" } });
-      if (gate === "mcp" || gate === "mcp-store") {
-        assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
-        assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
-        assert.equal(out.mcp.structuredContent.charged, "unknown");
-        assert.equal(out.mcp.structuredContent.detail, "replay_store_unavailable");
-        assert.equal(out.mcp._meta, undefined);
-      } else {
-        assertWithheld(out.res);
-        assert.equal(out.res.body.detail, "replay_store_unavailable", JSON.stringify(out.res.body));
-      }
-    } finally {
-      if (saved === undefined) delete process.env.VERCEL_ENV;
-      else process.env.VERCEL_ENV = saved;
+  for (const vercel of ["production", "preview"]) {
+    for (const [label, extra] of [["no store", {}], ["partial store", partialSos]]) {
+      await check(gate + ": " + vercel + " with " + label + " refuses before verify and settle", async () => {
+        const saved = process.env.VERCEL_ENV;
+        process.env.VERCEL_ENV = vercel;
+        const savedPartial = {};
+        for (const [k, v] of Object.entries(extra)) { savedPartial[k] = process.env[k]; process.env[k] = v; }
+        try {
+          const out = await call(gate, "correct", { env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: vercel, ...extra } });
+          assertNotCharged(out, gate);
+        } finally {
+          if (saved === undefined) delete process.env.VERCEL_ENV;
+          else process.env.VERCEL_ENV = saved;
+          for (const k of Object.keys(extra)) {
+            if (savedPartial[k] === undefined) delete process.env[k];
+            else process.env[k] = savedPartial[k];
+          }
+        }
+      });
+    }
+  }
+
+  await check(gate + ": runtime store failure after settle still fails closed", async () => {
+    const storage = newStorage("postgres");
+    storage.fail = true;
+    const out = await call(gate, "correct", { storage });
+    assert.equal(settlements, 1);
+    if (gate === "mcp" || gate === "mcp-store") {
+      assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
+      assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
+      assert.equal(out.mcp.structuredContent.charged, "unknown");
+      assert.equal(out.mcp.structuredContent.detail, "replay_store_unavailable");
+    } else {
+      assertWithheld(out.res);
+      assert.equal(out.res.body.detail, "replay_store_unavailable", JSON.stringify(out.res.body));
     }
   });
 
-  await check(gate + ": non-production without a replay store still delivers", async () => {
+  await check(gate + ": local with no VERCEL_ENV and no replay store still delivers", async () => {
     const saved = process.env.VERCEL_ENV;
     delete process.env.VERCEL_ENV;
     try {
       const out = await call(gate, "correct");
+      assert.equal(settlements, 1);
       if (gate === "mcp" || gate === "mcp-store") assert.equal(out.mcp.isError, undefined, JSON.stringify(out.mcp));
       else assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
     } finally {

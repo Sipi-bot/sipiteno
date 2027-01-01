@@ -1,6 +1,6 @@
 // Verify Base x402 settlement against the transaction's USDC Transfer logs.
 import { configuredPayTo } from "./pay-to.mjs";
-import { getBillingStore } from "./billing-store.mjs";
+import { getBillingStore, billingStoreKind } from "./billing-store.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
 
 export const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
@@ -122,6 +122,32 @@ export async function recordSettlementProofFailure(fn, startedAt = Date.now()) {
   }
 }
 
+
+// Any Vercel deployment (production or preview) must have a complete replay store
+// before a Base payment is verified or settled. A partial SOS config is not a store:
+// billingStoreKind is set only when all three SOS vars are present, or a KV/Upstash pair is.
+export function replayStoreRequired(env = process.env) {
+  const vercel = env && env.VERCEL_ENV;
+  return vercel === "production" || vercel === "preview";
+}
+
+export function replayStoreMissing(env = process.env) {
+  return replayStoreRequired(env) && billingStoreKind(env) === null;
+}
+
+export function sendReplayStoreUnavailable(res) {
+  res.setHeader("Retry-After", "60");
+  return res.status(503).json({
+    x402Version: 2,
+    error: "Settlement replay store is not configured",
+    code: "replay_store_unavailable",
+    charged: false,
+    retry_after: 60,
+    note: "no payment was taken",
+    detail: "replay_store_unavailable",
+  });
+}
+
 export async function verifyBaseSettlement({
   settled, verified, payload, requirements, fetch: fetchImpl = fetch,
   env = process.env, startedAt = Date.now(),
@@ -151,7 +177,7 @@ export async function verifyBaseSettlement({
       store = getBillingStore(env, { fetch: fetchImpl, postgresFetch: fetchImpl === globalThis.fetch ? undefined : fetchImpl });
       if (!store) {
         // Production must not deliver the same settlement twice when replay tracking is unavailable.
-        if (env && env.VERCEL_ENV === "production") return unknown("replay_store_unavailable");
+        if (replayStoreRequired(env)) return unknown("replay_store_unavailable");
         return result; // Local and test environments may run without a persistent store.
       }
       const key = "x402:settlement:8453:" + tx.toLowerCase();
