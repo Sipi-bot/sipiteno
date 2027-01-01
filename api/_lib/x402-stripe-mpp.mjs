@@ -191,7 +191,7 @@ export async function retrieveGrantedSpt(spt, env = process.env, deps = {}) {
 // Fail-closed validation of the retrieved granted token against the actual
 // Stripe card charge: same id, not deactivated, not expired (expires_at is Unix
 // SECONDS), same currency, enough remaining limit (max_amount minus captured)
-// for stripeMppAmount cents, and matching livemode when present.
+// for stripeMppAmount cents, and matching livemode.
 function validateGrantedSpt(token, spt, expectedCents, expectedLivemode) {
   if (!token || token.object !== "shared_payment.granted_token") return "spt is not a granted token";
   if (String(token.id || "") !== String(spt)) return "spt id mismatch";
@@ -206,7 +206,14 @@ function validateGrantedSpt(token, spt, expectedCents, expectedLivemode) {
   const captured = Number((token.usage_details && token.usage_details.amount_captured && token.usage_details.amount_captured.value) || 0);
   if (!Number.isFinite(captured) || captured < 0) return "spt usage unreadable";
   if (max - captured < expectedCents) return "spt insufficient remaining limit";
-  if (token.livemode != null && Boolean(token.livemode) !== Boolean(expectedLivemode)) return "spt livemode mismatch";
+  // QA r2 (P2.2): livemode must be PRESENT (boolean) and match exactly; an
+  // omitted livemode field fails closed instead of being skipped.
+  // OPEN: seller/grantee binding is still unconfirmed. The documented
+  // granted-token response has no seller field, and whether Stripe restricts
+  // this retrieve to the grantee can only be confirmed in Stripe test mode.
+  // Until then, the livemode check below is the only issuer-side binding we
+  // have; revisit once the seller field appears in the API docs.
+  if (typeof token.livemode !== "boolean" || token.livemode !== Boolean(expectedLivemode)) return "spt livemode mismatch";
   return null;
 }
 
