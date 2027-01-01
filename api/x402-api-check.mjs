@@ -9,6 +9,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { pinnedRedirectFetch } from "./_lib/ssrf-pinned-fetch.mjs";
 
 const FETCH_TIMEOUT_MS = 6000;
 const MAX_TXT_BYTES = 60000;
@@ -35,15 +36,18 @@ function normalizeTarget(raw) {
   return parsed.toString();
 }
 
+// DNS-pinned fetch: the socket connects only to a validated public address,
+// every redirect hop is re-validated, https->http downgrades are refused.
+// Any guard error fails closed to the existing unreachable result.
 async function fetchUrl(url) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const res = await fetch(url, {
+    const res = await pinnedRedirectFetch(url, {
       signal: controller.signal,
-      redirect: "follow",
+      redirect: "manual",
       headers: { "User-Agent": "Mozilla/5.0 (compatible; X402ApiCheck/1.0; +https://sipiteno.com/x402-api-check)" },
-    });
+    }, { deadlineMs: FETCH_TIMEOUT_MS });
     const reader = res.body?.getReader();
     let text = "";
     if (reader) {

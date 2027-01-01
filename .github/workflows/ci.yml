@@ -21,6 +21,8 @@ jobs:
       - run: npx eslint .
       - name: Discovery counts match the paid registry
         run: node scripts/check-discovery-counts.mjs
+      - name: x402 api-check SSRF DNS-pinning tests
+        run: node tests-x402/test-api-check-ssrf-pinned.mjs
       - name: email_send annotation test
         run: node tests-x402/test-mcp-email-send-annotation.mjs
       - name: x402 readiness verdict tests
