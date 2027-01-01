@@ -19,7 +19,10 @@ const ERROR_RESPONSE = {
     error: { type: "string", description: "Machine-readable error code" },
     hint: { type: "string", description: "How to fix the request" },
     note: { type: "string" },
-    charged: { type: "boolean" },
+    charged: {
+      description: "false: no payment was taken. \"unknown\": settlement was attempted but its outcome is uncertain (facilitator fault or timeout after the payment authorization was verified); retry after 60 seconds and do not re-sign the same payload.",
+      oneOf: [{ type: "boolean" }, { type: "string", enum: ["unknown"] }],
+    },
   },
   additionalProperties: true,
 };
@@ -529,7 +532,7 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
       op.responses["424"] = errorResponse("Upstream unavailable or timed out");
       const upstreamDocs = {
   "source-search": {
-    "503": "Every upstream search source failed or timed out, or CDP credentials are missing (charged: false; no payment was taken), or payment settlement failed (retry after 60 seconds and do not re-sign). No result is returned."
+    "503": "Every upstream search source failed or timed out, or CDP credentials are missing (charged: false; no payment was taken), or payment settlement failed after verification (charged: \"unknown\"; retry after 60 seconds and do not re-sign). No result is returned."
   },
   "x402-translate": {
     "502": "Translation provider failed, timed out, reached its quota, or returned an incomplete translation. No payment was taken (charged: false).",

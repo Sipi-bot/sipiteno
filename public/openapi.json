@@ -58065,7 +58065,7 @@
         ],
         "responses": {
           "503": {
-            "description": "Every upstream search source failed or timed out, or CDP credentials are missing (charged: false; no payment was taken), or payment settlement failed (retry after 60 seconds and do not re-sign). No result is returned.",
+            "description": "Every upstream search source failed or timed out, or CDP credentials are missing (charged: false; no payment was taken), or payment settlement failed after verification (charged: \"unknown\"; retry after 60 seconds and do not re-sign). No result is returned.",
             "content": {
               "application/json": {
                 "schema": {
@@ -178798,7 +178798,18 @@
             "type": "string"
           },
           "charged": {
-            "type": "boolean"
+            "description": "false: no payment was taken. \"unknown\": settlement was attempted but its outcome is uncertain (facilitator fault or timeout after the payment authorization was verified); retry after 60 seconds and do not re-sign the same payload.",
+            "oneOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "unknown"
+                ]
+              }
+            ]
           }
         },
         "additionalProperties": true

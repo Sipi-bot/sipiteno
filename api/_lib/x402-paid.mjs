@@ -221,6 +221,17 @@ export function settleNeedsFacilitatorFallback(settled) {
   return cls === "facilitator_fault" || cls === "unknown";
 }
 
+// True when a settle attempt's outcome is UNCERTAIN: transport error/timeout,
+// a facilitator fault, or an unclassifiable failure. The buyer's authorization
+// was verified and settlement started, so the payment may or may not have gone
+// through. A definite buyer-side failure (insufficient_funds etc.) is NOT
+// uncertain: settlement never happened and nothing was charged.
+export function settleOutcomeUncertain(settled) {
+  if (!settled || settled.success) return false;
+  if (settled.transportError) return true;
+  return classifySettleFailure(settled) !== "buyer_error";
+}
+
 // Fallback order (env X402_FACILITATOR_ORDER=payai,roundhouse,cdp), default
 // payai -> roundhouse -> cdp. Unknown ids are dropped; empty/invalid config
 // falls back to the default order.
@@ -1233,6 +1244,7 @@ export async function servePaid(tool, req, res, deps = {}) {
       : USE_CDP ? "cdp" : "payai";
   const facilitatorsTried = [primaryFacilitatorId];
   recordSettleOutcome(primaryFacilitatorId, settled);
+  const primarySettled = settled;
   const payloadAgnostic = payRequirements.network === BASE_CHAIN
     && exactBasePayloadFacilitatorAgnostic(payload, payRequirements);
   const primaryNeedsFallback = settleNeedsFacilitatorFallback(settled)
@@ -1261,15 +1273,24 @@ export async function servePaid(tool, req, res, deps = {}) {
     // their authorization was verified, the settlement failure is on our side.
     const stillFacilitatorFault = settleNeedsFacilitatorFallback(settled)
       || (payloadAgnostic && cdpSettleNeedsPayaiFallback(settled));
-    if (stillFacilitatorFault) {
+    // If ANY settlement attempt had an uncertain outcome and none succeeded,
+    // the buyer may have been charged: report charged:"unknown" (never false)
+    // and keep the do-not-re-sign guidance, even when the last attempt failed
+    // with a definite buyer-side error.
+    const uncertainSettle = settleOutcomeUncertain(primarySettled) || settleOutcomeUncertain(settled);
+    if (stillFacilitatorFault || uncertainSettle) {
       await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: null, settled: false, error: "facilitator_unavailable" });
       x402Track("x402_facilitator_fault", { tool: tool.slug, payer: settled.payer || verified.payer || null, facilitators_tried: facilitatorsTried.join(","), latency_ms: Date.now() - t0 });
       await record(503, { billed: "facilitator_fault", payer: settled.payer || verified.payer });
       res.setHeader("Retry-After", "60");
+      // Settlement already started and its outcome is uncertain (facilitator
+      // fault/timeout after verification): charged is "unknown", not false -
+      // the buyer may or may not have been charged. Never invite a re-sign.
       return res.status(503).json({
         x402Version: 2,
         error: "Facilitator unavailable",
         code: "facilitator_unavailable",
+        charged: "unknown",
         retry_after: 60,
         note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
         facilitators_tried: facilitatorsTried,
