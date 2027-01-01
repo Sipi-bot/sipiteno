@@ -11,7 +11,7 @@ import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./_li
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./_lib/referral.mjs";
 import { slimChallengeHeader, CELO_CHAIN, USDC_CELO, CELO_FACILITATOR, basePayaiWindowActive } from "./_lib/x402-paid.mjs";
-import { runAgenticHealth } from "./_lib/store-agentic-health.mjs";
+import { runAgenticHealth, isValidStoreDomain, AUDIT_DEADLINE_MS } from "./_lib/store-agentic-health.mjs";
 
 const DEFAULT_DOMAIN = "mudwtr.com";
 const CDP_FACILITATOR = "https://api.cdp.coinbase.com/platform/v2/x402";
@@ -79,38 +79,50 @@ export function isRealResult(result) {
 }
 
 
-// Shopify Storefront MCP answers (backend) OR a readable public homepage make a real result.
-// A WooCommerce store has no /api/mcp, so the backend alone reports every question as error.
+// Shared charge rule for every rail (x402 Base, BSC, Celo, Tempo) and the free preview:
+// Shopify Storefront MCP answers (backend) OR a homepage that is real store content.
+// agentic.reachable is true only for a 2xx homepage with content that is not an empty,
+// challenge, parked or maintenance page. A WooCommerce store has no /api/mcp, so the
+// backend alone reports every question as error.
 export function storeReached(backend, agentic) {
   return Boolean(isRealResult(backend) || (agentic && agentic.reachable));
 }
 
-export function mergeStoreResult(domain, backend, agentic) {
+export function mergeStoreResult(domain, backend, agentic, backendMeta = null) {
   const base = backend && typeof backend === "object" && Array.isArray(backend.questions)
     ? { ...backend }
     : { domain, checked_at: null, questions: [], score: null, verdict_label: "Shopify agent endpoint check unavailable" };
   if (!isRealResult(backend) && Array.isArray(base.questions)) {
-    base.shopify_agent_endpoint = "not_available";
-    base.shopify_agent_endpoint_note = "the store's Shopify /api/mcp endpoint did not answer; the agentic health checklist below is the result for this store";
+    if (backendMeta && backendMeta.answered === false) {
+      base.shopify_agent_endpoint = "unavailable";
+      base.shopify_agent_endpoint_note = "the Shopify check backend did not answer, so the Shopify /api/mcp questions could not be checked; the agentic health checklist below is the result for this store";
+    } else {
+      base.shopify_agent_endpoint = "not_available";
+      base.shopify_agent_endpoint_note = "the store's Shopify /api/mcp endpoint did not answer; the agentic health checklist below is the result for this store";
+    }
   }
   if (agentic && agentic.reachable && agentic.report) base.agentic_health = agentic.report;
-  else base.agentic_health = { status: "unavailable", error: (agentic && agentic.error) || null, note: "the public homepage could not be read, so the WooCommerce-style checklist was not scored" };
+  else base.agentic_health = { status: "unavailable", error: (agentic && agentic.error) || null, note: "the public homepage could not be read as store content, so the WooCommerce-style checklist was not scored" };
+  if (!(agentic && agentic.reachable && agentic.report)) base.partial = true;
+  else if (agentic.report.partial) base.partial = true;
   return base;
 }
 
 async function loadChecks(fetchImpl, domain, deps) {
+  const deadlineAt = Date.now() + (deps.auditDeadlineMs || AUDIT_DEADLINE_MS);
   let backend = null;
   let backendStatus = 0;
   const backendP = (async () => {
     try {
-      const r = await fetchImpl(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(5000) });
+      const budget = Math.max(1, Math.min(5000, deadlineAt - Date.now()));
+      const r = await fetchImpl(`https://store-check.fly.dev/api/check?domain=${encodeURIComponent(domain)}`, { signal: AbortSignal.timeout(budget) });
       backendStatus = r.status;
       if (r.ok) backend = await r.json().catch(() => null);
     } catch { backend = null; }
   })();
-  const healthP = runAgenticHealth(domain, { fetch: fetchImpl, lookup: deps.lookup }).catch((e) => ({ reachable: false, error: String((e && e.message) || e).slice(0, 80) }));
+  const healthP = runAgenticHealth(domain, { fetch: fetchImpl, lookup: deps.lookup, deadlineAt }).catch((e) => ({ reachable: false, error: String((e && e.message) || e).slice(0, 80) }));
   const [, health] = await Promise.all([backendP, healthP]);
-  return { backend, backendStatus, health };
+  return { backend, backendStatus, health, backendAnswered: Boolean(backend && typeof backend === "object") };
 }
 
 export default async function handler(req, res, deps = {}) {
@@ -172,7 +184,7 @@ export default async function handler(req, res, deps = {}) {
   const rawDomain = String(req.query.domain || "").trim().toLowerCase();
   const domainDefaulted = !rawDomain;
   const domain = rawDomain || DEFAULT_DOMAIN;
-  const domainValid = /^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain);
+  const domainValid = isValidStoreDomain(domain);
 
   const requirements = {
     scheme: "exact",
@@ -212,7 +224,7 @@ export default async function handler(req, res, deps = {}) {
   const resource = {
     url: RESOURCE_URL,
     description:
-      "Checks whether an AI shopping agent can buy from a store. For Shopify stores it asks the /api/mcp endpoint two policy questions (holiday delivery cutoff, return window). For every store it also runs a public agentic health checklist mirroring WooCommerce 11.4: HTTPS, WooCommerce detection, UCP profile at /.well-known/ucp, llms.txt, product structured data (price, image, brand, GTIN/MPN), policy pages and sitemap, with prioritized fixes. $0.05 USDC per call on Base. Not charged when the store cannot be reached.",
+      "Read-only audit of public store pages for AI shopping readiness (WooCommerce, Shopify, others). Asks a Shopify store's /api/mcp two policy questions (holiday delivery cutoff, return window) and reads homepage, one product page, /.well-known/ucp, /llms.txt, sitemap and robots.txt for a checklist mirroring public WooCommerce 11.4 items, with prioritized fixes. $0.05 per call. Not charged when the store is unreachable or serves an empty, challenge, parked or maintenance page.",
     mimeType: "application/json",
     serviceName: "Sipiteno Store Check",
     tags: ["shopify", "woocommerce", "ucp", "ai-agents", "ecommerce", "store-check", "x402"],
@@ -237,7 +249,7 @@ export default async function handler(req, res, deps = {}) {
               properties: {
                 domain: {
                   type: "string",
-                  description: "Shopify store domain to check, for example mudwtr.com. Defaults to mudwtr.com when omitted.",
+                  description: "Store domain to check (WooCommerce, Shopify or other), for example mudwtr.com. Defaults to mudwtr.com when omitted.",
                   pattern: "^[a-z0-9.-]+\\.[a-z]{2,}$",
                 },
               },
@@ -273,8 +285,24 @@ export default async function handler(req, res, deps = {}) {
                     required: ["key", "question", "answer", "verdict"],
                   },
                 },
-                score: { type: "integer", minimum: 0, maximum: 2 },
+                score: { type: ["integer", "null"], minimum: 0, maximum: 2 },
                 verdict_label: { type: "string" },
+                shopify_agent_endpoint: { type: "string", enum: ["not_available", "unavailable"] },
+                partial: { type: "boolean", description: "true when part of the checklist could not be checked, or the homepage checklist is unavailable" },
+                agentic_health: {
+                  type: "object",
+                  description: "Public agentic health checklist mirroring WooCommerce 11.4 items, or { status: \"unavailable\" } when the homepage was not readable store content.",
+                  properties: {
+                    status: { type: "string" },
+                    score: { type: ["integer", "null"], minimum: 0, maximum: 100 },
+                    partial: { type: "boolean" },
+                    platform_detected: { type: "string" },
+                    woocommerce_detected: { type: "boolean" },
+                    findings: { type: "array", items: { type: "object" } },
+                    prioritized_fixes: { type: "array", items: { type: "object" } },
+                  },
+                },
+                prioritized_fixes: { type: "array", items: { type: "object" } },
                 x402: { type: "object" },
               },
               required: ["domain", "questions", "score", "verdict_label"],
@@ -341,7 +369,7 @@ export default async function handler(req, res, deps = {}) {
   // settle the MPP credential only on a real answer. A backend failure never
   // charges - the credential is left unsettled and the agent can retry.
   if (tempoCred && !paymentHeader) {
-    const { backend, backendStatus, health: agentic } = await loadChecks(fetchImpl, domain, deps);
+    const { backend, backendStatus, health: agentic, backendAnswered } = await loadChecks(fetchImpl, domain, deps);
     const backendShaped = backend && typeof backend === "object" && Array.isArray(backend.questions);
     if (!backendShaped && !(agentic && agentic.reachable)) {
       await record(502, { billed: "tempo-unpaid", payer: null });
@@ -357,7 +385,7 @@ export default async function handler(req, res, deps = {}) {
         domain,
       });
     }
-    const result = mergeStoreResult(domain, backend, agentic);
+    const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
     const tempoPaid = await verifyTempoPayment({ path: "/api/x402-store-check", priceAtomic: "50000", method: "GET" }, req, process.env);
     if (!tempoPaid || !tempoPaid.ok) {
       await record(402, { billed: "tempo-invalid", payer: null });
@@ -446,7 +474,7 @@ export default async function handler(req, res, deps = {}) {
   // Run the check before settling. Settle only on a real result: if the backend fails, times out,
   // or could not reach the store's agent endpoint at all (every question "error"), return an error
   // and never call settle, so the signed payment is not used and the buyer is not charged.
-  const { backend, backendStatus, health: agentic } = await loadChecks(fetchImpl, domain, deps);
+  const { backend, backendStatus, health: agentic, backendAnswered } = await loadChecks(fetchImpl, domain, deps);
   const backendShaped = backend && typeof backend === "object" && Array.isArray(backend.questions);
   if (!backendShaped && !(agentic && agentic.reachable)) {
     await record(502, { billed: "paid", payer: verified.payer });
@@ -463,7 +491,7 @@ export default async function handler(req, res, deps = {}) {
       details: backendShaped ? backend.questions.map((q) => ({ key: q.key, answer: q.answer })) : [],
     });
   }
-  const result = mergeStoreResult(domain, backend, agentic);
+  const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
 
   const settled = await facilitator("settle", payRequirements);
   if (!settled.success) {

@@ -3,12 +3,23 @@
 // /llms.txt, the sitemap and robots.txt. Never creates a cart, never logs in, never places an order.
 // UCP businesses publish their profile at /.well-known/ucp (https://ucp.dev/specification/overview/).
 // Anything not proven from public evidence is "unable_to_check", never pass and never gap.
-import { fetchPublicHtml } from "./x402tools/html-audit-fetch.mjs";
-import { assertPublicHost, parsePublicUrl } from "./x402tools/net.mjs";
+import { fetchPublicHtml, sameSiteHost } from "./x402tools/html-audit-fetch.mjs";
+import { pinnedFetch, parsePublicUrl } from "./x402tools/net.mjs";
 import { UA } from "./x402tools/common.mjs";
 
 const DOC_TIMEOUT_MS = 5000;
 const MAX_DOC_BYTES = 1024 * 1024;
+// One deadline for the whole audit: DNS, homepage, documents, sitemap and product.
+export const AUDIT_DEADLINE_MS = 18000;
+
+// Bare public domain name: labels 1-63 chars, no empty labels, total <= 253.
+export function isValidStoreDomain(domain) {
+  const d = String(domain || "").trim().toLowerCase();
+  if (!d || d.length > 253) return false;
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) return false;
+  const labels = d.split(".");
+  return labels.every((l) => l.length >= 1 && l.length <= 63 && !l.startsWith("-") && !l.endsWith("-"));
+}
 
 export const AGENTIC_HEALTH_DISCLAIMER =
   "Automated read of public pages only: the homepage, one product page, /.well-known/ucp, /llms.txt, the sitemap and robots.txt. Admin settings, checkout completion and the full catalogue are not publicly observable, so unproven items are unable_to_check. Mirrors the public WooCommerce 11.4 agentic health checklist items; it is not WooCommerce's own checklist and not a compliance verdict.";
@@ -71,33 +82,69 @@ function imageOf(v) {
   return String(v);
 }
 
-// Same-site document fetch with the SSRF guard on every hop. Redirects may stay on the
-// same host or move between the bare domain and www; anything else is refused.
+async function readBoundedText(r, max) {
+  const reader = r.body && r.body.getReader ? r.body.getReader() : null;
+  if (!reader) {
+    const t = await r.text();
+    return { text: t.slice(0, max), truncated: t.length > max };
+  }
+  const dec = new TextDecoder("utf-8", { fatal: false });
+  let out = "", n = 0, truncated = false;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    n += value.length;
+    out += dec.decode(value, { stream: true });
+    if (n >= max) {
+      truncated = true;
+      try { await reader.cancel(); } catch { /* ignore */ }
+      break;
+    }
+  }
+  out += dec.decode();
+  return { text: out.slice(0, max), truncated };
+}
+
+function budgetMs(deps, cap) {
+  if (!deps.deadlineAt) return cap;
+  return Math.min(cap, deps.deadlineAt - Date.now());
+}
+
+// Same-site document fetch with the SSRF guard on every hop. Each hop is
+// resolved once, validated as public, and connected only to that address.
+// Redirects may stay on the same host or move between the bare domain and www;
+// anything else, and any https -> http downgrade, is refused.
 export async function fetchStoreDoc(origin, pathOrUrl, deps = {}) {
-  const fetchImpl = deps.fetch || globalThis.fetch;
-  const lookup = deps.lookup;
   const base = new URL(origin);
-  const sameSite = (u) => u.hostname === base.hostname || u.hostname === "www." + base.hostname || "www." + u.hostname === base.hostname;
   try {
     let url = new URL(pathOrUrl, origin).toString();
     for (let hop = 0; hop < 3; hop += 1) {
       const p = parsePublicUrl(url);
       if (!p.ok) return { ok: false, status: 0, error: p.error, final_url: url };
-      if (!sameSite(p.url)) return { ok: false, status: 0, error: "cross_origin_redirect", final_url: url };
-      let okHost;
-      try { okHost = await assertPublicHost(p.url.hostname, lookup); } catch { return { ok: false, status: 0, error: "dns_failed", final_url: url }; }
-      if (!okHost) return { ok: false, status: 0, error: "host_not_allowed", final_url: url };
-      const r = await fetchImpl(p.url.toString(), {
-        headers: { "User-Agent": UA, Accept: "application/json,text/plain,application/xml,text/xml,*/*;q=0.5" },
-        redirect: "manual",
-        signal: AbortSignal.timeout(deps.timeoutMs || DOC_TIMEOUT_MS),
-      });
-      if ([301, 302, 303, 307, 308].includes(r.status) && r.headers.get("location")) {
-        url = new URL(r.headers.get("location"), p.url).toString();
+      if (!sameSiteHost(p.url.hostname, base.hostname)) return { ok: false, status: 0, error: "cross_origin_redirect", final_url: url };
+      const budget = budgetMs(deps, deps.timeoutMs || DOC_TIMEOUT_MS);
+      if (budget <= 0) return { ok: false, status: 0, error: "deadline", final_url: url };
+      let r;
+      try {
+        r = await pinnedFetch(p.url.toString(), {
+          headers: { "User-Agent": UA, Accept: "application/json,text/plain,application/xml,text/xml,*/*;q=0.5" },
+          redirect: "manual",
+          signal: AbortSignal.timeout(budget),
+        }, { fetch: deps.fetch, lookup: deps.lookup, dnsTimeoutMs: budget });
+      } catch (e) {
+        const msg = String((e && e.message) || e || "fetch_failed");
+        if (msg === "host_not_allowed") return { ok: false, status: 0, error: "host_not_allowed", final_url: url };
+        throw e;
+      }
+      const loc = r.headers.get("location");
+      if ([301, 302, 303, 307, 308].includes(r.status) && loc) {
+        const next = new URL(loc, p.url);
+        if (p.url.protocol === "https:" && next.protocol === "http:") return { ok: false, status: 0, error: "https_downgrade_redirect", final_url: next.toString() };
+        url = next.toString();
         continue;
       }
-      const text = (await r.text()).slice(0, MAX_DOC_BYTES);
-      return { ok: r.status >= 200 && r.status < 300, status: r.status, text, content_type: String(r.headers.get("content-type") || ""), final_url: p.url.toString() };
+      const body = await readBoundedText(r, MAX_DOC_BYTES);
+      return { ok: r.status >= 200 && r.status < 300, status: r.status, text: body.text, truncated: body.truncated, content_type: String(r.headers.get("content-type") || ""), final_url: p.url.toString() };
     }
     return { ok: false, status: 0, error: "too_many_redirects", final_url: url };
   } catch (e) {
@@ -304,8 +351,11 @@ export function buildAgenticHealth({ home, docs, product }) {
   const gaps = findings.filter((f) => f.status === "gap").sort((a, b) => SEV_RANK[a.severity] - SEV_RANK[b.severity]);
   const prioritized_fixes = gaps.map((f, i) => ({ priority: i + 1, id: f.id, severity: f.severity, problem: f.detail, fix: f.fix || null }));
   const label = score == null ? "Not scored" : gaps.some((g) => g.severity === "high") ? "Not ready for AI shoppers: high-priority gaps" : gaps.length ? "Partly ready: medium or low gaps" : "Ready on the publicly visible checklist items";
+  const unchecked = findings.filter((f) => f.status === "unable_to_check").map((f) => f.id);
   return {
     checklist: "WooCommerce 11.4 agentic health checklist (public items)",
+    partial: unchecked.length > 0,
+    unable_to_check: unchecked,
     platform_detected: platform,
     woocommerce_detected: wooStrong,
     sampled_product_url: sampledUrl || productPageUrl,
@@ -320,23 +370,53 @@ export function buildAgenticHealth({ home, docs, product }) {
 
 const isMap = (s) => Boolean(s && s.ok && /<(?:sitemapindex|urlset)[\s>]/i.test(s.text || ""));
 
+// A homepage counts as store content only when it is a 2xx response with real
+// page content that is not a bot challenge, parking page or maintenance page.
+const CHALLENGE_RE = /just a moment\.\.\.|cf-browser-verification|challenge-platform|cf-challenge|_cf_chl_opt|cdn-cgi\/challenge|attention required! \| cloudflare|checking your browser before accessing|ddos protection by|sucuri website firewall|incapsula incident/i;
+const CF_ERROR_RE = /cdn-cgi\/styles\/cf\.errors|cf-error-details/i;
+const PARKED_RE = /this domain is parked|domain is parked|domain (?:name )?has been parked|parked (?:free|domain)|buy this domain|this domain (?:name )?is for sale|domain (?:name )?is for sale|sedoparking|parkingcrew|bodis\.com|afternic|dan\.com\/buy-domain|hugedomains/i;
+const MAINTENANCE_RE = /(?:under|scheduled|down for|undergoing) maintenance|maintenance mode|site is undergoing|be right back|back soon|temporarily unavailable|we'll be back/i;
+
+export function classifyHomepage(home) {
+  if (!home || !home.ok) return { real: false, reason: (home && home.error) || "unreachable" };
+  const status = Number(home.http_status || 0);
+  if (!(status >= 200 && status < 300) || status === 204 || status === 205) return { real: false, reason: "homepage_not_served" };
+  const html = String(home.html || "");
+  const mitigated = home.headers && typeof home.headers.get === "function" ? String(home.headers.get("cf-mitigated") || "") : "";
+  if (/challenge/i.test(mitigated)) return { real: false, reason: "challenge_page" };
+  const head = html.slice(0, 60000);
+  if (CF_ERROR_RE.test(head) || CHALLENGE_RE.test(head)) return { real: false, reason: "challenge_page" };
+  if (html.length < 800 && /window\.location(?:\.href)?\s*=\s*["']\/lander/i.test(html)) return { real: false, reason: "parked_page" };
+  const text = stripTags(html);
+  const title = (html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "";
+  if (PARKED_RE.test(title) || (PARKED_RE.test(text) && text.length < 2500)) return { real: false, reason: "parked_page" };
+  if (MAINTENANCE_RE.test(title) || (MAINTENANCE_RE.test(text) && text.length < 1200)) return { real: false, reason: "maintenance_page" };
+  const hasMedia = /<(?:img|picture|svg|video)\b/i.test(html);
+  if (text.length < 20 && !hasMedia) return { real: false, reason: "empty_homepage" };
+  return { real: true, reason: null };
+}
+
 // Runs the public audit for a bare domain. reachable=false means the store homepage
-// could not be read, so the caller must not charge on the strength of this audit.
+// could not be read as real store content, so the caller must not charge on the
+// strength of this audit. The whole audit shares one deadline (deps.deadlineAt).
 export async function runAgenticHealth(domain, deps = {}) {
   const host = String(domain || "").trim().toLowerCase();
+  const deadlineAt = deps.deadlineAt || (Date.now() + (deps.deadlineMs || AUDIT_DEADLINE_MS));
   const lookupOpt = deps.lookup ? { lookup: deps.lookup } : {};
-  let home = await fetchPublicHtml("https://" + host + "/", { ...deps, ...lookupOpt, timeoutMs: 6000 });
-  if (!home.ok && home.status !== 400 && !host.startsWith("www.")) {
-    const alt = await fetchPublicHtml("https://www." + host + "/", { ...deps, ...lookupOpt, timeoutMs: 6000 });
+  const base = { ...deps, ...lookupOpt, deadlineAt, sameSiteOnly: true };
+  const expired = () => Date.now() >= deadlineAt;
+  let home = await fetchPublicHtml("https://" + host + "/", { ...base, timeoutMs: 6000 });
+  if (!home.ok && home.status !== 400 && !host.startsWith("www.") && !expired()) {
+    const alt = await fetchPublicHtml("https://www." + host + "/", { ...base, timeoutMs: 6000 });
     if (alt.ok) home = alt;
   }
-  if (!home.ok) return { reachable: false, error: home.error || "unreachable", http_status: home.status || null };
-  const homeHtml0 = String(home.html || "");
-  if (/cdn-cgi\/styles\/cf\.errors|cf-error-details/i.test(homeHtml0) || (homeHtml0.length < 800 && /window\.location(?:\.href)?\s*=\s*["']\/lander/i.test(homeHtml0))) {
-    return { reachable: false, error: "store_page_not_served", http_status: home.http_status || null };
-  }
-  const origin = new URL(home.final_url).origin;
-  const d = { ...deps, ...lookupOpt };
+  if (!home.ok) return { reachable: false, error: home.error || "unreachable", http_status: home.http_status || home.status || null };
+  const verdict = classifyHomepage(home);
+  if (!verdict.real) return { reachable: false, error: verdict.reason, http_status: home.http_status || null };
+  let origin;
+  try { origin = new URL(home.final_url).origin; } catch { return { reachable: false, error: "store_page_not_served", http_status: home.http_status || null }; }
+  if (!sameSiteHost(new URL(origin).hostname, host)) return { reachable: false, error: "cross_origin_redirect", http_status: home.http_status || null };
+  const d = { ...base };
   const [ucp, llms, robots, wpSitemap] = await Promise.all([
     fetchStoreDoc(origin, "/.well-known/ucp", d),
     fetchStoreDoc(origin, "/llms.txt", d),
@@ -344,39 +424,42 @@ export async function runAgenticHealth(domain, deps = {}) {
     fetchStoreDoc(origin, "/wp-sitemap.xml", d),
   ]);
   let sitemap = wpSitemap;
-  if (!isMap(sitemap)) {
+  if (!isMap(sitemap) && !expired()) {
     const idx = await fetchStoreDoc(origin, "/sitemap_index.xml", d);
     if (isMap(idx)) sitemap = idx;
     else {
-      const plain = await fetchStoreDoc(origin, "/sitemap.xml", d);
+      const plain = expired() ? null : await fetchStoreDoc(origin, "/sitemap.xml", d);
       if (isMap(plain)) sitemap = plain;
       else {
         let fromRobots = null;
-        if (robots.ok) {
+        if (robots.ok && !expired()) {
           const m = String(robots.text || "").match(/^\s*sitemap:\s*(\S+)/im);
           if (m) fromRobots = await fetchStoreDoc(origin, m[1], d);
         }
         if (isMap(fromRobots)) sitemap = fromRobots;
-        else if (wpSitemap.status === 404 && idx.status === 404 && plain.status === 404) sitemap = plain;
-        else sitemap = [plain, idx, wpSitemap, fromRobots].find((s) => s && s.status && s.status !== 404) || plain;
+        else if (plain && wpSitemap.status === 404 && idx.status === 404 && plain.status === 404) sitemap = plain;
+        else sitemap = [plain, idx, wpSitemap, fromRobots].find((s) => s && s.status && s.status !== 404) || plain || wpSitemap;
       }
     }
   }
   let storeApiProduct = false;
   let productUrl = findProductLinks(home.html, origin)[0] || null;
-  if (!productUrl) {
+  if (!productUrl && !expired()) {
     const api = await fetchStoreDoc(origin, "/wp-json/wc/store/v1/products?per_page=1", d);
     if (api.ok) {
       try {
         const arr = JSON.parse(api.text || "");
         if (Array.isArray(arr) && arr[0] && arr[0].permalink) {
-          productUrl = String(arr[0].permalink);
-          storeApiProduct = true;
+          const link = new URL(String(arr[0].permalink), origin);
+          if (sameSiteHost(link.hostname, new URL(origin).hostname)) {
+            productUrl = link.toString();
+            storeApiProduct = true;
+          }
         }
       } catch { /* not the Store API */ }
     }
   }
-  if (!productUrl && isMap(sitemap)) {
+  if (!productUrl && isMap(sitemap) && !expired()) {
     const locs = sitemapLocs(sitemap.text);
     productUrl = locs.find((l) => /\/products?\/[^/?#]+\/?$/i.test(l)) || null;
     if (!productUrl) {
@@ -391,14 +474,23 @@ export async function runAgenticHealth(domain, deps = {}) {
     }
   }
   let product = null;
-  if (productUrl) {
+  if (productUrl && !expired()) {
     try {
-      const pu = new URL(productUrl);
-      if (pu.hostname.replace(/^www\./, "") === new URL(origin).hostname.replace(/^www\./, "")) {
-        product = await fetchPublicHtml(pu.toString(), { ...deps, ...lookupOpt, timeoutMs: 6000 });
+      const pu = new URL(productUrl, origin);
+      if (sameSiteHost(pu.hostname, new URL(origin).hostname)) {
+        product = await fetchPublicHtml(pu.toString(), { ...d, timeoutMs: 6000 });
+        if (product && product.ok && product.final_url && !sameSiteHost(new URL(product.final_url).hostname, host)) product = null;
       }
     } catch { product = null; }
   }
   const report = buildAgenticHealth({ home, docs: { ucp, llms, sitemap, robots, storeApiProduct }, product });
-  return { reachable: true, report: { homepage_url: home.final_url, ...report } };
+  const deadlineHit = expired();
+  return {
+    reachable: true,
+    report: {
+      homepage_url: home.final_url,
+      ...report,
+      ...(deadlineHit ? { partial: true, deadline_reached: true } : {}),
+    },
+  };
 }
