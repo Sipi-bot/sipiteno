@@ -34,7 +34,9 @@ const fetchMock = async (url, opts = {}) => {
   if (u === "https://kv.test") {
     const cmd = JSON.parse(opts.body);
     log.push(cmd[0]);
-    if (cmd[0] === "SET") { if (kv.has(cmd[1])) return json({ result: null }); kv.add(cmd[1]); return json({ result: "OK" }); }
+    if (cmd[0] === "SET") {
+      if (cmd.includes("XX")) return json({ result: kv.has(cmd[1]) ? "OK" : null });
+      if (kv.has(cmd[1])) return json({ result: null }); kv.add(cmd[1]); return json({ result: "OK" }); }
     if (cmd[0] === "DEL") { const had = kv.delete(cmd[1]); return json({ result: had ? 1 : 0 }); }
     if (cmd[0] === "PING") return json({ result: "PONG" });
     return json({ result: null });
