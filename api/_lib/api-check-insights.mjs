@@ -127,14 +127,21 @@ function networkReport(accepts) {
   };
 }
 
-function normalizeRoute(value) {
-  if (typeof value !== "string") return null;
+function normalizeRoute(value, { ignoreCase = false, ignoreQuery = false } = {}) {
+  if (typeof value !== "string" || !value.trim()) return null;
   try {
     const u = new URL(value);
-    if (u.protocol !== "http:" && u.protocol !== "https:") return null;
-    u.hash = "";
-    u.pathname = u.pathname.replace(/\/+$/, "") || "/";
-    return u.toString();
+    if ((u.protocol !== "http:" && u.protocol !== "https:") || u.username || u.password) return null;
+    let host = u.hostname.toLowerCase().replace(/\.$/, "");
+    if (host.startsWith("www.")) host = host.slice(4);
+    if (!host) return null;
+    // Decode once per segment so an encoded slash remains distinct from a separator.
+    const segments = u.pathname.split("/").map((segment) => {
+      const decoded = decodeURIComponent(segment);
+      return ignoreCase ? decoded.toLowerCase() : decoded;
+    });
+    while (segments.length > 1 && segments[segments.length - 1] === "") segments.pop();
+    return JSON.stringify([host + (u.port ? ":" + u.port : ""), segments, ignoreQuery ? "" : u.search]);
   } catch {
     return null;
   }
@@ -164,14 +171,26 @@ async function readJson(response) {
   return JSON.parse(Buffer.concat(chunks).toString("utf8"));
 }
 
-export async function lookupBazaar(target, payTo, { timeoutMs = BAZAAR_TIMEOUT_MS } = {}) {
-  if (typeof payTo !== "string" || !/^[A-Za-z0-9:_-]{1,128}$/.test(payTo)) return unknownBazaar("no_readable_pay_to");
+const BAZAAR_CACHE_MS = 5 * 60 * 1000;
+const BAZAAR_CACHE_MAX = 50;
+const bazaarCache = new Map();
+
+export function clearBazaarCache() {
+  bazaarCache.clear();
+}
+
+async function loadBazaarIndex(payTo, timeoutMs) {
+  const key = /^0x[0-9a-fA-F]+$/.test(payTo) ? payTo.toLowerCase() : payTo;
+  const cached = bazaarCache.get(key);
+  if (cached && cached.expires > Date.now()) return cached.index;
+  if (cached) bazaarCache.delete(key);
+
   const controller = new AbortController();
   let timer;
   const timeout = new Promise((resolve) => {
     timer = setTimeout(() => {
       controller.abort();
-      resolve(unknownBazaar("timeout"));
+      resolve({ error: "timeout" });
     }, timeoutMs);
   });
 
@@ -190,14 +209,18 @@ export async function lookupBazaar(target, payTo, { timeoutMs = BAZAAR_TIMEOUT_M
     const data = await readJson(response);
     const total = data?.pagination?.total;
     if (!isObj(data) || !Array.isArray(data.resources) || !Number.isSafeInteger(total) || total < 0) throw new Error("invalid_response");
-    if (data.pagination.offset !== undefined && data.pagination.offset !== offset) throw new Error("invalid_pagination");
+    if (data.pagination.offset !== offset) throw new Error("invalid_pagination");
     if (data.payTo !== undefined && (typeof data.payTo !== "string" || !sameToken(data.payTo, payTo))) throw new Error("pay_to_mismatch");
     for (const r of data.resources) {
       if (!isObj(r) || typeof r.resource !== "string") throw new Error("invalid_response");
     }
     const expected = Math.min(BAZAAR_PAGE_SIZE, Math.max(0, total - offset));
     if (data.resources.length !== expected) throw new Error("incomplete_page");
-    return { resources: data.resources, total };
+    const resources = data.resources.map((r) => ({
+      resource: r.resource,
+      calls: r.quality?.l30DaysTotalCalls ?? r.l30DaysTotalCalls,
+    }));
+    return { resources, total };
   };
 
   const run = async () => {
@@ -205,6 +228,7 @@ export async function lookupBazaar(target, payTo, { timeoutMs = BAZAAR_TIMEOUT_M
       const first = await page(0);
       const total = first.total;
       const resources = [...first.resources];
+      const seen = new Set(first.resources.map((r) => r.resource));
       const pages = Math.min(BAZAAR_MAX_PAGES, Math.ceil(total / BAZAAR_PAGE_SIZE));
       for (let p = 1; p < pages; p += 4) {
         const offsets = [];
@@ -212,24 +236,21 @@ export async function lookupBazaar(target, payTo, { timeoutMs = BAZAAR_TIMEOUT_M
         const batch = await Promise.all(offsets.map(page));
         for (const item of batch) {
           if (item.total !== total) throw new Error("index_changed");
+          // A page containing only resources already read did not advance.
+          if (item.resources.length && item.resources.every((r) => seen.has(r.resource))) throw new Error("pagination_not_advancing");
+          for (const r of item.resources) seen.add(r.resource);
           resources.push(...item.resources);
         }
       }
-      const wanted = normalizeRoute(target);
-      const matches = resources.filter((r) => wanted !== null && normalizeRoute(r.resource) === wanted);
-      if (!matches.length && resources.length < total) return unknownBazaar("page_limit");
-      const result = { status: "known", total, indexed: matches.length > 0 };
-      for (const hit of matches) {
-        const calls = hit.quality?.l30DaysTotalCalls ?? hit.l30DaysTotalCalls;
-        if (typeof calls === "number" && Number.isFinite(calls) && calls >= 0) {
-          result.l30DaysTotalCalls = calls;
-          break;
-        }
-      }
-      return result;
+      if (controller.signal.aborted) return { error: "timeout" };
+      const index = { resources, total };
+      bazaarCache.delete(key);
+      while (bazaarCache.size >= BAZAAR_CACHE_MAX) bazaarCache.delete(bazaarCache.keys().next().value);
+      bazaarCache.set(key, { index, expires: Date.now() + BAZAAR_CACHE_MS });
+      return index;
     } catch {
       controller.abort();
-      return unknownBazaar("unavailable");
+      return { error: "unavailable" };
     }
   };
 
@@ -238,6 +259,47 @@ export async function lookupBazaar(target, payTo, { timeoutMs = BAZAAR_TIMEOUT_M
   } finally {
     clearTimeout(timer);
   }
+}
+
+export async function lookupBazaar(target, payTo, { timeoutMs = BAZAAR_TIMEOUT_MS, originalTarget = null } = {}) {
+  if (typeof payTo !== "string" || !/^[A-Za-z0-9:_-]{1,128}$/.test(payTo)) return unknownBazaar("no_readable_pay_to");
+  if (normalizeRoute(target) === null) return unknownBazaar("final_url_unresolved");
+  const index = await loadBazaarIndex(payTo, timeoutMs);
+  if (index.error) return unknownBazaar(index.error);
+  const { resources, total } = index;
+
+  const candidates = [target];
+  if (originalTarget && normalizeRoute(originalTarget) !== null) candidates.push(originalTarget);
+  let matches = [];
+  for (const ignoreCase of [false, true]) {
+    for (const candidate of candidates) {
+      const wanted = normalizeRoute(candidate, { ignoreCase });
+      matches = resources.filter((r) => normalizeRoute(r.resource, { ignoreCase }) === wanted);
+      if (matches.length) break;
+    }
+    if (matches.length) break;
+  }
+
+  if (!matches.length) {
+    if (resources.length < total) return unknownBazaar("page_limit");
+    // An unparsable listing or a listing that differs only by query string is not
+    // enough to claim that the checked route is absent.
+    const loose = candidates.map((c) => normalizeRoute(c, { ignoreCase: true, ignoreQuery: true }));
+    for (const r of resources) {
+      const n = normalizeRoute(r.resource, { ignoreCase: true, ignoreQuery: true });
+      if (n === null || loose.includes(n)) return unknownBazaar("ambiguous_index_match");
+    }
+  }
+
+  const result = { status: "known", total, indexed: matches.length > 0 };
+  for (const hit of matches) {
+    const calls = hit.calls;
+    if (typeof calls === "number" && Number.isFinite(calls) && calls >= 0) {
+      result.l30DaysTotalCalls = calls;
+      break;
+    }
+  }
+  return result;
 }
 
 export async function checkerInsights(probe, target) {
@@ -249,7 +311,7 @@ export async function checkerInsights(probe, target) {
     if (!accepts) {
       bazaar = unknownBazaar("terms_unreadable");
     } else {
-      bazaar = await lookupBazaar(target, accepts[0].payTo);
+      bazaar = await lookupBazaar(probe.url, accepts[0].payTo, { originalTarget: target });
       if (wallets.length > 1 && bazaar.status === "known") bazaar.multiple_wallets = true;
     }
     return { payment_networks: networks, coinbase_bazaar: bazaar };

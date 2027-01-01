@@ -57,7 +57,7 @@ async function fetchUrl(url) {
       }
       try { await reader.cancel(); } catch {}
     }
-    return { status: res.status, text, headers: res.headers };
+    return { status: res.status, text, headers: res.headers, url: res.url };
   } catch {
     return { status: 0, text: "", headers: new Headers() };
   } finally {

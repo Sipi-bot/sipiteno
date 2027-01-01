@@ -55,7 +55,7 @@ button:disabled{opacity:.6}
 <h2 id="headline"></h2>
 <div id="checks"></div>
 <div class="kit" id="kit"></div>
-<div id="checker-insights"></div>
+<div id="checker-insights" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
 <div class="leadform">
 <form data-lead-magnet>
@@ -89,8 +89,8 @@ if(!r.ok){document.getElementById('headline').textContent=j.error||'Check failed
 document.getElementById('headline').textContent=j.headline;
 document.getElementById('checks').innerHTML=j.checks.map(c=>'<div class="check '+(c.pass?'pass':'fail')+'"><span class="mark">'+(c.pass?'\u2713':'\u2717')+'</span><span><b>'+esc(c.check.replace(/_/g,' '))+'</b> - '+esc(c.note)+'</span></div>').join('');
 document.getElementById('kit').innerHTML='<b>What next:</b> '+esc(j.what_next)+'<br><a href="'+esc(j.kit_url)+'" rel="nofollow">Get the x402 Listing Kit ($19)</a>';
-window.renderCheckerInsights?.(j);
 res.style.display='block';
+window.renderCheckerInsights?.(j);
 }catch(err){document.getElementById('headline').textContent='Check failed - try again';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';res.style.display='block';}
 finally{b.disabled=false;b.textContent='Check my endpoint';}
 });
@@ -101,7 +101,7 @@ finally{b.disabled=false;b.textContent='Check my endpoint';}
 const box=document.getElementById('checker-insights');
 if(!box)return;
 const style=document.createElement('style');
-style.textContent='#checker-insights section{margin-top:20px;border-top:1px solid var(--line);padding-top:18px;font-size:.95rem}#checker-insights h3{margin:12px 0 6px;font-size:1rem}#checker-insights section>h3:first-child{margin-top:0}#checker-insights p{margin:8px 0}#checker-insights ul{margin:6px 0 12px;padding-left:20px;overflow-wrap:anywhere}#checker-insights .kit{margin-top:12px}';
+style.textContent='#f input,#f button{min-width:0;max-width:100%}#f{flex-wrap:wrap}#result,#checker-insights,#checker-insights p{overflow-wrap:anywhere}#checker-insights section{margin-top:20px;border-top:1px solid var(--line);padding-top:18px;font-size:.95rem}#checker-insights h3{margin:12px 0 6px;font-size:1rem}#checker-insights section>h3:first-child{margin-top:0}#checker-insights p{margin:8px 0}#checker-insights ul{margin:6px 0 12px;padding-left:20px;overflow-wrap:anywhere}#checker-insights .kit{margin-top:12px}';
 document.head.appendChild(style);
 function el(tag,text,parent,cls){
  const n=document.createElement(tag);
@@ -141,7 +141,8 @@ window.renderCheckerInsights=function(j){
  }
  const b=j&&j.coinbase_bazaar;
  const bs=el('section',null,box);bs.id='coinbase-bazaar';
- if(!b||b.status!=='known'){
+ if(!b||b.status!=='known'||typeof b.indexed!=='boolean'){
+   el('h3','Coinbase Bazaar',bs);
   el('p',"We couldn't check Coinbase Bazaar for this endpoint.",bs);
   return;
  }
