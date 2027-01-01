@@ -34,7 +34,9 @@ export function extract(html, baseUrl) {
   const canonical = meta(html, /<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
   const lang = meta(html, /<html[^>]+lang=["']([^"']+)["']/i);
   let body = (html.match(/<body[\s\S]*<\/body>/i) || [html])[0];
-  body = body.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style|noscript|svg|template|iframe|form|nav|footer|aside|head)[\s\S]*?<\/\1>/gi, " ");
+  body = body.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style|noscript|svg|template|iframe|nav|footer|aside|head)[\s\S]*?<\/\1>/gi, " ")
+  // Keep readable text inside <form>, but drop the form controls themselves.
+  .replace(/<(textarea|select|button)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<input\b[^>]*>/gi, " ");
   const main = (body.match(/<(main|article)[\s\S]*?<\/\1>/i) || [null])[0];
   if (main && main.length > 400) body = main;
   const links = [];
@@ -143,7 +145,9 @@ export const pageReadTool = {
     if (ctype && !/^(text\/|application\/(xhtml\+xml|xml|json))/.test(ctype)) return { ok: false, status: 424, error: "unsupported_content_type:" + ctype, note: "only HTML, text, XML or JSON pages are supported, so no payment was taken" };
     const raw = await readBody(r, MAX_BYTES);
     // HTTP 200 CAPTCHA mentions are judged by classifyContent on visible text (see content-classifier.mjs).
-    const wall = botWall(r.status, raw, r.headers).filter((w) => !(w === "captcha_or_robot_check" && r.status < 400));
+    // HTTP 200 CAPTCHA mentions and the passive Cloudflare jsd script are judged by
+    // classifyContent; only cf-mitigated, cf-chl or _cf_chl_opt mark an active challenge.
+    const wall = botWall(r.status, raw, r.headers).filter((w) => !(w === "cloudflare_challenge" && r.status < 400 && !/challenge/i.test(String(r.headers.get("cf-mitigated") || "")) && !/cf-chl|_cf_chl_opt|just a moment/i.test(raw))).filter((w) => !(w === "captcha_or_robot_check" && r.status < 400));
     if (wall.length) return { ok: false, status: 424, error: "bot_wall_or_block_page", note: "the site served a block/challenge page instead of content, so no payment was taken", details: wall };
     if (r.status >= 400) return { ok: false, status: 424, error: "origin_http_" + r.status, note: "the origin returned an error, so no payment was taken" };
     let ex;

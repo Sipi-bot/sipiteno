@@ -592,6 +592,11 @@ import { stripeMppChallengeFor, verifyStripeMppPayment, hasStripeMppCredential }
 const DEADLINE_TOOL_SLUGS = new Set(["web-search", "page-read", "web-page-markdown"]);
 const REQUEST_DEADLINE_MS = 28000;
 const MIN_SETTLE_BUDGET_MS = 3000;
+// Base settlement is followed by receipt polling (up to 7 s, ending by 27 s from
+// request start) and the replay claim/log. Start settle only while all of that
+// still fits: no later than 17 s from request start, and cap the settle call.
+const BASE_SETTLE_START_CUTOFF_MS = 17000;
+const BASE_SETTLE_CALL_CAP_MS = 3000;
 
 // B1 17 Dec: the PAYMENT-REQUIRED header must stay under 1.8 KB (large base64
 // blobs trip HEADERS_OVERFLOW in Node/edge proxies before the client signs).
@@ -1330,6 +1335,21 @@ export async function servePaid(tool, req, res, deps = {}) {
     if (!deadlineApplies) return 25000;
     return Math.max(1000, Math.min(25000, requestDeadlineAt - Date.now()));
   }
+  function settleCallTimeoutMs(endpoint) {
+    const base = deadlineTimeoutMs();
+    if (!deadlineApplies || endpoint !== "settle") return base;
+    return Math.max(1000, Math.min(base, BASE_SETTLE_CALL_CAP_MS));
+  }
+  // Release a pre-verification replay reservation (release branches reserve
+  // before verify) before any refusal that happens before settlement, so the
+  // buyer can retry with the same payment. On main there is no reservation.
+  async function releaseReservationIfHeld() {
+    if (typeof reservation === "undefined" || !reservation) return;
+    try {
+      const mod = await import("./settlement-transfer-proof.mjs");
+      if (typeof mod.releaseReplaySlot === "function") await mod.releaseReplaySlot(reservation, env, fetchImpl);
+    } catch { /* nothing to release */ }
+  }
   async function facilitator(endpoint, reqs, { forcePayai = false, facilitator: forcedId = null } = {}) {
     const railReqs = reqs || requirements;
     const isCeloRail = railReqs.network === CELO_CHAIN;
@@ -1361,7 +1381,7 @@ export async function servePaid(tool, req, res, deps = {}) {
           paymentPayload: facilitatorPayload(),
           paymentRequirements: railReqs,
         }),
-        signal: AbortSignal.timeout(deadlineTimeoutMs()),
+        signal: AbortSignal.timeout(settleCallTimeoutMs(endpoint)),
       });
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
       if (ext) lastExtensionResponses = ext;
@@ -1414,7 +1434,11 @@ export async function servePaid(tool, req, res, deps = {}) {
     });
   }
 
-  if (deadlineApplies && requestDeadlineAt - Date.now() < MIN_SETTLE_BUDGET_MS) {
+  const baseReceiptChecked = payRequirements.network === BASE_CHAIN || payRequirements.network === "base";
+  const settleTooLate = deadlineApplies && (requestDeadlineAt - Date.now() < MIN_SETTLE_BUDGET_MS
+    || (baseReceiptChecked && Date.now() - requestStartedAt > BASE_SETTLE_START_CUTOFF_MS));
+  if (settleTooLate) {
+    await releaseReservationIfHeld();
     await record(504, { billed: "deadline_before_settle", payer: verified.payer || null });
     return res.status(504).json({ error: "deadline_exceeded_before_settlement", charged: false, note: "too little time remained to settle safely, so no payment was taken; please retry" });
   }
@@ -1442,7 +1466,12 @@ export async function servePaid(tool, req, res, deps = {}) {
     /pending|processing|in[_ -]?progress/i.test(String(settled.errorReason || settled.invalidReason || settled.status || ""))
     || Boolean(settlementTransaction(settled))
   );
-  const deadlineBlocksFallback = deadlineApplies && requestDeadlineAt - Date.now() < MIN_SETTLE_BUDGET_MS;
+  // A settle call that hit its cap has an unknown outcome; do not spend another
+  // capped call on a fallback before receipt verification.
+  const primarySettleTimedOut = deadlineApplies && Boolean(primarySettled && primarySettled.transportError)
+    && /timeout|abort/i.test(String(primarySettled.transportError) + " " + String(primarySettled.detail || ""));
+  const deadlineBlocksFallback = primarySettleTimedOut || deadlineApplies && (requestDeadlineAt - Date.now() < MIN_SETTLE_BUDGET_MS
+    || (baseReceiptChecked && Date.now() - requestStartedAt > BASE_SETTLE_START_CUTOFF_MS));
   const primaryNeedsFallback = !deadlineBlocksFallback && !primaryAlreadySubmitted && (settleNeedsFacilitatorFallback(settled)
     || (USE_CDP && payloadAgnostic && cdpSettleNeedsPayaiFallback(settled)));
   if (primaryNeedsFallback && payloadAgnostic) {

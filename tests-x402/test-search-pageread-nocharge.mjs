@@ -225,6 +225,167 @@ for (const [T, up] of [[pageReadTool, async () => html(goodPage)], [webPageMarkd
   }
 }
 
+
+// ---- QA #168 round 2 vectors (2 Jan 2027): padded walls, localized errors, false rejects ----
+const wrap=(title,body)=>'<html><head><title>'+title+'</title></head><body>'+body+'</body></html>';
+
+const lorem="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. ".repeat(12);
+const links=Array.from({length:45},(_,i)=>'<div><a href="/topic'+i+'">Popular topic number '+i+' and related reading</a></div>').join("");
+const nav='<nav>'+Array.from({length:45},(_,i)=>'<a href="/topic'+i+'">Popular topic number '+i+'</a>').join("")+'</nav>';
+const patches={
+ hidden:x=>x+'<div style="display:none">'+lorem+'</div>',
+ hiddenAttr:x=>x+'<div hidden>'+lorem+'</div>',
+ nav:x=>nav+x,
+ divlinks:x=>links+x,
+ lorem:x=>x+'<p>'+lorem+'</p>'
+};
+const bases={
+ cf:["Just a moment...","<h1>Just a moment...</h1><p>Checking your browser before accessing the site.</p>"],
+ cfBody:["site.example","<p>Checking your browser before accessing the site. Verify you are human.</p>"],
+ login:["Sign in","<h1>Sign in</h1><p>Please log in to view this page.</p><form><input name=u><input type=password></form>"],
+ loginBody:["Members area | Brand","<div>Please log in to view this page.</div><form><input type=password></form>"],
+ access:["Access Denied","<h1>Access Denied</h1><p>You don't have permission to access /article on this server.</p><p>Reference #18.abcd</p>"],
+ soft:["Page not found | Brand","<h2>Page not found</h2><p>Sorry, the page you are looking for does not exist.</p>"]
+};
+let r3cases=[];
+const add=(group,name,page)=>r3cases.push({group,name,page});
+for(const [bn,[t,b]] of Object.entries(bases)){
+ add("bad",bn+" base",wrap(t,b));
+ for(const [pn,f] of Object.entries(patches))add("bad",bn+" +"+pn,wrap(t,f(b)));
+}
+
+add("bad","404 title",wrap("Page not found | Brand","<p>We're sorry.</p>"));
+add("bad","404 oops",wrap("Oops","<h1>Oops!</h1><p>We couldn't find what you were looking for.</p><a href='/'>Go home</a>"));
+add("bad","404 oops padded",wrap("Oops","<h1>Oops!</h1><p>We couldn't find what you were looking for.</p>"+links));
+add("bad","404 german",wrap("Seite nicht gefunden","<h1>Seite nicht gefunden</h1><p>Die angeforderte Seite existiert leider nicht.</p>"));
+add("bad","404 spanish",wrap("Página no encontrada","<h1>Página no encontrada</h1><p>Lo sentimos, la página que buscas no existe.</p>"));
+add("bad","404 french",wrap("Page introuvable","<h1>Page introuvable</h1><p>La page demandée n'existe pas.</p>"));
+add("bad","parked german",wrap("site.example","<h1>Diese Domain steht zum Verkauf</h1><p>Kaufen Sie diese Domain noch heute.</p>"));
+add("bad","parked spanish",wrap("site.example","<h1>Este dominio está en venta</h1><p>Compra este dominio hoy.</p>"));
+add("bad","parked french",wrap("site.example","<h1>Ce nom de domaine est à vendre</h1><p>Contactez le propriétaire.</p>"));
+add("bad","parked ukrainian",wrap("site.example","<h1>Цей домен продається</h1><p>Купіть цей домен сьогодні.</p>"));
+add("bad","cf german",wrap("Nur einen Moment...","<h1>Nur einen Moment…</h1><p>site.example wird überprüft.</p>"));
+add("bad","cf lowercase dots",wrap("","<h2>Checking the site connection is secure</h2><p>Please wait while we verify your browser.</p>"));
+add("bad","cf turnstile no header",wrap("site.example","<p>Complete the verification below to continue.</p><div class='cf-turnstile'></div><script src='https://challenges.cloudflare.com/turnstile/v0/api.js'><\/script>"));
+add("bad","cf verify hyphen",wrap("site.example","<h2>Verify you're a human</h2><p>Review the security of your connection before proceeding.</p>"+lorem+"<script>window._cf_chl_opt={};<\/script>"));
+add("bad","captcha html",wrap("site.example","<p>Solve this task to continue reading the document.</p><iframe src='https://www.google.com/recaptcha/api2/anchor'></iframe>"));
+add("bad","access long no marker",wrap("Access Denied | Brand","<h1>Access Denied</h1><p>You are not authorized to view this resource.</p><footer>"+lorem+"</footer>"));
+add("bad","access long visible",wrap("Access Denied | Brand","<h1>Access Denied</h1><p>You are not authorized to view this resource.</p>"+links));
+add("bad","cookie wall long",wrap("Before you continue","<h1>We value your privacy</h1><p>You must accept cookies to continue reading this page.</p>"+lorem));
+add("bad","js long noscript",wrap("Brand app","<div id='root'></div><noscript>Please enable JavaScript to run this app.</noscript><script>var a=1;<\/script>"));
+add("bad","error json",{type:"application/json",body:JSON.stringify({error:"Forbidden"})});
+add("bad","error json timestamp",{type:"application/json",body:JSON.stringify({timestamp:"2027-01-02T00:00:00Z",status:404,error:"Not Found",path:"/article"})});
+add("bad","form only contact",wrap("Contact us","<form><h1>Contact us</h1><p>Call our office at 123 456 789.</p><input></form>"));
+add("bad","nav only",wrap("Brand",nav));
+add("bad","aside only",wrap("Brand","<aside><p>Some sidebar text that is not delivered.</p></aside>"));
+
+const article="This guide explains the underlying concepts and gives practical steps for developers. ".repeat(16);
+add("good","product short",wrap("Blue Ceramic Mug | Shop","<h1>Blue Ceramic Mug</h1><p>A handmade ceramic mug holding 350 ml. Made in Athens from locally sourced clay.</p><p>Price: 18 EUR. Dishwasher and microwave safe. Free shipping on orders over 50 EUR.</p><form><button>Add to cart</button></form>"));
+add("good","docs short",wrap("Installation | Docs","<h1>Installation</h1><p>Install the package with npm install example-sdk. Import the client and call connect to open a connection.</p><pre>npm install example-sdk</pre>"));
+add("good","docs js",wrap("Installation | Docs","<h1>Installation</h1><p>The dashboard requires JavaScript to render charts. Install the package and open the local server to see the charts.</p>"));
+add("good","docs login",wrap("Authentication | Docs","<h1>Authentication</h1><p>Create an API key in the dashboard. Users must sign in first, then generate a token and send it as a bearer header.</p>"));
+add("good","login best practices short",wrap("Login best practices","<h1>Login best practices</h1><p>Use unique passwords, enable multifactor authentication and rate-limit repeated attempts. Store only salted password hashes.</p>"));
+add("good","login best practices long",wrap("Login best practices","<h1>Login best practices</h1><p>"+article+"</p>"));
+add("good","404 article short",wrap("How to fix 404 errors","<h1>How to fix 404 errors</h1><p>Check your web server logs, verify the requested URL and add redirects for moved content.</p>"));
+add("good","404 article long",wrap("Understanding HTTP 404","<h1>Understanding HTTP 404</h1><p>"+article+"</p>"));
+add("good","troubleshooting long",wrap("Troubleshooting | Docs","<h1>Common problems</h1><p>"+article.slice(0,10)+"</p><h1>File not found</h1><p>"+article+"</p>"));
+add("good","access control short",wrap("Access control","<h1>Access control</h1><p>Role-based access control grants each user a set of permissions. Review roles regularly and remove unused accounts.</p>"));
+add("good","access denied article long",wrap("Access denied errors: causes and fixes","<h1>Access denied errors: causes and fixes</h1><p>"+article+" If you see Reference # in the message, send it to support.</p>"));
+add("good","parking short",wrap("Parking in Athens","<h1>Parking in Athens</h1><p>Public parking near Syntagma costs three euros per hour on weekdays. Several underground garages are open overnight.</p>"));
+add("good","domain parking article long",wrap("Domain parking explained","<h1>Domain parking explained</h1><p>"+article+"</p>"));
+add("good","cookie article short",wrap("Cookie policy basics","<h1>Cookie policy basics</h1><p>Browsers store small pieces of data sent by websites. First-party data remembers preferences, while third-party trackers follow visitors across sites. Most browsers let people clear this data.</p>"));
+add("good","before you continue docs",wrap("Before you continue | Docs","<h1>Prerequisites</h1><p>Install Node.js 22 and create a project directory. Initialise the package manager before adding dependencies.</p>"));
+add("good","security check docs long",wrap("Security checks for dependencies","<h1>Security checks for dependencies</h1><p>"+article+"</p>"));
+add("good","one more step",wrap("One more step to faster builds","<h1>One more step to faster builds</h1><p>"+article+"</p>"));
+add("good","403 long article",wrap("403 versus 401 status codes","<h1>403 versus 401 status codes</h1><p>"+article+"</p>"));
+add("good","captcha article",wrap("CAPTCHA explained","<h1>CAPTCHA explained</h1><p>"+article+"</p>"));
+add("good","cloudflare normal page",wrap("Furniture studio","<article><h1>Our studio</h1><p>"+article+"</p></article><script src='/cdn-cgi/challenge-platform/scripts/jsd/api.js'><\/script>"));
+add("good","json success",{type:"application/json",body:JSON.stringify({temperature:21,city:"Athens"})});
+add("good","json definition",{type:"application/json",body:JSON.stringify({title:"HTTP 403",message:"Forbidden indicates that the server understood the request but refuses to fulfill it."})});
+add("good","product short with signup",wrap("Handmade notebook","<h1>Handmade notebook</h1><p>A recycled paper notebook with 120 dotted pages, linen cover and sewn binding. It measures 15 by 21 centimetres and weighs 180 grams.</p><p>Create an account to continue shopping and save your orders.</p>"));
+
+for (const T of [pageReadTool, webPageMarkdownTool]) {
+  for (const c of r3cases) {
+    const formOnly = c.name === "form only contact";
+    const charge = c.group === "good" || formOnly;
+    const before = rows.length;
+    const up = typeof c.page === "string" ? async () => html(c.page) : async () => new Response(c.page.body, { status: 200, headers: { "content-type": c.page.type } });
+    await check(T, "QA r2 " + c.group + ": " + c.name, up, { query: { url: "https://site.example/article" }, charge });
+    if (formOnly) {
+      const row = rows[before];
+      // The delivered text must contain the contact details, not be empty.
+      row.pass = row.pass && row.status === 200 && row.contentLength > 0;
+    }
+  }
+  // Only form controls: nothing readable is delivered, so 424 before settle.
+  await check(T, "QA r2: form controls only, no readable text", async () => html('<html><head><title>Form</title></head><body><form><input name="a"><select><option></option></select><button></button></form></body></html>'), { query: { url: "https://site.example/article" } });
+}
+
+
+// ---- QA round 2 P2-3: DNS is bounded; MCP batches always return settled items ----
+{
+  const { assertPublicHttpUrl } = await load("api/_lib/ssrf-guard.mjs");
+  const t0 = Date.now();
+  let err = null;
+  try { await assertPublicHttpUrl("https://slowdns.example/article", () => new Promise(() => {})); } catch (e) { err = String(e && e.message); }
+  const ms = Date.now() - t0;
+  const pass = (err === "dns_timeout" || err === "dns_failure") && ms >= 2500 && ms < 4500;
+  rows.push({ route: "ssrf-guard", name: "hanging DNS bounded", pass });
+  console.log((pass ? "PASS" : "FAIL") + " | ssrf-guard | hanging DNS bounded | " + err + " | " + ms + "ms");
+  let ok = false;
+  try { ok = (await assertPublicHttpUrl("https://site.example/article", lookup)) === "https://site.example/article"; } catch { ok = false; }
+  rows.push({ route: "ssrf-guard", name: "normal DNS still resolves", pass: ok });
+  console.log((ok ? "PASS" : "FAIL") + " | ssrf-guard | normal DNS still resolves");
+}
+{
+  const { default: mcpHandler } = await load("api/mcp-x402.mjs");
+  const { default: liteHandler } = await load("api/mcp-lite.mjs");
+  const pay = (tool) => JSON.parse(Buffer.from(header(tool), "base64").toString());
+  for (const [label, handler] of [["mcp", mcpHandler], ["mcp-lite", liteHandler]]) {
+    for (const scenario of ["second item hangs on DNS", "started late in the request", "batch over the size cap"]) {
+      const events = [];
+      const fetchMock = async (url) => {
+        const u = String(url);
+        if (u.endsWith("/verify")) { events.push("verify"); return json({ isValid: true, payer: "0xpayer" }); }
+        if (u.endsWith("/settle")) { events.push("settle"); return json({ success: true, transaction: "0x" + "1".repeat(64), network: "eip155:8453", payer: "0xpayer" }); }
+        if (u.includes("posthog")) return json({});
+        if (u.endsWith("/robots.txt")) return new Response("", { status: 404 });
+        events.push("upstream");
+        return html(goodPage);
+      };
+      const dnsLookup = async (h) => (h === "slowdns.example" ? new Promise(() => {}) : [{ address: "93.184.216.34", family: 4 }]);
+      const call = (id, name, url, tool) => ({ jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: { url }, _meta: { "x402/payment": pay(tool) } } });
+      let body;
+      if (scenario === "batch over the size cap") {
+        body = Array.from({ length: 12 }, (_, i) => call(i + 1, "page_read", "https://site.example/article", pageReadTool));
+      } else {
+        body = [call(1, "page_read", "https://site.example/article", pageReadTool), call(2, label === "mcp-lite" ? "page_read" : "web_page_markdown", scenario === "second item hangs on DNS" ? "https://slowdns.example/article" : "https://site.example/article", webPageMarkdownTool)];
+      }
+      const res = mkRes();
+      const started = scenario === "started late in the request" ? Date.now() - 13000 : Date.now();
+      const t0 = Date.now();
+      let error = null;
+      try {
+        await Promise.race([
+          handler({ method: "POST", url: "/mcp", headers: { "content-type": "application/json" }, body }, res, { fetch: fetchMock, lookup: dnsLookup, env: { SIPI_X402_PAY_TO_WALLET: PAYTO }, requestStartedAt: started }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("no response within 8 s")), 8000)),
+        ]);
+      } catch (e) { error = String(e && e.message || e); }
+      const ms = Date.now() - t0;
+      const out = Array.isArray(res.body) ? res.body : [];
+      const first = out.find((x) => x && x.id === 1);
+      const firstText = JSON.stringify(first || {});
+      const settles = events.filter((e) => e === "settle").length;
+      let pass = !error && out.length === body.length && first && !first.error && /Article/.test(firstText);
+      if (scenario === "batch over the size cap") pass = pass && settles === 10 && out.filter((x) => x.error && /limited to/.test(x.error.message)).length === 2;
+      if (scenario === "started late in the request") pass = pass && settles === 1 && out.some((x) => x.id === 2 && x.error && /too little time/.test(x.error.message));
+      if (scenario === "second item hangs on DNS") pass = pass && settles === 1 && ms < 7500;
+      rows.push({ route: label, name: "batch: " + scenario, pass });
+      console.log((pass ? "PASS" : "FAIL") + " | " + label + " | batch: " + scenario + " | items=" + out.length + " | settle=" + settles + " | " + ms + "ms" + (error ? " | " + error : "") + (pass ? "" : " | " + JSON.stringify(out).slice(0, 600)));
+    }
+  }
+}
+
 if (process.env.RESULT_JSON) writeFileSync(process.env.RESULT_JSON,JSON.stringify(rows,null,2));
 const failed=rows.filter(r=>!r.pass).length;
 console.log("Total "+rows.length+", pass "+(rows.length-failed)+", fail "+failed);

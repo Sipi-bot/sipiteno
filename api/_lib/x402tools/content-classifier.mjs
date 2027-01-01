@@ -4,12 +4,15 @@
 // which servePaid() calls before settlement and before the replay claim, so a
 // rejected page is never charged and never consumes the payment.
 //
-// Detection uses page structure (challenge markers, headers, title, heading)
-// and, for phrase checks, only pages whose meaningful text is short, so a long
-// article that merely mentions CAPTCHA, "access denied" or "log in" still passes.
+// The emptiness decision uses only the text the tool actually returns.
+// Wall / challenge / login / cookie checks use the page's visible text: hidden
+// elements (hidden, aria-hidden, display:none, visibility:hidden) and
+// link-dense navigation blocks (nav, ul, ol and div menus) are removed first,
+// so padding cannot push a wall past the short-page limit.
 
 const ZERO_WIDTH = /[\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180F\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\uFE00-\uFE0F\uFEFF]/g;
 const SHORT_PAGE_CHARS = 1000;
+const INDEPENDENT_TEXT_CHARS = 200;
 
 export function normalizeText(s) {
   return String(s ?? "")
@@ -23,27 +26,86 @@ export function normalizeText(s) {
 }
 
 const meaningful = (s) => (String(s).match(/[\p{L}\p{N}]/gu) || []).length;
+const stripTags = (html) => String(html || "").replace(/<[^>]+>/g, " ");
+const decodeBasic = (s) => String(s || "").replace(/&nbsp;/gi, " ").replace(/&amp;/gi, "&").replace(/&quot;/gi, '"').replace(/&#39;|&apos;/gi, "'");
 
-function stripTags(html) {
-  return String(html || "").replace(/<[^>]+>/g, " ");
+const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+
+function isHiddenAttrs(attrs) {
+  if (/(^|\s)hidden(\s|=|$)/i.test(attrs)) return true;
+  if (/aria-hidden\s*=\s*["']?true/i.test(attrs)) return true;
+  const st = attrs.match(/style\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i);
+  const style = st ? (st[2] ?? st[3] ?? st[4] ?? "") : "";
+  return /display\s*:\s*none|visibility\s*:\s*hidden/i.test(style);
 }
 
-// Remove boilerplate blocks (nav, footer, aside, cookie/consent banners) from raw HTML.
-export function stripBoilerplateHtml(html) {
-  let h = String(html || "").replace(/<!--[\s\S]*?-->/g, " ");
-  h = h.replace(/<(script|style|noscript|svg|template|iframe|nav|footer|aside|head)\b[\s\S]*?<\/\1>/gi, " ");
-  h = h.replace(/<([a-z][a-z0-9]*)\b[^>]*(?:id|class|aria-label)=["'][^"']*(?:cookie|consent|gdpr|cmp-|onetrust|cc-banner|cc-window)[^"']*["'][^>]*>[\s\S]*?<\/\1>/gi, " ");
+// Remove elements that are not visible to a reader.
+export function stripHiddenHtml(html) {
+  const src = String(html || "");
+  const tagRe = /<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)>/g;
+  let out = "";
+  let last = 0;
+  let m;
+  while ((m = tagRe.exec(src))) {
+    const [, closing, nameRaw, attrs] = m;
+    const name = nameRaw.toLowerCase();
+    if (closing || VOID.has(name) || /\/\s*$/.test(attrs) || name === "script" || name === "style") continue;
+    if (!isHiddenAttrs(attrs)) continue;
+    out += src.slice(last, m.index) + " ";
+    const inner = new RegExp("<(/?)" + name + "\\b[^>]*>", "gi");
+    inner.lastIndex = tagRe.lastIndex;
+    let depth = 1;
+    let end = src.length;
+    let n;
+    while ((n = inner.exec(src))) {
+      if (n[1]) { depth--; if (depth === 0) { end = n.index + n[0].length; break; } }
+      else if (!/\/\s*>$/.test(n[0])) depth++;
+    }
+    last = end;
+    tagRe.lastIndex = end;
+  }
+  return out + src.slice(last);
+}
+
+// Remove blocks that are mostly navigation links, including plain <div> menus.
+export function stripLinkDenseBlocks(html) {
+  let h = String(html || "");
+  const blockRe = /<(div|ul|ol|section|menu)\b[^>]*>(?:(?!<(?:div|ul|ol|section|menu)\b)[\s\S])*?<\/\1>/gi;
+  for (let pass = 0; pass < 12; pass++) {
+    let changed = false;
+    h = h.replace(blockRe, (block) => {
+      const anchors = block.match(/<a\b[^>]*>[\s\S]*?<\/a>/gi) || [];
+      if (anchors.length < 4) return block;
+      const total = meaningful(normalizeText(decodeBasic(stripTags(block))));
+      const linked = meaningful(normalizeText(decodeBasic(anchors.map(stripTags).join(" "))));
+      if (total > 0 && linked / total >= 0.6) { changed = true; return " "; }
+      return block;
+    });
+    if (!changed) break;
+  }
+  h = h.replace(/(?:\s*<div\b[^>]*>\s*<a\b[^>]*>[\s\S]*?<\/a>\s*<\/div>){4,}/gi, " ");
   return h;
 }
 
-// Drop markdown decoration and boilerplate lines (menus, cookie notices) from extracted text.
+function visibleHtml(raw) {
+  let h = String(raw || "").replace(/<!--[\s\S]*?-->/g, " ");
+  h = h.replace(/<(script|style|svg|template|iframe|head)\b[\s\S]*?<\/\1>/gi, " ");
+  h = stripHiddenHtml(h);
+  h = h.replace(/<(nav|footer|aside)\b[\s\S]*?<\/\1>/gi, " ");
+  h = stripLinkDenseBlocks(h);
+  return h;
+}
+
+function htmlText(h) {
+  return normalizeText(decodeBasic(stripTags(String(h || "").replace(/<\/?(p|div|li|h[1-6]|tr|section|article|br)\b[^>]*>/gi, " \n "))));
+}
+
 function cleanExtracted(text) {
   const lines = String(text || "").split(/\n+/);
   const kept = [];
   for (const line of lines) {
-    const l = normalizeText(line.replace(/\]\([^)]*\)/g, "]").replace(/[#*_`>\[\]|-]+/g, " "));
+    const l = normalizeText(line.replace(/\]\([^)]*\)/g, "]").replace(/[#*_\x60>\[\]|]+/g, " "));
     if (!l) continue;
-    if (l.length < 220 && /\b(cookies?|consent)\b/i.test(l) && /\b(accept|agree|allow|manage|preferences|settings|we use|uses|reject|decline)\b/i.test(l)) continue;
     if (/^(?:(?:home|menu|about|about us|contact|contact us|login|log in|sign in|sign up|register|search|privacy|privacy policy|terms|terms of service|blog|shop|cart|skip to (?:main )?content)\s*)+$/i.test(l)) continue;
     kept.push(l);
   }
@@ -61,8 +123,15 @@ function titleOf(raw, title) {
   return m ? normalizeText(stripTags(m[1])) : "";
 }
 
-const ERROR_KEYS = /^(error|errors|message|msg|detail|details|status|status_?code|code|reason|success|ok|title|type)$/i;
-const ERROR_WORDS = /\b(error|forbidden|unauthori[sz]ed|denied|not found|blocked|invalid|failed|failure|unavailable|bad request|too many requests|rate limit\w*|internal server error|bad gateway|timeout)\b/i;
+// Whole title plus its separated segments ("Sign in | Brand", "404 - Page not found").
+function titleSegments(label) {
+  const t = normalizeText(label).replace(/[.!]+$/, "").trim();
+  if (!t) return [];
+  const parts = t.split(/\s*[|\u00b7\u2022]\s*|\s+[-\u2013\u2014:]\s+|\s*[\u2013\u2014]\s*|:\s+/).map((s) => s.replace(/[.!]+$/, "").trim()).filter(Boolean);
+  return [t, ...parts];
+}
+
+const ERROR_META_KEYS = /^(error|errors|message|msg|detail|details|status|status_?code|code|reason|success|ok|title|type|timestamp|time|path|request_?id|trace_?id|instance|method)$/i;
 
 function jsonVerdict(value) {
   if (value === null) return "json_null";
@@ -73,8 +142,7 @@ function jsonVerdict(value) {
   }
   const keys = Object.keys(value);
   if (!keys.length) return "json_empty_object";
-  if (keys.some((k) => !ERROR_KEYS.test(k))) return null;
-  if (value.error || (Array.isArray(value.errors) && value.errors.length)) return "json_error";
+  // Judge by explicit error/status/success fields, never by words inside a description.
   if (value.success === false || value.ok === false) return "json_error";
   for (const k of ["status", "statusCode", "status_code", "code"]) {
     const v = value[k];
@@ -82,37 +150,55 @@ function jsonVerdict(value) {
     if (n !== null && n >= 400) return "json_error";
     if (typeof v === "string" && /^(error|fail|failed|failure)$/i.test(v)) return "json_error";
   }
-  const msg = ["message", "msg", "detail", "details", "reason", "title"].map((k) => (typeof value[k] === "string" ? value[k] : "")).join(" ");
-  if (ERROR_WORDS.test(msg)) return "json_error";
+  const hasError = (typeof value.error === "string" && value.error.trim() !== "") || value.error === true
+    || (value.error && typeof value.error === "object") || (Array.isArray(value.errors) && value.errors.length > 0);
+  if (hasError && keys.every((k) => ERROR_META_KEYS.test(k))) return "json_error";
+  if (hasError && keys.length <= 3 && !keys.some((k) => /^(data|result|results|items|content)$/i.test(k))) return "json_error";
   return null;
 }
 
-// Title / heading phrases: the page names itself as a block, challenge or wall.
+// Title rules match a whole title or a whole separated segment.
 const TITLE_RULES = [
-  ["cloudflare_challenge", /^(just a moment|attention required|checking your browser|security check|verifying you are human|one more step)\b/i],
-  ["captcha_or_robot_check", /^(captcha|robot check|are you a robot\??|verify you are human|human verification|security check)$/i],
-  ["waf_block_page", /^(access denied|forbidden|request blocked|blocked|403\b|error 403|you have been blocked)/i],
-  ["login_wall", /^(sign in|log in|login|signin|please (sign|log) in|authentication required|members only)\b/i],
-  ["cookie_wall", /^(cookies? (required|consent|settings)|consent required|before you continue)\b/i],
-  ["soft_404", /\b(404|page not found|not found|page doesn't exist|page does not exist)\b/i],
-  ["parked_domain", /\b(domain (is )?for sale|parked( domain| free)?|buy this domain|domain parking|hugedomains|sedo|dan\.com)\b/i],
-  ["server_error", /^(internal server error|bad gateway|service unavailable|50[0234]\b|error 50[0234])/i],
+  ["cloudflare_challenge", /^(just a moment|attention required!?|checking your browser|verifying you are human|one more step|nur einen moment|un momento|un instant)(\.\.\.|!)?$/i, "challenge"],
+  ["captcha_or_robot_check", /^(captcha|robot check|are you a robot\??|verify you are human|human verification|security check)$/i, "challenge"],
+  ["waf_block_page", /^(access denied|forbidden|request blocked|blocked|403 forbidden|error 403|you have been blocked|zugriff verweigert|acceso denegado|acc[eè]s refus[eé]|доступ заборонено)$/i, "denied"],
+  ["login_wall", /^(sign in|log in|login|signin|please (sign|log) in|authentication required|members only|anmelden|iniciar sesi[oó]n|connexion|увійти)$/i, "wall"],
+  ["cookie_wall", /^(cookies? (required|consent|settings)|consent required|before you continue)$/i, "wall"],
+  ["soft_404", /^(404|404 not found|error 404|page not found|not found|page doesn't exist|page does not exist|seite nicht gefunden|nicht gefunden|p[aá]gina no encontrada|no encontrada|page introuvable|introuvable|сторінку не знайдено|не знайдено|oops!?)$/i, "notfound"],
+  ["parked_domain", /^(domain (is )?for sale|parked( domain| free)?|buy this domain|domain parking)$/i, "parked"],
+  ["server_error", /^(internal server error|bad gateway|service unavailable|50[0234]|error 50[0234])$/i, "error"],
 ];
 
-// Body phrases, applied only when the meaningful text is short.
-const BODY_RULES = [
-  ["cloudflare_challenge", /just a moment\.\.\.|checking (your|if the site connection is secure)|enable javascript and cookies to continue|verify(ing)? you are human|needs to review the security of your connection|please complete the security check|ddos protection by|performance & security by cloudflare/i],
-  ["captcha_or_robot_check", /\b(are you a robot|verify (that )?you are (a )?human|unusual traffic|complete the captcha|please solve the captcha|press (&|and) hold|robot check)\b/i],
-  ["waf_block_page", /\b(request blocked|you have been blocked|your request has been blocked|you don't have permission to access|you do not have permission to access|sorry, you have been blocked)\b|(^|[.!|]\s*)access denied\s*([.!|:]|$)/i],
-  ["login_wall", /\b((please|you must|you need to|you'll need to|you have to) (sign|log) ?in|(sign|log) ?in (to|required|first)|login required|must be logged in|create an account to (view|continue|read))\b/i],
-  ["cookie_wall", /\b((must|need to|have to|required to) accept (the |all )?cookies|accept (the |all )?cookies to (continue|proceed|view|read)|enable cookies to continue|cookies (are )?required)\b/i],
-  ["soft_404", /\b(page not found|page (you are looking for|you requested) (does not|doesn't|could not|cannot|can't) (be found|exist)|404 not found|this page (does not|doesn't) exist|no longer exists)\b|^404\b/i],
-  ["parked_domain", /\b(this domain (name )?(is|may be) for sale|buy this domain|domain (is )?parked|parked (free|domain)|is parked free|the domain .{0,80} is for sale|inquire about this domain)\b/i],
-  ["js_required", /\b((please )?enable javascript|javascript (is )?(required|disabled)|you need to enable javascript|requires javascript)\b/i],
-  ["server_error", /^(internal server error|bad gateway|service unavailable|an error occurred)\b/i],
-];
+const CHALLENGE_BODY = /just a moment\.\.\.|nur einen moment\.\.\.|checking (your browser|if the site connection is secure|the site connection is secure)|enable javascript and cookies to continue|verify(ing)? you('re| are) (a )?human|needs to review the security of your connection|please complete the security check|ddos protection by|performance & security by cloudflare|wird überprüft/i;
+const ROBOT_BODY = /\b(are you a robot|verify (that )?you('re| are) (a )?human|unusual traffic|complete the captcha|please solve the captcha|solve this (task|puzzle|captcha) to continue|press (&|and) hold|robot check|complete the verification below)\b/i;
+const DENIAL_BODY = /\b(you don't have permission to access|you do not have permission to access|you are not authorized|you are not authorised|not authorized to (view|access)|access to this (page|resource) (is|was) denied|request blocked|you have been blocked|your request has been blocked|permission denied)\b|(^|[.!|]\s*)access denied\s*([.!|:]|$)/i;
+const LOGIN_WALL_BODY = /\b(please (sign|log) ?in to (view|continue|read|access|see)|you must (sign|log) ?in to (view|continue|read|access)|you need to (sign|log) ?in to (view|continue|read|access)|(sign|log) ?in to (view|continue|read) this|login required|must be logged in to (view|continue|read)|create an account to (view|continue reading|read))\b/i;
+const COOKIE_WALL_BODY = /\b((must|need to|have to|required to) accept (the |all )?cookies|accept (the |all )?cookies to (continue|proceed|view|read)|enable cookies to continue|cookies (are )?required( to (continue|view|read))?)\b/i;
+const NOT_FOUND_BODY = /\b(page not found|page (you are looking for|you requested|you were looking for) (does not|doesn't|could not|cannot|can't) (be found|exist)|404 not found|this page (does not|doesn't) exist|no longer exists|couldn'?t find what you were looking for|could not find what you were looking for|seite nicht gefunden|angeforderte seite .{0,40}nicht|p[aá]gina no encontrada|la p[aá]gina que buscas no existe|page introuvable|la page demand[eé]e n'existe pas|сторінк[уа] не знайдено)\b|^404\b/i;
+const PARKED_BODY = /(?:^|[^\p{L}])(this domain (name )?(is|may be) for sale|buy this domain|domain (is )?parked|parked (free|domain)|is parked free|the domain .{0,80} is for sale|inquire about this domain|diese domain (steht )?zum verkauf|kaufen sie diese domain|dominio est[aá] en venta|compra este dominio|nom de domaine est [aà] vendre|домен продається|купіть цей домен)/i;
+const JS_WALL_BODY = /\b(please enable javascript|you need to enable javascript|enable javascript to (continue|run|view)|javascript (is )?required to (continue|view|use)|javascript is disabled)\b/i;
+const SERVER_ERROR_BODY = /^(internal server error|bad gateway|service unavailable)\b/i;
 
-const STRUCTURAL = /cf-chl|challenge-platform|cf-browser-verification|_cf_chl_opt|cf_chl_prog|px-captcha|_incapsula_resource|distil_r_captcha|datadome.{0,40}captcha/i;
+const ACTIVE_CHALLENGE = /cf-chl\b|cf-browser-verification|_cf_chl_opt|cf_chl_prog|px-captcha|_incapsula_resource|distil_r_captcha|datadome.{0,40}captcha/i;
+const TURNSTILE = /cf-turnstile|challenges\.cloudflare\.com\/turnstile/i;
+const RECAPTCHA_FRAME = /<iframe\b[^>]*src=["'][^"']*(recaptcha|hcaptcha)/i;
+const PASSWORD_INPUT = /<input\b[^>]*type\s*=\s*["']?password/i;
+
+function hasArticleBody(visible) {
+  const re = /<(article|main)\b[^>]*>([\s\S]*?)<\/\1>/gi;
+  let m;
+  while ((m = re.exec(visible))) {
+    const inner = m[2].replace(/<form\b[\s\S]*?<\/form>/gi, " ");
+    if (meaningful(htmlText(stripLinkDenseBlocks(inner))) >= 300) return true;
+  }
+  return false;
+}
+
+const fail = (reason) => ({
+  ok: false,
+  error: reason === "soft_404" ? "page_not_found" : reason === "empty_content" || reason === "js_shell" ? "empty_content" : "bot_wall_or_block_page",
+  reason,
+});
 
 /**
  * @returns {{ ok: true } | { ok: false, error: string, reason: string }}
@@ -124,73 +210,90 @@ export function classifyContent({ status = 200, contentType = "", raw = "", titl
   const isPlain = /^text\/plain/.test(ct);
   const isHtml = !isJson && !isPlain;
 
-  // JSON: parse and reject null, empty containers and error payloads.
   const trimmedRaw = normalizeText(rawStr);
   if (isJson || /^[\[{]/.test(trimmedRaw) || trimmedRaw === "null") {
     let parsed; let parsedOk = false;
     try { parsed = JSON.parse(rawStr); parsedOk = true; } catch { /* not JSON */ }
     if (parsedOk) {
       const v = jsonVerdict(parsed);
-      if (v) return { ok: false, error: v.startsWith("json_e") || v === "json_error" ? "upstream_error_payload" : "empty_content", reason: v };
+      if (v) return v === "json_error" ? { ok: false, error: "upstream_error_payload", reason: v } : { ok: false, error: "empty_content", reason: v };
       if (typeof parsed === "object") return { ok: true };
     } else if (isJson) {
       return { ok: false, error: "upstream_error_payload", reason: "json_unparseable" };
     }
   }
 
-  // Meaningful text: prefer extracted text, fall back to boilerplate-stripped HTML.
-  const rawBody = normalizeText(String(text || "").replace(/\]\([^)]*\)/g, "]").replace(/[#*_`>\[\]|]+/g, " "));
-  let body = cleanExtracted(text);
-  if (isHtml && meaningful(body) === 0) body = cleanExtracted(normalizeText(stripTags(stripBoilerplateHtml(rawStr))));
-  if (meaningful(body) === 0) {
-    // Forms: page-read drops <form> contents; a contact page may keep its details there.
-    const formText = isHtml ? normalizeText(stripTags(stripBoilerplateHtml(rawStr).replace(/<(input|select|textarea|button)\b[^>]*>/gi, " "))) : "";
-    if (meaningful(formText) === 0) return { ok: false, error: "empty_content", reason: "no_meaningful_text" };
-    body = formText;
-  }
+  // Emptiness: only the text that is actually delivered.
+  const delivered = cleanExtracted(text);
+  if (meaningful(delivered) === 0) return { ok: false, error: "empty_content", reason: "no_meaningful_text" };
 
   const pageTitle = titleOf(rawStr, title);
-  const h1 = isHtml ? firstHeading(rawStr) : "";
+  const visible = isHtml ? visibleHtml(rawStr) : "";
+  const h1 = isHtml ? firstHeading(visible) : "";
+  let body = isHtml ? cleanExtracted(htmlText(visible)) : delivered;
+  if (meaningful(body) === 0) body = delivered;
   const short = body.length < SHORT_PAGE_CHARS;
+  const article = isHtml && hasArticleBody(visible);
+  const mitigated = headers && typeof headers.get === "function" ? String(headers.get("cf-mitigated") || "") : "";
+  const passwordForm = isHtml && PASSWORD_INPUT.test(rawStr);
 
   if (isHtml) {
-    const mitigated = headers && typeof headers.get === "function" ? String(headers.get("cf-mitigated") || "") : "";
-    if (/challenge/i.test(mitigated)) return { ok: false, error: "bot_wall_or_block_page", reason: "cloudflare_challenge" };
-    if (STRUCTURAL.test(rawStr) && (short || /cf-chl|challenge-platform|_cf_chl_opt/i.test(rawStr))) {
-      return { ok: false, error: "bot_wall_or_block_page", reason: "challenge_markup" };
-    }
+    if (/challenge/i.test(mitigated)) return fail("cloudflare_challenge");
+    if (ACTIVE_CHALLENGE.test(rawStr)) return fail("challenge_markup");
+    // The passive /cdn-cgi/challenge-platform/scripts/jsd script alone is not a challenge.
+    if ((TURNSTILE.test(rawStr) || RECAPTCHA_FRAME.test(rawStr)) && !article && meaningful(body) < 400) return fail("captcha_or_robot_check");
   }
 
-  for (const label of [pageTitle, h1]) {
-    if (!label) continue;
-    for (const [reason, re] of TITLE_RULES) {
-      // A title alone only condemns the page when the page itself is short, or the
-      // title is a challenge/parked/404 title that content pages do not carry.
-      if (re.test(label) && (short || /cloudflare_challenge|parked_domain|soft_404|captcha_or_robot_check/.test(reason) || (reason === "waf_block_page" && /permission to access|reference #/i.test(body)))) {
-        return { ok: false, error: reason === "soft_404" ? "page_not_found" : "bot_wall_or_block_page", reason };
-      }
-    }
+  const labels = [pageTitle, h1].filter(Boolean);
+  const segs = labels.flatMap(titleSegments);
+  const titleReason = (kind) => (TITLE_RULES.find(([, re, k]) => k === kind && segs.some((s) => re.test(s))) || [])[0];
+
+  // Structural walls at any length, when there is no separate article body.
+  if (!article) {
+    if (passwordForm && (titleReason("wall") === "login_wall" || /\b(sign in|log ?in|anmelden)\b/i.test(h1) || LOGIN_WALL_BODY.test(body))) return fail("login_wall");
+    if (CHALLENGE_BODY.test(body.slice(0, 600))) return fail("cloudflare_challenge");
+    if (COOKIE_WALL_BODY.test(body) || (titleReason("wall") === "cookie_wall" && /\bcookies?\b/i.test(body))) return fail("cookie_wall");
+    if (LOGIN_WALL_BODY.test(body) && (short || /\b(view|read) this (page|article|content)\b/i.test(body))) return fail("login_wall");
+    if (NOT_FOUND_BODY.test(body) && body.length < 2500) return fail("soft_404");
+    if (PARKED_BODY.test(body) && body.length < 2500) return fail("parked_domain");
+    if (ROBOT_BODY.test(body) && body.length < 2500) return fail("captcha_or_robot_check");
+  }
+  if (titleReason("denied") && DENIAL_BODY.test(body)) return fail("waf_block_page");
+
+  for (const [reason, re, kind] of TITLE_RULES) {
+    const hit = segs.find((s) => re.test(s));
+    if (!hit) continue;
+    let agrees = false;
+    if (kind === "challenge") agrees = CHALLENGE_BODY.test(body) || ROBOT_BODY.test(body) || short;
+    else if (kind === "notfound") agrees = NOT_FOUND_BODY.test(body) || meaningful(body) < 300;
+    else if (kind === "denied") agrees = DENIAL_BODY.test(body);
+    else if (kind === "parked") agrees = PARKED_BODY.test(body) || short;
+    else if (kind === "wall") agrees = LOGIN_WALL_BODY.test(body) || COOKIE_WALL_BODY.test(body) || passwordForm;
+    else agrees = short;
+    if (/^oops!?$/i.test(hit) && !NOT_FOUND_BODY.test(body)) continue;
+    if (agrees) return fail(reason);
   }
 
   if (short) {
-    const hay = (pageTitle + " " + h1 + " " + body + " " + rawBody).trim();
-    for (const [reason, re] of BODY_RULES) {
-      if (reason === "cookie_wall" && re.test(hay)) {
-        // A consent banner on a real article is not a cookie wall: drop banner-like
-        // sentences and see whether meaningful article text remains.
-        const rest = rawBody.split(/(?<=[.!?])\s+|\s*[|\n]\s*/).filter((x) => !/\bcookies?\b|\bconsent\b/i.test(x)).join(" ");
-        if (meaningful(rest) >= 200) continue;
-      }
-      if (re.test(hay)) return { ok: false, error: reason === "soft_404" ? "page_not_found" : "bot_wall_or_block_page", reason };
-    }
+    const hay = (labels.join(" ") + " " + body).trim();
+    if (CHALLENGE_BODY.test(hay)) return fail("cloudflare_challenge");
+    if (ROBOT_BODY.test(hay)) return fail("captcha_or_robot_check");
+    if (DENIAL_BODY.test(hay)) return fail("waf_block_page");
+    if (NOT_FOUND_BODY.test(hay)) return fail("soft_404");
+    if (PARKED_BODY.test(hay)) return fail("parked_domain");
+    if (SERVER_ERROR_BODY.test(body)) return fail("server_error");
+    const independent = (phrase) => {
+      const rest = body.split(/(?<=[.!?])\s+/).filter((x) => !phrase.test(x) && !/\bcookies?\b|\bnewsletter\b|\bsign up\b/i.test(x)).join(" ");
+      return meaningful(rest);
+    };
+    if (!article && LOGIN_WALL_BODY.test(hay) && independent(LOGIN_WALL_BODY) < INDEPENDENT_TEXT_CHARS) return fail("login_wall");
+    if (!article && COOKIE_WALL_BODY.test(hay) && independent(COOKIE_WALL_BODY) < INDEPENDENT_TEXT_CHARS) return fail("cookie_wall");
+    if (!article && JS_WALL_BODY.test(hay) && independent(JS_WALL_BODY) < INDEPENDENT_TEXT_CHARS) return fail("js_required");
     const hasScript = isHtml && /<script\b/i.test(rawStr);
-    if (hasScript && /^(loading|loading\.\.\.|please wait|please wait\.\.\.)$/i.test(body)) {
-      return { ok: false, error: "bot_wall_or_block_page", reason: "js_shell" };
-    }
-    if (hasScript && meaningful(body) < 40 && /id=["'](root|app|__next|___gatsby)["']/i.test(rawStr)) {
-      return { ok: false, error: "empty_content", reason: "js_shell" };
-    }
+    if (hasScript && /^(loading|loading\.\.\.|please wait|please wait\.\.\.)$/i.test(body)) return fail("js_shell");
+    if (hasScript && meaningful(body) < 40 && /id=["'](root|app|__next|___gatsby)["']/i.test(rawStr)) return fail("js_shell");
   }
+  if (isHtml && /<noscript\b/i.test(rawStr) && meaningful(body) < 40 && /enable javascript/i.test(rawStr)) return fail("js_shell");
   if (Number(status) >= 400) return { ok: false, error: "origin_http_" + status, reason: "http_error" };
   return { ok: true };
 }

@@ -141,11 +141,14 @@ export const webPageMarkdownTool = {
     let res;
     const redirectChain = [current];
     try {
+      const fetchStartedAt = Date.now();
       for (let hop = 0; ; hop++) {
+        const hopBudget = UPSTREAM_TIMEOUT_MS * 2 - (Date.now() - fetchStartedAt);
+        if (hopBudget <= 0) throw new Error("upstream_timeout");
         res = await fetchImpl(current, {
           method: "GET",
           headers: { "User-Agent": UA, Accept: "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.1" },
-          signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+          signal: AbortSignal.timeout(Math.min(UPSTREAM_TIMEOUT_MS, hopBudget)),
           redirect: "manual",
         });
         if (res.status >= 300 && res.status < 400 && res.headers.get("location") && hop < 4) {
@@ -208,7 +211,9 @@ export const webPageMarkdownTool = {
     if (isHtml || contentType.includes("text/plain")) {
       // HTTP 200 pages that merely mention CAPTCHA (articles, contact forms with a
       // reCAPTCHA script) are judged by classifyContent on visible text instead.
-      const wall = botWall(res.status, rawText, res.headers).filter((w) => !(w === "captcha_or_robot_check" && res.status < 400 && isHtml));
+      // HTTP 200 CAPTCHA mentions and the passive Cloudflare jsd script are judged by
+    // classifyContent; only cf-mitigated, cf-chl or _cf_chl_opt mark an active challenge.
+    const wall = botWall(res.status, rawText, res.headers).filter((w) => !(w === "cloudflare_challenge" && res.status < 400 && !/challenge/i.test(String(res.headers.get("cf-mitigated") || "")) && !/cf-chl|_cf_chl_opt|just a moment/i.test(rawText))).filter((w) => !(w === "captcha_or_robot_check" && res.status < 400 && isHtml));
       if (wall.length) return { ok: false, status: 424, error: "bot_wall_or_block_page", note: "the site served a block/challenge page instead of content, so no payment was taken", details: wall };
     }
     const markdownFull = contentType.includes("text/plain") ? rawText.trim() : htmlToMarkdown(rawText, current);
