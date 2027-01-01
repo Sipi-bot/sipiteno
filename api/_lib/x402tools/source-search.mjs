@@ -163,10 +163,10 @@ export async function runSearch(v, ctx) {
 export const sourceSearchTool = {
   slug: "source-search",
   path: "/api/x402/source-search",
-  // CDP facilitator rejects this route's paid calls on prod (2026-12-08, no reason given),
-  // while payai verifies the same payload fine. Pin this tool to payai even if
-  // X402_BASE_FACILITATOR=cdp is set later.
-  facilitator: "payai",
+  // Use CDP so successful Base payments publish this route to Bazaar.
+  // The 2026-12-08 CDP rejection was caused by unsupported extensions; the paid
+  // handler now forwards only the bazaar extension.
+  facilitator: "cdp",
   priceAtomic: 5000,
   priceLabel: "0.005",
   serviceName: "Sipiteno Source Search (pay only for useful results)",
