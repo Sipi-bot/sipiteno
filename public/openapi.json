@@ -58064,6 +58064,16 @@
           }
         ],
         "responses": {
+      "503": {
+        "description": "Payment facilitator unavailable. CDP credentials are missing (charged: false; no payment was taken), or settlement failed (retry after 60 seconds and do not re-sign). No result is returned.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
           "200": {
             "description": "Useful results found; payment settled (or a free SIWX call was used).",
             "content": {

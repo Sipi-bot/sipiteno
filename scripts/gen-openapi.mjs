@@ -528,6 +528,9 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
     if (paid) {
       op.responses["424"] = errorResponse("Upstream unavailable or timed out");
       const upstreamDocs = {
+  "source-search": {
+    "503": "Payment facilitator unavailable. CDP credentials are missing (charged: false; no payment was taken), or settlement failed (retry after 60 seconds and do not re-sign). No result is returned."
+  },
   "x402-translate": {
     "502": "Translation provider failed, timed out, reached its quota, or returned an incomplete translation. No payment was taken (charged: false).",
     "424": "Upstream unavailable or timed out. No payment was taken (charged: false)."

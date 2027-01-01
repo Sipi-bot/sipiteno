@@ -365,6 +365,11 @@ export default async function handler(req, res, deps = {}) {
   const payerNetwork = String((payerAccepted && payerAccepted.network) || payload.network || BASE_CHAIN);
   const payRequirements = accepts.find((a) => a && a.network === payerNetwork) || requirements;
 
+  function facilitatorPayload(buyerPayload, serverBazaar) {
+    const { extensions: ignored, ...rest } = buyerPayload;
+    if ((buyerPayload.x402Version || 2) >= 2) rest.extensions = { bazaar: serverBazaar };
+    return rest;
+  }
   let lastExtensionResponses = null;
   async function facilitator(endpoint, reqs = payRequirements) {
     const railReqs = reqs;
@@ -382,7 +387,11 @@ export default async function handler(req, res, deps = {}) {
       const r = await fetchImpl(facUrl + "/" + endpoint, {
         method: "POST",
         headers,
-        body: JSON.stringify({ x402Version: payload.x402Version || 2, paymentPayload: payload, paymentRequirements: railReqs }),
+        body: JSON.stringify({
+          x402Version: payload.x402Version || 2,
+          paymentPayload: facilitatorPayload(payload, bazaar),
+          paymentRequirements: railReqs,
+        }),
         signal: AbortSignal.timeout(25000),
       });
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;

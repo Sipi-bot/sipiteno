@@ -171,7 +171,13 @@ export default async function handler(req, res) {
     const r = await fetch(FACILITATOR + "/" + endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/1.0" },
-      body: JSON.stringify({ x402Version: 2, paymentPayload: payload, paymentRequirements: requirements }),
+      body: JSON.stringify({
+        x402Version: 2,
+        paymentPayload: payload && typeof payload === "object"
+          ? { ...payload, extensions: { bazaar: challenge.extensions.bazaar } }
+          : payload,
+        paymentRequirements: requirements,
+      }),
     });
     const body = await r.text();
     try { return JSON.parse(body); } catch { return { transportError: "facilitator_http_" + r.status, detail: body.slice(0, 400) }; }

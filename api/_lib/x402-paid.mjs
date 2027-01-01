@@ -1121,17 +1121,18 @@ export async function servePaid(tool, req, res, deps = {}) {
   const payRequirements = (Array.isArray(challenge.accepts) ? challenge.accepts : [requirements]).find((a) => a && a.network === payerNetwork) || requirements;
   if ((payload.x402Version || 2) >= 2) {
     if (!payload.resource) payload.resource = resource;
-    payload.extensions = { ...(payload.extensions || {}) };
-    // Resource-server-only extensions (sign-in-with-x free tier) must not reach the
-    // facilitator: CDP verify rejects the whole payment when an unsupported extension
-    // is present (observed 2026-12-08: source-search paid calls failed on prod while
-    // payai accepted the same payload). Keep only facilitator-safe ones (bazaar).
-    for (const k of Object.keys(payload.extensions)) {
-      if (k !== "bazaar") delete payload.extensions[k];
-    }
-    if (!payload.extensions.bazaar) payload.extensions.bazaar = bazaar;
+    // Never forward buyer-supplied extensions to a facilitator. Discovery metadata
+    // comes only from our own definition; unsupported extensions caused CDP to
+    // reject payments (observed 2026-12-08).
+    payload.extensions = { bazaar };
   }
 
+  // Applies to v1 and v2, verification, settlement and fallback facilitators.
+  function facilitatorPayload() {
+    if ((payload.x402Version || 2) >= 2) return { ...payload, extensions: { bazaar } };
+    const { extensions: ignored, ...rest } = payload;
+    return rest;
+  }
   let lastExtensionResponses = null;
   async function facilitator(endpoint, reqs, { forcePayai = false, facilitator: forcedId = null } = {}) {
     const railReqs = reqs || requirements;
@@ -1159,7 +1160,11 @@ export async function servePaid(tool, req, res, deps = {}) {
       const r = await fetchImpl(facUrl + "/" + endpoint, {
         method: "POST",
         headers,
-        body: JSON.stringify({ x402Version: payload.x402Version || 2, paymentPayload: payload, paymentRequirements: railReqs }),
+        body: JSON.stringify({
+          x402Version: payload.x402Version || 2,
+          paymentPayload: facilitatorPayload(),
+          paymentRequirements: railReqs,
+        }),
         signal: AbortSignal.timeout(25000),
       });
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
