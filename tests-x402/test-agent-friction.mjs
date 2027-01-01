@@ -53,13 +53,14 @@ async function run(overrides = {}, options = {}) {
 }
 
 let count = 0;
+let failures = 0;
 async function test(name, fn) {
   try {
     await fn();
     count++;
   } catch (e) {
-    console.error("FAIL:", name);
-    throw e;
+    failures++;
+    console.error("FAIL:", name, "-", String(e?.message || e).split("\n")[0]);
   }
 }
 const never = () => new Promise(() => {});
@@ -247,5 +248,169 @@ await test("page script is valid and CI runs these tests", async () => {
   assert.match(ci, /run: node tests-x402\/test-agent-friction\.mjs/);
 });
 
+async function renderAgentFriction(data) {
+  const source = readFileSync(new URL("../free/ai-agent-store-checker/index.html", import.meta.url), "utf8");
+  const start = source.indexOf("// Agent friction block:");
+  const end = source.indexOf("<\/script>", start);
+  assert.ok(start >= 0 && end > start);
+  const element = (tag) => ({
+    tagName: tag.toUpperCase(), children: [], dataset: {}, style: {}, className: "", textContent: "",
+    appendChild(c) { this.children.push(c); return c; },
+    setAttribute() {},
+    remove() {},
+  });
+  // The page declares its container before the marked block.
+  const root = element("div");
+  const context = {
+    document: { getElementById: () => root, createElement: element, createTextNode: (text) => ({ ...element("#text"), textContent: text }) },
+    afOut: root, afToken: 0, afCtl: null, afTimer: null,
+    afLabels: { price: "Price", availability: "Availability", shipping: "Shipping", cart: "Cart path", botwall: "Bot wall" },
+    AbortController, URL, URLSearchParams,
+    setTimeout: () => 0, clearTimeout() {},
+    fetch: async () => ({ ok: true, status: 200, json: async () => data }),
+  };
+  vm.createContext(context);
+  vm.runInContext(source.slice(start, end), context);
+  await context.runAgentFriction("shop.example.com", "shop.example.com");
+  const all = [];
+  const walk = (n) => { all.push(n); for (const c of n.children || []) walk(c); };
+  walk(root);
+  return {
+    ctas: all.filter((n) => n.tagName === "A" && n.className === "cta"),
+    headings: all.filter((n) => /^H[1-6]$/.test(n.tagName || "")),
+    all,
+  };
+}
+
+const shopifyHomeNoShipping = () => html('<html><body><script src="https://cdn.shopify.com/s/x.js"><\/script><a href="/products/example">Example</a></body></html>');
+const productFailures = [
+  ["500", () => html("error", 500)],
+  ["timeout", never],
+  ["404", () => html("not found", 404)],
+  ["redirect to /cart/add", () => redirect("/cart/add")],
+  ["DNS rebind after homepage", () => html(product())],
+];
+for (const [name, response] of productFailures) {
+  await test("P1 shipping is unknown and has no CTA when product fetch fails: " + name, async () => {
+    let lookups = 0;
+    const options = name.startsWith("DNS")
+      ? { lookup: async () => [{ address: ++lookups === 1 ? "93.184.216.34" : "127.0.0.1", family: 4 }] }
+      : {};
+    const r = await run({ "/": shopifyHomeNoShipping, "/products/example": response }, options);
+    assert.equal(r.status("shipping"), "unknown");
+    assert.equal(r.status("price"), "unknown");
+    assert.equal(r.status("availability"), "unknown");
+    assert.ok(!r.calls.some((c) => c.url.includes("/cart/add")));
+    if (name.startsWith("DNS")) assert.ok(!r.calls.some((c) => c.url.endsWith("/products/example")));
+    const ui = await renderAgentFriction(r.result);
+    assert.equal(ui.ctas.length, 0);
+  });
+}
+
+await test("homepage shipping information still passes when product fetch fails", async () => {
+  const r = await run({
+    "/": () => html('<html><body><p>Free shipping on all orders</p><a href="/products/example">Example</a></body></html>'),
+    "/products/example": () => html("error", 500),
+  });
+  assert.equal(r.status("shipping"), "pass");
+});
+
+await test("P2-3 audit CTA appears only for a failing Shopify store", async () => {
+  const failing = product({ price: null });
+  const shopify = await run({ "/products/example": () => html(failing) });
+  assert.equal(shopify.result.platform, "shopify");
+  const shopifyUi = await renderAgentFriction(shopify.result);
+  assert.equal(shopifyUi.ctas.length, 1);
+  assert.equal(shopifyUi.ctas[0].href, "https://sipiteno.com/shopify-agent-ready");
+
+  const nonShopify = failing.replace("https://cdn.shopify.com/shopify.js", "/assets/app.js");
+  const woo = await run({
+    "/products/example": () => html(nonShopify + '<link href="/wp-content/plugins/woocommerce/x.css">'),
+    "/wp-json/wc/store/v1/cart": () => json({ items: [], totals: {} }),
+  });
+  const other = await run({ "/products/example": () => html(nonShopify) });
+  assert.equal(woo.result.platform, "woocommerce");
+  assert.equal(other.result.platform, "other");
+  for (const r of [woo, other]) {
+    assert.equal(r.status("price"), "fail");
+    assert.equal((await renderAgentFriction(r.result)).ctas.length, 0);
+  }
+  assert.equal((await renderAgentFriction((await run()).result)).ctas.length, 0);
+});
+
+await test("P2-4 price only in related products is not a pass", async () => {
+  for (const body of [
+    '<html><body><h1>E</h1><div class="related"><span class="price">$19.00</span></div><p>Sold out</p></body></html>',
+    '<html><body><h1>E</h1><section class="related-products"><section><div><span class="price">$19.00</span></div></section></section></body></html>',
+  ]) {
+    assert.equal((await run({ "/products/example": () => html(body) })).status("price"), "fail");
+  }
+  assert.equal((await run({ "/products/example": () => html('<div class="related"><div><span class="price">$19</span></div><div>More</div></div><p class="price">$25.00</p><p>In stock</p>') })).status("price"), "pass");
+});
+
+await test("P2-4 price only in a JSON-LD ItemList is not a pass", async () => {
+  const lists = [
+    { "@type": "ItemList", itemListElement: [{ "@type": "Product", offers: { price: "9.99" } }] },
+    { "@context": "https://schema.org", "@graph": [{ "@type": "ItemList", itemListElement: [{ "@type": "ListItem", item: { "@type": "Product", offers: { price: "9.99", availability: "InStock" } } }] }] },
+  ];
+  for (const list of lists) {
+    const body = '<html><head><script type="application/ld+json">' + JSON.stringify(list) + '<\/script></head><body><h1>E</h1></body></html>';
+    const r = await run({ "/products/example": () => html(body) });
+    assert.equal(r.status("price"), "fail");
+    assert.equal(r.status("availability"), "fail");
+  }
+  const grouped = '<script type="application/ld+json">' + JSON.stringify({ "@graph": [{ "@type": "ProductGroup", name: "Main", hasVariant: [{ "@type": "Product", offers: { price: "20", availability: "InStock" } }] }] }) + '<\/script><h1>Main</h1>';
+  const main = await run({ "/products/example": () => html(grouped) });
+  assert.equal(main.status("price"), "pass");
+  assert.equal(main.status("availability"), "pass");
+});
+
+await test("P2-4 availability only in a review is not a pass", async () => {
+  const bodies = [
+    '<html><body><h1>E</h1><span class=price>$25</span><div class=reviews>Review: item arrived, was in stock quickly</div></body></html>',
+    '<html><body><h1>E</h1><span class="price">$25</span><div id="reviews"><div>Great</div><div>Found it in stock</div></div><script type="application/ld+json">{"@type":"Product","name":"E","offers":{"price":"25"},"review":{"@type":"Product","availability":"InStock"}}<\/script></body></html>',
+  ];
+  for (const body of bodies) {
+    const r = await run({ "/products/example": () => html(body) });
+    assert.equal(r.status("price"), "pass");
+    assert.equal(r.status("availability"), "fail");
+  }
+});
+
+await test("P2-5 Italian shipping policy is found", async () => {
+  const r = await run({
+    "/products/example": () => html(product({ shipping: null, extra: '<a href="/pages/spedizioni">Spedizioni</a>' })),
+    "/pages/spedizioni": () => html("<html><body><h1>Spedizioni</h1><p>Spedizione gratuita sopra 50 euro. Consegna in 3 giorni.</p></body></html>"),
+  });
+  assert.equal(r.status("shipping"), "pass");
+  assert.ok(r.calls.some((c) => c.url === BASE + "/pages/spedizioni"));
+  const labelOnly = await run({
+    "/products/example": () => html(product({ shipping: null, extra: '<a href="/pages/info">Spedizioni</a>' })),
+    "/pages/info": () => html("<html><body><h1>Spedizioni</h1><p>Spedizione gratuita sopra 50 euro. Consegna in 3 giorni.</p></body></html>"),
+  });
+  assert.equal(labelOnly.status("shipping"), "pass");
+});
+
+await test("P2-5 parked page returns unknown", async () => {
+  const parked = "<html><head><title>shop.example.com</title></head><body><h1>This domain is for sale</h1><a href='/products/x'>x</a></body></html>";
+  const home = await run({ "/": () => html(parked), "/products/x": () => html("<html><body>Welcome</body></html>") });
+  assert.ok(Object.values(home.result.checks).every((c) => c.status === "unknown"));
+  assert.equal(home.calls.length, 1);
+  const p = await run({ "/": shopifyHomeNoShipping, "/products/example": () => html(parked) });
+  for (const k of ["price", "availability", "shipping"]) assert.equal(p.status(k), "unknown");
+});
+
+await test("P2-6 Agent friction title is a second-level heading", async () => {
+  const ui = await renderAgentFriction((await run()).result);
+  assert.equal(ui.headings.length, 1);
+  assert.equal(ui.headings[0].tagName, "H2");
+  assert.equal(ui.headings[0].className, "verdict-big");
+  assert.equal(ui.headings[0].textContent, "Agent friction");
+});
+
 assert.equal(networkCalls, 0);
 console.log("Agent friction: " + count + " tests passed");
+if (failures) {
+  console.error("Agent friction: " + failures + " tests failed");
+  process.exitCode = 1;
+}

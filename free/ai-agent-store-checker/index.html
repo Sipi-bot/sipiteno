@@ -157,7 +157,7 @@ async function runAgentFriction(d,entered){
   block.className='q';
   block.setAttribute('aria-label','Agent friction');
   afOut.appendChild(block);
-  const title=document.createElement('p');title.className='verdict-big';title.textContent='Agent friction';
+  const title=document.createElement('h2');title.className='verdict-big';title.textContent='Agent friction';
   block.appendChild(title);
   const intro=document.createElement('p');intro.className='ans';
   intro.textContent='Five read-only checks on your public store. Adobe announced Personal Agent Optimization on 16 December 2026 ';
@@ -176,7 +176,7 @@ async function runAgentFriction(d,entered){
     if(u.pathname!=='/'||u.search)params.set('url',u.toString());
   }catch{}
 
-  let checks=null,error='';
+  let checks=null,error='',platform='';
   try{
     afTimer=setTimeout(()=>afCtl&&my===afToken&&afCtl.abort(),20000);
     const r=await fetch('/api/agent-friction?'+params.toString(),{signal:afCtl.signal,cache:'no-store'});
@@ -184,7 +184,7 @@ async function runAgentFriction(d,entered){
     if(my!==afToken)return;
     if(!r.ok||j.error){
       error=r.status===429?'Too many checks. Try again in a minute.':(j.error||'Could not reach the checker. Try again in a minute.');
-    }else checks=j.checks||null;
+    }else {checks=j.checks||null;platform=j.platform||'';}
   }catch{
     if(my!==afToken)return;
     error='Could not reach the checker. Try again in a minute.';
@@ -210,7 +210,7 @@ async function runAgentFriction(d,entered){
     a.textContent=c&&typeof c.fix==='string'?c.fix:'We could not complete this check; try again in a minute.';
     row.appendChild(t);row.appendChild(b);row.appendChild(a);block.appendChild(row);
   }
-  if(fails){
+  if(fails&&platform==='shopify'){
     const row=document.createElement('div');row.className='row';row.style.marginTop='18px';
     const a=document.createElement('a');a.className='cta';a.style.margin='0 8px 8px 0';
     a.href='https://sipiteno.com/shopify-agent-ready';

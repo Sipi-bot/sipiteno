@@ -277,22 +277,34 @@ export function detectBotWall(r) {
   return false;
 }
 
+function isParked(html) {
+  const title = decodeEntities((String(html).match(/<title\b[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || "");
+  const visible = visibleText(html);
+  const text = title + " " + visible;
+  if (visible.length > 5000) return false;
+  return /\b(?:(?:this|the)\s+(?:domain|website|web\s*site)(?:\s+name)?\s+(?:is|may\s+be)\s+(?:currently\s+)?(?:parked|for\s+sale)|domain\s+(?:name\s+)?(?:is\s+)?(?:parked|for\s+sale)|parked\s+(?:domain|free)|buy\s+this\s+domain|(?:domain|website)\s+is\s+available\s+for\s+purchase|get\s+this\s+domain|[a-z0-9-]+(?:\.[a-z0-9-]+)+\s+is\s+(?:parked|for\s+sale))\b/i.test(text);
+}
+
 function readable(r) {
   if (!r || !r.ok || r.status < 200 || r.status >= 300 || detectBotWall(r)) return false;
   try { if (isLoginUrl(new URL(r.url))) return false; } catch { return false; }
-  if (!r.text.trim()) return false;
+  if (!r.text.trim() || isParked(r.text)) return false;
   const ct = r.headers?.get("content-type") || "";
   return !ct || /text\/html|application\/xhtml\+xml/i.test(ct);
 }
 
-function jsonLd(html) {
+function jsonLd(html, mainOnly = false) {
   const out = [];
   const re = /<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi;
   let m;
   const walk = (o, depth = 0) => {
     if (!o || typeof o !== "object" || depth > 20 || out.length > 5000) return;
+    if (mainOnly && !Array.isArray(o) && types(o).some((t) => ["itemlist", "listitem", "review", "userreview", "criticreview"].includes(t))) return;
     out.push(...(Array.isArray(o) ? [] : [o]));
-    for (const v of Object.values(o)) if (v && typeof v === "object") walk(v, depth + 1);
+    for (const [k, v] of Object.entries(o)) {
+      if (mainOnly && ["review", "reviews", "isRelatedTo", "isSimilarTo", "isAccessoryOrSparePartFor", "itemListElement"].includes(k)) continue;
+      if (v && typeof v === "object") walk(v, depth + 1);
+    }
   };
   while ((m = re.exec(html || ""))) {
     if (!/^application\/ld\+json(?:\s*;|$)/i.test(attributes(" " + m[1]).type || "")) continue;
@@ -339,12 +351,64 @@ function elementContent(html, tag) {
   return end >= 0 ? rest.slice(0, end) : rest.slice(0, 500);
 }
 
+const VOID_TAGS = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+
+function isSecondaryElement(name, a) {
+  if (["html", "body", "main", "head"].includes(name)) return false;
+  const props = String(a.itemprop || "").toLowerCase().split(/\s+/);
+  if (props.some((p) => ["review", "reviews", "isrelatedto", "issimilarto"].includes(p))) return true;
+  const itemtype = String(a.itemtype || "").toLowerCase();
+  if (/schema\.org\/(?:review|userreview|itemlist)\b/.test(itemtype)) return true;
+  const label = [a.class || "", a.id || "", a["data-section-type"] || "", a["data-testid"] || ""].join(" ")
+    .replace(/([a-z])([A-Z])/g, "$1-$2").toLowerCase();
+  return label.split(/[^a-z0-9]+/).some((w) => /^(related|recommendations?|recommended|recommend|upsells?|crosssells?|review|reviews|testimonials?|comments?)$/.test(w))
+    || /\b(?:up-sells?|cross-sells?|you-may-also-like|also-like|recently-viewed)\b/.test(label.replace(/[\s_]+/g, "-"));
+}
+
+// Remove nested sections describing other products or customer reviews.
+function mainProductHtml(html) {
+  const clean = withoutCode(html);
+  const re = /<(\/)?([a-z][a-z0-9-]*)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
+  let out = "";
+  let copied = 0;
+  let skipping = null;
+  let depth = 0;
+  let m;
+  while ((m = re.exec(clean))) {
+    const closing = Boolean(m[1]);
+    const name = m[2].toLowerCase();
+    if (skipping) {
+      if (name === skipping) {
+        if (closing) depth--;
+        else if (!/\/\s*>$/.test(m[0])) depth++;
+        if (depth === 0) {
+          copied = re.lastIndex;
+          skipping = null;
+        }
+      }
+      continue;
+    }
+    if (closing || VOID_TAGS.has(name)) continue;
+    if (isSecondaryElement(name, attributes(m[0]))) {
+      out += clean.slice(copied, m.index) + " ";
+      if (/\/\s*>$/.test(m[0])) {
+        copied = re.lastIndex;
+      } else {
+        skipping = name;
+        depth = 1;
+      }
+    }
+  }
+  if (!skipping) out += clean.slice(copied);
+  return out;
+}
+
 export function hasPrice(html) {
-  const ps = products(jsonLd(html));
+  const ps = products(jsonLd(html, true));
   for (const p of ps) for (const o of offers(p)) {
     if (numericPrice(o.price) || numericPrice(o.lowPrice) || numericPrice(o.highPrice)) return true;
   }
-  const clean = withoutCode(html);
+  const clean = mainProductHtml(html);
   for (const t of tags(clean)) {
     const a = t.attrs;
     const prop = (a.property || a.name || "").toLowerCase();
@@ -364,11 +428,11 @@ export function hasPrice(html) {
 }
 
 export function hasAvailability(html) {
-  for (const p of products(jsonLd(html))) {
+  for (const p of products(jsonLd(html, true))) {
     if (validStock(p.availability)) return true;
     if (offers(p).some((o) => validStock(o.availability))) return true;
   }
-  const clean = withoutCode(html);
+  const clean = mainProductHtml(html);
   for (const t of tags(clean)) {
     const a = t.attrs;
     if ((a.itemprop || "").split(/\s+/).includes("availability")) {
@@ -409,8 +473,8 @@ function shippingLinks(pages, host) {
   for (const p of pages) {
     for (const l of collectLinks(p.text, p.url, host)) {
       const path = new URL(l.url).pathname;
-      if (/shipping|delivery|shipping-policy|versand|livraison|доставка/i.test(l.label) ||
-          /(^|\/)(?:[^/]*[-_])?(shipping|delivery|versand|livraison)(?:[-_][^/]*)?(?:\/|$)/i.test(path)) {
+      if (/shipping|delivery|shipping-policy|versand|livraison|spedizion|consegna|consegne|доставка/i.test(l.label) ||
+          /(^|\/)(?:[^/]*[-_])?(shipping|delivery|versand|livraison|spedizioni|spedizione|consegna|consegne)(?:[-_][^/]*)?(?:\/|$)/i.test(path)) {
         if (!isProductUrl(l.url) && !out.some((x) => x.url === l.url)) out.push(l);
       }
     }
@@ -535,7 +599,7 @@ async function checkShipping(ctx, pages) {
       const text = visibleText(r.text);
       // Require more than a navigation label repeating the word "shipping".
       const content = visibleText(withoutCode(r.text).replace(/<(nav|header|footer)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, " "));
-      if (/\b(shipping|delivery|deliver|ship|dispatch|versand|livraison|доставка)\b/i.test(content) && content.length >= 20) return "pass";
+      if (/\b(shipping|delivery|deliver|ship|dispatch|versand|livraison|spedizioni|spedizione|spediamo|consegna|consegne|доставка)\b/i.test(content) && content.length >= 20) return "pass";
       if (SHIPPING_INFO.test(text)) return "pass";
       return r.truncated ? "unknown" : "fail";
     }
@@ -582,13 +646,13 @@ const FIX = {
   },
 };
 
-function result(domain, statuses) {
+function result(domain, statuses, platform) {
   const checks = {};
   for (const k of Object.keys(LABELS)) {
     const status = statuses[k] || "unknown";
     checks[k] = { label: LABELS[k], status, fix: FIX[k][status] };
   }
-  return { domain, checks };
+  return platform ? { domain, platform, checks } : { domain, checks };
 }
 
 export async function runAgentFriction(input, deps = {}) {
@@ -621,6 +685,7 @@ export async function runAgentFriction(input, deps = {}) {
       return result(domain, statuses);
     }
     if (!readable(home)) return result(domain, statuses);
+    ctx.platform = detectPlatform([home]);
 
     let product = isProductUrl(home.url) || products(jsonLd(home.text)).some(() => isProductUrl(home.url)) ? home : null;
     const pages = [home];
@@ -674,6 +739,7 @@ export async function runAgentFriction(input, deps = {}) {
     }
 
     const platform = detectPlatform(pages);
+    ctx.platform = platform;
     const productPages = product ? [product] : [];
     if (!product && products(jsonLd(home.text)).length) productPages.push(home);
 
@@ -684,7 +750,11 @@ export async function runAgentFriction(input, deps = {}) {
     }
 
     await Promise.all([
-      checkShipping(ctx, pages).then((v) => { statuses.shipping = v; }),
+      checkShipping(ctx, pages).then((v) => {
+        const discoveryFailed = Boolean(ctx.discoveryResponse && !product && (!ctx.discoveryResponse.ok || ctx.discoveryResponse.status < 200 || ctx.discoveryResponse.status >= 300 || detectBotWall(ctx.discoveryResponse)));
+        const productMissing = (!product && Boolean(productResponse)) || discoveryFailed;
+        statuses.shipping = v === "fail" && productMissing ? "unknown" : v;
+      }),
       checkCart(ctx, pages, platform).then((v) => { statuses.cart = v; }),
     ]);
 
@@ -692,19 +762,19 @@ export async function runAgentFriction(input, deps = {}) {
     if (responses.some(detectBotWall)) statuses.botwall = "fail";
     else if (responses.some((r) => !r.ok || r.status >= 500 || r.status === 429)) statuses.botwall = "unknown";
     else statuses.botwall = "pass";
-    return result(domain, statuses);
+    return result(domain, statuses, ctx.platform);
   }
 
   try {
     const deadline = new Promise((resolve) => {
       timer = setTimeout(() => {
         ctx.controller.abort();
-        resolve(result(domain, { ...statuses }));
+        resolve(result(domain, { ...statuses }, ctx.platform));
       }, overallMs);
     });
     return await Promise.race([run(), deadline]);
   } catch {
-    return result(domain, statuses);
+    return result(domain, statuses, ctx.platform);
   } finally {
     clearTimeout(timer);
     ctx.controller.abort();
