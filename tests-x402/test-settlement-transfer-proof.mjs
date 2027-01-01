@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 // Keep offline tests independent of any configured delivery storage.
 const STORAGE_ENV = ["SOS_SUPABASE_URL", "SOS_SUPABASE_KEY", "SOS_DB_KEY", "KV_REST_API_URL", "KV_REST_API_TOKEN", "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"];
 for (const key of STORAGE_ENV) delete process.env[key];
+delete process.env.VERCEL_ENV;
 
 
 const PAYTO = "0xD9F5d6c343cD83e1B35D5ae4039A1213cB9c3ef2";
@@ -759,6 +760,43 @@ for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
     storage.http500 = false;
     accepted(await call(gate, "correct", { storage }));
     rejected(await call(gate, "correct", { storage }), "transaction_already_used");
+  });
+}
+
+
+for (const gate of ["http", "mcp", "store", "mcp-store", "research"]) {
+  await check(gate + ": production without a replay store fails closed", async () => {
+    const saved = process.env.VERCEL_ENV;
+    process.env.VERCEL_ENV = "production";
+    try {
+      const out = await call(gate, "correct", { env: { SIPI_X402_PAY_TO_WALLET: PAYTO, VERCEL_ENV: "production" } });
+      if (gate === "mcp" || gate === "mcp-store") {
+        assert.equal(out.mcp.isError, true, JSON.stringify(out.mcp));
+        assert.equal(out.mcp.structuredContent.http_status, 503, JSON.stringify(out.mcp));
+        assert.equal(out.mcp.structuredContent.charged, "unknown");
+        assert.equal(out.mcp.structuredContent.detail, "replay_store_unavailable");
+        assert.equal(out.mcp._meta, undefined);
+      } else {
+        assertWithheld(out.res);
+        assert.equal(out.res.body.detail, "replay_store_unavailable", JSON.stringify(out.res.body));
+      }
+    } finally {
+      if (saved === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = saved;
+    }
+  });
+
+  await check(gate + ": non-production without a replay store still delivers", async () => {
+    const saved = process.env.VERCEL_ENV;
+    delete process.env.VERCEL_ENV;
+    try {
+      const out = await call(gate, "correct");
+      if (gate === "mcp" || gate === "mcp-store") assert.equal(out.mcp.isError, undefined, JSON.stringify(out.mcp));
+      else assert.equal(out.res.code, 200, JSON.stringify(out.res.body));
+    } finally {
+      if (saved === undefined) delete process.env.VERCEL_ENV;
+      else process.env.VERCEL_ENV = saved;
+    }
   });
 }
 

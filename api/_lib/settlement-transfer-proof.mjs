@@ -149,7 +149,11 @@ export async function verifyBaseSettlement({
     let store;
     try {
       store = getBillingStore(env, { fetch: fetchImpl, postgresFetch: fetchImpl === globalThis.fetch ? undefined : fetchImpl });
-      if (!store) return result; // No persistent store configured: skip replay tracking.
+      if (!store) {
+        // Production must not deliver the same settlement twice when replay tracking is unavailable.
+        if (env && env.VERCEL_ENV === "production") return unknown("replay_store_unavailable");
+        return result; // Local and test environments may run without a persistent store.
+      }
       const key = "x402:settlement:8453:" + tx.toLowerCase();
       const remaining = Math.min(REPLAY_BUDGET_MS, functionEnd - LOG_RESERVE_MS - Date.now());
       const claimed = await within(() => store.rememberEvent(key), remaining);
