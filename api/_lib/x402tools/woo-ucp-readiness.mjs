@@ -2,7 +2,7 @@
 // shopping assistants under WooCommerce 11.4 UCP? Checks the served page
 // plus two same-origin documents (/.well-known/ucp and the sitemap)
 // against the WooCommerce readiness list: price, images, brand, GTIN,
-// HTTPS, payments, policy pages, sitemap, structured data, UCP profile.
+// HTTPS, payments, policies, sitemap, data, UCP.
 // Merchant door. Buyer: WooCommerce merchant or the agency serving them.
 // Distinct from x402-ucp-readiness (validates a supplied UCP checkout
 // payload) and from generic store-policy checks: this fetches the real
@@ -242,7 +242,7 @@ export const wooUcpReadinessTool = {
   serviceName: "Sipiteno Woo UCP Check",
   tags: ["woocommerce", "ucp", "ecommerce", "merchant", "ai-shopping"],
   description:
-    "WooCommerce UCP readiness check for Woo merchants and the agencies serving them (max 4 MB page, SSRF-guarded): fetches one public store or product page plus the same-origin /.well-known/ucp profile and sitemap, and verdicts the WooCommerce 11.4 AI shopping readiness list, price, images, brand, GTIN, HTTPS, payments, policy pages, sitemap, structured data and the UCP profile, each finding with observed evidence or an explicit unable_to_check note. Admin settings, guest checkout and the full catalogue are not publicly observable and are never scored clean or failing. No cart or order is created. $0.03 USDC, price before any tax that may apply. Free preview at /api/x402/woo-ucp-readiness-preview. Not charged if the main page fetch fails or is not HTML.",
+    "WooCommerce UCP readiness check for Woo merchants and agencies (SSRF-guarded): one public store page plus same-origin /.well-known/ucp profile and sitemap, verdicts the Woo 11.4 AI shopping readiness list - price, images, GTIN, HTTPS, payments, policies, sitemap, structured data, UCP profile - findings with evidence or unable_to_check. No cart or order is created. $0.03 USDC, before any tax. Free preview at /api/x402/woo-ucp-readiness-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of a WooCommerce store or product page", pattern: "^https?://" } },
   required: ["url"],
   exampleQuery: { url: "https://woocommerce.com/" },

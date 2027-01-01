@@ -105,7 +105,7 @@ export const pricingTrustAuditTool = {
   serviceName: "Sipiteno Pricing Trust Audit",
   tags: ["saas", "pricing", "cro", "funnel", "trust"],
   description:
-    "Pricing trust audit of one public SaaS or product pricing page (max 4 MB, SSRF-guarded): fetches the real page and checks whether a first-time buyer can tell what they will actually pay, covering price and currency visibility, billing period, tax or VAT note, trial and card terms, refund or guarantee, cancel terms, setup fee clarity and contact-sales-only gating, with issues, score and verdict. For SaaS founders, sellers and funnel or CRO agents before paying for traffic or a teardown. Reads one served page only; it does not follow terms or checkout links or start a trial. $0.03 USDC. Free preview at /api/x402/pricing-trust-audit-preview. Not charged if fetch fails or the body is not HTML.",
+    "Pricing trust audit of one public SaaS or product pricing page (SSRF-guarded): can a first-time buyer tell what they will actually pay - price and currency visibility, billing period, tax or VAT note, trial terms, refund terms, cancel terms, contact-sales gating. Issues, score, verdict. For SaaS founders and CRO agents before paying for traffic. Reads one served page only. $0.03 USDC. Free preview at /api/x402/pricing-trust-audit-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of one pricing page", pattern: "^https?://" } },
   required: ["url"],
   exampleQuery: { url: "https://plausible.io/#pricing" },
