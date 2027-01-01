@@ -246,5 +246,26 @@ resetVenueStatusCache();
   ok("coinbase statuspage venue still allow", out.ok === true && out.result.decision === "allow" && out.result.venues[0].schedule_coverage === "structured");
 }
 
+// --- /supported {kinds:[...]} shape (live PayAI + Roundhouse shape) -------------------
+{
+  // Real facilitators wrap the kind list in { kinds: [...] } (verified live on
+  // facilitator.payai.network and x402.roundhouse.md, 1 Jan 2027). The parser
+  // must accept that shape, not only a bare array, or every facilitator venue
+  // collapses to unknown.
+  const KINDS_WRAPPED = { kinds: SUPPORTED };
+  const out = await runTool({ venues: "payai" }, { fetch: mkFetch({ "free-credits": CREDITS_OK, [PAYAI_SUPPORTED.split("/supported")[0].slice("https://".length)]: KINDS_WRAPPED }) });
+  if (!(out.ok === true && out.result.decision === "allow")) console.log("DEBUG payai:", JSON.stringify(out).slice(0, 600), VENUE_SOURCES.payai.feeds.map((f) => f.url), VENUE_SOURCES.roundhouse.relayer);
+  ok("payai kinds-wrapped supported => allow", out.ok === true && out.result.decision === "allow" && !(out.result.reasons || []).some((r) => r.code === "facilitator_supported_malformed"));
+  const roundhouseRpcMock = VENUE_SOURCES.roundhouse.relayer.rpc;
+  const rpcHandler = (u, init) => {
+    const body = JSON.parse(String(init.body || "{}"));
+    const result = body.method === "eth_getBalance" ? "0xDE0B6B3A7640000" : body.method === "eth_gasPrice" ? "0x1" : "0x5208";
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result }));
+  };
+  const out2 = await runTool({ venues: "roundhouse" }, { fetch: mkFetch({ [roundhouseRpcMock.replace("https://", "")]: rpcHandler, [ROUNDHOUSE_SUPPORTED.split("/supported")[0].slice("https://".length)]: KINDS_WRAPPED }) });
+  if (!(out2.ok === true && out2.result.decision === "allow")) console.log("DEBUG roundhouse:", JSON.stringify(out2).slice(0, 600));
+  ok("roundhouse kinds-wrapped supported => allow", out2.ok === true && out2.result.decision === "allow");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

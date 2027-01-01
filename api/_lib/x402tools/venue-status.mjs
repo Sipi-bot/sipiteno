@@ -370,7 +370,7 @@ function evalFacilitatorVenue(venue, results) {
     return facilitatorVenueResult(venue, "unknown", reasons, sources, "unknown");
   }
   const rawList = supported.data;
-  const list = Array.isArray(rawList) ? rawList : (rawList && typeof rawList === "object" && Array.isArray(rawList.items) ? rawList.items : null);
+  const list = Array.isArray(rawList) ? rawList : (rawList && typeof rawList === "object" && Array.isArray(rawList.kinds) ? rawList.kinds : (rawList && typeof rawList === "object" && Array.isArray(rawList.items) ? rawList.items : null));
   if (!list) {
     reasons.push({ code: "facilitator_supported_malformed", message: "facilitator /supported response is not a recognizable kind list; venue status is unknown", source_url: supported.url });
     return facilitatorVenueResult(venue, "unknown", reasons, sources, "unknown");
