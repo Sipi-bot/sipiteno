@@ -52,6 +52,8 @@ jobs:
           node tests-x402/test-test-buy-readiness.mjs
           node tests-x402/test-x402-translate-smoke.mjs
           node tests-x402/test-weather-forecast-smoke.mjs
+      - name: Paid-path metadata allowlist regression tests
+        run: node tests-x402/test-paid-metadata-allowlist.mjs
       - name: Venue status tests
         run: node tests-x402/test-venue-status.mjs
       - name: Store Check Woo agentic health tests
