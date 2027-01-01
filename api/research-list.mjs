@@ -6,6 +6,7 @@ import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.
 import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure } from "./_lib/settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
+import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
 const SAMPLE_ROWS = [
   {
     "business": "The Service People",
@@ -187,8 +188,8 @@ export default async function handler(req, res) {
     const forwarded = { x402Version: 2 };
     if (typeof v.scheme === "string" && v.scheme) forwarded.scheme = requirements.scheme;
     if (typeof v.network === "string" && v.network) forwarded.network = requirements.network;
-    if (inner) forwarded.payload = inner;
     if (v.accepted && typeof v.accepted === "object") forwarded.accepted = requirements;
+    if (inner) forwarded.payload = sanitizeInnerPaymentPayload(inner, innerSchemeForRequirements(requirements));
     forwarded.resource = challenge.resource;
     forwarded.extensions = { bazaar: challenge.extensions.bazaar };
     const r = await fetch(FACILITATOR + "/" + endpoint, {
