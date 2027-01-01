@@ -131,7 +131,7 @@ for (const [slug, q] of [["preflight", { url: "ftp://x" }], ["preflight", { url:
   ok(settleBody.paymentRequirements.payTo === PAYTO && settleBody.paymentPayload.extensions.bazaar && settleBody.paymentPayload.resource.url.endsWith("/api/x402/preflight"), "settle carries our payTo + bazaar + resource");
   ok(r.sent.verify.url.startsWith("https://facilitator.payai.network"), "no CDP keys -> payai facilitator");
   const r2 = await call("preflight", { url: "https://api.example.org/x" }, { headers: { "x-payment": sig }, settle: { success: false, errorReason: "settle_failed" }, upstream: up });
-  ok(r2.res.code === 402 && r2.res.body.error === "settle_failed", "settle failure -> 402, no product returned");
+  ok(r2.res.code === 503 && r2.res.body.code === "facilitator_unavailable" && r2.res.body.charged === "unknown", "unrecognized settle failure -> 503 charged unknown, no product returned");
 }
 
 // ---------- 3. unit logic ----------

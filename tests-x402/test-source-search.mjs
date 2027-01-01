@@ -105,7 +105,7 @@ ok(r.res.code === 402 && r.res.body.accepts[0].amount === "5000" && r.res.body.a
 r = await call({ q: "ab" }, { upstream: () => { throw new Error("no"); } });
 ok(r.res.code === 400 && !r.calls.includes("verify"), "invalid query -> 400 before verify");
 r = await call({ q: "solid state battery" }, { settle: { success: false, errorReason: "x" }, upstream: (u) => wiki(["Solid-state battery"]) });
-ok(r.res.code === 402, "settle failure -> 402, result withheld");
+ok(r.res.code === 503 && r.res.body.charged === "unknown", "unrecognized settle failure -> 503 charged unknown, result withheld");
 
 
 // SIWX free tier (mocked DB + upstreams)

@@ -54,7 +54,7 @@ function paymentHeader() {
 }
 
 // settleByHost: (host) -> settle result object; settleThrow: throw instead
-async function paidCall({ verify = { isValid: true, payer: "0xpayer" }, settleByHost, settleThrow, runError, env = {} } = {}) {
+async function paidCall({ verify = { isValid: true, payer: "0xpayer" }, settleByHost, settleThrow, settleStatus = 200, runError, env = {} } = {}) {
   resetFacilitatorSuccessCountsForTests();
   let settleCalls = 0;
   const fetchImpl = async (url) => {
@@ -63,7 +63,7 @@ async function paidCall({ verify = { isValid: true, payer: "0xpayer" }, settleBy
     if (u.endsWith("/settle")) {
       settleCalls++;
       if (settleThrow) throw new Error("abort (25s settle timeout)");
-      return new Response(JSON.stringify(settleByHost ? settleByHost(u) : { success: true, transaction: "0xtx", network: BASE_CHAIN, payer: "0xpayer" }));
+      return new Response(JSON.stringify(settleByHost ? settleByHost(u) : { success: true, transaction: "0xtx", network: BASE_CHAIN, payer: "0xpayer" }), { status: settleStatus });
     }
     return new Response("{}", { status: 200 });
   };
@@ -84,7 +84,7 @@ ok(settleOutcomeUncertain({ transportError: "facilitator_unavailable" }) === tru
 ok(settleOutcomeUncertain({ success: false, errorReason: "invalid_exact_evm_facilitator_insufficient_balance" }) === true, "facilitator fault => uncertain");
 ok(settleOutcomeUncertain({ success: false, errorReason: "insufficient_funds" }) === false, "buyer error => NOT uncertain");
 ok(settleOutcomeUncertain({ success: true }) === false, "success => NOT uncertain");
-ok(settleOutcomeUncertain(null) === false, "null => NOT uncertain");
+ok(settleOutcomeUncertain(null) === true, "null => uncertain");
 
 // --- HTTP: both settlement attempts time out => 503, charged "unknown" --------
 {
@@ -225,7 +225,88 @@ async function mcpCall({ fetchImpl, args, env }) {
   ok(res.h["retry-after"] === "60", "Store Check: Retry-After 60 set");
 }
 
-// --- OpenAPI documents the new value -------------------------------------------
+// --- Pending, unknown and malformed settlement responses ----------------------
+{
+  const storeCheck = (await import("../api/x402-store-check.mjs")).default;
+  const backendResult = { domain: "mudwtr.com", checked_at: "2027-01-01T00:00:00Z", questions: [{ key: "return_window", answer: "30 days", verdict: "present" }] };
+  const cases = [
+    { name: "settlement_pending HTTP 500", status: 500, body: { success: false, errorReason: "settlement_pending", transaction: "0xpendingtx", network: BASE_CHAIN }, single: true },
+    { name: "settlement_pending HTTP 200", status: 200, body: { success: false, errorReason: "settlement_pending" }, single: true },
+    { name: "processing", status: 200, body: { success: false, errorReason: "processing" }, single: true },
+    { name: "unexpected_settle_error", status: 200, body: { success: false, errorReason: "unexpected_settle_error" } },
+    { name: "unrecognized reason", status: 200, body: { success: false, errorReason: "portal_glitched_42" } },
+    { name: "HTTP 502 with rejection reason", status: 502, body: { success: false, errorReason: "insufficient_funds" } },
+    { name: "HTTP 504 JSON", status: 504, body: { success: false, errorReason: "gateway_timeout" } },
+    { name: "empty object", status: 200, body: {} },
+    { name: "JSON null", status: 200, body: null },
+    { name: "JSON array", status: 200, body: [1, 2, 3] },
+    { name: "rejection with transaction", status: 200, body: { success: false, errorReason: "insufficient_funds", transaction: "0xpendingtx" }, single: true },
+    { name: "definite insufficient funds", status: 200, body: { success: false, errorReason: "insufficient_funds" }, rejected: true },
+    { name: "definite invalid payload", status: 400, body: { success: false, errorReason: "invalid_payload" }, rejected: true },
+  ];
+
+  for (const surface of ["HTTP", "MCP", "Store Check", "MCP Store Check"]) {
+    for (const c of cases) {
+      let settleCalls = 0;
+      const fetchImpl = async (url) => {
+        const u = String(url);
+        if (u.includes("store-check.fly.dev/api/check")) return new Response(JSON.stringify(backendResult));
+        if (u.endsWith("/verify")) return new Response(JSON.stringify({ isValid: true, payer: "0xabc" }));
+        if (u.endsWith("/settle")) {
+          settleCalls++;
+          return new Response(JSON.stringify(c.body), { status: c.status });
+        }
+        return new Response("{}");
+      };
+      const label = surface + ": " + c.name;
+      try {
+        resetFacilitatorSuccessCountsForTests();
+        let status, body = {}, headers = {}, isError = true;
+        if (surface === "HTTP") {
+          const res = mkRes();
+          await servePaid(tool, {
+            method: "GET", url: tool.path + "?q=ok", headers: { "payment-signature": paymentHeader() }, query: { q: "ok" },
+          }, res, { fetch: fetchImpl, env: { SIPI_X402_PAY_TO_WALLET: PAYTO } });
+          ({ code: status, body, h: headers } = res);
+        } else if (surface === "Store Check") {
+          const res = mkRes();
+          await storeCheck({
+            method: "GET", url: "/api/x402-store-check?domain=mudwtr.com", headers: { "payment-signature": paymentHeader() }, query: { domain: "mudwtr.com" },
+          }, res, { fetch: fetchImpl, env: { SIPI_X402_PAY_TO_WALLET: PAYTO } });
+          ({ code: status, body, h: headers } = res);
+        } else {
+          const out = surface === "MCP"
+            ? await mcpCall({ fetchImpl })
+            : await callPaidTool("store_check", { domain: "mudwtr.com" }, mcpMeta, { fetch: fetchImpl, env: { SIPI_X402_PAY_TO_WALLET: PAYTO } });
+          body = out.structuredContent || {};
+          status = body.http_status;
+          isError = out.isError === true;
+        }
+        body = body || {};
+        if (c.rejected) {
+          const rejected = surface.includes("MCP")
+            ? isError && body.error === c.body.errorReason && body.charged === undefined
+            : status === 402 && body.error === c.body.errorReason;
+          ok(settleCalls > 0 && rejected, label + " => definite rejection");
+        } else {
+          const passed = settleCalls > 0 && isError && status === 503
+            && body.code === "facilitator_unavailable" && body.charged === "unknown"
+            && typeof body.note === "string" && body.note.includes("do not re-sign")
+            && body.retry_after === 60
+            && body.accepts === undefined && headers["payment-required"] === undefined
+            && (surface.includes("MCP") || headers["retry-after"] === "60")
+            && !JSON.stringify(body).includes("paid-payload")
+            && (!(c.body && c.body.transaction) || body.transaction === c.body.transaction)
+            && (!c.single || settleCalls === 1);
+          ok(passed, label + " => 503 charged unknown, no new challenge" + (passed ? "" : " (got " + status + " " + JSON.stringify(body).slice(0, 300) + ", settle calls " + settleCalls + ")"));
+        }
+      } catch (e) {
+        ok(false, label + " threw: " + e.message);
+      }
+    }
+  }
+}
+
 {
   const oa = JSON.parse(fs.readFileSync(new URL("../public/openapi.json", import.meta.url), "utf8"));
   const charged = oa.components.schemas.ErrorResponse.properties.charged;
@@ -234,6 +315,11 @@ async function mcpCall({ fetchImpl, args, env }) {
     "OpenAPI: ErrorResponse.charged allows boolean or unknown");
   ok(oa.paths["/api/x402/source-search"].get.responses["503"].description.includes('charged: \"unknown\"'),
     "OpenAPI: Source Search 503 documents unknown settlement");
+}
+
+{const oa = JSON.parse(fs.readFileSync(new URL("../public/openapi.json", import.meta.url), "utf8"));
+  const r = oa.paths["/api/x402-store-check"]?.get?.responses?.["503"];
+  ok(Boolean(r && r.description.includes('charged: "unknown"; retry after 60')), "OpenAPI: Store Check 503 documents unknown settlement");
 }
 
 console.log(`\n${passes} passed, ${fails} failed`);

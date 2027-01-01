@@ -226,10 +226,54 @@ export function settleNeedsFacilitatorFallback(settled) {
 // was verified and settlement started, so the payment may or may not have gone
 // through. A definite buyer-side failure (insufficient_funds etc.) is NOT
 // uncertain: settlement never happened and nothing was charged.
+// Only these known rejection reasons establish that settlement did not charge
+// the buyer. Any other reason, including settlement_pending, is uncertain.
+const DEFINITE_SETTLE_REJECTIONS = new Set([
+  "insufficient_funds",
+  "insufficient_balance",
+  "invalid",
+  "invalid_payload",
+  "invalid_payment",
+  "invalid_payment_signature",
+  "invalid_payment_requirements",
+  "invalid_signature",
+  "invalid_scheme",
+  "invalid_network",
+  "invalid_x402_version",
+  "invalid_nonce",
+  "invalid_transaction",
+  "network_mismatch",
+  "unsupported_scheme",
+  "unsupported_network",
+  "payment_expired",
+  "authorization_expired",
+  "invalid_exact_evm_payload",
+  "invalid_exact_evm_payload_authorization_valid_before",
+  "invalid_exact_evm_payload_authorization_valid_after",
+  "invalid_exact_evm_payload_authorization_value",
+  "invalid_exact_evm_payload_recipient_mismatch",
+  "invalid_exact_evm_payload_signature",
+  "invalid_exact_evm_payload_insufficient_funds",
+  "invalid_exact_evm_payload_signature_address",
+  "invalid_payment_requirements_network",
+]);
+
 export function settleOutcomeUncertain(settled) {
-  if (!settled || settled.success) return false;
+  if (settled && typeof settled === "object" && settled.success === true) return false;
+  if (!settled || typeof settled !== "object" || Array.isArray(settled)) return true;
   if (settled.transportError) return true;
-  return classifySettleFailure(settled) !== "buyer_error";
+  if (classifySettleFailure(settled) !== "buyer_error") return true;
+  if (settled.success !== false) return true;
+  if (Number(settled.facilitatorHttpStatus) >= 500) return true;
+  if (settled.transaction) return true;
+  const reason = typeof settled.errorReason === "string" && settled.errorReason.trim()
+    ? settled.errorReason.trim()
+    : (typeof settled.invalidReason === "string" ? settled.invalidReason.trim() : "");
+  if (!DEFINITE_SETTLE_REJECTIONS.has(reason)) return true;
+  const blob = [reason, settled.errorMessage, settled.invalidMessage, settled.detail, settled.status]
+    .filter((v) => typeof v === "string").join(" ");
+  if (/pending|processing|in[_ -]?progress|timeout|timed[ _-]?out|unknown|submitted|broadcast/i.test(blob)) return true;
+  return false;
 }
 
 // Fallback order (env X402_FACILITATOR_ORDER=payai,roundhouse,cdp), default
@@ -1192,7 +1236,14 @@ export async function servePaid(tool, req, res, deps = {}) {
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
       if (ext) lastExtensionResponses = ext;
       const text = await r.text();
-      try { return JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+      let parsed;
+      try { parsed = JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+      if (endpoint !== "settle") return parsed;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return { transportError: "facilitator_http_" + r.status, detail: "malformed settlement response" };
+      }
+      // Record the actual HTTP status for settlement response classification.
+      return { ...parsed, facilitatorHttpStatus: r.status };
     } catch (e) {
       return { transportError: "facilitator_unavailable", detail: String((e && e.message) || e).slice(0, 200) };
     }
@@ -1247,8 +1298,12 @@ export async function servePaid(tool, req, res, deps = {}) {
   const primarySettled = settled;
   const payloadAgnostic = payRequirements.network === BASE_CHAIN
     && exactBasePayloadFacilitatorAgnostic(payload, payRequirements);
-  const primaryNeedsFallback = settleNeedsFacilitatorFallback(settled)
-    || (USE_CDP && payloadAgnostic && cdpSettleNeedsPayaiFallback(settled));
+  const primaryAlreadySubmitted = !settled.success && (
+    /pending|processing|in[_ -]?progress/i.test(String(settled.errorReason || settled.invalidReason || settled.status || ""))
+    || Boolean(settled.transaction)
+  );
+  const primaryNeedsFallback = !primaryAlreadySubmitted && (settleNeedsFacilitatorFallback(settled)
+    || (USE_CDP && payloadAgnostic && cdpSettleNeedsPayaiFallback(settled)));
   if (primaryNeedsFallback && payloadAgnostic) {
     const fallbackId = nextFallbackFacilitator(primaryFacilitatorId, env);
     if (fallbackId) {
@@ -1293,6 +1348,7 @@ export async function servePaid(tool, req, res, deps = {}) {
         charged: "unknown",
         retry_after: 60,
         note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
+        ...((primarySettled.transaction || settled.transaction) ? { transaction: primarySettled.transaction || settled.transaction } : {}),
         facilitators_tried: facilitatorsTried,
         facilitator_success_counts: facilitatorSuccessCounts(),
         detail: settled.errorReason || settled.transportError || "payment_settlement_failed",

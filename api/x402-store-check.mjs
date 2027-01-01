@@ -410,7 +410,14 @@ export default async function handler(req, res, deps = {}) {
       const ext = r.headers && r.headers.get ? r.headers.get("extension-responses") : null;
       if (ext) lastExtensionResponses = ext;
       const text = await r.text();
-      try { return JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+      let parsed;
+      try { parsed = JSON.parse(text); } catch { return { transportError: "facilitator_http_" + r.status, detail: text.slice(0, 400) }; }
+      if (endpoint !== "settle") return parsed;
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return { transportError: "facilitator_http_" + r.status, detail: "malformed settlement response" };
+      }
+      // Record the actual HTTP status for settlement response classification.
+      return { ...parsed, facilitatorHttpStatus: r.status };
     } catch (e) {
       return { transportError: "facilitator_unavailable", detail: String((e && e.message) || e).slice(0, 200) };
     }
@@ -464,6 +471,7 @@ export default async function handler(req, res, deps = {}) {
         charged: "unknown",
         retry_after: 60,
         note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
+        ...(settled.transaction ? { transaction: settled.transaction } : {}),
         detail: settled.errorReason || settled.transportError || "payment_settlement_failed",
       });
     }

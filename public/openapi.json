@@ -205,6 +205,16 @@
                 }
               }
             }
+          },
+          "503": {
+            "description": "Payment settlement failed after verification, or its outcome is uncertain (settlement pending, timeout or malformed facilitator response; charged: \"unknown\"; retry after 60 seconds and do not re-sign). No result is returned.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         },
         "parameters": [
