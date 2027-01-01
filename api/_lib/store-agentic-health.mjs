@@ -195,7 +195,7 @@ export function buildAgenticHealth({ home, docs, product }) {
   if (/\bwoocommerce-(?:page|js|product|Price|loop)/i.test(combined) || /\bwc-block-[a-z-]+/i.test(combined)) wooMarkers.push("woocommerce/wc-block CSS classes");
   const wpMarker = /\bwp-content\/(?:themes|uploads|plugins)\//i.test(combined);
   const wooStrong = wooMarkers.some((m) => m !== "woocommerce/wc-block CSS classes") || Boolean(docs.storeApiProduct);
-  const shopify = /cdn\.shopify\.com|Shopify\.theme|myshopify\.com/i.test(combined);
+  const shopify = /cdn\.shopify\.com\/|Shopify\.theme|Shopify\.shop\s*=/i.test(combined);
   const platform = wooStrong ? "woocommerce" : shopify ? "shopify" : wpMarker ? "wordpress" : "unknown";
 
   const finalUrl = (home && home.ok && home.final_url) || "";
@@ -312,19 +312,12 @@ export function buildAgenticHealth({ home, docs, product }) {
   else add("sitemap", "unable_to_check", "medium", sm.final_url || null, `sitemap returned status ${sm.status}; not scored`);
 
   const ucp = docs.ucp;
-  let ucpServices = null;
-  if (ucp && ucp.ok && !looksLikeHtmlDoc(ucp)) {
-    let parsed = null;
-    try { parsed = JSON.parse(ucp.text || ""); } catch { parsed = null; }
-    const version = parsed && ((parsed.ucp && parsed.ucp.version) || parsed.version);
-    const services = parsed && (parsed.services || (parsed.ucp && parsed.ucp.services));
-    const caps = parsed && ((parsed.ucp && parsed.ucp.capabilities) || parsed.capabilities);
-    if (services && typeof services === "object") ucpServices = Object.keys(services).slice(0, 10);
-    if (parsed && (version || services || caps)) {
-      add("ucp_profile", "pass", "high", `${ucp.final_url}${version ? " version " + version : ""}${ucpServices ? " services " + ucpServices.join(",") : ""}`.slice(0, 240), "UCP profile served at /.well-known/ucp");
-    } else {
-      add("ucp_profile", "gap", "high", ucp.final_url, "/.well-known/ucp answered but is not a UCP profile JSON with a version or services", "Serve a valid UCP profile at /.well-known/ucp (WooCommerce 11.4: WooCommerce > Settings > AI tools > AI shopping).");
-    }
+  const ucpParsed = parseUcpProfile(ucp);
+  let ucpServices = ucpParsed ? ucpParsed.services : null;
+  if (ucpParsed) {
+    add("ucp_profile", "pass", "high", `${ucp.final_url}${ucpParsed.version ? " version " + ucpParsed.version : ""}${ucpServices ? " services " + ucpServices.join(",") : ""}`.slice(0, 240), "UCP profile served at /.well-known/ucp");
+  } else if (ucp && ucp.ok && !looksLikeHtmlDoc(ucp)) {
+    add("ucp_profile", "gap", "high", ucp.final_url, "/.well-known/ucp answered but is not a UCP profile JSON with a version or services", "Serve a valid UCP profile at /.well-known/ucp (WooCommerce 11.4: WooCommerce > Settings > AI tools > AI shopping).");
   } else if (ucp && (ucp.ok || [404, 410].includes(ucp.status))) {
     add("ucp_profile", "gap", "high", ucp.final_url || null, ucp.ok ? "/.well-known/ucp returned an HTML page, not a UCP profile" : `/.well-known/ucp returned ${ucp.status}; AI shopping may be off, the store may be below WooCommerce 11.4, or coming-soon mode may hide it`, "Turn on AI shopping in WooCommerce 11.4 (WooCommerce > Settings > AI tools) so /.well-known/ucp serves the UCP profile.");
   } else add("ucp_profile", "unable_to_check", "high", ucp && ucp.final_url, `UCP profile fetch returned ${ucp ? (ucp.status || ucp.error || "error") : "nothing"}; not scored`);
@@ -370,8 +363,97 @@ export function buildAgenticHealth({ home, docs, product }) {
 
 const isMap = (s) => Boolean(s && s.ok && /<(?:sitemapindex|urlset)[\s>]/i.test(s.text || ""));
 
+// A /.well-known/ucp response is a valid UCP profile when it is JSON with a version,
+// services or capabilities object (https://ucp.dev/specification/overview/).
+export function parseUcpProfile(ucp) {
+  if (!ucp || !ucp.ok || looksLikeHtmlDoc(ucp)) return null;
+  let parsed = null;
+  try { parsed = JSON.parse(ucp.text || ""); } catch { return null; }
+  const version = parsed && ((parsed.ucp && parsed.ucp.version) || parsed.version);
+  const services = parsed && (parsed.services || (parsed.ucp && parsed.ucp.services));
+  const caps = parsed && ((parsed.ucp && parsed.ucp.capabilities) || parsed.capabilities);
+  if (parsed && (version || services || caps)) {
+    return { version: version || null, services: services && typeof services === "object" ? Object.keys(services).slice(0, 10) : null };
+  }
+  return null;
+}
+
+// ALLOW half of the Store Check charge rule. Returns positive store evidence only;
+// everything else (HTTPS, images, plain WordPress, robots.txt, a generic sitemap,
+// llms.txt, privacy/terms links, payment names, generic Organization/WebSite JSON-LD,
+// a generic Offer, a soft-404 that repeats the same page) is NOT evidence. Charging
+// requires at least one marker from here; see storeCheckWouldCharge.
+// Short product pages can still carry product structured data. Ignore product
+// pages that are challenges, parking pages, maintenance pages or not served.
+function usableProductPage(product) {
+  const v = classifyHomepage(product);
+  return v.real || v.reason === "empty_homepage";
+}
+
+function hasOffer(pn) {
+  const o = firstOffer(pn);
+  if (!o || typeof o !== "object") return false;
+  const spec = Array.isArray(o.priceSpecification) ? o.priceSpecification[0] : o.priceSpecification;
+  const price = o.price ?? o.lowPrice ?? (spec && spec.price);
+  return (typeof price === "number" && Number.isFinite(price)) || (typeof price === "string" && price.trim() !== "" && Number.isFinite(Number(price)));
+}
+
+export function detectStoreEvidence({ homeHtml = "", prodHtml = "", product = null, docs = {} } = {}) {
+  const markers = [];
+  const combined = String(homeHtml) + "\n" + String(prodHtml);
+  // WooCommerce platform markers
+  if (/wp-content\/plugins\/woocommerce/i.test(combined)) markers.push("wp-content/plugins/woocommerce assets");
+  if (/<meta[^>]+generator[^>]+WooCommerce/i.test(combined)) markers.push("generator meta WooCommerce");
+  if (/\bwoocommerce-(?:page|js|product|Price|loop)/i.test(combined) || /\bwc-block-[a-z-]+/i.test(combined)) markers.push("woocommerce/wc-block CSS classes");
+  if (docs.storeApiProduct) markers.push("valid same-site WooCommerce Store API product");
+  // Shopify platform markers
+  if (/(?:cdn[.]shopify[.]com[/]|Shopify[.]theme|Shopify[.]shop *=)/i.test(combined)) markers.push('Shopify assets/theme');
+  // Custom stores: product structured data with a named product and an offer
+  for (const pg of [homeHtml, prodHtml]) {
+    const { nodes } = jsonLdNodes(pg);
+    const pn = nodes.find(isProductNode);
+    if (pn && typeof pn.name === "string" && pn.name.trim() && hasOffer(pn)) { markers.push("Product JSON-LD with a named product and offer"); break; }
+  }
+  // schema.org Store / OnlineStore
+  for (const pg of [homeHtml, prodHtml]) {
+    const { nodes } = jsonLdNodes(pg);
+    if (nodes.some((n) => typeof n.name === "string" && n.name.trim() && typesOf(n).some((t) => /^(?:Online)?Store$/i.test(t)))) { markers.push("schema.org Store/OnlineStore"); break; }
+  }
+  // The sampled same-site product page must itself show a product (a product URL
+  // from a sitemap alone is not evidence; the fetched page decides).
+  if (product && product.ok && usableProductPage(product)) {
+    const { nodes } = jsonLdNodes(String(product.html || ""));
+    if (nodes.some((n) => isProductNode(n) && typeof n.name === "string" && n.name.trim() && (n.image || n.sku || n.brand || n.gtin13 || n.description))) markers.push("sampled product page shows a product");
+  }
+  // UCP profile: the well-known document must contain the UCP object itself.
+  // A generic JSON response with a version or services field is not store evidence.
+  try {
+    const u = docs.ucp;
+    if (u && u.ok && !looksLikeHtmlDoc(u)) {
+      const parsed = JSON.parse(u.text || "");
+      const profile = parsed && typeof parsed === "object" ? parsed.ucp : null;
+      if (profile && typeof profile === "object" && !Array.isArray(profile) &&
+          typeof profile.version === "string" && profile.version.trim() &&
+          ((profile.services && typeof profile.services === "object" && Object.keys(profile.services).length > 0) ||
+           (profile.capabilities && typeof profile.capabilities === "object" && Object.keys(profile.capabilities).length > 0))) {
+        markers.push("valid UCP profile at /.well-known/ucp");
+      }
+    }
+  } catch { /* not a UCP profile */ }
+  // Cart/checkout links only count combined with one of the product markers above;
+  // alone they are not evidence, so they are reported but never sufficient.
+  const cartLink = /<a\b[^>]*href\s*=\s*["'][^"']*(?:cart|checkout)/i.test(combined);
+  if (cartLink && markers.length) markers.push("cart/checkout link plus product evidence");
+  return { evidence: markers.length > 0, markers };
+}
+
 // A homepage counts as store content only when it is a 2xx response with real
-// page content that is not a bot challenge, parking page or maintenance page.
+// page content that is not a bot challenge, parking page or
+// maintenance page. This is only the DENY half of the charge rule: passing
+// it does NOT make the page chargeable. The ALLOW half is positive store evidence
+// (detectStoreEvidence below), decided in runAgenticHealth after the checklist has
+// collected the homepage, product page and documents. A page that passes this
+// classifier but shows no store evidence is still not charged (424, charged:false).
 const CHALLENGE_RE = /just a moment\.\.\.|cf-browser-verification|challenge-platform|cf-challenge|_cf_chl_opt|cdn-cgi\/challenge|attention required! \| cloudflare|checking your browser before accessing|ddos protection by|sucuri website firewall|incapsula incident/i;
 const CF_ERROR_RE = /cdn-cgi\/styles\/cf\.errors|cf-error-details/i;
 const PARKED_RE = /this domain is parked|domain is parked|domain (?:name )?has been parked|parked (?:free|domain)|buy this domain|this domain (?:name )?is for sale|domain (?:name )?is for sale|sedoparking|parkingcrew|bodis\.com|afternic|dan\.com\/buy-domain|hugedomains/i;
@@ -484,12 +566,25 @@ export async function runAgenticHealth(domain, deps = {}) {
     } catch { product = null; }
   }
   const report = buildAgenticHealth({ home, docs: { ucp, llms, sitemap, robots, storeApiProduct }, product });
+  // Final ALLOW decision: charge only when there is positive store evidence, decided
+  // here AFTER the checklist has collected the homepage, product page and documents,
+  // so a custom store with a plain homepage can still charge on product/UCP evidence.
+  const evidence = detectStoreEvidence({
+    homeHtml: home.html,
+    prodHtml: product && product.ok && usableProductPage(product) ? product.html : "",
+    product,
+    docs: { ucp, storeApiProduct },
+  });
   const deadlineHit = expired();
   return {
     reachable: true,
+    store_evidence: evidence.evidence,
     report: {
       homepage_url: home.final_url,
       ...report,
+      store_evidence: evidence.evidence,
+      store_evidence_markers: evidence.markers,
+      ...(evidence.evidence ? {} : { store_evidence_note: "no positive store evidence on the public pages (no WooCommerce/Shopify markers, product data, store type or UCP profile), so this checklist alone is not grounds for a charge" }),
       ...(deadlineHit ? { partial: true, deadline_reached: true } : {}),
     },
   };

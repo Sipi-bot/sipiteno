@@ -166,7 +166,7 @@ async function inputsFor(r, deps) {
     const mod = deps.httpTools ? { TOOLS: deps.httpTools } : await import("./x402/[tool].mjs");
     t = mod.TOOLS && mod.TOOLS[slug];
   } catch { t = null; }
-  if (!t && (slug === "store-check" || slug === "x402-store-check")) t = { params: { domain: { description: "Shopify store domain, e.g. mudwtr.com" } }, required: ["domain"] };
+  if (!t && (slug === "store-check" || slug === "x402-store-check")) t = { params: { domain: { description: "Store domain to check (WooCommerce, Shopify or other), e.g. mudwtr.com" } }, required: ["domain"] };
   if (!t) return [];
   const req = new Set(t.required || []);
   return Object.entries(t.params || {}).map(([name, p]) => ({

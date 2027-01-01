@@ -317,6 +317,107 @@ ok(!isValidStoreDomain("shop..example") && !isValidStoreDomain("a".repeat(250) +
   ok(doc.text.length <= 1024 * 1024 && pulled < 40, "document body stops streaming at 1 MiB (pulled " + pulled + " chunks, kept " + doc.text.length + ")");
 }
 
+// ---- QA round 3: ALLOW rule (positive store evidence), default-deny ----
+// Every row: homepage readable but with NO positive store evidence -> 424,
+// charged:false, no settle on Base, BSC, Celo and Tempo, and preview would_charge:false.
+const QA_RAILS = ["eip155:8453", "eip155:56", "eip155:42220", "tempo"];
+const QA_ENV = { X402_CELO_API_KEY: "mock-celo-key" };
+const lorem = "lorem ipsum dolor sit amet consectetur adipiscing elit ".repeat(70);
+const page = (title, body) => `<!doctype html><html><head><title>${title}</title></head><body>${body}</body></html>`;
+const BLOG = page("Jane's Blog", [
+  "<h1>Jane's personal blog</h1><p>Notes about gardening and hiking.</p>",
+  '<img src="/me.jpg" alt="Jane">',
+  '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Jane\'s Blog"}</script>',
+  '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Jane\'s Blog"}</script>',
+  '<a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a> <a href="/about/">About</a>',
+  "<p>We accept PayPal and Visa for the yearly meetup donation.</p>",
+].join("\n"));
+const NON_STORE_HOMES = {
+  parked_registrar: () => html(page("Domain", "<p>This domain is currently parked by the registrar.</p>")),
+  coming_soon: () => html(page("Domain", "<p>This domain has been registered. Website coming soon.</p>")),
+  parked_de: () => html(page("Domain", "<p>Diese Domain ist geparkt.</p>")),
+  parked_es: () => html(page("Domain", "<p>Este dominio está aparcado.</p>")),
+  parked_fr: () => html(page("Domain", "<p>Ce domaine est parqué.</p>")),
+  parked_ru: () => html(page("Domain", "<p>Этот домен припаркован.</p>")),
+  maintenance_de: () => html(page("Domain", "<p>Wir sind bald zurück. Die Seite wird gewartet.</p>")),
+  maintenance_es: () => html(page("Domain", "<p>Estamos en mantenimiento.</p>")),
+  parked_lorem: () => html(page("Domain", "<p>This domain is parked.</p><p>" + lorem + "</p>")),
+  js_shell: () => html('<div id="root"></div><img src="/logo.png" alt=""><script src="/app.js"></script>'),
+  nginx_default: () => html(page("Welcome to nginx!", "<p>Welcome to nginx! If you see this page, the nginx web server is successfully installed and working.</p>")),
+  apache_default: () => html(page("Apache2 Default Page", "<p>It works! This is the default web page for this server. The web server software is running but no content has been added, yet.</p>")),
+  account_suspended: () => html(page("Account Suspended", "<p>This Account has been suspended. Contact your hosting provider.</p>")),
+  personal_blog: () => html(BLOG),
+};
+for (const [name, home] of Object.entries(NON_STORE_HOMES)) {
+  // These readable pages are not stopped by the earlier homepage phrase checks:
+  // only the absence of positive store evidence prevents the charge.
+  const body = await home().text();
+  ok(classifyHomepage({ ok: true, http_status: 200, html: body }).real === true, "QA3 " + name + ": readable page reaches the allow rule");
+  const site = (u) => (new URL(u).pathname === "/" ? home() : notFound());
+  for (const rail of QA_RAILS) {
+    const { res, settled } = await callRail(rail, "shop.example", site, wooErrors, { env: { ...process.env, ...QA_ENV } });
+    ok(res.statusCode === 424 && res.body && res.body.charged === false && !settled, "QA3 " + name + " on " + rail + ": 424, no settle (got " + res.statusCode + ", settled " + settled + ")");
+  }
+  const pv = await callPreview("shop.example", site, wooErrors);
+  ok(pv.body.would_charge === false, "QA3 " + name + " preview: would_charge false");
+}
+// soft-404: every URL returns the same non-store page (the personal blog)
+{
+  const site = () => html(BLOG);
+  for (const rail of QA_RAILS) {
+    const { res, settled } = await callRail(rail, "shop.example", site, wooErrors, { env: { ...process.env, ...QA_ENV } });
+    ok(res.statusCode === 424 && !settled, "QA3 soft-404 blog on every URL, " + rail + ": 424, no settle (got " + res.statusCode + ")");
+  }
+  const pv = await callPreview("shop.example", site, wooErrors);
+  ok(pv.body.would_charge === false, "QA3 soft-404 preview: would_charge false");
+}
+// Generic JSON documents and unrelated mentions do not count as store evidence.
+{
+  const home = page("Jane's Blog", '<h1>Jane writes about her travels</h1><p>I once read about a shop at friend.myshopify.com.</p><a href="/product/travel-notes/">Travel notes</a>');
+  const site = (u) => {
+    const path = new URL(u).pathname;
+    if (path === "/" || path === "/product/travel-notes/") return html(home);
+    return new Response(JSON.stringify({ version: "1.0", services: { status: "ok" } }), { status: 200, headers: { "content-type": "application/json" } });
+  };
+  for (const rail of QA_RAILS) {
+    const { res, settled } = await callRail(rail, "shop.example", site, wooErrors, { env: { ...process.env, ...QA_ENV } });
+    ok(res.statusCode === 424 && res.body?.charged === false && !settled, "QA3 generic JSON and blog on " + rail + ": 424, no settle (got " + res.statusCode + ")");
+  }
+  const pv = await callPreview("shop.example", site, wooErrors);
+  ok(pv.body?.would_charge === false, "QA3 generic JSON and blog preview: would_charge false");
+}
+
+// Positive rows: charge stays on for stores with real evidence (all rails incl. Celo)
+const POSITIVE_HOMES = {
+  real_woo_homepage: () => html(HOME),
+  shopify_homepage: () => html('<!doctype html><html><head><link rel="stylesheet" href="https://cdn.shopify.com/s/files/1/0123/theme.css"><script>window.Shopify = { theme: "Dawn" };</script><title>Leaf Tea</title></head><body><h1>Leaf Tea shop</h1></body></html>'),
+  custom_product_jsonld: () => html('<!doctype html><html><head><title>Oak Shop</title><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Oak stool","offers":{"@type":"Offer","price":"160.00","priceCurrency":"USD"}}</script></head><body><h1>Oak Shop handmade stools</h1></body></html>'),
+  custom_onlinestore_jsonld: () => html('<!doctype html><html><head><title>Oak Shop</title><script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Oak Shop"}</script></head><body><h1>Oak Shop</h1><p>Handmade oak furniture, shipped worldwide.</p><a href="/shop/">Shop all stools</a> <a href="/privacy/">Privacy</a> <a href="/terms/">Terms</a></body></html>'),
+  custom_plain_home_product_page: () => html('<!doctype html><html><head><title>Oak Shop</title></head><body><h1>Oak Shop handmade stools</h1><a href="/cart/">Cart</a><a href="/product/oak-stool/">Oak stool</a></body></html>'),
+};
+for (const [name, home] of Object.entries(POSITIVE_HOMES)) {
+  const site = (u) => {
+    const path = new URL(u).pathname;
+    if (path === "/") return home();
+    if (path.startsWith("/product/oak-stool")) return html('<!doctype html><html><head><script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Oak stool","offers":{"@type":"Offer","price":"160.00","priceCurrency":"USD"}}</script></head><body class="single-product"><h1>Oak stool</h1></body></html>');
+    return notFound();
+  };
+  for (const rail of QA_RAILS) {
+    const { res, settled } = await callRail(rail, "shop.example", site, wooErrors, { env: { ...process.env, ...QA_ENV } });
+    ok(res.statusCode === 200 && settled, "QA3 positive " + name + " on " + rail + ": 200, one settle (got " + res.statusCode + ", settled " + settled + ")");
+  }
+  const pv = await callPreview("shop.example", site, wooErrors);
+  ok(pv.body.would_charge === true, "QA3 positive " + name + " preview: would_charge true");
+}
+// Shopify backend answers still charge when the homepage is unreachable (all rails)
+{
+  const site = (u) => (new URL(u).pathname === "/" ? badHomes.cloudflareChallenge() : notFound());
+  for (const rail of QA_RAILS) {
+    const { res, settled } = await callRail(rail, "mudwtr.com", site, shopifyOk, { env: { ...process.env, ...QA_ENV } });
+    ok(res.statusCode === 200 && settled, "QA3 Shopify backend answers with challenge homepage on " + rail + ": charged (got " + res.statusCode + ")");
+  }
+}
+
 console.log("\n" + passes + " passed, " + fails + " failed");
 clearInterval(keepAlive);
 process.exit(fails ? 1 : 0);

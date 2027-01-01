@@ -54,7 +54,7 @@ export default async function handler(req, res, deps = {}) {
   const wouldCharge = storeCheckWouldCharge(result, health);
   if (wouldCharge) result = mergeStoreResult(domain, result, health, { answered: backendAnswered });
   else if (result && typeof result === "object") {
-    result = { ...result, agentic_health: { status: "unavailable", error: (health && health.error) || null } };
+    result = { ...result, agentic_health: { status: "unavailable", error: (health && health.error) || (health && health.store_evidence === false ? "no_store_evidence" : null) } };
   }
   const body = {
     preview: true,

@@ -104,7 +104,8 @@ async function paid(domain, opts) {
 }
 
 // unit: reachability
-ok(storeReached(wooBackendErrors, { reachable: true }) === true, "Woo store with Shopify MCP errors is reached when homepage is readable");
+ok(storeReached(wooBackendErrors, { reachable: true, store_evidence: true }) === true, "Woo store with Shopify MCP errors is reached when homepage is readable");
+ok(storeReached(wooBackendErrors, { reachable: true, store_evidence: false }) === false, "homepage readable but no store evidence is NOT reached (allow rule)");
 ok(storeReached(wooBackendErrors, { reachable: false }) === false, "all-error backend and unreadable homepage is not reached");
 ok(storeReached(shopifyBackend, { reachable: false }) === true, "Shopify answers still count when homepage audit fails");
 ok(isRealResult(shopifyBackend) === true, "existing isRealResult still accepts Shopify answers");
