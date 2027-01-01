@@ -33,17 +33,18 @@ code{background:#eef1f5;padding:1px 5px;border-radius:4px}
 <div class="card" id="capture">
 <h2>Get the checklist by email</h2>
 <p>Instant access on this page after you send, plus a copy by email so you can forward it to your developer or app vendor.</p>
-<form id="lead-form" novalidate>
+<form id="lead-form" method="POST" action="/api/contact" novalidate>
+<input type="hidden" name="service" value="Shopify script-tag checklist">
 <label for="email">Email</label>
 <input id="email" name="email" type="email" autocomplete="email" required>
 <label for="store">Store URL (optional, for the $19 mini-audit sample format)</label>
 <input id="store" name="store" type="text" placeholder="https://your-store.com">
-<label class="consent" for="consent"><input id="consent" name="consent" type="checkbox">
+<label class="consent" for="consent"><input id="consent" name="marketing_consent" value="yes" type="checkbox">
 <span>Optional: also email me the next merchant checklist and deadline reminders. Unchecked means only this checklist, no list. Unsubscribe in one click any time.</span></label>
 <input class="hp" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button class="cta" type="submit" data-metric="shopify_checklist_requested">Send me the checklist</button>
 <p class="muted" id="lead-status" role="status"></p>
-<p class="muted">Your email is used to deliver this checklist and, only if you tick the box, the optional reminders. It is not sold. Prefer email? Write to <a href="mailto:sales@sipiteno.com?subject=Shopify%20script-tag%20checklist">sales@sipiteno.com</a>.</p>
+<p class="muted">Your email is used to deliver this checklist and, only if you tick the box, the optional reminders. It is not sold. See our <a href="/privacy">privacy policy</a>. Prefer email? Write to <a href="mailto:sales@sipiteno.com?subject=Shopify%20script-tag%20checklist">sales@sipiteno.com</a>.</p>
 </form>
 </div>
 
@@ -80,13 +81,13 @@ var q=new URLSearchParams(location.search);
 document.getElementById("lead-form").addEventListener("submit",function(e){
 e.preventDefault();
 var f=e.target,status=document.getElementById("lead-status");
-var email=f.email.value.trim(),store=f.store.value.trim(),consent=f.consent.checked;
+var email=f.email.value.trim(),store=f.store.value.trim(),consent=document.getElementById("consent").checked;
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){status.textContent="Add a valid email, then send again.";return;}
 status.textContent="Sending...";
 fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
 fullName:email.split("@")[0],email:email,service:"Shopify script-tag checklist",
 message:"Shopify script-tag checklist request. Store: "+(store||"not given")+". Marketing opt-in: "+(consent?"yes":"no")+". Source: shopify-script-tag-checklist lead magnet.",
-consent:consent,
+marketing_consent:consent === true,
 honeypot:f.honeypot.value,landing_path:"/shopify-script-tag-checklist",
 utm_source:q.get("utm_source")||"",utm_medium:q.get("utm_medium")||"",utm_campaign:q.get("utm_campaign")||"",
 utm_content:q.get("utm_content")||"",utm_term:q.get("utm_term")||""

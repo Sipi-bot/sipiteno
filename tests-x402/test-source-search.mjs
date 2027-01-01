@@ -95,7 +95,7 @@ ok(r.res.code === 404 && !r.calls.includes("settle") && r.res.body.charged === f
 r = await call({ q: "solid state battery" }, { upstream: () => J({}) });
 ok(r.res.code === 404 && !r.calls.includes("settle") && r.res.body.charged === false, "NOT CHARGED: empty results -> 404, no settle");
 r = await call({ q: "solid state battery" }, { upstream: () => { throw new Error("down"); } });
-ok(r.res.code === 502 && !r.calls.includes("settle") && r.res.body.charged === false, "NOT CHARGED: all sources down -> 502, no settle");
+ok(r.res.code === 503 && !r.calls.includes("settle") && r.res.body.charged === false, "NOT CHARGED: all sources down -> 503, no settle");
 r = await call({ q: "solid state battery", min_useful: "3" }, { upstream: (u) => (u.includes("wikipedia") ? wiki(["Solid-state battery"]) : J({})) });
 ok(r.res.code === 404 && !r.calls.includes("settle") && r.res.body.useful_count === 1, "NOT CHARGED: 1 useful < min_useful 3 -> 404");
 r = await call({ q: "solid state battery" }, { upstream: (u) => (u.includes("wikipedia") ? wiki(["Solid-state battery"]) : (() => { throw new Error("down"); })()) });
@@ -105,7 +105,7 @@ ok(r.res.code === 402 && r.res.body.accepts[0].amount === "5000" && r.res.body.a
 r = await call({ q: "ab" }, { upstream: () => { throw new Error("no"); } });
 ok(r.res.code === 400 && !r.calls.includes("verify"), "invalid query -> 400 before verify");
 r = await call({ q: "solid state battery" }, { settle: { success: false, errorReason: "x" }, upstream: (u) => wiki(["Solid-state battery"]) });
-ok(r.res.code === 402, "settle failure -> 402, result withheld");
+ok(r.res.code === 503 && r.res.body.charged === "unknown", "unrecognized settle failure -> 503 charged unknown, result withheld");
 
 
 // SIWX free tier (mocked DB + upstreams)
