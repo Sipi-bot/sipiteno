@@ -19,6 +19,10 @@ const LOCALES = ['de', 'es', 'fr', 'it', 'ku', 'lt', 'ro'];
 // (2026-10-13): /vs/* and /for/* consolidated via 308 (zero impressions in
 // trailing 28d) — the families are redirects now, never sitemap entries.
 const NOINDEX_PAGES = ['terms', 'privacy', 'thanks', 'embed', 'vs', 'for', 'billing', 'mcp-audit/scan'];
+// (2027-01-01) /widget/fixture is a test fixture for the preflight widget
+// (tests-x402/test-embeds.mjs) - not a content page, GSC Soft-404 candidate
+// (64 chars of text in a 1.5KB page). Never submit it.
+NOINDEX_PAGES.push('widget');
 
 // (2026-11-25 repositioning): the current product is the /research-list offer.
 // The legacy 28-country AI-consulting pages — static /{country}/{service} and
