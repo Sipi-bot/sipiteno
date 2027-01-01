@@ -60,6 +60,10 @@ export const USDC_BASE = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const BSC_CHAIN = "eip155:56";
 export const USDC_BSC = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d";
 export const PAYAI_FACILITATOR = "https://facilitator.payai.network";
+// Roundhouse (verified 2027-01-01): https://x402.roundhouse.md /supported returns
+// [{x402Version:2, scheme:"exact", network:"eip155:8453", extra:{feePayer:...}}] -
+// accepts exact/Base USDC with no API key. Used as a settle-fallback facilitator.
+export const ROUNDHOUSE_FACILITATOR = "https://x402.roundhouse.md";
 
 // Celo rail (31 Dec 2026, per Celo Core Co. facilitator): native USDC on
 // eip155:42220 is 6-decimal EIP-3009 (verified live via forno.celo.org
@@ -78,6 +82,16 @@ export function celoRailEnabled(env = process.env) {
   return Boolean(env && env.X402_CELO_API_KEY);
 }
 export const PUBLIC_URL = "https://sipiteno.com";
+
+// Facilitator registry keyed by the ids used in X402_FACILITATOR_ORDER and in
+// the facilitators_tried diagnostics. "celo" is the Celo hosted facilitator
+// (metered, X402_CELO_API_KEY); it is never a Base fallback target.
+export const FACILITATOR_URLS = {
+  payai: PAYAI_FACILITATOR,
+  roundhouse: ROUNDHOUSE_FACILITATOR,
+  cdp: CDP_FACILITATOR,
+  celo: CELO_FACILITATOR,
+};
 
 // Base (eip155:8453) defaults to PayAI. CDP is opt-in via X402_BASE_FACILITATOR=cdp
 // and still requires CDP API keys. tool.facilitator === "payai" always pins PayAI
@@ -168,6 +182,86 @@ export function cdpSettleNeedsPayaiFallback(settled) {
   const blob = [reason, settled.errorMessage, settled.invalidMessage, settled.detail].filter(Boolean).join(" ");
   if (!reason || reason === "payment_settlement_failed") return true;
   return /valid payment method|add a payment method|portal\.cdp\.coinbase\.com/i.test(blob);
+}
+
+// ---- Settle-failure classifier + fallback facilitator (spec v2 s.9) --------
+// The public facilitator ran out of gas in Dec 2026 and kept answering
+// invalid_exact_evm_signature / transaction_failed for VALID payments; buyers
+// re-signed repeatedly because the errors looked buyer-side. Spec v2 s.9 adds
+// invalid_exact_evm_facilitator_insufficient_balance: clients SHOULD NOT
+// re-sign on it. classifySettleFailure sorts a failed settle result into
+// "settled" | "facilitator_fault" | "buyer_error" | "unknown". It is only
+// called on settle results, i.e. always AFTER verify already passed - an
+// invalid_exact_evm_signature at that stage is our facilitator's fault, not
+// the buyer's (verify is the authority on signature validity).
+export function classifySettleFailure(settled) {
+  if (!settled || typeof settled !== "object") return "unknown";
+  if (settled.success) return "settled";
+  const reason = String(settled.errorReason || settled.invalidReason || "").trim();
+  const blob = [reason, settled.errorMessage, settled.invalidMessage, settled.detail].filter(Boolean).join(" ");
+  if (reason === "invalid_exact_evm_facilitator_insufficient_balance") return "facilitator_fault";
+  // Settle runs only after verify passed, so this signature rejection is the
+  // facilitator failing a payment it already accepted (observed Dec 2026).
+  if (reason === "invalid_exact_evm_signature") return "facilitator_fault";
+  if (reason === "transaction_failed" && /insufficient|gas|balance/i.test(blob)) return "facilitator_fault";
+  // PayAI free-tier credits exhausted (e.g. "free credits exhausted"): our
+  // account problem, never a buyer error.
+  if (/credit|exhaust/i.test(blob)) return "facilitator_fault";
+  return "buyer_error";
+}
+
+// Should the settle be retried on a fallback facilitator? True for a classified
+// facilitator fault and for transport errors (timeout / unreachable = settle
+// outcome unknown). Buyer-side failures stay put: they are 402s either way.
+export function settleNeedsFacilitatorFallback(settled) {
+  if (!settled || settled.success) return false;
+  if (settled.transportError) return true;
+  const cls = classifySettleFailure(settled);
+  return cls === "facilitator_fault" || cls === "unknown";
+}
+
+// Fallback order (env X402_FACILITATOR_ORDER=payai,roundhouse,cdp), default
+// payai -> roundhouse -> cdp. Unknown ids are dropped; empty/invalid config
+// falls back to the default order.
+export const DEFAULT_FACILITATOR_ORDER = ["payai", "roundhouse", "cdp"];
+export function facilitatorOrder(env = process.env) {
+  const raw = String((env && env.X402_FACILITATOR_ORDER) || "").trim().toLowerCase();
+  const ids = raw
+    ? raw.split(",").map((s) => s.trim()).filter((id) => FACILITATOR_URLS[id])
+    : DEFAULT_FACILITATOR_ORDER.slice();
+  return ids.length ? ids : DEFAULT_FACILITATOR_ORDER.slice();
+}
+
+// A facilitator can only be a fallback target when it is actually usable:
+// CDP needs CDP_API_KEY_ID/CDP_API_KEY_SECRET (JWT), the Celo facilitator
+// needs X402_CELO_API_KEY. Everything else just needs to be registered.
+export function facilitatorUsable(id, env = process.env) {
+  if (!id || !FACILITATOR_URLS[id]) return false;
+  if (id === "cdp") return Boolean(String((env && env.CDP_API_KEY_ID) || "").trim() && (env && env.CDP_API_KEY_SECRET));
+  if (id === "celo") return Boolean(env && env.X402_CELO_API_KEY);
+  return true;
+}
+
+// The first configured fallback after the primary facilitator (exactly ONE
+// fallback settle attempt: the EIP-3009/Permit2 nonce is single-use, so a
+// retry with the same signed payload cannot double-charge).
+export function nextFallbackFacilitator(primaryId, env = process.env) {
+  return facilitatorOrder(env).find((id) => id && id !== primaryId && facilitatorUsable(id, env)) || null;
+}
+
+// Per-facilitator success counters (module-level; exposed for Venue Status and
+// included as a diagnostics field in the facilitator_unavailable error body).
+const FACILITATOR_SUCCESS = new Map();
+export function facilitatorSuccessCounts() {
+  return Object.fromEntries([...FACILITATOR_SUCCESS.entries()].sort());
+}
+export function resetFacilitatorSuccessCountsForTests() { FACILITATOR_SUCCESS.clear(); }
+function noteFacilitatorSuccess(id) {
+  if (!id) return;
+  FACILITATOR_SUCCESS.set(id, (FACILITATOR_SUCCESS.get(id) || 0) + 1);
+}
+function recordSettleOutcome(id, settled) {
+  if (id && settled && settled.success) noteFacilitatorSuccess(id);
 }
 
 function b64url(buf) {
@@ -1038,19 +1132,25 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
 
   let lastExtensionResponses = null;
-  async function facilitator(endpoint, reqs, { forcePayai = false } = {}) {
+  async function facilitator(endpoint, reqs, { forcePayai = false, facilitator: forcedId = null } = {}) {
     const railReqs = reqs || requirements;
-    const isBscRail = railReqs.network === BSC_CHAIN;
     const isCeloRail = railReqs.network === CELO_CHAIN;
-    const useCdp = USE_CDP && !isBscRail && !isCeloRail && !forcePayai;
-    const facUrl = isCeloRail ? CELO_FACILITATOR : (useCdp ? CDP_FACILITATOR : PAYAI_FACILITATOR);
+    const id = forcedId
+      || (isCeloRail
+        ? "celo"
+        : railReqs.network === BSC_CHAIN || forcePayai
+          ? "payai"
+          : USE_CDP ? "cdp" : "payai");
+    const facUrl = FACILITATOR_URLS[id] || PAYAI_FACILITATOR;
+    const useCdp = id === "cdp";
+    const isCeloRailKey = id === "celo";
     try {
       const headers = { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "sipiteno-x402/2.2" };
       if (useCdp) {
         const u = new URL(facUrl + "/" + endpoint);
         headers.Authorization = "Bearer " + cdpJwt(CDP_KEY_ID, CDP_KEY_SECRET, "POST", u.host, u.pathname);
       }
-      if (isCeloRail) {
+      if (isCeloRailKey) {
         // Celo facilitator: /verify is open, /settle is metered and answers
         // "401 Missing X-API-Key" without the key (docs.celo.org/build/agents/x402).
         headers["X-API-Key"] = String(process.env.X402_CELO_API_KEY || "");
@@ -1097,18 +1197,34 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
 
   let settled = await facilitator("settle", payRequirements);
-  // CDP settle can fail with payment_settlement_failed when the merchant CDP
-  // account has no payment method. The exact-scheme Base payload is facilitator-
-  // agnostic, and EIP-3009/Permit2 nonces are single-use, so a PayAI retry cannot
-  // double-charge. Skip fallback when the payload is not Base exact USDC.
-  if (
-    USE_CDP
-    && payRequirements.network === BASE_CHAIN
-    && exactBasePayloadFacilitatorAgnostic(payload, payRequirements)
-    && cdpSettleNeedsPayaiFallback(settled)
-  ) {
-    const fallback = await facilitator("settle", payRequirements, { forcePayai: true });
-    if (fallback && (fallback.success || fallback.errorReason || fallback.transportError)) settled = fallback;
+  // ---- Settle-failure classifier + ONE fallback settle attempt --------------
+  // (spec v2 s.9; Dec 2026 outage where the public facilitator ran out of gas
+  // and buyers re-signed repeatedly). When verify passed but settle failed on
+  // OUR side - facilitator fault, settle timeout/transport error, or PayAI
+  // free credits exhausted - retry the SAME signed payload once on the next
+  // facilitator in X402_FACILITATOR_ORDER (default payai -> roundhouse -> cdp;
+  // the legacy CDP billing failure keeps falling back to PayAI). EIP-3009/
+  // Permit2 nonces are single-use, so a same-payload retry cannot double-charge.
+  // Buyer-side failures (classifier: buyer_error) are 402s and never retried.
+  const primaryFacilitatorId = payRequirements.network === CELO_CHAIN
+    ? "celo"
+    : payRequirements.network === BSC_CHAIN
+      ? "payai"
+      : USE_CDP ? "cdp" : "payai";
+  const facilitatorsTried = [primaryFacilitatorId];
+  recordSettleOutcome(primaryFacilitatorId, settled);
+  const payloadAgnostic = payRequirements.network === BASE_CHAIN
+    && exactBasePayloadFacilitatorAgnostic(payload, payRequirements);
+  const primaryNeedsFallback = settleNeedsFacilitatorFallback(settled)
+    || (USE_CDP && payloadAgnostic && cdpSettleNeedsPayaiFallback(settled));
+  if (primaryNeedsFallback && payloadAgnostic) {
+    const fallbackId = nextFallbackFacilitator(primaryFacilitatorId, env);
+    if (fallbackId) {
+      const fallback = await facilitator("settle", payRequirements, { facilitator: fallbackId });
+      facilitatorsTried.push(fallbackId);
+      recordSettleOutcome(fallbackId, fallback);
+      if (fallback && (fallback.success || fallback.errorReason || fallback.transportError)) settled = fallback;
+    }
   }
   await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: Boolean(settled.success), error: settled.success ? null : "settle_failed" });
   x402Track(settled.success ? "x402_settled" : "x402_settle_failed", {
@@ -1120,6 +1236,27 @@ export async function servePaid(tool, req, res, deps = {}) {
     latency_ms: Date.now() - t0,
   });
   if (!settled.success) {
+    // Facilitator fault even after the fallback attempt: do NOT charge, do NOT
+    // deliver paid content, and tell the buyer NOT to re-sign (spec v2 s.9) -
+    // their authorization was verified, the settlement failure is on our side.
+    const stillFacilitatorFault = settleNeedsFacilitatorFallback(settled)
+      || (payloadAgnostic && cdpSettleNeedsPayaiFallback(settled));
+    if (stillFacilitatorFault) {
+      await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: null, settled: false, error: "facilitator_unavailable" });
+      x402Track("x402_facilitator_fault", { tool: tool.slug, payer: settled.payer || verified.payer || null, facilitators_tried: facilitatorsTried.join(","), latency_ms: Date.now() - t0 });
+      await record(503, { billed: "facilitator_fault", payer: settled.payer || verified.payer });
+      res.setHeader("Retry-After", "60");
+      return res.status(503).json({
+        x402Version: 2,
+        error: "Facilitator unavailable",
+        code: "facilitator_unavailable",
+        retry_after: 60,
+        note: "do not re-sign: your authorization was verified but settlement failed on our side; retry later or use another facilitator",
+        facilitators_tried: facilitatorsTried,
+        facilitator_success_counts: facilitatorSuccessCounts(),
+        detail: settled.errorReason || settled.transportError || "payment_settlement_failed",
+      });
+    }
     return paymentRequired(settled.errorReason || settled.transportError || "payment_settlement_failed",
       { detail: settled.errorMessage || settled.detail || undefined },
       { billed: "paid", payer: settled.payer || verified.payer });

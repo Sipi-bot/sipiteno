@@ -138,7 +138,7 @@ export const invoicePayGuardTool = {
   serviceName: "Sipiteno Invoice Pay Guard",
   tags: ["payments", "x402", "invoice", "agent-wallet", "seller"],
   description:
-    "Before your agent signs an upto invoice authorization, check the cap against the real invoice: amount drift, expired price lock, wrong payee, double-pay. One verdict: pay, do_not_pay, or review, with the safe cap to sign. Inputs: expected_amount_usd and quoted_amount_usd required; optional max_authorized_usd, scheme exact|upto, payee, expected_payee, network, expires_at, already_paid, invoice_id. For agent wallet operators and shopping agents about to settle a dynamic upto invoice. Checks supplied fields only; does not fetch the invoice, pay, or verify delivery. $0.03 USDC. Free preview at /api/x402/invoice-pay-guard-preview.",
+    "Before your agent signs an upto invoice authorization, check the cap against the real invoice: amount drift, expired price lock, wrong payee, double-pay. One verdict: pay, do_not_pay or review, with the safe cap. Inputs: expected_amount_usd, quoted_amount_usd required; max_authorized_usd, scheme, payee, network, expires_at, already_paid optional. For agent wallet operators settling dynamic invoices. Checks supplied fields only. $0.03 USDC. Free preview at /api/x402/invoice-pay-guard-preview.",
   params: {
     expected_amount_usd: { description: "Amount the agent expected to pay for this invoice, in USD (required)", pattern: "^[0-9]+(\\.[0-9]+)?$" },
     quoted_amount_usd: { description: "Amount on the invoice or quote about to be signed, in USD (required)", pattern: "^[0-9]+(\\.[0-9]+)?$" },

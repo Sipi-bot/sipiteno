@@ -174,7 +174,7 @@ export const formFrictionAuditTool = {
   serviceName: "Sipiteno Form Friction Audit",
   tags: ["ecommerce", "forms", "cro", "funnel", "leadgen"],
   description:
-    "Form friction audit of one public lead, signup or checkout-adjacent page (max 4 MB, SSRF-guarded): fetches the real page and parses its form for visible and required field counts, sensitive asks upfront, missing labels, missing autocomplete, wrong input types, captcha, privacy reassurance and submit wording, with issues, score and verdict. For merchants, SaaS signup owners and funnel or CRO agents before paying for traffic or a teardown. Reads one served page only; it never submits the form. $0.02 USDC. Free preview at /api/x402/form-friction-audit-preview. Not charged if fetch fails or the body is not HTML.",
+    "Form friction audit of one public lead, signup or checkout-adjacent page (SSRF-guarded): visible and required field counts, sensitive asks upfront, missing labels or autocomplete, wrong input types, captcha, privacy reassurance, submit wording. Issues, score, verdict. For merchants and funnel agents before paying for traffic. Never submits the form. $0.02 USDC. Free preview at /api/x402/form-friction-audit-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of one page with a lead, signup or checkout-adjacent form", pattern: "^https?://" } },
   required: ["url"],
   exampleQuery: { url: "https://mudwtr.com/" },

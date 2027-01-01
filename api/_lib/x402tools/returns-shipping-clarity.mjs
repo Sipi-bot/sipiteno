@@ -128,7 +128,7 @@ export const returnsShippingClarityTool = {
   serviceName: "Sipiteno Returns Shipping Check",
   tags: ["merchant", "ecommerce", "returns", "shipping", "conversion"],
   description:
-    "Returns and shipping clarity audit of one public page (max 4 MB, SSRF-guarded): fetches the real page on any platform and verdicts whether a buyer can tell the return window in days, who pays return shipping, refund timing and method, exchanges and damaged-item handling, shipping cost or free-shipping threshold, delivery estimate, international and duties wording, and whether a policy link is discoverable, with issues, score and verdict. For WooCommerce, custom and other non-Shopify merchants and CRO agents; store-policy covers Shopify agent-endpoint extraction instead. Reads one served page only; it does not follow policy links or place an order. $0.02 USDC. Free preview at /api/x402/returns-shipping-clarity-preview. Not charged if fetch fails or the body is not HTML.",
+    "Returns and shipping clarity audit of one public store page (SSRF-guarded): return window in days, who pays return shipping, refund timing and method, exchanges, shipping cost or free threshold, delivery estimate, duties wording, policy link discoverable. Issues, score, verdict. For non-Shopify merchants and CRO agents. Reads one served page only. $0.02 USDC. Free preview at /api/x402/returns-shipping-clarity-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of one store page", pattern: "^https?://" } },
   required: ["url"],
   exampleQuery: { url: "https://example.com/" },

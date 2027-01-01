@@ -111,7 +111,7 @@ export const sellerProofClaimAuditTool = {
   serviceName: "Sipiteno Seller Proof Check",
   tags: ["seller", "proof", "claims", "audit", "conversion"],
   description:
-    "Seller proof claim audit of one public page (max 4 MB, SSRF-guarded): fetches the real page and verdicts whether seller proof claims a buyer agent can check carry evidence, customer or user counts, revenue or processed volume, uptime or SLA percentages, star ratings, trusted-by and testimonials, checked for dated evidence, methodology, proof or case-study links, a status page link, a named review source and testimonial attribution, plus unqualified superlatives, with issues, score and verdict. For x402 and SaaS sellers preparing listings or audits and partner due-diligence agents. Reads one served page only; it does not follow proof links or judge whether a claim is true. $0.03 USDC. Free preview at /api/x402/seller-proof-claim-audit-preview. Not charged if fetch fails or the body is not HTML.",
+    "Seller proof claim audit of one public page (SSRF-guarded): do customer counts, revenue, uptime or SLA, star ratings, trusted-by and testimonials carry checkable evidence - dated proof, methodology, case-study links, status page, named review source, superlatives. Issues, score, verdict. For x402 and SaaS sellers preparing listings. Does not judge whether a claim is true. $0.03 USDC. Free preview at /api/x402/seller-proof-claim-audit-preview. Not charged if fetch fails or the body is not HTML.",
   params: { url: { description: "Public http(s) URL of one seller page", pattern: "^https?://" } },
   required: ["url"],
   exampleQuery: { url: "https://example.com/" },

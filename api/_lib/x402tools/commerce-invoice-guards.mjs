@@ -240,8 +240,8 @@ export const invoiceCreateGuardTool = tool({
 export const checkoutTotalGuardTool = tool({
   slug: "checkout-total-guard", audit: "checkout", priceAtomic: 20000, priceLabel: "0.02", goodVerdict: "proceed", exampleNext: "totals_reconcile_run_invoice_pay_guard_before_signing",
   serviceName: "Sipiteno Checkout Total Guard", tags: ["commerce", "checkout", "agent-wallet", "merchant"],
-  copy: "Reconcile subtotal, fees, tax and discount against the quoted checkout total before your agent signs. Arithmetic drift is caught here, not after settlement.",
-  buyer: "shopping agents and merchant agents verifying a checkout total before payment",
+  copy: "Reconcile subtotal, fees, tax and discount against the quoted checkout total before your agent signs; catches arithmetic drift before settlement.",
+  buyer: "shopping and merchant agents verifying a checkout total",
   fields: [["subtotal_usd", "number", true, "Subtotal in USD"], ["quoted_total_usd", "number", true, "Quoted total in USD"], ["fees_usd", "number", false, "Fees in USD"], ["tax_usd", "number", false, "Tax in USD"], ["discount_usd", "number", false, "Discount in USD"], ["currency", "string", false, "Checkout currency"], ["payment_network", "string", false, "Settlement network, for example eip155:8453"]],
   example: { subtotal_usd: "25", quoted_total_usd: "26.5", fees_usd: "0.5", tax_usd: "1", discount_usd: "0", currency: "USD", payment_network: "eip155:8453" },
 });
