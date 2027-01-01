@@ -64798,7 +64798,7 @@
     },
     {
       "url": "https://sipiteno.com/api/x402/venue-status",
-      "description": "venue-status: before an agent trades, cancels, deposits, withdraws or pays on Coinbase, Coinbase CDP, Kraken, Base or Stripe, check their official status feeds first. Send venues and action; get a per-venue decision (allow, allow_with_warning, block), active incident and maintenance windows, next maintenance and phase. Official status feeds only; a stale or unreachable source returns unknown for that venue and is not charged. $0.01 USDC on Base. Free preview at /api/x402/venue-status-preview.",
+      "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
       "methods": [
         "GET"
       ],
@@ -87512,7 +87512,7 @@
       "id": "sipiteno.venue-status",
       "name": "venue-status",
       "serviceName": "Sipiteno Venue Status",
-      "description": "venue-status: before an agent trades, cancels, deposits, withdraws or pays on Coinbase, Coinbase CDP, Kraken, Base or Stripe, check their official status feeds first. Send venues and action; get a per-venue decision (allow, allow_with_warning, block), active incident and maintenance windows, next maintenance and phase. Official status feeds only; a stale or unreachable source returns unknown for that venue and is not charged. $0.01 USDC on Base. Free preview at /api/x402/venue-status-preview.",
+      "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
       "endpoint": "https://sipiteno.com/api/x402/venue-status",
       "method": "GET",
       "price_atomic": 10000,

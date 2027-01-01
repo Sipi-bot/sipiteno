@@ -68468,7 +68468,7 @@
     "/api/x402/venue-status": {
       "get": {
         "summary": "Sipiteno Venue Status",
-        "description": "venue-status: before an agent trades, cancels, deposits, withdraws or pays on Coinbase, Coinbase CDP, Kraken, Base or Stripe, check their official status feeds first. Send venues and action; get a per-venue decision (allow, allow_with_warning, block), active incident and maintenance windows, next maintenance and phase. Official status feeds only; a stale or unreachable source returns unknown for that venue and is not charged. $0.01 USDC on Base. Free preview at /api/x402/venue-status-preview.",
+        "description": "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
         "tags": [
           "status",
           "maintenance",
@@ -68598,7 +68598,7 @@
               "type": "string",
               "example": "all"
             },
-            "description": "all (default) every venue must allow | any at least one usable venue",
+            "description": "all (default): every venue must allow; an unknown venue is not charged. any: charged when at least one venue is usable, and never charged when none is usable",
             "example": "all"
           },
           {

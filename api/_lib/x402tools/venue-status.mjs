@@ -142,47 +142,34 @@ function componentSeverity(status) {
   return -1; // unknown component status => unknown
 }
 
-function windowSeverity(impact, latestBody) {
-  if (impact === "maintenance") return /degrad/i.test(String(latestBody || "")) ? 1 : 2;
-  if (impact === "critical" || impact === "major") return 3;
+const KNOWN_IMPACTS = new Set(["none", "minor", "major", "critical", "maintenance"]);
+const ACTIVE_WINDOW_STATUSES = new Set(["in_progress", "identified", "investigating", "monitoring", "verifying"]);
+
+// Severity comes from the structured impact field only. Body and title text are never read.
+function windowSeverity(impact) {
   if (impact === "minor") return 1;
-  return 2;
+  if (impact === "major" || impact === "critical") return 3;
+  return 2; // maintenance, or none: an active window still applies
 }
 
-function latestUpdateBody(w) {
-  const ups = Array.isArray(w && w.incident_updates) ? w.incident_updates : [];
-  let latest = null, t = -Infinity;
-  for (const u of ups) {
-    const c = u && u.created_at ? Date.parse(u.created_at) : NaN;
-    if (Number.isFinite(c) && c >= t) { t = c; latest = u; }
-  }
-  if (!latest && ups.length) latest = ups[0];
-  if (latest && latest.body) return String(latest.body);
-  return ups.map((u) => String((u && u.body) || "")).join(" ");
-}
-
-// A window is active if status is in_progress, OR scheduled and now is inside
-// [scheduled_for, scheduled_until]. A scheduled entry whose scheduled_until is
-// in the past never blocks (stale entry, needs review); in_progress stays
-// active even after scheduled_until. completed/resolved are ignored.
+// Active when status is in_progress, identified, investigating, monitoring or
+// verifying, or when status is scheduled and now is inside
+// [scheduled_for, scheduled_until]. A scheduled window missing either bound is
+// unknown. A scheduled window whose now is outside that range is ignored
+// (a future start is reported as upcoming). completed/resolved are ignored.
 function classifyWindow(w, now) {
   const status = String((w && w.status) || "").toLowerCase();
-  if (status === "completed" || status === "resolved") return { kind: "ignore" };
-  const from = w && w.scheduled_for ? Date.parse(w.scheduled_for) : NaN;
-  const until = w && w.scheduled_until ? Date.parse(w.scheduled_until) : NaN;
-  const scheduled = Number.isFinite(from) ? from : null;
-  const end = Number.isFinite(until) ? until : null;
-  if (status === "in_progress") return { kind: "active" };
+  if (status === "completed" || status === "resolved" || status === "postmortem") return { kind: "ignore" };
   if (status === "scheduled") {
-    if (end !== null && end < now) return { kind: "stale_scheduled" };
-    if (scheduled === null) return { kind: "ignore" };
-    if (now < scheduled) return { kind: "upcoming", start: scheduled };
-    // scheduled counts only while now is inside [scheduled_for, scheduled_until]
-    if (end !== null && now > end) return { kind: "stale_scheduled" };
+    const from = w && w.scheduled_for ? Date.parse(w.scheduled_for) : NaN;
+    const until = w && w.scheduled_until ? Date.parse(w.scheduled_until) : NaN;
+    if (!Number.isFinite(from) || !Number.isFinite(until)) return { kind: "unknown_schedule" };
+    if (now < from) return { kind: "upcoming", start: from };
+    if (now > until) return { kind: "stale_scheduled" };
     return { kind: "active" };
   }
-  // incidents without explicit windows: treat non-resolved incidents as active
-  return { kind: "active" };
+  if (ACTIVE_WINDOW_STATUSES.has(status)) return { kind: "active" };
+  return { kind: "unknown_status" };
 }
 
 function windowRecord(w, active, sourceUrl) {
@@ -197,55 +184,66 @@ function windowRecord(w, active, sourceUrl) {
   };
 }
 
-function isKrakenAssetSpecificName(name) {
-  const n = String(name || "");
-  if (/(funding|deposit|withdraw|delist|selected assets)/i.test(n)) return true;
-  if (/\([A-Z0-9]{2,10}\)/.test(n)) return true;
-  if (/payment methods/i.test(n)) return true;
-  return false;
-}
+// Individual asset pair / asset component names in the Kraken fixture look like
+// "Gno.land (GNOT)", "Gala Games (GALA) - Ethereum", "Euro (EUR) - SEPA".
+// The parenthesized ticker is the structural name pattern. Window titles are not used.
+const ASSET_COMPONENT_NAME = /\([A-Za-z0-9]{1,15}\)/;
 
-function krakenOnlyAssetSpecific(components, sp) {
-  const bad = (components || []).filter((c) => c && c.status && c.status !== "operational");
-  if (!bad.length) {
-    const incidents = Array.isArray(sp && sp.incidents) ? sp.incidents : [];
-    return incidents.length > 0 && incidents.every((w) => assetSpecificWindow(w, (w.components || []).map((c) => (c && typeof c === "object" ? c.name : c))));
+function listedComponents(w, byId) {
+  const raw = [];
+  if (Array.isArray(w && w.components)) raw.push(...w.components);
+  if (Array.isArray(w && w.component_ids)) raw.push(...w.component_ids);
+  const out = [];
+  for (const c of raw) {
+    if (c && typeof c === "object") {
+      const id = c.id || c.code;
+      out.push(id && byId.get(id) ? byId.get(id) : c);
+    } else {
+      out.push(byId.get(c) || null);
+    }
   }
-  return bad.every((c) => isKrakenAssetSpecificName(c.name));
+  return out;
 }
 
-function isInformationalNotice(w) {
-  const title = String((w && w.name) || "");
-  const impact = String((w && w.impact) || "").toLowerCase();
-  if (impact === "none" || impact === "informational") return true;
-  if (/\b(now available|announcement|informational notice)\b/i.test(title)) return true;
-  return false;
+function isAssetComponentName(name) {
+  return ASSET_COMPONENT_NAME.test(String(name || ""));
+}
+
+function componentKind(comp, components) {
+  if (!comp || typeof comp !== "object") return "unknown";
+  const name = String(comp.name || "");
+  if (!name) return "unknown";
+  if (comp.group) {
+    const kids = components.filter((c) => c && !c.group && c.group_id === comp.id);
+    if (!kids.length) {
+      const leaves = components.filter((c) => c && !c.group && c.status && c.status !== "operational");
+      if (leaves.length && leaves.every((c) => isAssetComponentName(c.name))) return "asset";
+      return "service";
+    }
+    const badKids = kids.filter((c) => c.status && c.status !== "operational");
+    const scope = badKids.length ? badKids : kids;
+    if (scope.every((c) => isAssetComponentName(c.name))) return "asset";
+    return "service";
+  }
+  if (isAssetComponentName(name)) return "asset";
+  return "service";
 }
 
 function componentRelevantToAction(name, action) {
   const n = String(name || "").toLowerCase();
-  if (!n) return false;
+  if (!n) return true;
   const funding = /(funding|deposit|withdraw|payment method|acquirer)/.test(n);
   const trading = /(trad|exchange|order|market|spot|api|websocket|matching)/.test(n);
   if (action === "deposit" || action === "withdraw") return funding || trading || /payment/.test(n);
   if (action === "payment") return /payment|acquirer|api|checkout|global payments|transfer|sepa|method/.test(n) || trading;
-  // trade / cancel: funding-only components are not trading-relevant
   if (funding && !trading) return false;
   return true;
 }
 
-function windowAffectsAction(w, compNames, action) {
-  if (isInformationalNotice(w)) return false;
-  if (!compNames.length) return true; // no component list: venue-wide, unless informational
-  return compNames.some((n) => componentRelevantToAction(n, action));
-}
-
-function assetSpecificWindow(w, compNames) {
-  const title = String((w && w.name) || "");
-  const hay = (title + " " + compNames.join(" ")).toLowerCase();
-  if (/(funding|deposit|withdraw|delist|selected assets|asset)/i.test(hay)) return true;
-  if (compNames.length > 0 && compNames.every((n) => /^[A-Z0-9]{2,10}$/.test(n))) return true;
-  return false;
+function krakenOnlyAssetSpecific(components) {
+  const bad = (components || []).filter((c) => c && c.status && c.status !== "operational");
+  if (!bad.length) return false;
+  return bad.every((c) => componentKind(c, components) === "asset");
 }
 
 const KRAKEN_SYS_PHASES = ["online", "maintenance", "cancel_only", "post_only", "limit_only"];
@@ -267,7 +265,7 @@ function evalVenue(venue, results, v, now) {
     const failed = results.filter((r) => !r.ok);
     reasons.push({
       code: "source_unavailable",
-      message: "required official source failed (" + failed.map((r) => r.url).join(", ") + "); venue status is unknown and this call is not charged",
+      message: "required official source failed (" + failed.map((r) => r.url).join(", ") + "); venue status is unknown",
       source_url: failed[0].url,
     });
     return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: [], next_maintenance: null, schedule_coverage: "structured", sources };
@@ -290,7 +288,7 @@ function evalVenue(venue, results, v, now) {
     const feed = statuspageFeeds[0].feed;
     const sourceUrl = feed.url;
     if (!Array.isArray(sp.components) || sp.components.length === 0) {
-      reasons.push({ code: "missing_components", message: "official status feed has an empty or missing components list; venue status is unknown and this call is not charged", source_url: sourceUrl });
+      reasons.push({ code: "missing_components", message: "official status feed has an empty or missing components list; venue status is unknown", source_url: sourceUrl });
       return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: [], next_maintenance: null, schedule_coverage: "structured", sources };
     }
     const components = sp.components;
@@ -302,7 +300,7 @@ function evalVenue(venue, results, v, now) {
       reasons.push({ code: "unknown_page_indicator", message: "status page reported an unrecognized indicator; venue status is unknown", source_url: sourceUrl });
       return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: activeWindows, next_maintenance: null, schedule_coverage: "structured", sources };
     }
-    const krakenMinorFromAssets = venue === "kraken" && indSev === 1 && krakenOnlyAssetSpecific(components, sp);
+    const krakenMinorFromAssets = venue === "kraken" && indSev === 1 && krakenOnlyAssetSpecific(components);
     if (indSev > 0 && !krakenMinorFromAssets) {
       setWorst(indSev, indSev === 1 ? "degraded" : "offline");
       reasons.push({ code: indSev === 1 ? "page_degraded" : "page_outage", message: "status page indicator is " + pageIndicator(sp), source_url: sp.page && sp.page.url ? sp.page.url : sourceUrl });
@@ -319,12 +317,12 @@ function evalVenue(venue, results, v, now) {
     }
     for (const c of judged) {
       if (!c || !KNOWN_COMPONENT_STATUSES.has(String(c.status || ""))) {
-        reasons.push({ code: "unknown_component_status", message: "component '" + ((c && c.name) || "unknown") + "' has an unrecognized status; venue status is unknown and this call is not charged", source_url: sourceUrl });
+        reasons.push({ code: "unknown_component_status", message: "component '" + ((c && c.name) || "unknown") + "' has an unrecognized status; venue status is unknown", source_url: sourceUrl });
         return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: activeWindows, next_maintenance: null, schedule_coverage: "structured", sources };
       }
       const sev = componentSeverity(c.status);
       if (sev > 0) {
-        if (venue === "kraken" && isKrakenAssetSpecificName(c.name) && sev < 3) {
+        if (venue === "kraken" && componentKind(c, components) === "asset" && sev < 3) {
           const matches = v.asset && String(c.name || "").toLowerCase().includes(String(v.asset).toLowerCase());
           if (matches) {
             setWorst(sev, sev === 1 ? "degraded" : "maintenance");
@@ -339,52 +337,75 @@ function evalVenue(venue, results, v, now) {
       }
     }
 
-    // Incidents + scheduled maintenances
+    // Incidents + scheduled maintenances. Scope is decided from component
+    // structure only. Title and body text never decide the outcome.
+    const byId = new Map(components.map((c) => [c.id, c]));
     const windows = [...(Array.isArray(sp.scheduled_maintenances) ? sp.scheduled_maintenances : []), ...(Array.isArray(sp.incidents) ? sp.incidents : [])];
     for (const w of windows) {
       const cls = classifyWindow(w, now);
       if (cls.kind === "ignore") continue;
       if (cls.kind === "stale_scheduled") {
-        reasons.push({ code: "stale_scheduled_window", message: "scheduled window '" + w.name + "' has scheduled_until in the past but was never completed; needs review, not blocking", source_url: sourceUrl });
+        reasons.push({ code: "stale_scheduled_window", message: "scheduled window '" + String((w && w.name) || "") + "' ended before now; ignored", source_url: sourceUrl });
         continue;
+      }
+      if (cls.kind === "unknown_schedule" || cls.kind === "unknown_status") {
+        reasons.push({ code: cls.kind === "unknown_schedule" ? "scheduled_window_missing_bounds" : "unknown_window_status", message: "window '" + String((w && w.name) || "") + "' cannot be classified from its status or schedule; venue status is unknown", source_url: sourceUrl });
+        return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: activeWindows, next_maintenance: null, schedule_coverage: "structured", sources };
       }
       if (cls.kind === "upcoming") {
         if (Number.isFinite(cls.start) && cls.start <= now + (v.horizon_hours || 168) * 3600e3) nextMaintCandidates.push({ at: cls.start, title: String(w.name || ""), source_url: sourceUrl });
         continue;
       }
-      const compNames = (Array.isArray(w.components) ? w.components : []).map((c) => {
-        if (c && typeof c === "object") return String(c.name || c.id || "");
-        return String(compName.get(c) || c || "");
-      });
-      const body = latestUpdateBody(w);
-      const sev = windowSeverity(w.impact, body);
-      const assetHit = v.asset && (compNames.some((n) => String(n).toLowerCase().includes(String(v.asset).toLowerCase())) || String(w.name || "").toLowerCase().includes(String(v.asset).toLowerCase()));
-      if (!assetHit && !windowAffectsAction(w, compNames, v.action)) {
-        reasons.push({ code: "informational_or_unrelated_window", message: "window '" + w.name + "' is an announcement or does not affect components relevant to " + v.action + "; not counted", source_url: sourceUrl });
-        continue;
+      const impact = String((w && w.impact) || "").toLowerCase();
+      if (!KNOWN_IMPACTS.has(impact)) {
+        reasons.push({ code: "unknown_incident_impact", message: "window '" + String((w && w.name) || "") + "' has an unrecognized impact; venue status is unknown", source_url: sourceUrl });
+        return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: activeWindows, next_maintenance: null, schedule_coverage: "structured", sources };
       }
+      const sev = windowSeverity(impact);
+      const listed = listedComponents(w, byId);
+      if (listed.some((c) => !c)) {
+        reasons.push({ code: "unclassified_component", message: "window '" + String((w && w.name) || "") + "' lists a component that cannot be classified; venue status is unknown", source_url: sourceUrl });
+        return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: activeWindows, next_maintenance: null, schedule_coverage: "structured", sources };
+      }
+      const kinds = listed.map((c) => componentKind(c, components));
+      if (kinds.some((k) => k === "unknown")) {
+        reasons.push({ code: "unclassified_component", message: "window '" + String((w && w.name) || "") + "' lists a component that cannot be classified; venue status is unknown", source_url: sourceUrl });
+        return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: activeWindows, next_maintenance: null, schedule_coverage: "structured", sources };
+      }
+      const compNames = listed.map((c) => String(c.name || ""));
+      const assetHit = Boolean(v.asset) && compNames.some((n) => n.toUpperCase().includes("(" + String(v.asset).toUpperCase() + ")") || n.toUpperCase() === String(v.asset).toUpperCase());
 
-      // Kraken: asset-specific incidents must not block all Kraken trading.
-      if (venue === "kraken" && assetSpecificWindow(w, compNames)) {
-        const matches = v.asset && (compNames.some((n) => String(n).toLowerCase().includes(String(v.asset).toLowerCase())) || String(w.name || "").toLowerCase().includes(String(v.asset).toLowerCase()));
-        if (matches) {
+      if (listed.length > 0 && kinds.every((k) => k === "asset")) {
+        if (assetHit) {
           setWorst(sev, sev === 1 ? "degraded" : sev === 2 ? "maintenance" : "offline");
-          reasons.push({ code: "asset_specific_incident", message: "incident '" + w.name + "' applies to asset " + v.asset, source_url: sourceUrl });
-        } else if (v.action === "deposit" || v.action === "withdraw") {
-          warnings.push({ code: "asset_specific_incident", message: "incident '" + w.name + "' is asset/funding specific; it does not block trading, but verify funding for " + v.action, source_url: sourceUrl });
+          reasons.push({ code: "asset_specific_incident", message: "window '" + w.name + "' applies to asset " + v.asset, source_url: sourceUrl });
         } else {
-          warnings.push({ code: "asset_specific_incident", message: "incident '" + w.name + "' is asset/funding specific (" + (compNames.join(", ") || w.name) + "); it does not block " + v.action + " for other assets", source_url: sourceUrl });
+          warnings.push({ code: "asset_specific_incident", message: "window '" + w.name + "' lists only individual asset components (" + compNames.join(", ") + "); it does not block " + v.action + " for other assets", source_url: sourceUrl });
         }
         activeWindows.push(windowRecord(w, true, sourceUrl));
         continue;
       }
 
-      // Stripe: per-payment-method maintenances warn, core outages block.
-      if (venue === "stripe" && sev >= 1) {
-        const isCore = compNames.some((n) => /stripe api|global payments/i.test(String(n))) || /stripe api|global payments/i.test(String(w.name || ""));
-        if (!isCore && sev < 3) {
+      // No components: venue-wide. Otherwise block when any listed component is relevant.
+      let relevant = listed.length === 0;
+      if (!relevant) {
+        relevant = listed.some((c, i) => {
+          if (kinds[i] === "asset") return assetHit;
+          return componentRelevantToAction(c.name, v.action);
+        });
+      }
+      if (!relevant && !assetHit) {
+        reasons.push({ code: "unrelated_components", message: "window '" + w.name + "' lists only components that are not relevant to " + v.action + "; not counted", source_url: sourceUrl });
+        continue;
+      }
+
+      // Stripe: a listed payment-method component can warn. No components is venue-wide and blocks.
+      if (venue === "stripe" && listed.length > 0 && sev >= 1 && sev < 3) {
+        const isCore = compNames.some((n) => /stripe api|global payments/i.test(String(n)));
+        const methodOnly = !isCore && compNames.every((n) => /payment|acquirer|method|sepa|card/i.test(String(n)));
+        if (methodOnly) {
           if (!v.asset) warnings.push({ code: "stripe_method_maintenance", message: "active maintenance '" + w.name + "' affects a payment method; no method specified, so payments are warned not blocked", source_url: sourceUrl });
-          else if (compNames.some((n) => String(n).toLowerCase().includes(String(v.asset).toLowerCase())) || String(w.name || "").toLowerCase().includes(String(v.asset).toLowerCase())) {
+          else if (assetHit || compNames.some((n) => String(n).toLowerCase().includes(String(v.asset).toLowerCase()))) {
             setWorst(sev, sev === 1 ? "degraded" : "maintenance");
             reasons.push({ code: "stripe_method_maintenance", message: "active maintenance '" + w.name + "' matches method " + v.asset, source_url: sourceUrl });
           } else warnings.push({ code: "stripe_method_maintenance", message: "active maintenance '" + w.name + "' does not match method " + v.asset, source_url: sourceUrl });
@@ -394,7 +415,7 @@ function evalVenue(venue, results, v, now) {
       }
 
       setWorst(sev, sev === 1 ? "degraded" : sev === 2 ? "maintenance" : "offline");
-      reasons.push({ code: sev === 1 ? "active_degraded_incident" : sev === 2 ? "active_maintenance" : "active_outage", message: (cls.kind === "active" ? "active " : "") + (w.impact || "incident") + ": " + w.name, source_url: sourceUrl });
+      reasons.push({ code: sev === 1 ? "active_degraded_incident" : sev === 2 ? "active_maintenance" : "active_outage", message: "active " + (impact || "incident") + ": " + w.name, source_url: sourceUrl });
       activeWindows.push(windowRecord(w, true, sourceUrl));
     }
   }
@@ -455,11 +476,11 @@ export const venueStatusTool = {
   serviceName: "Sipiteno Venue Status",
   tags: ["status", "maintenance", "exchange", "agents"],
   description:
-    "venue-status: before an agent trades, cancels, deposits, withdraws or pays on Coinbase, Coinbase CDP, Kraken, Base or Stripe, check their official status feeds first. Send venues and action; get a per-venue decision (allow, allow_with_warning, block), active incident and maintenance windows, next maintenance and phase. Official status feeds only; a stale or unreachable source returns unknown for that venue and is not charged. $0.01 USDC on Base. Free preview at /api/x402/venue-status-preview.",
+    "venue-status: check official status feeds before trade, cancel, deposit, withdraw or payment on Coinbase, Coinbase CDP, Kraken, Base or Stripe. Returns allow, allow_with_warning, block or unknown. A stale or unreachable source is unknown. mode=any is charged when at least one venue is usable, and is never charged when none is usable. $0.01 USDC on Base. Preview: /api/x402/venue-status-preview.",
   params: {
     venues: { description: "Comma-separated venue list: coinbase, coinbase-cdp, kraken, base, stripe (max 10)" },
     action: { description: "trade (default) | cancel | deposit | withdraw | payment" },
-    mode: { description: "all (default) every venue must allow | any at least one usable venue" },
+    mode: { description: "all (default): every venue must allow; an unknown venue is not charged. any: charged when at least one venue is usable, and never charged when none is usable" },
     degraded_policy: { description: "block (default) degraded blocks the action | warn degraded becomes allow_with_warning" },
     asset: { description: "Optional asset ticker, e.g. USDC; used for Kraken/Stripe asset-specific incidents" },
     horizon_hours: { description: "Look-ahead window for next maintenance, 1..720, default 168" },
@@ -610,6 +631,21 @@ export const venueStatusTool = {
 
     // Fail closed: an unknown required venue means the shared paid handler
     // must not settle. mode=any with at least one usable venue still settles.
+    // If this response is charged, an unknown venue must not say the call is not charged.
+    const charged = decision !== "unknown";
+    if (charged) {
+      for (const venue of venues) {
+        if (venue.decision !== "unknown") continue;
+        for (const reason of venue.reasons || []) {
+          if (typeof reason.message === "string" && /not charged/i.test(reason.message)) {
+            reason.message = reason.message.replace(/\s*and this call is not charged/ig, "").replace(/not charged/ig, "unknown");
+          }
+          if (v.mode === "any" && usable.length) {
+            reason.message = String(reason.message || "") + "; this venue is unknown, and mode=any is charged because at least one venue is usable";
+          }
+        }
+      }
+    }
     if (decision === "unknown") {
       return { ok: false, status: 502, error: "venue_status_unknown", body: result };
     }
@@ -667,7 +703,7 @@ export async function serveVenueStatusPreview(req, res, deps = {}) {
       phase: v0 ? v0.phase : "unknown",
       next_maintenance: body ? body.next_maintenance : null,
       official_source: official,
-      note: safeDecision === "unknown" ? "official status feed could not be confirmed; this preview says unknown, not an all-clear" : "free preview of /api/x402/venue-status",
+      note: (safeDecision === "unknown" ? "official status feed could not be confirmed; this preview says unknown, not an all-clear" : "free preview of /api/x402/venue-status") + ". Paid mode=any is charged when at least one venue is usable, and is never charged when none is usable.",
     },
   };
   if (safeDecision === "unknown" && out && out.error) payload.error = out.error;

@@ -74,8 +74,8 @@ ok("tags <=5, each <=32", venueStatusTool.tags.length <= 5 && venueStatusTool.ta
 ok("description <=500", venueStatusTool.description.length <= 500);
 ok("description has slug", venueStatusTool.description.includes("venue-status"));
 ok("description says $0.01", venueStatusTool.description.includes("$0.01"));
-ok("description says official feeds only", venueStatusTool.description.includes("Official status feeds only"));
-ok("description says unknown not charged", venueStatusTool.description.includes("is not charged"));
+ok("description says official status feeds", /official status feeds/i.test(venueStatusTool.description));
+ok("description states mode=any charging", venueStatusTool.description.includes("mode=any is charged when at least one venue is usable") && venueStatusTool.description.includes("never charged when none is usable"));
 ok("description mentions preview", venueStatusTool.description.includes("/api/x402/venue-status-preview"));
 ok("required venues", JSON.stringify(venueStatusTool.required) === '["venues"]');
 ok("params keys", ["venues", "action", "mode", "degraded_policy", "asset", "horizon_hours"].every((k) => venueStatusTool.params[k]));
@@ -157,9 +157,9 @@ resetVenueStatusCache();
 {
   const maint = summary({ scheduled_maintenances: [{ name: "Degraded performance during maintenance", status: "in_progress", impact: "maintenance", scheduled_for: "2026-12-31T20:00:00-08:00", scheduled_until: "2027-01-01T04:00:00-08:00", incident_updates: [{ body: "Experiencing degraded performance for some requests.", created_at: "2026-12-31T21:00:00-08:00" }] }] });
   const out = await runTool({ venues: "coinbase" }, { fetch: mkFetch({ "status.coinbase.com": maint }) });
-  ok("maintenance + degrad body => degraded (block default)", out.result.decision === "block" && out.result.venues[0].phase === "degraded");
+  ok("maintenance body text does not downgrade to degraded", out.result.decision === "block" && out.result.venues[0].phase === "maintenance");
   const warn = await runTool({ venues: "coinbase", degraded_policy: "warn" }, { fetch: mkFetch({ "status.coinbase.com": maint }) });
-  ok("maintenance + degrad body warn => allow_with_warning", warn.result.decision === "allow_with_warning");
+  ok("maintenance body text still blocks under warn policy", warn.result.decision === "block");
 }
 
 // --- cache: fresh reuse, degraded reuse under 120s, stale past 120s --------------
@@ -189,7 +189,7 @@ resetVenueStatusCache();
 // --- kraken ---------------------------------------------------------------------
 resetVenueStatusCache();
 {
-  const kr = summary({ incidents: [{ name: "BTC Funding delays for Selected Assets", status: "in_progress", impact: "maintenance", components: ["fund1"], incident_updates: [{ body: "Funding delays.", created_at: "2026-12-31T00:00:00Z" }] }], components: [{ id: "fund1", name: "Funding", status: "operational" }] });
+  const kr = summary({ incidents: [{ name: "BTC Funding delays for Selected Assets", status: "in_progress", impact: "maintenance", components: ["fund1"], incident_updates: [{ body: "Funding delays.", created_at: "2026-12-31T00:00:00Z" }] }], components: [{ id: "fund1", name: "Bitcoin (BTC) - Bitcoin", status: "operational" }] });
   const map = { [KRAKEN_SP]: kr, [KRAKEN_SYS]: { result: { status: "online" } } };
   const trade = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch(map) });
   ok("kraken asset-specific incident does not block trade", trade.result.decision !== "block" && trade.result.can_act === true);
@@ -363,7 +363,7 @@ resetVenueStatusCache();
 
   const during = Date.parse("2027-01-09T03:00:00Z");
   const inWindow = await runTool({ venues: "coinbase" }, { fetch: mkFetch({ "status.coinbase.com": realShape("none", { scheduled_maintenances: [maint] }) }), now: during });
-  ok("during degraded maintenance window => block", inWindow.ok === true && inWindow.result.decision === "block" && inWindow.result.venues[0].phase === "degraded");
+  ok("during scheduled maintenance window => block", inWindow.ok === true && inWindow.result.decision === "block" && inWindow.result.venues[0].phase === "maintenance");
 
   const krakenReal = realShape("minor", {
     components: [
@@ -478,6 +478,72 @@ resetVenueStatusCache();
   }, res2, { fetch: payFetch2, env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT } });
   ok("paid unknown component warn => 502 charged false", res2.code === 502 && res2.body && res2.body.charged === false);
   ok("paid unknown component does not settle", calls2.filter((u) => u.endsWith("/settle")).length === 0);
+}
+
+
+// --- QA re-review structural cases (1 Jan 2027) ------------------------------
+resetVenueStatusCache();
+{
+  const allAssets = summary({ scheduled_maintenances: [{ name: "Maintenance affecting all assets", status: "in_progress", impact: "maintenance", components: [], scheduled_for: "2026-12-31T00:00:00Z", scheduled_until: "2027-01-02T00:00:00Z", incident_updates: [] }] });
+  const out = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: allAssets, [KRAKEN_SYS]: { result: { status: "online" } } }) });
+  ok("kraken in-progress all assets with no components => block", out.ok === true && out.result.decision === "block" && out.result.venues[0].decision === "block");
+
+  const halted = summary({ scheduled_maintenances: [{ name: "Asset trading halted for maintenance", status: "in_progress", impact: "maintenance", components: [{ id: "c1", name: "Exchange", status: "under_maintenance" }], scheduled_for: "2026-12-31T00:00:00Z", scheduled_until: "2027-01-02T00:00:00Z", incident_updates: [] }] });
+  const out2 = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: halted, [KRAKEN_SYS]: { result: { status: "online" } } }) });
+  ok("kraken Asset trading halted on Exchange => block", out2.ok === true && out2.result.decision === "block");
+
+  const announcement = summary({ scheduled_maintenances: [{ name: "Maintenance announcement", status: "in_progress", impact: "maintenance", components: [{ id: "c1", name: "Exchange", status: "under_maintenance" }], scheduled_for: "2026-12-31T00:00:00Z", scheduled_until: "2027-01-02T00:00:00Z", incident_updates: [] }] });
+  const out3 = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ [KRAKEN_SP]: announcement, [KRAKEN_SYS]: { result: { status: "online" } } }) });
+  ok("kraken in-progress Maintenance announcement on Exchange => block", out3.ok === true && out3.result.decision === "block");
+
+  const stripe = summary({ components: [{ id: "s1", name: "Stripe API", status: "operational" }], scheduled_maintenances: [{ name: "Payment maintenance", status: "in_progress", impact: "maintenance", components: [], scheduled_for: "2026-12-31T00:00:00Z", scheduled_until: "2027-01-02T00:00:00Z", incident_updates: [] }] });
+  const out4 = await runTool({ venues: "stripe", action: "payment" }, { fetch: mkFetch({ [STRIPE_URL]: stripe }) });
+  ok("stripe in-progress with no components => block", out4.ok === true && out4.result.decision === "block");
+}
+
+resetVenueStatusCache();
+{
+  const weirdImpact = summary({ incidents: [{ name: "Odd impact", status: "investigating", impact: "mystery", components: [{ id: "c1", name: "Exchange", status: "operational" }], incident_updates: [] }] });
+  const out = await runTool({ venues: "coinbase", action: "trade" }, { fetch: mkFetch({ [COINBASE_URL]: weirdImpact }) });
+  ok("unknown incident impact => unknown", out.ok === false && out.status === 502 && out.body.venues[0].decision === "unknown");
+
+  const calls = [];
+  const payFetch = async (url) => {
+    const u = String(url);
+    calls.push(u);
+    if (u.endsWith("/verify")) return new Response(JSON.stringify({ isValid: true, payer: "0xpayer" }));
+    if (u.endsWith("/settle")) return new Response(JSON.stringify({ success: true, transaction: "0xtx", payer: "0xpayer" }));
+    if (u.includes("status.coinbase.com")) return new Response(JSON.stringify(weirdImpact), { status: 200 });
+    return new Response("{}", { status: 200 });
+  };
+  const res = mkRes();
+  await servePaid(venueStatusTool, { method: "GET", headers: { "payment-signature": paymentHeader() }, query: { venues: "coinbase" }, url: "/api/x402/venue-status" }, res, { fetch: payFetch, env: { SIPI_X402_PAY_TO_WALLET: PAYTO_EXACT } });
+  ok("unknown impact paid => 502 charged false", res.code === 502 && res.body && res.body.charged === false);
+  ok("unknown impact does not settle", calls.filter((u) => u.endsWith("/settle")).length === 0);
+}
+
+resetVenueStatusCache();
+{
+  const noStart = summary({ scheduled_maintenances: [{ name: "Scheduled without start", status: "scheduled", impact: "maintenance", components: [], scheduled_until: "2027-01-02T00:00:00Z", incident_updates: [] }] });
+  const out = await runTool({ venues: "coinbase" }, { fetch: mkFetch({ [COINBASE_URL]: noStart }) });
+  ok("scheduled with no scheduled_for => unknown", out.ok === false && out.status === 502 && out.body.venues[0].decision === "unknown");
+  const noEnd = summary({ scheduled_maintenances: [{ name: "Scheduled without end", status: "scheduled", impact: "maintenance", components: [], scheduled_for: "2026-12-31T00:00:00Z", incident_updates: [] }] });
+  const out2 = await runTool({ venues: "coinbase" }, { fetch: mkFetch({ [COINBASE_URL]: noEnd }) });
+  ok("scheduled with no scheduled_until => unknown", out2.ok === false && out2.status === 502 && out2.body.venues[0].decision === "unknown");
+}
+
+resetVenueStatusCache();
+{
+  const f = mkFetch({ [COINBASE_URL]: summary() }, [KRAKEN_SP, KRAKEN_SYS]);
+  const anyOut = await runTool({ venues: "coinbase,kraken", mode: "any" }, { fetch: f });
+  const unknownVenue = anyOut.result.venues.find((v) => v.decision === "unknown");
+  const text = (unknownVenue.reasons || []).map((r) => r.message).join(" ");
+  ok("mode any charged partial does not say not charged", anyOut.ok === true && unknownVenue && !/not charged/i.test(text));
+  ok("mode any unknown reason says charged because one venue is usable", /charged because at least one venue is usable/i.test(text));
+  ok("tool description states mode=any charging", /mode=any is charged when at least one venue is usable/.test(venueStatusTool.description) && /never charged when none is usable/.test(venueStatusTool.description));
+  ok("mode param states mode=any charging", /charged when at least one venue is usable/.test(venueStatusTool.params.mode.description) && /never charged when none is usable/.test(venueStatusTool.params.mode.description));
+  const openapi = readFileSync(new URL("../public/openapi.json", import.meta.url), "utf8");
+  ok("openapi states mode=any charging", openapi.includes("mode=any is charged when at least one venue is usable") && openapi.includes("never charged when none is usable"));
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
