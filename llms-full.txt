@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1054 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1055 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -1408,7 +1408,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1054 paid tools)
+## x402 tools: full list (1055 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -1839,6 +1839,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [EU VAT Check (VIES)](https://sipiteno.com/x402-tools/vat-check) (vat-check): $0.05 per call
 - [VAT MOSS Digital Sales Checker](https://sipiteno.com/x402-tools/vat-moss-digital-sales-checker) (vat-moss-digital-sales-checker): $0.01 per call
 - [Vendor Legal & ToS Risk Audit](https://sipiteno.com/vendor-legal-risk-api-for-ai-agents) (vendor-legal-audit): $0.50 per call
+- [Venue Status](https://sipiteno.com/x402-tools) (venue-status): $0.01 per call
 - [Bandwidth Overage Cost Estimator](https://sipiteno.com/x402-tools/vercel-bandwidth-cost-estimator) (vercel-bandwidth-cost-estimator): $0.008 per call
 - [Video Caption Duration Checker](https://sipiteno.com/x402-tools/video-caption-duration-checker) (video-caption-duration-checker): $0.003 per call
 - [Wallet Balance](https://sipiteno.com/x402-tools/wallet-balance) (wallet-balance): $0.005 per call

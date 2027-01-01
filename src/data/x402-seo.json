@@ -1,5 +1,5 @@
 {
- "count": 1054,
+ "count": 1055,
  "minPrice": "$0.001",
  "maxPrice": "$1.50",
  "tools": [
@@ -5714,6 +5714,14 @@
    "price": "$1.50",
    "priceAtomic": 1500000,
    "path": "/api/x402/counterparty-dossier"
+  },
+  {
+   "slug": "venue-status",
+   "page": "venue-status",
+   "name": "Venue Status",
+   "price": "$0.01",
+   "priceAtomic": 10000,
+   "path": "/api/x402/venue-status"
   },
   {
    "slug": "x402-extract-bloodtypes",
