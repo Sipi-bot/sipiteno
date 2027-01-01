@@ -165,6 +165,7 @@ const Footer = () => {
             <a href="https://saascity.io" target="_blank" rel="noopener">
               <img src="https://saascity.io/badges/featured-dark.svg" alt="Featured on SaaSCity" loading="lazy" width={86} height={31} className="h-7 w-auto rounded" />
             </a>
+            <a href="https://findesse.com/p/sipiteno"><img src="https://findesse.com/badge/sipiteno.svg" alt="Sipiteno on findesse" height="40" /></a>
           </div>
           <p>&copy; {year} {t("footer.copyright")}</p>
           <p className="mt-2 text-white/70 text-xs">Sipiteno Ltd, a company registered in Cyprus at 48 Inomenon Ethnon, 6042 Larnaca, Cyprus (EU VAT CY10395652Y).</p>

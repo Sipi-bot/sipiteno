@@ -82,7 +82,7 @@ footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--line);font
 
 <h2>Errors</h2>
 <p>Bad input fails closed with a JSON-RPC error (<code>-32602</code>). Unknown tools are rejected. Discovery: <a href="/.well-known/mcp.json">/.well-known/mcp.json</a>.</p>
-<footer>Operated by Sipiteno Ltd. Contact: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>.</footer>
+<footer>Operated by Sipiteno Ltd. Contact: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a>.<div style="margin-top:12px;text-align:center"><a href="https://findesse.com/p/sipiteno"><img src="https://findesse.com/badge/sipiteno.svg" alt="Sipiteno on findesse" height="40"></a></div></footer>
 </main>
 </body>
 </html>
