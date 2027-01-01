@@ -33,6 +33,14 @@ function fakeDb({ down = false, globalCap = 1000 } = {}) {
     },
   };
 }
+import crypto from "node:crypto";
+const { privateKey: cdpTestKey } = crypto.generateKeyPairSync("ed25519");
+const cdpTestJwk = cdpTestKey.export({ format: "jwk" });
+const CDP_TEST_ENV = {
+  X402_BASE_FACILITATOR: "cdp",
+  CDP_API_KEY_ID: "test-cdp-key",
+  CDP_API_KEY_SECRET: Buffer.concat([Buffer.from(cdpTestJwk.d, "base64url"), Buffer.from(cdpTestJwk.x, "base64url")]).toString("base64"),
+};
 async function call(query, { upstream, settle = { success: true, transaction: "0xtx", network: "eip155:8453" }, headers = { "payment-signature": sig }, db, env = { SIPI_X402_PAY_TO_WALLET: PAYTO } } = {}) {
   const calls = [];
   const f = async (url, init = {}) => {
@@ -44,7 +52,7 @@ async function call(query, { upstream, settle = { success: true, transaction: "0
     return upstream(u, init);
   };
   const res = mkRes();
-  await handler({ method: "GET", headers, query: { tool: "source-search", ...query } }, res, { fetch: f, env });
+  await handler({ method: "GET", headers, query: { tool: "source-search", ...query } }, res, { fetch: f, env: { ...CDP_TEST_ENV, ...env }, now: Date.parse("2027-01-01T16:00:00Z") });
   return { res, calls, db };
 }
 const J = (o) => new Response(JSON.stringify(o), { headers: { "content-type": "application/json" } });
