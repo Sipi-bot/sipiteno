@@ -29,10 +29,10 @@ const STORE_CHECK = {
   priceAtomic: 50000,
   priceLabel: "0.05",
   serviceName: "Sipiteno Store Check",
-  tags: ["shopify", "ai-agents", "ecommerce", "store-check", "x402"],
+  tags: ["shopify", "woocommerce", "ai-agents", "ecommerce", "store-check", "x402"],
   category: "ecommerce",
-  description: "Checks whether an AI shopping agent can get two answers from a Shopify store's /api/mcp endpoint: the last order date for delivery before Christmas, and the return window in days. Returns each answer with a verdict (present, missing or error), the policy page it came from, and a 0-2 readiness score. $0.05 USDC per call on Base. Not charged when the store cannot be reached.",
-  params: { domain: { description: "Shopify store domain, e.g. mudwtr.com" } },
+  description: "Read-only audit of public store pages for AI shopping readiness (WooCommerce, Shopify, others). Asks a Shopify store's /api/mcp two policy questions (holiday delivery cutoff, return window) and reads homepage, one product page, /.well-known/ucp, /llms.txt, sitemap and robots.txt for a checklist mirroring public WooCommerce 11.4 items, with prioritized fixes. $0.05 per call. Not charged when the store is unreachable or serves an empty, challenge, parked or maintenance page.",
+  params: { domain: { description: "Store domain to check (WooCommerce, Shopify or other), e.g. mudwtr.com" } },
   required: ["domain"],
 };
 

@@ -6,9 +6,14 @@
 // envelope (WWW-Authenticate X-402 header or accepts[] JSON body), a valid
 // EVM payTo address, and a sane positive price. Free here (browser-facing);
 // agents get the deterministic verdict via the paid catalog endpoints.
+import { pinnedRedirectFetch } from "./_lib/ssrf-pinned-fetch.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import {
+  clientIp, probeRateLimit, verifyOwnership, runBypassProbes, howToProve,
+  logProbeRun, pathShape, FIX_TEXT, SOURCES, OWNERSHIP_PATH, PROBE_CAP, PROBE_WINDOW_MS,
+} from "./_lib/api-check-bypass-probes.mjs";
 
 const FETCH_TIMEOUT_MS = 6000;
 const MAX_TXT_BYTES = 60000;
@@ -35,15 +40,18 @@ function normalizeTarget(raw) {
   return parsed.toString();
 }
 
+// DNS-pinned fetch: the socket connects only to a validated public address,
+// every redirect hop is re-validated, https->http downgrades are refused.
+// Any guard error fails closed to the existing unreachable result.
 async function fetchUrl(url) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const res = await fetch(url, {
+    const res = await pinnedRedirectFetch(url, {
       signal: controller.signal,
-      redirect: "follow",
+      redirect: "manual",
       headers: { "User-Agent": "Mozilla/5.0 (compatible; X402ApiCheck/1.0; +https://sipiteno.com/x402-api-check)" },
-    });
+    }, { deadlineMs: FETCH_TIMEOUT_MS });
     const reader = res.body?.getReader();
     let text = "";
     if (reader) {
@@ -152,6 +160,8 @@ export default async function handler(req, res) {
     headline = passed >= 2 ? `Partial signals only (${passed}/4) - agents cannot buy this endpoint.` : "No working payment flow found - agents cannot buy this endpoint.";
   }
 
+  const bypass = await gatedBypassProbes(req, res, target);
+
   return res.status(200).json({
     target,
     status_probed: probe.status,
@@ -164,5 +174,76 @@ export default async function handler(req, res) {
       : "The x402 Listing Kit includes the exact 402 envelope snippets (header and JSON form) that pass every agent client we tested - copy-paste, no protocol study.",
     kit_url: "https://buy.stripe.com/28E14m5cLdVKeMS8E00x21z",
     paid_endpoint: "x402 catalog: search listing or discovery audit at sipiteno.com/x402-tools",
+    bypass_probes: bypass,
   });
+}
+
+// HEAD and %2F probes run only after the caller proves control of the target host.
+async function gatedBypassProbes(req, res, target) {
+  const host = new URL(target).hostname.toLowerCase();
+  const url = new URL(req.url, "https://sipiteno.com");
+  const token = url.searchParams.get("ownership_token");
+  const base = {
+    ownership_proof: {
+      method: "well-known token file",
+      file: "https://" + host + OWNERSHIP_PATH,
+      parameter: "ownership_token",
+    },
+  };
+  if (token === null || token === "") {
+    return {
+      status: "skipped_no_ownership",
+      ...base,
+      how_to_prove_ownership: howToProve(host),
+    };
+  }
+
+  const ip = clientIp(req);
+  const rl = probeRateLimit(ip);
+  res.setHeader("X-RateLimit-Limit", String(PROBE_CAP));
+  res.setHeader("X-RateLimit-Remaining", String(rl.remaining));
+  if (!rl.ok) {
+    res.setHeader("Retry-After", String(rl.retry_after_s));
+    logProbeRun({ ip, host, path_shape: pathShape(target), outcome: "rate_limited", flagged: false });
+    return {
+      status: "skipped_rate_limited",
+      ...base,
+      retry_after_s: rl.retry_after_s,
+      limit: PROBE_CAP + " gated probe requests per IP per " + Math.round(PROBE_WINDOW_MS / 60000) + " minutes",
+      how_to_prove_ownership: howToProve(host),
+    };
+  }
+
+  const own = await verifyOwnership(host, token);
+  logProbeRun({ ip, host, ownership_check: own.verified ? "verified" : "failed" });
+  if (!own.verified) {
+    return {
+      status: "skipped_no_ownership",
+      ...base,
+      ownership_verified: false,
+      ownership_detail: own.reason,
+      how_to_prove_ownership: howToProve(host),
+    };
+  }
+
+  const { probes, flagged } = await runBypassProbes(target);
+  logProbeRun({
+    ip,
+    host,
+    path_shape: pathShape(target),
+    outcome: "ran",
+    statuses: probes.map((p) => ({ probe: p.probe, status: p.status })),
+    flagged,
+  });
+  return {
+    status: "ran",
+    ...base,
+    ownership_verified: true,
+    probes,
+    flagged,
+    label: flagged ? "possible unpaid access" : null,
+    fix: flagged ? FIX_TEXT : null,
+    sources: SOURCES,
+    note: "Results describe only the requests made here. Redirects are not followed. Response bodies are not stored or returned.",
+  };
 }

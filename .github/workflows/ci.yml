@@ -19,8 +19,12 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx eslint .
+      - name: Agent friction checker tests
+        run: node tests-x402/test-agent-friction.mjs
       - name: Discovery counts match the paid registry
         run: node scripts/check-discovery-counts.mjs
+      - name: x402 api-check SSRF DNS-pinning tests
+        run: node tests-x402/test-api-check-ssrf-pinned.mjs
       - name: email_send annotation test
         run: node tests-x402/test-mcp-email-send-annotation.mjs
       - name: x402 readiness verdict tests
@@ -56,8 +60,14 @@ jobs:
           node tests-x402/test-weather-forecast-smoke.mjs
       - name: Paid-path metadata allowlist regression tests
         run: node tests-x402/test-paid-metadata-allowlist.mjs
+      - name: Facilitator inner payload allowlist regression tests
+        run: node tests-x402/test-facilitator-inner-payload.mjs
       - name: Venue status tests
         run: node tests-x402/test-venue-status.mjs
+      - name: Store Check Woo agentic health tests
+        run: |
+          node tests-x402/test-store-check-woo-health.mjs
+          node tests-x402/test-store-check-pr138-fixes.mjs
       - name: Stripe card billing tests
         run: node tests-x402/test-stripe-billing.mjs
       - name: All-Access annual billing and pricing tests
@@ -68,6 +78,8 @@ jobs:
         run: node tests-x402/test-source-search-cdp.mjs
       - name: Base PayAI facilitator tests
         run: node tests-x402/test-base-facilitator.mjs
+      - name: Store Check charge gate tests
+        run: node tests-x402/test-store-check-charge-gate.mjs
       - name: Base PayAI maintenance window tests
         run: node tests-x402/test-payai-window.mjs
       - name: Discovery facilitator tests
@@ -89,6 +101,8 @@ jobs:
         run: node tests-x402/test-agentropolis-analogs.mjs
       - name: Coinbase deadline page tests
         run: node tests-x402/test-coinbase-deadline.mjs
+      - name: x402 API check ownership-gated bypass probe tests
+        run: node tests-x402/test-x402-api-check-bypass-probes.mjs
       - name: Retired wallet guard tests
         run: node tests-x402/test-guard-old-payto.mjs
       - run: npm run build
