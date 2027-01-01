@@ -1,5 +1,5 @@
 {
-  "_comment": "Copy this file and fill in evidence for one call. Run: node scripts/paid-call-proof.mjs evidence.json --out report.md. Empty or unverified evidence gives 'Not proven'. See docs/paid-call-proof/report-template.md.",
+  "_comment": "Copy this file and fill in evidence for one call. Run: node scripts/paid-call-proof.mjs evidence.json --out report.md. Empty or unverified evidence gives 'Not proven'. See docs/paid-call-proof/report-template.md. EIP-191 messages must contain 'request hash: <call.requestHash>' and 'response hash: <call.responseHash>'; all-zero hashes are rejected. This script checks that the evidence is internally consistent; a human reviewer checks it against the source records (receipt or call log).",
   "reviewerVerdict": "",
   "identity": {
     "wallet": "",

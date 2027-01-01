@@ -15,7 +15,7 @@ const NOT_PROVEN = "Not proven";
 const account = privateKeyToAccount(generatePrivateKey());
 const REQUEST_HASH = "sha256:" + "a1".repeat(32);
 const RESPONSE_HASH = "0x" + "b2".repeat(32);
-const MESSAGE = `Paid-Call Proof evidence for ${account.address} at test-run; request hash ${REQUEST_HASH}; response hash ${RESPONSE_HASH}`;
+const MESSAGE = `Paid-Call Proof evidence for ${account.address} at test-run; request hash: ${REQUEST_HASH}; response hash: ${RESPONSE_HASH}`;
 
 async function baseEvidence(overrides = {}) {
   const signature = await account.signMessage({ message: MESSAGE });
@@ -517,7 +517,7 @@ await t("EIP-191 bare request and response digests -> PASS", async () => {
   const e = await baseEvidence();
   e.call.requestHash = "a1".repeat(32);
   e.call.responseHash = "b2".repeat(32);
-  e.identity.message = "request=" + e.call.requestHash + " response=" + e.call.responseHash;
+  e.identity.message = "request hash: " + e.call.requestHash + " response hash: " + e.call.responseHash;
   e.identity.signature = await account.signMessage({ message: e.identity.message });
   assert.equal((await buildReport(e)).verdict, "PASS");
 });
@@ -525,7 +525,7 @@ await t("EIP-191 digest inside a longer hex string -> Not proven", async () => {
   for (const prefix of ["0", "ff", "0xff"]) {
     const e = await baseEvidence();
     e.call.requestHash = "a1".repeat(32);
-    e.identity.message = prefix + e.call.requestHash + " " + e.call.responseHash;
+    e.identity.message = "request hash: " + prefix + e.call.requestHash + "; response hash: " + e.call.responseHash;
     e.identity.signature = await account.signMessage({ message: e.identity.message });
     assert.equal((await buildReport(e)).verdict, NOT_PROVEN);
   }
@@ -592,6 +592,71 @@ await t("parser: nested duplicate in array rejected and __proto__ kept as data",
   const v = parseJsonNoDuplicates('{"__proto__":{"x":1}}');
   assert.equal(Object.getPrototypeOf(v), Object.prototype);
   assert.ok(Object.hasOwn(v, "__proto__"));
+});
+
+async function signedMessageEvidence(message, changes = {}) {
+  const e = await baseEvidence();
+  Object.assign(e.call, changes);
+  e.identity.message = message;
+  e.identity.signature = await account.signMessage({ message });
+  return e;
+}
+const labeled = (request, response) => "request hash: " + request + "; response hash: " + response;
+await t("EIP-191 explicitly labeled hashes in reverse order and on separate lines -> PASS", async () => {
+  const message = ["Response hash: " + RESPONSE_HASH, "Request hash: " + REQUEST_HASH].join(String.fromCharCode(13, 10));
+  assert.equal((await buildReport(await signedMessageEvidence(message))).verdict, "PASS");
+});
+await t("EIP-191 swapped request and response labels -> Not proven", async () => {
+  const message = labeled(RESPONSE_HASH, REQUEST_HASH);
+  assert.equal((await buildReport(await signedMessageEvidence(message))).verdict, NOT_PROVEN);
+});
+await t("EIP-191 all-zero request or response hashes -> Not proven", async () => {
+  for (const length of [64, 96, 128]) {
+    for (const prefix of ["", "0x", "sha256:", "sha512:", "keccak256:"]) {
+      for (const field of ["requestHash", "responseHash"]) {
+        const changes = { requestHash: REQUEST_HASH, responseHash: RESPONSE_HASH, [field]: prefix + "0".repeat(length) };
+        const result = await buildReport(await signedMessageEvidence(labeled(changes.requestHash, changes.responseHash), changes));
+        assert.equal(result.verdict, NOT_PROVEN);
+        assert.ok(result.reasons.some((reason) => reason.includes("all-zero hash")));
+      }
+    }
+  }
+});
+await t("EIP-191 missing or incorrect hash labels -> Not proven", async () => {
+  for (const message of [
+    REQUEST_HASH + " " + RESPONSE_HASH,
+    "request hash: " + REQUEST_HASH + "; " + RESPONSE_HASH,
+    REQUEST_HASH + "; response hash: " + RESPONSE_HASH,
+    "request hash " + REQUEST_HASH + "; response hash " + RESPONSE_HASH,
+    "request=" + REQUEST_HASH + " response=" + RESPONSE_HASH,
+    "previous-" + labeled(REQUEST_HASH, RESPONSE_HASH),
+    labeled(REQUEST_HASH + "ff", RESPONSE_HASH),
+    labeled(REQUEST_HASH + "_suffix", RESPONSE_HASH),
+    labeled("unrelated " + REQUEST_HASH, RESPONSE_HASH),
+  ]) {
+    assert.equal((await buildReport(await signedMessageEvidence(message))).verdict, NOT_PROVEN, message);
+  }
+});
+await t("EIP-191 duplicate hash labels -> Not proven", async () => {
+  for (const extra of [
+    "request hash: " + REQUEST_HASH,
+    "response hash: " + REQUEST_HASH,
+    "REQUEST HASH: " + RESPONSE_HASH,
+  ]) {
+    const message = labeled(REQUEST_HASH, RESPONSE_HASH) + "; " + extra;
+    assert.equal((await buildReport(await signedMessageEvidence(message))).verdict, NOT_PROVEN);
+  }
+});
+await t("generated reports and both templates state the limits of the script", async () => {
+  const statement = "This script checks that the evidence is internally consistent; a human reviewer checks it against the source records (receipt or call log).";
+  for (const e of [await baseEvidence(), await typedEvidence(), await baseEvidence({ reviewerVerdict: "FAIL" }), {}, null]) {
+    const { report } = await buildReport(e);
+    assert.ok(report.includes(statement));
+  }
+  for (const name of ["report-template.md", "evidence-template.json"]) {
+    const content = readFileSync(new URL("../docs/paid-call-proof/" + name, import.meta.url), "utf8");
+    assert.ok(content.includes(statement), name);
+  }
 });
 
 let pass = 0;

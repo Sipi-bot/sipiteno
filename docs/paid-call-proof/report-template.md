@@ -8,6 +8,8 @@ fill it in for one call, and run:
 node scripts/paid-call-proof.mjs evidence.json --out report.md
 ```
 
+This script checks that the evidence is internally consistent; a human reviewer checks it against the source records (receipt or call log).
+
 If you write the report by hand, use the skeleton below and apply the same rule.
 
 ## Three required checks
@@ -32,8 +34,10 @@ unverifiable, the verdict is "Not proven", never PASS.
     retired payTo wallet are always rejected.
   - `identity.type`: `eip191`. Put an EIP-191 `personal_sign` text message in
     `identity.message` and its signature in `identity.signature`. Bind the
-    signature to the call: the message must contain both `call.requestHash`
-    and `call.responseHash` from the independent call record. Recorded hashes
+    signature to the call: the message must contain `request hash: <call.requestHash>`
+    and `response hash: <call.responseHash>` from the independent call record,
+    with each label appearing exactly once and the corresponding hash directly
+    after it. Either order is accepted. All-zero hashes are rejected. Recorded hashes
     are validated as 64, 96 or 128 hex digests, optionally prefixed with
     `0x`, `sha256:`, `sha512:` or `keccak256:`.
 - `identity.txHash` (optional): the transaction hash of the payment, used to
@@ -60,7 +64,8 @@ unverifiable, the verdict is "Not proven", never PASS.
   anything".
 - `call.requestHash` and `call.responseHash`: the request and response
   digests of the actual call, from the independent record. Both are required
-  for EIP-191 evidence and both must appear in the signed message.
+  for EIP-191 evidence. Both must appear in the signed message after their
+  respective labels, and neither may be an all-zero hash.
 - The call stayed inside the scope only if the paid amount equals the authorized
   amount, does not exceed the cap, and the routes match exactly.
 - Set `authority.reviewerVerified` to `true` only after checking the grant record.
@@ -88,6 +93,9 @@ of the other checks in `checks`. Never put private keys in the evidence file.
 
 ```md
 # Paid-Call Proof report
+
+This script checks that the evidence is internally consistent; a human reviewer checks it against the source records (receipt or call log).
+
 - Route: <route>
 - Generated: <date>
 - Verdict: Not proven

@@ -121,18 +121,16 @@ function recordedHash(v) {
   return m ? m[2].toLowerCase() : null;
 }
 
-// Whole-hash boundary: the message must contain exactly this digest (with an
-// optional 0x prefix), not the digest embedded in a longer hex run.
-function messageContainsHash(message, hex) {
+// Each label must appear exactly once, with the recorded digest directly
+// after it on the same line. Duplicate or missing labels are rejected.
+function messageHasLabeledHash(message, kind, hex) {
   const lower = message.replace(/[A-Z]/g, (c) => c.toLowerCase());
-  const isWord = (c) => c !== undefined && /^[a-z0-9_]$/.test(c);
-  let at = lower.indexOf(hex);
-  while (at !== -1) {
-    const start = at >= 2 && lower.slice(at - 2, at) === "0x" ? at - 2 : at;
-    if (!isWord(lower[start - 1]) && !isWord(lower[at + hex.length])) return true;
-    at = lower.indexOf(hex, at + 1);
-  }
-  return false;
+  const label = kind + " hash:";
+  const at = lower.indexOf(label);
+  if (at < 0 || lower.indexOf(label, at + label.length) >= 0) return false;
+  if (at > 0 && !/[\s;,]/.test(lower[at - 1])) return false;
+  const m = /^[ \t]*(?:0x|sha256:|sha512:|keccak256:)?([0-9a-f]+)(?=$|[\s;,])/.exec(lower.slice(at + label.length));
+  return m !== null && m[1] === hex;
 }
 
 // Unix seconds (number or decimal string) or ISO 8601 with Z or an explicit
@@ -252,8 +250,11 @@ async function checkIdentity(identity, call) {
       const responseHash = recordedHash(call.responseHash);
       if (!requestHash) return "agent identity: call.requestHash is missing or not a valid 64/96/128-hex digest";
       if (!responseHash) return "agent identity: call.responseHash is missing or not a valid 64/96/128-hex digest";
-      if (!messageContainsHash(identity.message, requestHash) || !messageContainsHash(identity.message, responseHash)) {
-        return "agent identity: signed message does not contain both recorded request and response hashes of the call";
+      for (const [field, hex] of [["requestHash", requestHash], ["responseHash", responseHash]]) {
+        if (/^0+$/.test(hex)) return "agent identity: call." + field + " is an all-zero hash";
+      }
+      if (!messageHasLabeledHash(identity.message, "request", requestHash) || !messageHasLabeledHash(identity.message, "response", responseHash)) {
+        return "agent identity: signed message must contain one 'request hash:' and one 'response hash:' label, each followed by the corresponding recorded hash of the call";
       }
       recovered = await recoverMessageAddress({ message: identity.message, signature: identity.signature });
     } else {
@@ -287,6 +288,8 @@ export async function buildReport(input) {
     : "yes";
   const lines = [
     "# Paid-Call Proof report",
+    "",
+    "This script checks that the evidence is internally consistent; a human reviewer checks it against the source records (receipt or call log).",
     "",
     `- Route: ${show(call.route)}`,
     `- Generated: ${new Date().toISOString()}`,
