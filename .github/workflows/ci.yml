@@ -54,6 +54,8 @@ jobs:
         run: node tests-x402/test-partner-auth.mjs
       - name: Tempo and Stripe MPP verify-before-tool tests
         run: node tests-x402/test-tempo-mpp-verify-before-tool.mjs
+      - name: MPP replay guard and XRPL replay-store tests
+        run: node tests-x402/test-mpp-replay-guard.mjs
       - name: Upstream fail-closed regression tests
         run: |
           node tests-x402/test-upstream-fail-closed.mjs

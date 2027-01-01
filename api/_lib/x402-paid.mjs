@@ -24,6 +24,7 @@ import { wrapFetch } from "./ssrf-guard.mjs";
 import { wrapSuccessJson } from "./kristo-seller-next-step.mjs";
 import { attributionEcho, attributionResponseHeaders } from "./referral.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./x402-inner-payload.mjs";
+import { authenticMppChallengeId, decodedMppChallengeId, rateKeyFromId, mppFailureLimited, mppRecordFailure, reserveMppChallenge, releaseMppChallenge, claimXrplTx } from "./mpp-guard.mjs";
 
 // Server-side PostHog capture for x402 usage (paid settlements + free-tier calls).
 // Fire-and-forget: never blocks or fails the paid response; events are best-effort.
@@ -1046,6 +1047,9 @@ export async function servePaid(tool, req, res, deps = {}) {
       await record(402, { billed: "xrpl-invalid", payer: null });
       return paymentRequired(r.error, r.required_drops ? { required_drops: r.required_drops, delivered_drops: r.delivered_drops } : {});
     }
+    // The replay claim happens immediately before tool.run() in the xrplPaid
+    // branch below, AFTER input validation, so an invalid request never
+    // consumes the buyer's on-chain payment.
     xrplPaid = r;
   }
 
@@ -1177,12 +1181,42 @@ export async function servePaid(tool, req, res, deps = {}) {
   // XRPL rail paid path: tx verified against public XRPL RPC above; run the
   // tool directly, same shape as the Tempo branch.
   if (xrplPaid) {
+    // XRPL replay guard (after input validation, immediately before tool.run):
+    // the payment is already on-chain, so the tx hash must be claimed
+    // atomically (case-insensitive) BEFORE the run. Concurrent or repeated use
+    // of the same X-RPPL-TX gets transaction_already_used and never a second
+    // delivery. Without a working replay store we refuse (charged: true)
+    // instead of risking a double delivery.
+    const xrplClaim = await claimXrplTx(xrplPaid.hash, env, deps);
+    if (xrplClaim.unavailable) {
+      await record(503, { billed: "xrpl-replay-store-unavailable", payer: xrplPaid.payer });
+      res.setHeader("Retry-After", "60");
+      return res.status(503).json({
+        ok: false,
+        error: "xrpl_replay_store_unavailable",
+        charged: true,
+        rail: "xrpl",
+        tx_hash: xrplPaid.hash,
+        note: "your XRPL payment is already on-chain and cannot be reversed from here. This request was refused because the store that prevents double delivery is unavailable; do NOT resend the payment. Contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + ".",
+      });
+    }
+    if (!xrplClaim.claimed) {
+      await record(409, { billed: "xrpl-replay", payer: xrplPaid.payer });
+      return res.status(409).json({
+        ok: false,
+        error: "transaction_already_used",
+        charged: true,
+        rail: "xrpl",
+        tx_hash: xrplPaid.hash,
+        note: "this X-RPPL-TX payment was already claimed for a delivery, so no second delivery was made. If you did not receive your result, contact support at sales@sipiteno.com with the tx hash.",
+      });
+    }
     let out;
     try {
       out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
     } catch (e) {
       await record(502, { billed: "xrpl-paid", payer: xrplPaid.payer });
-      return res.status(502).json({ error: "tool_execution_failed", detail: String((e && e.message) || e).slice(0, 200) });
+      return res.status(502).json({ error: "tool_execution_failed", detail: String((e && e.message) || e).slice(0, 200), charged: true, rail: "xrpl", tx_hash: xrplPaid.hash, note: "the XRPL payment was already received on-chain before this run and the run threw; the tx hash is consumed and cannot be reused. Contact support at sales@sipiteno.com with the tx hash." });
     }
     if (out && out.ok) {
       res.setHeader("X-RPPL-SETTLED", "xrpl:0");
@@ -1199,36 +1233,73 @@ export async function servePaid(tool, req, res, deps = {}) {
     await emit({ mode: "paid", payer: xrplPaid.payer, verdict: null, settled: true, error: (out && out.error) || "xrpl_tool_error", rail: "xrpl" });
     await record((out && out.status) || 502, { billed: "xrpl-paid", payer: xrplPaid.payer });
     // B6 honesty: XRPL is an agent-initiated on-chain transfer, so the payment
-    // already exists before the run. Say so instead of a bare error body.
-    return res.status((out && out.status) || 502).json({ ...((out && out.body) || {}), error: (out && out.error) || "tool_execution_failed", charged: true, rail: "xrpl", note: "XRPL payment was received on-chain before this run and the run failed. Retry the same request with the same X-RPPL-TX header, or email sales@sipiteno.com for a credit." });
+    // already exists before the run and the tx hash claim is consumed. Say so
+    // instead of a bare error body; do NOT tell the buyer to retry with the
+    // same X-RPPL-TX (it can no longer be used).
+    return res.status((out && out.status) || 502).json({ ...((out && out.body) || {}), error: (out && out.error) || "tool_execution_failed", charged: true, rail: "xrpl", tx_hash: xrplPaid.hash, note: "XRPL payment was received on-chain before this run and the run failed. The X-RPPL-TX hash is now consumed and cannot be reused for another delivery; contact support at sales@sipiteno.com with the tx hash " + xrplPaid.hash + "." });
   }
 
   // Stripe MPP rail paid path (B6 verify-then-settle): run the tool FIRST and
   // confirm the Stripe PaymentIntent only after a successful result. Failed runs
   // never charge the card.
   if (stripeMppCred && !paymentHeader && !xrplPaid) {
+    // Failed-credential guard (QA P1-2): once this IP or challenge id has too
+    // many failed attempts, refuse with no upstream work at all.
+    const stripeAuthHeader = req.headers["payment-authorization"] || (/^Payment\s/i.test(String(req.headers.authorization || "")) ? req.headers.authorization : "");
+    const stripeChId = authenticMppChallengeId(stripeAuthHeader, env);
+    // Rate-limit key: the decoded id (even a forged one) hashed, IP always counted.
+    const stripeRateKey = rateKeyFromId(decodedMppChallengeId(stripeAuthHeader));
+    // Failed-credential guard: once this IP or challenge id has too many failed
+    // attempts, refuse with no upstream work at all (charged: false).
+    if (mppFailureLimited(req, stripeRateKey)) {
+      await record(429, { billed: "stripe-mpp-limited", payer: null });
+      res.setHeader("Retry-After", "600");
+      return res.status(429).json({ ok: false, error: "too_many_failed_payments", charged: false, note: "too many failed payment attempts from this client; retry later" });
+    }
     // Verify the credential (without charging) BEFORE any upstream work.
-    const stripePre = await precheckStripeMppPayment(tool, req, env);
+    const stripePre = await precheckStripeMppPayment(tool, req, env, { fetch: fetchImpl });
     if (!stripePre || !stripePre.ok) {
+      mppRecordFailure(req, stripeRateKey);
+      if (stripeChId) await reserveMppChallenge(stripeChId, env, deps); // authentic challenge id: burned after a failed verify
       await record(402, { billed: "stripe-mpp-invalid", payer: null });
       return paymentRequired((stripePre && stripePre.error) || "stripe_mpp_payment_invalid", {
         detail: stripePre && stripePre.detail ? stripePre.detail : undefined,
       });
     }
+    // Single-use challenge (reserve-before-work, same design as the QA release
+    // branch): atomically claim the authentic challenge id before tool.run().
+    // A repeat with the same id counts as a failure and is refused with no
+    // upstream work; the buyer must request a fresh challenge.
+    if (stripeChId) {
+      const stripeRes = await reserveMppChallenge(stripeChId, env, deps);
+      if (stripeRes.already) {
+        mppRecordFailure(req, stripeRateKey);
+        if (mppFailureLimited(req, stripeRateKey)) {
+          await record(429, { billed: "stripe-mpp-limited", payer: null });
+          res.setHeader("Retry-After", "600");
+          return res.status(429).json({ ok: false, error: "too_many_failed_payments", charged: false, note: "too many failed payment attempts from this client; retry later" });
+        }
+        await record(402, { billed: "stripe-mpp-challenge-used", payer: null });
+        return paymentRequired("payment_challenge_already_used", {}, { billed: "stripe-mpp-challenge-used" });
+      }
+    }
     let out;
     try {
       out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
     } catch (e) {
+      if (stripeChId) await releaseMppChallenge(stripeChId, env, deps); // never settled: let the buyer retry
       await record(502, { billed: "stripe-mpp-unpaid", payer: null });
       return res.status(502).json({ error: tool.slug + "_unavailable", charged: false, note: "no payment was taken; please retry" });
     }
     if (!out || !out.ok) {
+      if (stripeChId) await releaseMppChallenge(stripeChId, env, deps); // never settled: let the buyer retry
       await emit({ mode: "paid", payer: null, verdict: null, settled: false, error: (out && out.error) || "stripe_mpp_tool_error", rail: "stripe-mpp" });
       await record((out && out.status) || 502, { billed: "stripe-mpp-unpaid", payer: null });
       return res.status((out && out.status) || 502).json({ ...((out && out.body) || {}), error: (out && out.error) || tool.slug + "_unavailable", charged: false, note: (out && out.note) || "no payment was taken; Stripe card settlement happens only after a successful response; please retry" });
     }
     const stripeResult = await verifyStripeMppPayment(tool, req, env);
     if (!stripeResult || !stripeResult.ok) {
+      mppRecordFailure(req, stripeRateKey); // reservation stays burned after a failed settle
       await record(402, { billed: "stripe-mpp-invalid", payer: null });
       return paymentRequired((stripeResult && stripeResult.error) || "stripe_mpp_payment_invalid", {
         detail: stripeResult && stripeResult.detail ? stripeResult.detail : undefined,
@@ -1251,26 +1322,60 @@ export async function servePaid(tool, req, res, deps = {}) {
   // settle the MPP credential only after a successful result. A failed tool run
   // or invalid credential never charges (the credential is simply not settled).
   if (tempoCred && !paymentHeader && !xrplPaid) {
+    // Failed-credential guard (QA P1-2): once this IP or challenge id has too
+    // many failed attempts, refuse with no upstream work at all.
+    const tempoAuthHeader = req.headers["payment-authorization"] || (/^Payment\s/i.test(String(req.headers.authorization || "")) ? req.headers.authorization : "");
+    const tempoChId = authenticMppChallengeId(tempoAuthHeader, env);
+    // Rate-limit key: the decoded id (even a forged one) hashed, IP always counted.
+    const tempoRateKey = rateKeyFromId(decodedMppChallengeId(tempoAuthHeader));
+    // Failed-credential guard: once this IP or challenge id has too many failed
+    // attempts, refuse with no upstream work at all (charged: false).
+    if (mppFailureLimited(req, tempoRateKey)) {
+      await record(429, { billed: "tempo-limited", payer: null });
+      res.setHeader("Retry-After", "600");
+      return res.status(429).json({ ok: false, error: "too_many_failed_payments", charged: false, note: "too many failed payment attempts from this client; retry later" });
+    }
     // Verify the credential (without settling) BEFORE any upstream work.
     const tempoPre = await precheckTempoPayment(tool, req, env);
     if (!tempoPre || !tempoPre.ok) {
+      mppRecordFailure(req, tempoRateKey);
+      if (tempoChId) await reserveMppChallenge(tempoChId, env, deps); // authentic challenge id: burned after a failed verify
       await record(402, { billed: "tempo-invalid", payer: null });
       return paymentRequired((tempoPre && tempoPre.error) || "tempo_payment_invalid");
+    }
+    // Single-use challenge (reserve-before-work): atomically claim the
+    // authentic challenge id before tool.run(). A repeat with the same id
+    // counts as a failure and is refused with no upstream work.
+    if (tempoChId) {
+      const tempoRes = await reserveMppChallenge(tempoChId, env, deps);
+      if (tempoRes.already) {
+        mppRecordFailure(req, tempoRateKey);
+        if (mppFailureLimited(req, tempoRateKey)) {
+          await record(429, { billed: "tempo-limited", payer: null });
+          res.setHeader("Retry-After", "600");
+          return res.status(429).json({ ok: false, error: "too_many_failed_payments", charged: false, note: "too many failed payment attempts from this client; retry later" });
+        }
+        await record(402, { billed: "tempo-challenge-used", payer: null });
+        return paymentRequired("payment_challenge_already_used", {}, { billed: "tempo-challenge-used" });
+      }
     }
     let out;
     try {
       out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
     } catch (e) {
+      if (tempoChId) await releaseMppChallenge(tempoChId, env, deps); // never settled: let the buyer retry
       await record(502, { billed: "tempo-unpaid", payer: null });
       return res.status(502).json({ error: tool.slug + "_unavailable", charged: false, note: "no payment was taken; please retry" });
     }
     if (!out || !out.ok) {
+      if (tempoChId) await releaseMppChallenge(tempoChId, env, deps); // never settled: let the buyer retry
       await emit({ mode: "paid", payer: null, verdict: null, settled: false, error: (out && out.error) || "tempo_tool_error", rail: "tempo" });
       await record((out && out.status) || 502, { billed: "tempo-unpaid", payer: null });
       return res.status((out && out.status) || 502).json({ ...((out && out.body) || {}), error: (out && out.error) || tool.slug + "_unavailable", charged: false, note: (out && out.note) || "no payment was taken; settlement happens only after a successful response; please retry" });
     }
     const tempoResult = await verifyTempoPayment(tool, req, env);
     if (!tempoResult || !tempoResult.ok) {
+      mppRecordFailure(req, tempoRateKey); // reservation stays burned after a failed settle
       await record(402, { billed: "tempo-invalid", payer: null });
       return paymentRequired((tempoResult && tempoResult.error) || "tempo_payment_invalid");
     }

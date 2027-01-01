@@ -157,7 +157,60 @@ export async function stripeMppChallengeFor(tool, req, env) {
 // this realm, has not expired, is bound to this tool's amount and currency, and
 // carries a Shared Payment Token. The PaymentIntent is still created only by
 // verifyStripeMppPayment() after a successful result.
-export async function precheckStripeMppPayment(tool, req, env) {
+// Stripe-Version documented for retrieving granted tokens (seller docs):
+// 2026-09-30.preview. mppx's 2026-07-29.preview is not documented for this GET.
+const SPT_RETRIEVE_VERSION = "2026-09-30.preview";
+const SPT_RETRIEVE_TIMEOUT_MS = 8000;
+
+export async function retrieveGrantedSpt(spt, env = process.env, deps = {}) {
+  const stripeKey = String((env && env.STRIPE_SECRET_KEY) || "").trim();
+  if (!stripeKey) return { ok: false, error: "spt_retrieve_not_configured" };
+  const fetchImpl = (deps && deps.fetch) || globalThis.fetch;
+  let res;
+  try {
+    res = await fetchImpl("https://api.stripe.com/v1/shared_payment/granted_tokens/" + encodeURIComponent(String(spt)), {
+      method: "GET",
+      headers: {
+        Authorization: "Basic " + Buffer.from(stripeKey + ":").toString("base64"),
+        "Stripe-Version": SPT_RETRIEVE_VERSION,
+      },
+      redirect: "manual", // never follow redirects on a credential check
+      signal: AbortSignal.timeout(SPT_RETRIEVE_TIMEOUT_MS),
+    });
+  } catch (e) {
+    return { ok: false, error: "spt_retrieve_timeout_or_network" };
+  }
+  let token = null;
+  try { token = await res.json(); } catch { return { ok: false, error: "spt_retrieve_bad_response" }; }
+  if (!res.ok || !token || typeof token !== "object" || token.error) {
+    return { ok: false, error: "spt_retrieve_failed_status_" + (res && res.status || "unknown") };
+  }
+  return { ok: true, token };
+}
+
+// Fail-closed validation of the retrieved granted token against the actual
+// Stripe card charge: same id, not deactivated, not expired (expires_at is Unix
+// SECONDS), same currency, enough remaining limit (max_amount minus captured)
+// for stripeMppAmount cents, and matching livemode when present.
+function validateGrantedSpt(token, spt, expectedCents, expectedLivemode) {
+  if (!token || token.object !== "shared_payment.granted_token") return "spt is not a granted token";
+  if (String(token.id || "") !== String(spt)) return "spt id mismatch";
+  if (token.deactivated_at != null) return "spt deactivated";
+  const limits = token.usage_limits || {};
+  if (String(limits.currency || "").toLowerCase() !== "usd") return "spt currency mismatch";
+  // expires_at is a Unix timestamp in SECONDS (e.g. 1751587220).
+  const exp = Number(limits.expires_at);
+  if (!Number.isFinite(exp) || exp <= 0 || exp * 1000 <= Date.now()) return "spt expired";
+  const max = Number(limits.max_amount);
+  if (!Number.isFinite(max) || max <= 0) return "spt has no usable limit";
+  const captured = Number((token.usage_details && token.usage_details.amount_captured && token.usage_details.amount_captured.value) || 0);
+  if (!Number.isFinite(captured) || captured < 0) return "spt usage unreadable";
+  if (max - captured < expectedCents) return "spt insufficient remaining limit";
+  if (token.livemode != null && Boolean(token.livemode) !== Boolean(expectedLivemode)) return "spt livemode mismatch";
+  return null;
+}
+
+export async function precheckStripeMppPayment(tool, req, env, deps = {}) {
   try {
     const rail = railFor(tool, env);
     if (!rail) return null;
@@ -178,7 +231,15 @@ export async function precheckStripeMppPayment(tool, req, env) {
     const cents = /^\d+$/.test(amt) ? Number(amt) : Math.round(Number(amt) * 100);
     if (!Number.isFinite(cents) || cents !== expected.cents) return { ok: false, error: "stripe_mpp_payment_invalid", detail: "challenge amount mismatch" };
     const spt = cred.payload && typeof cred.payload === "object" ? cred.payload.spt : null;
-    if (typeof spt !== "string" || !spt.trim()) return { ok: false, error: "stripe_mpp_payment_invalid", detail: "credential payload is missing spt" };
+    if (typeof spt !== "string" || !/^spt_/.test(spt.trim())) return { ok: false, error: "stripe_mpp_payment_invalid", detail: "credential payload is missing a valid spt" };
+    // Forged-SPT defence (QA P1-2): retrieve the granted token with a read-only
+    // seller GET before any tool work. Fail closed when the retrieve fails or
+    // times out; the token must exist, be active, unexpired, USD-denominated,
+    // same livemode and carry enough remaining limit for the actual card amount.
+    const retr = await retrieveGrantedSpt(spt, env, deps);
+    if (!retr.ok) return { ok: false, error: "stripe_mpp_payment_invalid", detail: "spt could not be verified (" + retr.error + ")" };
+    const sptError = validateGrantedSpt(retr.token, spt, expected.cents, rail.livemode);
+    if (sptError) return { ok: false, error: "stripe_mpp_payment_invalid", detail: sptError };
     return { ok: true };
   } catch (e) {
     return { ok: false, error: "stripe_mpp_payment_invalid", detail: String((e && e.message) || e).slice(0, 200) };
