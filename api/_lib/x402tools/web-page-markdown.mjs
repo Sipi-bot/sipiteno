@@ -3,6 +3,7 @@
 import { assertPublicHttpUrl } from "../ssrf-guard.mjs";
 import { UA, UPSTREAM_TIMEOUT_MS } from "./common.mjs";
 import { botWall, genericBlockPage } from "./page-read.mjs";
+import { classifyContent, noChargeNote } from "./content-classifier.mjs";
 
 const MAX_BYTES = 1_500_000;
 
@@ -204,8 +205,10 @@ export const webPageMarkdownTool = {
     }
 
     const isHtml = !contentType.includes("text/plain") && !contentType.includes("application/json");
-    if (isHtml) {
-      const wall = botWall(res.status, rawText, res.headers);
+    if (isHtml || contentType.includes("text/plain")) {
+      // HTTP 200 pages that merely mention CAPTCHA (articles, contact forms with a
+      // reCAPTCHA script) are judged by classifyContent on visible text instead.
+      const wall = botWall(res.status, rawText, res.headers).filter((w) => !(w === "captcha_or_robot_check" && res.status < 400 && isHtml));
       if (wall.length) return { ok: false, status: 424, error: "bot_wall_or_block_page", note: "the site served a block/challenge page instead of content, so no payment was taken", details: wall };
     }
     const markdownFull = contentType.includes("text/plain") ? rawText.trim() : htmlToMarkdown(rawText, current);
@@ -213,8 +216,9 @@ export const webPageMarkdownTool = {
     const bodyContent = isHtml
       ? htmlToMarkdown(bodyMatch ? bodyMatch[1] : rawText.replace(/<head[^>]*>[\s\S]*?<\/head>/i, ""), current)
       : markdownFull;
-    if (!bodyContent.trim()) return { ok: false, status: 424, error: "empty_content", note: "the page contained no readable content, so no payment was taken" };
     if (genericBlockPage(bodyContent)) return { ok: false, status: 424, error: "bot_wall_or_block_page", note: "the site served a block page instead of content, so no payment was taken", details: ["waf_block_page"] };
+    const verdict = classifyContent({ status: res.status, contentType, raw: rawText, title, text: bodyContent, headers: res.headers });
+    if (!verdict.ok) return { ok: false, status: 424, error: verdict.error, note: noChargeNote(verdict), details: [verdict.reason] };
     const truncated = markdownFull.length > maxChars;
     const markdown = truncated ? markdownFull.slice(0, maxChars) : markdownFull;
     const words = markdownFull ? markdownFull.split(/\s+/).filter(Boolean).length : 0;

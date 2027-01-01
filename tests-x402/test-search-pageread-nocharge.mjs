@@ -163,6 +163,68 @@ for (const T of [pageReadTool, webPageMarkdownTool]) {
  await check(T,"legitimate article about access denied",async()=>html("<html><body><p>This guide explains why a website may display an access denied message and how to resolve it.</p></body></html>"),{query:{url:"https://site.example/article"},charge:true});
  await check(T,"JSON result",async()=>json({message:"ok"}),{query:{url:"https://site.example/article"},charge:true});
 }
+
+// ---- QA #168 vectors (1 Jan 2027): HTTP 200 pages that are not a real result ----
+const plain = (t) => new Response(t, { status: 200, headers: { "content-type": "text/plain" } });
+const jsonCt = (t) => new Response(t, { status: 200, headers: { "content-type": "application/json" } });
+const pad = "<nav>Home About Contact</nav><footer>Copyright 2026 Example Ltd. Privacy Terms</footer>";
+const vectors = [
+  ["QA access denied served as 200 (Akamai style)", async () => html("<html><head><title>Access Denied</title></head><body><h1>Access Denied</h1><p>You don't have permission to access /article on this server.</p><p>Reference #18.abcd.1234.5678.9abc</p>" + pad + "</body></html>")],
+  ["QA longer access denied served as 200", async () => html("<html><head><title>Access Denied</title></head><body><h1>Access Denied</h1><p>You don't have permission to access /article on this server.</p><p>" + "Reference details and support instructions for this request. ".repeat(30) + "</p></body></html>")],
+  ["QA Cloudflare challenge with Unicode ellipsis", async () => html("<html><head><title>Just a moment\u2026</title></head><body><h1>Just a moment\u2026</h1><p>Checking your browser before accessing the site.</p></body></html>")],
+  ["QA login wall", async () => html("<html><head><title>Sign in</title></head><body><h1>Sign in</h1><p>Please log in to view this page.</p></body></html>")],
+  ["QA cookie wall", async () => html("<html><body><h1>Cookies</h1><p>You must accept cookies to continue reading this page.</p></body></html>")],
+  ["QA soft 404", async () => html("<html><head><title>404 - Page not found</title></head><body><h1>404 - Page not found</h1><p>Sorry, the page you are looking for does not exist.</p></body></html>")],
+  ["QA parked domain", async () => html("<html><head><title>example.com</title></head><body><h1>This domain is for sale.</h1></body></html>")],
+  ["QA JS shell: enable JavaScript (noscript)", async () => html('<html><body><noscript>Please enable JavaScript to continue.</noscript><div id="root"></div><script src="/a.js"><\/script></body></html>')],
+  ["QA JS shell: enable JavaScript (visible)", async () => html('<html><body><p>Please enable JavaScript to continue.</p><div id="root"></div><script src="/a.js"><\/script></body></html>')],
+  ["QA JS shell: Loading... with scripts", async () => html('<html><body><div id="root">Loading...</div><script src="/a.js"><\/script></body></html>')],
+  ["QA zero-width characters only", async () => html("<html><body><p>\u200b\u200c\u200d\ufeff</p></body></html>")],
+  ["QA punctuation only", async () => html("<html><body><p>... --- !!!</p></body></html>")],
+  ["QA JSON error object", async () => jsonCt('{"error":"Forbidden"}')],
+  ["QA JSON empty object", async () => jsonCt("{}")],
+  ["QA JSON null", async () => jsonCt("null")],
+  ["QA JSON empty array", async () => jsonCt("[]")],
+  ["QA plain text Internal Server Error", async () => plain("Internal Server Error")],
+  ["QA plain text Cloudflare challenge", async () => plain("Just a moment... Checking your browser.")],
+  ["QA plain text Cloudflare challenge with Unicode ellipsis", async () => plain("Just a moment\u2026 Checking your browser before accessing the site.")],
+];
+const controls = [
+  ["control: long article titled CAPTCHA explained", async () => html("<html><head><title>CAPTCHA explained</title></head><body><article><h1>CAPTCHA explained</h1><p>" + "A CAPTCHA is a challenge used to tell humans and bots apart. ".repeat(20) + "</p></article></body></html>")],
+  ["control: short article titled CAPTCHA explained", async () => html("<html><head><title>CAPTCHA explained</title></head><body><article><h1>CAPTCHA explained</h1><p>A CAPTCHA is a challenge used to tell humans and bots apart.</p></article></body></html>")],
+  ["control: furniture page with reCAPTCHA contact script", async () => html('<html><head><title>Oak tables</title></head><body><h1>Oak tables</h1><p>Handmade oak tables from our workshop.</p><form><script src="https://www.google.com/recaptcha/api.js"><\/script><div class="g-recaptcha"></div></form></body></html>')],
+  ["control: article with cookie consent banner", async () => html('<html><head><title>Article</title></head><body><div id="cookie-banner"><p>We use cookies. Accept cookies to continue.</p></div><article><h1>Article</h1><p>' + "Useful content about payment protocols. ".repeat(15) + "</p></article></body></html>")],
+  ["control: long article about login walls", async () => html("<html><head><title>How to sign in</title></head><body><article><h1>How to sign in</h1><p>" + "Please log in to view this page is a message some sites show. ".repeat(25) + "</p></article></body></html>")],
+  ["control: example.com", async () => html('<html><head><title>Example Domain</title></head><body><h1>Example Domain</h1><p>This domain is for use in illustrative examples in documents. You may use this domain in literature without prior coordination or asking for permission.</p><p><a href="https://www.iana.org/domains/example">More information...</a></p></body></html>')],
+];
+for (const T of [pageReadTool, webPageMarkdownTool]) {
+  for (const [name, up] of vectors) await check(T, name, up, { query: { url: "https://site.example/article" } });
+  for (const [name, up] of controls) await check(T, name, up, { query: { url: "https://site.example/article" }, charge: true });
+}
+
+
+// ---- Overall request deadline (QA P2-2): refuse to settle when too little time remains ----
+for (const [T, up] of [[pageReadTool, async () => html(goodPage)], [webPageMarkdownTool, async () => html(goodPage)], [webSearchTool, async () => html(ddg)]]) {
+  for (const [label, ago, expectCharge] of [["deadline nearly spent before settle", 26000, false], ["deadline has room", 1000, true]]) {
+    const res = mkRes(); const events = [];
+    const fetchMock = async (url) => {
+      const u = String(url);
+      if (u.endsWith("/verify")) { events.push("verify"); return json({ isValid: true, payer: "0xpayer" }); }
+      if (u.endsWith("/settle")) { events.push("settle"); return json({ success: true, transaction: "0x" + "1".repeat(64), network: "eip155:8453", payer: "0xpayer" }); }
+      if (u.includes("posthog")) return json({});
+      if (u.endsWith("/robots.txt")) return new Response("", { status: 404 });
+      events.push("upstream"); return up();
+    };
+    const query = T.exampleQuery;
+    await servePaid(T, { method: "GET", url: T.path + "?" + new URLSearchParams(query), headers: { "payment-signature": header(T) }, query }, res, { fetch: fetchMock, lookup, env: { SIPI_X402_PAY_TO_WALLET: PAYTO }, requestStartedAt: Date.now() - ago });
+    const settlements = events.filter((e) => e === "settle").length;
+    const b = res.body || {};
+    const pass = expectCharge ? res.code === 200 && settlements === 1 : res.code === 504 && settlements === 0 && b.charged === false;
+    rows.push({ route: T.slug, name: label, pass });
+    console.log((pass ? "PASS" : "FAIL") + " | " + T.slug + " | " + label + " | HTTP " + res.code + " | settle=" + settlements + " | " + (b.error || ""));
+  }
+}
+
 if (process.env.RESULT_JSON) writeFileSync(process.env.RESULT_JSON,JSON.stringify(rows,null,2));
 const failed=rows.filter(r=>!r.pass).length;
 console.log("Total "+rows.length+", pass "+(rows.length-failed)+", fail "+failed);
