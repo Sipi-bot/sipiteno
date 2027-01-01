@@ -10,7 +10,7 @@
 > Delivery is remote from HQ in Larnaca, Cyprus. Sipiteno does not operate
 > local offices in these markets.
 >
-> This file indexes site pages and appends the full list of 1052 paid x402 tools below.
+> This file indexes site pages and appends the full list of 1054 paid x402 tools below.
 > The paid tool list is regenerated from the live registry at build time.
 > For a curated short index see https://sipiteno.com/llms.txt.
 > Contact: sales@sipiteno.com
@@ -1408,7 +1408,7 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 <!-- compliance-flagship-examples:end -->
 <!-- x402-full-tool-list:start -->
 
-## x402 tools: full list (1052 paid tools)
+## x402 tools: full list (1054 paid tools)
 
 Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool page where one exists, otherwise the catalog; endpoint and free-preview URLs are in the x402 manifest and OpenAPI.
 
@@ -1570,6 +1570,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [PERT Estimation Calculator](https://sipiteno.com/x402-tools/estimation-pert-calculator) (estimation-pert-calculator): $0.005 per call
 - [EU VAT Number Validator](https://sipiteno.com/x402-tools/eu-vat-number-validator) (eu-vat-number-validator): $0.003 per call
 - [EU VAT Rate Lookup](https://sipiteno.com/x402-tools/eu-vat-rate-lookup) (eu-vat-rate-lookup): $0.005 per call
+- [EUDR Deadline Clock](https://sipiteno.com/x402-tools/eudr-deadline) (eudr-deadline): $0.05 per call
 - [EUDR Scope Check](https://sipiteno.com/x402-tools/eudr-scope-check) (eudr-scope-check): $0.005 per call
 - [Expansion Revenue Analyzer](https://sipiteno.com/x402-tools/expansion-revenue-analyzer) (expansion-revenue-analyzer): $0.015 per call
 - [Expense Category Classifier Rules](https://sipiteno.com/x402-tools/expense-category-classifier-rules) (expense-category-classifier-rules): $0.008 per call
@@ -1591,6 +1592,7 @@ Pay per call in USDC on Base, $0.001 to $1.50 per call. Links go to the tool pag
 - [FX Rate (ECB)](https://sipiteno.com/x402-tools/fx-rate) (fx-rate): $0.002 per call
 - [Gas Cost Estimate](https://sipiteno.com/x402-tools/gas-cost-estimate) (gas-cost-estimate): $0.002 per call
 - [Gas Fees](https://sipiteno.com/x402-tools/gas-fees) (gas-fees): $0.002 per call
+- [GDPR DSR Clock](https://sipiteno.com/x402-tools/gdpr-dsr-clock) (gdpr-dsr-clock): $0.05 per call
 - [GEO & AI-Search Visibility Audit](https://sipiteno.com/x402-tools/geo-ai-visibility-audit) (geo-ai-visibility-audit): $0.015 per call
 - [Gift Card Buy Guard](https://sipiteno.com/x402-tools/gift-card-buy-guard) (gift-card-buy-guard): $0.02 per call
 - [Gift Card Liability Calculator](https://sipiteno.com/x402-tools/gift-card-liability-calculator) (gift-card-liability-calculator): $0.008 per call

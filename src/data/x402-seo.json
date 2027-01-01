@@ -1,5 +1,5 @@
 {
- "count": 1052,
+ "count": 1054,
  "minPrice": "$0.001",
  "maxPrice": "$1.50",
  "tools": [
@@ -2674,6 +2674,22 @@
    "price": "$0.002",
    "priceAtomic": 2000,
    "path": "/api/x402/x402-audio-token-cost"
+  },
+  {
+   "slug": "eudr-deadline",
+   "page": "eudr-deadline",
+   "name": "EUDR Deadline Clock",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/eudr-deadline"
+  },
+  {
+   "slug": "gdpr-dsr-clock",
+   "page": "gdpr-dsr-clock",
+   "name": "GDPR DSR Clock",
+   "price": "$0.05",
+   "priceAtomic": 50000,
+   "path": "/api/x402/gdpr-dsr-clock"
   },
   {
    "slug": "x402-rerank-cost",

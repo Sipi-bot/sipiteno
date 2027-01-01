@@ -25438,6 +25438,175 @@
         ]
       }
     },
+    "/api/x402/eudr-deadline": {
+      "get": {
+        "summary": "eudr-deadline",
+        "description": "eudr-deadline EU Deforestation Regulation due-diligence clock: for a commodity (cattle, cocoa, coffee, oil-palm, rubber, soy, wood), a role (operator or trader) and a planned placement/export date it returns the applicable article summary, the due-diligence statement deadline (filed strictly before placement), the 5-year record-keeping retention date and the next calendar action date. Deterministic. Offline date math. $0.05 on Base. Preview at /api/x402/eudr-deadline-preview.",
+        "parameters": [
+          {
+            "name": "commodity",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "coffee"
+            },
+            "description": "in-scope commodity: cattle, cocoa, coffee, oil-palm, rubber, soy or wood",
+            "example": "coffee"
+          },
+          {
+            "name": "role",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "operator"
+            },
+            "description": "your role in the supply chain: operator or trader",
+            "example": "operator"
+          },
+          {
+            "name": "placement_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2027-03-15"
+            },
+            "description": "planned EU placement or export date, YYYY-MM-DD",
+            "example": "2027-03-15"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "commodity": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string"
+                    },
+                    "placement_date": {
+                      "type": "string"
+                    },
+                    "regime_start": {
+                      "type": "string"
+                    },
+                    "simplified_regime_start": {
+                      "type": "string"
+                    },
+                    "applicable_article": {
+                      "type": "string"
+                    },
+                    "statement_deadline": {
+                      "type": "string"
+                    },
+                    "last_filing_day": {
+                      "type": "string"
+                    },
+                    "records_until": {
+                      "type": "string"
+                    },
+                    "next_calendar_action_date": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "headline": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "compliance",
+          "eudr",
+          "deforestation",
+          "eu",
+          "due-diligence"
+        ],
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/eudr-deadline-preview",
+        "operationId": "get_x402_eudr_deadline",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "50000",
+              "currency": "usdc",
+              "description": "Sipiteno EUDR Deadline Clock"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.05"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
+      }
+    },
     "/api/x402/eudr-scope-check": {
       "get": {
         "summary": "Sipiteno EUDR Scope Check",
@@ -28711,6 +28880,197 @@
           }
         ],
         "x-sipiteno-preview": "https://sipiteno.com/api/x402/gas-fees-preview"
+      }
+    },
+    "/api/x402/gdpr-dsr-clock": {
+      "get": {
+        "summary": "gdpr-dsr-clock",
+        "description": "gdpr-dsr-clock GDPR data-subject-request deadline clock: for a DSR type (access, rectification, erasure, portability, restriction, objection), the received date and optional complexity / id-verification-pending flags it returns the Art 12(3) statutory deadline (1 month), the justified extension deadline (up to 3 months), the clock-stop note, and days remaining vs a reference date. Deterministic. Offline date math. $0.05 on Base. Preview at /api/x402/gdpr-dsr-clock-preview.",
+        "parameters": [
+          {
+            "name": "dsr_type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "access"
+            },
+            "description": "request type: access, rectification, erasure, portability, restriction or objection",
+            "example": "access"
+          },
+          {
+            "name": "received_date",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "2027-01-31"
+            },
+            "description": "date the request was received, YYYY-MM-DD",
+            "example": "2027-01-31"
+          },
+          {
+            "name": "complexity",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "true"
+            },
+            "description": "optional: true if the request is complex (e.g. large data volume, many systems)",
+            "example": "true"
+          },
+          {
+            "name": "id_verification_pending",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "true"
+            },
+            "description": "optional: true if data-subject identity verification is still pending",
+            "example": "true"
+          },
+          {
+            "name": "reference_date",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "2027-02-10"
+            },
+            "description": "optional: date to compute days-remaining from, YYYY-MM-DD (defaults to received_date)",
+            "example": "2027-02-10"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "dsr_type": {
+                      "type": "string"
+                    },
+                    "received_date": {
+                      "type": "string"
+                    },
+                    "statutory_deadline": {
+                      "type": "string"
+                    },
+                    "extension_deadline": {
+                      "type": "string"
+                    },
+                    "extension_justified": {
+                      "type": "boolean"
+                    },
+                    "extension_notice_by": {
+                      "type": "string"
+                    },
+                    "clock_stop_note": {
+                      "type": "string"
+                    },
+                    "days_remaining_statutory": {
+                      "type": "number"
+                    },
+                    "days_remaining_extension": {
+                      "type": "number"
+                    },
+                    "reference_date": {
+                      "type": "string"
+                    },
+                    "article": {
+                      "type": "string"
+                    },
+                    "headline": {
+                      "type": "string"
+                    },
+                    "action": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "424": {
+            "description": "Upstream unavailable or timed out",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "compliance",
+          "gdpr",
+          "dsr",
+          "privacy",
+          "deadline"
+        ],
+        "x-sipiteno-preview": "https://sipiteno.com/api/x402/gdpr-dsr-clock-preview",
+        "operationId": "get_x402_gdpr_dsr_clock",
+        "x-payment-info": {
+          "offers": [
+            {
+              "intent": "charge",
+              "method": "x402",
+              "amount": "50000",
+              "currency": "usdc",
+              "description": "Sipiteno GDPR DSR Clock"
+            }
+          ],
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.05"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            },
+            {
+              "mpp": {
+                "method": "tempo",
+                "intent": "charge",
+                "currency": "USDC"
+              }
+            }
+          ]
+        },
+        "security": [
+          {
+            "x402Payment": []
+          },
+          {
+            "mppPayment": []
+          }
+        ]
       }
     },
     "/api/x402/geo-ai-visibility-audit": {
@@ -144442,7 +144802,7 @@
     "/api/x402/x402-price-intel": {
       "get": {
         "summary": "Price Intel",
-        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 548+ priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
+        "description": "x402-price-intel: Benchmark your x402 API price against the live Sipiteno catalog of 1054 priced tools. Send category (e.g. pricing-tools, trust, agent-readiness) and optionally your price_usd. Returns catalog size, median, quartiles, min and max, your percentile, and a suggested price band so you neither give away calls nor price out agents. Built from real per-call prices, not guesses. $0.002 USDC on Base.",
         "parameters": [
           {
             "name": "category",
