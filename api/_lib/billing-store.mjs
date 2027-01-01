@@ -91,8 +91,8 @@ function rowToRec(row) {
   };
 }
 
-function createPostgresStore(env) {
-  const sql = getSql(env);
+function createPostgresStore(env, fetchImpl) {
+  const sql = getSql(env, fetchImpl);
   return {
     kind: "postgres",
     async getByHash(hash) {
@@ -467,7 +467,7 @@ export function createMemoryBillingStore() {
 
 export function getBillingStore(env = process.env, deps = {}) {
   if (deps.billingStore) return deps.billingStore;
-  if (getSql(env)) return createPostgresStore(env);
+  if (getSql(env)) return createPostgresStore(env, deps.postgresFetch);
   if (kvCreds(env)) return createKvStore(env, deps.fetch || fetch);
   return null;
 }

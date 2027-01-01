@@ -1,5 +1,6 @@
 // Verify Base x402 settlement against the transaction's USDC Transfer logs.
-import { SELF_CUSTODY_PAY_TO } from "./pay-to.mjs";
+import { configuredPayTo } from "./pay-to.mjs";
+import { getBillingStore } from "./billing-store.mjs";
 
 export const BASE_USDC = "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913";
 export const TRANSFER_TOPIC = "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef";
@@ -58,50 +59,156 @@ export function checkTransferReceipt(receipt, { chainId, payer, payTo, amount, t
   return { ok: true, state: "verified", payer: from };
 }
 
-export async function verifyBaseSettlement({ settled, verified, payload, requirements, fetch: fetchImpl = fetch }) {
-  if (!requirements || requirements.network !== "eip155:8453") return { ok: true, state: "other_rail" };
+// Facilitators may report the settlement transaction under any of these fields.
+export function settlementTransaction(settled) {
+  if (!settled || typeof settled !== "object") return null;
+  for (const value of [settled.transaction, settled.txHash, settled.transaction_hash]) {
+    if (value) return value;
+  }
+  return null;
+}
+
+// Must match the paid functions in vercel.json.
+export const PAID_FUNCTION_MAX_DURATION = 30;
+const RECEIPT_POLL_MS = 7000;
+const RECEIPT_BACKOFF_MS = [250, 500, 1000, 1500, 2000];
+const REPLAY_BUDGET_MS = 1200;
+const LOG_RESERVE_MS = 1800;
+
+async function within(fn, ms) {
+  if (ms <= 0) throw new Error("settlement_timeout");
+  const controller = new AbortController();
+  let timer;
+  try {
+    return await Promise.race([
+      Promise.resolve().then(() => fn(controller.signal)),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => {
+          controller.abort();
+          reject(new Error("settlement_timeout"));
+        }, ms);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+const sleep = (ms) => new Promise((resolve) => {
+  setTimeout(function finishSettlementReceiptWait() { resolve(); }, ms);
+});
+const isBase = (network) => network === "eip155:8453" || network === "base";
+const notFound = (error) => /not[ _-]?found|unknown transaction/i.test(String(error && (error.message || error) || ""));
+
+// Logging must not prevent the post-settlement 503 from being sent.
+export async function recordSettlementProofFailure(fn, startedAt = Date.now()) {
+  const remaining = startedAt + PAID_FUNCTION_MAX_DURATION * 1000 - Date.now() - 200;
+  try {
+    await within(fn, Math.min(1500, remaining));
+  } catch {
+    // Best-effort logging.
+  }
+}
+
+export async function verifyBaseSettlement({
+  settled, verified, payload, requirements, fetch: fetchImpl = fetch,
+  env = process.env, startedAt = Date.now(),
+}) {
+  // BSC and Celo remain on their existing facilitator-only behavior.
+  if (!requirements || !isBase(requirements.network)) return { ok: true, state: "other_rail" };
   const invalid = (reason) => ({ ok: false, state: "invalid", reason });
-  if (settled.network != null && settled.network !== "" && settled.network !== "eip155:8453") return invalid("wrong_chain");
+  const unknown = (reason) => ({ ok: false, state: "unknown", reason });
+  if (settled.network != null && settled.network !== "" && !isBase(settled.network)) return invalid("wrong_chain");
   if (address(requirements.asset) !== BASE_USDC.toLowerCase()) return invalid("wrong_token");
-  if (address(requirements.payTo) !== SELF_CUSTODY_PAY_TO.toLowerCase()) return invalid("wrong_pay_to");
+  // Same source as the 402 challenge: SIPI_X402_PAY_TO_WALLET.
+  const payTo = configuredPayTo(env);
+  if (!address(payTo) || address(requirements.payTo) !== address(payTo)) return invalid("wrong_pay_to");
   const payer = settlementPayer(payload, verified);
   if (!payer) return invalid("invalid_payer");
-  const tx = settled.transaction;
-  if (typeof tx !== "string" || !/^0x[0-9a-fA-F]{64}$/.test(tx)) return { ok: false, state: "unknown", reason: "transaction_unavailable" };
+  const tx = settlementTransaction(settled);
+  if (typeof tx !== "string" || !/^0x[0-9a-fA-F]{64}$/.test(tx)) return unknown("transaction_unavailable");
 
-  let wrongChain = false;
-  for (const url of BASE_SETTLEMENT_RPCS) {
+  const functionEnd = startedAt + PAID_FUNCTION_MAX_DURATION * 1000;
+  const pollStart = Date.now();
+  const deadline = Math.min(pollStart + RECEIPT_POLL_MS, functionEnd - LOG_RESERVE_MS - REPLAY_BUDGET_MS);
+
+  async function claim(result) {
+    // Atomically claim the transaction before authorizing delivery.
+    let store;
     try {
-      const rpc = async (method, params) => {
-        const r = await fetchImpl(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-          signal: AbortSignal.timeout(3000),
-        });
-        if (!r || r.ok === false) throw new Error("rpc_error");
-        const d = await r.json();
-        if (!d || d.error) throw new Error("rpc_error");
-        return d.result;
-      };
-      const [chainId, receipt] = await Promise.all([
-        rpc("eth_chainId", []),
-        rpc("eth_getTransactionReceipt", [tx]),
-      ]);
-      if (chainId == null) continue;
-      if (typeof chainId !== "string" || !/^0x[0-9a-fA-F]+$/.test(chainId) || BigInt(chainId) !== 8453n) {
-        wrongChain = true;
-        continue;
-      }
-      const result = checkTransferReceipt(receipt, {
-        chainId: 8453, payer, payTo: SELF_CUSTODY_PAY_TO, amount: requirements.amount, tx,
-      });
-      if (result.state !== "unknown") return result;
+      store = getBillingStore(env, { fetch: fetchImpl, postgresFetch: fetchImpl === globalThis.fetch ? undefined : fetchImpl });
+      if (!store) return result; // No persistent store configured: skip replay tracking.
+      const key = "x402:settlement:8453:" + tx.toLowerCase();
+      const remaining = Math.min(REPLAY_BUDGET_MS, functionEnd - LOG_RESERVE_MS - Date.now());
+      const claimed = await within(() => store.rememberEvent(key), remaining);
+      return claimed === true ? result : invalid("transaction_already_used");
     } catch {
-      // Try the next Base RPC.
+      return unknown("replay_store_unavailable");
     }
   }
-  return wrongChain ? invalid("wrong_chain") : { ok: false, state: "unknown", reason: "receipt_unavailable" };
+
+  for (let attempt = 0; Date.now() < deadline; attempt++) {
+    let wrongChain = false;
+    let pending = false;
+    for (const url of BASE_SETTLEMENT_RPCS) {
+      const remaining = deadline - Date.now();
+      if (remaining <= 0) break;
+      try {
+        const { chainId, receipt } = await within(async (signal) => {
+          const rpc = async (method, params) => {
+            const r = await fetchImpl(url, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+              signal,
+            });
+            if (method === "eth_getTransactionReceipt" && r && r.status === 404) return null;
+            if (!r || r.ok === false) throw new Error("rpc_error");
+            const d = await r.json();
+            if (method === "eth_getTransactionReceipt" && d && d.error && notFound(d.error)) return null;
+            if (!d || d.error) throw new Error("rpc_error");
+            return d.result;
+          };
+          const pendingChain = rpc("eth_chainId", []);
+          const pendingReceipt = rpc("eth_getTransactionReceipt", [tx]);
+          const [chainId, receipt] = await Promise.all([pendingChain, pendingReceipt]);
+          return { chainId, receipt };
+        }, Math.min(3000, remaining));
+        if (Date.now() >= deadline) break;
+        if (chainId == null) continue;
+        if (typeof chainId !== "string" || !/^0x[0-9a-fA-F]+$/.test(chainId) || BigInt(chainId) !== 8453n) {
+          wrongChain = true;
+          continue;
+        }
+        if (receipt == null) {
+          pending = true;
+          continue;
+        }
+        const result = checkTransferReceipt(receipt, {
+          chainId: 8453, payer, payTo, amount: requirements.amount, tx,
+        });
+        // A mined receipt is final, including a reverted transaction.
+        if (result.ok) return await claim(result);
+        if (result.state !== "unknown") return result;
+      } catch {
+        // Try the next Base RPC.
+      }
+    }
+    if (!pending) return wrongChain ? invalid("wrong_chain") : unknown("receipt_unavailable");
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) break;
+    let delay = RECEIPT_BACKOFF_MS[Math.min(attempt, RECEIPT_BACKOFF_MS.length - 1)];
+    if (delay >= remaining) {
+      // Make one final check shortly before the deadline.
+      if (remaining <= 250) {
+        await sleep(remaining);
+        break;
+      }
+      delay = remaining - 250;
+    }
+    await sleep(delay);
+  }
+  return unknown("receipt_unavailable");
 }
 
 // Fail closed after settlement has started: if the RPC or receipt check cannot
@@ -116,7 +223,7 @@ export function sendSettlementProofError(res, proof, settled) {
     charged: "unknown",
     retry_after: 60,
     note: "do not re-sign or pay again: settlement may already have happened; check the transaction later",
-    transaction: typeof settled.transaction === "string" ? settled.transaction : null,
+    transaction: typeof settlementTransaction(settled) === "string" ? settlementTransaction(settled) : null,
     detail: proof.reason,
   });
 }

@@ -7,6 +7,7 @@ const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error
 
 export function createSliceHandler(sliceId) {
   return async function handler(req, res, deps = {}) {
+    const requestStartedAt = deps.requestStartedAt ?? Date.now();
     const slice = getSlice(sliceId);
     res.setHeader("Access-Control-Allow-Origin", "*");
     res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
@@ -52,7 +53,7 @@ export function createSliceHandler(sliceId) {
       return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
     }
     const out = [];
-    const rpcDeps = { ...deps, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
+    const rpcDeps = { ...deps, requestStartedAt, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
     for (const m of msgs) { const r = await handleSliceRpc(m, rpcDeps, slice.id); if (r) out.push(r); }
     if (!out.length) return res.status(202).end();
     res.setHeader("Content-Type", "application/json");

@@ -6,6 +6,7 @@ import { VENDOR_RISK_DOCS_HTML } from "./_lib/mcp-vendor-risk-docs.mjs";
 const rpcError = (id, code, message) => ({ jsonrpc: "2.0", id: id ?? null, error: { code, message } });
 
 export default async function handler(req, res, deps = {}) {
+  const requestStartedAt = deps.requestStartedAt ?? Date.now();
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, Mcp-Session-Id, Mcp-Protocol-Version, Last-Event-ID");
@@ -63,7 +64,7 @@ export default async function handler(req, res, deps = {}) {
     return res.status(400).json(rpcError(null, -32600, "Invalid Request"));
   }
   const out = [];
-  const rpcDeps = { ...deps, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
+  const rpcDeps = { ...deps, requestStartedAt, authorization: (req.headers && (req.headers.authorization || req.headers.Authorization)) || deps.authorization };
   for (const m of msgs) { const r = await handleVendorRiskRpc(m, rpcDeps); if (r) out.push(r); }
   if (!out.length) return res.status(202).end();
   res.setHeader("Content-Type", "application/json; charset=utf-8");
