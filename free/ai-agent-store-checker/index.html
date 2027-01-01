@@ -67,6 +67,7 @@ details summary{cursor:pointer;color:#38bdf8}
 <button id="go">Check my store</button>
 </div>
 <div id="result"></div>
+<div id="agent-friction" style="margin-top:24px" aria-live="polite"></div>
 <p class="muted">Read-only. We query the public Storefront MCP endpoint (<code>store/api/mcp</code>) that Shopify exposes to AI assistants. We never modify your store.</p>
 </div>
 
@@ -99,8 +100,9 @@ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'
 const btn=document.getElementById('go'),inp=document.getElementById('domain'),out=document.getElementById('result');
 btn.addEventListener('click',async()=>{
   let d=inp.value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'').replace(/\/+$/,'');
-  if(!/^[a-z0-9][a-z0-9.-]{1,120}\.[a-z]{2,}$/.test(d)){out.innerHTML='<p style="color:#f87171">Enter a valid domain like yourstore.com</p>';return;}
+  if(!/^[a-z0-9][a-z0-9.-]{1,120}\.[a-z]{2,}$/.test(d)){afToken++;if(afCtl)afCtl.abort();clearTimeout(afTimer);afOut.textContent='';out.innerHTML='<p style="color:#f87171">Enter a valid domain like yourstore.com</p>';return;}
   btn.disabled=true;btn.textContent='Checking...';out.innerHTML='<p style="color:#94a3b8">Asking '+esc(d)+' the shipping and return questions...</p>';
+  runAgentFriction(d,inp.value.trim());
   try{
     const r=await fetch('/api/store-check?domain='+encodeURIComponent(d));
     const j=await r.json();
@@ -141,6 +143,81 @@ btn.addEventListener('click',async()=>{
   btn.disabled=false;btn.textContent='Check my store';
 });
 inp.addEventListener('keydown',e=>{if(e.key==='Enter')btn.click();});
+// Agent friction block: independent of the store-check call above.
+const afOut=document.getElementById('agent-friction');
+let afToken=0,afCtl=null,afTimer=null;
+const afLabels={price:'Price',availability:'Availability',shipping:'Shipping',cart:'Cart path',botwall:'Bot wall'};
+async function runAgentFriction(d,entered){
+  const my=++afToken;
+  if(afCtl)afCtl.abort();
+  clearTimeout(afTimer);
+  afCtl=new AbortController();
+  afOut.textContent='';
+  const block=document.createElement('section');
+  block.className='q';
+  block.setAttribute('aria-label','Agent friction');
+  afOut.appendChild(block);
+  const title=document.createElement('p');title.className='verdict-big';title.textContent='Agent friction';
+  block.appendChild(title);
+  const intro=document.createElement('p');intro.className='ans';
+  intro.textContent='Five read-only checks on your public store. Adobe announced Personal Agent Optimization on 16 December 2026 ';
+  const source=document.createElement('a');
+  source.href='https://www.destinationcrm.com/Articles/CRM-News/CRM-Across-the-Wire/Adobe-Launches-Tools-to-Help-Companies-Deal-with-AI-Agents-177965.aspx';
+  source.style.color='#38bdf8';source.textContent='(Destination CRM)';
+  intro.appendChild(source);intro.appendChild(document.createTextNode('.'));
+  block.appendChild(intro);
+  const loading=document.createElement('p');loading.className='muted';loading.textContent='Checking price, availability, shipping, cart path and access for agents...';
+  block.appendChild(loading);
+
+  const params=new URLSearchParams({domain:d});
+  try{
+    const raw=String(entered||'').trim();
+    const u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);
+    if(u.pathname!=='/'||u.search)params.set('url',u.toString());
+  }catch{}
+
+  let checks=null,error='';
+  try{
+    afTimer=setTimeout(()=>afCtl&&my===afToken&&afCtl.abort(),20000);
+    const r=await fetch('/api/agent-friction?'+params.toString(),{signal:afCtl.signal,cache:'no-store'});
+    const j=await r.json();
+    if(my!==afToken)return;
+    if(!r.ok||j.error){
+      error=r.status===429?'Too many checks. Try again in a minute.':(j.error||'Could not reach the checker. Try again in a minute.');
+    }else checks=j.checks||null;
+  }catch{
+    if(my!==afToken)return;
+    error='Could not reach the checker. Try again in a minute.';
+  }finally{
+    if(my===afToken)clearTimeout(afTimer);
+  }
+  if(my!==afToken)return;
+  loading.remove();
+  if(error){
+    const e=document.createElement('p');e.className='ans';e.textContent=error;block.appendChild(e);
+  }
+  let fails=0;
+  for(const k of Object.keys(afLabels)){
+    const c=checks&&checks[k];
+    const status=c&&['pass','fail','unknown'].includes(c.status)?c.status:'unknown';
+    if(status==='fail')fails++;
+    const row=document.createElement('div');row.className='q';row.dataset.check=k;
+    const t=document.createElement('strong');t.textContent=afLabels[k];
+    const b=document.createElement('span');
+    b.className='badge '+(status==='pass'?'b-present':(status==='fail'?'b-missing':'b-error'));
+    b.textContent=status.toUpperCase();
+    const a=document.createElement('div');a.className='ans';
+    a.textContent=c&&typeof c.fix==='string'?c.fix:'We could not complete this check; try again in a minute.';
+    row.appendChild(t);row.appendChild(b);row.appendChild(a);block.appendChild(row);
+  }
+  if(fails){
+    const row=document.createElement('div');row.className='row';row.style.marginTop='18px';
+    const a=document.createElement('a');a.className='cta';a.style.margin='0 8px 8px 0';
+    a.href='https://sipiteno.com/shopify-agent-ready';
+    a.textContent='Shopify AI Agent-Readiness Audit - EUR 149';
+    row.appendChild(a);block.appendChild(row);
+  }
+}
 </script>
 <script src="/lead-magnet.js"></script>
 </body>

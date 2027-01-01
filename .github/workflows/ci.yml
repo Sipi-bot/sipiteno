@@ -19,6 +19,8 @@ jobs:
       - run: npm ci
       - run: npx tsc --noEmit
       - run: npx eslint .
+      - name: Agent friction checker tests
+        run: node tests-x402/test-agent-friction.mjs
       - name: Discovery counts match the paid registry
         run: node scripts/check-discovery-counts.mjs
       - name: email_send annotation test
