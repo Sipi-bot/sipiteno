@@ -81,7 +81,9 @@ function resourceEntry(p) {
     priceUsdc: Number(priceUsdc(t)),
     price_usdc: priceUsdc(t),
     preview: previewFor(path),
-    accepts: acceptsFor(t),
+    // Store Check's own handler advertises 60 seconds on Celo; other tools use 300.
+    accepts: acceptsFor(t).map((a) =>
+      path === "/api/x402-store-check" && a.network === CELO_CHAIN ? { ...a, maxTimeoutSeconds: 60 } : a),
     output: "application/json",
     network: "eip155:8453",
     asset: ASSET_BASE,

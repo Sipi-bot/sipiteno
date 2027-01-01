@@ -21,7 +21,14 @@
 main{max-width:680px;margin:0 auto;padding:48px 20px}
 h1{font-size:1.9rem;line-height:1.25;margin:0 0 12px}
 p.lead{color:var(--mut);font-size:1.05rem;margin:0 0 28px}
-form{display:flex;gap:10px;margin-bottom:8px}
+form{display:flex;gap:10px;margin-bottom:8px;flex-wrap:wrap}
+.own{margin:0 0 8px}
+.own summary{cursor:pointer;color:var(--brand);font-size:.95rem}
+.own input{width:100%;margin-top:8px}
+.own p{color:var(--mut);font-size:.9rem;margin:8px 0 0}
+code{font-size:.9em}
+#bypass{margin-top:16px;border-top:1px solid var(--line);padding-top:12px;font-size:.95rem}
+#bypass h3{margin:0 0 6px;font-size:1rem}
 input{flex:1;padding:12px 14px;font-size:1rem;border:1px solid var(--line);border-radius:8px}
 button{padding:12px 20px;font-size:1rem;background:var(--brand);color:#fff;border:0;border-radius:8px;cursor:pointer}
 button:disabled{opacity:.6}
@@ -40,6 +47,8 @@ button:disabled{opacity:.6}
 .leadform form{display:block}
 .leadform .consent{font-size:.85rem;color:var(--mut);margin-top:10px}
 .leadform .consent input{margin-right:6px}
+.leadform .consent a{color:var(--brand)}
+.leadform .hp{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
 </style>
 </head>
 <body>
@@ -50,21 +59,30 @@ button:disabled{opacity:.6}
 <input id="u" type="text" inputmode="url" placeholder="https://yourapi.dev/endpoint" autocomplete="url" required aria-label="Endpoint URL">
 <button id="b" type="submit">Check my endpoint</button>
 </form>
-<p class="hint">We request your endpoint exactly once, unauthenticated, and read the 402 response the way an agent client would. Nothing else.</p>
+<details class="own">
+<summary>Optional: test your own endpoint for unpaid access (HEAD and %2F probes)</summary>
+<p>These two probes run only when you prove you control the endpoint's domain. Choose a token (16-128 letters, digits, - or _), publish it as the only content of <code>https://your-domain/.well-known/x402-api-check-ownership.txt</code>, and paste the same token here. Without a matching file the probes are skipped and only the free 402 check runs. Limited to 10 probe requests per IP per 10 minutes.</p>
+<input id="t" type="text" placeholder="ownership token (optional)" autocomplete="off" spellcheck="false" aria-label="Ownership token">
+</details>
+<p class="hint">We request your endpoint once, unauthenticated, and read the 402 response the way an agent client would. The optional HEAD and %2F probes run only after the ownership check passes.</p>
 <div id="result" role="region" aria-live="polite">
 <h2 id="headline"></h2>
 <div id="checks"></div>
+<div id="bypass"></div>
 <div class="kit" id="kit"></div>
 </div>
 <div class="leadform">
-<form data-lead-magnet>
-  <b>Want the fix guide?</b>
+<form data-lead-magnet data-consent-optional method="post" action="/api/contact">
+  <b>Want the 12-point agent-ready checklist?</b>
+  <input type="hidden" name="service" value="lead-magnet-checklist-12pt">
+  <div class="hp" aria-hidden="true"><label for="lead-hp">Leave this field empty</label><input type="text" id="lead-hp" name="honeypot" tabindex="-1" autocomplete="off"></div>
   <label for="lead-email">Work email</label>
-  <input type="email" id="lead-email" name="email" autocomplete="email" required>
+  <input type="email" id="lead-email" name="email" autocomplete="email" maxlength="320" required>
   <label for="lead-url">Endpoint or site URL (optional)</label>
-  <input type="text" id="lead-url" name="site_url">
-  <p class="consent"><label><input type="checkbox" name="consent"> Email me the 12-point agent-ready checklist and occasional x402 seller notes. Unsubscribe anytime.</label></p>
-  <button type="submit" style="margin-top:12px">Send me the checklist</button>
+  <input type="text" id="lead-url" name="site_url" maxlength="200">
+  <p class="consent"><label><input type="checkbox" name="marketing_consent" value="yes"> Optional: send me occasional x402 seller notes. Not required to get the checklist.</label></p>
+  <p class="consent">We use your email only to handle this request. See our <a href="/privacy">privacy policy</a>.</p>
+  <button type="submit" style="margin-top:12px">Get the checklist</button>
   <p class="small" data-lead-msg></p>
 </form>
 <p class="small" data-lead-done style="display:none">Checklist ready: <a href="/agent-ready-checklist">open the 12-point checklist</a>.</p>
@@ -73,7 +91,7 @@ button:disabled{opacity:.6}
 </main>
 <script src="/lead-magnet.js"></script>
 <script>
-const f=document.getElementById('f'),u=document.getElementById('u'),b=document.getElementById('b'),res=document.getElementById('result');
+const f=document.getElementById('f'),u=document.getElementById('u'),b=document.getElementById('b'),res=document.getElementById('result'),tok=document.getElementById('t'),byp=document.getElementById('bypass');
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 // innerHTML only receives esc()'d server fields; no raw user input is interpolated.
 f.addEventListener('submit',async e=>{
@@ -82,11 +100,18 @@ const url=u.value.trim();
 if(!url)return;
 b.disabled=true;b.textContent='Checking...';res.style.display='none';
 try{
-const r=await fetch('/api/x402-api-check?url='+encodeURIComponent(url));
+const tk=tok.value.trim();
+const r=await fetch('/api/x402-api-check?url='+encodeURIComponent(url)+(tk?'&ownership_token='+encodeURIComponent(tk):''));
 const j=await r.json();
-if(!r.ok){document.getElementById('headline').textContent=j.error||'Check failed';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';res.style.display='block';return;}
+if(!r.ok){document.getElementById('headline').textContent=j.error||'Check failed';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';byp.innerHTML='';res.style.display='block';return;}
 document.getElementById('headline').textContent=j.headline;
 document.getElementById('checks').innerHTML=j.checks.map(c=>'<div class="check '+(c.pass?'pass':'fail')+'"><span class="mark">'+(c.pass?'\u2713':'\u2717')+'</span><span><b>'+esc(c.check.replace(/_/g,' '))+'</b> - '+esc(c.note)+'</span></div>').join('');
+const bp=j.bypass_probes;byp.innerHTML='';
+if(bp){let h='<h3>Unpaid-access probes (HEAD and %2F)</h3>';
+if(bp.status==='ran'){h+=(bp.probes||[]).map(p=>'<div class="check '+(p.flagged?'fail':'pass')+'"><span class="mark">'+(p.flagged?'!':'\u2713')+'</span><span><b>'+esc(String(p.probe).replace(/_/g,' '))+'</b> - '+esc(p.evidence)+'</span></div>').join('');
+if(bp.flagged)h+='<p><b>'+esc(bp.label)+'</b>. Fix: '+esc(bp.fix)+'. Sources: '+bp.sources.map(x=>/^https:/.test(x)?'<a href="'+esc(x)+'" rel="nofollow">'+esc(x)+'</a>':esc(x)).join('; ')+'</p>';}
+else{h+='<p>Skipped'+(bp.status==='skipped_rate_limited'?' - probe rate limit reached, retry in '+esc(bp.retry_after_s)+' s':' - ownership not proven')+'. '+(bp.ownership_detail?esc(bp.ownership_detail)+'. ':'')+esc(bp.how_to_prove_ownership||'')+'</p>';}
+byp.innerHTML=h;}
 document.getElementById('kit').innerHTML='<b>What next:</b> '+esc(j.what_next)+'<br><a href="'+esc(j.kit_url)+'" rel="nofollow">Get the x402 Listing Kit ($19)</a>';
 res.style.display='block';
 }catch(err){document.getElementById('headline').textContent='Check failed - try again';document.getElementById('checks').innerHTML='';document.getElementById('kit').innerHTML='';res.style.display='block';}
