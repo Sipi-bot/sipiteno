@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MCP Security &amp; OWASP MCP Top 10 Audit | Sipiteno</title>
 <meta name="description" content="A written security review of your MCP server, mapped to the OWASP MCP Top 10. Lite $390 within 3 business days. Full $790 within 48 hours of access.">
+<meta name="robots" content="index, follow">
 <link rel="canonical" href="https://sipiteno.com/mcp-audit">
 <style>
 :root{--ink:#111827;--mut:#4b5563;--line:#e5e7eb;--card:#f9fafb;--accent:#0f766e}
@@ -22,28 +23,55 @@ th{background:var(--card)}
 .btn.secondary{background:#fff;color:var(--ink)}
 .note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem 1rem}
 footer{margin-top:2.5rem;color:var(--mut);font-size:.9rem}
+@media(max-width:560px){
+table{font-size:.85rem}
+th,td{padding:.45rem .4rem;overflow-wrap:break-word}
+.btn{max-width:100%}
+}
 </style>
 </head>
 <body>
 <main>
 <p class="muted">Sipiteno</p>
 <h1>Know what your MCP server exposes before your customers' agents connect to it.</h1>
+
 <p class="lead">A written security review of your MCP server, mapped to the OWASP MCP Top 10 (2025 beta). You get a findings report with severity, evidence and a concrete fix for each item.</p>
-<ul>
-<li><strong>Lite, $390.</strong> Review of your public MCP surface and the server code or config you share with us. Written report, delivered within 3 business days after we confirm scope.</li>
-<li><strong>Full, $790.</strong> Everything in Lite, plus authenticated flows, tool-level permission checks and dependency review, delivered within 48 hours of receiving access, plus one re-test of every critical finding after you fix it.</li>
-</ul>
+
+<p class="muted">We confirm scope by email before you pay.</p>
 <div class="cta">
 <a class="btn secondary" href="mailto:sales@sipiteno.com?subject=Free%203-point%20MCP%20passive%20scan">Get the free 3-point passive scan</a>
 <a class="btn primary" href="https://buy.stripe.com/28E4gyeNl8Bq8ou9I40x22A">Book Lite, $390</a>
 <a class="btn primary" href="https://buy.stripe.com/00w5kC5cL3h634adYk0x22B">Book Full, $790</a>
 </div>
 
+<h2>Why this matters</h2>
+
+<p>An MCP server hands tools to a model. The model reads tool names, descriptions and results, and then acts. So a loose input on a URL fetch tool, a token that comes back as a tool result, or a write action whose confirmation depends on the client can change what an agent does, even when the code itself works as intended.</p>
+
+<p>On 31 Dec 2026 we read the public metadata of 15 recently published MCP servers: the registry entry, the initialize response, the public tool list and schemas, and public files such as OAuth discovery and security.txt. We did not call any tool or try to log in. What we saw, without naming any server:</p>
+
+<ul>
+<li>2 servers return or pass a bearer credential through a tool result or tool input, so it enters the model context and client logs.</li>
+<li>3 servers describe write actions whose confirmation step depends partly on the client.</li>
+<li>14 of 15 did not serve a security.txt on the MCP host, so there is no published channel for vulnerability reports.</li>
+</ul>
+
+<p>None of these is a confirmed vulnerability. They are things visible in public metadata that are worth a closer look. Most servers also did something well: most read-only tools were annotated correctly.</p>
+
 <h2>Start free: 3-point passive scan</h2>
+
 <p>Send us your public MCP endpoint. We read only what any client can read without logging in: the registry entry, the server's initialize response, its public tool list and schemas, and public metadata such as OAuth discovery and security.txt. We do not call your tools, try to log in, or send test payloads.</p>
+
 <p>You get three written observations, each tied to an OWASP MCP Top 10 item. No call required, no card.</p>
 
+<p><a href="mailto:sales@sipiteno.com?subject=Free%203-point%20MCP%20passive%20scan">Email your endpoint to sales@sipiteno.com</a></p>
+
+<h2>The checklist we use</h2>
+
+<p>Every finding is mapped to the OWASP MCP Top 10 (2025 beta), a public checklist, including token mismanagement (MCP01), tool poisoning (MCP03), insufficient authentication and authorization (MCP07), lack of audit and telemetry (MCP08) and context over-sharing (MCP10). Source: <a href="https://owasp.org/www-project-mcp-top-10/">OWASP MCP Top 10</a>.</p>
+
 <h2>What you receive</h2>
+
 <table>
 <thead><tr><th></th><th>Lite, $390</th><th>Full, $790</th></tr></thead>
 <tbody>
@@ -58,7 +86,14 @@ footer{margin-top:2.5rem;color:var(--mut);font-size:.9rem}
 </tbody>
 </table>
 
+<p>Each finding in the report has: severity, the OWASP MCP Top 10 item, the affected tool or endpoint, the evidence, why it matters, the recommended fix, and how to verify the fix.</p>
+
+<h2>After you fix things (Full only)</h2>
+
+<p>Full includes one re-test of every critical finding after you fix it, and we update the report with the result.</p>
+
 <h2>How the review works</h2>
+
 <ol>
 <li>You send the endpoint and, for code review, a repository invite or archive.</li>
 <li>We confirm scope in writing before any paid work starts.</li>
@@ -67,20 +102,33 @@ footer{margin-top:2.5rem;color:var(--mut);font-size:.9rem}
 </ol>
 
 <h2>What this is, and is not</h2>
+
 <ul>
 <li>It is a security review mapped to a public checklist. It is not a penetration test certification, and it does not make a server "secure" or "compliant".</li>
 <li>Active testing happens only in the Full tier, only on systems you own or are authorized to test, and only after written permission.</li>
-<li>We do not publish your findings. Scan notes we prepare before any contact use only public metadata.</li>
+<li>Scan pages are unlisted, not indexed, and removed on request. Scan notes we prepare before any contact use only public metadata.</li>
 </ul>
 
-<h2>Why teams ask for this</h2>
-<p>MCP servers hand tools to models. A tool description, a loose input schema, a token returned into the model context, or a write action without a confirmation step can change what an agent does. The OWASP MCP Top 10 lists these risks, including token mismanagement (MCP01), tool poisoning (MCP03), insufficient authentication and authorization (MCP07), lack of audit and telemetry (MCP08) and context over-sharing (MCP10). Source: <a href="https://owasp.org/www-project-mcp-top-10/">OWASP MCP Top 10</a>.</p>
+<h2 id="stripe-mcp">Stripe MCP authentication change on 11 January 2027</h2>
+<p><a href="https://docs.stripe.com/mcp">Stripe MCP: from 11 Jan 2027 secret (sk_) and standard restricted (rk_) keys are rejected; move to OAuth or agent API keys</a></p>
+<p>Both packages (Lite and Full) include finding every connection to Stripe MCP, telling you what to migrate to (OAuth for people or an agent API key for bots), and checking the confirmation rules for refunds and payouts.</p>
 
 <h2>Questions</h2>
+
 <p><strong>Do you need access to our production systems?</strong> Lite can be done from the public surface plus code or config you choose to share. Full needs test credentials that you create and can revoke.</p>
+
 <p><strong>Will you try to break our server?</strong> Not in the free scan or Lite. Full includes authorized testing of the flows in scope, agreed in writing first.</p>
+
 <p><strong>What if you find nothing critical?</strong> The report still lists every checklist item and what was checked, so you have a record for your own review.</p>
+
 <p><strong>How long does Lite take?</strong> Within 3 business days after we confirm scope.</p>
+
+<p class="muted">We confirm scope by email before you pay.</p>
+<div class="cta">
+<a class="btn secondary" href="mailto:sales@sipiteno.com?subject=Free%203-point%20MCP%20passive%20scan">Get the free 3-point passive scan</a>
+<a class="btn primary" href="https://buy.stripe.com/28E4gyeNl8Bq8ou9I40x22A">Book Lite, $390</a>
+<a class="btn primary" href="https://buy.stripe.com/00w5kC5cL3h634adYk0x22B">Book Full, $790</a>
+</div>
 
 <footer>Questions: <a href="mailto:sales@sipiteno.com">sales@sipiteno.com</a></footer>
 </main>
