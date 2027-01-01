@@ -10,9 +10,8 @@
 // the script claims "<subscription id>:<ISO week>" in a local sent ledger
 // (WATCH_DIGEST_STATE, default ~/.sipiteno/watch-weekly-digest-sent.json) with
 // an exclusive create, so concurrent runs cannot both claim it. A claim is kept
-// even if the send then fails, so a rerun never double-sends; such failures are
-// listed (masked) for a manual decision. Resend's Idempotency-Key header is a
-// second guard.
+// and released if the send fails, so a rerun can retry that subscriber; the run
+// exits non-zero. Resend's Idempotency-Key header is a second guard.
 //
 // Env:
 //   STRIPE_SECRET_KEY   required (read-only use: payment links, subscriptions)
@@ -26,7 +25,7 @@
 // Never prints secrets or full subscriber emails.
 
 import { pathToFileURL } from "node:url";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync, unlinkSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { homedir } from "node:os";
 import { createHash } from "node:crypto";
@@ -38,6 +37,7 @@ const SLUGS = [
 ];
 const STRIPE = "https://api.stripe.com/v1";
 const RESEND = "https://api.resend.com";
+const AUDIENCE_ID = "20e999c8-10ce-443b-b96a-70761bbdb607";
 const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 
 export function maskEmail(e) {
@@ -134,6 +134,11 @@ function esc(s) {
 }
 
 // The digest for ONE subscriber: only that subscriber's own plan.
+export function unsubscribeUrl(sub) {
+  return "https://sipiteno.com/api/unsubscribe?email=" + encodeURIComponent(sub.email || "") +
+    "&audience=" + (process.env.RESEND_SIPITENO_AUDIENCE_ID || AUDIENCE_ID) + "&from=Sipiteno";
+}
+
 export function digestHtml(sub, week) {
   return (
     '<div style="font-family:Arial,sans-serif;background:#0f172a;padding:24px">' +
@@ -141,7 +146,7 @@ export function digestHtml(sub, week) {
     "<h2 style=\"color:#f8fafc;margin:0 0 12px\">Your " + esc(sub.name) + " weekly summary</h2>" +
     "<p>Week " + esc(week) + ": your " + esc(sub.name) + " subscription is active.</p>" +
     "<p>Questions about your subscription? Reply to this email to reach a human.</p>" +
-    '<p style="color:#94a3b8;font-size:.85rem">You receive this because you hold an active ' + esc(sub.name) + " subscription.</p>" +
+    '<p style="color:#94a3b8;font-size:.85rem">You receive this because you hold an active ' + esc(sub.name) + ' subscription. <a href="' + esc(unsubscribeUrl(sub)) + '" style="color:#94a3b8">Unsubscribe</a>.</p>' +
     "</div></div>"
   );
 }
@@ -171,6 +176,28 @@ export function claimSend(sub, week, path) {
   }
 }
 
+export function releaseClaim(sub, week, path) {
+  const id = createHash("sha256").update(sub.id + ":" + week).digest("hex");
+  try {
+    unlinkSync(join(path, id));
+  } catch (e) {
+    if (!e || e.code !== "ENOENT") throw e;
+  }
+}
+
+// The existing unsubscribe route marks the contact unsubscribed in the Resend audience.
+async function isUnsubscribed(sub, apiKey) {
+  const audience = process.env.RESEND_SIPITENO_AUDIENCE_ID || AUDIENCE_ID;
+  const r = await fetch(RESEND + "/audiences/" + encodeURIComponent(audience) + "/contacts/" + encodeURIComponent(sub.email), {
+    method: "GET",
+    headers: { Authorization: "Bearer " + apiKey },
+  });
+  if (r.status === 404) return false;
+  if (!r.ok) throw new Error("resend unsubscribe check " + r.status);
+  const c = await r.json();
+  return !!(c && c.unsubscribed === true);
+}
+
 export async function sendDigest(subs, apiKey, opts) {
   const { send, week, ledger = ledgerPath(), log = console.log } = opts;
   const from = process.env.WATCH_DIGEST_FROM || "Sipi Seller Watch <sales@sipiteno.com>";
@@ -181,6 +208,13 @@ export async function sendDigest(subs, apiKey, opts) {
   }
   let sent = 0, skipped = 0, failed = 0;
   for (const sub of recipients) {
+    try {
+      if (await isUnsubscribed(sub, apiKey)) { skipped++; continue; }
+    } catch (e) {
+      failed++;
+      log("send failed for", maskEmail(sub.email), maskError(e));
+      continue;
+    }
     let claim;
     try {
       claim = claimSend(sub, week, ledger);
@@ -199,12 +233,14 @@ export async function sendDigest(subs, apiKey, opts) {
       }, { "Idempotency-Key": "watch-digest/" + sub.id + "/" + week });
       if (!r.ok) {
         failed++;
+        releaseClaim(sub, week, ledger);
         log("send failed for", maskEmail(sub.email), "status", r.status);
         continue;
       }
       sent++;
     } catch (e) {
       failed++;
+      try { releaseClaim(sub, week, ledger); } catch (releaseErr) { log("ledger release failed for", maskEmail(sub.email), maskError(releaseErr)); }
       log("send failed for", maskEmail(sub.email), maskError(e));
     }
   }

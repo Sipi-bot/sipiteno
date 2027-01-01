@@ -68,29 +68,47 @@ const CHECKLIST_HTML = `<div style="font-family:Inter,Arial,sans-serif;max-width
 <hr><p style="color:#5b6472;font-size:0.85rem">Maryan, Sipiteno, <a href="https://sipiteno.com/shopify-script-tag-checklist">sipiteno.com/shopify-script-tag-checklist</a>. You are getting this because you requested the checklist. Marketing reminders only if you ticked the optional box. <a href="https://sipiteno.com/api/unsubscribe?email={{EMAIL}}&amp;audience=20e999c8-10ce-443b-b96a-70761bbdb607&amp;from=Sipiteno">Unsubscribe in one click</a>.</p>
 </div>`;
 
-// Checklist lead form (/x402-api-check and the other 12-point checklist forms).
+// Lead forms: checklist, fleet playbook and Shopify script-tag checklist.
+// All three share one per-IP and per-recipient limit (in-memory, per instance;
+// not shared across serverless instances; same tradeoff as api/_lib/preview-rate-limit.mjs).
 const CHECKLIST_SERVICE = "lead-magnet-checklist-12pt";
-// Per-IP rate limit for checklist submissions only (in-memory, per instance;
-// same accepted tradeoff as api/_lib/preview-rate-limit.mjs).
+const FLEET_SERVICE = "free expansion playbook (pseo fleet)";
 const LEAD_WINDOW_MS = 10 * 60 * 1000;
 const LEAD_CAP = 5;
 const LEAD_HITS = new Map();
+
+function leadKind(body) {
+  if (typeof body.service !== "string") return "";
+  const svc = body.service.trim().toLowerCase();
+  if (svc === CHECKLIST_SERVICE) return "checklist";
+  if (svc === FLEET_SERVICE) return "fleet";
+  if (/shopify script-tag checklist/i.test(svc)) return "shopify";
+  return "";
+}
 
 function clientIp(req) {
   const h = (req && req.headers) || {};
   return String(h["x-vercel-forwarded-for"] || h["x-real-ip"] || h["x-forwarded-for"] || "").split(",")[0].trim() || "unknown";
 }
 
-function leadRateLimited(req) {
-  const ip = clientIp(req);
+function hitLimit(bucket) {
   const now = Date.now();
   if (LEAD_HITS.size > 5000) {
     for (const [k, v] of LEAD_HITS) if (v.every((t) => now - t >= LEAD_WINDOW_MS)) LEAD_HITS.delete(k);
   }
-  const arr = (LEAD_HITS.get(ip) || []).filter((t) => now - t < LEAD_WINDOW_MS);
-  arr.push(now);
-  LEAD_HITS.set(ip, arr);
+  const arr = (LEAD_HITS.get(bucket) || []).filter((t) => now - t < LEAD_WINDOW_MS);
+  if (arr.length <= LEAD_CAP) arr.push(now);
+  LEAD_HITS.set(bucket, arr);
   return arr.length > LEAD_CAP;
+}
+
+function leadRateLimited(req) {
+  return hitLimit("ip:" + clientIp(req));
+}
+
+function recipientRateLimited(email) {
+  if (!email) return false;
+  return hitLimit("email:" + email.trim().slice(0, MAX_LEN.email).toLowerCase());
 }
 
 function _resetLeadRateLimit() { LEAD_HITS.clear(); }
@@ -127,24 +145,54 @@ export default async function handler(req, res) {
       }
     }
   }
-  if (isFormPost && body && typeof body === "object" && body.service === CHECKLIST_SERVICE) {
-    // Map the visible form fields onto the contact payload. The visitor URL is
-    // kept out of the message.
+  if (Array.isArray(body)) body = null;
+  const isNoJsSample = isFormPost && body && typeof body === "object" && body.service === "Research list 10-row sample" && !body.fullName;
+  if (isNoJsSample) {
     body = {
       ...body,
-      fullName: body.fullName || "Checklist request",
-      companyName: body.companyName || String(body.site_url || "").trim() || "(checklist)",
-      message: body.message || "LEAD MAGNET: 12-point Agent-Ready checklist request. Automated nurture is off.",
-      marketing_consent: body.marketing_consent === "yes" || body.marketing_consent === "on" || body.marketing_consent === "true",
+      fullName: "Sample request",
+      companyName: "(pSEO fleet)",
+      landing_path: body.source || "",
+      message: "10 free sample rows requested from " + String(body.source || "").slice(0, 200) + ". Niche/city: " + String(body.niche || "(not given)").slice(0, 200),
     };
+  }
+  if (isFormPost && body && typeof body === "object") {
+    const formKind = leadKind(body);
+    if (formKind) {
+      // Map the visible form fields onto the contact payload. The visitor URL is
+      // kept out of the message. Browsers send checkbox values as strings.
+      const defaults = {
+        checklist: ["Checklist request", "(checklist)", "LEAD MAGNET: 12-point Agent-Ready checklist request. Automated nurture is off."],
+        fleet: ["Playbook Subscriber", "(pSEO fleet)", "FLEET PLAYBOOK REQUEST from " + String(body.source || "").slice(0, 200) + " — send the Emerging Markets Expansion Playbook."],
+        shopify: [String(body.email || "").split("@")[0] || "Checklist request", "(checklist)", "Shopify script-tag checklist request."],
+      }[formKind];
+      body = {
+        ...body,
+        fullName: body.fullName || defaults[0],
+        companyName: body.companyName || String(body.site_url || body.store || "").trim() || defaults[1],
+        message: body.message || defaults[2],
+        marketing_consent: body.marketing_consent === "yes",
+      };
+    }
   }
   if (!body || typeof body !== "object") {
     res.status(400).json({ error: "Invalid payload" });
     return;
   }
 
-  // Honeypot: bots fill it, humans never see it. Pretend success.
-  if (typeof body.honeypot === "string" && body.honeypot.trim() !== "") {
+  const kind = leadKind(body);
+  const isChecklistLead = kind === "checklist";
+
+  // Honeypot: bots fill it, humans never see it. Pretend success and send nothing.
+  // Only an empty string is valid. Arrays, objects and other types count as filled.
+  // Lead forms always send the field, so a missing value there is refused.
+  const hp = body.honeypot;
+  const hpMissing = hp === undefined || hp === null;
+  if (kind && hpMissing) {
+    res.status(400).json({ error: "Invalid payload" });
+    return;
+  }
+  if (!hpMissing && (typeof hp !== "string" || hp.trim() !== "")) {
     if (isFormPost) {
       res.status(200).setHeader("Content-Type", "text/html; charset=utf-8");
       res.end("<!doctype html><meta charset=utf-8><title>Thanks</title><p>Thanks.</p>");
@@ -154,12 +202,15 @@ export default async function handler(req, res) {
     return;
   }
 
-  const isChecklistLead = String(body.service ?? "").trim() === CHECKLIST_SERVICE;
-  if (isChecklistLead && leadRateLimited(req)) {
+  const recipient = typeof body.email === "string" ? body.email : "";
+  if (kind && (leadRateLimited(req) || recipientRateLimited(recipient))) {
     res.setHeader("Retry-After", String(Math.ceil(LEAD_WINDOW_MS / 1000)));
     res.status(429).json({ error: "Too many requests" });
     return;
   }
+
+  // Only an explicit boolean true is marketing consent.
+  const marketingConsent = body.marketing_consent === true;
 
   const field = (name) => String(body[name] ?? "").trim().slice(0, MAX_LEN[name]);
   const fullName = field("fullName");
@@ -211,6 +262,7 @@ export default async function handler(req, res) {
       ${row("utm_content", utm_content)}
       ${row("utm_term", utm_term)}
       ${row("landing_path", landing_path)}
+      ${kind ? row("marketing_consent", String(marketingConsent)) : ""}
     </table>
     <h3 style="margin:16px 0 8px;">Message</h3>
     <p style="white-space:pre-wrap;font-size:14px;">${esc(message)}</p>`;
@@ -244,15 +296,13 @@ export default async function handler(req, res) {
     // 2026-11-03 (Expert Secrets audit): the playbook now actually exists — a real
     // PDF generated from the site's own published location scorecards at
     // /playbook.pdf — so the email links the artifact itself instead of only the
-    // notes. Every playbook opt-in is also added to the Resend "Sipiteno" audience
-    // (best-effort, never blocks the reply) so the list this funnel promises
-    // finally starts to exist.
+    // notes. The requester is added to the Resend "Sipiteno" audience only
+    // when marketing_consent is explicitly true (best-effort, never blocks the reply).
     let requester_sent = false;
     let subscribed = false;
-    // Playbook delivery is keyed on the service field only. The free-text message
-    // (which can carry a visitor-supplied URL) never triggers a send to the
-    // visitor or a mailing-list add, and checklist requests never do either.
-    if (!isSample && !isChecklistLead && /playbook/i.test(String(service || ""))) {
+    // Playbook delivery requires the exact fleet service string, case-normalised.
+    // Free text never triggers a send to the visitor or a mailing-list add.
+    if (!isSample && kind === "fleet") {
       try {
         const r2 = await fetch("https://api.resend.com/emails", {
           method: "POST",
@@ -268,30 +318,29 @@ export default async function handler(req, res) {
         requester_sent = r2.ok;
         if (!r2.ok) console.error("Playbook send failed", r2.status);
       } catch (e) {
-        console.error("Playbook send threw", e.message);
+        console.error("Playbook send threw", redactEmails(e && e.message));
       }
-      // Persist the opt-in to the owned list. The visitor explicitly requested
-      // the playbook ("Get the Playbook Now" / "Send Me The Playbook"), so this
-      // is a direct sign-up, not scraped or third-party data. Audience ID is the
-      // Resend "Sipiteno" audience; can be overridden without a redeploy.
-      try {
-        const audienceId = process.env.RESEND_SIPITENO_AUDIENCE_ID || "20e999c8-10ce-443b-b96a-70761bbdb607";
-        const r3 = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
-          method: "POST",
-          headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
-          body: JSON.stringify({ email, first_name: fullName || undefined, unsubscribed: false }),
-        });
-        // 201 = created, 200/409-class = already exists (Resend returns 422 on dupes
-        // with an audience_exists error) — both fine. Anything else: log, never fail.
-        subscribed = r3.ok || r3.status === 422;
-        if (!subscribed) console.error("Audience add failed", r3.status);
-      } catch (e) {
-        console.error("Audience add threw", e.message);
+      // Add to the owned list only with explicit, separate marketing consent.
+      if (marketingConsent) {
+        try {
+          const audienceId = process.env.RESEND_SIPITENO_AUDIENCE_ID || "20e999c8-10ce-443b-b96a-70761bbdb607";
+          const r3 = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+            body: JSON.stringify({ email, first_name: fullName || undefined, unsubscribed: false }),
+          });
+          // 201 = created, 200/409-class = already exists (Resend returns 422 on dupes
+          // with an audience_exists error) — both fine. Anything else: log, never fail.
+          subscribed = r3.ok || r3.status === 422;
+          if (!subscribed) console.error("Audience add failed", r3.status);
+        } catch (e) {
+          console.error("Audience add threw", redactEmails(e && e.message));
+        }
       }
     }
     // Shopify script-tag checklist lead magnet: transactional delivery to every
     // requester; Resend audience only with explicit separate marketing consent.
-    if (!isSample && /shopify script-tag checklist/i.test(String(service || ""))) {
+    if (!isSample && kind === "shopify") {
       try {
         const r2 = await fetch("https://api.resend.com/emails", {
           method: "POST",
@@ -307,9 +356,9 @@ export default async function handler(req, res) {
         requester_sent = r2.ok;
         if (!r2.ok) console.error("Checklist send failed", r2.status);
       } catch (e) {
-        console.error("Checklist send threw", e.message);
+        console.error("Checklist send threw", redactEmails(e && e.message));
       }
-      if (body.consent === true) {
+      if (marketingConsent) {
         try {
           const audienceId = process.env.RESEND_SIPITENO_AUDIENCE_ID || "20e999c8-10ce-443b-b96a-70761bbdb607";
           const r3 = await fetch(`https://api.resend.com/audiences/${audienceId}/contacts`, {
@@ -320,9 +369,19 @@ export default async function handler(req, res) {
           subscribed = r3.ok || r3.status === 422;
           if (!subscribed) console.error("Audience add failed", r3.status);
         } catch (e) {
-          console.error("Audience add threw", e.message);
+          console.error("Audience add threw", redactEmails(e && e.message));
         }
       }
+    }
+    if (isNoJsSample) {
+      res.status(200).setHeader("Content-Type", "text/html; charset=utf-8");
+      res.end("<!doctype html><meta charset=utf-8><title>Request received</title><p>Got it. We will reply by email to confirm your criteria.</p>");
+      return;
+    }
+    if (isFormPost && (kind === "fleet" || kind === "shopify")) {
+      res.status(303).setHeader("Location", kind === "fleet" ? "/playbook.pdf" : "/shopify-script-tag-checklist");
+      res.end();
+      return;
     }
     if (isFormPost && isChecklistLead) {
       // No-JS submit: show the checklist page instead of raw JSON.

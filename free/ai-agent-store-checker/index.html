@@ -79,15 +79,17 @@ details summary{cursor:pointer;color:#38bdf8}
 <div class="card" id="checklist">
 <h2>Free 12-Point Agent-Ready Store and API Checklist (2027 Edition)</h2>
 <p class="muted">After submit, the checklist opens immediately. Automated nurture email stays off.</p>
-<form data-lead-magnet>
+<form data-lead-magnet data-consent-optional method="post" action="/api/contact">
+  <input type="hidden" name="service" value="lead-magnet-checklist-12pt">
   <input type="text" name="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
   <label for="lead-email">Work email</label>
   <input type="email" id="lead-email" name="email" autocomplete="email" required>
   <label for="lead-url" style="margin-top:12px">Store or API URL (optional)</label>
   <input type="text" id="lead-url" name="site_url">
-  <p class="muted"><label><input type="checkbox" name="consent"> Send me the 12-point checklist and occasional agent-readiness notes. Unsubscribe anytime.</label></p>
+  <p class="muted"><label><input type="checkbox" name="marketing_consent" value="yes"> Optional: send me occasional notes. Not required to get the checklist.</label></p>
   <button type="submit">Get the checklist</button>
   <p class="muted" data-lead-msg></p>
+  <p class="small" style="font-size:.85rem">See our <a href="/privacy" style="color:inherit;text-decoration:underline">privacy policy</a>.</p>
 </form>
 <p class="muted" data-lead-done style="display:none">Checklist ready: <a href="/agent-ready-checklist" style="color:#38bdf8">open the 12-point checklist</a>.</p>
 </div>

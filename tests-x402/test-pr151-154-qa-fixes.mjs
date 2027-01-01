@@ -21,7 +21,24 @@ const contactCopy = join(mkdtempSync(join(tmpdir(), "contact-")), "contact.mjs")
 writeFileSync(contactCopy, readFileSync(new URL("../api/contact.js", import.meta.url)));
 const contact = await import(pathToFileURL(contactCopy).href);
 const handler = contact.default;
-const digest = await import("../scripts/watch-weekly-digest.mjs");
+// Block network and catch an old digest script that runs and exits on import.
+const realProcessExit = process.exit.bind(process);
+let importExit = null;
+globalThis.fetch = async () => { throw new Error("network blocked during test import"); };
+process.exit = (code) => { importExit = code; throw new Error("digest script exited on import: " + code); };
+process.on("uncaughtException", (e) => { if (importExit === null) { console.error(e); realProcessExit(1); } });
+process.on("unhandledRejection", (e) => { if (importExit === null) { console.error(e); realProcessExit(1); } });
+let digest;
+try {
+  digest = await import("../scripts/watch-weekly-digest.mjs");
+  await new Promise((r) => setImmediate(r));
+} catch (e) {
+  if (importExit === null) throw e;
+}
+if (importExit !== null || !digest || typeof digest.main !== "function") {
+  const broken = () => { throw new Error("digest must export main and must not run or exit on import"); };
+  digest = { main: broken, maskError: broken, isoWeek: broken };
+}
 
 function mockRes() {
   const r = { statusCode: 200, headers: {}, body: undefined, ended: false };
@@ -35,6 +52,8 @@ function mockRes() {
 let calls = [];
 let resendStatus = 200;
 let logs = [];
+let resendLookupStatus = 200;
+const unsubscribed = new Set();
 const realFetch = globalThis.fetch;
 globalThis.fetch = async (url, init = {}) => {
   const u = String(url);
@@ -42,6 +61,12 @@ globalThis.fetch = async (url, init = {}) => {
   calls.push({ url: u, body, headers: init.headers || {} });
   if (u.startsWith("https://api.resend.com/emails")) {
     return new Response(resendStatus === 200 ? JSON.stringify({ id: "x" }) : "rejected for " + (body && body.to), { status: resendStatus });
+  }
+  if (u.includes("/audiences/") && init.method === "GET") {
+    calls.pop();
+    if (resendLookupStatus !== 200) return new Response("{}", { status: resendLookupStatus });
+    const who = decodeURIComponent(u.split("/contacts/")[1] || "");
+    return new Response(JSON.stringify({ unsubscribed: unsubscribed.has(who) }), { status: 200 });
   }
   if (u.includes("/audiences/")) return new Response(JSON.stringify({ id: "c" }), { status: 201 });
   if (u.startsWith("https://api.stripe.com/")) return stripeMock(u);
@@ -88,7 +113,7 @@ await t("#151 message containing playbook on any non-playbook service does not t
 
 await t("#151 fleet playbook form (service names the playbook) still gets its playbook", async () => {
   calls = [];
-  await post({ fullName: "Playbook Subscriber", email: "fleet@example.com", message: "FLEET PLAYBOOK REQUEST from /x", service: "Free Expansion Playbook (pSEO Fleet)" });
+  await post({ fullName: "Playbook Subscriber", email: "fleet@example.com", message: "FLEET PLAYBOOK REQUEST from /x", service: "Free Expansion Playbook (pSEO Fleet)", honeypot: "" });
   assert.equal(emails().length, 2);
   assert.deepEqual(emails()[1].body.to, ["fleet@example.com"]);
 });
@@ -104,7 +129,7 @@ await t("#151 per-IP rate limit: 6th checklist request from one IP gets 429 and 
   for (let i = 0; i < 7; i++) codes.push((await post(lead(), { "x-real-ip": "10.0.0.2" })).statusCode);
   assert.deepEqual(codes, [200, 200, 200, 200, 200, 429, 429]);
   assert.equal(emails().length, 5);
-  assert.equal((await post(lead(), { "x-real-ip": "10.0.0.3" })).statusCode, 200, "other IP unaffected");
+  assert.equal((await post(lead({ email: "other@example.com" }), { "x-real-ip": "10.0.0.3" })).statusCode, 200, "other IP unaffected");
 });
 
 await t("#151 rate limit does not apply to the normal contact form", async () => {
@@ -279,7 +304,7 @@ await t("#154 dry run does not consume the weekly claim", async () => {
   assert.equal(b.sends.length, 3);
 });
 
-await t("#154 failed send is not retried into a double send, and logs no full email", async () => {
+await t("#154 failed send releases its claim, exits non-zero, retries safely, and logs no full email", async () => {
   const ledger = mkdtempSync(join(tmpdir(), "wd-"));
   resendStatus = 422;
   const a = await runDigest(["--send"], { WATCH_DIGEST_STATE: ledger });
@@ -287,7 +312,11 @@ await t("#154 failed send is not retried into a double send, and logs no full em
   assert.equal(a.code, 1);
   assert.ok(!/alice@alpha|bob@other|carol@third/.test(a.logs), a.logs);
   const b = await runDigest(["--send"], { WATCH_DIGEST_STATE: ledger });
-  assert.equal(b.sends.length, 0);
+  assert.equal(b.code, 0);
+  assert.equal(b.sends.length, 3);
+  assert.deepEqual(b.sends.map((x) => x.headers["Idempotency-Key"]), a.sends.map((x) => x.headers["Idempotency-Key"]));
+  const c = await runDigest(["--send"], { WATCH_DIGEST_STATE: ledger });
+  assert.equal(c.sends.length, 0, "successful sends are not repeated");
 });
 
 await t("#154 errors never print full emails", async () => {
@@ -299,6 +328,239 @@ await t("#154 ISO week key", async () => {
   assert.equal(digest.isoWeek(new Date("2027-01-04T12:00:00Z")), "2027-W01");
 });
 
+
+await t("#154 digest email links to the existing unsubscribe route and skips unsubscribed recipients", async () => {
+  unsubscribed.add("bob@other.example");
+  let r;
+  try { r = await runDigest(["--send"]); } finally { unsubscribed.clear(); }
+  assert.ifError(r.err);
+  assert.deepEqual(r.sends.map((x) => x.body.to[0]), ["alice@alpha.example", "carol@third.example"]);
+  for (const x of r.sends) {
+    const m = x.body.html.match(/href="([^"]+)"[^>]*>Unsubscribe<\/a>/);
+    assert.ok(m, "unsubscribe link missing");
+    const u = new URL(m[1].replaceAll("&amp;", "&"));
+    assert.equal(u.pathname, "/api/unsubscribe");
+    assert.equal(u.searchParams.get("email"), x.body.to[0]);
+    assert.ok(u.searchParams.get("audience"));
+  }
+  resendLookupStatus = 500;
+  try {
+    const failed = await runDigest(["--send"]);
+    assert.equal(failed.code, 1);
+    assert.equal(failed.sends.length, 0);
+  } finally { resendLookupStatus = 200; }
+});
+
+await t("#154 thrown send error releases the claim and exits non-zero", async () => {
+  const ledger = mkdtempSync(join(tmpdir(), "wd-"));
+  const prev = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (String(url) === "https://api.resend.com/emails") throw new Error("network failure alice@alpha.example");
+    return prev(url, init);
+  };
+  let a;
+  try { a = await runDigest(["--send"], { WATCH_DIGEST_STATE: ledger }); } finally { globalThis.fetch = prev; }
+  assert.equal(a.code, 1);
+  assert.ok(!a.logs.includes("alice@alpha.example"));
+  const b = await runDigest(["--send"], { WATCH_DIGEST_STATE: ledger });
+  assert.equal(b.sends.length, 3);
+});
+
+// ---------- PR #158 second review ----------
+const FLEET = "Free Expansion Playbook (pSEO Fleet)";
+const SHOP = "Shopify script-tag checklist";
+let seq = 0;
+const reset = () => { if (handler._resetLeadRateLimit) handler._resetLeadRateLimit(); calls = []; };
+const request = (service, extra = {}) => ({
+  fullName: "Visitor", email: "visitor" + (++seq) + "@example.com",
+  service, message: "Request from a visitor form.", honeypot: "", ...extra,
+});
+const visitorMail = () => emails().filter((c) => !c.body.to.includes("sales@sipiteno.com"));
+
+await t("playbook variants send no visitor email and add nobody; only the exact fleet string does", async () => {
+  reset();
+  for (const service of ["playbook", "Playbook", "lead-magnet-checklist-12pt playbook", "free expansion playbook", FLEET + " extra", "Free Expansion  Playbook (pSEO Fleet)", [FLEET]]) {
+    const r = await post(request(service, { marketing_consent: true }), { "x-real-ip": "192.0.2.1" });
+    assert.equal(r.statusCode, 200, String(service));
+    assert.equal(visitorMail().length, 0, "visitor email for " + String(service));
+    assert.equal(audience().length, 0, "audience add for " + String(service));
+  }
+  for (const service of [FLEET, "fReE eXpAnSiOn PlAyBoOk (PsEo FlEeT)"]) {
+    calls = [];
+    await post(request(service), { "x-real-ip": "192.0.2.2" });
+    assert.equal(visitorMail().length, 1, service);
+  }
+});
+
+for (const service of ["lead-magnet-checklist-12pt", "LEAD-MAGNET-CHECKLIST-12PT", FLEET, "fReE eXpAnSiOn PlAyBoOk (PsEo FlEeT)", SHOP, SHOP.toUpperCase()]) {
+  await t("12 POSTs from one IP are rate-limited: " + service, async () => {
+    reset();
+    const codes = [];
+    for (let i = 0; i < 12; i++) codes.push((await post(request(service, { marketing_consent: true }), { "x-vercel-forwarded-for": "192.0.2.10" })).statusCode);
+    assert.deepEqual(codes, [200, 200, 200, 200, 200, 429, 429, 429, 429, 429, 429, 429]);
+    assert.equal(emails().filter((c) => c.body.to.includes("sales@sipiteno.com")).length, 5);
+    assert.equal(visitorMail().length, /checklist-12pt/i.test(service) ? 0 : 5);
+  });
+
+  await t("per-recipient limit across different IPs: " + service, async () => {
+    reset();
+    const codes = [];
+    for (let i = 0; i < 7; i++) {
+      const email = i % 2 ? " SAME.Person@Example.com " : "same.person@example.com";
+      codes.push((await post(request(service, { email }), { "x-real-ip": "192.0.2." + (30 + i) })).statusCode);
+    }
+    assert.deepEqual(codes, [200, 200, 200, 200, 200, 429, 429]);
+    assert.equal(visitorMail().length, /checklist-12pt/i.test(service) ? 0 : 5);
+  });
+}
+
+await t("recipient limit is shared across checklist, fleet and Shopify paths", async () => {
+  reset();
+  const services = ["lead-magnet-checklist-12pt", FLEET, SHOP, FLEET, SHOP, SHOP];
+  const codes = [];
+  for (let i = 0; i < services.length; i++) codes.push((await post(request(services[i], { email: "shared@example.com" }), { "x-real-ip": "192.0.2." + (60 + i) })).statusCode);
+  assert.deepEqual(codes, [200, 200, 200, 200, 200, 429]);
+});
+
+await t("audience add only with explicit marketing_consent true; consent is recorded in the lead", async () => {
+  for (const service of [FLEET, SHOP, "lead-magnet-checklist-12pt"]) {
+    for (const extra of [{}, { marketing_consent: false }, { marketing_consent: "true" }, { marketing_consent: "yes" }, { marketing_consent: [true] }, { consent: true }]) {
+      reset();
+      const r = await post(request(service, extra), { "x-real-ip": "192.0.2.80" });
+      assert.equal(r.statusCode, 200);
+      assert.equal(audience().length, 0, service + " " + JSON.stringify(extra));
+      assert.match(emails()[0].body.html, /marketing_consent<\/td><td[^>]*>false<\/td>/);
+    }
+    reset();
+    await post(request(service, { marketing_consent: true }), { "x-real-ip": "192.0.2.81" });
+    assert.match(emails()[0].body.html, /marketing_consent<\/td><td[^>]*>true<\/td>/);
+    // Checklist leads record the choice for sales and never subscribe automatically.
+    assert.equal(audience().length, service === "lead-magnet-checklist-12pt" ? 0 : 1, service);
+  }
+});
+
+await t("server honeypot rejects arrays, objects and other types, and missing values on lead forms", async () => {
+  for (const service of [FLEET, SHOP, "lead-magnet-checklist-12pt"]) {
+    reset();
+    for (const honeypot of [["bot"], [], {}, { x: 1 }, 0, true, "bot"]) {
+      await post(request(service, { honeypot, marketing_consent: true }), { "x-real-ip": "192.0.2.90" });
+    }
+    for (const mode of ["missing", "null"]) {
+      const b = request(service, { marketing_consent: true });
+      if (mode === "missing") delete b.honeypot; else b.honeypot = null;
+      const r = await post(b, { "x-real-ip": "192.0.2.90" });
+      assert.equal(r.statusCode, 400);
+    }
+    assert.equal(calls.length, 0, service);
+    const ok = await post(request(service), { "x-real-ip": "192.0.2.90" });
+    assert.equal(ok.statusCode, 200);
+    assert.ok(emails().length >= 1);
+  }
+  reset();
+  await post({ fullName: "A", email: "c@example.com", message: "hello there, a question", honeypot: ["bot"] });
+  assert.equal(calls.length, 0, "array honeypot on normal contact form");
+});
+
+function fleetSubmit(src) {
+  const script = src.match(/<script data-sipiteno-fleet="capture-js">([\s\S]*?)<\/script>/)[1];
+  const sent = [];
+  for (const checked of [false, true]) {
+    for (const honey of ["", "bot"]) {
+      const msg = { firstChild: null, style: {}, appendChild() {} };
+      const button = { disabled: false, textContent: "" };
+      const f = {
+        parentNode: { querySelector() { return msg; } },
+        querySelector() { return button; },
+        honeypot: { value: honey }, email: { value: "fleet@example.com" },
+        source: { value: "/vs/gun-io" }, niche: { value: "" },
+        marketing_consent: { checked },
+      };
+      const ctx = { window: {}, document: { createElement() { return { style: {} }; } },
+        fetch: async (_, init) => { sent.push(JSON.parse(init.body)); return { ok: true }; } };
+      vm.runInNewContext(script, ctx);
+      ctx.window.__fleetCapture({ preventDefault() {}, target: f });
+    }
+  }
+  return sent;
+}
+
+function checkFleetHtml(html, label) {
+  const form = html.match(/<form[^>]*data-fleet-capture[\s\S]*?<\/form>/)[0];
+  const tag = form.match(/<form[^>]*>/)[0];
+  assert.match(tag, /method="POST"/, label);
+  assert.match(tag, /action="\/api\/contact"/, label);
+  assert.match(form, /<input type="checkbox" name="marketing_consent" value="yes"/, label);
+  assert.ok(!/<input[^>]*name="marketing_consent"[^>]*\bchecked\b/.test(form), label);
+  assert.match(form, /href="\/privacy"/, label);
+  const sent = fleetSubmit(html);
+  assert.equal(sent.length, 4, label);
+  assert.deepEqual(sent.map((x) => [x.marketing_consent, x.honeypot]), [[false, ""], [false, "bot"], [true, ""], [true, "bot"]], label);
+  return sent;
+}
+
+await t("every fleet playbook page and the build-time fleet template use POST, privacy link, optional consent and server honeypot", async () => {
+  const { execFileSync } = await import("node:child_process");
+  const root = new URL("../", import.meta.url);
+  let out = "";
+  try {
+    out = execFileSync("git", ["grep", "-l", "-F", "Free Expansion Playbook (pSEO Fleet)", "--", "*.html"], { cwd: root, encoding: "utf8", maxBuffer: 10 * 1024 * 1024 });
+  } catch (e) { throw new Error("fleet pages not found: " + e.message); }
+  const files = out.trim().split("\n");
+  assert.ok(files.length > 600, "fleet pages: " + files.length);
+  for (const f of files) {
+    const html = readFileSync(new URL(f, root), "utf8");
+    if (f === "vs/gun-io/index.html") { checkFleetHtml(html, f); continue; }
+    const form = (html.match(/<form[^>]*data-fleet-capture[\s\S]*?<\/form>/) || [""])[0];
+    assert.ok(form.includes('method="POST" action="/api/contact"'), f);
+    assert.ok(form.includes('href="/privacy"'), f);
+    assert.ok(form.includes('name="marketing_consent" value="yes"'), f);
+    assert.ok(!/<input[^>]*name="marketing_consent"[^>]*\bchecked\b/.test(form), f);
+    assert.ok(html.includes("honeypot:f.honeypot.value"), f);
+  }
+  const gen = readFileSync(new URL("scripts/inject-fleet-conversion.mjs", root), "utf8");
+  const a = gen.indexOf("function captureBlock(pagePath)");
+  const b = gen.indexOf("function* walk", a);
+  assert.ok(a >= 0 && b > a);
+  checkFleetHtml(vm.runInNewContext(gen.slice(a, b) + "\ncaptureBlock('/x')"), "build-time fleet template");
+});
+
+await t("fleet and sample no-JS POSTs work and respect consent", async () => {
+  reset();
+  const h = { "content-type": "application/x-www-form-urlencoded", "x-real-ip": "192.0.2.100" };
+  const base = { service: FLEET, email: "fleet-nojs@example.com", honeypot: "", source: "/vs/gun-io" };
+  let r = await post(new URLSearchParams(base).toString(), h);
+  assert.equal(r.statusCode, 303);
+  assert.equal(visitorMail().length, 1);
+  assert.equal(audience().length, 0);
+  reset();
+  r = await post(new URLSearchParams({ ...base, marketing_consent: "yes" }).toString(), h);
+  assert.equal(r.statusCode, 303);
+  assert.equal(audience().length, 1);
+  reset();
+  r = await post(new URLSearchParams({ service: "Research list 10-row sample", email: "sample@example.com", honeypot: "", source: "/vs/gun-io", marketing_consent: "yes" }).toString(), h);
+  assert.equal(r.statusCode, 200);
+  assert.equal(emails().length, 1);
+  assert.equal(visitorMail().length, 0);
+  assert.equal(audience().length, 0);
+});
+
+await t("all checklist pages use POST and an optional marketing consent checkbox", async () => {
+  for (const f of ["public/x402-api-check.html", "public/shopify-agent-ready/index.html", "public/x402-seller-scorecard/index.html", "public/sprint/index.html", "free/ai-agent-store-checker/index.html"]) {
+    const html = readFileSync(new URL("../" + f, import.meta.url), "utf8");
+    const form = html.match(/<form[^>]*data-lead-magnet[\s\S]*?<\/form>/)[0];
+    assert.match(form, /<form[^>]*method="post"[^>]*action="\/api\/contact"/, f);
+    assert.match(form, /name="service" value="lead-magnet-checklist-12pt"/, f);
+    assert.match(form, /name="marketing_consent" value="yes"/, f);
+    assert.match(form, /href="\/privacy"/, f);
+  }
+});
+
+await t("Shopify form sends marketing_consent", async () => {
+  const html = readFileSync(new URL("../public/shopify-script-tag-checklist/index.html", import.meta.url), "utf8");
+  assert.match(html, /marketing_consent:consent === true/);
+  assert.ok(!/id="consent"[^>]*\bchecked\b/.test(html));
+});
+
 globalThis.fetch = realFetch;
 console.log(pass + " passed, " + fail + " failed");
-process.exit(fail ? 1 : 0);
+realProcessExit(fail ? 1 : 0);
