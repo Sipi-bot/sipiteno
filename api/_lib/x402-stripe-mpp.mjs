@@ -11,6 +11,7 @@
 // challenge uses the $0.50 Stripe card minimum and discloses both prices transparently.
 
 import { Mppx, stripe, Store } from "mppx/server";
+import { Challenge, Credential } from "mppx";
 import { createHmac } from "node:crypto";
 import { isFlagship10Slug } from "./flagship-10.mjs";
 
@@ -146,6 +147,41 @@ export async function stripeMppChallengeFor(tool, req, env) {
     };
   } catch {
     return null; // Stripe MPP issues must never break the x402 path
+  }
+}
+
+// Non-mutating pre-check: the Stripe method has no validate hook, and its verify
+// creates and confirms a PaymentIntent (the charge). So before tool.run() we check
+// only what can be checked without charging: the credential decodes, its challenge
+// was issued by this server (HMAC), is for method=stripe / intent=charge, targets
+// this realm, has not expired, is bound to this tool's amount and currency, and
+// carries a Shared Payment Token. The PaymentIntent is still created only by
+// verifyStripeMppPayment() after a successful result.
+export async function precheckStripeMppPayment(tool, req, env) {
+  try {
+    const rail = railFor(tool, env);
+    if (!rail) return null;
+    const header = rawPaymentHeader(req);
+    if (!header) return null;
+    let cred;
+    try { cred = Credential.deserialize(header); } catch { return { ok: false, error: "stripe_mpp_payment_invalid", detail: "credential could not be decoded" }; }
+    const ch = cred && cred.challenge;
+    if (!ch || ch.method !== "stripe" || ch.intent !== "charge") return { ok: false, error: "stripe_mpp_payment_invalid", detail: "credential is not a stripe charge" };
+    if (!Challenge.verify(ch, { secretKey: secretKeyFor(env) })) return { ok: false, error: "stripe_mpp_payment_invalid", detail: "challenge was not issued by this server" };
+    const realm = String((env && env.MPP_REALM) || "sipiteno.com");
+    if (ch.realm !== realm) return { ok: false, error: "stripe_mpp_payment_invalid", detail: "challenge realm mismatch" };
+    if (ch.expires && !(Date.parse(ch.expires) > Date.now())) return { ok: false, error: "stripe_mpp_payment_invalid", detail: "challenge expired" };
+    const expected = stripeMppAmount(tool);
+    const rq = ch.request || {};
+    if (String(rq.currency || "").toLowerCase() !== "usd") return { ok: false, error: "stripe_mpp_payment_invalid", detail: "challenge currency mismatch" };
+    const amt = String(rq.amount ?? "");
+    const cents = /^\d+$/.test(amt) ? Number(amt) : Math.round(Number(amt) * 100);
+    if (!Number.isFinite(cents) || cents !== expected.cents) return { ok: false, error: "stripe_mpp_payment_invalid", detail: "challenge amount mismatch" };
+    const spt = cred.payload && typeof cred.payload === "object" ? cred.payload.spt : null;
+    if (typeof spt !== "string" || !spt.trim()) return { ok: false, error: "stripe_mpp_payment_invalid", detail: "credential payload is missing spt" };
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: "stripe_mpp_payment_invalid", detail: String((e && e.message) || e).slice(0, 200) };
   }
 }
 

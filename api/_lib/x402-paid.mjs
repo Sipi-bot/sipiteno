@@ -585,8 +585,8 @@ function setCommonHeaders(res) {
 // tool = { slug, path, priceAtomic, priceLabel, serviceName, description, tags, params, required, exampleQuery,
 //          outputExample, outputSchema, validate(query) -> {ok, value} | {ok:false, error, hint},
 //          run(value, {fetch}) -> {ok:true, result} | {ok:false, status, error, note, details} }
-import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential } from "./x402-tempo.mjs";
-import { stripeMppChallengeFor, verifyStripeMppPayment, hasStripeMppCredential } from "./x402-stripe-mpp.mjs";
+import { tempoChallengeFor, verifyTempoPayment, hasTempoCredential, precheckTempoPayment } from "./x402-tempo.mjs";
+import { stripeMppChallengeFor, verifyStripeMppPayment, hasStripeMppCredential, precheckStripeMppPayment } from "./x402-stripe-mpp.mjs";
 
 // B1 17 Dec: the PAYMENT-REQUIRED header must stay under 1.8 KB (large base64
 // blobs trip HEADERS_OVERFLOW in Node/edge proxies before the client signs).
@@ -1207,6 +1207,14 @@ export async function servePaid(tool, req, res, deps = {}) {
   // confirm the Stripe PaymentIntent only after a successful result. Failed runs
   // never charge the card.
   if (stripeMppCred && !paymentHeader && !xrplPaid) {
+    // Verify the credential (without charging) BEFORE any upstream work.
+    const stripePre = await precheckStripeMppPayment(tool, req, env);
+    if (!stripePre || !stripePre.ok) {
+      await record(402, { billed: "stripe-mpp-invalid", payer: null });
+      return paymentRequired((stripePre && stripePre.error) || "stripe_mpp_payment_invalid", {
+        detail: stripePre && stripePre.detail ? stripePre.detail : undefined,
+      });
+    }
     let out;
     try {
       out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
@@ -1243,6 +1251,12 @@ export async function servePaid(tool, req, res, deps = {}) {
   // settle the MPP credential only after a successful result. A failed tool run
   // or invalid credential never charges (the credential is simply not settled).
   if (tempoCred && !paymentHeader && !xrplPaid) {
+    // Verify the credential (without settling) BEFORE any upstream work.
+    const tempoPre = await precheckTempoPayment(tool, req, env);
+    if (!tempoPre || !tempoPre.ok) {
+      await record(402, { billed: "tempo-invalid", payer: null });
+      return paymentRequired((tempoPre && tempoPre.error) || "tempo_payment_invalid");
+    }
     let out;
     try {
       out = normalizeToolOut(await tool.run(valid.value, { fetch: toolFetch, lookup: deps.lookup, env }));
