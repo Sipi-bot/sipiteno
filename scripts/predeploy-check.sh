@@ -55,6 +55,7 @@ done
 # cold-email short URL and must 308 to the free checker. Vercel forwards the
 # query string on redirects unless the destination sets its own.
 test -f dist/shopify-agent-ready/index.html || fail "dist/shopify-agent-ready/index.html missing — offer landing not in public/ (Vite will not emit it)"
+test -f dist/woocommerce-agent-ready/index.html || fail "dist/woocommerce-agent-ready/index.html missing — WooCommerce offer landing not in public/ (Vite will not emit it)"
 test -f dist/sprint/index.html || fail "dist/sprint/index.html missing — flagship sprint page not in public/"
 test -f dist/agent-ready-checklist/index.html || fail "dist/agent-ready-checklist/index.html missing"
 test -f dist/utm.js || fail "dist/utm.js missing"
