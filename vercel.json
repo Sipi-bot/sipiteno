@@ -1562,6 +1562,12 @@
     }
   ],
   "functions": {
+    "api/mcp-lite.mjs": {
+      "maxDuration": 30
+    },
+    "api/research-list.mjs": {
+      "maxDuration": 30
+    },
     "api/x402-store-check.mjs": {
       "maxDuration": 30
     },

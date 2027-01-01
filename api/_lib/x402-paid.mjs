@@ -7,7 +7,8 @@
 // route Base through Coinbase CDP when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set. payTo always
 // comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
-import { verifyBaseSettlement, sendSettlementProofError } from "./settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure } from "./settlement-transfer-proof.mjs";
+export { settlementTransaction } from "./settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor } from "./x402-discovery-meta.mjs";
 import { parseJsonObjectBody, sendJsonError } from "./json-body.mjs";
@@ -276,15 +277,6 @@ export function settleOutcomeUncertain(settled) {
     .filter((v) => typeof v === "string").join(" ");
   if (/pending|processing|in[_ -]?progress|timeout|timed[ _-]?out|unknown|submitted|broadcast/i.test(blob)) return true;
   return false;
-}
-
-// Facilitators may report the settlement transaction under any of these fields.
-export function settlementTransaction(settled) {
-  if (!settled || typeof settled !== "object") return null;
-  for (const value of [settled.transaction, settled.txHash, settled.transaction_hash]) {
-    if (value) return value;
-  }
-  return null;
 }
 
 // Fallback order (env X402_FACILITATOR_ORDER=payai,roundhouse,cdp), default
@@ -794,6 +786,7 @@ export function unpaidChallengePayload(tool, env = process.env, req = null) {
 }
 
 export async function servePaid(tool, req, res, deps = {}) {
+  const requestStartedAt = deps.requestStartedAt ?? Date.now();
   const fetchImpl = deps.fetch || fetch;
   const toolFetch = wrapFetch(capFetchTimeout(fetchImpl));
   const env = deps.env || process.env;
@@ -1326,12 +1319,15 @@ export async function servePaid(tool, req, res, deps = {}) {
     }
   }
   if (settled.success === true) {
-    const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl });
+    const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl, env, startedAt: requestStartedAt });
     if (!proof.ok) {
-      await emit({ mode: "paid", payer: proof.payer || verified.payer || null, verdict: null, settled: false, error: proof.reason });
-      await record(503, { billed: "settlement_unverified", payer: verified.payer || null, network: payRequirements.network, tx_hash: settled.transaction || null });
+      await recordSettlementProofFailure(async () => {
+        await emit({ mode: "paid", payer: proof.payer || verified.payer || null, verdict: null, settled: false, error: proof.reason });
+        await record(503, { billed: "settlement_unverified", payer: verified.payer || null, network: payRequirements.network, tx_hash: settlementTransaction(settled) || null });
+      }, requestStartedAt);
       return sendSettlementProofError(res, proof, settled);
     }
+    if (proof.state === "verified" && !settled.transaction) settled = { ...settled, transaction: settlementTransaction(settled) };
   }
   await emit({ mode: "paid", payer: settled.payer || verified.payer, verdict: out.result && out.result.verdict, settled: settled.success === true, error: settled.success === true ? null : "settle_failed" });
   x402Track(settled.success === true ? "x402_settled" : "x402_settle_failed", {

@@ -6,7 +6,7 @@
 // The buyer is charged (settle) only when the store was actually reached; if the store endpoint is
 // unreachable or the backend fails, the route returns an error and never calls settle.
 import crypto from "node:crypto";
-import { verifyBaseSettlement, sendSettlementProofError } from "./_lib/settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure } from "./_lib/settlement-transfer-proof.mjs";
 import { isRealResult, storeCheckWouldCharge } from "./_lib/store-check-result.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
@@ -136,6 +136,7 @@ async function loadChecks(fetchImpl, domain, deps) {
 }
 
 export default async function handler(req, res, deps = {}) {
+  const requestStartedAt = deps.requestStartedAt ?? Date.now();
   const fetchImpl = deps.fetch || fetch;
   const env = deps.env || process.env;
   const PAY_TO = (env.SIPI_X402_PAY_TO_WALLET || "").trim();
@@ -518,7 +519,7 @@ export default async function handler(req, res, deps = {}) {
   }
   const result = mergeStoreResult(domain, backend, agentic, { answered: backendAnswered });
 
-  const settled = await facilitator("settle", payRequirements);
+  let settled = await facilitator("settle", payRequirements);
   if (settled.success !== true) {
     // Settlement already started: a facilitator fault/timeout here means the
     // outcome is uncertain. Never invite a re-sign (single-use nonce would be
@@ -542,11 +543,12 @@ export default async function handler(req, res, deps = {}) {
     }, { billed: "paid", payer: settled.payer || verified.payer });
   }
 
-  const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl });
+  const proof = await verifyBaseSettlement({ settled, verified, payload, requirements: payRequirements, fetch: fetchImpl, env, startedAt: requestStartedAt });
   if (!proof.ok) {
-    await record(503, { billed: "settlement_unverified", payer: verified.payer || null, network: payRequirements.network, tx_hash: settled.transaction || null });
+    await recordSettlementProofFailure(() => record(503, { billed: "settlement_unverified", payer: verified.payer || null, network: payRequirements.network, tx_hash: settlementTransaction(settled) || null }), requestStartedAt);
     return sendSettlementProofError(res, proof, settled);
   }
+  if (proof.state === "verified" && !settled.transaction) settled = { ...settled, transaction: settlementTransaction(settled) };
 
   const settledNetwork = settled.network || payRequirements.network || BASE_CHAIN;
   const receipt = Buffer.from(JSON.stringify({

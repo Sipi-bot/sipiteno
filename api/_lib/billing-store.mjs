@@ -91,8 +91,8 @@ function rowToRec(row) {
   };
 }
 
-function createPostgresStore(env) {
-  const sql = getSql(env);
+function createPostgresStore(env, fetchImpl) {
+  const sql = getSql(env, fetchImpl);
   return {
     kind: "postgres",
     async getByHash(hash) {
@@ -249,6 +249,7 @@ async function kvCall(creds, fetchImpl, command) {
     body: JSON.stringify(command),
     signal: AbortSignal.timeout(4000),
   });
+  if (!res || res.ok === false) throw new Error("kv_http_" + (res && res.status || "unavailable"));
   const json = await res.json();
   if (json && json.error) throw new Error(String(json.error));
   return json ? json.result : null;
@@ -362,7 +363,9 @@ function createKvStore(env, fetchImpl = fetch) {
     },
     async rememberEvent(event_id) {
       const r = await kvCall(creds, fetchImpl, ["SET", k("evt:" + event_id), "1", "NX", "EX", 604800]);
-      return r === "OK";
+      if (r == null) return false;
+      if (r !== "OK") throw new Error("kv_invalid_set_response");
+      return true;
     },
     async forgetEvent(event_id) {
       await kvCall(creds, fetchImpl, ["DEL", k("evt:" + event_id)]);
@@ -467,7 +470,7 @@ export function createMemoryBillingStore() {
 
 export function getBillingStore(env = process.env, deps = {}) {
   if (deps.billingStore) return deps.billingStore;
-  if (getSql(env)) return createPostgresStore(env);
+  if (getSql(env)) return createPostgresStore(env, deps.postgresFetch);
   if (kvCreds(env)) return createKvStore(env, deps.fetch || fetch);
   return null;
 }
