@@ -22,8 +22,8 @@ const COMMODITIES = {
     label: "cattle",
     synonyms: ["cattle", "beef", "veal", "cow", "cows", "bovine", "hide", "hides", "leather", "skin", "skins"],
     hsChapters: [
-      { chapter: "01", note: "live bovine animals (0102)", match: "full" },
-      { chapter: "02", note: "meat and edible offal of bovine animals (0201, 0202, 0206)", match: "full" },
+      { chapter: "01", note: "live bovine animals (0102); 0101 horses and other live animals are NOT EUDR", match: "full", prefixes: ["0102"] },
+      { chapter: "02", note: "meat and edible offal of bovine animals (0201, 0202, 0206)", match: "full", prefixes: ["0201", "0202", "0206"] },
       { chapter: "41", note: "raw hides, skins and leather of bovine animals", match: "partial" },
       { chapter: "42", note: "articles of leather (partially)", match: "partial" },
       { chapter: "64", note: "footwear with leather uppers (partially)", match: "partial" },
@@ -33,21 +33,21 @@ const COMMODITIES = {
     label: "cocoa",
     synonyms: ["cocoa", "cacao", "chocolate", "cocoa butter", "cocoa powder"],
     hsChapters: [
-      { chapter: "18", note: "cocoa and cocoa preparations (1801-1806)", match: "full" },
+      { chapter: "18", note: "cocoa and cocoa preparations (1801-1806)", match: "full", prefixes: ["1801", "1802", "1803", "1804", "1805", "1806"] },
     ],
   },
   coffee: {
     label: "coffee",
     synonyms: ["coffee", "roasted coffee", "green coffee", "espresso"],
     hsChapters: [
-      { chapter: "09", note: "coffee (0901)", match: "partial" },
+      { chapter: "09", note: "coffee (0901); 0902 tea is NOT EUDR", match: "partial", prefixes: ["0901"] },
     ],
   },
   oil_palm: {
     label: "oil palm",
     synonyms: ["oil palm", "palm", "palm oil", "palm fat", "palm kernel"],
     hsChapters: [
-      { chapter: "15", note: "palm oil (1511) and fractions; soybean oil (1507) also in this chapter", match: "partial" },
+      { chapter: "15", note: "palm oil (1511); soybean oil (1507) shares the chapter but is a separate commodity", match: "partial", prefixes: ["1511"] },
     ],
   },
   rubber: {
@@ -61,8 +61,8 @@ const COMMODITIES = {
     label: "soy",
     synonyms: ["soy", "soya", "soybean", "soybeans", "soy meal", "soy oil"],
     hsChapters: [
-      { chapter: "12", note: "soybeans (1201); other oil seeds share this chapter", match: "partial" },
-      { chapter: "15", note: "soybean oil (1507)", match: "partial" },
+      { chapter: "12", note: "soybeans (1201); other oil seeds (1202 peanuts, ...) share this chapter but are NOT EUDR", match: "partial", prefixes: ["1201"] },
+      { chapter: "15", note: "soybean oil (1507); palm oil (1511) shares the chapter", match: "partial", prefixes: ["1507"] },
     ],
   },
   wood: {
@@ -97,6 +97,14 @@ function hsChapter(raw) {
   return s.slice(0, 2);
 }
 
+// 4-digit HS prefix when the caller sent at least 4 digits; otherwise null
+// (2-digit hs= stays chapter-level: no way to disambiguate within a chapter).
+function hsPrefix(raw) {
+  const s = String(raw || "").replace(/[^0-9]/g, "");
+  if (s.length < 4) return null;
+  return s.slice(0, 4);
+}
+
 function isoDay(d) {
   return new Date(d).toISOString().slice(0, 10);
 }
@@ -114,10 +122,10 @@ export const eudrScopeCheckTool = {
   serviceName: "Sipiteno EUDR Scope Check",
   tags: ["eudr", "compliance", "eu", "customs", "deforestation", "ecommerce"],
   description:
-    "eudr-scope-check: is a product in scope of the EU Deforestation Regulation, and which deadline applies: 30 Dec 2026 (medium/large, wood under EUTR) or 30 Jun 2027 (micro/small)? Offline rule engine: 7 commodities, HS chapter heuristic, production and transition cutoffs. Send commodity= and/or hs=, company_size=, placed_on=, produced_on=. $0.005 USDC on Base. Preview at /api/x402/eudr-scope-check-preview.",
+    "eudr-scope-check: is a product in scope of the EU Deforestation Regulation, and which deadline applies: 30 Dec 2026 (medium/large, wood under EUTR) or 30 Jun 2027 (micro/small)? Offline rule engine: 7 commodities, HS chapter heuristic with exact 4-digit prefixes where Annex I names codes (0902 tea and 0101 horses return out of scope), production and transition cutoffs. Send commodity= and/or hs=, company_size=, placed_on=. $0.005 USDC on Base. Preview at /api/x402/eudr-scope-check-preview.",
   params: {
     commodity: { description: "one of: cattle, cocoa, coffee, oil palm, rubber, soy, wood, or a common synonym (beef, chocolate, furniture, paper, palm oil...)" },
-    hs: { description: "HS code prefix (2-4 digits), e.g. 1806 for chocolate, 4419 for wooden articles" },
+    hs: { description: "HS code prefix (2-4 digits), e.g. 1806 for chocolate, 4419 for wooden articles; 4-digit codes are checked exactly where Annex I names them (0902 tea, 0101 horses, 1202 peanuts return out of scope)" },
     company_size: { description: "micro, small, medium or large (EU recommendation 2003/361/EC classes); optional" },
     placed_on: { description: "ISO date the product is placed on the EU market, default today" },
     produced_on: { description: "ISO date (or year) the commodity was produced/harvested; optional" },
@@ -152,6 +160,7 @@ export const eudrScopeCheckTool = {
   validate(q) {
     const commodity = normCommodity(q?.commodity);
     const chapter = hsChapter(q?.hs);
+    const prefix = hsPrefix(q?.hs);
     if (!commodity && !chapter) {
       return { ok: false, error: "commodity_or_hs_required", hint: "send commodity=coffee or hs=1806 (or both)" };
     }
@@ -170,7 +179,7 @@ export const eudrScopeCheckTool = {
     if (produced === "bad") return { ok: false, error: "produced_on_not_iso" };
     const now = date(q?.now);
     if (now === "bad") return { ok: false, error: "now_not_iso" };
-    return { ok: true, value: { commodity, chapter, size: size || null, placed: placed || null, produced: produced || null, now: now || null } };
+    return { ok: true, value: { commodity, chapter, prefix, size: size || null, placed: placed || null, produced: produced || null, now: now || null } };
   },
   async run(v) {
     const nowIso = isoDay(v.now ?? Date.now());
@@ -203,6 +212,36 @@ export const eudrScopeCheckTool = {
 
     const isWood = commodityKey === "wood";
     const eutrTransition = isWood;
+
+    // 4-digit HS prefix strictness: when the matched chapter entry lists the
+    // exact in-scope codes, a same-chapter non-EUDR code (0902 tea, 0101
+    // horses, 1202 peanuts, 1514 other veg oils) is out of scope regardless
+    // of the chapter-level commodity guess. Reported by @Agorean_ai 2027-01-01.
+    const strictPrefixMiss = v.prefix && hsHit && Array.isArray(hsHit.prefixes) && !hsHit.prefixes.includes(v.prefix);
+    if (strictPrefixMiss) {
+      const conflict = v.commodity ? ` (sent commodity=${commodity ? commodity.label : v.commodity} conflicts with the code)` : "";
+      return { ok: true, result: {
+        in_scope: false,
+        scope_status: "hs_out_of_scope",
+        commodity: commodity ? commodity.label : null,
+        hs_chapter: v.chapter,
+        hs_note: hsHit.note,
+        hs_match: "prefix_exact",
+        hs_prefix: v.prefix,
+        company_size: v.size,
+        deadline: null,
+        days_to_deadline: null,
+        placed_on: placedIso,
+        produced_on: v.produced ? isoDay(v.produced) : null,
+        production_cutoff: DATES.production_cutoff,
+        deforestation_cutoff: DATES.deforestation_cutoff,
+        eutr_transition: false,
+        requirements: [],
+        action: `HS ${v.prefix} is not an EUDR commodity code${conflict}; chapter ${v.chapter} covers ${hsHit.prefixes.join(", ")}. EUDR scope is cattle, cocoa, coffee, oil palm, rubber, soy and wood. Verify against Annex I of Reg (EU) 2023/1115 before treating it as out of scope`,
+        verify_note: "chapter-level heuristic with exact 4-digit prefixes where Annex I names the codes; Delegated Reg (EU) 2026/2102 adds products applying from 2027-12-30",
+        disclaimer: "informational tool, not legal advice",
+      } };
+    }
     const producedIso = v.produced ? isoDay(v.produced) : null;
     const producedBeforeCutoff = producedIso ? producedIso < DATES.production_cutoff : null;
 

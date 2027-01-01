@@ -63,7 +63,7 @@ Rewrite titles of your 20 best sellers so an agent can quote material, size, use
 
 ## Where this comes from
 
-This checklist is the framework from the Sipiteno **AI Agent-Readiness Audit** (EUR 149): we run the full 12 points across your store, competitor view included, and deliver a written prioritized report in 5 business days.
+This checklist is the framework from the Sipiteno **AI Agent-Readiness Audit** (EUR 149): we run the full 14 points across your store, competitor view included, and deliver a written prioritized report in 5 business days.
 
 - Audit: https://sipiteno.com/shopify-agent-ready
 - Free checker: https://sipiteno.com/free/ai-agent-store-checker
