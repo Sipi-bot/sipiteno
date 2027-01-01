@@ -34,6 +34,12 @@ button:disabled{opacity:.6}
 .kit{margin-top:20px;background:#eef2ff;border-radius:10px;padding:18px}
 .kit a{color:var(--brand);font-weight:600}
 .small{color:var(--mut);font-size:.85rem;margin-top:18px}
+.leadform{margin-top:28px;border:1px solid var(--line);border-radius:12px;padding:20px}
+.leadform label{display:block;font-size:.92rem;margin:10px 0 4px;color:var(--ink)}
+.leadform input[type=email],.leadform input[type=text]{width:100%;padding:10px 12px;font-size:1rem;border:1px solid var(--line);border-radius:8px;margin:0}
+.leadform form{display:block}
+.leadform .consent{font-size:.85rem;color:var(--mut);margin-top:10px}
+.leadform .consent input{margin-right:6px}
 </style>
 </head>
 <body>
@@ -50,9 +56,23 @@ button:disabled{opacity:.6}
 <div id="checks"></div>
 <div class="kit" id="kit"></div>
 <div id="checker-insights"></div>
-<p class="small">Sell anything to humans too? The storefront check grades your checkout for agentic commerce: <a href="/storefront-check">sipiteno.com/storefront-check</a>. MCP server? Use the <a href="/mcp-listing-check">MCP listing check</a>. Pricing your calls? Try the <a href="/agent-price-check">agent price calculator</a>. Comparing rails? Run the <a href="/x402-fee-check">x402 fee calculator</a>. Need the paywall code? Grab it from the <a href="/x402-paywall-generator">x402 paywall generator</a>. Building the envelope? Validate it with the <a href="/x402-envelope-check">x402 envelope validator</a>. AI answer engines? Run the <a href="/ai-discovery-check">AI discovery check</a>.</p>
 </div>
+<div class="leadform">
+<form data-lead-magnet>
+  <b>Want the fix guide?</b>
+  <label for="lead-email">Work email</label>
+  <input type="email" id="lead-email" name="email" autocomplete="email" required>
+  <label for="lead-url">Endpoint or site URL (optional)</label>
+  <input type="text" id="lead-url" name="site_url">
+  <p class="consent"><label><input type="checkbox" name="consent"> Email me the 12-point agent-ready checklist and occasional x402 seller notes. Unsubscribe anytime.</label></p>
+  <button type="submit" style="margin-top:12px">Send me the checklist</button>
+  <p class="small" data-lead-msg></p>
+</form>
+<p class="small" data-lead-done style="display:none">Checklist ready: <a href="/agent-ready-checklist">open the 12-point checklist</a>.</p>
+</div>
+<p class="small" style="margin-top:24px">Sell anything to humans too? The storefront check grades your checkout for agentic commerce: <a href="/storefront-check">sipiteno.com/storefront-check</a>. MCP server? Use the <a href="/mcp-listing-check">MCP listing check</a>. Pricing your calls? Try the <a href="/agent-price-check">agent price calculator</a>. Comparing rails? Run the <a href="/x402-fee-check">x402 fee calculator</a>. Need the paywall code? Grab it from the <a href="/x402-paywall-generator">x402 paywall generator</a>. Building the envelope? Validate it with the <a href="/x402-envelope-check">x402 envelope validator</a>. AI answer engines? Run the <a href="/ai-discovery-check">AI discovery check</a>.</p>
 </main>
+<script src="/lead-magnet.js"></script>
 <script>
 const f=document.getElementById('f'),u=document.getElementById('u'),b=document.getElementById('b'),res=document.getElementById('result');
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
