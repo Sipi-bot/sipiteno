@@ -1,7 +1,7 @@
 {
- "count": 1055,
+ "count": 1058,
  "minPrice": "$0.001",
- "maxPrice": "$1.50",
+ "maxPrice": "$2.99",
  "tools": [
   {
    "slug": "preflight",
@@ -5722,6 +5722,30 @@
    "price": "$0.01",
    "priceAtomic": 10000,
    "path": "/api/x402/venue-status"
+  },
+  {
+   "slug": "store-buy-check",
+   "page": "store-buy-check",
+   "name": "Store Buy Check",
+   "price": "$2.99",
+   "priceAtomic": 2990000,
+   "path": "/api/x402/store-buy-check"
+  },
+  {
+   "slug": "pay-guard",
+   "page": "pay-guard",
+   "name": "Pay Guard",
+   "price": "$1.99",
+   "priceAtomic": 1990000,
+   "path": "/api/x402/pay-guard"
+  },
+  {
+   "slug": "seller-launch-check",
+   "page": "seller-launch-check",
+   "name": "Seller Launch Check",
+   "price": "$2.49",
+   "priceAtomic": 2490000,
+   "path": "/api/x402/seller-launch-check"
   },
   {
    "slug": "x402-extract-bloodtypes",

@@ -702,6 +702,9 @@ import { bundleVendorOnboardingTool } from "../_lib/x402tools/bundle-vendor-onbo
 import { bundleX402SellerAuditTool } from "../_lib/x402tools/bundle-x402-seller-audit.mjs";
 import { counterpartyDossierTool } from "../_lib/x402tools/counterparty-dossier.mjs";
 import { venueStatusTool, serveVenueStatusPreview } from "../_lib/x402tools/venue-status.mjs";
+import { storeBuyCheckTool, serveStoreBuyCheckPreview } from "../_lib/x402tools/store-buy-check.mjs";
+import { payGuardTool, servePayGuardPreview } from "../_lib/x402tools/pay-guard.mjs";
+import { sellerLaunchCheckTool, serveSellerLaunchCheckPreview } from "../_lib/x402tools/seller-launch-check.mjs";
 import { serveGenericPreview } from "../_lib/x402tools/preview.mjs";
 // bundle-cache invalidation marker: 2026-12-16 preview-contract pass
 import { handleHealth, handleStats } from "../_lib/health-stats.mjs";
@@ -1429,6 +1432,9 @@ export const TOOLS = {
   "bundle-x402-seller-audit": bundleX402SellerAuditTool,
   "counterparty-dossier": counterpartyDossierTool,
   "venue-status": venueStatusTool,
+  "store-buy-check": storeBuyCheckTool,
+  "pay-guard": payGuardTool,
+  "seller-launch-check": sellerLaunchCheckTool,
   "x402-extract-bloodtypes": extractBloodtypesTool,
   "x402-extract-imeis": extractImeisTool,
   "x402-extract-pluscodes": extractPluscodesTool,
@@ -1487,6 +1493,9 @@ async function handler(req, res, deps = {}) {
   // for 10 minutes, which is too long for a live status decision. This branch
   // stays under the shared *-preview rate limit, sets no-store, uses no pcache.
   if (slug === "venue-status-preview") return serveVenueStatusPreview(req, res, deps);
+  if (slug === "store-buy-check-preview") return serveStoreBuyCheckPreview(req, res, deps);
+  if (slug === "pay-guard-preview") return servePayGuardPreview(req, res, deps);
+  if (slug === "seller-launch-check-preview") return serveSellerLaunchCheckPreview(req, res, deps);
   if (slug === "agent-pay-guard-preview") {
     const { agentPayGuardDailyLimit } = await import("../_lib/agent-pay-guard-limit.mjs");
     if (!(await agentPayGuardDailyLimit(req, res))) return;
