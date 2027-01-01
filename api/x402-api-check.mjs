@@ -6,10 +6,10 @@
 // envelope (WWW-Authenticate X-402 header or accepts[] JSON body), a valid
 // EVM payTo address, and a sane positive price. Free here (browser-facing);
 // agents get the deterministic verdict via the paid catalog endpoints.
+import { pinnedRedirectFetch } from "./_lib/ssrf-pinned-fetch.mjs";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
-import { pinnedRedirectFetch } from "./_lib/ssrf-pinned-fetch.mjs";
 
 const FETCH_TIMEOUT_MS = 6000;
 const MAX_TXT_BYTES = 60000;
