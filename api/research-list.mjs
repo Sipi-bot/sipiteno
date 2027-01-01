@@ -3,6 +3,7 @@
 // This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
 // delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
+import { sanitizeInnerPaymentPayload } from "./_lib/x402-inner-payload.mjs";
 const SAMPLE_ROWS = [
   {
     "business": "The Service People",
@@ -183,8 +184,8 @@ export default async function handler(req, res) {
     const forwarded = { x402Version: 2 };
     if (typeof v.scheme === "string" && v.scheme) forwarded.scheme = requirements.scheme;
     if (typeof v.network === "string" && v.network) forwarded.network = requirements.network;
-    if (inner) forwarded.payload = inner;
     if (v.accepted && typeof v.accepted === "object") forwarded.accepted = requirements;
+    if (inner) forwarded.payload = sanitizeInnerPaymentPayload(inner);
     forwarded.resource = challenge.resource;
     forwarded.extensions = { bazaar: challenge.extensions.bazaar };
     const r = await fetch(FACILITATOR + "/" + endpoint, {
