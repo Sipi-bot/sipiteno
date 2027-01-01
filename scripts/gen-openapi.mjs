@@ -527,6 +527,25 @@ for (const [apiPath, methods] of Object.entries(oa.paths || {})) {
 
     if (paid) {
       op.responses["424"] = errorResponse("Upstream unavailable or timed out");
+      const upstreamDocs = {
+  "x402-translate": {
+    "502": "Translation provider failed, timed out, reached its quota, or returned an incomplete translation. No payment was taken (charged: false).",
+    "424": "Upstream unavailable or timed out. No payment was taken (charged: false)."
+  },
+  "weather-forecast": {
+    "502": "Geocoding or forecast provider failed, timed out, or returned incomplete data. No payment was taken (charged: false).",
+    "424": "Upstream unavailable or timed out. No payment was taken (charged: false)."
+  },
+  "x402-test-buy-readiness": {
+    "502": "Upstream request could not be completed. No payment was taken (charged: false).",
+    "424": "DNS lookup failed, or no probe of the target endpoint returned a readable response. No payment was taken (charged: false)."
+  }
+};
+      const docSlug = apiPath.replace(/^\/api\/x402\//, "");
+      if (apiPath === "/api/x402/" + docSlug && Object.hasOwn(upstreamDocs, docSlug)) {
+        for (const [code, description] of Object.entries(upstreamDocs[docSlug])) op.responses[code] = errorResponse(description);
+        if (docSlug === "x402-test-buy-readiness") op.responses["200"].description = "Paid readiness result. If at least one probe of the target endpoint returns a readable response, the result is scored and charged even when other probes fail.";
+      }
     }
   }
 }

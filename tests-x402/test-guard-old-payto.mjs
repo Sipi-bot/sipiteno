@@ -17,6 +17,7 @@ const guardSource = fs.readFileSync(guard, "utf8");
 const retiredMatch = guardSource.match(/const OLD = "([0-9a-fA-F]{40})"/);
 if (!retiredMatch) throw new Error("could not parse retired payTo from guard-old-payto.mjs");
 const old = "0x" + retiredMatch[1];
+assert.equal(old.toLowerCase(), "0xe30f9cf88d8aa89b7265685318a7ab085d8e4b85", "guard must target the retired wallet");
 
 function put(name, content) {
   const full = path.join(root, name);
