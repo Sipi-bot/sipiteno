@@ -336,5 +336,49 @@ resetVenueStatusCache();
   ok("preview sets no-store", (p2.h["cache-control"] || "").includes("no-store"));
 }
 
+
+// Real Statuspage v2 shape: indicator is top-level status.indicator, not page.status.
+{
+  const realShape = (indicator, extra = {}) => ({
+    page: { id: "x", name: "Coinbase", url: "https://status.coinbase.com", updated_at: "2026-12-31T03:03:23.375-08:00" },
+    status: { indicator, description: indicator },
+    components: extra.components || [{ id: "c1", name: "Exchange", status: "operational" }],
+    incidents: extra.incidents || [],
+    scheduled_maintenances: extra.scheduled_maintenances || [],
+  });
+  const maint = {
+    name: "Scheduled System Maintenance — January 8",
+    status: "scheduled",
+    impact: "maintenance",
+    scheduled_for: "2027-01-08T18:00:00.000-08:00",
+    scheduled_until: "2027-01-08T22:00:00.000-08:00",
+    components: [],
+    incident_updates: [{ body: "some users may experience degraded performance across multiple products." }],
+  };
+  const later = Date.parse("2027-01-02T12:20:00Z");
+  const fresh = await runTool({ venues: "coinbase", horizon_hours: "240" }, { fetch: mkFetch({ "status.coinbase.com": realShape("none", { scheduled_maintenances: [maint] }) }), now: later });
+  ok("real statuspage shape fresh OK => allow", fresh.ok === true && fresh.result.decision === "allow");
+  ok("coinbase window converted to UTC 2027-01-09T02:00:00Z", fresh.result.next_maintenance === "2027-01-09T02:00:00.000Z");
+
+  const during = Date.parse("2027-01-09T03:00:00Z");
+  const inWindow = await runTool({ venues: "coinbase" }, { fetch: mkFetch({ "status.coinbase.com": realShape("none", { scheduled_maintenances: [maint] }) }), now: during });
+  ok("during degraded maintenance window => block", inWindow.ok === true && inWindow.result.decision === "block" && inWindow.result.venues[0].phase === "degraded");
+
+  const krakenReal = realShape("minor", {
+    components: [
+      { id: "g", name: "Digital Currency Funding", status: "degraded_performance", group: true },
+      { id: "a", name: "Argentine Peso (ARS) - Domestic", status: "degraded_performance" },
+      { id: "p", name: "Payment Methods", status: "degraded_performance", group: true },
+      { id: "t", name: "Trading", status: "operational" },
+    ],
+    incidents: [{ name: "Gno.land (GNOT) Funding Delays", status: "identified", impact: "minor", components: [{ id: "gnot", name: "Gno.land (GNOT)", status: "degraded_performance" }] }],
+  });
+  const kr = await runTool({ venues: "kraken", action: "trade" }, { fetch: mkFetch({ "status.kraken.com": krakenReal, "api.kraken.com": { error: [], result: { status: "online", timestamp: "2027-01-01T12:18:56Z" } } }) });
+  ok("kraken asset funding degradation does not block trade", kr.ok === true && kr.result.decision !== "block" && kr.result.can_act === true);
+
+  const missingIndicator = await runTool({ venues: "base" }, { fetch: mkFetch({ "status.base.org": { page: { url: "https://status.base.org" }, components: [], incidents: [], scheduled_maintenances: [] } }) });
+  ok("missing status indicator => unknown", missingIndicator.ok === false && missingIndicator.status === 502 && missingIndicator.body.venues[0].decision === "unknown");
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 if (fail) process.exit(1);

@@ -90,8 +90,16 @@ async function fetchSource(f, url, nowMs) {
 
 // --- statuspage parsing -----------------------------------------------------
 
+function pageIndicator(data) {
+  // Statuspage v2 puts the indicator on the top-level status object.
+  // Some fixtures nest it under page.status; accept both.
+  if (data && data.status && data.status.indicator) return data.status.indicator;
+  if (data && data.page && data.page.status && data.page.status.indicator) return data.page.status.indicator;
+  return null;
+}
+
 function pageIndicatorSeverity(data) {
-  const ind = data && data.page && data.page.status && data.page.status.indicator;
+  const ind = pageIndicator(data);
   if (ind === "none") return 0;
   if (ind === "minor") return 1;
   if (ind === "major" || ind === "critical") return 3;
@@ -120,7 +128,9 @@ function latestUpdateBody(w) {
     const c = u && u.created_at ? Date.parse(u.created_at) : NaN;
     if (Number.isFinite(c) && c >= t) { t = c; latest = u; }
   }
-  return latest && latest.body ? String(latest.body) : "";
+  if (!latest && ups.length) latest = ups[0];
+  if (latest && latest.body) return String(latest.body);
+  return ups.map((u) => String((u && u.body) || "")).join(" ");
 }
 
 // A window is active if status is in_progress, OR scheduled and now is inside
@@ -154,6 +164,23 @@ function windowRecord(w, active, sourceUrl) {
     active,
     source_url: sourceUrl,
   };
+}
+
+function isKrakenAssetSpecificName(name) {
+  const n = String(name || "");
+  if (/(funding|deposit|withdraw|delist|selected assets)/i.test(n)) return true;
+  if (/\([A-Z0-9]{2,10}\)/.test(n)) return true;
+  if (/payment methods/i.test(n)) return true;
+  return false;
+}
+
+function krakenOnlyAssetSpecific(components, sp) {
+  const bad = (components || []).filter((c) => c && c.status && c.status !== "operational");
+  if (!bad.length) {
+    const incidents = Array.isArray(sp && sp.incidents) ? sp.incidents : [];
+    return incidents.length > 0 && incidents.every((w) => assetSpecificWindow(w, (w.components || []).map((c) => (c && typeof c === "object" ? c.name : c))));
+  }
+  return bad.every((c) => isKrakenAssetSpecificName(c.name));
 }
 
 function assetSpecificWindow(w, compNames) {
@@ -214,9 +241,12 @@ function evalVenue(venue, results, v, now) {
       reasons.push({ code: "unknown_page_indicator", message: "status page reported an unrecognized indicator; venue status is unknown", source_url: sourceUrl });
       return { venue, can_act: false, decision: "unknown", phase: "unknown", reasons, active_windows: activeWindows, next_maintenance: null, schedule_coverage: "structured", sources };
     }
-    if (indSev > 0) {
+    const krakenMinorFromAssets = venue === "kraken" && indSev === 1 && krakenOnlyAssetSpecific(components, sp);
+    if (indSev > 0 && !krakenMinorFromAssets) {
       setWorst(indSev, indSev === 1 ? "degraded" : "offline");
-      reasons.push({ code: indSev === 1 ? "page_degraded" : "page_outage", message: "status page indicator is " + (sp.page.status.indicator), source_url: sp.page && sp.page.url ? sp.page.url : sourceUrl });
+      reasons.push({ code: indSev === 1 ? "page_degraded" : "page_outage", message: "status page indicator is " + pageIndicator(sp), source_url: sp.page && sp.page.url ? sp.page.url : sourceUrl });
+    } else if (krakenMinorFromAssets) {
+      warnings.push({ code: "asset_specific_incident", message: "Kraken status page is partially degraded because of asset-specific funding issues; this does not block " + v.action + " for other assets", source_url: sourceUrl });
     }
 
     // Components: CDP judges only the "Coinbase Developer Platform" component/group.
@@ -229,6 +259,16 @@ function evalVenue(venue, results, v, now) {
     for (const c of judged) {
       const sev = componentSeverity(c.status);
       if (sev > 0) {
+        if (venue === "kraken" && isKrakenAssetSpecificName(c.name) && sev < 3) {
+          const matches = v.asset && String(c.name || "").toLowerCase().includes(String(v.asset).toLowerCase());
+          if (matches) {
+            setWorst(sev, sev === 1 ? "degraded" : "maintenance");
+            reasons.push({ code: "asset_specific_incident", message: "component '" + c.name + "' is " + c.status + " for asset " + v.asset, source_url: sourceUrl });
+          } else if (v.action === "deposit" || v.action === "withdraw") {
+            warnings.push({ code: "asset_specific_incident", message: "component '" + c.name + "' is " + c.status + "; asset-specific, so " + v.action + " is warned rather than blocked for every asset", source_url: sourceUrl });
+          }
+          continue;
+        }
         setWorst(sev, sev === 1 ? "degraded" : sev === 2 ? "maintenance" : "offline");
         reasons.push({ code: "component_" + c.status, message: "component '" + c.name + "' is " + c.status, source_url: sourceUrl });
       }
@@ -247,7 +287,10 @@ function evalVenue(venue, results, v, now) {
         if (Number.isFinite(cls.start) && cls.start <= now + (v.horizon_hours || 168) * 3600e3) nextMaintCandidates.push({ at: cls.start, title: String(w.name || ""), source_url: sourceUrl });
         continue;
       }
-      const compNames = (Array.isArray(w.components) ? w.components : []).map((id) => compName.get(id) || String(id));
+      const compNames = (Array.isArray(w.components) ? w.components : []).map((c) => {
+        if (c && typeof c === "object") return String(c.name || c.id || "");
+        return String(compName.get(c) || c || "");
+      });
       const body = latestUpdateBody(w);
       const sev = windowSeverity(w.impact, body);
 
@@ -305,7 +348,7 @@ function evalVenue(venue, results, v, now) {
     if (sp) {
       const spSev = pageIndicatorSeverity(sp);
       if (spSev > 0 && sev > 0 && spSev !== sev) {
-        reasons.push({ code: "kraken_sources_conflict", message: "statuspage and SystemStatus disagree; the more restrictive result was chosen (statuspage=" + sp.page.status.indicator + ", SystemStatus=" + st + ")", source_url: sysFeed.url });
+        reasons.push({ code: "kraken_sources_conflict", message: "statuspage and SystemStatus disagree; the more restrictive result was chosen (statuspage=" + pageIndicator(sp) + ", SystemStatus=" + st + ")", source_url: sysFeed.url });
       }
     }
   }
