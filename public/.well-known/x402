@@ -51990,6 +51990,14 @@
       "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
       "owner_url": "https://sipiteno.com",
       "x402Version": 2
+    },
+    {
+      "url": "https://sipiteno.com/api/x402/x402-rerank-cost",
+      "description": "x402-rerank-cost RAG reranker bill economics: a cross-encoder reads the query plus every candidate chunk, so the bill scales with candidates x doc tokens while the payoff is a smaller top_n LLM context. Prices the monthly rerank bill, context-input bill with and without rerank, the net, and the halve-the-candidates cut. Verdicts: noise / prefilter-first / rerank-pays / rerank-costs-more. Deterministic. Offline arithmetic. $0.002 on Base. Preview at /api/x402/x402-rerank-cost-preview.",
+      "methods": [
+        "GET"
+      ],
+      "category": "ai-agents"
     }
   ],
   "name": "Sipiteno x402 paid API catalog",

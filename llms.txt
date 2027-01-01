@@ -106,3 +106,4 @@ curl -sS -D - "https://sipiteno.com/api/x402/vendor-legal-audit?domain=stripe.co
 
 - [Monday Dial Sheet](https://sipiteno.com/monday-dial-sheet): call sheets for appointment-setting agencies
 - [Research lists](https://sipiteno.com/research-list): raw rows of local businesses
+- [x402-rerank-cost](https://sipiteno.com/api/x402/x402-rerank-cost): x402-rerank-cost RAG reranker bill economics: a cross-encoder reads the query plus every candidate chunk, so the bill scales with candidates x doc tokens while the payoff is a smaller top_n LLM context. $0.002/call.

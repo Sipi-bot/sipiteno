@@ -177483,6 +177483,102 @@
           }
         ]
       }
+    },
+    "/api/x402/x402-rerank-cost": {
+      "get": {
+        "summary": "x402-rerank-cost",
+        "description": "x402-rerank-cost RAG reranker bill economics: a cross-encoder reads the query plus every candidate chunk, so the bill scales with candidates x doc tokens while the payoff is a smaller top_n LLM context. Prices the monthly rerank bill, context-input bill with and without rerank, the net, and the halve-the-candidates cut. Verdicts: noise / prefilter-first / rerank-pays / rerank-costs-more. Deterministic. Offline arithmetic. $0.002 on Base. Preview at /api/x402/x402-rerank-cost-preview.",
+        "parameters": [
+          {
+            "name": "queries_per_day",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "RAG queries per day, whole number",
+            "example": "2000"
+          },
+          {
+            "name": "candidates_per_query",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "candidate chunks the reranker reads per query",
+            "example": "20"
+          },
+          {
+            "name": "avg_doc_tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average tokens per candidate chunk",
+            "example": "400"
+          },
+          {
+            "name": "avg_query_tokens",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "average tokens per query",
+            "example": "50"
+          },
+          {
+            "name": "rerank_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "reranker price per 1M tokens, USD",
+            "example": "1"
+          },
+          {
+            "name": "llm_in_usd_per_mtok",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "LLM context-input price per 1M tokens, USD",
+            "example": "2.5"
+          },
+          {
+            "name": "top_n",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "chunks fed to the LLM after reranking, whole number",
+            "example": "5"
+          },
+          {
+            "name": "days_per_month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "querying days per month, whole number",
+            "example": "30"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "paid result"
+          },
+          "402": {
+            "description": "x402 v2 payment challenge"
+          }
+        }
+      }
     }
   },
   "x-service-info": {
