@@ -37,14 +37,34 @@ export const translateTool = {
     if (!/^[a-z]{2}(-[a-z]{2})?\|[a-z]{2}(-[a-z]{2})?$/.test(lp)) return { ok: false, error: "bad_langpair", hint: "use en|uk format" };
     return { ok: true, value: { text, langpair: lp } };
   },
-  async run(v) {
+  async run(v, { fetch: fetchImpl } = {}) {
+    const doFetch = fetchImpl || fetch;
+    // MyMemory anonymous quota is per source IP. Production returned provider_http_429
+    // on 2027-01-01. de= is the documented contact that raises the anonymous quota.
+    // Retry once on 429/5xx/network error. Failures stay ok:false so settlement is skipped.
+    const contact = "sales@sipiteno.com";
+    const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(v.text) + "&langpair=" + v.langpair + "&de=" + encodeURIComponent(contact);
     let raw;
-    try {
-      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(v.text)}&langpair=${v.langpair}`, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
-      if (!res.ok) return { ok: false, status: 502, error: "provider_http_" + res.status };
-      raw = await res.json();
-    } catch (e) { return { ok: false, status: 502, error: "provider_unreachable" }; }
-    if (raw.responseStatus !== 200 || !raw.responseData) return { ok: false, status: 502, error: "provider_error", details: String(raw.responseDetails || "provider_error").slice(0, 80) };
+    let lastStatus = 0;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const res = await doFetch(url, { headers: { "User-Agent": "Mozilla/5.0" }, signal: AbortSignal.timeout(5000) });
+        lastStatus = res.status;
+        if (res.status === 429 || res.status >= 500) {
+          if (attempt === 0) { await new Promise(r => setTimeout(r, 400)); continue; }
+          return { ok: false, status: 502, error: "provider_http_" + res.status, note: "no payment was taken" };
+        }
+        if (!res.ok) return { ok: false, status: 502, error: "provider_http_" + res.status, note: "no payment was taken" };
+        raw = await res.json();
+        break;
+      } catch (e) {
+        if (attempt === 0) { await new Promise(r => setTimeout(r, 400)); continue; }
+        return { ok: false, status: 502, error: "provider_unreachable", note: "no payment was taken" };
+      }
+    }
+    if (!raw) return { ok: false, status: 502, error: "provider_http_" + (lastStatus || 502), note: "no payment was taken" };
+    if (raw.quotaFinished === true) return { ok: false, status: 502, error: "provider_quota", note: "no payment was taken" };
+    if (Number(raw.responseStatus) !== 200 || !raw.responseData || !raw.responseData.translatedText) return { ok: false, status: 502, error: "provider_error", details: String(raw.responseDetails || "provider_error").slice(0, 80), note: "no payment was taken" };
     return {
       ok: true,
       result: {

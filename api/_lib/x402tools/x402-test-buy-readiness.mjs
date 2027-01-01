@@ -83,7 +83,13 @@ export const testBuyReadinessTool = {
       if (String(e && e.message) === "dns_failure") return { ok: false, status: 424, error: "dns_failure" };
       return { ok: false, status: 400, error: "host_not_allowed" };
     }
-    const deadline = Date.now() + UPSTREAM_DEADLINE_MS;
+    // The shared 5s upstream deadline was applied to the whole check: first probe,
+    // manifest, and two more probes plus 250ms gaps. Healthy sipiteno 402s take
+    // about 2s, so the budget expired and the paid call returned 424
+    // upstream_timeout (2027-01-01) without charging. Keep a 5s cap per request,
+    // and give the sequence enough time to finish. A timed-out probe is a failed
+    // check, not a tool failure, so a reachable seller still gets a scored 200.
+    const deadline = Date.now() + 15000;
     const _f = async (url, init = {}) => {
       const remaining = deadline - Date.now();
       if (remaining <= 0) {
@@ -126,7 +132,6 @@ export const testBuyReadinessTool = {
       fast = ms402 <= 3000;
       pass.answers_402_fast = status === 402 && fast;
     } catch (e) {
-      if (String(e && e.message) === "upstream_timeout") return { ok: false, status: 424, error: "upstream_timeout" };
       pass.answers_402_fast = false;
     }
 
@@ -139,7 +144,6 @@ export const testBuyReadinessTool = {
       const mtext = await mr.text();
       pass.manifest_listed = mr.status === 200 && mtext.includes(v.url);
     } catch (e) {
-      if (String(e && e.message) === "upstream_timeout") return { ok: false, status: 424, error: "upstream_timeout" };
       pass.manifest_listed = false;
     }
 
@@ -153,7 +157,7 @@ export const testBuyReadinessTool = {
         await r2.text();
         lats.push(Date.now() - t1);
       } catch (e) {
-        if (String(e && e.message) === "upstream_timeout") return { ok: false, status: 424, error: "upstream_timeout" };
+        // A slow repeat probe is a latency miss, not a failed purchase check.
       }
       if (ctx?.probeDelay !== 0) await new Promise(r => setTimeout(r, 250));
     }

@@ -97,20 +97,39 @@ export const weatherForecastTool = {
     return { ok: true, value: { city, days } };
   },
   async run(v, { fetch: fetchImpl } = {}) {
+    const doFetch = fetchImpl || globalThis.fetch;
+    const getJson = async (url, label) => {
+      let last = label + "_unreachable";
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const res = await doFetch(url, { signal: AbortSignal.timeout(5000) });
+          if (res.ok) return { ok: true, data: await res.json() };
+          last = label + "_" + res.status;
+          if (!(res.status === 429 || res.status >= 500) || attempt === 1) break;
+        } catch (e) {
+          last = label + "_unreachable";
+          if (attempt === 1) break;
+        }
+        await new Promise(r => setTimeout(r, 300));
+      }
+      return { ok: false, error: last };
+    };
+
     if (!v || typeof v !== "object" || typeof v.days !== "number") {
       const c = this.validate(v && typeof v === "object" ? v : {});
       if (!c.ok) return { ok: false, status: 400, error: c.error, hint: c.hint, note: "no payment was taken" };
       v = c.value;
     }
     const { city, days } = v;
-    const gres = await fetchImpl(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`, { signal: AbortSignal.timeout(5000) });
-    if (!gres.ok) throw new Error(`geocoding_${gres.status}`);
-    const gd = await gres.json();
+    const g = await getJson("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(city) + "&count=1&language=en&format=json", "geocoding");
+    if (!g.ok) return { ok: false, status: 502, error: g.error, note: "no payment was taken" };
+    const gd = g.data;
     const hit = (gd.results || [])[0];
     if (!hit) return { ok: false, status: 404, error: "city_not_found", note: "no payment was taken", hint: "try a simpler city name" };
-    const fres = await fetchImpl(`https://api.open-meteo.com/v1/forecast?latitude=${hit.latitude}&longitude=${hit.longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&forecast_days=${days}&timezone=auto`, { signal: AbortSignal.timeout(5000) });
-    if (!fres.ok) throw new Error(`openmeteo_${fres.status}`);
-    const fd = await fres.json();
+    const f = await getJson("https://api.open-meteo.com/v1/forecast?latitude=" + hit.latitude + "&longitude=" + hit.longitude + "&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,weather_code&forecast_days=" + days + "&timezone=auto", "openmeteo");
+    if (!f.ok) return { ok: false, status: 502, error: f.error, note: "no payment was taken" };
+    const fd = f.data;
+    if (!fd || !fd.daily || !Array.isArray(fd.daily.time) || fd.daily.time.length === 0) return { ok: false, status: 502, error: "openmeteo_empty", note: "no payment was taken" };
     const d = fd.daily || {};
     const rows = (d.time || []).map((t, i) => {
       const code = d.weather_code?.[i];
