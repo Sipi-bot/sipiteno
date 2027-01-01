@@ -82,8 +82,31 @@ export const PUBLIC_URL = "https://sipiteno.com";
 // Base (eip155:8453) defaults to PayAI. CDP is opt-in via X402_BASE_FACILITATOR=cdp
 // and still requires CDP API keys. tool.facilitator === "payai" always pins PayAI
 // (source-search: CDP rejected those payloads on 2026-12-08).
-export function resolveBaseFacilitator(env = {}, tool = {}) {
+// Coinbase maintenance buffer (Maryan yes, card t4421s26672, 1 Jan 2027): Base
+// (eip155:8453) verify/settle goes through PayAI from START (inclusive) to END
+// (exclusive), and follows the normal flag/keys choice at every other time.
+// Evaluated per request from the clock; no routine or cron. Optional env
+// overrides (not required, none set in Vercel): X402_BASE_PAYAI_WINDOW=off
+// disables the window; X402_BASE_PAYAI_WINDOW_START / _END replace the bounds
+// (ISO timestamps). Invalid override bounds fall back to the constants.
+export const BASE_PAYAI_WINDOW_START = "2027-01-09T00:30:00Z";
+export const BASE_PAYAI_WINDOW_END = "2027-01-09T08:00:00Z";
+function windowBound(value, fallback) {
+  const t = Date.parse(String(value || "").trim());
+  return Number.isFinite(t) ? t : Date.parse(fallback);
+}
+export function basePayaiWindowActive(env = {}, now = Date.now()) {
+  const off = String((env && env.X402_BASE_PAYAI_WINDOW) || "").trim().toLowerCase();
+  if (off === "off" || off === "false" || off === "0") return false;
+  const start = windowBound(env && env.X402_BASE_PAYAI_WINDOW_START, BASE_PAYAI_WINDOW_START);
+  const end = windowBound(env && env.X402_BASE_PAYAI_WINDOW_END, BASE_PAYAI_WINDOW_END);
+  const t = now instanceof Date ? now.getTime() : typeof now === "string" ? Date.parse(now) : Number(now);
+  return Number.isFinite(t) && t >= start && t < end;
+}
+
+export function resolveBaseFacilitator(env = {}, tool = {}, now = Date.now()) {
   if (tool && tool.facilitator === "payai") return "payai";
+  if (basePayaiWindowActive(env, now)) return "payai";
   const flag = String((env && env.X402_BASE_FACILITATOR) || "payai").trim().toLowerCase();
   if (flag !== "cdp") return "payai";
   const keyId = String((env && env.CDP_API_KEY_ID) || "").trim();
@@ -279,7 +302,7 @@ export function challengeFor(tool, payTo, opts = {}) {
   };
   const bazaar = { ...bazaarFor(tool), ...(disc.category ? { category: disc.category } : {}), ...(disc.tags ? { tags: disc.tags } : {}) };
   const extra = typeof tool.extraExtensions === "function" ? tool.extraExtensions() : {};
-  const baseFacilitator = resolveBaseFacilitator(opts.env || process.env, tool);
+  const baseFacilitator = resolveBaseFacilitator(opts.env || process.env, tool, opts.now ?? Date.now());
   const defaultFacilitatorUrl = baseFacilitator === "cdp" ? CDP_FACILITATOR : PAYAI_FACILITATOR;
   const facilitators = { default: defaultFacilitatorUrl, payai: PAYAI_FACILITATOR, cdp: CDP_FACILITATOR };
   const baseFacilitatorLabel = baseFacilitator === "cdp" ? "CDP facilitator" : "PayAI facilitator";
@@ -646,7 +669,7 @@ export async function servePaid(tool, req, res, deps = {}) {
         await earlyLog(402, "probe_invalid_params");
       }
     }
-    const { challenge: probeChallengeRaw } = challengeFor(tool, PAY_TO, { xrpl: false, env });
+    const { challenge: probeChallengeRaw } = challengeFor(tool, PAY_TO, { xrpl: false, env, now: deps.now ?? Date.now() });
     const probeChallenge = advertiseCardOnChallenge(tool, env, probeChallengeRaw);
     const probeBody = { ...probeChallenge, error: "Payment required", attribution: attributionEcho(req), note: `Use ${allowedMethod} on ${tool.path}; invalid input is rejected after settlement with no charge.`, ...(probeHint ? { param_check: probeHint } : {}) };
     // B1: slim base64 blob in the header; full terms stay in the JSON body.
@@ -684,10 +707,11 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   const CDP_KEY_ID = String(env.CDP_API_KEY_ID || "").trim();
   const CDP_KEY_SECRET = env.CDP_API_KEY_SECRET || "";
-  const USE_CDP = resolveBaseFacilitator(env, tool) === "cdp";
+  const NOW = deps.now ?? Date.now();
+  const USE_CDP = resolveBaseFacilitator(env, tool, NOW) === "cdp";
 
   const wantsXrpl = /(?:\?|&)rail=xrpl/i.test(req.url || "") || String((req.headers && req.headers.accept) || "").toLowerCase().includes("xrpl");
-  const built = challengeFor(tool, PAY_TO, { xrpl: wantsXrpl, env });
+  const built = challengeFor(tool, PAY_TO, { xrpl: wantsXrpl, env, now: NOW });
   const requirements = built.requirements;
   const resource = built.resource;
   const bazaar = built.bazaar;
