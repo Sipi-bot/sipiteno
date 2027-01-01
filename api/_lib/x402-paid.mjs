@@ -7,7 +7,7 @@
 // route Base through Coinbase CDP when CDP_API_KEY_ID / CDP_API_KEY_SECRET are set. payTo always
 // comes from SIPI_X402_PAY_TO_WALLET.
 import crypto from "node:crypto";
-import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation, beginReplaySettlement } from "./settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, settlementTransaction, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation, beginReplaySettlement, markReplaySettlementStarted } from "./settlement-transfer-proof.mjs";
 export { settlementTransaction } from "./settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./call-log.mjs";
 import { discoveryFor, shortServiceName } from "./x402-discovery-meta.mjs";
@@ -1318,6 +1318,7 @@ export async function servePaid(tool, req, res, deps = {}) {
   }
   let lastExtensionResponses = null;
   async function facilitator(endpoint, reqs, { forcePayai = false, facilitator: forcedId = null } = {}) {
+    if (endpoint === "settle" && typeof reservation !== "undefined") markReplaySettlementStarted(reservation);
     const railReqs = reqs || requirements;
     const isCeloRail = railReqs.network === CELO_CHAIN;
     const id = forcedId

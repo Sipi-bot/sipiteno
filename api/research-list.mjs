@@ -3,7 +3,7 @@
 // This route does NOT generate the 100-row file. A paid call returns a 10-row sample in the
 // delivery CSV shape plus instructions; the full 100-row list is prepared and emailed manually.
 import { settleOutcomeUncertain, settlementTransaction } from "./_lib/x402-paid.mjs";
-import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation, beginReplaySettlement } from "./_lib/settlement-transfer-proof.mjs";
+import { verifyBaseSettlement, sendSettlementProofError, recordSettlementProofFailure, replayStoreUnavailable, sendReplayStoreUnavailable, reserveReplaySlot, releaseReplaySlot, markReplayDelivered, sendReplayAlreadyUsed, keepReservationForReconciliation, beginReplaySettlement, markReplaySettlementStarted } from "./_lib/settlement-transfer-proof.mjs";
 import { logCall, isHealthProbe } from "./_lib/call-log.mjs";
 import { attachPaidReceipt } from "./_lib/paid-receipt.mjs";
 import { sanitizeInnerPaymentPayload, innerSchemeForRequirements } from "./_lib/x402-inner-payload.mjs";
@@ -177,6 +177,7 @@ export default async function handler(req, res) {
   }
 
   async function facilitator(endpoint) {
+    if (endpoint === "settle" && typeof reservation !== "undefined") markReplaySettlementStarted(reservation);
     // Allowlist: only the payment protocol fields needed to pay, plus the
     // server's own resource and Bazaar extensions. Buyer-supplied resource,
     // description, mimeType, metadata, bazaar, extensions and arbitrary

@@ -1521,7 +1521,7 @@ for (const gate of ["http", "store", "research"]) {
 }
 
 await check("central release keeps uncertain settlements and still releases pre-settlement reservations", async () => {
-  const { reserveReplaySlot, beginReplaySettlement, releaseReplaySlot, keepReservationForReconciliation } = await import("../api/_lib/settlement-transfer-proof.mjs");
+  const { reserveReplaySlot, beginReplaySettlement, markReplaySettlementStarted, releaseReplaySlot, keepReservationForReconciliation } = await import("../api/_lib/settlement-transfer-proof.mjs");
   const { settleOutcomeUncertain } = await import("../api/_lib/x402-paid.mjs");
   for (const kind of ["postgres", "kv"]) {
     const storage = newStorage(kind);
@@ -1534,12 +1534,15 @@ await check("central release keeps uncertain settlements and still releases pre-
     assert.equal(settleOutcomeUncertain(aborted), true);
 
     const before = await reserveReplaySlot(args);
+    assert.equal(await beginReplaySettlement(before, e, mockFetch), true);
+    // A deadline refusal before sending settle can still release the reservation.
     await releaseReplaySlot(before, e, mockFetch);
     assert.equal(before.state, "released");
     assert.equal(storage.used.size, 0);
 
     const during = await reserveReplaySlot(args);
     assert.equal(await beginReplaySettlement(during, e, mockFetch), true);
+    markReplaySettlementStarted(during);
     await releaseReplaySlot(during, e, mockFetch);
     assert.equal(during.state, "reserved");
     keepReservationForReconciliation(during, aborted, PAYER);
